@@ -18,6 +18,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [台灣用藥量調查](docs/atc3.md)以 2025 全年含包裹支付的申報量排序，保留 188 個 ATC 第三級與 459 個候選席次，缺額另列。 C10A 首批核讀 9 篇 PubMed 摘要，加入 10 組可查詢配對。 A10B 與 C01A 另增 12 對，保留 digoxin 峰值矛盾。
 [代表品項核對](docs/architecture/atc3/identity-114.json)查得 440 個唯一證號對照，428 席有仿單連結，仍須確認版本與適用性。
+查 silodosin 與 ketoconazole 可比較[兩組 FDA 劑量試驗](docs/atc3.md#s35-fda)。六組藥對的審評資料獨立呈現，未加計期刊涵蓋率。
+
 [最新文獻追蹤](docs/architecture/atc3/progress-114-s34b.json)新增 11 對與 13 篇文獻。查 pancreatin 與 omeprazole 可分開[兩個劑量下的結果](docs/atc3.md#s34b)。查 cefixime 與 irinotecan 可看[耐受量與暴露差異](docs/atc3.md#s33b)。查 insulin glargine 與 insulin lispro 可分開[血清峰值和血糖鉗夾時序](docs/atc3.md#s32b)，不可據此混合注射。用 pyridostigmine bromide 分別查 pirenzepine 與 ranitidine，可看[同篇兩組腎清除率比較](docs/atc3.md#s31b)。查 carbimazole 與 theophylline 可見[病況變化及解讀限制](docs/atc3.md#s30b)，有本機原始收件可用 `replay-intake` 重播。查 cyanocobalamin 與 omeprazole 可分開蛋白結合型及游離型，查 sodium cromoglycate 與 histamine 可看[給藥順序及終點](docs/atc3.md#s29b)，兩者均不得轉用點眼液。查 mosapride 與 omeprazole 可看摘要與正文數值差異。Imatinib mesylate、tamsulosin HCl、oxytocin 各有三位研究夥伴。另查 imatinib mesylate 與 simvastatin 可見同篇摘要與正文 AUC 倍數差異，這一對暫不計分。436 個不同名稱中 419 個有檢索線索，231 個有至少三位研究夥伴，對應 459 席中的 252 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
 [逐席待查清單](docs/architecture/atc3/triage-114-s34b.json)涵蓋其餘 207 席，另[逐一回查上批十一個只差一位夥伴的成分](docs/architecture/atc3/last-partner-s34b.json)，區分可讀摘要、待取摘要、待查成分名稱及其他來源。[跨批閱讀清單](docs/architecture/atc3/sweep-114-s34b.json)以 PMID、藥對及摘要雜湊區分已讀資料，保留同篇其他組別。[批次收錄](docs/atc3.md#s27b)加上 `--study-details` 可查已讀試驗組的設計、終點、方向與爭議。候選文獻不計入研究涵蓋率。
 

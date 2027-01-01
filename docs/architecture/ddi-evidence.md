@@ -1,5 +1,17 @@
 # 交互作用機制圖譜與文獻回查
 
+<a id="trial-reviews"></a>
+
+## 審評試驗
+
+```jsonl
+{"intent":"interaction","query":"silodosin","context":{"partner":"ketoconazole"}}
+{"intent":"interaction","query":"digoxin","context":{"partner":"silodosin"}}
+{"intent":"interaction","query":"atomoxetine (hydrochloride)","context":{"partner":"paroxetine hydrochloride"}}
+```
+
+最新圖譜精確藥名或藥對命中時，依 `counts.trial_reviews` 及 `next_cursor` 逐頁讀取。兩個方向查詢均以 `affected` 為觀察對象。`review_table` 有試驗號，`review_summary` 僅有摘要。僅有審評觀察時回傳 `regulatory_only` 及 `partial`。若只有候選期刊，讀取 `publication_check`，勿併入 `research`。有衝突時即使該筆還在下一頁，也標記 `unresolved`。歷史快照、PMID 與比較查詢不加入此層。詳見[來源追溯](../atc3.md#s35-fda)。
+
 ## Azole statin
 
 **Voriconazole 併用 atorvastatin，人體 AUC 增加 16.89 倍嗎？** [原文人體結果段](https://pmc.ncbi.nlm.nih.gov/articles/PMC10213937/)將 16.89 倍列在服用 atorvastatin 後 24 小時的母藥血漿濃度。這個時點不能回答整段暴露。摘要所列 AUC 數值來自大鼠。

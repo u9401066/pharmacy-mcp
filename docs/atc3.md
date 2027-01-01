@@ -1306,3 +1306,17 @@ python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/at
 python scripts/atc3_product_evidence.py study-delta --batch s34b
 python scripts/atc3_product_evidence.py lookup-many BC27421100 NC06067238
 ```
+
+<a id="s35-fda"></a>
+
+## 2027-01-01 美國審評試驗補查
+
+最新圖譜加上三份 FDA 臨床藥理審評，共六組、七筆。固定文獻分母維持 252/459，距 414 席差 162 席。以下均限審評所列條件，未確認對應期刊，不計入三夥伴門檻。申請核准日不能代替仿單生效日。
+
+| 原件與頁次 | 可查到的結果 | 仍需核實 |
+| --- | --- | --- |
+| [RAPAFLO](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2008/022206s000_ClinPharmR.pdf) 29–35、77 | ketoconazole 400 mg 配 silodosin 8 mg 及 200 mg 配 4 mg，母藥 AUC 比各為 3.18、2.91。另有 silodosin 4 mg 每日兩次對 digoxin 的觀察 | KMD-307-UK 設計列安慰劑 6 人，表 27 列 8 人。追原試驗流程，不合併劑量 |
+| [MIRAPEX](https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020667a_clinpharm.pdf) 3、5、11、22 | cimetidine 併用時 pramipexole AUC 增 50%。probenecid 清除率下降 10% 與未見明顯影響並列。selegiline 缺數值 | 追未遮蔽附錄、試驗號、AUC 時窗與分析集 |
+| [STRATTERA 第三冊](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-411_Strattera_biopharmr_P3.pdf) 18–19 | HFBL 目的 3 明載兩種鹽酸鹽。22 人參加，單用穩態 21 人，合用穩態 14 人。atomoxetine 的 AUC₀₋₁₂ 比 6.50，90% CI 5.57–7.58 | FDA 表列第 12–16 日合用，[PMID 12412820](https://pubmed.ncbi.nlm.nih.gov/12412820/) 摘要列第 12–17 日。追方法與試驗號，勿把近似結果當成同一試驗證明 |
+
+使用 [interaction 範例](architecture/ddi-evidence.md#trial-reviews) 逐頁查詢。[結構化紀錄](../src/pharmacy_mcp/data/ddi_regulatory_20270101.json) 保存申請、目錄與 PDF 的網址、觀測時間、位元組數及 SHA-256。設定 `PHARMACY_ATC3_CAPTURE_DIR` 時，暫存選測可比對本機 `agency35/{NDA號.json,六位號-toc.html,六位號-PDF原檔名}` 與 `hits/s35-atom-parox-recheck.json` 的來源鏈。未附原檔時僅可重播結構化紀錄。

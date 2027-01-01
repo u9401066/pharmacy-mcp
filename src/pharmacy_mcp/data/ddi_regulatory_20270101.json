@@ -1,0 +1,336 @@
+{
+  "schema_version": "ddi-trial-reviews/1",
+  "documents": {
+    "NDA022206": {
+      "jurisdiction": "US",
+      "brand": "RAPAFLO",
+      "approved": "2008-10-08",
+      "effective_on": null,
+      "application": {
+        "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA022206",
+        "bytes": 5362,
+        "sha256": "5967d150fd7c018c368e63105af6cd6b91a354a77d7105d957b00cf2ee808deb",
+        "observed": "2027-01-01T03:07:34.807480+00:00"
+      },
+      "index": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2008/022206s000TOC.html",
+        "bytes": 14841,
+        "sha256": "b62b92774683036351ad2405578a25ab03bf49f6a5c46a07d6a830c223a0f245",
+        "observed": "2027-01-01T03:08:03.210941+00:00"
+      },
+      "pdf": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2008/022206s000_ClinPharmR.pdf",
+        "bytes": 3502465,
+        "sha256": "e661226fc9f8565006374b20536aed11dcd7704e3f00777cf317cf10cda8797a",
+        "observed": "2027-01-01T03:08:27.664456+00:00"
+      }
+    },
+    "NDA020667": {
+      "jurisdiction": "US",
+      "brand": "MIRAPEX",
+      "approved": "1997-07-01",
+      "effective_on": null,
+      "application": {
+        "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA020667",
+        "bytes": 17418,
+        "sha256": "01c70b19debf4c85b0a38f8e2de14c097d1fc7ac741b4f3a452febb09ad64af7",
+        "observed": "2027-01-01T03:08:04.602175+00:00"
+      },
+      "index": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020667.html",
+        "bytes": 23529,
+        "sha256": "9ff5c35f750e2bd1ca5bfbff1824b849e309cf6bb5d4b1b53c51ae1110c382ce",
+        "observed": "2027-01-01T03:08:06.166354+00:00"
+      },
+      "pdf": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020667a_clinpharm.pdf",
+        "bytes": 1813209,
+        "sha256": "a5f71a960b43a5dbfff0af92a73ba3ed7919cc51995cf8bba17e5e33b824ccfb",
+        "observed": "2027-01-01T03:08:29.523872+00:00"
+      }
+    },
+    "NDA021411": {
+      "jurisdiction": "US",
+      "brand": "STRATTERA",
+      "approved": "2002-11-26",
+      "effective_on": null,
+      "application": {
+        "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA021411",
+        "bytes": 23187,
+        "sha256": "97772a1aab09972d64488f58117db7860f9a7fc8f6d1085f00f14333d15c6943",
+        "observed": "2027-01-01T03:08:12.671913+00:00"
+      },
+      "index": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-411_Strattera.html",
+        "bytes": 30182,
+        "sha256": "a16d8b9d216a1995f7cd79d12836cebdb3718508d2969a973ac28fc58efc3bba",
+        "observed": "2027-01-01T03:08:13.937391+00:00"
+      },
+      "pdf": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-411_Strattera_biopharmr_P3.pdf",
+        "bytes": 2636770,
+        "sha256": "a1c0e7d4f984f55a1b933c4f302a0048d2fd97469881b0bd332a2d4b9b658e8e",
+        "observed": "2027-01-01T03:08:37.453630+00:00"
+      }
+    }
+  },
+  "observations": [
+    {
+      "nda": "NDA022206",
+      "kind": "review_table",
+      "coadministered": "ketoconazole",
+      "affected": "silodosin",
+      "trial_id": "SI06008",
+      "n": 22,
+      "pdf_pages": [
+        29,
+        30
+      ],
+      "locator": "Tables 23, 24",
+      "design": "ketoconazole 400 mg 四日，第二日 silodosin 8 mg。合用對單用的幾何平均比。",
+      "direction": "increased",
+      "measurements": [
+        {
+          "endpoint": "Cmax",
+          "estimate": 3.76,
+          "scale": "ratio",
+          "ci90": null
+        },
+        {
+          "endpoint": "AUC0-inf",
+          "estimate": 3.18,
+          "scale": "ratio",
+          "ci90": null
+        }
+      ],
+      "limits": "表 24 是算術平均，不能用兩欄相除取代表 23 的幾何平均比。不可分離 CYP3A 與 P-gp 的貢獻。",
+      "next_step": "追原試驗報告與區間，核對研究用製劑。",
+      "conflict": null
+    },
+    {
+      "nda": "NDA022206",
+      "kind": "review_table",
+      "coadministered": "ketoconazole",
+      "affected": "silodosin",
+      "trial_id": "KMD-306-UK",
+      "n": 16,
+      "pdf_pages": [
+        29,
+        31,
+        35
+      ],
+      "locator": "Tables 23, 25 and formulation note after Table 27",
+      "design": "ketoconazole 200 mg 四日，第二日 silodosin 4 mg。取母藥 KMD-3213 合用對單用的幾何平均比。",
+      "direction": "increased",
+      "measurements": [
+        {
+          "endpoint": "Cmax",
+          "estimate": 3.66,
+          "scale": "ratio",
+          "ci90": [
+            3.16,
+            4.22
+          ]
+        },
+        {
+          "endpoint": "AUC0-inf",
+          "estimate": 2.91,
+          "scale": "ratio",
+          "ci90": [
+            2.53,
+            3.35
+          ]
+        }
+      ],
+      "limits": "不能混用代謝物、末次採樣與外推至無窮的 AUC。審評以其他試驗比較製劑暴露，不能推定台灣產品相同。",
+      "next_step": "追試驗報告與批次，分開 SI06008 的不同劑量。",
+      "conflict": null
+    },
+    {
+      "nda": "NDA022206",
+      "kind": "review_table",
+      "coadministered": "silodosin",
+      "affected": "digoxin",
+      "trial_id": "KMD-307-UK",
+      "n": 16,
+      "pdf_pages": [
+        33,
+        34,
+        35,
+        77
+      ],
+      "locator": "Section 2.4.5, Tables 26 and 27, individual study review",
+      "design": "健康男性單序列試驗。第 9 至 16 日 silodosin 4 mg 每日兩次。列第 16 日相對第 8 日的 digoxin 幾何最小平方法平均比。",
+      "direction": "no_significant_change",
+      "measurements": [
+        {
+          "endpoint": "AUC0-tau",
+          "estimate": 0.984,
+          "scale": "ratio",
+          "ci90": [
+            0.936,
+            1.03
+          ]
+        },
+        {
+          "endpoint": "Cmax",
+          "estimate": 0.992,
+          "scale": "ratio",
+          "ci90": [
+            0.912,
+            1.08
+          ]
+        }
+      ],
+      "limits": "表 26 合用組 16 人，未測每日一次 8 mg 療程。製劑未直接橋接，未見顯著改變不證明等效。",
+      "next_step": "追原試驗受試者流程、分析集與製劑。勿以總數反推對照人數。",
+      "conflict": {
+        "field": "placebo_n",
+        "values": [
+          {
+            "pdf_page": 77,
+            "locator": "Study design",
+            "value": 6
+          },
+          {
+            "pdf_page": 35,
+            "locator": "Table 27",
+            "value": 8
+          }
+        ],
+        "status": "unresolved"
+      }
+    },
+    {
+      "nda": "NDA020667",
+      "kind": "review_summary",
+      "coadministered": "cimetidine",
+      "affected": "pramipexole",
+      "trial_id": null,
+      "n": 12,
+      "pdf_pages": [
+        3,
+        5,
+        11,
+        22
+      ],
+      "locator": "Summary, index of studies, Drug Interactions and redaction notice",
+      "design": "審評摘要及交互作用文字。完整研究附錄未公開，未核實試驗編號。",
+      "direction": "increased",
+      "measurements": [
+        {
+          "endpoint": "AUC",
+          "estimate": 50,
+          "scale": "increase_percent",
+          "ci90": null
+        },
+        {
+          "endpoint": "half_life",
+          "estimate": 40,
+          "scale": "increase_percent",
+          "ci90": null
+        }
+      ],
+      "limits": "動力學摘要提出腎小管有機陽離子分泌抑制，不能由體外轉運實驗代替人體結果。AUC 時窗未列。",
+      "next_step": "追未遮蔽臨床藥理報告與對應 PMID。不能由同篇章或人數推定同一試驗。",
+      "conflict": null
+    },
+    {
+      "nda": "NDA020667",
+      "kind": "review_summary",
+      "coadministered": "probenecid",
+      "affected": "pramipexole",
+      "trial_id": null,
+      "n": 12,
+      "pdf_pages": [
+        3,
+        5,
+        11,
+        22
+      ],
+      "locator": "Summary, index of studies, Drug Interactions and redaction notice",
+      "design": "審評摘要及交互作用文字。完整研究附錄未公開，未核實試驗編號。",
+      "direction": "reported",
+      "measurements": [
+        {
+          "endpoint": "clearance",
+          "estimate": 10,
+          "scale": "decrease_percent",
+          "ci90": null
+        }
+      ],
+      "limits": "摘要列清除率下降 10%，交互作用段稱未見明顯影響。描述與數值並存，無法推定等效或檢定結果。",
+      "next_step": "追未遮蔽臨床藥理報告與對應 PMID。不能由同篇章或人數推定同一試驗。",
+      "conflict": null
+    },
+    {
+      "nda": "NDA020667",
+      "kind": "review_summary",
+      "coadministered": "selegiline",
+      "affected": "pramipexole",
+      "trial_id": null,
+      "n": 11,
+      "pdf_pages": [
+        3,
+        5,
+        11,
+        22
+      ],
+      "locator": "Summary, index of studies, Drug Interactions and redaction notice",
+      "design": "審評摘要及交互作用文字。完整研究附錄未公開，未核實試驗編號。",
+      "direction": "reported",
+      "measurements": [],
+      "limits": "健康志願者未見藥動學影響，未列幅度、檢定與區間。",
+      "next_step": "追未遮蔽臨床藥理報告與對應 PMID。不能由同篇章或人數推定同一試驗。",
+      "conflict": null
+    },
+    {
+      "nda": "NDA021411",
+      "kind": "review_table",
+      "coadministered": "paroxetine hydrochloride",
+      "affected": "atomoxetine (hydrochloride)",
+      "trial_id": "B4Z-LC-HFBL",
+      "n": 14,
+      "pdf_pages": [
+        18,
+        19
+      ],
+      "locator": "Vol. 75–76, objective 3, Table 1 (atomoxetine), Table 4 (reverse direction)",
+      "design": "22 位健康 CYP2D6 廣泛代謝者。atomoxetine 20 mg 每日兩次單用穩態 21 人。第二期 paroxetine 20 mg 每日一次 17 日，表列第 12–16 日合用 atomoxetine。單次合用 15 人，合用穩態 14 人。列合用穩態對單用穩態最小平方法平均比。",
+      "direction": "increased",
+      "measurements": [
+        {
+          "endpoint": "Cmax",
+          "estimate": 3.52,
+          "scale": "ratio",
+          "ci90": [
+            3.15,
+            3.93
+          ]
+        },
+        {
+          "endpoint": "AUC0-12h",
+          "estimate": 6.5,
+          "scale": "ratio",
+          "ci90": [
+            5.57,
+            7.58
+          ]
+        }
+      ],
+      "limits": "符合 CYP2D6 抑制。半衰期中位數由 4 至 11 小時，不當作平均比。反向表與此表的分析集及時間窗不同。",
+      "next_step": "追期刊全文及原試驗末次給藥時間，核對試驗號與第 17 日給藥或採樣。",
+      "conflict": null,
+      "publication_check": {
+        "candidate_pmid": "12412820",
+        "abstract_sha256": "72f7dc3ae452ede1147e41de68dfe70b0af346dc1dc09d222205f02749f776e0",
+        "observed": "2027-01-01",
+        "field": "coadministration_days",
+        "review": "12–16",
+        "abstract": "12–17",
+        "status": "unresolved",
+        "reason": "摘要載 22 人，峰值及 AUC 約 3.5 與 6.5 倍，未見共同試驗編號。不能據此合併或移植鹽型。"
+      }
+    }
+  ]
+}

@@ -17,6 +17,7 @@ from pharmacy_mcp.domain.models.ddi_regulatory import (
     RegulatoryAddition,
     RegulatoryEvidence,
 )
+from pharmacy_mcp.domain.models.ddi_trials import TrialReviews
 from pharmacy_mcp.domain.models.provider import ProviderQuery, ProviderResult
 from pharmacy_mcp.domain.models.response import (
     ErrorDetail,
@@ -119,6 +120,17 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
             timeline = json.loads(history)
             record["dose_conflict"]["history"] = timeline
             record["next_step"] = timeline["next_step"]
+    trials = None
+    trial_sha256 = None
+    if through is None:
+        content = read_batch("ddi_regulatory_20270101.json")
+        trial_sha256 = hashlib.sha256(content).hexdigest()
+        if (
+            trial_sha256
+            != "55fe266c4ec73c91035ffbc36f91e395c52fb0a394dbcdf5e49423e81df43504"
+        ):
+            raise ValueError("Changed FDA trial reviews")
+        trials = TrialReviews.model_validate_json(content).index()
     return DDIGraph(
         merged,
         json.loads(table),
@@ -141,6 +153,8 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         )
         if through is None
         else None,
+        trial_reviews=trials,
+        trial_sha256=trial_sha256,
     )
 
 
@@ -559,6 +573,31 @@ def case_sources(
             yield report["title"] + " · " + name, source["url"], source["sha256"]
 
 
+def trial_sources(
+    data: dict[str, Any], warnings: list[str]
+) -> Iterator[tuple[str, str, str]]:
+    if not data["counts"].get("trial_reviews"):
+        return
+    warnings.append(
+        "FDA 審評表或摘要僅限所列試驗條件，未核實期刊對應。不可推定台灣品項適用、等效或安全。"
+    )
+    seen = set()
+    for item in data["trial_reviews"]:
+        source = item["source"]["pdf"]
+        if source["sha256"] not in seen:
+            seen.add(source["sha256"])
+            yield "FDA · " + item["nda"], source["url"], source["sha256"]
+        if check := item["publication_check"]:
+            warnings.append("給藥日與候選文獻不一致，保留兩種記載。")
+            yield (
+                "PubMed · 待核對 " + check["candidate_pmid"],
+                "https://pubmed.ncbi.nlm.nih.gov/" + check["candidate_pmid"] + "/",
+                check["abstract_sha256"],
+            )
+        if item["conflict"]:
+            warnings.append("安慰劑組人數有衝突，不可推算總數。")
+
+
 def pk_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
@@ -720,6 +759,7 @@ class DDIEvidenceProvider:
         ]
         for title, url, version in (
             *pk_sources(data, warnings),
+            *trial_sources(data, warnings),
             *case_sources(data, warnings),
             *scope_sources(data, warnings),
         ):
@@ -768,6 +808,7 @@ class DDIEvidenceProvider:
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
             if data["truncated"]
+            or data["counts"].get("trial_reviews")
             or has_add_on
             or data["open_questions"]
             or data["registry_signals"]

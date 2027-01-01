@@ -258,6 +258,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_regulatory.json",
     "pharmacy_mcp/data/ddi_aciphex.json",
     "pharmacy_mcp/data/ddi_regulatory_20261214.json",
+    "pharmacy_mcp/data/ddi_regulatory_20270101.json",
     "pharmacy_mcp/data/ddi_pk_tables.json",
 )
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

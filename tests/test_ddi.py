@@ -1,6 +1,8 @@
 """Guard the distinction between mechanism roles, reports and original evidence."""
 
+import hashlib
 import json
+import os
 import runpy
 from pathlib import Path
 
@@ -9,6 +11,7 @@ import pytest
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.domain.models.ddi import DDIFilters
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch
+from pharmacy_mcp.domain.models.ddi_trials import TrialReviews
 from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
@@ -2778,3 +2781,138 @@ async def test_s34_diluents_and_tracers_never_authorize_a_presentation():
     assert lookup("glucose monohydrate", partner="lidocaine")["resolution"] == "unknown"
     assert lookup("pancreatin", partner="cyanocobalamin")["resolution"] == "unknown"
     assert lookup("torsemide", partner="butizid")["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_review_tables_keep_direction_pages_and_evidence_separate():
+    h = PharmacyHarness()
+    response = await h.query(
+        "ketoconazole", intent="interaction", context={"partner": "silodosin"}
+    )
+    page = response.data["provider_results"]["ddi-evidence"]
+    assert response.status == "partial" and len(response.sources) == 1
+    assert page["counts"]["trial_reviews"] == 2
+    assert page["resolution"] == "regulatory_only"
+    assert not page["research"] and not page["claims"]
+    first = lookup("silodosin", limit=1, partner="ketoconazole")
+    second = lookup(
+        "silodosin", limit=1, partner="ketoconazole", cursor=first["next_cursor"]
+    )
+    assert first["trial_reviews"] + second["trial_reviews"] == page["trial_reviews"]
+    assert not second["next_cursor"]
+    assert [t["measurements"][1]["estimate"] for t in page["trial_reviews"]] == [
+        3.18,
+        2.91,
+    ]
+    assert all(
+        t["affected"] == "silodosin"
+        and not t["clinical_transfer"]
+        and t["pmid"] is None
+        for t in page["trial_reviews"]
+    )
+    assert "trial_reviews" not in lookup("silodosin", role="substrate")
+    assert "trial_reviews" not in lookup("12412820", system="pmid")
+    assert "trial_reviews" not in lookup(
+        "silodosin", partner="ketoconazole", system="compare"
+    )
+    assert "trial_reviews" not in load_graph("20270101-s34b").lookup(
+        "silodosin", DDIFilters(), 10
+    )
+    assert lookup("silodosin", limit=1)["uncertainty"] == "unresolved"
+    row = lookup("digoxin", partner="silodosin")["trial_reviews"][0]
+    assert row["affected"] == "digoxin"
+    assert {v["value"] for v in row["conflict"]["values"]} == {6, 8}
+    summary = lookup("cimetidine", partner="pramipexole")["trial_reviews"][0]
+    assert summary["kind"] == "review_summary" and summary["trial_id"] is None
+    assert summary["measurements"][0]["scale"] == "increase_percent"
+    assert not lookup("selegiline", partner="pramipexole")["trial_reviews"][0][
+        "measurements"
+    ]
+    partner = "paroxetine hydrochloride"
+    assert "trial_reviews" not in lookup("atomoxetine", partner=partner)
+    response = await h.query(
+        "atomoxetine (hydrochloride)",
+        intent="interaction",
+        context={"partner": partner},
+    )
+    assert any("給藥日" in warning for warning in response.warnings)
+    page = response.data["provider_results"]["ddi-evidence"]
+    assert page["uncertainty"] == "unresolved"
+    row = page["trial_reviews"][0]
+    assert row["n"] == 14 and row["measurements"][1]["ci90"] == [5.57, 7.58]
+    check = row["publication_check"]
+    assert (
+        check["candidate_pmid"] == "12412820" and check["review"] != check["abstract"]
+    )
+
+
+def test_fda_trial_rejects_misattribution_and_incomplete_differences():
+    raw = read_batch("ddi_regulatory_20270101.json")
+    for case in range(7):
+        data = json.loads(raw)
+        rows = data["observations"]
+        pdf = data["documents"]["NDA022206"]["pdf"]
+        if case == 0:
+            pdf["url"] = pdf["url"].replace("022206", "021411")
+        elif case == 1:
+            pdf["sha256"] = "abc"
+        elif case == 2:
+            rows.append(rows[0])
+        elif case == 3:
+            rows[1]["measurements"][0]["ci90"] = [1, 2]
+        elif case == 4:
+            rows[2]["conflict"]["values"][1]["value"] = 6
+        elif case == 5:
+            rows[0]["nda"] = "NDA021411"
+        else:
+            rows[-1]["publication_check"]["abstract"] = "12–16"
+        with pytest.raises(ValueError):
+            TrialReviews.model_validate(data).index()
+
+
+def test_trial_source_chain():
+    reviews = TrialReviews.model_validate_json(
+        read_batch("ddi_regulatory_20270101.json")
+    )
+    assert len(reviews.index()) == 6
+    if not (base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    root = Path(base) / "agency35"
+    for nda, doc in reviews.documents.items():
+        filename = doc.pdf.url.rsplit("/", 1)[1]
+        application = root / (nda + ".json")
+        index = root / (nda[3:] + "-toc.html")
+        for path, receipt in (
+            (application, doc.application),
+            (index, doc.index),
+            (root / (nda[3:] + "-" + filename), doc.pdf),
+        ):
+            raw = path.read_bytes()
+            assert (
+                len(raw) == receipt.bytes
+                and hashlib.sha256(raw).hexdigest() == receipt.sha256
+            )
+        (record,) = json.loads(application.read_bytes())["results"]
+        assert (
+            record["application_number"] == nda
+            and record["products"][0]["brand_name"] == doc.brand
+        )
+        (original,) = [
+            s
+            for s in record["submissions"]
+            if s["submission_type"] == "ORIG" and s["submission_status"] == "AP"
+        ]
+        assert original["submission_status_date"] == doc.approved.strftime("%Y%m%d")
+        assert doc.index.url in {
+            r["url"].replace("http://", "https://")
+            for r in original["application_docs"]
+            if r["type"] == "Review"
+        }
+        assert filename.encode() in index.read_bytes()
+    check = reviews.observations[-1].publication_check
+    capture = json.loads((Path(base) / "hits/s35-atom-parox-recheck.json").read_bytes())
+    (article,) = [a for a in capture["items"] if a["pmid"] == check.candidate_pmid]
+    assert (
+        hashlib.sha256(article["abstract"].encode()).hexdigest()
+        == check.abstract_sha256
+    )

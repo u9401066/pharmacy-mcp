@@ -50,6 +50,7 @@ from pharmacy_mcp.infrastructure.providers.ddi import (
     load_graph,
     pk_sources,
     scope_sources,
+    trial_sources,
 )
 from pharmacy_mcp.infrastructure.providers.tw_fields import (
     FIELDS_SHA256,
@@ -1251,6 +1252,7 @@ class TaiwanProfileProvider:
             labels(result["labels"])
             for title, url, version in (
                 *pk_sources(result, warnings),
+                *trial_sources(result, warnings),
                 *case_sources(result, warnings),
                 *scope_sources(result, warnings),
             ):

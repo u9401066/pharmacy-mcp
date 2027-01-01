@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[FDA 審評補查](docs/atc3.md#s35-fda)已有六組可查。先找 HFBL 試驗號及末次給藥紀錄、KMD-307-UK 的安慰劑人數及 MIRAPEX 未遮蔽試驗表。
+
 [閱讀清單](docs/architecture/atc3/triage-114-s34b.json)按 205 個名稱列出未滿三個直接夥伴的 207 席，34 席有待核讀的摘要，6 席須先取摘要，150 席須擴充名稱與夥伴，17 席須追其他來源。先做[檢索收件檢查](docs/atc3.md#s27b)，隔離警告與不完整頁，辨識已收研究的爭議配對，再重播固定分母差異。以[跨批去重清單](docs/architecture/atc3/sweep-114-s34b.json)優先查十三個僅差一組的成分，包含 neomycin sulfate、atomoxetine hydrochloride、insulin aspart 與 trazodone hydrochloride。另查眼用 atropine、口服 minoxidil 與 guanethidine、cefixime 觀察組原表。延伸逐篇途徑核對，先核實[名稱稽核](docs/architecture/atc3/name-audit-114.json)中原欄位一致但文字不同的 44 席，分開酯、鹽、含量與製劑，不更改凍結排名。
 
 ## 1.1 研究交班

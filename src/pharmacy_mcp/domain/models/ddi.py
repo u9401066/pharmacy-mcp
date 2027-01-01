@@ -217,9 +217,13 @@ class DDIGraph:
         registry: list[Record] | None = None,
         registry_sha256: str | None = None,
         statin_table: StatinTable | None = None,
+        trial_reviews: dict[tuple[str, ...], list[Record]] | None = None,
+        trial_sha256: str | None = None,
     ):
         self.snapshot = snapshot
         self.statin_table = statin_table
+        self.trial_reviews = trial_reviews or {}
+        self.trial_sha256 = trial_sha256
         self.registry_sha256 = registry_sha256
         self.registry: dict[tuple[str, str], list[Record]] = defaultdict(list)
         for signal in registry or []:
@@ -523,6 +527,7 @@ class DDIGraph:
                     self.pk_sha256,
                     self.case_sha256,
                     self.registry_sha256,
+                    *([self.trial_sha256] if self.trial_sha256 else []),
                     *([self.statin_table.sha256] if self.statin_table else []),
                     self.scope.sha256 if self.scope else None,
                     q,
@@ -563,10 +568,20 @@ class DDIGraph:
             for s in self.registry.get(index, [])
             if not filters.role and (not partner or partner in s["pair"])
         ]
+        trials = [
+            observation
+            for pair, observations in self.trial_reviews.items()
+            if filters.system == "drug"
+            and not filters.role
+            and q in pair
+            and (not partner or partner in pair)
+            for observation in observations
+        ]
         items = [
             (name, row)
             for name, group in (
                 ("claims", claims),
+                ("trial_reviews", trials),
                 ("registry_signals", signals),
                 ("paths", paths),
                 ("roles", roles),
@@ -583,6 +598,8 @@ class DDIGraph:
             "roles": [],
             "comparisons": [],
         }
+        if trials:
+            page["trial_reviews"] = []
         for name, row in items[start : start + limit]:
             page[name].append(row)
         for n, c in enumerate(page["claims"]):
@@ -680,6 +697,7 @@ class DDIGraph:
                 **({"partner_name_match": matches[1]} if len(matches) > 1 else {}),
                 "snapshot": self.snapshot,
                 "regulatory_sha256": self.regulatory_sha256,
+                **({"trial_sha256": self.trial_sha256} if trials else {}),
                 "pk_sha256": self.pk_sha256,
                 "case_sha256": self.case_sha256,
                 "registry_sha256": self.registry_sha256,
@@ -726,11 +744,14 @@ class DDIGraph:
                 if claims
                 else "case_signal_only"
                 if signals
+                else "regulatory_only"
+                if trials
                 else "mechanism_only"
                 if paths or roles
                 else "unknown",
                 "counts": {
                     "claims": len(claims),
+                    **({"trial_reviews": len(trials)} if trials else {}),
                     "registry_signals": len(signals),
                     "roles": len(roles),
                     "paths": len(paths),
@@ -748,6 +769,7 @@ class DDIGraph:
                     for s in c.get("studies", [])
                 )
                 or any(s["discrepancy"] for s in page["registry_signals"])
+                or any(t["conflict"] or t["publication_check"] for t in trials)
                 or any("dose_conflict" in r for r in reviews)
                 or any(c.get("signals") for c in claims)
                 or any(

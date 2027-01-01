@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Added [seven FDA observations](docs/atc3.md#s35-fda) across six pairs, with separate trial counts, source hashes, a placebo group discrepancy and an unresolved dosing schedule.
+
 - [Pancreatic enzymes, local anesthetic diluents and diuretic studies](docs/atc3.md#s34b) add eleven pairs from thirteen papers. Coverage reaches 252 of 459 slots. Group study changes across products with `study-delta` and validate the frozen baseline once per traversal. Preserve perineural and intrathecal routes without inferring product compatibility.
 - [Dose escalation, hormone responses and insulin timing](docs/atc3.md#s33b) add eleven pairs from eleven studies. Coverage reaches 250 of 459 slots. Replay adjacent XML results paragraphs and keep name verification separate from clinical outcomes.
 - [Insulin and local challenge studies](docs/atc3.md#s32b) add nine pairs from ten papers, reaching 247 of 459 slots. Use `lookup-many` for several exact NHI codes in one replay. Distinguish an absent insert link from a download timeout and keep both from establishing route compatibility.
