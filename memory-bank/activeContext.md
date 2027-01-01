@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t17b
+
+[308/459，尚差 106 席](../docs/atc3.md#t17b)。下一輪讀 t17b 的 reading-changes、status、sweep、progress、triage、product、t17bresult 和 t17baudit。38 筆新方向，另五頁收件不齊。優先查 11 席的第三位夥伴，保留 PMC5707085 表四與 38721511 分派問題。下一證據版 2027.1.1.64。
+
 ## 2027-01-01 t17 review
 
 [接續 97 篇初篩](../docs/atc3.md#t17-review)。t15b 仍為計分基線，優先核實 clodronate 水合型及 riboflavin 代表品。另查 1962651 的 heparin 分母，urea 是量測項。

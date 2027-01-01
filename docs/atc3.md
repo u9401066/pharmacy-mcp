@@ -3363,3 +3363,26 @@ python scripts/atc3_term_review.py "$d/t16-term-delta.json" "$d/t17-archive-pref
 ```
 
 14 次全文請求中七次只有存取提示，六次無正文。唯一可讀片段為 [25582578](https://pubmed.ncbi.nlm.nih.gov/25582578/)，兩組各 60 人均用 mesalazine。另給 diosmectite 或安慰劑，八週緩解人數 41 對 30，26 週為 38 對 26。這個設計缺少單用 diosmectite 組，無法由緩解人數判定吸收機制。另見 [1962651](https://pubmed.ncbi.nlm.nih.gov/1962651/)，兩組各九人有四人重疊，七人 heparin 需求上升，平均增幅 24.3% 的分母待查。
+
+## t17b
+
+[固定名單](architecture/atc3/progress-114-t17b.json)由初始 10 席、前批 307 席增至 308/459（67.10%），距 414 席還差 106。331 席有至少一組，197 席同時有三組及相符的登錄欄位。按名稱為 287/436，另列高風險 10/10。[未滿三組的 151 席](architecture/atc3/triage-114-t17b.json)中，11 席缺一、12 席缺二、128 席缺三。先追 11 席的第三個夥伴，同時擴充零證據項。
+
+| 優先成分 | 直接研究夥伴及 PMID |
+|---|---|
+| Imatinib mesylate | acetaminophen 21219400、ketoconazole 15138710、rifampin 14605865 |
+| Tamsulosin HCl | finasteride 25465944、mirabegron 24755125、paroxetine 21496064 |
+| Oxytocin | calcium chloride 25935422、dexmedetomidine 35524415、ergometrine maleate 18333937、phenylephrine 19741494 |
+
+[歷史回查四篇](../src/pharmacy_mcp/data/ddi_batches/20270101-t17a.json)與[本輪六篇](../src/pharmacy_mcp/data/ddi_batches/20270101-t17b.json)共新增十對。查詢時使用 `intent="interaction"` 及 `context={"partner": "sodium bicarbonate"}` 配 `mitomycin c`。反向查詢保留相同疑義。開發環境可重播以下查詢。
+
+```sh
+python scripts/atc3_product_evidence.py lookup BC28315229
+python scripts/atc3_product_evidence.py study-delta --batch t17b
+```
+
+- L01D-3 保留 antipyrine [2498398](https://pubmed.ncbi.nlm.nih.gov/2498398/)，新增 Futraful [3929692](https://pubmed.ncbi.nlm.nih.gov/3929692/)、glycylpressine [1907826](https://pubmed.ncbi.nlm.nih.gov/1907826/) 與 hyaluronidase [3083122](https://pubmed.ncbi.nlm.nih.gov/3083122/)。胃癌術後追蹤年期不同，不重複計人。後者為 20 人膀胱灌注研究，30 及 60 分鐘血清吸收未見差異，無法解答局部復發率。台灣[衛部藥輸字第028315號](architecture/atc3/product-114-t17b-review.json)第 3 節須區分一般注射和膀胱灌注，第 7 節類別警語不能直接指派給這四對。產品層維持 284 項對照，排除來源差異後有 38 席達三項。
+- [PMC5707085 表四](https://pmc.ncbi.nlm.nih.gov/articles/PMC5707085/#T4)口服 sodium bicarbonate 與未服的尿中 MMC 為 305.3 對 285.3 μg/mL（P＝0.6057），降解物與活性藥物比值為 0.06 對 0.10（P＝0.0005）。本文及表四對 6.46 和 6.50 的 pH 分組不同，收案 26 人而表四兩欄各標 23。另有 [38721511](https://pubmed.ncbi.nlm.nih.gov/38721511/) 的回溯與隨機分組描述並存。這兩對均保留待核。
+- [15230343](https://pubmed.ncbi.nlm.nih.gov/15230343/) 的注射疼痛改善不能取代 48 小時尿排泄結果。四水合物身分待核。[18806105](https://pubmed.ncbi.nlm.nih.gov/18806105/) 的 retinol 和 riboflavin 合用組只報相對共同背景的血紅素增幅，不能由此證明協同。[16391577](https://pubmed.ncbi.nlm.nih.gov/16391577/) 的葉酸單用及合用之間未見顯著差異，保留作者對減弱效果的假說。
+
+[32 頁合格檢索](architecture/atc3/t17all-receipts.json)及[五頁不完整紀錄](architecture/atc3/t17-incomplete.json)分開保存。[17 次取全文](architecture/atc3/t17-access.json)中十次不可得、六次存取提示，一篇取得可核 XML。[跨批差異](architecture/atc3/reading-changes-t17b.json)新增 38、移出 96、未變 1,463 筆閱讀方向。[出版狀態](architecture/atc3/t17b-status.json)可追至 1,248/1,248 篇的收件，僅代表當時版本。[待查清單](architecture/audits/ddi-20270101-actions-t17b.json)保留 68 組訊號及九項終點。

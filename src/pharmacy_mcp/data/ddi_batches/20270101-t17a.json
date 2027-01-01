@@ -1,0 +1,428 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t17a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s82-clod": {
+      "query": "(clodronate[ti] OR clodronic[ti]) AND (absorption[tiab] OR bioavailability[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "6460586",
+        "25194348",
+        "6453676",
+        "10193822",
+        "8808223",
+        "9576370",
+        "22445727",
+        "23357844",
+        "10212134",
+        "2525532",
+        "21255529",
+        "7872061",
+        "2533182",
+        "12878401",
+        "15230343",
+        "8884875",
+        "11165101",
+        "19436939",
+        "10955341",
+        "9147856",
+        "7639104",
+        "11382140",
+        "9240727",
+        "14659445",
+        "37957909",
+        "12231416",
+        "10395121",
+        "10585214",
+        "19002369",
+        "9204651",
+        "8086237",
+        "21177067",
+        "12967733",
+        "8789129",
+        "26446504",
+        "12141406",
+        "10913925",
+        "1834287",
+        "8879704"
+      ],
+      "total": 39,
+      "warnings": []
+    },
+    "t13-vit": {
+      "query": "(riboflavin[ti]) AND (placebo[tiab] OR factorial[tiab] OR randomized[tiab] OR controlled[tiab] OR supplementation[tiab]) AND (humans[mh] AND (alone[tiab] OR factorial[tiab] OR combined[tiab] OR interaction[tiab] OR concomitant*[tiab])) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 90,
+      "pmids": [
+        "32649804",
+        "33036493",
+        "23583044",
+        "16479177",
+        "24758384",
+        "36264281",
+        "3202095",
+        "16078923",
+        "18806105",
+        "35973668",
+        "7706598",
+        "32920065",
+        "17425952",
+        "7424809",
+        "18377693",
+        "35680173",
+        "23062001",
+        "35011421",
+        "39039844",
+        "2344882",
+        "42030351",
+        "21874347",
+        "32330571",
+        "32992790",
+        "22921475",
+        "25743825",
+        "39968598",
+        "39656631",
+        "42521042",
+        "14522301",
+        "591203"
+      ],
+      "total": 31,
+      "warnings": []
+    },
+    "s92-dio": {
+      "query": "(diosmectite[tiab] OR dioctahedral-smectite[tiab]) AND (monotherap*[tiab] OR alone[tiab] OR individually[tiab] OR groups[tiab] OR arms[tiab] OR three[tiab] OR four[tiab] OR placebo[tiab] OR factorial[tiab] OR component*[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR combination*[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combined[tiab] OR plus[tiab] OR additi*[tiab] OR interaction*[tiab] OR adjunct*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "25582578",
+        "34741071",
+        "19268266",
+        "11943957",
+        "33371860",
+        "29068234",
+        "42056456",
+        "36286741",
+        "12552984",
+        "15268498",
+        "36601338",
+        "12319647"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "t13-dpen": {
+      "query": "(D-penicillamine[ti]) AND (absorption[tiab] OR excretion[tiab] OR clearance[tiab] OR combination[tiab] OR interaction*[tiab] OR coadministration[tiab]) AND (humans[mh] AND (iron[tiab] OR probenecid[tiab] OR zinc[tiab] OR gold[tiab] OR penicillamine[tiab])) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 90,
+      "pmids": [
+        "32593295",
+        "9726738",
+        "24892424",
+        "35191669",
+        "38982450",
+        "2291879",
+        "3136089",
+        "2175662",
+        "12187774",
+        "6720176",
+        "28091784",
+        "22151785",
+        "6481720",
+        "22169274",
+        "28389407",
+        "911360",
+        "34313939",
+        "6367750",
+        "870369",
+        "22076732",
+        "37397696",
+        "6508861",
+        "25801007",
+        "6842492",
+        "9599337",
+        "685511",
+        "26727705",
+        "38695602",
+        "21950558",
+        "34988586",
+        "6197850",
+        "19338486",
+        "6183898",
+        "22063001",
+        "1276095",
+        "39657550",
+        "7282103",
+        "6315067",
+        "2880632",
+        "2901303",
+        "3300834",
+        "4026361",
+        "8588126",
+        "3712602",
+        "12175101",
+        "8702240",
+        "7237933",
+        "383333",
+        "2772562",
+        "1676628",
+        "24998998",
+        "41515408",
+        "834991",
+        "6939886",
+        "16753063",
+        "4415712",
+        "11959100",
+        "14263760",
+        "8138822",
+        "38757240",
+        "1925397",
+        "6535556",
+        "6723129",
+        "7033789",
+        "40080078",
+        "3460315",
+        "1143693",
+        "7075029",
+        "122666",
+        "1214430",
+        "7099755",
+        "15764033",
+        "3602943",
+        "633451",
+        "5783807",
+        "4026417",
+        "3376495",
+        "908992",
+        "5695072",
+        "6767559",
+        "7184667",
+        "39504865",
+        "5022002",
+        "3776591",
+        "7346962",
+        "6894055",
+        "10381063",
+        "3426856",
+        "1169612",
+        "8221705"
+      ],
+      "total": 92,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "15230343": {
+      "pmid": "15230343",
+      "title": "A tolerability and pharmacokinetic study of a new injectable formulation of disodium clodronate in healthy female volunteers.",
+      "year": "2004",
+      "doi": "10.1007/BF03190589",
+      "abstract_sha256": "a13ffd023fd5f26dd26e8a5b7aae4c8f4f95ff65a0494a43dbabb03a6f23d43a"
+    },
+    "18806105": {
+      "pmid": "18806105",
+      "title": "Retinol and riboflavin supplementation decreases the prevalence of anemia in Chinese pregnant women taking iron and folic Acid supplements.",
+      "year": "2008",
+      "doi": "10.1093/jn/138.10.1946",
+      "abstract_sha256": "ea898e4fd575d5e79768e7658f59ffc2e2b2fdeaac1058903fe6e14709739b91"
+    },
+    "25582578": {
+      "pmid": "25582578",
+      "title": "Combined diosmectite and mesalazine treatment for mild-to-moderate ulcerative colitis: a randomized, placebo-controlled study.",
+      "year": "2015",
+      "doi": "10.12659/MSM.891400",
+      "abstract_sha256": "9316938aed9a91268532bea4ac33943b02c282c42aa3b91002f7acc6c239dfe3",
+      "pmcid": "PMC4301466"
+    },
+    "3300834": {
+      "pmid": "3300834",
+      "title": "Combined D-penicillamine and chloroquine treatment of rheumatoid arthritis--a comparative study.",
+      "year": "1987",
+      "doi": "10.1093/rheumatology/26.4.279",
+      "abstract_sha256": "debc8b3c1449e51cb212338ad0bd4114ae36953946a2707ce9d76ef09a15bf7b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "lidocaine",
+        "disodium clodronate"
+      ],
+      "searches": [
+        "s82-clod"
+      ],
+      "findings": [
+        {
+          "pmid": "15230343",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "urinary excretion of clodronic acid over 48 hours after intramuscular injection",
+          "direction": "no_significant_change",
+          "observation": "含 lidocaine 1% 與不含局麻藥的配方及含 benzyl alcohol 1% 的市售配方相比，48 小時尿排泄量未見顯著差異，作者報告 95% 信賴區間落在等效接受範圍內。局部疼痛則從注射後到兩小時較低。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "clodronate_mg": 100.0,
+            "lidocaine_pct": 1.0,
+            "collection_hours": 48.0,
+            "pain_hours": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "retinol",
+        "riboflavin"
+      ],
+      "searches": [
+        "t13-vit"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "retinol": "共同背景另加 retinol 2000 μg",
+              "riboflavin": "共同背景另加 riboflavin 1 mg"
+            },
+            "combination": "共同背景另加 retinol 與 riboflavin",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "18806105",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "hemoglobin increment at two months against common iron and folic acid background",
+          "direction": "increased",
+          "observation": "四組 Hb 皆升高。雙補充組的升幅比僅鐵及葉酸組多 5.4 ± 1.1 g/L（P＜0.001）。摘要未報雙補充相對個別補充的直接差值。",
+          "pathways": [],
+          "measurements": {
+            "n": 366.0,
+            "background_n": 93.0,
+            "retinol_n": 91.0,
+            "riboflavin_n": 91.0,
+            "both_n": 91.0,
+            "months": 2.0,
+            "hb_difference_g_l": 5.4,
+            "reported_plus_minus_g_l": 1.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diosmectite",
+        "mesalazine"
+      ],
+      "searches": [
+        "s92-dio"
+      ],
+      "findings": [
+        {
+          "pmid": "25582578",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "clinical remission with add-on treatment at weeks eight and fifty-two",
+          "direction": "increased",
+          "observation": "另加 diosmectite 與另加安慰劑相比，八週緩解率 68.3% 對 50%，52 週 61.7% 對 40%。八週臨床反應率未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 120.0,
+            "per_arm": 60.0,
+            "week8_added_pct": 68.3,
+            "week8_control_pct": 50.0,
+            "week52_added_pct": 61.7,
+            "week52_control_pct": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chloroquine sulphate",
+        "d-penicillamine"
+      ],
+      "searches": [
+        "t13-dpen"
+      ],
+      "findings": [
+        {
+          "pmid": "3300834",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "clinical improvement and toxicity in rheumatoid arthritis after one year",
+          "direction": "mixed",
+          "observation": "三種療程的臨床改善無法區分，chloroquine 單用副作用較少，作者指出合用可能增加毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 72.0,
+            "years": 1.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "disodium clodronate",
+        "lidocaine"
+      ],
+      "pmid": "15230343",
+      "endpoint": "urinary excretion of clodronic acid over 48 hours after intramuscular injection",
+      "locator": "abstract",
+      "source_sha256": "a13ffd023fd5f26dd26e8a5b7aae4c8f4f95ff65a0494a43dbabb03a6f23d43a",
+      "index_drug": "disodium clodronate",
+      "measured_entity": "parent",
+      "population": "30 名健康女性，隨機雙盲單劑三期交叉，肌注 100 mg disodium clodronate。",
+      "limits": "尿排泄未見差異不能外推止痛、安全或臨床可替代性。未提供區間端點，未核實四水合物。"
+    },
+    {
+      "pair": [
+        "retinol",
+        "riboflavin"
+      ],
+      "pmid": "18806105",
+      "endpoint": "hemoglobin increment at two months against common iron and folic acid background",
+      "locator": "abstract",
+      "source_sha256": "ea898e4fd575d5e79768e7658f59ffc2e2b2fdeaac1058903fe6e14709739b91",
+      "index_drug": "riboflavin",
+      "measured_entity": "physiologic_response",
+      "population": "中國農村貧血孕婦，Hb ≤105 g/L，雙盲隨機四組。皆接受鐵 60 mg 及葉酸 400 μg 每日。",
+      "limits": "未核實 ± 的統計量或正式交互項。不得由共同背景對照推定協同或套用至台灣品項。"
+    },
+    {
+      "pair": [
+        "diosmectite",
+        "mesalazine"
+      ],
+      "pmid": "25582578",
+      "endpoint": "clinical remission with add-on treatment at weeks eight and fifty-two",
+      "locator": "abstract",
+      "source_sha256": "9316938aed9a91268532bea4ac33943b02c282c42aa3b91002f7acc6c239dfe3",
+      "index_drug": "mesalazine",
+      "measured_entity": "physiologic_response",
+      "population": "輕中度活動性潰瘍性結腸炎，單盲隨機試驗，兩組都用 mesalazine。",
+      "limits": "僅評估加用，缺少單用 diosmectite 組。緩解和臨床反應是不同終點，未測吸收或結合。"
+    },
+    {
+      "pair": [
+        "chloroquine sulphate",
+        "d-penicillamine"
+      ],
+      "pmid": "3300834",
+      "endpoint": "clinical improvement and toxicity in rheumatoid arthritis after one year",
+      "locator": "abstract",
+      "source_sha256": "debc8b3c1449e51cb212338ad0bd4114ae36953946a2707ce9d76ef09a15bf7b",
+      "index_drug": "d-penicillamine",
+      "measured_entity": "physiologic_response",
+      "population": "72 名類風濕關節炎患者，分用 chloroquine sulphate、D-penicillamine 或兩者一年。",
+      "limits": "分派方式與各組毒性人數未核實，實驗室與影像學表現不同。保留比較訊號，不作隨機試驗或因果解讀。"
+    }
+  ]
+}

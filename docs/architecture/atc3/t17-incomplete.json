@@ -1,0 +1,67 @@
+[
+  {
+    "id": "t17-epo",
+    "name": "t17-epo",
+    "q": "(epoetin-beta[ti] OR epoetin-alfa[ti]) AND (intravenous-iron[tiab] OR iron-sucrose[tiab] OR transfusion[tiab] OR chemotherapy[tiab] OR levocarnitine[tiab] OR heparin[tiab] OR cyclosporine[tiab] OR ACE-inhibitors[tiab] OR angiotensin[tiab]) AND (response[tiab] OR interaction*[tiab] OR clearance[tiab] OR efficacy[tiab] OR compared[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 80,
+    "returned": 79,
+    "total": 169,
+    "sha256": "ab06e225549787b2bb4af137533c944f3652fd879b77cd0ef6f88e60896a6297",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t17-hyp",
+    "name": "t17-hyp",
+    "q": "(reserpine[ti]) AND (hydrochlorothiazide[tiab] OR dihydralazine[tiab] OR hydralazine[tiab] OR chlorthalidone[tiab] OR chlortalidone[tiab] OR propranolol[tiab] OR clonidine[tiab]) AND (combination[tiab] OR arms[tiab] OR monotherapy[tiab] OR alone[tiab] OR trial[tiab] OR groups[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 80,
+    "returned": 39,
+    "total": 40,
+    "sha256": "ccaf019ee422ddde513fd83d4fe66686bfa0f5a3bc9a97c1c68d0724d987d5da",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t17-neom",
+    "name": "t17-neom",
+    "q": "(neomycin[ti]) AND (thyroxine[tiab] OR triiodothyronine[tiab] OR thyroid[tiab] OR lactulose[tiab] OR digoxin[tiab] OR colchicine[tiab] OR cholesterol[tiab] OR bile-acids[tiab] OR cholestyramine[tiab] OR absorption[tiab] OR methotrexate[tiab]) AND (sulfate[tiab] OR sulphate[tiab] OR salt[tiab] OR tablets[tiab] OR oral[tiab] OR orally[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 80,
+    "returned": 27,
+    "total": 28,
+    "sha256": "76315cc13e074bc13b6acc512d558717b0809e97f0a89890d49f2523c7e0c6bf",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t17-hyp2",
+    "name": "t17-hyp2",
+    "q": "(reserpine[ti]) AND (hydrochlorothiazide[tiab] OR dihydralazine[tiab] OR hydralazine[tiab] OR chlorthalidone[tiab] OR chlortalidone[tiab] OR propranolol[tiab] OR clonidine[tiab]) AND (humans[tiab] OR patients[tiab] OR volunteers[tiab] OR clinical[tiab] OR trial[tiab] OR study[tiab] OR prospective[tiab] OR randomized[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 95,
+    "returned": 40,
+    "total": 41,
+    "sha256": "0f927bb4e54a1373597e8ee316f957487ae45e07bdf13ee9b33fb262b53edd9f",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t17-neo2",
+    "name": "t17-neo2",
+    "q": "(neomycin[ti]) AND (colchicine[tiab] OR absorption[tiab] OR triiodothyronine[tiab] OR thyroid[tiab] OR lactulose[tiab] OR cholesterol[tiab] OR bile-acids[tiab] OR vitamin-K[tiab] OR cholestyramine[tiab] OR plasma[tiab]) AND (humans[tiab] OR patients[tiab] OR volunteers[tiab] OR clinical[tiab] OR trial[tiab] OR study[tiab] OR prospective[tiab] OR randomized[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 95,
+    "returned": 60,
+    "total": 61,
+    "sha256": "43d7417bd1157535b43fcee69b7ca340c8ee08c7a8bc800f4a421d2bfaf5ee3f",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "index_sha256": "dd30d1c1fb2c8d33375ec00f9b916120691a6a62f01bedd96077ed8a929ec93b",
+  "prior_sha256": "a7cd0d4499921d41ecc8c885fa74d7d91b714c76688b5d81ffe11229818a59fe",
+  "seats": {
+    "L01D-3": {
+      "route": "injection",
+      "next_step": "第 1 節每瓶 10 mg。第 3.1 節列靜脈、動脈、肋膜腔或腹腔，3.3 節另列膀胱灌注。第 7 節警示其他抗癌治療可能加重骨髓抑制及 vinca 類合用可能有呼吸反應，未具名核實這四個配對。查實際時序及製劑，不將局部途徑推至全身。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "L01D-3": {
+      "code": "BC28315229",
+      "source_sha256s": [
+        "3891cbee347a408edb08eb1037098f95f81524ce63bc6e16cdf8138366424198"
+      ],
+      "studies": {
+        "2498398": {
+          "route": "unknown",
+          "basis": "摘要為首次療程前後的 antipyrine 清除率，未列 MMC 途徑。"
+        },
+        "3929692": {
+          "route": "unknown",
+          "basis": "術後合併療程，摘要未列 MMC 途徑。"
+        },
+        "3083122": {
+          "route": "intravesical",
+          "basis": "膀胱腫瘤切除或切片後膀胱內灌注 20 mg。血清濃度未見差異，未核實該品項。"
+        },
+        "1907826": {
+          "route": "unknown",
+          "basis": "肝動脈血流介入，摘要未明示 MMC 推注位置，不能僅由介入部位推定動脈內注射。"
+        }
+      },
+      "injection_routes": [
+        "intravenous",
+        "intraarterial",
+        "intrapleural",
+        "intraperitoneal",
+        "intravesical"
+      ],
+      "administration_sha256": "c675dab16b98dd2a4a31928ada6bfe364f249fbca038b14a4c0e0f423735bd33",
+      "indication_routes": {
+        "general_administration": [
+          "intravenous",
+          "intraarterial",
+          "intrapleural",
+          "intraperitoneal"
+        ],
+        "bladder_instillation": [
+          "intravesical"
+        ]
+      }
+    }
+  }
+}

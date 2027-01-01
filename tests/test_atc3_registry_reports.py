@@ -65,6 +65,7 @@ def test_nine_reviewed_registration_groups():
     ("tag", "total", "seats"),
     [
         ("t11", 306, [("M03A-2", 1), ("N06A-1", 2), ("N07A-2", 2)]),
+        ("t17", 308, [("L01D-3", 4)]),
         ("t15", 307, [("N01A-2", 7)]),
         ("t13", 307, [("A12C-1", 4), ("G03B-2", 1)]),
     ],
@@ -74,10 +75,13 @@ def test_clinical_reports_and_unverified_salts(tag, total, seats):
     preflight = D / f"{tag}all-preflight.json"
     access = read(D / f"{tag}-access.json")
     assert access["receipts_sha256"] == M["sha"](D / f"{tag}all-receipts.json")
-    for batch in (f"{tag}a", f"{tag}b"):
+    archive = D / "t17-archive-preflight.json"
+    gates = {"a": archive if tag == "t17" else preflight, "b": preflight}
+    for suffix, source in gates.items():
+        batch = f"{tag}{suffix}"
         packet = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{batch}.json")
         for row in packet["decisions"]:
-            gate["check_selection"](read(preflight), row)
+            gate["check_selection"](read(source), row)
     result = read(D / f"progress-114-{tag}b.json")
     assert result["counts"]["seats"]["after"]["at_least_3"] == total
     for seat, count in seats:
@@ -86,7 +90,8 @@ def test_clinical_reports_and_unverified_salts(tag, total, seats):
     assert missing["seats"] == ["M01C-1"] and missing["needed"] == 3
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         cache = Path(folder)
-        gate["replay"](cache, preflight)
+        for path in set(gates.values()):
+            gate["replay"](cache, path)
         for pid, row in access["studies"].items():
             assert (
                 M["sha"](cache / "review" / f"{tag}-full-{pid}.json")
@@ -100,7 +105,7 @@ def test_clinical_reports_and_unverified_salts(tag, total, seats):
             for c in packet["conditions"]:
                 if c["locator"] == "abstract":
                     assert (
-                        read(preflight)["records"][c["pmid"]]["abstract_sha256"]
+                        read(gates[suffix])["records"][c["pmid"]]["abstract_sha256"]
                         == c["source_sha256"]
                     )
                     continue
@@ -114,4 +119,32 @@ def test_clinical_reports_and_unverified_salts(tag, total, seats):
         product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
         product["extend_review"](
             read(D / f"product-114-{tag}b-review.json"), cache / "pklabels", f"{tag}b"
+        )
+
+
+def test_lyophilized_mitomycin_routes_require_the_product_and_indication():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    seat = "L01D-3"
+    row = read(D / "product-114-t17b.json")["records"][seat]
+    screen = read(D / "product-114-t17b-review.json")["route_screens"][seat]
+    partners = {
+        "antipyrine": ["2498398"],
+        "futraful": ["3929692"],
+        "glycylpressine": ["1907826"],
+        "hyaluronidase": ["3083122"],
+    }
+    result = product["screen_routes"](row, "injection", partners, screen)
+    assert not result["clinical_transfer"]
+    assert result["studies"]["3083122"]["route_status_by_indication"] == {
+        "bladder_instillation": "same_route",
+        "general_administration": "different_route",
+    }
+    assert result["studies"]["1907826"]["status"] == "unknown"
+    with pytest.raises(ValueError, match="mitomycin"):
+        product["screen_routes"](
+            {**row, "ingredient": "OTHER"}, "injection", partners, screen
+        )
+    with pytest.raises(ValueError, match="indication"):
+        product["screen_routes"](
+            row, "injection", partners, {**screen, "indication_routes": {}}
         )

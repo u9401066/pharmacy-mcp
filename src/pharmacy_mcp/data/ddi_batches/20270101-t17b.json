@@ -1,0 +1,680 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t17b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t17-bh": {
+      "query": "(riboflavin[ti]) AND (ascorbic-acid[tiab] OR folate[tiab] OR folic-acid[tiab] OR vitamin-A[tiab] OR retinol[tiab] OR pyridoxine[tiab] OR thiamine[tiab] OR iron[tiab]) AND (factorial[tiab] OR combination[tiab] OR three-groups[tiab] OR alone[tiab] OR plus[tiab] OR groups[tiab] OR supplementation[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 80,
+      "pmids": [
+        "1403385",
+        "32334045",
+        "28295328",
+        "36047917",
+        "2387675",
+        "43085581",
+        "31010085",
+        "15454103",
+        "30248270",
+        "16479177",
+        "9808973",
+        "1501354",
+        "12209373",
+        "2344882",
+        "42016079",
+        "9585005",
+        "12495257",
+        "6996113",
+        "35534778",
+        "18779918",
+        "36811572",
+        "1225212",
+        "3503405",
+        "33172445",
+        "17490976",
+        "6612529",
+        "7822982",
+        "7085195",
+        "42967759",
+        "40683474",
+        "28339160",
+        "12145019",
+        "3570863",
+        "1590670",
+        "40902538",
+        "19323801",
+        "19211833",
+        "36745841",
+        "3774855",
+        "4019262",
+        "7424809",
+        "17932361",
+        "23105845",
+        "16391577",
+        "18806105",
+        "7986790",
+        "36342407",
+        "22077283",
+        "38876027",
+        "15777680",
+        "19927606",
+        "11273851",
+        "8892175",
+        "8480684",
+        "15705599",
+        "6668226",
+        "3280125",
+        "16563724",
+        "10926884",
+        "1160636",
+        "21525198",
+        "3181098",
+        "36512435",
+        "14502375",
+        "41889417",
+        "10776615",
+        "13172238",
+        "43119538",
+        "2631092",
+        "38814883",
+        "12560354",
+        "42030351",
+        "40258084",
+        "12881464",
+        "38672799",
+        "40307958",
+        "42243242",
+        "8293700",
+        "23053489",
+        "38909560"
+      ],
+      "total": 89,
+      "warnings": []
+    },
+    "t17-mmc3": {
+      "query": "(mitomycin[ti] OR mitomycin-C[ti]) AND (three-groups[tiab] OR three-arms[tiab] OR singly[tiab] OR factorial[tiab] OR monotherapies[tiab] OR individually[tiab] OR three-treatment-groups[tiab]) AND (combined[tiab] OR combination[tiab] OR concomitant[tiab] OR synergy[tiab] OR combination-therapy[tiab] OR sequential*[tiab] OR alternating[tiab] OR coadministration[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 80,
+      "pmids": [
+        "25944169",
+        "29053672",
+        "26903956",
+        "19707832",
+        "9845100",
+        "12710736",
+        "30935256",
+        "11054514",
+        "40525407",
+        "35172349",
+        "6254630",
+        "31354660",
+        "38805932",
+        "38391563",
+        "1746896",
+        "6422372",
+        "9396624",
+        "8508349",
+        "21280534",
+        "17510864",
+        "1648597",
+        "10690829",
+        "32700550",
+        "7817481",
+        "38721511",
+        "2934023",
+        "42957299",
+        "6820917",
+        "6416184",
+        "3929692",
+        "12881343",
+        "6433808",
+        "31253215",
+        "24920197",
+        "15793875",
+        "42075801"
+      ],
+      "total": 36,
+      "warnings": []
+    },
+    "t17-cyt": {
+      "query": "(mitomycin[ti]) AND (verapamil[tiab] OR dimethyl-sulfoxide[tiab] OR dimethylsulfoxide[tiab] OR DMSO[tiab] OR bicarbonate[tiab] OR hyaluronidase[tiab] OR novobiocin[tiab] OR dicoumarol[tiab] OR indomethacin[tiab] OR cimetidine[tiab] OR hyperthermia[tiab]) AND (humans[tiab] OR patients[tiab] OR volunteers[tiab] OR clinical[tiab] OR trial[tiab] OR study[tiab] OR prospective[tiab] OR randomized[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "38994184",
+        "38993293",
+        "31541325",
+        "10365109",
+        "23911951",
+        "36435738",
+        "40788597",
+        "19395285",
+        "1499626",
+        "33485761",
+        "28516158",
+        "26212550",
+        "25491674",
+        "9719123",
+        "8056398",
+        "26803476",
+        "7748127",
+        "26855803",
+        "26921637",
+        "17934748",
+        "35430137",
+        "29701711",
+        "8834583",
+        "24585046",
+        "7691784",
+        "24772307",
+        "19234857",
+        "37007077",
+        "29221191",
+        "24490762",
+        "24049721",
+        "34775895",
+        "7645956",
+        "24442034",
+        "26143111",
+        "7540606",
+        "11173946",
+        "39941820",
+        "14522930",
+        "15568226",
+        "34768625",
+        "39083172",
+        "25156145",
+        "25349604",
+        "39480527",
+        "17086870",
+        "41190902",
+        "35037963",
+        "1823044",
+        "2493098",
+        "15474281",
+        "30935256",
+        "7898503",
+        "11560559",
+        "8004760",
+        "9105262",
+        "6421245",
+        "9772980",
+        "23244097",
+        "3083122",
+        "29266509",
+        "8262670",
+        "29191126",
+        "8567314",
+        "2241078",
+        "30544385",
+        "40870391",
+        "1906166",
+        "4252045",
+        "40519376"
+      ],
+      "total": 70,
+      "warnings": []
+    },
+    "t17-pkk": {
+      "query": "(mitomycin[ti]) AND (intravesical[tiab] OR pharmacokinetic*[tiab] OR penetration[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR drug-interaction*[tiab] OR plasma-levels[tiab]) AND (humans[tiab] OR patients[tiab] OR volunteers[tiab] OR clinical[tiab] OR trial[tiab] OR study[tiab] OR prospective[tiab] OR randomized[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "35802145",
+        "1336497",
+        "27143843",
+        "42433776",
+        "26100819",
+        "28967551",
+        "23510863",
+        "9895113",
+        "23791221",
+        "30064935",
+        "3117400",
+        "36435738",
+        "29611146",
+        "37025474",
+        "32638490",
+        "38994184",
+        "38993293",
+        "25491674",
+        "1907826",
+        "33485761",
+        "10364753",
+        "32878820",
+        "28516158",
+        "42683856",
+        "41216726",
+        "37312331",
+        "16188126",
+        "35243387",
+        "33677615",
+        "22134116",
+        "31411974",
+        "26845426",
+        "8461952",
+        "3929577",
+        "2117289",
+        "2515812",
+        "42122238",
+        "42853326",
+        "41266181",
+        "17870115",
+        "19234707",
+        "12616984",
+        "28705539",
+        "2505685",
+        "16096789",
+        "17559045",
+        "9499187",
+        "18795290",
+        "1425815",
+        "26143111",
+        "19171491",
+        "2493099",
+        "23300343",
+        "20870427",
+        "12658555",
+        "18693589",
+        "11167651",
+        "26803476",
+        "30355350",
+        "6420039",
+        "31629441",
+        "29221191",
+        "26172205",
+        "41535790",
+        "6427484",
+        "3932684",
+        "35516345",
+        "9366315",
+        "16768144",
+        "28469303",
+        "32124514",
+        "25179987",
+        "19395285",
+        "11241251",
+        "28470465",
+        "28791628",
+        "29644182",
+        "3128446",
+        "24442034",
+        "36272336",
+        "42675137",
+        "7756684",
+        "21594708",
+        "2126037",
+        "12553035",
+        "21156335",
+        "6411337",
+        "40698222",
+        "19956509",
+        "3086575",
+        "9759997",
+        "36560966",
+        "31955309",
+        "8595094",
+        "24772307"
+      ],
+      "total": 427,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "16391577": {
+      "pmid": "16391577",
+      "title": "Effects of short-term folic acid and/or riboflavin supplementation on serum folate and plasma total homocysteine concentrations in young Japanese male subjects.",
+      "year": "2006",
+      "doi": "10.1038/sj.ejcn.1602351",
+      "abstract_sha256": "c10e7e1c155adafb91fe34302f13aede81dae64196fbf6a1f4b009e6d3036935"
+    },
+    "3929692": {
+      "pmid": "3929692",
+      "title": "[Randomized study of long-term adjuvant chemotherapy with Futraful and mitomycin C in gastric cancer. A second study (fourth report)].",
+      "year": "1985",
+      "doi": null,
+      "abstract_sha256": "5994b28dcc87e173463372d17c78337165fea499a15d8736537192686067a7a4"
+    },
+    "3083122": {
+      "pmid": "3083122",
+      "title": "Mitomycin C plasma levels after intravesical instillation with and without hyaluronidase.",
+      "year": "1986",
+      "doi": "10.1016/s0022-5347(17)45873-3",
+      "abstract_sha256": "3c4c49ac5f5b64ffdb4f7d7da86d5d650f693e4f0177a44b975627c9b23bf488"
+    },
+    "29221191": {
+      "pmid": "29221191",
+      "title": "Recommended oral sodium bicarbonate administration for urine alkalinization did not affect the concentration of mitomycin-C in non-muscle invasive bladder cancer patients.",
+      "year": "2017",
+      "doi": "10.18632/oncotarget.21755",
+      "abstract_sha256": "a0411b5ed8fdc8f2eb60c88fd63e543cb28012984e3c44e290557ac2065a10d2",
+      "pmcid": "PMC5707085",
+      "xml_sha256": "e577a67116b82da268ad131e262c08b3ea4c42d4b7b4971595326aa3031503d3"
+    },
+    "1907826": {
+      "pmid": "1907826",
+      "title": "[Pharmacokinetics and local availability of mitomycin. The influence of vasoconstriction and chemoembolization].",
+      "year": "1991",
+      "doi": null,
+      "abstract_sha256": "f1c91bf50a8f3c0e0d2620aa1a3146a2fca999965804333fe717faf7dcd8271e"
+    },
+    "38721511": {
+      "pmid": "38721511",
+      "title": "Efficacy of adjuvant mitomycin-C and triamcinolone-impregnated nasal packing for endoscopic dacryocystorhinostomy.",
+      "year": "2024",
+      "doi": "10.18240/ijo.2024.03.09",
+      "abstract_sha256": "86e6ca819422471ae6e656972fb0d9f58018106e5087391b87cce9117bd579ef",
+      "pmcid": "PMC11074174"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "folic acid",
+        "riboflavin"
+      ],
+      "searches": [
+        "t17-bh"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "folic acid": "葉酸每日 800 μg",
+              "riboflavin": "riboflavin 每日 8.4 mg"
+            },
+            "combination": "同劑量合用兩週",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "16391577",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "between-group difference in folate and homocysteine changes over two weeks",
+          "direction": "no_significant_change",
+          "observation": "單用葉酸與兩者合用的血清葉酸分別上升約 2.7 和 2.0 倍。這兩組的血清葉酸和血漿總 homocysteine 變化量未見組間差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 32.0,
+            "weeks": 2.0,
+            "folic_acid_ug_day": 800.0,
+            "riboflavin_mg_day": 8.4,
+            "folate_fold_alone": 2.7,
+            "folate_fold_both": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "futraful",
+        "mitomycin c"
+      ],
+      "searches": [
+        "t17-mmc3"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "futraful": "Futraful 單用",
+              "mitomycin c": "MMC 單用"
+            },
+            "combination": "MMC 與 Futraful 長期療程，時序待核",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "3929692",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "five-year survival and disease-free rate after gastric cancer surgery",
+          "direction": "increased",
+          "observation": "第三期患者的 Futraful 及合用組五年存活和無病率改善。摘要另報合用組兩項結果均高於 Futraful 單用組，未列差值。",
+          "pathways": [],
+          "measurements": {
+            "arms": 3.0,
+            "years": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hyaluronidase",
+        "mitomycin c"
+      ],
+      "searches": [
+        "t17-cyt"
+      ],
+      "findings": [
+        {
+          "pmid": "3083122",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum mitomycin after bladder instillation with or without hyaluronidase",
+          "direction": "no_significant_change",
+          "observation": "20 人中 10 人合用 hyaluronidase，膀胱灌注後 30、60 分鐘測血清 mitomycin，作者報告吸收未見差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "with_enzyme": 10.0,
+            "mitomycin_mg": 20.0,
+            "first_min": 30.0,
+            "second_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "原藥濃度與 pH 為不同終點。",
+        "next_step": "核對表三、表四、個別檢體時間及實際納入人數，暫不計算 pH 組間差。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "29221191": "正文將 6.03 至 6.50 及 6.46 至 7.24 描述為灌注前及後的鹼化比較。表四這兩列數字序列則各為未服及口服時灌注前後的變化。"
+        },
+        "variables": [
+          "sample_timing",
+          "oral_pretreatment",
+          "analysis_denominator"
+        ],
+        "uncertainty": "表四 6.46 與 6.50 的位置與結果文字不同。兩欄各 23 人與收案 26 人的差異待核。"
+      },
+      "pair": [
+        "sodium bicarbonate",
+        "mitomycin c"
+      ],
+      "searches": [
+        "t17-cyt"
+      ],
+      "findings": [
+        {
+          "pmid": "29221191",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "active urinary mitomycin concentration with and without oral alkalinization",
+          "direction": "no_significant_change",
+          "observation": "表四口服 sodium bicarbonate 與未服時的尿中 MMC 濃度分別 305.3 與 285.3 μg/mL（P＝0.6057）。降解物與活性藥物比值 0.06 與 0.10（P＝0.0005），不可當成原藥濃度的檢定。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 26.0,
+            "per_column": 23.0,
+            "with_ug_ml": 305.3,
+            "without_ug_ml": 285.3,
+            "p_active": 0.6057,
+            "ratio_with": 0.06,
+            "ratio_without": 0.1,
+            "p_degraded_to_active": 0.0005
+          },
+          "locator": "Table 4, urinary MMC and pH"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycylpressine",
+        "mitomycin c"
+      ],
+      "searches": [
+        "t17-pkk"
+      ],
+      "findings": [
+        {
+          "pmid": "1907826",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "circulating mitomycin after regional vasoconstriction versus bolus without vasoconstrictor",
+          "direction": "decreased",
+          "observation": "摘要報告用 glycylpressine 收縮血管後 MMC 全身循環量約減少 40%。另以澱粉微粒栓塞的降幅約 45%，屬不同處置。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "approx_reduction_pct": 40.0,
+            "first_min": 2.0,
+            "second_min": 5.0,
+            "third_min": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "分析單位與分派未明。",
+        "next_step": "核對原始方案、患者分派表及雙眼校正，再評估比較。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "38721511": "方法同時列回溯分析及隨機分組，198 眼來自 148 人。"
+        },
+        "variables": [
+          "allocation",
+          "analysis_unit",
+          "bilateral_correlation"
+        ],
+        "uncertainty": "未確認是否事前隨機及如何處理同一患者雙眼相關。"
+      },
+      "pair": [
+        "triamcinolone",
+        "mitomycin c"
+      ],
+      "searches": [
+        "t17-mmc3"
+      ],
+      "findings": [
+        {
+          "pmid": "38721511",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "overall success of endoscopic dacryocystorhinostomy with medicated nasal packing",
+          "direction": "increased",
+          "observation": "合用成功率 97.5%，僅含 triamcinolone 的填塞組 86.8%，MMC 與生理食鹽水填塞組 89.2%。肉芽腫分別 5%、20.8%、15.2%。",
+          "pathways": [],
+          "measurements": {
+            "patients": 148.0,
+            "eyes": 198.0,
+            "both_pct": 97.5,
+            "packing_pct": 86.8,
+            "mmc_pct": 89.2
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "folic acid",
+        "riboflavin"
+      ],
+      "pmid": "16391577",
+      "endpoint": "between-group difference in folate and homocysteine changes over two weeks",
+      "locator": "abstract",
+      "source_sha256": "c10e7e1c155adafb91fe34302f13aede81dae64196fbf6a1f4b009e6d3036935",
+      "index_drug": "riboflavin",
+      "measured_entity": "physiologic_response",
+      "population": "東京 32 名 20 至 29 歲健康男性，雙盲隨機，另有安慰劑組。",
+      "limits": "單用葉酸組內 homocysteine 下降顯著，不能據此證實合用拮抗。作者的減弱假說尚未確立。"
+    },
+    {
+      "pair": [
+        "futraful",
+        "mitomycin c"
+      ],
+      "pmid": "3929692",
+      "endpoint": "five-year survival and disease-free rate after gastric cancer surgery",
+      "locator": "abstract",
+      "source_sha256": "5994b28dcc87e173463372d17c78337165fea499a15d8736537192686067a7a4",
+      "index_drug": "mitomycin c",
+      "measured_entity": "physiologic_response",
+      "population": "日本胃癌術後第二次協作研究，隨機三組長期輔助治療。",
+      "limits": "未核實分期別直接比較、途徑或顯著性。二至四年報告可能重疊，四年整體差異不明。依原名保留，不推論同時給藥或協同。"
+    },
+    {
+      "pair": [
+        "hyaluronidase",
+        "mitomycin c"
+      ],
+      "pmid": "3083122",
+      "endpoint": "serum mitomycin after bladder instillation with or without hyaluronidase",
+      "locator": "abstract",
+      "source_sha256": "3c4c49ac5f5b64ffdb4f7d7da86d5d650f693e4f0177a44b975627c9b23bf488",
+      "index_drug": "mitomycin c",
+      "measured_entity": "parent",
+      "population": "膀胱腫瘤經尿道切除或多處切片後立即灌注 mitomycin C 20 mg。",
+      "limits": "未列濃度、檢定或隨機方法。酵素單位原文小數點寫法待核。血清結果不能推論局部擴散或復發率。"
+    },
+    {
+      "pair": [
+        "mitomycin c",
+        "sodium bicarbonate"
+      ],
+      "pmid": "29221191",
+      "endpoint": "active urinary mitomycin concentration with and without oral alkalinization",
+      "locator": "Table 4, urinary MMC and pH",
+      "source_sha256": "e577a67116b82da268ad131e262c08b3ea4c42d4b7b4971595326aa3031503d3",
+      "index_drug": "mitomycin c",
+      "measured_entity": "parent",
+      "population": "非肌層侵犯型膀胱癌，經尿道切除後前瞻觀察 26 人，第四次膀胱灌注前口服 sodium bicarbonate 1.5 g 三個時點。表四兩欄各列 23 人。",
+      "limits": "尿液檢體數與人數不同，pH 分組標示有歧義。未隨機，未證明組織暴露、血中暴露或防復發效果。"
+    },
+    {
+      "pair": [
+        "glycylpressine",
+        "mitomycin c"
+      ],
+      "pmid": "1907826",
+      "endpoint": "circulating mitomycin after regional vasoconstriction versus bolus without vasoconstrictor",
+      "locator": "abstract",
+      "source_sha256": "f1c91bf50a8f3c0e0d2620aa1a3146a2fca999965804333fe717faf7dcd8271e",
+      "index_drug": "mitomycin c",
+      "measured_entity": "parent",
+      "population": "30 名肝轉移患者，肝動脈局部血流介入後 2、5、15 分鐘給予 MMC，對照為未用該藥的推注。",
+      "limits": "未核實各分組人數及百分比所對應的藥動學參數，不當成 AUC。血流改變為作者解釋，不映射其他製劑。"
+    },
+    {
+      "pair": [
+        "mitomycin c",
+        "triamcinolone"
+      ],
+      "pmid": "38721511",
+      "endpoint": "overall success of endoscopic dacryocystorhinostomy with medicated nasal packing",
+      "locator": "abstract",
+      "source_sha256": "86e6ca819422471ae6e656972fb0d9f58018106e5087391b87cce9117bd579ef",
+      "index_drug": "mitomycin c",
+      "measured_entity": "physiologic_response",
+      "population": "148 人共 198 眼，後天鼻淚管阻塞，內視鏡手術中使用 MMC 及術後鼻腔填塞。",
+      "limits": "回溯分析與隨機分組的描述並存，未核對雙眼相依性、分派及藥物型態，限觀察訊號。"
+    }
+  ]
+}

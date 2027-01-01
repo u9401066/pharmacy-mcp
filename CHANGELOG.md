@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add ten clinical reports and separate mitomycin C routes](docs/atc3.md#t17b). Evidence 2027.1.1.63 brings the frozen count to 308/459. Two new source discrepancies remain open.
+
 - [Bind 97 screening decisions to archived PubMed searches](docs/atc3.md#t17-review) and distinguish 14 full-text requests from usable content.
 
 - [Separate added reports, changed sources and changed pair leads](docs/atc3.md#t16-delta) across search-term recoveries. Repeated searches alone do not reopen a report.

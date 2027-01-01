@@ -1,0 +1,957 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "e636b57833182a9ea996a6f9862da99969c588472578b412e7fbd112c9bef0c9",
+  "from": "20270101-t15b",
+  "through": "20270101-t17b",
+  "patch_sha256": "ff91e962312f2a7c8aa129f58d1116f58a3f7f4d7a93d34ef90c607b49aecacc",
+  "sources_added": [
+    "t17all-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 38,
+    "removed": 96,
+    "reclassified": 0,
+    "unchanged": 1463
+  },
+  "changes": [
+    {
+      "pmid": "10840422",
+      "name": "MITOMYCIN C",
+      "partner": "bacillus calmette-guerin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "1111464",
+      "name": "CHLORAMBUCIL",
+      "partner": "azathioprine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12460192",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "12518931",
+      "name": "UREA",
+      "partner": "furosemide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12518931",
+      "name": "UREA",
+      "partner": "lisinopril",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12530050",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "12759776",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "12801044",
+      "name": "MITOMYCIN C",
+      "partner": "carboplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "12913696",
+      "name": "MITOMYCIN C",
+      "partner": "bacillus calmette-guerin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "13448054",
+      "name": "METHYLTESTOSTERONE",
+      "partner": "testosterone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14619509",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "14734004",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "14734004",
+      "name": "MITOMYCIN C",
+      "partner": "gemcitabine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "14981990",
+      "name": "MITOMYCIN C",
+      "partner": "oxaliplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "15256242",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "15256242",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1538420",
+      "name": "MITOMYCIN C",
+      "partner": "cyclophosphamide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1538420",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1538420",
+      "name": "MITOMYCIN C",
+      "partner": "fluorouracil",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "16096789",
+      "name": "MITOMYCIN C",
+      "partner": "dextrose",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "16317014",
+      "name": "MITOMYCIN C",
+      "partner": "carboplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "16317014",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "16481707",
+      "name": "LINDANE",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16481707",
+      "name": "PERMETHRIN",
+      "partner": "lindane",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16603599",
+      "name": "MITOMYCIN C",
+      "partner": "carboplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16603599",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16603599",
+      "name": "MITOMYCIN C",
+      "partner": "docetaxel",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "1689135",
+      "name": "LINDANE",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1689135",
+      "name": "PERMETHRIN",
+      "partner": "lindane",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17047400",
+      "name": "MITOMYCIN C",
+      "partner": "capecitabine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "1710121",
+      "name": "CHLORAMBUCIL",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17348458",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "17695463",
+      "name": "MITOMYCIN C",
+      "partner": "capecitabine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "18795290",
+      "name": "MITOMYCIN C",
+      "partner": "celecoxib",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "18795290",
+      "name": "MITOMYCIN C",
+      "partner": "irinotecan",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "18886173",
+      "name": "METHYLTESTOSTERONE",
+      "partner": "testosterone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "19372586",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "19372586",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "19372586",
+      "name": "MITOMYCIN C",
+      "partner": "hydroxyurea",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21112930",
+      "name": "MITOMYCIN C",
+      "partner": "chlorambucil",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21112930",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21112930",
+      "name": "MITOMYCIN C",
+      "partner": "cyclophosphamide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21112930",
+      "name": "MITOMYCIN C",
+      "partner": "tamoxifen",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "2176134",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "21949608",
+      "name": "MITOMYCIN C",
+      "partner": "docetaxel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21949608",
+      "name": "MITOMYCIN C",
+      "partner": "gemcitabine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22548052",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22607607",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "22607607",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "22654899",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22857859",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2426940",
+      "name": "LINDANE",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2426940",
+      "name": "PERMETHRIN",
+      "partner": "lindane",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2437521",
+      "name": "LINDANE",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2437521",
+      "name": "PERMETHRIN",
+      "partner": "lindane",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24881286",
+      "name": "CROTAMITON",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24881286",
+      "name": "PERMETHRIN",
+      "partner": "crotamiton",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25742472",
+      "name": "MITOMYCIN C",
+      "partner": "bevacizumab",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "25742472",
+      "name": "MITOMYCIN C",
+      "partner": "capecitabine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "25893307",
+      "name": "MITOMYCIN C",
+      "partner": "hydroxyurea",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "26278017",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "2688711",
+      "name": "UREA",
+      "partner": "heparin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "27876365",
+      "name": "FILGRASTIM",
+      "partner": "hyaluronidase",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "27876365",
+      "name": "SOMATROPIN",
+      "partner": "hyaluronidase",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "28655177",
+      "name": "METHYLTESTOSTERONE",
+      "partner": "testosterone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "28841172",
+      "name": "MITOMYCIN C",
+      "partner": "docetaxel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "28841172",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "28841172",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "28841172",
+      "name": "MITOMYCIN C",
+      "partner": "paclitaxel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "30042075",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "32067381",
+      "name": "MITOMYCIN C",
+      "partner": "dexamethasone",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "32928372",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "33063185",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "33536037",
+      "name": "MITOMYCIN C",
+      "partner": "carboplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "33536037",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "33536037",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "33536037",
+      "name": "MITOMYCIN C",
+      "partner": "paclitaxel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "34722623",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "34722623",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "34722623",
+      "name": "MITOMYCIN C",
+      "partner": "gemcitabine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "35231758",
+      "name": "NOSCAPINE",
+      "partner": "riboflavin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3555827",
+      "name": "METHYLTESTOSTERONE",
+      "partner": "testosterone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "36561322",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "37326959",
+      "name": "MITOMYCIN C",
+      "partner": "chlorambucil",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38143740",
+      "name": "MITOMYCIN C",
+      "partner": "cyclophosphamide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38143740",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38143740",
+      "name": "MITOMYCIN C",
+      "partner": "gemcitabine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38143740",
+      "name": "MITOMYCIN C",
+      "partner": "methotrexate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38143740",
+      "name": "MITOMYCIN C",
+      "partner": "olaparib",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38143740",
+      "name": "MITOMYCIN C",
+      "partner": "paclitaxel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38143740",
+      "name": "MITOMYCIN C",
+      "partner": "temozolomide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3839443",
+      "name": "CHLORAMBUCIL",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3839443",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38471116",
+      "name": "MITOMYCIN C",
+      "partner": "clonazepam",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "38471116",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3886497",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39953344",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "triamcinolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "41216726",
+      "name": "MITOMYCIN C",
+      "partner": "gemcitabine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "41731838",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "41731838",
+      "name": "MITOMYCIN C",
+      "partner": "docetaxel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "41731838",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "41731838",
+      "name": "MITOMYCIN C",
+      "partner": "paclitaxel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42675137",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42675137",
+      "name": "MITOMYCIN C",
+      "partner": "gemcitabine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42788407",
+      "name": "MITOMYCIN C",
+      "partner": "carboplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "42788407",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "42788407",
+      "name": "MITOMYCIN C",
+      "partner": "olaparib",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42788407",
+      "name": "MITOMYCIN C",
+      "partner": "paclitaxel",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "42847627",
+      "name": "MITOMYCIN C",
+      "partner": "ciprofloxacin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42847627",
+      "name": "MITOMYCIN C",
+      "partner": "gentamicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "5032438",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6428762",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7052040",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "7293304",
+      "name": "UREA",
+      "partner": "triamcinolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "7366965",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "7730233",
+      "name": "FUSIDIC ACID",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "7730233",
+      "name": "FUSIDIC ACID",
+      "partner": "gentamicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "7730233",
+      "name": "FUSIDIC ACID",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "7740654",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7740654",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7740654",
+      "name": "MITOMYCIN C",
+      "partner": "methotrexate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "8260241",
+      "name": "MITOMYCIN C",
+      "partner": "tamoxifen",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "8285198",
+      "name": "UREA",
+      "partner": "heparin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "8438908",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "8612307",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "8849942",
+      "name": "MITOMYCIN C",
+      "partner": "dextrose",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "8859183",
+      "name": "MITOMYCIN C",
+      "partner": "carboplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "8859183",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "9215818",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9215818",
+      "name": "CHLORAMBUCIL",
+      "partner": "fluorouracil",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9215818",
+      "name": "CHLORAMBUCIL",
+      "partner": "methotrexate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9499185",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9499185",
+      "name": "MITOMYCIN C",
+      "partner": "epirubicin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9644316",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": "read_title_pair",
+      "after": null
+    }
+  ]
+}

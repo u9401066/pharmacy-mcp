@@ -110,8 +110,9 @@ PREVIOUS = {
     "t11b": "t09b",
     "t13b": "t11b",
     "t15b": "t13b",
+    "t17b": "t15b",
 }
-LATEST = "t15b"
+LATEST = "t17b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -174,6 +175,7 @@ CAPTURE_DATES = {
     "t11b": "20270101",
     "t13b": "20270101",
     "t15b": "20270101",
+    "t17b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1262,7 +1264,20 @@ PASIREOTIDE_INSERT = (
     "衛署藥輸字第026095號",
     "bb4efad1476e48760d35db2aa9cd926e614d068fea82967aacdaa9bb30ba5d31",
 )
+MITOMYCIN_INSERT = (
+    "衛部藥輸字第028315號",
+    "c675dab16b98dd2a4a31928ada6bfe364f249fbca038b14a4c0e0f423735bd33",
+)
 REVIEWED_INDICATION_ROUTES = {
+    MITOMYCIN_INSERT: {
+        "general_administration": [
+            "intravenous",
+            "intraarterial",
+            "intrapleural",
+            "intraperitoneal",
+        ],
+        "bladder_instillation": ["intravesical"],
+    },
     EPIRUBICIN_INSERT: {
         "systemic_chemotherapy": ["intravenous"],
         "bladder_instillation": ["intravesical"],
@@ -1286,6 +1301,13 @@ ASPART_INSERT = (
     "561d4d57634109a7e98871756fe71beac3fc7a79b7fa3d9cfc30c38d666783ab",
 )
 REVIEWED_INJECTION_ROUTES = {
+    MITOMYCIN_INSERT: [
+        "intravenous",
+        "intraarterial",
+        "intrapleural",
+        "intraperitoneal",
+        "intravesical",
+    ],
     ASPART_INSERT: ["subcutaneous", "intravenous"],
     GLARGINE_INSERT: ["subcutaneous"],
     EPIRUBICIN_INSERT: ["intravenous", "intravesical"],
@@ -1516,7 +1538,14 @@ def screen_routes(row, product_route, partners, screen):
         detail = screen.get("injection_route")
         multi = screen.get("injection_routes")
         key = (row["permit"], screen.get("administration_sha256"))
-        if row["form"] == "凍晶注射劑" and (
+        if key == MITOMYCIN_INSERT:
+            if (
+                row["form"] != "凍晶注射劑"
+                or row["code"] != "BC28315229"
+                or row["ingredient"] != "MITOMYCIN C 10 MG"
+            ):
+                raise ValueError("Unbound mitomycin routes")
+        elif row["form"] == "凍晶注射劑" and (
             row["code"] != "KC00969214"
             or REVIEWED_INJECTION_ROUTES.get(key) != ["intramuscular", "intradermal"]
         ):

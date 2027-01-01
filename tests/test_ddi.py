@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t15b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t17b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1319 and result["counts"] == {"endpoint": 9, "signal": 66}
+    assert result["pairs"] == 1329 and result["counts"] == {"endpoint": 9, "signal": 68}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 66,
+        "search_history": 68,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5045,3 +5045,34 @@ async def test_t13_zinc_challenge_distinguishes_binders_and_shared_cohort():
         assert not lookup("zinc sulfate", partner=partner)["claims"]
     assert not lookup("d-penicillamine", partner="ferrous sulfate")["claims"]
     assert not lookup("penicillamine", partner="probenecid")["claims"]
+
+
+@pytest.mark.asyncio
+async def test_mitomycin_local_exposure_and_uncertain_context_are_bidirectional():
+    h = PharmacyHarness()
+    for left, right in (
+        ("mitomycin c", "sodium bicarbonate"),
+        ("sodium bicarbonate", "mitomycin c"),
+    ):
+        reply = await h.query(left, intent="interaction", context={"partner": right})
+        data = reply.data["provider_results"]["ddi-evidence"]
+        assert data["uncertainty"] == "unresolved"
+        (claim,) = data["claims"]
+        (result,) = claim["studies"]
+        assert result["pmid"] == "29221191"
+        assert result["direction"] == "no_significant_change"
+        assert result["measurements"]["p_active"] == 0.6057
+        assert result["measurements"]["p_degraded_to_active"] == 0.0005
+        assert not result["study_condition"]["clinical_transfer"]
+        assert "6.50" in claim["signals"][0]["contexts"]["29221191"]
+    assert lookup("mitomycin c", partner="triamcinolone")["uncertainty"] == "unresolved"
+    result = lookup("mitomycin c", partner="hyaluronidase")["claims"][0]["studies"][0]
+    assert result["pmid"] == "3083122" and result["measurements"]["with_enzyme"] == 10
+    assert lookup("diosmectite", partner="mesalazine")["resolution"] == "add_on_only"
+    assert not lookup("disodium clodronate (tetrahydrate)", partner="lidocaine")[
+        "claims"
+    ]
+    assert (
+        lookup("riboflavin", partner="folic acid")["claims"][0]["studies"][0]["pmid"]
+        == "16391577"
+    )
