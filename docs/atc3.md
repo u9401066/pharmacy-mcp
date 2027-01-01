@@ -3673,3 +3673,15 @@ python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$work/selec
 ```bash
 python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$d/t29-selection.json" --receipts "$d/t29-receipts.json" --preflight "$d/t29-preflight.json" --source-notes "$d/t30-notes.json"
 ```
+
+## t31
+
+[登錄重播](architecture/atc3/t31-timing.json)沿用 t29 收件及 t30 原文。摘要登錄與正文試驗編號不同時，必須逐筆說明其他試驗，並由登錄站 RESULT 反向核對 PMID。缺少任一條件就停止。此表不增加直接夥伴。
+
+- [28807037](https://pmc.ncbi.nlm.nih.gov/articles/PMC5557574/) 的試驗為 [NCT01000649](https://clinicaltrials.gov/study/NCT01000649?tab=results)。正文另提後續 SEPSIS-ACT。53 人隨機分派，52 人給藥，七日累積量所列分母共 50 人。最高劑量兩人早停，沒有該組可分析結果。Selepressin 2.5 ng/kg/min 組與安慰劑組登錄平均為 245 和 824 µg/kg，論文以基線速率校正後為 249 和 761 µg/kg。保留兩套估計，續核退出及死亡後的處理。登錄開始日期只有年月，日序判斷維持未知。
+- [41965525](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081447/) 與 [NCT07022730](https://clinicaltrials.gov/study/NCT07022730) 都觀察誘導後十分鐘。論文的平均動脈壓下降至少 20% 與登錄的低於 65 mmHg 可將同一人分類為不同結果。登錄在收案前已公開，未貼結果。追修訂版和分母，不合併兩個終點。
+
+```bash
+d=docs/architecture/atc3
+python scripts/atc3_registry_reports.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t29-receipts.json" "$d/t29-preflight.json" "$d/t31-timing-plan.json" --dates
+```

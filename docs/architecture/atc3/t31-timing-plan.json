@@ -1,0 +1,33 @@
+{
+  "28807037": {
+    "tag": "t31",
+    "pmc": "PMC5557574",
+    "nct": "NCT01000649",
+    "basis": "摘要明列本試驗，登錄以 RESULT 連回同一 PMID。53 人隨機，52 人給藥，七日結果分母共 50 人，最高劑量兩人未納入該結果。2.5 組與安慰劑登錄平均 245、824 µg/kg，論文依基線校正為 249、761 µg/kg。",
+    "next_step": "分開登錄平均及論文 ANCOVA 校正值。核對退出、死亡及地區製劑處理，不把不同估計方式視為同一數值。",
+    "registration_review": {
+      "other_trials": {
+        "NCT02508649": "正文提及另一項 IIb/III 期 SEPSIS-ACT。不得套用其分母或結果。"
+      }
+    },
+    "xml_sha256": "6c10d30e9175b3640d1454ce302ccbd1087b22d5211a6a579e3e89f4656a0848",
+    "registry_sha256": "281908ea4a6414e57d9ba697b88dc7956d1b9b74d977ec2b3304fb4b96217ce8",
+    "dose_summary": {
+      "measure": "Cumulative Dose of Open Label NE.",
+      "time": "Day 7 - 168 hours",
+      "unit": "µg/kg"
+    }
+  },
+  "41965525": {
+    "tag": "t31",
+    "pmc": "PMC13081447",
+    "nct": "NCT07022730",
+    "basis": "登錄主要終點為誘導十分鐘內 MAP <65 mmHg，論文方法與主要終點為 MAP 較基線下降至少 20%。登錄未貼結果。表二對照組為 control，結論混用兩個同義藥名。",
+    "next_step": "追登錄歷史、預先指定門檻與救援量分析分母，勿合併兩定義或拆分同義名。",
+    "registration_review": {
+      "other_trials": {}
+    },
+    "xml_sha256": "02697415fbc581e508fcf2ee896372ad10b8cefa9ac161d963bc5eda470408eb",
+    "registry_sha256": "246aeaa11d530a7a0ef38cd2af9d8cdd06a9446e64ab510b7ad05ebfdfbd69cc"
+  }
+}

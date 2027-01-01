@@ -521,3 +521,97 @@ def test_t26_conflicts_are_bound_to_full_text_and_quarantined():
         product["extend_review"](
             read(D / "product-114-t26b-review.json"), Path(folder) / "pklabels", "t26b"
         )
+
+
+def test_t31_registry_requires_reciprocal_evidence_for_other_body_trial():
+    from xml.etree import ElementTree
+
+    root = ElementTree.fromstring(
+        "<article><front><article-meta><abstract><sec><title>Trial registration</title><p>NCT01000649</p></sec></abstract></article-meta></front></article>"
+    )
+    fn = M["registration_source"]
+    other = {"NCT02508649"}
+    checked = {"other_trials": {"NCT02508649": "different trial"}}
+    trial = {
+        "protocolSection": {
+            "identificationModule": {"nctId": "NCT01000649"},
+            "designModule": {"enrollmentInfo": {}},
+            "statusModule": {"lastUpdatePostDateStruct": {}},
+        },
+        "hasResults": False,
+    }
+
+    def match(nct, choice):
+        return fn(root, trial, "28807037", nct, other, choice)
+
+    with pytest.raises(ValueError, match="registration"):
+        match("NCT02508649", None)
+    with pytest.raises(ValueError, match="identity"):
+        match("NCT01000649", None)
+    with pytest.raises(ValueError, match="all other"):
+        match("NCT01000649", {"other_trials": {}})
+    with pytest.raises(ValueError, match="reciprocal"):
+        match("NCT01000649", checked)
+    trial["protocolSection"]["referencesModule"] = {
+        "references": [{"pmid": "28807037", "type": "RESULT"}]
+    }
+    assert match("NCT01000649", checked)["registry_check"]["references"] == {
+        "28807037": ["RESULT"]
+    }
+
+
+def test_posted_participant_counts_must_match_arm_ids_and_outcome_unit():
+    fn = M["outcome_slice"]
+    request = {"measure": "A", "time": "7", "unit": "µg/kg"}
+    rows = [{"groupId": "G", "value": "0", "spread": "1"}]
+    result = {
+        "type": "PRIMARY",
+        "reportingStatus": "POSTED",
+        "title": "A",
+        "paramType": "MEAN",
+        "dispersionType": "Standard Deviation",
+        "unitOfMeasure": "µg/kg",
+        "groups": [{"id": "G", "title": "test"}],
+        "denoms": [
+            {"units": "Participants", "counts": [{"groupId": "G", "value": "11"}]}
+        ],
+        "classes": [{"title": "7", "categories": [{"measurements": rows}]}],
+    }
+    trial = {
+        "hasResults": True,
+        "resultsSection": {"outcomeMeasuresModule": {"outcomeMeasures": [result]}},
+    }
+    assert fn(trial, request)["G"]["denominator"] == 11
+    with pytest.raises(ValueError, match="definition"):
+        fn(trial, request | {"unit": "mg/kg"})
+    rows.append(rows[0])
+    with pytest.raises(ValueError, match="Repeated"):
+        fn(trial, request)
+    rows.pop()
+    rows[0]["groupId"] = "X"
+    with pytest.raises(ValueError, match="Incomplete"):
+        fn(trial, request)
+
+
+def test_t31_replays_distinct_randomized_dosed_and_posted_denominators():
+    frozen = read(D / "t31-timing.json")
+    assert not frozen["credit"] and not frozen["clinical_transfer"]
+    article = frozen["records"]["28807037"]
+    assert article["dates"]["posting_vs_start"] == "unknown"
+    assert article["enrollment"]["count"] == 53
+    assert article["registry_check"]["flow"]["first_period_total"] == 52
+    assert sum(row["denominator"] for row in article["posted_groups"].values()) == 50
+    assert article["posted_groups"]["OG001"]["mean"] == "245"
+    assert article["posted_groups"]["OG002"]["mean"] == "824"
+    second = frozen["records"]["41965525"]
+    assert not second["has_results"] and second["dates"]["posting_vs_start"] == "before"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["audit_dates"](
+                Path(folder),
+                D / "t29-receipts.json",
+                D / "t29-preflight.json",
+                D / "t31-timing-plan.json",
+            )
+            == frozen
+        )

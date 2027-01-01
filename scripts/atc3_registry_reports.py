@@ -105,6 +105,93 @@ def chronology(status):
     }
 
 
+def registration_source(root, trial, pid, nct, body_ids, reviewed):
+    """Keep other trials mentioned in the discussion separate from this report."""
+    headings = {"trial registration", "clinical trial registration"}
+    sections = [
+        sec
+        for sec in root.findall("./front/article-meta/abstract//sec")
+        if (sec.findtext("title") or "").casefold().strip() in headings
+    ]
+    ids = [re.findall(r"\bNCT[0-9]{8}\b", " ".join(sec.itertext())) for sec in sections]
+    if ids and ids != [[nct]]:
+        raise ValueError("Ambiguous trial registration")
+    if not reviewed:
+        if body_ids != {nct}:
+            raise ValueError("Changed trial identity")
+        return {}
+    other = reviewed["other_trials"]
+    if (
+        set(other) != body_ids - {nct}
+        or not all(x.strip() for x in other.values())
+        or not ids
+    ):
+        raise ValueError("Review all other trials")
+    linked = inspect_trial(trial, nct, [pid])
+    if body_ids != {nct} and "RESULT" not in linked["references"][pid]:
+        raise ValueError("Missing reciprocal result link")
+    return {"registry_check": linked}
+
+
+def outcome_slice(trial, selection):
+    """Read a named result and keep its analysis denominators apart from flow."""
+
+    def unique(rows, title):
+        hits = [row for row in rows if row.get("title") == title]
+        if len(hits) != 1:
+            raise ValueError("Missing or ambiguous outcome")
+        return hits[0]
+
+    def group_map(rows, field):
+        values = {}
+        for row in rows:
+            group = row[field]
+            if not group or group in values:
+                raise ValueError("Repeated group")
+            values[group] = row
+        return values
+
+    if not trial["hasResults"]:
+        raise ValueError("No posted results")
+    row = unique(
+        trial["resultsSection"]["outcomeMeasuresModule"]["outcomeMeasures"],
+        selection["measure"],
+    )
+    point = unique(row["classes"], selection["time"])
+    if (
+        row["type"] != "PRIMARY"
+        or row["reportingStatus"] != "POSTED"
+        or row["paramType"] != "MEAN"
+        or row["dispersionType"] != "Standard Deviation"
+        or row["unitOfMeasure"] != selection["unit"]
+        or not selection["unit"].strip()
+        or len(point["categories"]) != 1
+        or len(row["denoms"]) != 1
+        or row["denoms"][0]["units"] != "Participants"
+    ):
+        raise ValueError("Different outcome definition")
+    groups = group_map(row["groups"], "id")
+    counts = group_map(row["denoms"][0]["counts"], "groupId")
+    data = group_map(point["categories"][0]["measurements"], "groupId")
+    if not groups or not groups.keys() == counts.keys() == data.keys():
+        raise ValueError("Incomplete outcome groups")
+    result = {}
+    for group, item in groups.items():
+        n = counts[group]["value"]
+        if not re.fullmatch(r"[1-9][0-9]*", n) or not all(
+            re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", data[group].get(field, ""))
+            for field in ("value", "spread")
+        ):
+            raise ValueError("Unverified dose summary")
+        result[group] = {
+            "arm": item["title"],
+            "denominator": int(n),
+            "mean": data[group]["value"],
+            "sd": data[group]["spread"],
+        }
+    return result
+
+
 def audit_dates(cache, receipts, preflight, plan):
     """Bind the reviewed paper to a registry snapshot. Never establish efficacy."""
     gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))["replay"](
@@ -138,7 +225,6 @@ def audit_dates(cache, receipts, preflight, plan):
             root.findtext("./front/article-meta/article-id[@pub-id-type='pmid']") != pid
             or root.findtext("./front/article-meta/article-id[@pub-id-type='pmcid']")
             != pmc
-            or set(re.findall(r"\bNCT[0-9]{8}\b", body)) != {nct}
         ):
             raise ValueError("Changed trial identity")
         path = cache / "review" / f"{tag}-{nct}.raw"
@@ -156,8 +242,19 @@ def audit_dates(cache, receipts, preflight, plan):
         section = trial["protocolSection"]
         if section["identificationModule"]["nctId"] != nct:
             raise ValueError("Changed trial registry")
+        extra = registration_source(
+            root,
+            trial,
+            pid,
+            nct,
+            set(re.findall(r"\bNCT[0-9]{8}\b", body)),
+            note.get("registration_review"),
+        )
+        if "dose_summary" in note:
+            extra["posted_groups"] = outcome_slice(trial, note["dose_summary"])
         result[pid] = {
             **note,
+            **extra,
             "abstract_sha256": record["abstract_sha256"],
             "url": url,
             "observed": log["observed"],

@@ -1,0 +1,170 @@
+{
+  "scope": "registry_timing_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t29-receipts.json": "fc1f52e13cf454ed8e19db6d473ba2ff681a5e7126ade9d44a0858ec8d1c9bc3",
+    "t29-preflight.json": "2328957249202b5dd193b5da87157eef97946bbe24b6fcf4f0842703758af5c9",
+    "t31-timing-plan.json": "f2460a60b6dd1f9c6dccf4fa60a8becdb9d9b4d6e214976b5deee88387234522"
+  },
+  "records": {
+    "28807037": {
+      "tag": "t31",
+      "pmc": "PMC5557574",
+      "nct": "NCT01000649",
+      "basis": "摘要明列本試驗，登錄以 RESULT 連回同一 PMID。53 人隨機，52 人給藥，七日結果分母共 50 人，最高劑量兩人未納入該結果。2.5 組與安慰劑登錄平均 245、824 µg/kg，論文依基線校正為 249、761 µg/kg。",
+      "next_step": "分開登錄平均及論文 ANCOVA 校正值。核對退出、死亡及地區製劑處理，不把不同估計方式視為同一數值。",
+      "registration_review": {
+        "other_trials": {
+          "NCT02508649": "正文提及另一項 IIb/III 期 SEPSIS-ACT。不得套用其分母或結果。"
+        }
+      },
+      "xml_sha256": "6c10d30e9175b3640d1454ce302ccbd1087b22d5211a6a579e3e89f4656a0848",
+      "registry_sha256": "281908ea4a6414e57d9ba697b88dc7956d1b9b74d977ec2b3304fb4b96217ce8",
+      "dose_summary": {
+        "measure": "Cumulative Dose of Open Label NE.",
+        "time": "Day 7 - 168 hours",
+        "unit": "µg/kg"
+      },
+      "registry_check": {
+        "registered": {
+          "count": 53,
+          "type": "ACTUAL"
+        },
+        "last_update": {
+          "date": "2017-09-25",
+          "type": "ACTUAL"
+        },
+        "references": {
+          "28807037": [
+            "RESULT"
+          ]
+        },
+        "not_listed": [],
+        "flow": {
+          "state": "check_difference",
+          "period": "Overall Study",
+          "groups": {
+            "FG000": {
+              "title": "FE 202158 1.25",
+              "participants": 10
+            },
+            "FG001": {
+              "title": "FE 202158 2.5",
+              "participants": 19
+            },
+            "FG002": {
+              "title": "FE 202158 3.75",
+              "participants": 2
+            },
+            "FG003": {
+              "title": "PLCBO",
+              "participants": 21
+            }
+          },
+          "first_period_total": 52
+        }
+      },
+      "posted_groups": {
+        "OG000": {
+          "arm": "FE 202158 1.25",
+          "denominator": 10,
+          "mean": "477",
+          "sd": "673"
+        },
+        "OG001": {
+          "arm": "FE 202158 2.5",
+          "denominator": 19,
+          "mean": "245",
+          "sd": "678"
+        },
+        "OG002": {
+          "arm": "PLCBO",
+          "denominator": 21,
+          "mean": "824",
+          "sd": "897"
+        }
+      },
+      "abstract_sha256": "daf71d3b2684f9fd6afdce74795728e18e52bde9863561e9b7a145841bbb896d",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01000649",
+      "observed": "2027-01-01T18:47:39.422027+00:00",
+      "dates": {
+        "start": {
+          "date": "2009-11"
+        },
+        "submitted": "2009-09-30",
+        "posted": {
+          "date": "2009-10-23",
+          "type": "ESTIMATED"
+        },
+        "submission_vs_start": "unknown",
+        "posting_vs_start": "unknown"
+      },
+      "last_update": {
+        "date": "2017-09-25",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 53,
+        "type": "ACTUAL"
+      },
+      "has_results": true
+    },
+    "41965525": {
+      "tag": "t31",
+      "pmc": "PMC13081447",
+      "nct": "NCT07022730",
+      "basis": "登錄主要終點為誘導十分鐘內 MAP <65 mmHg，論文方法與主要終點為 MAP 較基線下降至少 20%。登錄未貼結果。表二對照組為 control，結論混用兩個同義藥名。",
+      "next_step": "追登錄歷史、預先指定門檻與救援量分析分母，勿合併兩定義或拆分同義名。",
+      "registration_review": {
+        "other_trials": {}
+      },
+      "xml_sha256": "02697415fbc581e508fcf2ee896372ad10b8cefa9ac161d963bc5eda470408eb",
+      "registry_sha256": "246aeaa11d530a7a0ef38cd2af9d8cdd06a9446e64ab510b7ad05ebfdfbd69cc",
+      "registry_check": {
+        "registered": {
+          "count": 80,
+          "type": "ACTUAL"
+        },
+        "last_update": {
+          "date": "2025-09-18",
+          "type": "ACTUAL"
+        },
+        "references": {
+          "41965525": [
+            "DERIVED"
+          ]
+        },
+        "not_listed": [],
+        "flow": {
+          "state": "no_posted_results"
+        }
+      },
+      "abstract_sha256": "197898f5c0c562a8fc80bd20b5ba2be9557da5153e9736a83bac5b8c48be1a68",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07022730",
+      "observed": "2027-01-01T18:47:39.115235+00:00",
+      "dates": {
+        "start": {
+          "date": "2025-06-22",
+          "type": "ACTUAL"
+        },
+        "submitted": "2025-06-07",
+        "posted": {
+          "date": "2025-06-15",
+          "type": "ACTUAL"
+        },
+        "submission_vs_start": "before",
+        "posting_vs_start": "before"
+      },
+      "last_update": {
+        "date": "2025-09-18",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 80,
+        "type": "ACTUAL"
+      },
+      "has_results": false
+    }
+  }
+}

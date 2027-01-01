@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Distinguish the registered study from a subsequent trial](docs/atc3.md#t31). Compare the published and posted dose summaries while keeping randomized, treated and analyzed groups separate.
+
 [Recheck four norepinephrine reports](docs/atc3.md#t30). Bind each note to its original article, methods paragraph and outcome location before interpreting route or rescue use.
 
 [Replay five collection pages](docs/atc3.md#t29). The same plan collects and verifies 85 previously unseen publication IDs.
