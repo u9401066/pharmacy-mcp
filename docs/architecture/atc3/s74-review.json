@@ -1,0 +1,140 @@
+{
+  "scope": "manual_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s73b",
+  "inputs": {
+    "s74-intake.json": "f2d0234eccbaf134c8c9497de0820e441960c5037f57324e6b6e9d01029733a2",
+    "s74-xml.json": "6e082359f3812c943a664c1aaaa442759e3f37bc53ec836980f0914e068af266",
+    "s74-receipts.json": "80947e32ea008d0cc8090bd1a949f922c1ef522f1e58f39d23c5e33aa05ddc19"
+  },
+  "excluded": {
+    "queries": [
+      {
+        "id": "s74-pram",
+        "q": "pramlintide[ti] AND (postprandial[tiab] OR mealtime[tiab] OR pump[tiab] OR closed-loop[tiab] OR crossover[tiab]) AND pmc[sb] NOT (review[pt] OR meta-analysis[pt])",
+        "limit": 60
+      },
+      {
+        "id": "s74-exen",
+        "q": "(exenatide[ti] OR lixisenatide[ti]) AND (type-1-diabetes[tiab] OR bolus[tiab] OR prandial-insulin[tiab]) AND (meal[tiab] OR postprandial[tiab] OR crossover[tiab] OR insulin-pump[tiab]) AND pmc[sb] NOT (review[pt] OR meta-analysis[pt])",
+        "limit": 60
+      },
+      {
+        "id": "s74-gluc",
+        "q": "(glucagon[ti] OR dasiglucagon[ti]) AND (subcutaneous-insulin[tiab] OR insulin-bolus[tiab] OR rapid-acting[tiab] OR insulin-induced[tiab]) AND (absorption[tiab] OR bolus[tiab] OR kinetics[tiab] OR clamp[tiab]) AND pmc[sb] NOT (review[pt] OR meta-analysis[pt])",
+        "limit": 60
+      },
+      {
+        "id": "s74-sglt",
+        "q": "(dapagliflozin[ti] OR empagliflozin[ti] OR sotagliflozin[ti]) AND (type-1-diabetes[tiab] OR bolus[tiab]) AND (meal-test[tiab] OR bolus[tiab] OR postprandial[tiab] OR crossover[tiab]) AND pmc[sb] NOT (review[pt] OR meta-analysis[pt])",
+        "limit": 60
+      },
+      {
+        "id": "s74-amylin",
+        "q": "(amylin[ti] OR pramlintide[tiab]) AND (rapid-acting[tiab] OR insulin-analogue[tiab] OR insulin-analog[tiab] OR insulin-bolus[tiab] OR dual-hormone[tiab]) AND pmc[sb] NOT (review[pt] OR meta-analysis[pt])",
+        "limit": 60
+      },
+      {
+        "id": "s74-glp",
+        "q": "(semaglutide[ti] OR liraglutide[ti] OR GLP-1[ti]) AND (type-1-diabetes[tiab] AND (closed-loop[tiab] OR meal-test[tiab] OR bolus[tiab])) AND pmc[sb] NOT (review[pt] OR meta-analysis[pt])",
+        "limit": 60
+      },
+      {
+        "id": "s74-local",
+        "q": "(subcutaneous-insulin[ti] OR insulin-absorption[ti] OR insulin-injection[ti]) AND (local-heating[tiab] OR vasodilator[tiab] OR hyaluronidase[tiab] OR glucagon[tiab] OR glucagon-like[tiab] OR glucocorticoid[tiab] OR epinephrine[tiab]) AND pmc[sb] NOT (review[pt] OR meta-analysis[pt])",
+        "limit": 60
+      }
+    ],
+    "reason": "pmc[sb] 查詢未取得可用頁，MCP 回報診斷且未寫入收件。移除篩選條件後由七筆 s74-all 收件另核 PMCID。"
+  },
+  "observed": "2027-01-01",
+  "interpretations": {
+    "20332358": "Exenatide 試驗按個人原有胰島素與醣類比例設定餐前劑量，無法核實為 aspart。",
+    "22815298": "Pramlintide 閉環試驗記錄幫浦與輸注裝置。裝置型號不能確認藥液成分。",
+    "26049551": "Sotagliflozin 研究包含幫浦及多次注射，沿用個人療程。未分出可核實的 aspart 研究組。",
+    "32704555": "Lixisenatide 交叉試驗沿用日常胰島素，鉗夾試驗另用 Actrapid 輸注。不得當作 aspart。",
+    "40041732": "Empagliflozin 研究納入基礎及餐時注射療程，維持處方。無法確認同一餐時製劑。",
+    "40629004": "Dapagliflozin 交叉試驗表一為基線製劑分布。表二列試驗終點，沒有按製劑提供分層比較。無法歸因於 aspart。"
+  },
+  "baseline_counts": {
+    "Novorapid": 5,
+    "Fiasp": 7,
+    "Humalog": 1
+  },
+  "access": {
+    "26930181": [
+      {
+        "file": "s74-full-26930181.json",
+        "sha256": "36f63a7c172ebb24a4d1589a5bc4c0b03a7f7a7ec6c360c726dfe4fa9322085d",
+        "state": "notice",
+        "pmc": "PMC4870844"
+      }
+    ],
+    "27184690": [
+      {
+        "file": "s74-full-27184690.json",
+        "sha256": "e1e506479674ea0f4d89ad9872b879294528c6c8d408a9a4ab1aadb49e1ba760",
+        "state": "unavailable",
+        "pmc": "PMC5032955"
+      }
+    ],
+    "29211871": [
+      {
+        "file": "s74-full-29211871.json",
+        "sha256": "af64b0f514623ab3edd62e4af5d74ce1f88d6251f2a4edae84e68d393e3fa795",
+        "state": "notice",
+        "pmc": "PMC6276715"
+      }
+    ],
+    "36331522": [
+      {
+        "file": "s74-full-36331522.json",
+        "sha256": "a6fc0f2d2279048d78029ea96d95b056d7fc82375be5849799756e8041b8e6dd",
+        "state": "unavailable",
+        "pmc": "PMC9797647"
+      }
+    ],
+    "41174925": [
+      {
+        "file": "s74-full-41174925.json",
+        "sha256": "2e040d9cd978070e972375df2177704a25fb9f7cff69377b01cb2b7c74528847",
+        "state": "unavailable",
+        "pmc": "PMC12678853"
+      }
+    ]
+  },
+  "unavailable": {
+    "26930181": {
+      "pmc": "PMC4870844",
+      "problem": "Europe PMC XML 回傳 500。NCBI XML 未提供可用正文。",
+      "next_step": "查公開原刊或補充資料與給藥紀錄，核查同一製劑及獨立結果。"
+    },
+    "29211871": {
+      "pmc": "PMC6276715",
+      "problem": "Europe PMC XML 回傳 500。NCBI XML 未提供可用正文。",
+      "next_step": "查公開原刊或補充資料與給藥紀錄，核查同一製劑及獨立結果。"
+    },
+    "27184690": {
+      "pmc": "PMC5032955",
+      "problem": "Europe PMC XML 回傳 500。NCBI XML 未提供可用正文。",
+      "next_step": "查公開原刊或補充資料與給藥紀錄，核查同一製劑及獨立結果。"
+    },
+    "36331522": {
+      "pmc": "PMC9797647",
+      "problem": "Europe PMC XML 回傳 500。NCBI XML 未提供可用正文。",
+      "next_step": "查公開原刊或補充資料與給藥紀錄，核查同一製劑及獨立結果。"
+    },
+    "41174925": {
+      "pmc": "PMC12678853",
+      "problem": "Europe PMC 暫停服務後逾時，NCBI XML 未提供可用正文。",
+      "next_step": "查公開原刊或補充資料與給藥紀錄，核查同一製劑及獨立結果。"
+    },
+    "40828947": {
+      "pmc": "PMC12364101",
+      "problem": "Europe PMC 重試預算已用完。未能判定是否可取得。",
+      "next_step": "查公開原刊或補充資料與給藥紀錄，核查同一製劑及獨立結果。"
+    }
+  },
+  "next_step": "查核試驗藥品清單、處方與調量，優先找單一製劑的固定暴露研究或分層報告。"
+}

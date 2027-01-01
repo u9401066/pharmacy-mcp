@@ -13,6 +13,8 @@ Updated: 2027-01-01
 
 [追溯 Requip 和 Lexapro](docs/atc3.md#s60b) 共四篇。續查 levodopa 峰值估計量、theophylline 單位及 escitalopram 鹽型。
 
+[依全文位置分流](docs/atc3.md#s74)先核對 12 篇胰島素線索，續追試驗製劑及可分層的合用終點。
+
 [九組成分藥對](docs/atc3.md#s73b)已收。追 PMID 22778886 劑量勘誤與兩個鹽型，禁止由單藥有效劑量推算合用量。
 
 [重用收件與跨地區對照](docs/atc3.md#s73)已接上預檢。追 C01E-2 的研究用藥紀錄與 M03A-2 完整方法。

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Find drug names in full text](docs/atc3.md#s74) and distinguish an intervention from a baseline medication table. A brand mention alone cannot identify the treatment effect.
+
 Query `cisatracurium` with `magnesium sulfate` for a [tenfold dose discrepancy](docs/atc3.md#s73b). With `rocuronium`, compare simultaneous and sequential administration. The trial salts are unconfirmed.
 
 [Reuse archived PubMed searches](docs/atc3.md#s73) by ID. Check overlapping versions and prior alerts before packing a study.

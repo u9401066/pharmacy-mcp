@@ -1,0 +1,62 @@
+{
+  "scope": "literal_locations_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "s74-preflight.json": "558454ff2d7ca92871f1ae3db96e03e9874ea088003e970569252fbb6ad18f1c",
+    "s74-xml-plan.json": "029017e03821b18ce40f39e753c401cc2336ecd2be01fab97226d6104bc8fbb7"
+  },
+  "counts": {
+    "seek_formulation": 4,
+    "inspect_methods": 1,
+    "verify_population": 1
+  },
+  "records": {
+    "20332358": {
+      "pmc": "PMC2875441",
+      "xml_sha256": "29325f426510977dd47a19663b7be48998475916c4c373e8414638913eb52e4b",
+      "locations": {},
+      "action": "seek_formulation"
+    },
+    "22815298": {
+      "pmc": "PMC3447854",
+      "xml_sha256": "7c613986fba113d79ef5ec28c7da403da634d7c7349109e901721bf7f514a393",
+      "locations": {},
+      "action": "seek_formulation"
+    },
+    "26049551": {
+      "pmc": "PMC4831906",
+      "xml_sha256": "b9a55142265cac2e4d7700985a4b3f33b686c93b8c872986a9417914fe626953",
+      "locations": {},
+      "action": "seek_formulation"
+    },
+    "32704555": {
+      "pmc": "PMC7375047",
+      "xml_sha256": "c43bf5f3f9c0ba2bfd84a4399d86a6745da0b77a042e9da53b04d674a4e177e4",
+      "locations": {
+        "methods/2/p/5": [
+          "actrapid"
+        ]
+      },
+      "action": "inspect_methods"
+    },
+    "40041732": {
+      "pmc": "PMC11873775",
+      "xml_sha256": "9dfbbb8c5c95b6fef3e8e417ae0f89504d4b9d7087e9741a68c1e627e3b787f4",
+      "locations": {},
+      "action": "seek_formulation"
+    },
+    "40629004": {
+      "pmc": "PMC12423202",
+      "xml_sha256": "80eb909e477e66ce51d703aae2dfce7cc2e6ded1346db9173294d4d8ef5526c6",
+      "locations": {
+        "table/1": [
+          "fiasp",
+          "humalog",
+          "novorapid"
+        ]
+      },
+      "action": "verify_population"
+    }
+  }
+}

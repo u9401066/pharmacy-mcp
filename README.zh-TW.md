@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[從全文定位藥名](docs/atc3.md#s74)，分開方法段和表格。基線用藥分布無法證明特定製劑的效果。
+
 查 `cisatracurium` 與 `magnesium sulfate` 可看[同篇劑量相差十倍的警示](docs/atc3.md#s73b)。改查 `rocuronium` 可比較同時與先後給藥。研究鹽型仍待確認。
 
 [指定歷史搜尋編號重用收件](docs/atc3.md#s73)，收錄前核對版本與撤稿。以 ivabradine 對照三地文件。

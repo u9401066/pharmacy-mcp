@@ -2451,3 +2451,20 @@ uv run python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s70b.json" "$d
 |cisatracurium 與 magnesium sulfate|[22778886 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3384788/)|Results 第 1–3 段列 48 人，起效中位數 101.5 對 150 秒。摘要列 0.15 mg/kg，方法段列 1.5 mg/kg。兩者差十倍，依未解訊號停止劑量推論。|
 
 [前後差異](architecture/audits/ddi-20270101-s73b.json)與[後續查核](architecture/audits/ddi-20270101-actions-s73b.json)保留劑量衝突。[出版狀態](architecture/atc3/s73b-status.json)涵蓋 1,093 篇。未增加搜尋或[新閱讀方向](architecture/atc3/reading-changes-s73b.json)。[原分母](architecture/atc3/progress-114-s73b.json)仍有 306 席至少一個直接夥伴，289 席至少三個，高風險清單另計 10/10。[170 席仍待補](architecture/atc3/triage-114-s73b.json)。
+
+## s74
+
+以胰島素的合用藥和試驗設計反查，避免漏掉只在方法段列出製劑的研究。原先含 `pmc[sb]` 的查詢沒有可驗證的回傳頁，保留診斷，移除該條件後再按 PMCID 篩選。[七份收件](architecture/atc3/s74-receipts.json)共 256 個不同 PMID，其中 15 個已有紀錄。兩次搜尋各只取前 60 筆。從中選出 12 篇查製劑，沒有把 256 篇視為已讀全文。
+
+[方法段與表格分開定位](architecture/atc3/s74-xml.json)。先重播[歷史版本及撤稿檢查](architecture/atc3/s74-preflight.json)，再以 PMID、PMCID 綁定本機 JATS XML。只輸出詞表命中、位置與原件雜湊。位置以 body 下的表格和一級章節各自從 1 開始編號，段落序號依該章節內所有 p 元素排列。表格中的段落不重複算入正文。標題未歸類的章節列為 other。未命中可能因拼寫、圖檔或未收錄詞彙，不能斷言原文沒提到藥名。
+
+- [PMID 40629004](https://pmc.ncbi.nlm.nih.gov/articles/PMC12423202/) 表一列 NovoRapid 5 人、Fiasp 7 人、Humalog 1 人。表二無各製劑獨立比較。不可將 13 人整體結果歸給 insulin aspart。
+- [PMID 32704555](https://pmc.ncbi.nlm.nih.gov/articles/PMC7375047/) 方法段列 Actrapid 用於鉗夾試驗，其他期間沿用日常胰島素。不能把兩個時段視為同一製劑。
+- 四份 XML 未命中指定名稱，另六篇未取得可核對的正文。[逐篇原因與後續](architecture/atc3/s74-review.json)保留限制通知、暫時性錯誤與待核分層。A10A-2 維持兩個直接夥伴，總計 289/459。
+
+保有原收件及原始 XML 的工作區可執行下列指令。換批時另存新計畫和輸出，勿覆寫既有檔案。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_xml_terms.py .cache/atc3 "$d/s74-preflight.json" "$d/s74-xml-plan.json"
+```
