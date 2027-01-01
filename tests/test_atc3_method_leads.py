@@ -203,3 +203,48 @@ def test_t28_method_hits_reuse_exact_archived_sources_without_direct_credit():
             )
             == report
         )
+
+
+def test_method_pages_avoid_held_reused_and_colliding_ids():
+    pages = M["novel_pages"]
+    report = {
+        "records": {
+            "11": {"action": "collect_pubmed", "receipts": {}},
+            "2": {"action": "collect_pubmed", "receipts": {}},
+            "9": {"action": "hold_identity", "receipts": {}},
+            "10": {"action": "verify_pmcid", "receipts": {"old-1": None}},
+        }
+    }
+    assert pages(report, "batch") == {"batch-1": ["2", "11"]}
+    for key in ("", "../name", "old"):
+        with pytest.raises(ValueError):
+            pages(report, key)
+    assert pages({"records": {}}, "batch") == {}
+
+
+def test_t29_batch_pages_bind_all_novel_articles_to_sdk_receipts():
+    read = M["read"]
+    report = read(D / "t28-methods.json")
+    selection = M["novel_pages"](report, "t29-new")
+    assert selection == read(D / "t29-selection.json")
+    assert [len(v) for v in selection.values()] == [20, 20, 20, 20, 5]
+    receipts = read(D / "t29-receipts.json")
+    plan = M["capture_plan"](report, selection)
+    for row in plan:
+        assert row.items() <= receipts[row["name"]].items()
+    gate = read(D / "t29-preflight.json")
+    result = read(D / "t29-selected.json")
+    assert not result["credit"] and not result["clinical_transfer"]
+    assert result["records"].keys() == {
+        k for k, v in report["records"].items() if v["action"] == "collect_pubmed"
+    }
+    assert all(row["action"] == "inspect_source" for row in result["records"].values())
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        progress = runpy.run_path(str(ROOT / "scripts/atc3_progress.py"))
+        assert progress["capture"](plan, cache) == receipts
+        assert M["reconcile"](cache, report, selection, receipts, gate) == result
+        first = receipts["t29-new-1"]
+        first["pmids"][0] = first["pmids"][1]
+        with pytest.raises(ValueError, match="Unexpected PubMed response"):
+            M["reconcile"](cache, report, selection, receipts, gate)

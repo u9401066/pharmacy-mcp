@@ -3641,3 +3641,20 @@ python scripts/atc3_reading_review.py "$d/triage-114-t26b.json" --cache "$PHARMA
 | [teriparatide](https://pmc.ncbi.nlm.nih.gov/articles/PMC5494185/) | 二十四個月合用與單用 denosumab 腰椎骨密度增幅 17.2% 與 9.6%。髖部組間差未達顯著。 | 摘要稱隨機分派 30 人，方法段從 39 人排除六人資料不足及三名男性。追分派與排除時序。保留[急性和長期 CTX 差異](#s14b-聯合療效與交互作用)，不能由骨密度推知骨折率。 |
 
 [六組方法段檢索](architecture/atc3/t28-methods.json)共 128 篇，43 篇命中舊收件，85 篇待取得 PubMed 收件。上述三篇均已[核對原頁版本](architecture/atc3/t28-archive-preflight.json)。另查 [43134731](https://pmc.ncbi.nlm.nih.gov/articles/PMC13830830/) 的 stanozolol 與 avatrombopag，作者明列無對照組。保留為缺證，續查同期比較。
+
+## t29
+
+[方法段查詢](architecture/atc3/t28-methods.json)的 128 篇中 43 篇已有收件，僅為 85 篇產生[五批](architecture/atc3/t29-selection.json)，每批最多 20 篇。依 PMID 數字排序，識別碼衝突或待核者不自動重取。[收件](architecture/atc3/t29-receipts.json)、[版本檢查](architecture/atc3/t29-preflight.json)及[核對表](architecture/atc3/t29-selected.json)綁定相同 t26b 基準。85 篇都通過身分核對，待逐篇查方法與結果。未增加直接夥伴。
+
+在 Bash 以原始快取重播以下步驟。收錄新批時使用新前綴，先檢視選單。空選單不送查。將同一份 plan 交給 PubMed Search MCP 環境的 `scripts/ddi_update.py collect` 及 `scripts/atc3_progress.py capture`。既有凍結收件只重播。遇到重複、缺件、異版或識別碼差異，停止升級證據。
+
+```bash
+d=docs/architecture/atc3
+c="${PHARMACY_ATC3_CAPTURE_DIR:?}"
+work=$(mktemp -d)
+source_args=("$c" "$d/sweep-114-t26b.json" "$c"/t28epmc-{den,esc,cis,epi,lev,som}.json)
+python scripts/atc3_method_leads.py "${source_args[@]}" --novel-prefix t29-new > "$work/selection.json"
+python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$work/selection.json" --capture-plan > "$work/plan.json"
+python scripts/atc3_progress.py capture "$work/plan.json" "$work/receipts.json" --cache "$c"
+python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$work/selection.json" --receipts "$work/receipts.json" --preflight "$d/t29-preflight.json"
+```

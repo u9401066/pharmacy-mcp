@@ -112,6 +112,29 @@ def join(cache, sweep, files):
     }
 
 
+def novel_pages(report, prefix):
+    """Partition only previously unseen, unambiguous publications in PMID order."""
+    if not re.fullmatch("[a-zA-Z0-9_-]{1,78}", prefix):
+        raise ValueError("Invalid page prefix")
+    records = report["records"]
+    ids = sorted(
+        (pid for pid, row in records.items() if row["action"] == "collect_pubmed"),
+        key=int,
+    )
+    pages = {f"{prefix}-{i // 20 + 1}": ids[i : i + 20] for i in range(0, len(ids), 20)}
+    known = {name for row in records.values() for name in row["receipts"]}
+    if known.intersection(pages):
+        raise ValueError("Page name already used")
+    if pages:
+        plan(report, pages)
+    return pages
+
+
+def capture_plan(report, selection):
+    """Use a single plan with both ddi_update collect and atc3_progress capture."""
+    return [dict(row, name=row["id"], engine="sdk") for row in plan(report, selection)]
+
+
 def plan(report, selection):
     """Compile selected novel candidates to bounded PubMed Search MCP pages."""
     rows = []
@@ -190,10 +213,22 @@ if __name__ == "__main__":
     parser.add_argument("cache", type=Path)
     parser.add_argument("sweep", type=Path)
     parser.add_argument("files", type=Path, nargs="+")
-    parser.add_argument("--selection", type=Path)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--selection", type=Path)
+    source.add_argument(
+        "--novel-prefix",
+        help="Emit a deterministic selection of unseen PMIDs in groups of up to 20",
+    )
+    parser.add_argument(
+        "--capture-plan",
+        action="store_true",
+        help="Emit the SDK plan for both collection and receipt capture",
+    )
     parser.add_argument("--receipts", type=Path)
     parser.add_argument("--preflight", type=Path)
     args = parser.parse_args()
+    if args.capture_plan and (not args.selection or args.receipts or args.preflight):
+        parser.error("--capture-plan needs a selection without reconciliation options")
     result = join(args.cache, args.sweep, args.files)
     if args.receipts or args.preflight:
         if not (args.receipts and args.preflight and args.selection):
@@ -205,6 +240,9 @@ if __name__ == "__main__":
             read(args.receipts),
             read(args.preflight),
         )
+    elif args.novel_prefix is not None:
+        result = novel_pages(result, args.novel_prefix)
     elif args.selection:
-        result = plan(result, read(args.selection))
+        planner = capture_plan if args.capture_plan else plan
+        result = planner(result, read(args.selection))
     print(json.dumps(result, ensure_ascii=False, indent=2))
