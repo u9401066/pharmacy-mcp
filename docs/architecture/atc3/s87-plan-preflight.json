@@ -1,0 +1,1265 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s86b",
+  "inputs": {
+    "sweep-114-s86b.json": "d924d059c7cf9e74ef6c8f5f4eb77f3d9731099224869ac7ef33e8c44d839730",
+    "s86b-status.json": "d464f5050e4c3fb713474aa81281508c27f5720a588754b1e990cb009107df3a",
+    "s87-plan.json": "9d42334466b5cce3efb5a002829fd847a1dd3137d8c9f20f6844d7e6b2a2d9cb"
+  },
+  "current_sha256": {
+    "s86-chl": "64e429e2b9a8916f55e4ce91b3cc37a2b2784d27459de104ea6842815b20a186",
+    "s86-nyst": "4af6a1ff67117cd4c13817132b8b413d61245257bd2865c7bdc94a90ea0d1a56",
+    "s86-pim": "93e6cfb265689626316bf8bb3d1daa6836c298eb15c113fe2dd6315c88329c78",
+    "s86-reserp": "8818a36daf9089ca46b1405bc2cb544f8e1ac7c0578abf5825ea702f29f8a92a",
+    "s86-thiam": "69fa1d88d92aeddcae29d106edc7413d94f04c7777dfc98fedd0f62fe140dfe2"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 5,
+    "historical_searches": 2886,
+    "historical_pages_read": 19,
+    "pmids": 115,
+    "repeated": 115
+  },
+  "actions": {
+    "check_species": 5,
+    "inspect_control_and_endpoint": 29,
+    "read_other": 79,
+    "retrieve_abstract": 2
+  },
+  "records": {
+    "10912580": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2ba6d0f53537a1f6d81502d28710cab6ee35d8ee6b79a73fbcd8dc62e34106b8"
+    },
+    "11504743": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a3bca2705cc2c6b143d2a3de47500f9e4bb08af29c7d4311007ce63df90ab121"
+    },
+    "11844834": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s48-chl-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "30b2484c19722756246260db4ac4d065815cbf488c4abd2b9af113d67e2e281d"
+    },
+    "12638310": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [
+        "s82-nys"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5e3199aacac233497d79dccd85f01008e514c749e24abf32bcc9960b1dc5afe"
+    },
+    "12799982": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d6a79b53c9725f54c8289e958b094a8daf982fedb4e7bfa47ff78a9e5e8b476f"
+    },
+    "1444292": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0f59182d3542d1eaf0afebfb57ad6da6b4b26c26d914bfcfd8217e81feac408"
+    },
+    "14551737": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a127f4d59aa8a22c56e1ac77e61c557f09e70e426019a861413eecb22ef7af3"
+    },
+    "14668283": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc67bde96c687fd1dbed711cbe44942d442b3d42a34041cc8e9ccb5bbdc484be"
+    },
+    "1520877": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "38ff570b47e39e7a864e866004e97f265c610121ea86364c496a55c3952470fc"
+    },
+    "15370247": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe"
+    },
+    "1640953": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "20e2c5f58dbb3dbf97ae345cfe0f946785026d012eb33e46241f3f31c0fc00ab"
+    },
+    "16585987": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [
+        "s82-pim"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "500615305439959eff39ac0726cb95cf55b47a633efdf057d5720f1bb02c9c72"
+    },
+    "1700077": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2b833c2f0b8c51c617492b90b1e27e5abd9acf50c51255c559cf5a5cdc74f874"
+    },
+    "17107904": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2896ae431978cc2b7783c333024e433e463cf2e22dfddbf78b7f9f6c2b6da345"
+    },
+    "17420513": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "00bdf9a0a46b341a74bfaed24ae9ed7a9b93ee5888b4361e2c50a420813d4785"
+    },
+    "17760808": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e4ae5c228b77a3aad29b073b14a3372a794e43d7d8a264797556eab363439873"
+    },
+    "18422779": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s48-chl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "585b6d67458cd981c336758655b018b262a08103a4ca0bdbd70d201ab576c36f"
+    },
+    "18608735": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [
+        "s82-pim"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d49491cfd24293f0a8cefd17125a0e1a7fefa8327e224bfb981f11b64b964b00"
+    },
+    "19060462": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "22a6b40c23b41706a3f0a6a96b634ecaf5a71687f133113d76588b6d8dec2864"
+    },
+    "19155581": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a448013273e7e7b489fd3e884bdfa51ffcea1a62ab49fb8bc70265acd4271f26"
+    },
+    "19706089": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [
+        "s82-pim"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "252d318edc15b80636779fe9be52114d9239a681305952a8a84e3162600199f3"
+    },
+    "19731994": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "10f60997109e505be5df10fef7cadbc6878560e6ba3269d17fe61f816397cede"
+    },
+    "20070643": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a778d160420389b8cd94bcb98b875c69f1a16cefa65c9f3f8d33364e92984735"
+    },
+    "20394491": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [
+        "s82-pim"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "83700447a747ae9eda91aa680d70fcbe072a1130f971c9f804e538a3bafe769c"
+    },
+    "2049311": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3f3032c05f4f1abca3495e3b772d051740ee9484e8cd49227f297ed37a24e92c"
+    },
+    "2104664": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "861857a720d72149b802a205d44c73ea883f68e40b31d1ecb65c7b979179dc76"
+    },
+    "2138684": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31ddcae093b939f8a7b0a1d50be3abaa1c53d16b40a299fe60d28dba97fd2d62"
+    },
+    "22135737": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3f454f6d583b37cfddb5c10c26b3e338b5a6e9e48a5a94c04f58c1a4a0392518"
+    },
+    "22231921": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [
+        "s82-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebfaa2a2377c297d2a8fbb0e425db85a5f012b6068ce6c1f38abc446014fdcfd"
+    },
+    "22978684": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7e996c1059d3454c5cfda60102411b058147582c0cd9d8b15d904846714434a"
+    },
+    "23091097": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8eed7de351968a7bdb47de7ed16b3587001f2c6bbbceed7da1a2536073c47bec"
+    },
+    "23526240": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dae81bd8d53952bf1ae0f7a799f091e443a9173b6c7d9a360adcf507a48ac9b7"
+    },
+    "23887347": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fa37e4b7c5bac1fc0271918ed4d08174b897ff17c8e5c23a88372a774dab03c3"
+    },
+    "23952962": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0ebe64f3cbb65473a12180e493f5c58fb0fe6dad74d7e39ef306134888a02754"
+    },
+    "24048793": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c373d7af3934a5d0a5a70fdec5b04e300bc4ec87797eace84c0e9f9182147ab"
+    },
+    "24401022": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b2472eb57d5347171c9619ceccef3c4a6686e7ccdeb73e491844c51b8f5aa2fd"
+    },
+    "24638012": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a65f25e5053e1680b91f0d64c13ce9f6ecb208f76c581f104123fcf72a7fced"
+    },
+    "24638841": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d03c5f490ce4b8aa0d5cb14946519b0570b202d31d19af3b0db795a54b775dcf"
+    },
+    "24824310": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5e4360bb9f4205a655774111b50528f4c39cd7310c62bbf32d23bfd1798a949"
+    },
+    "25336844": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc272e9bfb6af276e66b54e5cf8b1dcc64eb5185ba75fddeb8b6ac6aaa1cd28a"
+    },
+    "25804839": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4080890ea1293ba5b03f244014d0858feeedea70b928aabcc94ee6869e4140ff"
+    },
+    "25882396": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f541d7e2784cd299fd70bd475f9d81d434cfa5ce5478e143e5661e2de568b50"
+    },
+    "26095097": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff9ca1339733aad6793934a13335202833f8d091acad03b29be28b027d6229a9"
+    },
+    "2615532": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [
+        "s82-nys"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26698359c561d7fb72d522e8e14cf552c8f6a95cf9c0a404a78fbed31975d511"
+    },
+    "26885528": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c964987c6db4d99f87e0c95749e1af0a3100dfee2d523a97be1bd1ab71f2443"
+    },
+    "27346746": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "264928cf5d8ea64afb462968a955d9d641d99645e3b79afffe903342fd32ddec"
+    },
+    "27463490": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "acadb28d6ef1d1d4042a6e1619d901cbdcdefe61a09e76138bb2abce9313754a"
+    },
+    "27494089": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e17f7d86b298e821af1f43f1e8aed9073505b277b1db47e00294365f616230f"
+    },
+    "28355112": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s48-chl-clinical",
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d"
+    },
+    "29419437": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e70275c4d08c38395ec529f6509f5357aa01d682388ecfab879fa55bbcaaca3"
+    },
+    "29976743": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s48-chl-clinical"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7c8b4789ee615fcd2469c541b83c479e3af89832f86ac99d13d02fcd921189e"
+    },
+    "30115656": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1d19d1f0cf9e8a66e6ff2966fa4bd272ff95342d966cb7bcf5b7b0a408432672"
+    },
+    "30520111": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e5dd15390a47bc713733c33396ca6143cd6b744e68596fdbabe7dc019d1d389"
+    },
+    "30522969": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea586018de95e980355b59a28128db31d18c5cbca0bc616ba20eed28d0d2a429"
+    },
+    "3071032": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb7be1a4de6cf09d56ca2dfc39a0bf9d3d816d075c1a99ea4efafa33cf4a478d"
+    },
+    "31141108": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b84c99b51e1e26edab58aee927bd65aca413c9b5cdc9599102cfdb8ccb508efd"
+    },
+    "31142242": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d733913cc8ff7bcde01ea3e9d4be3a38b945eb85e9d27037bbeeb366ec6ce3e4"
+    },
+    "31185323": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [
+        "s28-nystatin-oral",
+        "s82-nys"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "930e62f1755d8ea2e99215ec384b3ddae317e915e36c85a532f2cc13817907f3"
+    },
+    "31950979": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4bf23bc92dedd99faa68444993ff0d63f13542916313038e296f505aae1c7e53"
+    },
+    "31990246": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90923ca45677750b46e618026e675c637e569b86c7242b20d5257d0d7ef6a019"
+    },
+    "32305093": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s34-chlorambucil-arms",
+        "s84-chl"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd279e403d3a734828f46cb42e6561ade56f6655f18861fab44c31a9ef71121e"
+    },
+    "323525": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [
+        "s53-ch-8"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cbadef25dec390d16593550c6483c51845d9b2e5ce66be4b76959be2064aeb04"
+    },
+    "33024369": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5f6cc4580a8dfd809e07238dc84989ad03f4c00e0e42e827c2a1eb22bfbe0692"
+    },
+    "3338014": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "719338c475b1372568c6d003227724268079aa105dc806dea2a8b46770b33e74"
+    },
+    "34038976": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "acfc3220a5c99a806113723b000cbc958643a856ee77dbc9111ed00d3c6b5bfd"
+    },
+    "34484379": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "980c414a9ec7767f36ed27bcdec190f10ee1c5547c0ffd556bba0cf43213e6c3"
+    },
+    "34964230": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08b704e87768b245de7d62cd6b786ac3aa72f4fb2e0969cfcdac38202698c1b9"
+    },
+    "34983595": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d11dfc126c87221ccf07d97f7596fe0ead98979c5e7b5dbad654089b01dea59e"
+    },
+    "3517243": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "73c034d30ad43ca43e3f5c04e9bb222f5dce01dbac61fed8357d4aba78e8357e"
+    },
+    "3534585": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a1db7906ef1fdfc4043271f72191acb210186676bec4b7831d7fb2e3db216807"
+    },
+    "35484175": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [
+        "s15-thiamine",
+        "s48-th-clinical",
+        "s82-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d7b7822cafa86b4b91825cc7633c278853ab68db8ff4bcb623425c4b318b5d1e"
+    },
+    "35687839": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b58e3c218f08d977583f1641b324ecbe391ffefd8988ffc0d3ba468b24dac8cf"
+    },
+    "36204393": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6780abe6a210c957ff9fecf198ed30992e5cd3f2402eb85c3aeb77bd94e77126"
+    },
+    "36919646": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8096134f0179e80fedcb563725e8c706c29cb7f69c56df8d89bf943bae82c11a"
+    },
+    "37905298": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "505d8cbe4cc12e8f53993da469d8d11965850d1e8a516943185bdb95c93e4495"
+    },
+    "38049955": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "24a10daa38ebac27b351450c702fbc1569d4a7858431607af159583823e6bbb2"
+    },
+    "38097963": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [
+        "s48-ribo-clinical"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "03371ccdc0d197057a8eb08e636119c8ca366cee592fcdd5ea1c07c0c7a4aa01"
+    },
+    "38842764": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [
+        "s82-thia"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1de0e4e4961172e9146eccd41a2edb12da8c9f1e287ec656eca5b0bc0c590a20"
+    },
+    "38885086": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea67d22b6076067ec168c745bab2012b2049350338a363de561d071b60c3dd34"
+    },
+    "39759781": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67af702c440d2c7f0fec44a5c2b94e3012c54b61ab1f8903dede5d0f7fb34723"
+    },
+    "39861348": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a33c7f5a21a54a06f94a5def361fa76f59990a5085a6ad148fade1ad1a81a6bd"
+    },
+    "40290059": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "194d584a937b1dc7e02bb4e5a0072f9bbd5ec4c21866e1eb0cf0c82e3b04f67d"
+    },
+    "40390830": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "916d8e4cdb82a079a61c8e2eb9794761a7b93e9b68d74b042b46eaedec22cf93"
+    },
+    "40855128": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [
+        "s28-nystatin-oral"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bea63d61137bdc2d84bd6281a6f8b694099f95d8c4a11e1f34f5545aafcc5cc"
+    },
+    "40867819": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "05a6eedaf71143311ef6d038eb1ed1311ac596a0db099a0fcd5032673593a918"
+    },
+    "40943119": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [
+        "s28-nystatin-oral"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e3bbd271a250ffa6f1acb9fa6cfd9d86b626d171f877acb6f6dddd5d26c7dc1"
+    },
+    "41223769": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "14f6c71251cffa119ee720a5b873bdeee047b53e2bebd8e9e6124d2a7e4c4207"
+    },
+    "41301709": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b67a95dd528ee60560e80d768d4ef0d89d5b0b5e6b42723348b3b3520c7d679"
+    },
+    "41311842": {
+      "current": [
+        "s86-pim"
+      ],
+      "previous": [
+        "s82-pim"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f7706370c7211246b4ffee9b0b762e908c99b17068321e56a559f27dd08fda0"
+    },
+    "41519236": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70e58b62aeeb6f3d863b8b9c75fa276ae74b7cae848fc8672bc8483cbb6a08d7"
+    },
+    "42107294": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5dde551dbfa881937a33956dd7c7a19854fb983f416b67b0936950ca374db52b"
+    },
+    "42645797": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1bcd7aba0fea65e5bb83d260cb3e798759f4dbc1d774ed96615dd1713945b9e2"
+    },
+    "42964321": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bdefe3df671c03911a8dd9ec34be0df3adf8e92b6391efd7f8f404983d27531a"
+    },
+    "43066730": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b5069e26c87910c44e8cdba101823579927b2eeac4f78dc6924e5fd7de66a7dc"
+    },
+    "463982": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "18cd536e61abd7493043a94f9939e84f7143330b501cf121d415d1050d56930f"
+    },
+    "480949": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "01a98a8d49e0f025d19ad8ab18e0a1efec4e5c55ffd64beed887b0c87ca6eac3"
+    },
+    "4896145": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6137327": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [
+        "s53-ch-8"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "524ec852a6859df72d4389d56ac8a8391727c2a59a050d0507a25ef3afb73036"
+    },
+    "6752448": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1a6707aa84354218a7279daf3dc7feaa584e0246484ca05499cd324767d3b1c9"
+    },
+    "7372352": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9dd77840bc6d6e20504d8663d1b7886f11b12e184fb978370cb523fbd7dce415"
+    },
+    "7609864": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [
+        "s34-thiamine-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7eb91c88f5c04bc44e7c9da43acacc3b67c722014c5a23bdea9f101e136eaa4f"
+    },
+    "762813": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "16360de08270fbfd0cf848f872c9e24cc9f27f0b167fd799c59d4eb7b05a1526"
+    },
+    "7672999": {
+      "current": [
+        "s86-nyst"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3a8c195e0c5bc92aa9a72dba663ef14f398c500bc154ae9f4eaaa24810954dfb"
+    },
+    "7680398": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s84-chl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1107bc8ca1821585a287e5e81bcbc10cffa2d53374eeb55f657c875db6fe4e05"
+    },
+    "7986790": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7bc4910b8c77b6e961dc85b7af8ac83d1096a80090031d971cc10f7483f9b31f"
+    },
+    "8136096": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [
+        "s53-ch-8"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "06aa68bdba05699e53f07e2ee18cfda6cbfceca2027de10c2a35925c039d077f"
+    },
+    "822985": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "8269914": {
+      "current": [
+        "s86-thiam"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "39ae13a1cfe1bd259162d5ad2fb5b257b0140108460694e7d704bd07c33bd5a9"
+    },
+    "8468724": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "40d818ecf4a3cdb3ad8eb181cfdeb2f010acceab480ca9f810754eb2fe0eebea"
+    },
+    "85455": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3aa7436c183a2176fee202ba28b68386728f71402609dfadcf63e02fac8975f4"
+    },
+    "8998247": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [
+        "s26-reserpine-bp",
+        "s53-ch-8"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f4c3944c4d36d14f10a77fe5efb4483a31f4e9251a14703a0459c30ca48ed8b"
+    },
+    "9040452": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dfea520cfbc48b8cf5654aa99aebcd52cbb4bd2267ad5585731247bfa8db6113"
+    },
+    "9360001": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f5a9c4951153a053d203bd0689143c2812a6331dee7e27576f311772553b8f07"
+    },
+    "9631111": {
+      "current": [
+        "s86-reserp"
+      ],
+      "previous": [
+        "s26-reserpine-bp",
+        "s53-ch-8"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94705a8a49c51e6c70ec5071a18373ce74b2f78b778bc83944d5c0e4ee79879a"
+    },
+    "9694706": {
+      "current": [
+        "s86-chl"
+      ],
+      "previous": [
+        "s48-chl-clinical"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "11b83d6a135c6563992ab16e155d5d650f6b9bd5950329e4dd7e495af3e98587"
+    }
+  }
+}

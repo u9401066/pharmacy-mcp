@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[只重讀有變動的試驗分組](docs/atc3.md#s87)。282 篇中標出 97 篇，含一篇模擬。PMID 9040452 的 nitrendipine 是獨立對照。
+
 查 `fenoterol hbr` 與 `ipratropium bromide`，分開看[急性氣喘和 COPD 的三篇試驗](docs/atc3.md#s86b)。用 `lookup BC23074163` 核對不同裝置，勿換算噴數。
 
 [依閱讀差異選擇歷史收件](docs/atc3.md#s85)，五頁涵蓋八筆新線索。Imatinib 一期研究的 chlorambucil 單位不一致，停止劑量推論。

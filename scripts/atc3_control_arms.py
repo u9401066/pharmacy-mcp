@@ -87,7 +87,63 @@ def select(evidence, names, articles, sources, omit, prior, reviewed):
     return output
 
 
-def report(patch, sweep, status, cache, extra=()):
+SIMULATION = re.compile(
+    r"\b(?:prior[- ]predictive (?:simulation|Monte Carlo)|Monte Carlo simulation|"
+    r"no observed (?:\w+ ){0,3}outcomes were analy[sz]ed|simulated clinical trial)s?\b",
+    re.I,
+)
+COMPARATOR = re.compile(
+    r"\b(?:compared? (?:with|to)|comparison (?:with|of)|versus|vs\.? |"
+    r"(?:its|their) (?:single|individual) components)\b",
+    re.I,
+)
+BOTH_CONTROLS = re.compile(
+    r"\b(?:each (?:component|drug) (?:alone|separately)|"
+    r"(?:its|their) (?:single|individual) components|"
+    r"(?:alone|separately) (?:and|or) in combination|"
+    r"either (?:drug|agent) alone)\b",
+    re.I,
+)
+
+
+def arm_delta(previous, papers, articles):
+    """Surface new arm descriptions once per PMID. Cues never resolve treatment roles."""
+    changes = {}
+    for pid, row in papers.items():
+        old = previous.get(pid)
+        if old and old["abstract_sha256"] == row["abstract_sha256"]:
+            # Repeated pages or a changed seat deficit alone do not require rereading.
+            names = [
+                name
+                for name, item in row["names"].items()
+                if name not in old["names"]
+                or any(
+                    item[k] != old["names"][name][k]
+                    for k in ("terms", "existing_leads", "reviewed_partners")
+                )
+            ]
+            if not names:
+                continue
+        else:
+            names = list(row["names"])
+        body = articles[pid]["abstract"]
+        changes[pid] = {
+            "names": sorted(names),
+            "action": "check_simulation"
+            if SIMULATION.search(body)
+            else "check_components"
+            if BOTH_CONTROLS.search(body)
+            else "inspect_arms",
+            "verify_comparator": bool(COMPARATOR.search(body)),
+        }
+    return {
+        "changed": changes,
+        "removed": sorted(previous.keys() - papers.keys()),
+        "counts": dict(sorted(Counter(v["action"] for v in changes.values()).items())),
+    }
+
+
+def report(patch, sweep, status, cache, extra=(), previous=None):
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
     frozen, evidence, names, articles, sources, omit, prior = V["archive"](
@@ -110,7 +166,7 @@ def report(patch, sweep, status, cache, extra=()):
                 if fields["existing_leads"]
                 else "new_context"
             ] += 1
-    return {
+    result = {
         "scope": "arm_reading_only",
         "credit": False,
         "clinical_transfer": False,
@@ -123,11 +179,24 @@ def report(patch, sweep, status, cache, extra=()):
         },
         "papers": papers,
     }
+    if previous:
+        old = M["read"](previous)
+        if (
+            old["scope"] != "arm_reading_only"
+            or old["credit"] is not False
+            or old["clinical_transfer"] is not False
+            or old["through"] >= frozen["through"]
+        ):
+            raise ValueError("Invalid prior arm report")
+        result["inputs"][previous.name] = M["sha"](previous)
+        result["delta"] = arm_delta(old["papers"], papers, articles)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("patch", "sweep", "status", "cache"):
         parser.add_argument(field, type=Path)
+    parser.add_argument("--previous", type=Path)
     parser.add_argument("--extra", type=Path, nargs="*", default=[])
     print(json.dumps(report(**vars(parser.parse_args())), indent=2, ensure_ascii=False))

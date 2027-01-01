@@ -126,3 +126,54 @@ def test_nine_targets_and_captures():
             cache, [f for r in recovered["papers"].values() for f in r["previews"]]
         )
         a["replay"](a["index"](cache, D / "sweep-114-s82b.json", plan), recovered)
+
+
+def test_arm_delta_reopens_changed_context_without_inventing_treatment_pairs():
+    from copy import deepcopy
+
+    rows = read(D / "s87-arms.json")["papers"]
+    pid = "9040452"
+    current = {pid: rows[pid]}
+    prior = deepcopy(current)
+    item = prior[pid]["names"]["RESERPINE"]
+    item["needed"] = 1
+    prior[pid]["searches"] = ["another"]
+    assert not A["arm_delta"](prior, current, {})["changed"]
+    item["existing_leads"] = []
+    articles = {pid: {"abstract": "Combination compared with its single components."}}
+    assert A["arm_delta"](prior, current, articles)["changed"][pid] == {
+        "names": ["RESERPINE"],
+        "action": "check_components",
+        "verify_comparator": True,
+    }
+    articles[pid]["abstract"] += " No observed CATS outcomes were analyzed."
+    assert A["arm_delta"](prior, current, articles)["counts"] == {"check_simulation": 1}
+    assert A["arm_delta"](current, {}, {})["removed"] == [pid]
+
+
+def test_s87_simulation_and_comparator_cues_replay():
+    record = read(D / "s87-arms.json")
+    assert record["credit"] is False and record["clinical_transfer"] is False
+    assert record["counts"]["papers"] == 282
+    delta = record["delta"]
+    assert delta["counts"] == {
+        "check_components": 8,
+        "check_simulation": 1,
+        "inspect_arms": 88,
+    }
+    assert delta["changed"]["42534727"]["action"] == "check_simulation"
+    assert delta["changed"]["9040452"]["verify_comparator"]
+    for filename, digest in record["inputs"].items():
+        assert sha(D / filename) == digest
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            A["report"](
+                D / "progress-114-s86b.json",
+                D / "sweep-114-s86b.json",
+                D / "s86b-status.json",
+                Path(folder),
+                [D / "s50index-receipts.json"],
+                D / "s83-arms.json",
+            )
+            == record
+        )

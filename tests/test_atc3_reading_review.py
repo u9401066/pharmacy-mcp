@@ -198,3 +198,51 @@ def test_s85_five_archived_pages_cover_all_new_arms_and_replay_follow_up():
             row["searches"] = []
     with pytest.raises(ValueError, match="Missing archived"):
         M["changed_pages"](old, sweep)
+
+
+def test_s87_all_new_pairs_retain_missing_abstract_and_suspect_units():
+    sweep = read(D / "sweep-114-s86b.json")
+    plan = M["changed_pages"](D / "sweep-114-s84b.json", sweep)
+    assert plan == read(D / "s87-plan.json")
+    changes = D / "reading-changes-s86b.json"
+    batch = D / "s87-plan-preflight.json"
+    follow = D / "s87-follow-preflight.json"
+    notes = D / "s87-notes.json"
+    queue = D / "triage-114-s86b.json"
+    screen = read(D / "s87-screen.json")
+    assert screen["counts"] == {
+        "added_pairs": 21,
+        "papers": 29,
+        "one_short": 9,
+        "states": {"hold": 1, "missing_abstract": 2, "reviewed": 26},
+    }
+    assert not screen["credit"] and not screen["clinical_transfer"]
+    assert set(read(batch)["current_sha256"]) == set(plan["reuse_searches"])
+    assert set(read(follow)["current_sha256"]) == set(
+        read(D / "s87-follow.json")["reuse_searches"]
+    )
+    rows = read(notes)
+    assert rows["822985"]["state"] == "missing_abstract"
+    assert "1–2 g/day" in rows["19060462"]["basis"]
+    assert rows["19060462"]["captures"][0]["state"] == "notice"
+    assert rows["36204393"]["captures"][0]["state"] == "preview"
+    assert rows["9040452"]["leads"][0][1] == "nitrendipine"
+    assert "獨立對照" in rows["9040452"]["basis"]
+    for pid in {r["pmid"] for r in read(changes)["changes"]}:
+        assert (
+            read(batch)["records"][pid]["abstract_sha256"]
+            == rows[pid]["abstract_sha256"]
+        )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        M["P"]["replay"](Path(folder), batch)
+        assert (
+            M["replay_follow_up"](Path(folder), changes, queue, follow, notes) == screen
+        )
+    assert screen.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, queue, follow, notes)
+    }
+    captures = {pid: r["captures"] for pid, r in rows.items() if r["captures"]}
+    assert (
+        M["follow_up"](read(changes), read(queue), read(follow), rows, captures)
+        == screen
+    )

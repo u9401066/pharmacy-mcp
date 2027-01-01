@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Compare archived trial arms](docs/atc3.md#s87) by PMID, abstract and component context. Flag simulations and possible comparator arms. Preserve missing abstracts, implausible units and unresolved publications.
+
 - [Separate inhalation devices and FEV1 measures](docs/atc3.md#s86b). Add seven studies across five pairs and bind the fenoterol HBr spelling to one verified Taiwanese registration. Evidence 2027.1.1.47.
 
 - [Select archived pages for changed pairs](docs/atc3.md#s85). Revisit all eight one-partner gaps and retain conflicting chlorambucil units in a phase I imatinib study.

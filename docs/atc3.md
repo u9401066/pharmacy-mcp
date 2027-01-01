@@ -2735,3 +2735,22 @@ python scripts/atc3_reading_review.py "$d/triage-114-s84b.json" --cache .cache/a
 開發環境執行 `python scripts/atc3_product_evidence.py lookup BC23074163`。由[台灣藥證](architecture/atc3/product-114-s86b.json)及 PMID 2105675 核對鹽型。每噴 100 微克加壓定量噴霧，三篇裝置相異、兩篇裝置未明。[第 7 節列出類別](architecture/atc3/product-114-s86b-review.json)，未具名對應這三個夥伴。不由共同途徑換算劑量。累計 239 份仿單收件，284 項具名對照含 27 項來源差異，排除差異後 38 席至少三項對照。
 
 另查 [azelaic acid 與 nadifloxacin](https://pubmed.ncbi.nlm.nih.gov/22103435/) 的局部刺激。四個比較只提供共同敘述，待核個別分數。[Ambroxol hydrochloride 與 loratadine](https://pubmed.ncbi.nlm.nih.gov/14512130/) 的三期交叉試驗，母藥和代謝物峰值方向不同。缺區間與明確合方錠數，不推定等效。
+
+## s87
+
+[分組閱讀差異](architecture/atc3/s87-arms.json)比對 s83 的索引。按 PMID、摘要雜湊、成分寫法、已有線索及已審夥伴找出 97/282 篇有變動的候選。185 篇無須因重複收件或席次缺額改變重讀。另有一篇離開篩選範圍，保留其 PMID。97 篇中有八篇需先分辨單方、合用及對照，一篇先核對是否為模擬，其餘 88 篇需人工查看分組。62 篇帶有比較語句，屬重疊提示。提示不能自動決定合用關係。
+
+[五頁歷史收件](architecture/atc3/s87-plan.json)涵蓋 21 筆新藥對線索的 18 篇研究。[逐篇追查](architecture/atc3/s87-screen.json)另含九個只差一位的成分、模擬與維生素試驗。29 篇中 26 篇有判讀、兩篇缺摘要、一篇保留警示。298/459 不變。
+
+- [9040452](https://pubmed.ncbi.nlm.nih.gov/9040452/) 的 nitrendipine 是另一組，用 reserpine 和 clopamid 的組別才是合用。第七週起有選擇性調整劑量。
+- [42534727](https://pubmed.ncbi.nlm.nih.gov/42534727/) 未分析 CATS 的實際結局。[31142242](https://pubmed.ncbi.nlm.nih.gov/31142242/) 為試驗方案。不能用模擬或方案補臨床分母。
+- [19060462](https://pubmed.ncbi.nlm.nih.gov/19060462/) 的 colchicine 劑量單位可疑。未取得原表，停止劑量推論。[822985](https://pubmed.ncbi.nlm.nih.gov/822985/) 只有題名線索。
+- [36204393](https://pubmed.ncbi.nlm.nih.gov/36204393/) 有兩單方及合用組，但 147 人中 53 人死亡、八份檢體損壞，86 人進入最終分析。需區分組內標記變化、組間差異和存活結果。
+
+在具有本機原始收件的開發環境重播，保留原始檔於暫存區。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_control_arms.py "$d/progress-114-s86b.json" "$d/sweep-114-s86b.json" "$d/s86b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json" --previous "$d/s83-arms.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s86b.json" --cache .cache/atc3 --preflight "$d/s87-follow-preflight.json" --changes "$d/reading-changes-s86b.json" --notes "$d/s87-notes.json"
+```

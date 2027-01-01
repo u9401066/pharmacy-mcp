@@ -1,0 +1,7421 @@
+{
+  "scope": "arm_reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s86b",
+  "inputs": {
+    "progress-114-s86b.json": "8a4483c51a0cba048187105ba02979537a3c945337ef46f577ede4add4c956dd",
+    "sweep-114-s86b.json": "d924d059c7cf9e74ef6c8f5f4eb77f3d9731099224869ac7ef33e8c44d839730",
+    "s86b-status.json": "d464f5050e4c3fb713474aa81281508c27f5720a588754b1e990cb009107df3a",
+    "s50index-receipts.json": "88decab8935b84d9d3c8a1c589ee3202c1a28167c7488380706cc90831f78a9e",
+    "s83-arms.json": "2da6b6a025f94af9ec205ee8e4ea6829308fef1eb49ecb56c1a8c8f7717788a6"
+  },
+  "counts": {
+    "papers": 282,
+    "names": 52,
+    "by_context": {
+      "already_curated": 11,
+      "new_context": 218,
+      "prior_lead": 59
+    }
+  },
+  "papers": {
+    "10099942": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "ZINC GLUCONATE": {
+          "seats": [
+            "A12C-1"
+          ],
+          "terms": [
+            "zinc gluconate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-zio-clinical"
+      ],
+      "abstract_sha256": "13e9254094a2c4b5bd8b2609278369dd1f05a76f3c376784c2adb79f2b4da12e"
+    },
+    "10218041": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "FLUOCINONIDE": {
+          "seats": [
+            "D07A-3"
+          ],
+          "terms": [
+            "fluocinonide"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "miconazole"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s32-clobetasol-add"
+      ],
+      "abstract_sha256": "f1b527b525461568bcb62919152353bb4496786800c33851f2010ceb8d62d93f"
+    },
+    "10445538": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "BISACODYL": {
+          "seats": [
+            "A06A-3"
+          ],
+          "terms": [
+            "bisacodyl"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s80-bisa"
+      ],
+      "abstract_sha256": "e176ce94c58e9ae171d57b70ea427f0361f7628fe915c9c671edf04f2494ca6a"
+    },
+    "10509849": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "terms": [
+            "tinidazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-tin-clinical"
+      ],
+      "abstract_sha256": "d9d56b03fc419cf323a3f587469780bb54a5c3aac113d9bb9ef97011b50f5dcb"
+    },
+    "10759665": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "terms": [
+            "tinidazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-tin-clinical"
+      ],
+      "abstract_sha256": "06ebc49821438bab0c7e367764ce6cbf25efd9d15b1e6ba17a558fb5ab296a0b"
+    },
+    "10840422": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "terms": [
+            "mitomycin c"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "bacillus calmette-guerin"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s80-bcg-add"
+      ],
+      "abstract_sha256": "7ab180565d9f0263e9773766f8824c4431b80749d9e303b45db49b14ad7a8c39"
+    },
+    "11008052": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-pa-ket",
+        "s84-pa-other"
+      ],
+      "abstract_sha256": "21732a4e9883094e066cba7463c5db16688abcd91f8fa0f6f6af7423487fe546"
+    },
+    "11019835": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s38-fil-mot"
+      ],
+      "abstract_sha256": "5a9c859f22752b1e934ae550253729541a37c88e5f8d7dd0e2be34833740cfe5"
+    },
+    "11054327": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "ketorolac tromethamine"
+          ]
+        }
+      },
+      "searches": [
+        "s47-pred-acet",
+        "s84-pa-ket",
+        "s86-pred-io"
+      ],
+      "abstract_sha256": "47f24e6ed097b9d2503d0cbe86a8b5707a6aecc211c8f007f8a55dee281296db"
+    },
+    "11114313": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl"
+      ],
+      "abstract_sha256": "4f93c66bb0f124518107226b6a6478ab9983348a7e40748ede6111d338db10f4"
+    },
+    "11231772": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "terms": [
+            "fluorometholone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-fml-pres",
+        "s47-fml-bp",
+        "s47x-fml-cornea",
+        "s47x-pred-fml"
+      ],
+      "abstract_sha256": "ec66a1e7e7143c5e656ef58b9006aa0d16d56221e012c14910980bf6f3ef4e11"
+    },
+    "11334057": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s53-filg"
+      ],
+      "abstract_sha256": "371dd134f8343b1e6104e00d3c14ec3fcf883309679a35ebf6acc6b042a190e4"
+    },
+    "11489570": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "terms": [
+            "fluorometholone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-fml-pres",
+        "s47-fml-bp",
+        "s47x-fml-cornea",
+        "s47x-pred-fml",
+        "s86-fluoro"
+      ],
+      "abstract_sha256": "0bf65320a0ce92bc141667b2de3f72038ba4a6a552d9ae7a3a1dc254ca938213"
+    },
+    "11502768": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s24-thyroid"
+      ],
+      "abstract_sha256": "bf2a872a6820415e1db6178c22d211947aa78579e49c7393a18db700523f5313"
+    },
+    "11504743": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "a3bca2705cc2c6b143d2a3de47500f9e4bb08af29c7d4311007ce63df90ab121"
+    },
+    "11560559": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "terms": [
+            "mitomycin c"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s27-mitomycin-c"
+      ],
+      "abstract_sha256": "02c2e9ace3182fb1049e868d8b9341bd13eb3c6737f5e3be9711bdca03a918c7"
+    },
+    "11701404": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "terms": [
+            "azelaic acid"
+          ],
+          "needed": 1,
+          "existing_leads": [
+            "isotretinoin",
+            "minocycline"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s14-minocycline",
+        "s82-aze",
+        "s86-azelaic"
+      ],
+      "abstract_sha256": "28b1fd3cbb9f6066dea018260dd46ab962b93135eea7d3828aa52a8b69f9ea22"
+    },
+    "11906496": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "TEICOPLANIN": {
+          "seats": [
+            "J01X-1"
+          ],
+          "terms": [
+            "teicoplanin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-ter-clinical"
+      ],
+      "abstract_sha256": "e0660825a73a302ee79e9c296a1c6487db8c8a1571d1139d4f56c4fbeb5661eb"
+    },
+    "11910567": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "cyclosporine",
+            "tacrolimus"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s37-albumin-drug"
+      ],
+      "abstract_sha256": "8555c125760916a0340ce0be7d87d17c9517120c3c4d32df53e16a1f6e7bf62c"
+    },
+    "11992180": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FLUOCINONIDE": {
+          "seats": [
+            "D07A-3"
+          ],
+          "terms": [
+            "fluocinonide"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-taz-form",
+        "s43-taz-irrit",
+        "s43-taz-other-redo",
+        "s66-bd-irrit",
+        "s66-bd-other2",
+        "s66-bd-taz",
+        "s82-beta"
+      ],
+      "abstract_sha256": "c8a56e806a36c41dadaab8d1f5f1332a2142c092b3737fc9f4ccdb730511cfef"
+    },
+    "12425542": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "terms": [
+            "tinidazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-tin-clinical",
+        "s48-tin-pk"
+      ],
+      "abstract_sha256": "856f9e4fe3aee51b2727a4fbf49a2c5ea2c23baff21c3db6f5661be39345be88"
+    },
+    "12636878": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s38-fil-g"
+      ],
+      "abstract_sha256": "533645e33a7fb37f96dae3933c7f1ff8c3b993dedb9b22e1fd44d951564b34e0"
+    },
+    "12684649": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s38-fil-g"
+      ],
+      "abstract_sha256": "eb204218dc7e7584e09cf2a6ea21bffcb1ccd2e21686855b860a4014fce4cc8e"
+    },
+    "12738151": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "METHYLERGONOVINE MALEATE": {
+          "seats": [
+            "G02A-2"
+          ],
+          "terms": [
+            "methylergonovine maleate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s78-ergot"
+      ],
+      "abstract_sha256": "f720413f94f6c6b2cadb402a87627c86e7412182bece337d2d9df8ff5b812c75"
+    },
+    "12798881": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "METHYLTESTOSTERONE": {
+          "seats": [
+            "G03B-2"
+          ],
+          "terms": [
+            "methyltestosterone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s30-methyltestosterone-pk",
+        "s39-andro-challenge-redo",
+        "s39-andro-oral",
+        "s53-ch-10",
+        "s53-ch-11"
+      ],
+      "abstract_sha256": "39e8fed449b52c77b2c887a4da99f3a0ef56cbb56a20767d827e861e162fd3f3"
+    },
+    "12799982": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "d6a79b53c9725f54c8289e958b094a8daf982fedb4e7bfa47ff78a9e5e8b476f"
+    },
+    "12898306": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "dd87a8095cb0cc88a3cb03293c416c3e39004ebfd064a7b8a99434f4ad3f9b4e"
+    },
+    "12969089": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "terms": [
+            "tinidazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-tinidazole-pairs"
+      ],
+      "abstract_sha256": "20e0c8c3d7d68c519ccccb9abe73ed527fa172a66dfc46007e2a562622dae839"
+    },
+    "1444292": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "terms": [
+            "nystatin"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "ampicillin",
+            "gentamicin"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-nyst"
+      ],
+      "abstract_sha256": "d0f59182d3542d1eaf0afebfb57ad6da6b4b26c26d914bfcfd8217e81feac408"
+    },
+    "14512130": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AMBROXOL HYDROCHLORIDE": {
+          "seats": [
+            "R05C-2"
+          ],
+          "terms": [
+            "ambroxol hydrochloride"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "loratadine"
+          ]
+        }
+      },
+      "searches": [
+        "s86-ambro"
+      ],
+      "abstract_sha256": "ff890f8cf0f6f135e28c1becc66e02d4caa292e41df7f0c1f1e2011828cdfd49"
+    },
+    "14668283": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "cc67bde96c687fd1dbed711cbe44942d442b3d42a34041cc8e9ccb5bbdc484be"
+    },
+    "14678375": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BETHANECHOL CHLORIDE": {
+          "seats": [
+            "N07A-1"
+          ],
+          "terms": [
+            "bethanechol chloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s31-bethanechol-acid"
+      ],
+      "abstract_sha256": "58d63e4ead9fdfcedfecad3e0317cdf2994a1b4ff2500d8291d596027c19a2e6"
+    },
+    "14701947": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "terms": [
+            "tinidazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-tin-clinical"
+      ],
+      "abstract_sha256": "9604203862c697d91e0d69c4d75ffb32a4e66f5d3ffdeceeb2e0a7b881cae7d7"
+    },
+    "14706012": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "BETHANECHOL CHLORIDE": {
+          "seats": [
+            "N07A-1"
+          ],
+          "terms": [
+            "bethanechol chloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s31-bethanechol-acid"
+      ],
+      "abstract_sha256": "44760647e4e3452c42285f449f7f7d14a89bbb158333da94c6db3614a406051a"
+    },
+    "147656": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s27-cyproterone"
+      ],
+      "abstract_sha256": "00b9210307fd8d4810f868cc2594341b92e486ba7db0e450d8812e759918ee31"
+    },
+    "15126543": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "METHYLTESTOSTERONE": {
+          "seats": [
+            "G03B-2"
+          ],
+          "terms": [
+            "methyltestosterone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "G03B-1",
+        "s30-methyltestosterone-pk",
+        "s53-ch-11"
+      ],
+      "abstract_sha256": "c6dd08dcc188718f45a19b98a9afdbf544cc7c227582f020163b3e1fa8156b74"
+    },
+    "15370247": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "theophylline"
+          ]
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe"
+    },
+    "15372199": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "BOTULINUM TOXIN TYPE A": {
+          "seats": [
+            "M03A-1"
+          ],
+          "terms": [
+            "botulinum toxin type a"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-bot"
+      ],
+      "abstract_sha256": "338f421fc1238fd8b9c10febd61a6c0f83b5ff95114643efbbfcd48c3e57e948"
+    },
+    "15596745": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-albumin"
+      ],
+      "abstract_sha256": "2e2c70d0716574375327fe1eaa70a3e1745370b3c6ebc47a0533795a458ad081"
+    },
+    "15716710": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "angiotensin ii",
+            "hydrochlorothiazide",
+            "losartan",
+            "ramipril"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "q3-hydrochlorothiazide",
+        "q3-ramipril"
+      ],
+      "abstract_sha256": "77e62f1e488eced538304b06bfa564030707b1cf5315c675fdfe1c59ae4dee10"
+    },
+    "15828904": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-calcitriol-renal",
+        "s48-ag-clinical"
+      ],
+      "abstract_sha256": "8eba8f51ee35b4d6825802663a1b18eaafaafc8bce75d7890fdfaa1c6ea0301a"
+    },
+    "16037752": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "METHYLTESTOSTERONE": {
+          "seats": [
+            "G03B-2"
+          ],
+          "terms": [
+            "methyltestosterone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s39-andro-challenge-redo",
+        "s53-ch-10",
+        "s53-ch-11"
+      ],
+      "abstract_sha256": "3643ce721daaddf4e19eba898e1016bba3771b1301cf1c6cb05a102e3383f64d"
+    },
+    "16321186": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-ag-pk"
+      ],
+      "abstract_sha256": "fa40d0a188c076c9add1751ae7aea14cb69c3780aab7de21769e2e92e042c7b1"
+    },
+    "16336883": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "BOTULINUM TOXIN TYPE A": {
+          "seats": [
+            "M03A-1"
+          ],
+          "terms": [
+            "botulinum toxin type a"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "lidocaine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-bot"
+      ],
+      "abstract_sha256": "fe9fd70dda8f537b39c126384049ded2917f0c189eb335debad2f88ab7747dcb"
+    },
+    "16369892": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "7ec59b7219d5847a98f1a92dcacb7142f013d28b9b96e313d6b5e978d8822c53"
+    },
+    "16476804": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "MIDODRINE HCL": {
+          "seats": [
+            "C01C-1"
+          ],
+          "terms": [
+            "midodrine hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s20-pyridostigmine-bromide",
+        "s26-midodrine",
+        "s31-pyridostigmine-combo",
+        "s49-mid-cu",
+        "s49-mid-press",
+        "s86-mid"
+      ],
+      "abstract_sha256": "4886e96b1832d935be351b7f33112ddfe7d3cfca559046c004d8e3f152ca02ed"
+    },
+    "16552809": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-albumin"
+      ],
+      "abstract_sha256": "57ad92f8634c73a7d1746238c899e21ee84f18c32a7675b93b0bcf99e3f1fbc1"
+    },
+    "16585987": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-pim",
+        "s86-pim"
+      ],
+      "abstract_sha256": "500615305439959eff39ac0726cb95cf55b47a633efdf057d5720f1bb02c9c72"
+    },
+    "16622259": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "docetaxel",
+            "etanercept"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s53-filg"
+      ],
+      "abstract_sha256": "4c535a7a84d8bf5680fa2890b478a3eb81a0fb6e0e041957afc06e7f519711a0"
+    },
+    "16872244": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "UBIDECARENONE": {
+          "seats": [
+            "C01E-1"
+          ],
+          "terms": [
+            "ubidecarenone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "C01E-0-follow"
+      ],
+      "abstract_sha256": "0f61c74ebaaf4714eec478ff7cddece5f450ebe52ab651f4617b9bbfdefb467a"
+    },
+    "1700077": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "2b833c2f0b8c51c617492b90b1e27e5abd9acf50c51255c559cf5a5cdc74f874"
+    },
+    "17107904": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "dexamethasone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "2896ae431978cc2b7783c333024e433e463cf2e22dfddbf78b7f9f6c2b6da345"
+    },
+    "17216477": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "alendronate"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "0b390351ccfd6c57fd93343da98f2cb68e5b3446f4bfcd2170d8cb927b36c203"
+    },
+    "17300303": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s36-albumin-iv"
+      ],
+      "abstract_sha256": "df0642e128e0c94b7596bd36cb33b2c2ebd4d222c6bf15c5fcc00646a597ea35"
+    },
+    "17377388": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-pim"
+      ],
+      "abstract_sha256": "99a9d2c90599e927745e4a09077ff2656a2f748a40aa0a29757993e88742476f"
+    },
+    "17420513": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "prednisolone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "00bdf9a0a46b341a74bfaed24ae9ed7a9b93ee5888b4361e2c50a420813d4785"
+    },
+    "17430381": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BOTULINUM TOXIN TYPE A": {
+          "seats": [
+            "M03A-1"
+          ],
+          "terms": [
+            "botulinum toxin type a"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-bot"
+      ],
+      "abstract_sha256": "0ca3e215f868d55470e106175984ac3407fc5a3f5036eca0f396a80420fe7891"
+    },
+    "17566091": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s42-thyrotropin"
+      ],
+      "abstract_sha256": "113ad8f0b51fd290115e7ec0f39f0733dee6c0ce2f9647a7172aeb4ebddf5a60"
+    },
+    "1781807": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMPHENICOL": {
+          "seats": [
+            "J01B-1"
+          ],
+          "terms": [
+            "thiamphenicol"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "cefadroxil",
+            "doxycycline",
+            "erythromycin"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "J01D-2",
+        "s13-acetylcysteine"
+      ],
+      "abstract_sha256": "6276269fcda892ab414320c08775d32cefbed8cf2cdc74a88c0193f455835c71"
+    },
+    "17854237": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "HYDRALAZINE HCL": {
+          "seats": [
+            "C02D-1"
+          ],
+          "terms": [
+            "hydralazine hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "r9-isosorbide-dinitrate",
+        "s26-hydralazine",
+        "s82-hyd",
+        "s86-hydra"
+      ],
+      "abstract_sha256": "62e7dd40f1520e42dbccf5646afa3af770e73c57ee82cf2db4b4a229cce5135d"
+    },
+    "18219181": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "raloxifene"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "4a8932f773929d9b79a5ea0b70590dc69b48a10f3fd5a8de1a672c545e8188f8"
+    },
+    "18261575": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "alendronate"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "4071576ad512dca2f3b3397f7e20348d35ec27bd281924b700f1e7bd81a061e4"
+    },
+    "18422779": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "prednisolone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-chl-pk",
+        "s86-chl"
+      ],
+      "abstract_sha256": "585b6d67458cd981c336758655b018b262a08103a4ca0bdbd70d201ab576c36f"
+    },
+    "18458207": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ESCITALOPRAM (AS OXALATE)": {
+          "seats": [
+            "N06A-2"
+          ],
+          "terms": [
+            "escitalopram oxalate"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s19-escitalopram-salt",
+        "s82-esc",
+        "s86-esc"
+      ],
+      "abstract_sha256": "aedf3f271609fde0c9351d08fc002b813d4bae7df3b2ece1a9d59aed3d17d7ae"
+    },
+    "184771": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NEOMYCIN (SULFATE)": {
+          "seats": [
+            "J01G-3"
+          ],
+          "terms": [
+            "neomycin sulfate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s52-neom-inh",
+        "s54-neo-com2",
+        "s70-neo-contact"
+      ],
+      "abstract_sha256": "6b57b6ef3155e7b79f1ae8e1aeaa76793cfffa599ef6ab502cc3e5d746de4e80"
+    },
+    "18560873": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BETAMETHASONE SODIUM PHOSPHATE": {
+          "seats": [
+            "S01B-2"
+          ],
+          "terms": [
+            "betamethasone sodium phosphate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        },
+        "NEOMYCIN (SULFATE)": {
+          "seats": [
+            "J01G-3"
+          ],
+          "terms": [
+            "neomycin sulphate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s25-neomycin",
+        "s29-neomycin",
+        "s52-neom-inh",
+        "s80-neo",
+        "s86-beta"
+      ],
+      "abstract_sha256": "248ece0aec76ec5c54cb6f7db58335ddce00117cbb7411cbf9da81722aa914e6"
+    },
+    "18599019": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s47-pred-acet",
+        "s84-pa-ket",
+        "s86-pred-io"
+      ],
+      "abstract_sha256": "b72aeb982ff6c068e56e578323086fc4da3e5957188a0b7cc6dd0ef32b50f236"
+    },
+    "18608735": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-pim",
+        "s86-pim"
+      ],
+      "abstract_sha256": "d49491cfd24293f0a8cefd17125a0e1a7fefa8327e224bfb981f11b64b964b00"
+    },
+    "18611626": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "TEICOPLANIN": {
+          "seats": [
+            "J01X-1"
+          ],
+          "terms": [
+            "teicoplanin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s50-teic-drug"
+      ],
+      "abstract_sha256": "29410edca024e5259caa069e243dca848dc50b40f6ac128a9872bbc8e9a1474e"
+    },
+    "18840235": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HYDRALAZINE HCL": {
+          "seats": [
+            "C02D-1"
+          ],
+          "terms": [
+            "hydralazine hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s26-hydralazine",
+        "s82-hyd",
+        "s86-hydra"
+      ],
+      "abstract_sha256": "a41aeda533d1db41697c47e31ccd37e2d3a9a0d4edbdabce38f0406215217f2e"
+    },
+    "19031508": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-ag-clinical"
+      ],
+      "abstract_sha256": "0b7bd51b2b6fe529987df1e42be8b3f951f4eb9dd0206eb2ad9ba672fbac75a9"
+    },
+    "19060462": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "colchicine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-pim"
+      ],
+      "abstract_sha256": "22a6b40c23b41706a3f0a6a96b634ecaf5a71687f133113d76588b6d8dec2864"
+    },
+    "19137905": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ESCITALOPRAM (AS OXALATE)": {
+          "seats": [
+            "N06A-2"
+          ],
+          "terms": [
+            "escitalopram oxalate"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s19-escitalopram-salt"
+      ],
+      "abstract_sha256": "7bbf093afb76239896405220eea86954102e4ec935a867a838a4f5ab774612b2"
+    },
+    "19142668": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s28-albumin-diuretic",
+        "s48-ald-clinical",
+        "s48-ald-pk",
+        "s86-albumin"
+      ],
+      "abstract_sha256": "13121412d9e6aa9f7d33a2f1faa4a2d66f663936598aecfad10485fb4d206aa3"
+    },
+    "19155581": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "a448013273e7e7b489fd3e884bdfa51ffcea1a62ab49fb8bc70265acd4271f26"
+    },
+    "19241773": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "terms": [
+            "mitomycin c"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        },
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s47-pred-acet",
+        "s84-pa-eye",
+        "s84-pa-ket"
+      ],
+      "abstract_sha256": "78fc5184f9ab8190138b43232a9cfd9cd75f14827e76b1562e4f96139708305c"
+    },
+    "19527501": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "A11C-1",
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "7bb04d7e3c467a19a0f51d42f12828ba43b52efb3b6e9e3983a76330000e0072"
+    },
+    "19548434": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s35-estazolam-psych"
+      ],
+      "abstract_sha256": "4bf66af19080205d61be015b215ea4bd964b545e2885e1905399272427a1c398"
+    },
+    "19588640": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "terms": [
+            "azelaic acid"
+          ],
+          "needed": 1,
+          "existing_leads": [
+            "doxycycline"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-aze",
+        "s86-azelaic"
+      ],
+      "abstract_sha256": "4cbdaf11efbe2fef6da6bd83d415847fc47b6b06b51d9a3ae26e8d6b3a4f5396"
+    },
+    "19646090": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "SULFADIAZINE": {
+          "seats": [
+            "J01E-3"
+          ],
+          "terms": [
+            "sulfadiazine"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "trimethoprim"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s19-sulfadiazine"
+      ],
+      "abstract_sha256": "dd8235f152d20ccb96ade56745579478bf0e0f13087d39ecefcb79cb2bcdaf47"
+    },
+    "19657590": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "raloxifene"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "63b20794e7f71749201cbecbfa2ba5d2120a321e2bfad2c6125aba74ccc656df"
+    },
+    "19706089": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-pim",
+        "s86-pim"
+      ],
+      "abstract_sha256": "252d318edc15b80636779fe9be52114d9239a681305952a8a84e3162600199f3"
+    },
+    "19731994": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "10f60997109e505be5df10fef7cadbc6878560e6ba3269d17fe61f816397cede"
+    },
+    "19789949": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s25-pyridoxine-chemo"
+      ],
+      "abstract_sha256": "40cbc213de99c11d498ae762fa48dca0f102e53f8fd733a9e3811f987569521a"
+    },
+    "19894330": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "9f2bd4c6591302fcc1f0f7d712d8b2548b10ce47afc4fc0b56ba38ee2b21998c"
+    },
+    "20070643": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "a778d160420389b8cd94bcb98b875c69f1a16cefa65c9f3f8d33364e92984735"
+    },
+    "20394491": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-pim",
+        "s86-pim"
+      ],
+      "abstract_sha256": "83700447a747ae9eda91aa680d70fcbe072a1130f971c9f804e538a3bafe769c"
+    },
+    "20394495": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "terms": [
+            "azelaic acid"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "erythromycin"
+          ]
+        }
+      },
+      "searches": [
+        "s14-azelaic-acid",
+        "s82-aze",
+        "s86-azelaic"
+      ],
+      "abstract_sha256": "526855c4a74e8c836243691bc3d4e0f92cff3d20fbddb74fea734b37140559c5"
+    },
+    "2049311": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "3f3032c05f4f1abca3495e3b772d051740ee9484e8cd49227f297ed37a24e92c"
+    },
+    "20531202": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "terms": [
+            "fluorometholone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s47-fml-kin"
+      ],
+      "abstract_sha256": "c841add052c9188e7b37845c664a2368b930b259aa4f9b6e4c2d13f8f94593aa"
+    },
+    "20930431": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-ag-clinical"
+      ],
+      "abstract_sha256": "7288abe567fbae2154e7d9b8bfa9fca273838d7d258acf278c2651e6fb5c0121"
+    },
+    "20961422": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "SOMATROPIN": {
+          "seats": [
+            "H01A-1"
+          ],
+          "terms": [
+            "somatropin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s36-rhgh-interaction",
+        "s50-glu2-int"
+      ],
+      "abstract_sha256": "3ee5dc6b592a0068e388fb2cb87e4a8976506ff80c063100be45bdea71be3019"
+    },
+    "21029610": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-ag-clinical",
+        "s48-ag-pk"
+      ],
+      "abstract_sha256": "fac6af22d396998d8fcf1c58a369b3755c5f99878683cb644decf6660ebe89f8"
+    },
+    "2138684": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "31ddcae093b939f8a7b0a1d50be3abaa1c53d16b40a299fe60d28dba97fd2d62"
+    },
+    "21554143": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "alendronate"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "6509ccc9199c60594eb7768bee1f2d45e50183cb2c0fa991455feb75c38d68e9"
+    },
+    "21904634": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FUSIDIC ACID": {
+          "seats": [
+            "D06A-1"
+          ],
+          "terms": [
+            "fusidic acid"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s80-fus"
+      ],
+      "abstract_sha256": "39f3a4134020c895e32d61a5ead33b0adeb58d4455a6c3859ce2825f76614324"
+    },
+    "22103435": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "terms": [
+            "azelaic acid"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "nadifloxacin"
+          ]
+        }
+      },
+      "searches": [
+        "s43-adap-irrit",
+        "s44-ada-irrit",
+        "s44-ada-irrit2",
+        "s44-ada-nad",
+        "s44-aza-irrit",
+        "s86-azelaic"
+      ],
+      "abstract_sha256": "8ef7eb6ff5ff7851e9e5edbf10d837aca2d626444bbc413ce7eeb5d9b6a4426d"
+    },
+    "22130786": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "0c7a67a0ff76f666869e0d460149ad2ce131dab866abe735abb381e9b93c0741"
+    },
+    "22135737": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "3f454f6d583b37cfddb5c10c26b3e338b5a6e9e48a5a94c04f58c1a4a0392518"
+    },
+    "22231921": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "pyridoxine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-thia",
+        "s86-thiam"
+      ],
+      "abstract_sha256": "ebfaa2a2377c297d2a8fbb0e425db85a5f012b6068ce6c1f38abc446014fdcfd"
+    },
+    "22336361": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-thiamine-arms"
+      ],
+      "abstract_sha256": "f5955871ce33b65dc7b7061a2aadb3baff5ef8d2e154e8e858087479c8d11723"
+    },
+    "22574377": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "TRAZODONE HYDROCHLORIDE": {
+          "seats": [
+            "N06A-1"
+          ],
+          "terms": [
+            "trazodone hydrochloride"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s12-trazodone",
+        "s24-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s51-traz-ace",
+        "s70-tr-combo",
+        "s70-tr-hcl-zh",
+        "s70-tr-pe",
+        "s80-traz",
+        "s86-traz"
+      ],
+      "abstract_sha256": "445c66e31e63442618b5dba5c1ddb103e904def948307bccf285222ad7afb5dd"
+    },
+    "22577172": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s42-thyrotropin"
+      ],
+      "abstract_sha256": "404422d63d4fe9b9c05ee45bf0bc226a2d03b48b93d1625483168af4873f5acc"
+    },
+    "2273080": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PRAZOSIN (HCL)": {
+          "seats": [
+            "C02C-2"
+          ],
+          "terms": [
+            "prazosin hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s49-pra-press",
+        "s55-pra-2",
+        "s82-hyd"
+      ],
+      "abstract_sha256": "0c5a0d3a9b1dca2ff9b3a3646ccacd712e6077771c746dd885a3f1bc10bb74ed"
+    },
+    "22917636": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "BISACODYL": {
+          "seats": [
+            "A06A-3"
+          ],
+          "terms": [
+            "bisacodyl"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s80-bisa"
+      ],
+      "abstract_sha256": "c0ab668b97d6e116debdd1274e90660370826e1a76ff2d52eef70380938cbc01"
+    },
+    "23011911": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "terms": [
+            "mitomycin c"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s50-mit-int"
+      ],
+      "abstract_sha256": "62598d9e41001c8fcc2a87ec97e40837e997b2da67be5088c9c3f28e5fbd6c1f"
+    },
+    "23082701": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s19-entecavir"
+      ],
+      "abstract_sha256": "94d978545ffde88649d4d434b0e1f7b23321b844286fd309df9948a987113806"
+    },
+    "23091097": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "8eed7de351968a7bdb47de7ed16b3587001f2c6bbbceed7da1a2536073c47bec"
+    },
+    "23290037": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AMBROXOL HYDROCHLORIDE": {
+          "seats": [
+            "R05C-2"
+          ],
+          "terms": [
+            "ambroxol hydrochloride"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-ambro"
+      ],
+      "abstract_sha256": "0a6e6a833f2cfad774086e25ffa76f9b5b104a4c2e7de955aafea0b2e7119692"
+    },
+    "23467055": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BIFONAZOLE": {
+          "seats": [
+            "D01A-1"
+          ],
+          "terms": [
+            "bifonazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        },
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-urea-antif",
+        "s43-urea-top"
+      ],
+      "abstract_sha256": "83ea57f943738d7258762adec28a87c14a47df0f95f29266a7e30bca609d77ce"
+    },
+    "23526240": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "dae81bd8d53952bf1ae0f7a799f091e443a9173b6c7d9a360adcf507a48ac9b7"
+    },
+    "23683600": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "teriparatide"
+          ]
+        }
+      },
+      "searches": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "s82-den"
+      ],
+      "abstract_sha256": "d0f016aa204ddf4c7e2a1adf0d303cfd02c8438e34d7804c9f37034dc542700d"
+    },
+    "23778476": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-pa-eye"
+      ],
+      "abstract_sha256": "a9351c0c5b6b2498fbf624e34cf16d2117a1c0dbe235898169b81eca668ba697"
+    },
+    "23865053": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "terms": [
+            "fluorometholone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-fluoro"
+      ],
+      "abstract_sha256": "3e14d7c283081766de50437ed287d4ccfc49c4bce5c0b32b4cb15dd17f8ec8ce"
+    },
+    "23952962": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "terms": [
+            "nystatin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-nyst"
+      ],
+      "abstract_sha256": "0ebe64f3cbb65473a12180e493f5c58fb0fe6dad74d7e39ef306134888a02754"
+    },
+    "24048793": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "3c373d7af3934a5d0a5a70fdec5b04e300bc4ec87797eace84c0e9f9182147ab"
+    },
+    "24159338": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-est"
+      ],
+      "abstract_sha256": "4bed00606cd42cedc28edc6af0bcd89e1e87144fe56d329ce14eadc84eb040b2"
+    },
+    "24332919": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "mannitol"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s20-mannitol"
+      ],
+      "abstract_sha256": "ac5113ca402c1f4d9924c6685d500d4d7154e6987d613f067b1a4198f7959972"
+    },
+    "24401022": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "b2472eb57d5347171c9619ceccef3c4a6686e7ccdeb73e491844c51b8f5aa2fd"
+    },
+    "24438951": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "terms": [
+            "azelaic acid"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-azelaic"
+      ],
+      "abstract_sha256": "a68b813b64609fc384bec18d4c2c128af43650089569ee647f783bf0af2fd8d1"
+    },
+    "24517156": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-kin",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "s82-den"
+      ],
+      "abstract_sha256": "0bd1bccac43b30463d7576939b8080ed8d2d7d9784eef96af22a0a21460c0c30"
+    },
+    "24638841": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "d03c5f490ce4b8aa0d5cb14946519b0570b202d31d19af3b0db795a54b775dcf"
+    },
+    "24668309": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "A11C-1",
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "63ed782d5d5da1be0f46b8f94c3f3c643c097ade49d8bb4c4bbbfd6e2680c5a9"
+    },
+    "24824310": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "e5e4360bb9f4205a655774111b50528f4c39cd7310c62bbf32d23bfd1798a949"
+    },
+    "24875654": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-estazolam-drug",
+        "s86-est"
+      ],
+      "abstract_sha256": "56d018f6d72a38474e93a917554d6c199b2dbf2f408c2a0d5c0b68e0c666f01d"
+    },
+    "24942322": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s53-deno-1"
+      ],
+      "abstract_sha256": "0b2d41e8672cca20c107cb689a42b7370b4a0ce83e1b1bab7c76cb86e4127270"
+    },
+    "25043459": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s21-denosumab",
+        "s33-denosumab-anabolic",
+        "s82-den"
+      ],
+      "abstract_sha256": "bc53cd18e172dd39f275c428ded9c809830d3e66283d2255b74585bb5bb6d9ea"
+    },
+    "25212256": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "FUSIDIC ACID": {
+          "seats": [
+            "D06A-1"
+          ],
+          "terms": [
+            "fusidic acid"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s80-fus"
+      ],
+      "abstract_sha256": "2020ebb9ddf56c07f7c48fb4a863ed3fc88f02c5894eaed72af43bf874b19b84"
+    },
+    "25293363": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s38-fil-cd"
+      ],
+      "abstract_sha256": "c62c9cf3b263069e6ab873955da073d0c357f48ca36783e6bcc9655aefd9e6f3"
+    },
+    "25488384": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "terms": [
+            "mitomycin c"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s80-bcg-add"
+      ],
+      "abstract_sha256": "31ed2cc10ccbfa630a6205e07a07899109c46ac2d137c9cc147036a59017dee3"
+    },
+    "25804839": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "prednisolone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "4080890ea1293ba5b03f244014d0858feeedea70b928aabcc94ee6869e4140ff"
+    },
+    "25882396": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "4f541d7e2784cd299fd70bd475f9d81d434cfa5ce5478e143e5661e2de568b50"
+    },
+    "25960879": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-albumin"
+      ],
+      "abstract_sha256": "5d5a1762096095fe67e134303983d586ad04e05e57293a201472380c1750b547"
+    },
+    "26144908": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-kin",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "s82-den"
+      ],
+      "abstract_sha256": "178d2bc50cc0ca4957649c7e35cf34ba40bad81d9b257a9aa9983eee8b3c2024"
+    },
+    "2615532": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "terms": [
+            "nystatin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-nys",
+        "s86-nyst"
+      ],
+      "abstract_sha256": "26698359c561d7fb72d522e8e14cf552c8f6a95cf9c0a404a78fbed31975d511"
+    },
+    "2646896": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-re-clinical"
+      ],
+      "abstract_sha256": "bb3a6d14d5bb3d20c6d0c960957778bdb72742609d098a4b93c89dca98514333"
+    },
+    "26480547": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s35-estazolam-psych",
+        "s86-est"
+      ],
+      "abstract_sha256": "cfe649e5d3b19755ca467e12e11db5994079f024d192776d434c79265bbd5c2d"
+    },
+    "26573188": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s19-entecavir"
+      ],
+      "abstract_sha256": "d2ce4083f0b20d1742ce8c084792421a730c3093cc8f694a457ec6c124821774"
+    },
+    "26846333": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "EPOETIN ALFA": {
+          "seats": [
+            "B03X-3"
+          ],
+          "terms": [
+            "epoetin alfa"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "roxadustat"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s20-epoetin-alfa",
+        "s38-epo-asco",
+        "s38-epo-hct",
+        "s38-epo-other"
+      ],
+      "abstract_sha256": "4b143032adb380bb21da2556a5dd7a7e25caef24994554a80e7bd393b694ea3b"
+    },
+    "26869679": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "MIDODRINE HCL": {
+          "seats": [
+            "C01C-1"
+          ],
+          "terms": [
+            "midodrine hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s12-midodrine",
+        "s31-midodrine",
+        "s49-mid-cu"
+      ],
+      "abstract_sha256": "a31e2c8543a07b04c5851bb1c39fcd616d5b9930ce3e370e24258ddbb97abdb2"
+    },
+    "26885528": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "6c964987c6db4d99f87e0c95749e1af0a3100dfee2d523a97be1bd1ab71f2443"
+    },
+    "26900146": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-anabolic",
+        "s82-den"
+      ],
+      "abstract_sha256": "9e405590f1f212c0fd5ae7b3a8aca66e168624ab28b59a138d14b32bae1c0e26"
+    },
+    "26964731": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s82-den"
+      ],
+      "abstract_sha256": "621b09576423cb8ad595077e2084a28da624981a1b43a41d36dfdfcb56bd3d80"
+    },
+    "27321490": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "SULFADIAZINE SILVER": {
+          "seats": [
+            "D06B-1"
+          ],
+          "terms": [
+            "sulfadiazine silver"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-sulfa-t"
+      ],
+      "abstract_sha256": "b5a4126f5f6ca48acd11bdb01a6f42519d0e827c4577ac48f14c7f19d847fde8"
+    },
+    "27346746": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "264928cf5d8ea64afb462968a955d9d641d99645e3b79afffe903342fd32ddec"
+    },
+    "27463490": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "acadb28d6ef1d1d4042a6e1619d901cbdcdefe61a09e76138bb2abce9313754a"
+    },
+    "27494089": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "3e17f7d86b298e821af1f43f1e8aed9073505b277b1db47e00294365f616230f"
+    },
+    "27500896": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "terms": [
+            "azelaic acid"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s14-azelaic-detail",
+        "s82-aze",
+        "s86-azelaic"
+      ],
+      "abstract_sha256": "ee4531aa30bf512833889f60f021b6f863d61b0412171d385a89864a367247bb"
+    },
+    "27798510": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-ca2",
+        "s53-deno-2"
+      ],
+      "abstract_sha256": "c4fc30b7ba31de6a02344614d78c413436551e748bef149b2b5df61ef6221b3c"
+    },
+    "28068786": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s23-tranexamic-acid",
+        "s38-txa-anticoag",
+        "s49-txa-red"
+      ],
+      "abstract_sha256": "0b77af520cceb5b916c4e8ce6cbfca41ce13489de45a3d1101421cd5d6cc0a8a"
+    },
+    "28355112": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "rituximab"
+          ]
+        }
+      },
+      "searches": [
+        "s48-chl-clinical",
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d"
+    },
+    "28624340": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-anabolic",
+        "s82-den"
+      ],
+      "abstract_sha256": "0e351697de7b26db23f69fc8a00043d99a999749d83dbff1b6d80fe306e407e6"
+    },
+    "28690911": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s21-denosumab",
+        "s82-den"
+      ],
+      "abstract_sha256": "2be0c96d7bf035b43782f63f9163654e9231977b14159762e47813fb0d1d5b69"
+    },
+    "29196484": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "OTILONIUM BROMIDE": {
+          "seats": [
+            "A03A-2"
+          ],
+          "terms": [
+            "otilonium bromide"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "A03A-1-follow"
+      ],
+      "abstract_sha256": "c8d3e550715a4caed4a70c8e926c366009ef9caca8ad87b748b57d356d0b03b3"
+    },
+    "29419437": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "7e70275c4d08c38395ec529f6509f5357aa01d682388ecfab879fa55bbcaaca3"
+    },
+    "29527313": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "GEMCITABINE HYDROCHLORIDE": {
+          "seats": [
+            "L01B-3"
+          ],
+          "terms": [
+            "gemcitabine hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-gem"
+      ],
+      "abstract_sha256": "69ee6b4be7e6c6d692473e3f2ffd8cb2ee709b574722ccbba1254a3bebbe4d44"
+    },
+    "29976743": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-chl-clinical",
+        "s86-chl"
+      ],
+      "abstract_sha256": "a7c8b4789ee615fcd2469c541b83c479e3af89832f86ac99d13d02fcd921189e"
+    },
+    "30179720": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "s82-den"
+      ],
+      "abstract_sha256": "3e7e6e79b4d4c1f48e9407693fb290a5c793c4190790c80611add06546178383"
+    },
+    "30217118": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s21-denosumab",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s82-den"
+      ],
+      "abstract_sha256": "7ec784809d923eff6823236e4b896ca6544eb3f1338a1faa11bd1a57bb395654"
+    },
+    "30520111": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-pim"
+      ],
+      "abstract_sha256": "0e5dd15390a47bc713733c33396ca6143cd6b744e68596fdbabe7dc019d1d389"
+    },
+    "30522969": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "ea586018de95e980355b59a28128db31d18c5cbca0bc616ba20eed28d0d2a429"
+    },
+    "30585459": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "CISATRACURIUM BESYLATE": {
+          "seats": [
+            "M03A-2"
+          ],
+          "terms": [
+            "cisatracurium besylate"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s31-cisatracurium",
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s58-atr-fom",
+        "s82-cis"
+      ],
+      "abstract_sha256": "dec8221dbbafe30a0494c9ea4cf6e2e3e87ec619da3ab6aec68cf02a0c31893b"
+    },
+    "3071032": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "fb7be1a4de6cf09d56ca2dfc39a0bf9d3d816d075c1a99ea4efafa33cf4a478d"
+    },
+    "31142242": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "hydrocortisone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "d733913cc8ff7bcde01ea3e9d4be3a38b945eb85e9d27037bbeeb366ec6ce3e4"
+    },
+    "31185323": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "terms": [
+            "nystatin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s28-nystatin-oral",
+        "s82-nys",
+        "s86-nyst"
+      ],
+      "abstract_sha256": "930e62f1755d8ea2e99215ec384b3ddae317e915e36c85a532f2cc13817907f3"
+    },
+    "31409388": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-comb"
+      ],
+      "abstract_sha256": "bc100a687069325ec1b953e7bd4f5f37c3340adbb1e9aad0f46a4217fe7ed299"
+    },
+    "31447409": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s82-den"
+      ],
+      "abstract_sha256": "09bcfd9a336ad2938143eca983f9f5a66ca11e43e4a551326be62007be8667bc"
+    },
+    "31569833": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "OTILONIUM BROMIDE": {
+          "seats": [
+            "A03A-2"
+          ],
+          "terms": [
+            "otilonium bromide"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "A03A-1-follow"
+      ],
+      "abstract_sha256": "ef3f3c113181831a824a8b024b2e59506ffe934e5c8b36c79d929889475df0c7"
+    },
+    "31801388": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "nepafenac"
+          ]
+        }
+      },
+      "searches": [
+        "s47-pred-acet",
+        "s86-pred-io"
+      ],
+      "abstract_sha256": "6fb7d654c878f0918daa1c2c6c15c046afa4ee77b539bc46b20ccfb8124ab00d"
+    },
+    "31950979": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "hydrocortisone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "4bf23bc92dedd99faa68444993ff0d63f13542916313038e296f505aae1c7e53"
+    },
+    "31970477": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "1df4ca04d4d839dbc48d16080551389db3326fa3c4d607840a2e741a9d1d8d54"
+    },
+    "31990246": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "hydrocortisone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "90923ca45677750b46e618026e675c637e569b86c7242b20d5257d0d7ef6a019"
+    },
+    "32305093": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "warfarin"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-chlorambucil-arms",
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "cd279e403d3a734828f46cb42e6561ade56f6655f18861fab44c31a9ef71121e"
+    },
+    "32333877": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "cinacalcet"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s25-denosumab-combo",
+        "s47-deno-safety",
+        "s82-den"
+      ],
+      "abstract_sha256": "7792ed894ae9bae9cce1a7c2dc31db7dd7a741c0f8912c00f0294dd7c4b9a5b5"
+    },
+    "32590482": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "bromfenac"
+          ]
+        }
+      },
+      "searches": [
+        "s47-pred-acet"
+      ],
+      "abstract_sha256": "b776dd1949ee7002db047d8034410848c24114d2b166d53a565ad91f7dbd9844"
+    },
+    "32800653": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHYMOTRYPSIN": {
+          "seats": [
+            "B06A-3"
+          ],
+          "terms": [
+            "chymotrypsin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-pancreatin-ph"
+      ],
+      "abstract_sha256": "aca5dd118a6989cb06303b6b78d132f376c25eeaefd2e7459d960abb5a57b814"
+    },
+    "32830332": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ESCITALOPRAM (AS OXALATE)": {
+          "seats": [
+            "N06A-2"
+          ],
+          "terms": [
+            "escitalopram oxalate"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-esc",
+        "s86-esc"
+      ],
+      "abstract_sha256": "2e52683c1f5aa86722f8c55ba9b8697150caabf6168d00bab6f591ecf6fccb23"
+    },
+    "33024369": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "ascorbic acid",
+            "hydrocortisone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "5f6cc4580a8dfd809e07238dc84989ad03f4c00e0e42e827c2a1eb22bfbe0692"
+    },
+    "33358235": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "terms": [
+            "alfacalcidol"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "alendronate"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-alfacalcidol"
+      ],
+      "abstract_sha256": "a0aa6a9c10fff046a83eaa59f986cbfb5af442e104c39f90963ac0b0f6f786cd"
+    },
+    "3338014": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl",
+        "s86-chl"
+      ],
+      "abstract_sha256": "719338c475b1372568c6d003227724268079aa105dc806dea2a8b46770b33e74"
+    },
+    "34038976": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "acfc3220a5c99a806113723b000cbc958643a856ee77dbc9111ed00d3c6b5bfd"
+    },
+    "34289755": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "levothyroxine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "H03A-0"
+      ],
+      "abstract_sha256": "b450b31888dfefe6b5dbbc861d33b3b69767b9245c3385c1884dcf07e1a21cfc"
+    },
+    "34305615": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "terms": [
+            "fluorometholone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-fluoro"
+      ],
+      "abstract_sha256": "2b28122bd3ee96ad6c6a1ade9fe4fc3d03f55bae6c5c7e480a296734944fe9d5"
+    },
+    "34543941": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-comb"
+      ],
+      "abstract_sha256": "4d9994a2ffbca5d4b48bb6c81b2f93431bc589aed2445170e3ba7987a0d98ae4"
+    },
+    "34625847": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "terms": [
+            "fluorometholone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-fluoro"
+      ],
+      "abstract_sha256": "1ae9f47066e374dd35da5ca38b5feba9e5b6547ecef83ef7598ec542d136b21b"
+    },
+    "34964230": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "terms": [
+            "pimecrolimus"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-pim"
+      ],
+      "abstract_sha256": "08b704e87768b245de7d62cd6b786ac3aa72f4fb2e0969cfcdac38202698c1b9"
+    },
+    "34983595": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "d11dfc126c87221ccf07d97f7596fe0ead98979c5e7b5dbad654089b01dea59e"
+    },
+    "35172349": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "terms": [
+            "mitomycin c"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s80-bcg-add"
+      ],
+      "abstract_sha256": "42f209c9837bc296cf5ca713c74ba0ab66cd24554545db2faf5f3dd2924d88eb"
+    },
+    "3517243": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "cisplatin"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "73c034d30ad43ca43e3f5c04e9bb222f5dce01dbac61fed8357d4aba78e8357e"
+    },
+    "35313321": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BETAMETHASONE SODIUM PHOSPHATE": {
+          "seats": [
+            "S01B-2"
+          ],
+          "terms": [
+            "betamethasone sodium phosphate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-beta"
+      ],
+      "abstract_sha256": "434f491b31ae257f08d9bca68e5aad17eb749a17d3c2141df80bb570fb8227a9"
+    },
+    "3534585": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "methotrexate"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "a1db7906ef1fdfc4043271f72191acb210186676bec4b7831d7fb2e3db216807"
+    },
+    "3545108": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s24-mmz-beta"
+      ],
+      "abstract_sha256": "fa7d959c83d27d4b6144c572c9be5487ed7ec0d49af092944cd95609813de5ed"
+    },
+    "35484175": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s15-thiamine",
+        "s48-th-clinical",
+        "s82-thia",
+        "s86-thiam"
+      ],
+      "abstract_sha256": "d7b7822cafa86b4b91825cc7633c278853ab68db8ff4bcb623425c4b318b5d1e"
+    },
+    "35631257": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ZINC GLUCONATE": {
+          "seats": [
+            "A12C-1"
+          ],
+          "terms": [
+            "zinc gluconate"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "folic acid"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s13-zinc-gluconate",
+        "s39-zinc-iron",
+        "s48-glu-iron",
+        "s48-zio-clinical",
+        "s48-zio-pk"
+      ],
+      "abstract_sha256": "fb12aab4ded8e8122f61d527ae4605cdeded80e0cf360202dcf07702a547390d"
+    },
+    "35730342": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "calcipotriol",
+            "methotrexate",
+            "triamcinolone acetonide"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-calc-system",
+        "s43-urea-hydra"
+      ],
+      "abstract_sha256": "7ba165846860aa9fb69dd69cc8a4534de93cde10c54ac484e1128e46c88bdbab"
+    },
+    "35799756": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HYDROXYCHLOROQUINE SULFATE": {
+          "seats": [
+            "P01B-1"
+          ],
+          "terms": [
+            "hydroxychloroquine sulfate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s60-az-qt"
+      ],
+      "abstract_sha256": "ab2de46899ef05b17aa5d793229ba6d4c80aaf6e50a10aa5db0b34ec6e45c110"
+    },
+    "35807160": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "terms": [
+            "fluorometholone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-fluoro"
+      ],
+      "abstract_sha256": "37971f1e3e3ac575aade88ea4cfeadaffeef16bfebf458a0aafcf6a00f8599a6"
+    },
+    "36038516": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HYDROXYCHLOROQUINE SULFATE": {
+          "seats": [
+            "P01B-1"
+          ],
+          "terms": [
+            "hydroxychloroquine sulfate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s14-hydroxychloroquine-salt"
+      ],
+      "abstract_sha256": "4fbf1d13b8ed61e05c4aae2a85f5faa89eca4b24d7bd145ebda51fba76c08264"
+    },
+    "36204393": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "ascorbic acid"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "6780abe6a210c957ff9fecf198ed30992e5cd3f2402eb85c3aeb77bd94e77126"
+    },
+    "36397217": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "ESCITALOPRAM (AS OXALATE)": {
+          "seats": [
+            "N06A-2"
+          ],
+          "terms": [
+            "escitalopram oxalate"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-esc",
+        "s86-esc"
+      ],
+      "abstract_sha256": "94cf4c7869ededa0c2fda44d4f66fd35d40fbe35ce46b2133dfbf2afb17de5e2"
+    },
+    "36571227": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-est"
+      ],
+      "abstract_sha256": "70864eefaf834aab1bf70780314d8496edd185e6924a143ef9d4da348ae821db"
+    },
+    "3676923": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DANTROLENE": {
+          "seats": [
+            "M03C-1"
+          ],
+          "terms": [
+            "dantrolene"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s15-dantrolene",
+        "s53-ch-18",
+        "s86-dant"
+      ],
+      "abstract_sha256": "d32575ca8e60e0bc362b4b98dee89c7e26b95e0f5b38a56460b07da8f2600666"
+    },
+    "37052005": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "TRAZODONE HYDROCHLORIDE": {
+          "seats": [
+            "N06A-1"
+          ],
+          "terms": [
+            "trazodone hydrochloride"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s24-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s51-traz-ace",
+        "s70-tr-hcl-zh",
+        "s80-traz",
+        "s86-traz"
+      ],
+      "abstract_sha256": "091e2eab54e73f075ecda94ad8d3a993ad86e848260f900e4877604837ef1318"
+    },
+    "37323099": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "alendronate"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-ca2"
+      ],
+      "abstract_sha256": "c56d3f250a416db694bb6c6301b38ca4d67d0228abf3d7eed026e969cdfee5c1"
+    },
+    "3733116": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BISACODYL": {
+          "seats": [
+            "A06A-3"
+          ],
+          "terms": [
+            "bisacodyl"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "aspirin",
+            "atenolol",
+            "charcoal",
+            "metoclopramide",
+            "phenylpropanolamine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "A07B-1",
+        "s31-bisacodyl-absorb",
+        "s39-bisa-absorb",
+        "s49-bis-gi"
+      ],
+      "abstract_sha256": "7559eccb92012c533091a13a3f02f4e873fdb9a60174fbc26b195b18ef1e5bdb"
+    },
+    "37561451": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "VINORELBINE TARTRATE": {
+          "seats": [
+            "L01C-1"
+          ],
+          "terms": [
+            "vinorelbine tartrate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-vin"
+      ],
+      "abstract_sha256": "e0a417b99446f9bc12ff763e805380fb36f617cd1de66c4e473aca2576e2f2d1"
+    },
+    "38049955": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "24a10daa38ebac27b351450c702fbc1569d4a7858431607af159583823e6bbb2"
+    },
+    "38097963": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-ribo-clinical",
+        "s86-thiam"
+      ],
+      "abstract_sha256": "03371ccdc0d197057a8eb08e636119c8ca366cee592fcdd5ea1c07c0c7a4aa01"
+    },
+    "38251244": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BOTULINUM TOXIN TYPE A": {
+          "seats": [
+            "M03A-1"
+          ],
+          "terms": [
+            "botulinum toxin type a"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-bot"
+      ],
+      "abstract_sha256": "8d2a893f6772b2c8bf32eb761864463629def45138eb1908d4d34ac214f6c894"
+    },
+    "38544922": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-den"
+      ],
+      "abstract_sha256": "97e158d967a9691db699edb565d572ae2979386f43bf76c102b3a77b98dfd7d8"
+    },
+    "38554774": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "levothyroxine",
+            "omeprazole"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "q3-levothyroxine"
+      ],
+      "abstract_sha256": "577b7f3d443d6dbe4bd25b17f692e341f836c5b69d02b43369c652e417362da7"
+    },
+    "38581325": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AMBROXOL HYDROCHLORIDE": {
+          "seats": [
+            "R05C-2"
+          ],
+          "terms": [
+            "ambroxol hydrochloride"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-ambro"
+      ],
+      "abstract_sha256": "047621f31ac418dfff9beceab8de41572b0afa869533cb9afde6c4080fcc6150"
+    },
+    "38656631": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "terms": [
+            "azelaic acid"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-aze",
+        "s86-azelaic"
+      ],
+      "abstract_sha256": "61b7a70d8ed230d1f7ce88fe80585744540aeee391754e897815db301086cda9"
+    },
+    "38809387": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NOSCAPINE": {
+          "seats": [
+            "R05D-2"
+          ],
+          "terms": [
+            "noscapine"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s17-noscapine-kinetics",
+        "s19-noscapine",
+        "s26-noscapine",
+        "s30-noscapine",
+        "s34-noscapine",
+        "s40-follow-nosca",
+        "s42-follow-nosca",
+        "s46-nosc-pheno",
+        "s51-nos-chal",
+        "s70-nos-cocktail",
+        "s70-nos-pk",
+        "s80-nosc"
+      ],
+      "abstract_sha256": "9fa811e00d8b3d3566042a0c4515b5c0c7a9f50e280c49e7ad9761dad74b7430"
+    },
+    "38842764": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "cyanocobalamin",
+            "pyridoxine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-thia",
+        "s86-thiam"
+      ],
+      "abstract_sha256": "1de0e4e4961172e9146eccd41a2edb12da8c9f1e287ec656eca5b0bc0c590a20"
+    },
+    "38885086": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "ea67d22b6076067ec168c745bab2012b2049350338a363de561d071b60c3dd34"
+    },
+    "39038479": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "EPOETIN ALFA": {
+          "seats": [
+            "B03X-3"
+          ],
+          "terms": [
+            "epoetin alfa"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s38-epo-a"
+      ],
+      "abstract_sha256": "f941af6f16728a2f583eba0ae4ad9c513f45008ee7b179313a1a5c323284d8b8"
+    },
+    "39112628": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "alendronate"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s14-denosumab",
+        "s33-denosumab-ca2"
+      ],
+      "abstract_sha256": "502fd4af23cda5658819975225e1def10fa01494522fa7c6d3ffb2269b91d16c"
+    },
+    "39154106": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BOTULINUM TOXIN TYPE A": {
+          "seats": [
+            "M03A-1"
+          ],
+          "terms": [
+            "botulinum toxin type a"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "minoxidil"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-epi"
+      ],
+      "abstract_sha256": "555d72306f34988d10b0c00b3cf599c92847ffa579c6e899ae636ea1ab050158"
+    },
+    "39182049": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-estazolam-drug",
+        "s82-est",
+        "s86-est"
+      ],
+      "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1"
+    },
+    "39759781": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "hydrocortisone"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "67af702c440d2c7f0fec44a5c2b94e3012c54b61ab1f8903dede5d0f7fb34723"
+    },
+    "39861348": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "a33c7f5a21a54a06f94a5def361fa76f59990a5085a6ad148fade1ad1a81a6bd"
+    },
+    "39912572": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": [
+            "remimazolam"
+          ]
+        }
+      },
+      "searches": [
+        "s82-est",
+        "s86-est"
+      ],
+      "abstract_sha256": "0828a5b1e46ba339e59c7beca807ab94840824926d429d95017005c4171ca17f"
+    },
+    "39922683": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-albumin"
+      ],
+      "abstract_sha256": "ef8333677b26dac48d3ea18db2f20f4f6944cc7e5ba50d4de37f30001d11b9ab"
+    },
+    "39972371": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-estazolam-drug",
+        "s35-estazolam-psych",
+        "s82-est",
+        "s86-est"
+      ],
+      "abstract_sha256": "64163a68e9a2704cccd0d71692ae20a66b5d7db27d111f9caf823477af890578"
+    },
+    "40287882": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "miconazole"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-urea-antif"
+      ],
+      "abstract_sha256": "835184f37187356c2454b17e725ac13a77377d0c11f04f31fe76e4e72b1f2c7d"
+    },
+    "40290059": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "194d584a937b1dc7e02bb4e5a0072f9bbd5ec4c21866e1eb0cf0c82e3b04f67d"
+    },
+    "40355915": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "AMBROXOL HYDROCHLORIDE": {
+          "seats": [
+            "R05C-2"
+          ],
+          "terms": [
+            "ambroxol hydrochloride"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-ambro"
+      ],
+      "abstract_sha256": "f21f47285ca24a4a7234332d11071bc283ca50515affc97961fa119aec7fce03"
+    },
+    "40456820": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "HYDROXYCHLOROQUINE SULFATE": {
+          "seats": [
+            "P01B-1"
+          ],
+          "terms": [
+            "hydroxychloroquine sulfate"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "cannabidiol"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s14-hydroxychloroquine-salt",
+        "s42-hcq"
+      ],
+      "abstract_sha256": "de6368d7486473dbb61781510cf2a3d5784422c2d4c9460d62f0a63eab9f60a8"
+    },
+    "40855128": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "terms": [
+            "nystatin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s28-nystatin-oral",
+        "s86-nyst"
+      ],
+      "abstract_sha256": "3bea63d61137bdc2d84bd6281a6f8b694099f95d8c4a11e1f34f5545aafcc5cc"
+    },
+    "40871722": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "terms": [
+            "thyroid"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "l-carnitine",
+            "methimazole"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s36-levocarnitine-interaction",
+        "s37-carn-thyroid"
+      ],
+      "abstract_sha256": "10c2837f2c0bd1deb8341e78d0d49362408e85fee8bac2bcf013843fc819ffdd"
+    },
+    "40932197": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "metformin"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-comb"
+      ],
+      "abstract_sha256": "e3f376289345e1c6b6e9c32137b49c898dd4b842033f4d7f0681d8c233c12893"
+    },
+    "41128757": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "terms": [
+            "denosumab"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s33-denosumab-anabolic",
+        "s82-den"
+      ],
+      "abstract_sha256": "6746f4e9941c39265e6e180c3e1697fa45fe7ddcde0a19c5ea9eeda962fe4cef"
+    },
+    "41223769": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "terms": [
+            "nystatin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-nyst"
+      ],
+      "abstract_sha256": "14f6c71251cffa119ee720a5b873bdeee047b53e2bebd8e9e6124d2a7e4c4207"
+    },
+    "41405314": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BETAMETHASONE SODIUM PHOSPHATE": {
+          "seats": [
+            "S01B-2"
+          ],
+          "terms": [
+            "betamethasone sodium phosphate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-beta"
+      ],
+      "abstract_sha256": "e658ff246eae6c586e83db005f61034115a8229227daac1b9900ffdeec7dec80"
+    },
+    "41430296": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BETAMETHASONE SODIUM PHOSPHATE": {
+          "seats": [
+            "S01B-2"
+          ],
+          "terms": [
+            "betamethasone sodium phosphate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-beta"
+      ],
+      "abstract_sha256": "73f83e645f0c71cc8397ef36558d88fe4eb5ba0f09651b5cc4bac5439dd20b46"
+    },
+    "41519236": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "70e58b62aeeb6f3d863b8b9c75fa276ae74b7cae848fc8672bc8483cbb6a08d7"
+    },
+    "41729428": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "terms": [
+            "tinidazole"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "albendazole",
+            "metronidazole"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s53-tini"
+      ],
+      "abstract_sha256": "b1023787e6f8050c0d1394a9fafbdd1c14bf8ebe148abe71e3d55ef236266744"
+    },
+    "42044958": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-albumin"
+      ],
+      "abstract_sha256": "89b8fcf9ab9c6c359ad18f1aa45e5e477e44b976d1d0e7f0aeaa304098ad1b4a"
+    },
+    "42077497": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "ESCITALOPRAM (AS OXALATE)": {
+          "seats": [
+            "N06A-2"
+          ],
+          "terms": [
+            "escitalopram oxalate"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s82-esc",
+        "s86-esc"
+      ],
+      "abstract_sha256": "33fddbb02a700a2493c4fe063a529bcc44f1a31a763c09d73c357f54cdc6f228"
+    },
+    "42099522": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "AMBROXOL HYDROCHLORIDE": {
+          "seats": [
+            "R05C-2"
+          ],
+          "terms": [
+            "ambroxol hydrochloride"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-ambro"
+      ],
+      "abstract_sha256": "f396e72fd28d056f8e3c2ebca332dcc30bd206d704bffb4342fc086f91ee4bb9"
+    },
+    "42107294": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "5dde551dbfa881937a33956dd7c7a19854fb983f416b67b0936950ca374db52b"
+    },
+    "42343684": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-est"
+      ],
+      "abstract_sha256": "4a9db2eca5bc64ba38534d10a5807ca0eaa47e00c61fd4b2fed422c221c1507f"
+    },
+    "42435328": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-albumin"
+      ],
+      "abstract_sha256": "aec2af2437e520b6c50d49b4bf34d3b9c79e96135b699907ab94475e2fe69f32"
+    },
+    "42455420": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-est"
+      ],
+      "abstract_sha256": "6613bc181afbd4f5a1eb4acfff6e38c89febbf301f38d5c4218545899a5fc17e"
+    },
+    "42534727": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-albumin"
+      ],
+      "abstract_sha256": "e11e68ecbba34b8ca5e0e48d32c34cad0761d3c3a1b418d5822ff74fef78092c"
+    },
+    "42964321": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "bdefe3df671c03911a8dd9ec34be0df3adf8e92b6391efd7f8f404983d27531a"
+    },
+    "43251240": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MIDODRINE HCL": {
+          "seats": [
+            "C01C-1"
+          ],
+          "terms": [
+            "midodrine hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s12-midodrine",
+        "s31-midodrine",
+        "s49-mid-cu",
+        "s86-mid"
+      ],
+      "abstract_sha256": "5e3704c85aad74b0bdc1bd5790493d24ba2629669172c6c950b5b001f1edde11"
+    },
+    "463982": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "18cd536e61abd7493043a94f9939e84f7143330b501cf121d415d1050d56930f"
+    },
+    "480949": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-chl"
+      ],
+      "abstract_sha256": "01a98a8d49e0f025d19ad8ab18e0a1efec4e5c55ffd64beed887b0c87ca6eac3"
+    },
+    "6122057": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "terms": [
+            "nystatin"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "ketoconazole"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s28-nystatin"
+      ],
+      "abstract_sha256": "382e0debefabefd5791faf694fb351603c38467c606e06a054d0856bd113b474"
+    },
+    "6126067": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "terms": [
+            "estazolam"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s35-estazolam-psych",
+        "s41-estaz-trial",
+        "s50-est-int",
+        "s82-est"
+      ],
+      "abstract_sha256": "5d9dc41aabbfd9527e8ea3faf4f3026f4c558cea9680e630d84224171a75b10b"
+    },
+    "662249": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "oxytocin"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s16-oxytocin-labor"
+      ],
+      "abstract_sha256": "80f7eabbed4c14bc3948a5fa42ddf269ebfd770ee97fdf16024547a56bd63a4b"
+    },
+    "6752448": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-reserp"
+      ],
+      "abstract_sha256": "1a6707aa84354218a7279daf3dc7feaa584e0246484ca05499cd324767d3b1c9"
+    },
+    "6851414": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "DYPHYLLINE": {
+          "seats": [
+            "R03D-3"
+          ],
+          "terms": [
+            "dyphylline"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "theophylline"
+          ],
+          "reviewed_partners": [
+            "probenecid"
+          ]
+        }
+      },
+      "searches": [
+        "R03D-2",
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s48-dy-clinical",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s86-dip"
+      ],
+      "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474"
+    },
+    "7033947": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s15-indapamide",
+        "s25-indapamide"
+      ],
+      "abstract_sha256": "65a00c158de938fafaa0c219f1a32d236b0bf3e1d6633a88a9b2c1027639c0b5"
+    },
+    "7372352": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-reserp"
+      ],
+      "abstract_sha256": "9dd77840bc6d6e20504d8663d1b7886f11b12e184fb978370cb523fbd7dce415"
+    },
+    "7609279": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "SOMATROPIN": {
+          "seats": [
+            "H01A-1"
+          ],
+          "terms": [
+            "somatropin"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        },
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-so-clinical"
+      ],
+      "abstract_sha256": "d5161a8e5f4cf760e68d3e53d1f05e993e7697aa1c1914d6f5ac08526285dd52"
+    },
+    "7609864": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [
+            "cyanocobalamin",
+            "diclofenac"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s34-thiamine-arms",
+        "s86-thiam"
+      ],
+      "abstract_sha256": "7eb91c88f5c04bc44e7c9da43acacc3b67c722014c5a23bdea9f101e136eaa4f"
+    },
+    "7898828": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "METHYLTESTOSTERONE": {
+          "seats": [
+            "G03B-2"
+          ],
+          "terms": [
+            "methyltestosterone"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s53-ch-11"
+      ],
+      "abstract_sha256": "02c2c9f23bba040ddc648a15ec316d722a7a92c8ea9e2f2fe2a922c468f0d977"
+    },
+    "7916025": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PILOCARPINE HCL": {
+          "seats": [
+            "N07A-2"
+          ],
+          "terms": [
+            "pilocarpine hcl"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-pilo"
+      ],
+      "abstract_sha256": "17630e0bb0375980b23ba12833367910c642746ef0392fd8a52b123284f658a1"
+    },
+    "7950119": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "terms": [
+            "prednisolone acetate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-pred-eye",
+        "s47-pred-motion",
+        "s84-pa-other",
+        "s86-pred-io"
+      ],
+      "abstract_sha256": "2397852e144b474137d4cccf9909946e06e056dc40257d235f546fb15b497659"
+    },
+    "7986790": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "7bc4910b8c77b6e961dc85b7af8ac83d1096a80090031d971cc10f7483f9b31f"
+    },
+    "8136096": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s53-ch-8",
+        "s86-reserp"
+      ],
+      "abstract_sha256": "06aa68bdba05699e53f07e2ee18cfda6cbfceca2027de10c2a35925c039d077f"
+    },
+    "8260241": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "terms": [
+            "mitomycin c"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "tamoxifen"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "L01D-2"
+      ],
+      "abstract_sha256": "13ffb8fdf8dea8884097758022ae8222183c76f47947176d425cdaa244c4631f"
+    },
+    "8269914": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "terms": [
+            "thiamine"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-thiam"
+      ],
+      "abstract_sha256": "39ae13a1cfe1bd259162d5ad2fb5b257b0140108460694e7d704bd07c33bd5a9"
+    },
+    "8419809": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "PIRACETAM": {
+          "seats": [
+            "N06B-1"
+          ],
+          "terms": [
+            "piracetam"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-pi-clinical"
+      ],
+      "abstract_sha256": "735506fd66cc5e12cd443acdde44faaa3839c1b5b6a29d65a9ca249c6d046b00"
+    },
+    "8521744": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FUSIDIC ACID": {
+          "seats": [
+            "D06A-1"
+          ],
+          "terms": [
+            "fusidic acid"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "teicoplanin"
+          ],
+          "reviewed_partners": []
+        },
+        "TEICOPLANIN": {
+          "seats": [
+            "J01X-1"
+          ],
+          "terms": [
+            "teicoplanin"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "fusidic acid"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-fus-clinical"
+      ],
+      "abstract_sha256": "461b41184c9f1e9f4bbc64fd726653d995cac986a0a077da80e3175cba66cea4"
+    },
+    "8723577": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "EPOETIN ALFA": {
+          "seats": [
+            "B03X-3"
+          ],
+          "terms": [
+            "epoetin alfa"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s38-epo-other"
+      ],
+      "abstract_sha256": "15212e4cebada967cc21507dd457622605eee75c3ecdf45647590ca480d95052"
+    },
+    "8997575": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "NEOMYCIN (SULFATE)": {
+          "seats": [
+            "J01G-3"
+          ],
+          "terms": [
+            "neomycin sulphate"
+          ],
+          "needed": 1,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s52-neom-inh",
+        "s54-neo-com2",
+        "s70-neo-contact"
+      ],
+      "abstract_sha256": "883f98fefddf45e4dde2379051d4a4436c62fb8221354a7caf724b0f6f070e77"
+    },
+    "8998247": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "atenolol"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s26-reserpine-bp",
+        "s53-ch-8",
+        "s86-reserp"
+      ],
+      "abstract_sha256": "2f4c3944c4d36d14f10a77fe5efb4483a31f4e9251a14703a0459c30ca48ed8b"
+    },
+    "9040452": {
+      "cues": [
+        "multiple_arms",
+        "single_agent"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "nitrendipine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-reserp"
+      ],
+      "abstract_sha256": "dfea520cfbc48b8cf5654aa99aebcd52cbb4bd2267ad5585731247bfa8db6113"
+    },
+    "9071624": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "BIFONAZOLE": {
+          "seats": [
+            "D01A-1"
+          ],
+          "terms": [
+            "bifonazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        },
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "terms": [
+            "urea"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s43-urea-antif",
+        "s80-gris",
+        "s82-bif"
+      ],
+      "abstract_sha256": "2dd74c9df64526b4c602fbab8280e982d8f2c3966af97defe166b9e3150ca27a"
+    },
+    "9091692": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "MIDODRINE HCL": {
+          "seats": [
+            "C01C-1"
+          ],
+          "terms": [
+            "midodrine hydrochloride"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s12-midodrine",
+        "s26-midodrine",
+        "s49-mid-press"
+      ],
+      "abstract_sha256": "1386921bf50ce84ea2e266387232910814f2123a185529af8093d6763cec1b94"
+    },
+    "9124202": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "carboplatin",
+            "cyclophosphamide"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s20-filgrastim"
+      ],
+      "abstract_sha256": "daa96627ad843bf644951c5ddb3f75926fe0f53a63caa99861d44d362fdd2af5"
+    },
+    "9129014": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "terms": [
+            "filgrastim"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s38-fil-g"
+      ],
+      "abstract_sha256": "7da033026714164bab1d6bc1e0d4a544005bc1bd7555da6fbbd1593cbe84d0cc"
+    },
+    "9330929": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "HYDROXYCHLOROQUINE SULFATE": {
+          "seats": [
+            "P01B-1"
+          ],
+          "terms": [
+            "hydroxychloroquine sulfate"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s42-hcq"
+      ],
+      "abstract_sha256": "5a175b345cbf56d97513414617ab25abedc00d8510657c1d9af5adc83e2a1aaf"
+    },
+    "9360001": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s86-reserp"
+      ],
+      "abstract_sha256": "f5a9c4951153a053d203bd0689143c2812a6331dee7e27576f311772553b8f07"
+    },
+    "958261": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "terms": [
+            "chlorambucil"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s84-chl"
+      ],
+      "abstract_sha256": "94b6ae857bb3b63db1f3be80c24844f03d4fa49d9c6dbb80958f2fdfc3b48606"
+    },
+    "9631111": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "terms": [
+            "reserpine"
+          ],
+          "needed": 3,
+          "existing_leads": [
+            "nifedipine"
+          ],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s26-reserpine-bp",
+        "s53-ch-8",
+        "s86-reserp"
+      ],
+      "abstract_sha256": "94705a8a49c51e6c70ec5071a18373ce74b2f78b778bc83944d5c0e4ee79879a"
+    },
+    "9663723": {
+      "cues": [
+        "multiple_arms"
+      ],
+      "names": {
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "terms": [
+            "tinidazole"
+          ],
+          "needed": 3,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "s48-tin-clinical"
+      ],
+      "abstract_sha256": "244fc7c47eb043fa187852023867d167c7a2e16e66dfe38293f9ded5d2b4aedc"
+    },
+    "9987087": {
+      "cues": [
+        "single_agent"
+      ],
+      "names": {
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "terms": [
+            "human albumin"
+          ],
+          "needed": 2,
+          "existing_leads": [],
+          "reviewed_partners": []
+        }
+      },
+      "searches": [
+        "C03C-0",
+        "s48-ald-clinical",
+        "s48-ald-pk",
+        "s86-albumin"
+      ],
+      "abstract_sha256": "581579c2740583c63e53e46f2408229fb92fa457030f43c3dfb2c4b16630c9cd"
+    }
+  },
+  "delta": {
+    "changed": {
+      "11008052": {
+        "names": [
+          "PREDNISOLONE ACETATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "11054327": {
+        "names": [
+          "PREDNISOLONE ACETATE"
+        ],
+        "action": "check_components",
+        "verify_comparator": true
+      },
+      "11114313": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "11504743": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "12799982": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "check_components",
+        "verify_comparator": false
+      },
+      "1444292": {
+        "names": [
+          "NYSTATIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "14512130": {
+        "names": [
+          "AMBROXOL HYDROCHLORIDE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "14668283": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "15370247": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "15596745": {
+        "names": [
+          "HUMAN ALBUMIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "16552809": {
+        "names": [
+          "HUMAN ALBUMIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "1700077": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "check_components",
+        "verify_comparator": true
+      },
+      "17107904": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "17420513": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "19060462": {
+        "names": [
+          "PIMECROLIMUS"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "19155581": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "19731994": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "20070643": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "2049311": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "2138684": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "22103435": {
+        "names": [
+          "AZELAIC ACID"
+        ],
+        "action": "check_components",
+        "verify_comparator": true
+      },
+      "22135737": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "23091097": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "23290037": {
+        "names": [
+          "AMBROXOL HYDROCHLORIDE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "23526240": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "23778476": {
+        "names": [
+          "PREDNISOLONE ACETATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "23865053": {
+        "names": [
+          "FLUOROMETHOLONE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "23952962": {
+        "names": [
+          "NYSTATIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "24048793": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "24159338": {
+        "names": [
+          "ESTAZOLAM"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "24401022": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "24438951": {
+        "names": [
+          "AZELAIC ACID"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "24638841": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "24824310": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "25804839": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "25882396": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "25960879": {
+        "names": [
+          "HUMAN ALBUMIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "26885528": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "27346746": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "27463490": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "27494089": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "28355112": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "29419437": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "29527313": {
+        "names": [
+          "GEMCITABINE HYDROCHLORIDE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "30520111": {
+        "names": [
+          "PIMECROLIMUS"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "30522969": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "3071032": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "31142242": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "31801388": {
+        "names": [
+          "PREDNISOLONE ACETATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "31950979": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "31990246": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "32590482": {
+        "names": [
+          "PREDNISOLONE ACETATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "33024369": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "3338014": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "34038976": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "check_components",
+        "verify_comparator": false
+      },
+      "34305615": {
+        "names": [
+          "FLUOROMETHOLONE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "34625847": {
+        "names": [
+          "FLUOROMETHOLONE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "34964230": {
+        "names": [
+          "PIMECROLIMUS"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "34983595": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "check_components",
+        "verify_comparator": true
+      },
+      "3517243": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "35313321": {
+        "names": [
+          "BETAMETHASONE SODIUM PHOSPHATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "3534585": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "35807160": {
+        "names": [
+          "FLUOROMETHOLONE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "36204393": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "36571227": {
+        "names": [
+          "ESTAZOLAM"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "37561451": {
+        "names": [
+          "VINORELBINE TARTRATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "38049955": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "38581325": {
+        "names": [
+          "AMBROXOL HYDROCHLORIDE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "38885086": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "39759781": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "39861348": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "39912572": {
+        "names": [
+          "ESTAZOLAM"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "39922683": {
+        "names": [
+          "HUMAN ALBUMIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "40290059": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "40355915": {
+        "names": [
+          "AMBROXOL HYDROCHLORIDE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "41223769": {
+        "names": [
+          "NYSTATIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "41405314": {
+        "names": [
+          "BETAMETHASONE SODIUM PHOSPHATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "41430296": {
+        "names": [
+          "BETAMETHASONE SODIUM PHOSPHATE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "41519236": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "42044958": {
+        "names": [
+          "HUMAN ALBUMIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "42099522": {
+        "names": [
+          "AMBROXOL HYDROCHLORIDE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "42107294": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "42343684": {
+        "names": [
+          "ESTAZOLAM"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "42435328": {
+        "names": [
+          "HUMAN ALBUMIN"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "42455420": {
+        "names": [
+          "ESTAZOLAM"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "42534727": {
+        "names": [
+          "HUMAN ALBUMIN"
+        ],
+        "action": "check_simulation",
+        "verify_comparator": true
+      },
+      "42964321": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      },
+      "463982": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "480949": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "6752448": {
+        "names": [
+          "RESERPINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "7372352": {
+        "names": [
+          "RESERPINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "7916025": {
+        "names": [
+          "PILOCARPINE HCL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "7986790": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "8269914": {
+        "names": [
+          "THIAMINE"
+        ],
+        "action": "check_components",
+        "verify_comparator": false
+      },
+      "9040452": {
+        "names": [
+          "RESERPINE"
+        ],
+        "action": "check_components",
+        "verify_comparator": true
+      },
+      "9360001": {
+        "names": [
+          "RESERPINE"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": false
+      },
+      "958261": {
+        "names": [
+          "CHLORAMBUCIL"
+        ],
+        "action": "inspect_arms",
+        "verify_comparator": true
+      }
+    },
+    "removed": [
+      "6223289"
+    ],
+    "counts": {
+      "check_components": 8,
+      "check_simulation": 1,
+      "inspect_arms": 88
+    }
+  }
+}

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Review changed trial arms](docs/atc3.md#s87) before adding evidence. The latest pass flags 97 of 282 papers for rereading, including one simulation. In PMID 9040452 nitrendipine was a separate comparator.
+
 Try `fenoterol hbr` with `ipratropium bromide` for [three inhalation trials](docs/atc3.md#s86b). Use `lookup BC23074163` to check which studies used a different device. Keep acute asthma and COPD outcomes separate.
 
 [Select archived pages for changed leads](docs/atc3.md#s85). Five pages cover eight new leads. A phase I imatinib study reports inconsistent units for chlorambucil. Do not calculate a dose from that record.
