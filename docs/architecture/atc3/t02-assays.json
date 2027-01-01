@@ -1,0 +1,1325 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t01b",
+  "sweep_sha256": "7d49b7348865606bb496994157a759cf5842b57e73fdc90ed0e5debf2fa92ac0",
+  "delta_sha256": "8c75ef9acb883332483e91554259f5d0aeff360ec8ab8e956bb76d709f274226",
+  "counts": {
+    "reports": 51,
+    "pairs": 103,
+    "missing_abstract": 1,
+    "assay_reports": 2
+  },
+  "records": {
+    "10223598": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "dicloxacillin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4cb2f700daa8595b3cb280e0da153a630b67530d341d7bd994860fc65d8f0870",
+        "abstract_sha256": "d7030536252b3196373914c1103e26ca101f9ac36774c9eba34658dbb26e319a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "10780986": {
+      "searches": [
+        "t01-probe2one"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DANTROLENE",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "af476baa66b54f04563e778c45b9101ba06c73084552fff0e83d31c89a5a74c8",
+        "abstract_sha256": "6e697c355eba1c6c8550af06e32f25e8a5a58c70634cb48b96fa5b7c03d58d5a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12207237": {
+      "searches": [
+        "t01-probe4two"
+      ],
+      "pairs": [
+        {
+          "name": "DYPHYLLINE",
+          "partner": "theophylline",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "63e9ac298f56c2fc5f90ba66c11bb8d64b7c826174c03356fa4d8f01a5bd080c",
+        "abstract_sha256": "1721325b1cb6c07b30a4980628bf3d8c49afd2a007cdf1e1f829cc50be1565d8"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12666731": {
+      "searches": [
+        "t01-lin"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "sulfamethoxazole",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "LINDANE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ed024a3a5f3c9d4f7ac84a4886dd2857503bc05b99489556e26423aa9b1bcb23",
+        "abstract_sha256": "aeb3e91ff142af31c28ea3fb76451ef907a71a6ebd3e1b5accef6c94ae318b57"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12745258": {
+      "searches": [
+        "t01-probe3two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "warfarin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f7860345d8c3ecf07466d4aa7d03ae844bb4baa9aeb45d897fb04c56d8bf6343",
+        "abstract_sha256": "a8d636ce226af5c062d0b040be8331c469f5f0fc7685bb15e27fda8160d22172"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12801044": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "carboplatin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4f56213e52b8a698c0d70eee27afa38a68b1fd86d8c520c6e882e8c1881dcbf0",
+        "abstract_sha256": "e4191f669a9f4684e93063c7053ab3518ad2a1dbb9a6405d2453a8ddcdaca064"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12946529": {
+      "searches": [
+        "t01-probe4one"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "aminophylline",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cf144da8c5eb8c40226c02283d1c84e3388f992a64a512240e20934e2bb44124",
+        "abstract_sha256": "1bdc0f373941eb41028dc6fb80c0c2f06e442ee5819d56f8829612386e681e72"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "14050968": {
+      "searches": [
+        "t01-res"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "9a33e2e1ff6c200e27aa4a3f8409ea577a2f94e536f9ac1bd617445fd4f0cd55",
+        "abstract_sha256": null
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "15256242": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "epirubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3fe20e3994b930984410d150e9b4ab269cbdfb660cab164c6874fbc7d63b778c",
+        "abstract_sha256": "2eaa88b1afc7db9e1235a2d1bfb6949fb24645fb8b9a6aebed81bf6e107ee8b5"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "1538420": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "fluorouracil",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "36019b09a6cb192253670166800b018d4c2a6970cdb7c50297f493d1a00fb9ba",
+        "abstract_sha256": "9648f32f7c34674ea8745d1919de64737171eb08741072ceb9a46bdda2b7ad7e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "16317014": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "carboplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b3b12bc05137f1afd3a1e38c7312535d88007c26c56a8ca2b5b2bdc1cdc628d7",
+        "abstract_sha256": "212728dda0f915c23ffb3825b23a5c39efd0c630873e946cb7855b4e50803817"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "16603599": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "carboplatin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "docetaxel",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "28b2afc416f1445b3984687c77bf1cdcfc4606e2b53355421d46947b81455667",
+        "abstract_sha256": "343e9dc17b908e68de7351a96a064ffc7d8e93e8ae406e525aa01cd4d860fea4"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "1706921": {
+      "searches": [
+        "t01-probe3two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "warfarin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "224be2593cf263756ca3b1351ae351f61e9a80858cccb6ee79fc85a57a190884",
+        "abstract_sha256": "3d06b12e6da08179083c0599dd258d75c83dc1223a2ca8b87ceeb2ce2dd00d4b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "17884035": {
+      "searches": [
+        "t01-lin"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b31a1f1954fdb710b7ff4532633474a117390fad5d3a43b7456555e06d030090",
+        "abstract_sha256": "8e627300fcea729da241348d379dd55b965e1844b78fb02b29da8fff4c0a44f7"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2188239": {
+      "searches": [
+        "t01-per"
+      ],
+      "pairs": [
+        {
+          "name": "CROTAMITON",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "crotamiton",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7778dcad8e0de92ad8816a289852ade2e02e3814fa636959771b0406e7fbd508",
+        "abstract_sha256": "a9fb3b0a68e5f8a4e4e83ee9b7af9dc42f55c9373ff99af472cf4303e1b58c3a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "21918658": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "atorvastatin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "21f995a055ddc46fe5e6570b8e5f30b66554a6f77b1ce2d262f502a8c6f2205e",
+        "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "21931583": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "simvastatin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a62942297c09c2e79f40d6fada09ec672c037aa024cc2c8123f5044f85582e32",
+        "abstract_sha256": "e1431be94644d8df1dc93275c74951318ff4219308872c66cce5694bdbca5c88"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "21949608": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "docetaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "17f8c392de01950ea18262b3282f65a37f9ac2eecf2297556824882dbc37eb60",
+        "abstract_sha256": "bd788a84db3e5d379a12bacaa7457aea5adc7455067ce52e661edb3fcdd7985f"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "22607607": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "epirubicin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e72ba5bc53486b89b8a0142d447fb576c2aef5b102e0095d4deb892a0a1d7313",
+        "abstract_sha256": "1b3efc666ee38d824bf2216c7be4591c538dc7611c7cf5473e99bae331ecf284"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "22654899": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "97fd58abdf15d9e5919104e2911e708b0392028d8db5144d1f379db5e071e48a",
+        "abstract_sha256": "f3bee31d752eab950cbc5dedb19b607696feefa4ca942f01d5a4250d5f675a4b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "23772999": {
+      "searches": [
+        "t01-per"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "ivermectin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8a2b6c13eeb7fe3dd4e2ac608f12d81c23e452166a7b52185617399b52965cd9",
+        "abstract_sha256": "beb6cda5d0af58b384c13080af3882660333e6cd42d8960b7a46a6b04c8ad4ac"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "24632163": {
+      "searches": [
+        "t01-probe3two"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "quinidine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "654de732d274d093d44e7504a6e8281ab0cefeb8e5224a042d48f741277e3e9e",
+        "abstract_sha256": "cecdd9a67a7dd207afa97a6fdea1e77fc19eb2e5164c713ffad71452e1f65aed"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2472724": {
+      "searches": [
+        "t01-lin"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "661bb1ee09ea32da09945423a06eaa66e22d08a1a00819742f5758b994c78f05",
+        "abstract_sha256": "4fb3b03ce10843bedb53dfdd0fa3b460033218efe4f0f3e6315b4629e3fe6573"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "25426104": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "gentamicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c824745ed2e2b2f5f2de59efdc693af393fe80f06ed55b1b2ade4d17c375a7de",
+        "abstract_sha256": "79588dce933be446bf6582ad6d404c9178ca34c52a5b0436ad9feb1024ff3847"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2966873": {
+      "searches": [
+        "t01-chl"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bb91727fcd6c60e5345b627b3dd4869caa0972110e896d16d76b324abaf549d1",
+        "abstract_sha256": "7625263a10c41903ad5a5cd39a4daaeff4dc8405d30e20ffafc3b9c8221ccee2"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30142539": {
+      "searches": [
+        "t01-probe3two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "naproxen",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "testosterone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "warfarin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4e923927d0cc14761251036f517b09ad2e62ab57e723aeab47a39383b515c17b",
+        "abstract_sha256": "0a9dd2ae4e30d8aac418391368194091aeac8a1ca3e3af59088308e5bdc0d820"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "31094122": {
+      "searches": [
+        "t01-per"
+      ],
+      "pairs": [
+        {
+          "name": "CROTAMITON",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "crotamiton",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0eab8fc2725638a4545640ca4f58596e2739cb184c668b071d9eabf2c5390137",
+        "abstract_sha256": "8b554e49c204b45e956815f170be99997356cded13436cf4bbb7bd08b814ba50"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "32796211": {
+      "searches": [
+        "t01-ant1two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "antipyrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bd1a119cdda9d9c0c613a271db866fec533d355e4c97876a4b577bd7d9f9c1d1",
+        "abstract_sha256": "a9965749889e046b0206300c514d551b22c592c430f4a1f5c053697b9506622f"
+      },
+      "assay_hints": [
+        {
+          "term": "antipyrine",
+          "start": 467,
+          "end": 525
+        }
+      ],
+      "holds": []
+    },
+    "33536037": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "carboplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "paclitaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "60644f544ae7ebfcbcefd2c9a21768b34795907e2734df784cb0e3ddb02a095d",
+        "abstract_sha256": "5dc13ce5ea85bab32999808c9d473e15e0743fe719dc9257db8d3df57cdc80c3"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "34151361": {
+      "searches": [
+        "t01-ant1two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "antipyrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "dbf25c5d9fdea53fc4f1424ecda897188f7ff59b0b54f991519fb16a36a8c9f0",
+        "abstract_sha256": "f55442432cf48b17d6982c0ff38361688e9ac98cbd034e14d136e90e6adadf33"
+      },
+      "assay_hints": [
+        {
+          "term": "antipyrine",
+          "start": 466,
+          "end": 524
+        }
+      ],
+      "holds": []
+    },
+    "34319145": {
+      "searches": [
+        "t01-per"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "121621bb64bb194dee61a2b19ce7d8fd7e571b136df58be546a4dfa739d260f2",
+        "abstract_sha256": "f11cd5bba291ab06c9cfb3ee40b8d1c4ecb80c4b32f560f861bef45eac2d77df"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "34722623": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8fce4f3b82649b99dc7c367dff073a619903717184e391626406b54171de970e",
+        "abstract_sha256": "a2e3bb36c9b8685f67121cc8bba8f39e246b346c006644ab984f0b1178d0fc12"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "35171906": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "clindamycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "co-trimoxazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "doxycycline",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "erythromycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "gentamicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "levofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d2da0bb7a5eb0baab6d5fa271950a0ce990a78e2fe91bd49381bb3bf6f6fbc19",
+        "abstract_sha256": "d3c2d1228f34732e6fe9bc6de9eced22f3424ded3909c2d9aff2ea99ca111d8f"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "35204751": {
+      "searches": [
+        "t01-lin"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5413989a465c267fed39f4963b9d1ad05dc0b762b30a3d56d5e6437481b9d0df",
+        "abstract_sha256": "5c08905cc0f7b102850c5332d72436acea7e3db3096d19778b67853d57f7f477"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "36561322": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c18861e66e6d6cfe7f0a844e7d99c28995ac9092cf5d33d88ea54520e56a17c4",
+        "abstract_sha256": "383430a32f191c3061d8047dd396d230b8886d32c36b275e69b80f0e3c27c327"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "3675079": {
+      "searches": [
+        "t01-probe3two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "warfarin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c6edfbc28ee52fd61cf15f461b13bd5eff63729f66b05fe77d7118c5ecc4dd17",
+        "abstract_sha256": "20fb574f29b32a9ca6cd62c5083a8a27f071b910b3709dbb3108aa2a5ebc3053"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "38143740": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "olaparib",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "paclitaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "temozolomide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "751423da9597622699e8a7bbdec7fd5deaf3f85a93171772a0799c17324c20a2",
+        "abstract_sha256": "a1dcead9fb80ee23d28b6415bd95b3d250e10a9e76dfaba8f3d9084952bf52b3"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "38471116": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "clonazepam",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "586e16c47fb0fb715932e9417f3c0d83021ae5ab87e7fd3afe8144f98aecbf17",
+        "abstract_sha256": "067d3688bc825dab516ab879aefd5655ee6f9c2abf97298c0447731e45a6fcbc"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "40287901": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "erythromycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f1563c4fa919e1065cd89142158bc2b03388aae43aa8c687835f53795affebc5",
+        "abstract_sha256": "367a02a003dbdcc549792cb906011226e71922ec4bdfa4cfcc20f3af3f312d9b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "4062432": {
+      "searches": [
+        "t01-probe3two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "warfarin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a9bb2e7af01ae02f2bf5eae0c8bc666dc38696b99110278c8b9d5f77c666caca",
+        "abstract_sha256": "2d434dc859f397e5c5deda8a0d63c2994e682b3c89e5d55e4b5f2f89c4d996db"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41731838": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "docetaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "paclitaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f1ab1fecd4f5b405c434889e325f0629a9868b5b2ed9bc89c7fc2c8cd3630965",
+        "abstract_sha256": "99c553fe9bb5b099f2cc9516ec78a736d02b2c87bf3493e3af2fda48b221524b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42800844": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "clindamycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "erythromycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a6596e3994b3ebfec6f2671f9da9013119f63be58f9bb928a91d5b1bec4ab2db",
+        "abstract_sha256": "21dbf7c0e8653cd6d842edee7dee65b33302b050725dec4bc397f22c84145a1f"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "748388": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "clindamycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "erythromycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "gentamicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "neomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8be1cead04a81ed855950aa941cf67f86bc2261c9d2a81f293b7ab155da0720a",
+        "abstract_sha256": "7f7b6f2e428f0e5e031677480964f3d1ce8f840b202eb40811632be2b60670f8"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "7573956": {
+      "searches": [
+        "t01-probe3two",
+        "t01-probe4two"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "diazepam",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "ibuprofen",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "oxazepam",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "warfarin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4e9195e0b153382c76f0bc5f1d0b2bbbb366b68abc71d049fe2f48478d3ef46a",
+        "abstract_sha256": "fd1d8b522ef83b70dae4f350d4f531ed2220a3365d8122f4025c83bb0d68bf6d"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8014932": {
+      "searches": [
+        "t01-chl"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6db8f926193b991de8e5f2f49d78ebbab4bc9fdb37489f180c2eed9af73c370a",
+        "abstract_sha256": "4fec64ed5d64f36db619e21843d34edce812e38194b816411ccddbba425458fd"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8187233": {
+      "searches": [
+        "t01-st"
+      ],
+      "pairs": [
+        {
+          "name": "STANOZOLOL",
+          "partner": "danazol",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6ce5435dc2163c799b151cd6c731e704059e72c6aecc75cf4fd8953218bd5d7f",
+        "abstract_sha256": "416e0cd6065e543764af7bc5c3636d4b64b6e23005a4d951cd12714450aaf38f"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8612307": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6765c58fceea90452386906cc12457c5fd32a151c1b160ba68870573938c6d55",
+        "abstract_sha256": "9fad455eaca75e3ab0c452eddd795fb5ee738bea405aabcc483a2281cede56b3"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8849942": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "dextrose",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3008aa55dac85d4dfa09a82f97cf3a3a19397f1822c4191110fbb9cb7c6757d0",
+        "abstract_sha256": "9c3cb06bb503ee8953ffe4e45680e36c19ff9ef8c5570e903c87f0478ec69b8c"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "934535": {
+      "searches": [
+        "t01-res"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "epinephrine",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "RESERPINE",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "dc675f2fb41790c77956b36377a16f3a934c071dd7c691672bd9f7c56460d297",
+        "abstract_sha256": "3460d3e7ac1aedca1a659bcc176a94254de041f2e344f77270ff0c8def1aef8c"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "9644316": {
+      "searches": [
+        "t01-oxy"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "17b1397deed740939e7b870b7d5de81302912b461e60b68e70cf34e3b626bb87",
+        "abstract_sha256": "0e83293d510085601b7dad5215f5061180c041af9d9c14b551b27d2f17abc22b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "9738840": {
+      "searches": [
+        "t01-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "dicloxacillin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8438d14b34a728983f92508c49ad4beab1cce8bb4f0a072e223194748304bf4c",
+        "abstract_sha256": "acd099d4865999355b13a010764f98dd9665b85faef62f4469b97b454f5cceeb"
+      },
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "3a379def532ee51ddb0d30fd0dcfd737fb3877d8612c177ea371cc78342e8040",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "1d64718376898474fbf5af0424c4238e0acbd4abb05d52991c62d6d040e7cbab",
+    "progress_sha256": [
+      "53f59b9d2e5fcae73b91f0a7d29e3f13ba775be42e3d9ba48832da11ee29d96a",
+      "208f63eb8f6dc7505f714f421ce3476e8a5c584c5d21802a8da47a86b7651747"
+    ],
+    "new_terms": [
+      "peginterferon alfa-2b",
+      "roxithromycin"
+    ],
+    "records": {}
+  }
+}

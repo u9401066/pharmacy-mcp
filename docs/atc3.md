@@ -3012,3 +3012,26 @@ python scripts/atc3_reading_review.py "$d/triage-114-s98b.json" --cache .cache/a
 - [6153210](https://pubmed.ncbi.nlm.nih.gov/6153210/) 外用 lindane 後 antipyrine 清除率升高，摘要單位首字元仍待查。[2498398](https://pubmed.ncbi.nlm.nih.gov/2498398/) 的 mitomycin C 組六人平均增加 15.2%（P=0.033），doxorubicin 組五人增加 11.2%（未達顯著）。分別與探針配對，不建立兩種化療藥的合用關係。兩篇都不能直接推算其他受質的變化。
 
 [全圖譜 1,199 篇](architecture/atc3/t01b-status.json)有收件，當次未命中出版警示，後續公告須重查。[差異](architecture/audits/ddi-20270101-t01b.json)新增五對、四篇，[待查清單](architecture/audits/ddi-20270101-actions-t01b.json)保留 58 組訊號和九組終點。無需用模型或四庫模擬補值。
+
+## t02
+
+[12 頁](architecture/atc3/t02-plan.json)涵蓋 t01b 新增的 103 筆線索，對應 [51 篇](architecture/atc3/t02-assays.json)。為重查十個尚缺一位夥伴的名稱，另取 15 頁既有收件，合併後不用再發現同一批 PMID。[逐篇核讀](architecture/atc3/t02-screen.json)共 60 篇，有判讀 57 篇，14050968 和 30809820 缺摘要，15481 的題名警示未解除。五筆新取文回應中，21918658、21931583 和 12666731 未取到正文，14050968 和 15256242 只回存取提示。進度仍為 305/459。
+
+- [21918658](https://pubmed.ncbi.nlm.nih.gov/21918658/) 和 [21931583](https://pubmed.ncbi.nlm.nih.gov/21931583/) 分別有 fusidic acid 配 atorvastatin、simvastatin 的橫紋肌溶解個案。前者亦使用 linezolid，後者仍須查有無直接藥動測量。僅保留個案線索，不能估計發生率。
+- [32796211](https://pubmed.ncbi.nlm.nih.gov/32796211/) 及 [34151361](https://pubmed.ncbi.nlm.nih.gov/34151361/) 為離體胎盤灌流。只標出明列為組織狀態標記的 antipyrine 及摘要位置，保留兩個閱讀候選，不計為人體合用。[15256242](https://pubmed.ncbi.nlm.nih.gov/15256242/) 的比值比較不同採樣區室，不能當合用和單用的比值。
+- [12666731](https://pubmed.ncbi.nlm.nih.gov/12666731/) 同時加用 trimethoprim/sulfamethoxazole，未見顯著協同。兩個成分的獨立效果均不明。
+
+前次成批核讀以 s98b 為準，中間的 s99b 未增收檢索頁。從兩份凍結清單直接算[跨批差異](architecture/atc3/t02-window.json)，保留移出的 48 筆和新增的 103 筆。可用下列指令重播選頁、核查來源與[待複核名單](architecture/atc3/t02-carry.json)。前三行僅需專案檔案，最後一步需要原收件。四個名稱的舊筆記可重核，另六個須重讀。舊判讀不會自動升為證據。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_review.py "$d/sweep-114-t01b.json" --changes-from "$d/sweep-114-s98b.json" --delta-only
+python scripts/atc3_reading_review.py "$d/sweep-114-t01b.json" --changes-from "$d/sweep-114-s98b.json" --follow-pages "$d/s99-screen.json" "$d/triage-114-t01b.json"
+python scripts/atc3_reading_review.py "$d/triage-114-t01b.json" --cache .cache/atc3 --changes "$d/t02-window.json" --preflight "$d/t02-follow-preflight.json" --carry-from "$d/s99-screen.json"
+```
+
+離體標記需顯式啟用 `--viability-markers`。未指定時維持早期批次的內標辨識規則，讓 s99 重播仍得到凍結結果。使用本機原收件重播 t02 時執行下列指令。
+
+```sh
+python scripts/atc3_reading_batch.py "$d/sweep-114-s99b.json" "$d/sweep-114-t01b.json" "$d/reading-changes-t01b.json" .cache/atc3 --assay-roles "$d/t02-plan-preflight.json" --viability-markers --progress "$d/progress-114-s99b.json" "$d/progress-114-t01b.json"
+```

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Reuse frozen search pages across batches](docs/atc3.md#t02). Reviewers can now distinguish a named assay marker from a drug given to patients and revisit studies whose source versions changed.
+
 Query `ambroxol hydrochloride` with `roxithromycin` or `peginterferon alfa-2b` to compare [oral and nebulized studies](docs/atc3.md#t01b). Blood levels below detection cannot support an exposure ratio. Use `lookup AB318961G0` for the Taiwanese tablet.
 
 Query `estazolam` and `antipyrine` for [an interaction study recovered from an older search](docs/atc3.md#s99b). The reported 17-hour mean half-life refers to estazolam. The probe effect size and the Taiwan permit remain unresolved.

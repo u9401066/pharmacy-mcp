@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t02
+
+[核讀及交班](../docs/atc3.md#t02)。沿用 t01b 的 progress、triage、product、sweep、status、t01bresult、t01baudit 及 t02-screen。305/459，差 109。下輪先查兩篇 fusidic acid 與 statin 病例原文和獨立人體對照，再查 erythropoiesis-stimulating agents、鐵劑及其製劑身分。現有研究夥伴缺口不能以病例、背景用藥或未分組結果補足。下一版證據從 2027.1.1.55 接續。
+
 ## 2027-01-01 t01b
 
 [305/459，距 414 差 109](../docs/atc3.md#t01b)。用 t01b 的 progress、triage、product、sweep、status 和本機 t01bresult、t01baudit 續跑。t02 比較 s99b 與 t01b，沿用 s99-screen。先核讀新增 103 筆的 51 篇，分開單純比較、分析標記、多藥療程及個案。6897933 留在隔離清單，待查兩版。

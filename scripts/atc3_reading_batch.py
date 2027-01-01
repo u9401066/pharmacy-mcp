@@ -35,13 +35,19 @@ def group(prior, current, changes):
 STANDARD = r"(?:internal|analytical)\s+stand(?:ard|ared)s?"
 
 
-def assay_roles(abstract, pairs):
+def assay_roles(abstract, pairs, *, viability_markers=False):
     """Return source offsets and names for inspection, never a negative finding."""
     hints = []
     definition = re.search(rf"\b{STANDARD}\s*\((?-i:IS)\)", abstract, re.I)
     for name in sorted({p[k].casefold() for p in pairs for k in ("name", "partner")}):
         term = rf"(?<!\w){re.escape(name)}(?!\w)"
         role = rf"(?:\s+(?:(?:was|is)(?:\s+used)?\s+)?as\s+(?:an?\s+|the\s+)?{STANDARD}\b|\s*\(I\.S\.\))"
+        # Ex vivo transfer studies also use a viability marker in perfusate.
+        # Require an explicit named role. A clinical biomarker is not enough.
+        if viability_markers:
+            role = (
+                rf"(?:{role}|,\s+a marker to validate the cotyledon['’]s viability\b)"
+            )
         pattern = rf"{term}{role}|\b{STANDARD}\s*\(\s*{term}\s*\)"
         for match in re.finditer(pattern, abstract, re.I):
             hints.append({"term": name, "start": match.start(), "end": match.end()})
@@ -54,7 +60,7 @@ def assay_roles(abstract, pairs):
     return hints
 
 
-def bind(records, receipts, cache, *, mark_assays=False):
+def bind(records, receipts, cache, *, mark_assays=False, viability_markers=False):
     """Load only captures behind the changed PMIDs. Preserve multiple sources."""
     pending = {}
     for pid, record in records.items():
@@ -86,7 +92,9 @@ def bind(records, receipts, cache, *, mark_assays=False):
                 if row.setdefault("source", source) != source:
                     raise ValueError("Publication version changed")
                 if mark_assays and "assay_hints" not in row:
-                    row["assay_hints"] = assay_roles(abstract, row["pairs"])
+                    row["assay_hints"] = assay_roles(
+                        abstract, row["pairs"], viability_markers=viability_markers
+                    )
             if wanted:
                 raise ValueError("Missing PMID")
     if pending:
@@ -187,13 +195,29 @@ def vocabulary_delta(prior, sweep, records, patches):
 
 
 def batch(
-    prior, current, changes, cache, notes=None, *, assay_preflight=None, progress=None
+    prior,
+    current,
+    changes,
+    cache,
+    notes=None,
+    *,
+    assay_preflight=None,
+    progress=None,
+    viability_markers=False,
 ):
+    if viability_markers and not assay_preflight:
+        raise ValueError("Viability markers require verified assay sources")
     if progress and not assay_preflight:
         raise ValueError("Partner vocabulary requires verified assay sources")
     sweep = M["read"](current)
     records = group(prior, sweep, M["read"](changes))
-    bind(records, sweep["receipts"], cache, mark_assays=assay_preflight is not None)
+    bind(
+        records,
+        sweep["receipts"],
+        cache,
+        mark_assays=assay_preflight is not None,
+        viability_markers=viability_markers,
+    )
     review(records, notes)
     result = {
         "scope": "reading_only",
@@ -212,6 +236,8 @@ def batch(
         "records": records,
     }
 
+    if viability_markers:
+        result["viability_markers"] = True
     if assay_preflight is not None:
         gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))
         report = gate["replay"](cache, assay_preflight)
@@ -312,6 +338,11 @@ if __name__ == "__main__":
         metavar=("OLD_PROGRESS", "NEW_PROGRESS"),
         help="Use with --assay-roles to flag new partner names in previously captured pages",
     )
+    parser.add_argument(
+        "--viability-markers",
+        action="store_true",
+        help="Also locate explicitly named placental viability markers with --assay-roles",
+    )
     args = parser.parse_args()
     if args.assay_roles and (args.review or args.crosscheck):
         parser.error("--assay-roles produces reading hints only")
@@ -324,6 +355,7 @@ if __name__ == "__main__":
         notes,
         assay_preflight=args.assay_roles,
         progress=args.progress,
+        viability_markers=args.viability_markers,
     )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)

@@ -568,3 +568,59 @@ def test_s99_reopened_probe_and_review_stops():
         M["follow_up"](read(changes), read(q), read(follow), read(notes), captures)
         == report
     )
+
+
+def test_t02_skip_batch_without_skipping_review_of_changed_rows():
+    triage = runpy.run_path(str(ROOT / "scripts/atc3_triage.py"))
+    window = D / "t02-window.json"
+    previous = D / "s99-screen.json"
+    follow = D / "t02-follow-preflight.json"
+    q = D / "triage-114-t01b.json"
+    recent = D / "reading-changes-t01b.json"
+    current = read(D / "sweep-114-t01b.json")
+    assert M["changed_pages"](D / "sweep-114-s99b.json", current) == read(
+        D / "t02-plan.json"
+    )
+    prior = D / "sweep-114-s98b.json"
+    assert triage["reading_changes"](prior, current) == read(window)
+    assert M["follow_pages"](prior, current, read(previous), read(q)) == read(
+        D / "t02-follow.json"
+    )
+    with pytest.raises(ValueError, match="source versions"):
+        M["follow_pages"](D / "sweep-114-s99b.json", current, read(previous), read(q))
+    with pytest.raises(ValueError, match="Mixed carry"):
+        M["carry_candidates"](read(previous), read(recent), read(q), read(follow))
+    carry = read(D / "t02-carry.json")
+    assert carry.pop("inputs") == {
+        p.name: M["sha"](p) for p in (previous, window, q, follow)
+    }
+    assert (
+        M["carry_candidates"](read(previous), read(window), read(q), read(follow))
+        == carry
+    )
+    assert len(carry["verify_notes"]) == 4 and len(carry["revisit_targets"]) == 6
+    notes = D / "t02-notes.json"
+    report = read(D / "t02-screen.json")
+    assert not report["credit"] and not report["clinical_transfer"]
+    assert report["counts"] == {
+        "added_pairs": 103,
+        "one_short": 10,
+        "papers": 60,
+        "states": {"hold": 1, "missing_abstract": 2, "reviewed": 57},
+    }
+    assert report["records"]["15481"]["state"] == "hold"
+    assert report["records"]["14050968"]["state"] == "missing_abstract"
+    assert "橫紋肌溶解" in report["records"]["21918658"]["basis"]
+    assert "區室" in report["records"]["15256242"]["next_step"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["replay_follow_up"](Path(folder), recent, q, follow, notes) == report
+    assert report.pop("inputs") == {
+        p.name: M["sha"](p) for p in (recent, q, follow, notes)
+    }
+    captures = {
+        pid: r["captures"] for pid, r in report["records"].items() if r["captures"]
+    }
+    assert (
+        M["follow_up"](read(recent), read(q), read(follow), read(notes), captures)
+        == report
+    )

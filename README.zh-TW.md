@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[跨批核對原收件](docs/atc3.md#t02)可列出待查頁面及變動線索，並標出離體研究的檢測標記。保留每個候選藥對，逐一核對是否真的同時給藥。
+
 以 `ambroxol hydrochloride` 分別查 `roxithromycin` 和 `peginterferon alfa-2b`，可比較[口服與霧化研究](docs/atc3.md#t01b)。血中濃度多低於偵測限，無法可靠估算暴露比。台灣錠劑可用 `lookup AB318961G0` 查核。
 
 查 `estazolam` 與 `antipyrine` 可見[從舊收件找到的藥動研究](docs/atc3.md#s99b)。平均半衰期 17 小時屬於 estazolam，探針效應量與台灣藥證仍待核實。

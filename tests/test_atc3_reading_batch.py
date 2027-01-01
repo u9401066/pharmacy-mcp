@@ -671,3 +671,50 @@ def test_old_page_does_not_clear_a_hold_or_reopen_unchanged_partners():
         assert fn({"1": {**row, **change}}, terms, pages)["1"]["action"] == action
     row["pairs"][0]["before"] = "read_title_pair"
     assert not fn({"1": row}, terms, pages)
+
+
+def test_t02_explicit_viability_markers_never_discard_a_lead():
+    def role(text, pairs):
+        return M["assay_roles"](text, pairs, viability_markers=True)
+
+    pair = [{"name": "HUMAN ALBUMIN", "partner": "antipyrine"}]
+    text = "antipyrine, a marker to validate the cotyledon's viability"
+    assert not M["assay_roles"](text, pair)
+    with pytest.raises(ValueError, match="verified assay"):
+        M["batch"](None, None, None, None, viability_markers=True)
+    assert role(text, pair) == [{"term": "antipyrine", "start": 0, "end": len(text)}]
+    assert not role("antipyrine, a marker of hepatic function", pair)
+    assert not role(
+        "pseudoantipyrine, a marker to validate the cotyledon's viability", pair
+    )
+    read = M["M"]["read"]
+    expected = read(DATA / "t02-assays.json")
+    assert expected["counts"] == {
+        "reports": 51,
+        "pairs": 103,
+        "missing_abstract": 1,
+        "assay_reports": 2,
+    }
+    assert not expected["credit"]
+    flagged = {
+        pid: row for pid, row in expected["records"].items() if row["assay_hints"]
+    }
+    assert set(flagged) == {"32796211", "34151361"}
+    for row in flagged.values():
+        assert row["assay_hints"][0]["term"] == "antipyrine"
+        assert row["pairs"][0]["name"] == "HUMAN ALBUMIN"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["batch"](
+                DATA / "sweep-114-s99b.json",
+                DATA / "sweep-114-t01b.json",
+                DATA / "reading-changes-t01b.json",
+                Path(folder),
+                assay_preflight=DATA / "t02-plan-preflight.json",
+                viability_markers=True,
+                progress=[
+                    DATA / f"progress-114-{tag}.json" for tag in ("s99b", "t01b")
+                ],
+            )
+            == expected
+        )

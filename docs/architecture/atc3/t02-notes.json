@@ -1,0 +1,1394 @@
+{
+  "10223598": {
+    "abstract_sha256": "d7030536252b3196373914c1103e26ca101f9ac36774c9eba34658dbb26e319a",
+    "basis": "微生物或藥敏研究，不能證實人體共同給藥反應。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "dicloxacillin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查人體有對照的暴露量或臨床結果。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "10780986": {
+    "abstract_sha256": "6e697c355eba1c6c8550af06e32f25e8a5a58c70634cb48b96fa5b7c03d58d5a",
+    "basis": "離體神經末梢的多巴胺釋放。",
+    "captures": [],
+    "leads": [
+      [
+        "DANTROLENE",
+        "dopamine",
+        "read_abstract_pair"
+      ],
+      [
+        "DANTROLENE",
+        "heparin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查人體同時給藥與藥效，排除分析試劑。",
+    "pages": {
+      "t01-probe2one": "9d2b551ebb893b2cb54dd76cad6c7f972bb6e3b24a89a94e55f1ac69f69a3224"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12207237": {
+    "abstract_sha256": "1721325b1cb6c07b30a4980628bf3d8c49afd2a007cdf1e1f829cc50be1565d8",
+    "basis": "分析方法或化學複合物研究，未核實個別受試者的合用。",
+    "captures": [],
+    "leads": [
+      [
+        "DYPHYLLINE",
+        "theophylline",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核原始人體暴露資料及對照，不能把混合標準或複方定量當作交互作用。",
+    "pages": {
+      "t01-probe4two": "801261733998b0cabc9c80c022dca4d028c4de3ecacb1e98f87f4bc74fae2eb5"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12666731": {
+    "abstract_sha256": "aeb3e91ff142af31c28ea3fb76451ef907a71a6ebd3e1b5accef6c94ae318b57",
+    "basis": "Lindane 洗劑單用 69 人及合用口服 trimethoprim/sulfamethoxazole 45 人。第四週成功率 91.3% 及 97.8%，未見顯著協同。",
+    "captures": [
+      {
+        "file": "t02-full-12666731.json",
+        "pmc": "PMC2717483",
+        "sha256": "47e706f671bf1af4b008d7d0930d7718c41618b4ea16b052d60a281f19ea839f",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "LINDANE",
+        "sulfamethoxazole",
+        "read_title_pair"
+      ],
+      [
+        "LINDANE",
+        "trimethoprim",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查分組與再次治療資料，不能拆成兩個獨立藥對或斷言等效。",
+    "pages": {
+      "t01-lin": "22d9ea72dc87bb08b75ab52b523e2cd5ddf0dffefff0de192b069f3dbde29c5e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12745258": {
+    "abstract_sha256": "a8d636ce226af5c062d0b040be8331c469f5f0fc7685bb15e27fda8160d22172",
+    "basis": "白蛋白或其片段的結合研究，可能使用探針或置換配體。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "warfarin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核人體是否實際輸注白蛋白和同用夥伴，勿由結合試驗推定劑量效應。",
+    "pages": {
+      "t01-probe3two": "b58f3a432b6e30742f26ea83f17c0847c602f0772cc18cd133247d9528f9b66f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12801044": {
+    "abstract_sha256": "e4191f669a9f4684e93063c7053ab3518ad2a1dbb9a6405d2453a8ddcdaca064",
+    "basis": "上消化道腫瘤的 mitomycin C、carboplatin 及持續輸注 5-FU 多藥療程。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "carboplatin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對單一成分的增減對照。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12946529": {
+    "abstract_sha256": "1bdc0f373941eb41028dc6fb80c0c2f06e442ee5819d56f8829612386e681e72",
+    "basis": "分析方法或化學複合物研究，未核實個別受試者的合用。",
+    "captures": [],
+    "leads": [
+      [
+        "NOSCAPINE",
+        "aminophylline",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核原始人體暴露資料及對照，不能把混合標準或複方定量當作交互作用。",
+    "pages": {
+      "t01-probe4one": "3a92e0a2ecc585f7dab40db040186dff436b7159d0efa34c6b4bc9f14ab5c593"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "14050968": {
+    "abstract_sha256": null,
+    "basis": "書目提及心肌 norepinephrine 濃度，無摘要。",
+    "captures": [
+      {
+        "file": "t02-full-14050968.json",
+        "pmc": null,
+        "sha256": "72d1e1e0c903c08f864dacb52b100baaee5d8ec82b214a412d267ed466ce7272",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "RESERPINE",
+        "norepinephrine",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "找原刊確認是內源性濃度或另給藥物。",
+    "pages": {
+      "t01-res": "d18304f50ab507be5db22ed04c9bbb885368472aa65eecbfe846992ee2dd6066"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "15256242": {
+    "abstract_sha256": "2eaa88b1afc7db9e1235a2d1bfb6949fb24645fb8b9a6aebed81bf6e107ee8b5",
+    "basis": "10 人骨盆隔離灌流，mitomycin C 配 doxorubicin 八人或 epirubicin 兩人。濃度與 AUC 是局部對周邊血液的比值。",
+    "captures": [
+      {
+        "file": "t02-full-15256242.json",
+        "pmc": null,
+        "sha256": "c44d4bfe25a050018aa118c4f8c0b9aaf6b993ffa8c1dabfc46bf4a1aa880deb",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "epirubicin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核單藥對照及各藥各組分母，不把區室比當合用暴露比。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1538420": {
+    "abstract_sha256": "9648f32f7c34674ea8745d1919de64737171eb08741072ceb9a46bdda2b7ad7e",
+    "basis": "MST-16 研究提到交叉抗藥性與後續合用試驗構想。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "cyclophosphamide",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "fluorouracil",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核原試驗各組是否共同給藥，排除僅在動物或背景討論中出現的名稱。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15481": {
+    "abstract_sha256": null,
+    "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+    "captures": [
+      {
+        "file": "s81-full-15481.json",
+        "pmc": null,
+        "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+    "pages": {
+      "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+      "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef"
+    },
+    "state": "hold",
+    "target": "NICERGOLINE"
+  },
+  "16317014": {
+    "abstract_sha256": "212728dda0f915c23ffb3825b23a5c39efd0c630873e946cb7855b4e50803817",
+    "basis": "間皮瘤早期與延遲治療，同屬多藥方案，鉑類有替代。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "carboplatin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "cisplatin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "需核每一種鉑類的分組結果和單方對照。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16603599": {
+    "abstract_sha256": "343e9dc17b908e68de7351a96a064ffc7d8e93e8ae406e525aa01cd4d860fea4",
+    "basis": "Docetaxel 和 carboplatin 對其他含 mitomycin 的多藥療程。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "carboplatin",
+        "read_title_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "cisplatin",
+        "read_title_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "docetaxel",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分開不同臂，查各臂含鉑方案的對照。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1706921": {
+    "abstract_sha256": "3d06b12e6da08179083c0599dd258d75c83dc1223a2ca8b87ceeb2ce2dd00d4b",
+    "basis": "白蛋白或其片段的結合研究，可能使用探針或置換配體。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "warfarin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核人體是否實際輸注白蛋白和同用夥伴，勿由結合試驗推定劑量效應。",
+    "pages": {
+      "t01-probe3two": "b58f3a432b6e30742f26ea83f17c0847c602f0772cc18cd133247d9528f9b66f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "17184455": {
+    "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+    "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+    "captures": [
+      {
+        "file": "s81-full-17184455.json",
+        "pmc": null,
+        "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+    "pages": {
+      "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+    },
+    "state": "reviewed",
+    "target": "NEOMYCIN (SULFATE)"
+  },
+  "17884035": {
+    "abstract_sha256": "8e627300fcea729da241348d379dd55b965e1844b78fb02b29da8fff4c0a44f7",
+    "basis": "疥瘡治療分組比較，未核實同時合用。",
+    "captures": [],
+    "leads": [
+      [
+        "LINDANE",
+        "permethrin",
+        "read_title_pair"
+      ],
+      [
+        "PERMETHRIN",
+        "lindane",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核分組及失敗後換藥時序，不視兩種不同療法為合用。",
+    "pages": {
+      "t01-lin": "22d9ea72dc87bb08b75ab52b523e2cd5ddf0dffefff0de192b069f3dbde29c5e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1855277": {
+    "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+    "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+    "captures": [
+      {
+        "file": "s89-full-1855277.json",
+        "pmc": null,
+        "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+    "pages": {
+      "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+      "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+      "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+      "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+      "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+    },
+    "state": "reviewed",
+    "target": "CHLORAMBUCIL"
+  },
+  "1977931": {
+    "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+    "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+    "captures": [
+      {
+        "file": "s81-full-1977931.json",
+        "pmc": null,
+        "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+    "pages": {
+      "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+    },
+    "state": "reviewed",
+    "target": "TRAZODONE HYDROCHLORIDE"
+  },
+  "2188239": {
+    "abstract_sha256": "a9fb3b0a68e5f8a4e4e83ee9b7af9dc42f55c9373ff99af472cf4303e1b58c3a",
+    "basis": "疥瘡治療分組比較，未核實同時合用。",
+    "captures": [],
+    "leads": [
+      [
+        "CROTAMITON",
+        "permethrin",
+        "read_title_pair"
+      ],
+      [
+        "PERMETHRIN",
+        "crotamiton",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核分組及失敗後換藥時序，不視兩種不同療法為合用。",
+    "pages": {
+      "t01-per": "c989cfd1f1ae5f0957eef48fba80f4c55b0ff1449af0cfc14b1a83d23576ab02"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "21918658": {
+    "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+    "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+    "captures": [
+      {
+        "file": "t02-full-21918658.json",
+        "pmc": "PMC3029458",
+        "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "atorvastatin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": "FUSIDIC ACID"
+  },
+  "21931583": {
+    "abstract_sha256": "e1431be94644d8df1dc93275c74951318ff4219308872c66cce5694bdbca5c88",
+    "basis": "Fusidic acid 及 simvastatin 合用後嚴重橫紋肌溶解個案，摘要另有排泄下降的解釋。",
+    "captures": [
+      {
+        "file": "t02-full-21931583.json",
+        "pmc": "PMC3027476",
+        "sha256": "9bb8edaaba8e6bc0f6dd61df358528d4da5e1ee01e475e055c449aa42e9d1033",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "simvastatin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否有直接藥動數據，不能以個案確立機制。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "21949608": {
+    "abstract_sha256": "bd788a84db3e5d379a12bacaa7457aea5adc7455067ce52e661edb3fcdd7985f",
+    "basis": "體外抗腫瘤藥篩選。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "docetaxel",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "gemcitabine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "尋成人或兒童同臂研究及對照，保留族群限制。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "22607607": {
+    "abstract_sha256": "1b3efc666ee38d824bf2216c7be4591c538dc7611c7cf5473e99bae331ecf284",
+    "basis": "豬肝動脈治療模型。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "cisplatin",
+        "read_title_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "epirubicin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "尋人體資料，不能由動物的流出比認定人體交互作用。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "22654899": {
+    "abstract_sha256": "f3bee31d752eab950cbc5dedb19b607696feefa4ca942f01d5a4250d5f675a4b",
+    "basis": "胸腹腔加熱化療，比值涉及局部與血漿濃度和不同灌流技術。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核單藥對照及實際共同暴露，不能以區室取代治療組。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "23772999": {
+    "abstract_sha256": "beb6cda5d0af58b384c13080af3882660333e6cd42d8960b7a46a6b04c8ad4ac",
+    "basis": "疥瘡治療分組比較，未核實同時合用。",
+    "captures": [],
+    "leads": [
+      [
+        "LINDANE",
+        "ivermectin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核分組及失敗後換藥時序，不視兩種不同療法為合用。",
+    "pages": {
+      "t01-per": "c989cfd1f1ae5f0957eef48fba80f4c55b0ff1449af0cfc14b1a83d23576ab02"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "24632163": {
+    "abstract_sha256": "cecdd9a67a7dd207afa97a6fdea1e77fc19eb2e5164c713ffad71452e1f65aed",
+    "basis": "分析方法或化學複合物研究，未核實個別受試者的合用。",
+    "captures": [],
+    "leads": [
+      [
+        "RESERPINE",
+        "quinidine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核原始人體暴露資料及對照，不能把混合標準或複方定量當作交互作用。",
+    "pages": {
+      "t01-probe3two": "b58f3a432b6e30742f26ea83f17c0847c602f0772cc18cd133247d9528f9b66f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "2472724": {
+    "abstract_sha256": "4fb3b03ce10843bedb53dfdd0fa3b460033218efe4f0f3e6315b4629e3fe6573",
+    "basis": "疥瘡治療分組比較，未核實同時合用。",
+    "captures": [],
+    "leads": [
+      [
+        "LINDANE",
+        "permethrin",
+        "read_title_pair"
+      ],
+      [
+        "PERMETHRIN",
+        "lindane",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核分組及失敗後換藥時序，不視兩種不同療法為合用。",
+    "pages": {
+      "t01-lin": "22d9ea72dc87bb08b75ab52b523e2cd5ddf0dffefff0de192b069f3dbde29c5e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "25426104": {
+    "abstract_sha256": "79588dce933be446bf6582ad6d404c9178ca34c52a5b0436ad9feb1024ff3847",
+    "basis": "微生物或藥敏研究，不能證實人體共同給藥反應。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "gentamicin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "vancomycin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查人體有對照的暴露量或臨床結果。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "26706627": {
+    "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+    "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+    "captures": [
+      {
+        "file": "s90-full-26706627.json",
+        "pmc": null,
+        "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+    "pages": {
+      "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+    },
+    "state": "reviewed",
+    "target": "PILOCARPINE HCL"
+  },
+  "2966873": {
+    "abstract_sha256": "7625263a10c41903ad5a5cd39a4daaeff4dc8405d30e20ffafc3b9c8221ccee2",
+    "basis": "20 名腎病患者用 cyclosporine A，既往療法包括不同烷化劑。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "cyclophosphamide",
+        "read_abstract_pair"
+      ],
+      [
+        "CHLORAMBUCIL",
+        "cyclosporine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "調閱先後順序與類固醇背景，核實是否有重疊暴露。",
+    "pages": {
+      "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "30142539": {
+    "abstract_sha256": "0a9dd2ae4e30d8aac418391368194091aeac8a1ca3e3af59088308e5bdc0d820",
+    "basis": "白蛋白或其片段的結合研究，可能使用探針或置換配體。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "diclofenac",
+        "read_abstract_pair"
+      ],
+      [
+        "HUMAN ALBUMIN",
+        "naproxen",
+        "read_abstract_pair"
+      ],
+      [
+        "HUMAN ALBUMIN",
+        "testosterone",
+        "read_abstract_pair"
+      ],
+      [
+        "HUMAN ALBUMIN",
+        "warfarin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核人體是否實際輸注白蛋白和同用夥伴，勿由結合試驗推定劑量效應。",
+    "pages": {
+      "t01-probe3two": "b58f3a432b6e30742f26ea83f17c0847c602f0772cc18cd133247d9528f9b66f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "30809820": {
+    "abstract_sha256": null,
+    "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+    "captures": [
+      {
+        "file": "full-30809820.json",
+        "pmc": "PMC6475677",
+        "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+    "pages": {
+      "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+    },
+    "state": "missing_abstract",
+    "target": "NOSCAPINE"
+  },
+  "31094122": {
+    "abstract_sha256": "8b554e49c204b45e956815f170be99997356cded13436cf4bbb7bd08b814ba50",
+    "basis": "疥瘡治療分組比較，未核實同時合用。",
+    "captures": [],
+    "leads": [
+      [
+        "CROTAMITON",
+        "permethrin",
+        "read_title_pair"
+      ],
+      [
+        "PERMETHRIN",
+        "crotamiton",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核分組及失敗後換藥時序，不視兩種不同療法為合用。",
+    "pages": {
+      "t01-per": "c989cfd1f1ae5f0957eef48fba80f4c55b0ff1449af0cfc14b1a83d23576ab02"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "32796211": {
+    "abstract_sha256": "a9965749889e046b0206300c514d551b22c592c430f4a1f5c053697b9506622f",
+    "basis": "離體胎盤灌流液含人白蛋白。Antipyrine 作為組織狀態標記。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "antipyrine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核人體實際同時給藥，勿把離體轉移指標當作人體交互作用。",
+    "pages": {
+      "t01-ant1two": "1db90d3e47ef284ba517359cbf29b6eb39c2d5de4ac6cd549f95d197559f0b52"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "33536037": {
+    "abstract_sha256": "5dc13ce5ea85bab32999808c9d473e15e0743fe719dc9257db8d3df57cdc80c3",
+    "basis": "BRCA1 卵巢癌研究中 mitomycin C、doxorubicin 與 cisplatin 屬多藥新輔助療程。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "carboplatin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "cisplatin",
+        "read_title_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_title_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "paclitaxel",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核鉑類、紫杉醇組別與先後，追可分離個別成分的對照。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "34151361": {
+    "abstract_sha256": "f55442432cf48b17d6982c0ff38361688e9ac98cbd034e14d136e90e6adadf33",
+    "basis": "離體胎盤灌流液含人白蛋白。Antipyrine 作為組織狀態標記。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "antipyrine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核人體實際同時給藥，勿把離體轉移指標當作人體交互作用。",
+    "pages": {
+      "t01-ant1two": "1db90d3e47ef284ba517359cbf29b6eb39c2d5de4ac6cd549f95d197559f0b52"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "34319145": {
+    "abstract_sha256": "f11cd5bba291ab06c9cfb3ee40b8d1c4ecb80c4b32f560f861bef45eac2d77df",
+    "basis": "農藥接觸與帶狀疱疹觀察研究。",
+    "captures": [],
+    "leads": [
+      [
+        "LINDANE",
+        "permethrin",
+        "read_abstract_pair"
+      ],
+      [
+        "PERMETHRIN",
+        "lindane",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核實是否有醫藥品同用以及個別暴露資料。",
+    "pages": {
+      "t01-per": "c989cfd1f1ae5f0957eef48fba80f4c55b0ff1449af0cfc14b1a83d23576ab02"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "34722623": {
+    "abstract_sha256": "a2e3bb36c9b8685f67121cc8bba8f39e246b346c006644ab984f0b1178d0fc12",
+    "basis": "腫瘤預後模型或基因表現研究，藥名共現未證實合用。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "cisplatin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "gemcitabine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查獨立的人體給藥對照及劑量。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35171906": {
+    "abstract_sha256": "d3c2d1228f34732e6fe9bc6de9eced22f3424ded3909c2d9aff2ea99ca111d8f",
+    "basis": "微生物或藥敏研究，不能證實人體共同給藥反應。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "clindamycin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "co-trimoxazole",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "doxycycline",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "erythromycin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "gentamicin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "levofloxacin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "linezolid",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "vancomycin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查人體有對照的暴露量或臨床結果。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35204751": {
+    "abstract_sha256": "5c08905cc0f7b102850c5332d72436acea7e3db3096d19778b67853d57f7f477",
+    "basis": "人類細胞研究農藥造成的 DNA 損傷。",
+    "captures": [],
+    "leads": [
+      [
+        "LINDANE",
+        "permethrin",
+        "read_abstract_pair"
+      ],
+      [
+        "PERMETHRIN",
+        "lindane",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核實人體用藥研究，排除僅為體外並列的藥名。",
+    "pages": {
+      "t01-lin": "22d9ea72dc87bb08b75ab52b523e2cd5ddf0dffefff0de192b069f3dbde29c5e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35797300": {
+    "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+    "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+    "captures": [
+      {
+        "file": "s90-full-35797300.json",
+        "pmc": null,
+        "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+    "pages": {
+      "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003"
+    },
+    "state": "reviewed",
+    "target": "PERMETHRIN"
+  },
+  "36561322": {
+    "abstract_sha256": "383430a32f191c3061d8047dd396d230b8886d32c36b275e69b80f0e3c27c327",
+    "basis": "腫瘤預後模型或基因表現研究，藥名共現未證實合用。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查獨立的人體給藥對照及劑量。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "3675079": {
+    "abstract_sha256": "20fb574f29b32a9ca6cd62c5083a8a27f071b910b3709dbb3108aa2a5ebc3053",
+    "basis": "白蛋白或其片段的結合研究，可能使用探針或置換配體。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "warfarin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核人體是否實際輸注白蛋白和同用夥伴，勿由結合試驗推定劑量效應。",
+    "pages": {
+      "t01-probe3two": "b58f3a432b6e30742f26ea83f17c0847c602f0772cc18cd133247d9528f9b66f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "38143740": {
+    "abstract_sha256": "a1dcead9fb80ee23d28b6415bd95b3d250e10a9e76dfaba8f3d9084952bf52b3",
+    "basis": "腫瘤預後模型或基因表現研究，藥名共現未證實合用。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "cyclophosphamide",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "gemcitabine",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "methotrexate",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "olaparib",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "paclitaxel",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "temozolomide",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查獨立的人體給藥對照及劑量。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "38471116": {
+    "abstract_sha256": "067d3688bc825dab516ab879aefd5655ee6f9c2abf97298c0447731e45a6fcbc",
+    "basis": "分析方法或化學複合物研究，未核實個別受試者的合用。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "clonazepam",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核原始人體暴露資料及對照，不能把混合標準或複方定量當作交互作用。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "40287901": {
+    "abstract_sha256": "367a02a003dbdcc549792cb906011226e71922ec4bdfa4cfcc20f3af3f312d9b",
+    "basis": "微生物或藥敏研究，不能證實人體共同給藥反應。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "erythromycin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查人體有對照的暴露量或臨床結果。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "4062432": {
+    "abstract_sha256": "2d434dc859f397e5c5deda8a0d63c2994e682b3c89e5d55e4b5f2f89c4d996db",
+    "basis": "白蛋白或其片段的結合研究，可能使用探針或置換配體。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "warfarin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核人體是否實際輸注白蛋白和同用夥伴，勿由結合試驗推定劑量效應。",
+    "pages": {
+      "t01-probe3two": "b58f3a432b6e30742f26ea83f17c0847c602f0772cc18cd133247d9528f9b66f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "40818473": {
+    "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+    "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+    "captures": [
+      {
+        "file": "s81-full-40818473.json",
+        "pmc": null,
+        "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查依背景治療分層的運動功能變化與交互項。",
+    "pages": {
+      "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c"
+    },
+    "state": "reviewed",
+    "target": "RISDIPLAM"
+  },
+  "41731838": {
+    "abstract_sha256": "99c553fe9bb5b099f2cc9516ec78a736d02b2c87bf3493e3af2fda48b221524b",
+    "basis": "腫瘤預後模型或基因表現研究，藥名共現未證實合用。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "cisplatin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "docetaxel",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ],
+      [
+        "MITOMYCIN C",
+        "paclitaxel",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查獨立的人體給藥對照及劑量。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "42800844": {
+    "abstract_sha256": "21dbf7c0e8653cd6d842edee7dee65b33302b050725dec4bc397f22c84145a1f",
+    "basis": "微生物或藥敏研究，不能證實人體共同給藥反應。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "chloramphenicol",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "clindamycin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "erythromycin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查人體有對照的暴露量或臨床結果。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "748388": {
+    "abstract_sha256": "7f7b6f2e428f0e5e031677480964f3d1ce8f840b202eb40811632be2b60670f8",
+    "basis": "皮膚菌株抗藥性報告，部分情況未見直接藥物暴露。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "clindamycin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "erythromycin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "gentamicin",
+        "read_abstract_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "neomycin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核實個別患者的共同給藥及可比較的反應。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7573956": {
+    "abstract_sha256": "fd1d8b522ef83b70dae4f350d4f531ed2220a3365d8122f4025c83bb0d68bf6d",
+    "basis": "白蛋白或其片段的結合研究，可能使用探針或置換配體。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "diazepam",
+        "read_abstract_pair"
+      ],
+      [
+        "HUMAN ALBUMIN",
+        "ibuprofen",
+        "read_abstract_pair"
+      ],
+      [
+        "HUMAN ALBUMIN",
+        "oxazepam",
+        "read_abstract_pair"
+      ],
+      [
+        "HUMAN ALBUMIN",
+        "warfarin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核人體是否實際輸注白蛋白和同用夥伴，勿由結合試驗推定劑量效應。",
+    "pages": {
+      "t01-probe3two": "b58f3a432b6e30742f26ea83f17c0847c602f0772cc18cd133247d9528f9b66f",
+      "t01-probe4two": "801261733998b0cabc9c80c022dca4d028c4de3ecacb1e98f87f4bc74fae2eb5"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7901438": {
+    "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+    "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+    "captures": [
+      {
+        "file": "s49-full-7901438.json",
+        "pmc": null,
+        "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+    "pages": {
+      "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+      "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+    },
+    "state": "reviewed",
+    "target": "DANTROLENE"
+  },
+  "8014932": {
+    "abstract_sha256": "4fec64ed5d64f36db619e21843d34edce812e38194b816411ccddbba425458fd",
+    "basis": "腎類澱粉沉積症的長期追蹤，依時期選用不同烷化劑。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "cyclophosphamide",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核同時用藥證據，不能視前後替換為合用。",
+    "pages": {
+      "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "8187233": {
+    "abstract_sha256": "416e0cd6065e543764af7bc5c3636d4b64b6e23005a4d951cd12714450aaf38f",
+    "basis": "不同類固醇降低 Lp(a) 的例子。",
+    "captures": [],
+    "leads": [
+      [
+        "STANOZOLOL",
+        "danazol",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核單獨與合用的原試驗，未證明同臂。",
+    "pages": {
+      "t01-st": "7473fa2ffdf9daf94083f477106ea698c775f2e21f478ee6ca862db611a5c127"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "8612307": {
+    "abstract_sha256": "9fad455eaca75e3ab0c452eddd795fb5ee738bea405aabcc483a2281cede56b3",
+    "basis": "膀胱內 doxorubicin 與過去的 mitomycin C 研究比較。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "doxorubicin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查實際同一療程，排除歷史對照。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "8849942": {
+    "abstract_sha256": "9c3cb06bb503ee8953ffe4e45680e36c19ff9ef8c5570e903c87f0478ec69b8c",
+    "basis": "腹膜內 5-FU 療程後，mitomycin C 以 dextrose 輸液給予。比較腹膜與血漿。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "dextrose",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核輸液角色，不能把溶媒或區室當作藥物對照。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "934535": {
+    "abstract_sha256": "3460d3e7ac1aedca1a659bcc176a94254de041f2e344f77270ff0c8def1aef8c",
+    "basis": "測量 reserpine 後血中內源性胺類濃度。",
+    "captures": [],
+    "leads": [
+      [
+        "RESERPINE",
+        "epinephrine",
+        "read_title_pair"
+      ],
+      [
+        "RESERPINE",
+        "norepinephrine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否有外加 epinephrine 或 norepinephrine 的對照。",
+    "pages": {
+      "t01-res": "d18304f50ab507be5db22ed04c9bbb885368472aa65eecbfe846992ee2dd6066"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9644316": {
+    "abstract_sha256": "0e83293d510085601b7dad5215f5061180c041af9d9c14b551b27d2f17abc22b",
+    "basis": "每週及每月化療比較，CDDP、VDS、MMC 多藥的日程及劑量有差異。",
+    "captures": [],
+    "leads": [
+      [
+        "MITOMYCIN C",
+        "cisplatin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核單藥效應與給藥時間，勿由療程推定藥對。",
+    "pages": {
+      "t01-oxy": "68117202b1c3bf33859b08c0e6866015858620f8be4d7ce74e3b4f80962ac0d9"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9738840": {
+    "abstract_sha256": "acd099d4865999355b13a010764f98dd9665b85faef62f4469b97b454f5cceeb",
+    "basis": "微生物或藥敏研究，不能證實人體共同給藥反應。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "dicloxacillin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查人體有對照的暴露量或臨床結果。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": null
+  }
+}

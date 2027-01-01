@@ -180,6 +180,27 @@ def changed_pages(previous, current):
     return {"reuse_searches": sorted(selection)}
 
 
+def follow_pages(previous, current, screen, queue):
+    """Include pages for targets still one short, retaining their source versions."""
+    if (
+        screen["scope"] != "follow_up_only"
+        or queue["scope"] != "reading_leads_only"
+        or screen["through"] != read(previous)["through"]
+        or current["through"] != queue["through"]
+        or current["patch_sha256"] != queue["patch_sha256"]
+        or any(
+            row.get("credit") or row.get("clinical_transfer") for row in (screen, queue)
+        )
+    ):
+        raise ValueError("Mixed follow-up source versions")
+    pages = set(changed_pages(previous, current)["reuse_searches"])
+    targets = {name for name, item in queue["records"].items() if item["needed"] == 1}
+    for row in screen["records"].values():
+        if row["target"] in targets:
+            pages.update(row["pages"])
+    return {"reuse_searches": sorted(pages)}
+
+
 def follow_up(changes, queue, preflight, notes, captures):
     """Cover all new pair leads and revisit each ingredient needing one partner."""
     if (
@@ -348,8 +369,25 @@ if __name__ == "__main__":
         type=Path,
         help="Select archived search pages from two sweep files",
     )
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument(
+        "--delta-only",
+        action="store_true",
+        help="Emit a reading delta from two frozen sweeps without replaying all captures",
+    )
+    output.add_argument(
+        "--follow-pages",
+        nargs=2,
+        type=Path,
+        metavar=("SCREEN", "TRIAGE"),
+        help="Also select prior pages for names still one partner short",
+    )
     args = parser.parse_args()
+    if (args.delta_only or args.follow_pages) and not args.changes_from:
+        parser.error("Sweep output options require --changes-from")
     q = read(args.queue)
+    if args.carry_from and args.changes_from:
+        parser.error("Carry verification and source selection are separate")
     if args.carry_from:
         if (
             args.changes_from
@@ -371,7 +409,13 @@ if __name__ == "__main__":
     elif args.changes_from:
         if any((args.previous, args.changes, args.notes, args.preflight, args.cache)):
             parser.error("--changes-from expects just the current and previous sweeps")
-        result = changed_pages(args.changes_from, q)
+        if args.delta_only:
+            result = P["T"]["reading_changes"](args.changes_from, q)
+        elif args.follow_pages:
+            screen, triage = map(read, args.follow_pages)
+            result = follow_pages(args.changes_from, q, screen, triage)
+        else:
+            result = changed_pages(args.changes_from, q)
     elif args.changes or args.notes:
         if args.previous or not all(
             (args.cache, args.preflight, args.changes, args.notes)
