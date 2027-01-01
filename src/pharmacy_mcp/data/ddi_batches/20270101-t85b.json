@@ -1,0 +1,111 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t85b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t84-1": {
+      "query": "12975460[pmid] OR 16570051[pmid] OR 17479164[pmid] OR 17541749[pmid] OR 17922895[pmid] OR 19051037[pmid] OR 19108026[pmid] OR 19463151[pmid] OR 19728887[pmid] OR 20699417[pmid] OR 20973982[pmid] OR 21151628[pmid] OR 21189970[pmid] OR 21691590[pmid] OR 22094831[pmid] OR 22188703[pmid] OR 22253704[pmid] OR 22702540[pmid] OR 22935486[pmid] OR 23626901[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "19728887",
+        "12975460",
+        "20699417",
+        "16570051",
+        "22253704",
+        "22094831",
+        "20973982",
+        "19051037",
+        "19108026",
+        "22935486",
+        "17922895",
+        "19463151",
+        "17479164",
+        "22702540",
+        "22188703",
+        "21691590",
+        "21151628",
+        "17541749",
+        "23626901",
+        "21189970"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17479164": {
+      "pmid": "17479164",
+      "title": "Effects of growth hormone and pioglitazone in viscerally obese adults with impaired glucose tolerance: a factorial clinical trial.",
+      "year": "2007",
+      "doi": "10.1371/journal.pctr.0020021",
+      "abstract_sha256": "faa46659c85b03e6ad10d6bd26551a5d67b409597be92357379156741481e3f1",
+      "pmcid": "PMC1865086",
+      "xml_sha256": "c57823f1463d771344656a8d7d7070762a6e811550871f5ddf0d42f118e5510a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "pioglitazone",
+        "somatropin"
+      ],
+      "searches": [
+        "t84-1"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "pioglitazone": "內臟脂肪面積下降 6.4%，作者報告未顯著。",
+              "somatropin": "內臟脂肪面積下降 13.1%。"
+            },
+            "combination": "兩者合用下降 16.6%，未報獨立交互作用係數。",
+            "dose_basis": "variable_dose"
+          },
+          "pmid": "17479164",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "visceral adipose tissue area by CT after 40 weeks in the growth hormone and pioglitazone factorial trial",
+          "direction": "reported",
+          "observation": "第 40 週 CT 內臟脂肪面積相對雙安慰劑的平均變化差，合用 −31.4 cm²（95% CI −56.5 至 −6.3），GH 單用 −28.1 cm²（−49.9 至 −6.3）。分別對照安慰劑，非兩者相減的交互項。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 81.0,
+            "treated_n": 76.0,
+            "analysis_n": 62.0,
+            "weeks": 40.0,
+            "combination_difference_cm2": -31.4,
+            "combination_ci95_low": -56.5,
+            "combination_ci95_high": -6.3,
+            "gh_difference_cm2": -28.1,
+            "gh_ci95_low": -49.9,
+            "gh_ci95_high": -6.3,
+            "gh_reduction_pct": 13.1,
+            "pio_reduction_pct": 6.4,
+            "combined_reduction_pct": 16.6
+          },
+          "locator": "RESULTS / Outcomes and Estimation / Primary outcome measures: VAT. / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "pioglitazone",
+        "somatropin"
+      ],
+      "pmid": "17479164",
+      "endpoint": "visceral adipose tissue area by CT after 40 weeks in the growth hormone and pioglitazone factorial trial",
+      "locator": "RESULTS / Outcomes and Estimation / Primary outcome measures: VAT. / p[1]",
+      "source_sha256": "c57823f1463d771344656a8d7d7070762a6e811550871f5ddf0d42f118e5510a",
+      "index_drug": "somatropin",
+      "measured_entity": "physiologic_response",
+      "population": "腹部肥胖合併葡萄糖耐受不良成人。美國雙盲雙模擬 2×2，Nutropin AQ 8 μg/kg/日、Actos 30 mg/日、兩者合用或雙安慰劑。FDA BLA020522 與 NDA021073 僅核成分，未核試驗批號。",
+      "limits": "依可追蹤者修正意向分析，部分曾減量。胰島素抑制試驗另在洗除 3–4 週後做。不得將兩個單方對照當成已估計協同、拮抗、血糖安全性或臨床替代性。"
+    }
+  ]
+}

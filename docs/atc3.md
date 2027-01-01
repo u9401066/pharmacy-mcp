@@ -4635,3 +4635,18 @@ python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t82b.json" "$c"/t82epmc-*
 ```
 
 [圖譜差異](architecture/audits/ddi-20270101-t84b.json)增加一對一篇，累計 1,410 對、1,331 篇，88 個訊號與 9 個終點待查。[固定分母](architecture/atc3/progress-114-t84b.json)至少一位 337 → 336，至少三位維持 316/459，距 414 差 98。高風險另計 10/10。合併 t83、t84 後共 3,806 頁、40,369 個 PMID，228 個版本衝突，原[跨批待讀項](architecture/atc3/reading-changes-t84b.json)仍為 1,559。
+
+## t85b
+
+[17479164](https://pmc.ncbi.nlm.nih.gov/articles/PMC1865086/) 直接比較兩種單方、合用與雙安慰劑。使用 `{"intent":"interaction","query":"somatropin","context":{"partner":"pioglitazone"}}` 或反查，回傳聯合反應及各單方觀察。雙盲 2×2 試驗隨機分派 81 人，76 人接受分派治療，62 人有追蹤並納入分析，允許調整劑量。試驗在美國進行，對象為腹部肥胖合併葡萄糖耐受不良成人。
+
+| 主要終點 | 時點 | 觀察 |
+|---|---|---|
+| CT 內臟脂肪面積 | 治療第 40 週 | GH、pioglitazone、合用分別下降 13.1%、6.4%、16.6%。合用相對雙安慰劑的平均變化差 −31.4 cm²（95% CI −56.5 至 −6.3）。 |
+| 胰島素抑制試驗 | 方法段明列洗除 3 至 4 週後 | 合用相對安慰劑的穩態血糖變化差 −55.3 mg/dL（95% CI −103.9 至 −6.7）。不當成投藥中反應。 |
+
+[圖譜](../src/pharmacy_mcp/data/ddi_batches/20270101-t85b.json)只採 CT 終點。沒有把合用相對安慰劑的結果解讀成交互作用係數、協同或臨床建議。另保留第 12 週 GH 組內空腹血糖次要比較，正文列 P＜0.01，圖說列 P＝0.01，待查未四捨五入數值。
+
+- [美國製劑核對](architecture/atc3/t85-identity.json)依方法段第六段的廠牌，對照 [Nutropin AQ](https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:%22NUTROPIN%20AQ%22&limit=5) 的 BLA020522 產品 001 及 [Actos](https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:ACTOS&limit=2) 的 NDA021073 產品 002。前者登錄 Discontinued 僅限該美國品項，後者以 pioglitazone 鹼基當量標示。未據此認定實際批號、其他規格或台灣產品狀態。
+- 重播 [t84b](#t84b) 的方法段命令，將筆記改為 [t85-notes.json](architecture/atc3/t85-notes.json) 並去掉 `--reading-pages`，可比對[正文位置及雜湊](architecture/atc3/t85-sources.json)。巢狀結果標題逐層唯一才接受。
+- [差異](architecture/audits/ddi-20270101-t85b.json)新增一對一篇。[覆蓋](architecture/atc3/progress-114-t85b.json)至少一位 336 → 337，至少三位維持 316/459，仍差 98 席。t84b 的加藥更正不變。

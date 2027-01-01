@@ -194,6 +194,7 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "17479164": "第 40 週 CT 測量與洗除 3–4 週後的胰島素抑制試驗分開。合用對雙安慰劑差值不能代替交互項。",
     "43121410": "摘要概述與 AA 誘發聚集須分讀。合用期缺 aspirin 單用對照，不能推論血栓預防或 ESA 效應修飾。",
     "29669803": "兩年生長速度為描述性次要終點。提前停藥，近成人身高不能正式比較。隨機分組與安全性分母不同。",
     "10510145": "手背局部靜脈反應。僅核對 bitartrate 鹽名，含水狀態不明。150 mg 的效應不能套用至 75 mg 或全身升壓。",

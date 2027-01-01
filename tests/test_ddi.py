@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t84b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t85b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1410 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1411 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6274,3 +6274,71 @@ def test_t84_colon_table_locator_requires_unique_rows(tmp_path):
         path.write_text(template.format(content))
         with pytest.raises(ValueError, match="table rows"):
             verify(path, "99", f"Table 2: / tr[1-{end}]")
+
+
+@pytest.mark.asyncio
+async def test_t85_factorial_comparison_does_not_pool_washout_results():
+    harness = PharmacyHarness()
+    for left, right in [("pioglitazone", "somatropin"), ("somatropin", "pioglitazone")]:
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(
+            "雙安慰劑" in w for w in result.warnings
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        (finding,) = claim["studies"]
+        assert finding["pmid"] == "17479164" and finding["direction"] == "reported"
+        assert set(finding["component_controls"]["monotherapy"]) == {left, right}
+        units = finding["measurements"]
+        assert (units["randomized_n"], units["treated_n"], units["analysis_n"]) == (
+            81,
+            76,
+            62,
+        )
+        assert (
+            units["combination_difference_cm2"],
+            units["combined_reduction_pct"],
+        ) == (-31.4, 16.6)
+        assert not any("glucose" in k or "sspg" in k for k in units)
+    assert "17479164" not in lookup("somatropin", partner="octreotide")["research"]
+
+
+def test_t85_source_uses_exact_products_and_nested_locator(tmp_path):
+    root = SCRIPT.parents[1] / "docs/architecture/atc3"
+    evidence = json.loads((root / "t85-identity.json").read_bytes())
+    assert evidence["us"]["nutroBLA"]["product"]["brand_name"] == "NUTROPIN AQ"
+    assert (
+        evidence["us"]["nutroBLA"]["product"]["active_ingredients"][0]["name"]
+        == "SOMATROPIN"
+    )
+    assert evidence["us"]["actosFDA"]["product"]["active_ingredients"] == [
+        {"name": "PIOGLITAZONE HYDROCHLORIDE", "strength": "EQ 30MG BASE"}
+    ]
+    study = lookup("somatropin", partner="pioglitazone")["claims"][0]["studies"][0]
+    assert evidence["source_sha256"] == study["study_condition"]["source_sha256"]
+    check = runpy.run_path(str(SCRIPT))["xml_hash"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            check(Path(base) / "review/PMC1865086.xml", "17479164", study["locator"])
+            == evidence["source_sha256"]
+        )
+        for key, record in evidence["us"].items():
+            raw = (Path(base) / f"t85-{key}.raw").read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == record["sha256"]
+            (entry,) = json.loads(raw)["results"]
+            assert entry["application_number"] == record["application_number"]
+            assert record["product"] in entry["products"]
+    src = tmp_path / "nested.xml"
+    section = "<sec><title>Outcomes</title><sec><title>VAT</title><p>10</p></sec></sec>"
+    template = '<article><front><article-meta><article-id pub-id-type="pmid">1</article-id></article-meta></front><body><sec><title>RESULTS</title>{}</sec></body></article>'
+    for data in (
+        section * 2,
+        section.replace("VAT", "SSPG"),
+        section.replace("Outcomes", "Other"),
+    ):
+        src.write_text(template.format(data))
+        with pytest.raises(ValueError, match="ambiguous results"):
+            check(src, "1", "RESULTS / Outcomes / VAT / p[1]")

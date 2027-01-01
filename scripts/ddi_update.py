@@ -908,18 +908,22 @@ def xml_hash(path: Path, pmid: str, locator: str) -> str:
                     return sha(raw)
             raise ValueError("Unknown or ambiguous direct results paragraphs")
         if match := re.fullmatch(
-            r"((?:[1-9]\d*\. )?Results|RESULTS) / ([^/]+) / p\[([1-9][0-9]*)(?:-([1-9][0-9]*))?\]",
+            r"((?:[1-9]\d*\. )?Results|RESULTS) / ([^/]+(?: / [^/]+)*) / p\[([1-9][0-9]*)(?:-([1-9][0-9]*))?\]",
             locator,
         ):
             parent, heading, number, end = match.groups()
-            sections = [
-                sub
-                for section in article.findall("./body/sec")
-                if section.findtext("title") == parent
-                for sub in section.findall("sec")
-                if sub.findtext("title") == heading
-            ]
-            if len(sections) == 1:
+            sections = [article.find("./body")]
+            for name in [parent, *heading.split(" / ")]:
+                sections = [
+                    child
+                    for section in sections
+                    if section is not None
+                    for child in section.findall("sec")
+                    if child.findtext("title") == name
+                ]
+                if len(sections) != 1:
+                    raise ValueError("Unknown or ambiguous results paragraph")
+            if sections:
                 paragraphs = sections[0].findall("p")
                 first, last = int(number), int(end or number)
                 if first <= last <= len(paragraphs) and all(

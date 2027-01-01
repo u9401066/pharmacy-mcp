@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Bind two single-agent arms, combination and placebo to the CT outcome](docs/atc3.md#t85b) in evidence 2027.1.1.89. Verify nested XML headings and US product identifiers.
+
 - [Keep the platelet assay discrepancy open](docs/atc3.md#t84b) in evidence 2027.1.1.88. Reclassify the leuprorelin study as add-on only, preserving the original batch, observed values and reason for review.
 
 - [Batch PubMed requests from cached full texts](docs/atc3.md#t83). Skip absent files and reject identifier mismatches, ambiguous articles and empty bodies.

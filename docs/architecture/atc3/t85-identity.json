@@ -1,0 +1,61 @@
+{
+  "scope": "ingredient_check_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "pmid": "17479164",
+  "source_sha256": "c57823f1463d771344656a8d7d7070762a6e811550871f5ddf0d42f118e5510a",
+  "us": {
+    "nutroBLA": {
+      "observed": "2027-01-01T23:25:45.886107+00:00",
+      "request": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:%22NUTROPIN%20AQ%22&limit=5",
+      "response": "200 https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:%22NUTROPIN%20AQ%22&limit=5 application/json; charset=utf-8",
+      "size": 16885,
+      "sha256": "753441ee53138a0ff286d40bafb88688fc53e3e3599276722be956ebcb6fd719",
+      "source_updated": "2026-12-29",
+      "application_number": "BLA020522",
+      "sponsor": "GENENTECH",
+      "product": {
+        "product_number": "001",
+        "reference_drug": "No",
+        "brand_name": "NUTROPIN AQ",
+        "active_ingredients": [
+          {
+            "name": "SOMATROPIN",
+            "strength": "10MG/2ML (5MG/ML)"
+          }
+        ],
+        "reference_standard": "No",
+        "dosage_form": "INJECTABLE",
+        "route": "INJECTION",
+        "marketing_status": "Discontinued"
+      }
+    },
+    "actosFDA": {
+      "observed": "2027-01-01T23:25:47.839197+00:00",
+      "request": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:ACTOS&limit=2",
+      "response": "200 https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:ACTOS&limit=2 application/json; charset=utf-8",
+      "size": 21179,
+      "sha256": "1fcd36dabd85550781b8dab1c93c40406b929951d0a5536fe574cd9d2198b23f",
+      "source_updated": "2026-12-29",
+      "application_number": "NDA021073",
+      "sponsor": "TAKEDA PHARMS USA",
+      "product": {
+        "product_number": "002",
+        "reference_drug": "Yes",
+        "brand_name": "ACTOS",
+        "active_ingredients": [
+          {
+            "name": "PIOGLITAZONE HYDROCHLORIDE",
+            "strength": "EQ 30MG BASE"
+          }
+        ],
+        "reference_standard": "No",
+        "dosage_form": "TABLET",
+        "route": "ORAL",
+        "marketing_status": "Prescription",
+        "te_code": "AB"
+      }
+    }
+  },
+  "limit": "US 當次登錄僅供成分對照。Nutropin AQ 001 列 Discontinued，不能外推其他規格、台灣供應或試驗批號。研究以 pioglitazone 報量，Actos 002 按鹼基當量標示，未據此換算鹽重。"
+}
