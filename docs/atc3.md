@@ -4102,3 +4102,27 @@ d=docs/architecture/atc3
 python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t55b.json" "$c"/t57epmc-*.json
 python scripts/atc3_challenges.py "$c" "$d/sweep-114-t55b.json" "$d/t55b-status.json" "$d/t59-receipts.json" "$d/t59-preflight.json"
 ```
+
+## t60b
+
+[七篇原始研究](../src/pharmacy_mcp/data/ddi_batches/20270101-t60a.json)分[兩批](../src/pharmacy_mcp/data/ddi_batches/20270101-t60b.json)保留六個新藥對。收件版本 2027.1.1.80。查詢範例如下，交換兩藥順序仍須讀限制。
+
+```json
+{"intent":"interaction","query":"methyltestosterone","context":{"partner":"insulin"}}
+```
+
+| PMID | 觀測與判讀界線 |
+|---|---|
+| [9851788](https://pubmed.ncbi.nlm.nih.gov/9851788/) | 正常血糖鉗夾七人，insulin 1.0 mU/kg/min 時全身葡萄糖攝取由 6.11 降至 4.93 mg/kg/min，P<0.05。0.25 mU/kg/min 時影響很小。不能外推處方。 |
+| [3333017](https://pubmed.ncbi.nlm.nih.gov/3333017/) | 20 位女性分兩組。十二週 stanozolol 後，未見十分鐘輸注鈣的降鈣素反應增強。口服鈣在另一組，未列輸注鈣鹽、分母或反應量，保留 reported。 |
+| [1988776](https://pubmed.ncbi.nlm.nih.gov/1988776/) | 六名男性四次試驗。methscopolamine 後的 arginine 刺激胰島素分泌降低，早晚差異仍存在。內源性 insulin 不計夥伴。 |
+| [659621](https://pubmed.ncbi.nlm.nih.gov/659621/) | 12 人 insulin 耐受試驗，肌注 methscopolamine bromide 後生長激素九個時間點均未達顯著，整體變異數分析平均低 31.7% 且達顯著。保留 mixed，查原表模型與多重比較。 |
+| [3391341](https://pubmed.ncbi.nlm.nih.gov/3391341/) | 另八人固定 insulin 輸注，口服溴鹽後夜間生長激素峰值 4.7 對 23.0 ng/mL。血糖曲線 P<0.02 來自對照夜前後段。不能用來推翻前篇。 |
+| [3018822](https://pubmed.ncbi.nlm.nih.gov/3018822/) | 15 人在兩種前處理後測 physostigmine 刺激。scopolamine 相對 methscopolamine 減弱多項荷爾蒙反應。無法將比較臂當獨立效果。 |
+| [323025](https://pubmed.ncbi.nlm.nih.gov/323025/) | 14 人兩天都用 methscopolamine，另加 physostigmine 或安慰劑，比較電刺激誘發的 P100，維持 add_on_only。 |
+
+[固定分母](architecture/atc3/progress-114-t60b.json)至少一位夥伴由 332 增至 333 席，三位仍 314/459。A03B-3 只在健保原名層級出現第一位，登記為甲基硫酸鹽，未確認 Pamine 與該藥證相符。另兩篇溴鹽試驗單獨查，不轉給甲基硫酸鹽。G03B-2、A14A-1 各由一增至二。[未達標 145 席](architecture/atc3/triage-114-t60b.json)中 11 席缺一位、8 席缺兩位、126 席缺三位。
+
+[圖譜差異](architecture/audits/ddi-20270101-t60b.json)有 1,380 對，1,306 篇皆有[檢索收件](architecture/atc3/t60b-status.json)，保留 15481 題名警示。[未解追查](architecture/audits/ddi-20270101-actions-t60b.json)仍有 84 組訊號及九組終點。重播[品項](architecture/atc3/product-114-t60b.json)與[仿單對照](architecture/atc3/product-114-t60b-review.json)後仍有 286 項，含 27 項來源差異。
+
+[跨批檢索](architecture/atc3/sweep-114-t60b.json)含 t56、t59，共 3,728 頁、39,376 篇，隔離 228 篇版本差異。[閱讀異動](architecture/atc3/reading-changes-t60b.json)新增 78 項，其中 55 項涉及 calcium。應先找明確給藥。血鈣、細胞內鈣離子、鹽名及給藥需分開。例如 [10780986](https://pubmed.ncbi.nlm.nih.gov/10780986/) 在離體神經末梢研究，不當作人體聯用。

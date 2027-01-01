@@ -1,0 +1,256 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t60a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t58-response-2": {
+      "query": "(stanozolol[tiab] OR methyltestosterone[tiab] OR gestrinone[tiab] OR \"nandrolone phenylpropionate\"[tiab]) AND (response to[tiab] OR responses to[tiab] OR antagonized[tiab] OR antagonised[tiab] OR attenuated[tiab] OR blunted[tiab] OR abolished[tiab] OR potentiated[tiab]) AND (induced[tiab] OR stimulation[tiab] OR challenge[tiab] OR infusion[tiab] OR pretreatment[tiab] OR provocation[tiab] OR injection[tiab]) AND humans[mh] NOT (animals[mh:noexp] OR review[pt] OR case reports[pt] OR in vitro[tiab])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "16580390",
+        "3333017",
+        "6341772",
+        "2723028",
+        "16037752",
+        "9851788",
+        "3688077",
+        "9127134",
+        "463446",
+        "3524789"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "t58-response-0": {
+      "query": "(methscopolamine[tiab] OR hyoscyamine[tiab] OR dicyclomine[tiab] OR \"otilonium bromide\"[tiab] OR \"bethanechol chloride\"[tiab]) AND (response to[tiab] OR responses to[tiab] OR antagonized[tiab] OR antagonised[tiab] OR attenuated[tiab] OR blunted[tiab] OR abolished[tiab] OR potentiated[tiab]) AND (induced[tiab] OR stimulation[tiab] OR challenge[tiab] OR infusion[tiab] OR pretreatment[tiab] OR provocation[tiab] OR injection[tiab]) AND humans[mh] NOT (animals[mh:noexp] OR review[pt] OR case reports[pt] OR in vitro[tiab])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "659621",
+        "29766401",
+        "449696",
+        "26303606",
+        "1988776",
+        "403551",
+        "30540489",
+        "605356",
+        "395627",
+        "406781"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9851788": {
+      "pmid": "9851788",
+      "title": "Effects of methyltestosterone on insulin secretion and sensitivity in women.",
+      "year": "1998",
+      "doi": "10.1210/jcem.83.12.5333",
+      "abstract_sha256": "5ff6c3f8026e86a4f1359544949a498ddb7e4672084f5955c7bef5b625aa06d1"
+    },
+    "3333017": {
+      "pmid": "3333017",
+      "title": "Effect of calcium and stanozolol on calcitonin secretion in patients with femoral neck fracture.",
+      "year": "1986",
+      "doi": null,
+      "abstract_sha256": "dc6ba7c8c9d336689a4691511eee0bc1dc21de40bbce540d53467e6535779ba7"
+    },
+    "1988776": {
+      "pmid": "1988776",
+      "title": "Nocturnal growth hormone secretion does not affect diurnal variations in arginine and glucose-stimulated insulin secretion.",
+      "year": "1991",
+      "doi": "10.1016/0026-0495(91)90171-r",
+      "abstract_sha256": "59d96326dda96d4d2824db96c1f7e68777488a1e4422f403903999276542ec47"
+    },
+    "659621": {
+      "pmid": "659621",
+      "title": "Methoscopolamine inhibition of sleep-related growth hormone secretion. Evidence for a cholinergic secretory mechanism.",
+      "year": "1978",
+      "doi": "10.1172/JCI109089",
+      "abstract_sha256": "75f102ae67f7c8c9e3e8b260013600f3d66b4fdca563bd113ec60bf77ab4da21",
+      "pmcid": "PMC372695"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "methyltestosterone",
+        "insulin"
+      ],
+      "searches": [
+        "t58-response-2"
+      ],
+      "findings": [
+        {
+          "pmid": "9851788",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "whole body glucose uptake during high-dose insulin infusion in a euglycemic clamp",
+          "direction": "decreased",
+          "observation": "高輸注速率時全身葡萄糖攝取由對照 6.11±0.49 降至 4.93±0.44 mg/kg/min（P<0.05）。低速率時影響很小，肝糖生成受抑制程度相近。支持高輸注速率時對 insulin 反應降低。",
+          "pathways": [],
+          "measurements": {
+            "euglycemic_n": 7.0,
+            "methyltestosterone_mg": 5.0,
+            "times_daily": 3.0,
+            "days_min": 10.0,
+            "days_max": 12.0,
+            "low_mu_kg_min": 0.25,
+            "high_mu_kg_min": 1.0,
+            "control_mg_kg_min": 6.11,
+            "during_mg_kg_min": 4.93,
+            "p_upper_exclusive": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "stanozolol",
+        "calcium"
+      ],
+      "searches": [
+        "t58-response-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3333017",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "calcitonin response to ten-minute calcium infusion after stanozolol",
+          "direction": "reported",
+          "observation": "stanozolol 5 mg 每日、十二週後未見輸注鈣引起的降鈣素反應增強。另一組用口服鈣 880 mg 每日後反應增強。兩組基礎降鈣素及血鈣均無顯著改變。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 20.0,
+            "stanozolol_mg_day": 5.0,
+            "weeks": 12.0,
+            "infusion_min": 10.0,
+            "other_arm_oral_calcium_mg_day": 880.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methscopolamine",
+        "arginine"
+      ],
+      "searches": [
+        "t58-response-0"
+      ],
+      "findings": [
+        {
+          "pmid": "1988776",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute insulin secretion during arginine boluses after oral methscopolamine",
+          "direction": "decreased",
+          "observation": "口服 methscopolamine 後，精胺酸刺激的胰島素分泌在早、下午成比例降低。兩種條件下早上分泌均顯著高於下午，生長激素峰值下降，晝夜差異仍存在。",
+          "pathways": [],
+          "measurements": {
+            "men": 6.0,
+            "visits": 4.0,
+            "arginine_boluses": 2.0,
+            "approx_glucose_increment_mg_dl": 150.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methscopolamine bromide",
+        "insulin"
+      ],
+      "searches": [
+        "t58-response-0"
+      ],
+      "findings": [
+        {
+          "pmid": "659621",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "growth hormone response to insulin hypoglycemia by time point and overall analysis",
+          "direction": "mixed",
+          "observation": "胰島素耐受試驗九個時間點、峰值、平均增幅及曲線下面積均未見顯著差異（P>0.2），但變異數分析顯示生長激素濃度較對照平均低 31.7%，達顯著。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 17.0,
+            "insulin_test_n": 12.0,
+            "sleep_n": 8.0,
+            "overlap_n": 3.0,
+            "regular_insulin_u_kg": 0.1,
+            "methscopolamine_im_mg": 0.5,
+            "time_points": 9.0,
+            "anova_lower_pct": 31.7
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "insulin",
+        "methyltestosterone"
+      ],
+      "pmid": "9851788",
+      "endpoint": "whole body glucose uptake during high-dose insulin infusion in a euglycemic clamp",
+      "locator": "abstract",
+      "source_sha256": "5ff6c3f8026e86a4f1359544949a498ddb7e4672084f5955c7bef5b625aa06d1",
+      "index_drug": "insulin",
+      "measured_entity": "physiologic_response",
+      "population": "非肥胖、月經規律女性使用 methyltestosterone 前及期間，正常血糖鉗夾七人，胰島素輸注速率 0.25 和 1.0 mU/kg/min。",
+      "limits": "另八人高血糖鉗夾測內源性分泌，未合併兩組分母。未核胰島素製劑，不換算治療劑量。"
+    },
+    {
+      "pair": [
+        "calcium",
+        "stanozolol"
+      ],
+      "pmid": "3333017",
+      "endpoint": "calcitonin response to ten-minute calcium infusion after stanozolol",
+      "locator": "abstract",
+      "source_sha256": "dc6ba7c8c9d336689a4691511eee0bc1dc21de40bbce540d53467e6535779ba7",
+      "index_drug": "calcium",
+      "measured_entity": "physiologic_response",
+      "population": "20 名股骨頸骨折高齡女性，分用 stanozolol 或口服鈣，以十分鐘的鈣輸注測反應。",
+      "limits": "僅輸注刺激與 stanozolol 同一臂，口服鈣在另一臂。未列各組人數、輸注鈣鹽及劑量或反應量與檢定，未見增強不能推定等效或骨折效益。"
+    },
+    {
+      "pair": [
+        "arginine",
+        "methscopolamine"
+      ],
+      "pmid": "1988776",
+      "endpoint": "acute insulin secretion during arginine boluses after oral methscopolamine",
+      "locator": "abstract",
+      "source_sha256": "59d96326dda96d4d2824db96c1f7e68777488a1e4422f403903999276542ec47",
+      "index_drug": "arginine",
+      "measured_entity": "physiologic_response",
+      "population": "六名正常體重健康男性各四次測試。睡前或早餐前口服 Pamine，兩次靜脈給予 arginine，分別在基礎狀態及血糖高於基線約 150 mg/dL 時。",
+      "limits": "未列劑量及降低幅度。顯著性限早晚比較。insulin 為內源性分泌。摘要未明列鹽型，不對應台灣甲基硫酸鹽。"
+    },
+    {
+      "pair": [
+        "insulin",
+        "methscopolamine bromide"
+      ],
+      "pmid": "659621",
+      "endpoint": "growth hormone response to insulin hypoglycemia by time point and overall analysis",
+      "locator": "abstract",
+      "source_sha256": "75f102ae67f7c8c9e3e8b260013600f3d66b4fdca563bd113ec60bf77ab4da21",
+      "index_drug": "insulin",
+      "measured_entity": "physiologic_response",
+      "population": "健康青年男性，12 人用 regular insulin 0.1 U/kg 做耐受試驗，肌注 methscopolamine bromide 0.5 mg。睡眠試驗八人，其中三人重疊。",
+      "limits": "逐點和整體分析結論不同，待核原表的變異數模型與多重比較。不能借用睡眠試驗的峰值或推定甲基硫酸鹽反應。"
+    }
+  ]
+}

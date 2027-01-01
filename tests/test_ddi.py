@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t55b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t60b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1374 and result["counts"] == {"endpoint": 9, "signal": 84}
+    assert result["pairs"] == 1380 and result["counts"] == {"endpoint": 9, "signal": 84}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5728,3 +5728,54 @@ def test_t55_no_unverified_transfer_to_salts_enantiomer_or_registration():
         ("riboflavin (=vit b2)", "triethanolamine myristate", "9098843"),
     ]:
         assert pid not in lookup(drug, partner=partner)["research"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("left", "right", "pid", "key", "value", "warning"),
+    [
+        ("methyltestosterone", "insulin", "9851788", "euglycemic_n", 7, "七人"),
+        ("stanozolol", "calcium", "3333017", "infusion_min", 10, "另一組"),
+        ("methscopolamine", "arginine", "1988776", "men", 6, "內源性"),
+        (
+            "methscopolamine bromide",
+            "insulin",
+            "659621",
+            "insulin_test_n",
+            12,
+            "變異數",
+        ),
+        ("methscopolamine bromide", "insulin", "3391341", "n", 8, "對照夜"),
+        ("scopolamine", "physostigmine", "3018822", "challenge_n", 15, "前處理"),
+        ("methscopolamine", "physostigmine", "323025", "n", 14, "兩天"),
+    ],
+)
+async def test_t60_challenge_and_dose_denominators(
+    left, right, pid, key, value, warning
+):
+    harness = PharmacyHarness()
+    for a, b in ((left, right), (right, left)):
+        result = await harness.query(a, intent="interaction", context={"partner": b})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and any(
+            warning in msg for msg in result.warnings
+        )
+        (study,) = (s for c in page["claims"] for s in c["studies"] if s["pmid"] == pid)
+        assert study["measurements"][key] == value
+        if pid == "659621":
+            assert study["direction"] == "mixed"
+        elif pid == "3391341":
+            assert study["relation"] == "different_regimen"
+        elif pid == "323025":
+            assert page["resolution"] == "add_on_only"
+            assert "affected" not in page["claims"][0]
+        elif pid == "3333017":
+            assert study["direction"] == "reported"
+
+
+def test_t60_no_salt_or_endogenous_hormone_transfer():
+    assert "1988776" not in lookup("methscopolamine", partner="insulin")["research"]
+    for term in ("methscopolamine", "methscopolamine methylsulfate"):
+        assert not {"659621", "3391341"}.intersection(
+            lookup(term, partner="insulin")["research"]
+        )

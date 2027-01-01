@@ -1,0 +1,250 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t60b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t59-ach-a": {
+      "query": "(methscopolamine[tiab] OR methoscopolamine[tiab] OR methylscopolamine[tiab] OR N-methylscopolamine[tiab] OR hyoscyamine[tiab] OR dicyclomine[tiab] OR otilonium[tiab] OR bethanechol-chloride[tiab]) AND (insulin[tiab] OR pentagastrin[tiab] OR histamine[tiab] OR methacholine[tiab] OR bethanechol[tiab] OR carbachol[tiab] OR pilocarpine[tiab] OR gastrin[tiab] OR secretin[tiab] OR cholecystokinin[tiab] OR glucagon[tiab] OR arginine[tiab] OR dopamine[tiab] OR clonidine[tiab] OR physostigmine[tiab] OR neostigmine[tiab] OR edrophonium[tiab] OR nicotine[tiab] OR bombesin[tiab] OR TRH[tiab] OR pirenzepine[tiab] OR propranolol[tiab]) AND humans[mh] NOT (animals[mh:noexp] OR review[pt] OR case reports[pt]) AND 1800:1989[dp]",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "3391341",
+        "3561769",
+        "6124476",
+        "2427699",
+        "6123379",
+        "4055732",
+        "513222",
+        "443241",
+        "7431506",
+        "659621",
+        "3753655",
+        "7007406",
+        "486913",
+        "4914163",
+        "758813",
+        "7420581",
+        "7354517",
+        "2973147",
+        "449696",
+        "6897123",
+        "2994554",
+        "7313266",
+        "6119766",
+        "2734280",
+        "2556656",
+        "5429875",
+        "4003595",
+        "2767136",
+        "3185960",
+        "2746785",
+        "5959658",
+        "7191909",
+        "735925",
+        "6615289",
+        "6133964",
+        "3018822",
+        "6129755",
+        "6125135",
+        "395627",
+        "3841410",
+        "3746300",
+        "2571689",
+        "6140844",
+        "2828056",
+        "211984",
+        "3193843",
+        "6139724",
+        "6125606",
+        "1271553",
+        "671609",
+        "6117662",
+        "547122",
+        "4887846",
+        "14076313",
+        "355661",
+        "2896331",
+        "2861263",
+        "2898228",
+        "24019",
+        "406781",
+        "6131096",
+        "14279498",
+        "14496130",
+        "6941380",
+        "850325",
+        "6425892",
+        "827772",
+        "1159915",
+        "403551",
+        "2878712",
+        "327652",
+        "953464",
+        "7426994",
+        "6130166",
+        "7468694",
+        "323025",
+        "7420612",
+        "1166898",
+        "6957979",
+        "2898227",
+        "7402075",
+        "537713",
+        "7365917"
+      ],
+      "total": 83,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3391341": {
+      "pmid": "3391341",
+      "title": "Suppression of sleep-induced growth hormone secretion by anticholinergic agent abolishes dawn phenomenon.",
+      "year": "1988",
+      "doi": "10.2337/diab.37.2.166",
+      "abstract_sha256": "8d1b78001c1f425ebbbd3d558c46ceb61e8a4186bf6f2d03125cb80d1081d82e"
+    },
+    "3018822": {
+      "pmid": "3018822",
+      "title": "Central and peripheral cholinesterase inhibition: effects on anterior pituitary and sympathomimetic function.",
+      "year": "1986",
+      "doi": "10.1016/0306-4530(86)90057-0",
+      "abstract_sha256": "eb5f39c0044ba86d26cf916e411d4ea99f8e2e5db0e45e7f57b5e3542feb010a"
+    },
+    "323025": {
+      "pmid": "323025",
+      "title": "Physostigmine analgesia and somatosensory evoked responses in man.",
+      "year": "1977",
+      "doi": "10.1016/0014-2999(77)90295-3",
+      "abstract_sha256": "92d9ba32869d215258677924b2c618f88aa47f96d032908f79bada952bf72c9d"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "methscopolamine bromide",
+        "insulin"
+      ],
+      "searches": [
+        "t59-ach-a"
+      ],
+      "findings": [
+        {
+          "pmid": "3391341",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "overnight glucose response and sleep-related growth hormone peak during insulin infusion",
+          "direction": "mixed",
+          "observation": "對照夜後半段相對該時段起點的血糖曲線下面積比前半段高（P<0.02）。加 methscopolamine 後兩段近似。生長激素峰值 4.7±2.6 對 23.0±9.2 ng/mL。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "insulin_mu_kg_min": 0.12,
+            "methscopolamine_oral_mg": 5.0,
+            "gh_peak_ng_ml": 4.7,
+            "control_peak_ng_ml": 23.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "scopolamine",
+        "physostigmine"
+      ],
+      "searches": [
+        "t59-ach-a"
+      ],
+      "findings": [
+        {
+          "pmid": "3018822",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pituitary and dopamine responses to physostigmine by antimuscarinic pretreatment",
+          "direction": "decreased",
+          "observation": "相較 methscopolamine 預處理，scopolamine 顯著減弱 physostigmine 引起的皮質醇、生長激素、泌乳素、ACTH 及 dopamine 增幅。epinephrine 的差異僅接近顯著。與中樞膽鹼路徑參與相符。",
+          "pathways": [],
+          "measurements": {
+            "challenge_n": 15.0,
+            "scopolamine_mg": 0.5,
+            "comparator_methscopolamine_mg": 0.75,
+            "physostigmine_ug_kg": 22.0,
+            "min_interval_days": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methscopolamine",
+        "physostigmine"
+      ],
+      "searches": [
+        "t59-ach-a"
+      ],
+      "findings": [
+        {
+          "pmid": "323025",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "P100 amplitude during electrically evoked pain with background methscopolamine",
+          "direction": "decreased",
+          "observation": "兩天都先肌注 methscopolamine 0.5 mg。加靜脈 physostigmine 0.5 mg 相較生理食鹽水，P100 振幅顯著較小，疼痛反應判準提高。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "methscopolamine_im_mg": 0.5,
+            "physostigmine_iv_mg": 0.5
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "insulin",
+        "methscopolamine bromide"
+      ],
+      "pmid": "3391341",
+      "endpoint": "overnight glucose response and sleep-related growth hormone peak during insulin infusion",
+      "locator": "abstract",
+      "source_sha256": "8d1b78001c1f425ebbbd3d558c46ceb61e8a4186bf6f2d03125cb80d1081d82e",
+      "index_drug": "insulin",
+      "measured_entity": "physiologic_response",
+      "population": "八位 C 肽陰性第一型糖尿病患者，隨機順序兩夜服安眠藥，加或不加口服 methscopolamine bromide 5 mg，insulin 輸注 0.12 mU/kg/min。",
+      "limits": "只在固定胰島素背景觀察夜間反應，P 值為對照夜時段比較。安眠藥名稱、胰島素製劑待查，與健康人的低血糖刺激試驗不同。"
+    },
+    {
+      "pair": [
+        "physostigmine",
+        "scopolamine"
+      ],
+      "pmid": "3018822",
+      "endpoint": "pituitary and dopamine responses to physostigmine by antimuscarinic pretreatment",
+      "locator": "abstract",
+      "source_sha256": "eb5f39c0044ba86d26cf916e411d4ea99f8e2e5db0e45e7f57b5e3542feb010a",
+      "index_drug": "physostigmine",
+      "measured_entity": "physiologic_response",
+      "population": "另項隨機雙盲平衡順序試驗，15 人多為憂鬱住院者，兩次至少相隔兩天，每次在不同前處理後給 physostigmine 22 μg/kg。",
+      "limits": "比較兩種前處理，沒有無前處理臂，不能拆算 methscopolamine 的獨立方向。另十人比較 neostigmine，不合併分母。"
+    },
+    {
+      "pair": [
+        "methscopolamine",
+        "physostigmine"
+      ],
+      "pmid": "323025",
+      "endpoint": "P100 amplitude during electrically evoked pain with background methscopolamine",
+      "locator": "abstract",
+      "source_sha256": "92d9ba32869d215258677924b2c618f88aa47f96d032908f79bada952bf72c9d",
+      "index_drug": "methscopolamine",
+      "measured_entity": "physiologic_response",
+      "population": "十四位健康志願者隨機雙盲試驗，以前臂電刺激測量反應。",
+      "limits": "無單用 physostigmine 組，不能推論交互作用、止痛效果大小或套用至特定鹽型。"
+    }
+  ]
+}
