@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s75b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s76b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1188 and result["counts"] == {"endpoint": 9, "signal": 48}
+    assert result["pairs"] == 1190 and result["counts"] == {"endpoint": 9, "signal": 50}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 48,
+        "search_history": 50,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4340,3 +4340,38 @@ async def test_clamp_and_spinal_injury_exclude_nonparticipants():
                 values["spinal_injury_n"] == 13
                 and values["auc_median_increase_pct"] == 57
             )
+
+
+@pytest.mark.asyncio
+async def test_gh_clamp_discrepancy_does_not_merge_unconfirmed_formulations():
+    h = PharmacyHarness()
+    for left, right, kind, warning in [
+        ("human insulin", "somatropin", "source_discrepancy", "高胰島素"),
+        ("acipimox", "growth hormone", "discordant_results", "脂解"),
+    ]:
+        reply = await h.query(left, intent="interaction", context={"partner": right})
+        page = reply.data["provider_results"]["ddi-evidence"]
+        assert page["uncertainty"] == "unresolved" and reply.status == "partial"
+        assert any(warning in x for x in reply.warnings)
+        assert page["claims"] == lookup(right, partner=left)["claims"]
+        (claim,) = page["claims"]
+        assert claim["signals"][0]["kind"] == kind
+        studies = {x["pmid"]: x for x in claim["studies"]}
+        assert all(
+            not item["study_condition"]["clinical_transfer"]
+            for item in studies.values()
+        )
+        if right == "somatropin":
+            assert set(studies) == {"23781325"}
+            assert studies["23781325"]["measurements"]["m_mg_kg_min"] == 4.1
+        else:
+            assert set(studies) == {
+                "32945898",
+                "17132823",
+                "11574412",
+                "15191347",
+                "19567515",
+            }
+            assert studies["32945898"]["measurements"]["excluded_visits"] == 3
+            assert studies["11574412"]["measurements"]["combined_vs_acipimox_p"] == 0.19
+    assert "32945898" not in lookup("somatropin", partner="acipimox")["research"]

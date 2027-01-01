@@ -2530,3 +2530,29 @@ d=docs/architecture/atc3
 uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-s75b.json" "$c"/s76epmc-*.json "$c"/s77epmc-*.json --selection "$d/s76-selection.json"
 uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-s75b.json" "$c"/s76epmc-*.json "$c"/s77epmc-*.json --selection "$d/s76-selection.json" --receipts "$d/s76-receipts.json" --preflight "$d/s76-preflight.json"
 ```
+
+## s76b
+
+下列查詢均回傳未解。藥品身分、研究分組和量測單位限制了能比較的範圍。沒有以模型推算缺失條件。
+
+### 同一研究的鉗夾條件
+
+`query_pharmacy` 使用 `{"intent":"interaction","query":"somatropin","context":{"partner":"human insulin"}}`。
+
+[23781325 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3682232/) 研究二納入九位健康男性。Norditropin SimpleXx 或安慰劑八日後以 Actrapid 做鉗夾。方法段的目標為 5.0 mmol/L，結果段稱高血糖，圖 3D 圖說稱高胰島素。血糖和胰島素是兩種不同量測。M 值分別為 4.1 ± 0.6 和 6.2 ± 0.7 mg/kg/min，P＜0.0001。未確認實際血糖前停止條件推論。研究一用 ghrelin，不合併。
+
+[EMA 生長激素品名](https://www.ema.europa.eu/en/medicines/human/referrals/somatropin)及 [Actrapid 成分](https://www.ema.europa.eu/en/medicines/human/EPAR/actrapid)支持成分核對。[台灣兩份仿單與收件雜湊](architecture/atc3/s76b-labels.json)另存。K000739299 為 Actrapid 100 IU/mL，第 7 節列 growth hormone 可能增加胰島素需求。KC00932244 帥健為 somatropin 8 mg/mL，不能當作研究的 Norditropin。保留[先前逾時收件](architecture/atc3/product-114-s76b.json)，本次核讀尚未納入舊仿單統計。
+
+### 不同研究的脂解與胰島素阻抗
+
+查 `growth hormone` 和 `acipimox`。保留原報告的 GH 介入名稱，製劑未逐篇核實，禁止自動代入特定 somatropin 品項。
+
+| 研究 | 合用條件與限制 |
+|---|---|
+| [32945898](https://pubmed.ncbi.nlm.nih.gov/32945898/) | GH 缺乏男性九人，兩人共三次訪視因給藥錯誤排除。GH 與合用的葡萄糖輸注率曲線下面積 468 和 654，P＝0.004。摘要單位待核。 |
+| [11574412](https://pubmed.ncbi.nlm.nih.gov/11574412/) | GH 缺乏七人，M 值從 GH 組 2.55 到合用組 3.96。P＝0.19 比較的是合用與單用 acipimox。 |
+| [15191347](https://pubmed.ncbi.nlm.nih.gov/15191347/) | 七人禁食四十小時，多種激素共同輸注，M 值 1.66 與 2.47。不可套用正常進食。 |
+| [19567515](https://pubmed.ncbi.nlm.nih.gov/19567515/) | 七位第一型糖尿病患者在 octreotide 背景接受脈衝處理，作者報告反應逆轉。未取到逆轉幅度。 |
+| [17132823](https://pubmed.ncbi.nlm.nih.gov/17132823/) | 九位健康男性，八日合用後仍見阻抗與脂肪酸周轉反彈。23781325 方法段引用此文，不得重複計人。 |
+
+[圖譜差異](architecture/audits/ddi-20270101-s76b.json)新增兩組六篇，現有 1,190 對。[50 個訊號及 9 個終點缺口](architecture/audits/ddi-20270101-actions-s76b.json)保留下一步。[出版狀態](architecture/atc3/s76b-status.json)核對 1,101 篇，收件時未直接命中警告。2,814 次 PubMed 搜尋合計 23,786 個不同 PMID，保留 226 個版本衝突與[兩個新增閱讀方向](architecture/atc3/reading-changes-s76b.json)。[進度](architecture/atc3/progress-114-s76b.json)仍 290/459，另有[169 席待查](architecture/atc3/triage-114-s76b.json)，高風險另計 10/10。

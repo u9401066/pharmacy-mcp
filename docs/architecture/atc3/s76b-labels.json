@@ -1,0 +1,105 @@
+{
+  "scope": "ingredient_check_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "pmid": "23781325",
+  "source_sha256": "8ad58b0bf8351c534573313680252408e59b6fc1729976a17ee6ac3c4324e558",
+  "ema": {
+    "nordiEU": {
+      "observed": "2027-01-01T11:19:01.498629+00:00",
+      "request": "https://www.ema.europa.eu/en/medicines/human/referrals/somatropin",
+      "response": "200 https://www.ema.europa.eu/en/medicines/human/referrals/somatropin text/html; charset=utf-8",
+      "size": 237889,
+      "sha256": "9dd2f97aacb077c5d1b07ad34259942f1ee5edc780fe64829c0e9781d5130209",
+      "ingredient": "somatropin",
+      "brand": "Norditropin",
+      "locator": "Overview / nationally authorised medicines",
+      "jurisdiction": "EU"
+    },
+    "actrapid": {
+      "observed": "2027-01-01T11:18:58.409122+00:00",
+      "request": "https://www.ema.europa.eu/en/medicines/human/EPAR/actrapid",
+      "response": "200 https://www.ema.europa.eu/en/medicines/human/EPAR/actrapid text/html; charset=utf-8",
+      "size": 171690,
+      "sha256": "7fe24abf5dad80374dc88ddc9d7842a77eda16dc45870553fc8354287d2f48b1",
+      "ingredient": "human insulin",
+      "brand": "Actrapid",
+      "locator": "Overview / What is Actrapid?",
+      "jurisdiction": "EU"
+    }
+  },
+  "tw": {
+    "A10A-1": {
+      "code": "K000739299",
+      "permit": "衛署菌疫輸字第000739號",
+      "terms": [
+        "somatropin",
+        "growth hormone"
+      ],
+      "source": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000739號",
+        "sha256": "391d7b89c414a3f1fec37a200198af0306b2f435755f421cf3b4d0ba3a7f78d7",
+        "observed": "2027-01-01T11:25:27.627581+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000739%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [
+            "growth hormone"
+          ],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "d8a7259e9240afbb576eb06de6aba97840c7265920a3b4807dd6a83c5c155548",
+          "3": "c998ab53269004f2e60a0c1094cb07bbe1b10ea684fd55a6f0d0fa4c85a2d946",
+          "7": "a6778c6968b0f930c6acc0e82097bae9b7ffeef2303421aa743fb560f74a6f8a",
+          "11": "134a87e671bb11b20b525db0c1fa81ae531b885251492797515a5d520d7214d0"
+        },
+        "hits": [
+          "growth hormone"
+        ]
+      },
+      "note": "Actrapid 100 IU/mL，第 3 節列皮下或靜脈給藥。第 7 節僅列 growth hormone 可能增加胰島素需求，不足以確認鉗夾條件。",
+      "jurisdiction": "TW"
+    },
+    "H01A-1": {
+      "code": "KC00932244",
+      "permit": "衛署菌疫輸字第000932號",
+      "terms": [
+        "human insulin",
+        "insulin"
+      ],
+      "source": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000932號",
+        "sha256": "1793094fa06077ea01050e10630554c3b428a34c5210465b75201eeb3a92df93",
+        "observed": "2027-01-01T11:25:30.905903+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000932%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "55af5f1923c575ff19903e66a13cd624790c9a6c4d5967908703406b5560d0e0",
+          "3": "52cc3f7b381adfd0c2691ff561a23db79c8c73f2195c6cec868f6a82eff8ff6f",
+          "7": "6c996980359a4ee0871eb388ad908598dbc7ddbcf1c3dd4d31ccd31335b55f10",
+          "11": "8c40a2897406b1f371a92481139a9a3bc410740f131693ba72c2143b20ef3a0f"
+        },
+        "hits": []
+      },
+      "note": "帥健注射劑含 somatropin 8 mg/mL，列皮下途徑，未確認為試驗用 Norditropin。第 7 節的類別與可能影響不作直接藥對。",
+      "jurisdiction": "TW"
+    }
+  },
+  "prior_timeout_sha256": "d628fe89e39e63dd5db24e9459e122a3e6b9ca2ce35ea7dbef0a7ade86c52462",
+  "signal": {
+    "Methods": "正常血糖，高胰島素，目標 5.0 mmol/L。",
+    "Results": "Study 2 第一段將 M 值描述為高血糖期間。",
+    "Figure_3D": "說明為高胰島素，未能確認實際血糖。",
+    "reference_20": "17132823",
+    "next_step": "追勘誤、各時點實測血糖及原始方案，兩篇不重複計人。"
+  }
+}

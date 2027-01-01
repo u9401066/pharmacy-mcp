@@ -1,0 +1,33 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "0237526836f3d3abfd095ee4bab4c09ac259555451a02998ad0ee53913c24f92",
+  "from": "20270101-s75b",
+  "through": "20270101-s76b",
+  "patch_sha256": "3eb8a7d0ddca6b113a1fadf942568afc840e9a1cd91e7f96a80d5907bd9f782e",
+  "sources_added": [
+    "s76-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1081
+  },
+  "changes": [
+    {
+      "pmid": "12107236",
+      "name": "UREA",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41472888",
+      "name": "SOMATROPIN",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

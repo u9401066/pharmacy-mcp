@@ -1,0 +1,193 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s76a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s76-endo": {
+      "query": "23781325[pmid] OR 31668393[pmid] OR 27957023[pmid] OR 20980459[pmid] OR 23543638[pmid] OR 35734514[pmid]",
+      "observed": "2027-01-01",
+      "limit": 6,
+      "pmids": [
+        "23543638",
+        "31668393",
+        "20980459",
+        "27957023",
+        "23781325",
+        "35734514"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s76-lip": {
+      "query": "(growth-hormone[ti] OR somatropin[tiab]) AND (acipimox[tiab] OR nicotinic-acid[tiab] OR orlistat[tiab] OR metformin[tiab]) AND (resistance[tiab] OR clamp[tiab] OR sensitivity[tiab] OR clearance[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "32945898",
+        "14559725",
+        "32084431",
+        "19567515",
+        "17132823",
+        "38421647",
+        "11855850",
+        "15755850",
+        "8923850",
+        "11925670",
+        "21502796",
+        "16275246",
+        "10484056",
+        "15191347",
+        "2198432",
+        "14983408",
+        "21532330",
+        "17341555",
+        "16803850",
+        "12423628",
+        "12107236",
+        "9215300",
+        "22977252",
+        "19771523",
+        "11574412",
+        "38025494",
+        "37015214",
+        "10323396"
+      ],
+      "total": 28,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "23781325": {
+      "pmid": "23781325",
+      "title": "Ghrelin- and GH-induced insulin resistance: no association with retinol-binding protein-4.",
+      "year": "2013",
+      "doi": "10.1530/EC-13-0019",
+      "abstract_sha256": "7e04808b4d3599918443a23449fd4eaca6155ba02dae772d8902c518ca674ae3",
+      "pmcid": "PMC3682232",
+      "xml_sha256": "8ad58b0bf8351c534573313680252408e59b6fc1729976a17ee6ac3c4324e558"
+    },
+    "32945898": {
+      "pmid": "32945898",
+      "title": "Insulin resistance induced by growth hormone is linked to lipolysis and associated with suppressed pyruvate dehydrogenase activity in skeletal muscle: a 2 × 2 factorial, randomised, crossover study in human individuals.",
+      "year": "2020",
+      "doi": "10.1007/s00125-020-05262-w",
+      "abstract_sha256": "e2b2165703461cfc4d20ae0482be19c654d82b7aa387075680cf2428ae19fff4"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "血糖條件與同批試驗報告待查。",
+        "next_step": "查圖 3D、勘誤與引文 20 的原始方案及血糖時間序列。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "23781325": "Study 2 方法段列正常血糖目標 5.0 mmol/L，結果首段稱高血糖。圖 3D 圖說列高胰島素，不能確定實際血糖。"
+        },
+        "variables": [
+          "clamp_target",
+          "achieved_glucose",
+          "source_section"
+        ],
+        "uncertainty": "區分高血糖與高胰島素。未核對原始逐時血糖與更正，不能由 M 值倒推血糖或日常劑量。"
+      },
+      "pair": [
+        "somatropin",
+        "human insulin"
+      ],
+      "searches": [
+        "s76-endo"
+      ],
+      "findings": [
+        {
+          "pmid": "23781325",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "insulin clamp M value after eight days of growth hormone or placebo in study 2",
+          "direction": "decreased",
+          "observation": "研究二 9 名健康男性隨機雙盲交叉。Norditropin SimpleXx 相對生理食鹽水後，Actrapid 鉗夾 M 值 4.1 ± 0.6 對 6.2 ± 0.7 mg/kg/min（P＜0.0001）。正文稱高血糖，方法段設定正常血糖，條件未決。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "gh_mg": 2.0,
+            "period_days": 8.0,
+            "insulin_mu_kg_min": 0.6,
+            "protocol_target_mmol_l": 5.0,
+            "m_mg_kg_min": 4.1,
+            "placebo_m_mg_kg_min": 6.2
+          },
+          "locator": "Results / Study 2 / p[1]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "searches": [
+        "s76-lip"
+      ],
+      "findings": [
+        {
+          "pmid": "32945898",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "glucose infusion rate AUC during clamp in growth hormone deficiency",
+          "direction": "increased",
+          "observation": "隨機二乘二試驗。鉗夾葡萄糖輸注率曲線下面積平均值，對照 595、GH 468、GH 合用 acipimox 654、單用 acipimox 754。GH 與合用組比較 P＝0.004。合用抑制 GH 造成的非酯化脂肪酸上升。",
+          "pathways": [],
+          "measurements": {
+            "enrolled_n": 9.0,
+            "excluded_visits": 3.0,
+            "affected_participants": 2.0,
+            "control_gir_auc": 595.0,
+            "gh_gir_auc": 468.0,
+            "gh_ci_low": 382.0,
+            "gh_ci_high": 573.0,
+            "combined_gir_auc": 654.0,
+            "combined_ci_low": 539.0,
+            "combined_ci_high": 794.0,
+            "acipimox_gir_auc": 754.0,
+            "gh_vs_combined_p": 0.004
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "human insulin",
+        "somatropin"
+      ],
+      "pmid": "23781325",
+      "endpoint": "insulin clamp M value after eight days of growth hormone or placebo in study 2",
+      "locator": "Results / Study 2 / p[1]",
+      "source_sha256": "8ad58b0bf8351c534573313680252408e59b6fc1729976a17ee6ac3c4324e558",
+      "index_drug": "human insulin",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，皮下 GH 2 mg 或安慰劑，洗脫 1 至 3 週。第 200 至 390 分鐘以 Actrapid 0.6 mU/kg/min 執行鉗夾。",
+      "limits": "以 EMA 品牌資料核實成分層。研究一為 ghrelin，不合併。方法段引文 20 對應 17132823，不能視作獨立重複驗證或推定台灣製劑。"
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "pmid": "32945898",
+      "endpoint": "glucose infusion rate AUC during clamp in growth hormone deficiency",
+      "locator": "abstract",
+      "source_sha256": "e2b2165703461cfc4d20ae0482be19c654d82b7aa387075680cf2428ae19fff4",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "9 名 GH 缺乏男性。按實際處理分析，兩人共三次訪視因 GH 給藥錯誤而剔除。",
+      "limits": "摘要 GH 與合用組 95% CI 為 382–573 與 539–794。AUC 單位照摘要 mg min⁻¹ kg⁻¹ 待核，不能當成單一時點輸注率。未核實製劑。"
+    }
+  ]
+}

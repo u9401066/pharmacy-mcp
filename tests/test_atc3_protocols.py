@@ -90,6 +90,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s70b", "s68b", 306, 289, 187, 1087),
         ("s73b", "s70b", 306, 289, 187, 1093),
         ("s75b", "s73b", 306, 290, 188, 1095),
+        ("s76b", "s75b", 306, 290, 188, 1101),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -384,3 +385,66 @@ def test_aspart_clamp_is_not_a_subcutaneous_dose():
     p1, p2 = sec["RESULTS"].find("sec").findall("p")
     assert "8.0 ± 3.4 vs. 5.2 ± 1.6" in " ".join("".join(p1.itertext()).split())
     assert "3.2 ± 0.3 vs. 4.1 ± 0.4" in " ".join("".join(p2.itertext()).split())
+
+
+def test_gh_conditions_and_labels_are_bound_to_their_own_sources():
+    import xml.etree.ElementTree as ET
+
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    read = product["read"]
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    doc = read(M["DATA"] / "s76b-labels.json")
+    _, index, review = product["locations"]("s76b")
+    assert not doc["credit"] and not doc["clinical_transfer"]
+    assert (
+        read(index)["records"]["A10A-1"]["retrieval_pending"]["receipt_sha256"]
+        == doc["prior_timeout_sha256"]
+    )
+    product["extend_review"](read(review), batch="s76b")
+    for key in ("s76a", "s76b"):
+        batch = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{key}.json")
+        for row in batch["decisions"]:
+            gate["check_selection"](read(M["DATA"] / "s76-preflight.json"), row)
+        if key == "s76a":
+            assert batch["papers"]["23781325"]["xml_sha256"] == doc["source_sha256"]
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(folder), "s76b") == read(index)
+    if not (folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    base = Path(folder)
+    for key, row in doc["ema"].items():
+        file = base / f"s76-{key}.raw"
+        assert gate["sha"](file) == row["sha256"]
+        assert row["brand"] in file.read_text()
+        assert row["ingredient"] in file.read_text()
+    for key, row in doc["tw"].items():
+        file = base / "s76tw" / f"{key}-1.raw"
+        assert (
+            product["extract"](
+                file,
+                row["permit"],
+                row["source"]["source"],
+                row["terms"],
+                include_pk=True,
+                record_stops=True,
+            )
+            == row["source"]
+        )
+    file = base / "review/PMC3682232.xml"
+    assert gate["sha"](file) == doc["source_sha256"]
+    xml = ET.parse(file)
+    parts = {
+        s.findtext("title"): " ".join("".join(s.itertext()).split())
+        for s in xml.findall("body/sec")
+    }
+    methods = parts["Materials and methods"]
+    assert (
+        "Norditropin" in methods and "Actrapid" in methods and "5.0 mmol/l" in methods
+    )
+    assert "M value during hyperglycemia" in parts["Results"]
+    fig = next(s for s in xml.findall(".//fig") if s.findtext("label") == "Figure 3")
+    assert "during hyperinsulinemia" in "".join(fig.itertext())
+    assert (
+        xml.findtext(".//ref[@id='bib20']/element-citation/pub-id[@pub-id-type='pmid']")
+        == doc["signal"]["reference_20"]
+    )

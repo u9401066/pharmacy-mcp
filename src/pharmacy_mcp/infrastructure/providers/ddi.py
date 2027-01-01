@@ -875,6 +875,14 @@ def trial_sources(
             "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
             stop["source_sha256"],
         )
+    if "23781325" in papers:
+        warnings.append(
+            "血糖條件未解。高胰島素不等同高血糖，不能把鉗夾輸注率換算為胰島素劑量。"
+        )
+    if papers & {"32945898", "11574412", "15191347", "19567515", "17132823"}:
+        warnings.append(
+            "生長激素製劑與給藥方案待核。脂解及胰島素阻抗反應不一致，不能據此推定 acipimox 可抵消作用。"
+        )
     if "34338413" in papers:
         warnings.append(
             "限靜脈 insulin aspart 鉗夾配對 14 人。葡萄糖輸注率不能換算胰島素劑量，不能推論皮下注射風險或混合相容性。"

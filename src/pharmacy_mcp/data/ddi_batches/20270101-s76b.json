@@ -1,0 +1,240 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s76b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s76-lip": {
+      "query": "(growth-hormone[ti] OR somatropin[tiab]) AND (acipimox[tiab] OR nicotinic-acid[tiab] OR orlistat[tiab] OR metformin[tiab]) AND (resistance[tiab] OR clamp[tiab] OR sensitivity[tiab] OR clearance[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "32945898",
+        "14559725",
+        "32084431",
+        "19567515",
+        "17132823",
+        "38421647",
+        "11855850",
+        "15755850",
+        "8923850",
+        "11925670",
+        "21502796",
+        "16275246",
+        "10484056",
+        "15191347",
+        "2198432",
+        "14983408",
+        "21532330",
+        "17341555",
+        "16803850",
+        "12423628",
+        "12107236",
+        "9215300",
+        "22977252",
+        "19771523",
+        "11574412",
+        "38025494",
+        "37015214",
+        "10323396"
+      ],
+      "total": 28,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11574412": {
+      "pmid": "11574412",
+      "title": "Pharmacological antilipolysis restores insulin sensitivity during growth hormone exposure.",
+      "year": "2001",
+      "doi": "10.2337/diabetes.50.10.2301",
+      "abstract_sha256": "4debcf8514a334d0331630d4e1eed766be060a80f1cb2e2197b24e147d296bf1"
+    },
+    "15191347": {
+      "pmid": "15191347",
+      "title": "Modulation of basal glucose metabolism and insulin sensitivity by growth hormone and free fatty acids during short-term fasting.",
+      "year": "2004",
+      "doi": "10.1530/eje.0.1500779",
+      "abstract_sha256": "f0b7217c20e15346115b97869f1d0680ce2b6199030d23d160154be040895534"
+    },
+    "19567515": {
+      "pmid": "19567515",
+      "title": "Effects of growth hormone and free fatty acids on insulin sensitivity in patients with type 1 diabetes.",
+      "year": "2009",
+      "doi": "10.1210/jc.2009-0378",
+      "abstract_sha256": "af71ac698e9ee7c7ec155116e8a383f749d514d6c74b225e3b404e6dd0cb9334",
+      "pmcid": "PMC2846959"
+    },
+    "17132823": {
+      "pmid": "17132823",
+      "title": "Growth hormone-induced insulin resistance is associated with increased intramyocellular triglyceride content but unaltered VLDL-triglyceride kinetics.",
+      "year": "2007",
+      "doi": "10.1152/ajpendo.00374.2006",
+      "abstract_sha256": "6191f3ca7aecba3a232626ced929b33cf9415f321d47b04defb30b8b22c5a23a"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "試驗條件、製劑與分析單位不同。",
+        "next_step": "追原始給藥紀錄、脂肪酸時間序列、各組比較及實際納入訪視。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "11574412": "GH 缺乏，短期合用時 M 值較單用 GH 高。",
+          "15191347": "長時間禁食並輸注多種激素，合用時 M 值較高。",
+          "19567515": "第一型糖尿病，脈衝 GH 對攝取的影響被逆轉。",
+          "17132823": "健康男性八日處理，合用仍見阻抗與鉗夾時脂解反彈。"
+        },
+        "variables": [
+          "baseline_gh",
+          "diabetes",
+          "fasting",
+          "pulse_vs_daily",
+          "lipolysis_rebound",
+          "clamp_phase",
+          "formulation"
+        ],
+        "uncertainty": "族群、療程和終點不相同。抑制脂解與葡萄糖利用變化相關，無法確認何種條件能逆轉阻抗。"
+      },
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "searches": [
+        "s76-lip"
+      ],
+      "findings": [
+        {
+          "pmid": "11574412",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "M value during replacement, withdrawal and acipimox phases",
+          "direction": "increased",
+          "observation": "七位 GH 缺乏患者四種條件的 M 值依序為 GH 2.55、停 GH 4.01、GH 加 acipimox 3.96、單用 acipimox 4.96 mg/kg/min。GH 單用低於其餘條件（P＜0.01）。合用對單用 acipimox 差異未達顯著（P＝0.19）。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "acipimox_mg": 250.0,
+            "acipimox_daily_doses": 2.0,
+            "days": 2.0,
+            "gh_m": 2.55,
+            "withdrawal_m": 4.01,
+            "combined_m": 3.96,
+            "acipimox_m": 4.96,
+            "combined_vs_acipimox_p": 0.19
+          }
+        },
+        {
+          "pmid": "15191347",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "M value during a forty-hour fast with hormone infusions",
+          "direction": "increased",
+          "observation": "禁食 40 小時，最後 18 小時另輸注 somatostatin、insulin 及 glucagon。GH、GH 加 acipimox、無 GH 加 acipimox 的 M 值為 1.66、2.47、2.00 mg/kg/min（P＜0.05）。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "fasting_h": 40.0,
+            "infusion_h": 18.0,
+            "gh_m": 1.66,
+            "combined_m": 2.47,
+            "acipimox_m": 2.0
+          }
+        },
+        {
+          "pmid": "19567515",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "glucose uptake during first clamp step after overnight growth hormone pulses",
+          "direction": "reported",
+          "observation": "七位第一型糖尿病患者在 octreotide 抑制內源 GH 下接受三次重組人類 GH 脈衝或安慰劑，另加 acipimox 或安慰劑。GH 使鉗夾第一階段葡萄糖攝取降低（P＜0.0001），合用時作者報告逆轉。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "visits": 4.0,
+            "pulses": 3.0,
+            "pulse_hours": 1.0,
+            "clamp_steps": 2.0
+          }
+        },
+        {
+          "pmid": "17132823",
+          "design": "human_pd",
+          "relation": "contrasting_result",
+          "endpoint": "residual insulin resistance after eight days in healthy men",
+          "direction": "mixed",
+          "observation": "9 名健康男性雙盲交叉，安慰劑、GH 每日 2 mg、GH 加 acipimox 每次 250 mg 每日三次。合用抑制基礎脂解，鉗夾下脂肪酸周轉及 VLDL-TG 清除反彈，作者報告有無合用均誘發胰島素阻抗（P＜0.001）。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "days": 8.0,
+            "gh_mg_daily": 2.0,
+            "acipimox_mg": 250.0,
+            "doses_per_day": 3.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "pmid": "11574412",
+      "endpoint": "M value during replacement, withdrawal and acipimox phases",
+      "locator": "abstract",
+      "source_sha256": "4debcf8514a334d0331630d4e1eed766be060a80f1cb2e2197b24e147d296bf1",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "口服 acipimox 每日兩次兩日。三小時高胰島素正常血糖鉗夾。",
+      "limits": "P＝0.19 比較的是抑制脂解時有無 GH，不能移作有無 acipimox 的比較。GH 製劑未核。"
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "pmid": "15191347",
+      "endpoint": "M value during a forty-hour fast with hormone infusions",
+      "locator": "abstract",
+      "source_sha256": "f0b7217c20e15346115b97869f1d0680ce2b6199030d23d160154be040895534",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "七位健康受試者，三個試驗日。",
+      "limits": "保留原文顯著性，不當作所有兩兩比較。未核實 GH 製劑，不外推正常飲食。"
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "pmid": "19567515",
+      "endpoint": "glucose uptake during first clamp step after overnight growth hormone pulses",
+      "locator": "abstract",
+      "source_sha256": "af71ac698e9ee7c7ec155116e8a383f749d514d6c74b225e3b404e6dd0cb9334",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "隨機次序四次試驗，夜間處理後進行兩階段鉗夾。",
+      "limits": "顯著性僅屬 GH 效應。未取得逆轉幅度、製劑或交互項，不能由此宣稱普遍抵消。"
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "pmid": "17132823",
+      "endpoint": "residual insulin resistance after eight days in healthy men",
+      "locator": "abstract",
+      "source_sha256": "6191f3ca7aecba3a232626ced929b33cf9415f321d47b04defb30b8b22c5a23a",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "三種八日療程，沒有單用 acipimox 臂。",
+      "limits": "未報 GH 與合用直接比較的 P 值。不能解讀為兩者相等。23781325 引用本研究，不能重複計人。"
+    }
+  ]
+}

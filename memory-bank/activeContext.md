@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s76b
+
+[圖譜 20270101-s76b](../docs/atc3.md#s76b)，證據 2027.1.1.42。290/459，差 124。續用 .cache/atc3/s76bresult.json、s76baudit.json、s76b 的 sweep 和 status。重取仿單另存 s76tw，接續 s77pending.json、s77retry.log 和 s77retry-fail.jsonl。s76b-labels 兩份已核第 1、3、7 節，舊產品索引先保留逾時。不得將 growth hormone 直接換為 somatropin。
+
 ## 2027-01-01 s76
 
 [批次選讀](../docs/atc3.md#s76)已完成，沿用 s75b。下一份 sweep 加 s76-receipts.json。輸入包含 .cache/atc3/s76epmc-* 與 s77epmc-*，後者僅為本次探索檔名。追 23781325 研究二和引文 20，19567515、11574412、17132823 的 MCP 回傳均為存取提示。s76-nordiEU.raw 及 s76-actrapid.raw 可查成分。未依 PPI 類別補數。
