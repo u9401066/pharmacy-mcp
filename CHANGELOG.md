@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add local hand-vein challenges from three primary studies](docs/atc3.md#t78b) to evidence 2027.1.1.86. Separate salt names, crystal water and systemic dosing. Keep the ephedrine hold and isolate the version discrepancy in PMID 9241098.
+
 - [Check trial identifiers across verified XML and PubMed](docs/atc3.md#t77), with ten new full-text reviews. Keep separate study arms, optional medications and exclusion criteria out of the partner count.
 
 - [Show counted partners in reviewed NHI lookups](docs/atc3.md#t77a). Batch unresolved route checks by publication while retaining the drug, partner and code.

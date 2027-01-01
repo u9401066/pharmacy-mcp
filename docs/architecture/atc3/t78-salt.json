@@ -1,0 +1,89 @@
+{
+  "scope": "bitartrate_name_only",
+  "clinical_transfer": false,
+  "observed": "2027-01-01",
+  "seat": "C01C-2",
+  "code": "AC59737219",
+  "product_sha256": "8cdc04e81e6b7e7636f96507ab0e15ae27b25d0c4c9b5da11e365ed9ebfb7096",
+  "preflight_sha256": "6ec8bd57f7be410add9d92492baf5b9ca2b80ccddd7daf0d7a8de874ae1d09ed",
+  "properties": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/25127519,3047796,71311448/property/MolecularFormula,InChI,IUPACName/JSON",
+    "sha256": "c32cf57de827d749d1e2cc54316c0c3b3722e55a67496eb32cadc5f3bd3f122b"
+  },
+  "lookups": {
+    "noradrenaline acid tartrate": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/noradrenaline%20acid%20tartrate/synonyms/JSON",
+      "sha256": "a09ce132044ea142c0e77d4306d31c85231fbcf03d3e27df45611229299699fd",
+      "names": [
+        "Noradrenaline acid tartrate",
+        "(-)-Norepinephrine (+)-bitartrate",
+        "Norepinephrine bitartrate anhydrous"
+      ],
+      "CID": 25127519,
+      "MolecularFormula": "C12H17NO9",
+      "InChI": "InChI=1S/C8H11NO3.C4H6O6/c9-4-8(12)5-1-2-6(10)7(11)3-5;5-1(3(7)8)2(6)4(9)10/h1-3,8,10-12H,4,9H2;1-2,5-6H,(H,7,8)(H,9,10)/t8-;1-,2-/m01/s1",
+      "IUPACName": "4-[(1R)-2-amino-1-hydroxyethyl]benzene-1,2-diol;(2R,3R)-2,3-dihydroxybutanedioic acid",
+      "scope": "salt_name_support"
+    },
+    "norepinephrine bitartrate": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/norepinephrine%20bitartrate/synonyms/JSON",
+      "sha256": "dd43b404fc0c48f9c2bc713d7a670319722f6733e14ded4e1152c6baa0fae53c",
+      "names": [
+        "Norepinephrine bitartrate",
+        "Norepinephrine bitartrate monohydrate"
+      ],
+      "CID": 3047796,
+      "MolecularFormula": "C12H19NO10",
+      "InChI": "InChI=1S/C8H11NO3.C4H6O6.H2O/c9-4-8(12)5-1-2-6(10)7(11)3-5;5-1(3(7)8)2(6)4(9)10;/h1-3,8,10-12H,4,9H2;1-2,5-6H,(H,7,8)(H,9,10);1H2/t8-;1-,2-;/m01./s1",
+      "IUPACName": "4-[(1R)-2-amino-1-hydroxyethyl]benzene-1,2-diol;(2R,3R)-2,3-dihydroxybutanedioic acid;hydrate",
+      "scope": "hydrate_reference_only"
+    },
+    "norepinephrine hydrogen tartrate": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/norepinephrine%20hydrogen%20tartrate/synonyms/JSON",
+      "sha256": "0f08f537be9f332ebfb894cbfe9deff93edd1bdaae0bca68ae7563870f502d19",
+      "names": [
+        "Norepinephrine hydrogen tartrate"
+      ],
+      "CID": 71311448,
+      "MolecularFormula": "C12H19NO10",
+      "InChI": "InChI=1S/C8H11NO3.C4H6O6.H2O/c9-4-8(12)5-1-2-6(10)7(11)3-5;5-1(3(7)8)2(6)4(9)10;/h1-3,8,10-12H,4,9H2;1-2,5-6H,(H,7,8)(H,9,10);1H2/t8-;1-,2-;/m11./s1",
+      "IUPACName": "4-[(1S)-2-amino-1-hydroxyethyl]benzene-1,2-diol;(2R,3R)-2,3-dihydroxybutanedioic acid;hydrate",
+      "scope": "exclude_opposite_stereochemistry"
+    }
+  },
+  "study_literal": "noradrenaline acid tartrate",
+  "studies": {
+    "9517371": {
+      "receipt": "t78-acid",
+      "abstract_range": [
+        489,
+        516
+      ]
+    },
+    "8703648": {
+      "receipt": "t78-acid",
+      "abstract_range": [
+        883,
+        910
+      ]
+    },
+    "10510145": {
+      "receipt": "t78-acid",
+      "abstract_range": [
+        911,
+        938
+      ]
+    }
+  },
+  "limits": "同義名用於 1:1 酸性酒石酸鹽名稱層。研究未指明結晶水與劑量換算基準，不指定受試物 CID，不做產品或暴露換算。",
+  "unresolved": {
+    "9241098": {
+      "reason": "t78 收件與舊版有差異，本次不採。",
+      "next": "比對 C07A-0、s25-phenylephrine-vaso 及 t78-acid 的摘要與全文。"
+    },
+    "9517371": {
+      "reason": "bisoprolol 臂靜脈收縮反應 Dunnett P<0.01，log ED50 差 0.29，95% CI −0.005 至 0.58。",
+      "next": "分開核對兩個終點及區間計算。此臂不計，保留獨立的 nadolol 對照。"
+    }
+  }
+}

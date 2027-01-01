@@ -4466,3 +4466,55 @@ PYTHONPATH=src python scripts/atc3_trial_priority.py .cache/atc3 "$d/sweep-114-t
 ### 優先品項來源追查
 
 2027-01-01 以 PubMed Search MCP 查 [PMC3040540](https://pmc.ncbi.nlm.nih.gov/articles/PMC3040540/)。Europe PMC 重試後仍失敗，NCBI PMC 回傳前置資料與出版方限制下載 XML 正文的提示（SHA-256 `5e56328896877c602f16e7263e27c629c16f7be6da2f213068f1aebc4eee2216`）。待以獲授權的原文核對 imatinib 途徑，以及[仿單與摘要](architecture/atc3/product-114-s20b-review.json)連續八天和第 2 至 8 天的差異。另重讀 [19741494](https://doi.org/10.1097/ALN.0b013e3181b437e0) 的 s17-oxytocin-anaesthesia 收件，無 PMCID，產後亞組仍待方法全文。不得由 phenylephrine 的給藥方式代填。
+
+## t78b
+
+[凍結進度](architecture/atc3/progress-114-t78b.json)中 C01C-2 從零增至四位夥伴。至少一位 335 → 336/459，至少三位 315 → 316/459（68.85%），[剩餘 143 席](architecture/atc3/triage-114-t78b.json)中還須 98 席達到三位才滿 414。按名稱 294 → 295/436，額外高風險 10/10。原始欄位一致且達三位仍為 203 席。不得將名稱層的增量視為產品驗證。
+
+[兩頁收件](architecture/atc3/t78-receipts.json)按 PMID 合為 76 篇，八篇曾收件。[預檢](architecture/atc3/t78-preflight.json)隔離 9241098 版本差異，舊版 phenylephrine 記錄不覆寫。下列三篇按摘要建檔，未核完整方法。[第一筆 desipramine](../src/pharmacy_mcp/data/ddi_batches/20270101-t78a.json)及[其餘四筆觀察](../src/pharmacy_mcp/data/ddi_batches/20270101-t78b.json)依研究終點保存，不將同一人的不同試驗期視為不同個案。
+
+| 健康男性手背靜脈研究 | 結果與限制 |
+|---|---|
+| [8703648](https://pubmed.ncbi.nlm.nih.gov/8703648/) 8 人 | desipramine 100 mg 後 noradrenaline 劑量反應曲線左移，劑量比 0.26。methoxamine 未見顯著位移，支持再攝取抑制假說。 |
+| [10510145](https://pubmed.ncbi.nlm.nih.gov/10510145/) 15 人 | venlafaxine 150 mg 與 desipramine 100 mg 相對安慰劑的 log ED50 差為 −0.49、−0.34，局部收縮反應增強。不能代入 75 mg。paroxetine 20 mg 未見影響，區間未列，無法據此排除作用。 |
+| [9517371](https://pubmed.ncbi.nlm.nih.gov/9517371/) 12 人 | nadolol 40 mg 的 log ED50 差 0.06，95% CI −0.35 至 0.46。另一臂 bisoprolol 的收縮反應檢定 P<0.01，log ED50 差的區間跨零。先分別核對統計方法及終點，不計該臂。 |
+
+[鹽名判讀與雜湊](architecture/atc3/t78-salt.json)保留原文位置。三篇明載 noradrenaline acid tartrate。[PubChem 25127519](https://pubchem.ncbi.nlm.nih.gov/compound/25127519) 同列該名與 (−)-norepinephrine (+)-bitartrate。[一水合物 3047796](https://pubchem.ncbi.nlm.nih.gov/compound/3047796) 的兩個非水組分立體化學相符。[71311448](https://pubchem.ncbi.nlm.nih.gov/compound/71311448) 雖有 hydrogen tartrate 名稱，胺的立體化學不同，排除。只對照至排名所列的 bitartrate 鹽名，不指定試驗製劑的 CID、結晶水或效價基準。
+
+[AC59737219 收件](architecture/atc3/product-114-t78b.json)與[途徑覆核](architecture/atc3/product-114-t78b-review.json)保留衛部藥製字第059737號的版本雜湊。性狀及第 1 節列 1:1 酸性酒石酸鹽含一個結晶水，每毫升相當於游離鹼 1 mg。第 3 節稀釋後大靜脈輸注與研究同為靜脈，但局部手背試驗無法預測全身血壓或指導用量。第 7 節的 Imipramine 類警語不能代填四個具名配對。ephedrine 仍保留爭議。待查核准版、試驗用製劑和全身作用。
+
+```sh
+python scripts/atc3_product_evidence.py lookup AC59737219
+python scripts/atc3_product_evidence.py study-delta --batch t78b
+```
+
+以 `query_pharmacy` 執行 `{"intent":"interaction","query":"norepinephrine (as bitartrate)","context":{"partner":"venlafaxine"}}`。交換查詢順序仍由 venlafaxine 影響局部收縮反應。未指明鹽型的 norepinephrine 不自動套用此研究。
+
+[跨批盤點](architecture/atc3/sweep-114-t78b.json) 3,779 頁、40,055 篇，228 篇版本差異。[閱讀差異](architecture/atc3/reading-changes-t78b.json)保留 1,559 項。[出版追蹤](architecture/atc3/t78b-status.json)涵蓋圖譜 1,329 篇，15481 題名警示仍在。[未解清單](architecture/audits/ddi-20270101-t78b-queue.json)有 87 組訊號、九組待核終點。
+
+### 三藥雙向回放
+
+同一批以 [t77a 的三個健保碼](#t77a)讀取十個計分夥伴，透過共用查詢介面正反各查一次。二十次均可取得結果，正反向的 PMID 及方向相符。以 oxytocin 和 phenylephrine 為例，[19741494](https://pubmed.ncbi.nlm.nih.gov/19741494/) 的 80 μg 亞組及 [26421702](https://pubmed.ncbi.nlm.nih.gov/26421702/) 的 50 μg 預處置為不同療程，後者保留峰值及時間平均反應。兩篇只算一個夥伴。查詢成功不表示已排除風險。
+
+```python
+import asyncio
+from pharmacy_mcp.application.harness import PharmacyHarness
+
+async def replay():
+    harness = PharmacyHarness()
+    for drug, partners in {
+        "imatinib mesylate": ["acetaminophen", "ketoconazole", "rifampin"],
+        "tamsulosin hcl": ["finasteride", "mirabegron", "paroxetine"],
+        "oxytocin": ["calcium chloride", "dexmedetomidine", "ergometrine maleate", "phenylephrine"],
+    }.items():
+        for partner in partners:
+            for left, right in [(drug, partner), (partner, drug)]:
+                result = await harness.query(left, intent="interaction", context={"partner": right})
+                page = result.data["provider_results"]["ddi-evidence"]
+                print(left, right, result.status, list(page["research"]))
+                for claim in page["claims"]:
+                    for study in claim["studies"]:
+                        print(study["pmid"], study["direction"], study["endpoint"])
+
+asyncio.run(replay())
+```

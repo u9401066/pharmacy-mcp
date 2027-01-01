@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t76b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t78b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1404 and result["counts"] == {"endpoint": 9, "signal": 87}
+    assert result["pairs"] == 1408 and result["counts"] == {"endpoint": 9, "signal": 87}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6073,3 +6073,90 @@ def test_t76_fixed_sequence_and_formulation_do_not_create_extra_partners():
         ("testosterone cypionate", "vitamin d3", "38552276"),
     ]:
         assert pid not in lookup(a, partner=b)["research"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "partner,pmids,direction",
+    [
+        ("desipramine", {"8703648", "10510145"}, "increased"),
+        ("nadolol", {"9517371"}, "no_significant_change"),
+        ("venlafaxine", {"10510145"}, "increased"),
+        ("paroxetine", {"10510145"}, "no_significant_change"),
+    ],
+)
+async def test_t78_local_response_is_bound_to_the_salt_and_arm(
+    partner, pmids, direction
+):
+    harness = PharmacyHarness()
+    salt = "norepinephrine (as bitartrate)"
+    for left, right in [(salt, partner), (partner, salt)]:
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(
+            "手背局部" in s for s in result.warnings
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        for claim in page["claims"]:
+            assert claim["affected"] == salt
+            for finding in claim["studies"]:
+                assert finding["direction"] == direction
+                if partner == "venlafaxine":
+                    assert finding["measurements"]["dose_mg"] == 150
+                if partner == "nadolol":
+                    assert finding["measurements"]["ci95_low"] < 0
+    assert not pmids.intersection(lookup("norepinephrine", partner=partner)["research"])
+
+
+def test_t78_salt_lookup_keeps_the_hydrate_and_stereoisomer_distinct():
+    folder = SCRIPT.parents[1] / "docs/architecture/atc3"
+    record = json.loads((folder / "t78-salt.json").read_bytes())
+    for key, filename in [
+        ("preflight", "t78-preflight"),
+        ("product", "product-114-t78b"),
+    ]:
+        assert (
+            record[key + "_sha256"]
+            == hashlib.sha256((folder / (filename + ".json")).read_bytes()).hexdigest()
+        )
+    gate = json.loads((folder / "t78-preflight.json").read_bytes())["records"]
+    assert gate["9241098"]["holds"] == ["version_conflict"]
+    assert set(record["studies"]) == {"8703648", "10510145", "9517371"}
+    ids = record["lookups"]
+    assert ids[record["study_literal"]]["CID"] == 25127519
+    assert ids["norepinephrine bitartrate"]["scope"] == "hydrate_reference_only"
+    assert (
+        ids["norepinephrine hydrogen tartrate"]["scope"]
+        == "exclude_opposite_stereochemistry"
+    )
+    assert not record["clinical_transfer"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        articles = {
+            i["pmid"]: i["abstract"]
+            for i in json.loads((cache / "hits/t78-acid.json").read_bytes())["items"]
+        }
+        for pid, row in record["studies"].items():
+            a, b = row["abstract_range"]
+            assert articles[pid][a:b].lower() == record["study_literal"]
+            assert (
+                hashlib.sha256(articles[pid].encode()).hexdigest()
+                == gate[pid]["abstract_sha256"]
+            )
+        props = cache / "t78props.json"
+        assert (
+            hashlib.sha256(props.read_bytes()).hexdigest()
+            == record["properties"]["sha256"]
+        )
+        for q, source in ids.items():
+            blob = (cache / ("t78-" + q.replace(" ", "-") + ".json")).read_bytes()
+            assert hashlib.sha256(blob).hexdigest() == source["sha256"]
+            (item,) = json.loads(blob)["InformationList"]["Information"]
+            assert item["CID"] == source["CID"] and set(source["names"]) <= set(
+                item["Synonym"]
+            )
+            assert {
+                k: source[k] for k in ("CID", "IUPACName", "InChI", "MolecularFormula")
+            } in json.loads(props.read_bytes())["PropertyTable"]["Properties"]

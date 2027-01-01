@@ -2675,5 +2675,15 @@ def test_ranked_evidence_keeps_methotrexate_studies_separate_from_holds():
     assert "aspirin" not in mtx["direct_by_name"]
     assert "38552276" not in products["AC13985209"]["ranked_evidence"]["pending_routes"]
     queue = M["pending_routes"](products)
-    assert queue["reviewed_codes"] == 315
+    assert queue["reviewed_codes"] == 316
     assert queue["clinical_transfer"] is False
+
+
+def test_t78_local_venous_challenges_are_not_systemic_label_matches():
+    row = _frozen_product("AC59737219")
+    assert row["pairs"] == {} and row["clinical_transfer"] is False
+    assert row["ranked_holds"]["held_by_name"] == {"ephedrine": ["41965525"]}
+    evidence = row["ranked_evidence"]["direct_by_name"]
+    assert len(evidence) == 4 and evidence["desipramine"] == ["10510145", "8703648"]
+    assert "一個結晶水" in row["next_step"]
+    assert all("手背" in r["basis"] for r in row["route_screen"]["studies"].values())

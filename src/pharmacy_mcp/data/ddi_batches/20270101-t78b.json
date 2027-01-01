@@ -1,0 +1,213 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t78b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t78-acid": {
+      "query": "(noradrenaline acid tartrate[tiab] OR norepinephrine acid tartrate[tiab] OR noradrenaline hydrogen tartrate[tiab] OR norepinephrine hydrogen tartrate[tiab] OR noradrenaline acid bitartrate[tiab] OR noradrenaline hydrogentartrate[tiab] OR norepinephrine hydrogentartrate[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "24742752",
+        "38225797",
+        "9517371",
+        "8912225",
+        "8703648",
+        "10510145",
+        "24582762",
+        "8692288",
+        "9241098",
+        "3083017"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10510145": {
+      "pmid": "10510145",
+      "title": "Comparison of the effects of venlafaxine, desipramine, and paroxetine on noradrenaline- and methoxamine-evoked constriction of the dorsal hand vein.",
+      "year": "1999",
+      "doi": "10.1046/j.1365-2125.1999.00031.x",
+      "abstract_sha256": "34857f270cfe2e386aebb03e0d7dd10eed6b5e3a97a4abc223e4fee5fb11dc7f",
+      "pmcid": "PMC2014332"
+    },
+    "9517371": {
+      "pmid": "9517371",
+      "title": "Comparison of the effects of nadolol and bisoprolol on noradrenaline-evoked venoconstriction in man in vivo.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2125.1998.00683.x",
+      "abstract_sha256": "a37f4d9cc16abb9e0c7219fcffc55dc831b743fbeb555d517622d7daac9c064f",
+      "pmcid": "PMC1873373"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "venlafaxine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "searches": [
+        "t78-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "10510145",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "dorsal hand vein constrictor response to noradrenaline during venlafaxine versus placebo",
+          "direction": "increased",
+          "observation": "相對安慰劑，venlafaxine 150 mg 增強局部靜脈收縮，log ED50 差 −0.49（95% CI −0.81 至 −0.17，P<0.005），與抑制再攝取一致。75 mg 另設一組，不能套用 150 mg 效應。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "dose_mg": 150.0,
+            "log_ed50_delta": -0.49,
+            "ci95_low": -0.81,
+            "ci95_high": -0.17
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "desipramine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "searches": [
+        "t78-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "10510145",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "dorsal hand vein constrictor response to noradrenaline during desipramine versus placebo",
+          "direction": "increased",
+          "observation": "desipramine 100 mg 增強局部靜脈收縮，log ED50 較安慰劑低 0.34（差的 95% CI −0.60 至 −0.09，P<0.005）。對 methoxamine 未見同樣改變，支持再攝取抑制假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "dose_mg": 100.0,
+            "log_ed50_delta": -0.34,
+            "ci95_low": -0.6,
+            "ci95_high": -0.09
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "paroxetine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "searches": [
+        "t78-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "10510145",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "dorsal hand vein constrictor response to noradrenaline during paroxetine versus placebo",
+          "direction": "no_significant_change",
+          "observation": "口服 paroxetine 20 mg 未見改變 noradrenaline 引發的手背靜脈收縮反應。未列該比較的效應區間，不能據此排除影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "dose_mg": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nadolol",
+        "norepinephrine (as bitartrate)"
+      ],
+      "searches": [
+        "t78-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "9517371",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "local venoconstriction in response to noradrenaline after nadolol versus placebo",
+          "direction": "no_significant_change",
+          "observation": "口服 nadolol 40 mg 兩小時後未見局部靜脈收縮顯著改變。log ED50 均數 0.50 對安慰劑 0.44，差 0.06（95% CI −0.35 至 0.46），無法排除改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "dose_mg": 40.0,
+            "log_ed50_delta": 0.06,
+            "ci95_low": -0.35,
+            "ci95_high": 0.46
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "norepinephrine (as bitartrate)",
+        "venlafaxine"
+      ],
+      "pmid": "10510145",
+      "endpoint": "dorsal hand vein constrictor response to noradrenaline during venlafaxine versus placebo",
+      "locator": "abstract",
+      "source_sha256": "34857f270cfe2e386aebb03e0d7dd10eed6b5e3a97a4abc223e4fee5fb11dc7f",
+      "index_drug": "norepinephrine (as bitartrate)",
+      "measured_entity": "physiologic_response",
+      "population": "15 名健康男性，五次每週雙盲平衡交叉，口服抗憂鬱劑或安慰劑後局部手背靜脈輸注 noradrenaline acid tartrate 0.1–33.33 ng/min。",
+      "limits": "原文 noradrenaline acid tartrate，僅依 PubChem CID 25127519 同義名對照至 bitartrate 鹽名。研究未明示含水狀態，不能換算劑量或將局部靜脈反應外推至全身升壓。同一試驗三藥對照，不能合計受試者。"
+    },
+    {
+      "pair": [
+        "desipramine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "pmid": "10510145",
+      "endpoint": "dorsal hand vein constrictor response to noradrenaline during desipramine versus placebo",
+      "locator": "abstract",
+      "source_sha256": "34857f270cfe2e386aebb03e0d7dd10eed6b5e3a97a4abc223e4fee5fb11dc7f",
+      "index_drug": "norepinephrine (as bitartrate)",
+      "measured_entity": "physiologic_response",
+      "population": "15 名健康男性，五次每週雙盲平衡交叉，口服抗憂鬱劑或安慰劑後局部手背靜脈輸注 noradrenaline acid tartrate 0.1–33.33 ng/min。",
+      "limits": "原文 noradrenaline acid tartrate，僅依 PubChem CID 25127519 同義名對照至 bitartrate 鹽名。研究未明示含水狀態，不能換算劑量或將局部靜脈反應外推至全身升壓。同一試驗三藥對照，不能合計受試者。"
+    },
+    {
+      "pair": [
+        "norepinephrine (as bitartrate)",
+        "paroxetine"
+      ],
+      "pmid": "10510145",
+      "endpoint": "dorsal hand vein constrictor response to noradrenaline during paroxetine versus placebo",
+      "locator": "abstract",
+      "source_sha256": "34857f270cfe2e386aebb03e0d7dd10eed6b5e3a97a4abc223e4fee5fb11dc7f",
+      "index_drug": "norepinephrine (as bitartrate)",
+      "measured_entity": "physiologic_response",
+      "population": "15 名健康男性，五次每週雙盲平衡交叉，口服抗憂鬱劑或安慰劑後局部手背靜脈輸注 noradrenaline acid tartrate 0.1–33.33 ng/min。",
+      "limits": "原文 noradrenaline acid tartrate，僅依 PubChem CID 25127519 同義名對照至 bitartrate 鹽名。研究未明示含水狀態，不能換算劑量或將局部靜脈反應外推至全身升壓。同一試驗三藥對照，不能合計受試者。"
+    },
+    {
+      "pair": [
+        "nadolol",
+        "norepinephrine (as bitartrate)"
+      ],
+      "pmid": "9517371",
+      "endpoint": "local venoconstriction in response to noradrenaline after nadolol versus placebo",
+      "locator": "abstract",
+      "source_sha256": "a37f4d9cc16abb9e0c7219fcffc55dc831b743fbeb555d517622d7daac9c064f",
+      "index_drug": "norepinephrine (as bitartrate)",
+      "measured_entity": "physiologic_response",
+      "population": "12 名健康男性，三週次雙盲平衡交叉，手背靜脈局部輸注 (-) noradrenaline acid tartrate 0.33–33.33 ng/min。",
+      "limits": "原文 noradrenaline acid tartrate，僅依 PubChem CID 25127519 同義名對照至 bitartrate 鹽名。研究未明示含水狀態，不能換算劑量或將局部靜脈反應外推至全身升壓。另臂 bisoprolol 的顯著性與 log ED50 區間分列，不混入 nadolol。"
+    }
+  ]
+}

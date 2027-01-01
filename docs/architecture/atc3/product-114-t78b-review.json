@@ -1,0 +1,35 @@
+{
+  "index_sha256": "8cdc04e81e6b7e7636f96507ab0e15ae27b25d0c4c9b5da11e365ed9ebfb7096",
+  "prior_sha256": "f5bb9adfd8bfb81b66823aaa8f93ed179d5a494e6f6b87263ec771fd68180571",
+  "seats": {
+    "C01C-2": {
+      "route": "injection",
+      "next_step": "第 1 節及性狀為 1:1 酸性酒石酸鹽含一個結晶水，1 mg/mL 按游離鹼標示。第 3 節為稀釋後大靜脈輸注。第 7 節有 Imipramine 類等警語，未具名四個夥伴。追核准版、研究製劑及劑量基準。手背局部反應不能外推全身升壓。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C01C-2": {
+      "code": "AC59737219",
+      "source_sha256s": [
+        "f0b7cc624faa47bc6aae8cc5e605a9b325669d6da5af375b4c144b48ce6ade09"
+      ],
+      "studies": {
+        "8703648": {
+          "route": "intravenous",
+          "basis": "摘要第 2 點為手背淺靜脈局部輸注，非全身升壓。"
+        },
+        "10510145": {
+          "route": "intravenous",
+          "basis": "摘要方法為手背靜脈局部輸注，限局部劑量反應。"
+        },
+        "9517371": {
+          "route": "intravenous",
+          "basis": "摘要方法於口服後兩小時手背靜脈局部輸注。"
+        }
+      },
+      "injection_route": "intravenous",
+      "administration_sha256": "776f5f8821999195e2d90ae8d385ad2ec4ec6ff2d26baa9225343a238a8345e1"
+    }
+  }
+}

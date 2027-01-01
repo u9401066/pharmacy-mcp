@@ -1,0 +1,81 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t78a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t78-acid": {
+      "query": "(noradrenaline acid tartrate[tiab] OR norepinephrine acid tartrate[tiab] OR noradrenaline hydrogen tartrate[tiab] OR norepinephrine hydrogen tartrate[tiab] OR noradrenaline acid bitartrate[tiab] OR noradrenaline hydrogentartrate[tiab] OR norepinephrine hydrogentartrate[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "24742752",
+        "38225797",
+        "9517371",
+        "8912225",
+        "8703648",
+        "10510145",
+        "24582762",
+        "8692288",
+        "9241098",
+        "3083017"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "8703648": {
+      "pmid": "8703648",
+      "title": "Comparison of the effects of desipramine on noradrenaline- and methoxamine-evoked venoconstriction in man.",
+      "year": "1995",
+      "doi": null,
+      "abstract_sha256": "5939c080b420c757087c51da9ecacee48b445feeada720022f055ec5b3f03716",
+      "pmcid": "PMC1365190"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "desipramine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "searches": [
+        "t78-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "8703648",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "dose response to superficial dorsal hand vein noradrenaline infusion with desipramine versus placebo",
+          "direction": "increased",
+          "observation": "單次口服 desipramine 100 mg 後曲線左移，劑量比 0.26（ANOVA P<0.025），支持再攝取抑制。methoxamine 曲線無顯著位移，不能用其劑量比表示 noradrenaline。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "dose_mg": 100.0,
+            "dose_ratio": 0.26
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "desipramine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "pmid": "8703648",
+      "endpoint": "dose response to superficial dorsal hand vein noradrenaline infusion with desipramine versus placebo",
+      "locator": "abstract",
+      "source_sha256": "5939c080b420c757087c51da9ecacee48b445feeada720022f055ec5b3f03716",
+      "index_drug": "norepinephrine (as bitartrate)",
+      "measured_entity": "physiologic_response",
+      "population": "8 名健康男性，四週次隨機雙盲平衡分派，局部 noradrenaline acid tartrate 0.33–33 ng/min 或 methoxamine，口服 desipramine 或安慰劑。",
+      "limits": "原文 noradrenaline acid tartrate，僅依 PubChem CID 25127519 同義名對照至 bitartrate 鹽名。研究未明示含水狀態，不能換算劑量或將局部靜脈反應外推至全身升壓。"
+    }
+  ]
+}
