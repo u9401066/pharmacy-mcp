@@ -1,0 +1,8691 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s62b",
+  "needed": null,
+  "sweep_sha256": "a675d0688fe0bf1d083377f8857081d0ebbaa81bb3d1b7799ba59cc2aabdd755",
+  "extra": {
+    "s50index-receipts.json": "88decab8935b84d9d3c8a1c589ee3202c1a28167c7488380706cc90831f78a9e"
+  },
+  "status_sha256": "1647be04645f9df6401ed57c07f60ddda7a4ed3049d3293365eee19bc5b8923f",
+  "notes": {
+    "s42-access.json": "cc87350204e153ff41f6af7b83990795186f79ecc21deb4397824d179ae9571a",
+    "s43-access.json": "be506107fd76073b92ea3c1c9571f06db0d5bca0c85aac71f78dd4d0ff9e545c",
+    "s44-access.json": "5185db20f9b9ad6f9c39cc6a1ad231bb70b658984b352b15140f81a34c803760",
+    "s45-access.json": "b77d582dbc3cc29ec14bd080d2587536f39898bea41f630fe2ae412b02ce6e78",
+    "s46-access.json": "2058665b8fe43b3d9d4f98424af421749f601ed791e1efb7a2cc974cb9bb55d5",
+    "s47-access.json": "d2e3776b708895f402089f466a62dc00edf8ccc5eddb05c0327622fef317100c",
+    "s48-access.json": "d859a4144a4de29c9aafa6fd1869bfbab7235ae943a8dd7f673b3ef5fb8d6278",
+    "s49-access.json": "243423af0f4daf2744ac2d5d9fb2aebf5deb1b1e4ead55cf52bc65bf6df04804",
+    "s50-access.json": "67ea9c39913ffbbe2357b0e882c612eb882341613ebcef3cdc5b63996da84ff0",
+    "s51-access.json": "ed0060f976691a1d010349fc1e48b6d3ec07bce4a8543cef5c3a2d80019a1299",
+    "s52-access.json": "44745c5af7ce236b8a1581840ede4f5d7eb455da6655e7a8d7b07fb0d7f9d5b3",
+    "s53-access.json": "8dc42840f89b3e9d9ee09b42c125f24d54ea1b7676e26d76fc2934471e9eeef3",
+    "s54-access.json": "bdfb38e0c3a3809696259cf3aa06d65c0e3c193f7b992f030d41c17de3afadfc",
+    "s55-access.json": "4843f46d54a154269af41a6a3266f51d4cfd41f1ffdfec740baf7a0c2c5d87ae",
+    "s53-reading-access.json": "4e9ff503c646f4f72c6b4383c4fe5c187cdbf30374de131516b936efd1a96253",
+    "s57-access.json": "0a03e57f3e39ed81d2ef6fbc6c2b80499172bf20e044e52ed653b2c14ff79eb7",
+    "s58-access.json": "598fa414e06a3a5d455d383f283def9827f72b0e73b64a3b18c4e7aa844df784",
+    "s60-access.json": "00690a308d40c5d5e117581bc8835016543ebcbd270ce18dbecfdd4361e9c3b2",
+    "s62-access.json": "82a46b123664b55d90101d01e71494aeb73e7176277334924d5c75e8e51b2dee"
+  },
+  "gap": {
+    "seats": 459,
+    "covered": 287,
+    "threshold": 414,
+    "still_needed": 127,
+    "by_shortfall": {
+      "1": {
+        "slots": 8,
+        "no_candidate": 1
+      },
+      "2": {
+        "slots": 9,
+        "no_candidate": 1
+      },
+      "3": {
+        "slots": 155,
+        "no_candidate": 105
+      }
+    },
+    "no_candidate": 107,
+    "minimum_new_seat_leads": 62
+  },
+  "groups": {
+    "1": {
+      "names": {
+        "CLOTRIMAZOLE": {
+          "seats": [
+            "G01A-2"
+          ],
+          "partners": [
+            "midazolam",
+            "tacrolimus"
+          ],
+          "pmids": [
+            "1437059",
+            "23307542",
+            "31035691",
+            "3312658",
+            "34801972",
+            "10403417",
+            "11123451",
+            "12408893",
+            "20553863",
+            "2960577",
+            "34755955",
+            "36214529",
+            "3906675",
+            "40144266",
+            "43023505",
+            "7726267",
+            "7854376",
+            "8254467",
+            "9220211"
+          ]
+        },
+        "GRISEOFULVIN": {
+          "seats": [
+            "D01B-2"
+          ],
+          "partners": [
+            "liraglutide",
+            "theophylline"
+          ],
+          "pmids": [
+            "10367911",
+            "1681649",
+            "22346401",
+            "26426736",
+            "3426957",
+            "38694966",
+            "40790485",
+            "42646662",
+            "9029748"
+          ]
+        },
+        "INSULIN ASPART": {
+          "seats": [
+            "A10A-2"
+          ],
+          "partners": [
+            "insulin detemir",
+            "recombinant human hyaluronidase"
+          ],
+          "pmids": [
+            "16368057",
+            "16563061",
+            "16596358",
+            "17115351",
+            "19487640",
+            "19885176",
+            "23997930",
+            "24124961",
+            "27027878",
+            "28483786",
+            "30308134",
+            "30448451",
+            "31804851",
+            "32068436",
+            "32839127",
+            "35546450",
+            "37255793",
+            "37880868",
+            "38379002",
+            "38420944",
+            "39157869",
+            "39665530",
+            "39982761",
+            "40211481",
+            "40482670",
+            "42355840",
+            "10480516",
+            "10872536",
+            "10928235",
+            "11009049",
+            "11144701",
+            "12017398",
+            "12032113",
+            "12077738",
+            "12401756",
+            "14583174",
+            "14617230",
+            "14633813",
+            "16235159",
+            "16308837",
+            "16367881",
+            "17026493",
+            "17160407",
+            "17445933",
+            "17697065",
+            "17697911",
+            "17941873",
+            "18158078",
+            "19049377",
+            "19175369",
+            "19210140",
+            "19337010",
+            "20429049",
+            "20920044",
+            "21457066",
+            "21481195",
+            "21715522",
+            "22036246",
+            "22642657",
+            "22660026",
+            "22879797",
+            "22882249",
+            "22933438",
+            "23047542",
+            "23094597",
+            "23235191",
+            "23749405",
+            "24089542",
+            "24351176",
+            "24367934",
+            "24443830",
+            "24812432",
+            "24888255",
+            "25345953",
+            "25498130",
+            "25537835",
+            "25563978",
+            "25772444",
+            "26079776",
+            "26088815",
+            "26259978",
+            "26548028",
+            "26592732",
+            "26612062",
+            "26773557",
+            "26782928",
+            "26844723",
+            "27059529",
+            "27181070",
+            "27366727",
+            "27500713",
+            "27553066",
+            "27560769",
+            "27709762",
+            "27873152",
+            "27878566",
+            "28055230",
+            "28113240",
+            "28185141",
+            "28205039",
+            "28345792",
+            "28912879",
+            "29183844",
+            "29395808",
+            "29493118",
+            "29676875",
+            "29961975",
+            "30014589",
+            "30058868",
+            "30207748",
+            "30259644",
+            "30565407",
+            "30869183",
+            "31069935",
+            "31575640",
+            "31769240",
+            "31825248",
+            "31999478",
+            "32209647",
+            "32306477",
+            "32520594",
+            "32543150",
+            "32902125",
+            "33099848",
+            "33159695",
+            "33328285",
+            "33390422",
+            "33558076",
+            "34824344",
+            "34854111",
+            "35230749",
+            "35384402",
+            "35752730",
+            "35833285",
+            "36381308",
+            "36424790",
+            "36623517",
+            "36633505",
+            "36710473",
+            "37252419",
+            "37292224",
+            "37522680",
+            "37863084",
+            "38088483",
+            "38511103",
+            "38906614",
+            "39815718",
+            "39863397",
+            "39868600",
+            "39930729",
+            "40236299",
+            "40808225",
+            "9228509",
+            "9314644"
+          ]
+        },
+        "INSULIN GLARGINE": {
+          "seats": [
+            "A10A-3"
+          ],
+          "partners": [
+            "insulin lispro",
+            "lixisenatide"
+          ],
+          "pmids": [
+            "16368057",
+            "16563061",
+            "16596358",
+            "17115351",
+            "19487640",
+            "19885176",
+            "21437090",
+            "23997930",
+            "24124961",
+            "27027878",
+            "28483786",
+            "30308134",
+            "30448451",
+            "31804851",
+            "32068436",
+            "32839127",
+            "35546450",
+            "37255793",
+            "37880868",
+            "38379002",
+            "38420944",
+            "39157869",
+            "39665530",
+            "39982761",
+            "40211481",
+            "40482670",
+            "42355840",
+            "10834424",
+            "12060061",
+            "12610040",
+            "12661778",
+            "12931275",
+            "14740274",
+            "15161770",
+            "15992080",
+            "16160867",
+            "16492212",
+            "16647408",
+            "17239474",
+            "17381500",
+            "17919763",
+            "18158075",
+            "18197742",
+            "18299307",
+            "18339977",
+            "18611975",
+            "18762540",
+            "19174123",
+            "19667674",
+            "19761358",
+            "19834874",
+            "20167180",
+            "20357372",
+            "20508081",
+            "20636965",
+            "21285389",
+            "21810024",
+            "21868779",
+            "22594461",
+            "22641195",
+            "23093664",
+            "23633415",
+            "23640946",
+            "23715753",
+            "23841569",
+            "24057153",
+            "24113668",
+            "24504686",
+            "24571126",
+            "24574355",
+            "24621255",
+            "24719911",
+            "24731672",
+            "24823280",
+            "24918802",
+            "24947791",
+            "24949654",
+            "25150159",
+            "25283485",
+            "25425297",
+            "25425394",
+            "25524950",
+            "25819531",
+            "25887358",
+            "25981123",
+            "26086190",
+            "26089386",
+            "26809253",
+            "27169522",
+            "27265390",
+            "27284114",
+            "27723226",
+            "27746408",
+            "27888561",
+            "28040350",
+            "28295934",
+            "28344112",
+            "28357772",
+            "28371461",
+            "28394405",
+            "28817342",
+            "28946756",
+            "29153485",
+            "29159123",
+            "29164973",
+            "29316143",
+            "29453671",
+            "29652465",
+            "29686454",
+            "29947060",
+            "29989335",
+            "30302721",
+            "30305345",
+            "30677105",
+            "30756511",
+            "30828929",
+            "30997973",
+            "31067999",
+            "31178433",
+            "31383366",
+            "31411498",
+            "31608592",
+            "31724253",
+            "31793165",
+            "32337298",
+            "32567433",
+            "32744395",
+            "33299890",
+            "33444161",
+            "34184423",
+            "34322967",
+            "34410042",
+            "34716211",
+            "34892156",
+            "35352995",
+            "35713873",
+            "36516429",
+            "36541037",
+            "37308751",
+            "37329393",
+            "38258482",
+            "39877917",
+            "40388190",
+            "41604435",
+            "42091767",
+            "42423945",
+            "42498959"
+          ]
+        },
+        "NEOMYCIN (SULFATE)": {
+          "seats": [
+            "J01G-3"
+          ],
+          "partners": [
+            "digoxin",
+            "spironolactone"
+          ],
+          "pmids": []
+        },
+        "NOSCAPINE": {
+          "seats": [
+            "R05D-2"
+          ],
+          "partners": [
+            "losartan",
+            "omeprazole"
+          ],
+          "pmids": [
+            "15899371",
+            "11550816",
+            "14320867",
+            "16109080",
+            "19081219",
+            "22165856",
+            "24901495",
+            "32625895",
+            "35780642",
+            "527635"
+          ]
+        },
+        "RISDIPLAM": {
+          "seats": [
+            "M09A-2"
+          ],
+          "partners": [
+            "itraconazole",
+            "midazolam"
+          ],
+          "pmids": [
+            "36780114",
+            "37995087",
+            "38733387",
+            "40803915",
+            "41540943",
+            "42090081",
+            "42563034",
+            "42626503"
+          ]
+        },
+        "TRAZODONE HYDROCHLORIDE": {
+          "seats": [
+            "N06A-1"
+          ],
+          "partners": [
+            "cocaine hydrochloride",
+            "ritonavir"
+          ],
+          "pmids": [
+            "24291719"
+          ]
+        }
+      },
+      "reports": {
+        "1437059": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "15899371": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "16368057": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "16563061": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "16596358": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "17115351": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "19487640": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "19885176": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "21437090": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "23307542": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "23997930": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24124961": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "27027878": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28483786": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30308134": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30448451": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31035691": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "31804851": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "32068436": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "32839127": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "3312658": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "34801972": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "35546450": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "36780114": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "37255793": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "37880868": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "37995087": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "38379002": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "38420944": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "38733387": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "39157869": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "39665530": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "39982761": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "40211481": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "40482670": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "40803915": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "41540943": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "42090081": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "42355840": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART",
+            "INSULIN GLARGINE"
+          ]
+        },
+        "42563034": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "42626503": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RISDIPLAM"
+          ]
+        },
+        "10367911": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "10403417": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "10480516": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "10834424": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "10872536": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "10928235": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "11009049": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "11123451": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "11144701": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "11550816": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "12017398": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "12032113": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "12060061": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "12077738": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "12401756": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "12408893": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "12610040": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "12661778": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "12931275": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "14320867": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "14583174": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "14617230": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "14633813": {
+          "action": "check_existing_note",
+          "notes": [
+            "s51-access.json"
+          ],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "14740274": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "15161770": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "15992080": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "16109080": {
+          "action": "check_existing_note",
+          "notes": [
+            "s51-access.json"
+          ],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "16160867": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "16235159": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "16308837": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "16367881": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "16492212": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "16647408": {
+          "action": "check_existing_note",
+          "notes": [
+            "s51-access.json"
+          ],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "1681649": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "17026493": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "17160407": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "17239474": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "17381500": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "17445933": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "17697065": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "17697911": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "17919763": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "17941873": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "18158075": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "18158078": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "18197742": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "18299307": {
+          "action": "check_existing_note",
+          "notes": [
+            "s53-access.json"
+          ],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "18339977": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "18611975": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "18762540": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "19049377": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "19081219": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "19174123": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "19175369": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "19210140": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "19337010": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "19667674": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "19761358": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "19834874": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "20167180": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "20357372": {
+          "action": "check_existing_note",
+          "notes": [
+            "s53-access.json"
+          ],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "20429049": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "20508081": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "20553863": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "20636965": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "20920044": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "21285389": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "21457066": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "21481195": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "21715522": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "21810024": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "21868779": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "22036246": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "22165856": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "22346401": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "22594461": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "22641195": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "22642657": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "22660026": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "22879797": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "22882249": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "22933438": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "23047542": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "23093664": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "23094597": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "23235191": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "23633415": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "23640946": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "23715753": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "23749405": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "23841569": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24057153": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24089542": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "24113668": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24291719": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "TRAZODONE HYDROCHLORIDE"
+          ]
+        },
+        "24351176": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "24367934": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "24443830": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "24504686": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24571126": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24574355": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24621255": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24719911": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24731672": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24812432": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "24823280": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24888255": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "24901495": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "24918802": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24947791": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "24949654": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25150159": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25283485": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25345953": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "25425297": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25425394": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25498130": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "25524950": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25537835": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "25563978": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "25772444": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "25819531": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25887358": {
+          "action": "check_existing_note",
+          "notes": [
+            "s53-access.json"
+          ],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "25981123": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "26079776": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26086190": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "26088815": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26089386": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "26259978": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26426736": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "26548028": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26592732": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26612062": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26773557": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26782928": {
+          "action": "check_existing_note",
+          "notes": [
+            "s51-access.json"
+          ],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "26809253": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "26844723": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27059529": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27169522": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "27181070": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27265390": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "27284114": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "27366727": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27500713": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27553066": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27560769": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27709762": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27723226": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "27746408": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "27873152": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27878566": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "27888561": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28040350": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28055230": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "28113240": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "28185141": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "28205039": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "28295934": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28344112": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28345792": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "28357772": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28371461": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28394405": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28817342": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "28912879": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "28946756": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29153485": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29159123": {
+          "action": "check_existing_note",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29164973": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29183844": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "29316143": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29395808": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "29453671": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29493118": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "2960577": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "29652465": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29676875": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "29686454": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29947060": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "29961975": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "29989335": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30014589": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "30058868": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "30207748": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "30259644": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "30302721": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30305345": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30565407": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "30677105": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30756511": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30828929": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "30869183": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "30997973": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31067999": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31069935": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "31178433": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31383366": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31411498": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31575640": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "31608592": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31724253": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31769240": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "31793165": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "31825248": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "31999478": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "32209647": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "32306477": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "32337298": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "32520594": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "32543150": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "32567433": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "32625895": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "32744395": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "32902125": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "33099848": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "33159695": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "33299890": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "33328285": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "33390422": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "33444161": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "33558076": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "34184423": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "3426957": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "34322967": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "34410042": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "34716211": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "34755955": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "34824344": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "34854111": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "34892156": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "35230749": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "35352995": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "35384402": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "35713873": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "35752730": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "35780642": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "35833285": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "36214529": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "36381308": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "36424790": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "36516429": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "36541037": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "36623517": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "36633505": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "36710473": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "37252419": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "37292224": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "37308751": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "37329393": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "37522680": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "37863084": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "38088483": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "38258482": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "38511103": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "38694966": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "38906614": {
+          "action": "check_existing_note",
+          "notes": [
+            "s49-access.json"
+          ],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "3906675": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "39815718": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "39863397": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "39868600": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "39877917": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "39930729": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "40144266": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "40236299": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "40388190": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "40790485": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "40808225": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "41604435": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "42091767": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "42423945": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "42498959": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "INSULIN GLARGINE"
+          ]
+        },
+        "42646662": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "43023505": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "527635": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NOSCAPINE"
+          ]
+        },
+        "7726267": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "7854376": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "8254467": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "9029748": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "GRISEOFULVIN"
+          ]
+        },
+        "9220211": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CLOTRIMAZOLE"
+          ]
+        },
+        "9228509": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        },
+        "9314644": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "INSULIN ASPART"
+          ]
+        }
+      },
+      "counts": {
+        "names": 8,
+        "reports": 322,
+        "directions": 556,
+        "by_action": {
+          "check_assay_role": 2,
+          "check_existing_note": 9,
+          "control": 4,
+          "control_and_exposure": 8,
+          "exposure": 137,
+          "other": 157,
+          "retrieve_abstract": 5
+        }
+      }
+    },
+    "2": {
+      "names": {
+        "ACITRETIN": {
+          "seats": [
+            "D05B-1"
+          ],
+          "partners": [
+            "gemfibrozil"
+          ],
+          "pmids": [
+            "12814339",
+            "15348987",
+            "17721663",
+            "22211799",
+            "24841586",
+            "25070745",
+            "28038888",
+            "30472749",
+            "33368934",
+            "34018629",
+            "35726506",
+            "36763783",
+            "40485370",
+            "9536227",
+            "9875199"
+          ]
+        },
+        "CISATRACURIUM BESYLATE": {
+          "seats": [
+            "M03A-2"
+          ],
+          "partners": [
+            "isoflurane"
+          ],
+          "pmids": [
+            "16492821",
+            "23659825",
+            "31746124",
+            "34050969",
+            "38725766"
+          ]
+        },
+        "DANTROLENE": {
+          "seats": [
+            "M03C-1"
+          ],
+          "partners": [
+            "succinylcholine"
+          ],
+          "pmids": [
+            "16826409",
+            "2612062",
+            "28630284",
+            "30798905",
+            "778344",
+            "8040329",
+            "8932545"
+          ]
+        },
+        "DENOSUMAB": {
+          "seats": [
+            "M05B-1"
+          ],
+          "partners": [
+            "midazolam"
+          ],
+          "pmids": [
+            "20827547",
+            "21060033",
+            "21343556",
+            "21353695",
+            "21927922",
+            "22461041",
+            "23265605",
+            "24162260",
+            "25726417",
+            "25933031",
+            "25955225",
+            "26345558",
+            "26585988",
+            "27679503",
+            "29395290",
+            "29543887",
+            "31665314",
+            "32026309",
+            "32333877",
+            "33245790",
+            "33507574",
+            "33791853",
+            "34738836",
+            "36333954",
+            "37323099",
+            "38360579",
+            "38753892",
+            "39112628",
+            "39248270",
+            "40005476",
+            "40496553",
+            "40821653",
+            "40831958",
+            "40932197",
+            "42334992",
+            "43259480"
+          ]
+        },
+        "DYPHYLLINE": {
+          "seats": [
+            "R03D-3"
+          ],
+          "partners": [
+            "probenecid"
+          ],
+          "pmids": [
+            "3597645",
+            "512873",
+            "6181911",
+            "6643694",
+            "6851414",
+            "7309903",
+            "7451620",
+            "977712"
+          ]
+        },
+        "ESCITALOPRAM (AS OXALATE)": {
+          "seats": [
+            "N06A-2"
+          ],
+          "partners": [
+            "ritonavir"
+          ],
+          "pmids": []
+        },
+        "ESTAZOLAM": {
+          "seats": [
+            "N05C-2"
+          ],
+          "partners": [
+            "itraconazole"
+          ],
+          "pmids": [
+            "12579961",
+            "15193727",
+            "16541392",
+            "17222591",
+            "1779659",
+            "25296384",
+            "28094153",
+            "2889169",
+            "30348014",
+            "41418590",
+            "43025268",
+            "43552",
+            "7701946",
+            "9264050"
+          ]
+        },
+        "HUMAN ALBUMIN": {
+          "seats": [
+            "B05A-1"
+          ],
+          "partners": [
+            "furosemide"
+          ],
+          "pmids": [
+            "2268372",
+            "7856904",
+            "11910567",
+            "1282174",
+            "1965738",
+            "2720707",
+            "28217897",
+            "2886597",
+            "2890734",
+            "31408460",
+            "35367785",
+            "467465",
+            "6628166"
+          ]
+        },
+        "THIAMINE": {
+          "seats": [
+            "A11D-1"
+          ],
+          "partners": [
+            "trimethoprim"
+          ],
+          "pmids": [
+            "10809999",
+            "12719212",
+            "13283585",
+            "13905394",
+            "14712323",
+            "18516403",
+            "1867241",
+            "21066673",
+            "23907530",
+            "27440134",
+            "28763984",
+            "30544975",
+            "32828",
+            "32991258",
+            "33212933",
+            "33649974",
+            "40873301",
+            "485004",
+            "7609864",
+            "7733128",
+            "9263236",
+            "9437410"
+          ]
+        }
+      },
+      "reports": {
+        "2268372": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "7856904": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "10809999": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "11910567": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "12579961": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "12719212": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "12814339": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "1282174": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "13283585": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "13905394": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "14712323": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "15193727": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "15348987": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "16492821": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CISATRACURIUM BESYLATE"
+          ]
+        },
+        "16541392": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "16826409": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DANTROLENE"
+          ]
+        },
+        "17222591": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "17721663": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "1779659": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "18516403": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "1867241": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "1965738": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "20827547": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "21060033": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "21066673": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "21343556": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "21353695": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "21927922": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "22211799": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "22461041": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "23265605": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "23659825": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CISATRACURIUM BESYLATE"
+          ]
+        },
+        "23907530": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "24162260": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "24841586": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "25070745": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "25296384": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "25726417": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "25933031": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "25955225": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "2612062": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DANTROLENE"
+          ]
+        },
+        "26345558": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "26585988": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "2720707": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "27440134": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "27679503": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "28038888": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "28094153": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "28217897": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "28630284": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DANTROLENE"
+          ]
+        },
+        "28763984": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "2886597": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "2889169": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "2890734": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "29395290": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "29543887": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "30348014": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "30472749": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "30544975": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "30798905": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DANTROLENE"
+          ]
+        },
+        "31408460": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "31665314": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "31746124": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CISATRACURIUM BESYLATE"
+          ]
+        },
+        "32026309": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "32333877": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "32828": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "32991258": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "33212933": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "33245790": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "33368934": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "33507574": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "33649974": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "33791853": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "34018629": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "34050969": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CISATRACURIUM BESYLATE"
+          ]
+        },
+        "34738836": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "35367785": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "35726506": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "3597645": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "36333954": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "36763783": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "37323099": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "38360579": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "38725766": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CISATRACURIUM BESYLATE"
+          ]
+        },
+        "38753892": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "39112628": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "39248270": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "40005476": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "40485370": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "40496553": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "40821653": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "40831958": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "40873301": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "40932197": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "41418590": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "42334992": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "43025268": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "43259480": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DENOSUMAB"
+          ]
+        },
+        "43552": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "467465": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "485004": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "512873": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "6181911": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "6628166": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "HUMAN ALBUMIN"
+          ]
+        },
+        "6643694": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "6851414": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "7309903": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "7451620": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "7609864": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "7701946": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "7733128": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "778344": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DANTROLENE"
+          ]
+        },
+        "8040329": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DANTROLENE"
+          ]
+        },
+        "8932545": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "DANTROLENE"
+          ]
+        },
+        "9263236": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "9264050": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "ESTAZOLAM"
+          ]
+        },
+        "9437410": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THIAMINE"
+          ]
+        },
+        "9536227": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        },
+        "977712": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DYPHYLLINE"
+          ]
+        },
+        "9875199": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ACITRETIN"
+          ]
+        }
+      },
+      "counts": {
+        "names": 9,
+        "reports": 120,
+        "directions": 168,
+        "by_action": {
+          "check_assay_role": 6,
+          "control": 4,
+          "control_and_exposure": 1,
+          "exposure": 32,
+          "other": 70,
+          "retrieve_abstract": 7
+        }
+      }
+    },
+    "3": {
+      "names": {
+        "A. ACUTUS ANTIVENIN 1000 TYROSINE U": {
+          "seats": [
+            "J06A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "AESCULUS HIPPOCASTANUM L EXTRACT": {
+          "seats": [
+            "C05C-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ALBUMIN TANNATE (=TANNALBIN)": {
+          "seats": [
+            "A07X-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ALFACALCIDOL": {
+          "seats": [
+            "A11C-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "1316583",
+            "17187196",
+            "17216477",
+            "18192704",
+            "18219181",
+            "18261575",
+            "19657590",
+            "20406615",
+            "21554143",
+            "28614613",
+            "29266368",
+            "33358235"
+          ]
+        },
+        "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)": {
+          "seats": [
+            "A02A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "AMBROXOL HYDROCHLORIDE": {
+          "seats": [
+            "R05C-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "20046721",
+            "18603398",
+            "18970307",
+            "39192358",
+            "40761058"
+          ]
+        },
+        "AMINOCAPROIC ACID EPSILON-": {
+          "seats": [
+            "B02A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ANAGRELIDE HCL": {
+          "seats": [
+            "L01X-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ANTIBIOTICS-RESISTANT LACTIC ACID BACTERIAE": {
+          "seats": [
+            "A07F-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ANTIHEMOPHILIC FACTOR (RECOMBINANT) PEGYLATED": {
+          "seats": [
+            "B02B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ANTIVENIN OF D.RUSSELLII": {
+          "seats": [
+            "J06A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ASPARTATE CALCIUM": {
+          "seats": [
+            "A12A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ASPARTATE POTASSIUM L-": {
+          "seats": [
+            "A12B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "AZELAIC ACID": {
+          "seats": [
+            "D10A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "10365928",
+            "11701404",
+            "14623704",
+            "16302558",
+            "16706244",
+            "17204097",
+            "17500380",
+            "20394495",
+            "20645521",
+            "23223767",
+            "25399481",
+            "26915831",
+            "32550696",
+            "40873252",
+            "9737831"
+          ]
+        },
+        "BACILLUS CALMETTE-GUERIN": {
+          "seats": [
+            "L03A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "12913696",
+            "18485394",
+            "18639470"
+          ]
+        },
+        "BENZARONE": {
+          "seats": [
+            "C05C-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "3374026"
+          ]
+        },
+        "BENZONATATE": {
+          "seats": [
+            "R05D-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "BETAMETHASONE (DIPROPIONATE)": {
+          "seats": [
+            "D07A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "BETAMETHASONE SODIUM PHOSPHATE": {
+          "seats": [
+            "S01B-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "BETHANECHOL CHLORIDE": {
+          "seats": [
+            "N07A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "BIFONAZOLE": {
+          "seats": [
+            "D01A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "31035691",
+            "34801972",
+            "10907343",
+            "1386263",
+            "23586591",
+            "26472342",
+            "7591419"
+          ]
+        },
+        "BISACODYL": {
+          "seats": [
+            "A06A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "1981783",
+            "3733116",
+            "7766747"
+          ]
+        },
+        "BOTULINUM TOXIN TYPE A": {
+          "seats": [
+            "M03A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "BROMELAIN": {
+          "seats": [
+            "M09A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "BROMHEXINE HCL": {
+          "seats": [
+            "R05C-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "BUTENAFINE HCL": {
+          "seats": [
+            "D01A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "CADEXOMER IODINE": {
+          "seats": [
+            "D03A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)": {
+          "seats": [
+            "S01X-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "CEFADROXIL (MONOHYDRATE)": {
+          "seats": [
+            "J01D-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "CENTELLA": {
+          "seats": [
+            "D03A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "CENTELLA ASIATICA": {
+          "seats": [
+            "D03A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "41576612"
+          ]
+        },
+        "CHENODEOXYCHOLIC ACID": {
+          "seats": [
+            "A05A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "10024088",
+            "1752290",
+            "26683912",
+            "352139",
+            "3989375",
+            "7276738",
+            "731123",
+            "7601437",
+            "7949265",
+            "7964884"
+          ]
+        },
+        "CHLORAMBUCIL": {
+          "seats": [
+            "L01A-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "21112930",
+            "10454777",
+            "15802533",
+            "18422779",
+            "22012966",
+            "27878835",
+            "2924378",
+            "32305093",
+            "8043974",
+            "8822937"
+          ]
+        },
+        "CHOLINE SALICYLATE": {
+          "seats": [
+            "A01A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "CHYMOTRYPSIN": {
+          "seats": [
+            "B06A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "1909634"
+          ]
+        },
+        "CLINDAMYCIN (PHOSPHATE)": {
+          "seats": [
+            "D10A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "COBAMAMIDE": {
+          "seats": [
+            "B03B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "COCARBOXYLASE (=THIAMINE PYROPHOSPHATE)": {
+          "seats": [
+            "A11D-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "CROTAMITON": {
+          "seats": [
+            "P03A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DARBEPOETIN ALFA": {
+          "seats": [
+            "B03X-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "17371333"
+          ]
+        },
+        "DEXCHLORPHENIRAMINE MALEATE": {
+          "seats": [
+            "R06A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DICETHIAMINE HCL": {
+          "seats": [
+            "A11D-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DICYCLOMINE": {
+          "seats": [
+            "A03A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DIHYDROERGOTAMINE METHANESULPHONATE": {
+          "seats": [
+            "N02C-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DIHYDROERGOTOXINE": {
+          "seats": [
+            "C04A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DIISOPROPYLAMINE DICHLORACETATE": {
+          "seats": [
+            "A05B-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DIMETHICONE (=DIMETHYLPOLYSILOXANE=POLYMETHYL SILOXANE)": {
+          "seats": [
+            "A03A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)": {
+          "seats": [
+            "A07B-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+          "seats": [
+            "M05B-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "EFANESOCTOCOG ALFA (BIVV001)": {
+          "seats": [
+            "B02B-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "EMEDASTINE (AS DIFUMARATE)": {
+          "seats": [
+            "S01G-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "EPOETIN ALFA": {
+          "seats": [
+            "B03X-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "17371333",
+            "11276634",
+            "17687066",
+            "26846333"
+          ]
+        },
+        "EPOETIN BETA (GENETICAL RECOMBINANT)": {
+          "seats": [
+            "B03X-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ERGONOVINE MALEATE": {
+          "seats": [
+            "G02A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ESCIN": {
+          "seats": [
+            "C05C-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ETOFENAMATE": {
+          "seats": [
+            "M02A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "FARICIMAB": {
+          "seats": [
+            "S01L-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "FENOTEROL HBR": {
+          "seats": [
+            "R03A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "FILGRASTIM": {
+          "seats": [
+            "L03A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "27876365",
+            "10080614",
+            "10893282",
+            "10986062",
+            "11157037",
+            "11181685",
+            "11350887",
+            "12123336",
+            "12560443",
+            "12795532",
+            "12855624",
+            "14565651",
+            "15514375",
+            "16622259",
+            "17049403",
+            "17337086",
+            "19920107",
+            "20019087",
+            "24708229",
+            "25910537",
+            "30309761",
+            "9124202",
+            "9213323",
+            "9516922",
+            "9773805"
+          ]
+        },
+        "FLUDIAZEPAM": {
+          "seats": [
+            "N05B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "FLUOCINONIDE": {
+          "seats": [
+            "D07A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "10218041",
+            "2370328",
+            "4600041",
+            "9591815"
+          ]
+        },
+        "FLUOROMETHOLONE": {
+          "seats": [
+            "S01B-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "12678152",
+            "10698027",
+            "18631332",
+            "23429038",
+            "24493163",
+            "29782196"
+          ]
+        },
+        "FUSAFUNGINE": {
+          "seats": [
+            "R02A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "FUSIDIC ACID": {
+          "seats": [
+            "D06A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "1361798",
+            "8521744",
+            "23571532",
+            "23716800",
+            "27270283",
+            "40021086"
+          ]
+        },
+        "GABEXATE MESILATE": {
+          "seats": [
+            "B02A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "GEMCITABINE HYDROCHLORIDE": {
+          "seats": [
+            "L01B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "GESTRINONE": {
+          "seats": [
+            "G03X-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "2124231"
+          ]
+        },
+        "GUANETHIDINE SULFATE": {
+          "seats": [
+            "C02C-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "5630743"
+          ]
+        },
+        "HEPARINOID (=SODIUM POLYANHYDROMANNURONIC ACID SULFATE)": {
+          "seats": [
+            "C05B-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "HUMAN IMMUNOGLOBULIN": {
+          "seats": [
+            "J06B-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "19949018"
+          ]
+        },
+        "HUMAN PLASMA PROTEIN THEREOF IMMUNOGLOBULIN G≧96％ W": {
+          "seats": [
+            "J06B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "HYDRALAZINE HCL": {
+          "seats": [
+            "C02D-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "HYDROXYCHLOROQUINE SULFATE": {
+          "seats": [
+            "P01B-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "37836548",
+            "40456820"
+          ]
+        },
+        "HYDROXYETHYL STARCH 70000": {
+          "seats": [
+            "B05A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "HYMECROMONE (=IMECROMONE)": {
+          "seats": [
+            "A05A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "HYOSCYAMINE": {
+          "seats": [
+            "A03B-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)": {
+          "seats": [
+            "S01X-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "IODINE (POVIDONE)": {
+          "seats": [
+            "D08A-1",
+            "R02A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "IRON (HYDROXIDE POLYMALTOSE COMPLEX)": {
+          "seats": [
+            "B03A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "IRON (POLYSACCHARIDE COMPLEX)": {
+          "seats": [
+            "B03A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "IVABRADINE HYDROCHLORIDE": {
+          "seats": [
+            "C01E-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "36940537"
+          ]
+        },
+        "LACTOBACILLI": {
+          "seats": [
+            "A07F-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "23347400",
+            "25838136"
+          ]
+        },
+        "LACTOBACILLUS CASEI VARIETY RHAMNOSUS": {
+          "seats": [
+            "A07F-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "LENOGRASTIM(GENETICAL RECOMBINATION)": {
+          "seats": [
+            "L03A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "LERCANIDIPINE HYDROCHLORIDE": {
+          "seats": [
+            "C08C-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "LEUCOVORIN CALCIUM": {
+          "seats": [
+            "V03A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "19269903",
+            "2231760",
+            "3260621"
+          ]
+        },
+        "LEVOCETIRIZINE DIHYDROCHLORIDE": {
+          "seats": [
+            "R06A-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "20046721",
+            "37674954"
+          ]
+        },
+        "LINDANE": {
+          "seats": [
+            "P03A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)": {
+          "seats": [
+            "B02B-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "MECOBALAMIN": {
+          "seats": [
+            "B03B-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "METHSCOPOLAMINE": {
+          "seats": [
+            "A03B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "METHYLEPHEDRINE": {
+          "seats": [
+            "R03C-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "15899371"
+          ]
+        },
+        "METHYLERGONOVINE MALEATE": {
+          "seats": [
+            "G02A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "METHYLTESTOSTERONE": {
+          "seats": [
+            "G03B-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "4903799",
+            "13766952",
+            "25071417",
+            "5124256",
+            "9851788"
+          ]
+        },
+        "MIDODRINE HCL": {
+          "seats": [
+            "C01C-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "MITOMYCIN C": {
+          "seats": [
+            "L01D-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "12913696",
+            "21112930",
+            "12460192",
+            "12530050",
+            "12759776",
+            "14619509",
+            "14734004",
+            "14981990",
+            "16096789",
+            "17047400",
+            "17348458",
+            "17695463",
+            "18795290",
+            "19372586",
+            "2176134",
+            "25893307",
+            "28841172",
+            "32067381",
+            "32928372",
+            "33063185",
+            "42675137",
+            "42788407",
+            "6428762",
+            "7740654",
+            "8260241",
+            "8859183"
+          ]
+        },
+        "NANDROLONE 19-PHENYLPROPIONATE": {
+          "seats": [
+            "A14A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "NICERGOLINE": {
+          "seats": [
+            "C04A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "6876944"
+          ]
+        },
+        "NIFUROXAZIDE": {
+          "seats": [
+            "A07A-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "9365765"
+          ]
+        },
+        "NITROFURAZONE": {
+          "seats": [
+            "D08A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "NOREPINEPHRINE (AS BITARTRATE)": {
+          "seats": [
+            "C01C-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "NUSINERSEN": {
+          "seats": [
+            "M09A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "36780114",
+            "37995087",
+            "38733387",
+            "40803915",
+            "41540943",
+            "42090081",
+            "42563034",
+            "42626503"
+          ]
+        },
+        "NYSTATIN": {
+          "seats": [
+            "A07A-1",
+            "G01A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "1437059",
+            "23307542",
+            "3312658",
+            "9695205",
+            "21332566",
+            "2441593",
+            "25388637",
+            "27416928",
+            "27638348",
+            "28431915",
+            "29218442",
+            "30415525",
+            "34727001",
+            "35679709",
+            "6122057",
+            "8769617"
+          ]
+        },
+        "OTILONIUM BROMIDE": {
+          "seats": [
+            "A03A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PALIVIZUMAB": {
+          "seats": [
+            "J06B-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PANAZON": {
+          "seats": [
+            "A07A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PENICILLAMINE D-": {
+          "seats": [
+            "M01C-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PERMETHRIN": {
+          "seats": [
+            "P03A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "16620527",
+            "17036555",
+            "18639385"
+          ]
+        },
+        "PHENAZOPYRIDINE HCL": {
+          "seats": [
+            "G04B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PHENPROBAMATE": {
+          "seats": [
+            "M03B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL)": {
+          "seats": [
+            "R01B-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG": {
+          "seats": [
+            "R07A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PILOCARPINE HCL": {
+          "seats": [
+            "N07A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PIMECROLIMUS": {
+          "seats": [
+            "D11A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "15204150",
+            "16630073",
+            "16691030",
+            "16983001",
+            "19954391"
+          ]
+        },
+        "PIRACETAM": {
+          "seats": [
+            "N06B-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "24310603",
+            "20726885",
+            "26121560",
+            "26248695",
+            "32469304",
+            "37478754",
+            "41924710",
+            "6707169",
+            "8956920"
+          ]
+        },
+        "PITOLISANT HYDROCHLORIDE": {
+          "seats": [
+            "N07X-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PLASMA PROTEIN": {
+          "seats": [
+            "B05A-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "2268372",
+            "7856904",
+            "1840325",
+            "33030704",
+            "10492056",
+            "11428657",
+            "16670899",
+            "1827622",
+            "19712596",
+            "22149258",
+            "22571257",
+            "2328562",
+            "2576330",
+            "3165968",
+            "31699587",
+            "32565355",
+            "33336359",
+            "33742787",
+            "3950073",
+            "41519407",
+            "6322709",
+            "6493354",
+            "6777108",
+            "7073151",
+            "7788170",
+            "8973992",
+            "9434922"
+          ]
+        },
+        "POLYSTYRENE SULFONATE (CALCIUM) 9 ％": {
+          "seats": [
+            "V03A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "POTASSIUM GLUCONATE": {
+          "seats": [
+            "A12B-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PRAZOSIN (HCL)": {
+          "seats": [
+            "C02C-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "PREDNISOLONE ACETATE": {
+          "seats": [
+            "S01B-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "12678152",
+            "20639824",
+            "2207868",
+            "2328525",
+            "35067660"
+          ]
+        },
+        "PROCATEROL HYDROCHLORIDE HEMIHYDRATE": {
+          "seats": [
+            "R03C-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "QUINACRINE (HCL)": {
+          "seats": [
+            "P01A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "RACECADOTRIL": {
+          "seats": [
+            "A07X-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "RADIUM-223 CHLORIDE": {
+          "seats": [
+            "V10X-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "RESERPINE": {
+          "seats": [
+            "C02A-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "11096748",
+            "1515758",
+            "21365202",
+            "3400500",
+            "13815400",
+            "13989647",
+            "14473573",
+            "15322325",
+            "2107581",
+            "4560178",
+            "6302123",
+            "6374931",
+            "7929473",
+            "799557",
+            "8998247",
+            "9631111",
+            "976023"
+          ]
+        },
+        "RIBOFLAVIN (=VIT B2)": {
+          "seats": [
+            "A11H-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "RITODRINE HCL": {
+          "seats": [
+            "G02C-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "SEAPROSE S": {
+          "seats": [
+            "B06A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "SENNOSIDE A+B(CALCIUM)": {
+          "seats": [
+            "A06A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "SERRAPEPTASE (=SERRATIOPEPTIDASE)": {
+          "seats": [
+            "B06A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "SOMATOSTATIN (ACETATE)": {
+          "seats": [
+            "H01C-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "SOMATROPIN": {
+          "seats": [
+            "H01A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "27876365",
+            "42335808",
+            "12364427",
+            "29699852",
+            "995300"
+          ]
+        },
+        "STANOZOLOL": {
+          "seats": [
+            "A14A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "SULCONAZOLE NITRATE": {
+          "seats": [
+            "D01A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "SULFADIAZINE": {
+          "seats": [
+            "J01E-3"
+          ],
+          "partners": [],
+          "pmids": [
+            "1088340",
+            "12872830",
+            "19646090",
+            "20708269",
+            "29870736",
+            "31286354",
+            "33228795",
+            "332465",
+            "3595258",
+            "3709270",
+            "3731918",
+            "6990859",
+            "729608",
+            "7377748",
+            "7377749",
+            "9114194",
+            "9241112"
+          ]
+        },
+        "SULFADIAZINE SILVER": {
+          "seats": [
+            "D06B-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "TEICOPLANIN": {
+          "seats": [
+            "J01X-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "1361798",
+            "1840325",
+            "19269903",
+            "33030704",
+            "40521008",
+            "41849094",
+            "8521744",
+            "11427551",
+            "15705641",
+            "15866007",
+            "18193385",
+            "1834010",
+            "18473099",
+            "19026035",
+            "19546358",
+            "2149492",
+            "2150408",
+            "22017186",
+            "22155824",
+            "23299065",
+            "23429076",
+            "24494811",
+            "2497704",
+            "25880733",
+            "27283055",
+            "27538956",
+            "27809799",
+            "2808210",
+            "28139739",
+            "28427133",
+            "28674307",
+            "28686663",
+            "30267931",
+            "30439311",
+            "30826487",
+            "31813640",
+            "32944771",
+            "33637370",
+            "36084471",
+            "36300737",
+            "36918748",
+            "38518847",
+            "39691397",
+            "41366645",
+            "41544845",
+            "41645306",
+            "41995939",
+            "42207484",
+            "8723474",
+            "8783345",
+            "9096188",
+            "9350607",
+            "9368084",
+            "9421314",
+            "9573458"
+          ]
+        },
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "seats": [
+            "H01B-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "TETRABENAZINE": {
+          "seats": [
+            "N07X-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "11096748",
+            "21365202",
+            "24310603",
+            "3400500",
+            "26325169",
+            "34491372"
+          ]
+        },
+        "THIAMPHENICOL": {
+          "seats": [
+            "J01B-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "1781807",
+            "5612769",
+            "5630204",
+            "5737082"
+          ]
+        },
+        "THYROID": {
+          "seats": [
+            "H03A-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "21437090",
+            "21404570",
+            "34155923",
+            "42335808",
+            "4903799",
+            "9695205",
+            "1024041",
+            "11502782",
+            "11716045",
+            "12419756",
+            "12439592",
+            "12872361",
+            "16146330",
+            "16895746",
+            "17046053",
+            "17216296",
+            "17321426",
+            "19052491",
+            "20809272",
+            "22181338",
+            "23647409",
+            "23900000",
+            "2598470",
+            "28081173",
+            "28828345",
+            "3275861",
+            "34289755",
+            "3503679",
+            "3583222",
+            "38554774",
+            "40319121",
+            "40871722",
+            "41350545",
+            "6488685",
+            "6489432",
+            "8416024",
+            "923523",
+            "9440482"
+          ]
+        },
+        "THYROTROPIN ALFA": {
+          "seats": [
+            "H01A-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "21404570",
+            "34155923"
+          ]
+        },
+        "TINIDAZOLE": {
+          "seats": [
+            "P01A-2"
+          ],
+          "partners": [],
+          "pmids": [
+            "657994",
+            "1092424",
+            "11378678",
+            "14571829",
+            "16201128",
+            "17279300",
+            "22658465",
+            "23718705",
+            "24061442",
+            "28066102",
+            "28619503",
+            "29948994",
+            "30218919",
+            "31251331",
+            "31366830",
+            "35642509",
+            "38644462",
+            "3865352",
+            "39552602",
+            "4081633",
+            "41729428",
+            "4407697",
+            "4679183",
+            "6588485",
+            "6588486",
+            "6870221",
+            "6941457",
+            "7118776",
+            "8777303",
+            "9058291",
+            "9517646",
+            "9605943"
+          ]
+        },
+        "TOCOPHEROL NICOTINATE": {
+          "seats": [
+            "A11H-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "TRIENTINE HCL": {
+          "seats": [
+            "A16A-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)": {
+          "seats": [
+            "N04A-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "TRIMETOQUINOL HCL": {
+          "seats": [
+            "R03C-3"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "UBIDECARENONE": {
+          "seats": [
+            "C01E-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "34314511"
+          ]
+        },
+        "UREA": {
+          "seats": [
+            "D02A-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "10907343",
+            "1386263",
+            "1515758",
+            "23586591",
+            "26472342",
+            "40521008",
+            "41849094",
+            "657994",
+            "7591419",
+            "11295224",
+            "11295581",
+            "14732657",
+            "15716710",
+            "16060124",
+            "16988826",
+            "18932431",
+            "19412798",
+            "19621454",
+            "2050329",
+            "20523346",
+            "21330961",
+            "21605415",
+            "2365109",
+            "24332919",
+            "24697872",
+            "25105209",
+            "25961707",
+            "28378068",
+            "30259172",
+            "3285830",
+            "3285835",
+            "3370062",
+            "3370064",
+            "3524169",
+            "35436142",
+            "35730342",
+            "37956723",
+            "3796773",
+            "38168723",
+            "40287882",
+            "40310505",
+            "41339229",
+            "4588203",
+            "4614954",
+            "469152",
+            "479349",
+            "5957515",
+            "6021627",
+            "662249",
+            "7032555",
+            "7054022",
+            "7415361",
+            "8359793",
+            "846062",
+            "8530600",
+            "9212138",
+            "9284854",
+            "9382964"
+          ]
+        },
+        "VINORELBINE TARTRATE": {
+          "seats": [
+            "L01C-1"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ZINC (ACETATE DIHYDRATE)": {
+          "seats": [
+            "A16A-2"
+          ],
+          "partners": [],
+          "pmids": []
+        },
+        "ZINC GLUCONATE": {
+          "seats": [
+            "A12C-1"
+          ],
+          "partners": [],
+          "pmids": [
+            "11586012",
+            "16549451",
+            "22955356",
+            "32744704",
+            "35631257",
+            "8483101"
+          ]
+        }
+      },
+      "reports": {
+        "1437059": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "15899371": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "METHYLEPHEDRINE"
+          ]
+        },
+        "21437090": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "23307542": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "31035691": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BIFONAZOLE"
+          ]
+        },
+        "3312658": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "34801972": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "BIFONAZOLE"
+          ]
+        },
+        "36780114": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "37995087": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "38733387": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "40803915": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "41540943": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "42090081": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "42563034": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "42626503": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NUSINERSEN"
+          ]
+        },
+        "2268372": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "7856904": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "10907343": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BIFONAZOLE",
+            "UREA"
+          ]
+        },
+        "11096748": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE",
+            "TETRABENAZINE"
+          ]
+        },
+        "12678152": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOROMETHOLONE",
+            "PREDNISOLONE ACETATE"
+          ]
+        },
+        "12913696": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "BACILLUS CALMETTE-GUERIN",
+            "MITOMYCIN C"
+          ]
+        },
+        "1361798": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FUSIDIC ACID",
+            "TEICOPLANIN"
+          ]
+        },
+        "1386263": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BIFONAZOLE",
+            "UREA"
+          ]
+        },
+        "1515758": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "RESERPINE",
+            "UREA"
+          ]
+        },
+        "17371333": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "DARBEPOETIN ALFA",
+            "EPOETIN ALFA"
+          ]
+        },
+        "1840325": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN",
+            "TEICOPLANIN"
+          ]
+        },
+        "19269903": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "LEUCOVORIN CALCIUM",
+            "TEICOPLANIN"
+          ]
+        },
+        "20046721": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AMBROXOL HYDROCHLORIDE",
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ]
+        },
+        "21112930": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL",
+            "MITOMYCIN C"
+          ]
+        },
+        "21365202": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE",
+            "TETRABENAZINE"
+          ]
+        },
+        "21404570": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID",
+            "THYROTROPIN ALFA"
+          ]
+        },
+        "23586591": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BIFONAZOLE",
+            "UREA"
+          ]
+        },
+        "24310603": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIRACETAM",
+            "TETRABENAZINE"
+          ]
+        },
+        "26472342": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BIFONAZOLE",
+            "UREA"
+          ]
+        },
+        "27876365": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM",
+            "SOMATROPIN"
+          ]
+        },
+        "33030704": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN",
+            "TEICOPLANIN"
+          ]
+        },
+        "3400500": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE",
+            "TETRABENAZINE"
+          ]
+        },
+        "34155923": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID",
+            "THYROTROPIN ALFA"
+          ]
+        },
+        "40521008": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN",
+            "UREA"
+          ]
+        },
+        "41849094": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN",
+            "UREA"
+          ]
+        },
+        "42335808": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SOMATROPIN",
+            "THYROID"
+          ]
+        },
+        "4903799": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "METHYLTESTOSTERONE",
+            "THYROID"
+          ]
+        },
+        "657994": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE",
+            "UREA"
+          ]
+        },
+        "7591419": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "BIFONAZOLE",
+            "UREA"
+          ]
+        },
+        "8521744": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FUSIDIC ACID",
+            "TEICOPLANIN"
+          ]
+        },
+        "9695205": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "NYSTATIN",
+            "THYROID"
+          ]
+        },
+        "10024088": {
+          "action": "check_existing_note",
+          "notes": [
+            "s48-access.json"
+          ],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "10080614": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "10218041": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOCINONIDE"
+          ]
+        },
+        "1024041": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "10365928": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "10454777": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "10492056": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "10698027": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOROMETHOLONE"
+          ]
+        },
+        "1088340": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "10893282": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "1092424": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "10986062": {
+          "action": "check_existing_note",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "11157037": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "11181685": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "11276634": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "EPOETIN ALFA"
+          ]
+        },
+        "11295224": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "11295581": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "11350887": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "11378678": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "11427551": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "11428657": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "11502782": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "11586012": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ZINC GLUCONATE"
+          ]
+        },
+        "11701404": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "11716045": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "12123336": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "12364427": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SOMATROPIN"
+          ]
+        },
+        "12419756": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "12439592": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "12460192": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "12530050": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "12560443": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "12759776": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "12795532": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "12855624": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "12872361": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "12872830": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "1316583": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "13766952": {
+          "action": "retrieve_abstract",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "METHYLTESTOSTERONE"
+          ]
+        },
+        "13815400": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "13989647": {
+          "action": "retrieve_abstract",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "14473573": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "14565651": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "14571829": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "14619509": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "14623704": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "14732657": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "14734004": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "14981990": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "15204150": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PIMECROLIMUS"
+          ]
+        },
+        "15322325": {
+          "action": "publication_hold",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "15514375": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "15705641": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "15716710": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "15802533": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "15866007": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "16060124": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "16096789": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "16146330": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "16201128": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "16302558": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "16549451": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ZINC GLUCONATE"
+          ]
+        },
+        "16620527": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "PERMETHRIN"
+          ]
+        },
+        "16622259": {
+          "action": "check_existing_note",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "16630073": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PIMECROLIMUS"
+          ]
+        },
+        "16670899": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "16691030": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "PIMECROLIMUS"
+          ]
+        },
+        "16706244": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "16895746": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "16983001": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIMECROLIMUS"
+          ]
+        },
+        "16988826": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "17036555": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PERMETHRIN"
+          ]
+        },
+        "17046053": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "17047400": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "17049403": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "17187196": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "17204097": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "17216296": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "17216477": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "17279300": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "17321426": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "17337086": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "17348458": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "17500380": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "1752290": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "17687066": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "EPOETIN ALFA"
+          ]
+        },
+        "17695463": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "1781807": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THIAMPHENICOL"
+          ]
+        },
+        "18192704": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "18193385": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "18219181": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "18261575": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "1827622": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "1834010": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "18422779": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "18473099": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "18485394": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BACILLUS CALMETTE-GUERIN"
+          ]
+        },
+        "18603398": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "AMBROXOL HYDROCHLORIDE"
+          ]
+        },
+        "18631332": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOROMETHOLONE"
+          ]
+        },
+        "18639385": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "PERMETHRIN"
+          ]
+        },
+        "18639470": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BACILLUS CALMETTE-GUERIN"
+          ]
+        },
+        "18795290": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "18932431": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "18970307": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "AMBROXOL HYDROCHLORIDE"
+          ]
+        },
+        "19026035": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "19052491": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "1909634": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHYMOTRYPSIN"
+          ]
+        },
+        "19372586": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "19412798": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "19546358": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "19621454": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "19646090": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "19657590": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "19712596": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "1981783": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BISACODYL"
+          ]
+        },
+        "19920107": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "19949018": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "HUMAN IMMUNOGLOBULIN"
+          ]
+        },
+        "19954391": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIMECROLIMUS"
+          ]
+        },
+        "20019087": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "20394495": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "20406615": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "2050329": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "20523346": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "20639824": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PREDNISOLONE ACETATE"
+          ]
+        },
+        "20645521": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "20708269": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "20726885": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "20809272": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "2107581": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "2124231": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "GESTRINONE"
+          ]
+        },
+        "21330961": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "21332566": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "2149492": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "2150408": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "21554143": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "21605415": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "2176134": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "22012966": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "22017186": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "2207868": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PREDNISOLONE ACETATE"
+          ]
+        },
+        "22149258": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "22155824": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "22181338": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "2231760": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "LEUCOVORIN CALCIUM"
+          ]
+        },
+        "22571257": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "22658465": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "22955356": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ZINC GLUCONATE"
+          ]
+        },
+        "23223767": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "2328525": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PREDNISOLONE ACETATE"
+          ]
+        },
+        "2328562": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "23299065": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "23347400": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "LACTOBACILLI"
+          ]
+        },
+        "23429038": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOROMETHOLONE"
+          ]
+        },
+        "23429076": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "23571532": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FUSIDIC ACID"
+          ]
+        },
+        "23647409": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "2365109": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "2370328": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FLUOCINONIDE"
+          ]
+        },
+        "23716800": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FUSIDIC ACID"
+          ]
+        },
+        "23718705": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "23900000": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "24061442": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "24332919": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "2441593": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "24493163": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOROMETHOLONE"
+          ]
+        },
+        "24494811": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "24697872": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "24708229": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "2497704": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "25071417": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "METHYLTESTOSTERONE"
+          ]
+        },
+        "25105209": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "25388637": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "25399481": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "2576330": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "25838136": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "LACTOBACILLI"
+          ]
+        },
+        "25880733": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "25893307": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "25910537": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "25961707": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "2598470": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "26121560": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "26248695": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "26325169": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TETRABENAZINE"
+          ]
+        },
+        "26683912": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "26846333": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "EPOETIN ALFA"
+          ]
+        },
+        "26915831": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "27270283": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FUSIDIC ACID"
+          ]
+        },
+        "27283055": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "27416928": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "27538956": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "27638348": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "27809799": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "27878835": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "28066102": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "28081173": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "2808210": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "28139739": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "28378068": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "28427133": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "28431915": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "28614613": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "28619503": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "28674307": {
+          "action": "check_existing_note",
+          "notes": [
+            "s50-access.json"
+          ],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "28686663": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "28828345": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "28841172": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "29218442": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "2924378": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "29266368": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "29699852": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SOMATROPIN"
+          ]
+        },
+        "29782196": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOROMETHOLONE"
+          ]
+        },
+        "29870736": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "29948994": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "30218919": {
+          "action": "check_assay_role",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "30259172": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "30267931": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "30309761": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "30415525": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "30439311": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "30826487": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "31251331": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "31286354": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "31366830": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "3165968": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "31699587": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "31813640": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "32067381": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "32305093": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "32469304": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "32550696": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "32565355": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "3260621": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "LEUCOVORIN CALCIUM"
+          ]
+        },
+        "32744704": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "ZINC GLUCONATE"
+          ]
+        },
+        "3275861": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "3285830": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "3285835": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "32928372": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "32944771": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "33063185": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "33228795": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "332465": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "33336359": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "33358235": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ALFACALCIDOL"
+          ]
+        },
+        "33637370": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "3370062": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "3370064": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "3374026": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BENZARONE"
+          ]
+        },
+        "33742787": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "34289755": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "34314511": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UBIDECARENONE"
+          ]
+        },
+        "34491372": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TETRABENAZINE"
+          ]
+        },
+        "34727001": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "3503679": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "35067660": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PREDNISOLONE ACETATE"
+          ]
+        },
+        "352139": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "3524169": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "35436142": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "35631257": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "ZINC GLUCONATE"
+          ]
+        },
+        "35642509": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "35679709": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "35730342": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "3583222": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "3595258": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "36084471": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "36300737": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "36918748": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "36940537": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "IVABRADINE HYDROCHLORIDE"
+          ]
+        },
+        "3709270": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "3731918": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "3733116": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BISACODYL"
+          ]
+        },
+        "37478754": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "37674954": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ]
+        },
+        "37836548": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "HYDROXYCHLOROQUINE SULFATE"
+          ]
+        },
+        "37956723": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "3796773": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "38168723": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "38518847": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "38554774": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "38644462": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "3865352": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "39192358": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AMBROXOL HYDROCHLORIDE"
+          ]
+        },
+        "3950073": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "39552602": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "39691397": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "3989375": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "40021086": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FUSIDIC ACID"
+          ]
+        },
+        "40287882": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "40310505": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "40319121": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "40456820": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "HYDROXYCHLOROQUINE SULFATE"
+          ]
+        },
+        "40761058": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "AMBROXOL HYDROCHLORIDE"
+          ]
+        },
+        "4081633": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "40871722": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "40873252": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "41339229": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "41350545": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "41366645": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "41519407": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "41544845": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "41576612": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "CENTELLA ASIATICA"
+          ]
+        },
+        "41645306": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "41729428": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "41924710": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "41995939": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "42207484": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "42675137": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "42788407": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "4407697": {
+          "action": "retrieve_abstract",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "4560178": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "4588203": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "4600041": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "FLUOCINONIDE"
+          ]
+        },
+        "4614954": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "4679183": {
+          "action": "retrieve_abstract",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "469152": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "479349": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "5124256": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "METHYLTESTOSTERONE"
+          ]
+        },
+        "5612769": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THIAMPHENICOL"
+          ]
+        },
+        "5630204": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THIAMPHENICOL"
+          ]
+        },
+        "5630743": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "GUANETHIDINE SULFATE"
+          ]
+        },
+        "5737082": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THIAMPHENICOL"
+          ]
+        },
+        "5957515": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "6021627": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "6122057": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "6302123": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "6322709": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "6374931": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "6428762": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "6488685": {
+          "action": "control_and_exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "6489432": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "6493354": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "6588485": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "6588486": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "662249": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "6707169": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "6777108": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "6870221": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "6876944": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NICERGOLINE"
+          ]
+        },
+        "6941457": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "6990859": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "7032555": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "7054022": {
+          "action": "check_existing_note",
+          "notes": [
+            "s46-access.json"
+          ],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "7073151": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "7118776": {
+          "action": "retrieve_abstract",
+          "notes": [
+            "s53-reading-access.json"
+          ],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "7276738": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "729608": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "731123": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "7377748": {
+          "action": "check_existing_note",
+          "notes": [
+            "s53-access.json"
+          ],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "7377749": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "7415361": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "7601437": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "7740654": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "7766747": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "BISACODYL"
+          ]
+        },
+        "7788170": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "7929473": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "7949265": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "7964884": {
+          "action": "check_existing_note",
+          "notes": [
+            "s48-access.json"
+          ],
+          "focus": [
+            "CHENODEOXYCHOLIC ACID"
+          ]
+        },
+        "799557": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "8043974": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "8260241": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "8359793": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "8416024": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "846062": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "8483101": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "ZINC GLUCONATE"
+          ]
+        },
+        "8530600": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "8723474": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "8769617": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "NYSTATIN"
+          ]
+        },
+        "8777303": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "8783345": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "8822937": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "CHLORAMBUCIL"
+          ]
+        },
+        "8859183": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "MITOMYCIN C"
+          ]
+        },
+        "8956920": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PIRACETAM"
+          ]
+        },
+        "8973992": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "8998247": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "9058291": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "9096188": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "9114194": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "9124202": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "9212138": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "9213323": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "923523": {
+          "action": "retrieve_abstract",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "9241112": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "SULFADIAZINE"
+          ]
+        },
+        "9284854": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "9350607": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "9365765": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "NIFUROXAZIDE"
+          ]
+        },
+        "9368084": {
+          "action": "control",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "9382964": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "UREA"
+          ]
+        },
+        "9421314": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "9434922": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "PLASMA PROTEIN"
+          ]
+        },
+        "9440482": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "THYROID"
+          ]
+        },
+        "9516922": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "9517646": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "9573458": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "TEICOPLANIN"
+          ]
+        },
+        "9591815": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "FLUOCINONIDE"
+          ]
+        },
+        "9605943": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "TINIDAZOLE"
+          ]
+        },
+        "9631111": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "9737831": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "AZELAIC ACID"
+          ]
+        },
+        "976023": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "RESERPINE"
+          ]
+        },
+        "9773805": {
+          "action": "exposure",
+          "notes": [],
+          "focus": [
+            "FILGRASTIM"
+          ]
+        },
+        "9851788": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "METHYLTESTOSTERONE"
+          ]
+        },
+        "995300": {
+          "action": "other",
+          "notes": [],
+          "focus": [
+            "SOMATROPIN"
+          ]
+        }
+      },
+      "counts": {
+        "names": 153,
+        "reports": 446,
+        "directions": 809,
+        "by_action": {
+          "check_assay_role": 7,
+          "check_existing_note": 7,
+          "control": 17,
+          "control_and_exposure": 13,
+          "exposure": 179,
+          "other": 196,
+          "publication_hold": 1,
+          "retrieve_abstract": 26
+        }
+      }
+    }
+  },
+  "unique_pmids": 871,
+  "shared_pmids": [
+    "1437059",
+    "15899371",
+    "21437090",
+    "2268372",
+    "23307542",
+    "31035691",
+    "3312658",
+    "34801972",
+    "36780114",
+    "37995087",
+    "38733387",
+    "40803915",
+    "41540943",
+    "42090081",
+    "42563034",
+    "42626503",
+    "7856904"
+  ]
+}

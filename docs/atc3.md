@@ -1963,7 +1963,7 @@ python scripts/atc3_reading_focus.py "$d/progress-114-s53b.json" "$d/sweep-114-s
 
 ### 90% 還需要哪些資料
 
-目前 278/459，門檻 414，還差 136 席。下表一律按席次計算。兩個不同名稱各出現兩席，故 179 個名稱對應 181 席。
+s53 當時 278/459，門檻 414，還差 136 席。下表一律按席次計算。兩個不同名稱各出現兩席，故 179 個名稱對應 181 席。
 
 | 每席缺少的研究夥伴 | 未達席次 | 清單無候選席次 | 核讀方向 | 篇數 |
 |---|---:|---:|---:|---:|
@@ -2195,3 +2195,26 @@ python scripts/atc3_label_reading.py "$d/s60-label-queue.json" "$d/s62-label-que
 | Imatinib mesylate | Acetaminophen 21219400、ketoconazole 15138710、rifampin 14605865 | Simvastatin 14612892 有未解差異，排除計分 |
 | Tamsulosin HCl | Finasteride 25465944、mirabegron 24755125、paroxetine 21496064 | 劑型與給藥條件，兩方向暴露分列 |
 | Oxytocin | Calcium chloride 25935422、dexmedetomidine 35524415、phenylephrine 19741494 | 引產與產後情境、途徑及速率不可互換 |
+
+## s64
+
+2027-01-01。以 s62b 的 287/459 為準，還需 127 席。[172 席](architecture/atc3/s64-focus.json)中有 8、9、155 席各差一、二、三個已核實夥伴。[別名線索](architecture/atc3/s64-variants.json)增加 19 席有候選，包含未指明鹽型的名稱。每個名稱按夥伴詞合併 PMID，排除已計、待決、自身、非計分詞、出版警示與摘要版本衝突。相同成分若代表兩席仍各佔一席。
+
+| 假設所有剩餘詞都成立 | 詞數夠的席 | 仍差一詞 | 差二詞 | 差三詞 | 要達 414 至少需擴查幾席 | 這些席合計最少缺幾詞 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 原名 | 52 | 4 | 11 | 105 | 75 | 206 |
+| 加入待核別名 | 69 | 5 | 10 | 88 | 58 | 154 |
+
+[逐名清單](architecture/atc3/s64-gaps.json)將各席缺詞數由小到大排列，取前 127 席加總。154 是這份候選表的樂觀估計，按席次計算。不同詞可能是同一分子，單篇可含多個藥對，未收錄的夥伴也可能出現在已讀研究。不可據此推算所需論文數或替臨床證據加分。
+
+重播缺詞表只需庫內檔案。原始摘要與仿單可在保有本機收件時另行核對。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_partner_gap.py "$d/progress-114-s62b.json" "$d/sweep-114-s62b.json" \
+  "$d/s62b-status.json" "$d/s64-focus.json" "$d/s64-variants.json"
+```
+
+[八席 18 篇重查](architecture/atc3/s64-rechecks.json)逐篇保留搜尋、摘要雜湊與下一步。以 [25345953](https://pubmed.ncbi.nlm.nih.gov/25345953/) 為例，insulin aspart 兩組分別加 vildagliptin 或 acarbose，未辨明調量前不能拆成兩個獨立交互作用。[7017122](https://pubmed.ncbi.nlm.nih.gov/7017122/) 有口服合用對照，但未核實 neomycin 鹽型。兩者皆不加分。
+
+[8721280](https://pubmed.ncbi.nlm.nih.gov/8721280/) 六名患者合用 carbamazepine 四週後 trazodone 及 m-CPP 濃度餘 24% 和 40%，與美國兩份標示的減幅相符。論文下限 150 mg/day，標示為 100 mg/day。台灣代表仿單第七節未見該藥對，日本兩版仿單可支持機制線索，未指認試驗用藥。兩份訪談資料回傳 503，兩次全文查詢（8721280 與 25345953）均未取得內容。保留劑量差異，待查研究製劑，不以計算補證。

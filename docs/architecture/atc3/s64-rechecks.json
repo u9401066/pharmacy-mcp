@@ -1,0 +1,349 @@
+{
+  "scope": "abstract_rechecks_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "gaps_sha256": "87166f5dc8d72640a2d08808e7b873c74612bf00b22f05b772c7c35e0ac09f8f",
+  "records": {
+    "25345953": {
+      "seat": "A10A-2",
+      "reason": "active_comparator",
+      "basis": "66 位使用 insulin aspart 仍控制不佳的高齡第二型糖尿病患者。加 vildagliptin 50 mg 每日兩次 36 人，或加 acarbose 50 mg 每日三次 30 人，觀察 12 週。前者空腹血糖改善較多，餐後兩小時及 HbA1c 未見相同組間優勢。摘要未釐清胰島素調量。",
+      "next_step": "查各組胰島素劑量與調量規則，找固定背景的單一加藥對照。",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s35-prandial-clean"
+      ],
+      "source": {
+        "title_sha256": "42bd7b10c627987370102e0fd695c67b20c8b80fb7a0b6f715680304b59d5e1a",
+        "abstract_sha256": "ad440eb5967d04b03e3240c4b7d2fc3c465e0ab4ae1bce54ee99529c350a1724"
+      }
+    },
+    "22642657": {
+      "seat": "A10A-2",
+      "reason": "meal",
+      "basis": "餐食耐受測試未辨識可分離的第二藥效應。",
+      "next_step": "找固定餐食、有無第二藥的對照。",
+      "searches": [
+        "s32-aspart-clamp"
+      ],
+      "source": {
+        "title_sha256": "e70d88a3e31e84a1bdee2f326d1e0c133e7d2edc546ad8353a0dfae2bb68aade",
+        "abstract_sha256": "d522c2c31b5e9ca9eee5815c0cc01e9ae1f6239c17002924019f77201e57a9d6"
+      }
+    },
+    "24367934": {
+      "seat": "A10A-2",
+      "reason": "device",
+      "basis": "輸注部位加熱為裝置介入。",
+      "next_step": "搜尋藥物介入組。",
+      "searches": [
+        "s35-aspart-clamp",
+        "s41-aspart-hypo"
+      ],
+      "source": {
+        "title_sha256": "025ca0e492fd85c7f45968e51963ab3093e93f2c8d2bdc220771b44a7a406c51",
+        "abstract_sha256": "908a3ae9b103d68f24c147542f97b50cb9627b490cca9409287e29209d5eadb2"
+      }
+    },
+    "26079776": {
+      "seat": "A10A-2",
+      "reason": "measured_response",
+      "basis": "測量 glucagon 反應，未證實外加 glucagon。",
+      "next_step": "核實給藥明細。",
+      "searches": [
+        "s41-aspart-hypo",
+        "s52-aspart-chal"
+      ],
+      "source": {
+        "title_sha256": "5c585d472d73586a5a27d5eb2a09e53c01f90b9e761770e408df1c32ef104715",
+        "abstract_sha256": "894de8aece35e0a95fdccc8dfada1ea75cc563a2554d79d4c182b1c267aa7220"
+      }
+    },
+    "32543150": {
+      "seat": "A10A-2",
+      "reason": "same_ingredient",
+      "basis": "比較 insulin aspart 製劑生體相等性。",
+      "next_step": "找不同活性成分的合用期。",
+      "searches": [
+        "s35-aspart-clamp"
+      ],
+      "source": {
+        "title_sha256": "1a3becfd75224f4bbe227621b2baa0324be9bdfc45bf98ed7537964ce42f417e",
+        "abstract_sha256": "a91d0f275c935b9faf7483772c60d1ad349fd74ecb48bd6c484910dda1dfadaf"
+      }
+    },
+    "30828929": {
+      "seat": "A10A-3",
+      "reason": "existing_partner",
+      "basis": "glargine 與 lispro 的共製劑、Mix25 及分開注射比較。lispro 已計。",
+      "next_step": "查其他夥伴，保留製劑條件。",
+      "searches": [
+        "s23-glargine-pk",
+        "s32-glargine",
+        "s32-glargine-mix",
+        "s33-glargine",
+        "s33-glargine-absorb",
+        "s40-follow-glargine",
+        "s41-glarg-met",
+        "s41-glarg-antibody",
+        "s42-follow-glargine"
+      ],
+      "source": {
+        "title_sha256": "e40230a20d5b9003d269ba87f7f74e90e49a29c7ab5e4cd48dc58e4554d9355a",
+        "abstract_sha256": "b439e3ac3b4452604bfee1995d1139a1298c2b50d44d15cf0c46575107b6f1ca"
+      }
+    },
+    "33299890": {
+      "seat": "A10A-3",
+      "reason": "background",
+      "basis": "36 人 glargine 合併口服降糖藥，另加 dapagliflozin 10 mg 每日一次四週。自身前後空腹血糖 6.74 至 5.95 mmol/L。未能單獨歸因於兩藥。",
+      "next_step": "核實各組口服背景、胰島素變動與對照。",
+      "searches": [
+        "s33-glargine"
+      ],
+      "source": {
+        "title_sha256": "09b2735c5b4b3f89efe83c6dbb224f5c81ffe56d8e838d7e5958356441fabda8",
+        "abstract_sha256": "f61e8f7d22454c9c4058c0efe10fd07b6bb27a18d4a010e6f8de4fde026f0ff7"
+      }
+    },
+    "23307542": {
+      "seat": "G01A-2",
+      "reason": "separate_arms",
+      "basis": "六人入組五人完成。tacrolimus 分別配 clotrimazole 口含錠或 nystatin 懸液。後二者不同組。",
+      "next_step": "找實際合用及相符途徑，口含錠不可外推至陰道製劑。",
+      "searches": [
+        "s13-clotrimazole-oral",
+        "s20-clotrimazole",
+        "s34-nystatin-arms",
+        "s57-clot-clean"
+      ],
+      "source": {
+        "title_sha256": "71a4dfa96f9479c703efa360d5e9055b79d1b3c1b3c6f6f61fc33923f5b89938",
+        "abstract_sha256": "0747b0fbcdcedf49b1170b0f5484d4a15db2f3779dd9319182b0fd52dee68ca0"
+      }
+    },
+    "16109080": {
+      "seat": "R05D-2",
+      "reason": "class_only",
+      "basis": "611 名 ACEI 使用者中 21 名中重度咳嗽者接受 noscapine 15 mg 每日三次。bradykinin 是機制線索，持續服用 ACEI，19 人咳嗽緩解。摘要未列出個別 ACEI。",
+      "next_step": "查分子別處方和劑量。",
+      "searches": [
+        "s28-noscapine",
+        "s35-noscapine-provocation",
+        "s40-follow-nosca",
+        "s51-nos-ace",
+        "s51-nos-chal"
+      ],
+      "source": {
+        "title_sha256": "13497ec4ee8936d5930245d26e7446766ba3d8e4bbc1ed25bcf9de4d0044847b",
+        "abstract_sha256": "3d1bf77a8a5b4dbe66ecc0ccf27b6f265333410b10209cf3acf2ed46a5553537"
+      }
+    },
+    "15899371": {
+      "seat": "R05D-2",
+      "reason": "assay",
+      "basis": "diphenhydramine 為檢測內標。",
+      "next_step": "找人體實際給藥。",
+      "searches": [
+        "s26-noscapine",
+        "s33-noscapine"
+      ],
+      "source": {
+        "title_sha256": "6a1ec6ba580df387821844619c13fc61846906a3d2e3cada421a23a57c534839",
+        "abstract_sha256": "e342e7c637bceb3047831a73c4b363bd201e37bb1c97cf9c5f81e47f6aed8f24"
+      }
+    },
+    "41540943": {
+      "seat": "M09A-2",
+      "reason": "timing",
+      "basis": "脊髓性肌肉萎縮症腎功能世代研究未確立 nusinersen 與 risdiplam 同期暴露。",
+      "next_step": "查個別療程起迄日及切換洗脫期。",
+      "searches": [
+        "s51-ris-add"
+      ],
+      "source": {
+        "title_sha256": "850ac059af3fa3b70b71c04fabe5229a87a192cc6183d6a74f12174e0da9536e",
+        "abstract_sha256": "24b879731cd833109281692d0c3e8482aa5540c94332b8ba6aa01c6aa9790635"
+      }
+    },
+    "641749": {
+      "seat": "D01B-2",
+      "reason": "animal",
+      "basis": "大鼠口服 phenobarbital 後 griseofulvin 濃度變化受懸液製劑影響。",
+      "next_step": "核對人體原始研究及製劑。",
+      "searches": [
+        "s51-gris-barb",
+        "s51-gris-food",
+        "s60-griseo-abs"
+      ],
+      "source": {
+        "title_sha256": "df36525108ea7fd9698508459318aef0e684a5510ff4dcf64c1edf239ab4439f",
+        "abstract_sha256": "3279dd8157c993bba205ba0c3b19d224c30169ad8360968e0b1f561852c08124"
+      }
+    },
+    "9029748": {
+      "seat": "D01B-2",
+      "reason": "separate_periods",
+      "basis": "12 人交叉試驗以 theophylline 為探針。fluvoxamine 在 B 期作陽性對照，griseofulvin 在 C 期。",
+      "next_step": "尋找兩者同一期合用研究。",
+      "searches": [
+        "s15-griseofulvin",
+        "s42-follow-grise",
+        "D01B-1"
+      ],
+      "source": {
+        "title_sha256": "e38045d6ede6d2b7283259f78903393265f0b1e528f76cac9d2205649223c838",
+        "abstract_sha256": "2a62ac521fb92ebe509cf54975e99d758c8539b5bdcaf86baa201404c7c58192"
+      }
+    },
+    "24291719": {
+      "seat": "N06A-1",
+      "reason": "assay",
+      "basis": "prazosin 為檢測內標。",
+      "next_step": "找實際給藥及鹽型。",
+      "searches": [
+        "s17-trazodone",
+        "s23-trazodone",
+        "s34-trazodone",
+        "s36-follow-trazo",
+        "s42-follow-trazo"
+      ],
+      "source": {
+        "title_sha256": "fe9f8afce78727f7c2c42be66bc2320b543d1f7fe9285864f1e446764f079ba6",
+        "abstract_sha256": "b1712e671ad873760a43755f59b4e8137a9dadbcc73e1c2df7a31ad6fe6a3fe6"
+      }
+    },
+    "8721280": {
+      "seat": "N06A-1",
+      "reason": "formulation_unresolved",
+      "basis": "六名患者服用 trazodone 150 或 300 mg/day 各三人，加入 carbamazepine 400 mg/day 四週，原藥及 m-CPP 平均濃度剩 24% 與 40%。作者提出代謝誘導，未確定試驗鹽型。美國標示減少 76% 與 60% 換算相符，劑量下限 100 與 150 mg 不同。",
+      "next_step": "追 Otani 方法或明列研究用藥的引用，核實鹽型、釋放方式及劑量差異。",
+      "searches": [
+        "s19-trazodone-arm",
+        "s51-traz-rx",
+        "s60-traz-vol"
+      ],
+      "source": {
+        "title_sha256": "6d1d866cf5970917a1a551bb9bf9291def96a710d7a5417a581feab1145948d5",
+        "abstract_sha256": "0048f8d565ec5ba698550be2eb153827f2581b9db7656b3b96e7b673a185633d"
+      }
+    },
+    "4000983": {
+      "seat": "J01G-3",
+      "reason": "no_control",
+      "basis": "八人結腸手術前 19、18、9 小時各口服 neomycin sulfate 和 erythromycin base 各 1 g，測血清與組織，未見單藥對照。",
+      "next_step": "找只改變一種藥的比較。",
+      "searches": [
+        "s24-neomycin",
+        "s34-neomycin",
+        "s51-neo-pk"
+      ],
+      "source": {
+        "title_sha256": "65544073e36bbf4183d8d179e407b50181a1a4bf4349d061fbdbe954594ba5f2",
+        "abstract_sha256": "b6a0e7468d0bbd5a14e296208e081ba750510c8b63cd699da5a7028ab9bbfe0b"
+      }
+    },
+    "2658918": {
+      "seat": "J01G-3",
+      "reason": "regimen",
+      "basis": "口服 neomycin sulfate 和 erythromycin base 對靜脈 ceftriaxone 和 metronidazole。兩藥和途徑同時改變。",
+      "next_step": "找同途徑且共同背景一致的比較。",
+      "searches": [
+        "s51-neo-pk"
+      ],
+      "source": {
+        "title_sha256": "996779e583885a5ceafc2a9923d3b0df59314ee1cb7ced8fdfa0fbb07eaeca7c",
+        "abstract_sha256": "0abca1de629e27e45e8cc6f751389b39127fce34f15f98cfacf2c5f7743f51f7"
+      }
+    },
+    "7017122": {
+      "seat": "J01G-3",
+      "reason": "formulation_unresolved",
+      "basis": "口服 metronidazole 加安慰劑 41 人或 neomycin 32 人，傷口感染 51% 與 22%。摘要未證實 neomycin 鹽型。",
+      "next_step": "查試驗製劑與益處可歸因範圍，不能推論注射途徑。",
+      "searches": [
+        "s22-neomycin"
+      ],
+      "source": {
+        "title_sha256": "f0d8b00b00da6adc02777ce733fbec91b0ef3e55718ceb8236704c6160e92e8f",
+        "abstract_sha256": "d5d07cbd1ee5e3eca8872080f2e7e89625619b57d5fd25f35d7586b7cfdf2636"
+      }
+    }
+  },
+  "access": {
+    "8721280": [
+      {
+        "file": "s51-full-8721280.json",
+        "sha256": "ac53fada53f6f93ef4c45d94a51f0b7af08b97e8bbe864b96847a46ccb102022",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "25345953": [
+      {
+        "file": "s64-full-25345953.json",
+        "sha256": "d7c8b2f92fa9fc62e95c3a396f13fae297fa2b2a2789ab6df088281294ddd0cb",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ]
+  },
+  "comparison": {
+    "pmid": "8721280",
+    "taiwan": {
+      "seat": "N06A-1",
+      "s62_labels_sha256": "3072bcc8d0a58ef19a1c3a374df246259964f4a9e27b136dab2d4d47f0853056",
+      "notes": "衛署藥製字第033664號，§7 未見 carbamazepine，不排除交互作用。"
+    },
+    "sources": {
+      "s61-trazodone": {
+        "observed": "2027-01-01T09:35:38.729075+00:00",
+        "request": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22TRAZODONE%20HYDROCHLORIDE%22&limit=15",
+        "response": "200 https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22TRAZODONE%20HYDROCHLORIDE%22&limit=15 application/json; charset=utf-8",
+        "size": 1438136,
+        "sha256": "405974e191a984b8695e31ceb3fb9a9778548c20af0970421f31ac567ff08127",
+        "notes": "美國 openFDA set_id 04a676ee-358e-484d-9de4-a9a88d908ba8 v2 生效 20240226，drug_interactions。"
+      },
+      "s61-oleptro-label2014": {
+        "observed": "2027-01-01T09:38:09.423649+00:00",
+        "request": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/022411s008lbl.pdf",
+        "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/022411s008lbl.pdf application/pdf",
+        "size": 564964,
+        "sha256": "5a56d78a46d02206b27ea87cc82aab0f421d1de4d816c63d553e39b8eea51750",
+        "notes": "美國 Oleptro 緩釋錠 2014-07 修訂 §7.5。不可回推試驗製劑。"
+      },
+      "s61-traz-181615_1179037F1029_3_05": {
+        "observed": "2027-01-01T09:37:22.777444+00:00",
+        "request": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/181615_1179037F1029_3_05",
+        "response": "200 https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/181615_1179037F1029_3_05 application/pdf",
+        "size": 495082,
+        "sha256": "d36b4bf5080965a641f6fa47ddf9b1fbbb49f5819b9a4fcbe71e6e670bae3ee9",
+        "notes": "日本 2025-03 修訂，鹽酸鹽錠，CYP3A4 誘導，未核實試驗製劑。"
+      },
+      "s61-traz-672173_1179037F1053_3_04": {
+        "observed": "2027-01-01T09:37:25.894738+00:00",
+        "request": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/672173_1179037F1053_3_04",
+        "response": "200 https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/672173_1179037F1053_3_04 application/pdf",
+        "size": 578196,
+        "sha256": "722000e5f0539af932c415582282ef88110c357c62c65cb94202b9ee463483ac",
+        "notes": "日本 2025-03 修訂，鹽酸鹽錠，CYP3A4 誘導，未核實試驗製劑。"
+      },
+      "s61-traz-181615_1179037F1029_3_015_1F": {
+        "observed": "2027-01-01T09:37:24.530736+00:00",
+        "request": "https://www.info.pmda.go.jp/go/interview/3/181615_1179037F1029_3_015_1F.pdf",
+        "response": "503 https://www.info.pmda.go.jp/go/interview/3/181615_1179037F1029_3_015_1F.pdf text/html; charset=UTF-8",
+        "size": 2093,
+        "sha256": "846e155cab9258fcadab31d96daff7551f586f504de9172ef7a800ec09271df0",
+        "notes": "日本訪談資料 HTTP 503，未取得。"
+      },
+      "s61-traz-672173_1179037F1053_3_008_1F": {
+        "observed": "2027-01-01T09:37:27.677003+00:00",
+        "request": "https://www.info.pmda.go.jp/go/interview/3/672173_1179037F1053_3_008_1F.pdf",
+        "response": "503 https://www.info.pmda.go.jp/go/interview/3/672173_1179037F1053_3_008_1F.pdf text/html; charset=UTF-8",
+        "size": 2093,
+        "sha256": "846e155cab9258fcadab31d96daff7551f586f504de9172ef7a800ec09271df0",
+        "notes": "日本訪談資料 HTTP 503，未取得。"
+      }
+    }
+  }
+}

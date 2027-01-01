@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Plan searches by missing partners](docs/atc3.md#s64). Even if every candidate term including unverified variants were usable, 58 more slots would still need fresh leads to reach 414. Repeated articles on one pair count once.
+
 [Replay 83 candidate PMIDs against 15 outstanding slots](docs/atc3.md#s63). Fourteen exclusions still match, 13 papers need study methods and 56 await abstract review. A changed abstract or study arm reopens the decision.
 
 Query `ropinirole` with `levodopa` for [two estimates of the peak change](docs/atc3.md#s60b). The study abstract reports 16% and the US label reports 20%.

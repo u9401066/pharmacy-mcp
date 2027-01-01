@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Count distinct partner terms](docs/atc3.md#s64) across the 172 outstanding slots. Preserve 18 abstract rechecks and a dose discrepancy without awarding credit.
 - [Bind abstract reviews to study arms](docs/atc3.md#s63) and reopen changed versions. Record 32 decisions, including two measured hormones and an isotope mismatch.
 - [Add eleven study pairs and reconnect an existing octreotide arm](docs/atc3.md#s62b). Preserve shared controls, conflicting estimates, and route-specific limits for epirubicin.
 - [Track insert follow-up for all unresolved slots](docs/atc3.md#s60-labels). Reuse 166 captures and flag spelling and salt checks before reading.
