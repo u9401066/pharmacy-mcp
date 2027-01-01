@@ -946,6 +946,21 @@ def xml_hash(path: Path, pmid: str, locator: str) -> str:
                 ):
                     raise ValueError("Unknown or ambiguous floating table")
             return sha(raw)
+        if span := re.fullmatch(
+            r"(Table [1-9][0-9]*:) / tr\[([1-9][0-9]*)-([1-9][0-9]*)\]", locator
+        ):
+            tables = [
+                t
+                for t in article.findall("./body//table-wrap")
+                if t.findtext("label", "").strip() == span[1]
+            ]
+            first, last = int(span[2]), int(span[3])
+            rows = tables[0].findall(".//tr") if len(tables) == 1 else []
+            if 1 <= first <= last <= len(rows) and all(
+                "".join(row.itertext()).strip() for row in rows[first - 1 : last]
+            ):
+                return sha(raw)
+            raise ValueError("Unknown or ambiguous table rows")
         for table in article.findall("./body//table-wrap"):
             label = table.findtext("label", "").strip().rstrip(".")
             if label and re.match(re.escape(label) + r"\b", locator, re.I):
@@ -1061,6 +1076,7 @@ def pack(
     conditions: Path | None = None,
     warning_receipts: Path | None = None,
     preflight: Path | None = None,
+    add_on_reviews: Path | None = None,
 ) -> None:
     from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
@@ -1178,6 +1194,9 @@ def pack(
             "papers": papers,
             "decisions": decisions,
             "conditions": json.loads(conditions.read_text()) if conditions else [],
+            "add_on_reviews": json.loads(add_on_reviews.read_text())
+            if add_on_reviews
+            else [],
         }
     )
     from pharmacy_mcp.domain.models.ddi import DDIGraph
@@ -1309,6 +1328,11 @@ def main() -> None:
         type=Path,
         help="Replay overlapping PubMed captures and reject unverified or held PMIDs",
     )
+    b.add_argument(
+        "--add-on-reviews",
+        type=Path,
+        help="Narrow a source-bound randomized trial to an add-on comparison",
+    )
     b.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "review-queue":
@@ -1395,6 +1419,7 @@ def main() -> None:
             args.conditions,
             args.warning_receipts,
             args.preflight,
+            args.add_on_reviews,
         )
 
 

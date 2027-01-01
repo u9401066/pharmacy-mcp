@@ -4611,3 +4611,27 @@ replay_cached_methods --selection "$d/t83-selection.json" --capture-plan
 python scripts/atc3_preflight.py "$c" "$d/sweep-114-t82b.json" "$d/t82b-status.json" "$d/t83-receipts.json"
 replay_cached_methods --selection "$d/t83-selection.json" --receipts "$d/t83-receipts.json" --preflight "$d/t83-preflight.json" --source-notes "$d/t83-notes.json"
 ```
+
+## t84b
+
+### 更正前批的加藥分類
+
+[29669803](https://pmc.ncbi.nlm.nih.gov/articles/PMC5952247/) 只有 somatropin 單用及加用 leuprorelin 的生長比較，缺 leuprorelin 單用組及獨立交互作用估計。t82b 把生長速度下降當成直接作用，超過原始證據。最新版雙向查詢為 `add_on_only`、`joint_response`，不指定受影響藥物。舊版可重播，兩年觀察值和原方向保留。批次打包可用 `--add-on-reviews docs/architecture/atc3/t84-add-on.json` 套用[限縮紀錄](architecture/atc3/t84-add-on.json)。限單一未爭議的已定位隨機試驗，逐一比對藥對順序、原始批次、終點、位置和全文雜湊。重複套用或來源改變即停止。
+
+### 分開血小板反應與臨床血栓
+
+查 `{"intent":"interaction","query":"aspirin","context":{"partner":"darbepoetin alfa"}}`。結果為未解。[43121410 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC13819979/) 的晚期腎病試驗採固定順序。V3 單用期、V4 每日加 aspirin 75 mg 期間、V5 洗除期各 23、20、15 人。花生四烯酸誘發的聚集中位數依序為 118、29、118 U。表註 c 比較 V3 與 V4，P 刊為 0.000，不能當成零。ADP 的 P=0.032 與 V2 比較。摘要概述 ASA 未引起可量測的止血變化，正文討論另列預期 COX-1 抑制例外。仍缺配對分母及獨立 aspirin 組。不得由此推論血栓預防或安全性。
+
+### 收件及差異
+
+[283 篇選取](architecture/atc3/t84-selection.json)全部經 15 頁 [PubMed 收件](architecture/atc3/t84-receipts.json)、[預查](architecture/atc3/t84-preflight.json)與[身分核對](architecture/atc3/t84-checked.json)。[已讀 13 篇原文](architecture/atc3/t84-sources.json)，含缺摘要的 [36542478](https://pmc.ncbi.nlm.nih.gov/articles/PMC9770039/)，暴露為社區水質。33732976 撤稿，另有 [269 篇待讀摘要](architecture/atc3/t84-reading.json)。重播需保有相同收件及 XML。
+
+```sh
+export PYTHONPATH=src
+c=.cache/atc3
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py "$c" "$d/sweep-114-t82b.json" "$d/t82b-status.json" "$d/t84-receipts.json"
+python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t82b.json" "$c"/t82epmc-*.json "$c"/t83epmc-*.json --additional-receipt "$d/t83-receipts.json" --selection "$d/t84-selection.json" --receipts "$d/t84-receipts.json" --preflight "$d/t84-preflight.json" --source-notes "$d/t84-notes.json" --reading-pages
+```
+
+[圖譜差異](architecture/audits/ddi-20270101-t84b.json)增加一對一篇，累計 1,410 對、1,331 篇，88 個訊號與 9 個終點待查。[固定分母](architecture/atc3/progress-114-t84b.json)至少一位 337 → 336，至少三位維持 316/459，距 414 差 98。高風險另計 10/10。合併 t83、t84 後共 3,806 頁、40,369 個 PMID，228 個版本衝突，原[跨批待讀項](architecture/atc3/reading-changes-t84b.json)仍為 1,559。

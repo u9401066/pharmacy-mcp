@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t82b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t84b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1409 and result["counts"] == {"endpoint": 9, "signal": 87}
+    assert result["pairs"] == 1410 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 87,
+        "search_history": 88,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -6174,9 +6174,16 @@ async def test_t82_growth_velocity_preserves_populations_and_early_stop():
         page = result.data["provider_results"]["ddi-evidence"]
         assert set(page["research"]) == {"29669803"}
         (claim,) = page["claims"]
-        assert claim["affected"] == "somatropin"
+        assert page["resolution"] == "add_on_only"
+        assert (
+            claim["joint_response"]
+            and "affected" not in claim
+            and "coadministered" not in claim
+        )
         (finding,) = claim["studies"]
-        assert finding["direction"] == "decreased"
+        assert finding["direction"] == "reported"
+        assert finding["design"] == "randomized_add_on"
+        assert finding["design_review"]["previous_direction"] == "decreased"
         values = finding["measurements"]
         assert (values["combination_cm_per_year"], values["alone_cm_per_year"]) == (
             4.9,
@@ -6190,3 +6197,80 @@ async def test_t82_growth_velocity_preserves_populations_and_early_stop():
         assert (values["safety_combination"], values["safety_alone"]) == (46, 45)
     for partner in ("triptorelin", "testosterone undecanoate", "leuprorelin acetate"):
         assert "29669803" not in lookup("somatropin", partner=partner)["research"]
+
+
+def test_t84_preserves_the_old_snapshot_and_checks_review_scope():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.ddi_batch import AddOnReview
+
+    pair = ("leuprorelin", "somatropin")
+    old = load_graph("20270101-t82b").reports
+    (claim,) = [c for c in old["claims"] if tuple(c["pair"]) == pair]
+    assert claim["affected"] == "somatropin"
+    assert claim["studies"][0]["design"] == "randomized_trial"
+    folder = SCRIPT.parents[1] / "docs/architecture/atc3"
+    (raw,) = json.loads((folder / "t84-add-on.json").read_bytes())
+    review = AddOnReview.model_validate(raw)
+    record = deepcopy(
+        {
+            "claims": [claim],
+            "traces": {pair: old["traces"][pair]},
+            "research": {"29669803": old["research"]["29669803"]},
+        }
+    )
+    for key, value in [
+        ("source_sha256", "0" * 64),
+        ("locator", "abstract"),
+        ("original_batch", "20270101-t81b"),
+        ("pair", pair[::-1]),
+    ]:
+        with pytest.raises(ValueError, match="add-on review"):
+            review.model_copy(update={key: value}).apply(record, "20270101-t84b")
+    review.apply(record, "20270101-t84b")
+    with pytest.raises(ValueError, match="add-on review"):
+        review.apply(record, "20270101-t85b")
+    assert claim["affected"] == "somatropin"
+
+
+@pytest.mark.asyncio
+async def test_t84_platelet_specific_outcome_is_not_a_clinical_aspirin_effect():
+    harness = PharmacyHarness()
+    for a, b in [("aspirin", "darbepoetin alfa"), ("darbepoetin alfa", "aspirin")]:
+        result = await harness.query(a, intent="interaction", context={"partner": b})
+        assert result.status == "partial"
+        assert any("AA 誘發聚集" in warning for warning in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert page["uncertainty"] == "unresolved"
+        (claim,) = page["claims"]
+        assert claim["signals"][0]["kind"] == "source_discrepancy"
+        assert "affected" not in claim
+        (study,) = claim["studies"]
+        assert study["direction"] == "reported"
+        values = study["measurements"]
+        assert (
+            values["esa_visit_n"],
+            values["combined_visit_n"],
+            values["washout_visit_n"],
+        ) == (23, 20, 15)
+        assert (
+            values["esa_aa_u"],
+            values["combined_aa_u"],
+            values["washout_aa_u"],
+        ) == (118, 29, 118)
+
+
+def test_t84_colon_table_locator_requires_unique_rows(tmp_path):
+    verify = runpy.run_path(str(SCRIPT))["xml_hash"]
+    path = tmp_path / "study.xml"
+    table = "<table-wrap><label>Table 2:</label><table><tr><td>AA</td></tr></table></table-wrap>"
+    template = '<article><front><article-meta><article-id pub-id-type="pmid">99</article-id></article-meta></front><body>{}</body></article>'
+    path.write_text(template.format(table))
+    assert (
+        verify(path, "99", "Table 2: / tr[1-1]")
+        == hashlib.sha256(path.read_bytes()).hexdigest()
+    )
+    for content, end in [(table, 2), (table * 2, 1), (table.replace("AA", ""), 1)]:
+        path.write_text(template.format(content))
+        with pytest.raises(ValueError, match="table rows"):
+            verify(path, "99", f"Table 2: / tr[1-{end}]")

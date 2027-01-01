@@ -753,6 +753,64 @@ class StudyCondition(StrictRecord):
         )
 
 
+ADD_ON_LIMIT = "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
+
+
+class AddOnReview(StrictRecord):
+    """Narrow one previously directed randomized result without replacing its source."""
+
+    pair: tuple[Text, Text]
+    pmid: PMID
+    original_batch: Text
+    source_sha256: Hash
+    locator: Text
+    endpoint: Text
+    reason: Text
+
+    def apply(self, reports: Record, batch_id: str) -> None:
+        pair = tuple(sorted(self.pair))
+        claims = [c for c in reports["claims"] if tuple(sorted(c["pair"])) == pair]
+        trace = reports["traces"].get(pair, {})
+        findings = trace.get("findings", [])
+        if len(claims) != 1 or len(findings) != 1 or trace.get("signals"):
+            raise ValueError("Expected one undisputed trial for add-on review")
+        claim, finding = claims[0], findings[0]
+        condition = finding.get("study_condition", {})
+        if (
+            claim["type"] != "randomized_trial"
+            or finding["design"] != "randomized_trial"
+            or finding["relation"] != "primary_source"
+            or claim.get("label")
+            or claim["pathways"]
+            or finding["pathways"]
+            or (claim.get("coadministered"), claim.get("affected")) != self.pair
+            or finding["pmid"] != self.pmid
+            or finding["endpoint"] != self.endpoint
+            or claim["endpoint"] != self.endpoint
+            or finding["locator"] != self.locator
+            or condition.get("batch") != self.original_batch
+            or condition.get("measured_entity") != "physiologic_response"
+            or condition.get("source_sha256") != self.source_sha256
+            or reports["research"][self.pmid].get("xml_sha256") != self.source_sha256
+            or self.original_batch >= batch_id
+        ):
+            raise ValueError("Changed source or ineligible trial for add-on review")
+        finding["design_review"] = {
+            "batch": batch_id,
+            "previous_design": finding["design"],
+            "previous_direction": finding["direction"],
+            "reason": self.reason,
+        }
+        finding.update(design="randomized_add_on", direction="reported")
+        del claim["coadministered"], claim["affected"]
+        claim.update(
+            joint_response=True,
+            type="randomized_add_on",
+            direction="reported",
+            mechanism=ADD_ON_LIMIT,
+        )
+
+
 class EvidenceBatch(StrictRecord):
     version: Literal["ddi-batch/1"]
     batch_id: str = Field(pattern=r"^[0-9]{8}-[a-z0-9-]{1,60}$")
@@ -762,6 +820,7 @@ class EvidenceBatch(StrictRecord):
     papers: dict[PMID, Paper]
     decisions: list[Decision] = Field(min_length=1)
     conditions: list[StudyCondition] = Field(default_factory=list)
+    add_on_reviews: list[AddOnReview] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_links(self) -> Self:
@@ -1070,6 +1129,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
     """Merge into a private build copy. A later gap never erases earlier studies."""
     pairs = {tuple(sorted(c["pair"])) for c in reports["claims"]}
     status = reports.setdefault("traces", {})
+    for review in batch.add_on_reviews:
+        review.apply(reports, batch.batch_id)
     for pmid, paper in batch.papers.items():
         record = paper.model_dump(exclude_none=True)
         record.update(
@@ -1137,7 +1198,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.comparison_basis == "limited_detectability"
                     else "Both monotherapy arms observed. Component doses may differ. No interaction coefficient, causal direction or synergy established."
                     if study.component_controls
-                    else "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
+                    else ADD_ON_LIMIT
                     if study.design == "randomized_add_on"
                     else "Secondary safety outcomes by study arm. No causal role, effect modification or equivalence established."
                     if study.silodosin_safety

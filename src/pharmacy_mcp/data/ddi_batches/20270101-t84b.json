@@ -1,0 +1,113 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t84b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t84-15": {
+      "query": "43047423[pmid] OR 43100982[pmid] OR 43121410[pmid]",
+      "observed": "2027-01-01",
+      "limit": 3,
+      "pmids": [
+        "43047423",
+        "43121410",
+        "43100982"
+      ],
+      "total": 3,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "43121410": {
+      "pmid": "43121410",
+      "title": "Hemostatic effects of erythropoietin treatment with and without acetylsalicylic acid in individuals with chronic kidney disease: a prospective single-arm repeated-measures study.",
+      "year": "2026",
+      "doi": "10.1093/ckj/sfag398",
+      "abstract_sha256": "fa3979a07b86e73d90de38b56dc43dbcbd99e930964478f52205a27b095ad726",
+      "pmcid": "PMC13819979",
+      "xml_sha256": "9144596abbfb1a11c552b9b19ff25c97498a0f86a30b8d207d3eee63c97f7a18"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "需區分 aspirin 自身反應、ESA 效應修飾及臨床血栓。",
+        "next_step": "追 V3/V4 同人分母、未四捨五入 P 值與單用 aspirin 對照。核對摘要範圍及停藥時序。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "43121410": "摘要概述 ASA 未引起可測止血變化。表二、結果及討論另列 AA 誘發聚集降低，並說明不等於改變 ESA 相關效應。"
+        },
+        "variables": [
+          "endpoint",
+          "comparator",
+          "treatment_sequence",
+          "analysis_population"
+        ],
+        "uncertainty": "摘要的概括範圍與 AA 專一終點有落差，固定順序及失訪下無法分離藥物交互項。"
+      },
+      "pair": [
+        "aspirin",
+        "darbepoetin alfa"
+      ],
+      "searches": [
+        "t84-15"
+      ],
+      "findings": [
+        {
+          "pmid": "43121410",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "whole blood arachidonic acid induced platelet aggregation after adding aspirin during darbepoetin alfa treatment",
+          "direction": "reported",
+          "observation": "表二 AA 誘發全血血小板聚集，中位數（IQR）由 V3 單用期 118（106–139）降至 V4 合用期 29（21–50）U，V5 洗除期 118（102–129）U。V4 與 V3 的 P 刊為 0.000，不能解讀為零。ADP 的 P=0.032 比較 V4 與 V2。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 27.0,
+            "esa_visit_n": 23.0,
+            "combined_visit_n": 20.0,
+            "washout_visit_n": 15.0,
+            "aspirin_mg_daily": 75.0,
+            "esa_aa_u": 118.0,
+            "combined_aa_u": 29.0,
+            "washout_aa_u": 118.0
+          },
+          "locator": "Table 2: / tr[11-14]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "aspirin",
+        "darbepoetin alfa"
+      ],
+      "pmid": "43121410",
+      "endpoint": "whole blood arachidonic acid induced platelet aggregation after adding aspirin during darbepoetin alfa treatment",
+      "locator": "Table 2: / tr[11-14]",
+      "source_sha256": "9144596abbfb1a11c552b9b19ff25c97498a0f86a30b8d207d3eee63c97f7a18",
+      "index_drug": "aspirin",
+      "measured_entity": "physiologic_response",
+      "population": "晚期慢性腎臟病單臂重複量測，每期四週。洗除、每週 darbepoetin alfa、加每日 aspirin 75 mg、再洗除。血液透析採靜注 darbepoetin，其餘皮下，依血色素調整。",
+      "limits": "訪視人數不是各檢定的配對人數。沒有 aspirin 單用組。正文將 AA 反應解釋為預期的 COX-1 抑制，不能由此認定 darbepoetin 改變 aspirin 作用、降低血栓或證明安全。"
+    }
+  ],
+  "add_on_reviews": [
+    {
+      "pair": [
+        "leuprorelin",
+        "somatropin"
+      ],
+      "pmid": "29669803",
+      "original_batch": "20270101-t82b",
+      "source_sha256": "bf63dca52654b30cc203b6f8a991f160dfa9043a376e92613f3f85167db7765e",
+      "locator": "Results / Effects on auxology / p[2]",
+      "endpoint": "observed year two height velocity during daily somatropin with depot leuprorelin versus somatropin alone",
+      "reason": "原試驗只比較每日 Humatrope 有無加用 leuprorelin，沒有 leuprorelin 單用組及獨立交互作用估計。保留兩年描述值，不指定因果方向。"
+    }
+  ]
+}
