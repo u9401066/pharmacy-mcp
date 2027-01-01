@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Renal clearance and challenge studies](docs/atc3.md#s31b) add eight pairs from nine papers. Coverage reaches 246 of 459 ranked slots. Retain patient counts and endpoints separately for drugs studied in the same paper.
 - [Endocrine challenges](docs/atc3.md#s30b) add ten pairs from eight papers. Coverage reaches 244 of 459 ranked slots. Add offline `replay-intake` for accepted, incomplete and replaced searches.
 - [Challenge order and binding state](docs/atc3.md#s29b) adds 12 pairs from 15 papers. Two of eleven targeted ingredients gained a third partner. Preserve four unresolved verapamil studies and both mosapride–omeprazole records. Coverage reaches 241 of 459 ranked slots.
 - [Formulation and spelling review](docs/atc3.md#s28b) links two calcitriol registrations to oral research with explicit route limits. Add 10 pairs from 13 papers, reuse one verified search and retain both sources for different physiological endpoints. Coverage reaches 236 of 459 ranked slots.

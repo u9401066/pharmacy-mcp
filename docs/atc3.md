@@ -1224,3 +1224,25 @@ python scripts/atc3_product_evidence.py lookup B001973421
 python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s30-intake.json docs/architecture/atc3/s30-receipts.json
 python scripts/atc3_product_evidence.py lookup BB24023100
 ```
+
+<a id="s31b"></a>
+
+## s31b 腎清除、膽鹼能作用與刺激順序
+
+2027-01-01。[固定分母重播](architecture/atc3/progress-114-s31b.json)從 244 增至 246/459（53.6%），距 414 差 168 席。達三位研究夥伴的名稱由 223 增至 225/436，登記欄位相符且達三位者由 156 增至 157 席，高風險補充清單維持 10/10。[增量](architecture/audits/ddi-20270101-s31b.json)新增 8 對及 9 篇，累計 1,015 對與 921 篇。
+
+- N07A-3 pyridostigmine bromide 的[腎清除研究](https://pubmed.ncbi.nlm.nih.gov/8310710/)包含志願者與重症肌無力患者。pirenzepine 臂有 9 名患者，平均腎清除下降，血中濃度未見顯著變化。ranitidine 臂有 10 名患者，清除率略降未達顯著。全體平均數不能當作配對效應量。
+- [GHRH-44](https://pubmed.ncbi.nlm.nih.gov/3093909/)刺激後生長激素反應增強。[重複激發](https://pubmed.ncbi.nlm.nih.gov/3020850/)的第二及第三次反應不同，[腎病兒童](https://pubmed.ncbi.nlm.nih.gov/1680365/)依原反應分層。各研究的激發製劑及人群不能互換，同類刺激只計一個夥伴。[人類 galanin](https://pubmed.ncbi.nlm.nih.gov/8930940/)限實驗性輸注。
+- A03B-2 hyoscine butylbromide [先於 propofol](https://pubmed.ncbi.nlm.nih.gov/29402789/)時評估注射疼痛，[隨後給 esmolol](https://pubmed.ncbi.nlm.nih.gov/16296368/)則看心率。背景麻醉藥不能另計。[膽囊收縮素激發](https://pubmed.ncbi.nlm.nih.gov/6464523/)分開口服與靜脈給藥。[glucagon 合用](https://pubmed.ncbi.nlm.nih.gov/22270141/)限 MRI 觀察腸蠕動。台灣 KC00735209 仿單第 3 節的診斷用途包含靜脈途徑，嚴重低血糖用途不含此途徑。不能由途徑相符推論合用適用性。
+
+[九個差一位的名稱](architecture/atc3/last-partner-s31b.json)仍待補。[升壓試驗](https://pubmed.ncbi.nlm.nih.gov/30571543/)方法曾確認 pyridostigmine bromide，未列 atomoxetine 鹽型，PMC6309809 XML 再取 HTTP 500。[腎小管分泌實驗](https://pubmed.ncbi.nlm.nih.gov/26360835/)提及 cimetidine 與 pramipexole 在人體的結果，原實驗使用細胞。兩篇均不增加達標席次。
+
+[收件](architecture/atc3/s31-intake.json)及[33 組檢索](architecture/atc3/s31-receipts.json)共 336 筆、298 個 PMID，已知 4 個，4 組零命中。重用 s30-hyoscine-response，[跨批合併](architecture/atc3/sweep-114-s31b.json)只計一次。[兩張證號共三次逾時](architecture/atc3/insert-retry-s31b.json)後，[產品稽核](architecture/atc3/product-114-s31b-review.json)有 46 席 51 個網址待重試，200 份收件、258 項對照、25 項來源差異與 33 項暫停。38 席至少三項對照，排除差異後 32 席。
+
+第一行需要本機 SDK 收件。其餘查詢可讀已提交紀錄。
+
+```sh
+python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s31-intake.json docs/architecture/atc3/s31-receipts.json
+python scripts/atc3_product_evidence.py lookup AC36008100
+python scripts/atc3_product_evidence.py lookup BC257091G0
+```

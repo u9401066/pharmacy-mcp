@@ -1,0 +1,52 @@
+{
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "attempts": {
+    "A03B-2": {
+      "key": "A03B-2",
+      "code": "BC257091G0",
+      "permit": "衛署藥輸字第025709號",
+      "observed": "2027-01-01T02:08:06.665874+00:00",
+      "sources": [
+        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_050d60b6-9b11-4707-ae77-23ff9ae8a77b?c=2",
+        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_93bcfcfa-de02-46ce-8f75-d2a372577da4?c=2"
+      ],
+      "reason": "timeout_no_response",
+      "receipt_sha256": "bba36210da88a12003bf414296fd5f6c94c91d5c3d12c47758c63f48556f1161",
+      "receipts": [
+        {
+          "key": "A03B-2",
+          "code": "BC257091G0",
+          "permit": "衛署藥輸字第025709號",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_050d60b6-9b11-4707-ae77-23ff9ae8a77b?c=2",
+          "observed": "2027-01-01T02:07:34.640300+00:00",
+          "exit_code": 28,
+          "bytes": 0,
+          "reason": "timeout_no_response",
+          "receipt_sha256": "6edd778f00906168f5f6adaed079eb448df973725e9967cefa5ef0aeadded08d"
+        },
+        {
+          "key": "A03B-2",
+          "code": "BC257091G0",
+          "permit": "衛署藥輸字第025709號",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_93bcfcfa-de02-46ce-8f75-d2a372577da4?c=2",
+          "observed": "2027-01-01T02:08:06.665874+00:00",
+          "exit_code": 28,
+          "bytes": 0,
+          "reason": "timeout_no_response",
+          "receipt_sha256": "284da2d419bb9701744f7cae6733992a55995c62185b0efa385d02a5b3ef1f04"
+        }
+      ]
+    },
+    "N07A-3": {
+      "key": "N07A-3",
+      "code": "AC36008100",
+      "permit": "衛署藥製字第036008號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036008號",
+      "observed": "2027-01-01T02:10:01.998675+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "ceb6940be8955b6466be51777f9907cbc2e6c655bd1a3dc3e42cbbe3dc89e56a"
+    }
+  }
+}

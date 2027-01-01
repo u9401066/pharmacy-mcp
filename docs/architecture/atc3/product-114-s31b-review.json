@@ -1,0 +1,100 @@
+{
+  "index_sha256": "c3667d9f7f60c57f243a349a671dbc34b82c4da23efa621f6e6720e366a2a1bb",
+  "prior_sha256": "d6ed8ffafd80192def1fe4575dcd5f388344c5ba34342376c19deda8cd5417d5",
+  "seats": {
+    "A03B-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對兩份仿單、鹽型與口服及注射途徑。",
+      "pairs": {}
+    },
+    "N07A-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。分開單劑、持續治療、實驗胜肽與腎功能。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A03B-2": {
+      "code": "BC257091G0",
+      "source_sha256s": [],
+      "studies": {
+        "29402789": {
+          "route": "unknown",
+          "basis": "摘要說注射，未列前置藥的注射途徑。"
+        },
+        "16296368": {
+          "route": "unknown",
+          "basis": "腹部手術用藥，未列注射途徑。"
+        },
+        "6464523": {
+          "route": "oral_and_intravenous",
+          "basis": "分開靜脈和糖衣錠。"
+        },
+        "22270141": {
+          "route": "intramuscular",
+          "basis": "合用組為肌注解痙劑與靜脈 glucagon。"
+        }
+      },
+      "attempt_sha256": "bba36210da88a12003bf414296fd5f6c94c91d5c3d12c47758c63f48556f1161"
+    },
+    "N07A-3": {
+      "code": "AC36008100",
+      "source_sha256s": [],
+      "studies": {
+        "8310710": {
+          "route": "oral",
+          "basis": "志願者口服 60 mg，患者途徑未明。"
+        },
+        "3093909": {
+          "route": "oral",
+          "basis": "口服 120 mg。"
+        },
+        "8930940": {
+          "route": "oral",
+          "basis": "口服 120 mg 後比較自主神經反應。"
+        }
+      },
+      "attempt_sha256": "ceb6940be8955b6466be51777f9907cbc2e6c655bd1a3dc3e42cbbe3dc89e56a"
+    },
+    "H04A-1": {
+      "code": "KC00735209",
+      "source_sha256s": [
+        "baad68c023e260dd20a3187974fc4ddbd1582d54c34e99be8dd27024c5e47281"
+      ],
+      "studies": {
+        "3019152": {
+          "route": "unknown",
+          "basis": "僅明載逐級輸注，未指明途徑。"
+        },
+        "11079278": {
+          "route": "intravenous",
+          "basis": "負荷試驗靜脈給予 glucagon 1 mg。"
+        },
+        "33103603": {
+          "route": "intravenous",
+          "basis": "健康男性靜脈給予 glucagon，限血流動力試驗。"
+        },
+        "22270141": {
+          "route": "intravenous",
+          "basis": "MRI 腸蠕動合用組為靜脈 glucagon 與肌注解痙劑。不能轉用嚴重低血糖。"
+        }
+      },
+      "injection_routes": [
+        "subcutaneous",
+        "intramuscular",
+        "intravenous"
+      ],
+      "administration_sha256": "58da3e84bf8bc12f36f7059baff7b8a7b77bcca3a53a6ec7c291966d10b6d62f",
+      "indication_routes": {
+        "severe_hypoglycemia": [
+          "subcutaneous",
+          "intramuscular"
+        ],
+        "diagnostic_gastrointestinal_motility": [
+          "intravenous",
+          "intramuscular"
+        ]
+      }
+    }
+  }
+}

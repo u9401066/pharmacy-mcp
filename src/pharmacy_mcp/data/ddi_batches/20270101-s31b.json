@@ -1,0 +1,210 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s31b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s31-pyridostigmine-hormone": {
+      "query": "\"pyridostigmine bromide\"[tiab] AND (GHRH[tiab] OR clonidine[tiab] OR GH-RH[tiab] OR growth hormone[tiab] OR corticotropin[tiab] OR insulin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "34710444",
+        "2499149",
+        "26261638",
+        "1680365",
+        "25928000",
+        "3093909",
+        "8930940",
+        "12115242",
+        "3020850"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3020850": {
+      "pmid": "3020850",
+      "title": "Potentiation of cholinergic tone by pyridostigmine bromide re-instates and potentiates the growth hormone responsiveness to intermittent administration of growth hormone-releasing factor in man.",
+      "year": "1986",
+      "doi": "10.1530/acta.0.1130012",
+      "abstract_sha256": "653d0a9bec790a77cc40c4171e8c50bd3ece78184f806406f51cab02529b0493"
+    },
+    "1680365": {
+      "pmid": "1680365",
+      "title": "Somatostatinergic tone in children on chronic haemodialysis and after renal transplantation.",
+      "year": "1991",
+      "doi": "10.1007/BF01453699",
+      "abstract_sha256": "b9d45421521622c0c553b836e7a6c52bca63783a58fc3a363269e25ee8bee283"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "pyridostigmine bromide",
+        "growth hormone-releasing hormone"
+      ],
+      "searches": [
+        "s31-pyridostigmine-hormone"
+      ],
+      "findings": [
+        {
+          "pmid": "3020850",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "second versus third response during repeated GRF challenges",
+          "direction": "mixed",
+          "observation": "5 名健康男性以兩小時間隔連續靜脈注射三次 GRF 50 μg。第二次前 30 分鐘口服 pyridostigmine bromide 120 mg，使第二次減弱的反應恢復且增強，第三次未見明顯影響。摘要未明肽長及精確增幅，不推定不同製劑等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "boluses": 3.0,
+            "interval_h": 2.0,
+            "oral_mg": 120.0,
+            "lead_min": 30.0,
+            "grf_ug": 50.0
+          }
+        },
+        {
+          "pmid": "1680365",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "growth hormone peak by baseline GHRH responsiveness in children with renal disease",
+          "direction": "mixed",
+          "observation": "腎移植或血液透析兒童 10 人，4 人對 GHRH 反應不足，pyridostigmine bromide 預處理後生長激素平均峰值由 7.35 升至 55.25 ng/mL。其餘原反應正常或偏高者由 42.0 至 54.83，作者未判為增強。未報分層統計檢定或精確製劑，不能依透析身分單獨推估。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "low_n": 4.0,
+            "low_control": 7.35,
+            "low_treated": 55.25,
+            "other_control": 42.0,
+            "other_treated": 54.83
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "hyoscine butylbromide",
+        "propofol"
+      ],
+      "pmid": "29402789",
+      "endpoint": "pain on propofol injection after antispasmodic pretreatment",
+      "locator": "abstract",
+      "source_sha256": "51f0858045a1ba92775d3dce77d0ebf5a73d44576586c19a21f5bb94da3b30d6",
+      "index_drug": "propofol",
+      "measured_entity": "physiologic_response",
+      "population": "門診手術 60 人",
+      "limits": "限注射疼痛與指定時序，不能推論麻醉深度。"
+    },
+    {
+      "pair": [
+        "esmolol",
+        "hyoscine butylbromide"
+      ],
+      "pmid": "16296368",
+      "endpoint": "heart rate response to hyoscine N-butylbromide during intestinal anastomosis",
+      "locator": "abstract",
+      "source_sha256": "1b35b5db83a9d8028842a7c6267298337b05de4de07bf00dbd5431893576a618",
+      "index_drug": "hyoscine butylbromide",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "isoflurane",
+        "nitrous oxide",
+        "fentanyl",
+        "vecuronium",
+        "propofol"
+      ],
+      "population": "腹部手術 17 人",
+      "limits": "限吸入麻醉下即時給藥和第 2、3 分鐘心率反應。"
+    },
+    {
+      "pair": [
+        "cholecystokinin",
+        "hyoscine butylbromide"
+      ],
+      "pmid": "6464523",
+      "endpoint": "ultrasound gallbladder emptying after injected cholecystokinin",
+      "locator": "abstract",
+      "source_sha256": "95121313fb94b2046a2e914c554cf713dcf58ece1bf89a266641bcebb9c0d0ac",
+      "index_drug": "cholecystokinin",
+      "measured_entity": "physiologic_response",
+      "population": "25 名志願者",
+      "limits": "限超音波觀察膽囊排空，未明刺激製劑及兩途徑等效性。"
+    },
+    {
+      "pair": [
+        "glucagon",
+        "hyoscine butylbromide"
+      ],
+      "pmid": "22270141",
+      "endpoint": "duration of suppressed small bowel peristalsis in combined route MRI protocol",
+      "locator": "abstract",
+      "source_sha256": "b23d166d2fb1e7ba54669f0c4cffa020e58c1f60322bedd199b2cf578b8aaa1f",
+      "index_drug": "glucagon",
+      "measured_entity": "physiologic_response",
+      "population": "6 名志願者",
+      "limits": "限靜脈與肌注組合的 MRI 蠕動抑制，無合用對單用檢定值。"
+    },
+    {
+      "pair": [
+        "pirenzepine",
+        "pyridostigmine bromide"
+      ],
+      "pmid": "8310710",
+      "endpoint": "renal clearance and secretory clearance of pyridostigmine during pirenzepine coadministration",
+      "locator": "abstract",
+      "source_sha256": "60d7d5edf169992aa83ee9dd7fc5527aae0f33405300543acafa3cfd3c8abcc4",
+      "index_drug": "pyridostigmine bromide",
+      "measured_entity": "parent",
+      "population": "6 名志願者及 9 名重症肌無力患者",
+      "limits": "未分列各族群差值，血漿濃度與腎清除分開。"
+    },
+    {
+      "pair": [
+        "pyridostigmine bromide",
+        "ranitidine"
+      ],
+      "pmid": "8310710",
+      "endpoint": "renal clearance of pyridostigmine in myasthenia patients with and without ranitidine",
+      "locator": "abstract",
+      "source_sha256": "60d7d5edf169992aa83ee9dd7fc5527aae0f33405300543acafa3cfd3c8abcc4",
+      "index_drug": "pyridostigmine bromide",
+      "measured_entity": "parent",
+      "population": "10 名重症肌無力患者及 6 名志願者",
+      "limits": "僅患者組列未顯著的方向，不能代入另一臂。"
+    },
+    {
+      "pair": [
+        "growth hormone-releasing hormone",
+        "pyridostigmine bromide"
+      ],
+      "pmid": "3093909",
+      "endpoint": "growth hormone response area following intravenous GHRH-44 in healthy volunteers",
+      "locator": "abstract",
+      "source_sha256": "923e460cd1996a77294e950fd0b680db56ee248e6fdc0a4f8e4b6d8e4548dbae",
+      "index_drug": "growth hormone-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "19 名健康志願者研究",
+      "limits": "限 GHRH-44 激發，未明各臂人數。其他刺激方案及肽長分開。"
+    },
+    {
+      "pair": [
+        "human galanin",
+        "pyridostigmine bromide"
+      ],
+      "pmid": "8930940",
+      "endpoint": "norepinephrine and pancreatic polypeptide responses to oral pyridostigmine",
+      "locator": "abstract",
+      "source_sha256": "5d0da2e69956d543cfeee22d0684ca3df1d2ffbc78ff93ba22a4c9498514027d",
+      "index_drug": "pyridostigmine bromide",
+      "measured_entity": "physiologic_response",
+      "population": "9 名健康志願者",
+      "limits": "限實驗性胜肽輸注及自主神經反應，區分不同兒茶酚胺。"
+    }
+  ]
+}

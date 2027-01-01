@@ -1,0 +1,110 @@
+{
+  "patch_sha256": "dc88b1ddea5405c34897f9f3476cb77d7d60432b648159f57d67c5978b4949bf",
+  "snapshot": "1c234d04221bff9010a7c9953538c2ad505c5c2d57a5eaa42de1a85a4efb68ab",
+  "records": {
+    "A03B-2": {
+      "name": "HYOSCINE BUTYLBROMIDE",
+      "code": "BC257091G0",
+      "ingredient": "BUTYLSCOPOLAMINE BROMIDE (=HYOSCINE BUTYLBROMIDE) 10 MG",
+      "form": "糖衣錠",
+      "identity": "review",
+      "permit": "衛署藥輸字第025709號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A03B-2",
+        "code": "BC257091G0",
+        "permit": "衛署藥輸字第025709號",
+        "observed": "2027-01-01T02:08:06.665874+00:00",
+        "sources": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_050d60b6-9b11-4707-ae77-23ff9ae8a77b?c=2",
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_93bcfcfa-de02-46ce-8f75-d2a372577da4?c=2"
+        ],
+        "reason": "timeout_no_response",
+        "receipt_sha256": "bba36210da88a12003bf414296fd5f6c94c91d5c3d12c47758c63f48556f1161",
+        "receipts": [
+          {
+            "key": "A03B-2",
+            "code": "BC257091G0",
+            "permit": "衛署藥輸字第025709號",
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_050d60b6-9b11-4707-ae77-23ff9ae8a77b?c=2",
+            "observed": "2027-01-01T02:07:34.640300+00:00",
+            "exit_code": 28,
+            "bytes": 0,
+            "reason": "timeout_no_response",
+            "receipt_sha256": "6edd778f00906168f5f6adaed079eb448df973725e9967cefa5ef0aeadded08d"
+          },
+          {
+            "key": "A03B-2",
+            "code": "BC257091G0",
+            "permit": "衛署藥輸字第025709號",
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_93bcfcfa-de02-46ce-8f75-d2a372577da4?c=2",
+            "observed": "2027-01-01T02:08:06.665874+00:00",
+            "exit_code": 28,
+            "bytes": 0,
+            "reason": "timeout_no_response",
+            "receipt_sha256": "284da2d419bb9701744f7cae6733992a55995c62185b0efa385d02a5b3ef1f04"
+          }
+        ]
+      }
+    },
+    "H04A-1": {
+      "name": "GLUCAGON",
+      "code": "KC00735209",
+      "ingredient": "GLUCAGON 1 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000735號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000735號",
+          "sha256": "baad68c023e260dd20a3187974fc4ddbd1582d54c34e99be8dd27024c5e47281",
+          "observed": "2026-12-31T19:39:28.138823+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000735%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "2fa8f3bf073619214f59d337328797bf932a299e107d8453bc60201e64f20030",
+            "3": "58da3e84bf8bc12f36f7059baff7b8a7b77bcca3a53a6ec7c291966d10b6d62f",
+            "7": "2e4d5bb21d5ac8b5d50e70a311e4a22beecd03ba1da4d4e5f5fbe31d4f13d806",
+            "11": "2fe6a2db49bdc4ffaaadeba6d6fb8f76006d33e12c11d370b279f32ad93a7059"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "N01A-2": {
+      "name": "PROPOFOL",
+      "code": "BC22868238",
+      "ingredient": "PROPOFOL 10 MG/ML",
+      "form": "注射劑",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    },
+    "N07A-3": {
+      "name": "PYRIDOSTIGMINE BROMIDE",
+      "code": "AC36008100",
+      "ingredient": "PYRIDOSTIGMINE BROMIDE 60 MG",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036008號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "N07A-3",
+        "code": "AC36008100",
+        "permit": "衛署藥製字第036008號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036008號",
+        "observed": "2027-01-01T02:10:01.998675+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "ceb6940be8955b6466be51777f9907cbc2e6c655bd1a3dc3e42cbbe3dc89e56a"
+      }
+    }
+  }
+}

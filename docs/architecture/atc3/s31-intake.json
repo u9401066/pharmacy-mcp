@@ -1,0 +1,153 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s31-hyoscine-absorb": "6016650afe66533ae792c8e513e9c04117e8fe76862b78a4e620697bb9839adc",
+    "s31-hyoscine-stim": "ac8f0c86279135356010cee1b483e2fa18f24d7ebdf22e27c18f2870d53423ae",
+    "s31-hyoscine-analgesic": "e72e6f52814c9be094c95c3dfe7625f489e806d9785df113519a32bfdc8394a8",
+    "s31-bisacodyl-absorb": "91c9a4e23236bfeb42e95345c758779e15c1526d99853709181b970cf63b0d0c",
+    "s31-bisacodyl-challenge": "43ae7eb7b52615778aee49d2612f4d33e07c85fe4eee8f652011215bb65dc436",
+    "s31-gestrinone": "38944ecf51ad5197a5b233784220f8710eb1a6e5be7432778c2c4334a83c2fe5",
+    "s31-pyridostigmine-hormone": "93ae45b4ecd0b35454ba5906f26b2748d386351781a6d118bdf71ff7bde6b0b1",
+    "s31-pyridostigmine-reverse": "c35511611f9383bc7e54bf04775400281da44f934a0396d25d4b70d20c2880cb",
+    "s31-neostigmine-reverse": "704f0986bfd8a5044c7a13e4f7b79cdb9a0e33e1cf55866a78c72eef889f6c12",
+    "s31-atracurium-inhaled": "5fcfac284e563db29cbd6e4038de2a7e2cb1c3a1ce647b3ed09f500526a3e451",
+    "s31-atracurium-pretreat": "a0bb930c24b5c54c86f1027bc0c27e20fbb9a31848aa7ac31234de8c1bcf0e82",
+    "s31-cisatracurium": "7d9c46dba6fe0673d01de336844920b11708ba8e6853c9a690f0a5e03070d923",
+    "s31-midodrine": "40a185bb483ae30d59c7bd48114bb77b3bb1deabdde0c1a74e943f97f70f2513",
+    "s31-bethanechol": "2ff4c1dc9b6b88acd57faa8291e50e4035333a4b35134ffe6a78066d407ec7b2",
+    "s31-pilocarpine": "18b82909cf6a4e19250b4976cfc11a5f6cd3e0f9f4399300fa9a6150a250ecbd",
+    "s31-pyridostigmine-kinetic": "ad933303c431df8573e4d9c3ce4e372343758e7021bc485b53eaf7f8193630e2",
+    "s31-pyridostigmine-combo": "7c66e4a78dc7b11d7d2e18e086e4de7d150576c39e25ed5cbdadf4f1a63380a2",
+    "s31-pyridostigmine-mixed": "3e7f5759535fa535309f940643aca58f415265376113f4d062993be8d34f2c70",
+    "s31-pilocarpine-oral": "dd821c3d6f0107fb949dca5a222463e1394df860be3aaa25511ad181a41757d6",
+    "s31-atracurium-histamine": "aa7d3864991ab50ba36a9b3216a6c18be69abe9fc0ad1cd1b64fced5d72e948e",
+    "s31-atracurium-kinetic": "89e4e974f507f1cd65c51621054a36dcfff70516784ac3684ab8b9530ffe358c",
+    "s31-bethanechol-acid": "09d0cda12eb751f31bae0834cfb4511e9936720ffcbd033383e749b686286285",
+    "s31-pramipexole-probe": "546494e8ad2e32bec68916d98f56c0d0fc6991f31433f03019961bdd51928412",
+    "s30-hyoscine-response": "c0c5f32afea92cab86a1101338886a1497745fb58caa6851dee13591490c8dfe",
+    "s31-atomoxetine": "b671684726ccb4f11005401fd9128dea1727e2d0c324ea9de71d37bc894ddb3d",
+    "s31-cefixime": "63425309fdae0b03113353ed6139f58a4d8782701d93f5edf13db2a40976a56d",
+    "s31-clotrimazole": "27beaef74d265e712765e72fa76a17d003e3d32ab0aaaf233d8027a2e2a6ec40",
+    "s31-neomycin": "c345fc2e6d6252ae565af43f164db6023c6939863f052e472c524565ba438bde",
+    "s31-noscapine": "a9175b97bb0a053dfe03bae840600641abb99d35e2224d60fd82e3729dd1b8f2",
+    "s31-pramipexole": "bb3f80301d7a292f0d9a76d9473b9e423d5f5ac13c3dbe916aa8f3abf912d535",
+    "s31-risdiplam": "99f08a505ecb5aa7df4abdc031fd749848b967c9fd23e8e73b29fa7fe686e4eb",
+    "s31-silodosin": "79f793e6563fe71e49b49ae1ce31ee9027e4a78553dd5db30db11438df5e9102",
+    "s31-trazodone": "1ae9c761b46219868fcff7e042d359e065ce6a201b9b49ab136b30ac7001b6ab"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270101-s30b",
+    "snapshot": "49a0366e0c922bc2db82ef16e4c262721623153bd2da3b0e6f6ddbaf1aad3c7a",
+    "matches": {
+      "2006738": {
+        "abstract_sha256": "9c38924859179950e274fe652f0ed68d60841f92d89b656aa080cbcafcd9b009",
+        "arms": [
+          {
+            "pair": [
+              "atracurium besylate",
+              "enflurane"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "plasma level at constant neuromuscular blockade",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s31-atracurium-pretreat": {
+            "abstract_sha256": "9c38924859179950e274fe652f0ed68d60841f92d89b656aa080cbcafcd9b009",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "950089": {
+        "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "absorption and cumulative urinary digoxin",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s31-neomycin": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "525647": {
+        "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+        "arms": [
+          {
+            "pair": [
+              "neomycin (sulfate)",
+              "spironolactone"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s31-neomycin": {
+            "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "trazodone oral clearance and adverse symptoms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s31-trazodone": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

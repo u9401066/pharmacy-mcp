@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s30b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s31b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1007 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 1015 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2618,3 +2618,36 @@ async def test_s30_pituitary_challenges_and_disease_confounding():
         assert any(warning in w for w in result.warnings)
     assert lookup("flunarizine", partner="insulin")["resolution"] == "unknown"
     assert lookup("carbimazole", partner="iopanoic acid")["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_s31_probe_number_and_renal_arms_remain_separate():
+    h = PharmacyHarness()
+    for q, p, pmids, warning in [
+        ("pyridostigmine bromide", "pirenzepine", {"8310710"}, "個別合用效應"),
+        ("ranitidine", "pyridostigmine bromide", {"8310710"}, "個別合用效應"),
+        (
+            "pyridostigmine bromide",
+            "growth hormone-releasing hormone",
+            {"3093909", "1680365", "3020850"},
+            "刺激次數",
+        ),
+        ("hyoscine butylbromide", "glucagon", {"22270141"}, "腸蠕動"),
+        ("hyoscine butylbromide", "esmolol", {"16296368"}, "心率"),
+    ]:
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert any(warning in w for w in result.warnings)
+        if pmids == {"8310710"}:
+            study = page["claims"][0]["studies"][0]
+            assert study["measurements"]["patient_n"] == (
+                9 if p == "pirenzepine" else 10
+            )
+            assert study["direction"] == (
+                "decreased" if p == "pirenzepine" else "no_significant_change"
+            )
+    assert lookup("hyoscine", partner="esmolol")["resolution"] == "unknown"
+    assert (
+        lookup("hyoscine butylbromide", partner="fentanyl")["resolution"] == "unknown"
+    )

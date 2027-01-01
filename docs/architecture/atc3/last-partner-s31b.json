@@ -1,0 +1,104 @@
+{
+  "inputs": [
+    "def9e5da64189d46bb1773b0913e7816dacaa290ccab56f2c4ce0a2095ecbb0c",
+    "dc88b1ddea5405c34897f9f3476cb77d7d60432b648159f57d67c5978b4949bf",
+    "4a26ff98531c2038d77cdbd607540316546bfe207c0522198d91f523edb8d08a"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s31-atomoxetine": [],
+        "s31-pyridostigmine-combo": [
+          "30571543"
+        ]
+      },
+      "reason": "同鹽型清除與合用交集零命中。舊升壓試驗方法列 pyridostigmine bromide 及 atomoxetine 18 mg，未列後者鹽型。PMC6309809 XML 重試 HTTP 500。",
+      "next_step": "追製劑批號或註冊試驗配方。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s31-cefixime": [
+          "25016073",
+          "3806957",
+          "35489612"
+        ]
+      },
+      "reason": "bestatin 為動物及細胞。腎功能分層與增稠劑研究缺直接合用藥比較。",
+      "next_step": "追人體消化道吸收及制酸劑配方。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s31-clotrimazole": [
+          "18321482",
+          "25868557"
+        ]
+      },
+      "reason": "轉運與代謝抑制體外資料，沒有受試者併用結果。",
+      "next_step": "追口含錠實際暴露與其他免疫抑制劑。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s31-neomycin": [
+          "7198477",
+          "950089",
+          "525647"
+        ]
+      },
+      "reason": "兩項已收，另篇比較兩種抗生素，沒有合用。",
+      "next_step": "追其他受質的人體吸收或排泄。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s31-noscapine": []
+      },
+      "reason": "指定腎排泄與共同給藥條件零命中。",
+      "next_step": "回查咳嗽激發試驗原表。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s31-pramipexole": [
+          "26360835"
+        ],
+        "s31-pramipexole-probe": [
+          "28370340"
+        ]
+      },
+      "reason": "腎小管研究引用人體結果，但實驗為細胞轉運。原文未取回，另查 PMID 32090332 模型研究僅得存取限制。複方對安慰劑未分離合用效應。",
+      "next_step": "追 cimetidine 清除率原試驗及複方單藥對照。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s31-risdiplam": []
+      },
+      "reason": "指定排泄與共同給藥條件零命中。",
+      "next_step": "追轉運抑制的前瞻受質試驗。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s31-silodosin": []
+      },
+      "reason": "指定清除率與併用條件零命中。",
+      "next_step": "追抑制劑試驗的劑量與血壓原表。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s31-trazodone": [
+          "39587861",
+          "12723462",
+          "32488885"
+        ]
+      },
+      "reason": "製劑生體相等性、既有 ritonavir 與分期 QT 試驗，不是新合用比較。",
+      "next_step": "追完整鹽型的藥動與中樞終點。",
+      "added": []
+    }
+  }
+}

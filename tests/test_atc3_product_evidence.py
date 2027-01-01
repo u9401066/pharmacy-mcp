@@ -1851,3 +1851,36 @@ def test_s30_pending_routes_require_fresh_insert():
         assert not case["pairs"] and not ix["records"][k]["captures"]
         study = case["route_screen"]["studies"][pid]
         assert (study["route"], study["status"]) == (route, "unknown")
+
+
+def test_s31_pending_routes_require_fresh_insert():
+    _, index, review = M["locations"]("s31b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s31retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s31b") == M["read"](
+                M["ROOT"] / "insert-retry-s31b.json"
+            )
+        assert M["capture"](Path(cache), "s31b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s31b")
+    plan = M["retry_plan"]("s31b")
+    assert len(notes["seats"]) == 246 and len(plan) == 46
+    assert sum(len(v["captures"]) for v in ix["records"].values()) == 200
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    assert len(plan["A03B-2"]["receipts"]) == 2
+    for k, pid, route in [
+        ("N07A-3", "8310710", "oral"),
+        ("A03B-2", "6464523", "oral_and_intravenous"),
+        ("A03B-2", "22270141", "intramuscular"),
+    ]:
+        case = notes["seats"][k]
+        assert not case["pairs"] and not ix["records"][k]["captures"]
+        study = case["route_screen"]["studies"][pid]
+        assert (study["route"], study["status"]) == (route, "unknown")
+    glucagon = notes["seats"]["H04A-1"]["route_screen"]["studies"]["22270141"]
+    assert glucagon["route"] == "intravenous"
+    assert glucagon["status"] == "depends_on_indication"
+    assert glucagon["route_status_by_indication"] == {
+        "severe_hypoglycemia": "different_route",
+        "diagnostic_gastrointestinal_motility": "same_route",
+    }

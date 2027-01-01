@@ -1,0 +1,403 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s31",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s31-hyoscine-analgesic": {
+      "query": "(\"hyoscine butylbromide\"[tiab] OR \"hyoscine N-butylbromide\"[tiab] OR butylscopolamine[tiab] OR \"hyoscine butylbromide\"[ti] OR \"scopolamine butylbromide\"[tiab]) AND (propofol[tiab] OR fentanyl[tiab] OR morphine[tiab] OR diclofenac[tiab] OR meperidine[tiab] OR pethidine[tiab] OR remifentanil[tiab]) AND (effect[tiab] OR additive[tiab] OR dose[tiab] OR prevention[tiab] OR pretreatment[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "28387891",
+        "41317049",
+        "32044621",
+        "27290986",
+        "21557836",
+        "29402789",
+        "12168923",
+        "10687323",
+        "16006900",
+        "18789511",
+        "15230794",
+        "18853591",
+        "24185834",
+        "14763191",
+        "9753705",
+        "12024136",
+        "16296368",
+        "12929064",
+        "11459525"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s30-hyoscine-response": {
+      "query": "(\"hyoscine butylbromide\"[tiab] OR \"hyoscine N-butylbromide\"[tiab] OR butylscopolamine[tiab]) AND (effects[tiab] OR response[tiab] OR antagonis*[tiab]) AND (morphine[tiab] OR neostigmine[tiab] OR metoclopramide[tiab] OR glucagon[tiab] OR cholecystokinin[tiab] OR erythromycin[tiab] OR bethanechol[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "27020547",
+        "2315637",
+        "17204542",
+        "1278718",
+        "16911682",
+        "20829521",
+        "15779029",
+        "22252547",
+        "23682729",
+        "22683196",
+        "9510582",
+        "1873658",
+        "22270141",
+        "6464523",
+        "2609736",
+        "688892",
+        "4064532",
+        "38570081"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s31-pyridostigmine-kinetic": {
+      "query": "\"pyridostigmine bromide\"[tiab] AND (bioavailability[tiab] OR pharmacokinetic*[tiab] OR concentration*[tiab] OR interaction*[tiab] OR disposition[tiab]) AND (coadministration[tiab] OR administered[tiab] OR healthy[tiab] OR patient*[tiab] OR volunteer*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 25,
+      "pmids": [
+        "16256090",
+        "19703368",
+        "9549661",
+        "3987173",
+        "37415220",
+        "16293236",
+        "16620527",
+        "23207632",
+        "30571543",
+        "8310710",
+        "22418070",
+        "11765675",
+        "31175926",
+        "8930940",
+        "19519621",
+        "7828087",
+        "39169694",
+        "11349760",
+        "2072481",
+        "7329157",
+        "6821619",
+        "1270556",
+        "837637",
+        "1680365",
+        "757366"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "s31-pyridostigmine-hormone": {
+      "query": "\"pyridostigmine bromide\"[tiab] AND (GHRH[tiab] OR clonidine[tiab] OR GH-RH[tiab] OR growth hormone[tiab] OR corticotropin[tiab] OR insulin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "34710444",
+        "2499149",
+        "26261638",
+        "1680365",
+        "25928000",
+        "3093909",
+        "8930940",
+        "12115242",
+        "3020850"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "29402789": {
+      "pmid": "29402789",
+      "title": "Hyoscine N-Butylbromide for Preventing Propofol Injection Pain: A Randomized, Placebo-Controlled and Double-Blind Study.",
+      "year": "2018",
+      "doi": "10.1159/000486747",
+      "abstract_sha256": "51f0858045a1ba92775d3dce77d0ebf5a73d44576586c19a21f5bb94da3b30d6",
+      "pmcid": "PMC5968228"
+    },
+    "16296368": {
+      "pmid": "16296368",
+      "title": "[Effect of esmolol on cardiovascular responses induced by scopolamine butylbromide].",
+      "year": "2005",
+      "doi": null,
+      "abstract_sha256": "1b35b5db83a9d8028842a7c6267298337b05de4de07bf00dbd5431893576a618"
+    },
+    "6464523": {
+      "pmid": "6464523",
+      "title": "[Sonographic study of the effect of hyoscin-N-butylbromide on cholecystokinin stimulated gallbladder motility].",
+      "year": "1984",
+      "doi": null,
+      "abstract_sha256": "95121313fb94b2046a2e914c554cf713dcf58ece1bf89a266641bcebb9c0d0ac"
+    },
+    "22270141": {
+      "pmid": "22270141",
+      "title": "Evaluation of the anti-peristaltic effect of glucagon and hyoscine on the small bowel: comparison of intravenous and intramuscular drug administration.",
+      "year": "2012",
+      "doi": "10.1007/s00330-011-2366-1",
+      "abstract_sha256": "b23d166d2fb1e7ba54669f0c4cffa020e58c1f60322bedd199b2cf578b8aaa1f"
+    },
+    "8310710": {
+      "pmid": "8310710",
+      "title": "Renal clearance of pyridostigmine in myasthenic patients and volunteers under the influence of ranitidine and pirenzepine.",
+      "year": "1993",
+      "doi": "10.3109/00498259309059437",
+      "abstract_sha256": "60d7d5edf169992aa83ee9dd7fc5527aae0f33405300543acafa3cfd3c8abcc4"
+    },
+    "3093909": {
+      "pmid": "3093909",
+      "title": "Cholinergic involvement in the growth hormone releasing hormone-induced growth hormone release: studies in normal and acromegalic subjects.",
+      "year": "1986",
+      "doi": "10.1159/000124602",
+      "abstract_sha256": "923e460cd1996a77294e950fd0b680db56ee248e6fdc0a4f8e4b6d8e4548dbae"
+    },
+    "8930940": {
+      "pmid": "8930940",
+      "title": "Acute administration of human galanin in normal subjects reduces the potentiating effect of pyridostigmine-induced cholinergic enhancement on release of norepinephrine and pancreatic polypeptide.",
+      "year": "1996",
+      "doi": "10.1159/000127143",
+      "abstract_sha256": "5d0da2e69956d543cfeee22d0684ca3df1d2ffbc78ff93ba22a4c9498514027d"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "hyoscine butylbromide",
+        "propofol"
+      ],
+      "searches": [
+        "s31-hyoscine-analgesic"
+      ],
+      "findings": [
+        {
+          "pmid": "29402789",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pain on propofol injection after antispasmodic pretreatment",
+          "direction": "decreased",
+          "observation": "門診手術 60 人雙盲隨機，每組 30 人。先注射 hyoscine N-butylbromide 20 mg 或生理鹽水，20 秒後注射 propofol 50 mg，10 秒後評分。疼痛發生率 43.3% 對 73.3%（P<0.018），重度疼痛 3 人對 10 人（P=0.001）。不推論術後鎮痛或麻醉深度。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "arm_n": 30.0,
+            "pretreatment_mg": 20.0,
+            "interval_s": 20.0,
+            "propofol_mg": 50.0,
+            "assessment_s": 10.0,
+            "pain_pct": 43.3,
+            "control_pct": 73.3,
+            "severe_n": 3.0,
+            "control_severe_n": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "esmolol",
+        "hyoscine butylbromide"
+      ],
+      "searches": [
+        "s31-hyoscine-analgesic"
+      ],
+      "findings": [
+        {
+          "pmid": "16296368",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "heart rate response to hyoscine N-butylbromide during intestinal anastomosis",
+          "direction": "decreased",
+          "observation": "腹部手術 17 人隨機，吸入麻醉下給 hyoscine N-butylbromide 20 mg 後，8 人隨即接受 esmolol 0.6 mg/kg，9 人為對照。第 2、3 分鐘心率顯著低於對照，兩組血壓未見顯著改變。未列心率差值，麻醉藥物背景不能外推到門診口服。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "esmolol_n": 8.0,
+            "control_n": 9.0,
+            "hyoscine_mg": 20.0,
+            "esmolol_mg_kg": 0.6,
+            "first_min": 2.0,
+            "last_min": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hyoscine butylbromide",
+        "cholecystokinin"
+      ],
+      "searches": [
+        "s30-hyoscine-response"
+      ],
+      "findings": [
+        {
+          "pmid": "6464523",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "ultrasound gallbladder emptying after injected cholecystokinin",
+          "direction": "decreased",
+          "observation": "25 名志願者以超音波觀測膽囊收縮。靜脈 hyoscine-N-butylbromide 0.15 mg/kg 已顯著抑制排空，研究最高 0.6 mg/kg。另在激發前 30 分鐘口服糖衣錠平均 0.6 mg/kg 也顯著抑制。未報分途徑人數或差值，不能推論兩途徑等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 25.0,
+            "iv_low_mg_kg": 0.15,
+            "iv_high_mg_kg": 0.6,
+            "oral_mean_mg_kg": 0.6,
+            "lead_min": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hyoscine butylbromide",
+        "glucagon"
+      ],
+      "searches": [
+        "s30-hyoscine-response"
+      ],
+      "findings": [
+        {
+          "pmid": "22270141",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "duration of suppressed small bowel peristalsis in combined route MRI protocol",
+          "direction": "increased",
+          "observation": "6 名志願者隨機次序各做五次 MRI。靜脈 glucagon 加肌注 hyoscine N-butylbromide，抑制蠕動 65 秒起效、持續 31 分鐘。單用靜脈 glucagon 為 65 秒及 23.3 分鐘，單用肌注解痙劑持續 17.7 分鐘。未報合用對單用的檢定值，不推論協同或血糖效應。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "visits": 5.0,
+            "combined_onset_s": 65.0,
+            "combined_min": 31.0,
+            "glucagon_iv_min": 23.3,
+            "hyoscine_im_min": 17.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pirenzepine",
+        "pyridostigmine bromide"
+      ],
+      "searches": [
+        "s31-pyridostigmine-kinetic"
+      ],
+      "findings": [
+        {
+          "pmid": "8310710",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "renal clearance and secretory clearance of pyridostigmine during pirenzepine coadministration",
+          "direction": "decreased",
+          "observation": "6 名志願者口服 pyridostigmine bromide 60 mg 單劑，另有 9 名重症肌無力患者在持續治療下比較有無 pirenzepine。合用時平均腎清除及分泌清除下降，血漿濃度未顯著改變。全體平均腎清除 6.65 mL/min/kg，74% 歸於淨腎小管分泌，均非合用效應量，未列各組差值。",
+          "pathways": [],
+          "measurements": {
+            "volunteers_n": 6.0,
+            "patient_n": 9.0,
+            "volunteer_mg": 60.0,
+            "overall_ml_min_kg": 6.65,
+            "overall_secretion_pct": 74.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine",
+        "pyridostigmine bromide"
+      ],
+      "searches": [
+        "s31-pyridostigmine-kinetic"
+      ],
+      "findings": [
+        {
+          "pmid": "8310710",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "renal clearance of pyridostigmine in myasthenia patients with and without ranitidine",
+          "direction": "no_significant_change",
+          "observation": "10 名重症肌無力患者在持續治療下比較有無 ranitidine。合用時 pyridostigmine 清除率略降，未達顯著。另有 6 名志願者口服 pyridostigmine bromide 60 mg 比較單用及合用，未分列其差值。不能把 pirenzepine 臂或全體平均當作 ranitidine 效應。",
+          "pathways": [],
+          "measurements": {
+            "patient_n": 10.0,
+            "volunteers_n": 6.0,
+            "volunteer_mg": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pyridostigmine bromide",
+        "growth hormone-releasing hormone"
+      ],
+      "searches": [
+        "s31-pyridostigmine-hormone"
+      ],
+      "findings": [
+        {
+          "pmid": "3093909",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "growth hormone response area following intravenous GHRH-44 in healthy volunteers",
+          "direction": "increased",
+          "observation": "19 名健康志願者研究，GHRH-44 1 μg/kg 靜脈激發前 30 分鐘口服 pyridostigmine bromide 120 mg，生長激素反應 AUC 1044.6 對 481.2 ng/ml/h（照錄摘要單位，P<0.01）。膽鹼能調節為可能解釋。未詳列分臂人數，摘要截短，不合併另行拮抗試驗。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 19.0,
+            "oral_mg": 120.0,
+            "lead_min": 30.0,
+            "iv_ug_kg": 1.0,
+            "auc_treated": 1044.6,
+            "auc_control": 481.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "human galanin",
+        "pyridostigmine bromide"
+      ],
+      "searches": [
+        "s31-pyridostigmine-hormone"
+      ],
+      "findings": [
+        {
+          "pmid": "8930940",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "norepinephrine and pancreatic polypeptide responses to oral pyridostigmine",
+          "direction": "decreased",
+          "observation": "9 名健康者口服 pyridostigmine bromide 120 mg，配合人類 galanin 80 pmol/kg/min 輸注 60 分鐘或生理鹽水。去甲腎上腺素反應曲線面積由 50.05 降至 2.65 nmol/L·90 min，胰多肽由 8692.87 降至 248.1 pmol/L·90 min（P<0.001）。腎上腺素未見顯著改變，心率減慢被抵銷。僅為實驗性胜肽刺激。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "oral_mg": 120.0,
+            "infusion_min": 60.0,
+            "rate_pmol_kg_min": 80.0,
+            "ne_control": 50.05,
+            "ne_treated": 2.65,
+            "pp_control": 8692.87,
+            "pp_treated": 248.1
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

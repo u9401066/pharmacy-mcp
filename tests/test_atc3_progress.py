@@ -198,6 +198,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s28", ("s28", "s28b"), 50, 13),
         ("s29", ("s29", "s29b"), 37, 15),
         ("s30", ("s30", "s30b"), 33, 8),
+        ("s31", ("s31", "s31b"), 33, 9),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1286,3 +1287,33 @@ def test_s30_omit_ignored_clause_and_keep_missing_captures():
     row = patch["evidence"]["RALOXIFENE HYDROCHLORIDE"]["after"]
     assert row["dexamethasone"] == row["corticotropin-releasing factor"] == ["12737677"]
     assert "insulin" not in patch["evidence"]["FLUNARIZINE"]["after"]
+
+
+def test_s31_shared_renal_study_has_two_arms_and_only_one_publication():
+    report = READ(ROOT / "s31-intake.json")
+    receipts = READ(ROOT / "s31-receipts.json")
+    prior = report["prior_studies"]
+    assert prior["through"] == "20270101-s30b" and len(prior["matches"]) == 4
+    assert report["ready"] == {k: r["sha256"] for k, r in receipts.items()}
+    previous = READ(ROOT / "s30-receipts.json")
+    assert receipts["s30-hyoscine-response"] == previous["s30-hyoscine-response"]
+    assert sum(not r["pmids"] for r in receipts.values()) == 4
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](Path(cache) / "hits", report, receipts) == {
+            "ready": 33,
+            "zero_hits": 4,
+            "excluded": 0,
+            "replaced": 0,
+            "prior_pmids": 4,
+        }
+    patch = READ(ROOT / "progress-114-s31b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 268, "at_least_3": 246}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 157
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 225
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    row = patch["evidence"]["PYRIDOSTIGMINE BROMIDE"]["after"]
+    assert row["pirenzepine"] == row["ranitidine"] == ["8310710"]
+    assert row["growth hormone-releasing hormone"] == ["3093909"]
+    assert len(row) == 4
+    assert "fentanyl" not in patch["evidence"]["HYOSCINE BUTYLBROMIDE"]["after"]

@@ -166,6 +166,24 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if "8310710" in pmids:
+        warnings.append(
+            "同篇分別比較兩種合用藥。全體的腎清除率不能當成個別合用效應，未見顯著差異不能推定安全。"
+        )
+    if pmids & {"3093909", "3020850", "1680365"}:
+        warnings.append(
+            "GHRH 激發須分開肽長、刺激次數與原本反應。不能將兒童結果直接套用到成人。"
+        )
+    if "8930940" in pmids:
+        warnings.append("限健康志願者的實驗性胜肽輸注，不同兒茶酚胺的反應不同。")
+    if "29402789" in pmids:
+        warnings.append("限 propofol 注射後十秒的疼痛評估，不能推論術後鎮痛。")
+    if "16296368" in pmids:
+        warnings.append("限吸入麻醉背景下的心率反應，心率與血壓分開解讀。")
+    if "6464523" in pmids:
+        warnings.append("限刺激後膽囊排空，不能推論口服與注射等效。")
+    if "22270141" in pmids:
+        warnings.append("限 MRI 腸蠕動測量，合用與單用未報直接檢定，不推論協同。")
     if pmids & {"12370106", "12737677"}:
         warnings.append(
             "限停經後女性的刺激或抑制試驗。分開基礎濃度、激發反應與時間點，不能推定長期效果。"
