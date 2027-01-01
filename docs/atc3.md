@@ -3406,3 +3406,20 @@ python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t17b
 python scripts/atc3_term_review.py "$d/t18-term-delta.json" "$d/t18-archive-preflight.json" \
   "$d/t18-review.json" "$PHARMACY_ATC3_CAPTURE_DIR"
 ```
+
+## t19-short
+
+[五頁詳細結果缺筆](architecture/atc3/t17-incomplete.json)都有對應的 PubMed 簡略清單。[重查紀錄](architecture/atc3/t19-short.json)保留原頁及窄查的雜湊、觀測時間、排除 PMID 與收件。簡略清單多出的 [32119434](https://pubmed.ncbi.nlm.nih.gov/32119434/) 及 [32809438](https://pubmed.ncbi.nlm.nih.gov/32809438/) 符合 PubMed 書籍篩選。[32491699](https://pubmed.ncbi.nlm.nih.gov/32491699/) 題名標註 Archived，書籍篩選未命中，出版類型仍待核。
+
+每頁僅排除該頁缺筆的 PMID，五頁保留原 245 筆命中（含跨頁重複），題名與摘要均相同。另取得 [19143877](https://pubmed.ncbi.nlm.nih.gov/19143877/)，為化療貧血患者接受 epoetin alfa 的開放研究，未核實可分離的單一夥伴。epoetin 窄查取得 80/168，仍受筆數上限限制。原頁維持不完整，所有窄查另存，不直接加入圖譜。
+
+從根目錄執行，第一步及第三步使用安裝 PubMed Search MCP 0.12.0 的 Python。離線已有收件時直接執行最後一步。更新時使用新批號與獨立的本機暫存。若簡略清單缺少原 PMID、來源總筆數異動、縮小查詢後漏掉舊文或題名及摘要不同，停止並查版本。
+
+```sh
+c="$PHARMACY_ATC3_CAPTURE_DIR"
+source_file=docs/architecture/atc3/t17-incomplete.json
+python scripts/atc3_short_page.py summaries "$source_file" "$c" t19
+python scripts/atc3_short_page.py plan "$source_file" "$c" t19 > "$c/t19-replay-plan.json"
+python scripts/ddi_update.py collect "$c/t19-replay-plan.json" "$c/hits"
+python scripts/atc3_short_page.py report "$source_file" "$c" t19
+```

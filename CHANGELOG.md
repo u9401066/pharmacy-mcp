@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile short PubMed responses](docs/atc3.md#t19-short). Bind the original pages, excluded identifiers, book filter and narrowed searches without filling in missing abstracts.
+
 - [Select archived search pages for changed reports](docs/atc3.md#t18). Preserve version checks across overlapping pages and distinguish EPO subtypes from dialysis conditions.
 
 - [Add ten clinical reports and separate mitomycin C routes](docs/atc3.md#t17b). Evidence 2027.1.1.63 brings the frozen count to 308/459. Two new source discrepancies remain open.
