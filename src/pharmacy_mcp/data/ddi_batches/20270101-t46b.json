@@ -1,0 +1,175 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t46b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t45-focus-1": {
+      "query": "18053120[pmid] OR 26692828[pmid] OR 28913044[pmid] OR 29535527[pmid] OR 29867841[pmid] OR 31921035[pmid] OR 32827230[pmid] OR 32923151[pmid] OR 33042202[pmid] OR 33200944[pmid] OR 34018029[pmid] OR 34959951[pmid] OR 35069416[pmid] OR 36006191[pmid] OR 36012898[pmid] OR 36183860[pmid] OR 40620467[pmid] OR 40689139[pmid] OR 42750249[pmid] OR 42827935[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "36006191",
+        "32923151",
+        "34018029",
+        "32827230",
+        "31921035",
+        "33042202",
+        "29535527",
+        "26692828",
+        "28913044",
+        "36012898",
+        "18053120",
+        "42827935",
+        "35069416",
+        "34959951",
+        "36183860",
+        "29867841",
+        "40620467",
+        "40689139",
+        "33200944",
+        "42750249"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "40620467": {
+      "pmid": "40620467",
+      "title": "A Randomized Controlled Pilot Study Evaluating the Safety and Efficacy of Nifuroxazide in Patients with Ulcerative Colitis.",
+      "year": "2025",
+      "doi": "10.2147/DDDT.S522755",
+      "abstract_sha256": "f7b9dbdb8e60b08afe5362725d070e846a88e35885b02e026a33db2cd31578b9",
+      "pmcid": "PMC12226995",
+      "xml_sha256": "7f28713b046edab7bd8d5390a5e1939aba9714b7c47eb2057c489917d98c903d"
+    },
+    "36183860": {
+      "pmid": "36183860",
+      "title": "Comparison between oral midazolam versus oral ketamine plus midazolam as preanesthetic medication in autism spectrum disorder: double-blind randomized clinical trial.",
+      "year": "2023",
+      "doi": "10.1016/j.bjane.2022.09.003",
+      "abstract_sha256": "4d0b55cf9711edfa2a3deca09c05519a2c2b350d72cc01d40bfd9a479d8d57a1",
+      "pmcid": "PMC10240218",
+      "xml_sha256": "39e476829c82b732d0020ac0e707250ca1ee541f5973b12ff686d8ab9f3b7374"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "反應率計數、表註與 P 值待核。",
+        "next_step": "索取列聯表、遺失處理與統計設定，不以重算覆寫作者結果。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "40620467": "表二反應人數與所列卡方 P=0.037 待核。緩解率與 PMS 分數分屬其他終點。"
+        },
+        "variables": [
+          "analysis_population",
+          "missing_outcomes",
+          "statistical_test"
+        ],
+        "uncertainty": "依表列人數做未校正 Pearson 卡方無法重現反應率 P 值，缺原始分析。"
+      },
+      "pair": [
+        "nifuroxazide",
+        "mesalazine"
+      ],
+      "searches": [
+        "t45-focus-1"
+      ],
+      "findings": [
+        {
+          "pmid": "40620467",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "partial Mayo score at six months on a mesalamine background",
+          "direction": "decreased",
+          "observation": "安慰劑與加 nifuroxazide 組 PMS 中位數由 5、5 至 2、1，治療後組間 P=0.005。反應 14/25、19/25，表列 P=0.037。緩解 6/25、14/25，表列 P=0.02。",
+          "pathways": [],
+          "measurements": {
+            "n_per_group": 25.0,
+            "months": 6.0,
+            "control_final_median": 2.0,
+            "active_final_median": 1.0,
+            "post_p": 0.005,
+            "control_response": 14.0,
+            "active_response": 19.0,
+            "reported_response_p": 0.037,
+            "control_remission": 6.0,
+            "active_remission": 14.0,
+            "reported_remission_p": 0.02
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "esketamine",
+        "midazolam"
+      ],
+      "searches": [
+        "t45-focus-1"
+      ],
+      "findings": [
+        {
+          "pmid": "36183860",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "Ramsay score at least 3 at 30 minutes after oral premedication",
+          "direction": "increased",
+          "observation": "口服 midazolam 單用 5/32，加 S(+)-ketamine 14/28 達 Ramsay ≥3，RR 3.2，95% CI 1.32–7.76。合用組四人未服藥排除。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 64.0,
+            "excluded_active": 4.0,
+            "control_n": 32.0,
+            "active_n": 28.0,
+            "control_events": 5.0,
+            "active_events": 14.0,
+            "minutes": 30.0,
+            "rr": 3.2,
+            "lower95": 1.32,
+            "upper95": 7.76
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "mesalazine",
+        "nifuroxazide"
+      ],
+      "pmid": "40620467",
+      "endpoint": "partial Mayo score at six months on a mesalamine background",
+      "locator": "Table 2",
+      "source_sha256": "7f28713b046edab7bd8d5390a5e1939aba9714b7c47eb2057c489917d98c903d",
+      "index_drug": "mesalazine",
+      "measured_entity": "physiologic_response",
+      "population": "50 名輕至中度潰瘍性結腸炎成人，mesalamine 每次 1 g 每日三次，另加安慰劑或 nifuroxazide 200 mg 每日兩次，雙盲六個月。",
+      "limits": "缺 nifuroxazide 單用。對照失訪三人，加藥退出兩人。PMS 及 IBDQ-32 採意向治療，生物標記依方案，不能從發炎指標推定因果。"
+    },
+    {
+      "pair": [
+        "esketamine",
+        "midazolam"
+      ],
+      "pmid": "36183860",
+      "endpoint": "Ramsay score at least 3 at 30 minutes after oral premedication",
+      "locator": "Table 2",
+      "source_sha256": "39e476829c82b732d0020ac0e707250ca1ee541f5973b12ff686d8ab9f3b7374",
+      "index_drug": "midazolam",
+      "measured_entity": "physiologic_response",
+      "population": "自閉症類群、牙科全麻前，口服 midazolam 0.5 mg/kg 單用或另加口服 S(+)-ketamine 3 mg/kg。",
+      "limits": "缺 S(+) 單用，排除集中於合用組。不可外推至消旋體、其他途徑、恢復或不良事件。"
+    }
+  ]
+}

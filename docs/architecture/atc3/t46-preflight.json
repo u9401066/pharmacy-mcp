@@ -1,0 +1,130 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t42b",
+  "inputs": {
+    "sweep-114-t42b.json": "e2ea9363bc14a5bc80d67e2330989267e9eb50210e73aef61c1ee473e8f6dd10",
+    "t42b-status.json": "d5238209d9631ce20f22260df051a0e68b1531653e73668c5a2e12aaf3b2a7a0",
+    "t46-archive.json": "5f047f6b3810e1646a14bddfd1cb1e3352e7b0e80878f6b8659a9b5baaf4e4b4"
+  },
+  "current_sha256": {
+    "s50-trie-int": "5540d51cba8dd593af802115518d212dd132bb79564edf5c0340d81152548a77"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 1,
+    "historical_searches": 3635,
+    "historical_pages_read": 14,
+    "pmids": 7,
+    "repeated": 7
+  },
+  "actions": {
+    "check_species": 1,
+    "inspect_control_and_endpoint": 4,
+    "read_other": 2
+  },
+  "records": {
+    "23202417": {
+      "current": [
+        "s50-trie-int"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ecef5575d13de549ee44d87ecda87f10128ca5d186d55fdeca0ccfa769b3688"
+    },
+    "34357516": {
+      "current": [
+        "s50-trie-int"
+      ],
+      "previous": [
+        "s17-trientine",
+        "s50-trie",
+        "t05-trieb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1502f11615984fb893fe3ebed13f7dc4a9c7c4ea929f781ce84d39dc4d66507c"
+    },
+    "38088886": {
+      "current": [
+        "s50-trie-int"
+      ],
+      "previous": [
+        "s18-penicillamine",
+        "s37-dpen-metal",
+        "s48-pe-clinical",
+        "s50-pen-int"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f92f0f506b0ccb551e26212253ab713b296f6ea57293b5a5aa965e057997545c"
+    },
+    "40032031": {
+      "current": [
+        "s50-trie-int"
+      ],
+      "previous": [
+        "s13-penicillamine",
+        "s29-penicillamine",
+        "s50-pen-int",
+        "s94-pen3"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a20fee22cbb12afa41ada24f4c65a89e4753e59a8472c90911dabfb70b1a367e"
+    },
+    "41428007": {
+      "current": [
+        "s50-trie-int"
+      ],
+      "previous": [
+        "s17-trientine",
+        "s50-trie",
+        "t05-trieb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "38dd1a25d1b59e50d802f35c2dcce067ec6db0e0f2070232ea2b1f3b95169598"
+    },
+    "41498947": {
+      "current": [
+        "s50-trie-int"
+      ],
+      "previous": [
+        "A16A-2",
+        "s17-trientine",
+        "s29-penicillamine",
+        "s37-dpen-metal",
+        "s50-pen-int",
+        "s94-pen1",
+        "s94-pen3",
+        "t05-trieb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e33c839597672538c09a92f0a6ce03b402cb6dbfa626749ba7dea48adad2ff5a"
+    },
+    "42714802": {
+      "current": [
+        "s50-trie-int"
+      ],
+      "previous": [
+        "s17-trientine",
+        "t05-triea",
+        "t05-trieb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29b02f66ce17dcafe9bae9a55610e58d149db91b2a30eed89d47a4e156aea4ee"
+    }
+  }
+}

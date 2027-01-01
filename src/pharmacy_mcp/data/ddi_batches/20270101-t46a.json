@@ -1,0 +1,163 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t46a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s50-trie-int": {
+      "query": "(trientine[tiab] OR trientine-hydrochloride[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR interaction*[tiab] OR co-treatment[tiab] OR together[tiab] OR pretreat*[tiab] OR concurrent*[tiab] OR crossover[tiab] OR cross-over[tiab]) AND (AUC[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR concentration*[tiab] OR disposition[tiab] OR plasma-level*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "34357516",
+        "41498947",
+        "41428007",
+        "38088886",
+        "23202417",
+        "42714802",
+        "40032031"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38088886": {
+      "pmid": "38088886",
+      "title": "Effects of trientine and penicillamine on intestinal copper uptake: A mechanistic 64 Cu PET/CT study in healthy humans.",
+      "year": "2024",
+      "doi": "10.1097/HEP.0000000000000708",
+      "abstract_sha256": "f92f0f506b0ccb551e26212253ab713b296f6ea57293b5a5aa965e057997545c",
+      "pmcid": "PMC11019997",
+      "xml_sha256": "bb1e7c66eb585be8171b2e05c1fc2b33f04c6c5804c5d416eb1fb55e79b9b543"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "同人重複量測與表註秩和檢定之配對處理未明。",
+        "next_step": "查原始讀數及分析程式，核實配對方法與缺失分母。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "38088886": "方法同列 Mann–Whitney U 與 Wilcoxon signed-rank，表二及圖二註明 Wilcoxon Rank Sum。"
+        },
+        "variables": [
+          "paired_measurements",
+          "statistical_test"
+        ],
+        "uncertainty": "同人前後的肝影像，無法核實是否保留配對。"
+      },
+      "pair": [
+        "d-penicillamine",
+        "copper-64 chloride"
+      ],
+      "searches": [
+        "s50-trie-int"
+      ],
+      "findings": [
+        {
+          "pmid": "38088886",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "hepatic PET standardized uptake value 15 hours after oral copper-64 chloride tracer",
+          "direction": "decreased",
+          "observation": "七日給藥前後，口服氯化銅-64 十五小時肝 SUV 中位數由 16.30 至 12.17，一小時由 8.78 至 6.85。一小時未顯著，十五小時 P<0.04。",
+          "pathways": [],
+          "measurements": {
+            "total_randomized": 16.0,
+            "arm_n": 8.0,
+            "days": 7.0,
+            "tracer_mbq": 30.0,
+            "pre_1h": 8.78,
+            "post_1h": 6.85,
+            "pre_15h": 16.3,
+            "post_15h": 12.17
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "同人重複量測與表註秩和檢定之配對處理未明。",
+        "next_step": "查原始讀數及分析程式，核實配對方法與缺失分母。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "38088886": "方法同列 Mann–Whitney U 與 Wilcoxon signed-rank，表二及圖二註明 Wilcoxon Rank Sum。"
+        },
+        "variables": [
+          "paired_measurements",
+          "statistical_test"
+        ],
+        "uncertainty": "同人前後的肝影像，無法核實是否保留配對。"
+      },
+      "pair": [
+        "trientine tetrahydrochloride",
+        "copper-64 chloride"
+      ],
+      "searches": [
+        "s50-trie-int"
+      ],
+      "findings": [
+        {
+          "pmid": "38088886",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "hepatic PET standardized uptake value 15 hours after oral copper-64 chloride tracer",
+          "direction": "decreased",
+          "observation": "七日給藥前後，口服氯化銅-64 十五小時肝 SUV 中位數由 14.24 至 6.19，一小時由 6.17 至 1.47。兩時點皆 P<0.02。",
+          "pathways": [],
+          "measurements": {
+            "total_randomized": 16.0,
+            "arm_n": 8.0,
+            "days": 7.0,
+            "tracer_mbq": 30.0,
+            "pre_1h": 6.17,
+            "post_1h": 1.47,
+            "pre_15h": 14.24,
+            "post_15h": 6.19
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "copper-64 chloride",
+        "d-penicillamine"
+      ],
+      "pmid": "38088886",
+      "endpoint": "hepatic PET standardized uptake value 15 hours after oral copper-64 chloride tracer",
+      "locator": "Table 2",
+      "source_sha256": "bb1e7c66eb585be8171b2e05c1fc2b33f04c6c5804c5d416eb1fb55e79b9b543",
+      "index_drug": "copper-64 chloride",
+      "measured_entity": "physiologic_response",
+      "population": "16 名健康人隨機分兩組，各 8 人。Metalcaptase 600 mg 每日兩次 共七天，末劑後一小時口服 30 MBq 氯化銅-64，與治療前同方案比較。",
+      "limits": "肝影像作為腸道吸收間接指標，不能當成血中濃度、補充劑或病人療效。十五小時靜脈檢體每組缺一人。"
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "trientine tetrahydrochloride"
+      ],
+      "pmid": "38088886",
+      "endpoint": "hepatic PET standardized uptake value 15 hours after oral copper-64 chloride tracer",
+      "locator": "Table 2",
+      "source_sha256": "bb1e7c66eb585be8171b2e05c1fc2b33f04c6c5804c5d416eb1fb55e79b9b543",
+      "index_drug": "copper-64 chloride",
+      "measured_entity": "physiologic_response",
+      "population": "16 名健康人隨機分兩組，各 8 人。Cuprior 早 300 mg 晚 225 mg 共七天，末劑後一小時口服 30 MBq 氯化銅-64，與治療前同方案比較。",
+      "limits": "肝影像作為腸道吸收間接指標，不能當成血中濃度、補充劑或病人療效。十五小時靜脈檢體每組缺一人。"
+    }
+  ]
+}

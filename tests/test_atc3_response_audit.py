@@ -74,3 +74,34 @@ def test_t43_replay_preserves_reported_claims_without_adding_credit():
         gate["records"]["22574377"]["holds"] = ["version_conflict"]
         with pytest.raises(ValueError, match="held response"):
             M["audit"](Path(folder), gate, plan)
+
+
+def test_t46_pearson_checks_independent_arms_at_published_precision():
+    check = M["pearson"]
+    assert check(14, 25, 19, 25, "0.037")["review"] == "check_analysis"
+    assert check(6, 25, 14, 25, "0.02")["review"] == "same_printed_precision"
+    for invalid in [
+        (1, 20, 2, 20, "0.56"),
+        (1, 0, 1, 5, "0.1"),
+        (12, 20, 8, 20, "1.1"),
+    ]:
+        with pytest.raises(ValueError):
+            check(*invalid)
+    report = json.loads((D / "t46-audit.json").read_bytes())
+    assert not report["credit"] and not report["clinical_transfer"]
+    outcomes = report["records"]["40620467"]["checks"]
+    assert outcomes["Response (n, %)"] == {
+        "events": [14, 19],
+        **check(14, 25, 19, 25, "0.037"),
+    }
+    assert outcomes["Remission (n, %)"] == {
+        "events": [6, 14],
+        **check(6, 25, 14, 25, "0.02"),
+    }
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate = json.loads((D / "t45-preflight.json").read_bytes())
+        plan = json.loads((D / "t46-plan.json").read_bytes())
+        assert M["audit"](Path(folder), gate, plan) == report
+        plan["40620467"]["arms"].reverse()
+        with pytest.raises(ValueError, match="arms"):
+            M["audit"](Path(folder), gate, plan)

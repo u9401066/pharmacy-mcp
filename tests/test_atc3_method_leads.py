@@ -753,3 +753,32 @@ def test_t45_unseen_title_pages_and_receipts():
         assert M["screen_sources"](
             cache, selected, read(D / "t45-preflight.json"), read(D / "t45-plan.json")
         ) == read(D / "t45-screen.json")
+
+
+def test_t46_tracer_and_add_on_trials_replay_distinct_arms():
+    read = M["read"]
+    source = read(D / "t46-archive-sources.json")["records"]["38088886"]
+    pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    for tag, gate in [("a", "t46"), ("b", "t45")]:
+        batch = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-t46{tag}.json")
+        for decision in batch["decisions"]:
+            pre["check_selection"](read(D / f"{gate}-preflight.json"), decision)
+        for condition in batch["conditions"]:
+            row = (
+                source
+                if tag == "a"
+                else read(D / "t45-screen.json")["records"][condition["pmid"]]["review"]
+            )
+            assert row["xml_sha256"] == condition["source_sha256"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["trace_archive"](
+                cache,
+                D / "sweep-114-t42b.json",
+                read(D / "t45-methods.json"),
+                read(D / "t46-preflight.json"),
+                read(D / "t46-archive-notes.json"),
+            )["records"]["38088886"]
+            == source
+        )

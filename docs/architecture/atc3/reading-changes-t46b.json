@@ -1,0 +1,33 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "e2ea9363bc14a5bc80d67e2330989267e9eb50210e73aef61c1ee473e8f6dd10",
+  "from": "20270101-t42b",
+  "through": "20270101-t46b",
+  "patch_sha256": "51e483c019c1d03afe9940c7e09bf2250957866bec1eb2a64cc03e2e318f9871",
+  "sources_added": [
+    "t45-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1482
+  },
+  "changes": [
+    {
+      "pmid": "29535527",
+      "name": "DENOSUMAB",
+      "partner": "abatacept",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29535527",
+      "name": "DENOSUMAB",
+      "partner": "tocilizumab",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}

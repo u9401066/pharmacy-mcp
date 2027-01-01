@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "51e483c019c1d03afe9940c7e09bf2250957866bec1eb2a64cc03e2e318f9871",
+  "snapshot": "feba5c42b17f3aa387fc6dab8f02a27165b9c8b45b0d0964c41782edbb89ebca",
+  "records": {
+    "A07E-2": {
+      "name": "MESALAZINE （＝AMINOSALICYLIC ACID META-)",
+      "code": "BC24962112",
+      "ingredient": "MESALAZINE （＝AMINOSALICYLIC ACID META-) 2 GM",
+      "form": "顆粒劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第024962號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024962號",
+          "sha256": "89083313e601f59c8bd83a4b929badd96c3ffd8d213eec4c8a1b0d43fdad7bff",
+          "observed": "2026-12-31T19:24:45.030378+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024962%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "azathioprine",
+              "mercaptopurine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d4b72d7cc22dad318d241e11cb368c81a56441566a5687f7ffe85ca2b5d849b0",
+            "3": "e677e65ce6a9b60b096dd436a491e6b5d7d8a3a66c6f0d6f1b774b52e8408fba",
+            "7": "6edf65c77b8eb9a11b771642bb4bda0a3772892a81c5f2d4c852967e89f0fb93",
+            "11": "79dc2760c73eed6771780de944a71a742dca63bd30dc81193b820283ac344ab3"
+          },
+          "hits": [
+            "azathioprine",
+            "mercaptopurine"
+          ]
+        }
+      ]
+    }
+  }
+}

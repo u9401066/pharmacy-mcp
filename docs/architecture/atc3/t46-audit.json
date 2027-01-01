@@ -1,0 +1,44 @@
+{
+  "scope": "response_count_check_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t42b",
+  "records": {
+    "40620467": {
+      "receipt": "t45-focus-1",
+      "abstract_sha256": "f7b9dbdb8e60b08afe5362725d070e846a88e35885b02e026a33db2cd31578b9",
+      "endpoint": "PMS response and remission at six months",
+      "limit": "PMS 與 IBDQ-32 用意向治療，其他依方案分析。表二反應率卡方 P=0.037 需複算，不能移用連續分數檢定。",
+      "next_step": "查個案遺失處理、表二列聯表及校正方法，缺 nifuroxazide 單用。",
+      "pmc": "PMC12226995",
+      "table": "Table 2",
+      "xml_sha256": "7f28713b046edab7bd8d5390a5e1939aba9714b7c47eb2057c489917d98c903d",
+      "arms": [
+        "Placebo Group (n=25)",
+        "Nifuroxazide Group (n=25)"
+      ],
+      "checks": {
+        "Response (n, %)": {
+          "events": [
+            14,
+            19
+          ],
+          "reported": "0.037",
+          "pearson_chi2": 2.228163993,
+          "uncorrected_p": 0.135514795,
+          "review": "check_analysis"
+        },
+        "Remission (n, %)": {
+          "events": [
+            6,
+            14
+          ],
+          "reported": "0.02",
+          "pearson_chi2": 5.333333333,
+          "uncorrected_p": 0.020921335,
+          "review": "same_printed_precision"
+        }
+      }
+    }
+  }
+}

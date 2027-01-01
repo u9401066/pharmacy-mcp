@@ -1158,6 +1158,13 @@ def pack(
     ):
         raise ValueError("Batch filename must sort after existing batches")
     graph = load_graph()
+    # An exact claim takes precedence over a reviewed spelling at query time.
+    # Reject shadowing here and let the curator verify the indexed ingredient.
+    for decision in batch.decisions:
+        for name in decision.pair:
+            if alias := graph.reviewed_name(name.casefold()):
+                target = alias.get("target") or alias["registered"]
+                raise ValueError(f"Reviewed alias {name} would shadow {target}")
     check_warning_receipts(batch.decisions, warning_receipts)
     candidate = deepcopy(graph.reports)
     apply_batch(candidate, batch)

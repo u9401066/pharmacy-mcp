@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 # A comparison must be explicitly reviewed. Do not infer arms from drug mentions.
@@ -119,6 +120,91 @@ def extract(text, plan):
     }
 
 
+def pearson(a, n, b, m, reported):
+    """Independent 2x2 table, uncorrected Pearson, one degree of freedom."""
+    if (
+        not re.fullmatch(r"(?:0\.\d+|1\.0+)", reported)
+        or any(type(v) is not int for v in (a, n, b, m))
+        or not (0 <= a <= n and 0 <= b <= m and n > 0 and m > 0)
+    ):
+        raise ValueError("Invalid count or published P value")
+    total = n + m
+    events = a + b
+    if min(n, m) * min(events, total - events) < 5 * total:
+        raise ValueError("Expected count below five")
+    chi2 = total * (a * m - b * n) ** 2 / (n * m * events * (total - events))
+    p = math.erfc(math.sqrt(chi2 / 2))
+    digits = len(reported.partition(".")[2])
+    return {
+        "reported": reported,
+        "pearson_chi2": round(chi2, 9),
+        "uncorrected_p": round(p, 9),
+        "review": "same_printed_precision"
+        if f"{p:.{digits}f}" == reported
+        else "check_analysis",
+    }
+
+
+def binary_table(cache, pid, pmc, entry):
+    """Replay reviewed JATS rows only, preserving the paper's precision and arm order."""
+    if not re.fullmatch(r"PMC[1-9][0-9]*", pmc or "") or entry["pmc"] != pmc:
+        raise ValueError("Wrong full text")
+    raw = (cache / "review" / (pmc + ".xml")).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != entry["xml_sha256"]:
+        raise ValueError("Changed full text")
+    doc = ET.fromstring(raw)
+    for key, value in (("pmid", pid), ("pmcid", pmc)):
+        identity = doc.findall(f"./front/article-meta/article-id[@pub-id-type='{key}']")
+        if len(identity) != 1 or identity[0].text != value:
+            raise ValueError("Wrong article")
+    (table,) = [
+        tab
+        for tab in doc.findall("./body//table-wrap")
+        if tab.findtext("label") == entry["table"]
+    ]
+    rows = [
+        [" ".join("".join(cell.itertext()).split()) for cell in tr]
+        for tr in table.findall(".//tr")
+    ]
+    if (
+        len(entry["arms"]) != 2
+        or len(set(entry["arms"])) != 2
+        or not entry["rows"]
+        or rows[0][1:3] != entry["arms"]
+        or entry["test_note"] not in " ".join(" ".join(table.itertext()).split())
+    ):
+        raise ValueError("Check trial arms and test note")
+    sizes = [
+        int(re.search(r"\(n=(\d+)\)$", label)[1])
+        for label in entry["arms"]
+        if re.search(r"\(n=(\d+)\)$", label)
+    ]
+    if len(sizes) != 2 or sum(sizes) != entry["analyzed_n"]:
+        raise ValueError("Changed analysis denominator")
+    checks = {}
+    for label in entry["rows"]:
+        (row,) = [r for r in rows if r and r[0] == label]
+        if label in checks or not re.fullmatch(r"[01]\.\d+\*{3}", row[3]):
+            raise ValueError("Repeated endpoint or changed test marker")
+        counts = []
+        for cell, size in zip(row[1:3], sizes, strict=True):
+            match = re.fullmatch(r"(\d+) \((\d+)%\)", cell)
+            if not match or 100 * int(match[1]) != size * int(match[2]):
+                raise ValueError("Check printed percentages")
+            counts.append(int(match[1]))
+        checks[label] = {
+            "events": counts,
+            **pearson(counts[0], sizes[0], counts[1], sizes[1], row[3][:-3]),
+        }
+    return {
+        "pmc": pmc,
+        "table": entry["table"],
+        "xml_sha256": entry["xml_sha256"],
+        "arms": entry["arms"],
+        "checks": checks,
+    }
+
+
 def audit(cache, gate, plan):
     if gate["scope"] != "preflight_only" or gate["credit"] or not plan:
         raise ValueError("Missing preflight")
@@ -147,7 +233,9 @@ def audit(cache, gate, plan):
             or hashlib.sha256(text.encode()).hexdigest() != row["abstract_sha256"]
         ):
             raise ValueError("Changed abstract")
-        if entry["design"] == "stop":
+        if entry["design"] == "independent_pearson_table":
+            finding = binary_table(cache, pid, paper["pmc_id"], entry)
+        elif entry["design"] == "stop":
             if text.count(entry["marker"]) != 1:
                 raise ValueError("Changed stop reason")
             finding = {"review": "hold", "marker_offset": text.index(entry["marker"])}

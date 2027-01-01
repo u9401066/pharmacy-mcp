@@ -275,6 +275,19 @@ def test_local_pack_and_reject_unlinked_evidence(tmp_path):
     with pytest.raises(ValueError, match="sort after"):
         script["pack"](tmp_path, review, tmp_path / "20261214-test.json")
     assert not (tmp_path / "20261214-test.json").exists()
+    for pair in (["mesalamine", "nifuroxazide"], ["nifuroxazide", "mesalamine"]):
+        synthetic = first | {
+            "pair": pair,
+            "new": True,
+            "findings": [first["findings"][0] | {"relation": "primary_source"}],
+        }
+        review.write_text(json.dumps(synthetic))
+        with pytest.raises(
+            ValueError, match="Reviewed alias mesalamine would shadow mesalazine"
+        ):
+            script["pack"](tmp_path, review, out)
+        assert not out.exists()
+    review.write_text(json.dumps(first))
     script["pack"](tmp_path, review, out)
     assert "private synthetic text" not in out.read_text()
     with pytest.raises(FileExistsError):
@@ -917,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t42b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t46b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1355 and result["counts"] == {"endpoint": 9, "signal": 79}
+    assert result["pairs"] == 1359 and result["counts"] == {"endpoint": 9, "signal": 82}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 79,
+        "search_history": 82,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5460,3 +5473,54 @@ async def test_t42_capsaicin_primary_pain_does_not_inherit_secondary_area_change
             and secondary["measurements"]["active_cm2"] == 24.5
         )
         assert primary["pmid"] == secondary["pmid"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("drug", "partner", "pid", "key", "number", "warning"),
+    [
+        (
+            "d-penicillamine",
+            "copper-64 chloride",
+            "38088886",
+            "post_15h",
+            12.17,
+            "示蹤",
+        ),
+        (
+            "trientine tetrahydrochloride",
+            "copper-64 chloride",
+            "38088886",
+            "post_15h",
+            6.19,
+            "示蹤",
+        ),
+        (
+            "nifuroxazide",
+            "mesalamine",
+            "40620467",
+            "reported_response_p",
+            0.037,
+            "卡方",
+        ),
+        ("esketamine", "midazolam", "36183860", "active_n", 28, "四人"),
+    ],
+)
+async def test_t46_research_only_conditions_in_both_query_directions(
+    drug, partner, pid, key, number, warning
+):
+    harness = PharmacyHarness()
+    for left, right in [(drug, partner), (partner, drug)]:
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(warning in w for w in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {pid}
+        (claim,) = page["claims"]
+        (study,) = claim["studies"]
+        assert study["measurements"][key] == number
+        if pid != "38088886":
+            assert study["design"] == "randomized_add_on"
+        if pid != "36183860":
+            assert claim["signals"]

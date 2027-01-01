@@ -3894,3 +3894,24 @@ PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t42b.json"
   "$c"/t40epmc-{one,two,three,thy,soma,teicofull,salt,neuro,epo}.json \
   "$c"/t45epmc-{close,other,pk,gh}.json --title-prefix t45-new
 ```
+
+## t46b
+
+[圖譜增量](architecture/audits/ddi-20270101-t46b.json)為四組藥對、三篇原始文獻。累計 1,359 對，[1,287 篇均有 PubMed 收件](architecture/atc3/t46b-status.json)，當次圖譜文章未命中出版警示。較廣的檢索池仍有 86 筆出版標記，與[圖譜待核清單](architecture/audits/ddi-20270101-actions-t46b.json)的 82 個訊號和九個終點分開。
+
+| 用 `query_pharmacy` 查詢，意圖為 `interaction` | 已核原表 | 停止條件 |
+| --- | --- | --- |
+| `nifuroxazide` 與 `mesalamine` 或 `mesalazine` | [40620467 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC12226995/) 兩組皆用 mesalamine。六個月後對照及加藥組 partial Mayo score 中位數 2、1，組間 P＝0.005。 | 反應率檢定待核。量表採意向治療，生物標記依方案分析。缺 nifuroxazide 單用，無法判定協同。 |
+| `esketamine` 與 `midazolam` | [36183860 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC10240218/) 口服後 30 分鐘 Ramsay ≥3，單用 midazolam 5/32，另加 S(+)-ketamine 14/28，RR 3.2，95% CI 1.32–7.76。 | 64 人隨機，合用組四人未服藥排除。沒有 S(+) 單用組，不外推至消旋體、其他途徑或安全性。 |
+| `d-penicillamine` 或 `trientine tetrahydrochloride` 與 `copper-64 chloride` | [38088886 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC11019997/) 十六名健康人分兩組，七日前後分別口服示蹤劑，十五小時肝 SUV 中位數依序從 16.30 至 12.17、14.24 至 6.19。 | [重取成功的原表與段落](architecture/atc3/t46-archive-sources.json)註明秩和檢定，方法另列符號秩。待核同人配對處理。肝影像不能代替血中濃度，各組十五小時靜脈資料缺一人。 |
+
+`ddi_update.py pack` 遇到會遮住既有已核同義詞的配對時停止並提示索引名稱。須核對後使用標準名稱建檔，保留論文用詞。查詢端仍可用兩種拼法，不能讓同一藥品成為自己的夥伴。
+
+[表二反應率核算](architecture/atc3/t46-audit.json)只作資料稽核。每組 25 人，依獨立兩組、未校正 Pearson 卡方與一個自由度計算。反應 14 對 19 人得到 P≈0.135515，未重現表列 0.037。緩解 6 對 14 人得到 P≈0.020921，符合表列 0.02 的小數精度。保留作者原值及兩種檢定終點，待追缺失值與統計程式。XML、組名、分母、百分比或檢定註記變動即停止，期望次數小於五不自動換檢定。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_response_audit.py .cache/atc3 "$d/t45-preflight.json" "$d/t46-plan.json"
+```
+
+[固定分母](architecture/atc3/progress-114-t46b.json)的至少一個夥伴從 34 至 332 席，至少三個從 10 至 313 席（68.19%），與 t42b 相同。成分名 292/436、另核產品欄位一致 201 席、高風險補充 10/10。距 414 席差 101 席。[146 席待辦](architecture/atc3/triage-114-t46b.json)含十席差一、九席差二及 127 席差三。下一輪用 [t46b 收件](architecture/atc3/sweep-114-t46b.json)接續。[兩個新增閱讀方向](architecture/atc3/reading-changes-t46b.json)均已於 t45 查讀 29535527。
