@@ -49,7 +49,7 @@ def candidates(raw, *, excluded=None):
     return ids
 
 
-def join(cache, sweep, files):
+def join(cache, sweep, files, *, additional=()):
     queries = {}
     target = set()
     for file in files:
@@ -69,12 +69,22 @@ def join(cache, sweep, files):
             queries[file.name]["excluded"] = excluded
         target.update(ids)
     sources = defaultdict(dict)
-    for name, digest in read(sweep)["receipts"].items():
+    manifests = read(sweep)["receipts"]
+    extras = {}
+    for path in additional:
+        if path.parent.resolve() != sweep.parent.resolve() or path.name in manifests:
+            raise ValueError("Unexpected or repeated receipt")
+        manifests[path.name] = extras[path.name] = sha(path)
+    seen = set()
+    for name, digest in manifests.items():
         path = sweep.parent / name
         if path.name != name or sha(path) != digest:
             raise ValueError("Changed receipt")
         for row in read(path).values():
-            if target.isdisjoint(row["pmids"]):
+            if name in extras and row["id"] in seen:
+                raise ValueError("Repeated page identifier")
+            seen.add(row["id"])
+            if name not in extras and target.isdisjoint(row["pmids"]):
                 continue
             for item in T["verified_articles"](row, cache):
                 pid = item["pmid"]
@@ -109,6 +119,7 @@ def join(cache, sweep, files):
         "clinical_transfer": False,
         "through": read(sweep)["through"],
         "sweep_sha256": sha(sweep),
+        **({"additional_receipts": extras} if extras else {}),
         "queries": queries,
         "records": rows,
     }
@@ -356,6 +367,13 @@ if __name__ == "__main__":
         type=Path,
         help="Reconcile full text and abstract dispositions against the complete selected batch",
     )
+    parser.add_argument(
+        "--additional-receipt",
+        action="append",
+        type=Path,
+        default=[],
+        help="Include captured pages after the frozen sweep for identity checks only",
+    )
     args = parser.parse_args()
     if args.screen_plan and (
         args.source_notes or not (args.selection and args.receipts and args.preflight)
@@ -367,7 +385,9 @@ if __name__ == "__main__":
         parser.error("Source notes require reconciliation")
     if args.capture_plan and (not args.selection or args.receipts or args.preflight):
         parser.error("--capture-plan needs a selection without reconciliation options")
-    result = join(args.cache, args.sweep, args.files)
+    result = join(
+        args.cache, args.sweep, args.files, additional=args.additional_receipt
+    )
     if args.receipts or args.preflight:
         if not (args.receipts and args.preflight and args.selection):
             parser.error("Reconciliation needs selection, receipts and preflight")

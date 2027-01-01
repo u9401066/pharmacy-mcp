@@ -3698,3 +3698,15 @@ python scripts/atc3_registry_reports.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t29-rec
 ```bash
 python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$d/t29-selection.json" --receipts "$d/t29-receipts.json" --preflight "$d/t29-preflight.json" --screen-plan "$d/t32-plan.json"
 ```
+
+## t33
+
+[17 組方法段檢索](architecture/atc3/t33-methods.json)取回 491 個不同 PMID。以 t28b 為基準有 65 篇舊資料。加查尚未納入圖譜的 [t29 收件](architecture/atc3/t29-receipts.json)找到另外八篇。由 426 降為 [418 個新識別碼](architecture/atc3/t33-selection.json)，分 [21 批收件](architecture/atc3/t33-receipts.json)。[418 篇均核對成功](architecture/atc3/t33-selected.json)，待審讀。無法由收件推論存在交互作用。
+
+附加的收件清單必須在同一資料目錄，頁面編號不得與舊收件衝突。逐頁核對雜湊及 PMID 順序，避免錯誤排除新文章。附加清單限用於識別碼核對，不改寫凍結快照。以 Bash 重播本輪選件。
+
+```bash
+d=docs/architecture/atc3
+c="${PHARMACY_ATC3_CAPTURE_DIR:?}"
+python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t28b.json" "$c"/t33epmc-*.json --additional-receipt "$d/t29-receipts.json" --selection "$d/t33-selection.json" --receipts "$d/t33-receipts.json" --preflight "$d/t33-preflight.json"
+```

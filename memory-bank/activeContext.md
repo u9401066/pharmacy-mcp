@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t33
+
+[跨批收件](../docs/atc3.md#t33)。下一輪圖譜以 t28b 為基準，sweep 加 t29、t33 收件。優先追 epoetin 及 gemcitabine，另核 38236513 舊頁。
+
 ## 2027-01-01 t32
 
 [85 篇完成初篩](../docs/atc3.md#t32)。七十七篇依摘要、八篇核全文。t28b 接續，sweep 加 t29-receipts，詞彙以 t23-terms 起算。查 43229610 的 HAMD 組間差。

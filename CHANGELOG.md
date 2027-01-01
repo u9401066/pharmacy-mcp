@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Include verified supplemental receipts in candidate selection](docs/atc3.md#t33). Reconcile 418 new records after skipping eight recent matches.
+
 - [Reconcile every article in the 85-report batch](docs/atc3.md#t32). Reject duplicate and missing dispositions and retain discrepant escitalopram estimates.
 
 - [Require a reciprocal result link for discordant trial identifiers](docs/atc3.md#t31). Match posted dose summaries by study arm, time, unit and population.

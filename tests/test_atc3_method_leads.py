@@ -360,3 +360,67 @@ def test_t32_all_articles_bound_to_their_verified_sources():
             )
             == frozen
         )
+
+
+def test_supplemental_pages_cannot_mask_an_unseen_study(tmp_path):
+    import hashlib
+    import json
+
+    sweep = tmp_path / "sweep.json"
+    sweep.write_text(json.dumps({"receipts": {}, "through": "fixture"}))
+    page = tmp_path / "extra.json"
+    hit = {
+        "id": "a",
+        "engine": "sdk",
+        "pmids": ["1"],
+        "sha256": hashlib.sha256(b'{"items":[]}').hexdigest(),
+    }
+    page.write_text(json.dumps({"a": hit}))
+    (tmp_path / "hits").mkdir()
+    (tmp_path / "hits" / "a.json").write_bytes(b'{"items":[]}')
+    with pytest.raises(ValueError, match="Changed PMID order"):
+        M["join"](tmp_path, sweep, [], additional=[page])
+    with pytest.raises(ValueError, match="repeated receipt"):
+        M["join"](tmp_path, sweep, [], additional=[page, page])
+
+
+def test_t33_incremental_receipts_prevent_eight_repeated_lookups():
+    read = M["read"]
+    merged = read(D / "t33-methods.json")
+    selected = read(D / "t33-selection.json")
+    old = read(D / "t29-selected.json")["records"]
+    assert merged["additional_receipts"] == {
+        "t29-receipts.json": M["sha"](D / "t29-receipts.json")
+    }
+    assert len(merged["records"]) == 491
+    assert M["novel_pages"](merged, "t33-new") == selected
+    assert len(selected) == 21
+    fresh = read(D / "t33-selected.json")
+    assert len(fresh["records"]) == 418 and not fresh["credit"]
+    assert not old.keys() & fresh["records"].keys()
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        files = [cache / name for name in merged["queries"]]
+        sweep = D / "sweep-114-t28b.json"
+        original = M["join"](cache, sweep, files)
+        assert (
+            sum(
+                row["action"] == "collect_pubmed"
+                for row in original["records"].values()
+            )
+            == 426
+        )
+        assert (
+            M["join"](cache, sweep, files, additional=[D / "t29-receipts.json"])
+            == merged
+        )
+        assert (
+            M["reconcile"](
+                cache,
+                merged,
+                selected,
+                read(D / "t33-receipts.json"),
+                read(D / "t33-preflight.json"),
+            )
+            == fresh
+        )
