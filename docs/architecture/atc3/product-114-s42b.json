@@ -1,0 +1,100 @@
+{
+  "patch_sha256": "5d7a806a4da08656fee49bec4c328b3c421113393011e064bb2b9ee20b03470d",
+  "snapshot": "cd034e564192495663b83c2f3c2ceb46695b7cee1a3088ca13801343727edc1d",
+  "records": {
+    "N07X-1": {
+      "name": "RILUZOLE",
+      "code": "BC21905100",
+      "ingredient": "RILUZOLE 50 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第021905號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021905號",
+          "sha256": "92da630359085c86ab614d7f009e5bf2ce0924dc9c5ec9d7d1a246b5aa0d84e5",
+          "observed": "2027-01-01T04:47:06.580450+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC021905%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "7fc230b3327674aec283e9262314ec6f9cabf493f23143b48bcfcc735b592508",
+            "3": "5889f30e459ca768192dfa9b40644b71a088993bbc54f831ba4e529f0635f84e",
+            "7": "84e14d046ec64997ac581e43e09a18fd34d601997fcb389c07e53e74d959032b",
+            "11": "0615d75d87cb693932bb7d429aed901c1e93aba66e313d33bfb4dbffc8ce7f4d"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01E-1": {
+      "name": "ACETAZOLAMIDE",
+      "code": "NC07548100",
+      "ingredient": "ACETAZOLAMIDE 250 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "內衛藥製字第007548號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第007548號",
+          "sha256": "bc5bad861ae5b6ccce38a64f6df9d8ba80dfdae4fad050fb668dfd7db1ec7a20",
+          "observed": "2026-12-31T17:44:09.137962+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC007548%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "salicylate"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "9d1e4871dd2cca86979a7fd49f59bfb911fb2525944903e66e67903162228291",
+            "3": "c815107b78b7dc7f86c4ce8cdf04d9e9d640b7047c4fa0f7bd792733f4b03a7a",
+            "7": "28b0056bbc920638ce78a850c005d647836e924c1cba34e24ff4d694230998e8",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "salicylate"
+          ]
+        }
+      ]
+    },
+    "S01L-3": {
+      "name": "RANIBIZUMAB",
+      "code": "KC00990288",
+      "ingredient": "RANIBIZUMAB 10 MG/ML",
+      "form": "注射液劑",
+      "identity": "concordant_fields",
+      "permit": "衛部菌疫輸字第000990號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第000990號",
+          "sha256": "0daadc9afef1b1056e819ea99d11c471d1a0cb1abee641db13cabb4379d331e7",
+          "observed": "2027-01-01T04:47:10.103683+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000990%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "e8930185d16652422859173108f977e9747f917db624f36da6c2d40d4795157a",
+            "3": "f1e6306052d7f6d492d111d5436fa81e580a2bbb5bab9806f7474ca9fa66ce92",
+            "7": "75640c3b8c4210d42ec95880b951fbd75c955ece4dd2f10bfb0b7e83f4cffb95",
+            "11": "b6e8d9bdd5368104bdd7cea08f053df6358725af803ca3cd4b6cce264c49cf93"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

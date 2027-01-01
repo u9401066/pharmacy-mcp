@@ -68,8 +68,9 @@ PREVIOUS = {
     "s38b": "s37b",
     "s39b": "s38b",
     "s41b": "s39b",
+    "s42b": "s41b",
 }
-LATEST = "s41b"
+LATEST = "s42b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -90,6 +91,7 @@ CAPTURE_DATES = {
     "s38b": "20270101",
     "s39b": "20270101",
     "s41b": "20270101",
+    "s42b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1113,7 +1115,12 @@ REVIEWED_INDICATION_ROUTES = {
         "diagnostic_gastrointestinal_motility": ["intravenous", "intramuscular"],
     },
 }
+RANIBIZUMAB_INSERT = (
+    "衛部菌疫輸字第000990號",
+    "f1e6306052d7f6d492d111d5436fa81e580a2bbb5bab9806f7474ca9fa66ce92",
+)
 REVIEWED_INJECTION_ROUTES = {
+    RANIBIZUMAB_INSERT: ["intravitreal"],
     GLUCAGON_INSERT: ["subcutaneous", "intramuscular", "intravenous"],
     (
         "內衛藥製字第006513號",
@@ -1141,6 +1148,7 @@ def screen_routes(row, product_route, partners, screen):
         "膠囊劑": "oral",
         "注射劑": "injection",
         "乾粉注射劑": "injection",
+        "注射液劑": "injection",
         "軟膠囊劑": "oral",
         "顆粒劑": "oral",
         "眼用液劑": "ophthalmic",
@@ -1219,6 +1227,8 @@ def screen_routes(row, product_route, partners, screen):
         detail = screen.get("injection_route")
         multi = screen.get("injection_routes")
         key = (row["permit"], screen.get("administration_sha256"))
+        if row["form"] == "注射液劑" and key != RANIBIZUMAB_INSERT:
+            raise ValueError("Unreviewed liquid injection route")
         routes = REVIEWED_INJECTION_ROUTES.get(key)
         by_use = REVIEWED_INDICATION_ROUTES.get(key)
 
@@ -1238,6 +1248,8 @@ def screen_routes(row, product_route, partners, screen):
             raise ValueError("Unbound injection route")
         if routes:
             allowed = set(routes)
+            if len(routes) == 1:
+                product_route = routes[0]
         else:
             product_route = detail
             allowed = {detail}
@@ -1263,6 +1275,7 @@ def screen_routes(row, product_route, partners, screen):
                 "intramuscular",
                 "oral_and_intravenous",
                 "intravenous",
+                "intravitreal",
                 "intracoronary",
                 "intraarterial",
                 "inhaled",

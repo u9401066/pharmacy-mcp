@@ -1494,3 +1494,35 @@ python scripts/ddi_update.py trial-visits "$c/s41-NCT03577171.json" NCT03577171 
 python scripts/atc3_product_evidence.py lookup BA24469100
 python scripts/atc3_product_evidence.py study-delta --batch s41b
 ```
+
+<a id="s42b"></a>
+
+## s42b 追蹤眼壓、運動反應與神經毒性的時間差
+
+[固定分母](architecture/atc3/progress-114-s42b.json)從 260 增至 **262/459（57.1%）**，距 414 差 152。至少一位研究夥伴從 282 增至 284 席，至少三位由 239 增至 241/436 個名稱，登記欄位一致且滿三位有 167 席。高風險 10/10 另列。納入人體直接比較的反應終點，包含沒有顯著差異者，不能當作臨床警示數。
+
+[圖譜增量](architecture/audits/ddi-20270101-s42b.json)新增八對八篇，共 1,099 對、1,016 篇。[行動清單](architecture/audits/ddi-20270101-actions-s42b.json)仍有 8 組終點缺證、45 組未解差異。另將候選研究的分母差異與試驗計畫記在[來源核對](architecture/atc3/s42-access.json)。
+
+用 `intent="interaction"` 與 `context={"partner":"acetazolamide"}` 查 ranibizumab，再代換下表的成分與夥伴。
+
+|成分與夥伴|可重播結果及限制|
+|---|---|
+|ranibizumab × acetazolamide|[24 人隨機試驗](https://pubmed.ncbi.nlm.nih.gov/25081290/) 注射後立即眼壓 42.2 與 44.5 mmHg（校正 p=0.440），30 分鐘為 15.7 與 20.6（p=0.013）。不能以稍後差異代替主要終點。|
+|ranibizumab × brinzolamide|[352 人各一眼](https://pmc.ncbi.nlm.nih.gov/articles/PMC5168919/) 比較 149 人預處置與 203 人對照，10、30、120 分鐘眼壓較低，隔日不顯著。研究自稱前瞻性病例對照，也提到隨機分組，分派程序待核。|
+|ranibizumab × brimonidine and timolol|[固定複方與人工淚液各 44 人](https://pubmed.ncbi.nlm.nih.gov/20408074/)，注射後五分鐘眼壓 28.4 與 34.1 mmHg。單查任一成分停在未知。|
+|riluzole × levodopa|[15 人三週試驗](https://pubmed.ncbi.nlm.nih.gov/16758479/) 未見運動併發症嚴重度改變，無法排除小差異。|
+|riluzole × apomorphine|[16 人激發試驗](https://pubmed.ncbi.nlm.nih.gov/15090933/) 維持既有用藥，七天後 ON 時間延長 33.5% 與 28%，組間差異未達顯著。|
+|riluzole × oxaliplatin|[52 人隨機試驗](https://pubmed.ncbi.nlm.nih.gov/32607598/) 未達招募目標。化療後四週的神經病變評分較高（p=0.032），十二週 p=0.089。另一篇 [RILUZOX-01](https://pubmed.ncbi.nlm.nih.gov/31182448/) 是預計收案 210 人的計畫。|
+
+[衛部菌疫輸字第000990號](https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第000990號)第 3 節支持玻璃體內注射。壓力變化可能與注射程序有關，不能推論代謝交互作用或建議常規預防。另有 [250 次](https://pubmed.ncbi.nlm.nih.gov/23161177/)與 [210 次](https://pubmed.ncbi.nlm.nih.gov/22832030/)注射的兩篇摘要，三次對照均值與 acetazolamide 的 p 值相同，藥品範圍、離散量及分母不同。兩篇均暫停採用，追中心、期間及個別藥品分組。
+
+[衛署藥輸字第021905號](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021905號)第 7 節列 CYP1A2 體外推論。[兒少血清濃度](https://pmc.ncbi.nlm.nih.gov/articles/PMC5679444/)中 fluvoxamine 合用與否未隨機分派。[Sorafenib 合用](https://pmc.ncbi.nlm.nih.gov/articles/PMC10085060/)則為歷史對照。兩項可查，均不計直接研究夥伴。[產品對照](architecture/atc3/product-114-s42b-review.json)收件增至 205 份，仍有 259 項對照，排除來源差異後 32 席至少三項，版次及產品適用性待查。
+
+[十二個只差一位的成分](architecture/atc3/last-partner-s42b.json)逐一回查，均保留缺口。53 組檢索、634 個不同 PMID，另兩組有警告已重查。[跨批](architecture/atc3/sweep-114-s42b.json)共 2,153 次檢索、17,865 個 PMID、225 個版本差異、774 篇候選。[待讀差異](architecture/atc3/reading-changes-s42b.json)新增 38 組、移出 5 組、1,218 組未變。
+
+```bash
+a=docs/architecture/atc3
+python scripts/ddi_update.py replay-intake .cache/atc3/hits "$a/s42-intake.json" "$a/s42-receipts.json"
+python scripts/atc3_product_evidence.py lookup-many BC21905100 KC00990288 NC07548100
+python scripts/atc3_product_evidence.py study-delta --batch s42b
+```

@@ -1,0 +1,538 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s42b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s42-rilu-pd": {
+      "query": "(riluzole[tiab]) AND (placebo[tiab] OR crossover[tiab] OR challenge[tiab] OR potentiation[tiab] OR interaction*[tiab] OR attenuation[tiab] OR inhibition[tiab]) AND (ketamine[tiab] OR propofol[tiab] OR dextromethorphan[tiab] OR ethanol[tiab] OR diazepam[tiab] OR levodopa[tiab] OR apomorphine[tiab] OR amantadine[tiab] OR morphine[tiab] OR midazolam[tiab] OR lamotrigine[tiab] OR gabapentin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "12039422",
+        "25691504",
+        "23777257",
+        "33000451",
+        "23281025",
+        "22298121",
+        "19288975",
+        "25539512",
+        "36375636",
+        "15090933",
+        "28338546",
+        "20102563",
+        "37782796",
+        "11913413",
+        "12001656",
+        "12807386",
+        "9316860",
+        "10636126",
+        "16758479"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s42-rilu-ox": {
+      "query": "(riluzole[tiab]) AND (oxaliplatin[tiab] OR neuropathy[tiab]) AND (neurotoxicity[tiab] OR random*[tiab] OR peripheral-neuropathy[tiab] OR colorectal[tiab] OR RILUZOX[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "26005122",
+        "30056126",
+        "32607598",
+        "31182448"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s42-rilu-als": {
+      "query": "(riluzole[tiab]) AND (pharmacokinetic*[tiab] OR trough[tiab] OR peak[tiab] OR bioavailability[tiab] OR AUC[tiab]) AND (dextromethorphan[tiab] OR quinidine[tiab] OR memantine[tiab] OR edaravone[tiab] OR masitinib[tiab] OR rasagiline[tiab] OR dexpramipexole[tiab] OR sodium-phenylbutyrate[tiab] OR creatine[tiab] OR lithium[tiab] OR combination[tiab] OR coadministration[tiab] OR interaction*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "36168148",
+        "20051697",
+        "35780243",
+        "18458879",
+        "33431491",
+        "40958536",
+        "9316860",
+        "37891363",
+        "40310505",
+        "41843337",
+        "37036756",
+        "23495216"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s42-rilu-cyp": {
+      "query": "(riluzole[tiab]) AND (fluvoxamine[tiab] OR caffeine[tiab] OR paroxetine[tiab] OR ciprofloxacin[tiab] OR smoking[tiab] OR CYP1A2[tiab] OR theophylline[tiab] OR omeprazole[tiab] OR CYP1A1[tiab]) AND (pharmacokinetic*[tiab] OR disposition[tiab] OR plasma-concentration*[tiab] OR metabolism[tiab] OR clearance[tiab] OR serum-concentration*[tiab] OR drug-interaction*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "9316860",
+        "15752377",
+        "11677002",
+        "22892214",
+        "37798423",
+        "23777257",
+        "17852022",
+        "29045303",
+        "18098330",
+        "9390108",
+        "39002811",
+        "40958536"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s42-ranibiz": {
+      "query": "(ranibizumab[tiab]) AND (topical[tiab] OR ketorolac[tiab] OR dexamethasone[tiab] OR timolol[tiab] OR acetazolamide[tiab] OR brimonidine[tiab] OR apraclonidine[tiab]) AND (pressure-spike[tiab] OR pressure-elevation[tiab] OR pressure-rise[tiab] OR pretreatment[tiab] OR prophylaxis[tiab] OR prophylactic[tiab] OR intraocular-pressure-spikes[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 35,
+      "pmids": [
+        "25600198",
+        "21873944",
+        "32613461",
+        "20408074",
+        "23448557",
+        "25081290",
+        "32019339",
+        "23161177",
+        "22832030",
+        "21168821",
+        "25526099",
+        "33726537",
+        "36316964",
+        "28922697",
+        "24144453",
+        "40335933",
+        "22925843",
+        "25940556",
+        "41022034",
+        "21608333",
+        "26088793",
+        "41939430",
+        "21611879",
+        "22480743",
+        "24067061",
+        "18425523",
+        "29631435"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s42-ran-press": {
+      "query": "(ranibizumab[tiab]) AND (timolol[tiab] OR brinzolamide[tiab] OR dorzolamide[tiab] OR brimonidine[tiab] OR acetazolamide[tiab] OR apraclonidine[tiab]) AND (intraocular-pressure[tiab] OR intra-ocular-pressure[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 38,
+      "pmids": [
+        "23448557",
+        "25081290",
+        "23161177",
+        "26914218",
+        "27905340",
+        "20408074",
+        "39006931",
+        "38781576",
+        "22832030"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "16758479": {
+      "pmid": "16758479",
+      "title": "Glutamate release inhibition ineffective in levodopa-induced motor complications.",
+      "year": "2006",
+      "doi": "10.1002/mds.20976",
+      "abstract_sha256": "dbc43abf99ff0fc8d593ed652cb366aa707514ed4fcb1393aaa3ea9489c6c3d2"
+    },
+    "15090933": {
+      "pmid": "15090933",
+      "title": "Effect of riluzole on dyskinesia and duration of the on state in Parkinson disease patients: a double-blind, placebo-controlled pilot study.",
+      "year": "2004",
+      "doi": "10.1097/00002826-200401000-00008",
+      "abstract_sha256": "02ccfa3d79af82fc20b5c96abc9c154910dee1a4599de48321da7fcc5108278e"
+    },
+    "32607598": {
+      "pmid": "32607598",
+      "title": "Neu-horizons: neuroprotection and therapeutic use of riluzole for the prevention of oxaliplatin-induced neuropathy-a randomised controlled trial.",
+      "year": "2021",
+      "doi": "10.1007/s00520-020-05591-x",
+      "abstract_sha256": "7b81ccc4f041d0af975e90d62c1141ae013b60477ace74276f119a5524d7b0b3"
+    },
+    "37036756": {
+      "pmid": "37036756",
+      "title": "A phase I trial of riluzole and sorafenib in patients with advanced solid tumors: CTEP #8850.",
+      "year": "2023",
+      "doi": "10.18632/oncotarget.28403",
+      "abstract_sha256": "61bcb42ad0b14e8e39c0c19aea5810ad2de7e2fa64ececd1be59f3962ea68ea2",
+      "pmcid": "PMC10085060"
+    },
+    "29045303": {
+      "pmid": "29045303",
+      "title": "Riluzole Serum Concentration in Pediatric Patients Treated for Obsessive-Compulsive Disorder.",
+      "year": "2017",
+      "doi": "10.1097/JCP.0000000000000797",
+      "abstract_sha256": "b257f70242f641ad966158c1fe9e00aa87cdced6978b82b32b37669730542f65",
+      "pmcid": "PMC5679444"
+    },
+    "25081290": {
+      "pmid": "25081290",
+      "title": "Short-term intraocular pressure trends following intravitreal ranibizumab injections for neovascular age-related macular degeneration-the role of oral acetazolamide in protecting glaucoma patients.",
+      "year": "2014",
+      "doi": "10.1038/eye.2014.180",
+      "abstract_sha256": "19ec682417d03e68a9c7097674ca562b522eb8378bd84e23737c86bd249ffe5b",
+      "pmcid": "PMC4194342"
+    },
+    "27905340": {
+      "pmid": "27905340",
+      "title": "Effect of prophylactic intraocular pressure-lowering medication (brinzolamide) on intraocular pressure after ranibizumab intravitreal injection: A case-control study.",
+      "year": "2016",
+      "doi": "10.4103/0301-4738.195006",
+      "abstract_sha256": "25c851d34a7915a1a2e24df0ce48a48faa3c4647af64f92f2b9c6d9ede5d9aed",
+      "pmcid": "PMC5168919",
+      "xml_sha256": "44d719694c17d2dd50903aeded6cf80da993c38545abd7b98ba91ff857bcef78"
+    },
+    "20408074": {
+      "pmid": "20408074",
+      "title": "Effect of brimonidine/timolol fixed combination on preventing the short-term intraocular pressure increase after intravitreal injection of ranibizumab.",
+      "year": "2010",
+      "doi": "10.1055/s-0029-1245201",
+      "abstract_sha256": "ed473fed519ff480493573eb1a3ba1572eee518102b7a14917e607cd734e33cb"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "riluzole",
+        "levodopa"
+      ],
+      "searches": [
+        "s42-rilu-pd"
+      ],
+      "findings": [
+        {
+          "pmid": "16758479",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "severity of levodopa-induced motor complications",
+          "direction": "no_significant_change",
+          "observation": "中晚期巴金森病 15 人，三週雙盲概念驗證試驗未見 riluzole 改變 levodopa 誘發的運動併發症嚴重度。摘要無組別效量，無法排除小差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "weeks": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riluzole",
+        "apomorphine"
+      ],
+      "searches": [
+        "s42-rilu-pd"
+      ],
+      "findings": [
+        {
+          "pmid": "15090933",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "dyskinesia and ON duration after apomorphine challenge",
+          "direction": "no_significant_change",
+          "observation": "巴金森病 16 人，維持原藥。七天後重複 apomorphine 激發，riluzole 組及安慰劑組各 8 人。ON 時間分別延長 33.5% 與 28.0%，組間差異未達顯著。未證實減少不自主運動。",
+          "pathways": [],
+          "measurements": {
+            "riluzole_n": 8.0,
+            "placebo_n": 8.0,
+            "on_duration_increase_pct": 33.5,
+            "placebo_increase_pct": 28.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riluzole",
+        "oxaliplatin"
+      ],
+      "searches": [
+        "s42-rilu-ox"
+      ],
+      "findings": [
+        {
+          "pmid": "32607598",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "neuropathy scores during and after oxaliplatin treatment",
+          "direction": "mixed",
+          "observation": "52 人隨機試驗未達招募目標。治療期間兩組均出現神經毒性，未見顯著組間差異。化療後四週 riluzole 與安慰劑組 TNSr 各為 8.3±2.7 與 4.6±3.6（p=0.032），十二週 p=0.089。不得將四週差異推論為持續傷害或保護。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 52.0,
+            "week4_tnsr": 8.3,
+            "week4_control_tnsr": 4.6,
+            "week4_p": 0.032,
+            "week12_p": 0.089
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riluzole",
+        "sorafenib"
+      ],
+      "searches": [
+        "s42-rilu-als"
+      ],
+      "findings": [
+        {
+          "pmid": "37036756",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "riluzole trough concentrations during combination therapy",
+          "direction": "undetermined",
+          "observation": "第一期合用研究的 riluzole 谷濃度幾何平均第 10、15 天為 55.83、51.47 ng/mL。與另兩個研究比較，未設同期單用組。未確立藥動交互作用。",
+          "pathways": [],
+          "measurements": {
+            "day10_ng_ml": 55.83,
+            "day15_ng_ml": 51.47
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riluzole",
+        "fluvoxamine"
+      ],
+      "searches": [
+        "s42-rilu-cyp"
+      ],
+      "findings": [
+        {
+          "pmid": "29045303",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "concurrent fluvoxamine use and riluzole serum concentration",
+          "direction": "increased",
+          "observation": "兒少強迫症試驗有 6 人併用 fluvoxamine。正文中控制 riluzole 劑量後，併用與較高血清濃度相關。併用未隨機分派，不依單一胰臟炎事件推定原因。",
+          "pathways": [],
+          "measurements": {
+            "concomitant_n": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranibizumab",
+        "acetazolamide"
+      ],
+      "searches": [
+        "s42-ranibiz"
+      ],
+      "findings": [
+        {
+          "pmid": "25081290",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "post-injection intraocular pressure immediately and at 30 minutes",
+          "direction": "mixed",
+          "observation": "24 位青光眼或疑似青光眼患者，口服 acetazolamide 與未處置組。玻璃體內注射後立即平均眼壓 42.2 與 44.5 mmHg（校正 p=0.440），30 分鐘 15.7 與 20.6 mmHg（校正 p=0.013）。未達主要終點。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "immediate_mmhg": 42.2,
+            "immediate_control_mmhg": 44.5,
+            "immediate_p": 0.44,
+            "min30_mmhg": 15.7,
+            "min30_control_mmhg": 20.6,
+            "min30_p": 0.013
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranibizumab",
+        "brinzolamide"
+      ],
+      "searches": [
+        "s42-ran-press"
+      ],
+      "findings": [
+        {
+          "pmid": "27905340",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "post-injection intraocular pressure from 10 minutes to 1 day",
+          "direction": "decreased",
+          "observation": "352 人各一眼，注射前使用 brinzolamide 149 人，對照組 203 人。注射後十分鐘平均眼壓 19.33 與 21.34 mmHg。十分鐘、三十分鐘及兩小時有組間差異，隔日不顯著。",
+          "pathways": [],
+          "measurements": {
+            "pretreatment_n": 149.0,
+            "control_n": 203.0,
+            "min10_mmhg": 19.33,
+            "min10_control_mmhg": 21.34
+          },
+          "locator": "Results / The changes of intraocular pressure after intravitreal injections / p[1]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranibizumab",
+        "brimonidine and timolol"
+      ],
+      "searches": [
+        "s42-ranibiz"
+      ],
+      "findings": [
+        {
+          "pmid": "20408074",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "intraocular pressure after injection with fixed combination pretreatment",
+          "direction": "decreased",
+          "observation": "88 位原眼壓正常者各一眼，固定複方與人工淚液兩組各 44 人。玻璃體內注射後五分鐘平均眼壓 28.4 與 34.1 mmHg（p<0.001），一小時兩組眼壓均正常。不能拆出單方效應。",
+          "pathways": [],
+          "measurements": {
+            "combination_n": 44.0,
+            "control_n": 44.0,
+            "min5_mmhg": 28.4,
+            "min5_control_mmhg": 34.1
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "levodopa",
+        "riluzole"
+      ],
+      "pmid": "16758479",
+      "endpoint": "severity of levodopa-induced motor complications",
+      "locator": "abstract",
+      "source_sha256": "dbc43abf99ff0fc8d593ed652cb366aa707514ed4fcb1393aaa3ea9489c6c3d2",
+      "index_drug": "riluzole",
+      "measured_entity": "physiologic_response",
+      "population": "15 位中晚期巴金森病患者",
+      "limits": "三週運動併發症終點，摘要未核實給藥途徑或等效範圍。"
+    },
+    {
+      "pair": [
+        "apomorphine",
+        "riluzole"
+      ],
+      "pmid": "15090933",
+      "endpoint": "dyskinesia and ON duration after apomorphine challenge",
+      "locator": "abstract",
+      "source_sha256": "02ccfa3d79af82fc20b5c96abc9c154910dee1a4599de48321da7fcc5108278e",
+      "index_drug": "riluzole",
+      "measured_entity": "physiologic_response",
+      "population": "16 位有 levodopa 相關不自主運動的巴金森病患者",
+      "limits": "原藥維持，區分既有 levodopa 暴露和 apomorphine 激發。"
+    },
+    {
+      "pair": [
+        "oxaliplatin",
+        "riluzole"
+      ],
+      "pmid": "32607598",
+      "endpoint": "neuropathy scores during and after oxaliplatin treatment",
+      "locator": "abstract",
+      "source_sha256": "7b81ccc4f041d0af975e90d62c1141ae013b60477ace74276f119a5524d7b0b3",
+      "index_drug": "oxaliplatin",
+      "measured_entity": "physiologic_response",
+      "population": "52 位接受 oxaliplatin 的患者",
+      "limits": "未達招募目標。四週與十二週的差異不能合併，也不能以試驗計畫人數代替。"
+    },
+    {
+      "pair": [
+        "riluzole",
+        "sorafenib"
+      ],
+      "pmid": "37036756",
+      "endpoint": "riluzole trough concentrations during combination therapy",
+      "locator": "abstract",
+      "source_sha256": "61bcb42ad0b14e8e39c0c19aea5810ad2de7e2fa64ececd1be59f3962ea68ea2",
+      "index_drug": "riluzole",
+      "measured_entity": "parent",
+      "population": "35 名晚期實體腫瘤患者有藥動資料",
+      "limits": "第一期合用觀察，與不同母群的既往資料比較，不推論無交互作用。"
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "riluzole"
+      ],
+      "pmid": "29045303",
+      "endpoint": "concurrent fluvoxamine use and riluzole serum concentration",
+      "locator": "abstract",
+      "source_sha256": "b257f70242f641ad966158c1fe9e00aa87cdced6978b82b32b37669730542f65",
+      "index_drug": "riluzole",
+      "measured_entity": "parent",
+      "population": "兒少強迫症試驗的血清濃度觀察",
+      "limits": "合用者非隨機分派，不能把調整後關聯當成因果或同一製劑。"
+    },
+    {
+      "pair": [
+        "acetazolamide",
+        "ranibizumab"
+      ],
+      "pmid": "25081290",
+      "endpoint": "post-injection intraocular pressure immediately and at 30 minutes",
+      "locator": "abstract",
+      "source_sha256": "19ec682417d03e68a9c7097674ca562b522eb8378bd84e23737c86bd249ffe5b",
+      "index_drug": "ranibizumab",
+      "measured_entity": "physiologic_response",
+      "population": "24 位青光眼或疑似青光眼患者",
+      "limits": "限玻璃體內注射後眼壓。主要終點未達，不能以三十分鐘差異推定立即保護。"
+    },
+    {
+      "pair": [
+        "brinzolamide",
+        "ranibizumab"
+      ],
+      "pmid": "27905340",
+      "endpoint": "post-injection intraocular pressure from 10 minutes to 1 day",
+      "locator": "Results / The changes of intraocular pressure after intravitreal injections / p[1]",
+      "source_sha256": "44d719694c17d2dd50903aeded6cf80da993c38545abd7b98ba91ff857bcef78",
+      "index_drug": "ranibizumab",
+      "measured_entity": "physiologic_response",
+      "population": "352 人各一眼，玻璃體內注射後追蹤至隔日",
+      "limits": "文中稱前瞻性病例對照也稱隨機分組。分派細節待核，只列人體眼壓反應。"
+    },
+    {
+      "pair": [
+        "brimonidine and timolol",
+        "ranibizumab"
+      ],
+      "pmid": "20408074",
+      "endpoint": "intraocular pressure after injection with fixed combination pretreatment",
+      "locator": "abstract",
+      "source_sha256": "ed473fed519ff480493573eb1a3ba1572eee518102b7a14917e607cd734e33cb",
+      "index_drug": "ranibizumab",
+      "measured_entity": "physiologic_response",
+      "population": "88 位眼壓正常的老年性黃斑部病變患者",
+      "limits": "限固定複方和注射後短期眼壓，不代表任一單方或藥物代謝交互作用。"
+    }
+  ]
+}

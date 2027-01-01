@@ -1,0 +1,62 @@
+{
+  "index_sha256": "1d6aa2058c4a8b3b721995149c4ca8e4a477816275f8551367fc50a18d35fa7f",
+  "prior_sha256": "810a26e4c0dd7811eb9d630c26923dfdb3cea9efdef74ae5a83cee0b8868c2fc",
+  "seats": {
+    "N07X-1": {
+      "route": "oral",
+      "next_step": "第 7 節列 fluvoxamine 的體外推論。另有人體濃度關聯，非隨機合用比較，追採血時點與製劑。",
+      "pairs": {}
+    },
+    "S01L-3": {
+      "route": "injection",
+      "next_step": "第 3 節限玻璃體內注射。短期眼壓受注射程序影響，不推論藥動或其他注射途徑。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "N07X-1": {
+      "code": "BC21905100",
+      "source_sha256s": [
+        "92da630359085c86ab614d7f009e5bf2ce0924dc9c5ec9d7d1a246b5aa0d84e5"
+      ],
+      "studies": {
+        "16758479": {
+          "route": "unknown",
+          "basis": "摘要未指定 riluzole 給藥途徑。"
+        },
+        "15090933": {
+          "route": "unknown",
+          "basis": "給藥頻次不能確立途徑。"
+        },
+        "32607598": {
+          "route": "unknown",
+          "basis": "oxaliplatin 輸注不能當作 riluzole 途徑。"
+        }
+      }
+    },
+    "S01L-3": {
+      "code": "KC00990288",
+      "source_sha256s": [
+        "0daadc9afef1b1056e819ea99d11c471d1a0cb1abee641db13cabb4379d331e7"
+      ],
+      "studies": {
+        "25081290": {
+          "route": "intravitreal",
+          "basis": "原文摘要確認玻璃體內注射。口服藥為 acetazolamide。"
+        },
+        "27905340": {
+          "route": "intravitreal",
+          "basis": "玻璃體內注射後追蹤至一日，點眼藥為 brinzolamide。"
+        },
+        "20408074": {
+          "route": "intravitreal",
+          "basis": "玻璃體內 Lucentis，眼藥水為固定複方。"
+        }
+      },
+      "administration_sha256": "f1e6306052d7f6d492d111d5436fa81e580a2bbb5bab9806f7474ca9fa66ce92",
+      "injection_routes": [
+        "intravitreal"
+      ]
+    }
+  }
+}

@@ -2197,3 +2197,35 @@ def test_s41_prodrug_hit_requires_product_and_trial_formulation():
     bad["seats"]["J05A-2"]["withheld"]["adefovir"]["label_term"] = "adefovir"
     with pytest.raises(ValueError, match="Unbound prodrug"):
         M["extend_review"](bad, batch="s41b")
+
+
+def test_s42_intravitreal_route_is_bound_to_section_three():
+    _, index, review = M["locations"]("s42b")
+    doc = M["read"](review)
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s42b") == M["read"](index)
+    ix, notes = M["extend_review"](doc, batch="s42b")
+    eye = notes["seats"]["S01L-3"]
+    assert not eye["pairs"]
+    screen = eye["route_screen"]
+    assert screen["product_route"] == "intravitreal"
+    assert screen["scope"] == "route_only"
+    assert all(x["status"] == "same_route" for x in screen["studies"].values())
+    assert (
+        notes["seats"]["N07X-1"]["route_screen"]["studies"]["15090933"]["status"]
+        == "unknown"
+    )
+    target = doc["route_screens"]["S01L-3"]
+    row = ix["records"]["S01L-3"]
+    partners = M["read"](M["locations"]("s42b")[0])["evidence"]["RANIBIZUMAB"]["after"]
+    for changes in (
+        {"injection_routes": ["intravenous"]},
+        {"administration_sha256": "a" * 64},
+        {"injection_route": "intramuscular"},
+    ):
+        with pytest.raises(ValueError):
+            M["screen_routes"](row, "injection", partners, target | changes)
+    wrong = deepcopy(target)
+    wrong["studies"]["27905340"]["route"] = "ophthalmic"
+    result = M["screen_routes"](row, "injection", partners, wrong)
+    assert result["studies"]["27905340"]["status"] == "different_route"

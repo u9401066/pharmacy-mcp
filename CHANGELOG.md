@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Added [neuropathy, motor response and post-injection pressure studies](docs/atc3.md#s42b). Intravitreal route matching requires a reviewed administration section. Two potentially overlapping reports remain outside coverage.
 - Added [entecavir and griseofulvin evidence](docs/atc3.md#s41b). Registry replay checks visit denominators by arm and retains missing peak measurements. A prodrug name in a TFDA label stays pending until the study formulation is verified.
 - Traced [three new qualifying ingredients](docs/atc3.md#s39b) and three unresolved comparisons. Bound PGE2 to a versioned ingredient definition and the Chinese name for levodopa to one TFDA label section. Added a comparison of reading queues by PMID, ingredient and partner.
 - Added [antigen-specific antibody responses and anemia adjuncts](docs/atc3.md#s38b). Three pairs have unresolved source discrepancies. Intake can emit verified receipts in one pass and the XML reader accepts exactly matched numbered Results sections.

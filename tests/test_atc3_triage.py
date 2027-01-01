@@ -913,3 +913,27 @@ def test_s41_replay_reading_delta_with_replaced_queries():
         assert M["queue"](patch, Path(cache)) == M["read"](
             ROOT / "triage-114-s41b.json"
         )
+
+
+def test_s42_follow_ups_preserve_all_shortfalls():
+    patch = ROOT / "progress-114-s42b.json"
+    pending = M["last_partner"](
+        ROOT / "progress-114-s41b.json",
+        patch,
+        ROOT / "s42-receipts.json",
+        M["read"](ROOT / "last-partner-s42b.json"),
+    )
+    assert len(pending) == 12 and "GRISEOFULVIN" in pending
+    sweep = M["read"](ROOT / "sweep-114-s42b.json")
+    changes = M["read"](ROOT / "reading-changes-s42b.json")
+    assert M["reading_changes"](ROOT / "sweep-114-s41b.json", sweep) == changes
+    assert changes["sources_added"] == ["s42-receipts.json"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == M["read"](
+            ROOT / "triage-114-s42b.json"
+        )

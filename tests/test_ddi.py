@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s41b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s42b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1091 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1099 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3269,3 +3269,28 @@ async def test_s41_trial_arms_prodrug_and_historical_comparison():
             }
     assert not lookup("entecavir", partner="adefovir dipivoxil")["research"]
     assert not lookup("griseofulvin", partner="semaglutide")["research"]
+
+
+@pytest.mark.asyncio
+async def test_s42_measurement_timing_and_combination_boundaries():
+    h = PharmacyHarness()
+    access = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s42-access.json").read_bytes()
+    )["studies"]
+    for drug, partner, pmid, warn in [
+        ("ranibizumab", "acetazolamide", "25081290", "主要終點"),
+        ("ranibizumab", "brinzolamide", "27905340", "注射程序"),
+        ("brimonidine and timolol", "ranibizumab", "20408074", "固定複方"),
+        ("oxaliplatin", "riluzole", "32607598", "試驗計畫"),
+        ("riluzole", "sorafenib", "37036756", "歷史資料"),
+        ("riluzole", "fluvoxamine", "29045303", "非隨機合用"),
+    ]:
+        r = await h.query(drug, intent="interaction", context={"partner": partner})
+        assert set(r.data["provider_results"]["ddi-evidence"]["research"]) == {pmid}
+        assert any(warn in w for w in r.warnings)
+        if pmid in ("29045303", "37036756"):
+            key = "response_sha256" if pmid == "29045303" else "xml_sha256"
+            assert access[pmid][key] in {s.version for s in r.sources}
+    for single in ("brimonidine", "timolol", "apraclonidine"):
+        assert not lookup("ranibizumab", partner=single)["research"]
+    assert not lookup("riluzole", partner="ciprofloxacin")["research"]

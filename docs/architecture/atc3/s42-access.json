@@ -1,0 +1,162 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "2ffa793a6a693dfcf6755b0d1358ad00ae916619f028b623b5ecaa85168aa78a",
+  "studies": {
+    "15090933": {
+      "searches": [
+        "s42-rilu-pd",
+        "s42-rilu-stim",
+        "s42-rilu-fm",
+        "s42-rilu-mental",
+        "s42-rilu-anxiety",
+        "s42-rilu-5ht"
+      ],
+      "basis": "apomorphine 激發，維持原有藥物。",
+      "next_step": "核對原先用藥與分層結果。",
+      "response_sha256": "f5d64aca875af3f642ad8fba2467f1b63ffa3cd71daef720b20a40fb280dea31",
+      "observed": "2027-01-01T04:47:50.139231+00:00",
+      "access": "notice"
+    },
+    "16758479": {
+      "searches": [
+        "s42-rilu-pd",
+        "s42-rilu-fm",
+        "s42-rilu-mental",
+        "s42-rilu-anxiety",
+        "s42-rilu-5ht"
+      ],
+      "basis": "levodopa 相關運動併發症，15 人三週。",
+      "next_step": "追原藥與試驗劑型、分組分母。",
+      "response_sha256": "d59477ca78f79950472cf731a9eef87eb8a9ae8b9fc6211d94da0c08a0b34e3e",
+      "observed": "2027-01-01T04:47:44.498927+00:00",
+      "access": "notice"
+    },
+    "32607598": {
+      "searches": [
+        "s42-rilu-ox",
+        "s42-rilu-5ht"
+      ],
+      "basis": "52 人隨機試驗，治療中與追蹤四週、十二週分開。",
+      "next_step": "核對追蹤人數與多重比較。",
+      "response_sha256": "719b498ca8ea57998889bb9aff28b9c34d42d22e8dcb18adb1eddcd803f74091",
+      "observed": "2027-01-01T04:48:56.401672+00:00",
+      "access": "notice"
+    },
+    "31182448": {
+      "searches": [
+        "s42-rilu-ana",
+        "s42-rilu-mental",
+        "s42-rilu-ox",
+        "s42-rilu-5ht"
+      ],
+      "basis": "另一項 RILUZOX-01 為試驗計畫，210 人為預計招募。",
+      "next_step": "取得該試驗實際結果再對照。"
+    },
+    "29045303": {
+      "searches": [
+        "s42-rilu-cyp"
+      ],
+      "basis": "PMC5679444 正文預覽控制 riluzole 劑量，無與有併用者最小平方法平均濃度各 79、164 ng/mL（p=0.035）。",
+      "next_step": "Europe PMC XML 回應 500，查原表與採血時點。",
+      "response_sha256": "4909715791f669d2c3c224102a1ca356d26a7de8fde094c354b346f46d370c3e",
+      "observed": "2027-01-01T04:48:34.962611+00:00",
+      "access": "preview"
+    },
+    "37036756": {
+      "searches": [
+        "s42-rilu-als",
+        "s42-rilu-cancer",
+        "s42-rilu-neuro"
+      ],
+      "basis": "PMC10085060 RESULTS / Pharmacokinetics 第 1 至 3 段僅見合用及既往研究對照。",
+      "next_step": "另需同期單用對照與個別採樣時間。",
+      "response_sha256": "09344ea7239f29e419cfe9364ef542e3b19f5685b65ec424107cdc6a1b26fcba",
+      "observed": "2027-01-01T04:47:23.966880+00:00",
+      "access": "preview",
+      "xml_sha256": "5458db00065810527feb73ba34f7545e65c57b212b8090c19ae5d7d99d993e62",
+      "pmc": "PMC10085060",
+      "xml_observed": "2027-01-01T04:49:13.472890+00:00"
+    },
+    "25081290": {
+      "searches": [
+        "s42-ranibiz",
+        "s42-ran-press"
+      ],
+      "basis": "隨機 24 人，立即與 30 分鐘結果不同。",
+      "next_step": "PMC4194342 XML 回應 500，追 ANCOVA 原表。",
+      "response_sha256": "06a841eb16e7946bdb725d523520f0c03153354d6f5c074c2f27cc4c810b15f2",
+      "observed": "2027-01-01T04:47:38.608390+00:00",
+      "access": "notice"
+    },
+    "27905340": {
+      "searches": [
+        "s42-ran-press",
+        "s42-ran-tim"
+      ],
+      "basis": "PMC5168919 Results 逐時眼壓與摘要對照，352 人各一眼。",
+      "next_step": "查隨機分派與遮盲細節。",
+      "response_sha256": "f4cbd9dad597f3132b314fe28344fb5e2a2b235cddfa0721ce4ba52668c05675",
+      "observed": "2027-01-01T04:47:40.180968+00:00",
+      "access": "preview",
+      "xml_sha256": "44d719694c17d2dd50903aeded6cf80da993c38545abd7b98ba91ff857bcef78",
+      "pmc": "PMC5168919",
+      "xml_observed": "2027-01-01T04:49:12.836890+00:00"
+    },
+    "20408074": {
+      "searches": [
+        "s42-ranibiz",
+        "s42-ran-press",
+        "s42-ran-tim"
+      ],
+      "basis": "固定複方對人工淚液，各 44 人。",
+      "next_step": "需獨立單方試驗才能拆分。",
+      "response_sha256": "359f8db1732ddb7e003dc9984b2857b96f7b16cbafec0b7d9fb59a5438b4fb4a",
+      "observed": "2027-01-01T04:47:56.327080+00:00",
+      "access": "notice"
+    },
+    "23161177": {
+      "searches": [
+        "s42-ranibiz",
+        "s42-ran-press",
+        "s42-ran-tim"
+      ],
+      "basis": "250 次 ranibizumab 注射，各組 50 次。與 PMID 22832030 的對照均值、acetazolamide 差值及三個 p 值相同，組數分母及藥品範圍不同。",
+      "next_step": "兩篇均暫不納入。核對中心、日期、樣本重疊、SD 與各藥分組。",
+      "response_sha256": "27360c6637f167731823fa54b634b486aad6902b601d804266ef58ea1df33759",
+      "observed": "2027-01-01T04:48:10.728383+00:00",
+      "access": "unavailable"
+    },
+    "22832030": {
+      "searches": [
+        "s42-ranibiz",
+        "s42-ran-press",
+        "s42-ran-tim"
+      ],
+      "basis": "210 次注射，合列 bevacizumab 或 ranibizumab。三次對照均值為 46.4、21.7、15.4 mmHg，離散量與 PMID 23161177 不同。",
+      "next_step": "追分藥人數及分析集，不能視為獨立重複驗證。",
+      "response_sha256": "c3ebab2b2fdc363c11b29801f93a5a8c926f6a920790a54f2591eb0c602bdb1c",
+      "observed": "2027-01-01T04:48:27.398290+00:00",
+      "access": "unavailable"
+    },
+    "23448557": {
+      "searches": [
+        "s42-ranibiz",
+        "s42-ran-flare",
+        "s42-ran-press",
+        "s42-ran-tim"
+      ],
+      "basis": "兩種固定複方，抗 VEGF 暴露混合，175 眼共 166 人。",
+      "next_step": "核對分藥與雙眼相關性分析。"
+    },
+    "7094972": {
+      "searches": [
+        "s42-follow-neomycin"
+      ],
+      "basis": "d-thyroxine 先後加用與血脂變化未區分各藥效應。",
+      "next_step": "追原表及對照，勿列為獨立交互作用。",
+      "response_sha256": "2d48639397261569f3c5390e51e4eb9895d880d72e1b3069ce97d42a724a9b8a",
+      "observed": "2027-01-01T04:49:23.121419+00:00",
+      "access": "unavailable"
+    }
+  }
+}

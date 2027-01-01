@@ -620,6 +620,46 @@ def trial_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
     papers = set(data["research"])
+    if papers & {"25081290", "20408074", "27905340"}:
+        warnings.append(
+            "研究的是玻璃體內注射後短期眼壓，可能涉及注射程序，不能推論藥物代謝交互作用或常規預防用藥。"
+        )
+        yield (
+            "TFDA · 衛部菌疫輸字第000990號 · 第 3、7 節",
+            "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第000990號",
+            "0daadc9afef1b1056e819ea99d11c471d1a0cb1abee641db13cabb4379d331e7",
+        )
+    if "20408074" in papers:
+        warnings.append(
+            "僅有 brimonidine 與 timolol 固定複方的比較，不能推定任一單方的效果。"
+        )
+    if "25081290" in papers:
+        warnings.append("立即眼壓差異未達顯著，30 分鐘結果不能取代主要終點。")
+    if "32607598" in papers:
+        warnings.append(
+            "52 人試驗未達招募目標，化療後四週與十二週分開解讀。PMID 31182448 為另一試驗計畫。"
+        )
+    if "37036756" in papers:
+        warnings.append("第一期合用資料僅與歷史資料比較，未設同期單用對照。")
+        yield (
+            "PMC10085060 · RESULTS · Pharmacokinetics",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10085060/",
+            "5458db00065810527feb73ba34f7545e65c57b212b8090c19ae5d7d99d993e62",
+        )
+    if "29045303" in papers:
+        warnings.append(
+            "非隨機合用。校正 riluzole 劑量後，無與有併用 fluvoxamine 的估計濃度為 79 與 164 ng/mL（p=0.035）。仿單第 7 節為 CYP1A2 體外推論，不能當作因果或個案歸因。"
+        )
+        yield (
+            "PubMed Search MCP · PMC5679444 · 正文預覽",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC5679444/",
+            "4909715791f669d2c3c224102a1ca356d26a7de8fde094c354b346f46d370c3e",
+        )
+        yield (
+            "TFDA · 衛署藥輸字第021905號 · 第 7 節",
+            "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021905號",
+            "92da630359085c86ab614d7f009e5bf2ce0924dc9c5ec9d7d1a246b5aa0d84e5",
+        )
     if "35697332" in papers:
         warnings.append(
             "NCT03577171 第 24 週 entecavir 谷濃度平均 0.411 與 0.408 ng/mL（13 與 12 人），第 12 週為 12 與 11 人。峰值樣本不足，未計算谷峰比。病毒量下降不能證明藥動等效。"

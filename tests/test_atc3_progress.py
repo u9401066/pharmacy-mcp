@@ -208,6 +208,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s38", ("s38", "s38b"), 25, 11),
         ("s39", ("s39", "s39b"), 40, 18),
         ("s41", ("s41b",), 33, 4),
+        ("s42", ("s42b",), 53, 8),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1725,4 +1726,51 @@ def test_s41_only_direct_entecavir_endpoints_score():
                 assert (
                     M["sha"](cache / "review" / f"s41-full-{pid}.json")
                     == r["response_sha256"]
+                )
+
+
+def test_s42_separate_protocols_cohorts_and_observations():
+    patch = READ(ROOT / "progress-114-s42b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 284, "at_least_3": 262}
+    assert patch["evidence"]["RILUZOLE"]["after"] == {
+        "levodopa": ["16758479"],
+        "apomorphine": ["15090933"],
+        "oxaliplatin": ["32607598"],
+    }
+    assert patch["evidence"]["RANIBIZUMAB"]["after"] == {
+        "acetazolamide": ["25081290"],
+        "brimonidine and timolol": ["20408074"],
+        "brinzolamide": ["27905340"],
+    }
+    access = READ(ROOT / "s42-access.json")
+    receipts = READ(ROOT / "s42-receipts.json")
+    assert M["sha"](ROOT / "s42-receipts.json") == access["receipts_sha256"]
+    assert {"31182448", "22832030", "23161177"} <= access["studies"].keys()
+    for pid, r in access["studies"].items():
+        assert (
+            r["next_step"]
+            and r["searches"]
+            and all(pid in receipts[key]["pmids"] for key in r["searches"])
+        )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            cache / "hits", READ(ROOT / "s42-intake.json"), receipts
+        ) == {
+            "ready": 53,
+            "excluded": 2,
+            "replaced": 2,
+            "zero_hits": 1,
+            "prior_pmids": 21,
+        }
+        for pid, r in access["studies"].items():
+            if "response_sha256" in r:
+                assert (
+                    M["sha"](cache / "review" / f"s42-full-{pid}.json")
+                    == r["response_sha256"]
+                )
+            if "xml_sha256" in r:
+                assert (
+                    M["sha"](cache / "review" / (r["pmc"] + ".xml")) == r["xml_sha256"]
                 )
