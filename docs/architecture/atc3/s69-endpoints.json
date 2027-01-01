@@ -1,0 +1,180 @@
+{
+  "scope": "endpoint_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "s69-artifacts.json": "3f4d2dd6f499223ea831c1211443a55a22254b0b199518e7d7ada551edae46ee",
+    "s68-access.json": "7f006384b460d8f106cfd09693195a65a4bb4a6dfeff6415f23699cae5411e20",
+    "s48-access.json": "d859a4144a4de29c9aafa6fd1869bfbab7235ae943a8dd7f673b3ef5fb8d6278",
+    "s62-labels.json": "3072bcc8d0a58ef19a1c3a374df246259964f4a9e27b136dab2d4d47f0853056",
+    "s68b-status.json": "d3642d22cd0be61696e5859912008d3761b0a00e88a08c9f492cc7e39d0c9d94",
+    "sweep-114-s68b.json": "5377a63fdec3314afef005f50a0ec96bb9ebf7e8f8306eaba13ddca2b19cd6bb"
+  },
+  "source": {
+    "21994424": {
+      "search": "s68-gl-acute",
+      "doi": "10.2337/dc11-1200",
+      "abstract_sha256": "4630c98b143b948c6ef417e54f275cf292d04b131e32e1343919fe551c6bd4ca",
+      "response": "s68-full-21994424.json",
+      "response_sha256": "2f08f0ecdcf1dc093f47c4402e05e09fa461d2ff011ab3ca70ad05b84d4c8915",
+      "observed": "2027-01-01T10:09:38.463469+00:00",
+      "access": "recovered",
+      "line_sha256": {
+        "37": "e69de6d598a17106c39d898a41f8ec9dd96eac2307f70c1913b1543c5b34dd1a",
+        "43": "00a2a783dd5d5d59539a4e0a5c7a04536b832fcda449f247661a3027a6326e20",
+        "61": "2e6e306d096936fba8ce4685ab06c0e058e61beb26963baf5ad24622ef5ae090"
+      }
+    },
+    "42708226": {
+      "search": "s34-fusidic-arms",
+      "doi": "10.1093/jac/dkag293",
+      "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+      "response": "s69-full-42708226.json",
+      "response_sha256": "f67bd5317bb33ebe6e68941ed32ea42ef7811ea4909a3fe9a13f0e619e381fce",
+      "observed": "2027-01-01T10:17:39.419968+00:00",
+      "access": "recovered",
+      "line_sha256": {
+        "23": "18c852879258f509cbded8898af8f82f75bd0c86f217d4b7b4fd508d53bb0055",
+        "67": "2a545ee43935103063d4c5d3bef61e7cb5ad4955baeb98f951e69eba8f920761",
+        "79": "d5f18b55564580db161abbf417684d174aba56813aad0c7d3d5f1f61ca71872d",
+        "85": "07446b99f2b95e35c55a5bc974b2d63555ed27decf5462f9451a5298d4779e05",
+        "89": "7cf27ab9cb6b7e54cf72fcdec859de8ed9331a7c970ed7c76ff60fa7b8d665de"
+      }
+    },
+    "27813241": {
+      "search": "s13-fusidic-acid",
+      "doi": "10.1111/bcp.13178",
+      "abstract_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831",
+      "response": "s69-full-27813241.json",
+      "response_sha256": "9c1610d1b7364b174668d7e5bffb0cb015d0844c9e82e569666d8688aeb964eb",
+      "observed": "2027-01-01T10:18:33.282463+00:00",
+      "access": "notice"
+    },
+    "27682068": {
+      "search": "s48-fus-pk",
+      "doi": "10.1093/cid/ciw665",
+      "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+      "response": "s48-full-27682068.json",
+      "response_sha256": "bee9396c26ada61ac5235c2849ff8596e6efebc8f0c95f72d9a085fafca338ef",
+      "observed": "2027-01-01T06:22:11.642000+00:00",
+      "access": "unavailable"
+    }
+  },
+  "glargine": {
+    "pmid": "21994424",
+    "randomized": 587,
+    "metformin_pct": 62,
+    "exclude_after_rescue": true,
+    "hypoglycemia": {
+      "week": 14,
+      "higher_than_placebo_mg": [
+        20,
+        40
+      ],
+      "p_lte": 0.01
+    },
+    "concurrent_glucose_lte_50_mg_dl": {
+      "arms": [
+        "placebo",
+        "10 mg",
+        "20 mg",
+        "30 mg",
+        "40 mg"
+      ],
+      "participants_pct": [
+        8,
+        15,
+        16,
+        15,
+        14
+      ],
+      "p": null
+    },
+    "next_step": "分組百分比並非事件次數，確認表 3 分母與低血糖定義。"
+  },
+  "antibiotics": {
+    "pair": [
+      "fusidic acid",
+      "rifampin"
+    ],
+    "status": "unresolved",
+    "product": {
+      "seat": "D06A-1",
+      "code": "AC49339321",
+      "form": "乳膏劑",
+      "section7": "no_information"
+    },
+    "studies": {
+      "27682068": {
+        "design": "隨機試驗，合用組藥動子集。無隨機單藥藥動對照。",
+        "pk_n": 6,
+        "analyte": "fusidic acid",
+        "week": 6,
+        "reference": "expected_exposure",
+        "below_expected_pct": [
+          40,
+          45
+        ],
+        "next_step": "取得原始 PK 表和預期暴露來源，不視為實測組間比。"
+      },
+      "27813241": {
+        "design": "回溯族群藥動，fusidic acid 為共變數。",
+        "n": 62,
+        "analyte": "rifampicin",
+        "rifampicin_mg": 300,
+        "doses_daily": 3,
+        "endpoint": "apparent_clearance",
+        "with_fusidic_acid": 5.1,
+        "without_fusidic_acid": 13.7,
+        "unit": null,
+        "next_step": "公開介面僅回傳不可取得通知。摘要的單位字元有歧義，核對原表、共變數與樣本分布。"
+      },
+      "42708226": {
+        "design": "前瞻開放試驗，隨機先給口服單一研究藥，首 24 小時仍用靜脈 β-內醯胺，之後停靜脈並加入另一藥。",
+        "first_drug_n": {
+          "fusidic acid": 4,
+          "rifampicin": 6
+        },
+        "fusidic_acid": {
+          "mg": 500,
+          "doses_daily": 3,
+          "samples": 96,
+          "type": "modeled_auc_tau",
+          "reference": "day_1",
+          "day_2": {
+            "ratio": 4.09,
+            "ci95": [
+              1.026,
+              25.641
+            ]
+          },
+          "steady_state": {
+            "ratio": 1.76,
+            "ci95": [
+              0.049,
+              34.918
+            ]
+          },
+          "mechanism": "模型提示自我抑制可抵銷後期誘導，穩態區間跨 1。"
+        },
+        "rifampicin": {
+          "mg": 300,
+          "doses_daily": 2,
+          "samples": 101,
+          "clearance": "no_significant_change"
+        },
+        "25_desacetyl_rifampicin": {
+          "samples": 96,
+          "clearance": "decreased",
+          "reported_inhibition": 0.376,
+          "ci95": [
+            0.165,
+            0.532
+          ],
+          "assumption": "模型假設原藥全數轉成此代謝物，作用機制未明。"
+        },
+        "next_step": "分開核對首藥序列、給藥頻率、模型與實測濃度，樣本少且個體差異大，不能排除交互作用。"
+      }
+    }
+  }
+}

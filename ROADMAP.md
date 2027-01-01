@@ -13,6 +13,8 @@ Updated: 2027-01-01
 
 [追溯 Requip 和 Lexapro](docs/atc3.md#s60b) 共四篇。續查 levodopa 峰值估計量、theophylline 單位及 escitalopram 鹽型。
 
+[兩份原文已取回](docs/atc3.md#s69)。續查 27682068 的預期暴露基準及 27813241 的清除率單位。
+
 [重查舊文獻](docs/atc3.md#s68b)新增 insulin glargine 第三位研究夥伴。接續核對同種胰島素、相同餐食規則的 pramlintide 對照。
 
 [已核對同證號 18 份檔案](docs/atc3.md#s67)。待查主管機關更正紀錄與各版核定依據。

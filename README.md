@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Compare three fusidic acid and rifampicin studies](docs/atc3.md#s69). Check the reference period, dosing frequency and measured compound before comparing estimates. The oral findings do not establish effects for the Taiwan cream.
+
 [Recheck a previous PubMed hit](docs/atc3.md#s68b) with `insulin glargine` and `mk-0941`. A 587-person trial found more hypoglycemia at some doses. The Taiwanese product and strength remain unverified for this trial.
 
 [Trace the conflicting strengths](docs/atc3.md#s67) to two insert PDFs and the 6 g label using the artwork identifiers in `strength_conflicts[].history`. The effective date remains unknown.

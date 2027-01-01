@@ -2318,3 +2318,26 @@ uv run python scripts/atc3_recheck_delta.py "$d/sweep-114-s66b.json" "$d/sweep-1
 - [38906614](https://pubmed.ncbi.nlm.nih.gov/38906614/) 的主比較同時更動 pramlintide 與餐食計算方法。追查同為簡化餐食的兩組與胰島素調量。
 - [6388585](https://pubmed.ncbi.nlm.nih.gov/6388585/) 未取得正文，需分組局部事件。摘要所述合劑療效不能代替風險比較。
 - [641749](https://pubmed.ncbi.nlm.nih.gov/641749/) 的 griseofulvin 變化依大鼠試驗製劑而異。[10599028](https://pubmed.ncbi.nlm.nih.gov/10599028/) 的單次與重複處理可能有不同方向，含大鼠肝微粒體資料。另找人體直接研究。
+
+## s69
+
+### 口服 fusidic acid 與 rifampicin 的結果為何不同？
+
+[逐項紀錄](architecture/atc3/s69-endpoints.json)保留三種不同的比較方式。結果仍未解，未新增計分藥對。D06A-1 的 AC49339321 是乳膏，台灣第 7 節缺資訊，不從口服研究推論。
+
+| 研究 | 比較基準 | 發現與限制 |
+| --- | --- | --- |
+| [27682068](https://pubmed.ncbi.nlm.nih.gov/27682068/) | 口服合用組藥動子集 6 人，第六週對預期值 | Fusidic acid 暴露低 40–45%。未取得原始 PK 表，缺隨機單藥藥動對照，追預期值來源。 |
+| [27813241](https://pubmed.ncbi.nlm.nih.gov/27813241/) | 回溯 62 人，rifampicin 300 mg 每日三次，有無合用 fusidic acid | 模型中 rifampicin 表觀清除率分別為 5.1 和 13.7。摘要單位有歧義，待核原表。取文工具回傳可取得旗標，實際正文只有存取限制通知。 |
+| [42708226](https://pmc.ncbi.nlm.nih.gov/articles/PMC13550937/) | 10 人隨機分先後，4 人先用 fusidic acid，6 人先用 rifampicin。首日另有靜脈 β-內醯胺，24 小時後停靜脈並加入第二藥。口服分別為 500 mg 每日三次、300 mg 每日兩次 | 相對第一天，模型估計 fusidic acid 穩態 AUCτ 比 1.76（95% CI 0.049–34.918）。自我抑制可能抵銷誘導。Rifampicin 清除率未見顯著改變，25-desacetyl rifampicin 清除率降低。模型假設原藥全數轉為此代謝物。 |
+
+首藥次序、劑量頻率、合用背景、模型與分析物均影響解讀。十人試驗的 96、101、96 是三種分析物的採樣數，不能當作人數。不能推定合用安全。臨床條件與原始表仍有缺口，本輪未用模型補值。
+
+[兩份完整文字收件](architecture/atc3/s69-artifacts.json)以 PubMed Search MCP 的 read_session 從截短的預覽取回。另含 [21994424](#s68b) 的研究方法與低血糖結果。僅保存雜湊、行號及結構化讀值，無新增論文計數。以下示範從已有本機收件選取新批，或按凍結清單重播。
+
+```sh
+c=.cache/atc3/review
+d=docs/architecture/atc3
+uv run python scripts/atc3_artifacts.py "$c" "$d/sweep-114-s68b.json" --preview s68-full-21994424.json --preview s69-full-42708226.json
+uv run python scripts/atc3_artifacts.py "$c" "$d/sweep-114-s68b.json" --existing "$d/s69-artifacts.json"
+```

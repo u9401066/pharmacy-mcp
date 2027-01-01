@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[對照 fusidic acid 與 rifampicin 的三篇研究](docs/atc3.md#s69)，可查各自的比較基準、給藥頻率與代謝物。保留口服研究差異，勿外推至乳膏。
+
 查 `insulin glargine` 與 `mk-0941`，可見[重查舊文獻找回的 587 人試驗](docs/atc3.md#s68b)。部分劑量組低血糖較多，不能套用至台灣特定濃度。
 
 用 `strength_conflicts[].history` 的稿號[回查兩版仿單與 6 g 外盒](docs/atc3.md#s67)。核定含量及生效日仍待確認。

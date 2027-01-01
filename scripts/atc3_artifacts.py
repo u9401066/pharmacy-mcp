@@ -80,7 +80,10 @@ def capture_plan(cache, files=None):
         doc = read(cache / name)
         if not name.endswith("-" + doc["identifiers"]["pmid"] + ".json"):
             raise ValueError("Wrong PMID")
-        groups.setdefault(identify(doc), []).append(name)
+        items = groups.setdefault(identify(doc), [])
+        if name in items:
+            raise ValueError("Duplicate preview")
+        items.append(name)
     return groups
 
 
@@ -175,7 +178,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
     parser.add_argument("sweep", type=Path)
-    parser.add_argument(
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--preview",
+        action="append",
+        help="Select a captured preview by basename. Repeat to freeze only this batch.",
+    )
+    selection.add_argument(
         "--existing", type=Path, help="Limit replay to these frozen previews"
     )
     parser.add_argument(
@@ -188,7 +197,7 @@ if __name__ == "__main__":
             f for row in read(args.existing)["papers"].values() for f in row["previews"]
         )
         if args.existing
-        else None
+        else args.preview
     )
     plan = capture_plan(args.cache, files)
     if args.retrieve:

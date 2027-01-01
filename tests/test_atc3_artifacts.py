@@ -119,3 +119,73 @@ def test_replay_including_source_table():
             )
         ]
         assert "".join(map(str, values + row["ci90_pct"])) in line
+
+
+def test_no_credit_for_incompatible_comparisons():
+    report = M["read"](DATA / "s69-endpoints.json")
+    for name, digest in report["inputs"].items():
+        assert M["sha"](DATA / name) == digest
+    assert report["credit"] is False and report["clinical_transfer"] is False
+    studies = report["antibiotics"]["studies"]
+    assert report["antibiotics"]["status"] == "unresolved"
+    assert studies["27682068"]["reference"] == "expected_exposure"
+    assert studies["27813241"]["doses_daily"] == 3
+    assert report["source"]["27813241"]["access"] == "notice"
+    assert report["source"]["27682068"]["access"] == "unavailable"
+    new = studies["42708226"]
+    assert sum(new["first_drug_n"].values()) == 10
+    assert new["rifampicin"]["doses_daily"] == 2
+    assert new["rifampicin"]["clearance"] == "no_significant_change"
+    assert new["25_desacetyl_rifampicin"]["clearance"] == "decreased"
+    assert new["fusidic_acid"]["reference"] == "day_1"
+    lo, hi = new["fusidic_acid"]["steady_state"]["ci95"]
+    assert lo < 1 < hi
+    assert report["glargine"]["concurrent_glucose_lte_50_mg_dl"]["p"] is None
+    assert report["glargine"]["exclude_after_rescue"]
+    label = M["read"](DATA / "s62-labels.json")["records"]["D06A-1"]
+    assert label["code"] == "AC49339321" and label["form"] == "乳膏劑"
+    assert label["captures"][0]["status"] == "no_information"
+
+
+@pytest.mark.skipif(
+    not os.getenv("PHARMACY_ATC3_CAPTURE_DIR"), reason="local session captures"
+)
+def test_selected_recovery_and_original_lines():
+    cache = Path(os.environ["PHARMACY_ATC3_CAPTURE_DIR"]) / "review"
+    frozen = M["read"](DATA / "s69-artifacts.json")
+    files = ["s68-full-21994424.json", "s69-full-42708226.json"]
+    with pytest.raises(ValueError, match="Duplicate"):
+        M["capture_plan"](cache, files * 2)
+    with pytest.raises(ValueError, match="Unexpected"):
+        M["capture_plan"](cache, ["../" + files[0]])
+    sweep = DATA / "sweep-114-s68b.json"
+    ledger = M["index"](cache, sweep, M["capture_plan"](cache, files))
+    assert M["replay"](ledger, frozen) == frozen
+    sources = M["read"](DATA / "s69-endpoints.json")["source"]
+    pending = M["read"](DATA / "s68b-status.json")["pending"]
+    queue = M["read"](sweep)
+    for pid, row in sources.items():
+        assert pid not in pending and pid not in queue["conflicts"]
+        preview = cache / row["response"]
+        assert M["sha"](preview) == row["response_sha256"]
+        assert M["read"](preview)["identifiers"]["pmid"] == pid
+        group = row["search"].split("-")[0] + "-receipts.json"
+        assert M["sha"](DATA / group) == queue["receipts"][group]
+        receipt = M["read"](DATA / group)[row["search"]]
+        (article,) = [
+            a
+            for a in M["M"]["verified_articles"](receipt, cache.parent)
+            if a["pmid"] == pid
+        ]
+        assert (
+            hashlib.sha256(article["abstract"].encode()).hexdigest()
+            == row["abstract_sha256"]
+        )
+        if row["access"] == "recovered":
+            inline = M["read"](preview)
+            uid = M["identify"](inline)
+            lines = M["verify"](
+                inline, M["read"](cache / ("s56-read-" + uid + ".json"))
+            )["content"].splitlines()
+            for i, digest in row["line_sha256"].items():
+                assert hashlib.sha256(lines[int(i) - 1].encode()).hexdigest() == digest
