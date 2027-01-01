@@ -1,0 +1,286 @@
+{
+  "scope": "section_7_reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s57b",
+  "patch_sha256": "fd0e3617744dc2ee6a22739f6fd973894bb1282443d118d39cb69715eca41d8c",
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "remaining": 176,
+  "selected": 8,
+  "without_link": 0,
+  "with_mentions": 6,
+  "statuses": {
+    "html_section_7": 7,
+    "check_sections": 1
+  },
+  "records": {
+    "C01E-2": {
+      "name": "IVABRADINE HYDROCHLORIDE",
+      "code": "BC26097100",
+      "permit": "衛部藥輸字第026097號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "23e0c6567f627a5ad313959bb323422e1da9d1fda64afd6a2bf78cbb991a14bd",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026097號",
+          "observed": "2027-01-01T08:58:01.459249+00:00",
+          "code": "200",
+          "sha256": "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280",
+          "status": "html_section_7",
+          "sections": {
+            "1": "28736042898317216b25e5cd7bc49d6cf85b4bd5a971d33f12cab34eaf6ec42a",
+            "3": "30f3afd75480e8d35e3db8294ad73e328b9e45369b844dc7d301e3143c8cc00c",
+            "7": "7fffd76bfb89c8993e9fd3f5c47adf0890abd59bb75395a8bf40ff334774a056"
+          },
+          "mentions": [
+            "amiodarone",
+            "amlodipine",
+            "angiotensin ii",
+            "aspirin",
+            "clarithromycin",
+            "digoxin",
+            "diltiazem",
+            "erythromycin",
+            "fluconazole",
+            "itraconazole",
+            "ketoconazole",
+            "lansoprazole",
+            "mefloquine",
+            "nefazodone",
+            "nelfinavir",
+            "omeprazole",
+            "phenytoin",
+            "quinidine",
+            "rifampin",
+            "ritonavir",
+            "sildenafil",
+            "simvastatin",
+            "verapamil",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "L01X-2": {
+      "name": "ANAGRELIDE HCL",
+      "code": "VC00007100",
+      "permit": "衛署罕藥輸字第000007號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "bd5f44e764eb67bb14e41d0f88c53f8fbe900e73fb1a1e5f6ccdfde421533fd0",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000007號",
+          "observed": "2027-01-01T08:58:06.035500+00:00",
+          "code": "200",
+          "sha256": "f77c99c7071d8be73f0737f1e3077320f16ea236ffabb1f3a1a34ebdeb440136",
+          "status": "html_section_7",
+          "sections": {
+            "1": "0be88d12743847d4001e380a0c5b270890c3252914fa24192d3cd0364cfbd459",
+            "3": "fc560ae0a5ca4366d76a251a66859f64ad0404fdb3dae389e651297cf3abd93e",
+            "7": "575ea4851d2606a04e448cf2b239cfd0941b5447c81b5a36d252b7346a7b36c2"
+          },
+          "mentions": [
+            "amiodarone",
+            "aspirin",
+            "chloroquine",
+            "ciprofloxacin",
+            "clarithromycin",
+            "fluvoxamine",
+            "omeprazole",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "M03A-2": {
+      "name": "CISATRACURIUM BESYLATE",
+      "code": "BC22770221",
+      "permit": "衛署藥輸字第022770號",
+      "identity": "concordant_fields",
+      "form": "注射液劑",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "889e54209fc94c06a858fdb5fa603463bf05e63f9d9376e914698556f0621c7d",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022770號",
+          "observed": "2027-01-01T06:04:35.161784+00:00",
+          "code": "200",
+          "sha256": "d8b050126ba8fbf3e495c74e21c69bf3cda9f5fa6592be7f3ef212d91b0c2ac5",
+          "status": "html_section_7",
+          "sections": {
+            "1": "30afd024b2b5968b380759fda347fc7489b41cdfd851608fc5a10aa362e4afd6",
+            "3": "0f029c6e21161de1b2a0aaa819c4cb47ac6acf76b9e8344900805b480e0c2e36",
+            "7": "ff03b79dc1495b39b334f66719dc00e012d6ee1f531db1439e05a30f9be8a779"
+          },
+          "mentions": [
+            "acetazolamide",
+            "carbamazepine",
+            "chloroquine",
+            "chlorpromazine",
+            "clindamycin",
+            "enflurane",
+            "furosemide",
+            "lidocaine",
+            "mannitol",
+            "phenytoin",
+            "propranolol",
+            "quinidine"
+          ]
+        }
+      ]
+    },
+    "N04B-3": {
+      "name": "ROPINIROLE HYDROCHLORIDE",
+      "code": "BC22882100",
+      "permit": "衛署藥輸字第022882號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "fa63e4b9c36c199971476e7923841ea1bc24597d6d6802bf207d4d612cb0a8ab",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022882號",
+          "observed": "2027-01-01T08:58:10.387111+00:00",
+          "code": "200",
+          "sha256": "4b77c5bddf972994433fbdc37a44dfa20803d5c654726579e5f926b87930085d",
+          "status": "html_section_7",
+          "sections": {
+            "1": "aa1886e4e9f63eb157fc8796d7752a0559adf070feb3da5ffe219c08554f302f",
+            "3": "ef87e15ed134050f0682d12734e75ce2d92b293d8b8f79c8345329be3f8a9896",
+            "7": "ab1ab429f1aad2bbe51f9961bf35ac85f80ed24dc97a53c1657db570a8ce88ef"
+          },
+          "mentions": [
+            "ciprofloxacin",
+            "digoxin",
+            "domperidone",
+            "dopamine",
+            "fluvoxamine",
+            "metoclopramide",
+            "sulpiride",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "N06A-2": {
+      "name": "ESCITALOPRAM (AS OXALATE)",
+      "code": "AA49629100",
+      "permit": "衛署藥製字第049629號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "af8968fbc98fe86f27ae09e6e84ffd4a6daa1581bb2c6248603e0ded062bc9d2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049629號",
+          "observed": "2027-01-01T08:58:14.911232+00:00",
+          "code": "200",
+          "sha256": "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235",
+          "status": "html_section_7",
+          "sections": {
+            "1": "046828726788096885377cd791ac7cb471272ee31ac7e163b07c522ade873c95",
+            "3": "89ad189292dc28b9467c9a1c6b8ab13affd45995b8e5befcfd9a17c9f3790cb4",
+            "7": "651c77d85975d6a59e6feee4a50872ced3bc312aa6c1140421e6f904446f5cf3"
+          },
+          "mentions": [
+            "bupropion",
+            "cimetidine",
+            "citalopram",
+            "desipramine",
+            "fluoxetine",
+            "fluvoxamine",
+            "lansoprazole",
+            "lithium",
+            "mefloquine",
+            "metoprolol",
+            "omeprazole",
+            "propafenone",
+            "risperidone",
+            "selegiline",
+            "sumatriptan",
+            "tramadol"
+          ]
+        }
+      ]
+    },
+    "N07A-2": {
+      "name": "PILOCARPINE HCL",
+      "code": "BC23548100",
+      "permit": "衛署藥輸字第023548號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "879abb91d458093c7553e934f7a7e3c0a2554735ac4af6099a92546851b06e1b",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023548號",
+          "observed": "2027-01-01T08:58:19.584499+00:00",
+          "code": "200",
+          "sha256": "62a16bbb8f6a2363c9e361ce5af8db91411c31befd307fde2e8f2feb6bc724fa",
+          "status": "html_section_7",
+          "sections": {
+            "1": "93e3a3737234c3141bbbb08f7bef6cba7333df660f05f2f5223e9b6ce4e406a7",
+            "3": "b351698a5671a7131ceff6c0e4c3ae8adf66c5cf4a8394a5160c3e232c9051a9",
+            "7": "d51d8d280dcd99b4cbffe4ebe1003f15ad28e988f05ae5b6f5c66efb995c97fe"
+          },
+          "mentions": [
+            "atropine",
+            "ibuprofen",
+            "levothyroxine",
+            "medroxyprogesterone acetate",
+            "methotrexate",
+            "naproxen",
+            "omeprazole",
+            "prednisone"
+          ]
+        }
+      ]
+    },
+    "R05C-2": {
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "code": "AB318961G0",
+      "permit": "衛署藥製字第031896號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "c0563c4cbe49424058c9bcbad117a4c7be3ceb501b9a152a8f77406c794b6b7a",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031896號",
+          "observed": "2027-01-01T08:58:23.617603+00:00",
+          "code": "200",
+          "sha256": "39ad6e04b34f2bcb68ba8495dbb0eceea5f8b1f128a632b0452bda69d0342c1b",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a43d1f8a22a19c86f6c6516da7068c8a029c7599857d1b40db48b73a57ebf05c",
+            "3": "0b0a7032847468611bb3e1eb56e01eda5820b24b31da7d6848348b2e3abc3eb1",
+            "7": "702a5faff0a6ff0b66dbf3b06833e6946b4ae50def6abaa5f6f57c22fc4a9429"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "R05C-3": {
+      "name": "BROMHEXINE HCL",
+      "code": "A009038100",
+      "permit": "衛署藥製字第009038號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "0a4bc7d58f28d6c0a67df64b18f60ab4cd76546fdc8ccf24426294d3435a45b7",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009038號",
+          "observed": "2027-01-01T08:58:27.199046+00:00",
+          "code": "200",
+          "sha256": "e0b246d8dd38d76270e5e7b051bde01ec9702528feb22672ed1f89f801283403",
+          "status": "check_sections"
+        }
+      ]
+    }
+  }
+}

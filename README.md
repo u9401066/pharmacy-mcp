@@ -26,6 +26,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 [Review candidate methods once per PMID](docs/atc3.md#s45-methods). Use [abstract overlap checks](docs/atc3.md#s46-overlap) to flag possible repeat reports across different PMIDs before counting independent studies. The offline queue checks cached responses and flags conflicting identifiers. Drug names in a search plan do not establish ingredient identity.
 
+[Find search terms in Taiwan inserts](docs/atc3.md#s58) even when a Latin drug name touches Chinese text. A mention may describe background therapy, a warning or a negative study.
+
 Try `duloxetine` with `desipramine` or `paroxetine`. The [affected drug changes](docs/atc3.md#s57-names) between the two studies. Read `name_match` to see the salt spelling used for this pair.
 
 [Check each trial arm](docs/atc3.md#s57) against the registry and the FDA review. For posaconazole, the trial enrolled 23 people, the reported cohort had 17 and the exposure estimates used 16.

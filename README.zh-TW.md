@@ -24,6 +24,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [按 PMID 去重核讀研究方法](docs/atc3.md#s45-methods)。可加用[摘要重疊檢查](docs/atc3.md#s46-overlap)，先辨識不同 PMID 可能重複報告同批受試者的情形。離線清單會辨識既有預覽、取文限制及編號衝突。搜尋用詞不會建立成分別名。
 
+[從台灣仿單找文獻檢索詞](docs/atc3.md#s58)。即使中文緊接英文藥名，也能找到第 7 節線索。提及可能只是背景用藥或警示。
+
 用 `duloxetine` 分別查 `desipramine` 和 `paroxetine`，兩組的[受影響藥不同](docs/atc3.md#s57-names)。可從 `name_match` 查看這組研究對應的鹽型。
 
 [逐組核對試驗登錄及 FDA 審查](docs/atc3.md#s57)。Posaconazole 試驗登錄 23 人，論文研究組 17 人，暴露量分析 16 人。

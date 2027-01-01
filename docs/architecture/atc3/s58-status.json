@@ -1,0 +1,46 @@
+{
+  "scope": "publication_status_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "receipt_files": [
+    "822e6ec2dce4444ced3dc9809f02f8cc9d1e7ad8c797418dcdb90ef9ab3f4d80"
+  ],
+  "counts": {
+    "searches": 23,
+    "pmids": 466,
+    "flagged": 2
+  },
+  "pending": {
+    "32205204": {
+      "s58-hchloro": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1016/j.ijantimicag.2020.105949",
+        "title_sha256": "4e744657a26b42eb9addf8ab72487f7b708d26ab1e2889ca1b4aa2154cd51c08",
+        "receipt_sha256": "e440590d7986f91bb2aa0174f89a7d17e81518d270d5fa798da350119cea93ae",
+        "observed": "2027-01-01"
+      }
+    },
+    "36034961": {
+      "s58-bhex": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1155/2022/2604114",
+        "title_sha256": "b845a1a26bb7c64acfcbe944dee800460ffd992b205528ba066aaa75bc4c53e8",
+        "receipt_sha256": "a79497ee657c3407d51f9c655230076f62d011e6f52c03e169736df0e5a46d44",
+        "observed": "2027-01-01"
+      },
+      "s58-ambrox": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1155/2022/2604114",
+        "title_sha256": "b845a1a26bb7c64acfcbe944dee800460ffd992b205528ba066aaa75bc4c53e8",
+        "receipt_sha256": "bf0574d96b948c90bc5e8559b9537e297ce73fc243edc46a47f7ea0b60a617cb",
+        "observed": "2027-01-01"
+      }
+    }
+  }
+}

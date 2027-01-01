@@ -2103,3 +2103,20 @@ python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s55b.json" --e
 | `duloxetine`、`duloxetine hcl`、`duloxetine hydrochloride`、`duloxetine (hydrochloride)` | `duloxetine( hydrochloride)` |
 
 `name_match` 記錄輸入欄位、對應研究、台灣藥證、第 1 節雜湊及 `clinical_transfer=false`。例如 `duloxetine` 加 `desipramine` 查後者暴露，加 `paroxetine` 查前者暴露，原先的 CYP 路徑保留。加 `warfarin` 時不套用此規則。不得據此確認使用者的產品、規格或將鹽型換算成劑量。
+
+## s58
+
+2027-01-01。先[核對八席代表仿單](architecture/atc3/s58-labels.json)，再用第 7 節提及的藥名擴查試驗。未達標的 176 席可提前安排取文，不必等每席已有三位夥伴。這批七份可定位交互作用章節，其中六份有詞彙命中。R05C-3 章節待核，R05C-2 沒有命中已知詞，均不能推定安全。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_label_leads.py "$d/progress-114-s57b.json" .cache/atc3/pklabels N06A-2 C01E-2 M03A-2 N04B-3 N07A-2 L01X-2 R05C-2 R05C-3
+```
+
+原件檔名按席次與排序後第幾份連結組合，例如 `N04B-3-1.raw` 和同名 `.json` 收件。核對網址、證號、收件時間、內容雜湊及第 1、3、7 節。英文詞兩側可緊接中文。詞表取自凍結圖譜及本批三個補充名稱，排除本身、既有及爭議夥伴。類別、受體、複方成分與同時用藥可能被命中，必須人工確認兩藥實際給藥、有無對照及方向。PDF 只記雜湊，錯誤頁及逾時另列。
+
+[本批收件](architecture/atc3/s58-receipts.json)有 23 組查詢，依指定上限取頁，不宣稱窮盡。[四篇已有研究紀錄](architecture/atc3/s58-intake.json)，共 466 個不同 PMID。[出版核對](architecture/atc3/s58-status.json)隔離 32205204 和 36034961 兩篇撤稿。保留[九篇摘要與取文限制](architecture/atc3/s58-access.json)，未變動 283/459。
+
+- 9849281 的等效線分析和 14693597 的序列給藥研究不能混算。16988209 與 22765768 的 ivabradine 鹽型及製劑仍待核。
+- 7196243 為大鼠、22050700 為犬。1342582 使用固定比例眼藥水，不能外推至 BC23548100 口服錠。4066084 的支氣管及血清濃度比不能代替臨床療效。
+- BC22882100 仿單列 digoxin、theophylline 和 domperidone，須分開評估藥動、姿勢症狀與泌乳素。1683559 的研究用藥代號未完整對上，不憑仿單提及計分。

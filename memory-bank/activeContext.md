@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s58 仿單線索
+
+[八席試跑](../docs/atc3.md#s58)見 s58-labels.json。以 s57b 為基準，續查 .cache/atc3/s59labels。N04B-3 先核 digoxin、theophylline 和 domperidone，留意研究代號後綴。N06A-2 勿將消旋混合物試驗套入單一異構物。
+
 ## 2027-01-01 s57 配對名稱
 
 [八種精確寫法](../docs/atc3.md#s57-names)限指定夥伴，保留既有 CYP 角色。單獨查詢或未解配對不擴張，維持 283/459。追 s58 的 23 組檢索與兩個出版警訊。
