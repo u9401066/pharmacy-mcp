@@ -104,6 +104,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s98b", "s96b", 324, 303, 194, 1192),
         ("s99b", "s98b", 324, 304, 194, 1195),
         ("t01b", "s99b", 326, 305, 194, 1199),
+        ("t03b", "t01b", 329, 305, 194, 1208),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -1045,4 +1046,62 @@ def test_t01_ambroxol_routes_and_source_holds():
             assert (
                 gate["sha"](Path(folder) / "review" / f"t01-full-{pid}.json")
                 == item["response_sha256"]
+            )
+
+
+def test_t03_registry_terms_and_discordant_outcomes_replay():
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    read = gate["read"]
+    d = M["DATA"]
+    preflight = d / "t03all-preflight.json"
+    report = read(preflight)
+    access = read(d / "t03-access.json")
+    assert access["scope"] == "review_only"
+    assert access["receipts_sha256"] == gate["sha"](d / "t03all-receipts.json")
+    assert access["studies"]["30618488"]["access"] == "preview"
+    assert access["studies"]["21931583"]["access"] == "unavailable"
+    for tag in ("t03a", "t03b"):
+        packet = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json")
+        for decision in packet["decisions"]:
+            gate["check_selection"](report, decision)
+    data = read(d / "progress-114-t03b.json")["evidence"]
+    assert not data["NYSTATIN"]["after"]
+    assert set(data["NYSTATIN"]["held"]["warfarin"]) == {
+        "27901310",
+        "33176127",
+        "21332566",
+    }
+    assert data["IRON (HYDROXIDE POLYMALTOSE COMPLEX)"]["after"] == {
+        "tetracycline": ["17691587", "17691588"],
+        "aluminum hydroxide": ["17691589"],
+    }
+    assert data["IRON (POLYSACCHARIDE COMPLEX)"]["after"] == {
+        "mycophenolate mofetil": ["17723081"]
+    }
+    matches = [
+        v["name_match"]
+        for v in data.values()
+        if v.get("name_match", {}).get("abstract_term")
+    ]
+    assert {v["pmid"] for v in matches} == {"7352851", "17691589", "17723081"}
+    for link in matches:
+        assert (
+            report["records"][link["pmid"]]["abstract_sha256"]
+            == link["abstract_sha256"]
+        )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        gate["replay"](cache, preflight)
+        progress = runpy.run_path(str(ROOT / "scripts/atc3_progress.py"))
+        receipts = read(d / "t03all-receipts.json")
+        for link in matches:
+            pid = link["pmid"]
+            article = progress["abstract"](
+                receipts, cache, report["records"][pid]["current"][0], pid
+            )
+            assert link["abstract_term"] in article["abstract"].casefold()
+        for pid, row in access["studies"].items():
+            assert (
+                gate["sha"](cache / "review" / f"t03-full-{pid}.json")
+                == row["response_sha256"]
             )

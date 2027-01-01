@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate iron absorption endpoints and preserve discordant INR observations](docs/atc3.md#t03b). Evidence 2027.1.1.56 adds nine studies and seven pairs. Coverage at one partner rises from 326 to 329 of 459 slots. Three-partner coverage stays at 305.
+
 - [Select prior pages for one-partner gaps across updates](docs/atc3.md#t02) and identify ex vivo viability markers. All 103 new leads retain a disposition. No new coverage from case reports or assays.
 
 - [Separate oral and nebulized ambroxol studies](docs/atc3.md#t01b) and flag concentrations below detection in both query directions. Evidence 2027.1.1.55 covers 305/459 slots. Check search length before collection and retain complete queries up to 2,048 characters.

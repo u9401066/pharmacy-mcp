@@ -1,0 +1,168 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "4e7ed9698e653dc2d1e08dd6f5c087f745d85aa084ecab20758dd30ea3e944f6",
+  "studies": {
+    "21918658": {
+      "searches": [
+        "t03-rhab"
+      ],
+      "basis": "PMC3029458 重取未得正文。Fusidic acid、atorvastatin 和其他用藥重疊的病例。",
+      "next_step": "查個案停藥時程、共用藥與後續檢驗，不計獨立對照。",
+      "response_sha256": "880751e4cfbf0cbcf432afcb0333099124422bb9e55658bd0c2397280ab4590c",
+      "observed": "2027-01-01T14:58:42.163677+00:00",
+      "access": "unavailable"
+    },
+    "21931583": {
+      "searches": [
+        "t03-stat",
+        "t03-rhab"
+      ],
+      "basis": "PMC3027476 重取未得正文。合用 simvastatin 的個案。",
+      "next_step": "核實是否直接測量藥物排泄或僅提出解釋。",
+      "response_sha256": "ffdd117c69bbd23a308697ec0ed30188a4ecafbad87671877f0a0bc9b88d92d2",
+      "observed": "2027-01-01T14:59:38.709405+00:00",
+      "access": "unavailable"
+    },
+    "30618488": {
+      "searches": [
+        "t03-stat",
+        "t03-rhab"
+      ],
+      "basis": "PMC6299330 摘要稱獨立因子。結果段與討論段指出 47 例肌病和 3,871 名對照中對照無 fusidic acid 暴露，原模型無法分析該項。另行估算 OR 1,002，95% CI 54.55–18,410。病例中有 clindamycin 者也全用 fusidic acid。",
+      "next_step": "查表 2、表 4 的計數與零格處理。不能作為已調整的個別 statin 效應、發生率或外用藥推論。",
+      "response_sha256": "76d55256fce29ba6fccce019eb379cc81e5787c450b9d570399b66394e1bdcbf",
+      "observed": "2027-01-01T15:03:11.029674+00:00",
+      "access": "preview"
+    },
+    "17691587": {
+      "searches": [
+        "t03-iron",
+        "t03-ipc",
+        "t03-mma"
+      ],
+      "basis": "四環黴素 HCl 500 mg，紅血球攝鐵結果。",
+      "next_step": "核元素鐵劑量、族群重疊與攝取值。",
+      "response_sha256": "6646dbff2ebb111af2478b68c31e38d55c02216f9c60b40816e1b94346aa44b4",
+      "observed": "2027-01-01T15:00:31.354769+00:00",
+      "access": "unavailable"
+    },
+    "17691588": {
+      "searches": [
+        "t03-iron",
+        "t03-ipc",
+        "t03-mma"
+      ],
+      "basis": "原 r8 的四環黴素吸收速率。",
+      "next_step": "核製劑鹽型、鐵劑劑量及暴露比。",
+      "response_sha256": "ce7b26f5c20d55bf5981d6a1818be31db666547d29dd8da827f34b61b32b3886",
+      "observed": "2027-01-01T15:01:09.079211+00:00",
+      "access": "unavailable"
+    },
+    "17691589": {
+      "searches": [
+        "t03-iron",
+        "t03-ipc",
+        "t03-mma"
+      ],
+      "basis": "口服氫氧化鋁 600 mg，未見紅血球攝鐵差異。",
+      "next_step": "查原表及與 17691587 的樣本重疊，勿外推其他鐵劑。",
+      "response_sha256": "1acc13a334110488b31a25767f8f412a3fb0df3e71007b345c9e0edf31e18443",
+      "observed": "2027-01-01T15:01:43.212673+00:00",
+      "access": "unavailable"
+    },
+    "17723081": {
+      "searches": [
+        "t03-iron",
+        "t03-pic-r"
+      ],
+      "basis": "兩種鐵劑的對照值不同，量測活性代謝物。",
+      "next_step": "核各臂人數、順序及 AUC 單位。",
+      "response_sha256": "fafb9e9d1924092a2f85ff8eb83b01e433869495048a49ad5f7a858573ed3611",
+      "observed": "2027-01-01T15:02:30.225402+00:00",
+      "access": "notice"
+    },
+    "7352851": {
+      "searches": [
+        "t03-tri",
+        "t03-chlor"
+      ],
+      "basis": "摘要明列 trihexyphenidyl hydrochloride 和安慰劑交叉。",
+      "next_step": "核 chlorpromazine 濃度數值、給藥時序和洗脫。",
+      "response_sha256": "0b6bc1dab128a52cb4b69fc9f0ff1bd3b841506f501dd2ac640964bb563710f6",
+      "observed": "2027-01-01T15:02:35.497439+00:00",
+      "access": "notice"
+    },
+    "9108644": {
+      "searches": [
+        "t03-chlor"
+      ],
+      "basis": "摘要只有 trihexyphenidyl，加用前後測 bromperidol 及還原代謝物。",
+      "next_step": "待查鹽型及無洗脫的影響，不移至 N04A-1。",
+      "response_sha256": "4b989fc5f843dfe97c9b38f77b0b9b4b9e2fd836d242da33a4126d7efc5aff25",
+      "observed": "2027-01-01T15:03:46.578894+00:00",
+      "access": "notice"
+    },
+    "8730980": {
+      "searches": [
+        "t03-chlor"
+      ],
+      "basis": "Benzhexol 改變 levodopa 峰形，另用 carbidopa。",
+      "next_step": "核 benzhexol 鹽型、各時點及共同用藥，不移至 N04A-1。",
+      "response_sha256": "6960ab62eaebc10a735a940dfc00e662bed40181e7a8acd0dac0e987e9870bfe",
+      "observed": "2027-01-01T15:03:36.926201+00:00",
+      "access": "notice"
+    },
+    "1248506": {
+      "searches": [
+        "t03-chlor"
+      ],
+      "basis": "動物及人類研究合併摘要，未列明鹽型。",
+      "next_step": "拆開人類組別及攝取結果，不搬用動物數值。",
+      "response_sha256": "8bd4995f9d7ae7ccde846156c7ea666f6d5115326f94fd40d6d1b38b1b66cc01",
+      "observed": "2027-01-01T15:04:20.115046+00:00",
+      "access": "unavailable"
+    },
+    "23873823": {
+      "searches": [
+        "t03-darbiron"
+      ],
+      "basis": "DA 與靜脈鐵劑加藥研究，摘要列出兩組不同分析分母。",
+      "next_step": "查主要分析期、擴充期及分母，不加總。",
+      "response_sha256": "37455680d8143e34e251de3027f760eed325da237fb980396197668ff9fd495c",
+      "observed": "2027-01-01T15:03:03.375479+00:00",
+      "access": "unavailable"
+    },
+    "21332566": {
+      "searches": [
+        "t03-nys",
+        "t03-inr"
+      ],
+      "basis": "Nystatin 溶液八人病例系列的平均 INR 上升。",
+      "next_step": "核調量、採樣與出血定義，不推定因果。",
+      "response_sha256": "df1eb98d36533af0ca6c002a8bacc0d13fe5a16b292c5ac74a5f4c610dc6891f",
+      "observed": "2027-01-01T15:06:26.259572+00:00",
+      "access": "unavailable"
+    },
+    "27901310": {
+      "searches": [
+        "t03-inr"
+      ],
+      "basis": "口服 nystatin 30 人族群前後比較，分開平均值的區間。",
+      "next_step": "查資料庫期間及可能與 33176127 重疊的收案。",
+      "response_sha256": "ad898278b3feca8354062ae36706e25b16f53d2a8f2fcae4c2feecfded878c9a",
+      "observed": "2027-01-01T15:05:24.278755+00:00",
+      "access": "unavailable"
+    },
+    "33176127": {
+      "searches": [
+        "t03-inr",
+        "t03-nystpk"
+      ],
+      "basis": "口服 nystatin 399 人平均 INR 變化的區間跨零。",
+      "next_step": "查處方、實際用藥、採血窗及共同治療。",
+      "response_sha256": "3fb504679af1e91051892b4ee92e3a8fb10df3bf04e22675f11a6ca1b261e562",
+      "observed": "2027-01-01T15:04:54.166322+00:00",
+      "access": "unavailable"
+    }
+  }
+}

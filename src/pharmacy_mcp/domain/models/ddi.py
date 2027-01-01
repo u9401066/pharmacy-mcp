@@ -343,6 +343,50 @@ REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]
         },
         {"R03A-3": ("BC23074163", "衛署藥輸字第023074號", "口腔氣化噴霧劑")},
     ),
+    (
+        "20270101-t03b",
+        {
+            "basis": "registry_spelling",
+            "term": "iron (hydroxide polymaltose complex)",
+            "registered": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+            "target": "iron(iii) hydroxide polymaltose complex",
+            "pmid": "17691589",
+            "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+            "abstract_term": "iron(iii)-hydroxide polymaltose complex",
+            "synonym": "iron(iii)-hydroxide polymaltose complex",
+        },
+        {"B03A-1": ("AC46166100", "衛署藥製字第046166號", "咀嚼錠")},
+    ),
+    (
+        "20270101-t03b",
+        {
+            "basis": "registry_spelling",
+            "term": "iron (polysaccharide complex)",
+            "registered": "IRON (POLYSACCHARIDE COMPLEX)",
+            "target": "polysaccharide iron complex",
+            "pmid": "17723081",
+            "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+            "abstract_term": "polysaccharide iron complex",
+        },
+        {"B03A-2": ("AC45855100", "衛署藥製字第045855號", "膠囊劑")},
+    ),
+    (
+        "20270101-t03b",
+        {
+            "basis": "registry_spelling",
+            "term": "trihexyphenidyl hcl (=benzhexol hydrochloride)",
+            "registered": "TRIHEXYPHENIDYL HCL (EQ TO BENZHEXOL HYDROCHLORIDE)",
+            "target": "trihexyphenidyl hydrochloride",
+            "pmid": "7352851",
+            "abstract_sha256": "852d6e1266e200925732d7c21edf26f070d6bfa4ac62b357861229764c0a7383",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+            "abstract_term": "trihexyphenidyl hydrochloride",
+            "synonym": "trihexyphenidyl hcl",
+        },
+        {"N04A-1": ("AC395971G0", "衛署藥製字第039597號", "錠劑")},
+    ),
 ]
 
 
@@ -654,7 +698,15 @@ class DDIGraph:
             return None
         match = matches[0]
         pid = match["pmid"]
-        if match.get("basis") == "registry_spelling":
+        if phrase := match.get("abstract_term"):
+            # The reviewed abstract is hash-bound below. This spelling change
+            # applies to that literal only and never strips salts from a query.
+            if (
+                phrase.replace("iron(iii)-hydroxide", "iron(iii) hydroxide")
+                != match["target"]
+            ):
+                return None
+        elif match.get("basis") == "registry_spelling":
             title = key(self.reports["research"].get(pid, {}).get("title", ""))
             target = match["target"]
             if not re.search(r"(?<!\w)" + re.escape(target) + r"(?!\w)", title):
@@ -895,13 +947,20 @@ class DDIGraph:
                     "mechanism": "Same report, distinct endpoints. Both monotherapy arms documented on follow-up. Do not double count participants or infer synergy.",
                 }
             condition = first.get("study_condition")
+            # Paired absorption studies can measure opposite substances.
+            indexes = {
+                s["study_condition"]["index_drug"]
+                for s in findings
+                if s.get("study_condition")
+            }
+
             if (
                 condition
                 and c.get("trace")
                 and not c.get("label")
                 and c.get("affected")
                 and c.get("endpoint") == first["endpoint"]
-                and c["affected"] != condition["index_drug"]
+                and (c["affected"] != condition["index_drug"] or len(indexes) > 1)
             ):
                 c = {
                     k: v

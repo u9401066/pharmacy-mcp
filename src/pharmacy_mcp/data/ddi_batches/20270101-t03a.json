@@ -1,0 +1,90 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t03a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t03-inr": {
+      "query": "(nystatin[tiab]) AND (warfarin[tiab] OR anticoagulation[tiab] OR anticoagulant*[tiab] OR phenprocoumon[tiab] OR acenocoumarol[tiab] OR INR[tiab] OR coumarin*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "33176127",
+        "21332566",
+        "27416928",
+        "29433149",
+        "27901310",
+        "23713894",
+        "30050203",
+        "17055010",
+        "39084140",
+        "10084413",
+        "43215203",
+        "41997669",
+        "38566161",
+        "17246136",
+        "43181116"
+      ],
+      "total": 15,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21332566": {
+      "pmid": "21332566",
+      "title": "Miconazole and nystatin used as topical antifungal drugs interact equally strongly with warfarin.",
+      "year": "2012",
+      "doi": "10.1111/j.1365-2710.2011.01246.x",
+      "abstract_sha256": "03c6419a4b9639a7dd66be999ef248b1992063f09d08945a5400b968dc2d55d9"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "nystatin",
+        "warfarin"
+      ],
+      "searches": [
+        "t03-inr"
+      ],
+      "findings": [
+        {
+          "pmid": "21332566",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "INR before and after topical nystatin solution in retrospective series",
+          "direction": "increased",
+          "observation": "43 人中 nystatin 溶液組八人，平均 INR 從 2.5（範圍 1.9–3.5）升至 10.6（4.5–19.3，P=0.0001），四人出血。平均每週 warfarin 從 14.5 降至 9 mg（P=0.038）。",
+          "pathways": [],
+          "measurements": {
+            "total": 43.0,
+            "nystatin_n": 8.0,
+            "bleeding_n": 4.0,
+            "inr_before": 2.5,
+            "inr_after": 10.6,
+            "inr_p": 0.0001,
+            "warfarin_mg_week_before": 14.5,
+            "warfarin_mg_week_after": 9.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "nystatin",
+        "warfarin"
+      ],
+      "pmid": "21332566",
+      "endpoint": "INR before and after topical nystatin solution in retrospective series",
+      "locator": "abstract",
+      "source_sha256": "03c6419a4b9639a7dd66be999ef248b1992063f09d08945a5400b968dc2d55d9",
+      "index_drug": "warfarin",
+      "measured_entity": "physiologic_response",
+      "population": "原穩定使用抗凝血藥者的回溯病例系列，分開 nystatin 溶液及兩種 miconazole 劑型。",
+      "limits": "另兩篇較大族群的 INR 結果不同。選樣、劑量調整與採血時間待核。不能由八例估計族群出血率、等同其他抗黴菌劑或推定因果關係。"
+    }
+  ]
+}

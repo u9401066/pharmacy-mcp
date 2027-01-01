@@ -3035,3 +3035,18 @@ python scripts/atc3_reading_review.py "$d/triage-114-t01b.json" --cache .cache/a
 ```sh
 python scripts/atc3_reading_batch.py "$d/sweep-114-s99b.json" "$d/sweep-114-t01b.json" "$d/reading-changes-t01b.json" .cache/atc3 --assay-roles "$d/t02-plan-preflight.json" --viability-markers --progress "$d/progress-114-s99b.json" "$d/progress-114-t01b.json"
 ```
+
+## t03b
+
+[固定 459 席](architecture/atc3/progress-114-t03b.json)中，有夥伴的席次從 326 增至 329，三夥伴仍為 305（66.45%），距 414 差 109。原欄位相符且達三個的有 194 席。以 436 個名稱計，有一個以上的從 305 增至 308，有三個以上的仍為 284。高風險 10/10 另計。[154 席](architecture/atc3/triage-114-t03b.json)中 11 席差一個、13 席差兩個、130 席尚無第一個夥伴。[台灣品項覆核](architecture/atc3/product-114-t03b-review.json)沿用 246 份仿單與 56 席重查，44 席有三項台灣核對，排除未決後有 38 席。284 項比較中保留 27 項差異。
+
+用 `query_pharmacy` 重播 `{"intent":"interaction","query":"nystatin","context":{"partner":"warfarin"}}`，反向亦保留衝突。對照[第一批研究](../src/pharmacy_mcp/data/ddi_batches/20270101-t03a.json)及[第二批研究](../src/pharmacy_mcp/data/ddi_batches/20270101-t03b.json)。
+
+- [21332566](https://pubmed.ncbi.nlm.nih.gov/21332566/) 的 8 人 INR 平均 2.5 升至 10.6，[27901310](https://pubmed.ncbi.nlm.nih.gov/27901310/) 的 30 人由 2.7 至 2.5，[33176127](https://pubmed.ncbi.nlm.nih.gov/33176127/) 的 399 人改變 +0.08（95% CI −0.10 至 +0.25）。選案、調劑、採血時點及族群重疊待查。保留差異，暫不計分。
+- 鐵劑 IPC 與 tetracycline HCl 500 mg，[17691587](https://pubmed.ncbi.nlm.nih.gov/17691587/) 測紅血球鐵攝取，[17691588](https://pubmed.ncbi.nlm.nih.gov/17691588/) 測四環黴素吸收速率。各 22 人，不能逕加總。以 `role_scope=endpoint_only` 分開方向。另有 [17691589](https://pubmed.ncbi.nlm.nih.gov/17691589/) 的氫氧化鋁對照。AC46166100 健保 B03AB04 與登錄 B03AB05 並存。兩個夥伴，未見顯著差異不代表安全。
+- [17723081](https://pubmed.ncbi.nlm.nih.gov/17723081/) 共 12 名腎移植者。多醣鐵複合物與緩釋硫酸亞鐵分組，各用自己的對照。前者與 mycophenolate mofetil 合用測活性代謝物 mycophenolic acid 的劑量校正 AUC 0–12，對照 43.80，同時給鐵 48.46（p=.065），延後兩小時 53.41（p=.012）。不能由此指定間隔。台灣品項 AC45855100 另核。
+- [7352851](https://pubmed.ncbi.nlm.nih.gov/7352851/) 明列 trihexyphenidyl hydrochloride 與 chlorpromazine，21 人雙盲交叉，血中濃度未見差異。AC395971G0 登錄鹽型可核。8730980、1248506、9108644 缺鹽型，未自動對應。[33439748](https://pubmed.ncbi.nlm.nih.gov/33439748/) 和 [23873823](https://pubmed.ncbi.nlm.nih.gov/23873823/) 保留隨機加藥設計，後者 24/25/23 與 50/46 分母分開，均未加分。
+
+[50 次檢索](architecture/atc3/t03all-receipts.json)有 44 頁通過[預查](architecture/atc3/t03all-preflight.json)，排除四頁不全及兩頁警告。1,104 筆中有 992 個 PMID，448 個有舊收件，四個隔離。[跨批](architecture/atc3/sweep-114-t03b.json)共 3,228 頁、45,260 筆、30,203 個 PMID，保留 227 筆版本衝突。[線索](architecture/atc3/reading-changes-t03b.json)增 29、移出兩筆。[圖譜](architecture/audits/ddi-20270101-actions-t03b.json)增七對至 1,289 對，增九篇至 1,208 篇。保留 59 組未決訊號與九組終點。[出版狀態](architecture/atc3/t03b-status.json)在收件時均無直接警示。用 `python scripts/atc3_product_evidence.py study-delta --batch t03b` 查差異。
+
+[15 次全文回應](architecture/atc3/t03-access.json)有四次權利提示、十次不可得，僅 [30618488](https://pmc.ncbi.nlm.nih.gov/articles/PMC6299330/) 可核正文。47 例對 3,871 對照，摘要稱獨立因子，但對照組無 fusidic acid 暴露，原多變項模型無法估計。另算的 OR 1,002（95% CI 54.55 至 18,410）仍有 clindamycin 共用問題，不能套到單一 statin 或台灣乳膏。21918658 與 21931583 仍缺正文。缺分組與混雜資料時停止，模擬無法填補。

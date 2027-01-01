@@ -1,0 +1,626 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t03b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t03-inr": {
+      "query": "(nystatin[tiab]) AND (warfarin[tiab] OR anticoagulation[tiab] OR anticoagulant*[tiab] OR phenprocoumon[tiab] OR acenocoumarol[tiab] OR INR[tiab] OR coumarin*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "33176127",
+        "21332566",
+        "27416928",
+        "29433149",
+        "27901310",
+        "23713894",
+        "30050203",
+        "17055010",
+        "39084140",
+        "10084413",
+        "43215203",
+        "41997669",
+        "38566161",
+        "17246136",
+        "43181116"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "t03-iron": {
+      "query": "(ferric-hydroxide-polymaltose[tiab] OR ferric-polymaltose[tiab] OR iron-polymaltose[tiab] OR iron-polysaccharide[tiab] OR polysaccharide-iron[tiab] OR maltofer[tiab] OR ferrum-hausmann[tiab]) AND (tetracycline[tiab] OR fluoroquinolone*[tiab] OR bioavailability[tiab] OR interaction*[tiab] OR absorption[tiab] OR folate[tiab] OR folic-acid[tiab] OR zinc[tiab] OR ascorbic-acid[tiab] OR coadminist*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "26200522",
+        "27612899",
+        "17691585",
+        "16319260",
+        "8226711",
+        "472964",
+        "17691588",
+        "22585084",
+        "17691590",
+        "17691587",
+        "9508353",
+        "6599114",
+        "2222551",
+        "30953722",
+        "17691589",
+        "17105708",
+        "29128590",
+        "39695951",
+        "34401083",
+        "22908694",
+        "37377748",
+        "23964391",
+        "294468",
+        "3566865",
+        "12907830",
+        "11399604",
+        "25214161",
+        "15349137",
+        "9247776",
+        "8053973",
+        "11478761",
+        "26968599",
+        "27544435",
+        "23955423",
+        "15646652",
+        "40993654",
+        "37861244",
+        "42042167",
+        "42965246",
+        "35424181",
+        "13413161",
+        "40142956",
+        "40958739",
+        "17723081",
+        "19896498",
+        "19550434",
+        "24683222",
+        "41939938",
+        "42300318",
+        "20355762",
+        "38864063",
+        "40685246",
+        "11196760",
+        "17048684"
+      ],
+      "total": 54,
+      "warnings": []
+    },
+    "t03-tri": {
+      "query": "(trihexyphenidyl-hcl[tiab] OR trihexyphenidyl-hydrochloride[tiab] OR artane[tiab]) AND (combination*[tiab] OR interaction*[tiab] OR combined[tiab] OR plasma[tiab] OR response[tiab] OR efficacy[tiab]) AND (levodopa[tiab] OR dopamine[tiab] OR haloperidol[tiab] OR chlorpromazine[tiab] OR lithium[tiab] OR amantadine[tiab] OR benztropine[tiab] OR antipsychotics[tiab] OR fluphenazine[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "4015465",
+        "8370111",
+        "8232363",
+        "6386152",
+        "7352851"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "t03-epocomb": {
+      "query": "(epoetin-alfa[tiab] OR epoetin-alpha[tiab] OR eprex[tiab] OR epogen[tiab] OR procrit[tiab]) AND (synerg*[tiab] OR combination*[tiab] OR combined[tiab] OR concomitant*[tiab] OR alone[tiab] OR monotherap*[tiab] OR coadminist*[tiab]) AND (interferon[tiab] OR ribavirin[tiab] OR zidovudine[tiab] OR vitamin*[tiab] OR ascorbic-acid[tiab] OR levocarnitine[tiab] OR carnitine[tiab] OR filgrastim[tiab] OR pegfilgrastim[tiab] OR granulocyte-colony-stimulating-factor[tiab] OR GM-CSF[tiab] OR hydroxyurea[tiab] OR lenalidomide[tiab] OR luspatercept[tiab] OR thalidomide[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "17133490",
+        "15865084",
+        "31802568",
+        "33439748",
+        "16265040",
+        "22936658",
+        "15131791",
+        "15565613",
+        "25873620",
+        "28947525",
+        "15597024",
+        "39416466",
+        "24636755",
+        "14638354",
+        "21179286",
+        "9671332",
+        "36727250",
+        "10666187",
+        "15081101",
+        "22940511",
+        "14582000",
+        "9671328",
+        "11073025"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "t03-darbiron": {
+      "query": "(darbepoetin-alfa[tiab] OR darbepoetin-alpha[tiab] OR aranesp[tiab]) AND (sodium-ferric-gluconate[tiab] OR iron-dextran[tiab] OR ferumoxytol[tiab] OR iron-sucrose[tiab] OR iron-isomaltoside[tiab] OR ferric-carboxymaltose[tiab] OR ferric-gluconate[tiab] OR iron-polymaltose[tiab] OR ferrous-sulfate[tiab]) AND (controlled[tiab] OR random*[tiab] OR placebo[tiab] OR crossover[tiab] OR monotherapy[tiab] OR factorial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "28391437",
+        "23873823",
+        "32715653",
+        "16887387",
+        "21098317",
+        "18375891",
+        "39091605"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "27901310": {
+      "pmid": "27901310",
+      "title": "Topical Antimycotics for Oral Candidiasis in Warfarin Users.",
+      "year": "2017",
+      "doi": "10.1111/bcpt.12722",
+      "abstract_sha256": "38da4596d26d186c18b68754f39acfe8d879be027de837b6f19eb10a133229f9"
+    },
+    "33176127": {
+      "pmid": "33176127",
+      "title": "Antimycotic Treatment of Oral Candidiasis in Warfarin Users.",
+      "year": "2021",
+      "doi": "10.1016/j.amjmed.2020.10.018",
+      "abstract_sha256": "2c2453a0921c23e3ef3069f8f4343daeae4bf47ad4184368b293d5bcbc7cab6a"
+    },
+    "17691587": {
+      "pmid": "17691587",
+      "title": "Effect of oral tetracycline on iron absorption from iron(III)-hydroxide polymaltose complex in patients with iron deficiency anemia / a single-centre randomized controlled isotope study.",
+      "year": "2007",
+      "doi": "10.1055/s-0031-1296686",
+      "abstract_sha256": "9ab8a6fc7b6dac796c44e2bfd0976e079d7d89b397174242aba40d682b6326a7"
+    },
+    "17691589": {
+      "pmid": "17691589",
+      "title": "Effect of oral aluminium hydroxide on iron absorption from iron(III)-hydroxide polymaltose complex in patients with iron deficiency anemia / a single-centre randomized controlled isotope study.",
+      "year": "2007",
+      "doi": "10.1055/s-0031-1296688",
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944"
+    },
+    "17723081": {
+      "pmid": "17723081",
+      "title": "Lack of an effect of oral iron administration on mycophenolic acid pharmacokinetics in stable renal transplant recipients.",
+      "year": "2007",
+      "doi": "10.1592/phco.27.9.1272",
+      "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9"
+    },
+    "7352851": {
+      "pmid": "7352851",
+      "title": "Effect of antiparkinsonian medication on plasma levels of chlorpromazine.",
+      "year": "1980",
+      "doi": "10.1001/archpsyc.1980.01780150095010",
+      "abstract_sha256": "852d6e1266e200925732d7c21edf26f070d6bfa4ac62b357861229764c0a7383"
+    },
+    "33439748": {
+      "pmid": "33439748",
+      "title": "Lenalidomide-Epoetin Alfa Versus Lenalidomide Monotherapy in Myelodysplastic Syndromes Refractory to Recombinant Erythropoietin.",
+      "year": "2021",
+      "doi": "10.1200/JCO.20.01691",
+      "abstract_sha256": "9236ebc237574a19c507b62d05a1e10fbe482e434fab3a3f427ea37b8074746c",
+      "pmcid": "PMC8274743"
+    },
+    "23873823": {
+      "pmid": "23873823",
+      "title": "Darbepoetin-alfa and intravenous iron administration after autologous hematopoietic stem cell transplantation: a prospective multicenter randomized trial.",
+      "year": "2013",
+      "doi": "10.1002/ajh.23552",
+      "abstract_sha256": "6da6a3ba07b222174e3d9ac61211aeccbeb15708e95001debf7db29331fc47a9"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "回溯病例系列和處方連結研究的 INR 結果不一致。",
+        "next_step": "核對個別用藥與調量時間、選樣、共同用藥、檢驗窗及兩個資料庫重疊。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "27901310": "30 人口服液組平均值 2.7 至 2.5。",
+          "33176127": "399 人口服液組平均變化 0.08，區間跨零。"
+        },
+        "variables": [
+          "case_selection",
+          "route_and_formulation",
+          "warfarin_adjustment",
+          "observation_window",
+          "cohort_overlap"
+        ],
+        "uncertainty": "較早的 PMID 21332566 八例中 INR 大幅上升，後兩個族群未見相似結果。不能合併或推論無風險。"
+      },
+      "pair": [
+        "nystatin",
+        "warfarin"
+      ],
+      "searches": [
+        "t03-inr"
+      ],
+      "findings": [
+        {
+          "pmid": "27901310",
+          "design": "observational",
+          "relation": "contrasting_result",
+          "endpoint": "INR around oral nystatin in regional cohort crossover",
+          "direction": "reported",
+          "observation": "30 名 nystatin 口服液使用者平均 INR 由 2.7（95% CI 2.3–3.1）至 2.5（2.2–2.9）。摘要未給差值區間。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "inr_before": 2.7,
+            "inr_after": 2.5,
+            "before_lower": 2.3,
+            "before_upper": 3.1,
+            "after_lower": 2.2,
+            "after_upper": 2.9
+          }
+        },
+        {
+          "pmid": "33176127",
+          "design": "observational",
+          "relation": "contrasting_result",
+          "endpoint": "mean INR change following oral nystatin initiation",
+          "direction": "no_significant_change",
+          "observation": "399 名 nystatin 口服液使用者平均 INR 變化 0.08（95% CI −0.10 至 0.25）。",
+          "pathways": [],
+          "measurements": {
+            "n": 399.0,
+            "change": 0.08,
+            "ci95_lower": -0.1,
+            "ci95_upper": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "tetracycline",
+        "iron(iii) hydroxide polymaltose complex"
+      ],
+      "searches": [
+        "t03-iron"
+      ],
+      "findings": [
+        {
+          "pmid": "17691587",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "erythrocyte iron uptake after tetracycline hydrochloride with iron complex",
+          "direction": "reported",
+          "observation": "作者報告加用 tetracycline HCl 後紅血球攝鐵未見差異。摘要未列攝鐵量、檢定或信賴區間。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 22.0,
+            "elemental_iron_mg": 100.0,
+            "tetracycline_hcl_mg": 500.0,
+            "period_days": 15.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "aluminum hydroxide",
+        "iron(iii) hydroxide polymaltose complex"
+      ],
+      "searches": [
+        "t03-iron"
+      ],
+      "findings": [
+        {
+          "pmid": "17691589",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "erythrocyte uptake of iron with oral aluminium hydroxide",
+          "direction": "reported",
+          "observation": "紅血球攝取未見差異。未列效應量、組間檢定或區間。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 22.0,
+            "elemental_iron_mg": 100.0,
+            "aluminum_hydroxide_mg": 600.0,
+            "suspension_ml": 10.0,
+            "period_days": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "polysaccharide iron complex",
+        "mycophenolate mofetil"
+      ],
+      "searches": [
+        "t03-iron"
+      ],
+      "findings": [
+        {
+          "pmid": "17723081",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dose-standardized mycophenolic acid AUC0-12 by polysaccharide iron timing",
+          "direction": "mixed",
+          "observation": "對照 43.80±9.46，同時 48.46±9.68（P=0.065），延後兩小時服鐵 53.41±11.75（P=0.012）。兩個 P 值各對照單用期。 兩臂各期 Cmax 與達峰時間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "study_total": 12.0,
+            "delay_hours": 2.0,
+            "control": 43.8,
+            "concurrent": 48.46,
+            "delayed": 53.41,
+            "concurrent_p": 0.065,
+            "delayed_p": 0.012
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "slow-release ferrous sulfate",
+        "mycophenolate mofetil"
+      ],
+      "searches": [
+        "t03-iron"
+      ],
+      "findings": [
+        {
+          "pmid": "17723081",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dose-standardized mycophenolic acid AUC0-12 by slow-release ferrous sulfate timing",
+          "direction": "no_significant_change",
+          "observation": "對照 39.66±8.70，同時 37.56±9.95，延後兩小時服鐵 32.84±8.43，各與對照之差未達顯著（P>0.05）。 兩臂各期 Cmax 與達峰時間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "study_total": 12.0,
+            "delay_hours": 2.0,
+            "control": 39.66,
+            "concurrent": 37.56,
+            "delayed": 32.84
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trihexyphenidyl hydrochloride",
+        "chlorpromazine"
+      ],
+      "searches": [
+        "t03-tri"
+      ],
+      "findings": [
+        {
+          "pmid": "7352851",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state and two-hour chlorpromazine blood levels with trihexyphenidyl hydrochloride",
+          "direction": "reported",
+          "observation": "與安慰劑期比較，穩態及每期末用藥後兩小時的 chlorpromazine 血中濃度均未見差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 21.0,
+            "period_days": 15.0,
+            "weekly_samples": 3.0,
+            "postdose_hours": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "epoetin alfa",
+        "lenalidomide"
+      ],
+      "searches": [
+        "t03-epocomb"
+      ],
+      "findings": [
+        {
+          "pmid": "33439748",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "major erythroid response at four cycles in lower-risk non-del(5q) myelodysplastic syndromes",
+          "direction": "increased",
+          "observation": "四週期後主要紅血球反應率為合用 28.3%、單藥 11.5%（P=0.004）。16 週完成者 136 人的結果與後續交叉另計。",
+          "pathways": [],
+          "measurements": {
+            "evaluable": 195.0,
+            "combination_n": 99.0,
+            "alone_n": 96.0,
+            "cycles": 4.0,
+            "combination_pct": 28.3,
+            "alone_pct": 11.5,
+            "p": 0.004
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "iron sucrose",
+        "darbepoetin alfa"
+      ],
+      "searches": [
+        "t03-darbiron"
+      ],
+      "findings": [
+        {
+          "pmid": "23873823",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "complete hemoglobin response within 18 weeks after autologous transplantation",
+          "direction": "reported",
+          "observation": "摘要主要終點無 DA、DA、DA 加靜脈鐵劑三組依序為 21%、79%、100%（24、25、23 人，P<0.0001）。另列兩組 50、46 人的造血反應比較（P=0.008）。",
+          "pathways": [],
+          "measurements": {
+            "primary_without_n": 24.0,
+            "primary_da_n": 25.0,
+            "primary_combined_n": 23.0,
+            "other_da_n": 50.0,
+            "other_combined_n": 46.0,
+            "weeks": 18.0,
+            "da_ug": 300.0,
+            "iron_mg": 200.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "aluminum hydroxide",
+        "iron(iii) hydroxide polymaltose complex"
+      ],
+      "pmid": "17691589",
+      "endpoint": "erythrocyte uptake of iron with oral aluminium hydroxide",
+      "locator": "abstract",
+      "source_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "index_drug": "iron(iii) hydroxide polymaltose complex",
+      "measured_entity": "physiologic_response",
+      "population": "22 名缺鐵性貧血患者入組，隨機兩期交叉、實驗室盲性，每期 15 天。標記 Maltofer 單次口服相當於元素鐵 100 mg，加或不加 10 mL 氫氧化鋁 600 mg。",
+      "limits": "不能外推至含鎂複方、二價鐵鹽或其他劑量。未證實與 17691587 為不同族群。"
+    },
+    {
+      "pair": [
+        "mycophenolate mofetil",
+        "polysaccharide iron complex"
+      ],
+      "pmid": "17723081",
+      "endpoint": "dose-standardized mycophenolic acid AUC0-12 by polysaccharide iron timing",
+      "locator": "abstract",
+      "source_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+      "index_drug": "mycophenolate mofetil",
+      "measured_entity": "metabolite",
+      "metabolite": "mycophenolic acid",
+      "population": "腎移植成人共 12 名，穩態三期開放交叉，先同服、再單用 MMF，最後鐵劑於 MMF 後兩小時。觀察活性代謝物 mycophenolic acid。",
+      "limits": "12 人為兩種鐵劑合計，分臂人數不詳。保留摘要劑量標準化 AUC 數值，對照單位有重複 mg 字樣，不換算。不是原藥或兩種鐵劑的直接比較，不能推論間隔建議。"
+    },
+    {
+      "pair": [
+        "mycophenolate mofetil",
+        "slow-release ferrous sulfate"
+      ],
+      "pmid": "17723081",
+      "endpoint": "dose-standardized mycophenolic acid AUC0-12 by slow-release ferrous sulfate timing",
+      "locator": "abstract",
+      "source_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+      "index_drug": "mycophenolate mofetil",
+      "measured_entity": "metabolite",
+      "metabolite": "mycophenolic acid",
+      "population": "腎移植成人共 12 名，穩態三期開放交叉，先同服、再單用 MMF，最後鐵劑於 MMF 後兩小時。觀察活性代謝物 mycophenolic acid。",
+      "limits": "12 人為兩種鐵劑合計，分臂人數不詳。保留摘要劑量標準化 AUC 數值，對照單位有重複 mg 字樣，不換算。不是原藥或兩種鐵劑的直接比較，不能推論間隔建議。"
+    },
+    {
+      "pair": [
+        "chlorpromazine",
+        "trihexyphenidyl hydrochloride"
+      ],
+      "pmid": "7352851",
+      "endpoint": "steady state and two-hour chlorpromazine blood levels with trihexyphenidyl hydrochloride",
+      "locator": "abstract",
+      "source_sha256": "852d6e1266e200925732d7c21edf26f070d6bfa4ac62b357861229764c0a7383",
+      "index_drug": "chlorpromazine",
+      "measured_entity": "parent",
+      "population": "21 名慢性思覺失調症患者，chlorpromazine 穩定用藥一個月後，雙盲交叉加 trihexyphenidyl hydrochloride 或安慰劑，各 15 天。",
+      "limits": "未列確切效應量、洗脫、劑量及途徑，不能外推其他抗精神病藥或未註明鹽型的研究。"
+    },
+    {
+      "pair": [
+        "epoetin alfa",
+        "lenalidomide"
+      ],
+      "pmid": "33439748",
+      "endpoint": "major erythroid response at four cycles in lower-risk non-del(5q) myelodysplastic syndromes",
+      "locator": "abstract",
+      "source_sha256": "9236ebc237574a19c507b62d05a1e10fbe482e434fab3a3f427ea37b8074746c",
+      "index_drug": "lenalidomide",
+      "measured_entity": "physiologic_response",
+      "population": "第三期隨機，低風險非 del(5q) 骨髓增生不良症候群患者，按血清 EPO 和既往治療分層。",
+      "limits": "未設 epoetin alfa 單方組，不能估交互項、機制強度或推定協同。"
+    },
+    {
+      "pair": [
+        "darbepoetin alfa",
+        "iron sucrose"
+      ],
+      "pmid": "23873823",
+      "endpoint": "complete hemoglobin response within 18 weeks after autologous transplantation",
+      "locator": "abstract",
+      "source_sha256": "6da6a3ba07b222174e3d9ac61211aeccbeb15708e95001debf7db29331fc47a9",
+      "index_drug": "darbepoetin alfa",
+      "measured_entity": "physiologic_response",
+      "population": "自體造血細胞移植後第 28 天開始，DA 每兩週 300 微克，另組加靜脈鐵劑 200 mg 於第 28、42、56 天。摘要結論指 iron sucrose。",
+      "limits": "主要終點與另列比較分母不可互代，需核試驗階段及原表。無獨立鐵劑組，輸血結果未顯著。"
+    },
+    {
+      "pair": [
+        "nystatin",
+        "warfarin"
+      ],
+      "pmid": "27901310",
+      "endpoint": "INR around oral nystatin in regional cohort crossover",
+      "locator": "abstract",
+      "source_sha256": "38da4596d26d186c18b68754f39acfe8d879be027de837b6f19eb10a133229f9",
+      "index_drug": "warfarin",
+      "measured_entity": "physiologic_response",
+      "population": "1998–2012 年 warfarin 族群，連結處方和檢驗，比較開始使用抗黴菌藥前後。",
+      "limits": "兩個區間各屬時點平均值，不得相減求差值區間。17 名 miconazole 口腔凝膠使用者另計。不能排除個別風險。"
+    },
+    {
+      "pair": [
+        "nystatin",
+        "warfarin"
+      ],
+      "pmid": "33176127",
+      "endpoint": "mean INR change following oral nystatin initiation",
+      "locator": "abstract",
+      "source_sha256": "2c2453a0921c23e3ef3069f8f4343daeae4bf47ad4184368b293d5bcbc7cab6a",
+      "index_drug": "warfarin",
+      "measured_entity": "physiologic_response",
+      "population": "2000–2015 年 warfarin 族群，連結領藥與 INR，按開始用藥比較。",
+      "limits": "不與 fluconazole 或 miconazole 組合併。領藥不保證實際用量，與較早的資料庫族群可能重疊。信賴區間跨零不代表無風險。"
+    },
+    {
+      "pair": [
+        "iron(iii) hydroxide polymaltose complex",
+        "tetracycline"
+      ],
+      "pmid": "17691587",
+      "endpoint": "erythrocyte iron uptake after tetracycline hydrochloride with iron complex",
+      "locator": "abstract",
+      "source_sha256": "9ab8a6fc7b6dac796c44e2bfd0976e079d7d89b397174242aba40d682b6326a7",
+      "index_drug": "iron(iii) hydroxide polymaltose complex",
+      "measured_entity": "physiologic_response",
+      "population": "22 名缺鐵性貧血患者入組。開放、實驗室盲性、隨機兩期交叉，單次口服標記 Maltofer 相當於元素鐵 100 mg，單用或加 tetracycline HCl 500 mg。",
+      "limits": "只測紅血球攝鐵，不能反推四環黴素吸收。另篇 17691588 的四環黴素名稱未寫同一鹽型。研究人數相近不能假定為不同受試者。"
+    },
+    {
+      "pair": [
+        "iron(iii) hydroxide polymaltose complex",
+        "tetracycline"
+      ],
+      "pmid": "17691588",
+      "endpoint": "tetracycline absorption rate with iron complex",
+      "locator": "abstract",
+      "source_sha256": "f9c5ff7aa13dede5d7259f4d344c7e381b72570e4d300f9bd01e9b18e34e0c53",
+      "index_drug": "tetracycline",
+      "measured_entity": "parent",
+      "population": "缺鐵性貧血患者 22 人完成隨機兩期口服交叉。每期 36 小時，洗脫 6 至 14 日，四環黴素兩粒各 250 mg，單用或合併 Maltofer。",
+      "limits": "測四環黴素吸收速率。摘要未明載鐵劑強度及四環黴素鹽型，不可從另一項攝鐵試驗補值。"
+    }
+  ]
+}

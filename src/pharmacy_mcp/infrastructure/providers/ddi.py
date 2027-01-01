@@ -187,6 +187,13 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     warnings = []
     pmids = {s.get("pmid") for s in findings}
     if any(
+        (page.get(k) or {}).get("abstract_term")
+        for k in ("name_match", "partner_name_match")
+    ):
+        warnings.append(
+            "名稱僅依藥證成分與研究摘要對照，未確認特定產品、強度或給藥途徑。"
+        )
+    elif any(
         (page.get(k) or {}).get("basis") == "registry_spelling"
         for k in ("name_match", "partner_name_match")
     ):
@@ -197,6 +204,21 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
             warnings.append(
                 f"僅此研究配對將 {match['term']} 對照至 {match['target']}。未確認使用者產品、強度或途徑，不可按鹽型換算劑量。"
             )
+    if pmids & {"17691587", "17691588", "17691589"} and any(
+        (page.get(k) or {}).get("target") == "iron(iii) hydroxide polymaltose complex"
+        for k in ("name_match", "partner_name_match")
+    ):
+        warnings.append(
+            "AC46166100 的健保 B03AB04 與藥證 B03AB05 有差異，僅核對成分名稱。"
+        )
+    if "17691587" in pmids:
+        warnings.append(
+            "紅血球攝鐵與四環黴素吸收速率是不同方向的觀察。不能用其中一項推論另一項或推及其他鐵劑。"
+        )
+    if "17723081" in pmids:
+        warnings.append(
+            "量測的是 mycophenolic acid。12 人為兩種鐵劑合計，兩臂對照值不同，不能互比或據此推定服藥間隔。"
+        )
     if pmids & {
         "10600792",
         "10611182",
@@ -1618,6 +1640,11 @@ class DDIEvidenceProvider:
             or has_add_on
             or matched_controls
             or limited_comparisons
+            or any(
+                (data.get(k) or {}).get("abstract_term")
+                for k in ("name_match", "partner_name_match")
+            )
+            or {"17723081", "17691587"} & data["research"].keys()
             or component_controls
             or historical
             or data["open_questions"]

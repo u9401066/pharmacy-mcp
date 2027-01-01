@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t01b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t03b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1282 and result["counts"] == {"endpoint": 9, "signal": 58}
+    assert result["pairs"] == 1289 and result["counts"] == {"endpoint": 9, "signal": 59}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 58,
+        "search_history": 59,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -936,6 +936,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         if old["scope"] == "signal":
             assert row["uncertainty"] == "unresolved"
     actions = {tuple(row["pair"]): row["actions"][0] for row in result["pending"]}
+    assert ("nystatin", "warfarin") in actions
     assert actions["conivaptan", "digoxin"]["nda"] == "NDA021697"
     assert "048" in actions["conivaptan", "digoxin"]["next_step"]
     assert "禁採" in actions["edoxaban", "itraconazole"]["stop"]
@@ -4768,3 +4769,66 @@ async def test_t01_detection_limit_never_creates_causality_or_an_exposure_ratio(
     ):
         (study,) = lookup(drug, partner="antipyrine")["claims"][0]["studies"]
         assert study["pmid"] == "2498398" and study["direction"] == direction
+
+
+@pytest.mark.asyncio
+async def test_t03_taiwan_iron_names_preserve_analytes_formulations_and_denominators():
+    ipc = "iron (hydroxide polymaltose complex)"
+    pic = "iron (polysaccharide complex)"
+    mmf = "mycophenolate mofetil"
+    harness = PharmacyHarness()
+    for q, partner in [(ipc, "tetracycline"), ("tetracycline", ipc)]:
+        reply = await harness.query(
+            q, intent="interaction", context={"partner": partner}
+        )
+        assert reply.status == "partial"
+        page = reply.data["provider_results"]["ddi-evidence"]
+        assert not page["name_match"]["clinical_transfer"]
+        assert any("B03AB05" in w for w in reply.warnings)
+        (claim,) = page["claims"]
+        assert claim["role_scope"] == "endpoint_only" and "affected" not in claim
+        assert {
+            s["pmid"]: s["study_condition"]["index_drug"] for s in claim["studies"]
+        } == {
+            "17691587": "iron(iii) hydroxide polymaltose complex",
+            "17691588": "tetracycline",
+        }
+    assert set(lookup(ipc, partner="aluminum hydroxide")["research"]) == {"17691589"}
+    assert not lookup(pic, partner="aluminum hydroxide")["claims"]
+    assert not lookup(ipc, partner=mmf)["claims"]
+    for name, control, delayed in [
+        (pic, 43.8, 53.41),
+        ("slow-release ferrous sulfate", 39.66, 32.84),
+    ]:
+        (s,) = lookup(mmf, partner=name)["claims"][0]["studies"]
+        assert s["pmid"] == "17723081" and s["measurements"]["study_total"] == 12
+        assert s["study_condition"]["metabolite"] == "mycophenolic acid"
+        assert (
+            s["measurements"]["control"] == control
+            and s["measurements"]["delayed"] == delayed
+        )
+    assert not lookup("ferrous sulfate", partner=mmf)["claims"]
+
+
+def test_t03_salt_requires_an_exact_reviewed_source_and_conflicts_remain_open():
+    graph = load_graph.__wrapped__("20270101-t03b")
+    name = "trihexyphenidyl hcl"
+    assert graph.reviewed_name(name)["target"] == "trihexyphenidyl hydrochloride"
+    assert not graph.reviewed_name("trihexyphenidyl")
+    assert not load_graph("20270101-t01b").reviewed_name(name)
+    graph.reports["research"]["7352851"]["abstract_sha256"] = "0" * 64
+    assert not graph.reviewed_name(name)
+    for drug, other in [("nystatin", "warfarin"), ("warfarin", "nystatin")]:
+        page = lookup(drug, partner=other)
+        assert page["uncertainty"] == "unresolved"
+        (claim,) = page["claims"]
+        assert claim["signals"][0]["kind"] == "discordant_results"
+        findings = {s["pmid"]: s["measurements"] for s in claim["studies"]}
+        assert findings["21332566"]["nystatin_n"] == 8
+        assert findings["27901310"]["n"] == 30
+        assert findings["33176127"]["ci95_lower"] == -0.10
+    for drug, other in [
+        ("epoetin alfa", "lenalidomide"),
+        ("darbepoetin alfa", "iron sucrose"),
+    ]:
+        assert lookup(drug, partner=other)["resolution"] == "add_on_only"

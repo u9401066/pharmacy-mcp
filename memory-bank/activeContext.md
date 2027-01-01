@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t03b
+
+[305/459，差 109](../docs/atc3.md#t03b)。由 t03b progress、triage、product、sweep、status、t03bresult、t03baudit 接續。下輪比較 t01b 與 t03b，從 t02-screen 續查，新增缺一位的鐵劑需帶入 t03-iron。優先分開 227 篇的版本問題與藥效衝突，核 29 筆新增線索。
+
 ## 2027-01-01 t02
 
 [核讀及交班](../docs/atc3.md#t02)。沿用 t01b 的 progress、triage、product、sweep、status、t01bresult、t01baudit 及 t02-screen。305/459，差 109。下輪先查兩篇 fusidic acid 與 statin 病例原文和獨立人體對照，再查 erythropoiesis-stimulating agents、鐵劑及其製劑身分。現有研究夥伴缺口不能以病例、背景用藥或未分組結果補足。下一版證據從 2027.1.1.55 接續。
