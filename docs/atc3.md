@@ -1013,3 +1013,33 @@ python scripts/atc3_product_evidence.py retry-plan --batch s23b
 45 次查詢中一次帶欄位警告，兩筆命中均隔離。人工移除 FEV(1) 欄位寫法後以新 ID 重查，取得 15 筆。有效 44 次共 344 筆、336 個 PMID，兩次確認零命中。警告、頁面不完整、總數未知或 PMID 異常皆停止封裝。同一決策引用多次檢索，若同一 PMID 內容不同也須回查。收件成功仍須逐篇核對。
 
 [跨批結果](architecture/atc3/sweep-114-s23b.json)共 1,435 次查詢、14,993 筆命中、11,856 個 PMID。隔離 223 個版本差異、分離八項已收，483 篇待讀，優先核對 57 篇只差一位的候選。[前批差一位的十一個名稱](architecture/atc3/last-partner-s23b.json)仍未補足。其餘工作見[249 席清單](architecture/atc3/triage-114-s23b.json)。
+
+<a id="s24b"></a>
+
+## s24b 甲狀腺、血管反應與已收文獻核對
+
+2027-01-01。[固定分母](architecture/atc3/progress-114-s24b.json)由 210 增至 213/459（46.4%），距 414 席差 201 席。登記欄位一致且滿三位由 141 增至 144 席，不同名稱由 194 增至 197/436，高風險另列 10/10。[新增十對](architecture/audits/ddi-20270101-s24b.json)及十篇，累計 935 對、837 篇，舊 925 對中 918 對的研究連結仍可追溯。保留 [8 項終點缺口與 36 項未解訊號](architecture/audits/ddi-20270101-actions-s24b.json)。
+
+| 成分及原始研究 | 可重播的觀察與停止條件 |
+|---|---|
+| Methimazole [3168311](https://pubmed.ncbi.nlm.nih.gov/3168311/) | Sodium ipodate 臂七人第四日 T3 均回正常。不可把人數套到 potassium iodide 臂。兩組結果相近也不能證明等效。 |
+| Propylthiouracil（PTU）[805160](https://pubmed.ncbi.nlm.nih.gov/805160/) | 無甲狀腺者共 15 次研究。每日 100 μg L-T4 組加 PTU 後 T3 由 120 降至 83 ng/dL，停後回升到 113。與 BC25533100 第 7 節的轉換抑制方向一致。不可將次數當人數或據此推算個人劑量。 |
+| 碘 131 [16735487](https://pubmed.ncbi.nlm.nih.gov/16735487/)、[15356044](https://pubmed.ncbi.nlm.nih.gov/15356044/) | 前者比較持續和中斷 methimazole 的攝取率。後者 PTU 在治療前四天已停用。分開預處理、攝取率與治癒終點，保留調整模型和未調整結果差異。 |
+| Acetylcysteine（NAC）[9676716](https://pubmed.ncbi.nlm.nih.gov/9676716/)、[11153725](https://pubmed.ncbi.nlm.nih.gov/11153725/) | 靜脈和局部動脈內 NAC 的 nitroglycerin 反應不同，未計入此配對。Nicorandil 的直徑與血流反應分開。Acetylcholine 與 sodium nitroprusside 分別為血管刺激試驗，不能外推至口服製劑。 |
+| Calcium gluconate [6642762](https://pubmed.ncbi.nlm.nih.gov/6642762/) | 31 位患者，摘要列先給 verapamil 21 次及先給鈣 13 次，追查重複給藥和分組，原爭議繼續暫停。 |
+
+[仿單收件](architecture/atc3/insert-retry-s24b.json)有四筆新逾時，其中 A12A-3 尚未達三位夥伴。其餘三席加入待重試，累計十三席。C01D-1 新增冠脈研究時沿用原逾時收據，未增加下載次數。[產品對照](architecture/atc3/product-114-s24b-review.json)共 200 份收件、258 項對照。38 席有三項以上對照，排除 25 項來源差異後為 32 席。另有 33 項暫停。
+
+### 在核讀前標出舊配對
+
+使用開發機的原始檢索快取及未占用輸出檔。先指定本批開始前的圖譜，避免用新增研究回頭標示自己。沒有快取可直接查[收件結果](architecture/atc3/s24-intake.json)及[檢索式與 PMID](architecture/atc3/s24-receipts.json)。
+
+```bash
+c=.cache/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/replay-intake.json" "$c/s24plan.json" "$c/s24thy.json" --through 20270101-s23b --ready "$c/replay-ready.json"
+python scripts/atc3_progress.py capture "$c/replay-ready.json" "$c/replay-receipts.json" --cache "$c"
+python scripts/atc3_product_evidence.py lookup BC25533100
+python scripts/atc3_product_evidence.py retry-plan --batch s24b
+```
+
+29 組查詢含 3 次零命中，218 筆命中共 210 個 PMID。13 篇已有相同摘要，9 篇涉及帶訊號的配對。既有研究依 PMID 展列各藥對和訊號，摘要不同或缺少雜湊時須重新核讀。保留其他試驗組與全部有效查詢，不能由舊配對推定其他臂已審。[跨批清單](architecture/atc3/sweep-114-s24b.json)累計 1,464 次檢索、15,211 筆命中、12,000 個 PMID。隔離 223 個版本差異，491 篇候選待讀。追查[十一個尚差一位的成分](architecture/atc3/last-partner-s24b.json)與[全數 246 席缺口](architecture/atc3/triage-114-s24b.json)。

@@ -1,0 +1,122 @@
+{
+  "index_sha256": "6c00a08ea4addd106dcc5e1e4a96987f45ba146de9be414a0f1fb2b0324903c4",
+  "prior_sha256": "b0b16ac1834e5e8456393bd87af22b7dc873b948a2d53a2d7a3d09ffc7132133",
+  "seats": {
+    "R05C-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對 acetylcysteine 實際途徑。冠脈研究的血流與血管直徑分開。",
+      "pairs": {}
+    },
+    "H03B-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對 methimazole 劑型與服藥時序。",
+      "pairs": {}
+    },
+    "H03B-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對 PTU 劑型與服藥時序。",
+      "pairs": {}
+    },
+    "H03A-1": {
+      "code": "BC25533100",
+      "permit": "衛署藥輸字第025533號",
+      "form": "錠劑",
+      "ingredient": "LEVOTHYROXINE SODIUM .05 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "46aeb2abbd434119d01306933313185b3e2fed4af009562dc59cba147a424d4a",
+      "section_sha256": "7e7bbc83334ef57905c1773f750bdc73f1ff49e2b5eefb0219d50fc10798efbc",
+      "pairs": {
+        "propylthiouracil": {
+          "pmid": "805160",
+          "pmids": [
+            "805160"
+          ],
+          "status": "direction_only",
+          "limits": "第七節列抑制 T4 轉為 T3。無甲狀腺者研究在 L-T4 背景加 PTU 後 T3 降低。限方向一致，不由此推定臨床療效或劑量。",
+          "locator": "7",
+          "section_sha256": "7e7bbc83334ef57905c1773f750bdc73f1ff49e2b5eefb0219d50fc10798efbc"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "R05C-1": {
+      "code": "A037598116",
+      "source_sha256s": [],
+      "studies": {
+        "1781807": {
+          "route": "unknown",
+          "basis": "cefadroxil 為口服，須核對 acetylcysteine 本身途徑。"
+        },
+        "2468964": {
+          "route": "oral",
+          "basis": "口服 NAC 合用 5-ISMN。"
+        },
+        "9676716": {
+          "route": "intravenous",
+          "basis": "靜脈 NAC，冠脈內 nicorandil。"
+        },
+        "11153725": {
+          "route": "intraarterial",
+          "basis": "動脈內 NAC，冠脈與股動脈分開。"
+        }
+      },
+      "attempt_sha256": "ef1a0ff8833fda3394f8f3e82e247f4a615b44c77ab1854629648087d7d1202c"
+    },
+    "H03B-1": {
+      "code": "AC042211G0",
+      "source_sha256s": [],
+      "studies": {
+        "20701025": {
+          "route": "unknown",
+          "basis": "摘要明載口服 digoxin，未確定 methimazole 途徑。"
+        },
+        "3168311": {
+          "route": "unknown",
+          "basis": "摘要列每日劑量，未明載 methimazole 途徑。"
+        },
+        "16735487": {
+          "route": "unknown",
+          "basis": "摘要列中斷或持續 methimazole 的時間，未明載途徑。"
+        }
+      },
+      "attempt_sha256": "8e32b0dba5fb7507c092d0f3e422ba52b3da5528f58b5bb87fd67d48ebfd77be"
+    },
+    "H03B-2": {
+      "code": "AC433351G0",
+      "source_sha256s": [],
+      "studies": {
+        "805160": {
+          "route": "unknown",
+          "basis": "PTU 每六小時一次，摘要未明示途徑。"
+        },
+        "1841729": {
+          "route": "unknown",
+          "basis": "摘要截斷，僅列 PTU 每日劑量。"
+        },
+        "15356044": {
+          "route": "unknown",
+          "basis": "預處理於碘 131 前四日停止，途徑未明。"
+        }
+      },
+      "attempt_sha256": "b3950bd606d21ee03876e1e595d240efb95b812931dab98d83d228d459a99332"
+    },
+    "C01D-1": {
+      "code": "BC20991100",
+      "source_sha256s": [],
+      "studies": {
+        "15772515": {
+          "route": "intraarterial",
+          "basis": "動脈內給 nicorandil 觀察前臂血流。"
+        },
+        "9676716": {
+          "route": "intracoronary",
+          "basis": "冠脈內 nicorandil 0.5 mg。"
+        }
+      },
+      "attempt_sha256": "d918ba4986d38bb75ef61ca3abbcfc4ecc6cd752f64c40f029f69398e6e25a61"
+    }
+  }
+}

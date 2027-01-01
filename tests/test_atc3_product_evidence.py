@@ -1605,3 +1605,23 @@ def test_s23_distinct_exemplars_do_not_inherit_research_routes():
         study = row["route_screen"]["studies"][pid]
         assert (study["route"], study["status"]) == (route, "unknown")
     assert ix["records"]["A12B-1"]["form"] != ix["records"]["B05X-3"]["form"]
+
+
+def test_s24_pending_insert_reused_for_changed_study_without_another_attempt():
+    _, path, review = M["locations"]("s24b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s24b") == M["read"](path)
+    ix, notes = M["extend_review"](M["read"](review), batch="s24b")
+    assert len(notes["seats"]) == 213
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    assert len(M["retry_plan"]("s24b")) == 13
+    original = M["read"](M["locations"]("s23b")[1])["records"]["C01D-1"]
+    assert ix["records"]["C01D-1"] == original
+    assert "attempt_history" not in notes["seats"]["C01D-1"]
+    study = notes["seats"]["C01D-1"]["route_screen"]["studies"]["9676716"]
+    assert (study["route"], study["status"]) == ("intracoronary", "unknown")
+    assert notes["seats"]["H03A-1"]["pairs"]["propylthiouracil"]["pmid"] == "805160"
+    screen = deepcopy(M["read"](review)["route_screens"]["C01D-1"])
+    screen["attempt_sha256"] = "f" * 64
+    with pytest.raises(ValueError, match="pending route"):
+        M["screen_routes"](original, "pending", {}, screen)

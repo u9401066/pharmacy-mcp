@@ -1,0 +1,338 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s24b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s24-calcium-gluconate": {
+      "query": "\"calcium gluconate\"[tiab] AND (rocuronium[tiab] OR verapamil[tiab] OR diltiazem[tiab] OR nifedipine[tiab] OR atracurium[tiab] OR vecuronium[tiab] OR sugammadex[tiab] OR protamine[tiab]) AND (block*[tiab] OR attenuat*[tiab] OR revers*[tiab] OR induction[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "3662276",
+        "23470109",
+        "37501199",
+        "26105246",
+        "6642762",
+        "3438222",
+        "20814559",
+        "3615342",
+        "1439198",
+        "2272708",
+        "6291136",
+        "18403171",
+        "23187299",
+        "10566925",
+        "36741660",
+        "32750102"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s24-acetylcysteine": {
+      "query": "(acetylcysteine[ti] OR N-acetylcysteine[ti]) AND (nitroglycerin[ti] OR isosorbide[ti] OR trinitrate[ti] OR nitroprusside[ti]) AND (potentiation[tiab] OR interaction[tiab] OR tolerance[tiab] OR response[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "8205670",
+        "9024731",
+        "2511910",
+        "9676716",
+        "3127076",
+        "9120179",
+        "1728443",
+        "2468964",
+        "3079676",
+        "1505148",
+        "1976661",
+        "1516191",
+        "8877583",
+        "6139183",
+        "8277075"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s24-acetylcysteine-vaso": {
+      "query": "acetylcysteine[tiab] AND (nitroprusside[tiab] OR acetylcholine[tiab] OR bradykinin[tiab] OR adenosine[tiab]) AND (blood flow[tiab] OR vasodilation[tiab] OR vasodilatation[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "40340690",
+        "38445814",
+        "12827578",
+        "16109326",
+        "11153725",
+        "9354637",
+        "38610066"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6642762": {
+      "pmid": "6642762",
+      "title": "The use of calcium with verapamil in the management of supraventricular tachyarrhythmias.",
+      "year": "1983",
+      "doi": "10.1016/0167-5273(83)90084-0",
+      "abstract_sha256": "92526e7ae924f689f9b06286a5b02a0c98aade9853b103bfc48400c60c8544e5"
+    },
+    "9676716": {
+      "pmid": "9676716",
+      "title": "Differential effects of N-acetylcysteine on nitroglycerin- and nicorandil-induced vasodilation in human coronary circulation.",
+      "year": "1998",
+      "doi": "10.1097/00005344-199807000-00004",
+      "abstract_sha256": "ec5ea9d70c4e2b2775f4fde8d36b0c5ca0366d66794aadc30f0b580f3b34e811"
+    },
+    "11153725": {
+      "pmid": "11153725",
+      "title": "N-acetylcysteine improves coronary and peripheral vascular function.",
+      "year": "2001",
+      "doi": "10.1016/s0735-1097(00)01093-7",
+      "abstract_sha256": "b54a37557911b1b7269357ff47511b32534d5aed284a3f6a09d02060ebf86c2d"
+    },
+    "9024731": {
+      "pmid": "9024731",
+      "title": "N-acetylcysteine attenuates nitroglycerin tolerance in patients with angina pectoris and normal left ventricular function.",
+      "year": "1997",
+      "doi": "10.1016/s0002-9149(96)00671-6",
+      "abstract_sha256": "a67d0514e719f96e2f98058b93667fc0653dc3582093fbd83f9bb03dd4b1579e"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "新研究的 31 人與 34 次給藥不能對應，短期心律不整和長期高血壓仍有差異。",
+        "next_step": "核對重複收案、給藥次序及分族群的心電圖和血壓時間序列。",
+        "scope": "signal"
+      },
+      "pair": [
+        "calcium gluconate",
+        "verapamil"
+      ],
+      "searches": [
+        "s24-calcium-gluconate"
+      ],
+      "findings": [
+        {
+          "pmid": "6642762",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "blood pressure before versus after verapamil for atrial tachyarrhythmias",
+          "direction": "mixed",
+          "observation": "31 名心房快速心律不整患者，靜脈葡萄糖酸鈣先給時未見預期降壓，後給時血壓回到對照值。未見抗心律不整效應改變。摘要列先給 verapamil 21 次及先給鈣 13 次，非 34 位獨立患者，須查重複收案。",
+          "pathways": [],
+          "measurements": {
+            "n": 31.0,
+            "verapamil_first_instances": 21.0,
+            "calcium_first_instances": 13.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "局部與靜脈 NAC 的血流反應不同，48 小時輸注的耐受反應也不一致。",
+        "next_step": "比對相同血管床、給藥途徑與時程的原表，分開血流、血壓和運動耐受。",
+        "scope": "signal"
+      },
+      "pair": [
+        "acetylcysteine",
+        "nitroglycerin"
+      ],
+      "searches": [
+        "s24-acetylcysteine",
+        "s24-acetylcysteine-vaso"
+      ],
+      "findings": [
+        {
+          "pmid": "9676716",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "coronary blood flow and segment-specific dilation with intracoronary nitroglycerin",
+          "direction": "mixed",
+          "observation": "同一研究冠狀動脈正常 29 人、冠心病 26 人，靜脈 NAC 100 mg/kg 或鹽水前後給冠脈內 nitroglycerin 50 μg 或另一臂 nicorandil。兩族群的 nitroglycerin 冠脈血流反應增強。冠心病組小心外膜血管擴張增強，大段未增強。各臂人數未載。",
+          "pathways": [],
+          "measurements": {
+            "normal_total": 29.0,
+            "cad_total": 26.0,
+            "nitroglycerin_ug": 50.0,
+            "nac_mg_kg": 100.0
+          }
+        },
+        {
+          "pmid": "11153725",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "coronary and femoral nitroglycerin response with local intraarterial thiol exposure",
+          "direction": "no_significant_change",
+          "observation": "冠脈導管研究 16 人，股動脈研究 14 人。局部動脈內 NAC 前後，兩處的 nitroglycerin 擴張反應均未見改變。與靜脈 NAC 研究的給藥部位和觀察條件不同，追原表劑量及分層。",
+          "pathways": [],
+          "measurements": {
+            "coronary_n": 16.0,
+            "femoral_n": 14.0
+          }
+        },
+        {
+          "pmid": "9024731",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "tolerance during a 48-hour intravenous nitroglycerin infusion",
+          "direction": "decreased",
+          "observation": "左室功能正常，靜脈 nitroglycerin 持續 48 小時，16 人加 NAC 負荷及輸注，15 人配對對照。合用者五人血管擴張反應完全消失，11 人仍有反應，對照 14 人出現耐受。非隨機，個體差異未解。",
+          "pathways": [],
+          "measurements": {
+            "hours": 48.0,
+            "with_n": 16.0,
+            "loss_with": 5.0,
+            "control_n": 15.0,
+            "tolerant_control": 14.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "acetylcysteine",
+        "isosorbide mononitrate"
+      ],
+      "pmid": "2468964",
+      "endpoint": "total exercise duration after oral isosorbide-5-mononitrate before rescue nitroglycerin",
+      "locator": "abstract",
+      "source_sha256": "5eb69ef723c228046aebab14c5ccb72d3560983994b7445f4e53590288668a73",
+      "index_drug": "isosorbide mononitrate",
+      "measured_entity": "physiologic_response",
+      "population": "十名無硝酸鹽耐受的心絞痛患者",
+      "limits": "背景均有 β 阻斷劑，限運動試驗，不歸因後續舌下 nitroglycerin。"
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "nicorandil"
+      ],
+      "pmid": "9676716",
+      "endpoint": "segment-specific dilation versus coronary flow with intracoronary nicorandil",
+      "locator": "abstract",
+      "source_sha256": "ec5ea9d70c4e2b2775f4fde8d36b0c5ca0366d66794aadc30f0b580f3b34e811",
+      "index_drug": "nicorandil",
+      "measured_entity": "physiologic_response",
+      "population": "冠脈正常 29 人與冠心病 26 人",
+      "limits": "冠脈內 nicorandil，靜脈 NAC。不能把局部直徑變化當作血流量。"
+    },
+    {
+      "pair": [
+        "acetylcholine",
+        "acetylcysteine"
+      ],
+      "pmid": "11153725",
+      "endpoint": "acetylcholine-mediated coronary blood flow and diameter during local thiol supplementation",
+      "locator": "abstract",
+      "source_sha256": "b54a37557911b1b7269357ff47511b32534d5aed284a3f6a09d02060ebf86c2d",
+      "index_drug": "acetylcholine",
+      "measured_entity": "physiologic_response",
+      "population": "同一研究冠脈 16 人及股動脈 14 人",
+      "limits": "局部動脈內 NAC 刺激研究，兩部分不可直接加總。"
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "sodium nitroprusside"
+      ],
+      "pmid": "11153725",
+      "endpoint": "coronary versus femoral vasodilator response during local thiol supplementation",
+      "locator": "abstract",
+      "source_sha256": "b54a37557911b1b7269357ff47511b32534d5aed284a3f6a09d02060ebf86c2d",
+      "index_drug": "sodium nitroprusside",
+      "measured_entity": "physiologic_response",
+      "population": "同一研究冠脈 16 人及股動脈 14 人",
+      "limits": "局部動脈內 NAC 刺激研究，兩部分不可直接加總。"
+    },
+    {
+      "pair": [
+        "methimazole",
+        "potassium iodide"
+      ],
+      "pmid": "3168311",
+      "endpoint": "short-term T3 and T4 decline with saturated potassium iodide solution",
+      "locator": "abstract",
+      "source_sha256": "b562c893d49b21a9c0b2cd69ee29e28a2d0e87c22abca08b19fc7d16ba8d24fa",
+      "index_drug": "methimazole",
+      "measured_entity": "physiologic_response",
+      "population": "Graves 病三臂試驗",
+      "limits": "限十天追蹤，只有 sodium ipodate 臂列七人。不以相近推論等效。"
+    },
+    {
+      "pair": [
+        "methimazole",
+        "sodium ipodate"
+      ],
+      "pmid": "3168311",
+      "endpoint": "serum T3 decline and heart rate during ten days of antithyroid therapy",
+      "locator": "abstract",
+      "source_sha256": "b562c893d49b21a9c0b2cd69ee29e28a2d0e87c22abca08b19fc7d16ba8d24fa",
+      "index_drug": "methimazole",
+      "measured_entity": "physiologic_response",
+      "population": "Graves 病三臂試驗",
+      "limits": "限十天追蹤，只有 sodium ipodate 臂列七人。不以相近推論等效。"
+    },
+    {
+      "pair": [
+        "methimazole",
+        "radioiodine i-131"
+      ],
+      "pmid": "16735487",
+      "endpoint": "24-hour thyroid radioiodine uptake with continued versus interrupted methimazole",
+      "locator": "abstract",
+      "source_sha256": "6e8585da86a8a30d107db9a4cf411dd408cf7682d298505933c90d2cf5506600",
+      "index_drug": "radioiodine i-131",
+      "measured_entity": "physiologic_response",
+      "population": "75 名甲亢患者隨機試驗",
+      "limits": "持續與中斷 methimazole。攝取率與臨床治癒分開。"
+    },
+    {
+      "pair": [
+        "levothyroxine",
+        "propylthiouracil"
+      ],
+      "pmid": "805160",
+      "endpoint": "serum T3 during peripheral conversion of exogenous L-thyroxine",
+      "locator": "abstract",
+      "source_sha256": "a7370bf5b4ea0661a6a01b69a8ed37070d782c10ee68b9d4c0d389d96ae21700",
+      "index_drug": "levothyroxine",
+      "measured_entity": "physiologic_response",
+      "population": "無甲狀腺者 15 次研究",
+      "limits": "T3 為轉換相關指標，非 L-T4 本身。不可推定 15 位獨立患者。"
+    },
+    {
+      "pair": [
+        "amiodarone",
+        "propylthiouracil"
+      ],
+      "pmid": "1841729",
+      "endpoint": "serum T3 and reverse T3 trajectories with short amiodarone exposure",
+      "locator": "abstract",
+      "source_sha256": "05436ab165474a889fa5b03900323fc5db6e77caabba65621568d656082abcd4",
+      "index_drug": "propylthiouracil",
+      "measured_entity": "physiologic_response",
+      "population": "12 名甲亢患者",
+      "limits": "摘要截斷，短期激素終點不等於長期療效。"
+    },
+    {
+      "pair": [
+        "propylthiouracil",
+        "radioiodine i-131"
+      ],
+      "pmid": "15356044",
+      "endpoint": "free T4 index after radioiodine with prior propylthiouracil withdrawn four days earlier",
+      "locator": "abstract",
+      "source_sha256": "be75cd56b8e540db88d281bce16a9ce69f94280982015518afa5c3c569d29ce0",
+      "index_drug": "radioiodine i-131",
+      "measured_entity": "physiologic_response",
+      "population": "80 名甲亢患者隨機試驗",
+      "limits": "預處理於四日前停止，組間基準值不同，分開未調整與調整後結果。"
+    }
+  ]
+}

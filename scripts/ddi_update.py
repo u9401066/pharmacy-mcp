@@ -359,10 +359,43 @@ def page_issue(page: dict) -> str | None:
     return None
 
 
+def prior_studies(reports: dict) -> dict:
+    """Index every reviewed arm, including evidence withheld from coverage."""
+    by_pmid = {}
+    for claim in reports["claims"]:
+        pair = tuple(sorted(claim["pair"]))
+        signals = {s["kind"] for s in claim.get("signals", [])}
+        for study in claim.get("studies", []):
+            pid = study["pmid"]
+            arms = by_pmid.setdefault(pid, {})
+            arms.setdefault(pair, set()).update(signals)
+    return {
+        pid: {
+            "abstract_sha256": reports["research"][pid].get("abstract_sha256"),
+            "arms": [
+                {"pair": list(pair), "signals": sorted(signals)}
+                for pair, signals in sorted(pairs.items())
+            ],
+        }
+        for pid, pairs in by_pmid.items()
+    }
+
+
 def intake(
-    rows: list[dict], cache: Path, replacements: list[tuple[str, str]]
+    rows: list[dict],
+    cache: Path,
+    replacements: list[tuple[str, str]],
+    *,
+    through: str | None = None,
 ) -> tuple[dict, list[dict]]:
     """Partition search captures before review. Never repair a query silently."""
+    index = {}
+    matches = {}
+    if through is not None:
+        from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+        graph = load_graph(through)
+        index = prior_studies(graph.reports)
     ready = {}
     excluded = {}
     plan = []
@@ -391,6 +424,22 @@ def intake(
                 "total": page["total"],
             }
         else:
+            # A PMID match is a reading aid. Keep every query and all other arms.
+            for item in page["items"]:
+                pid = str(item["pmid"])
+                if pid not in index:
+                    continue
+                match = matches.setdefault(pid, {**index[pid], "captures": {}})
+                abstract = item.get("abstract")
+                observed = sha(abstract.encode()) if abstract else None
+                match["captures"][code] = {
+                    "abstract_sha256": observed,
+                    "state": "missing_digest"
+                    if not observed or not match["abstract_sha256"]
+                    else "same_abstract"
+                    if observed == match["abstract_sha256"]
+                    else "recheck_capture",
+                }
             ready[code] = digest
             plan.append({**query, "name": code, "engine": "sdk"})
     queries = {r["id"]: r["q"] for r in plan}
@@ -403,7 +452,14 @@ def intake(
         ):
             raise ValueError("Invalid search replacement")
         excluded[old]["replacement"] = new
-    return {"engine": ENGINE, "ready": ready, "excluded": excluded}, plan
+    result = {"engine": ENGINE, "ready": ready, "excluded": excluded}
+    if through is not None:
+        result["prior_studies"] = {
+            "through": through,
+            "snapshot": graph.snapshot,
+            "matches": matches,
+        }
+    return result, plan
 
 
 async def collect(rows: list[dict], cache: Path) -> None:
@@ -753,6 +809,9 @@ def main() -> None:
     intake_parser = sub.add_parser(
         "intake", help="Partition SDK pages before preparing evidence"
     )
+    intake_parser.add_argument(
+        "--through", help="Flag known PMID arms and signals at this frozen graph batch"
+    )
     intake_parser.add_argument("cache", type=Path)
     intake_parser.add_argument("output", type=Path)
     intake_parser.add_argument("plans", nargs="+", type=Path)
@@ -793,7 +852,7 @@ def main() -> None:
         write(args.output, plan(args.scope, args.since, args.limit, args.add_pairs))
     elif args.command == "intake":
         rows = [row for path in args.plans for row in json.loads(path.read_bytes())]
-        report, accepted = intake(rows, args.cache, args.replace)
+        report, accepted = intake(rows, args.cache, args.replace, through=args.through)
         if args.ready and (
             args.ready.exists() or args.ready.resolve() == args.output.resolve()
         ):

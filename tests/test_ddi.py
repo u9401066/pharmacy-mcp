@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s23b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s24b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 925 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 935 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2306,3 +2306,36 @@ def test_s23_separate_shared_cohorts_from_independent_experiments():
         "主觀疼痛" in kinetic_warnings(lookup("palonosetron", partner="rocuronium"))[0]
     )
     assert "前臂" in kinetic_warnings(lookup("miconazole", partner="nicorandil"))[0]
+
+
+def test_intake_preserves_other_arms_and_changed_or_missing_abstracts(tmp_path):
+    cli = runpy.run_path(str(SCRIPT))
+    queries = []
+    for code, abstract, warnings in [
+        ("changed", "changed", []),
+        ("missing", None, []),
+        ("excluded", "other", ["bad field"]),
+    ]:
+        query = {"id": code, "q": code, "limit": 1}
+        queries.append(query)
+        (tmp_path / f"{code}.json").write_text(
+            json.dumps(
+                {
+                    **query,
+                    "total": 1,
+                    "warnings": warnings,
+                    "observed": "2027-01-01",
+                    "items": [{"pmid": "6101508", "abstract": abstract}],
+                }
+            )
+        )
+    report, accepted = cli["intake"](queries, tmp_path, [], through="20270101-s23b")
+    match = report["prior_studies"]["matches"]["6101508"]
+    assert len(match["arms"]) == 2
+    assert {k: r["state"] for k, r in match["captures"].items()} == {
+        "changed": "recheck_capture",
+        "missing": "missing_digest",
+    }
+    assert [r["id"] for r in accepted] == ["changed", "missing"]
+    assert report["excluded"]["excluded"]["reason"] == "query_warning"
+    assert "prior_studies" not in cli["intake"](queries, tmp_path, [])[0]

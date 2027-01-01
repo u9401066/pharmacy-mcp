@@ -493,3 +493,20 @@ def test_s23_follow_all_previous_last_partners_and_leave_gaps():
         files = [ROOT / f for f in sweep["receipts"]]
         assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s24_keeps_all_eleven_unresolved_and_replays_the_increment():
+    patch = ROOT / "progress-114-s24b.json"
+    notes = M["read"](ROOT / "last-partner-s24b.json")
+    left = M["last_partner"](
+        ROOT / "progress-114-s23b.json", patch, ROOT / "s24-receipts.json", notes
+    )
+    assert len(left) == 11 and left.keys() == notes["records"].keys()
+    queue = M["read"](ROOT / "triage-114-s24b.json")
+    assert (queue["seats"], queue["names"]) == (246, 239)
+    sweep = M["read"](ROOT / "sweep-114-s24b.json")
+    assert sweep["counts"]["candidate_pmids"] == 491
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        paths = [ROOT / file for file in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), paths, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

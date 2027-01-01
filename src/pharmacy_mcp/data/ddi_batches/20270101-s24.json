@@ -1,0 +1,456 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s24",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s24-acetylcysteine": {
+      "query": "(acetylcysteine[ti] OR N-acetylcysteine[ti]) AND (nitroglycerin[ti] OR isosorbide[ti] OR trinitrate[ti] OR nitroprusside[ti]) AND (potentiation[tiab] OR interaction[tiab] OR tolerance[tiab] OR response[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "8205670",
+        "9024731",
+        "2511910",
+        "9676716",
+        "3127076",
+        "9120179",
+        "1728443",
+        "2468964",
+        "3079676",
+        "1505148",
+        "1976661",
+        "1516191",
+        "8877583",
+        "6139183",
+        "8277075"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s24-acetylcysteine-vaso": {
+      "query": "acetylcysteine[tiab] AND (nitroprusside[tiab] OR acetylcholine[tiab] OR bradykinin[tiab] OR adenosine[tiab]) AND (blood flow[tiab] OR vasodilation[tiab] OR vasodilatation[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "40340690",
+        "38445814",
+        "12827578",
+        "16109326",
+        "11153725",
+        "9354637",
+        "38610066"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s24-mmz-iodide": {
+      "query": "methimazole[ti] AND (\"potassium iodide\"[tiab] OR \"inorganic iodine\"[tiab]) AND (combined[tiab] OR combination[tiab] OR free[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "3168311",
+        "25178068",
+        "12872361",
+        "41443837",
+        "31554750"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s24-thyroid": {
+      "query": "(methimazole[ti] OR propylthiouracil[ti]) AND (iodide[ti] OR dexamethasone[ti] OR cholestyramine[ti] OR propranolol[ti] OR perchlorate[ti] OR iodine[ti]) AND (serum[tiab] OR plasma[tiab]) AND (combined[tiab] OR alone[tiab] OR randomized[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "36415961",
+        "11502768",
+        "7376794",
+        "9404440",
+        "16735487",
+        "9208626",
+        "1024041",
+        "2840057"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s24-thyroid-ptu": {
+      "query": "propylthiouracil[tiab] AND (levothyroxine[tiab] OR thyroxine[ti] OR liothyronine[tiab] OR triiodothyronine[ti]) AND (conversion[ti] OR inhibition[ti] OR inhibits[ti] OR effect[ti]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "805160",
+        "39446129",
+        "6895919",
+        "822970",
+        "13362554"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s24-ptu-drug": {
+      "query": "propylthiouracil[ti] AND (propranolol[tiab] OR digoxin[tiab] OR lithium[tiab] OR cholestyramine[tiab] OR glucocorticoids[tiab] OR iodide[tiab]) AND (alone[tiab] OR combination[tiab] OR crossover[tiab] OR randomized[tiab] OR pharmacokinetic*[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "6894929",
+        "15853819",
+        "7376794",
+        "1024041",
+        "1841729",
+        "38968474",
+        "1726906"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s24-ptu-iodine": {
+      "query": "propylthiouracil[ti] AND (radioiodine[ti] OR radioiodine[tiab] OR iodine-131[tiab]) AND (uptake[tiab] OR cure[tiab] OR randomized[tiab] OR efficacy[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "9404440",
+        "15307942",
+        "15356044",
+        "9467593",
+        "17221116",
+        "11016059",
+        "13901598"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2468964": {
+      "pmid": "2468964",
+      "title": "N-acetylcysteine modifies the acute effects of isosorbide-5-mononitrate in angina pectoris patients evaluated by exercise testing.",
+      "year": "1989",
+      "doi": "10.1097/00005344-198902000-00022",
+      "abstract_sha256": "5eb69ef723c228046aebab14c5ccb72d3560983994b7445f4e53590288668a73"
+    },
+    "11153725": {
+      "pmid": "11153725",
+      "title": "N-acetylcysteine improves coronary and peripheral vascular function.",
+      "year": "2001",
+      "doi": "10.1016/s0735-1097(00)01093-7",
+      "abstract_sha256": "b54a37557911b1b7269357ff47511b32534d5aed284a3f6a09d02060ebf86c2d"
+    },
+    "9676716": {
+      "pmid": "9676716",
+      "title": "Differential effects of N-acetylcysteine on nitroglycerin- and nicorandil-induced vasodilation in human coronary circulation.",
+      "year": "1998",
+      "doi": "10.1097/00005344-199807000-00004",
+      "abstract_sha256": "ec5ea9d70c4e2b2775f4fde8d36b0c5ca0366d66794aadc30f0b580f3b34e811"
+    },
+    "3168311": {
+      "pmid": "3168311",
+      "title": "Comparison of methimazole, methimazole and sodium ipodate, and methimazole and saturated solution of potassium iodide in the early treatment of hyperthyroid Graves' disease.",
+      "year": "1988",
+      "doi": "10.1111/j.1365-2265.1988.tb01217.x",
+      "abstract_sha256": "b562c893d49b21a9c0b2cd69ee29e28a2d0e87c22abca08b19fc7d16ba8d24fa"
+    },
+    "16735487": {
+      "pmid": "16735487",
+      "title": "Continuous methimazole therapy and its effect on the cure rate of hyperthyroidism using radioactive iodine: an evaluation by a randomized trial.",
+      "year": "2006",
+      "doi": "10.1210/jc.2006-0226",
+      "abstract_sha256": "6e8585da86a8a30d107db9a4cf411dd408cf7682d298505933c90d2cf5506600"
+    },
+    "805160": {
+      "pmid": "805160",
+      "title": "Propylthiouracil blocks extrathyroidal conversion of thyroxine to triiodothyronine and augments thyrotropin secretion in man.",
+      "year": "1975",
+      "doi": "10.1172/JCI107925",
+      "abstract_sha256": "a7370bf5b4ea0661a6a01b69a8ed37070d782c10ee68b9d4c0d389d96ae21700",
+      "pmcid": "PMC301740"
+    },
+    "1841729": {
+      "pmid": "1841729",
+      "title": "Effects of amiodarone on serum T3 and T4 concentrations in hyperthyroid patients treated with propylthiouracil.",
+      "year": "1991",
+      "doi": "10.1089/thy.1991.1.301",
+      "abstract_sha256": "05436ab165474a889fa5b03900323fc5db6e77caabba65621568d656082abcd4"
+    },
+    "15356044": {
+      "pmid": "15356044",
+      "title": "Propylthiouracil before 131I therapy of hyperthyroid diseases: effect on cure rate evaluated by a randomized clinical trial.",
+      "year": "2004",
+      "doi": "10.1210/jc.2004-0247",
+      "abstract_sha256": "be75cd56b8e540db88d281bce16a9ce69f94280982015518afa5c3c569d29ce0"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "acetylcysteine",
+        "isosorbide mononitrate"
+      ],
+      "searches": [
+        "s24-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "2468964",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "total exercise duration after oral isosorbide-5-mononitrate before rescue nitroglycerin",
+          "direction": "increased",
+          "observation": "十名心絞痛患者均接受 β 阻斷劑，納入時無硝酸鹽耐受。口服單次 5-ISMN 60 mg 合用口服 NAC（2400 mg × 2）或安慰劑，總運動時間 7.7±2.1 對 6.8±1.7 分（P<0.05）。後續舌下 nitroglycerin 屬另一階段。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "exercise_with_min": 7.7,
+            "exercise_control_min": 6.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "sodium nitroprusside"
+      ],
+      "searches": [
+        "s24-acetylcysteine-vaso"
+      ],
+      "findings": [
+        {
+          "pmid": "11153725",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "coronary versus femoral vasodilator response during local thiol supplementation",
+          "direction": "mixed",
+          "observation": "冠脈導管研究 16 人、股動脈研究 14 人，局部動脈內 NAC 前後比較。sodium nitroprusside 冠脈擴張反應增強（P<0.05），股動脈未見改變。兩部分人數不可相加，不能套用至口服。",
+          "pathways": [],
+          "measurements": {
+            "coronary_n": 16.0,
+            "femoral_n": 14.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "acetylcholine"
+      ],
+      "searches": [
+        "s24-acetylcysteine-vaso"
+      ],
+      "findings": [
+        {
+          "pmid": "11153725",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acetylcholine-mediated coronary blood flow and diameter during local thiol supplementation",
+          "direction": "increased",
+          "observation": "同一導管研究冠脈部分 16 人。局部動脈內 NAC 後，acetylcholine 介導的冠脈血流高 36±11%（P<0.02），心外膜血管直徑由收縮 1.2% 轉為擴張 4.7%（P=0.03）。僅限刺激試驗，不推論內源性濃度。",
+          "pathways": [],
+          "measurements": {
+            "coronary_n": 16.0,
+            "flow_increase_pct": 36.0,
+            "diameter_before_pct": -1.2,
+            "diameter_after_pct": 4.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "nicorandil"
+      ],
+      "searches": [
+        "s24-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "9676716",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "segment-specific dilation versus coronary flow with intracoronary nicorandil",
+          "direction": "mixed",
+          "observation": "同一研究共 55 人，另一臂冠脈內 nicorandil 0.5 mg。靜脈 NAC 100 mg/kg 後，正常者大心外膜血管及冠心病患者小血管擴張反應增強，後者大段未增強。兩族群冠脈血流反應均未見改變。不能把血管直徑視為血流量。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 55.0,
+            "nicorandil_mg": 0.5,
+            "nac_mg_kg": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium ipodate",
+        "methimazole"
+      ],
+      "searches": [
+        "s24-mmz-iodide"
+      ],
+      "findings": [
+        {
+          "pmid": "3168311",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum T3 decline and heart rate during ten days of antithyroid therapy",
+          "direction": "decreased",
+          "observation": "Graves 病三組十天比較，methimazole 40 mg/日單用、加 sodium ipodate 1 g/日或加飽和碘化鉀。ipodate 臂七人至第四天 T3 均回正常，T3 相對降幅與心率降幅大於另兩組。摘要未列其他組人數和降幅，不代表長期成效。",
+          "pathways": [],
+          "measurements": {
+            "ipodate_n": 7.0,
+            "day": 4.0,
+            "study_days": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "potassium iodide",
+        "methimazole"
+      ],
+      "searches": [
+        "s24-mmz-iodide"
+      ],
+      "findings": [
+        {
+          "pmid": "3168311",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "short-term T3 and T4 decline with saturated potassium iodide solution",
+          "direction": "no_significant_change",
+          "observation": "同一 Graves 病十天研究。methimazole 40 mg/日與加飽和碘化鉀六滴每日兩次，兩組 T3、T4 的下降相近。未載兩組人數與組間信賴區間，不是等效性試驗。七人為另一 ipodate 臂。",
+          "pathways": [],
+          "measurements": {
+            "study_days": 10.0,
+            "drops_per_dose": 6.0,
+            "doses_per_day": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methimazole",
+        "radioiodine i-131"
+      ],
+      "searches": [
+        "s24-thyroid"
+      ],
+      "findings": [
+        {
+          "pmid": "16735487",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "24-hour thyroid radioiodine uptake with continued versus interrupted methimazole",
+          "direction": "decreased",
+          "observation": "75 人隨機試驗。39 人持續 methimazole 至碘 131 治療後四週，36 人在治療前八日停用。24 小時甲狀腺攝取率 44.8±15.6% 對 62.1±9.9%（P<0.001）。治癒 17/39 對 22/36（P=0.17）。調整模型與未調整治癒比較須分開。",
+          "pathways": [],
+          "measurements": {
+            "continued_n": 39.0,
+            "stopped_n": 36.0,
+            "uptake_with_pct": 44.8,
+            "uptake_stopped_pct": 62.1,
+            "cured_with": 17.0,
+            "cured_stopped": 22.0,
+            "cure_p": 0.17
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propylthiouracil",
+        "levothyroxine"
+      ],
+      "searches": [
+        "s24-thyroid-ptu"
+      ],
+      "findings": [
+        {
+          "pmid": "805160",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum T3 during peripheral conversion of exogenous L-thyroxine",
+          "direction": "decreased",
+          "observation": "無甲狀腺者共 15 次研究，L-T4 每日 100 或 200 μg 一個月後加 PTU 250 mg 每六小時一次共八天。100 μg 組 T3 從 120 降至 83 ng/dL（P<0.005），停 PTU 後回升至 113，T4 未變。支持抑制甲狀腺外轉換。15 次不等同 15 人。",
+          "pathways": [],
+          "measurements": {
+            "studies": 15.0,
+            "t3_before": 120.0,
+            "t3_during": 83.0,
+            "t3_after": 113.0,
+            "days": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amiodarone",
+        "propylthiouracil"
+      ],
+      "searches": [
+        "s24-ptu-drug"
+      ],
+      "findings": [
+        {
+          "pmid": "1841729",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum T3 and reverse T3 trajectories with short amiodarone exposure",
+          "direction": "mixed",
+          "observation": "12 名甲亢患者比較 PTU 600 mg/日十天及另加 amiodarone 1200 mg/日三天。合用組 T3 下降與 rT3 上升均較大（ANOVA P<0.05），第五天 T3 低至治療前的 28±6%。摘要截斷，未分離碘負荷與轉換效應。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "day": 5.0,
+            "t3_fraction_pct": 28.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propylthiouracil",
+        "radioiodine i-131"
+      ],
+      "searches": [
+        "s24-ptu-iodine"
+      ],
+      "findings": [
+        {
+          "pmid": "15356044",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "free T4 index after radioiodine with prior propylthiouracil withdrawn four days earlier",
+          "direction": "mixed",
+          "observation": "80 人隨機，39 人預用 PTU 並於碘 131 前四日停用，41 人未預用。治療當日至三週血清游離 T4 指數分別由 97.7 升至 152.3 及由 254.3 降至 212.0 nmol/L，組內均 P<0.001。起點不同。一年失敗率分層比較 P=0.06 和 0.81，調整模型 P=0.03。限序貫使用。",
+          "pathways": [],
+          "measurements": {
+            "pretreated_n": 39.0,
+            "control_n": 41.0,
+            "stop_days": 4.0,
+            "treated_start": 97.7,
+            "treated_week3": 152.3,
+            "control_start": 254.3,
+            "control_week3": 212.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "inputs": [
+    "f3df6cdbfe98d907c55c8d75b861d449af5f5b447d9ce6c878ade7795e02d0c5",
+    "b12634abadf670068c0d6c3863f8cc4842bdf151c4a71da89e381ac222301e30",
+    "1d3909d152d4d8d7b1f1eb94eef3c8ca3dbce071e5af7b60d7b55fdaab085732"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s24-atomoxetine": [
+          "39132746"
+        ]
+      },
+      "reason": "含鹽型，但為配對調整後的跨試驗間接比較，無合用臂。",
+      "next_step": "查鹽型可辨的直接併用藥動試驗。",
+      "added": []
+    },
+    "CALCIUM GLUCONATE": {
+      "searches": {
+        "s24-calcium-gluconate": [
+          "3662276",
+          "6642762",
+          "3438222",
+          "3615342"
+        ]
+      },
+      "reason": "新增 31 人研究仍無法統一 verapamil 預處理、後處理與長期用藥的差異，原爭議保留。",
+      "next_step": "查分次暴露、給藥順序及原表受試人數，另查非鈣拮抗劑。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s24-cefixime": [
+          "31561580",
+          "25016073"
+        ]
+      },
+      "reason": "抗凝觀察未分離用藥因素，bestatin 研究併用藥動為大鼠。",
+      "next_step": "查人體轉運試驗及抗凝劑量。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s24-clotrimazole": [
+          "26684920"
+        ]
+      },
+      "reason": "口含錠後 sirolimus 和 tacrolimus 同時升高的單例，停藥並加 phenytoin。",
+      "next_step": "追單一受質且有對照的人體試驗。",
+      "added": []
+    },
+    "MOSAPRIDE": {
+      "searches": {
+        "s24-mosapride": [
+          "22448810"
+        ]
+      },
+      "reason": "omeprazole 六小時胃內 pH 摘要和正文數值順序相反。",
+      "next_step": "核對 PMC3342890 圖一與勘誤。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s24-neomycin": [
+          "4000983"
+        ]
+      },
+      "reason": "八位術前患者均接受 erythromycin 與 neomycin sulfate，無單用對照。",
+      "next_step": "查相同鹽型與獨立對照試驗。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s24-noscapine": []
+      },
+      "reason": "本組特定代謝受質及人體索引交集零命中。",
+      "next_step": "改追抗凝受質相關原表。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s24-pramipexole": [
+          "16802163"
+        ]
+      },
+      "reason": "16 人交叉試驗含 amisulpride 合用臂，摘要只有個別藥物效應。全文工具僅回存取提示。",
+      "next_step": "查完整併用臂與交互項。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s24-risdiplam": []
+      },
+      "reason": "限人體索引及指定藥動、轉運詞的交集零命中。",
+      "next_step": "另追試驗登錄與原始訪視結果。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s24-silodosin": [
+          "26789541",
+          "31076850"
+        ]
+      },
+      "reason": "與 tamsulosin 分別給藥的交叉比較及安慰劑對照均未提供其他合用夥伴。",
+      "next_step": "查合用臂的血流動力對照。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s24-trazodone": [
+          "31262398",
+          "37052005"
+        ]
+      },
+      "reason": "劑型與食物比較及合用撳針均非另一藥物。",
+      "next_step": "追同鹽型人體併用試驗。",
+      "added": []
+    }
+  }
+}

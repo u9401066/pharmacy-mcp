@@ -51,9 +51,10 @@ PREVIOUS = {
     "s21b": "s20b",
     "s22b": "s21b",
     "s23b": "s22b",
+    "s24b": "s23b",
 }
-LATEST = "s23b"
-CAPTURE_DATES = {"s22b": "20270101", "s23b": "20270101"}
+LATEST = "s24b"
+CAPTURE_DATES = {"s22b": "20270101", "s23b": "20270101", "s24b": "20270101"}
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -270,6 +271,7 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s24b": "c08155959877c86f067cc8355bcc88e5b0860552eb1e975043cb08a92befc4f2",
     "s23b": "f2b2f1d56030fd843126fce7d57882436eadfbeac70e91fc188b91c353ff5456",
     "s22b": "41087cdd82b5b2195571aa7f008e6b6c0530460c9a510040d3e9279f269215ec",
     "s21b": "bda14d6936f591b5259d6e21fa498f41f1c9f60f6f0847b76e3d463de0c5be9c",
@@ -358,6 +360,21 @@ def pending_inserts(batch, seats, cache=None):
     return split_attempts(doc, seats)
 
 
+def inherited_pending(batch, selected):
+    """A new study for an existing seat does not imply a new insert request."""
+    carried = {}
+    while selected and batch in PREVIOUS:
+        batch = PREVIOUS[batch]
+        if batch not in RETRY_LOGS:
+            continue
+        earlier, _ = pending_inserts(batch, cohort(batch)[0])
+        for key in selected.intersection(earlier):
+            if key in carried:
+                raise ValueError("Duplicate original insert failure")
+            carried[key] = earlier[key]
+    return carried
+
+
 def capture(cache, batch="pk2"):
     seats, studies, snapshot = cohort(batch)
     selected = (
@@ -370,6 +387,7 @@ def capture(cache, batch="pk2"):
     pending, _ = pending_inserts(batch, seats, cache)
     if not pending.keys() <= selected:
         raise ValueError("Unexpected insertion delay")
+    pending.update(inherited_pending(batch, selected - pending.keys()))
     records = {}
     for key, seat in seats.items():
         if key not in selected:
@@ -1039,10 +1057,6 @@ def extend_review(document, cache=None, batch="r2"):
     index = read(path)
     pending, retries = pending_inserts(batch, seats, cache)
     delta = index["records"]
-    if {
-        k: r["retrieval_pending"] for k, r in delta.items() if "retrieval_pending" in r
-    } != pending:
-        raise ValueError("Unbound pending insert")
     if batch == "r2":
         prior_path = ADJUDICATION
         previous, notes = adjudicate(read(prior_path), cache)
@@ -1055,6 +1069,23 @@ def extend_review(document, cache=None, batch="r2"):
         index["records"] = previous["records"] | index["records"]
     else:
         raise ValueError("Unsupported extension")
+    # Prior receipts were validated on the recursive pass. A study update
+    # must preserve them byte for byte without creating a second timeout.
+    carried = {
+        k: r["retrieval_pending"]
+        for k, r in previous["records"].items()
+        if k in delta and "retrieval_pending" in r
+    }
+    if (
+        carried.keys() & pending.keys()
+        or {
+            k: r["retrieval_pending"]
+            for k, r in delta.items()
+            if "retrieval_pending" in r
+        }
+        != pending | carried
+    ):
+        raise ValueError("Unbound pending insert")
     records = index["records"]
     if (
         document["index_sha256"] != SHA(path)

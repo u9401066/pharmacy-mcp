@@ -1,0 +1,293 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s24-calcium-gluconate": "80f03e1a8ce0587f8437bd70b9984486593eb963fb31cf4430c8758370ec536f",
+    "s24-atomoxetine": "8ff0165eaa048782e96c758d4bbfeaabf1934061d05cfda90e0773d36f07617e",
+    "s24-mosapride": "4840990b4e3b3c2681d455367f3adc857ee696ce38db56181c195a4d6adbc75a",
+    "s24-cefixime": "c99d3ad0b833c8092441695404db3b54f5baee824eb8dad281525594ff266a68",
+    "s24-clotrimazole": "8fa268aecbe82c12974dcc9e87478e11df0f58f01fba7264a7bb1b4297b1f64f",
+    "s24-pramipexole": "c8d6e323b0137f8993f24ceb7eb54ecb47bd94fe0f3ed931240c51326c45c15c",
+    "s24-neomycin": "edd5b0291214f37755bd4eba6d5c98afe8def609617a822f9911bb98f6c85224",
+    "s24-noscapine": "66d06a599e44e49adc39fa2af9ee723feaa9c0484da53d98ae999f5d98cc597b",
+    "s24-silodosin": "91d52bce774c3cce3ef30b320e0a3bce5cbe93db615df16f15178fe1473b82fb",
+    "s24-risdiplam": "3ed269180b829600f589889e643054b2e7b3a01f25bf3bfcfb38a25b0f3a9b96",
+    "s24-trazodone": "df22183ae4eac5cb3b0493285ad40de63d5e2d874980c81a4cba755392902fa7",
+    "s24-calcitriol": "f7a07466bb3fd38cc5031e2e251a48fb77d06b79470322d6478a2fd9aef01d22",
+    "s24-calcitriol-pth": "e25ad8271e2daa3a81a1ec502c510097be719278f515824c339850c18f00f42b",
+    "s24-acetylcysteine": "dadb27a9292dfbbed5e6fd881f42475c38bf3d688b32e52c223800d7720a099c",
+    "s24-acetylcysteine-vaso": "54642f41584a152342a45ee7e7ab707073dff8cd90624fbe3f703dd50d440ce3",
+    "s24-thyroid": "dd84ade65cf7480894804a1889b1f835f566908514fce7b801d445feedf02f53",
+    "s24-thyroid-ptu": "aff5fb06498a61a08109a8047eb62468ee66ba8b4ef01439efdff6f167483895",
+    "s24-insulin-aspart": "82c7d06658c56c328f72676418035993fd0b7c29867e8fe9d406c8f121dd5330",
+    "s24-insulin-glargine": "40c312f057e09ddf8eb6559dd19acdeb32a17c07908c2b241454ad57879399e1",
+    "s24-mannitol": "30ff533d8060bf8ba51b666ba6a8971649901f535d1f11d154cddef74197c0cb",
+    "s24-ptu-iodine": "76364a05c5f88ee21788c28c22dc81af46b7a54d12c388c66f22c6bc800890ed",
+    "s24-ptu-dex": "70ac50aaebf1d3cc690d3d599520542afe0ad6cf50dae9ce86215311837f66b0",
+    "s24-ptu-drug": "b7cdd5c8afe81ca2c46d4c329769528b72715f3bcc68ceb8b9c3cec71a061cbd",
+    "s24-mmz-iodide": "3b0140b5c9b7776a2a2389f6bda66ad88c37ffda3941800a0fa7c760cbba4788",
+    "s24-mmz-cholestyramine": "6f26d5caf5787160b4402730d6425dbaa484c2ccdcf7de39f48a61b02ceaebd1",
+    "s24-mmz-beta": "db6f922608fa4a5a27c388e35b69880b2ba9c6ae6c5fe7fed329dc10ed91ae08",
+    "s24-calcitriol-psoriasis": "c6d1648e23b13a3a531c2d43227a8379525414449672d3f99c6a8b94768cb4bf",
+    "s24-pramipexole-d2": "8ef76d453399bc9e297e5c47511db0c3feda2cfb5ec9d53b7a77bc9cb3502e5a",
+    "s24-calcitriol-diuretic": "6d6d28aaa14e897173214d46e6c109537d05da6c4e5c80547ac7e5eb68ec719b"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270101-s23b",
+    "snapshot": "eaa4ad283452096b65daf44dc88a08732fce5984b393b769e814c43860852a34",
+    "matches": {
+      "3662276": {
+        "abstract_sha256": "0a30f1ba5780967c34f78cad635bf558ad1c6abd8ddd22d97be0e6a3cbf403d3",
+        "arms": [
+          {
+            "pair": [
+              "calcium gluconate",
+              "verapamil"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-calcium-gluconate": {
+            "abstract_sha256": "0a30f1ba5780967c34f78cad635bf558ad1c6abd8ddd22d97be0e6a3cbf403d3",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3438222": {
+        "abstract_sha256": "590a5fd236974dfbf6209d17845424519c598f8ffd8e4951c59eb45524a4ffb2",
+        "arms": [
+          {
+            "pair": [
+              "calcium gluconate",
+              "verapamil"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-calcium-gluconate": {
+            "abstract_sha256": "590a5fd236974dfbf6209d17845424519c598f8ffd8e4951c59eb45524a4ffb2",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3615342": {
+        "abstract_sha256": "9ea96a05fa8f1ea4d3f45ca8e4aa88a8f8a4038f0656aee08f6ecaa1aeac618f",
+        "arms": [
+          {
+            "pair": [
+              "calcium gluconate",
+              "verapamil"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-calcium-gluconate": {
+            "abstract_sha256": "9ea96a05fa8f1ea4d3f45ca8e4aa88a8f8a4038f0656aee08f6ecaa1aeac618f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22448810": {
+        "abstract_sha256": "92ca0da1aabb3ea6578145ea6e60b66349e08c8682e7de778bf8193d80909af2",
+        "arms": [
+          {
+            "pair": [
+              "mosapride",
+              "omeprazole"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-mosapride": {
+            "abstract_sha256": "92ca0da1aabb3ea6578145ea6e60b66349e08c8682e7de778bf8193d80909af2",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s24-clotrimazole": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s24-trazodone": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s24-trazodone": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8205670": {
+        "abstract_sha256": "aab050d9b0a1f13c2d5f16b9edbd56e2ad3917bcf94d5f780386d1da80072b98",
+        "arms": [
+          {
+            "pair": [
+              "acetylcysteine",
+              "isosorbide dinitrate"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-acetylcysteine": {
+            "abstract_sha256": "aab050d9b0a1f13c2d5f16b9edbd56e2ad3917bcf94d5f780386d1da80072b98",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2511910": {
+        "abstract_sha256": "ae73822856b62611f8f03c0133adfd112996e4e69d6aaa02eb43fc50bf29619a",
+        "arms": [
+          {
+            "pair": [
+              "acetylcysteine",
+              "nitroglycerin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-acetylcysteine": {
+            "abstract_sha256": "ae73822856b62611f8f03c0133adfd112996e4e69d6aaa02eb43fc50bf29619a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3127076": {
+        "abstract_sha256": "604017bef3201d081631cac15757e53ba2207b0742935485a706680c3c6036e7",
+        "arms": [
+          {
+            "pair": [
+              "acetylcysteine",
+              "nitroglycerin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-acetylcysteine": {
+            "abstract_sha256": "604017bef3201d081631cac15757e53ba2207b0742935485a706680c3c6036e7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "1728443": {
+        "abstract_sha256": "8f1c2aa81a2ee0c06d8d6eb100689d71501683d35ab0f849ea19c04e4abfd6d6",
+        "arms": [
+          {
+            "pair": [
+              "acetylcysteine",
+              "isosorbide dinitrate"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-acetylcysteine": {
+            "abstract_sha256": "8f1c2aa81a2ee0c06d8d6eb100689d71501683d35ab0f849ea19c04e4abfd6d6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8277075": {
+        "abstract_sha256": "62235156441a7fc7e782379630ab67e9c3a50b0e15f968005be166802572cd5e",
+        "arms": [
+          {
+            "pair": [
+              "acetylcysteine",
+              "nitroglycerin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s24-acetylcysteine": {
+            "abstract_sha256": "62235156441a7fc7e782379630ab67e9c3a50b0e15f968005be166802572cd5e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20701025": {
+        "abstract_sha256": "7fb34a79a891fd875b3dccfce2cfe2641b06e413afd41cdf596e9b59cfa21596",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "methimazole"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s24-mmz-beta": {
+            "abstract_sha256": "7fb34a79a891fd875b3dccfce2cfe2641b06e413afd41cdf596e9b59cfa21596",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

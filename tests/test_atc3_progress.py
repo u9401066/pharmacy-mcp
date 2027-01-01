@@ -191,6 +191,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s21", ("s21", "s21b"), 30, 14),
         ("s22", ("s22", "s22b"), 26, 16),
         ("s23", ("s23", "s23b"), 44, 14),
+        ("s24", ("s24", "s24b"), 29, 10),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1010,3 +1011,38 @@ def test_s23_intake_separates_warning_from_valid_zero_and_replays_all_accepted()
     assert counts["supplement"]["after"]["at_least_3"] == 10
     nico = patch["evidence"]["NICORANDIL"]["after"]
     assert len(nico) == 3 and all(v == ["15772515"] for v in nico.values())
+
+
+def test_s24_triage_does_not_promote_or_drop_disputed_pairs():
+    report = READ(ROOT / "s24-intake.json")
+    receipts = READ(ROOT / "s24-receipts.json")
+    prior = report["prior_studies"]
+    assert prior["through"] == "20270101-s23b"
+    assert prior["snapshot"] == READ(ROOT / "progress-114-s23b.json")["snapshot"]
+    assert len(prior["matches"]) == 13
+    assert (
+        sum(any(a["signals"] for a in r["arms"]) for r in prior["matches"].values())
+        == 9
+    )
+    assert prior["matches"]["3662276"]["arms"] == [
+        {"pair": ["calcium gluconate", "verapamil"], "signals": ["context_difference"]}
+    ]
+    assert report["ready"] == {k: v["sha256"] for k, v in receipts.items()}
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        replay, plan = cli["intake"](
+            list(receipts.values()), Path(cache) / "hits", [], through=prior["through"]
+        )
+        assert replay == report
+        assert M["capture"](plan, Path(cache)) == receipts
+    patch = READ(ROOT / "progress-114-s24b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 242, "at_least_3": 213}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 144
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 197
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    for name, partner, pmid in [
+        ("CALCIUM GLUCONATE", "verapamil", "6642762"),
+        ("ACETYLCYSTEINE", "nitroglycerin", "9676716"),
+    ]:
+        entry = patch["evidence"][name]
+        assert pmid in entry["held"][partner] and partner not in entry["after"]
