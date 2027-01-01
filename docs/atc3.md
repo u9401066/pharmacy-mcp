@@ -2754,3 +2754,23 @@ d=docs/architecture/atc3
 python scripts/atc3_control_arms.py "$d/progress-114-s86b.json" "$d/sweep-114-s86b.json" "$d/s86b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json" --previous "$d/s83-arms.json"
 python scripts/atc3_reading_review.py "$d/triage-114-s86b.json" --cache .cache/atc3 --preflight "$d/s87-follow-preflight.json" --changes "$d/reading-changes-s86b.json" --notes "$d/s87-notes.json"
 ```
+
+## s88b
+
+[固定分母](architecture/atc3/progress-114-s88b.json)由初始 10 經 298 到 **299/459（65.14%）** 達三位研究夥伴，距 414 差 115。至少一位從 316 到 321。436 個名稱中 300 個至少一位、278 個至少三位。登記欄位一致且達三位從 190 增至 191 席。高風險 10/10 分列。[其餘 160 席](architecture/atc3/triage-114-s88b.json)中 11 席差一位、11 席差兩位、138 席尚無。Imatinib mesylate、tamsulosin HCl、oxytocin 分別維持三、三、四位，保留既有衝突。研究夥伴數不等同臨床風險數。
+
+[37 組搜尋](architecture/atc3/s88-receipts.json)取得 523 筆，495 個 PMID，109 篇重見。七個原查詢有引號警示或空頁不明，重寫後收件。[預檢](architecture/atc3/s88-preflight.json)隔離兩篇撤稿 15465502、19718394。Mitomycin C、filgrastim、botulinum toxin type A 各只收前 45 筆，總命中 217、50、58，不視為查盡。[歷史五頁](architecture/atc3/s88-archive-preflight.json)另核對 77 個 PMID。[圖譜增量](architecture/audits/ddi-20270101-s88b.json)九對十篇，總計 1,236 對、[1,155 篇](architecture/atc3/s88b-status.json)，53 組訊號與九項端點待追。[閱讀差異](architecture/atc3/reading-changes-s88b.json)新增 57 筆，20 筆離開清單，沒有新增版本衝突。
+
+用 `{"query":"alfacalcidol","intent":"interaction","context":{"partner":"raloxifene"}}` 比較條件，再用 `python scripts/atc3_product_evidence.py lookup BC21175100` 核對代表品項。[台灣軟膠囊](architecture/atc3/product-114-s88b.json)每粒 0.5 微克，仿單第 3 節口服。三篇摘要未載途徑，第 7 節未點名三個夥伴。[產品核對](architecture/atc3/product-114-s88b-review.json)累計 240 份收件，具名對照仍為 284 項，含 27 項來源差異，排除差異後 38 席至少三項。
+
+| 研究 | 可重播結果 | 停止條件 |
+|---|---|---|
+| [Raloxifene](https://pubmed.ncbi.nlm.nih.gov/22130786/) | 169 人三組，六個月 i-PTH 在 raloxifene 單用上升、合用下降 | 兩年腰椎骨密度變化，合用與 raloxifene 組間未達顯著。 |
+| [Risedronate](https://pubmed.ncbi.nlm.nih.gov/17041001/) | 38 人皆用高劑量類固醇。合用一年腰椎骨密度增加 2.0% | 為組內變化，不推算骨折風險。 |
+| [Menatetrenone](https://pubmed.ncbi.nlm.nih.gov/14712427/) | 60 人四組，均用 prednisolone。合用時血鈣上升較緩 | 缺血鈣差值，不能推定預防高血鈣。 |
+
+查 chlorambucil 和 fludarabine。[509 人隨機報告](https://pubmed.ncbi.nlm.nih.gov/11114313/)在期中分析因毒性過高且反應率未勝過 fludarabine 而停止分派至合用組。[感染分析](https://pubmed.ncbi.nlm.nih.gov/11504743/)收案 554 人，518 人可分析，1,107 次感染含 241 次重大感染。兩報告分母不同，未確認重疊程度。不可將事件當作人數或累加兩批樣本。
+
+- [Reserpine 和 clopamid](https://pubmed.ncbi.nlm.nih.gov/9040452/) 分開六週固定量與其後調量，排除獨立對照 nitrendipine。[Pilocarpine HCl 和 metipranolol HCl](https://pubmed.ncbi.nlm.nih.gov/7916025/) 的兩單方來自另外兩群受試者。
+- [Permethrin 和 albendazole](https://pubmed.ncbi.nlm.nih.gov/16650232/) 是兒童頭蝨試驗，不能轉至疥瘡乳膏。[Zinc gluconate 和 ascorbic acid](https://pubmed.ncbi.nlm.nih.gov/33576820/) 的四組整體檢定不能證明等效。[Thiamine 和 ascorbic acid](https://pubmed.ncbi.nlm.nih.gov/36204393/) 僅 86 人進入生物標記分析。兩篇均未核實可套用台灣 NC06513212 注射途徑。
+- 未計分的 [31837640](https://pubmed.ncbi.nlm.nih.gov/31837640/) 僅列 vitamin D，待查 D₂ 或 D₃。[25758370](https://pubmed.ncbi.nlm.nih.gov/25758370/) 為富硒酵母，待查硒形態。[19894330](https://pubmed.ncbi.nlm.nih.gov/19894330/) 的鈣與 alfacalcidol 單位可疑，查原刊與勘誤，禁止自行修正。

@@ -1,0 +1,66 @@
+{
+  "patch_sha256": "c1118fe2af947d73e4513931b9d343e9b154b50d56323c650dbc676ef77a6de9",
+  "snapshot": "1f917a1dc67263b4228d7c80282a8ad6c0dde412cedfd752495d3657e1145680",
+  "records": {
+    "A11C-2": {
+      "name": "ALFACALCIDOL",
+      "code": "BC21175100",
+      "ingredient": "ALFACALCIDOL .5 MCG",
+      "form": "軟膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第021175號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021175號",
+          "sha256": "15f53e111741dc5562caa7bb12b31f40666ccb3a4c03f4e69792152f02c331ee",
+          "observed": "2027-01-01T12:57:37.390344+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC021175%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5405ff02000efb5af50a1c2def71e8b995fbac51a6d9432e9c960d6fca7bf335",
+            "3": "53fdf437993e483b8da2d59336650890175053c51552e8c2d96097fffda28770",
+            "7": "2f246042d9c03f6341807fd4d4da1e3b9f8a60264dac01effe0caeecd0959e18",
+            "11": "afb2d0ae54c84ebfbe06078f3162dee5ae564e1390f914ef3e17706db147a9d4"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A11G-1": {
+      "name": "ASCORBIC ACID (=VIT C)",
+      "code": "NC06513212",
+      "ingredient": "ASCORBIC ACID (=VIT C) 50 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "內衛藥製字第006513號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第006513號",
+          "sha256": "cbd981ab26efe7c20138c8ccfe558cd64b49e94164e63b2ea880e4344f4e402d",
+          "observed": "2026-12-31T19:24:48.551733+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC006513%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "f260535d5b8be940817081ac4de0d1a088f1dacd5204b19fe3eac558fd05c50a",
+            "3": "2afafe30c2c4ec8cd56243df3e04199a2bd618c377fc5b955082f931c3f5ff1a",
+            "7": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522",
+            "11": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

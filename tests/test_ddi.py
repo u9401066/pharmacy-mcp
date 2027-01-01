@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s86b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s88b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1227 and result["counts"] == {"endpoint": 9, "signal": 53}
+    assert result["pairs"] == 1236 and result["counts"] == {"endpoint": 9, "signal": 53}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4489,4 +4489,31 @@ async def test_fenoterol_hbr_studies_do_not_transfer_to_unspecified_fenoterol():
     )
     assert (
         "2105675" not in lookup("fenoterol", partner="sodium cromoglycate")["research"]
+    )
+
+
+def test_s88_preserves_trial_denominators_and_separate_monotherapy_cohorts():
+    for drug, partner in (
+        ("fludarabine", "chlorambucil"),
+        ("chlorambucil", "fludarabine"),
+    ):
+        (claim,) = lookup(drug, partner=partner)["claims"]
+        assert claim["joint_response"] and not claim.get("affected")
+        studies = {s["pmid"]: s for s in claim["studies"]}
+        assert studies["11114313"]["measurements"]["randomized"] == 509
+        infection = studies["11504743"]["measurements"]
+        assert (
+            infection["enrolled"],
+            infection["with_data"],
+            infection["episodes"],
+        ) == (554, 518, 1107)
+    (eye,) = lookup("pilocarpine hcl", partner="metipranolol hcl")["claims"]
+    assert eye["type"] == "human_pd"
+    assert eye["studies"][0]["measurements"]["crossover_n"] == 19
+    (sepsis,) = lookup("thiamine", partner="ascorbic acid")["claims"]
+    values = sepsis["studies"][0]["measurements"]
+    assert (
+        values["eligible"] - values["deaths"] - values["damaged_samples"]
+        == values["analyzed"]
+        == 86
     )

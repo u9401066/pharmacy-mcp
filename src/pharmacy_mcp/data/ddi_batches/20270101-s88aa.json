@@ -1,0 +1,98 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s88aa",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s84-chl": {
+      "query": "(chlorambucil[ti]) AND (rituximab[tiab] OR prednisone[tiab] OR prednisolone[tiab] OR obinutuzumab[tiab] OR fludarabine[tiab] OR bendamustine[tiab]) AND (combination[tiab] OR combined[tiab]) AND (alone[tiab] OR monotherap*[tiab]) AND (random*[tiab] OR trial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 65,
+      "pmids": [
+        "32305093",
+        "28355112",
+        "26308278",
+        "17420513",
+        "3338014",
+        "35687839",
+        "15370247",
+        "22978684",
+        "30522969",
+        "27494089",
+        "11504743",
+        "24824310",
+        "7680398",
+        "24401022",
+        "28573505",
+        "958261",
+        "21120481",
+        "11114313"
+      ],
+      "total": 18,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11114313": {
+      "pmid": "11114313",
+      "title": "Fludarabine compared with chlorambucil as primary therapy for chronic lymphocytic leukemia.",
+      "year": "2000",
+      "doi": "10.1056/NEJM200012143432402",
+      "abstract_sha256": "4f93c66bb0f124518107226b6a6478ab9983348a7e40748ede6111d338db10f4"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "fludarabine",
+        "chlorambucil"
+      ],
+      "searches": [
+        "s84-chl"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "fludarabine": "靜注每日 25 mg/m² 連五日，每 28 日一週期",
+              "chlorambucil": "口服 40 mg/m²，每 28 日一次"
+            },
+            "combination": "fludarabine 每日 20 mg/m² 連五日加 chlorambucil 每 28 日 20 mg/m²",
+            "dose_basis": "different_strength"
+          },
+          "pmid": "11114313",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "interim toxicity stop and overall survival in untreated CLL",
+          "direction": "mixed",
+          "observation": "509 人隨機分組。期中分析顯示合用毒性過高，反應率未優於 fludarabine，停止分派到合用組。總存活中位數 fludarabine 66、chlorambucil 56、合用 55 個月，fludarabine 相對另兩組差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 509.0,
+            "cycle_days": 28.0,
+            "fludarabine_os_months": 66.0,
+            "chlorambucil_os_months": 56.0,
+            "combined_os_months": 55.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "chlorambucil",
+        "fludarabine"
+      ],
+      "pmid": "11114313",
+      "endpoint": "interim toxicity stop and overall survival in untreated CLL",
+      "locator": "abstract",
+      "source_sha256": "4f93c66bb0f124518107226b6a6478ab9983348a7e40748ede6111d338db10f4",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "未治療慢性淋巴性白血病，1990 至 1994 年，最長十二週期。",
+      "limits": "合用減量且提前停止分派。與感染報告分母不同，樣本重疊程度未核，不合併人數。"
+    }
+  ]
+}

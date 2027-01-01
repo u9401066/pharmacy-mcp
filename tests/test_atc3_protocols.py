@@ -96,6 +96,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s82b", "s80b", 312, 297, 190, 1132),
         ("s84b", "s82b", 314, 297, 190, 1138),
         ("s86b", "s84b", 316, 298, 190, 1145),
+        ("s88b", "s86b", 321, 299, 191, 1155),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -710,3 +711,50 @@ def test_s86_shared_route_does_not_match_inhaler_or_extrapolate_to_eye_drops():
             gate["check_selection"](read(path), decision)
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         gate["replay"](Path(folder), path)
+
+
+def test_s88_alfacalcidol_no_product_transfer_and_retractions_are_blocked():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    read = p["read"]
+    d = M["DATA"]
+    patch, index, review = p["locations"]("s88b")
+    evidence = read(patch)["evidence"]
+    assert evidence["ALFACALCIDOL"]["after"] == {
+        "menatetrenone": ["14712427"],
+        "raloxifene": ["22130786"],
+        "risedronate": ["17041001"],
+    }
+    assert evidence["RESERPINE"]["after"] == {"clopamid": ["9040452"]}
+    assert evidence["ZINC GLUCONATE"]["after"] == {"ascorbic acid": ["33576820"]}
+    assert read(index)["records"]["A11C-2"]["captures"][0]["hits"] == []
+    reviews = read(review)
+    assert reviews["seats"]["A11C-2"]["pairs"] == {}
+    assert all(
+        s["route"] == "unknown"
+        for s in reviews["route_screens"]["A11C-2"]["studies"].values()
+    )
+    assert set(reviews["route_screens"]["A11G-1"]["studies"]) >= {
+        "36204393",
+        "33576820",
+    }
+    for path, tags in (
+        (d / "s88-preflight.json", ("s88a",)),
+        (d / "s88-archive-preflight.json", ("s88aa", "s88b")),
+    ):
+        for tag in tags:
+            packet = read(
+                ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json"
+            )
+            for decision in packet["decisions"]:
+                gate["check_selection"](read(path), decision)
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            gate["replay"](Path(folder), path)
+    report = read(d / "s88-preflight.json")
+    for pid in ("15465502", "19718394"):
+        item = report["records"][pid]
+        assert "retracted" in item["holds"]
+        with pytest.raises(ValueError, match="quarantined"):
+            gate["check_selection"](
+                report, {"searches": item["current"], "findings": [{"pmid": pid}]}
+            )

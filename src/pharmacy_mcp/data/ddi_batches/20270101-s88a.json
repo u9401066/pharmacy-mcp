@@ -1,0 +1,376 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s88a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s88-alfa": {
+      "query": "(alfacalcidol[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "31970477",
+        "17041001",
+        "25480348",
+        "19527501",
+        "24668309",
+        "20157745",
+        "29748907",
+        "15828904",
+        "14705236",
+        "17216477",
+        "20569983",
+        "16369892",
+        "18219181",
+        "14712427",
+        "26550211",
+        "33358235",
+        "19031508",
+        "22130786",
+        "21554143",
+        "21672334",
+        "19657590",
+        "19894330",
+        "19105432",
+        "11531934",
+        "16142849",
+        "12898306",
+        "9388377"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s88-zinc": {
+      "query": "(\"zinc gluconate\"[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "42162021",
+        "31837640",
+        "42842008",
+        "25758370",
+        "10099942",
+        "15957842",
+        "33576820"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s88-perc": {
+      "query": "(permethrin[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "29057334",
+        "41219692",
+        "32495666",
+        "6148024",
+        "11230611",
+        "35686900",
+        "16650232",
+        "30501617"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17041001": {
+      "pmid": "17041001",
+      "title": "Effect of risedronate on high-dose corticosteroid-induced bone loss in patients with glomerular disease.",
+      "year": "2007",
+      "doi": "10.1093/ndt/gfl568",
+      "abstract_sha256": "f5f8ff7b8c1e400e70b121722ec2e94cb00138d3806b2e10631cf25f3354bd01"
+    },
+    "14712427": {
+      "pmid": "14712427",
+      "title": "Protective effect of vitamins K2 and D3 on prednisolone-induced loss of bone mineral density in the lumbar spine.",
+      "year": "2004",
+      "doi": "10.1053/j.ajkd.2003.09.013",
+      "abstract_sha256": "099b49c7602ec7262ed47399155a0852f0831cb5a4ebae0724f3d74df5496d38"
+    },
+    "22130786": {
+      "pmid": "22130786",
+      "title": "Alfacalcidol-supplemented raloxifene therapy has greater bone-sparing effect than raloxifene-alone therapy in postmenopausal Japanese women with osteoporosis or osteopenia.",
+      "year": "2012",
+      "doi": "10.1007/s00774-011-0325-1",
+      "abstract_sha256": "0c7a67a0ff76f666869e0d460149ad2ce131dab866abe735abb381e9b93c0741"
+    },
+    "33576820": {
+      "pmid": "33576820",
+      "title": "Effect of High-Dose Zinc and Ascorbic Acid Supplementation vs Usual Care on Symptom Length and Reduction Among Ambulatory Patients With SARS-CoV-2 Infection: The COVID A to Z Randomized Clinical Trial.",
+      "year": "2021",
+      "doi": "10.1001/jamanetworkopen.2021.0369",
+      "abstract_sha256": "252edf73352dbe1a5c5f4f01150b5dfd0249af22ad8de2304d6668b5d86efc2c",
+      "pmcid": "PMC7881357"
+    },
+    "16650232": {
+      "pmid": "16650232",
+      "title": "Albendazole: single or combination therapy with permethrin against pediculosis capitis.",
+      "year": "2006",
+      "doi": "10.1111/j.1525-1470.2006.00209.x",
+      "abstract_sha256": "b1f783aec532c940c7a76e1650a0c01bf6005eca6440949296c07c58c84d7727"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "risedronate",
+        "alfacalcidol"
+      ],
+      "searches": [
+        "s88-alfa"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "risedronate": "每日 2.5 mg，12 人",
+              "alfacalcidol": "每日 0.5 微克，15 人"
+            },
+            "combination": "兩者合用，11 人，合用劑量待核",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "17041001",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "lumbar bone density at twelve months under high-dose corticosteroids",
+          "direction": "mixed",
+          "observation": "十二個月腰椎骨密度相對基線，合用增加 2.0%、alfacalcidol 單用下降 5.6%，risedronate 單用未達顯著變化。脈衝療法亞組合用增幅 2.1%。",
+          "pathways": [],
+          "measurements": {
+            "n": 38.0,
+            "months": 12.0,
+            "combined_pct": 2.0,
+            "alfacalcidol_pct": -5.6,
+            "pulse_combined_pct": 2.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "menatetrenone",
+        "alfacalcidol"
+      ],
+      "searches": [
+        "s88-alfa"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "menatetrenone": "每日 45 mg",
+              "alfacalcidol": "每日 0.5 微克"
+            },
+            "combination": "兩者合用，另有不加兩藥的對照",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "14712427",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "lumbar bone density and calcium during prednisolone exposure at week eight",
+          "direction": "mixed",
+          "observation": "第八週 prednisolone 對照組腰椎骨密度下降，兩單方及合用組未見同樣流失。alfacalcidol 組的血鈣上升在合用組較緩。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "n_per_group": 15.0,
+            "weeks": 8.0,
+            "menatetrenone_mg": 45.0,
+            "alfacalcidol_mcg": 0.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "raloxifene",
+        "alfacalcidol"
+      ],
+      "searches": [
+        "s88-alfa"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "raloxifene": "60 mg",
+              "alfacalcidol": "1 微克"
+            },
+            "combination": "兩藥合用，未明示途徑",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "22130786",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "intact PTH at six months and lumbar bone density through two years",
+          "direction": "mixed",
+          "observation": "六個月 i-PTH 變化為 raloxifene +21.0%、alfacalcidol −15.9%、合用 −8.9%。合用一年及兩年腰椎骨密度增幅 4.1% 及 4.7%，raloxifene 為 2.9% 及 2.8%，組間差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 169.0,
+            "pth_month": 6.0,
+            "raloxifene_pth_pct": 21.0,
+            "alfacalcidol_pth_pct": -15.9,
+            "combined_pth_pct": -8.9,
+            "combined_bmd_two_year_pct": 4.7,
+            "raloxifene_bmd_two_year_pct": 2.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "zinc gluconate"
+      ],
+      "searches": [
+        "s88-zinc"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "ascorbic acid": "8000 mg",
+              "zinc gluconate": "50 mg，按摘要標示"
+            },
+            "combination": "兩項補充劑合用",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "33576820",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "mean days until fifty percent symptom reduction in ambulatory COVID-19",
+          "direction": "no_significant_change",
+          "observation": "症狀減半平均天數，常規照護 6.7、ascorbic acid 5.5、zinc gluconate 5.9、合用 5.5。四組整體 P=0.45，因顯示獲益的條件檢力低而提前停止。",
+          "pathways": [],
+          "measurements": {
+            "n": 214.0,
+            "course_days": 10.0,
+            "usual_days": 6.7,
+            "ascorbic_days": 5.5,
+            "zinc_days": 5.9,
+            "combined_days": 5.5,
+            "overall_p": 0.45
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "albendazole",
+        "permethrin"
+      ],
+      "searches": [
+        "s88-perc"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "albendazole": "400 mg 單次或三日，另於一週後給 400 mg",
+              "permethrin": "1% 製劑"
+            },
+            "combination": "1% permethrin 分別搭配兩種 albendazole 療程",
+            "dose_basis": "different_schedule"
+          },
+          "pmid": "16650232",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "two-week success by albendazole schedule and permethrin use for head lice",
+          "direction": "no_significant_change",
+          "observation": "兩週成功率依序為 albendazole 單次起始 61.5%、三日起始 66.6%、permethrin 單用 80.0%、兩種起始法分別合用 84.6% 及 82.1%。各組間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 150.0,
+            "assigned_per_arm": 30.0,
+            "weeks": 2.0,
+            "single_start_pct": 61.5,
+            "three_day_pct": 66.6,
+            "permethrin_pct": 80.0,
+            "combined_single_pct": 84.6,
+            "combined_three_pct": 82.1
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "alfacalcidol",
+        "risedronate"
+      ],
+      "pmid": "17041001",
+      "endpoint": "lumbar bone density at twelve months under high-dose corticosteroids",
+      "locator": "abstract",
+      "source_sha256": "f5f8ff7b8c1e400e70b121722ec2e94cb00138d3806b2e10631cf25f3354bd01",
+      "index_drug": "alfacalcidol",
+      "measured_entity": "physiologic_response",
+      "population": "腎絲球疾病，接受高劑量類固醇，38 人隨機三組。",
+      "limits": "摘要為各組內變化，未列組間差值及其區間。不能由此推估骨折風險或協同。"
+    },
+    {
+      "pair": [
+        "alfacalcidol",
+        "menatetrenone"
+      ],
+      "pmid": "14712427",
+      "endpoint": "lumbar bone density and calcium during prednisolone exposure at week eight",
+      "locator": "abstract",
+      "source_sha256": "099b49c7602ec7262ed47399155a0852f0831cb5a4ebae0724f3d74df5496d38",
+      "index_drug": "alfacalcidol",
+      "measured_entity": "physiologic_response",
+      "population": "60 名慢性腎絲球腎炎患者，皆用 prednisolone，隨機四組各 15 人。",
+      "limits": "共同背景類固醇，無血鈣差值或交互作用係數。未證實能避免高血鈣。"
+    },
+    {
+      "pair": [
+        "alfacalcidol",
+        "raloxifene"
+      ],
+      "pmid": "22130786",
+      "endpoint": "intact PTH at six months and lumbar bone density through two years",
+      "locator": "abstract",
+      "source_sha256": "0c7a67a0ff76f666869e0d460149ad2ce131dab866abe735abb381e9b93c0741",
+      "index_drug": "alfacalcidol",
+      "measured_entity": "physiologic_response",
+      "population": "日本停經後骨質疏鬆或低骨量女性，169 人隨機三組，兩年，修正意向治療分析。",
+      "limits": "各組內荷爾蒙變化與骨密度組間比較分開。不能由摘要結語推定骨密度優勢或較少骨折。"
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "zinc gluconate"
+      ],
+      "pmid": "33576820",
+      "endpoint": "mean days until fifty percent symptom reduction in ambulatory COVID-19",
+      "locator": "abstract",
+      "source_sha256": "252edf73352dbe1a5c5f4f01150b5dfd0249af22ad8de2304d6668b5d86efc2c",
+      "index_drug": "zinc gluconate",
+      "measured_entity": "physiologic_response",
+      "population": "214 名門診 COVID-19 患者隨機四組，十日補充療程或常規照護。",
+      "limits": "整體檢定不能判定成對等效，摘要鋅標示不能換算為台灣錠劑的元素鋅量。"
+    },
+    {
+      "pair": [
+        "albendazole",
+        "permethrin"
+      ],
+      "pmid": "16650232",
+      "endpoint": "two-week success by albendazole schedule and permethrin use for head lice",
+      "locator": "abstract",
+      "source_sha256": "b1f783aec532c940c7a76e1650a0c01bf6005eca6440949296c07c58c84d7727",
+      "index_drug": "permethrin",
+      "measured_entity": "physiologic_response",
+      "population": "150 名頭蝨兒童隨機五組，每組分配 30 人，有使用 albendazole 者一週後均追加一次。",
+      "limits": "摘要未列各組兩週有效分析人數。不可由比例倒算人數、外推至疥瘡或其他濃度。"
+    }
+  ]
+}

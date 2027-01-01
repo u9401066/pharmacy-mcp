@@ -1,0 +1,67 @@
+{
+  "index_sha256": "23c8eb0483a99218dba674800b897c29d9c875d56a5294486f548e20c570936c",
+  "prior_sha256": "0226b1b7c36cbf9c71fc1c28d1b38b5ac40f67adfd76b096b6fa94e932b06d65",
+  "seats": {
+    "A11C-2": {
+      "route": "oral",
+      "next_step": "仿單為 0.5 微克軟膠囊，第 3 節口服。第 7 節列鎂、毛地黃、鈣與維生素 D 類藥物，未具名列出這三個研究夥伴。查原文途徑、骨折及血鈣分層，不把骨密度組內變化當成組間結果。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A11C-2": {
+      "code": "BC21175100",
+      "source_sha256s": [
+        "15f53e111741dc5562caa7bb12b31f40666ccb3a4c03f4e69792152f02c331ee"
+      ],
+      "studies": {
+        "17041001": {
+          "route": "unknown",
+          "basis": "報每日劑量，未列 alfacalcidol 途徑。"
+        },
+        "14712427": {
+          "route": "unknown",
+          "basis": "列劑量與八週觀察，途徑未明。"
+        },
+        "22130786": {
+          "route": "unknown",
+          "basis": "列劑量及兩年追蹤，未載途徑。"
+        }
+      }
+    },
+    "A11G-1": {
+      "code": "NC06513212",
+      "source_sha256s": [
+        "cbd981ab26efe7c20138c8ccfe558cd64b49e94164e63b2ea880e4344f4e402d"
+      ],
+      "studies": {
+        "7589058": {
+          "route": "unknown",
+          "basis": "口服指 propranolol，維生素 C 預處理途徑未明。"
+        },
+        "15767232": {
+          "route": "unknown",
+          "basis": "控制飲食，摘要未明載維生素 C 給藥途徑。"
+        },
+        "24601693": {
+          "route": "oral",
+          "basis": "維生素 C 500 mg 溶於 120 mL 水口服。"
+        },
+        "33576820": {
+          "route": "unknown",
+          "basis": "PMC7881357 方法段列門診分次隨餐補充，未明載維生素 C 給藥途徑，不能套用注射製劑。"
+        },
+        "36204393": {
+          "route": "unknown",
+          "basis": "PMC9531617 方法段列注射與 60 分鐘給藥，未指明維生素 C 注射途徑，不以劑型選定靜脈、肌肉或皮下。"
+        }
+      },
+      "injection_routes": [
+        "subcutaneous",
+        "intramuscular",
+        "intravenous"
+      ],
+      "administration_sha256": "2afafe30c2c4ec8cd56243df3e04199a2bd618c377fc5b955082f931c3f5ff1a"
+    }
+  }
+}

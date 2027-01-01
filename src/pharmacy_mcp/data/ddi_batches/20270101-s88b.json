@@ -1,0 +1,358 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s88b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s84-chl": {
+      "query": "(chlorambucil[ti]) AND (rituximab[tiab] OR prednisone[tiab] OR prednisolone[tiab] OR obinutuzumab[tiab] OR fludarabine[tiab] OR bendamustine[tiab]) AND (combination[tiab] OR combined[tiab]) AND (alone[tiab] OR monotherap*[tiab]) AND (random*[tiab] OR trial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 65,
+      "pmids": [
+        "32305093",
+        "28355112",
+        "26308278",
+        "17420513",
+        "3338014",
+        "35687839",
+        "15370247",
+        "22978684",
+        "30522969",
+        "27494089",
+        "11504743",
+        "24824310",
+        "7680398",
+        "24401022",
+        "28573505",
+        "958261",
+        "21120481",
+        "11114313"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s86-reserp": {
+      "query": "(reserpine[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "9360001",
+        "6137327",
+        "7372352",
+        "25336844",
+        "9040452",
+        "9631111",
+        "8998247",
+        "822985",
+        "323525",
+        "6752448",
+        "8136096",
+        "43066730",
+        "762813",
+        "4896145"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s86-pilo": {
+      "query": "(\"pilocarpine hydrochloride\"[tiab] OR \"pilocarpine HCl\"[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "39606177",
+        "7916025"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s86-thiam": {
+      "query": "(thiamine[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "19731994",
+        "26885528",
+        "38097963",
+        "42964321",
+        "23887347",
+        "2138684",
+        "34983595",
+        "35484175",
+        "40867819",
+        "12799982",
+        "31950979",
+        "23526240",
+        "3071032",
+        "38842764",
+        "31990246",
+        "22135737",
+        "31142242",
+        "36204393",
+        "41301709",
+        "7986790",
+        "39861348",
+        "26095097",
+        "34038976",
+        "33024369",
+        "34484379",
+        "7609864",
+        "36919646",
+        "8269914",
+        "38049955",
+        "39759781",
+        "22231921",
+        "40290059",
+        "37905298",
+        "19155581",
+        "14668283",
+        "41519236",
+        "42107294"
+      ],
+      "total": 37,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11504743": {
+      "pmid": "11504743",
+      "title": "Impact of therapy With chlorambucil, fludarabine, or fludarabine plus chlorambucil on infections in patients with chronic lymphocytic leukemia: Intergroup Study Cancer and Leukemia Group B 9011.",
+      "year": "2001",
+      "doi": "10.1200/JCO.2001.19.16.3611",
+      "abstract_sha256": "a3bca2705cc2c6b143d2a3de47500f9e4bb08af29c7d4311007ce63df90ab121"
+    },
+    "9040452": {
+      "pmid": "9040452",
+      "title": "Different concepts in first-line treatment of essential hypertension. Comparison of a low-dose reserpine-thiazide combination with nitrendipine monotherapy. German Reserpine in Hypertension Study Group.",
+      "year": "1997",
+      "doi": "10.1161/01.hyp.29.2.651",
+      "abstract_sha256": "dfea520cfbc48b8cf5654aa99aebcd52cbb4bd2267ad5585731247bfa8db6113"
+    },
+    "7916025": {
+      "pmid": "7916025",
+      "title": "A comparison of the efficacy of various metipranolol-pilocarpine combinations in patients with ocular hypertension and primary open-angle glaucoma.",
+      "year": "1994",
+      "doi": "10.1089/jop.1994.10.411",
+      "abstract_sha256": "17630e0bb0375980b23ba12833367910c642746ef0392fd8a52b123284f658a1"
+    },
+    "36204393": {
+      "pmid": "36204393",
+      "title": "The Effect of Thiamine, Ascorbic Acid, and the Combination of Them on the Levels of Matrix Metalloproteinase-9 (MMP-9) and Tissue Inhibitor of Matrix Metalloproteinase-1 (TIMP-1) in Sepsis Patients.",
+      "year": "2022",
+      "doi": "10.2147/IDR.S378523",
+      "abstract_sha256": "6780abe6a210c957ff9fecf198ed30992e5cd3f2402eb85c3aeb77bd94e77126",
+      "pmcid": "PMC9531617"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "fludarabine",
+        "chlorambucil"
+      ],
+      "searches": [
+        "s84-chl"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "fludarabine": "fludarabine 單方",
+              "chlorambucil": "chlorambucil 單方"
+            },
+            "combination": "兩者合用，感染分析摘要未列分組劑量",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "11504743",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "infection episodes during intergroup CLL follow-up",
+          "direction": "increased",
+          "observation": "554 人收案，518 人有感染資料，共 1,107 次感染，其中 241 次重大感染。合用感染多於任一單方（P<0.0001）。合用組年齡與重大感染相關（P=0.004）。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 554.0,
+            "with_data": 518.0,
+            "episodes": 1107.0,
+            "major_episodes": 241.0,
+            "p_lt": 0.0001,
+            "age_association_p": 0.004
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clopamid",
+        "reserpine"
+      ],
+      "searches": [
+        "s86-reserp"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "clopamid": "5 mg",
+              "reserpine": "0.1 mg"
+            },
+            "combination": "固定合方，六週內每日一粒",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "9040452",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "sitting blood pressure change and normalization before dose escalation",
+          "direction": "mixed",
+          "observation": "六週坐位血壓平均變化（收縮／舒張，mmHg）合用 −23.0／−17.1、reserpine −14.0／−11.7、clopamid −13.6／−11.9、另組 nitrendipine −11.6／−12.3。達標率依序 55%、40%、36%、33%（2P=0.11）。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 273.0,
+            "weeks": 6.0,
+            "combined_sbp": -23.0,
+            "combined_dbp": -17.1,
+            "reserpine_sbp": -14.0,
+            "reserpine_dbp": -11.7,
+            "clopamid_sbp": -13.6,
+            "clopamid_dbp": -11.9,
+            "normalization_p": 0.11
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metipranolol hcl",
+        "pilocarpine hcl"
+      ],
+      "searches": [
+        "s86-pilo"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "metipranolol hcl": "另 8 人，0.1% 或 0.3%",
+              "pilocarpine hcl": "另 14 人，2% 或 4%"
+            },
+            "combination": "19 人四種濃度配對及載體，洗脫兩週",
+            "dose_basis": "variable_dose"
+          },
+          "pmid": "7916025",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "single-dose ocular pressure with separate monotherapy cohorts",
+          "direction": "reported",
+          "observation": "四種合用濃度至八小時平均降眼壓效果均優於安慰劑及單方（各 P<0.05）。含 0.3% metipranolol 的合用下降 4.9 mmHg，約為基線 20%。",
+          "pathways": [],
+          "measurements": {
+            "crossover_n": 19.0,
+            "metipranolol_n": 8.0,
+            "pilocarpine_n": 14.0,
+            "hours": 8.0,
+            "drop_mmhg": 4.9,
+            "approx_pct": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "thiamine"
+      ],
+      "searches": [
+        "s86-thiam"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "ascorbic acid": "ascorbic acid 單方",
+              "thiamine": "thiamine 單方"
+            },
+            "combination": "兩者合用，摘要未列各組有效人數",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "36204393",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "pre-post MMP-9 and TIMP-1 in the analyzed sepsis sample",
+          "direction": "reported",
+          "observation": "147 人符合條件，53 人死亡，八份血樣損壞，分析 86 人。MMP-9 下降在 ascorbic acid 單方 17.2%（P=0.04）與合用 17.9%（P=0.026）達組內顯著。TIMP-1 降幅 5.1% 及 5.9% 均未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "eligible": 147.0,
+            "deaths": 53.0,
+            "damaged_samples": 8.0,
+            "analyzed": 86.0,
+            "ascorbic_pct": 17.2,
+            "combined_pct": 17.9,
+            "ascorbic_p": 0.04,
+            "combined_p": 0.026
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "chlorambucil",
+        "fludarabine"
+      ],
+      "pmid": "11504743",
+      "endpoint": "infection episodes during intergroup CLL follow-up",
+      "locator": "abstract",
+      "source_sha256": "a3bca2705cc2c6b143d2a3de47500f9e4bb08af29c7d4311007ce63df90ab121",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "初治中高風險慢性淋巴性白血病，三組隨機，追蹤至重新治療、第二線藥物或死亡。",
+      "limits": "感染事件可重複，不等同感染人數。未確認與 509 人報告的個案重疊。"
+    },
+    {
+      "pair": [
+        "clopamid",
+        "reserpine"
+      ],
+      "pmid": "9040452",
+      "endpoint": "sitting blood pressure change and normalization before dose escalation",
+      "locator": "abstract",
+      "source_sha256": "dfea520cfbc48b8cf5654aa99aebcd52cbb4bd2267ad5585731247bfa8db6113",
+      "index_drug": "reserpine",
+      "measured_entity": "physiologic_response",
+      "population": "高血壓，雙盲隨機四組平行，安慰劑兩週後開始治療，六週時給藥後 24 小時量測。",
+      "limits": "保留摘要拼寫 clopamid。第七週起未達標者加量。作者迴歸稱超相加，摘要缺係數，不能推定臨床協同。"
+    },
+    {
+      "pair": [
+        "metipranolol hcl",
+        "pilocarpine hcl"
+      ],
+      "pmid": "7916025",
+      "endpoint": "single-dose ocular pressure with separate monotherapy cohorts",
+      "locator": "abstract",
+      "source_sha256": "17630e0bb0375980b23ba12833367910c642746ef0392fd8a52b123284f658a1",
+      "index_drug": "pilocarpine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "高眼壓與青光眼，19 人單次雙盲交叉試驗。兩單方為另外兩群，並非同一批人的交叉期。",
+      "limits": "僅合用和載體在同一交叉試驗，單方匹配仍可能有群體差異。缺長期比較。"
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "thiamine"
+      ],
+      "pmid": "36204393",
+      "endpoint": "pre-post MMP-9 and TIMP-1 in the analyzed sepsis sample",
+      "locator": "abstract",
+      "source_sha256": "6780abe6a210c957ff9fecf198ed30992e5cd3f2402eb85c3aeb77bd94e77126",
+      "index_drug": "thiamine",
+      "measured_entity": "physiologic_response",
+      "population": "敗血症四組，隨機分派，含生理食鹽水對照，生物標記介入前後比較。",
+      "limits": "排除死亡者影響分析族群。未報合用對兩單方的組間差值，不由組內檢定或作者結語推定存活獲益。"
+    }
+  ]
+}
