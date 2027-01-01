@@ -1,0 +1,69 @@
+"""Query both directions of the three priority drugs on each evidence update."""
+
+import json
+import runpy
+from pathlib import Path
+
+import pytest
+
+from pharmacy_mcp.application.harness import PharmacyHarness
+
+ROOT = Path(__file__).resolve().parents[1]
+M = runpy.run_path(str(ROOT / "scripts/atc3_progress.py"))
+
+# Fixed observations, independent of the graph being exercised.
+EXPECTED = {
+    "imatinib mesylate": {
+        "acetaminophen": "21219400",
+        "ketoconazole": "15138710",
+        "rifampin": "14605865",
+    },
+    "tamsulosin hcl": {
+        "finasteride": "25465944",
+        "mirabegron": "24755125",
+        "paroxetine": "21496064",
+    },
+    "oxytocin": {
+        "calcium chloride": "25935422",
+        "dexmedetomidine": "35524415",
+        "phenylephrine": "19741494",
+    },
+}
+
+
+@pytest.mark.asyncio
+async def test_priority_drugs_match_frozen_research_and_keep_dispute():
+    latest = M["AFTER"].split("-", 1)[1]
+
+    def load(tag):
+        return json.loads((M["ROOT"] / f"progress-114{tag}.json").read_bytes())[
+            "evidence"
+        ]
+
+    evidence = load("") | load("-" + latest)
+    harness = PharmacyHarness()
+    for drug, partners in EXPECTED.items():
+        row = evidence[drug.upper()]
+        for partner, pid in partners.items():
+            assert pid in row["after"][partner]
+        checks = partners.copy()
+        if drug == "imatinib mesylate":
+            checks["simvastatin"] = "14612892"
+            assert "simvastatin" not in row["after"]
+            assert "14612892" in row["held"]["simvastatin"]
+        for partner, pid in checks.items():
+            previous = None
+            for q, p in ((drug, partner), (partner, drug)):
+                answer = await harness.query(
+                    q, intent="interaction", context={"partner": p}
+                )
+                page = answer.data["provider_results"]["ddi-evidence"]
+                assert pid in page["research"]
+                assert any(pid in str(s.uri) for s in answer.sources)
+                if partner == "simvastatin":
+                    assert (
+                        page["uncertainty"] == "unresolved" and page["open_questions"]
+                    )
+                if previous is not None:
+                    assert page["claims"] == previous
+                previous = page["claims"]

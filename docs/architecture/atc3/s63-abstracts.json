@@ -1,0 +1,742 @@
+{
+  "scope": "abstract_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "queue_sha256": "5a6b1134e81d98218bf31471da5df97e32c01f570b651db63b6ec982b181f60c",
+  "captures": [
+    "s57-full-17224709.json",
+    "s58-full-16988209.json",
+    "s58-full-22765768.json",
+    "s61-full-10561171.json",
+    "s61-full-12881383.json",
+    "s61-full-15673889.json",
+    "s61-full-24788408.json",
+    "s61-full-2582838.json",
+    "s61-full-3260621.json",
+    "s62-full-2357864.json"
+  ],
+  "notes": {
+    "10561171": {
+      "pairs": [
+        {
+          "seat": "L01D-2",
+          "code": "AB47003221",
+          "name": "EPIRUBICIN HCL",
+          "partner": "docetaxel",
+          "match": "unqualified",
+          "insert_sha256": [
+            "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a"
+          ]
+        },
+        {
+          "seat": "L01D-2",
+          "code": "AB47003221",
+          "name": "EPIRUBICIN HCL",
+          "partner": "paclitaxel",
+          "match": "unqualified",
+          "insert_sha256": [
+            "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "a1f17391915a1032ac10ed7ec346463769bc013cff0d6f9dd8bd374a72725bfa",
+        "abstract_sha256": "b45bea9272f976682bc5f499d97a9740f7be4ab1140d393c31ab15a41df482ae"
+      },
+      "reason": "check_formulation",
+      "stop": "先給 epirubicin。20 人 27 療程，兩組各八人共用四人對照。原藥和兩種代謝物結果不同。",
+      "next_step": "對照 Ellence 標示及先後次序，見 s62-protocols。"
+    },
+    "12881383": {
+      "pairs": [
+        {
+          "seat": "L01D-2",
+          "code": "AB47003221",
+          "name": "EPIRUBICIN HCL",
+          "partner": "docetaxel",
+          "match": "unqualified",
+          "insert_sha256": [
+            "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a"
+          ]
+        },
+        {
+          "seat": "L01D-2",
+          "code": "AB47003221",
+          "name": "EPIRUBICIN HCL",
+          "partner": "trastuzumab",
+          "match": "unqualified",
+          "insert_sha256": [
+            "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "61a8d33399285267efa68bd9e0996e152980d51890fd2b04cf2904e55af730c7",
+        "abstract_sha256": "218f22c50562b2df202b9779a8bafa5a6f11cccdfc491e13f9a57ea7de9839c2"
+      },
+      "reason": "confounding",
+      "stop": "7 人比較第 1 及第 6 療程，trastuzumab 相對給藥時點及累積暴露均改變，docetaxel 為共用背景。",
+      "next_step": "追試驗製劑和時序，不能從未見藥動差異排除心臟毒性。"
+    },
+    "15536428": {
+      "pairs": [
+        {
+          "seat": "R06A-2",
+          "code": "BC23792100",
+          "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+          "partner": "cimetidine",
+          "match": "unqualified",
+          "insert_sha256": [
+            "12a6b14749dfccb7026d88e5a3d13a4502a21621a30923e6e1b291afd56895f9"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "7189ee806a292e5bec1c0264bc2be996d27c2de221cd2b6c1a38007894c8c2cb",
+        "abstract_sha256": "2071f8f75933eba4507df64ac73dae8ede42df01ec806f3051977676aaae8f44"
+      },
+      "reason": "nonclinical",
+      "stop": "培養人類角質細胞，分別以 H1 或 H2 拮抗劑處理。",
+      "next_step": "另查人體合併試驗。"
+    },
+    "15673889": {
+      "pairs": [
+        {
+          "seat": "M03A-2",
+          "code": "BC22770221",
+          "name": "CISATRACURIUM BESYLATE",
+          "partner": "carbamazepine",
+          "match": "unqualified",
+          "insert_sha256": [
+            "d8b050126ba8fbf3e495c74e21c69bf3cda9f5fa6592be7f3ef212d91b0c2ac5"
+          ]
+        },
+        {
+          "seat": "M03A-2",
+          "code": "BC22770221",
+          "name": "CISATRACURIUM BESYLATE",
+          "partner": "phenytoin",
+          "match": "unqualified",
+          "insert_sha256": [
+            "d8b050126ba8fbf3e495c74e21c69bf3cda9f5fa6592be7f3ef212d91b0c2ac5"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "4d07d0b6b3ac0fda1f292853def939819939c5594e9e5e2e6cb1f3add01beeae",
+        "abstract_sha256": "05438511d534e42e46c656c3d495f602c1bd35069ac7757472eb21e5d6c98dea"
+      },
+      "reason": "combined_treatment",
+      "stop": "30 人分兩組，長期抗癲癇治療組維持阻斷的輸注速率快 44%，未分開報告 phenytoin 和 carbamazepine。",
+      "next_step": "核給藥鹽型、單藥分層、清除率單位及長期用藥時程。"
+    },
+    "16120067": {
+      "pairs": [
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "cimetidine",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        },
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "omeprazole",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "fedbc7ef02abbc8a14118ee3e4306b2dc835e32c9c1480d0334338d34e1b2a06",
+        "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c"
+      },
+      "reason": "check_formulation",
+      "stop": "兩試驗分別為 cimetidine 400 mg 每日兩次五日或 omeprazole 30 mg 每日一次六日，escitalopram 單次 20 mg。原藥 AUC 比 1.72 和 1.51，S-DCT AUC 未顯著改變。",
+      "next_step": "台灣第 7 節濃度約增 70% 和 50%，未明載同一試驗。不以消旋品項或近似比例確認試驗用鹽。"
+    },
+    "16172545": {
+      "pairs": [
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "desipramine",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "54f8f279f9ddeb28584f2487f5697f4033582ab84f5ad3e1462ef769c595c5ae",
+        "abstract_sha256": "d04de025cf6ded185e875fe21840d5c6f23c2b91970f79344fcbe3f644519a4a"
+      },
+      "reason": "separate_arms",
+      "stop": "45 人分 desipramine、escitalopram、安慰劑三組，評估餐後症狀。",
+      "next_step": "另找同時給藥研究。"
+    },
+    "16988209": {
+      "pairs": [
+        {
+          "seat": "C01E-2",
+          "code": "BC26097100",
+          "name": "IVABRADINE HYDROCHLORIDE",
+          "partner": "omeprazole",
+          "match": "unqualified",
+          "insert_sha256": [
+            "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "4b90301b43917d52bc30f752eae61ef2db7ab708dc85bfd75425e2da3a5617e9",
+        "abstract_sha256": "a69405f02cc66aa1d73c5ab144e438b1a2e4e2697564ebef39afd7ff76ed24de"
+      },
+      "reason": "check_formulation",
+      "stop": "健康人交叉試驗。Omeprazole 40 mg 或 lansoprazole 60 mg 五日後合併 ivabradine 10 mg，未見原藥或活性代謝物顯著變化。",
+      "next_step": "追原製劑與 AUC 單位，勿漏掉未命中字典的另一 PPI 組。"
+    },
+    "17224709": {
+      "pairs": [
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "metoprolol",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "63191e15abd8a00d0102b73339c11de1f984857cf4ffda51c4d2f70d618b70ed",
+        "abstract_sha256": "d2073b9752bd6f4c287c155a9e39e8f5cab76fb72c2808ed202b0225fb4e9c19"
+      },
+      "reason": "check_formulation",
+      "stop": "17 日 escitalopram 20 mg 後 metoprolol AUC 變化 89%，CYP2D6 探針。",
+      "next_step": "核 17 日方案、試驗製劑和探針劑量，區分仿單概括倍數。"
+    },
+    "18192704": {
+      "pairs": [
+        {
+          "seat": "A11C-2",
+          "code": "BC21175100",
+          "name": "ALFACALCIDOL",
+          "partner": "calcitriol",
+          "match": "literal",
+          "insert_sha256": [
+            "b14de9691b2055f5779bd15ae4197b8fed4cbb99413dfb982fac7caf771d2d4e"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "d8aa670ab7ac1eef036e36a59343f8be93eb163f2de08546154d75023d55f2aa",
+        "abstract_sha256": "9bc15a1681d4c517e302bcb67473969e8b271ebef329151fc6993e5d66ff6f78"
+      },
+      "reason": "separate_arms",
+      "stop": "5 名透析患者分期使用兩種維生素 D 類似物，洗脫四週。",
+      "next_step": "查同時暴露及可分辨的對照。"
+    },
+    "18654768": {
+      "pairs": [
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "omeprazole",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "7bf1b9dbc2deeb939953897b45b8509d44e12b0d36cd66d8d3fdbcea31fbb20c",
+        "abstract_sha256": "d5846d61eb5c061757504ec57fcb6b07676967513f0fcad8aa449719c91ea3db"
+      },
+      "reason": "confounding",
+      "stop": "16 人比較 CYP2C19 基因型對兩項藥動的影響，omeprazole 單劑、escitalopram 一週。",
+      "next_step": "核兩期間隔，不能將基因型差異視為兩藥交互作用。"
+    },
+    "18832427": {
+      "pairs": [
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "fluoxetine",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "37243a0c23cc66faa2f668ecce9fdbc6c98b314578b2b6950c64947a36f6064d",
+        "abstract_sha256": "8822b98b13bd7512a503bcf55452bb4712ee212298029b4fd4b646f2e2e64bfe"
+      },
+      "reason": "separate_arms",
+      "stop": "健康人第二項研究為 escitalopram 10 mg 和 aripiprazole，未見 fluoxetine 與 escitalopram 共用的試驗組。",
+      "next_step": "改查 aripiprazole 的獨立藥對及各組製劑。"
+    },
+    "19710642": {
+      "pairs": [
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "tramadol",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "69dc4a1c03e671ec8699aae05fa6be5a386ae81fb2edf60bea182d18a2dd0c71",
+        "abstract_sha256": "db29d23623ddf5b1f28168806d7db9dd2235b858be532d0544ed8c0c4c5b6d77"
+      },
+      "reason": "check_formulation",
+      "stop": "15 人交叉試驗，tramadol 活性代謝物 AUC 中位數由 2.75 降至 1.95，冷刺激疼痛反應未見顯著改變。",
+      "next_step": "查 escitalopram 製劑及立體異構物，不由單一藥動終點推論療效。"
+    },
+    "21701640": {
+      "pairs": [
+        {
+          "seat": "N06A-2",
+          "code": "AA49629100",
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "partner": "fluoxetine",
+          "match": "unqualified",
+          "insert_sha256": [
+            "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "787d4bfe94477221fc051d52df28dcc96f1fcbeb2597b5d028df7a5879ca8db4",
+        "abstract_sha256": "f607f21fe9df28f3548b11df2904b71a07edc40b293756021ff5646590609fae"
+      },
+      "reason": "separate_arms",
+      "stop": "98 人分別接受 fluoxetine 或 escitalopram，評估發炎指標。",
+      "next_step": "查兩藥實際合用時程，勿移用平行對照結果。"
+    },
+    "2231760": {
+      "pairs": [
+        {
+          "seat": "V03A-3",
+          "code": "AC44248100",
+          "name": "LEUCOVORIN CALCIUM",
+          "partner": "fluorouracil",
+          "match": "literal",
+          "insert_sha256": [
+            "14bfe5e26c1af8b4882305e9d299ecf0202fcafea07a8c5fe18c63f86e68c928"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "646b07a5e75eef83a4eccb8190b070b96b875a518ff01e0c442f2ef7838f51ae",
+        "abstract_sha256": "7bd3b6f0387e35865dca003a8d796f1eaaeb2d320c98ee941deee3c28ee9724a"
+      },
+      "reason": "combined_treatment",
+      "stop": "18 人合併 fluorouracil、leucovorin calcium 及遞增口服 zidovudine，主要變化為後者劑量。",
+      "next_step": "查可分離前兩藥作用的研究。"
+    },
+    "22765768": {
+      "pairs": [
+        {
+          "seat": "C01E-2",
+          "code": "BC26097100",
+          "name": "IVABRADINE HYDROCHLORIDE",
+          "partner": "phenytoin",
+          "match": "unqualified",
+          "insert_sha256": [
+            "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "22c1313fe442fec428779f4624f32e4ad93e52d53582a735178f4998b71b994d",
+        "abstract_sha256": "91996adee30bd519b937148ab92e99d78aeb9bfa759ed55893867aed09322c67"
+      },
+      "reason": "check_formulation",
+      "stop": "18 名健康人，phenytoin 預處理後 ivabradine 峰值從 18.6 降至 6.5 ng/mL，AUC∞ 從 62.3 降至 19.2 ng·h/mL。",
+      "next_step": "查 10 mg 試驗錠鹽型。仿單類別警示無法確證研究產品。"
+    },
+    "2357864": {
+      "pairs": [
+        {
+          "seat": "G02C-3",
+          "code": "AC32942100",
+          "name": "BROMOCRIPTINE (MESYLATE)",
+          "partner": "erythromycin",
+          "match": "unqualified",
+          "insert_sha256": [
+            "ea98a5bd10e6514987d71dc2550b0939d897c4826cdfabafbabedc8918dbc214"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "04760c1157a1dad0c12a6fbe1e9dcb695d49ca289df624d678732a37ee44ab90",
+        "abstract_sha256": "7a330c37b1d915dd548bc22115aa6d13ef0469b12e39485f9f95d2f9c529b5fc"
+      },
+      "reason": "check_formulation",
+      "stop": "Nelson 試驗兩組各按不同前處理，caffeine 檢力不足。",
+      "next_step": "對照 Parlodel 引文 1，見 s62-protocols。"
+    },
+    "24057153": {
+      "pairs": [
+        {
+          "seat": "A10A-3",
+          "code": "KC01011272",
+          "name": "INSULIN GLARGINE",
+          "partner": "epinephrine",
+          "match": "literal",
+          "insert_sha256": [
+            "5374968ac3880f7cbb0c37c305c7e2097e68bd1b47baa26c470fdd924304073e"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "0038b9ab50a8215cd10440c4cbc32123bf15427623dd17fc029a8f1b0b84f070",
+        "abstract_sha256": "42181032d8cbfa60a8557817a299ecac419e73533617de70d5b0cb97032fa4eb"
+      },
+      "reason": "measured_response",
+      "stop": "28 名受試者交叉使用兩種基礎胰島素，epinephrine 是低血糖反調節反應，並非另行給藥。",
+      "next_step": "查實際給予 epinephrine 的研究。"
+    },
+    "24310603": {
+      "pairs": [
+        {
+          "seat": "N06B-1",
+          "code": "AC466811G0",
+          "name": "PIRACETAM",
+          "partner": "clonazepam",
+          "match": "literal",
+          "insert_sha256": [
+            "cb4e62c9f79ee60cbf217090bec5a8dd4e620bde87419f92973806417a0cdd37"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "7076fa92f7d2dab23710c90413f491291183f6648a47e404ee16099710c235ad",
+        "abstract_sha256": "9e473a38c80601194a3be1c67194d81d1ca506eed275b695e4c0aa8ad7a42901"
+      },
+      "reason": "secondary_source",
+      "stop": "綜述分列 piracetam 和 clonazepam 等候選，沒有原始合用結果。",
+      "next_step": "追原始試驗及對照組。"
+    },
+    "2446520": {
+      "pairs": [
+        {
+          "seat": "R03A-3",
+          "code": "BC23074163",
+          "name": "FENOTEROL HBR",
+          "partner": "theophylline",
+          "match": "unqualified",
+          "insert_sha256": [
+            "a29a739756ec65363a2f072e40093e68b696394287cda0175c84880ea7550ca4"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "d465de654b4f6cf9e08b787b205c2425eeaee5d7aafa7bf75f3d8917672960d8",
+        "abstract_sha256": "6a898644becf7bc6d5a0c63f42cb7714b40ac099677b65cc50497f8d3c4e1719"
+      },
+      "reason": "nonclinical",
+      "stop": "取病人白血球進行組織胺釋放實驗。",
+      "next_step": "另找人體合用研究。"
+    },
+    "24765517": {
+      "pairs": [
+        {
+          "seat": "C01E-2",
+          "code": "BC26097100",
+          "name": "IVABRADINE HYDROCHLORIDE",
+          "partner": "digoxin",
+          "match": "unqualified",
+          "insert_sha256": [
+            "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "3644cdd467a2a1c7b682818c61f757143ad243f16bb970af2023a89077161857",
+        "abstract_sha256": "8a961811470f08fa33a7ff0c332c1cf3c75f3f73a78f2dcba9be5f44355ea7ea"
+      },
+      "reason": "separate_arms",
+      "stop": "42 名冠心病患者分期比較 ivabradine 或 digoxin。",
+      "next_step": "查合併與單用期藥動比較。"
+    },
+    "24788408": {
+      "pairs": [
+        {
+          "seat": "H01C-3",
+          "code": "BC26095208",
+          "name": "PASIREOTIDE DIASPARTATE",
+          "partner": "verapamil",
+          "match": "unqualified",
+          "insert_sha256": [
+            "c1eae294d90190660bf64067087f6f3e196050212e06a7e77781c1ca9d70ebf3"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "a2c3ff1e50465530bb4aeb31206ce61ec01f9d4462f72690b0964e725b71d510",
+        "abstract_sha256": "4d023c2a0ff8ec0d940f373f3e39dc59e9495fda1dd53b966cf97ce42581c4df"
+      },
+      "reason": "check_formulation",
+      "stop": "皮下注射 pasireotide 吸收未見改變，逆向 verapamil 暴露為探索性。",
+      "next_step": "對照台灣產品第 7.1 節，見 s62-protocols。"
+    },
+    "2582838": {
+      "pairs": [
+        {
+          "seat": "R03A-3",
+          "code": "BC23074163",
+          "name": "FENOTEROL HBR",
+          "partner": "theophylline",
+          "match": "unqualified",
+          "insert_sha256": [
+            "a29a739756ec65363a2f072e40093e68b696394287cda0175c84880ea7550ca4"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "847c503ef2b6534311c8bd111365a94a8b915f079dd66fa72f7d06fa94ca70a6",
+        "abstract_sha256": "dbf0007cfd20cc9edd55e6af3f17811b3974b21d422b8b00469a8e2d3bb69d27"
+      },
+      "reason": "check_formulation",
+      "stop": "8 人緩釋 theophylline 後增強吸入 fenoterol 心率及收縮壓反應，QTc 變化未見增強。",
+      "next_step": "核吸入鹽型及劑量，勿與氣道阻力終點合併。"
+    },
+    "3260621": {
+      "pairs": [
+        {
+          "seat": "V03A-3",
+          "code": "AC44248100",
+          "name": "LEUCOVORIN CALCIUM",
+          "partner": "fluorouracil",
+          "match": "literal",
+          "insert_sha256": [
+            "14bfe5e26c1af8b4882305e9d299ecf0202fcafea07a8c5fe18c63f86e68c928"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "69bf09fba3b364590fb81a642a34cb67c0b7da1b553265cb4ed65f6c094068fe",
+        "abstract_sha256": "af56b6e6c5fae234f0b61af5cabf9081b6348f2dacfeba49c9c97176a88384f8"
+      },
+      "reason": "confounding",
+      "stop": "兩種靜注方案的 thymidylate synthase 抑制率 66% 和 39%，不同既往治療且時程不同。",
+      "next_step": "查固定時程、治療史及是否有單藥對照。"
+    },
+    "33483756": {
+      "pairs": [
+        {
+          "seat": "P01B-1",
+          "code": "BC223761G0",
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "azithromycin",
+          "match": "unqualified",
+          "insert_sha256": [
+            "a6579e1b2817c903a1e3336407ddad12a8e79bd9ea19cf378b5987f0d34bb498"
+          ]
+        },
+        {
+          "seat": "P01B-1",
+          "code": "BC223761G0",
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "chloroquine",
+          "match": "unqualified",
+          "insert_sha256": [
+            "a6579e1b2817c903a1e3336407ddad12a8e79bd9ea19cf378b5987f0d34bb498"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "c04700e1e4abfdbf27265917b50ec9a95b81df33a1709dd60959cbdc828529d3",
+        "abstract_sha256": "faf902b4e518e1d8ca1e61537d394ae806e45bce29a66dede5b71dc7301554be"
+      },
+      "reason": "nonclinical",
+      "stop": "成人原代心肌細胞收縮力試驗。",
+      "next_step": "查人體暴露和心電圖時間序列。"
+    },
+    "34491372": {
+      "pairs": [
+        {
+          "seat": "N07X-2",
+          "code": "VC00026100",
+          "name": "TETRABENAZINE",
+          "partner": "paroxetine",
+          "match": "literal",
+          "insert_sha256": [
+            "d21199b20ef64e8931f6513069bd4b1ef5e0260f5a9d8f9085b8a44fac66bb00"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "d8935fd8f11064cd24c66aa95c78682278398e41c4f6c6584314cdd8e9730fe9",
+        "abstract_sha256": "f9476ef50936a50ec5703f3772d39ce99e4eacf57d13c3189c2e984d40dc1099"
+      },
+      "reason": "different_drug",
+      "stop": "24 名健康受試者使用 deutetrabenazine，tetrabenazine 僅為化學關係或歷史比較。",
+      "next_step": "查未氘化製劑與 paroxetine 的原始試驗。"
+    },
+    "3533455": {
+      "pairs": [
+        {
+          "seat": "R03A-3",
+          "code": "BC23074163",
+          "name": "FENOTEROL HBR",
+          "partner": "theophylline",
+          "match": "unqualified",
+          "insert_sha256": [
+            "a29a739756ec65363a2f072e40093e68b696394287cda0175c84880ea7550ca4"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "89ddcf1ef2ad5d7cf6f71300d4c9fc42674d4b5b2291420261f100d8964e8fb1",
+        "abstract_sha256": "e52ed76c5dad467c13f2557c23808ee2e27fd38ec7310c701ec13818dbaa13ba"
+      },
+      "reason": "check_formulation",
+      "stop": "9 人試驗吸入 0.4 mg fenoterol 後，氣道阻力下降與前置 theophylline 或安慰劑無關。",
+      "next_step": "核吸入鹽型與前置複方，保留不同器官的反應。"
+    },
+    "37214466": {
+      "pairs": [
+        {
+          "seat": "P01B-1",
+          "code": "BC223761G0",
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "azithromycin",
+          "match": "unqualified",
+          "insert_sha256": [
+            "a6579e1b2817c903a1e3336407ddad12a8e79bd9ea19cf378b5987f0d34bb498"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "7f66154f751920cbceae092b7acc0c0e2fce1ff6b3b29f656ef29f5ae4c89529",
+        "abstract_sha256": "e95fc79a43720d28917fa874a67954fc760d1ca3a6321fc3e81d63a1b43d38fe"
+      },
+      "reason": "nonclinical",
+      "stop": "活體來源的離體豬心切片。",
+      "next_step": "另找人體 QT 對照試驗。"
+    },
+    "37836548": {
+      "pairs": [
+        {
+          "seat": "P01B-1",
+          "code": "BC223761G0",
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "insulin",
+          "match": "literal",
+          "insert_sha256": [
+            "a6579e1b2817c903a1e3336407ddad12a8e79bd9ea19cf378b5987f0d34bb498"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "dda07cb89cae0f6240b6104c1bb808f7ce979c1ea31916ea78ca7369adfadc22",
+        "abstract_sha256": "f5c8311bdedb59b644cc514d9d967d19563eb0f368b32ff9a875a08131745b4a"
+      },
+      "reason": "measured_response",
+      "stop": "10 名女性口服 Plaquenil 或安慰劑，insulin 是測量的血漿濃度。",
+      "next_step": "查外源性胰島素給藥組。"
+    },
+    "41328587": {
+      "pairs": [
+        {
+          "seat": "N07A-2",
+          "code": "BC23548100",
+          "name": "PILOCARPINE HCL",
+          "partner": "methotrexate",
+          "match": "unqualified",
+          "insert_sha256": [
+            "62a16bbb8f6a2363c9e361ce5af8db91411c31befd307fde2e8f2feb6bc724fa"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "f8375ee0ea0d238a374697728b7116ff9f21a4297e188ecee1f0a3e17018ac0b",
+        "abstract_sha256": "2cfbaaeb9cc689bf4aa1ada8a75c9f3d09fae7aa2dcf5f79ec9d87296dc78480"
+      },
+      "reason": "nonclinical",
+      "stop": "Pilocarpine 與 methotrexate 來自分子對接預測。",
+      "next_step": "查實際人體暴露及對照。"
+    },
+    "8262783": {
+      "pairs": [
+        {
+          "seat": "N02C-1",
+          "code": "AC57356100",
+          "name": "DIHYDROERGOTAMINE METHANESULPHONATE",
+          "partner": "sumatriptan",
+          "match": "unqualified",
+          "insert_sha256": [
+            "6632dfb7915477fe88a9093f1f74c53cb27716feaef632106dc2f7341e12c585"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "8c2cce84013289687e2b99c87e08e8ea45ba67c55df7431146143b4ee42a465a",
+        "abstract_sha256": "0c16d74465142ab70ffc1f16d2755a88ae9582356ad85b762d8d39213a7645c1"
+      },
+      "reason": "confounding",
+      "stop": "76 名口服 dihydroergotamine 預防下仍發作的患者，皮下 sumatriptan 和安慰劑比較。",
+      "next_step": "核鹽型及間隔，未設無預防用藥的相同對照，不推定合併安全性。"
+    },
+    "8932353": {
+      "pairs": [
+        {
+          "seat": "L01C-1",
+          "code": "BC24269100",
+          "name": "VINORELBINE TARTRATE",
+          "partner": "mitomycin c",
+          "match": "unqualified",
+          "insert_sha256": [
+            "70979928754180794ed36eac425dc8b29acf15d9e96adf62e6f4b7093b42af31"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "49938b96c90233fb051c633663a564db4368d6bcc4008404fb6b09b0e4fd26cd",
+        "abstract_sha256": "854d42843e0b19edf0b8b5a0442cd23604b9abdec4063838fc057367dd680f10"
+      },
+      "reason": "combined_treatment",
+      "stop": "55 人第二期研究使用 vinorelbine、mitomycin C 與 G-CSF。",
+      "next_step": "查是否可分離兩藥及療程效應。"
+    },
+    "9757198": {
+      "pairs": [
+        {
+          "seat": "L01D-2",
+          "code": "AB47003221",
+          "name": "EPIRUBICIN HCL",
+          "partner": "cyclophosphamide",
+          "match": "spelling",
+          "insert_sha256": [
+            "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a"
+          ]
+        }
+      ],
+      "source": {
+        "title_sha256": "80e5805cc239552b0a3d7fe64cb84d8d7f5d0e2dbc82aedef47629b91138cb28",
+        "abstract_sha256": "98e5fee63145dcbff1f88ba3736990121fa559a91d7662eb5a13694c98ac60f3"
+      },
+      "reason": "combined_treatment",
+      "stop": "20 人 16 人完成，靜注 epirubicin hydrochloride 與口服 cyclophosphamide。摘要未列單藥對照。",
+      "next_step": "追含對照及方向的試驗，不能由合併療效拆分。"
+    }
+  }
+}

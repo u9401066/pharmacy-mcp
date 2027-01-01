@@ -1,0 +1,2301 @@
+{
+  "scope": "label_reading_tasks_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s62b",
+  "inputs": {
+    "s60-labels.json": "67aab5680b533bcbfe65fe2318fa13a8354d25d8ff697402b0b5b7a9a076080e",
+    "s62-labels.json": "3072bcc8d0a58ef19a1c3a374df246259964f4a9e27b136dab2d4d47f0853056",
+    "sweep-114-s62b.json": "a675d0688fe0bf1d083377f8857081d0ebbaa81bb3d1b7799ba59cc2aabdd755",
+    "s62b-status.json": "1647be04645f9df6401ed57c07f60ddda7a4ed3049d3293365eee19bc5b8923f"
+  },
+  "delta": {
+    "from": "20270101-s60b",
+    "removed": [
+      "G02C-3",
+      "H01C-3",
+      "L01D-2"
+    ],
+    "added": [],
+    "changed": {},
+    "unchanged": 172
+  },
+  "task_seats": {
+    "check_pdf_permit_and_section": 28,
+    "check_search_history": 33,
+    "find_permit_link": 16,
+    "locate_interaction_section": 13,
+    "read_abstract": 15,
+    "review_unmatched_terms": 40,
+    "seek_independent_study": 41,
+    "verify_study_ingredient": 9
+  },
+  "schedule": {
+    "A01A-3": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "A02A-2": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "ciprofloxacin": {},
+        "norfloxacin": {},
+        "ofloxacin": {},
+        "tetracycline": {}
+      }
+    },
+    "A03A-1": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "A03A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A03A-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A03B-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "amantadine": {}
+      }
+    },
+    "A03B-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "A05A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A05A-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "A05B-2": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "A06A-1": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "A06A-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "A07A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A07A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A07A-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A07B-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "quinidine": {}
+      }
+    },
+    "A07F-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A07F-2": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "A07F-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "A07X-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "captopril": {},
+        "enalapril": {},
+        "lisinopril": {},
+        "loperamide": {},
+        "nifuroxazide": {},
+        "ramipril": {}
+      }
+    },
+    "A07X-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A10A-2": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "danazol": {},
+        "octreotide": {},
+        "thyroid": {}
+      }
+    },
+    "A10A-3": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract"
+      ],
+      "partners": {
+        "clonidine": {},
+        "danazol": {},
+        "epinephrine": {
+          "24057153": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s35-glargine-clamp",
+              "s36-follow-glargine-clean",
+              "s41-glarg-met",
+              "s45-ins-spread"
+            ]
+          }
+        },
+        "fluoxetine": {},
+        "octreotide": {},
+        "olanzapine": {},
+        "pramlintide": {},
+        "reserpine": {},
+        "somatropin": {},
+        "terbutaline": {}
+      }
+    },
+    "A11C-2": {
+      "tasks": [
+        "read_abstract"
+      ],
+      "partners": {
+        "calcitriol": {
+          "18192704": {
+            "lead": "read_title_pair",
+            "name_match": "literal",
+            "searches": [
+              "s33-calcitriol-renal",
+              "s50-cal-int"
+            ]
+          }
+        }
+      }
+    },
+    "A11D-1": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A11D-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A11D-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A11H-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A11H-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A12A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A12B-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A12B-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A12C-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "A14A-1": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "A14A-2": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "A16A-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "A16A-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "B02A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "B02A-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "B02B-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "B02B-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "B02B-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "B03A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "B03A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "B03B-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "B03B-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "B03X-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "cisplatin": {},
+        "cyclophosphamide": {},
+        "fluorouracil": {}
+      }
+    },
+    "B03X-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "B03X-3": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "trastuzumab": {}
+      }
+    },
+    "B05A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "B05A-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "B05A-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "B06A-1": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "B06A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "B06A-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "C01C-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "atropine": {},
+        "prazosin": {},
+        "reserpine": {}
+      }
+    },
+    "C01C-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "C01E-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "C01E-2": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "amiodarone": {},
+        "amlodipine": {
+          "17458043": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-iva-disease"
+            ]
+          }
+        },
+        "angiotensin ii": {},
+        "aspirin": {},
+        "clarithromycin": {},
+        "digoxin": {
+          "24765517": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-iva-disease"
+            ]
+          },
+          "31637454": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-iva-disease",
+              "s60-iva-clin"
+            ]
+          },
+          "42751298": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-iva-disease",
+              "s60-iva-clin"
+            ]
+          }
+        },
+        "diltiazem": {},
+        "erythromycin": {},
+        "fluconazole": {},
+        "itraconazole": {},
+        "ketoconazole": {},
+        "lansoprazole": {},
+        "mefloquine": {},
+        "nefazodone": {},
+        "nelfinavir": {},
+        "omeprazole": {
+          "16988209": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "C01E-1",
+              "s58-iva-antacids",
+              "s60-iva-clin"
+            ]
+          }
+        },
+        "phenytoin": {
+          "22765768": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "C01E-1",
+              "s58-iva-antacids"
+            ]
+          }
+        },
+        "quinidine": {},
+        "rifampin": {},
+        "ritonavir": {},
+        "sildenafil": {},
+        "simvastatin": {},
+        "verapamil": {
+          "17458043": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-iva-disease"
+            ]
+          }
+        },
+        "warfarin": {}
+      }
+    },
+    "C02A-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "C02C-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "C02C-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "C02D-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "C04A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "C04A-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "C05B-1": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "C05C-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "C05C-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "C05C-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "C08C-3": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "amiodarone": {},
+        "carbamazepine": {},
+        "cimetidine": {},
+        "digoxin": {},
+        "erythromycin": {},
+        "fluoxetine": {},
+        "itraconazole": {},
+        "ketoconazole": {},
+        "metoprolol": {},
+        "midazolam": {},
+        "phenobarbital": {},
+        "phenytoin": {},
+        "quinidine": {},
+        "rifampin": {},
+        "ritonavir": {},
+        "simvastatin": {},
+        "warfarin": {}
+      }
+    },
+    "D01A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D01A-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "D01A-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D01B-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "D02A-1": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "D03A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D03A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "D03A-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "D05B-1": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract"
+      ],
+      "partners": {
+        "cimetidine": {},
+        "coumarin": {},
+        "digoxin": {},
+        "methotrexate": {
+          "25070745": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s13-acitretin",
+              "s53-acit-oc"
+            ]
+          },
+          "28038888": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s44-acit-contr"
+            ]
+          },
+          "30472749": {
+            "lead": "read_title_pair",
+            "name_match": "literal",
+            "searches": [
+              "s43-calc-combo-redo"
+            ]
+          },
+          "33368934": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s13-acitretin"
+            ]
+          },
+          "34018629": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s13-acitretin",
+              "s44-acit-pk"
+            ]
+          },
+          "36763783": {
+            "lead": "read_title_pair",
+            "name_match": "literal",
+            "searches": [
+              "s44-acit-eth"
+            ]
+          },
+          "40485370": {
+            "lead": "read_title_pair",
+            "name_match": "literal",
+            "searches": [
+              "s44-acit-contr"
+            ]
+          },
+          "9875199": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s13-acitretin",
+              "s44-acit-pk"
+            ]
+          }
+        },
+        "phenytoin": {},
+        "tetracycline": {},
+        "warfarin": {}
+      }
+    },
+    "D06A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D06B-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D07A-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "D07A-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D08A-1": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "D08A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "D10A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D10A-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "D11A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "G01A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "G01A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "G02A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "G02A-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "G02C-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "G03B-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "G03X-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "G04B-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "H01A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "H01A-2": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "H01B-3": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "propofol": {}
+      }
+    },
+    "H01C-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "H03A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "J01B-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "J01D-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "J01E-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "J01G-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "J01X-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "cisplatin": {},
+        "furosemide": {}
+      }
+    },
+    "J06A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "J06A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "J06B-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "J06B-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "J06B-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "L01A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "L01B-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "L01C-1": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "doxorubicin": {
+          "15989586": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s62-ep-tax"
+            ]
+          }
+        },
+        "fluoxetine": {},
+        "granisetron": {},
+        "itraconazole": {},
+        "ketoconazole": {},
+        "lapatinib": {},
+        "mitomycin c": {
+          "8932353": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s44-mit-lung"
+            ]
+          }
+        },
+        "phenytoin": {},
+        "posaconazole": {},
+        "tacrolimus": {}
+      }
+    },
+    "L01D-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "L01X-2": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "amiodarone": {},
+        "aspirin": {},
+        "chloroquine": {},
+        "ciprofloxacin": {},
+        "clarithromycin": {},
+        "fluvoxamine": {},
+        "omeprazole": {},
+        "theophylline": {}
+      }
+    },
+    "L03A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "L03A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "L03A-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "M01C-1": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "M02A-2": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "M03A-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "amikacin": {},
+        "neomycin": {}
+      }
+    },
+    "M03A-2": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "acetazolamide": {},
+        "carbamazepine": {
+          "15673889": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "M03A-1",
+              "s60-cis-cyp"
+            ]
+          }
+        },
+        "chloroquine": {},
+        "chlorpromazine": {},
+        "clindamycin": {},
+        "enflurane": {},
+        "furosemide": {},
+        "lidocaine": {},
+        "mannitol": {},
+        "phenytoin": {
+          "15673889": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "M03A-1",
+              "s60-cis-cyp"
+            ]
+          }
+        },
+        "propranolol": {},
+        "quinidine": {}
+      }
+    },
+    "M03B-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "M03C-1": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "M05B-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "M05B-2": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "diclofenac": {}
+      }
+    },
+    "M09A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "M09A-2": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "metformin": {}
+      }
+    },
+    "M09A-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "N02C-1": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "bromocriptine": {
+          "41129723": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s44-ada-absor"
+            ]
+          }
+        },
+        "cabergoline": {},
+        "clarithromycin": {},
+        "efavirenz": {},
+        "erythromycin": {},
+        "indinavir": {},
+        "lopinavir": {},
+        "nelfinavir": {},
+        "phenylpropanolamine": {},
+        "ritonavir": {},
+        "sumatriptan": {
+          "1653135": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "N02C-2"
+            ]
+          },
+          "8262783": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "N02C-0-alternate",
+              "N02C-2"
+            ]
+          }
+        },
+        "voriconazole": {}
+      }
+    },
+    "N04A-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "N05B-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "N05C-2": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "N06A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "N06A-2": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "bupropion": {
+          "15742359": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s19-trazodone-arm"
+            ]
+          },
+          "37829299": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s51-traz-rx",
+              "s58-esc-enz"
+            ]
+          },
+          "40213690": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-traz-form"
+            ]
+          }
+        },
+        "cimetidine": {
+          "16120067": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "pk-omeprazole",
+              "s19-cimetidine-arm",
+              "s45-escit-met",
+              "s55-esc-cyp",
+              "s57-esc-np",
+              "s58-esc-enz"
+            ]
+          }
+        },
+        "citalopram": {
+          "15742359": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s19-trazodone-arm"
+            ]
+          },
+          "16563053": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "19077925": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "26384040": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "r1-aripiprazole"
+            ]
+          },
+          "30395549": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1",
+              "s57-dul-ssri",
+              "s58-esc-enz"
+            ]
+          },
+          "31773191": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "32860906": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-atom-pk"
+            ]
+          },
+          "33315113": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-escit-met",
+              "s60-esc-probe"
+            ]
+          },
+          "35379086": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "36133817": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "37208478": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-escit-met"
+            ]
+          },
+          "37219800": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1",
+              "s57-dul-bb",
+              "s57-esc-ind",
+              "s60-esc-probe"
+            ]
+          },
+          "37574820": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1"
+            ]
+          },
+          "37829299": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s51-traz-rx",
+              "s58-esc-enz"
+            ]
+          },
+          "41316177": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          }
+        },
+        "desipramine": {
+          "16172545": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-esc-probe"
+            ]
+          }
+        },
+        "fluoxetine": {
+          "15742359": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s19-trazodone-arm"
+            ]
+          },
+          "16563053": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "18832427": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "r1-aripiprazole"
+            ]
+          },
+          "19077925": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "21701640": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "26384040": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "r1-aripiprazole"
+            ]
+          },
+          "30395549": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1",
+              "s57-dul-ssri",
+              "s58-esc-enz"
+            ]
+          },
+          "35379086": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "36133817": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "36949223": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s51-traz-rx"
+            ]
+          },
+          "37574820": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1"
+            ]
+          },
+          "37829299": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s51-traz-rx",
+              "s58-esc-enz"
+            ]
+          },
+          "40213690": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-traz-form"
+            ]
+          },
+          "41316177": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          }
+        },
+        "fluvoxamine": {
+          "15742359": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s19-trazodone-arm"
+            ]
+          },
+          "16563053": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "19077925": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "26384040": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "r1-aripiprazole"
+            ]
+          },
+          "30395549": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1",
+              "s57-dul-ssri",
+              "s58-esc-enz"
+            ]
+          },
+          "32860906": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-atom-pk"
+            ]
+          },
+          "35602006": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1"
+            ]
+          },
+          "40213690": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-traz-form"
+            ]
+          },
+          "40474861": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1"
+            ]
+          }
+        },
+        "lansoprazole": {},
+        "lithium": {
+          "19142178": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s57-esc-ind"
+            ]
+          },
+          "39588925": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s57-esc-ind"
+            ]
+          }
+        },
+        "mefloquine": {},
+        "metoprolol": {
+          "17224709": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1",
+              "s57-dul-bb",
+              "s57-esc-ind",
+              "s60-esc-probe"
+            ]
+          },
+          "37219800": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1",
+              "s57-dul-bb",
+              "s57-esc-ind",
+              "s60-esc-probe"
+            ]
+          }
+        },
+        "omeprazole": {
+          "16120067": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "pk-omeprazole",
+              "s19-cimetidine-arm",
+              "s45-escit-met",
+              "s55-esc-cyp",
+              "s57-esc-np",
+              "s58-esc-enz"
+            ]
+          },
+          "18654768": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-escit-met",
+              "s55-esc-cyp",
+              "s57-esc-np",
+              "s58-esc-enz"
+            ]
+          },
+          "25646891": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "q3-alprazolam",
+              "r1-alprazolam",
+              "s55-esc-cyp",
+              "s57-dul-probe",
+              "s57-esc-ind",
+              "s57-esc-np",
+              "s58-esc-enz"
+            ]
+          },
+          "26459906": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-esc-cyp",
+              "s57-esc-ind",
+              "s57-esc-np"
+            ]
+          },
+          "31773191": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "33759177": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-escit-met"
+            ]
+          },
+          "36133817": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "37208478": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-escit-met"
+            ]
+          }
+        },
+        "propafenone": {},
+        "risperidone": {
+          "19142178": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s57-esc-ind"
+            ]
+          },
+          "26384040": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "r1-aripiprazole"
+            ]
+          },
+          "37574820": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1"
+            ]
+          }
+        },
+        "selegiline": {},
+        "sumatriptan": {},
+        "tramadol": {
+          "19710642": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-escit-met",
+              "s60-esc-probe"
+            ]
+          },
+          "31773191": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-esc-enz"
+            ]
+          },
+          "33315113": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s45-escit-met",
+              "s60-esc-probe"
+            ]
+          },
+          "37219800": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s55-dul-1",
+              "s57-dul-bb",
+              "s57-esc-ind",
+              "s60-esc-probe"
+            ]
+          },
+          "43152665": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-esc-probe"
+            ]
+          }
+        }
+      }
+    },
+    "N06B-1": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract"
+      ],
+      "partners": {
+        "carbamazepine": {},
+        "clonazepam": {
+          "24310603": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s48-pi-pk"
+            ]
+          }
+        },
+        "phenytoin": {},
+        "thyroid": {},
+        "valproate": {}
+      }
+    },
+    "N07A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "N07A-2": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "atropine": {},
+        "ibuprofen": {},
+        "levothyroxine": {},
+        "medroxyprogesterone acetate": {},
+        "methotrexate": {
+          "41328587": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          }
+        },
+        "naproxen": {},
+        "omeprazole": {},
+        "prednisone": {}
+      }
+    },
+    "N07X-2": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract"
+      ],
+      "partners": {
+        "amiodarone": {},
+        "chlorpromazine": {},
+        "fluoxetine": {},
+        "olanzapine": {},
+        "paroxetine": {
+          "26325169": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s39-tetrab-form",
+              "s53-ch-15"
+            ]
+          },
+          "34491372": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s34-tetrabenazine-arms",
+              "s39-tetrab-form",
+              "s53-ch-15"
+            ]
+          }
+        },
+        "quinidine": {},
+        "reserpine": {
+          "11096748": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s50-res-test"
+            ]
+          },
+          "21365202": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s50-res-test"
+            ]
+          },
+          "3400500": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s48-re-pk",
+              "s48-re-response"
+            ]
+          }
+        },
+        "risperidone": {}
+      }
+    },
+    "N07X-3": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "amiodarone": {},
+        "bupropion": {},
+        "carbamazepine": {},
+        "chlorpromazine": {},
+        "cyclosporine": {},
+        "diphenhydramine": {},
+        "ethinyl estradiol": {},
+        "fluoxetine": {},
+        "ketoconazole": {},
+        "midazolam": {},
+        "paroxetine": {},
+        "phenytoin": {},
+        "quinidine": {},
+        "rifampin": {},
+        "risperidone": {},
+        "sildenafil": {}
+      }
+    },
+    "P01A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "P01A-3": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "P01B-1": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "azithromycin": {
+          "32389720": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "32439366": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          },
+          "32533263": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "32646502": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          },
+          "32802622": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "r8-doxycycline"
+            ]
+          },
+          "32844224": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "33031797": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          },
+          "33483756": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "34621417": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          },
+          "37214466": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "37236443": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "37490870": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          },
+          "40679004": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "42485859": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          }
+        },
+        "carbamazepine": {},
+        "chloroquine": {
+          "16027300": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s42-hcq"
+            ]
+          },
+          "33031797": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          },
+          "33483756": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s60-hydroxy-az"
+            ]
+          },
+          "34621417": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          }
+        },
+        "cimetidine": {},
+        "clarithromycin": {},
+        "clopidogrel": {},
+        "dabigatran": {},
+        "digoxin": {},
+        "erythromycin": {},
+        "gemfibrozil": {},
+        "insulin": {
+          "37836548": {
+            "lead": "read_abstract_pair",
+            "name_match": "literal",
+            "searches": [
+              "s14-hydroxychloroquine-salt"
+            ]
+          }
+        },
+        "itraconazole": {},
+        "mefloquine": {},
+        "metoprolol": {},
+        "midazolam": {},
+        "neostigmine": {},
+        "phenobarbital": {},
+        "praziquantel": {},
+        "propafenone": {},
+        "rifampin": {},
+        "ritonavir": {
+          "33031797": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s58-hchloro"
+            ]
+          }
+        },
+        "simvastatin": {}
+      }
+    },
+    "P03A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "P03A-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "P03A-3": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "R01B-2": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "R02A-1": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    },
+    "R02A-2": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "R03A-3": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "enflurane": {},
+        "theophylline": {
+          "2446520": {
+            "lead": "read_challenge_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "R03A-2"
+            ]
+          },
+          "2582838": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "R03A-2"
+            ]
+          },
+          "3533455": {
+            "lead": "read_title_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "R03A-2",
+              "s34-dyphylline-arms",
+              "s48-dy-clinical",
+              "s48-dy-pk",
+              "s53-dyp"
+            ]
+          }
+        }
+      }
+    },
+    "R03C-1": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "aminophylline": {},
+        "furosemide": {},
+        "hydrocortisone": {},
+        "prednisolone": {},
+        "theophylline": {}
+      }
+    },
+    "R03C-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "R03C-3": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "epinephrine": {}
+      }
+    },
+    "R03D-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "R05C-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "R05C-3": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "R05D-2": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "R05D-3": {
+      "tasks": [
+        "check_pdf_permit_and_section"
+      ],
+      "partners": {}
+    },
+    "R06A-2": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract",
+        "verify_study_ingredient"
+      ],
+      "partners": {
+        "azithromycin": {},
+        "cimetidine": {
+          "15536428": {
+            "lead": "read_abstract_pair",
+            "name_match": "unqualified",
+            "searches": [
+              "s50-bet",
+              "s51-bet-ant",
+              "s51-bet-hist",
+              "s51-bet-ind"
+            ]
+          }
+        },
+        "diazepam": {},
+        "erythromycin": {},
+        "glipizide": {},
+        "ketoconazole": {},
+        "ritonavir": {},
+        "theophylline": {}
+      }
+    },
+    "R06A-3": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "R07A-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "S01B-1": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "S01B-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "S01B-3": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "S01G-3": {
+      "tasks": [
+        "seek_independent_study"
+      ],
+      "partners": {}
+    },
+    "S01L-2": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "S01X-1": {
+      "tasks": [
+        "review_unmatched_terms"
+      ],
+      "partners": {}
+    },
+    "S01X-2": {
+      "tasks": [
+        "locate_interaction_section"
+      ],
+      "partners": {}
+    },
+    "V03A-2": {
+      "tasks": [
+        "check_search_history"
+      ],
+      "partners": {
+        "digoxin": {}
+      }
+    },
+    "V03A-3": {
+      "tasks": [
+        "check_search_history",
+        "read_abstract"
+      ],
+      "partners": {
+        "fluorouracil": {
+          "2231760": {
+            "lead": "read_title_pair",
+            "name_match": "literal",
+            "searches": [
+              "s20-leucovorin-calcium"
+            ]
+          },
+          "3260621": {
+            "lead": "read_title_pair",
+            "name_match": "literal",
+            "searches": [
+              "s20-leucovorin-calcium"
+            ]
+          }
+        },
+        "folic acid": {},
+        "methotrexate": {},
+        "phenobarbital": {},
+        "phenytoin": {},
+        "primidone": {},
+        "pyrimethamine": {},
+        "trimethoprim": {}
+      }
+    },
+    "V10X-1": {
+      "tasks": [
+        "find_permit_link"
+      ],
+      "partners": {}
+    }
+  }
+}

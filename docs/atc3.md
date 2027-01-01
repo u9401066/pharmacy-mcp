@@ -2168,3 +2168,30 @@ python scripts/atc3_label_queue.py "$d/s59-labels.json" "$d/s60-labels.json" \
 [待查 170 個名稱](architecture/atc3/triage-114-s62b.json)按席分為 23 席讀摘要、5 席取摘要、127 席查名稱和其他夥伴、17 席尋其他來源。跨批 23,081 個 PMID，保留 226 個版本衝突。[閱讀差異](architecture/atc3/reading-changes-s62b.json)新增 11 項。
 
 與 `paclitaxel` 配對時，`epirubicin` 保留原來的 PMID 12123338（每組六人），`epirubicin hcl` 取得 PMID 10561171（共用四人對照）。查詢會提示另一個入口，兩篇數值分開。
+
+## s63
+
+[上批仿單清單](architecture/atc3/s60-label-queue.json)106 篇、152 組命中，三席完成後移出 25 篇。新增 2 篇，[現有 83 篇](architecture/atc3/s62-label-queue.json)共 120 組，對應 15 席。這是依仿單和摘要共同線索建立的子集。全部 172 席的缺口仍以[固定分母](architecture/atc3/triage-114-s62b.json)為準。
+
+[32 篇摘要判讀](architecture/atc3/s63-abstracts.json)綁定原始題名、摘要雜湊、席次、名稱、夥伴及名稱匹配方式。移出的五篇判讀留在原清單。其餘 27 篇約佔當期 83 篇的 33%，14 篇保留排除原因，13 篇要追製劑、分層或研究方法。另有 56 篇待讀。十次取文有八份權限提示及兩份無內容。
+
+- PMID 24057153 的 epinephrine 和 37836548 的 insulin 都是受試者體內測量的反應。兩者均未作為第二種給藥。
+- PMID 34491372 的實際給藥是 deutetrabenazine。不能將代謝物暴露倍數套入 tetrabenazine。
+- PMID 15673889 的慢性抗癲癇治療組未分開報告兩藥，不能同時算成兩個夥伴。2582838 與 3533455 分別評估心血管與呼吸道，保留不同結果。
+- 版本或任一組藥對改變時，整篇重新審查。保留排除意指目前所查的組別缺少可採用的比較，不能推定無風險。
+
+用原收件重播[差異和逐篇下一步](architecture/atc3/s63-followup.json)。先按上節仿單命令以 s62b 重建最新清單，前一份改用 s60-labels.json。
+
+```bash
+d=docs/architecture/atc3
+python scripts/atc3_label_reading.py "$d/s60-label-queue.json" "$d/s62-label-queue.json" \
+  "$d/s63-abstracts.json" .cache/atc3
+```
+
+優先三藥的離線回歸見 [test_atc3_priorities.py](../tests/test_atc3_priorities.py)。暫存該測例後以本機 pre-commit 重播共 20 次查詢，逐一核對原始 PMID、來源網址、正反向研究組與未解狀態。
+
+| 凍結成分 | 已核對的三個夥伴及 PMID | 尚須留意 |
+| --- | --- | --- |
+| Imatinib mesylate | Acetaminophen 21219400、ketoconazole 15138710、rifampin 14605865 | Simvastatin 14612892 有未解差異，排除計分 |
+| Tamsulosin HCl | Finasteride 25465944、mirabegron 24755125、paroxetine 21496064 | 劑型與給藥條件，兩方向暴露分列 |
+| Oxytocin | Calcium chloride 25935422、dexmedetomidine 35524415、phenylephrine 19741494 | 引產與產後情境、途徑及速率不可互換 |
