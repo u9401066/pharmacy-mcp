@@ -1826,3 +1826,28 @@ def test_s29_registry_links_do_not_imply_insert_or_product_applicability():
         assert not ix["records"][k]["captures"]
         study = case["route_screen"]["studies"][pid]
         assert (study["route"], study["status"]) == (route, "unknown")
+
+
+def test_s30_pending_routes_require_fresh_insert():
+    _, index, review = M["locations"]("s30b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s30retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s30b") == M["read"](
+                M["ROOT"] / "insert-retry-s30b.json"
+            )
+        assert M["capture"](Path(cache), "s30b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s30b")
+    plan = M["retry_plan"]("s30b")
+    assert len(notes["seats"]) == 244 and len(plan) == 44
+    assert sum(len(v["captures"]) for v in ix["records"].values()) == 200
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    for k, pid, route in [
+        ("H03B-3", "6488685", "unknown"),
+        ("G03X-1", "12370106", "oral"),
+        ("N07C-2", "3139830", "oral"),
+    ]:
+        case = notes["seats"][k]
+        assert not case["pairs"] and not ix["records"][k]["captures"]
+        study = case["route_screen"]["studies"][pid]
+        assert (study["route"], study["status"]) == (route, "unknown")

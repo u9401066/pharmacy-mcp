@@ -1,0 +1,109 @@
+{
+  "inputs": [
+    "b8074c81582a1b0e33517a2622fde38c958fe79b85434282ebf79c57e25f8787",
+    "def9e5da64189d46bb1773b0913e7816dacaa290ccab56f2c4ce0a2095ecbb0c",
+    "feff46c786d87d1f96609474b0c1fb42ef1ee268d1712157ef72e0dc7c30a3f7"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s30-atomoxetine": [
+          "34027030",
+          "22519922"
+        ]
+      },
+      "reason": "昏厥研究搭配非藥物處置，另一篇為 H3 拮抗劑試驗，沒有可分離的直接併用比較。",
+      "next_step": "追同鹽型合用試驗，查原文時序。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s30-cefixime": [
+          "25016073",
+          "2183719",
+          "2530541"
+        ]
+      },
+      "reason": "bestatin 轉運研究含大鼠及細胞。另一試驗的 probenecid 在 amoxicillin 對照臂。制酸劑品牌仍欠同時期配方。",
+      "next_step": "核原始制酸劑處方與人體併用組。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s30-clotrimazole": [
+          "26684920",
+          "20233179"
+        ]
+      },
+      "reason": "已收移植後 sirolimus 與 tacrolimus 同用的腎毒性個案，停兩藥並給 phenytoin，無法單獨歸因。",
+      "next_step": "保留個案警訊，追 sirolimus 獨立的人體藥動試驗。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s30-neomycin": [
+          "7094972",
+          "7198477"
+        ]
+      },
+      "reason": "D-thyroxine 只有加藥結果，paromomycin 是分期比較。舊文 PMC371298 全文重取失敗，不改鹽型。",
+      "next_step": "追同鹽型藥動及可用全文。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s30-noscapine": [
+          "24046330",
+          "36873992"
+        ]
+      },
+      "reason": "warfarin 代謝抑制動力學與甘草合劑研究，未確認獨立人體比較。",
+      "next_step": "查實測用藥時序及受試者層次資料。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s30-pramipexole-fixed": [
+          "16802163",
+          "20065126"
+        ]
+      },
+      "reason": "前篇比較 amisulpride，後篇為既有 levodopa 夥伴，未確認第三者。",
+      "next_step": "查刺激與拮抗的合用研究。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s30-risdiplam": [
+          "34347881",
+          "37148485"
+        ]
+      },
+      "reason": "既有 midazolam 與代謝模型，無新增人體比較。",
+      "next_step": "追可複核的人體受質試驗。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s30-silodosin": [
+          "21804212",
+          "20080287"
+        ]
+      },
+      "reason": "健康者劑量試驗及兩種已收 PDE5 抑制劑，未辨識額外夥伴。",
+      "next_step": "追降壓藥分組與直接血壓測量。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s30-trazodone": [
+          "32488885",
+          "12723462"
+        ]
+      },
+      "reason": "moxifloxacin 與滴劑分期使用，ritonavir 為既有夥伴。",
+      "next_step": "查 QT 與鎮靜實際合用的分組。",
+      "added": []
+    }
+  }
+}

@@ -624,3 +624,21 @@ def test_s29_new_partners_need_attributable_comparisons():
         files = [ROOT / file for file in sweep["receipts"]]
         assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s30_review_retains_all_nine_gaps():
+    patch = ROOT / "progress-114-s30b.json"
+    notes = M["read"](ROOT / "last-partner-s30b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s29b.json", patch, ROOT / "s30-receipts.json", notes
+    )
+    assert len(remaining) == 9 and remaining.keys() == notes["records"].keys()
+    queue = M["read"](ROOT / "triage-114-s30b.json")
+    assert (queue["seats"], queue["names"]) == (215, 213)
+    sweep = M["read"](ROOT / "sweep-114-s30b.json")
+    assert sweep["counts"]["candidate_pmids"] == 521
+    assert sweep["counts"]["searches"] == 1717
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

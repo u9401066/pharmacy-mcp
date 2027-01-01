@@ -1,0 +1,228 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s30b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s30-flunarizine-fixed": {
+      "query": "flunarizine[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "3133923",
+        "3113975",
+        "16230861",
+        "2582681",
+        "3139830"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3133923": {
+      "pmid": "3133923",
+      "title": "Neuroendocrinological evidence of an anti-dopaminergic effect of flunarizine.",
+      "year": "1988",
+      "doi": "10.1111/j.1600-0404.1988.tb05912.x",
+      "abstract_sha256": "0ad8788af7d673da963a76691a79586f24d8247ed42e8dfaf0eb3ab478354207"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "flunarizine",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s30-flunarizine-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "3133923",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "adolescent prolactin and thyrotropin responses to TRH",
+          "direction": "mixed",
+          "observation": "17 名青少年預防偏頭痛，每日 flunarizine 5 mg 一個月。基礎及 TRH 刺激後泌乳素均顯著增加（P<0.05），TSH 反應不變。基礎值與成人女性試驗不同，須查年齡、劑量及採樣，不能合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "daily_mg": 5.0,
+            "months": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "flunarizine",
+        "gonadotropin-releasing hormone"
+      ],
+      "searches": [
+        "s30-flunarizine-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "3133923",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "adolescent gonadotropin responses to GnRH",
+          "direction": "no_significant_change",
+          "observation": "17 名青少年預防偏頭痛，flunarizine 每日 5 mg 一個月。GnRH 刺激後 FSH 與 LH 反應未見改變。摘要未詳列激發劑量與各組數值。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "daily_mg": 5.0,
+            "months": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "raloxifene hydrochloride",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "12370106",
+      "endpoint": "prolactin peak after intravenous TRH at six months",
+      "locator": "abstract",
+      "source_sha256": "9c179700fb426765a3e3e734f2da0c92271143a67f866ca84a3d0e43dd4dcb20",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "按骨密度分組的 16 名停經後女性",
+      "limits": "非隨機分組，限口服六個月與靜脈 TRH 激發。"
+    },
+    {
+      "pair": [
+        "dexamethasone",
+        "raloxifene hydrochloride"
+      ],
+      "pmid": "12737677",
+      "endpoint": "adrenal steroid suppression by dexamethasone preceding ACTH challenge",
+      "locator": "abstract",
+      "source_sha256": "fc3dad1bf1af9363051526c79d334a0c5254f4a2a9ed35594d79b79242c37e63",
+      "index_drug": "dexamethasone",
+      "measured_entity": "physiologic_response",
+      "population": "11 名停經後女性",
+      "limits": "只比較抑制反應，各時點及後續 ACTH 激發分開。"
+    },
+    {
+      "pair": [
+        "corticotropin-releasing factor",
+        "raloxifene hydrochloride"
+      ],
+      "pmid": "12737677",
+      "endpoint": "hormonal responses to intravenous CRF during raloxifene treatment",
+      "locator": "abstract",
+      "source_sha256": "fc3dad1bf1af9363051526c79d334a0c5254f4a2a9ed35594d79b79242c37e63",
+      "index_drug": "corticotropin-releasing factor",
+      "measured_entity": "physiologic_response",
+      "population": "11 名停經後女性",
+      "limits": "同篇獨立激發條件，CRF 未明確製劑，未見變化不能當作等效。"
+    },
+    {
+      "pair": [
+        "flunarizine",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "3139830",
+      "endpoint": "prolactin response to intravenous TRH after thirty days of oral flunarizine",
+      "locator": "abstract",
+      "source_sha256": "59b58e793fe81cd849f75ea6870113a5f1cf6b8b4a887de5523099d4b92c4425",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "10 名偏頭痛女性",
+      "limits": "限口服 30 日與靜脈刺激，與健康女性單次試驗分開。"
+    },
+    {
+      "pair": [
+        "arginine",
+        "flunarizine"
+      ],
+      "pmid": "3133923",
+      "endpoint": "growth hormone response to arginine infusion in adolescents",
+      "locator": "abstract",
+      "source_sha256": "0ad8788af7d673da963a76691a79586f24d8247ed42e8dfaf0eb3ab478354207",
+      "index_drug": "arginine",
+      "measured_entity": "physiologic_response",
+      "population": "17 名青少年",
+      "limits": "限預防偏頭痛一個月後的生長激素反應。"
+    },
+    {
+      "pair": [
+        "flunarizine",
+        "gonadotropin-releasing hormone"
+      ],
+      "pmid": "3113975",
+      "endpoint": "FSH and LH responses to intravenous GnRH in women with migraine",
+      "locator": "abstract",
+      "source_sha256": "d68cf64feefd419a5a3d7f1cfbf86e7d130cab128d00aca5520bffeff827e052",
+      "index_drug": "gonadotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "8 名偏頭痛女性",
+      "limits": "限每晚口服一個月，兩種刺激間隔未明。"
+    },
+    {
+      "pair": [
+        "domperidone",
+        "flunarizine"
+      ],
+      "pmid": "3113975",
+      "endpoint": "peak prolactin and TSH increment with intravenous domperidone at one month",
+      "locator": "abstract",
+      "source_sha256": "d68cf64feefd419a5a3d7f1cfbf86e7d130cab128d00aca5520bffeff827e052",
+      "index_drug": "domperidone",
+      "measured_entity": "physiologic_response",
+      "population": "8 名偏頭痛女性",
+      "limits": "限一個月時靜脈激發，90 天與另一刺激分開。"
+    },
+    {
+      "pair": [
+        "carbimazole",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "413302",
+      "endpoint": "TRH-induced thyrotropin release during T4 replacement",
+      "locator": "abstract",
+      "source_sha256": "b09f7f62204e96ea9b340a8e9f755be6c95bcc424bbdfb5955c628e37e41ff76",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "thyroxine"
+      ],
+      "population": "19 名嚴重甲狀腺功能低下患者",
+      "limits": "T4 治療背景，未列各臂人數，不能外推甲狀腺功能亢進。"
+    },
+    {
+      "pair": [
+        "carbimazole",
+        "human corticotropin-releasing hormone"
+      ],
+      "pmid": "18505442",
+      "endpoint": "ACTH response to human CRH after thyroid hormone normalization",
+      "locator": "abstract",
+      "source_sha256": "f6dcca42e12e9a857f6d31478364b1d2a66d0cd8d2429b6e663b539cfbf20d3b",
+      "index_drug": "human corticotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "甲狀腺功能亢進女性中的七人治療組",
+      "limits": "激素正常化與用藥同時發生，病況是混雜因子。"
+    },
+    {
+      "pair": [
+        "carbimazole",
+        "theophylline"
+      ],
+      "pmid": "6488685",
+      "endpoint": "theophylline clearance with changing thyroxine during treatment of hyperthyroidism",
+      "locator": "abstract",
+      "source_sha256": "260911f5e61380b75a6471255f2a320873388c547a165f8f47cb31f2e20dac7d",
+      "index_drug": "theophylline",
+      "measured_entity": "parent",
+      "population": "5 名甲狀腺功能亢進患者",
+      "limits": "治療前後的疾病狀態也改變，非直接酵素抑制的證明。"
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s30-megestrol-fixed": "9b1bc634b9bc7f117f4b723f32ff0cf531e93f64f3e1a4acacd9b66546265704",
+    "s30-methyltestosterone-fixed": "e7b447769a70ead12ec5c10c068ff36796082d6e5b808a4d727b64cc9e79f311",
+    "s30-stanozolol-fixed": "6d0e9b0fedc1cc182668820820ca8d60c0eb55f1c1dffa363ded3bd737031db8",
+    "s30-carbimazole-fixed": "38ae86382f265653c6f65d874e815b165036159319f7bd98ef86845eeed40722",
+    "s30-flunarizine-fixed": "28a8f8a97fe44ccb07a98043f8f060079b411c2d15359990fc923dd939cf9361",
+    "s30-piracetam-fixed": "9c393763d8f0887775c3f76b831357a931ec9bee4165c656ef29e29f878ce63d",
+    "s30-estriol-fixed": "8ea20c63eb4ea13cfdc94ab41bc3e90e0589d2f34d79751dccdee19bd17ee697",
+    "s30-tetrabenazine-fixed": "d1080be91d491ecde2e56f1d3cfb242b5aaeed58585d3c81fb291ea97a25d75e",
+    "s30-reserpine-fixed": "2d8bbd16e9aebbe455530f9fd16cc3c066a1b759361e4d8f98755fd983aa38c0",
+    "s30-pramipexole-fixed": "f6deb1e9e5e5029fd917e7c28076b5fc583fa78f46e9128d11eb7b1885fcdc19",
+    "s30-betahistine-fixed": "eaa69bc4b9cf359c2b073244f75f79e196a5acb143ee387f946947ee6d528526",
+    "s30-somatostatin-fixed": "149d32eab96f73efc11e3c0a86a9c7e254a58df6fd7f0ddaf6e4f8a7889b419a",
+    "s30-leuprolide-fixed": "548118172c30fa257e27bb352298f97e9cc4700c7b51f92bb5ff0b606e10d7fe",
+    "s30-betamethasone-fixed": "fce96310bb434dab3622fc4fdaacd28cdc1ef78349e8b80572792eea895051f9",
+    "s30-ritodrine-fixed": "0e09f7e804cd51c8c4684f37ec4d188acfa0911fbfbfd78a540fabd40c318db2",
+    "s30-raloxifene-fixed": "0688d769c97f0097df2615e8d9fae3a89f17fb817d272da0fe4b41989086c4b1",
+    "s30-bromocriptine-fixed": "96f94f309ac37bb815d96b670e66b1c227d0a300fe76f58ae222990e4148e268",
+    "s30-atomoxetine": "198be22feabf90e38d1654478ac84ec73c00dc28555f3ef6267202840f3707c2",
+    "s30-cefixime": "dde76058ae66cf896cf69e26f36b2b3fe6705d088b45ec52b0384542508c321c",
+    "s30-clotrimazole": "5e11534461e65c3e39ec7f69b0483b5940b091b8e6a4c0ffcc1a4df3d51fb119",
+    "s30-neomycin": "eaff4b7041bfa277d1db872997c0b9cd3413b5cde857351ee4f453d1ad35a082",
+    "s30-noscapine": "3558014d53fe3e542751bf00a68bd10e4cf2b30ad5c109addbbd4245606bdb43",
+    "s30-risdiplam": "e50c1753fceebd85a5f3a0cd0a251d5de3b46a1642c99feaf25c5566acab1159",
+    "s30-silodosin": "d166de5fc79810d3d87efaabe99129eef1d159ce7dded40ed594ca262854f084",
+    "s30-trazodone": "70dcc316eda3bca3255e3c3d2fdc5cea23b6d90cfc315c94c4cd3c7e289e1f01",
+    "s30-carbimazole-pk": "b342cf7c6789f7aa4ec68c4cf00a51b16adc7225b38b2da6f27d8b86d4826b52",
+    "s30-carbimazole-response": "8843814875377c1b5628b22efcb397db830562daf47e44c982321cb2f3eb6772",
+    "s30-reserpine-response": "b6aaa9b6267a456ba51c764619bd2ce72a2a7b23efff3917ae125141e965fcc0",
+    "s30-reserpine-pain": "0c482678759cdf6d315aa353c6e3b16158e09462ed37d01e3da5ef3b9f4eb1df",
+    "s30-reserpine-steroid": "8cc9e17f4fb2e789d92c09285813e166c2e13ccf3f9ca3fbba2222dfd6bf5b0d",
+    "s30-methyltestosterone-pk": "47c1df069900d4e4617ebf3d7aff89ad7864dbf9c18e6855da1187bcfac28a2c",
+    "s30-piracetam-response": "b6672b7e97420a050dc60fb444c92b0c032a6ef644b5b0dd5f966c040b477157",
+    "s30-hyoscine-response": "c0c5f32afea92cab86a1101338886a1497745fb58caa6851dee13591490c8dfe"
+  },
+  "excluded": {
+    "s30-megestrol": {
+      "id": "s30-megestrol",
+      "q": "\"megestrol acetate\"[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "7f5211611697476fc83db190daabcfbb8b27c4b98019306dff082d0dae5e81ef",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 16,
+      "total": 16,
+      "replacement": "s30-megestrol-fixed"
+    },
+    "s30-methyltestosterone": {
+      "id": "s30-methyltestosterone",
+      "q": "methyltestosterone[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "4d60c1fc5bada5d53d568ea67f6c3b64763d0bf73aa086fe483c859cf8fda550",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 4,
+      "total": 4,
+      "replacement": "s30-methyltestosterone-fixed"
+    },
+    "s30-stanozolol": {
+      "id": "s30-stanozolol",
+      "q": "stanozolol[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "c1bb1758ecc3c9460c12dce458bfa35ef7a251ebced2435c077e787d835c0587",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 4,
+      "total": 4,
+      "replacement": "s30-stanozolol-fixed"
+    },
+    "s30-carbimazole": {
+      "id": "s30-carbimazole",
+      "q": "carbimazole[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "5ac65f8759d71e7aa45841dc5460572fe7025410c5dc9da265dc093f5a2d3773",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 10,
+      "total": 10,
+      "replacement": "s30-carbimazole-fixed"
+    },
+    "s30-flunarizine": {
+      "id": "s30-flunarizine",
+      "q": "flunarizine[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "786adbb4ab12a80ff1cadb5ded4f929ba515a539764233de68ed852d32ff5bfb",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 5,
+      "total": 5,
+      "replacement": "s30-flunarizine-fixed"
+    },
+    "s30-piracetam": {
+      "id": "s30-piracetam",
+      "q": "piracetam[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "c05031e12e607d36b68465952b1568257387bab4d0ecb99ec58ffd6bb78e998a",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 1,
+      "total": 1,
+      "replacement": "s30-piracetam-fixed"
+    },
+    "s30-estriol": {
+      "id": "s30-estriol",
+      "q": "estriol[ti] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "147c5be51d1ddb5cc44d5a0621ca71985aba3adf859824e83ad969a6cc5b6259",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 4,
+      "total": 4,
+      "replacement": "s30-estriol-fixed"
+    },
+    "s30-tetrabenazine": {
+      "id": "s30-tetrabenazine",
+      "q": "tetrabenazine[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "2a00bdd3654bdcd08c337ce2c41ce8caa25cd76600239735ab2d9055431b2f27",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 5,
+      "total": 5,
+      "replacement": "s30-tetrabenazine-fixed"
+    },
+    "s30-reserpine": {
+      "id": "s30-reserpine",
+      "q": "reserpine[ti] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "ddd006cee22eefaafb5dd84581fc613e47e0b196558f50a856a34686913d7fe6",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 6,
+      "total": 6,
+      "replacement": "s30-reserpine-fixed"
+    },
+    "s30-pramipexole": {
+      "id": "s30-pramipexole",
+      "q": "pramipexole[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "d7e47265ba864aadbec557056c6f92ffaeaa1749889ef5d77495fbd24d497441",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 16,
+      "total": 16,
+      "replacement": "s30-pramipexole-fixed"
+    },
+    "s30-betahistine": {
+      "id": "s30-betahistine",
+      "q": "betahistine[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "8c08db2dca7b0b05fd2614e67fba78f96e9575a4a819efa68f0054401d2af927",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 1,
+      "total": 1,
+      "replacement": "s30-betahistine-fixed"
+    },
+    "s30-somatostatin": {
+      "id": "s30-somatostatin",
+      "q": "\"somatostatin acetate\"[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "missing_capture",
+      "replacement": "s30-somatostatin-fixed"
+    },
+    "s30-leuprolide": {
+      "id": "s30-leuprolide",
+      "q": "\"leuprorelin acetate\"[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "9c58cba9abf79f33c49f6b7dc482ec6428f2aa7629564348f50cea7b38eff94f",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 12,
+      "total": 12,
+      "replacement": "s30-leuprolide-fixed"
+    },
+    "s30-betamethasone": {
+      "id": "s30-betamethasone",
+      "q": "\"betamethasone sodium phosphate\"[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "missing_capture",
+      "replacement": "s30-betamethasone-fixed"
+    },
+    "s30-ritodrine": {
+      "id": "s30-ritodrine",
+      "q": "\"ritodrine hydrochloride\"[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "missing_capture",
+      "replacement": "s30-ritodrine-fixed"
+    },
+    "s30-raloxifene": {
+      "id": "s30-raloxifene",
+      "q": "\"raloxifene hydrochloride\"[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "30d01c30b691c89b01042bb94706f0c17a1c144cef4cbdad8fe106a81b2d748f",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 2,
+      "total": 2,
+      "replacement": "s30-raloxifene-fixed"
+    },
+    "s30-bromocriptine": {
+      "id": "s30-bromocriptine",
+      "q": "(\"bromocriptine mesylate\"[tiab] OR \"bromocriptine mesilate\"[tiab]) AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (before[tiab] OR response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 18,
+      "reason": "query_warning",
+      "sha256": "2d670707290d4ec333f78cae346d9b69cdd6d383c23ba21bd04573897d3b0134",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'before'; that clause matched nothing."
+      ],
+      "returned": 6,
+      "total": 6,
+      "replacement": "s30-bromocriptine-fixed"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s29b",
+    "snapshot": "ba50cfce3d7c437abea1c4214ece4cb0edb70aae71d77930d3572664fe5d9dd8",
+    "matches": {
+      "2610509": {
+        "abstract_sha256": "0cadc4700cdfaa13a6e7b3df246a375e4dcfdaecc4bce594e1d6da71e4f76c6f",
+        "arms": [
+          {
+            "pair": [
+              "aluminum-magnesium antacid",
+              "cefixime"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "oral cefixime exposure with an antacid at three intervals",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-cefixime": {
+            "abstract_sha256": "0cadc4700cdfaa13a6e7b3df246a375e4dcfdaecc4bce594e1d6da71e4f76c6f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "1489189": {
+        "abstract_sha256": "7f736cc503dccc7e53abb7a1ff1b571976bcd43c04725bfc0d2f426e05826ea5",
+        "arms": [
+          {
+            "pair": [
+              "cefixime",
+              "nifedipine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "absolute bioavailability and absorption rate",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-cefixime": {
+            "abstract_sha256": "7f736cc503dccc7e53abb7a1ff1b571976bcd43c04725bfc0d2f426e05826ea5",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20233179": {
+        "abstract_sha256": "c81779ece57948b36f5cc8b5fcceecaa6c242c9448f19f1ed0b34c3ffce10403",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "midazolam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "apparent oral clearance versus systemic clearance",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-clotrimazole": {
+            "abstract_sha256": "c81779ece57948b36f5cc8b5fcceecaa6c242c9448f19f1ed0b34c3ffce10403",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-clotrimazole": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7094972": {
+        "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+        "arms": [
+          {
+            "pair": [
+              "d-thyroxine",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "primary_source",
+                "endpoint": "cholesterol reduction after addition of d-thyroxine",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-neomycin": {
+            "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "525647": {
+        "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+        "arms": [
+          {
+            "pair": [
+              "neomycin (sulfate)",
+              "spironolactone"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-neomycin": {
+            "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "950089": {
+        "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "absorption and cumulative urinary digoxin",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-neomycin": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "34347881": {
+        "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+        "arms": [
+          {
+            "pair": [
+              "midazolam",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "observed adult midazolam AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-risdiplam": {
+            "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20080287": {
+        "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+        "arms": [
+          {
+            "pair": [
+              "sildenafil",
+              "silodosin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "silodosin",
+              "tadalafil"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-silodosin": {
+            "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "trazodone oral clearance and adverse symptoms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s30-trazodone": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

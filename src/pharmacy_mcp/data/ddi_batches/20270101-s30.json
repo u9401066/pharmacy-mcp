@@ -1,0 +1,399 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s30",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s30-raloxifene-fixed": {
+      "query": "\"raloxifene hydrochloride\"[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "12370106",
+        "12737677"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s30-flunarizine-fixed": {
+      "query": "flunarizine[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "3133923",
+        "3113975",
+        "16230861",
+        "2582681",
+        "3139830"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s30-carbimazole-fixed": {
+      "query": "carbimazole[tiab] AND (provocative[tiab] OR challenge[tiab] OR stimulation[tiab] OR stimulated[tiab] OR induced[tiab] OR stimulation test[tiab] OR tolerance test[tiab]) AND (ACTH[tiab] OR cosyntropin[tiab] OR tetracosactide[tiab] OR CRH[tiab] OR TSH[tiab] OR TRH[tiab] OR GnRH[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR arginine[tiab] OR insulin[tiab] OR glucagon[tiab] OR GH-RH[tiab] OR GHRH[tiab] OR metoclopramide[tiab] OR levodopa[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR clonidine[tiab] OR naloxone[tiab] OR dexamethasone[tiab] OR hCG[tiab]) AND (response*[tiab] OR placebo[tiab] OR administration[tiab] OR healthy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "32854689",
+        "30973063",
+        "9716924",
+        "6114107",
+        "2340791",
+        "18505442",
+        "17327382",
+        "413302",
+        "8707364",
+        "805680"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s30-carbimazole-pk": {
+      "query": "carbimazole[tiab] AND (kinetics[tiab] OR clearance[tiab] OR half-life[tiab] OR anticoagulant[tiab] OR pharmacokinetic*[tiab]) AND (warfarin[tiab] OR propranolol[tiab] OR antipyrine[tiab] OR quinine[tiab] OR theophylline[tiab] OR digoxin[tiab] OR paracetamol[tiab] OR cortisol[tiab] OR prednisolone[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "24342894",
+        "6489432",
+        "3583222",
+        "8341175",
+        "3709386",
+        "17327382",
+        "2746566",
+        "6488685"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "12370106": {
+      "pmid": "12370106",
+      "title": "Effects of long-lasting raloxifene treatment on serum prolactin and gonadotropin levels in postmenopausal women.",
+      "year": "2002",
+      "doi": "10.1530/eje.0.1470461",
+      "abstract_sha256": "9c179700fb426765a3e3e734f2da0c92271143a67f866ca84a3d0e43dd4dcb20"
+    },
+    "12737677": {
+      "pmid": "12737677",
+      "title": "Adrenal function under long-term raloxifene administration.",
+      "year": "2003",
+      "doi": null,
+      "abstract_sha256": "fc3dad1bf1af9363051526c79d334a0c5254f4a2a9ed35594d79b79242c37e63"
+    },
+    "3139830": {
+      "pmid": "3139830",
+      "title": "Flunarizine increases PRL secretion in normal and in migraineous women.",
+      "year": "1988",
+      "doi": "10.1007/BF01243574",
+      "abstract_sha256": "59b58e793fe81cd849f75ea6870113a5f1cf6b8b4a887de5523099d4b92c4425"
+    },
+    "3133923": {
+      "pmid": "3133923",
+      "title": "Neuroendocrinological evidence of an anti-dopaminergic effect of flunarizine.",
+      "year": "1988",
+      "doi": "10.1111/j.1600-0404.1988.tb05912.x",
+      "abstract_sha256": "0ad8788af7d673da963a76691a79586f24d8247ed42e8dfaf0eb3ab478354207"
+    },
+    "3113975": {
+      "pmid": "3113975",
+      "title": "Effect of flunarizine on pituitary secretion by healthy men and in woman with migraine.",
+      "year": "1987",
+      "doi": "10.1007/BF00637681",
+      "abstract_sha256": "d68cf64feefd419a5a3d7f1cfbf86e7d130cab128d00aca5520bffeff827e052"
+    },
+    "413302": {
+      "pmid": "413302",
+      "title": "Extrathyroidal effects of propylthiouracil and carbimazole on serum T4, T3, reverse T3 and TRH-induced TSH-release in man.",
+      "year": "1978",
+      "doi": "10.1530/acta.0.0870080",
+      "abstract_sha256": "b09f7f62204e96ea9b340a8e9f755be6c95bcc424bbdfb5955c628e37e41ff76"
+    },
+    "18505442": {
+      "pmid": "18505442",
+      "title": "Effects of different treatments for hyperthyroidism on the hypothalamic-pituitary-adrenal axis.",
+      "year": "2008",
+      "doi": "10.1111/j.1440-1681.2008.04966.x",
+      "abstract_sha256": "f6dcca42e12e9a857f6d31478364b1d2a66d0cd8d2429b6e663b539cfbf20d3b"
+    },
+    "6488685": {
+      "pmid": "6488685",
+      "title": "Influence of thyroid function on theophylline kinetics.",
+      "year": "1984",
+      "doi": "10.1038/clpt.1984.233",
+      "abstract_sha256": "260911f5e61380b75a6471255f2a320873388c547a165f8f47cb31f2e20dac7d"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "raloxifene hydrochloride",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s30-raloxifene-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "12370106",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin peak after intravenous TRH at six months",
+          "direction": "decreased",
+          "observation": "16 名停經後女性按骨密度分組，未隨機。口服 raloxifene hydrochloride 60 mg 每日一次的 8 人，靜脈 TRH 200 μg 後泌乳素峰值從 1015.4 降至 770.5 mIU/L（P<0.001），低於同期 8 人對照 1068.1（P=0.02）。不能區分受體與其他機轉。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "treated_n": 8.0,
+            "daily_mg": 60.0,
+            "trh_ug": 200.0,
+            "months": 6.0,
+            "baseline_peak": 1015.4,
+            "month6_peak": 770.5,
+            "control_peak": 1068.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "raloxifene hydrochloride",
+        "dexamethasone"
+      ],
+      "searches": [
+        "s30-raloxifene-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "12737677",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "adrenal steroid suppression by dexamethasone preceding ACTH challenge",
+          "direction": "mixed",
+          "observation": "11 名停經後女性，raloxifene hydrochloride 每日 60 mg，基線及第 3、6、12 月做 dexamethasone 0.25 mg 抑制及後續 ACTH 激發。各時點皆有抑制，皮質醇抑制從第 3 月起較弱，DHEA 於第 12 月抑制較強。未列各項抑制幅度，基礎濃度及後段激發不可代用。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "daily_mg": 60.0,
+            "dexamethasone_mg": 0.25,
+            "cortisol_month": 3.0,
+            "dhea_month": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "raloxifene hydrochloride",
+        "corticotropin-releasing factor"
+      ],
+      "searches": [
+        "s30-raloxifene-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "12737677",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hormonal responses to intravenous CRF during raloxifene treatment",
+          "direction": "no_significant_change",
+          "observation": "11 名停經後女性接受 raloxifene hydrochloride 每日 60 mg，基線及第 3、6、12 月靜脈 CRF 100 μg 激發。作者未觀察到荷爾蒙反應改變，未報分時點差值及精確製劑。不同於同篇 dexamethasone 抑制後的 ACTH 試驗，不能推定等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "months": 12.0,
+            "daily_mg": 60.0,
+            "crf_ug": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "flunarizine",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s30-flunarizine-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "3139830",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin response to intravenous TRH after thirty days of oral flunarizine",
+          "direction": "increased",
+          "observation": "10 名偏頭痛女性口服 flunarizine 10 mg 共 30 天，靜脈 TRH 200 μg 刺激的泌乳素反應顯著增強，基礎值未改變。另 5 名健康女性單日試驗不能併入。摘要未列增幅，不能確立多巴胺機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "days": 30.0,
+            "dose_mg": 10.0,
+            "trh_ug": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "flunarizine",
+        "arginine"
+      ],
+      "searches": [
+        "s30-flunarizine-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "3133923",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "growth hormone response to arginine infusion in adolescents",
+          "direction": "no_significant_change",
+          "observation": "17 名青少年因預防偏頭痛每日用 flunarizine 5 mg 一個月。輸注 arginine 後生長激素反應未見改變。未報效應量及輸注劑量，不能推定無交互作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "daily_mg": 5.0,
+            "months": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "flunarizine",
+        "gonadotropin-releasing hormone"
+      ],
+      "searches": [
+        "s30-flunarizine-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "3113975",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "FSH and LH responses to intravenous GnRH in women with migraine",
+          "direction": "no_significant_change",
+          "observation": "8 名偏頭痛女性每晚口服 flunarizine 10 mg 一個月，靜脈 GnRH 100 μg 刺激前後的 FSH 和 LH 反應未受影響。摘要亦列 domperidone 試驗，兩刺激的時間間隔未明。12 名健康男性另行短期試驗，不合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "dose_mg": 10.0,
+            "gnrh_ug": 100.0,
+            "months": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "flunarizine",
+        "domperidone"
+      ],
+      "searches": [
+        "s30-flunarizine-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "3113975",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "peak prolactin and TSH increment with intravenous domperidone at one month",
+          "direction": "decreased",
+          "observation": "8 名偏頭痛女性每晚口服 flunarizine 10 mg 一個月，靜脈 domperidone 10 mg 激發的泌乳素峰值與 TSH 增幅減弱。基礎泌乳素升高，90 天時未見顯著差異。未報分項差值，兩激發的間隔待查，不外推口服 domperidone。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "flunarizine_mg": 10.0,
+            "domperidone_mg": 10.0,
+            "months": 1.0,
+            "later_days": 90.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbimazole",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s30-carbimazole-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "413302",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "TRH-induced thyrotropin release during T4 replacement",
+          "direction": "no_significant_change",
+          "observation": "19 名嚴重甲狀腺功能低下患者接受 T4 治療。作者報告 carbimazole 未改變所測指標，包括 TRH 激發的 TSH。未列分臂數、劑量或差值，propylthiouracil 的 T3 變化不得轉用。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 19.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbimazole",
+        "human corticotropin-releasing hormone"
+      ],
+      "searches": [
+        "s30-carbimazole-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "18505442",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "ACTH response to human CRH after thyroid hormone normalization",
+          "direction": "decreased",
+          "observation": "14 名甲狀腺功能亢進女性中 7 名用 carbimazole 每日 30 mg 一個月，靜脈人類 CRH 100 μg 激發。基礎及刺激後 ACTH 均下降，甲狀腺激素同時正常化，無法歸為直接藥理抑制。另組 iopanoic acid 不合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "total_n": 14.0,
+            "daily_mg": 30.0,
+            "months": 1.0,
+            "crh_ug": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbimazole",
+        "theophylline"
+      ],
+      "searches": [
+        "s30-carbimazole-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "6488685",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline clearance with changing thyroxine during treatment of hyperthyroidism",
+          "direction": "decreased",
+          "observation": "5 名甲狀腺功能亢進患者在 carbimazole 治療前後測量 theophylline 藥動。清除率下降，表觀分布容積未變，清除率下降與 thyroxine 降低相關。無法分離病況恢復與直接藥物作用，未列合用時序及效應量。另 15 人 aminophylline 組相關係數不適用。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

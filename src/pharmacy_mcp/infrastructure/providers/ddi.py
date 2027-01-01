@@ -166,6 +166,22 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if pmids & {"12370106", "12737677"}:
+        warnings.append(
+            "限停經後女性的刺激或抑制試驗。分開基礎濃度、激發反應與時間點，不能推定長期效果。"
+        )
+    if pmids & {"3133923", "3139830", "3113975"}:
+        warnings.append(
+            "年齡、劑量與刺激藥物不同，基礎泌乳素和刺激後反應須分開。研究未確認台灣鹽型。"
+        )
+    if pmids & {"18505442", "6488685"}:
+        warnings.append(
+            "病況及甲狀腺功能也在改變。治療前後差異無法單獨歸因於 carbimazole，不能推論直接酵素抑制。"
+        )
+    if "413302" in pmids:
+        warnings.append(
+            "限甲狀腺功能低下且接受 T4 治療者，未列分臂人數。不能轉用甲狀腺功能亢進族群。"
+        )
     if pmids & {"8273984", "8853757", "6768534", "38901951"}:
         warnings.append(
             "蛋白結合型、游離型與口服示蹤結果須分開，不能推論點眼液或長期缺乏。"

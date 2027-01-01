@@ -1,0 +1,80 @@
+{
+  "index_sha256": "a8d5d04a3f11734e0d4ed35002ed601a2f7b243f217199c57baa9cf804e64108",
+  "prior_sha256": "62fd7d22098b3e19f475b8d453ad16881599366afa862bff74de7cf2380a3874",
+  "seats": {
+    "G03X-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對口服鹽型與刺激試驗，藥動與抗凝終點分開。",
+      "pairs": {}
+    },
+    "N07C-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。登記為鹽酸鹽，研究名稱未列鹽型。",
+      "pairs": {}
+    },
+    "H03B-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。病況及甲狀腺功能同時改變，不當作直接酵素效應。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "G03X-1": {
+      "code": "BB24023100",
+      "source_sha256s": [],
+      "studies": {
+        "11496940": {
+          "route": "unknown",
+          "basis": "列出每日用量，摘要未指明途徑。"
+        },
+        "12370106": {
+          "route": "oral",
+          "basis": "每日口服 60 mg。"
+        },
+        "12737677": {
+          "route": "unknown",
+          "basis": "僅列治療劑量與刺激藥物途徑。"
+        }
+      },
+      "attempt_sha256": "313fd990c8d384357025ac31318cf8edf306e48a3a9c6fa9dc4fe31c98318dd7"
+    },
+    "N07C-2": {
+      "code": "AC295721G0",
+      "source_sha256s": [],
+      "studies": {
+        "3139830": {
+          "route": "oral",
+          "basis": "偏頭痛女性口服 30 日。"
+        },
+        "3133923": {
+          "route": "unknown",
+          "basis": "僅列每日劑量。"
+        },
+        "3113975": {
+          "route": "oral",
+          "basis": "偏頭痛女性每晚口服。"
+        }
+      },
+      "attempt_sha256": "533a19f93e8131fb6c3410fcf6ab500b131a8e218f58f0b1daf18ad831809c37"
+    },
+    "H03B-3": {
+      "code": "AC33933100",
+      "source_sha256s": [],
+      "studies": {
+        "413302": {
+          "route": "unknown",
+          "basis": "未列 carbimazole 途徑。"
+        },
+        "18505442": {
+          "route": "unknown",
+          "basis": "僅列每日劑量與 CRH 刺激途徑。"
+        },
+        "6488685": {
+          "route": "unknown",
+          "basis": "僅列治療前後，須追途徑與時間。"
+        }
+      },
+      "attempt_sha256": "050940683d677342998b0ac8c447747cbef102e375897faf713a3223fc6bbdc7"
+    }
+  }
+}

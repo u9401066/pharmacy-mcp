@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s29b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s30b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 997 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 1007 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2545,3 +2545,76 @@ async def test_s29_binding_state_challenge_order_and_form_limits():
         assert load_graph("20270101-s28b").reviewed_name(link["term"]) is None
     assert lookup("vitamin b12", partner="omeprazole")["resolution"] == "unknown"
     assert lookup("cromolyn", partner="histamine")["resolution"] == "unknown"
+
+
+def test_replay_intake_rejects_receipt_drift_and_recovered_missing_pages(tmp_path):
+    cli = runpy.run_path(str(SCRIPT))
+    old = {"id": "old", "q": "older", "limit": 2}
+    new = {"id": "new", "q": "newer", "limit": 2}
+    page = {
+        "q": "newer",
+        "limit": 2,
+        "total": 1,
+        "observed": "2027-01-01",
+        "warnings": [],
+        "items": [{"pmid": "31"}],
+    }
+    (tmp_path / "new.json").write_text(json.dumps(page))
+    report, plan = cli["intake"]([old, new], tmp_path, [("old", "new")])
+    row = dict(
+        plan[0],
+        observed=page["observed"],
+        total=1,
+        pmids=["31"],
+        sha256=report["ready"]["new"],
+    )
+    receipts = {"new": row}
+    replay = cli["replay_intake"]
+    assert replay(tmp_path, report, receipts) == {
+        "ready": 1,
+        "excluded": 1,
+        "zero_hits": 0,
+        "replaced": 1,
+        "prior_pmids": 0,
+    }
+    for change in [
+        {"pmids": ["32"]},
+        {"observed": "2027-01-02"},
+        {"total": 2},
+        {"sha256": "0" * 64},
+    ]:
+        with pytest.raises(ValueError, match="receipt"):
+            replay(tmp_path, report, {"new": row | change})
+    with pytest.raises(ValueError, match="IDs"):
+        replay(tmp_path, report, {})
+    (tmp_path / "old.json").write_text(json.dumps(page | {"q": "older"}))
+    with pytest.raises(ValueError):
+        replay(tmp_path, report, receipts)
+
+
+@pytest.mark.asyncio
+async def test_s30_pituitary_challenges_and_disease_confounding():
+    h = PharmacyHarness()
+    for q, p, pmids, warning in [
+        ("raloxifene hydrochloride", "dexamethasone", {"12737677"}, "基礎濃度"),
+        (
+            "flunarizine",
+            "thyrotropin-releasing hormone",
+            {"3133923", "3139830"},
+            "基礎泌乳素",
+        ),
+        (
+            "flunarizine",
+            "gonadotropin-releasing hormone",
+            {"3133923", "3113975"},
+            "鹽型",
+        ),
+        ("carbimazole", "theophylline", {"6488685"}, "無法單獨歸因"),
+        ("carbimazole", "thyrotropin-releasing hormone", {"413302"}, "T4"),
+    ]:
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert any(warning in w for w in result.warnings)
+    assert lookup("flunarizine", partner="insulin")["resolution"] == "unknown"
+    assert lookup("carbimazole", partner="iopanoic acid")["resolution"] == "unknown"

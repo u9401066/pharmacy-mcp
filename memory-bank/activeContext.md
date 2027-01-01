@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20270101-s29b，證據 2027.1.1.7。由 .cache/atc3/s29bresult.json、s29baudit.json 與產品 s29b 接續。241/459，距 414 差 173 席。使用 intake --through 20270101-s29b --study-details。追九個只差一位的名稱，查受質、前置藥和激發藥兩個方向，回讀完整劑型。葡萄糖酸鈣及 mosapride 各補一位，仍有舊爭議。41 席 45 個網址待重試。詳見[交班與重播](../docs/atc3.md#s29b)。
+最新圖譜 20270101-s30b，證據 2027.1.1.8。由 .cache/atc3/s30bresult.json、s30baudit.json 與產品 s30b 接續。244/459，距 414 差 170 席。使用 intake --through 20270101-s30b --study-details，已提交的收件用 replay-intake。九個差一位的名稱仍待查。激發試驗須區分刺激前後、疾病恢復與治療。44 席 48 個網址待重試。詳見[交班與重播](../docs/atc3.md#s30b)。
+
+前期圖譜 20270101-s29b，證據 2027.1.1.7。由 .cache/atc3/s29bresult.json、s29baudit.json 與產品 s29b 接續。241/459，距 414 差 173 席。使用 intake --through 20270101-s29b --study-details。追九個只差一位的名稱，查受質、前置藥和激發藥兩個方向，回讀完整劑型。葡萄糖酸鈣及 mosapride 各補一位，仍有舊爭議。41 席 45 個網址待重試。詳見[交班與重播](../docs/atc3.md#s29b)。
 
 前期圖譜 20270101-s28b，證據 2027.1.1.6。由 .cache/atc3/s28bresult.json、s28baudit.json 與產品 s28b 接續。236/459，距 414 差 178 席。下一輪 intake --through 20270101-s28b --study-details，已讀收件可直接重用 ID 和雜湊。兩張 calcitriol 藥證只供成分導航，保留 ingredient 警示及仿單待查。36 席 40 個網址待重試。追十一個只差一位的成分，先核對 noscapine 激發原表及兩封來函，再擴充待讀 38 席。詳見[交班與重播](../docs/atc3.md#s28b)。
 

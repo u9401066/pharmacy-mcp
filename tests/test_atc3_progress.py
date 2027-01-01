@@ -197,6 +197,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s27", ("s27", "s27b"), 46, 15),
         ("s28", ("s28", "s28b"), 50, 13),
         ("s29", ("s29", "s29b"), 37, 15),
+        ("s30", ("s30", "s30b"), 33, 8),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1250,3 +1251,38 @@ def test_s29_new_comparisons_and_prior_study_arms():
     assert entry["after"]["histamine"] == ["1576060"]
     entry = patch["evidence"][patch["seats"]["G03X-2"]["name"]]
     assert entry["after"]["carbamazepine"] == ["3107168"]
+
+
+def test_s30_omit_ignored_clause_and_keep_missing_captures():
+    report = READ(ROOT / "s30-intake.json")
+    receipts = READ(ROOT / "s30-receipts.json")
+    prior = report["prior_studies"]
+    assert prior["through"] == "20270101-s29b" and len(prior["matches"]) == 10
+    assert report["ready"] == {k: r["sha256"] for k, r in receipts.items()}
+    excluded = report["excluded"]
+    assert len(excluded) == 17
+    assert sum(row["reason"] == "missing_capture" for row in excluded.values()) == 3
+    for row in excluded.values():
+        assert row["reason"] in ("missing_capture", "query_warning")
+        assert (
+            row["q"].replace("before[tiab] OR ", "")
+            == receipts[row["replacement"]]["q"]
+        )
+    assert sum(not r["pmids"] for r in receipts.values()) == 3
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](Path(cache) / "hits", report, receipts) == {
+            "ready": 33,
+            "zero_hits": 3,
+            "excluded": 17,
+            "replaced": 17,
+            "prior_pmids": 10,
+        }
+    patch = READ(ROOT / "progress-114-s30b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 266, "at_least_3": 244}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 156
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 223
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    row = patch["evidence"]["RALOXIFENE HYDROCHLORIDE"]["after"]
+    assert row["dexamethasone"] == row["corticotropin-releasing factor"] == ["12737677"]
+    assert "insulin" not in patch["evidence"]["FLUNARIZINE"]["after"]

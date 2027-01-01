@@ -407,6 +407,7 @@ def intake(
     *,
     through: str | None = None,
     study_details: bool = False,
+    receipts: dict | None = None,
 ) -> tuple[dict, list[dict]]:
     """Partition search captures before review. Never repair a query silently."""
     if study_details and not through:
@@ -464,6 +465,14 @@ def intake(
                 }
             ready[code] = digest
             plan.append({**query, "name": code, "engine": "sdk"})
+            if receipts is not None and receipts.get(code) != {
+                **plan[-1],
+                "observed": page["observed"],
+                "sha256": digest,
+                "total": page["total"],
+                "pmids": [item["pmid"] for item in page["items"]],
+            }:
+                raise ValueError(f"Changed search receipt {code}")
     queries = {r["id"]: r["q"] for r in plan}
     for old, new in replacements:
         if (
@@ -482,6 +491,43 @@ def intake(
             "matches": matches,
         }
     return result, plan
+
+
+def replay_intake(cache: Path, report: dict, receipts: dict) -> dict:
+    """Replay a committed SDK intake in one pass, including rejected searches."""
+    excluded = report["excluded"]
+    if receipts.keys() != report["ready"].keys() or any(
+        row["id"] != key for rows in (receipts, excluded) for key, row in rows.items()
+    ):
+        raise ValueError("Search IDs differ from intake")
+    prior = report.get("prior_studies", {})
+    details = any(
+        "findings" in arm
+        for paper in prior.get("matches", {}).values()
+        for arm in paper["arms"]
+    )
+    replacements = [
+        (code, row["replacement"])
+        for code, row in excluded.items()
+        if "replacement" in row
+    ]
+    actual, _ = intake(
+        [*receipts.values(), *excluded.values()],
+        cache,
+        replacements,
+        through=prior.get("through"),
+        study_details=details,
+        receipts=receipts,
+    )
+    if actual != report:
+        raise ValueError("Intake replay differs from frozen record")
+    return {
+        "ready": len(receipts),
+        "zero_hits": sum(row["total"] == 0 for row in receipts.values()),
+        "excluded": len(excluded),
+        "replaced": len(replacements),
+        "prior_pmids": len(prior.get("matches", {})),
+    }
 
 
 async def collect(rows: list[dict], cache: Path) -> None:
@@ -852,6 +898,13 @@ def main() -> None:
     intake_parser.add_argument(
         "--ready", type=Path, help="Write accepted queries as an ATC capture plan"
     )
+    replay = sub.add_parser(
+        "replay-intake",
+        help="Compare local SDK captures to a frozen intake and its receipts offline",
+    )
+    replay.add_argument("cache", type=Path)
+    replay.add_argument("report", type=Path)
+    replay.add_argument("receipts", type=Path)
     b = sub.add_parser("pack")
     b.add_argument("cache", type=Path)
     b.add_argument("review", type=Path)
@@ -896,6 +949,13 @@ def main() -> None:
         if args.ready:
             write(args.ready, accepted)
         print(len(accepted), "ready,", len(report["excluded"]), "excluded")
+    elif args.command == "replay-intake":
+        summary = replay_intake(
+            args.cache,
+            json.loads(args.report.read_bytes()),
+            json.loads(args.receipts.read_bytes()),
+        )
+        print(json.dumps(summary))
     elif args.command == "collect":
         asyncio.run(collect(json.loads(args.plan.read_text()), args.cache))
     else:

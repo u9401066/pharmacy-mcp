@@ -1,0 +1,194 @@
+{
+  "patch_sha256": "def9e5da64189d46bb1773b0913e7816dacaa290ccab56f2c4ce0a2095ecbb0c",
+  "snapshot": "49a0366e0c922bc2db82ef16e4c262721623153bd2da3b0e6f6ddbaf1aad3c7a",
+  "records": {
+    "A01A-2": {
+      "name": "DEXAMETHASONE",
+      "code": "AC42271421",
+      "ingredient": "DEXAMETHASONE 1 MG/GM",
+      "form": "口內膏",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第042271號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042271號",
+          "sha256": "a57c8f4c89fdd4beef49970e445ea58dde4dc013699cd7752cae71d8bf4472d8",
+          "observed": "2026-12-31T15:39:27.134726+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC042271%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "66e364979b3272212645c7a1fb4d14db423f3eb5f1d348e70122da7b90a1cc7d",
+            "3": "6fad4d5682c60c5dea1add5c75bd15abef21b2bff83ea20d8818809340d7e362",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A03F-2": {
+      "name": "DOMPERIDONE",
+      "code": "AB339471G0",
+      "ingredient": "DOMPERIDONE 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第033947號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033947號",
+          "sha256": "c5c6ed1a2cb893731f9cf91c9ba11dcdef38b38e4676678d211cea68d7f4241c",
+          "observed": "2026-12-31T16:27:19.185392+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC033947%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "bromocriptine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "0dc49953c078fddf1a5f3610901f0cd2ded3b8387f859f67851a3ff9e4459dc2",
+            "3": "22ad8146aff5a7b7d8a27235e218a33cb0e2d427bdeb8f6412cacfc5d4471cd6",
+            "7": "27d9de3e834090333b0a087cfabd44e606d452e76ebe71955f26fd4d54052e42",
+            "11": "b553166e51c1a84d66fb77e4d1acffa02af106c80ddaa30aab188966f55b4cff"
+          },
+          "hits": [
+            "bromocriptine"
+          ]
+        }
+      ]
+    },
+    "G03X-1": {
+      "name": "RALOXIFENE HYDROCHLORIDE",
+      "code": "BB24023100",
+      "ingredient": "RALOXIFENE HYDROCHLORIDE 60 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第024023號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03X-1",
+        "code": "BB24023100",
+        "permit": "衛署藥輸字第024023號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024023號",
+        "observed": "2027-01-01T01:57:14.320448+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "313fd990c8d384357025ac31318cf8edf306e48a3a9c6fa9dc4fe31c98318dd7"
+      }
+    },
+    "H02A-2": {
+      "name": "DEXAMETHASONE",
+      "code": "AC10168100",
+      "ingredient": "DEXAMETHASONE .75 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第010168號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第010168號",
+          "sha256": "169a7921d35d3ba84564c71bbe88c5a5b116d9b627361f0a60ca25d3b6f5ee47",
+          "observed": "2026-12-31T15:39:39.085663+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC010168%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "11126724c5720813a0855cab3d4210b8d470bf28aa0923b9edb6ef929c7fa01c",
+            "3": "3187e9123a5c3ae39214330ab9574e7821cc294b190fe8e799dfb0e9e76b98b3",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93",
+            "11": "108b8b38167fcc8459e27ec084d80931eee9567b2102b2fb615bf4105384f9ee"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "H03B-3": {
+      "name": "CARBIMAZOLE",
+      "code": "AC33933100",
+      "ingredient": "CARBIMAZOLE 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第033933號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "H03B-3",
+        "code": "AC33933100",
+        "permit": "衛署藥製字第033933號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033933號",
+        "observed": "2027-01-01T01:58:41.508410+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "050940683d677342998b0ac8c447747cbef102e375897faf713a3223fc6bbdc7"
+      }
+    },
+    "N07C-2": {
+      "name": "FLUNARIZINE",
+      "code": "AC295721G0",
+      "ingredient": "FLUNARIZINE (HCL) 5 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第029572號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "N07C-2",
+        "code": "AC295721G0",
+        "permit": "衛署藥製字第029572號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029572號",
+        "observed": "2027-01-01T01:57:46.349570+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "533a19f93e8131fb6c3410fcf6ab500b131a8e218f58f0b1daf18ad831809c37"
+      }
+    },
+    "R03D-1": {
+      "name": "THEOPHYLLINE",
+      "code": "BC196241G0",
+      "ingredient": "THEOPHYLLINE (ANHYDROUS) 200 MG",
+      "form": "持續性藥效膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第019624號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019624號",
+          "sha256": "6e254fae721af740f52d2cb2ccc684e17ee0668680cbd5dba46b4e183be9b846",
+          "observed": "2026-12-31T14:57:46.279755+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019624%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "cimetidine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "9f1c366dfaeb0e953b47f3e2ad9ec65b5b0dddbf82ae5f1b172c509f941ca928",
+            "3": "d7216b238610fdf034db000b4cea0184996cb6a7b937a05a24ae3fab3eccc08e",
+            "7": "0850b8af5c84afef319c73a2fa326530521fd1b2b69f07e529e135c13ccfbedf",
+            "11": "cf8fa88d565decfda6126fe729ea8ad6e9bf8aad6d2d534f91c21d02bc2be407"
+          },
+          "hits": [
+            "cimetidine"
+          ]
+        }
+      ]
+    }
+  }
+}

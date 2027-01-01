@@ -1201,3 +1201,26 @@ python scripts/ddi_update.py intake "$c/hits" "$c/replay29.json" "$c/s29plan.jso
 python scripts/atc3_product_evidence.py timeout-ledger "$c/s29retry-fail.jsonl" "$c/retry29.json" --batch s29b
 python scripts/atc3_product_evidence.py lookup B001973421
 ```
+
+<a id="s30b"></a>
+
+## s30b 內分泌試驗與批次重播
+
+2027-01-01。[重播固定名單](architecture/atc3/progress-114-s30b.json)從 241 增至 244/459（53.2%），距 414 差 170 席。達三位研究夥伴的名稱由 220 增至 223/436，登記欄位相符且達三位者由 154 增至 156 席，高風險補充清單維持 10/10。[增量](architecture/audits/ddi-20270101-s30b.json)新增 10 對及 8 篇，累計 1,007 對與 912 篇。
+
+- G03X-1 [raloxifene hydrochloride 與 TRH](https://pubmed.ncbi.nlm.nih.gov/12370106/)按骨密度分組，泌乳素峰值降低。另[同一研究](https://pubmed.ncbi.nlm.nih.gov/12737677/)分開 CRF 激發與 dexamethasone 抑制，前者未見變化，後者依激素及時間而異。後續 ACTH 刺激沒有獨立計分。
+- N07C-2 flunarizine 研究中，[青少年](https://pubmed.ncbi.nlm.nih.gov/3133923/)與[偏頭痛女性](https://pubmed.ncbi.nlm.nih.gov/3139830/)受 TRH 刺激的泌乳素反應都增強，基礎值結果有別。另列 arginine、GnRH 及[靜脈 domperidone](https://pubmed.ncbi.nlm.nih.gov/3113975/)，不推論口服 domperidone 或台灣鹽型。
+- H03B-3 carbimazole 的 [TRH 試驗](https://pubmed.ncbi.nlm.nih.gov/413302/)限 T4 治療背景。[人類 CRH 試驗](https://pubmed.ncbi.nlm.nih.gov/18505442/)有甲狀腺功能正常化，[theophylline 清除率](https://pubmed.ncbi.nlm.nih.gov/6488685/)隨 thyroxine 下降。這些治療前後比較不能將變化歸因於直接藥物作用。
+
+[九個差一位的名稱](architecture/atc3/last-partner-s30b.json)仍待補。[移植後腎毒性個案](https://pubmed.ncbi.nlm.nih.gov/26684920/)同時涉及多種免疫抑制劑，不計為新夥伴。Europe PMC 取 PMC371298、PMC2417346、PMC1884771 原文失敗，不能補足鹽型。[三張證號逾時](architecture/atc3/insert-retry-s30b.json)後，[產品稽核](architecture/atc3/product-114-s30b-review.json)有 44 席 48 個網址待重試，200 份收件、258 項對照、25 項來源差異與 33 項暫停。38 席至少三項對照，排除差異後 32 席。
+
+### 離線核對收件
+
+[原查詢](architecture/atc3/s30-intake.json)有 14 組忽略 before 一詞的警告及 3 組無有效收件，移除該詞逐一替換，前後比較須查摘要。[33 組有效查詢](architecture/atc3/s30-receipts.json)共 280 筆、276 個 PMID，已收 10 個。3 組確認零命中，不能將原先缺件當作零命中。
+
+第一行重播須有原始 SDK 頁面，只讀本機資料。以版本庫中的報告為準，接受清單、收件雜湊、PMID 次序或已知研究與凍結紀錄不同即中止。重播只檢查替換是否從排除項指向不同的有效查詢，兩段查詢的語義仍需人工核對。若原缺件後來補得，另存新批次。可用同一命令回查 s29 收件。最後一行可直接查看已提交的品項審查。
+
+```sh
+python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s30-intake.json docs/architecture/atc3/s30-receipts.json
+python scripts/atc3_product_evidence.py lookup BB24023100
+```
