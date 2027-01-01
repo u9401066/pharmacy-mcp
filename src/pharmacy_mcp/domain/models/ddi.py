@@ -28,6 +28,61 @@ def key(value: str) -> str:
 
 Record = dict[str, Any]
 
+# The TW insert names individual drugs and classes. Do not expand classes
+# into inferred drug pairs or promote a label to a human comparison.
+ACITRETIN_TW: Record = {
+    "status": "contraindicated",
+    "jurisdiction": "TW",
+    "permit": "衛署藥輸字第022118號",
+    "sections": ["4", "7"],
+    "observed": "2027-01-01T05:13:59.392185+00:00",
+    "source_sha256": "8c6667371df3ddc7e43a83f658f54c48aea2805edcfee51b4f694d3ce6a117ce",
+    "approved_label_version": None,
+    "clinical_transfer": False,
+}
+
+
+def acitretin_stops(
+    query: str, partner: str, filters: DDIFilters, claims: list[Record], papers: Record
+) -> list[Record]:
+    # Gate this review to snapshots containing the exact reviewed study.
+    if (
+        papers.get("18273721", {}).get("abstract_sha256")
+        != "eedc30eacd509a6cb8887648ec2dca9e6ad080dcbbe84dc0586ebca1b10558ca"
+    ):
+        return []
+    named = {
+        "methotrexate": (
+            "ingredient",
+            "回溯病例系列沒有同期對照，不能解除禁忌或排除肝損傷。",
+        ),
+        "tetracycline": (
+            "class",
+            "第 7 節列 tetracycline，第 4 節列 tetracyclines，兩者皆可能升高顱內壓。",
+        ),
+        "vitamin a": ("ingredient", "有維生素 A 過多症風險。"),
+        "retinoids": ("class", "仿單限定其他 retinoids，有維生素 A 過多症風險。"),
+    }
+    rows = []
+    for name, (scope, reason) in named.items():
+        pair = ["acitretin", name]
+        if name == "tetracycline" and "tetracyclines" in (query, partner):
+            pair[1] = "tetracyclines"
+        if filters.system == "drug" and not filters.role:
+            if query not in pair or (partner and partner not in pair):
+                continue
+        elif not any(sorted(c["pair"]) == pair for c in claims):
+            continue
+        rows.append(
+            {
+                **deepcopy(ACITRETIN_TW),
+                "pair": pair,
+                "partner_scope": scope,
+                "reason": f"台灣衛署藥輸字第022118號仿單第 4、7 節列 acitretin 與 {name} 併用禁忌。{reason}",
+            }
+        )
+    return rows
+
 
 # The frozen NHI ingredient includes the antibody description. Keep the
 # connection scoped to the specific reviewed TFDA text and primary study.
@@ -718,6 +773,7 @@ class DDIGraph:
         open_questions: dict[tuple[str, ...], Record] = {}
         case_reports = []
         relevant = claims if partner and filters.system == "drug" else page["claims"]
+        stops = acitretin_stops(q, partner, filters, relevant, self.reports["research"])
         for claim in relevant:
             for report in self.cases.get(claim["id"], []):
                 if filters.system != "doi" or report["doi"].casefold() == q:
@@ -807,7 +863,7 @@ class DDIGraph:
                 else "case_signal_only"
                 if signals
                 else "regulatory_only"
-                if trials
+                if trials or stops
                 else "mechanism_only"
                 if paths or roles
                 else "unknown",
@@ -824,6 +880,7 @@ class DDIGraph:
                 "research": studies,
                 "role_source": table,
                 "open_questions": list(open_questions.values()),
+                **({"label_stops": stops} if stops else {}),
                 "uncertainty": "unresolved"
                 if any(
                     s.get("statin_table")

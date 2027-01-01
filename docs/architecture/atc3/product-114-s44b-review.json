@@ -1,0 +1,63 @@
+{
+  "index_sha256": "6d9187bda3334091b278fb1f66445e444faf8bfceadbcbf696136777b1270282",
+  "prior_sha256": "4e7da43b58d14b74d52e364268c69d79247ecb083d4ba588027e58905704e49c",
+  "seats": {
+    "D10A-2": {
+      "code": "AC46314321",
+      "permit": "衛署藥製字第046314號",
+      "form": "外用凝膠劑",
+      "ingredient": "ADAPALENE 1 MG/GM",
+      "route": "topical",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "16dd8b64fdf4ce093e3e49dd113f1a00449e378fda2c739ef133a6ccd7484ff9",
+      "section_sha256": "60e29fc8567fba3240b93d6943878689a323673e0e673c650078c8bb71d01356",
+      "pairs": {
+        "clindamycin phosphate": {
+          "pmid": "17921613",
+          "pmids": [
+            "17921613"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節為早晚分開使用溶液與凝膠。人體手部皮膚試驗為先用 adapalene 凝膠五分鐘後給 1% clindamycin phosphate 凝膠。終點為局部滲透，不推論早晚分用或全身暴露。",
+          "locator": "7",
+          "section_sha256": "60e29fc8567fba3240b93d6943878689a323673e0e673c650078c8bb71d01356"
+        },
+        "benzoyl peroxide": {
+          "pmid": "19466959",
+          "pmids": [
+            "19466959"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節列早晚分用，研究使用固定複方，報告皮膚耐受性及短暫乾燥。不得推論不同時程的累加刺激。",
+          "locator": "7",
+          "section_sha256": "60e29fc8567fba3240b93d6943878689a323673e0e673c650078c8bb71d01356"
+        }
+      },
+      "administration_sha256": "59c9740f045f602293d07051e4af25cdf49e539f82d31660e3d1b57c552f3e9a",
+      "composition_sha256": "dbeb1943a5cc038ba8ad6e7d748d3f699d32eeb6e0c2eb691a8f244730d0b0e7"
+    }
+  },
+  "route_screens": {
+    "D10A-2": {
+      "code": "AC46314321",
+      "source_sha256s": [
+        "16dd8b64fdf4ce093e3e49dd113f1a00449e378fda2c739ef133a6ccd7484ff9"
+      ],
+      "studies": {
+        "17921613": {
+          "route": "cutaneous",
+          "basis": "健康人手部皮膚局部給藥，另有離體大鼠研究。"
+        },
+        "19466959": {
+          "route": "cutaneous",
+          "basis": "皮膚使用固定複方及各成分凝膠，與早晚分用不同。"
+        },
+        "23724808": {
+          "route": "cutaneous",
+          "basis": "外用凝膠及乳膏，乾燥終點與病灶療效區分。"
+        }
+      }
+    }
+  }
+}

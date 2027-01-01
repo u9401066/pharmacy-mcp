@@ -70,8 +70,9 @@ PREVIOUS = {
     "s41b": "s39b",
     "s42b": "s41b",
     "s43b": "s42b",
+    "s44b": "s43b",
 }
-LATEST = "s43b"
+LATEST = "s44b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -94,6 +95,7 @@ CAPTURE_DATES = {
     "s41b": "20270101",
     "s42b": "20270101",
     "s43b": "20270101",
+    "s44b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -922,6 +924,10 @@ def pdf_interactions(text):
     return parts[1].split("【", 1)[0].strip()
 
 
+ADAPALENE_GEL = ("AC46314321", "衛署藥製字第046314號", "外用凝膠劑")
+ADAPALENE_GEL_HASH = "16dd8b64fdf4ce093e3e49dd113f1a00449e378fda2c739ef133a6ccd7484ff9"
+
+
 def validate_case(key, row, case, identity, cache):
     oral = case["route"] == "oral" and row["form"] in {
         "膜衣錠",
@@ -937,11 +943,15 @@ def validate_case(key, row, case, identity, cache):
         "顆粒劑",
     }
     injection = case["route"] == "injection" and row["form"] in {"注射劑", "凍晶注射劑"}
+    skin_gel = (
+        case["route"] == "topical"
+        and (row["code"], row["permit"], row["form"]) == ADAPALENE_GEL
+    )
     if (
         any(case.get(f) != row[f] for f in ("code", "permit", "ingredient", "form"))
         or not row["permit"]
         or identity.get("permit") != row["permit"]
-        or not (oral or injection)
+        or not (oral or injection or skin_gel)
         or len(row["captures"]) != 1
         or not case["next_step"]
     ):
@@ -967,6 +977,22 @@ def validate_case(key, row, case, identity, cache):
                 raise ValueError("Wrong PDF section")
     else:
         raise ValueError("No interaction section")
+    if skin_gel and (
+        source["sha256"] != ADAPALENE_GEL_HASH
+        or source["scope"] != "html_section_7"
+        or identity.get("cancelled")
+        or identity.get("ingredients") != ["ADAPALENE"]
+        or row["name"] != "ADAPALENE"
+        or row["identity"] != "concordant_fields"
+        or any(
+            not case.get(field) or case[field] != source["section_sha256"].get(section)
+            for field, section in (
+                ("composition_sha256", "1"),
+                ("administration_sha256", "3"),
+            )
+        )
+    ):
+        raise ValueError("Unverified skin gel")
     if injection and (
         source["scope"] != "html_section_7"
         or not case.get("administration_sha256")
@@ -1157,6 +1183,7 @@ def screen_routes(row, product_route, partners, screen):
         "點眼液劑": "ophthalmic",
         "軟膏劑": "topical",
         "乳膏劑": "topical",
+        "外用凝膠劑": "topical",
     }
     captures = row["captures"]
     hashes = [c["sha256"] for c in captures]
@@ -1201,6 +1228,7 @@ def screen_routes(row, product_route, partners, screen):
     if product_route == "topical":
         # Only reviewed skin preparations. The form alone does not rule out mucosal use.
         reviewed = {
+            ADAPALENE_GEL: ADAPALENE_GEL_HASH,
             (
                 "BC20230343",
                 "衛署藥輸字第020230號",

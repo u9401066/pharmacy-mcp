@@ -624,6 +624,45 @@ def trial_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
     papers = set(data["research"])
+    if stops := data.get("label_stops"):
+        warnings[:0] = [item["reason"] for item in stops]
+        stop = stops[0]
+        yield (
+            "TFDA · " + stop["permit"] + " · 第 " + "、".join(stop["sections"]) + " 節",
+            "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
+            stop["source_sha256"],
+        )
+    if "11122016" in papers:
+        warnings.append(
+            "酒精分組依問卷，測量的是 etretinate。觀察關聯不能提供安全飲酒量或推定妊娠安全。"
+        )
+        if not data.get("label_stops"):
+            yield (
+                "TFDA · 衛署藥輸字第022118號 · 第 7 節",
+                "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022118號",
+                "8c6667371df3ddc7e43a83f658f54c48aea2805edcfee51b4f694d3ce6a117ce",
+            )
+    if "8615057" in papers:
+        warnings.append(
+            "22 人中 14 人進入交叉試驗，血脂反應不表示 acitretin 清除率改變。"
+        )
+    if papers & {"17921613", "19466959"}:
+        warnings.append(
+            "台灣仿單第 7 節描述早晚分用，研究的短間隔或固定複方不能推論該時程的刺激性。"
+        )
+        yield (
+            "TFDA · 衛署藥製字第046314號 · 第 7 節",
+            "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046314號",
+            "16dd8b64fdf4ce093e3e49dd113f1a00449e378fda2c739ef133a6ccd7484ff9",
+        )
+    if "17921613" in papers:
+        warnings.append(
+            "人體手部皮膚與離體大鼠分開。19% 是人體局部試驗報告值，非增幅或全身生體可用率。"
+        )
+    if "23724808" in papers:
+        warnings.append(
+            "兩項試驗的病灶及乾燥終點分列。未控制乳膏基劑，不能推論成分協同。"
+        )
     if papers & {"25081290", "20408074", "27905340"}:
         warnings.append(
             "研究的是玻璃體內注射後短期眼壓，可能涉及注射程序，不能推論藥物代謝交互作用或常規預防用藥。"
@@ -1070,6 +1109,7 @@ class DDIEvidenceProvider:
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
             if data["truncated"]
+            or data.get("label_stops")
             or "30571543" in data["research"]
             or data["counts"].get("trial_reviews")
             or has_add_on

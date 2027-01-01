@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add [six studies of adapalene and acitretin](docs/atc3.md#s44b). Return Taiwan insert contraindications separately from research findings and distinguish morning/evening applications from five-minute pretreatment.
 - Withhold inferred drug roles when pair order conflicts with the indexed study drug. Add [study-access](docs/atc3.md#s44-access) to trace each reviewed PMID to its searches and verify article identifiers offline.
 - Added [ocular probes and topical studies](docs/atc3.md#s43b) with a source-bound oxybuprocaine synonym, shared controls and explicit oral versus cutaneous route checks.
 - Added [neuropathy, motor response and post-injection pressure studies](docs/atc3.md#s42b). Intravitreal route matching requires a reviewed administration section. Two potentially overlapping reports remain outside coverage.

@@ -1580,3 +1580,21 @@ python scripts/ddi_update.py study-access "$c/review" "$d/s44-receipts.json" "$o
 ```
 
 每個 `s44-full-<PMID>.json` 須與請求和回應的編號相同。即使 API 回報成功，僅有權限通知仍標為 `notice`。未取得內容為 `unavailable`，可讀內容只記 `preview`。另行指定的 `PMC<數字>.xml` 須核對 PMCID、PMID 與非空內文。重複 PMID、未命中或來源不符均停止。僅輸出研究核讀資料和雜湊。時間欄位取本機檔案修改時間，複製時可能改變，重播以來源雜湊比對。收件成功不代表原文支持判斷。
+
+<a id="s44b"></a>
+
+## s44b 外用時程與台灣併用禁忌
+
+[固定分母](architecture/atc3/progress-114-s44b.json)從 265 增至 **266/459（58.0%）**，距 414 差 148。至少一位由 287 增至 289 席，至少三位由 244 增至 245/436 個名稱，登記欄位一致且達標 170 席。額外高風險 10/10。[圖譜](architecture/audits/ddi-20270101-s44b.json)新收六篇，新增五個配對及一個既有配對的終點，共 1,114 對、1,031 篇。[八組終點缺證及 45 組未解差異](architecture/audits/ddi-20270101-actions-s44b.json)仍保留。
+
+| 查詢 | 可重播的證據和界線 |
+| --- | --- |
+| adapalene 與 clindamycin phosphate | [17921613](https://pubmed.ncbi.nlm.nih.gov/17921613/) 五分鐘預處理後人體手部皮膚報告值為 19%，不能解讀為增幅或全身吸收率。大鼠皮膚數值分開。 |
+| adapalene 與 benzoyl peroxide | [19466959](https://pubmed.ncbi.nlm.nih.gov/19466959/) 四組共 1,670 人，固定凝膠與單方的耐受性及短暫乾燥分列。[台灣仿單](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046314號)第 7 節列早晚分用，這兩項研究皆不能直接套用。 |
+| adapalene 與 nadifloxacin | [23724808](https://pubmed.ncbi.nlm.nih.gov/23724808/) 比較 184 人第 2、4 週乾燥，未控制乳膏基劑。計入耐受性對照，不推定成分協同。[22007904](https://pubmed.ncbi.nlm.nih.gov/22007904/) 原有病灶改善仍列加藥療效。 |
+| acitretin 與 gemfibrozil | [8615057](https://pubmed.ncbi.nlm.nih.gov/8615057/) 血脂反應的交叉比較有 14 人，不能沿用 22 人為分析分母。 |
+| acitretin 與 ethanol 或 methotrexate | [11122016](https://pubmed.ncbi.nlm.nih.gov/11122016/) 為問卷分層的 etretinate 谷濃度觀察。[18273721](https://pubmed.ncbi.nlm.nih.gov/18273721/) 為無同期對照的回溯病例系列。兩者皆未計入直接夥伴，詳見[來源差異](#s44-access)。 |
+
+用 `query_pharmacy` 查 `{"intent":"interaction","query":"acitretin","context":{"partner":"methotrexate"}}`。回傳 `partial`，優先查看 `label_stops` 的台灣藥證、原檔雜湊、節次與禁忌。換成 `tetracycline`、`vitamin a` 或 `retinoids` 只取得 `regulatory_only`，不會建立研究配對。範圍限[衛署藥輸字第022118號](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022118號)第 4、7 節。未核實核准版次，不自動展開類別，未命中仍須核查所屬類別。產品收件分母僅含已達三位夥伴的席次，此證號不併入該分母。
+
+[產品對照](architecture/atc3/product-114-s44b-review.json)收件 209 份，對照 261 項，排除 25 項來源差異後有 32 席至少三項。可用 `python scripts/atc3_product_evidence.py lookup AC46314321` 或 `python scripts/atc3_product_evidence.py study-delta --batch s44b`。本次沿用 [s44 收件](#s44-access)。[跨批](architecture/atc3/sweep-114-s44b.json)共 2,242 次檢索、18,670 個不同 PMID、225 個版本差異及 803 篇候選。[待讀差異](architecture/atc3/reading-changes-s44b.json)新增 33 組、移出 23 組、1,269 組未變。

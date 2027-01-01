@@ -2259,3 +2259,47 @@ def test_s43_skin_route_requires_reviewed_product_and_no_oral_transfer():
             partners,
             original | {"source_sha256s": ["0" * 64]},
         )
+
+
+def test_s44_separate_ingredient_timing_and_gel_identity():
+    _, index, review = M["locations"]("s44b")
+    doc = M["read"](review)
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s44b") == M["read"](index)
+        path = Path(cache) / "D05B-1-1.raw"
+        receipt = M["extract"](
+            path,
+            "衛署藥輸字第022118號",
+            "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022118號",
+            ["methotrexate", "tetracycline"],
+        )
+        from pharmacy_mcp.domain.models.ddi import ACITRETIN_TW
+
+        assert receipt["sha256"] == ACITRETIN_TW["source_sha256"]
+        assert receipt["observed"] == ACITRETIN_TW["observed"]
+        assert set(receipt["hits"]) == {"methotrexate", "tetracycline"}
+        page = M["Page"]()
+        page.feed(path.read_text(encoding="utf-8-sig"))
+        page.close()
+        assert page.sections["4"] == "禁忌"
+        assert all(
+            term in " ".join(page.content["4"])
+            for term in ["tetracyclines", "methotrexate", "維生素A", "retinoids"]
+        )
+    ix, notes = M["extend_review"](doc, batch="s44b")
+    name = "D10A-2"
+    item = notes["seats"][name]
+    assert set(item["pairs"]) == {"benzoyl peroxide", "clindamycin phosphate"}
+    assert {v["status"] for v in item["pairs"].values()} == {"different_conditions"}
+    assert set(item["route_screen"]["studies"]) == {"23724808", "17921613", "19466959"}
+    row = ix["records"][name]
+    identity = M["read"](M["ROOT"] / "identity-114.json")["exemplars"][row["code"]]
+    for field in ("composition_sha256", "administration_sha256"):
+        with pytest.raises(ValueError, match="Unverified skin gel"):
+            M["validate_case"](
+                name, row, doc["seats"][name] | {field: "a" * 64}, identity, None
+            )
+    with pytest.raises(ValueError, match="Unverified skin gel"):
+        M["validate_case"](
+            name, row, doc["seats"][name], identity | {"cancelled": True}, None
+        )

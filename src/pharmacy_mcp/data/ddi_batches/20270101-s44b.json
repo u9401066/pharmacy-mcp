@@ -1,0 +1,394 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s44b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s44-clinda-abs": {
+      "query": "(clindamycin-phosphate[tiab]) AND (percutaneous[tiab] OR absorption[tiab] OR permeation[tiab] OR penetration[tiab] OR pharmacokinetics[tiab] OR bioavailability[tiab] OR plasma[tiab] OR levels[tiab]) AND (tretinoin[tiab] OR adapalene[tiab] OR tazarotene[tiab] OR benzoyl-peroxide[tiab] OR topical[tiab] OR retinoid*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "33241616",
+        "39496135",
+        "17921613",
+        "9872337",
+        "6219964",
+        "17729105",
+        "23513559",
+        "12078851",
+        "6220870",
+        "6215433",
+        "19588639",
+        "23377513",
+        "2804254",
+        "16854755",
+        "16302325",
+        "33870824"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "s44-ada-synergy": {
+      "query": "(adapalene[tiab]) AND (synergy[tiab] OR synergism[tiab] OR synergistic[tiab] OR potentiation[tiab] OR additive[tiab] OR supra-additive[tiab]) AND (benzoyl-peroxide[tiab] OR clindamycin[tiab] OR nadifloxacin[tiab] OR dapsone[tiab] OR antibiotic*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "17921613",
+        "23724808",
+        "20666678",
+        "19466959",
+        "21061762",
+        "21793939"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s44-ada-nad": {
+      "query": "(adapalene[tiab] OR nadifloxacin[tiab]) AND (nadifloxacin[tiab]) AND (dryness[tiab] OR tolerability[tiab] OR irritation[tiab] OR burning[tiab] OR peeling[tiab] OR adverse-event*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "22103435",
+        "16436342",
+        "22007904",
+        "23724808",
+        "21950544"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s44-acit-lipid": {
+      "query": "(acitretin[tiab] OR etretinate[tiab]) AND (triglyceride*[tiab] OR cholesterol[tiab] OR lipid*[tiab] OR hyperlipidemia[tiab]) AND (gemfibrozil[tiab] OR bezafibrate[tiab] OR fenofibrate[tiab] OR atorvastatin[tiab] OR fish-oil[tiab] OR omega-3[tiab] OR simvastatin[tiab] OR lipid-lowering[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "8615057",
+        "2954894",
+        "2969924",
+        "8073820",
+        "42341055"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s44-acit-eth": {
+      "query": "(acitretin[tiab]) AND (ethanol[tiab] OR alcohol[tiab] OR alcohol-consumption[tiab]) AND (crossover[tiab] OR subjects[tiab] OR controlled[tiab] OR single-dose[tiab] OR volunteer*[tiab] OR double-blind[tiab] OR prospective[tiab] OR metabolite[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "9390712",
+        "10874125",
+        "36763783",
+        "11122016"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s44-acit-mtx": {
+      "query": "(acitretin[tiab]) AND (methotrexate[tiab]) AND (hepatic-fibrosis[tiab] OR hepatotoxicity[tiab] OR procollagen[tiab] OR fibrotic[tiab] OR antifibrotic[tiab] OR hepatic-stellate[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "15752290",
+        "14578095",
+        "18273721",
+        "28414177",
+        "11210296",
+        "34093007"
+      ],
+      "total": 6,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17921613": {
+      "pmid": "17921613",
+      "title": "Adapalene pretreatment increases follicular penetration of clindamycin: in vitro and in vivo studies.",
+      "year": "2007",
+      "doi": "10.4103/0378-6323.34010",
+      "abstract_sha256": "f600d1fb1b85a8bd73832ff67e29162215d68cc1b2334de4f2523e7e76e08b1d"
+    },
+    "19466959": {
+      "pmid": "19466959",
+      "title": "Adapalene-benzoyl peroxide, a unique fixed-dose combination topical gel for the treatment of acne vulgaris: a transatlantic, randomized, double-blind, controlled study in 1670 patients.",
+      "year": "2009",
+      "doi": "10.1111/j.1365-2133.2009.09209.x",
+      "abstract_sha256": "77a84cab1bbce66f78d339257e0bf818793ac840fd71d8bb9f93ab81d15cfa70"
+    },
+    "23724808": {
+      "pmid": "23724808",
+      "title": "Clinical and bacteriological evaluation of adapalene 0.1% gel plus nadifloxacin 1% cream versus adapalene 0.1% gel in patients with acne vulgaris.",
+      "year": "2013",
+      "doi": "10.1111/1346-8138.12189",
+      "abstract_sha256": "9bb08d10ae6c0332942acf2b8d8ae98798add66857fdc1aa53c8a59eca318f48"
+    },
+    "8615057": {
+      "pmid": "8615057",
+      "title": "Effects of gemfibrozil (Lopid) on hyperlipidemia in acitretin-treated patients. Results of a double-blind cross-over study.",
+      "year": "1995",
+      "doi": "10.2340/0001555575377380",
+      "abstract_sha256": "c42498d1ee42f021f2ea30a4e281e2aef0ec4c756bcef74fbb8dbf61147ba0e2"
+    },
+    "11122016": {
+      "pmid": "11122016",
+      "title": "Acitretin is converted to etretinate only during concomitant alcohol intake.",
+      "year": "2000",
+      "doi": "10.1046/j.1365-2133.2000.03883.x",
+      "abstract_sha256": "4931c73f38af52ca6e82d0764b1ab744e3c5f0b6408d66a973ba6ceda853de2d"
+    },
+    "18273721": {
+      "pmid": "18273721",
+      "title": "Concurrent use of methotrexate and acitretin revisited.",
+      "year": "2008",
+      "doi": "10.1080/09546630701759579",
+      "abstract_sha256": "eedc30eacd509a6cb8887648ec2dca9e6ad080dcbbe84dc0586ebca1b10558ca"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "adapalene",
+        "clindamycin phosphate"
+      ],
+      "searches": [
+        "s44-clinda-abs"
+      ],
+      "findings": [
+        {
+          "pmid": "17921613",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "human skin clindamycin phosphate after five-minute adapalene pretreatment",
+          "direction": "increased",
+          "observation": "健康志願者手部皮膚試驗，先用 0.1% adapalene 凝膠五分鐘後用 1% clindamycin phosphate，人體皮膚數值較高（19%）。未列人體各組原值。離體大鼠皮膚數值不得移用。",
+          "pathways": [],
+          "measurements": {
+            "pretreatment_min": 5.0,
+            "human_skin_pct": 19.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "benzoyl peroxide",
+        "adapalene"
+      ],
+      "searches": [
+        "s44-ada-synergy"
+      ],
+      "findings": [
+        {
+          "pmid": "19466959",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "skin dryness and local tolerability of fixed gel versus its components and vehicle",
+          "direction": "mixed",
+          "observation": "1,670 人四臂雙盲試驗，12 週。0.1% adapalene 和 2.5% benzoyl peroxide 固定凝膠的皮膚耐受性與 adapalene 相似，但不良事件較多，主因是早期短暫乾燥。摘要未給事件分母。",
+          "pathways": [],
+          "measurements": {
+            "n": 1670.0,
+            "weeks": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nadifloxacin",
+        "adapalene"
+      ],
+      "searches": [
+        "s44-ada-nad"
+      ],
+      "findings": [
+        {
+          "pmid": "23724808",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "reported dryness at weeks two and four with nadifloxacin cream added to adapalene gel",
+          "direction": "decreased",
+          "observation": "184 人隨機試驗。第 2、4 週單用 adapalene 凝膠組（100 人）乾燥較加用 nadifloxacin 乳膏組（84 人）常見（摘要 p=0.04652）。無獨立乳膏基劑組，不可歸因單一成分或以病灶改善推論協同。",
+          "pathways": [],
+          "measurements": {
+            "combination_n": 84.0,
+            "monotherapy_n": 100.0,
+            "reported_p": 0.04652
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "gemfibrozil",
+        "acitretin"
+      ],
+      "searches": [
+        "s44-acit-lipid"
+      ],
+      "findings": [
+        {
+          "pmid": "8615057",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum triglycerides in hyperlipidemia during acitretin treatment",
+          "direction": "decreased",
+          "observation": "22 名 acitretin 使用者中 14 人進入雙盲安慰劑交叉試驗，安慰劑期三酸甘油酯 3.7±2.4 mmol/L，gemfibrozil 八週後下降（p<0.01）。LDL/HDL 比值未顯著改變。",
+          "pathways": [],
+          "measurements": {
+            "screened_n": 22.0,
+            "crossover_n": 14.0,
+            "weeks": 8.0,
+            "placebo_mmol_l": 3.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ethanol",
+        "acitretin"
+      ],
+      "searches": [
+        "s44-acit-eth"
+      ],
+      "findings": [
+        {
+          "pmid": "11122016",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "detectable etretinate at trough across self-reported alcohol intake strata",
+          "direction": "increased",
+          "observation": "86 名患者服用 acitretin，未飲酒、每週至多 200 克與超過 200 克酒精者各 0/20、14/50、16/16 可測得 etretinate。依問卷分組，非隨機試驗，不設定安全閾值。",
+          "pathways": [],
+          "measurements": {
+            "n": 86.0,
+            "abstinent_n": 20.0,
+            "moderate_n": 50.0,
+            "higher_n": 16.0,
+            "abstinent_positive": 0.0,
+            "moderate_positive": 14.0,
+            "higher_positive": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acitretin",
+        "methotrexate"
+      ],
+      "searches": [
+        "s44-acit-mtx"
+      ],
+      "findings": [
+        {
+          "pmid": "18273721",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "reported hepatotoxicity during combination therapy without a concurrent comparator",
+          "direction": "reported",
+          "observation": "台灣衛署藥輸字第022118號第 4、7 節列併用禁忌。18 人回溯病例系列，平均治療九個月。作者未觀察到新的或異常的不良事件，包括顯著肝毒性，但沒有同期對照，不能排除肝損傷或解除仿單禁忌。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "mean_months": 9.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "adapalene",
+        "clindamycin phosphate"
+      ],
+      "pmid": "17921613",
+      "endpoint": "human skin clindamycin phosphate after five-minute adapalene pretreatment",
+      "locator": "abstract",
+      "source_sha256": "f600d1fb1b85a8bd73832ff67e29162215d68cc1b2334de4f2523e7e76e08b1d",
+      "index_drug": "clindamycin phosphate",
+      "measured_entity": "parent",
+      "population": "健康志願者手部皮膚",
+      "limits": "人體局部放射性定量，不推論血中暴露或臉部早晚分用。"
+    },
+    {
+      "pair": [
+        "adapalene",
+        "benzoyl peroxide"
+      ],
+      "pmid": "19466959",
+      "endpoint": "skin dryness and local tolerability of fixed gel versus its components and vehicle",
+      "locator": "abstract",
+      "source_sha256": "77a84cab1bbce66f78d339257e0bf818793ac840fd71d8bb9f93ab81d15cfa70",
+      "index_drug": "adapalene",
+      "measured_entity": "physiologic_response",
+      "population": "1,670 名痤瘡受試者",
+      "limits": "限固定複方相對於各成分及載體，與早晚分開使用的條件不同。"
+    },
+    {
+      "pair": [
+        "adapalene",
+        "nadifloxacin"
+      ],
+      "pmid": "23724808",
+      "endpoint": "reported dryness at weeks two and four with nadifloxacin cream added to adapalene gel",
+      "locator": "abstract",
+      "source_sha256": "9bb08d10ae6c0332942acf2b8d8ae98798add66857fdc1aa53c8a59eca318f48",
+      "index_drug": "adapalene",
+      "measured_entity": "physiologic_response",
+      "population": "日本中重度痤瘡受試者",
+      "limits": "兩組耐受性比較，乳膏基劑與成分效果無法分開，不視為正式交互項。"
+    },
+    {
+      "pair": [
+        "acitretin",
+        "gemfibrozil"
+      ],
+      "pmid": "8615057",
+      "endpoint": "serum triglycerides in hyperlipidemia during acitretin treatment",
+      "locator": "abstract",
+      "source_sha256": "c42498d1ee42f021f2ea30a4e281e2aef0ec4c756bcef74fbb8dbf61147ba0e2",
+      "index_drug": "acitretin",
+      "measured_entity": "physiologic_response",
+      "population": "使用 acitretin 後高血脂的 14 人交叉試驗",
+      "limits": "只看血脂反應，不能推論藥動、肝毒性或一般族群結局。"
+    },
+    {
+      "pair": [
+        "acitretin",
+        "ethanol"
+      ],
+      "pmid": "11122016",
+      "endpoint": "detectable etretinate at trough across self-reported alcohol intake strata",
+      "locator": "abstract",
+      "source_sha256": "4931c73f38af52ca6e82d0764b1ab744e3c5f0b6408d66a973ba6ceda853de2d",
+      "index_drug": "acitretin",
+      "measured_entity": "metabolite",
+      "metabolite": "etretinate",
+      "population": "86 名門診患者",
+      "limits": "依自述飲酒量分組，非受控酒精暴露，不推論妊娠安全。"
+    },
+    {
+      "pair": [
+        "acitretin",
+        "methotrexate"
+      ],
+      "pmid": "18273721",
+      "endpoint": "reported hepatotoxicity during combination therapy without a concurrent comparator",
+      "locator": "abstract",
+      "source_sha256": "eedc30eacd509a6cb8887648ec2dca9e6ad080dcbbe84dc0586ebca1b10558ca",
+      "index_drug": "acitretin",
+      "measured_entity": "physiologic_response",
+      "population": "併用 methotrexate 的 18 位乾癬患者，回溯資料",
+      "limits": "無對照，未量化相對風險。台灣仿單列為禁忌。不得從無新訊號推定安全。"
+    }
+  ]
+}

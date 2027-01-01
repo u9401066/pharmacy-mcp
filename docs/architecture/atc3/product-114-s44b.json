@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "4be3c6c390f3c7c890d8bb3ddfa7cd02d653aa47fe132bf0cfe3474a2dfccbef",
+  "snapshot": "3d2d74ded5f39c7ab01827d3be7de5059982ff7528c6b0697544455bc9fef332",
+  "records": {
+    "D10A-2": {
+      "name": "ADAPALENE",
+      "code": "AC46314321",
+      "ingredient": "ADAPALENE 1 MG/GM",
+      "form": "外用凝膠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第046314號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046314號",
+          "sha256": "16dd8b64fdf4ce093e3e49dd113f1a00449e378fda2c739ef133a6ccd7484ff9",
+          "observed": "2027-01-01T05:13:50.070175+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC046314%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "benzoyl peroxide",
+              "clindamycin phosphate"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "dbeb1943a5cc038ba8ad6e7d748d3f699d32eeb6e0c2eb691a8f244730d0b0e7",
+            "3": "59c9740f045f602293d07051e4af25cdf49e539f82d31660e3d1b57c552f3e9a",
+            "7": "60e29fc8567fba3240b93d6943878689a323673e0e673c650078c8bb71d01356",
+            "11": "f59ac02f7b0522c0ba7b7e11167244a591012378ca53b00c8e2df309d0210618"
+          },
+          "hits": [
+            "benzoyl peroxide",
+            "clindamycin phosphate"
+          ]
+        }
+      ]
+    }
+  }
+}

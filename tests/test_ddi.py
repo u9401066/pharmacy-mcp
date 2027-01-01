@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s43b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s44b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1109 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1114 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3359,3 +3359,48 @@ async def test_pair_order_does_not_override_the_study_endpoint():
     exact = lookup("phenylephrine", partner="benoxinate")["claims"][0]
     assert exact["affected"] == "phenylephrine" and "role_scope" not in exact
     assert lookup("adapalene", partner="lymecycline")["claims"][0]["joint_response"]
+
+
+@pytest.mark.asyncio
+async def test_s44_insert_stop_and_concurrent_use_boundaries():
+    h = PharmacyHarness()
+    for drug, partner in [
+        ("acitretin", "methotrexate"),
+        ("methotrexate", "acitretin"),
+        ("acitretin", "tetracycline"),
+        ("tetracyclines", "acitretin"),
+        ("acitretin", "vitamin a"),
+        ("acitretin", "retinoids"),
+    ]:
+        r = await h.query(drug, intent="interaction", context={"partner": partner})
+        page = r.data["provider_results"]["ddi-evidence"]
+        (stop,) = page["label_stops"]
+        assert "禁忌" in r.warnings[0] and r.status == "partial"
+        assert stop["status"] == "contraindicated" and not stop["clinical_transfer"]
+        assert set(stop["pair"]) == {drug, partner}
+        assert stop["source_sha256"] in {x.version for x in r.sources}
+        if "methotrexate" in stop["pair"]:
+            assert set(page["research"]) == {"18273721"}
+            assert page["claims"][0]["role_scope"] == "endpoint_only"
+        else:
+            assert page["resolution"] == "regulatory_only" and not page["research"]
+    assert "label_stops" not in load_graph("20270101-s43b").lookup(
+        "acitretin", DDIFilters(partner="tetracycline"), 10
+    )
+    assert "label_stops" not in lookup("methotrexate", partner="etretinate")
+    assert "label_stops" not in lookup("acitretin", partner="gemfibrozil")
+    assert len(lookup("acitretin", limit=1)["label_stops"]) == 4
+    assert (
+        lookup("18273721", system="pmid")["label_stops"][0]["permit"]
+        == "衛署藥輸字第022118號"
+    )
+    assert not lookup("adapalene", partner="clindamycin")["research"]
+    for drug, partner, warning in [
+        ("adapalene", "clindamycin phosphate", "離體大鼠"),
+        ("adapalene", "benzoyl peroxide", "早晚分用"),
+        ("nadifloxacin", "adapalene", "乳膏基劑"),
+        ("acitretin", "ethanol", "問卷"),
+        ("acitretin", "gemfibrozil", "交叉試驗"),
+    ]:
+        r = await h.query(drug, intent="interaction", context={"partner": partner})
+        assert any(warning in w for w in r.warnings)

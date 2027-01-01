@@ -210,6 +210,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s41", ("s41b",), 33, 4),
         ("s42", ("s42b",), 53, 8),
         ("s43", ("s43b",), 49, 9),
+        ("s44", ("s44b",), 40, 6),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1821,3 +1822,22 @@ def test_s43_shared_controls_and_fulltext_provenance():
                 assert (
                     M["sha"](cache / "review" / (r["pmc"] + ".xml")) == r["xml_sha256"]
                 )
+
+
+def test_s44_tolerability_and_observational_boundaries():
+    doc = READ(ROOT / "progress-114-s44b.json")
+    assert doc["counts"]["seats"]["after"] == {"at_least_1": 289, "at_least_3": 266}
+    assert doc["evidence"]["ACITRETIN"]["after"] == {"gemfibrozil": ["8615057"]}
+    assert doc["evidence"]["ADAPALENE"]["after"] == {
+        "clindamycin phosphate": ["17921613"],
+        "benzoyl peroxide": ["19466959"],
+        "nadifloxacin": ["23724808"],
+    }
+    assert (
+        set(
+            READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s44b.json")[
+                "papers"
+            ]
+        )
+        <= READ(ROOT / "s44-access.json")["studies"].keys()
+    )
