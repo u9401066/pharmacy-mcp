@@ -3248,3 +3248,22 @@ PYTHONPATH=src python scripts/atc3_reading_batch.py \
   --split-aliases --flag-salt-overlap \
   --progress "$d/progress-114-t09b.json" "$d/progress-114-t11b.json"
 ```
+
+## t13b
+
+[凍結 459 席重算](architecture/atc3/progress-114-t13b.json)從初始 10 席、上批 306 席到 307 席（66.88%）有至少三位獨立研究夥伴，距 414 差 107。331 席至少一位，196 席兼具登記欄位相符和三位夥伴。436 個名稱中 286 個達三位。另列的高風險 10 個皆達標。[152 席待查](architecture/atc3/triage-114-t13b.json)中 11 席差一位、13 席差兩位、128 席尚無直接夥伴。分類和檢索完成度不代表個別藥證或仿單已確認。
+
+[32 頁檢索](architecture/atc3/t13all-receipts.json)經[增量比對](architecture/atc3/t13all-preflight.json)取得 1,355 個 PMID，其中 570 個曾收件，3 個隔離。另存[四頁查詢警示](architecture/atc3/t13-incomplete.json)。[12 項取文紀錄及下一步](architecture/atc3/t13-access.json)以雜湊綁定回應，含無法取得全文者。[圖譜差異](architecture/audits/ddi-20270101-t13b.json)新增四篇五對，累計 1,313 對。[出版狀態](architecture/atc3/t13b-status.json)涵蓋圖譜 1,232 篇，當次收件無標記，後續勘誤仍須追查。保留 [62 組未解訊號](architecture/audits/ddi-20270101-actions-t13b.json)。
+
+以共用查詢 `intent=interaction` 查 `zinc gluconate`，依次傳入下表的 `context.partner`。[PMID 1739083](https://pubmed.ncbi.nlm.nih.gov/1739083/) 的同一批 9 名透析者和 11 名對照口服元素鋅 50 mg，測一、二小時血清鋅增量。兩組內均呈下列結果，摘要無 AUC 原值。
+
+| 夥伴 | 試驗條件 | 相對單用鋅的兩小時增量 AUC |
+|---|---|---|
+| calcium acetate | 3 g，元素鈣 750 mg | 顯著降低 |
+| calcium carbonate | 2 g，元素鈣 800 mg | 未見顯著差異 |
+
+[研究條件](../src/pharmacy_mcp/data/ddi_batches/20270101-t13a.json)共用一篇 PMID，不能重複計算受試者、外推所有鈣鹽或推算間隔時間。用 `python scripts/atc3_product_evidence.py lookup AC22960100` 回查[代表品項](architecture/atc3/product-114-t13b-review.json)。每錠葡萄糖酸鋅三水合物 78 mg 相當於鋅 10 mg，第 4、7 節無資訊。A033686100 缺獨立交互作用章節，AC367941G0 第 7 節提及毛地黃及四環素，未核對到鋅。累計 248 份初始仿單收件，另有 61 份重取。284 項產品對照含 27 項來源差異，44 席達三項，排除差異後 38 席。缺載和未顯著均不能證明安全。
+
+[另三篇](../src/pharmacy_mcp/data/ddi_batches/20270101-t13b.json)保留原文身分與終點。1871327 的 methyltestosterone 預處理未顯著改變 apomorphine 誘發的 GH 峰值，dopamine 是受體名稱的一部分。6831825 的硫酸亞鐵後 penicillamine 濃度為空腹的 35%，未確定對映體或具體百分比終點。6481720 則明列 D 型與 probenecid 的排泄結果，併用亞群人數待查。代表碼 X000210100 缺定位，M01C-1 仍為零。模擬無法補足這些身分及來源缺口。
+
+用 `python scripts/atc3_product_evidence.py study-delta --batch t13b` 查各受影響健保碼。[閱讀差異](architecture/atc3/reading-changes-t13b.json)新增 31 筆方向候選並移出 7 筆，保留原批供回查。

@@ -1,0 +1,285 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "0aead30b605891c6212071e10ff53851393b85c9806a8e7c2f18115c60679010",
+  "from": "20270101-t11b",
+  "through": "20270101-t13b",
+  "patch_sha256": "e0871d0c1e10547205050d4b0fedaf4b4de3aa50b2e09d9be8bcdb0077ee7b71",
+  "sources_added": [
+    "t13all-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 31,
+    "removed": 7,
+    "reclassified": 0,
+    "unchanged": 1496
+  },
+  "changes": [
+    {
+      "pmid": "10123835",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "11302598",
+      "name": "SULFADIAZINE",
+      "partner": "morphine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11586012",
+      "name": "ZINC GLUCONATE",
+      "partner": "minocycline",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "1159013",
+      "name": "THIAMPHENICOL",
+      "partner": "chloramphenicol",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "13281389",
+      "name": "METHYLTESTOSTERONE",
+      "partner": "ethinyl estradiol",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "13427154",
+      "name": "HYDROXYCHLOROQUINE SULFATE",
+      "partner": "chloroquine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "13952975",
+      "name": "RESERPINE",
+      "partner": "norepinephrine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14048552",
+      "name": "RESERPINE",
+      "partner": "desipramine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14048552",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14048552",
+      "name": "TETRABENAZINE",
+      "partner": "desipramine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14048552",
+      "name": "TETRABENAZINE",
+      "partner": "reserpine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14081399",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14081399",
+      "name": "TETRABENAZINE",
+      "partner": "reserpine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "1425889",
+      "name": "PLASMA PROTEIN",
+      "partner": "prazosin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1425889",
+      "name": "PLASMA PROTEIN",
+      "partner": "propranolol",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "14345228",
+      "name": "RESERPINE",
+      "partner": "chlorpromazine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "1871327",
+      "name": "METHYLTESTOSTERONE",
+      "partner": "dopamine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22955356",
+      "name": "ZINC GLUCONATE",
+      "partner": "zinc sulfate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "25246239",
+      "name": "ZINC GLUCONATE",
+      "partner": "vitamin e",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2533051",
+      "name": "TEICOPLANIN",
+      "partner": "rifampin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26461290",
+      "name": "ZINC GLUCONATE",
+      "partner": "vitamin e",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "32744704",
+      "name": "ZINC GLUCONATE",
+      "partner": "folic acid",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "33063209",
+      "name": "SULFADIAZINE",
+      "partner": "amoxicillin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33063209",
+      "name": "SULFADIAZINE",
+      "partner": "trimethoprim",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35381679",
+      "name": "STANOZOLOL",
+      "partner": "danazol",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "3557734",
+      "name": "SULFADIAZINE",
+      "partner": "trimethoprim",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35631257",
+      "name": "ZINC GLUCONATE",
+      "partner": "folic acid",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "36805897",
+      "name": "SULFADIAZINE",
+      "partner": "tetracycline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "374799",
+      "name": "FLUOCINONIDE",
+      "partner": "betamethasone 17-valerate",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "396316",
+      "name": "FLUOCINONIDE",
+      "partner": "betamethasone 17-valerate",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "4595634",
+      "name": "SULFADIAZINE",
+      "partner": "trimethoprim",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6615752",
+      "name": "FLUOROMETHOLONE",
+      "partner": "dexamethasone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "6765962",
+      "name": "STANOZOLOL",
+      "partner": "danazol",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "6893544",
+      "name": "FLUOROMETHOLONE",
+      "partner": "dexamethasone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "7073120",
+      "name": "DYPHYLLINE",
+      "partner": "theophylline",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "7323109",
+      "name": "TINIDAZOLE",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "8483101",
+      "name": "ZINC GLUCONATE",
+      "partner": "zinc sulfate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "884922",
+      "name": "SULFADIAZINE",
+      "partner": "trimethoprim",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

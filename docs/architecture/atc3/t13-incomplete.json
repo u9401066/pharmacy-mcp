@@ -1,0 +1,62 @@
+[
+  {
+    "id": "t13-dicy",
+    "name": "t13-dicy",
+    "q": "(dicyclomine[ti] OR dicycloverine[ti]) AND (alone[tiab] OR singly[tiab] OR factorial[tiab] OR individually[tiab] OR separate*[tiab] OR alone-and-in-combination[tiab] OR concomitant*[tiab] OR combined-effect[tiab] OR combination-therapy[tiab] OR antagonis*[tiab] OR reverse*[tiab] OR reversal[tiab] OR block*[tiab] OR response[tiab] OR inhibition[tiab] OR attenuat*[tiab] OR pretreat*[tiab] OR coadminist*[tiab]) AND (humans[mh]) NOT (review[pt] OR meta-analysis[pt])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 5,
+    "total": 5,
+    "sha256": "14a4cc403af0a907b98b8c52e22b95cb5126be1b22216d0b58b0f6920df1cb9e",
+    "warnings": [
+      "PubMed did not find term 'alone-and-in-combination'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "移除不被識別的 alone-and-in-combination 詞，再依給藥條件分組查詢。"
+  },
+  {
+    "id": "t13-hyo",
+    "name": "t13-hyo",
+    "q": "(hyoscyamine[ti] OR methscopolamine[ti]) AND (antagonis*[tiab] OR reverse*[tiab] OR reversal[tiab] OR block*[tiab] OR response[tiab] OR inhibition[tiab] OR attenuat*[tiab] OR pretreat*[tiab] OR coadminist*[tiab] OR alone[tiab] OR singly[tiab] OR factorial[tiab] OR individually[tiab] OR separate*[tiab] OR alone-and-in-combination[tiab] OR concomitant*[tiab] OR combined-effect[tiab] OR combination-therapy[tiab]) AND (humans[mh]) NOT (review[pt] OR meta-analysis[pt])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 14,
+    "total": 14,
+    "sha256": "6faeb7b1b128c3bf521c1901a7c69d7bba962e52a32aa75c6d33acda6f6323e6",
+    "warnings": [
+      "PubMed did not find term 'alone-and-in-combination'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "移除不被識別的 alone-and-in-combination 詞，再依給藥條件分組查詢。"
+  },
+  {
+    "id": "t13-nys",
+    "name": "t13-nys",
+    "q": "(nystatin[ti]) AND (alone[tiab] OR singly[tiab] OR factorial[tiab] OR individually[tiab] OR separate*[tiab] OR alone-and-in-combination[tiab] OR concomitant*[tiab] OR combined-effect[tiab] OR combination-therapy[tiab] OR chlorhexidine[tiab] OR nephrotoxicity[tiab] OR pharmacokinetic*[tiab] OR drug-interaction*[tiab] OR bioavailability[tiab]) AND (humans[mh]) NOT (review[pt] OR meta-analysis[pt])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 45,
+    "total": 45,
+    "sha256": "fa2d34567cca03f79fd37331109dddcee79e240ff8be6864c424fd82eb82d9a4",
+    "warnings": [
+      "PubMed did not find term 'alone-and-in-combination'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "移除不被識別的 alone-and-in-combination 詞，再依給藥條件分組查詢。"
+  },
+  {
+    "id": "t13-amin",
+    "name": "t13-amin",
+    "q": "(aminocaproic-acid[ti] OR epsilon-aminocaproic-acid[ti]) AND (alone[tiab] OR singly[tiab] OR factorial[tiab] OR individually[tiab] OR separate*[tiab] OR alone-and-in-combination[tiab] OR concomitant*[tiab] OR combined-effect[tiab] OR combination-therapy[tiab] OR anticoagulan*[tiab] OR pharmacodynamic*[tiab]) AND (humans[mh]) NOT (review[pt] OR meta-analysis[pt])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 31,
+    "total": 31,
+    "sha256": "3e305240b7ec952a30585ad2c54dd4984a028486cc1a8f9226cf1546c4288cce",
+    "warnings": [
+      "PubMed did not find term 'alone-and-in-combination'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "移除不被識別的 alone-and-in-combination 詞，再依給藥條件分組查詢。"
+  }
+]

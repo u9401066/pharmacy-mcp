@@ -1,0 +1,131 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "4ff756f49ee11ea351ec1ada811e669d6b8bb4707f7b3daf10ea59485f5d714e",
+  "studies": {
+    "1739083": {
+      "searches": [
+        "t13-zin"
+      ],
+      "basis": "同一組 9 名透析患者及 11 名對照。兩種磷結合劑對口服鋅的兩小時增量 AUC 結果不同。",
+      "next_step": "取原表核實試驗順序、製劑與 AUC 數值，不重複加總受試者。",
+      "response_sha256": "f14f5f7e187aa578bae3c5f38fb3db9f833f2b8dc4816e59b9f7368729201549",
+      "observed": "2027-01-01T16:24:08.240558+00:00",
+      "access": "unavailable"
+    },
+    "11444416": {
+      "searches": [
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "basis": "四組比較列鉻、鋅及合用組的 TBARS 各自前後降幅，未提供可核實的交互項或合用對單用檢定。",
+      "next_step": "核實分派、直接組間比較和檢定，不能以降幅相加推論協同。",
+      "response_sha256": "6cd30fbce16f9d960cc36d2f8fa570f54cf26d40ed560bd85d9f711280ca9aae",
+      "observed": "2027-01-01T16:24:46.615787+00:00",
+      "access": "unavailable"
+    },
+    "1871327": {
+      "searches": [
+        "t13-methyl"
+      ],
+      "basis": "九名男性預先用 methyltestosterone 後，apomorphine 誘發的 GH 峰值未見顯著差異。入口僅回存取提示。",
+      "next_step": "核對原文鹽型、給藥順序與檢力。",
+      "response_sha256": "b8e4f6174f2aa52119a55f94b72d11294bb79c8fbd2d306bbd39b689652f2d43",
+      "observed": "2027-01-01T16:22:08.656160+00:00",
+      "access": "notice"
+    },
+    "799557": {
+      "searches": [
+        "t13-ald"
+      ],
+      "basis": "高血壓者在 reserpine 條件下接受 dopamine 後降壓，長期 methyldopa 條件則描述升壓反應增強。",
+      "next_step": "追查各組用藥時序和未預處理對照，不能把兩種預處理當共同用藥。",
+      "response_sha256": "8e8fe8dc432d60024697f644cb274de474de718f096de74b2946ce1a7f605c06",
+      "observed": "2027-01-01T16:22:04.858252+00:00",
+      "access": "unavailable"
+    },
+    "6481720": {
+      "searches": [
+        "t13-pen",
+        "t13-pen2",
+        "t13-dpen"
+      ],
+      "basis": "高尿酸血症合併胱胺酸尿症的排泄結果，兩個隊列人數不能視為併用分母。",
+      "next_step": "核對亞群人數、對照期與 X000210100 藥證，保留 D 型範圍。",
+      "response_sha256": "952afa181d75bf7c01f01ea5a5641ac1865f7fdb79d87b6f70c84463018b1a04",
+      "observed": "2027-01-01T16:22:10.629170+00:00",
+      "access": "unavailable"
+    },
+    "6831825": {
+      "searches": [
+        "t13-pen"
+      ],
+      "basis": "六位健康男性，硫酸亞鐵後 penicillamine 濃度為空腹的 35%，回應只有存取提示。",
+      "next_step": "核實對映體、製劑、百分比終點和制酸劑成分。",
+      "response_sha256": "906b507547a3a5747a3c65e8a230e63b2d5b6076c445190c2457317cd9218b83",
+      "observed": "2027-01-01T16:22:14.873657+00:00",
+      "access": "notice"
+    },
+    "911360": {
+      "searches": [
+        "t13-pen",
+        "t13-dpen"
+      ],
+      "basis": "18 名過去用過金鹽的患者，未核金鹽品項及停藥時間，回應只有存取提示。",
+      "next_step": "確認品項與暴露間隔，不當成同時給藥。",
+      "response_sha256": "95c197f1ac349094c996b3c335237cc5f1e7564d9819d987644228e3d28dfbc4",
+      "observed": "2027-01-01T16:22:20.799651+00:00",
+      "access": "notice"
+    },
+    "8440814": {
+      "searches": [
+        "t13-znd"
+      ],
+      "basis": "Wilson 病維持期報告銅平衡相近，但作者仍提及可能交互作用。",
+      "next_step": "追原表的銅吸收與平衡，另核鋅鹽和 penicillamine 對映體。",
+      "response_sha256": "132973cd985cb1a808414a265617484e54a2850d2b204ebd73e3cfb5fb2eaa51",
+      "observed": "2027-01-01T16:22:42.121876+00:00",
+      "access": "unavailable"
+    },
+    "20850731": {
+      "searches": [
+        "t13-methyl"
+      ],
+      "basis": "報告最低有效雌激素與 methyltestosterone 劑量組合，回應只有存取提示。",
+      "next_step": "核實個別雌激素組成與合用對單用比較。",
+      "response_sha256": "55a4b23b317f362d3da25b2191d72c292a5f408d25397608c3e6275771a2a822",
+      "observed": "2027-01-01T16:22:44.939230+00:00",
+      "access": "notice"
+    },
+    "2912000": {
+      "searches": [
+        "t13-znabs"
+      ],
+      "basis": "鋅及鋅加鐵兩組提供組內變化，缺鐵單獨組。",
+      "next_step": "追直接組間檢定，不由補充前後各自顯著性推定交互作用。",
+      "response_sha256": "2b04a17f4f4808312014dcda529709ad2a6a623dc0d70484612bc06b81a38f84",
+      "observed": "2027-01-01T16:23:13.851431+00:00",
+      "access": "unavailable"
+    },
+    "6183898": {
+      "searches": [
+        "t13-pen",
+        "t13-dpen"
+      ],
+      "basis": "4 名未治療和 5 名 D-penicillamine 治療者比較放射性鋅吸收，無鋅鹽製劑核對。",
+      "next_step": "確認示蹤物、基線差異、給藥時間和檢定。",
+      "response_sha256": "70364c03a3aac9d7b7a6d894a715b6e0aba6b8dcc5832066208e466d15c84ef8",
+      "observed": "2027-01-01T16:23:52.873859+00:00",
+      "access": "unavailable"
+    },
+    "22574377": {
+      "searches": [
+        "t13-tr"
+      ],
+      "basis": "Yimusake 單用與加 trazodone hydrochloride 兩組應答 18/32 和 25/36，未見後者單用組。",
+      "next_step": "核對複方成分、檢定方法和分母，不當作獨立成分對照。",
+      "response_sha256": "067992d9a1e6dd55d39216386e526a19641122f5b3398f8c83d200cc859e5c5d",
+      "observed": "2027-01-01T16:23:54.791446+00:00",
+      "access": "unavailable"
+    }
+  }
+}

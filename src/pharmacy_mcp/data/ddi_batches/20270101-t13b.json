@@ -1,0 +1,253 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t13b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t13-methyl": {
+      "query": "(methyltestosterone[ti]) AND (estrogen[tiab] OR estradiol[tiab] OR inhibition[tiab] OR effect*[tiab] OR interaction*[tiab] OR anticoagulant*[tiab]) AND (humans[mh] AND (alone[tiab] OR combined[tiab] OR interaction*[tiab] OR pharmacokinetic*[tiab])) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 90,
+      "pmids": [
+        "6771093",
+        "16037752",
+        "11449079",
+        "18202961",
+        "9385494",
+        "11571096",
+        "16382002",
+        "25011395",
+        "15126543",
+        "1944742",
+        "15953447",
+        "12218381",
+        "8233265",
+        "12798881",
+        "20850731",
+        "16645534",
+        "1871327",
+        "13281389",
+        "658477",
+        "16935599"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "t13-pen": {
+      "query": "(penicillamine[ti] OR D-penicillamine[ti]) AND (pharmacokinetic*[tiab] OR bioavailability[tiab] OR excretion[tiab] OR plasma-levels[tiab] OR absorption[tiab] OR interaction*[tiab] OR clearance[tiab] OR disposition[tiab] OR AUC[tiab]) AND (humans[mh]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "36183738",
+        "38982450",
+        "32593295",
+        "2291865",
+        "35191669",
+        "34142837",
+        "19562272",
+        "37397696",
+        "3136089",
+        "2291879",
+        "18415754",
+        "12187774",
+        "3132218",
+        "38695602",
+        "7273605",
+        "911360",
+        "28091784",
+        "22151785",
+        "7308845",
+        "3958085",
+        "3263758",
+        "22169274",
+        "6481720",
+        "6874874",
+        "6842492",
+        "3382150",
+        "22076732",
+        "6520830",
+        "2917229",
+        "870369",
+        "24142730",
+        "26727705",
+        "6508861",
+        "2556228",
+        "29079291",
+        "3235506",
+        "21950558",
+        "25178601",
+        "34988586",
+        "2785792",
+        "4965262",
+        "22063001",
+        "6197850",
+        "1276095",
+        "6183898",
+        "685511",
+        "19338486",
+        "1200715",
+        "6315067",
+        "4026361",
+        "1593220",
+        "3705660",
+        "1551638",
+        "7282103",
+        "6831825"
+      ],
+      "total": 141,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1871327": {
+      "pmid": "1871327",
+      "title": "The effect of methyltestosterone on the growth hormone response to the dopamine receptor agonist, apomorphine.",
+      "year": "1991",
+      "doi": "10.1016/0278-5846(91)90090-n",
+      "abstract_sha256": "9e56bc144b58eeb769cfa22b6bab84aff2e6b4fc17b4c210d179504d061c2bb4"
+    },
+    "6831825": {
+      "pmid": "6831825",
+      "title": "Reduction in oral penicillamine absorption by food, antacid, and ferrous sulfate.",
+      "year": "1983",
+      "doi": "10.1038/clpt.1983.63",
+      "abstract_sha256": "765ee11ce1dabda07ee8caf414a638e94886f10d74624cd1a7f31f3100b148df"
+    },
+    "6481720": {
+      "pmid": "6481720",
+      "title": "Studies on the metabolism of D-penicillamine and its interaction with probenecid in cystinuria and rheumatoid arthritis.",
+      "year": "1984",
+      "doi": null,
+      "abstract_sha256": "8f41ee1dc2a1ea63c0f1e761f79f1bac3bbee339b7a9944b9727a0ca121d1aab"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "methyltestosterone",
+        "apomorphine"
+      ],
+      "searches": [
+        "t13-methyl"
+      ],
+      "findings": [
+        {
+          "pmid": "1871327",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "peak growth hormone response to apomorphine after androgen pretreatment",
+          "direction": "no_significant_change",
+          "observation": "Apomorphine 單用與預先給藥後的平均個人 GH 峰值為 20.2±11.9 與 22.2±9.9 ng/mL，差異未達顯著，交互作用 F(7,56) = 1.08。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "methyltestosterone_mg": 30.0,
+            "lead_h": 2.0,
+            "apomorphine_mg": 0.5,
+            "alone_peak_ng_ml": 20.2,
+            "pretreated_peak_ng_ml": 22.2,
+            "interaction_f": 1.08
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "penicillamine"
+      ],
+      "searches": [
+        "t13-pen"
+      ],
+      "findings": [
+        {
+          "pmid": "6831825",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma penicillamine levels relative to fasting after ferrous sulfate",
+          "direction": "decreased",
+          "observation": "硫酸亞鐵後的血漿濃度降至空腹條件的 35%。空腹平均峰值 3.05 μg/mL，達峰時間 3.8 小時。出現與消失速率大致未隨處置改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "oral_mg": 500.0,
+            "plasma_pct_of_fasting": 35.0,
+            "fasting_peak_ug_ml": 3.05,
+            "fasting_tmax_h": 3.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "d-penicillamine"
+      ],
+      "searches": [
+        "t13-pen"
+      ],
+      "findings": [
+        {
+          "pmid": "6481720",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "urinary cystine and mixed and symmetric penicillamine disulfides",
+          "direction": "mixed",
+          "observation": "高尿酸血症的胱胺酸尿症患者併用後，尿中胱胺酸排出增加，cysteine–penicillamine 混合二硫化物和 penicillamine 二硫化物排出下降。",
+          "pathways": [],
+          "measurements": {
+            "stone_cohort_n": 4.0,
+            "arthritis_cohort_n": 5.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "apomorphine",
+        "methyltestosterone"
+      ],
+      "pmid": "1871327",
+      "endpoint": "peak growth hormone response to apomorphine after androgen pretreatment",
+      "locator": "abstract",
+      "source_sha256": "9e56bc144b58eeb769cfa22b6bab84aff2e6b4fc17b4c210d179504d061c2bb4",
+      "index_drug": "apomorphine",
+      "measured_entity": "physiologic_response",
+      "population": "9 名健康男性，口服 methyltestosterone 兩小時後皮下注射 apomorphine。",
+      "limits": "測量生長激素反應，非受體占有率。摘要鹽型字樣為 HC1，保留未核。小樣本單次給藥不能排除其他劑量或時程的作用。"
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "penicillamine"
+      ],
+      "pmid": "6831825",
+      "endpoint": "plasma penicillamine levels relative to fasting after ferrous sulfate",
+      "locator": "abstract",
+      "source_sha256": "765ee11ce1dabda07ee8caf414a638e94886f10d74624cd1a7f31f3100b148df",
+      "index_drug": "penicillamine",
+      "measured_entity": "parent",
+      "population": "6 名健康男性，單次口服 penicillamine 500 mg，比較隔夜空腹、早餐、制酸劑與硫酸亞鐵。",
+      "limits": "摘要未指明該百分比是否為 AUC 或峰值，也未核實對映體與硫酸亞鐵劑量。制酸劑未具名，不對應台灣 D 型代表品項。"
+    },
+    {
+      "pair": [
+        "d-penicillamine",
+        "probenecid"
+      ],
+      "pmid": "6481720",
+      "endpoint": "urinary cystine and mixed and symmetric penicillamine disulfides",
+      "locator": "abstract",
+      "source_sha256": "8f41ee1dc2a1ea63c0f1e761f79f1bac3bbee339b7a9944b9727a0ca121d1aab",
+      "index_drug": "d-penicillamine",
+      "measured_entity": "physiologic_response",
+      "population": "研究含 4 名復發性胱胺酸結石患者與 5 名類風濕關節炎患者。併用結論限高尿酸血症的胱胺酸尿症亞群。",
+      "limits": "摘要未列併用亞群分母、對照時序、效應量及藥品製劑。兩個研究族群人數均不能當作併用分母，不從代謝物推算母藥濃度或台灣產品禁忌。"
+    }
+  ]
+}

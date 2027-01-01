@@ -1,0 +1,33 @@
+{
+  "index_sha256": "ab8b206925ecf7fc8cba1ccf40e13e0f355c656b0251366573b72a76b255c105",
+  "prior_sha256": "df03aaca3c12b5d927178ba0bae75302b9fd3d37c5540609b246a95fde833098",
+  "seats": {
+    "A12C-1": {
+      "route": "oral",
+      "next_step": "第 1 節為葡萄糖酸鋅三水合物 78 mg，相當於鋅 10 mg。第 4、7 節皆未提供資訊。查各研究元素鋅量與製劑，不以仿單缺載判定安全。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A12C-1": {
+      "code": "AC22960100",
+      "source_sha256s": [
+        "44a9f27d93da8a2c214733634032e92cdb9eb2cd32cd5fc7a71f5e5bd316358c"
+      ],
+      "studies": {
+        "1739083": {
+          "route": "oral",
+          "basis": "口服元素鋅 50 mg，未核三水合物及劑型，兩個鈣鹽共用同一研究。"
+        },
+        "33576820": {
+          "route": "unknown",
+          "basis": "摘要列葡萄糖酸鋅 50 mg 十日，未核給藥途徑及元素鋅量。"
+        },
+        "37560461": {
+          "route": "unknown",
+          "basis": "PMC10407567 方法列鋅 40 mg 每日，未核給藥途徑與元素鋅量，不從維生素 D3 劑型推定。"
+        }
+      }
+    }
+  }
+}

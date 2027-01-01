@@ -1,0 +1,95 @@
+{
+  "patch_sha256": "e0871d0c1e10547205050d4b0fedaf4b4de3aa50b2e09d9be8bcdb0077ee7b71",
+  "snapshot": "c15e53c2dac0c1151f777fdd7a7a724023d971fbda163dafe60f79b7fc54c353",
+  "records": {
+    "A12A-2": {
+      "name": "CALCIUM CARBONATE",
+      "code": "A033686100",
+      "ingredient": "CALCIUM CARBONATE 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第033686號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033686號",
+          "sha256": "a26586ce0131a51d14220d1f5591e13f3622f048529f349229a49441dcd52b52",
+          "observed": "2026-12-31T15:12:42.956387+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC033686%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    },
+    "A12C-1": {
+      "name": "ZINC GLUCONATE",
+      "code": "AC22960100",
+      "ingredient": "ZINC (GLUCONATE TRIHYDRATE) 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第022960號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第022960號",
+          "sha256": "44a9f27d93da8a2c214733634032e92cdb9eb2cd32cd5fc7a71f5e5bd316358c",
+          "observed": "2027-01-01T16:22:34.210124+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC022960%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "635ec1865bdee3fe420a1fe4bd6134d12f09cd7499a9aa448fecb413dad11c0a",
+            "3": "44ae66b521b8ee863242b095541e24486f71edb52175a71137db7923afafc955",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "B03A-3": {
+      "name": "FERROUS SULFATE",
+      "code": "N013475100",
+      "ingredient": "FERROUS SULFATE .32 GM",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "內衛藥製字第013475號",
+      "captures": []
+    },
+    "V03A-1": {
+      "name": "CALCIUM ACETATE",
+      "code": "AC367941G0",
+      "ingredient": "CALCIUM ACETATE 667 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036794號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036794號",
+          "sha256": "c2194c0decfb095ce7c4fb7d1b930684a860c3a87b71f4b086dcd73dd0d93301",
+          "observed": "2026-12-31T15:51:41.601140+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036794%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "30b0f0d31b5b197b2c63b74328d4adb6da9db8d0776950d7c3619e6df8d92e1f",
+            "3": "bb7ed154a7cd33c2f7059fcff76b4a9c3a881cb1e0e884164c645b098592cdce",
+            "7": "c6cbd1dd6be9d4ec7924ff6961076c97368c99678f2ae461798d7f29958df39f",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

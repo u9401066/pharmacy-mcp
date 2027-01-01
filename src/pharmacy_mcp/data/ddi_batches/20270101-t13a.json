@@ -1,0 +1,166 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t13a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t13-zin": {
+      "query": "(zinc[ti]) AND (gluconate[tiab]) AND (humans[mh] AND (factorial[tiab] OR combined[tiab] OR absorption[tiab] OR interaction*[tiab] OR coadministration[tiab])) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "39781581",
+        "24592952",
+        "11051592",
+        "31956928",
+        "42019764",
+        "25726244",
+        "19902797",
+        "29421993",
+        "12097660",
+        "17185927",
+        "3630857",
+        "8483101",
+        "1357876",
+        "14594790",
+        "27554338",
+        "35065468",
+        "11517734",
+        "16372518",
+        "23661841",
+        "11444416",
+        "21712612",
+        "9465979",
+        "24402636",
+        "1375057",
+        "22955356",
+        "1530284",
+        "17209188",
+        "42825603",
+        "15283486",
+        "8480688",
+        "30781947",
+        "31837640",
+        "6631566",
+        "12042580",
+        "36038172",
+        "16549451",
+        "17970537",
+        "1739083",
+        "24259556",
+        "33576820",
+        "36264135",
+        "10353320",
+        "10099942",
+        "37513551",
+        "35631257",
+        "19907411",
+        "38376730",
+        "15957842",
+        "37111104",
+        "39098894"
+      ],
+      "total": 50,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1739083": {
+      "pmid": "1739083",
+      "title": "Comparisons of the effects of calcium carbonate and calcium acetate on zinc tolerance test in hemodialysis patients.",
+      "year": "1992",
+      "doi": "10.1016/s0272-6386(12)70203-2",
+      "abstract_sha256": "2a68e95aca7068bc2f9af1d7cf0387704503896663cac72c2d7473f2a3a16c9b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "calcium acetate",
+        "zinc gluconate"
+      ],
+      "searches": [
+        "t13-zin"
+      ],
+      "findings": [
+        {
+          "pmid": "1739083",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "two hour area under the serum zinc increment curve with calcium acetate",
+          "direction": "decreased",
+          "observation": "兩組合用醋酸鈣的 AUC 均顯著低於單用鋅或鋅加碳酸鈣。各給藥條件下透析組 AUC 均低於對照組，組間差異不能當作併用效果。",
+          "pathways": [],
+          "measurements": {
+            "hemodialysis_n": 9.0,
+            "controls_n": 11.0,
+            "elemental_zinc_mg": 50.0,
+            "binder_g": 3.0,
+            "elemental_calcium_mg": 750.0,
+            "window_h": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium carbonate",
+        "zinc gluconate"
+      ],
+      "searches": [
+        "t13-zin"
+      ],
+      "findings": [
+        {
+          "pmid": "1739083",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "two hour area under the serum zinc increment curve with calcium carbonate",
+          "direction": "no_significant_change",
+          "observation": "透析組和對照組內，合用碳酸鈣與單用鋅的 AUC 皆未見顯著差異。各給藥條件下透析組 AUC 均低於對照組，組間差異不能當作併用效果。",
+          "pathways": [],
+          "measurements": {
+            "hemodialysis_n": 9.0,
+            "controls_n": 11.0,
+            "elemental_zinc_mg": 50.0,
+            "binder_g": 2.0,
+            "elemental_calcium_mg": 800.0,
+            "window_h": 2.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "calcium acetate",
+        "zinc gluconate"
+      ],
+      "pmid": "1739083",
+      "endpoint": "two hour area under the serum zinc increment curve with calcium acetate",
+      "locator": "abstract",
+      "source_sha256": "2a68e95aca7068bc2f9af1d7cf0387704503896663cac72c2d7473f2a3a16c9b",
+      "index_drug": "zinc gluconate",
+      "measured_entity": "physiologic_response",
+      "population": "血液透析 9 人、對照 11 人，同一研究口服葡萄糖酸鋅（元素鋅 50 mg），有或無同時給予磷結合劑，於 1、2 小時測血清鋅。磷結合劑 3 g（元素鈣 750 mg）。",
+      "limits": "量測血清鋅增量，不能當作原鹽濃度或長期鋅狀態。兩種鈣鹽共用研究及對照，元素鈣量不同。摘要未列 AUC 絕對值，不能估算等效性或建議錯開時數。"
+    },
+    {
+      "pair": [
+        "calcium carbonate",
+        "zinc gluconate"
+      ],
+      "pmid": "1739083",
+      "endpoint": "two hour area under the serum zinc increment curve with calcium carbonate",
+      "locator": "abstract",
+      "source_sha256": "2a68e95aca7068bc2f9af1d7cf0387704503896663cac72c2d7473f2a3a16c9b",
+      "index_drug": "zinc gluconate",
+      "measured_entity": "physiologic_response",
+      "population": "血液透析 9 人、對照 11 人，同一研究口服葡萄糖酸鋅（元素鋅 50 mg），有或無同時給予磷結合劑，於 1、2 小時測血清鋅。磷結合劑 2 g（元素鈣 800 mg）。",
+      "limits": "量測血清鋅增量，不能當作原鹽濃度或長期鋅狀態。兩種鈣鹽共用研究及對照，元素鈣量不同。摘要未列 AUC 絕對值，不能估算等效性或建議錯開時數。"
+    }
+  ]
+}

@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t11b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t13b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1308 and result["counts"] == {"endpoint": 9, "signal": 62}
+    assert result["pairs"] == 1313 and result["counts"] == {"endpoint": 9, "signal": 62}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5010,3 +5010,30 @@ async def test_t11_unverified_salts_offer_reading_only_without_resolving_the_pai
     assert unresolved["uncertainty"] == "unresolved"
     assert "30/28/22" in unresolved["claims"][0]["signals"][0]["contexts"]["28367286"]
     assert lookup("trazodone", partner="viloxazine")["resolution"] == "add_on_only"
+
+
+@pytest.mark.asyncio
+async def test_t13_zinc_challenge_distinguishes_binders_and_shared_cohort():
+    h = PharmacyHarness()
+    for partner, calcium, direction in [
+        ("calcium acetate", 750, "decreased"),
+        ("calcium carbonate", 800, "no_significant_change"),
+    ]:
+        for left, right in [("zinc gluconate", partner), (partner, "zinc gluconate")]:
+            reply = await h.query(
+                left, intent="interaction", context={"partner": right}
+            )
+            page = reply.data["provider_results"]["ddi-evidence"]
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            assert study["pmid"] == "1739083" and study["direction"] == direction
+            assert study["measurements"]["elemental_calcium_mg"] == calcium
+            assert study["measurements"]["window_h"] == 2
+            condition = study["study_condition"]
+            assert condition["index_drug"] == "zinc gluconate"
+            assert (
+                "共用研究" in condition["limits"] and not condition["clinical_transfer"]
+            )
+        assert not lookup("zinc sulfate", partner=partner)["claims"]
+    assert not lookup("d-penicillamine", partner="ferrous sulfate")["claims"]
+    assert not lookup("penicillamine", partner="probenecid")["claims"]
