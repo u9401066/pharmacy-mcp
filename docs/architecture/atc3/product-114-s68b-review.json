@@ -1,0 +1,37 @@
+{
+  "index_sha256": "35c84077e52b7d422f0435425fdae65f2689a8d85063f466c1628f9921039053",
+  "prior_sha256": "0af8ea2788523ed52ff9a79ecf382c3d759ab117731a5ec7f5b7166e84698a46",
+  "seats": {
+    "A10A-3": {
+      "route": "injection",
+      "next_step": "第 3 節僅皮下注射，第 7 與 11 節未匹配三個研究夥伴。不可外推至 Toujeo 300 IU/mL 或推論可混合注射。追查產品、濃度與試驗給藥途徑。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A10A-3": {
+      "code": "KC01011272",
+      "source_sha256s": [
+        "5374968ac3880f7cbb0c37c305c7e2097e68bd1b47baa26c470fdd924304073e"
+      ],
+      "studies": {
+        "22564116": {
+          "route": "subcutaneous",
+          "basis": "摘要明列皮下，混合或分開注射比較 lispro 血清濃度。"
+        },
+        "31050109": {
+          "route": "subcutaneous",
+          "basis": "日本試驗為 iGlarLixi 合劑單次皮下注射，不能沿用合劑強度。"
+        },
+        "21994424": {
+          "route": "unknown",
+          "basis": "PMC3220852 方法記載每晚注射 glargine，未確認皮下途徑、品牌及濃度。"
+        }
+      },
+      "injection_routes": [
+        "subcutaneous"
+      ],
+      "administration_sha256": "a8ff2630e5e691f6841956b8e7daac587bcb9de708d9e19fefc6fd71a16a6c6f"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s68b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s68-gl-acute": {
+      "query": "(insulin-glargine[tiab] OR Lantus[tiab]) AND (glibenclamide[tiab] OR glyburide[tiab] OR metformin[tiab] OR glipizide[tiab] OR glimepiride[tiab]) AND (double-blind[tiab] OR crossover[tiab] OR glucose-clamp[tiab] OR placebo-controlled[tiab] OR meal-test[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 38,
+      "pmids": [
+        "42251769",
+        "32621047",
+        "41167231",
+        "30679095",
+        "32616612",
+        "16842478",
+        "29989335",
+        "24574355",
+        "31608592",
+        "29473704",
+        "19755697",
+        "30393950",
+        "17298589",
+        "33035599",
+        "21994424",
+        "20494360",
+        "28294499",
+        "28483786",
+        "42498959",
+        "23522121",
+        "32960514",
+        "18158075",
+        "35802405",
+        "25820927",
+        "15823767",
+        "37732487",
+        "18087791",
+        "30298769",
+        "21138825",
+        "29110972",
+        "15787659"
+      ],
+      "total": 31,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21994424": {
+      "pmid": "21994424",
+      "title": "Effects of MK-0941, a novel glucokinase activator, on glycemic control in insulin-treated patients with type 2 diabetes.",
+      "year": "2011",
+      "doi": "10.2337/dc11-1200",
+      "abstract_sha256": "4630c98b143b948c6ef417e54f275cf292d04b131e32e1343919fe551c6bd4ca",
+      "pmcid": "PMC3220852"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "insulin glargine",
+        "mk-0941"
+      ],
+      "searches": [
+        "s68-gl-acute"
+      ],
+      "findings": [
+        {
+          "pmid": "21994424",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "hypoglycemia incidence with prandial MK-0941 versus placebo on stable insulin glargine",
+          "direction": "increased",
+          "observation": "587 人隨機雙盲試驗。第二型糖尿病患者穩定使用 insulin glargine，可合併 metformin。餐前每日三次分組加用 MK-0941 或安慰劑。部分劑量的低血糖發生率顯著較高。第 14 週血糖控制改善未維持至第 30 週。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 587.0,
+            "assigned_min_mg": 10.0,
+            "assigned_max_mg": 40.0,
+            "doses_daily": 3.0,
+            "primary_week": 14.0,
+            "followup_week": 30.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "insulin glargine",
+        "mk-0941"
+      ],
+      "pmid": "21994424",
+      "endpoint": "hypoglycemia incidence with prandial MK-0941 versus placebo on stable insulin glargine",
+      "locator": "abstract",
+      "source_sha256": "4630c98b143b948c6ef417e54f275cf292d04b131e32e1343919fe551c6bd4ca",
+      "index_drug": "insulin glargine",
+      "measured_entity": "physiologic_response",
+      "population": "第二型糖尿病患者，穩定使用 insulin glargine，部分合用 metformin。",
+      "limits": "MK-0941 為試驗性 glucokinase 活化劑。比較加藥效應，未設單用 MK-0941 組，不推定協同、藥動改變或各劑量皆顯著。"
+    }
+  ]
+}

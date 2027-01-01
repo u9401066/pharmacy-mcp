@@ -67,3 +67,24 @@ async def test_priority_drugs_match_frozen_research_and_keep_dispute():
                 if previous is not None:
                     assert page["claims"] == previous
                 previous = page["claims"]
+
+
+@pytest.mark.asyncio
+async def test_glargine_add_on_is_not_evidence_for_other_insulins():
+    harness = PharmacyHarness()
+    for q, p in (
+        ("insulin glargine", "mk-0941"),
+        ("mk-0941", "insulin glargine"),
+        ("insulin aspart", "mk-0941"),
+    ):
+        answer = await harness.query(q, intent="interaction", context={"partner": p})
+        page = answer.data["provider_results"]["ddi-evidence"]
+        if q == "insulin aspart":
+            assert "21994424" not in page["research"]
+            continue
+        assert set(page["research"]) == {"21994424"}
+        (study,) = page["claims"][0]["studies"]
+        assert study["measurements"]["randomized_n"] == 587
+        assert study["direction"] == "increased"
+        assert "metformin" in study["study_condition"]["population"]
+        assert "不推定協同" in study["study_condition"]["limits"]

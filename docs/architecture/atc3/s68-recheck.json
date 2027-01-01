@@ -1,0 +1,2751 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "sweep-114-s66b.json": "636eea0bb1550c992ffb4e4b6a4a3151cc4aa046a802ae5bc3a8f1c060ba4133",
+    "sweep-114-s68b.json": "5377a63fdec3314afef005f50a0ec96bb9ebf7e8f8306eaba13ddca2b19cd6bb",
+    "s68b-status.json": "d3642d22cd0be61696e5859912008d3761b0a00e88a08c9f492cc7e39d0c9d94"
+  },
+  "counts": {
+    "searches": 12,
+    "hits": 266,
+    "pmids": 257,
+    "version_conflicts": 0,
+    "repeated": 159,
+    "new": 98
+  },
+  "actions": {
+    "check_species": 66,
+    "inspect_control_and_endpoint": 83,
+    "quarantine": 1,
+    "read_other": 102,
+    "retrieve_abstract": 5
+  },
+  "records": {
+    "10566568": {
+      "previous": [
+        "s46-clot-cs",
+        "s66-bd-antifungal",
+        "s66-bd-enhance"
+      ],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "a4c76d11179bff728c839375f6a60dd0de823cbcd912190b2172e3eb3e619ed0"
+    },
+    "10599028": {
+      "previous": [
+        "s20-griseofulvin",
+        "s51-gris-horm",
+        "s57-gris-warf"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "ebcc4989c2bd08780e9ea57c6058d841593780f6f1b993c08360bf23eaceabfa"
+    },
+    "10928235": {
+      "previous": [
+        "s20-insulin-aspart",
+        "s32-aspart",
+        "s32-aspart-adj",
+        "s34-aspart",
+        "s41-aspart-gastric",
+        "s49-aspart-fiasp"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "e73911bcf4f73609b59c000995ce4d32feb38270447445ef004e4016e79ddbaf"
+    },
+    "11002867": {
+      "previous": [],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "97e7a9810fdd8fed941cc179ea830bf0bfd37273edb0c78ec64e367aeb58b646"
+    },
+    "11009049": {
+      "previous": [
+        "s40-follow-aspart"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "85efb944bc789b4f4da0456f66f3e632aff933184410a320f636736360c61e53"
+    },
+    "11038160": {
+      "previous": [
+        "s35-griseo-oral",
+        "s49-gris-ddi",
+        "s51-gris-barb",
+        "s52-gris-chal",
+        "s57-gris-warf",
+        "s60-griseo-abs"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "8b7df912a7c0f8c164526c9dd70c1d093e198daac2b9a4c355126635ad7807bb"
+    },
+    "11193005": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "1e291222a78defd7b937c3e282433eec81634187a5dce598bdf982e7a90fd08d"
+    },
+    "11264634": {
+      "previous": [
+        "G01A-1",
+        "r10-clotrimazole",
+        "s13-clotrimazole-oral",
+        "s15-clotrimazole-focus",
+        "s20-clotrimazole",
+        "s35-clotr-transplant",
+        "s40-follow-clotr-redo",
+        "s57-clot-clean"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "9e1ab91fdd0d4bdde7ff1f5cb4c262259736d3c3330de09dfcca5eb15ff25fb8"
+    },
+    "11353752": {
+      "previous": [
+        "s53-ch-17"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "79a26663d4d11d5c89a1a72ac7a9015e4534c9b5e95eb084eb6497db9a4f87f5"
+    },
+    "11549045": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "a0155c95442e91aa54b773f4608c620e50d5412657bf802e53973261bf07aff8"
+    },
+    "12196433": {
+      "previous": [
+        "s33-glargine-absorb",
+        "s35-glargine-clamp",
+        "s36-follow-glargine-clean",
+        "s40-follow-glargine",
+        "s41-glarg-met"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "6006a6615fbac00f059a1ecc5387035433d965a268c67fd48edb30dae55eebe4"
+    },
+    "12679339": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "4dcfcf6987b0afb82e09ef28dab52155b28c78f7ddf71e608bc81f712f05cc3b"
+    },
+    "1346997": {
+      "previous": [
+        "s34-clotrimazole",
+        "s35-clotr-transplant",
+        "s46-clot-sir",
+        "s53-ch-17"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "fbec7d90dd53815cc5f1d07f36761e3fe2040f98ce04a0b0838f5c1387d35f16"
+    },
+    "14570054": {
+      "previous": [],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "305bef40010f0a18f59f66fabcb97034dd6b527db99aafa136f7365fcaf0a6e0"
+    },
+    "14636634": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "9423b7abbfa34f0e3cea73eea98f1f54277146f26a5f393deb06ea69b6c6c682"
+    },
+    "1476509": {
+      "previous": [
+        "s49-gris-ddi",
+        "s53-gris",
+        "s57-gris-oc",
+        "s57-gris-warf",
+        "s60-gras-oral"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "retrieve_abstract",
+      "abstract_sha256": null
+    },
+    "15003943": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "823e1cf92b049b10286041c2bea169de9e957f212de7b8996a557571a23ecb39"
+    },
+    "15111514": {
+      "previous": [],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "96ab892a70d052d5f00274d75c440436b46f0c01cfe1ab12b33f24d48bd53b28"
+    },
+    "15251475": {
+      "previous": [
+        "s66-bd-enhance"
+      ],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "69cda599ae8f3052ddf747a85a7cb554f4ff53f386a2163215a49d026b972d5c"
+    },
+    "15787659": {
+      "previous": [
+        "s32-glargine-adj",
+        "s41-glarg-antibody",
+        "s41-glarg-met"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "508ad4e023a063add6d0ffa7c79857ad1ff2dfea4a0d648775e0b909cf19f7ec"
+    },
+    "15823767": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "0209b461305bffcd2d500821a7295abfcd4eb62ac10615307b9baf8ae37e6dc6"
+    },
+    "1607486": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "a2c132989350831102638a8a74d26052e7bcc1fec58aeca7a8034c3a47905e38"
+    },
+    "16235159": {
+      "previous": [
+        "s32-aspart-clamp",
+        "s40-follow-aspart"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "a180b036e8b3f12669d892513cd0d419d3d3b6256afb4db7313f0e5743c86efc"
+    },
+    "16309571": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "1458455c165a4ec3028534d8769b435874b6021b617fadc1f56467f39e70cf82"
+    },
+    "16322398": {
+      "previous": [],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "c21614bcbfe1b7c8514bf1db793b3d4b81469a66802a608711d0062f218a7c44"
+    },
+    "16563061": {
+      "previous": [
+        "s51-as-basal",
+        "s51-glarg-mix"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "2a0158cdc46847eacc49581159ffd78b60b685586b0ebbed959221d4ffcbd7b0"
+    },
+    "16596358": {
+      "previous": [
+        "s32-glargine-mix",
+        "s41-glarg-met",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s51-as-basal",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "45809b0aeb99f2bb9ad3dcccc7f3489b83bb741b21a44503e86a81eaab57f4dd"
+    },
+    "16720683": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "dbaa8376d73e29b43da3e3a0ee0a42e2a30c97f45c87cde31bc9021a534be680"
+    },
+    "16842478": {
+      "previous": [
+        "s41-glarg-met"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "1e94200d0a9f5d006df5fd7810ce09f499d6d12abac95aff19ac07f9ffb1eaf7"
+    },
+    "17026493": {
+      "previous": [
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "3de2b049139bc3d474db86fd8a00cd50433eb2f5a1a0d533d1442fbe9ecd454a"
+    },
+    "17034654": {
+      "previous": [
+        "s51-gris-food"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "5acbf4185bc816ee32d4114c89a35c15105d157cc40c47f506089ecc0b52792e"
+    },
+    "17082310": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "d377c497f21dd1fe8fb848535a25726f0e725da35680a8cf7909bc0060480fc1"
+    },
+    "17101742": {
+      "previous": [
+        "s51-clot-pd"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "91253f55a1c9beaf0293d83a814315a427df79e9b23de8756f294ee762c95f66"
+    },
+    "17160407": {
+      "previous": [
+        "s32-aspart",
+        "s33-aspart-meal",
+        "s46-asp-hypo",
+        "s53-mix-praml"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "5b25f405eb7d4b6c26597459dc7c2950ba1d6c79a1bf9dc24820d92b0f700f66"
+    },
+    "17298589": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "13e9e639a49c8636a46ca3320e64f22dfe8a15b6666d55ae1aafccbb39a4820a"
+    },
+    "17676386": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "e762e8d084febe44ee1c2afae68e0cbc08f8b1b4ca0ba5de3676957beab01d35"
+    },
+    "17697911": {
+      "previous": [
+        "s32-aspart-hyal",
+        "s35-aspart-clamp",
+        "s40-follow-aspart",
+        "s45-ins-mix",
+        "s49-aspart-mix"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "5ab83600ec63be37ec3fb44bde486a5769e107f1f7538c904cf42d9aecab0400"
+    },
+    "18057745": {
+      "previous": [
+        "s51-gris-food"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "29ec09fa28436446e2e684c982e3bfd5bfccb1088c3f8a3ced53f82d46edc378"
+    },
+    "18087791": {
+      "previous": [
+        "s23-aspart-pk",
+        "s41-aspart-gastric",
+        "s49-aspart-fiasp",
+        "s53-mix-praml"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "f4910ad87a7986b789f1b3cbae9146d13b014a266d516c9f80eed31d8c0b33a7"
+    },
+    "18158075": {
+      "previous": [
+        "s22-insulin-glargine",
+        "s37-follow-glargine",
+        "s46-glarg-hypo",
+        "s53-gla-pep"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "67c76d792f9caaf14531949ad8b1ee8dc26d3badffeee4109d03e042a6094586"
+    },
+    "18818142": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "d520bb6f35bff314ffbacfdf85381b426fc069d8ac68eab0e0ae15b93dbce73f"
+    },
+    "1901256": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "2b13e29c4d653557264a1c3fdd1f59bc4b4820a47353afe3bd037aa659469293"
+    },
+    "19175369": {
+      "previous": [
+        "s51-as-rapid"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "fb454551b407657dc172ea63767680f136103819758fee22d4785929398f7a64"
+    },
+    "19487640": {
+      "previous": [
+        "s32-glargine-mix",
+        "s35-aspart-clamp",
+        "s35-glargine-clamp",
+        "s36-follow-glargine-clean",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s51-as-basal",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "747ccf8d796be98adc7adc2a7bc149067161e017c38244d97fc8de71e594c355"
+    },
+    "19609394": {
+      "previous": [
+        "s57-gris-warf"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "4a8f38d1da23083b30a1e416a11d226fe7ac94727449034009725a2affb324df"
+    },
+    "19640369": {
+      "previous": [],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f4acfb9e35f1cd963d2ade859e91bc1a07fa8f50322d201c4dae86b8fa84880f"
+    },
+    "19667674": {
+      "previous": [
+        "s42-follow-glargine",
+        "s45-ins-glarg",
+        "s51-glarg-mix",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "c695ff007851d0818cac3193bbe9f64268accdf62f8abdafcfea47c78a8bc62e"
+    },
+    "1968382": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "d7e711cec51849899c141b5137503acf4f5dbd03f08da4fdae40665925998b85"
+    },
+    "19755697": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "2f45966be34b658102ff8ee23d80b69cf5efe75a1278ed2c53def293c302e350"
+    },
+    "19856107": {
+      "previous": [],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "80daf3519bab94217f986f5bbd4a32d7d438f52bf682f9baaeb1b3396e1d2078"
+    },
+    "19885148": {
+      "previous": [
+        "s51-glarg-mix"
+      ],
+      "current": [
+        "s68-as-nph",
+        "s68-gl-pk"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "fed5283905f6e198bd37b854f8eeffe815c33c40a0b54602a113f2d1fcfd23dd"
+    },
+    "19885177": {
+      "previous": [],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "20eb263d99425b7d435dc31848609102f61efec3e4acb398c86a0ddf802789de"
+    },
+    "19885242": {
+      "previous": [],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "4b4367f927d525483e385cf3a4772b1af5ae4fcba155d4f9344faf4d394e649e"
+    },
+    "19894270": {
+      "previous": [],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "0a8b139f2a08e0dcec11607b4a3d3780b2f036eb47822d5000b1d9563add27b8"
+    },
+    "20046665": {
+      "previous": [
+        "s51-glarg-mix"
+      ],
+      "current": [
+        "s68-as-nph",
+        "s68-gl-pk"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "982b0a4f1b41e2c27428f181c1f894ed60c6241436e3c04602629c02440431c6"
+    },
+    "20415689": {
+      "previous": [],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "5a45f504dc3e6b971c667002b05d6c5202dd10946efa92fd24507f2fa067a120"
+    },
+    "20429817": {
+      "previous": [
+        "s41-glarg-antibody",
+        "s45-ins-mix",
+        "s53-mix-asp",
+        "s53-mix-glarg"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f8513d3762be9362d5b6436bc1136fd88ea28e7601b709b2a3943bac85bf0905"
+    },
+    "20463411": {
+      "previous": [
+        "s33-aspart-meal",
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s46-glarg-hypo",
+        "s49-aspart-fiasp",
+        "s53-mix-praml"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "d9c237ce3f23253104747ccb821c58b6631530362feb3dc00ddc063376522539"
+    },
+    "20494360": {
+      "previous": [
+        "s37-follow-glargine",
+        "s53-gla-pep"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "6bc147a7483f97816cff3766603c0ab46abfa7b5a09c83cd44dc17cb5cdf1265"
+    },
+    "20698569": {
+      "previous": [
+        "s29-danazol-pk",
+        "s49-gris-ddi",
+        "s60-gras-oral"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "957c6274907dba49828ad69051cfc733cdc2afdd8b4ba74cfb910ee6aef941b6"
+    },
+    "20732033": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "39a0e5e86de0038dbb3f8256de17a59af414ff62585f290f68057340b2e262a9"
+    },
+    "21138825": {
+      "previous": [
+        "s32-glargine-exenatide",
+        "s46-glarg-hypo"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "e54e4819d4aca51a82a79a435bd2ea90f50ae311090e76b291611d6f22513318"
+    },
+    "2121384": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "874f2e93543c9e23f29a3cca061d1bfa6b27d31a827d59362d1fdb12893402f9"
+    },
+    "21256961": {
+      "previous": [],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "9174739b1415cf7b91609617766e06cf6a51f628ef477be578d4bc165a1829f5"
+    },
+    "21382289": {
+      "previous": [
+        "s35-griseo-oral",
+        "s49-gris-ddi",
+        "s60-gras-oral"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "d06f228fa9128b56fed137deeb4e8f2b2a1d4ace860d0343361a5d055d521358"
+    },
+    "21437090": {
+      "previous": [
+        "s20-insulin-glargine",
+        "s51-glarg-txt"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "b2ba6398ba86ebd1cbf7a8823a9a88dbbc38cacc205cb34d53c00fdcd8194426"
+    },
+    "21481195": {
+      "previous": [
+        "s32-aspart",
+        "s34-aspart",
+        "s41-aspart-gastric",
+        "s41-aspart-hypo",
+        "s49-aspart-fiasp",
+        "s49-aspart-gcg",
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "6f8f227e8274feee76c756db6f7285ace18c769d82e344cd7bc56a1d7aaf48c8"
+    },
+    "21682097": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "de9953c0694ec74ba60cf2d8d2fef3030dabb1e6251a336cd154fcd6765dbdea"
+    },
+    "21994424": {
+      "previous": [
+        "s32-glargine-adj"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "4630c98b143b948c6ef417e54f275cf292d04b131e32e1343919fe551c6bd4ca"
+    },
+    "22047066": {
+      "previous": [
+        "s35-griseo-oral"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "855b7a820fcafc52aff05e53d1e9773e00180407fa4b45ef7386fe6f00b6a4f1"
+    },
+    "22118031": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "eab6a0651e950befaed1c6256dec1a9502ddb87fc9b9e5084f26e84a30ed2719"
+    },
+    "22130790": {
+      "previous": [
+        "s37-griseo-sol",
+        "s41-grise-abs"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "23d97e5066b9f9375d454393c6d8d5f31d24fc2ddb078d6db41e6028915d2105"
+    },
+    "22545405": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e93f9d54becbfe9f16a3645e7a1863b3a7bcc3ac203577cda154999fc14cb438"
+    },
+    "22826635": {
+      "previous": [],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "57c4db8509482b5faeba01c9b7f4b621ce323745c70fbdb507a3de266dbfa4a5"
+    },
+    "22988932": {
+      "previous": [],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "9ea34710122b8eb89afcdfef847230f33b171585a0b1b483145b480804cdb8c8"
+    },
+    "23357739": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "1c76b6f28573590eb85e776157ae5e8ed37b1cd14e71947e43017449032d3135"
+    },
+    "23522121": {
+      "previous": [
+        "s37-follow-glargine",
+        "s46-glarg-hypo",
+        "s46-glarg-sita"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "66fc89b480ca56052e8855c50eed38dc9041ea33501fc443ce95435e969eed0d"
+    },
+    "23667566": {
+      "previous": [
+        "s37-follow-clotr"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "8b394c047009cc8f9d8f119d1ea04239d29f855f20f064e37ec3b08ddc81cfa4"
+    },
+    "23748521": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "7b4a68496cf8b9235783b6e4b9da9d86ffccea8de5a484d567747862d263639f"
+    },
+    "23825925": {
+      "previous": [],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "8eaf70ff977469bbb8cab50e49ae1cfc5adcb117748dbf24fc560a30befbc433"
+    },
+    "23872224": {
+      "previous": [],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e245388564d3917a0bea72c15624beccfcd962b494ecfe8a5c5593fcbc94a24e"
+    },
+    "23997930": {
+      "previous": [
+        "s51-as-basal",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "6a80497828796ecc04af003eda3d82c9e92d0360adbf8224dd1e2b9f5c8d75d3"
+    },
+    "24392996": {
+      "previous": [
+        "s51-glarg-mix"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "732539d17761da9fa0c263efe4866a31573aeecbdc59fc437ab29e08fde66949"
+    },
+    "24443830": {
+      "previous": [
+        "s15-insulin-aspart-joint",
+        "s35-prandial-clean"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "ee0f8ec3fb0c9f8384589487dc94b74491a1ef74c8b6d28bd5f88b6ea094d55a"
+    },
+    "24574355": {
+      "previous": [
+        "s49-glarg-gly2"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "6b714dc03e63aca3623413949388d9998c6027520ce6fb34f31146a5d66e3749"
+    },
+    "24823873": {
+      "previous": [
+        "s46-asp-hypo",
+        "s53-gla-pep",
+        "s53-mix-praml"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "705644ab3ab5f6a3ff168354103eb3f44764073dec419a1638f75695e20698a8"
+    },
+    "24888255": {
+      "previous": [
+        "s24-insulin-aspart",
+        "s51-as-deglu"
+      ],
+      "current": [
+        "s68-as-mix"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "1eb336b572e0dd185e10321c230ca26596f67bbd378f1361f3677d2a5fa02436"
+    },
+    "25011946": {
+      "previous": [
+        "s46-glarg-hypo",
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "6f2334f6e05cae1486ac5ef40246422e1777c38a029b0e80d5ec1ff478e2a3b5"
+    },
+    "25168883": {
+      "previous": [
+        "s46-glarg-hypo",
+        "s49-glarg-gcg",
+        "s49-glarg-gly2"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "584e3e39f7a463cc896d97e788631decc5bc4d308041be397b4baf05f45d1d42"
+    },
+    "25330627": {
+      "previous": [
+        "s32-glargine"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e0715c479c9b63f3e14b96f157de3e78ade968f73acb4f9f5ae76a86f7b07887"
+    },
+    "25386744": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "1e439a9b1b122cbc2b8020ed23755cd15facb86610f76a5e115d0c25eaf7c13d"
+    },
+    "25444841": {
+      "previous": [
+        "s52-cin-ant"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f5d37d6df050b538b0d4590fbe3d321a09906ce33cc5add98a52c6aa0e9c6e9c"
+    },
+    "25772444": {
+      "previous": [
+        "s24-insulin-aspart",
+        "s33-aspart-degludec",
+        "s35-aspart-clamp",
+        "s40-follow-aspart",
+        "s42-follow-aspart",
+        "s45-ins-mix",
+        "s49-aspart-ph",
+        "s51-as-deglu",
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-as-mix"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "f3c747129c1c86ed9460256438dc52b0e5187dc24815512fff65f131f05be59d"
+    },
+    "25774989": {
+      "previous": [
+        "s60-griseo-abs"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e49aaa4ea2382e93b05ae2df281de9c832e9424068aaeeda1a176b313037c04d"
+    },
+    "25820927": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute",
+        "s68-gl-fixed"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "8d362b4e9914e9288fd626eaff0d1e5d1d4fe5f1adee2a851ff1ff41672b53be"
+    },
+    "2586198": {
+      "previous": [
+        "s35-griseo-oral",
+        "s51-gris-horm",
+        "s60-griseo-abs"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "481fa37c1ccb804601b3003dcbdec0788818eaf899e4cc322e9f21921c96bfd6"
+    },
+    "26040302": {
+      "previous": [],
+      "current": [
+        "s68-gl-fixed"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "568d24c64360ccfd1437a55698268573fa58afa7e02b7389dd98b0329fbcbab4"
+    },
+    "26088815": {
+      "previous": [
+        "s33-aspart-degludec",
+        "s35-aspart-clamp",
+        "s40-follow-aspart",
+        "s42-follow-aspart",
+        "s45-ins-mix",
+        "s49-aspart-hypo",
+        "s49-aspart-ph",
+        "s51-as-deglu",
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-as-mix"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "75a8a6801dd3ddd57e610f78c47f35b8b8b8380892993803713043d6f65efc22"
+    },
+    "26089386": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "8aa104b01c57d928e51b5e40ebf122d39d99948342d4f434a48d3c861e3ee808"
+    },
+    "26485621": {
+      "previous": [
+        "s32-aspart-delivery",
+        "s33-aspart-infusion",
+        "s35-prandial-clean",
+        "s46-asp-pump",
+        "s49-aspart-ph"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "61cc0b2c07a04d976701d4a75161bc88b5efc262afeeaba115b02b01176e615f"
+    },
+    "26582052": {
+      "previous": [
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "93dbe12bd8f618bc17d270c06bbba1beef78f1f424e8b1bbe774ecfd2cd5f34f"
+    },
+    "26717202": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "8039a464fc17b303838a7069a5cbe1773bc0a3a5a78efb7373b5b8cf52bddff6"
+    },
+    "27181070": {
+      "previous": [
+        "s24-insulin-aspart",
+        "s33-aspart-degludec",
+        "s35-aspart-clamp",
+        "s40-follow-aspart",
+        "s42-follow-aspart",
+        "s45-ins-mix",
+        "s49-aspart-ph",
+        "s51-as-deglu",
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-as-mix"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "70582449fcf6b515cdf46b2ed1ca8259acdaa4e3cebfc658f06fc638f0d8ca1c"
+    },
+    "27329674": {
+      "previous": [],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "7c6feae6ddb1d6327c56c8109db3dd2b69116b86e5b16b5f536c411d98ce8b89"
+    },
+    "27429295": {
+      "previous": [
+        "s37-griseo-sol"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "b4fc7c0c6ae5ad8b7487dc8c62e3dffc670e460b53394d1c29d305b60fd964f5"
+    },
+    "2788775": {
+      "previous": [
+        "s50-bif",
+        "s53-ch-17"
+      ],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "61a7b9ff742aa9e986f3df581f0b78d040651c657f652e7ecc7cb102f18030da"
+    },
+    "27888561": {
+      "previous": [
+        "s35-glargine-clamp"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "92eafc94106434c4ca7669cfe68a388b4cf72fe5d6a1bb8c499582751f5ffef2"
+    },
+    "28294499": {
+      "previous": [
+        "s37-follow-glargine"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "cc157b3dc09ec65dd7128a16010f1e0db5604fef41aaf009733b00f19197d749"
+    },
+    "28345162": {
+      "previous": [
+        "s22-insulin-glargine",
+        "s37-follow-glargine",
+        "s53-glu-gla"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e473c9b2593fef7553c9300afa97415c25b6e929a61602c9757723685faec6e6"
+    },
+    "28394405": {
+      "previous": [
+        "s20-insulin-glargine",
+        "s32-glargine-mix",
+        "s42-follow-glargine",
+        "s51-glarg-mix2"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "cbdcef8631f9895b6a72aa6c83b4e41c522bf286f3cd7092efe2324157ac00f2"
+    },
+    "28483786": {
+      "previous": [
+        "s20-insulin-aspart",
+        "s33-aspart-meal",
+        "s34-aspart",
+        "s51-aspart-prim"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "968584176171fada7ddf43ad60f924cbfbe9015f95613c1fd64d6e5ef33b44de"
+    },
+    "28483956": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "d9f2fc00a7ea53238bc49c960c55dc75c5a9da3d3f9bdd8ec787bf5fda1cd148"
+    },
+    "28523483": {
+      "previous": [
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-add",
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "c4cbcc844b4187441bf06bea2a6cacc438b64d095e3167fd982a8bc0c431cc7c"
+    },
+    "28589542": {
+      "previous": [
+        "s46-glarg-hypo",
+        "s46-glarg-sita",
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "53af6b01682555ca21fecc635bee0544724b37537031c94822bf6ed8fda131f3"
+    },
+    "2863355": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "1cc410b5085863515eaa4506eadc7bb971d74c417f71d00ccd278a05ecfc36ba"
+    },
+    "2886308": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "bba16f34865178985ec3dd46e59f34ee99289e420e0cf63b2fbe39abbbdf8e9f"
+    },
+    "28912879": {
+      "previous": [
+        "s51-as-dia"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "7ccce68ecb0327b52f9971d34b89b02be414214309c29aee3a85fddde8ca75f5"
+    },
+    "28980914": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "69a8d68e848839c776c19f11f543b5616b19b2dadc200206b1d6d966c2457938"
+    },
+    "29104068": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "448df0c28f4adc9b0511b61e7fa069c5d89cfa2d2a425c2ac6ad0c87dd1fae93"
+    },
+    "29110972": {
+      "previous": [
+        "s37-follow-glargine"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e907d109a5dbfb0afd6a9687c667215d29b1a6c9748b377529ca443d162ade73"
+    },
+    "29118986": {
+      "previous": [
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f46dfe26e41387249e5a36698cc53ddd3a04614464978c530be8f3f59a1d5fa5"
+    },
+    "29159123": {
+      "previous": [
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "6e82dc79193ac05879fa474ca72835196f3aee98c78f588c52d3b5b7a6839553"
+    },
+    "29371396": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "1d59f1262a7884a9818cc0848edf43095292b25da241a524695e5e41aa74c7a4"
+    },
+    "2943133": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "7f382d03319667ab3fde5b4e7a1b1e20b1ce4ff20390d893c4e8ba374e350343"
+    },
+    "29473704": {
+      "previous": [
+        "s23-insulin-glargine",
+        "s32-glargine-exenatide",
+        "s37-follow-glargine",
+        "s53-gla-pep"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "73bcaccfc73afb5ce9623e04ff52a16510cbc24fbd33eb64c39cb7b49d679afe"
+    },
+    "29483185": {
+      "previous": [
+        "s20-insulin-aspart",
+        "s33-aspart-meal",
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s49-aspart-ph"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "ed54b142010887c09ac11d10292652c57ba360a6dd98b1adf586f4d7da58a86b"
+    },
+    "29610159": {
+      "previous": [],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e4b283f55fe56d98dcb4ca7991d359f10d427bf553c7ab31e81881bae73a3664"
+    },
+    "29674392": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "ff829a707086eb05caf1975a87d7517910b5259077bcbb00c251152d25e0f0a8"
+    },
+    "29797389": {
+      "previous": [],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "8a84ba8f5819cfa1fbe30803f91df84e0c71eb91b2823395afd56772929dc937"
+    },
+    "29910024": {
+      "previous": [],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "928a5c415e9f30eb3e5ee7f00b39b1430c2b47f37649a4db78d5296327193a0d"
+    },
+    "29989335": {
+      "previous": [
+        "s41-glarg-met",
+        "s51-glarg-txt"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "6738eca4963db84962e52e36e50639845fde7d9109f7973ccce4c4bbd86cce3f"
+    },
+    "29991575": {
+      "previous": [
+        "s36-follow-clotr",
+        "s37-follow-clotr"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "6d193f57b84504495c727458df4b986f7fe2b7b29ea986cc55a4e00bfcb02ea3"
+    },
+    "30120865": {
+      "previous": [
+        "G01A-1",
+        "L04A-0",
+        "q3-title-tacrolimus",
+        "s13-clotrimazole-oral",
+        "s15-clotrimazole-focus",
+        "s18-clotrimazole",
+        "s20-clotrimazole",
+        "s23-clotrimazole",
+        "s26-clotrimazole",
+        "s42-follow-clotr-redo",
+        "s57-clot-clean"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "quarantine",
+      "abstract_sha256": null
+    },
+    "30298769": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "48750adcb4acdd55f983212a06b7244b31b83adfef59bf30b956e9c4847a699e"
+    },
+    "30308134": {
+      "previous": [
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s46-asp-hypo",
+        "s49-aspart-gcg",
+        "s53-ch-22",
+        "s53-glu-asp"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "ebb1d79e48d418d1a9e5709c4321e070bbb9b052154458fd01eb92ed9f67de72"
+    },
+    "30353743": {
+      "previous": [],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "ca46c8568a02c9d29e93650457b24400f13ff3a59411edd466d0860486d4e9e5"
+    },
+    "30383495": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "f0f099ec538d0c3787c78421d9816ab82c1e91eb600be4541fcb361e21053c25"
+    },
+    "30393950": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "dc9757bae0d7b6220fe34382aa348640a1d5cd3d4a937a45682ed045f8643e39"
+    },
+    "30421545": {
+      "previous": [
+        "s20-insulin-glargine"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "9ce23657fe1f0d9b02d398fa4101ac6309821c8ff5a09eb57db0a5b2b2aea3c6"
+    },
+    "30621663": {
+      "previous": [
+        "s35-prandial-clean",
+        "s46-asp-hypo"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "4b531756cf2bcca807216a28852e0eed5e7308581a24f1387dacb390088939bf"
+    },
+    "30644328": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "17436500cc2dc5dcddae3940b2bde12aa78b7369fc725d9f7bb74fd4e45a1d33"
+    },
+    "30679095": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "ec5bd53a95b9860075546a94a30ec6800d560549e1a31aad08f4518b56d7c6f4"
+    },
+    "30754123": {
+      "previous": [],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "d2f4c92b455f686db98b2a44850a0e191e70fbe6a3bfd3f7571c7d87aaa78435"
+    },
+    "30957549": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "57e93f7ed12e15b6b2f51e5ac95a7c3593cc5cbb9fc8d7608e6c38a713c985c7"
+    },
+    "30998907": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "8dc5b1555ccd3eab002e2c7e7fb0f997350a07da67452195554d2c724d1a0f9f"
+    },
+    "31228090": {
+      "previous": [],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "275646c6cc4cf978eb1947bf01fed4a1d5c3f17d06e4187cc6330efbb81a08b2"
+    },
+    "31385425": {
+      "previous": [
+        "s35-prandial-clean"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "6ecf60f0326ec8f7e8183e05624eef02d6acdc60bd26bdd47184fd12712c5ad0"
+    },
+    "31415908": {
+      "previous": [
+        "s32-glargine-adj",
+        "s37-follow-glargine"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "4f4d5b6998bc0b30838b39df641d221ea29f991e16a6a95ee5236c0710e3c74b"
+    },
+    "31423722": {
+      "previous": [
+        "s20-insulin-glargine"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "9f7bdb40023c40a3acdd42e783f269fd2d30a581af57d715a5f7d9e6e70e120a"
+    },
+    "31600728": {
+      "previous": [
+        "s20-insulin-aspart",
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "89d64a32f2ca90ff6ef09c94f6fa3bb2e2b99c8d2cfd6283b0d68497d088bbf9"
+    },
+    "31608592": {
+      "previous": [
+        "s41-glarg-met"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "af5372078d8cf525f71c295d09c19684cec4813aa33c3c29b0dd405157aa671f"
+    },
+    "31654150": {
+      "previous": [
+        "G01A-1",
+        "r10-clotrimazole",
+        "s13-clotrimazole-oral",
+        "s15-clotrimazole-focus",
+        "s20-clotrimazole",
+        "s23-clotrimazole",
+        "s26-clotrimazole",
+        "s35-clotr-transplant",
+        "s40-follow-clotr-redo",
+        "s57-clot-clean"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "c823dec7123303e6d40d6fd1dc90a938328472ebd323dbf720259ed00e14f9e6"
+    },
+    "31705547": {
+      "previous": [
+        "s35-prandial-clean"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "12e6282d249808ed9d8c179f14df213aab417979932174964ed06b319831ef8c"
+    },
+    "31729813": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "8aa7ef87b5fc8d341c0c1bef0ed8fe6286f9a1ea4ec01066cde0f5c8232aaf54"
+    },
+    "31742113": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "540206acdf01a635cf93dc107c24b03540c51ef7841fafcd3cf3ac0064f2f029"
+    },
+    "31856636": {
+      "previous": [
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s49-aspart-ph"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "4affdeb71e1f10a075d518559f04ba03ef5d33a9299394e88f281f567df50075"
+    },
+    "31955491": {
+      "previous": [
+        "s23-insulin-glargine",
+        "s53-gla-pep"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "0471f35d71f1b6b2d073406f18598e48cd1ba3c9da5875726c4fecebb3a1bc00"
+    },
+    "32107930": {
+      "previous": [
+        "s20-insulin-aspart",
+        "s35-prandial-clean",
+        "s46-asp-hypo"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "b3d50940c1cab7253d2374c24c85c10cc3c5d9966e8a314178b834bfa706fc0c"
+    },
+    "32291880": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "cb067e0860558f20b27f32d3a86e5b4fda6fb498948d6d3e212c3714db508d3e"
+    },
+    "32292075": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "2886de0d36c1168aa547009dfc0134b81598a9123cd9109ef2d4385c3dbe9ba3"
+    },
+    "3254827": {
+      "previous": [
+        "s40-follow-clotr-redo",
+        "s46-clot-cs"
+      ],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "da40f60c96acddcff77d433820a7425bf7281ebc37fed1a92aef035516f16c5e"
+    },
+    "32567433": {
+      "previous": [
+        "s23-insulin-glargine",
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "d91b378281a5177e4c54b613cde6771a0f6c4ee24ee42a7857a3fc9b593a529d"
+    },
+    "32595277": {
+      "previous": [],
+      "current": [
+        "s68-gl-fixed"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "9c9a69c98515260588bdb2fdd33ea4a87e09ca143d273dd043193369053d6d95"
+    },
+    "32616612": {
+      "previous": [
+        "s32-glargine-food"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "ee2588f04374c8bd751e9fdae201f5af912dbef68bf662e782b14a7a91bf5876"
+    },
+    "32621047": {
+      "previous": [
+        "s36-follow-glargine-clean"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "b3859c15764506063fd835bbb82c76b49453e347156090ceb013931cde6452e5"
+    },
+    "32839127": {
+      "previous": [
+        "s41-aspart-hypo",
+        "s49-aspart-gcg",
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-add",
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "4ded62b1a66c96f8530b25359a8abf87c31f3efd1cfd7068a93fb598f8cc0f1c"
+    },
+    "32856226": {
+      "previous": [],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "698029b99d2024e46ba74ab7585c6a05008e795418fb99e4e9b97994dbcc0489"
+    },
+    "32960514": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "08135c30864798875223466833cdf1a1462b736e2c9be03c946075a234d7f8a4"
+    },
+    "33035599": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e4250904a779cc5b69e3b158f95fe0557d17ac810b6276b522d0a2c0e49e804c"
+    },
+    "33230602": {
+      "previous": [
+        "s52-cin-ant"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f9732a1e664d9aefe9fe6b8f402ee1b1d3813c31338ef509c4d38122b6bf5f0f"
+    },
+    "33444161": {
+      "previous": [
+        "s33-glargine",
+        "s36-follow-glargine-clean",
+        "s41-glarg-met",
+        "s45-ins-spread",
+        "s49-glarg-gcg",
+        "s53-glu-gla"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "967aea98598fde3a938991186d245aafbbdd05b73ce9733bfc18b5f168d548b4"
+    },
+    "33449875": {
+      "previous": [
+        "s51-clot-pd"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "b8e110353b73e72514bd9f70ce70257d29539ef344b770b2d28727813e7dd96c"
+    },
+    "33483021": {
+      "previous": [],
+      "current": [
+        "s68-gr-abs",
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "4eb2e1d488ef516b0f7a1d97424c9979d9dc98ba7e42d2b117a26924c9e8d4b3"
+    },
+    "33827426": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "2780a17ef9ffbe63bdf1752f46f4fc7cb777bcb214f757f889a56d0dfacd345f"
+    },
+    "33968511": {
+      "previous": [],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f00785630ed17e27a2cb0eef226d0b626c421d870b4925bc810b2c79d49e4d22"
+    },
+    "34062583": {
+      "previous": [
+        "s35-prandial-clean",
+        "s37-follow-aspart",
+        "s41-aspart-hypo",
+        "s46-asp-hypo",
+        "s49-aspart-fiasp",
+        "s49-aspart-gcg",
+        "s53-ch-22",
+        "s53-glu-asp"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "aa632b2fc18f841d395eba3849c35a5664c075f0c552c85d00b728473421a65a"
+    },
+    "34255900": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "99902a846fc42a6e2df0aecbe0349f7935d1a35592d1c47c726f502813c9fa7f"
+    },
+    "34580055": {
+      "previous": [
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s32-aspart-adj",
+        "s33-aspart-co",
+        "s33-aspart-infusion",
+        "s35-prandial-clean",
+        "s37-follow-aspart",
+        "s41-aspart-gastric",
+        "s49-aspart-pram",
+        "s51-as-pram",
+        "s51-aspart-prim",
+        "s53-mix-praml"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "78f92bf28681a8d074d3ebf932185d402665dd6875e63d598f8137713e90f3dc"
+    },
+    "34625598": {
+      "previous": [
+        "s23-insulin-glargine"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e316759d11ff4cee212855f3d8b7bf5cb0323ef0186bdaeba3f53f2fb265df8a"
+    },
+    "34637072": {
+      "previous": [],
+      "current": [
+        "s68-as-mix"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "93087ab2cd6aebe342462bf5e6310adc0ffb5d15658583061d7545ae82a96b04"
+    },
+    "34641742": {
+      "previous": [
+        "s49-glarg-gcg",
+        "s51-glarg-txt"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "6c8bd7748eeb0e923b41d32aaada4507f9fde87279fd7d56ad412027414511b8"
+    },
+    "34755955": {
+      "previous": [
+        "s17-clotrimazole-kinetics",
+        "s46-clot-cs",
+        "s66-bd-enhance",
+        "s66-bd-irrit"
+      ],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "bb4edc0ad6b3b43eabea33867f65c7b3a6648fe6b0bf572b055f4d88555759b7"
+    },
+    "34982214": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "aede66d8c5c34c47d801837d0041f6dcb8ab125f1f14026c5e3d47a013784d30"
+    },
+    "35095764": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "9b96b31547ece5ea93bf1258a6aaadef8ab5389c0c31fb2d7315a7f21b2c1547"
+    },
+    "35320591": {
+      "previous": [
+        "s32-aspart-clamp"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "d43a42a3d9fff396c15f182ce974c77f8f6bd0885f98f8023e2b521c0c0bc9ca"
+    },
+    "35367356": {
+      "previous": [
+        "s51-gris-food"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "98a68d10266858da506e0b882ddc366792261d7e453705bfccfffd5fe6768384"
+    },
+    "35403949": {
+      "previous": [
+        "s35-prandial-clean",
+        "s41-aspart-gastric"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "6eeda8f21d69394f622f21e181f110cea10c7609f20dbc04a4b28daabf7885c0"
+    },
+    "35752730": {
+      "previous": [
+        "s20-insulin-aspart",
+        "s23-insulin-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s45-ins-mix",
+        "s49-aspart-gcg",
+        "s49-aspart-ph",
+        "s51-as-deglu",
+        "s53-ch-22",
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "ffca930701d5aa48b5356a071cd0c7656d9b13cd083f601b9add4b895ed69d43"
+    },
+    "35802405": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "0fd158b2c50e44eef21db6b049d778fd41ffdbb923cda4e01e35ca5201d00582"
+    },
+    "36129996": {
+      "previous": [
+        "s46-glarg-sita",
+        "s49-glarg-gcg",
+        "s49-glarg-gly2"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e46871b612717c430f8db4b54cab28bbe3b8a4deaea0c6c5d1ba26266b576091"
+    },
+    "36309941": {
+      "previous": [
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s49-aspart-gcg",
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "fa0d12eb42dfe0b22dac9f5270dab66165fd05e0ebbb0b2f062be6cc47e22563"
+    },
+    "36633505": {
+      "previous": [
+        "s15-joint-insulin",
+        "s20-insulin-aspart",
+        "s23-aspart-pk",
+        "s23-insulin-aspart",
+        "s24-insulin-aspart",
+        "s32-aspart",
+        "s32-aspart-clamp",
+        "s33-aspart-co",
+        "s34-aspart",
+        "s35-prandial-clean",
+        "s40-follow-aspart",
+        "s41-aspart-gastric",
+        "s42-follow-aspart",
+        "s45-ins-pram",
+        "s49-aspart-pram",
+        "s51-as-pram",
+        "s53-mix-praml"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "a878524a2fe5a21a4d4d8632602f90296002d6d369531eff855fb090988be226"
+    },
+    "36734462": {
+      "previous": [
+        "s52-aspart-chal",
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "b436b31034f4c4fc31931adbf107a1c06f73a420544fe79c1932291a06ca9dbe"
+    },
+    "36892113": {
+      "previous": [
+        "s35-griseo-oral",
+        "s51-gris-food"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "686e8f687ffc9edf05d15efd0db628664d3c8f764a29a5a7748f2ace3864c280"
+    },
+    "3698827": {
+      "previous": [
+        "D01B-1",
+        "s11-griseofulvin",
+        "s13-griseofulvin",
+        "s15-griseofulvin",
+        "s17-griseofulvin",
+        "s18-griseofulvin",
+        "s20-griseofulvin",
+        "s29-griseofulvin",
+        "s41-grise-met",
+        "s49-gris-ddi",
+        "s51-gris-horm",
+        "s57-gris-warf",
+        "supp-warfarin"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "0600407d66bf6bcc718ae6fdc34478763c2e0778c4d74686208f8b30a90fa348"
+    },
+    "37255793": {
+      "previous": [
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "62dd3d8ae317321c60214926f712577c3a748b403c44ea679d58c7f087cd3ef4"
+    },
+    "3755152": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "cc17c1486975bfda91534663f8cb0dcfc63476b7658c046c40200d13d5f473dc"
+    },
+    "37602701": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "841d02ef9b17beab64e6370516466522fba33a244d9d8b72b54760afb52a42f9"
+    },
+    "37732487": {
+      "previous": [
+        "s37-follow-glargine"
+      ],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "d0ce413fce50b0ae0f274a58fe83db956f3b90c9296ba7df64cc713988ec50cb"
+    },
+    "37735841": {
+      "previous": [
+        "s32-glargine-mix",
+        "s35-aspart-clamp",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s51-as-basal",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "0c92782b04244e5ce73796cc9bf4ef92df30afd9d2a227bf2208d0c7afdbdb1c"
+    },
+    "37786396": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "478036d014cc44921801e3320a4ef221d9b454ac4928f1876951b13a70e443e2"
+    },
+    "38088483": {
+      "previous": [
+        "s41-aspart-hypo",
+        "s49-aspart-gcg",
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "9db805498e73dbe628ae723587ca4c7c1d4903066d4916c20a42c72fc7d82fc3"
+    },
+    "38379002": {
+      "previous": [
+        "s20-insulin-glargine",
+        "s32-glargine-mix",
+        "s35-aspart-clamp",
+        "s35-glargine-clamp",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s51-as-basal",
+        "s53-ch-23",
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "a9c676f6f709e8c96ded94d6044e60e823c75661af7a63950f00a439fc55cf40"
+    },
+    "38420944": {
+      "previous": [
+        "s32-glargine-mix",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "7afdedfae75cbdb7d18a4bb28d166bd71997d307cc20a444ab0cc56d3ce88893"
+    },
+    "38511103": {
+      "previous": [
+        "s23-insulin-aspart"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "c48772c354a26bb2d0d7ab9a1d74e91e7a88732116486f267792d95a3643d02d"
+    },
+    "38694966": {
+      "previous": [
+        "s51-gris-horm",
+        "s57-gris-warf"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "a0cf317341656483b59e244f56b8fbce7519ad80b8d6c1df37a7175112bf9c3f"
+    },
+    "38906614": {
+      "previous": [
+        "s15-insulin-aspart-joint",
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s32-aspart-adj",
+        "s33-aspart-co",
+        "s34-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-gastric",
+        "s49-aspart-pram",
+        "s51-as-pram",
+        "s53-mix-praml"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "bf482bcd241487d1f65b639eab2998cafea982cf003debffe9b30040aba4e48c"
+    },
+    "38922731": {
+      "previous": [
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s49-aspart-fiasp",
+        "s49-aspart-gcg",
+        "s49-aspart-ph",
+        "s53-ch-22"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "3a842133aef36ed7d250a98761a30a541144eef3b1a1b490acdb26dc452a10c0"
+    },
+    "3906675": {
+      "previous": [
+        "s41-clot-inflammation",
+        "s46-clot-cs"
+      ],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "55d65456d2ec156b760f5ec0293ecc222418731b9a1ad2486016de7dd9191b42"
+    },
+    "39176657": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "a6e4fa5beff158d29054540bfb4a07a9a9740da5079b041fa38d98d5508d2f64"
+    },
+    "39665530": {
+      "previous": [
+        "s32-glargine-mix",
+        "s33-glargine",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s53-ch-23",
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "a2aa7e43dc4b9de97feeee12b73597ccb6b459eba732d78c09e81164671b7413"
+    },
+    "39703112": {
+      "previous": [
+        "s23-insulin-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s45-ins-mix",
+        "s49-aspart-gcg",
+        "s51-as-deglu",
+        "s53-ch-22",
+        "s53-mix-asp"
+      ],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "b4526d9ea5c57359b56fbae7b2425ac2a6192746fca7483e6314305bc81b6687"
+    },
+    "39874625": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "41908131b502aa14088f5f6c83588db59270aa9b7f6b72ac41a684e29d885621"
+    },
+    "39923852": {
+      "previous": [
+        "s42-follow-aspart"
+      ],
+      "current": [
+        "s68-as-nph"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "ef9f36d8a017c6d4d1e493160c1a54dd34b48449df886fdbbe7b2dc4221b54fd"
+    },
+    "39930729": {
+      "previous": [
+        "s40-follow-aspart",
+        "s42-follow-aspart"
+      ],
+      "current": [
+        "s68-as-mix"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "3f9b63d29597b68db857afb824a850818e2832ae905fd81c3564086be8a449f6"
+    },
+    "39982761": {
+      "previous": [
+        "s32-aspart-clamp",
+        "s32-glargine",
+        "s32-glargine-food",
+        "s32-glargine-mix",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s45-ins-glarg",
+        "s51-as-basal",
+        "s51-glarg-mix",
+        "s51-glarg-mix2",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-as-nph",
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "80da43603bf247252978dc6dc92414d4ce8e380ff0b8468f4df58f7b589b1a37"
+    },
+    "40211481": {
+      "previous": [
+        "s32-aspart-clamp",
+        "s32-glargine",
+        "s32-glargine-mix",
+        "s33-glargine",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s51-as-basal",
+        "s53-ch-23"
+      ],
+      "current": [
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f7b3a86296fb40c85cde18a2e83005ce02177d420bf02477665157f57e3ce51c"
+    },
+    "40388190": {
+      "previous": [
+        "s46-glarg-sita",
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "cf37eedab5054edf9068547cf807a8b87b4d21ace667702ae9b17f080ccfec8c"
+    },
+    "4055158": {
+      "previous": [
+        "s37-griseo-sol",
+        "s42-follow-grise"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "11065811bfec68f9f77967c74917c778d904bce251bd4e92b4a1beadc214dd72"
+    },
+    "41084959": {
+      "previous": [
+        "s32-aspart"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "832cf4f1f6e22a7414408c849ce4ca231e5594f690eac422e040f839a706990a"
+    },
+    "41167231": {
+      "previous": [],
+      "current": [
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "b454aff2cb101dadf3f2018694ecbd6b3b6341cad1e0eb93c63c2902a5797291"
+    },
+    "41583317": {
+      "previous": [],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "6bf82d6f0e28eab80854f2d0d064638546ec815c095dceb87e0c62592b2d699b"
+    },
+    "41677118": {
+      "previous": [
+        "s51-gris-food",
+        "s51-gris-horm"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "311f3399d89ed436c16d8212521a2f81c47724321cb120c33978662feeb77617"
+    },
+    "41926503": {
+      "previous": [],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "4cca20bc30f17efae7ffe4939445eb814c724c8a5c733ab17e2494f967b0807c"
+    },
+    "42186210": {
+      "previous": [
+        "s32-aspart"
+      ],
+      "current": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "8c7492ba6ef8dbd027a89daf9d003540354f5ee71cf51a529aa14f89e6e99160"
+    },
+    "42251769": {
+      "previous": [
+        "s49-glarg-gcg"
+      ],
+      "current": [
+        "s68-gl-acute",
+        "s68-gl-co"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "abstract_sha256": "875ec488a88c8301a914b697c3d09ed53497d40ba9a3f9fed96dbdac445b6e08"
+    },
+    "42338042": {
+      "previous": [
+        "s49-glarg-gly2"
+      ],
+      "current": [
+        "s68-gl-fixed"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "56dea778f4e9b016c8a758c5ef8f93ce8a1b379649ba46bf4950ab2aabed03a2"
+    },
+    "42457027": {
+      "previous": [],
+      "current": [
+        "s68-as-mix"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "eddc6f36d45488b1a2a37c2e213ee82ba7a343006e2857b0ae5864bfa3befaef"
+    },
+    "42498959": {
+      "previous": [
+        "s23-insulin-glargine",
+        "s32-glargine-adj",
+        "s37-follow-glargine",
+        "s49-glarg-gly2"
+      ],
+      "current": [
+        "s68-gl-acute",
+        "s68-gl-fixed"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "5251fa441c43081c0fb707f849d3209baa48ca4399eb75bbd4694d922b6e4263"
+    },
+    "42866444": {
+      "previous": [],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "8d73889b0355aaa42b7e0a08108f686fbf04a315dcba7b8115191edee30fd4f9"
+    },
+    "43170935": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "6646e3e1a014a3c1e7a1a29858d1a2187b5476e6be8e0b0c319026d5542f04ee"
+    },
+    "43260320": {
+      "previous": [],
+      "current": [
+        "s68-as-counter"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "4536ab3db328b989178f6ca40792f274a3d78450dace05e1186aad6152bba892"
+    },
+    "6071326": {
+      "previous": [
+        "D01B-1",
+        "s17-griseofulvin"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "retrieve_abstract",
+      "abstract_sha256": null
+    },
+    "6088034": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "def249921ef1ab5696fbc4de093a58990cc4af7899882b6296f8863dd2abacb7"
+    },
+    "6150709": {
+      "previous": [
+        "s51-gris-barb",
+        "s51-gris-horm",
+        "s57-gris-warf",
+        "s60-griseo-abs"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "754ddc28efbf5ecec125f22912b97908c6432070a6c1b0b50f8c19a82676cc47"
+    },
+    "6388585": {
+      "previous": [
+        "s46-clot-cs"
+      ],
+      "current": [
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "3938b04558a8e14a394ccc8efdeca84519b7071052137e693c089645b5ed6000"
+    },
+    "641749": {
+      "previous": [
+        "s51-gris-barb",
+        "s51-gris-food",
+        "s60-griseo-abs"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "3279dd8157c993bba205ba0c3b19d224c30169ad8360968e0b1f561852c08124"
+    },
+    "7097474": {
+      "previous": [
+        "s37-griseo-sol"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "34e7b19f78d4ea444dd78f7b73361fc5901545927030c37ef86013ef30f4c0b6"
+    },
+    "7147268": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "b36eac99ef16b1d9f6494bbe64c7174f7d0d2fbf199a1d89b4618cddbac3a183"
+    },
+    "7161372": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "f968b240d142e5f6b221827fd3c1e261719e9e96ef9abf997f6a54d406aad6cb"
+    },
+    "7192968": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "82dc8ae85655d1fed267b883cb195171772e99951d0251cb87af24527aae54ae"
+    },
+    "7452463": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "e82c78df2a2a3b2752c38862e9e4028bf519fe8c3028fa48e1e0eef29fa88b88"
+    },
+    "7452464": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "2abe8e913961609eed4aef213f4cd5363c58ae2027c77a1d7b8956a2e5193814"
+    },
+    "7543189": {
+      "previous": [
+        "s51-gris-barb",
+        "s51-gris-horm",
+        "s52-gris-chal",
+        "s57-gris-warf"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "6bad9f2801c060b447d0a5039c24f309fd12ce56f3994bf67d6f701e26728674"
+    },
+    "7648021": {
+      "previous": [
+        "s41-grise-met",
+        "s49-gris-ddi"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "79b62661ceb2919d24cfe696136a435df8e81772b5fc7164cd01d6920d9dc639"
+    },
+    "8068004": {
+      "previous": [
+        "s34-clotrimazole"
+      ],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "a40e0e7193aa06b70f975ebd17a1a403d95e437d1115ca4aa6780561377acf9c"
+    },
+    "810309": {
+      "previous": [
+        "s37-griseo-sol"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "retrieve_abstract",
+      "abstract_sha256": null
+    },
+    "810310": {
+      "previous": [
+        "s37-griseo-sol"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "retrieve_abstract",
+      "abstract_sha256": null
+    },
+    "8668668": {
+      "previous": [
+        "s51-gris-food",
+        "s51-gris-horm"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "c271fa326d39074801e685fa9f00d10fbc0aa478e45e1825995ca003219f7a61"
+    },
+    "8671750": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "abstract_sha256": "015791e92574107da2238a911db1077edf24bb234b12096eb1a9f4a00a158764"
+    },
+    "9007836": {
+      "previous": [
+        "s51-gris-barb",
+        "s52-gris-chal",
+        "s57-gris-warf",
+        "s60-griseo-abs"
+      ],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "ef7fb851bb02849617778f3750a58362bd46dcf73308f82256cfcc190590b732"
+    },
+    "9023282": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "e710e57e5ec5cb086060ae1379dc8bf9ddbc87f9f8e7c7ae9cbbda8633543f97"
+    },
+    "915727": {
+      "previous": [
+        "s51-gris-dig"
+      ],
+      "current": [
+        "s68-gr-abs"
+      ],
+      "action": "retrieve_abstract",
+      "abstract_sha256": null
+    },
+    "9443857": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "7aeff8cbc99698b72c5d4e7fae8b5c8631c197b4e08d39806b1919aa62d85df7"
+    },
+    "9698299": {
+      "previous": [],
+      "current": [
+        "s68-gr-war"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "1cdaee1f48edf980f50f0ee9be46529d140d34b3c055589ab530d17b8947aebb"
+    },
+    "9808672": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "2adb25ae3a5ebc39afcdf09495411d430e2a308a0099443bc97d56001829395b"
+    },
+    "9846646": {
+      "previous": [],
+      "current": [
+        "s68-cl-oral"
+      ],
+      "action": "check_species",
+      "abstract_sha256": "ed5ed91f9c1c07a469c774abab60b0b304e8a61bfb75eab3440ceb8903278447"
+    }
+  }
+}

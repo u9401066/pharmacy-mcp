@@ -226,6 +226,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s60", ("s60b",), 25, 4),
         ("s62", ("s62b",), 15, 6),
         ("s66", ("s66a", "s66b"), 16, 4),
+        ("s68", ("s68b",), 12, 1),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -2088,3 +2089,55 @@ def test_s54_trial_records_never_credit_the_mdma_alias():
             )
             == status
         )
+
+
+def test_repeated_studies_survive_seat_completion():
+    replay = runpy.run_path(str(REPO / "scripts/atc3_recheck_delta.py"))
+    report = READ(ROOT / "s68-recheck.json")
+    assert report["counts"] == {
+        "searches": 12,
+        "hits": 266,
+        "pmids": 257,
+        "version_conflicts": 0,
+        "repeated": 159,
+        "new": 98,
+    }
+    assert report["credit"] is False and report["clinical_transfer"] is False
+    item = report["records"]["21994424"]
+    assert item["previous"] == ["s32-glargine-adj"] and item["current"] == [
+        "s68-gl-acute"
+    ]
+    assert item["action"] == "inspect_control_and_endpoint"
+    assert report["records"]["30120865"]["action"] == "quarantine"
+    assert report["records"]["641749"]["action"] == "check_species"
+    assert (
+        replay["action"]({"title": "placebo", "abstract": "hypoglycemia"}, True)
+        == "quarantine"
+    )
+    graph = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s68b.json")
+    assert item["abstract_sha256"] == graph["papers"]["21994424"]["abstract_sha256"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        assert (
+            replay["report"](
+                ROOT / "sweep-114-s66b.json",
+                ROOT / "sweep-114-s68b.json",
+                ROOT / "s68b-status.json",
+                cache,
+            )
+            == report
+        )
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        receipts = ROOT / "s68-receipts.json"
+        assert (
+            cli["replay_intake"](
+                cache / "hits", READ(ROOT / "s68-intake.json"), READ(receipts)
+            )["ready"]
+            == 12
+        )
+        access = READ(ROOT / "s68-access.json")
+        notes = [
+            {"pmid": pid, "basis": row["basis"], "next_step": row["next_step"]}
+            for pid, row in access["studies"].items()
+        ]
+        assert cli["study_access"](cache / "review", receipts, "s68", notes) == access

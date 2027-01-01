@@ -1,0 +1,78 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s68-as-mix": "90d4cfe9ee4e2bc05320d788a9e574d1f03206c7423b686ec73fa3c290318621",
+    "s68-as-add": "0e67497bfd81dfc104fc47c83edaf87a638b84edfa74fd2e7bf6df0c157e6b30",
+    "s68-as-counter": "428cfb1047501779b94e1262251c9c9313763ec80457e516d8cf55a599da65d2",
+    "s68-as-nph": "8bf3845a2be329c4a26da804dbb9028f6ff0f1f0ce205ff4ad8e2dcaf76b5e6e",
+    "s68-gl-co": "328ed02c6e5fdb52c515a99fb8b91f304052e2daec7a2e84dd08ad3988e975d8",
+    "s68-gl-fixed": "23f449d073fa55c1a2e4814929819961c59b1c06f5bf95cca5c2f629e1895738",
+    "s68-gl-acute": "6b9d947a89764f4faf4db2dbf276dec6ce20b85126b05c00f0d208382e5c75ac",
+    "s68-gl-pk": "9604c7f81f10cd3d1d9144bc3accc84496acbc1eea8ab5071d209a48858abf79",
+    "s68-cl-st": "123051916aef2aeeb2bf76d741d16add2c837706ad62dab71e52194e87a127a8",
+    "s68-cl-oral": "69d4cb3b1905a0153dfecbed31c4b8727e799ed6ed31a62992824c6f9665782d",
+    "s68-gr-abs": "56e11fc292fed58e34462a130301fc492f7c37afea90e986fa20a02ff40b09f4",
+    "s68-gr-war": "e8f9bb051b44c6fa4e05c8892adf0376b9f65163a3ccab151f3162483f9b7235"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270101-s66b",
+    "snapshot": "4d191aabdeaadabe91f8fcfb9e38a28f390dc3217dae0f072a05bc2801363173",
+    "matches": {
+      "29473704": {
+        "abstract_sha256": "73bcaccfc73afb5ce9623e04ff52a16510cbc24fbd33eb64c39cb7b49d679afe",
+        "arms": [
+          {
+            "pair": [
+              "exenatide",
+              "insulin glargine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "HbA1c and daily basal insulin changes with weekly exenatide versus placebo",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s68-gl-acute": {
+            "abstract_sha256": "73bcaccfc73afb5ce9623e04ff52a16510cbc24fbd33eb64c39cb7b49d679afe",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21138825": {
+        "abstract_sha256": "e54e4819d4aca51a82a79a435bd2ea90f50ae311090e76b291611d6f22513318",
+        "arms": [
+          {
+            "pair": [
+              "exenatide",
+              "insulin glargine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "HbA1c and insulin dose changes with twice daily exenatide on basal glargine versus placebo",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s68-gl-acute": {
+            "abstract_sha256": "e54e4819d4aca51a82a79a435bd2ea90f50ae311090e76b291611d6f22513318",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

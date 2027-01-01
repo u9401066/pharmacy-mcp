@@ -86,6 +86,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s60b", "s57b", 301, 284, 184, 1075),
         ("s62b", "s60b", 304, 287, 186, 1081),
         ("s66b", "s62b", 306, 288, 186, 1085),
+        ("s68b", "s66b", 306, 289, 187, 1086),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -239,3 +240,27 @@ def test_topical_route_and_partial_ingredient():
         "6219964",
     }
     assert len(product["study_delta"]("s66b")["changes"]) == 7
+
+
+def test_glargine_does_not_inherit_trial_product_or_iv_route():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    patch, index, review = product["locations"]("s68b")
+    doc = json.loads(index.read_bytes())
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(cache), "s68b") == doc
+    decisions = json.loads(review.read_bytes())
+    _, notes = product["extend_review"](decisions, batch="s68b")
+    row = notes["seats"]["A10A-3"]
+    assert len(notes["seats"]) == 289 and not row["pairs"]
+    screen = row["route_screen"]
+    assert screen["product_route"] == "subcutaneous"
+    assert screen["studies"]["21994424"]["status"] == "unknown"
+    assert screen["studies"]["31050109"]["status"] == "same_route"
+    wrong = dict(decisions["route_screens"]["A10A-3"], injection_routes=["intravenous"])
+    with pytest.raises(ValueError, match="injection route"):
+        product["screen_routes"](
+            doc["records"]["A10A-3"],
+            "injection",
+            json.loads(patch.read_bytes())["evidence"]["INSULIN GLARGINE"]["after"],
+            wrong,
+        )

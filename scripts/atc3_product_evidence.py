@@ -85,8 +85,9 @@ PREVIOUS = {
     "s60b": "s57b",
     "s62b": "s60b",
     "s66b": "s62b",
+    "s68b": "s66b",
 }
-LATEST = "s66b"
+LATEST = "s68b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -124,6 +125,7 @@ CAPTURE_DATES = {
     "s60b": "20270101",
     "s62b": "20270101",
     "s66b": "20270101",
+    "s68b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1205,7 +1207,13 @@ RANIBIZUMAB_INSERT = (
     "衛部菌疫輸字第000990號",
     "f1e6306052d7f6d492d111d5436fa81e580a2bbb5bab9806f7474ca9fa66ce92",
 )
+# Section 3 warns against IV use. Only the subcutaneous route is labeled.
+GLARGINE_INSERT = (
+    "衛部菌疫輸字第001011號",
+    "a8ff2630e5e691f6841956b8e7daac587bcb9de708d9e19fefc6fd71a16a6c6f",
+)
 REVIEWED_INJECTION_ROUTES = {
+    GLARGINE_INSERT: ["subcutaneous"],
     EPIRUBICIN_INSERT: ["intravenous", "intravesical"],
     PASIREOTIDE_INSERT: ["subcutaneous"],
     RANIBIZUMAB_INSERT: ["intravitreal"],

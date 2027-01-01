@@ -1,0 +1,36 @@
+{
+  "patch_sha256": "aba6ed2cd7209b6aaab653838cf376cdc7c8ed68ac510269041ba0e77a273773",
+  "snapshot": "366d09cf6b557f63494804e20062811782be810656b50a26c5c1bd8979eb6b5f",
+  "records": {
+    "A10A-3": {
+      "name": "INSULIN GLARGINE",
+      "code": "KC01011272",
+      "ingredient": "INSULIN GLARGINE 300 IU/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛部菌疫輸字第001011號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001011號",
+          "sha256": "5374968ac3880f7cbb0c37c305c7e2097e68bd1b47baa26c470fdd924304073e",
+          "observed": "2027-01-01T05:46:35.184189+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC001011%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6e06a362e3909662d2ccfc4edc41e73575f9dbe693b9b8fc682e321d3907f7b0",
+            "3": "a8ff2630e5e691f6841956b8e7daac587bcb9de708d9e19fefc6fd71a16a6c6f",
+            "7": "cdaebcc8054182a8267ccfd9e272c6963d0a1be620eedf0b6d8f0aad247a4362",
+            "11": "5b5d0304df59064fc876f184a9e0912bdfe400bb693ab12a266e1fe8ff068996"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

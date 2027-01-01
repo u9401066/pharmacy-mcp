@@ -2291,3 +2291,30 @@ uv run python scripts/atc3_arm_review.py "$d/s65-terms.json" "$d/s66-arms.json" 
 ```sh
 uv run python scripts/atc3_strength_history.py .cache/atc3 .cache/p11/raw
 ```
+
+## s68b
+
+### 重查既有 PMID，保留每次檢索的脈絡
+
+[固定 459 席](architecture/atc3/progress-114-s68b.json)中有三位直接研究夥伴的席次從 288 增至 **289（62.96%）**，距 414 差 125。至少一位仍為 306 席。達標名稱 268/436，登記欄位一致且達標 187 席。另有高風險 10/10。[待查 170 席](architecture/atc3/triage-114-s68b.json)中 23 席讀摘要、5 席取摘要、125 席查名稱與其他夥伴、17 席找其他來源。442/459 席的檢索有線索，不能把已查過當作證據完整。
+
+[新收 12 組](architecture/atc3/s68-intake.json)，266 筆命中去重為 257 篇。[跨批重查](architecture/atc3/s68-recheck.json)列出 98 篇新文獻和 159 篇舊命中。先讀有對照與終點字詞的 83 篇，66 篇先查物種，5 篇缺摘要，102 篇另閱。30120865 在本批只有一個版本，合併舊批有兩版，仍隔離。字詞只用來分流。每篇保留前後檢索代碼，即使達標後退出[待讀差異](architecture/atc3/reading-changes-s68b.json)仍可追查。
+
+[圖譜增量](architecture/audits/ddi-20270101-s68b.json)一對一篇，合計 1175 對、[1086/1086 篇有收件](architecture/atc3/s68b-status.json)。跨批 2771 組、23319 篇，226 項版本差異仍保留。從凍結收件索引取歷史搜尋代碼，只載入新批原始頁面。以相同原始暫存重播時執行
+
+```sh
+d=docs/architecture/atc3
+uv run python scripts/atc3_recheck_delta.py "$d/sweep-114-s66b.json" "$d/sweep-114-s68b.json" "$d/s68b-status.json" .cache/atc3
+```
+
+### Insulin glargine 的第三位研究夥伴
+
+用 `query_pharmacy` 查 `{"intent":"interaction","query":"insulin glargine","context":{"partner":"mk-0941"}}`。原檢索 s32-glargine-adj 和新檢索 s68-gl-acute 都找到 [21994424](https://pubmed.ncbi.nlm.nih.gov/21994424/)。雙盲試驗隨機分派 587 名第二型糖尿病患者，在穩定 glargine 背景加試驗性 glucokinase 活化劑 MK-0941 或安慰劑。部分劑量組低血糖較多。第 14 週降糖效果未持續至第 30 週。無單用 MK-0941 組，不能判定協同或藥動機制。
+
+[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3220852/)方法與安全性結果的[核對紀錄](architecture/atc3/s68-access.json)另記 62% 合用 metformin。排除救援調藥後資料，14 週整體低血糖發生率在 20 及 40 mg 組高於安慰劑（P ≤ 0.01）。另計低血糖且同時血糖 ≤50 mg/dL 的受試者比例，安慰劑、10、20、30、40 mg 依序為 8%、15%、16%、15%、14%。不得沿用整體檢定。圖譜採摘要可重播的結論。
+
+[KC01011272](architecture/atc3/product-114-s68b-review.json) 第 3 節僅皮下注射，靜脈給藥為警語。第 7、11 節未命中三位研究夥伴。21994424 記載夜間注射，未確認相同途徑、濃度或品牌。累計 289 席產品核對、232 份仿單、284 項對照，仍有 27 項來源差異。不可由此推定混合注射或產品可互換。
+
+- [38906614](https://pubmed.ncbi.nlm.nih.gov/38906614/) 的主比較同時更動 pramlintide 與餐食計算方法。追查同為簡化餐食的兩組與胰島素調量。
+- [6388585](https://pubmed.ncbi.nlm.nih.gov/6388585/) 未取得正文，需分組局部事件。摘要所述合劑療效不能代替風險比較。
+- [641749](https://pubmed.ncbi.nlm.nih.gov/641749/) 的 griseofulvin 變化依大鼠試驗製劑而異。[10599028](https://pubmed.ncbi.nlm.nih.gov/10599028/) 的單次與重複處理可能有不同方向，含大鼠肝微粒體資料。另找人體直接研究。
