@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s99b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t01b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1277 and result["counts"] == {"endpoint": 9, "signal": 58}
+    assert result["pairs"] == 1282 and result["counts"] == {"endpoint": 9, "signal": 58}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4714,3 +4714,57 @@ def test_s99b_probe_is_distinct_from_hypnotic_and_control_arm():
     adjunct = lookup("teicoplanin", partner="vancomycin")
     assert adjunct["resolution"] == "add_on_only"
     assert set(adjunct["research"]) == {"35004986"}
+
+
+@pytest.mark.asyncio
+async def test_batched_search_keeps_original_query_and_rejects_overflow_before_sdk(
+    tmp_path,
+):
+    packet = json.loads(read_batch("ddi_batches/20270101-t01b.json"))
+    query = packet["searches"]["t01-antother"]
+    assert len(query["query"]) == 914
+    assert (
+        EvidenceBatch.model_validate(packet).searches["t01-antother"].query
+        == query["query"]
+    )
+    query["query"] = "x" * 2049
+    with pytest.raises(ValueError):
+        EvidenceBatch.model_validate(packet)
+    plan = [
+        {"id": "first", "q": "antipyrine", "limit": 1},
+        {"id": "overflow", "q": query["query"], "limit": 1},
+    ]
+    with pytest.raises(ValueError, match="overflow"):
+        await runpy.run_path(str(SCRIPT))["collect"](plan, tmp_path)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.asyncio
+async def test_t01_detection_limit_never_creates_causality_or_an_exposure_ratio():
+    harness = PharmacyHarness()
+    a, b = "ambroxol hydrochloride", "peginterferon alfa-2b"
+    for left, right in ((a, b), (b, a)):
+        answer = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert answer.status == "partial" and any(
+            "低於偵測限" in w for w in answer.warnings
+        )
+        (claim,) = answer.data["provider_results"]["ddi-evidence"]["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        (study,) = claim["studies"]
+        assert study["pmid"] == "40355915" and not study.get("ratio_intervals")
+        assert not study["study_condition"]["clinical_transfer"]
+    packet = json.loads(read_batch("ddi_batches/20270101-t01b.json"))
+    finding = next(
+        f for d in packet["decisions"] for f in d["findings"] if f["pmid"] == "40355915"
+    )
+    finding.pop("comparison_basis")
+    with pytest.raises(ValueError):
+        EvidenceBatch.model_validate(packet)
+    for drug, direction in (
+        ("doxorubicin", "no_significant_change"),
+        ("mitomycin c", "increased"),
+    ):
+        (study,) = lookup(drug, partner="antipyrine")["claims"][0]["studies"]
+        assert study["pmid"] == "2498398" and study["direction"] == direction

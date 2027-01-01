@@ -2998,3 +2998,17 @@ python scripts/atc3_reading_review.py "$d/triage-114-s98b.json" --cache .cache/a
 - [43552](https://pubmed.ncbi.nlm.nih.gov/43552/) 只報告多次 estazolam 對單次 antipyrine 動力學沒有顯著影響。17 小時半衰期及 1.84 累積比屬於 estazolam，未填入探針測量。連同 [itraconazole](https://pubmed.ncbi.nlm.nih.gov/12021628/) 與 [remimazolam](https://pubmed.ncbi.nlm.nih.gov/39912572/) 達三位。健保 2 mg 錠在凍結通關資料缺唯一藥證，雙語索引列衛署藥製字第012458號，核實前停止產品對照。
 - [10584978](https://pubmed.ncbi.nlm.nih.gov/10584978/) 30 人隨機三組。Fusidic acid 14 天組未見探針變化，28 天組總清除率從 43.0 增至 51.0 mL/min，半衰期從 12.3 降至 9.4 小時。不能把兩組當作相同受試者的時間曲線。酵素活化是作者提出的解釋，不能外推台灣外用製劑或指定同功酵素。
 - [35004986](https://pubmed.ncbi.nlm.nih.gov/35004986/) 只比較 vancomycin 與加用 teicoplanin，無獨立 teicoplanin 組，保留 `add_on_only`，不計分。另查 [16645534 和 6468473](architecture/atc3/s99b-access.json) 只收到存取提示，[58 組訊號與九組終點](architecture/audits/ddi-20270101-actions-s99b.json)仍待核對。
+
+## t01b
+
+[固定名單](architecture/atc3/progress-114-t01b.json)從 304 增至 305/459（66.45%），距 414 差 109。至少一位從 324 增至 326，代表品欄位一致且達三位仍為 194。436 個名稱中 284 個達三位，額外高風險名單維持 10/10。[其餘 154 席](architecture/atc3/triage-114-t01b.json)中有 10 席差一位，11 席差兩位，133 席缺第一位。這些數量描述研究涵蓋，不表示已證實有交互作用。
+
+[42 頁收件](architecture/atc3/t01all-receipts.json)經[預查](architecture/atc3/t01all-preflight.json)合併成 1,045 篇，557 篇曾收件，四篇隔離。新出現 [6897933 的版本差異](architecture/atc3/reading-changes-t01b.json)，需對照 N02B-0 和 t01-pharm-r。閱讀清單增加 103 筆、移出 10 筆。檢索式 t01-antother 有 914 字，原先收件後才因敘述欄的長度上限無法封裝。現在 collect 在請求前檢查整批長度，Search.query 可保存至 2,048 字，超過時應在詞組邊界拆查並各留收件。不可截斷查詢或改寫舊頁。研究敘述仍限 800 字。
+
+用 `query_pharmacy` 重播 `{"intent":"interaction","query":"ambroxol hydrochloride","context":{"partner":"peginterferon alfa-2b"}}`，再換成 `roxithromycin`。對照[原始研究條件](../src/pharmacy_mcp/data/ddi_batches/20270101-t01b.json)、[七篇取文結果](architecture/atc3/t01-access.json)及 `python scripts/atc3_product_evidence.py lookup AB318961G0`。
+
+- [17462615](https://pubmed.ncbi.nlm.nih.gov/17462615/) 的 12 人口服四期試驗有兩個單方、分錠合用與複方。摘要未見主要藥動參數顯著差異。等效區間待核。連同 [14512130](https://pubmed.ncbi.nlm.nih.gov/14512130/) 的 loratadine 及下一篇霧化研究共三個夥伴。
+- [40355915](https://pmc.ncbi.nlm.nih.gov/articles/PMC12070635/) 量測單次霧化 PegIFNα-2b 的血中濃度與 neopterin，含 180 微克單藥及同量配 ambroxol hydrochloride 15 mg。18 人中 17 人血中藥物低於偵測限。兩組溶液不同，不能分離成分效應或以零值計算暴露比。雙向查詢都保留 `partial`、共同觀察及警示。[台灣品項](architecture/atc3/product-114-t01b-review.json)是 30 mg 口服錠，英文名有 30MG 與 3OMG 的差異。仿單第 7 節僅提類別，未核實具名夥伴。另篇 [39208656](https://pmc.ncbi.nlm.nih.gov/articles/PMC11399695/) 的分組敘述有疑義，保留待核，不計入。
+- [6153210](https://pubmed.ncbi.nlm.nih.gov/6153210/) 外用 lindane 後 antipyrine 清除率升高，摘要單位首字元仍待查。[2498398](https://pubmed.ncbi.nlm.nih.gov/2498398/) 的 mitomycin C 組六人平均增加 15.2%（P=0.033），doxorubicin 組五人增加 11.2%（未達顯著）。分別與探針配對，不建立兩種化療藥的合用關係。兩篇都不能直接推算其他受質的變化。
+
+[全圖譜 1,199 篇](architecture/atc3/t01b-status.json)有收件，當次未命中出版警示，後續公告須重查。[差異](architecture/audits/ddi-20270101-t01b.json)新增五對、四篇，[待查清單](architecture/audits/ddi-20270101-actions-t01b.json)保留 58 組訊號和九組終點。無需用模型或四庫模擬補值。

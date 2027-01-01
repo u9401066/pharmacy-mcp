@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t01b
+
+[305/459，距 414 差 109](../docs/atc3.md#t01b)。用 t01b 的 progress、triage、product、sweep、status 和本機 t01bresult、t01baudit 續跑。t02 比較 s99b 與 t01b，沿用 s99-screen。先核讀新增 103 筆的 51 篇，分開單純比較、分析標記、多藥療程及個案。6897933 留在隔離清單，待查兩版。
+
 ## 2027-01-01 s99b
 
 [304/459，距 414 差 110](../docs/atc3.md#s99b)。下批以 s99b 的 progress、triage、product、sweep、status 及本機 s99bresult、s99baudit 為基準，沿用 s99-screen，差一位名單移出 ESTAZOLAM、加入 FUSIDIC ACID。後續批號用 t01 起順序，保持檔名排序。t01 探針、鹽型與商品名共 42 頁，快取 t01all-receipts、t01all-preflight，未併入本版。優先讀 17462615、40355915、6153210、2498398。40355915 的試驗原文已讀，三組各 6 人，僅一人血中可檢出，未檢出不能當零。39208656 原文組別與摘要表述需釐清。每批按新增詞表回掃，區分舊收件、缺證與真正新研究。

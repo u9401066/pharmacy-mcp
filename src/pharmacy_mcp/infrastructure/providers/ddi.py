@@ -1557,6 +1557,10 @@ class DDIEvidenceProvider:
             warnings.append(
                 "比值經劑量校正，分母是單方製劑。不能當作原始暴露比、分離合用成分的作用或推定產品可替代。"
             )
+        if "limited_detectability" in limited_comparisons:
+            warnings.append(
+                "多數血中濃度低於偵測限。未檢出不能當作零，不能估算暴露比、確認因果方向或外推其他給藥途徑。"
+            )
         if "variable_dose_crossover" in limited_comparisons:
             warnings.append(
                 "交叉試驗的各期劑量不同，未報直接組間差值。不能由未達顯著推定等效或安全。"

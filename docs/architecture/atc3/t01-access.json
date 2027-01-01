@@ -1,0 +1,82 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "b5540353a0219aac31915d674b591decc3cf0e0cbeac5800350f225f7effd985",
+  "studies": {
+    "17462615": {
+      "searches": [
+        "t01-ami",
+        "t01-amb1",
+        "t01-amb3"
+      ],
+      "basis": "僅取得存取提示。摘要確認單次口服四期交叉、兩個單方及兩個合用製劑。",
+      "next_step": "核原表兩藥各項參數與等效區間，不能把未顯著外推為等效。",
+      "response_sha256": "5516260b383b754f3451368666db77eb2cbdd4ec088564280a8cb55b2a3d610b",
+      "observed": "2027-01-01T14:37:16.139545+00:00",
+      "access": "notice"
+    },
+    "40355915": {
+      "searches": [
+        "t01-amb1",
+        "t01-amb4-r"
+      ],
+      "basis": "PMC12070635 方法段兩組以生理食鹽水配置，合用組改為含 ambroxol hydrochloride 溶液。PegIFNα-2b 與 neopterin 定量下限分別為 3 pg/mL、0.5 ng/mL。結果與討論段顯示六人一組，共 17/18 人 PegIFNα-2b 低於偵測限。",
+      "next_step": "定量限與偵測限分開，不填零。查原表 3 欄位和同劑量兩組對比，勿將單人藥動值當作群體暴露。",
+      "response_sha256": "2fea291c9f74c33a4b2697edca9e60daa66e9b5b1faadc63c2addaef7545eb5a",
+      "observed": "2027-01-01T14:37:51.404016+00:00",
+      "access": "preview"
+    },
+    "39208656": {
+      "searches": [
+        "t01-amb2"
+      ],
+      "basis": "PMC11399695 摘要寫兩組分用 NAC 及 ambroxol hydrochloride，方法及結論另有合用表述，未核實製劑與組別。",
+      "next_step": "查試驗登錄與原始用藥表，釐清各組途徑、規格和共同背景用藥前不計分。",
+      "response_sha256": "01dfcbbc0e98a1ef31e6ea6f7a6222106f271ab38c51d17a15453a7942fa449e",
+      "observed": "2027-01-01T14:37:59.150885+00:00",
+      "access": "preview"
+    },
+    "18603398": {
+      "searches": [
+        "t01-ami",
+        "t01-amb1",
+        "t01-amb2"
+      ],
+      "basis": "分析方法研究提及複方，摘要無合用對單方的暴露量結果。",
+      "next_step": "尋同一研究的藥動報告及各臂參數。",
+      "response_sha256": "3eda9b53f1527819d005fdda7ad538d12fd5651fbf795b661cbe9e1821fd001c",
+      "observed": "2027-01-01T14:37:44.031231+00:00",
+      "access": "unavailable"
+    },
+    "2498398": {
+      "searches": [
+        "t01-antother",
+        "t01-oxy"
+      ],
+      "basis": "摘要核對兩組分開化療，各與 antipyrine 進行前後比較，未取得原文。",
+      "next_step": "查化療劑量及給藥途徑，勿配成兩藥合用。",
+      "response_sha256": "cc71acbd41d71cb2e83321851ea16e9dc7dafff36e859e63c9b864d04ae68024",
+      "observed": "2027-01-01T14:37:05.895099+00:00",
+      "access": "unavailable"
+    },
+    "6153210": {
+      "searches": [
+        "t01-antother"
+      ],
+      "basis": "只收到提示。摘要單次外用 lindane 後探針清除率上升，單位首字元待核。",
+      "next_step": "核原表單位、樣本數與採樣時點，不自行換算。",
+      "response_sha256": "e7472f7014542fc0d086e683c0fe009d73d55e2f3fc47c674b2066bbe0b8095f",
+      "observed": "2027-01-01T14:36:44.646013+00:00",
+      "access": "notice"
+    },
+    "2901076": {
+      "searches": [
+        "t01-antother"
+      ],
+      "basis": "無摘要，未取得原文。",
+      "next_step": "查原期刊及書目，確認研究對象、給藥關係及終點前不計分。",
+      "response_sha256": "91befa7124a50a97a65ec0ec14603ecd3a29af67b6a7257f6fe665e2379c0675",
+      "observed": "2027-01-01T14:37:07.631383+00:00",
+      "access": "unavailable"
+    }
+  }
+}

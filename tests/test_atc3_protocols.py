@@ -103,6 +103,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s96b", "s94b", 322, 302, 193, 1186),
         ("s98b", "s96b", 324, 303, 194, 1192),
         ("s99b", "s98b", 324, 304, 194, 1195),
+        ("t01b", "s99b", 326, 305, 194, 1199),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -1012,3 +1013,36 @@ def test_s99b_old_page_can_add_a_partner_but_not_a_taiwan_permit():
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         gate["replay"](Path(folder), preflight)
         product["extend_review"](review, Path(folder) / "pklabels", "s99b")
+
+
+def test_t01_ambroxol_routes_and_source_holds():
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    data = M["DATA"]
+    read = gate["read"]
+    preflight = data / "t01all-preflight.json"
+    check = read(preflight)
+    packet = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-t01b.json")
+    for decision in packet["decisions"]:
+        gate["check_selection"](check, decision)
+    assert "version_conflict" in check["records"]["6897933"]["holds"]
+    access = read(data / "t01-access.json")
+    assert access["receipts_sha256"] == gate["sha"](data / "t01all-receipts.json")
+    assert access["studies"]["17462615"]["access"] == "notice"
+    assert access["studies"]["40355915"]["access"] == "preview"
+    assert not {"39208656", "6897933", "18603398", "2901076"} & packet["papers"].keys()
+    _, index, review = map(read, product["locations"]("t01b"))
+    row = index["records"]["R05C-2"]
+    assert row["code"] == "AB318961G0" and row["identity"] == "review"
+    assert not review["seats"]["R05C-2"]["pairs"]
+    studies = review["route_screens"]["R05C-2"]["studies"]
+    assert studies["17462615"]["route"] == "oral"
+    assert studies["40355915"]["route"] == "inhaled"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), preflight)
+        product["extend_review"](review, Path(folder) / "pklabels", "t01b")
+        for pid, item in access["studies"].items():
+            assert (
+                gate["sha"](Path(folder) / "review" / f"t01-full-{pid}.json")
+                == item["response_sha256"]
+            )

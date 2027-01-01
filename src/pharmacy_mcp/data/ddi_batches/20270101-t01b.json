@@ -1,0 +1,334 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t01b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t01-ami": {
+      "query": "(ambroxol-hydrochloride[tiab] OR ambroxol-HCl[tiab] OR mucosolvan[tiab]) AND (lung-tissue[tiab] OR sputum[tiab] OR bronchial[tiab] OR airway*[tiab] OR penetration[tiab] OR mucus[tiab] OR antibiotic*[tiab] OR serum[tiab] OR concentration*[tiab]) AND (amoxicillin[tiab] OR cefuroxime[tiab] OR cefixime[tiab] OR cephalexin[tiab] OR doxycycline[tiab] OR erythromycin[tiab] OR roxithromycin[tiab] OR azithromycin[tiab] OR ciprofloxacin[tiab] OR ceftriaxone[tiab] OR levofloxacin[tiab] OR aminophylline[tiab] OR theophylline[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "23451378",
+        "18970307",
+        "17462615",
+        "18603398",
+        "38013123",
+        "27884873",
+        "24941836",
+        "15336374",
+        "23290037",
+        "36034961",
+        "25612805",
+        "18390446",
+        "42609515",
+        "15736196",
+        "40917334",
+        "3664019"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "t01-amb1": {
+      "query": "(ambroxol-hydrochloride[tiab] OR ambroxol-hcl[tiab]) AND (pharmacokinetic*[tiab] OR relative-bioavailability[tiab] OR Cmax[tiab] OR area-under[tiab] OR clearance[tiab] OR plasma-concentration*[tiab] OR drug-interaction*[tiab] OR absorption[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR combination[tiab] OR formulation*[tiab] OR interaction*[tiab] OR combined[tiab] OR concomitant*[tiab] OR compound*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "33294223",
+        "34940303",
+        "31808159",
+        "25612805",
+        "36902093",
+        "34150087",
+        "33518551",
+        "17462615",
+        "14512130",
+        "40355915",
+        "18603398",
+        "21714251",
+        "37661380",
+        "37224929",
+        "42323034",
+        "36782216",
+        "38436193",
+        "23027506",
+        "22464560",
+        "31765765",
+        "40761058",
+        "40917334",
+        "17520832",
+        "39082607",
+        "20037197"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "t01-antother": {
+      "query": "(antipyrine[tiab] OR phenazone[tiab]) AND (lindane[tiab] OR mecobalamin[tiab] OR midodrine[tiab] OR mitomycin[tiab] OR nandrolone[tiab] OR nifuroxazide[tiab] OR nitrofurazone[tiab] OR nystatin[tiab] OR otilonium[tiab] OR penicillamine[tiab] OR phenazopyridine[tiab] OR phenprobamate[tiab] OR phenylpropanolamine[tiab] OR pimecrolimus[tiab] OR pitolisant[tiab] OR prazosin[tiab] OR quinacrine[tiab] OR riboflavin[tiab] OR ritodrine[tiab] OR somatostatin[tiab] OR somatropin[tiab] OR sulfadiazine[tiab] OR teicoplanin[tiab] OR tetrabenazine[tiab] OR thiamphenicol[tiab] OR thyrotropin[tiab] OR tinidazole[tiab] OR trientine[tiab] OR trihexyphenidyl[tiab] OR trimetoquinol[tiab] OR ubidecarenone[tiab] OR vinorelbine[tiab]) AND (pharmacokinetic*[tiab] OR clinical[tiab] OR clearance[tiab] OR metabolic*[tiab] OR enzyme*[tiab] OR inhibition*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "11718575",
+        "4069821",
+        "3337169",
+        "844609",
+        "2498398",
+        "6153210",
+        "2901076"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17462615": {
+      "pmid": "17462615",
+      "title": "Simultaneous determination and pharmacokinetic study of roxithromycin and ambroxol hydrochloride in human plasma by LC-MS/MS.",
+      "year": "2007",
+      "doi": "10.1016/j.cca.2007.03.015",
+      "abstract_sha256": "c11981b9abc2ac17eb6d9882bf94a865697ba548c57b35eeb1e19b1d4fdc627d"
+    },
+    "40355915": {
+      "pmid": "40355915",
+      "title": "The safety, tolerability, pharmacokinetics, and pharmacodynamics of nebulized pegylated interferon α-2b in healthy adults: a randomized phase 1 trial.",
+      "year": "2025",
+      "doi": "10.1186/s40360-025-00937-9",
+      "abstract_sha256": "f21f47285ca24a4a7234332d11071bc283ca50515affc97961fa119aec7fce03",
+      "pmcid": "PMC12070635"
+    },
+    "6153210": {
+      "pmid": "6153210",
+      "title": "Topical application of lindane cream (Kwell) and antipyrine metabolism.",
+      "year": "1980",
+      "doi": "10.1111/1523-1747.ep12514614",
+      "abstract_sha256": "cccb7e028e52e662e323f7a4382b07210ea39cd676644a5f19c9335f1f68a77f"
+    },
+    "2498398": {
+      "pmid": "2498398",
+      "title": "The influence of antineoplastic chemotherapy on antipyrine metabolism in man.",
+      "year": "1989",
+      "doi": "10.1002/j.1552-4604.1989.tb03325.x",
+      "abstract_sha256": "fefd810cb2391112d117dd128287096d67375ade4a5760de8e997f7a41ca40ba"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "roxithromycin",
+        "ambroxol hydrochloride"
+      ],
+      "searches": [
+        "t01-ami"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "roxithromycin": "150 mg 分散錠",
+              "ambroxol hydrochloride": "30 mg 錠"
+            },
+            "combination": "兩單方錠合用或一錠複方，劑量同列",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "17462615",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "plasma pharmacokinetics of both drugs after oral fixed combination and separate tablets",
+          "direction": "reported",
+          "observation": "摘要未見兩藥血漿峰值、達峰時間、半衰期及 AUC 在各處置間有顯著差異。未列出各項估計及區間。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "periods": 4.0,
+            "washout_days": 7.0,
+            "roxithromycin_mg": 150.0,
+            "ambroxol_hcl_mg": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ambroxol hydrochloride",
+        "peginterferon alfa-2b"
+      ],
+      "searches": [
+        "t01-amb1"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "limited_detectability",
+          "pmid": "40355915",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "blood drug detectability and neopterin after single nebulized exposure",
+          "direction": "reported",
+          "observation": "大部分受試者血中藥物低於偵測限，例外一人在 180 微克單藥組。三組 neopterin 的差異未達顯著（P>0.05）。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "groups": 3.0,
+            "interferon_low_ug": 90.0,
+            "interferon_high_ug": 180.0,
+            "ambroxol_hcl_mg": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lindane",
+        "antipyrine"
+      ],
+      "searches": [
+        "t01-antother"
+      ],
+      "findings": [
+        {
+          "pmid": "6153210",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma antipyrine clearance after a single topical application",
+          "direction": "increased",
+          "observation": "血漿 antipyrine 清除率由 0.027±0.009 上升至 0.037±0.011（P<0.05）。第三天 lindane 血漿濃度 10.3±2.2 ng/mL。",
+          "pathways": [],
+          "measurements": {
+            "lindane_pct": 1.0,
+            "clearance_before": 0.027,
+            "clearance_after": 0.037,
+            "day3_lindane_ng_ml": 10.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mitomycin c",
+        "antipyrine"
+      ],
+      "searches": [
+        "t01-antother"
+      ],
+      "findings": [
+        {
+          "pmid": "2498398",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "antipyrine clearance before and after first course of mitomycin c",
+          "direction": "increased",
+          "observation": "mitomycin c 組 6 人，清除率平均上升 15.2%（P=0.033）。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "change_pct": 15.2,
+            "days_before": 2.0,
+            "days_after": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "doxorubicin",
+        "antipyrine"
+      ],
+      "searches": [
+        "t01-antother"
+      ],
+      "findings": [
+        {
+          "pmid": "2498398",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "antipyrine clearance before and after first course of doxorubicin",
+          "direction": "no_significant_change",
+          "observation": "doxorubicin 組 5 人，清除率平均上升 11.2%（未達顯著）。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "change_pct": 11.2,
+            "days_before": 2.0,
+            "days_after": 1.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ambroxol hydrochloride",
+        "roxithromycin"
+      ],
+      "pmid": "17462615",
+      "endpoint": "plasma pharmacokinetics of both drugs after oral fixed combination and separate tablets",
+      "locator": "abstract",
+      "source_sha256": "c11981b9abc2ac17eb6d9882bf94a865697ba548c57b35eeb1e19b1d4fdc627d",
+      "index_drug": "ambroxol hydrochloride",
+      "measured_entity": "parent",
+      "population": "12 名健康男性空腹單次口服，隨機四期交叉，洗脫七天，含兩單方、各自錠劑合用與單一複方分散錠。",
+      "limits": "作者對兩個合用製劑作出生體相等結論，不能推定其他產品、劑量或合用安全。兩方向分開查原表。"
+    },
+    {
+      "pair": [
+        "ambroxol hydrochloride",
+        "peginterferon alfa-2b"
+      ],
+      "pmid": "40355915",
+      "endpoint": "blood drug detectability and neopterin after single nebulized exposure",
+      "locator": "abstract",
+      "source_sha256": "f21f47285ca24a4a7234332d11071bc283ca50515affc97961fa119aec7fce03",
+      "index_drug": "peginterferon alfa-2b",
+      "measured_entity": "physiologic_response",
+      "population": "18 名健康成人，第一期隨機三組。單次霧化 90 或 180 微克 PegIFNα-2b，另有 180 微克加 15 mg ambroxol hydrochloride 組。",
+      "limits": "血中未檢出不等於零，無法估算可靠的暴露比。基質不同，無直接兩組檢定，不推論安全、療效、協同或口服錠劑適用。登錄為回溯登錄。"
+    },
+    {
+      "pair": [
+        "antipyrine",
+        "lindane"
+      ],
+      "pmid": "6153210",
+      "endpoint": "plasma antipyrine clearance after a single topical application",
+      "locator": "abstract",
+      "source_sha256": "cccb7e028e52e662e323f7a4382b07210ea39cd676644a5f19c9335f1f68a77f",
+      "index_drug": "antipyrine",
+      "measured_entity": "parent",
+      "population": "外用一次 Kwell 1% 乳膏，經皮吸收研究。",
+      "limits": "清除率單位原摘要顯示 1/kg/hr，首字元、樣本數、抽樣時點及對照待核。不能推論神經毒性機率。"
+    },
+    {
+      "pair": [
+        "antipyrine",
+        "mitomycin c"
+      ],
+      "pmid": "2498398",
+      "endpoint": "antipyrine clearance before and after first course of mitomycin c",
+      "locator": "abstract",
+      "source_sha256": "fefd810cb2391112d117dd128287096d67375ade4a5760de8e997f7a41ca40ba",
+      "index_drug": "antipyrine",
+      "measured_entity": "parent",
+      "population": "首次化療前兩天及後一天給予 antipyrine，觀察清除率。",
+      "limits": "兩藥是不同組，不是同時給藥。作者推測酵素誘導，樣本小，未確立特定機制或其他受質效應。"
+    },
+    {
+      "pair": [
+        "antipyrine",
+        "doxorubicin"
+      ],
+      "pmid": "2498398",
+      "endpoint": "antipyrine clearance before and after first course of doxorubicin",
+      "locator": "abstract",
+      "source_sha256": "fefd810cb2391112d117dd128287096d67375ade4a5760de8e997f7a41ca40ba",
+      "index_drug": "antipyrine",
+      "measured_entity": "parent",
+      "population": "首次化療前兩天及後一天給予 antipyrine，觀察清除率。",
+      "limits": "兩藥是不同組，不是同時給藥。作者推測酵素誘導，樣本小，未確立特定機制或其他受質效應。"
+    }
+  ]
+}

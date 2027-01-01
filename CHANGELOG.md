@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate oral and nebulized ambroxol studies](docs/atc3.md#t01b) and flag concentrations below detection in both query directions. Evidence 2027.1.1.55 covers 305/459 slots. Check search length before collection and retain complete queries up to 2,048 characters.
+
 - [Recover estazolam and fusidic acid probe studies](docs/atc3.md#s99b) without new search pages. Evidence 2027.1.1.54 reaches 304/459 research slots and keeps the unresolved permit separate.
 
 - [Reopen prior PubMed pages when partner names change](docs/atc3.md#s99) while preserving assay roles, publication holds and all other reading leads.

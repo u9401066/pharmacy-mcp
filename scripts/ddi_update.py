@@ -542,6 +542,11 @@ def replay_intake(cache: Path, report: dict, receipts: dict) -> dict:
 async def collect(rows: list[dict], cache: Path) -> None:
     from importlib.metadata import version
 
+    # The SDK runs separately from pharmacy_mcp. Match Search.query before
+    # spending requests on a plan whose original queries cannot be archived.
+    for row in rows:
+        if not row["q"].strip() or len(row["q"]) > 2048 or not 1 <= row["limit"] <= 100:
+            raise ValueError(f"Invalid search: {row['id']}")
     if version("pubmed-search-mcp") != "0.12.0":
         raise ValueError("Check SDK version before changing collection engine")
     sdk = importlib.import_module("pubmed_search.api")
@@ -554,8 +559,6 @@ async def collect(rows: list[dict], cache: Path) -> None:
         for row in rows:
             path = search_file(cache, row["id"])
             query, n = row["q"], row["limit"]
-            if not query.strip() or not 1 <= n <= 100:
-                raise ValueError("Invalid search")
             if path.exists():
                 hit = json.loads(path.read_text())
                 if (hit["q"], hit["limit"]) != (query, n):

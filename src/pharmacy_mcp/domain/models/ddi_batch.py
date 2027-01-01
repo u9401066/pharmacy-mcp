@@ -259,7 +259,12 @@ class RatioInterval(StrictRecord):
 
 class Finding(StrictRecord):
     comparison_basis: (
-        Literal["dose_normalized_formulations", "variable_dose_crossover"] | None
+        Literal[
+            "dose_normalized_formulations",
+            "variable_dose_crossover",
+            "limited_detectability",
+        ]
+        | None
     ) = None
     ratio_intervals: dict[Literal["auc", "cmax"], RatioInterval] | None = Field(
         default=None, min_length=1
@@ -529,6 +534,9 @@ class Finding(StrictRecord):
                     "cmax",
                 }:
                     raise ValueError("Require both dose-normalized PK intervals")
+            elif self.comparison_basis == "limited_detectability":
+                if self.design != "human_pk_pd" or self.ratio_intervals:
+                    raise ValueError("Limited detection cannot support exposure ratios")
             elif self.design != "human_pd" or self.ratio_intervals:
                 raise ValueError("Variable-dose response is not a PK contrast")
         if self.design == "randomized_add_on" and (
@@ -562,7 +570,8 @@ class Paper(StrictRecord):
 
 
 class Search(StrictRecord):
-    query: Text
+    # A batched OR expression can exceed the narrative fields' 800 characters.
+    query: str = Field(min_length=1, max_length=2048)
     observed: date
     limit: int = Field(ge=1, le=100)
     pmids: list[PMID]
@@ -803,6 +812,19 @@ class EvidenceBatch(StrictRecord):
                     raise ValueError(
                         "Check dose-normalized ratios and tablet strengths"
                     )
+                if f.pmid == "40355915" and (
+                    decision.pair != ("ambroxol hydrochloride", "peginterferon alfa-2b")
+                    or f.comparison_basis != "limited_detectability"
+                    or f.measurements
+                    != {
+                        "n": 18,
+                        "groups": 3,
+                        "interferon_low_ug": 90,
+                        "interferon_high_ug": 180,
+                        "ambroxol_hcl_mg": 15,
+                    }
+                ):
+                    raise ValueError("Check nebulized arms and blood detection limits")
                 if f.pmid == "3528889" and (
                     decision.pair != ("phosphatidylcholine", "piracetam")
                     or f.comparison_basis != "variable_dose_crossover"
@@ -1010,6 +1032,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.comparison_basis == "dose_normalized_formulations"
                     else "Variable-dose crossover. No isolated treatment contrast established."
                     if study.comparison_basis == "variable_dose_crossover"
+                    else "Blood levels mostly below detection. No exposure ratio or causal effect established."
+                    if study.comparison_basis == "limited_detectability"
                     else "Both monotherapy arms observed. Component doses may differ. No interaction coefficient, causal direction or synergy established."
                     if study.component_controls
                     else "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."

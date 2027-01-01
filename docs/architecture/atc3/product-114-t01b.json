@@ -1,0 +1,72 @@
+{
+  "patch_sha256": "208f63eb8f6dc7505f714f421ce3476e8a5c584c5d21802a8da47a86b7651747",
+  "snapshot": "c8ef6c3241945cadedce77f36cda91f18dadc3991d9943e9fe3a256095f8ac1f",
+  "records": {
+    "L01D-1": {
+      "name": "DOXORUBICIN",
+      "code": "BC22712221",
+      "ingredient": "DOXORUBICIN HCL 2 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022712號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022712號",
+          "sha256": "2a0c2a7f3d68eabdd8589752b0ced2a3febf26664ef1e736a35335062b97dcbc",
+          "observed": "2026-12-31T17:12:45.747338+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022712%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "paclitaxel",
+              "verapamil"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "ee0397c5507ae3aa4a78a0d260505041518078bc6130e935df6f947e6fe808c7",
+            "3": "59c802871300325166d04808ee36e231b106ef70cf2dc3032e97677736175d61",
+            "7": "ac36eb0e68de591f25b5bc4d72aa48fee668a1a74ec775aef063ac07fa7398e0",
+            "11": "68b88b33b0ef6cbe46186e2b0a6cc188c904d13d2a876dd823d7c66c1127d1d7"
+          },
+          "hits": [
+            "paclitaxel",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "R05C-2": {
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "code": "AB318961G0",
+      "ingredient": "AMBROXOL HYDROCHLORIDE 30 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第031896號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031896號",
+          "sha256": "39ad6e04b34f2bcb68ba8495dbb0eceea5f8b1f128a632b0452bda69d0342c1b",
+          "observed": "2027-01-01T08:58:23.617603+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC031896%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "a43d1f8a22a19c86f6c6516da7068c8a029c7599857d1b40db48b73a57ebf05c",
+            "3": "0b0a7032847468611bb3e1eb56e01eda5820b24b31da7d6848348b2e3abc3eb1",
+            "7": "702a5faff0a6ff0b66dbf3b06833e6946b4ae50def6abaa5f6f57c22fc4a9429",
+            "11": "5f495dc3d0c0badb5167ea004e75fe03dc0c91cab769f0cf85ed85600a476525"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}
