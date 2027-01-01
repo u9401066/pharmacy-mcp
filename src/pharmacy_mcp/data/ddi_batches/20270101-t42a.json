@@ -1,0 +1,90 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t42a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s53-thyr-iod": {
+      "query": "(thyrotropin-alfa[tiab]) AND (radioiodine[tiab] OR iodine-131[tiab] OR I-131[tiab]) AND (uptake[tiab] OR dosimetry[tiab] OR kinetics[tiab] OR clearance[tiab] OR retention[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "21127756",
+        "21607603",
+        "24040896",
+        "30740336",
+        "21404570",
+        "23389953",
+        "23406027"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "30740336": {
+      "pmid": "30740336",
+      "title": "Comparison of I-131 Biokinetics after Recombinant Human TSH Stimulation and Thyroid Hormone Withdrawal Measured by External Detector in Patients with Differentiated Thyroid Cancer.",
+      "year": "2019",
+      "doi": "10.4068/cmj.2019.55.1.20",
+      "abstract_sha256": "9a2ce85637d4f8fa01e3694b56e50aea7a8ab2b49d6582bda90c795135f58ed5",
+      "pmcid": "PMC6351326",
+      "xml_sha256": "1f21a7d48353dba1b29321cd66dfe2f3c2560b66e12f5d72df016487ed05dfc8"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "40182185 年齡描述相反，重複療程及亞組分母不同。30740336 外部量測方向不同，不能消解原文差異。",
+        "next_step": "追年齡更正和分期調整，依病人、轉移情形、測距、活度和時窗比對。",
+        "scope": "signal"
+      },
+      "pair": [
+        "thyrotropin alfa",
+        "radioiodine i-131"
+      ],
+      "searches": [
+        "s53-thyr-iod"
+      ],
+      "findings": [
+        {
+          "pmid": "30740336",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "external I-131 washout half-lives measured at three distances during ablation",
+          "direction": "decreased",
+          "observation": "32 人回溯研究。20、100、200 cm 測得碘-131 洗出半衰期，Thyrogen 組 10.9、12.3、13.1 小時，停藥組 12.8、14.9、17.7 小時。文中 P 值比較組內不同測距。",
+          "pathways": [],
+          "measurements": {
+            "n": 32.0,
+            "rhtsh_n": 22.0,
+            "withdrawal_n": 10.0,
+            "rhtsh_20cm_h": 10.9,
+            "rhtsh_100cm_h": 12.3,
+            "rhtsh_200cm_h": 13.1,
+            "withdrawal_20cm_h": 12.8,
+            "withdrawal_100cm_h": 14.9,
+            "withdrawal_200cm_h": 17.7
+          },
+          "locator": "RESULTS / p[2]"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "radioiodine i-131",
+        "thyrotropin alfa"
+      ],
+      "pmid": "30740336",
+      "endpoint": "external I-131 washout half-lives measured at three distances during ablation",
+      "locator": "RESULTS / p[2]",
+      "source_sha256": "1f21a7d48353dba1b29321cd66dfe2f3c2560b66e12f5d72df016487ed05dfc8",
+      "index_drug": "radioiodine i-131",
+      "measured_entity": "parent",
+      "population": "術後消融前兩天與前一天使用 Thyrogen，對照停藥至少四週。頸部 20 cm、劍突 100 及 200 cm 每日量測到解除隔離。",
+      "limits": "體外劑量率洗出與另一篇示蹤後 24–48 小時全身終末有效半衰期的估計方向不同，時窗、量測部位及轉移程度均不同。不能當作組間顯著性或劑量依據。"
+    }
+  ]
+}

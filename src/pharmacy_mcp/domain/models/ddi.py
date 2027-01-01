@@ -843,6 +843,7 @@ class DDIGraph:
             ("cisatracurium besylate", "dexamethasone"): ("cisatracurium", "28367286"),
             ("pilocarpine hcl", "dapiprazole"): ("pilocarpine", "7557512"),
             ("pilocarpine hcl", "uf-021"): ("pilocarpine", "8109466"),
+            ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
             ("trazodone hydrochloride", "viloxazine"): ("trazodone", "40360261"),
         }
         selected = candidates.get((term, other))

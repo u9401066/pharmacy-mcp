@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t42b
+
+[最新重播](../docs/atc3.md#t42b)用 t42b sweep、progress、triage、product、status、t42baudit 續接。t36-screen 對應 t35b。36241872 和 30740336 已取回及入圖。t33 已核 15 篇全文，403 篇待判。t37 待讀 150 篇。t40 還有 944 篇未選，未計入成果。
+
 ## 2027-01-01 t41b
 
 [重播](../docs/atc3.md#t41b)用 t41b sweep、progress、triage、product、status、t41baudit 續接。t36-screen 對應 t35b。t40 的 33688374、24400077、31696666 補全文。已取回 36241872、30740336，待綁定原文位置。

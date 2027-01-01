@@ -1,0 +1,95 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t42b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t33-new-10": {
+      "query": "36142929[pmid] OR 36187012[pmid] OR 36192408[pmid] OR 36226570[pmid] OR 36241872[pmid] OR 36334362[pmid] OR 36358621[pmid] OR 36381249[pmid] OR 36418453[pmid] OR 36443404[pmid] OR 36449535[pmid] OR 36474770[pmid] OR 36631976[pmid] OR 36639602[pmid] OR 36802320[pmid] OR 36814581[pmid] OR 36862192[pmid] OR 36871042[pmid] OR 36873026[pmid] OR 36880122[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "36880122",
+        "36192408",
+        "36443404",
+        "36334362",
+        "36802320",
+        "36241872",
+        "36449535",
+        "36187012",
+        "36631976",
+        "36639602",
+        "36474770",
+        "36142929",
+        "36814581",
+        "36871042",
+        "36226570",
+        "36358621",
+        "36381249",
+        "36873026",
+        "36418453",
+        "36862192"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "36241872": {
+      "pmid": "36241872",
+      "title": "A randomized, double-blinded, placebo-controlled, crossover study of the HCN channel blocker ivabradine in a capsaicin-induced pain model in healthy volunteers.",
+      "year": "2022",
+      "doi": "10.1038/s41598-022-22309-7",
+      "abstract_sha256": "2ed39949f1cefa659d242707157566d2506294a378226217662a7aa2f12e1000",
+      "pmcid": "PMC9568658",
+      "xml_sha256": "6bafdafb0408f240964e187d3d3317467a0abf9034c2b7f9144f43abb09c9e83"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ivabradine",
+        "capsaicin"
+      ],
+      "searches": [
+        "t33-new-10"
+      ],
+      "findings": [
+        {
+          "pmid": "36241872",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "secondary dynamic mechanical allodynia area at 30 minutes after capsaicin challenge",
+          "direction": "decreased",
+          "observation": "次要終點刷觸誘發痛面積，ivabradine 與安慰劑 24.5 及 40.0 cm²，差值 95% CI −26.0 至 −5.0，P<0.001。差異持續至 60 分鐘，之後消失。",
+          "pathways": [],
+          "measurements": {
+            "subjects": 20.0,
+            "time_min": 30.0,
+            "active_cm2": 24.5,
+            "placebo_cm2": 40.0,
+            "lower95_cm2": -26.0,
+            "upper95_cm2": -5.0
+          },
+          "locator": "Results / Area of dynamic mechanical allodynia / p[1]"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "capsaicin",
+        "ivabradine"
+      ],
+      "pmid": "36241872",
+      "endpoint": "secondary dynamic mechanical allodynia area at 30 minutes after capsaicin challenge",
+      "locator": "Results / Area of dynamic mechanical allodynia / p[1]",
+      "source_sha256": "6bafdafb0408f240964e187d3d3317467a0abf9034c2b7f9144f43abb09c9e83",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "20 名健康受試者隨機交叉，兩日口服 Procoralan 共 20 mg 或安慰劑，前臂外用 0.5% capsaicin 溶液 30 分鐘。",
+      "limits": "實驗性刺激。主要自發痛與次要觸誘發痛面積分開。未核鹽型或台灣產品，不能推論臨床鎮痛或等效。"
+    }
+  ]
+}

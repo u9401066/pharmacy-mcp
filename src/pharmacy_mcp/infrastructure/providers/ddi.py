@@ -302,6 +302,14 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         warnings.append(
             "suxamethonium 即 succinylcholine。20 分鐘肌紅蛋白升幅與兒童 30 分鐘濃度不能合併，不能據此推論可預防惡性高熱。"
         )
+    if "36241872" in pmids:
+        warnings.append(
+            "20 人交叉，主要自發痛與次要刷觸誘發痛面積結果不同。未核鹽型或台灣產品，不推論臨床鎮痛。"
+        )
+    if "30740336" in pmids:
+        warnings.append(
+            "消融後外部測距 20、100、200 cm 的洗出估計不同。組內測距 P 值不能當成兩種準備方案的比較。"
+        )
     if "40182185" in pmids:
         warnings.append(
             "51 人共 55 次療程。摘要稱 rhTSH 組較年輕，正文及表二中位數為 69 對 49.13 歲。24–48 小時全身終末有效半衰期不能套用至紅骨髓、血漿或治療活度。"
@@ -1791,7 +1799,7 @@ class DDIEvidenceProvider:
             if data["truncated"]
             or phosphate
             or data.get("label_stops")
-            or {"30571543", "28807037", "38069908", "40182185"}
+            or {"30571543", "28807037", "38069908", "40182185", "36241872", "30740336"}
             & data["research"].keys()
             or data["counts"].get("trial_reviews")
             or has_add_on

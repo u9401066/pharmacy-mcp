@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t41b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t42b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1354 and result["counts"] == {"endpoint": 9, "signal": 79}
+    assert result["pairs"] == 1355 and result["counts"] == {"endpoint": 9, "signal": 79}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4996,6 +4996,7 @@ async def test_unverified_salts_offer_reading_only_without_resolving_the_pair():
         ("pilocarpine hcl", "dapiprazole", "7557512"),
         ("pilocarpine hcl", "uf-021", "8109466"),
         ("trazodone hydrochloride", "viloxazine", "40360261"),
+        ("ivabradine hydrochloride", "capsaicin", "36241872"),
     ]:
         for left, right in [(salt, partner), (partner, salt)]:
             reply = await h.query(
@@ -5376,10 +5377,20 @@ async def test_t40_terminal_dosimetry_keeps_age_discrepancy_and_repeated_treatme
         )
         page = result.data["provider_results"]["ddi-evidence"]
         assert result.status == "partial" and page["uncertainty"] == "unresolved"
-        assert set(page["research"]) == {"40182185"}
+        assert set(page["research"]) == {"40182185", "30740336"}
         assert any("69 對 49.13" in w and "紅骨髓" in w for w in result.warnings)
         (claim,) = page["claims"]
-        (study,) = claim["studies"]
+        studies = {s["pmid"]: s for s in claim["studies"]}
+        assert set(studies) == {"40182185", "30740336"}
+        external = studies["30740336"]
+        assert (
+            external["direction"] == "decreased"
+            and external["relation"] == "different_endpoint"
+        )
+        assert external["measurements"]["rhtsh_200cm_h"] == 13.1
+        assert any("測距" in w for w in result.warnings)
+        study = studies["40182185"]
+        assert study["direction"] == "increased"
         assert study["design"] == "observational"
         assert study["study_condition"]["index_drug"] == b
         m = study["measurements"]
@@ -5426,3 +5437,26 @@ async def test_t41_different_denominators_cannot_be_merged():
             for s in c["studies"]
             if s["measurements"].get("minutes") == 20
         }
+
+
+@pytest.mark.asyncio
+async def test_t42_capsaicin_primary_pain_does_not_inherit_secondary_area_change():
+    harness = PharmacyHarness()
+    for query, partner in (("ivabradine", "capsaicin"), ("capsaicin", "ivabradine")):
+        result = await harness.query(
+            query, intent="interaction", context={"partner": partner}
+        )
+        assert result.status == "partial" and any(
+            "自發痛" in w for w in result.warnings
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"36241872"}
+        (claim,) = page["claims"]
+        primary, secondary = claim["studies"]
+        assert primary["measurements"]["active_mm"] == 33.5
+        assert primary["direction"] == "no_significant_change"
+        assert (
+            secondary["direction"] == "decreased"
+            and secondary["measurements"]["active_cm2"] == 24.5
+        )
+        assert primary["pmid"] == secondary["pmid"]

@@ -3830,3 +3830,12 @@ PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t37b.json"
 [重用五頁](architecture/atc3/t41-archive.json)經[收件核驗](architecture/atc3/t41-preflight.json)。t40b 命令最後一項改用 `--source-notes "$d/t41-notes.json"` 重播[三篇全文](architecture/atc3/t41-sources.json)。表格在正文外時以 `floats-group / Table 4` 指定位置，缺表或重名時停止。另查到 24400077 的鉗夾研究和 31696666 的五人依序加藥，均不據此確認獨立交互作用。
 
 [固定分母](architecture/atc3/progress-114-t41b.json)由 10 至 313/459，維持 68.19%，尚差 101。高風險 10/10。[收件](architecture/atc3/t41b-status.json)涵蓋 1,282/1,282，圖譜 1,354 對。[待查](architecture/audits/ddi-20270101-actions-t41b.json)保留 79 組訊號及九項終點。
+
+## t42b
+
+- 查 `ivabradine` 與 `capsaicin`。[PMID 36241872](https://pmc.ncbi.nlm.nih.gov/articles/PMC9568658/) 的 20 名健康人接受交叉試驗。外用 0.5% capsaicin 溶液 30 分鐘，主要自發痛量表 33.5 對 34.4 mm（P=0.7479）。次要刷觸誘發痛面積 24.5 對 40.0 cm²（P<0.001）。這兩項不能合併為鎮痛效果。[方法段](architecture/atc3/t42-t33-sources.json)記載進口 Procoralan 5 及 7.5 mg。改查 `ivabradine hydrochloride` 僅可取得 formulation_lead，不能套用至未核實鹽型或台灣品項。
+- 查 `thyrotropin alfa` 與 `radioiodine i-131`。[PMID 30740336](https://pmc.ncbi.nlm.nih.gov/articles/PMC6351326/) 消融回溯研究 32 人，Thyrogen 組 22 人、停藥組 10 人。距頸部 20 cm、劍突 100 與 200 cm 測得洗出半衰期分別為 10.9、12.3、13.1 小時及 12.8、14.9、17.7 小時。P 值為組內測距檢定。與 [40182185](#t40b) 的 24–48 小時示蹤終末期方向不同，不能解決原先年齡矛盾，也不作劑量換算。
+
+[兩篇均已取回](architecture/atc3/t42-preflight.json)。t38 的 t33 命令移除 `--reading-pages` 並改用 t42-t33-notes.json。另以 t40b 的九份檢索檔與 sweep-114-t41b.json 取代原始輸入，僅加 `--archive-preflight "$d/t42-preflight.json" --source-notes "$d/t42-archive-notes.json"`，重播[消融研究](architecture/atc3/t42-archive-sources.json)。兩批皆保留舊結果。
+
+[固定分母](architecture/atc3/progress-114-t42b.json)從 10 到 313/459（68.19%），距 414 差 101。高風險仍 10/10。[來源收件](architecture/atc3/t42b-status.json)為 1,284/1,284，1,355 對。[待查](architecture/audits/ddi-20270101-actions-t42b.json)有 79 組訊號及九項終點。

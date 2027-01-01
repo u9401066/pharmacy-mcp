@@ -632,3 +632,42 @@ def test_t41_floating_tables_and_abstracts_stay_bound_to_their_page():
         notes["33688374"]["locations"] = {"Table 4": [4]}
         with pytest.raises(ValueError, match="ambiguous table"):
             M["trace_sources"](cache, selected, notes)
+
+
+def test_t42_recovered_endpoints_are_bound_to_distinct_xml_locations():
+    read = M["read"]
+    gate = read(D / "t42-preflight.json")
+    pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    locators = set()
+    for tag, source in [("a", "archive"), ("ab", "t33"), ("b", "t33")]:
+        batch = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-t42{tag}.json")
+        pre["check_selection"](gate, batch["decisions"][0])
+        (condition,) = batch["conditions"]
+        pid = condition["pmid"]
+        review = read(D / f"t42-{source}-sources.json")["records"][pid]
+        assert review["xml_sha256"] == condition["source_sha256"]
+        locators.add(condition["locator"])
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            cache = Path(folder)
+            update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+            assert (
+                update["xml_hash"](
+                    cache / "review" / (review["pmc"] + ".xml"),
+                    pid,
+                    condition["locator"],
+                )
+                == review["xml_sha256"]
+            )
+    assert len(locators) == 3
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        sweep = D / "sweep-114-t41b.json"
+        report = M["join"](
+            cache, sweep, [cache / n for n in read(D / "t40-methods.json")["queries"]]
+        )
+        assert M["trace_archive"](
+            cache, sweep, report, gate, read(D / "t42-archive-notes.json")
+        ) == read(D / "t42-archive-sources.json")
+        assert M["trace_sources"](
+            cache, read(D / "t33-selected.json"), read(D / "t42-t33-notes.json")
+        ) == read(D / "t42-t33-sources.json")
