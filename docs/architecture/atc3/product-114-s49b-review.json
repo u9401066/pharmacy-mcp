@@ -1,0 +1,88 @@
+{
+  "index_sha256": "e4714f560e4202d32cb39c0936f56efc6819015a52d05f7db10adc5aae0c18d2",
+  "prior_sha256": "23cdf0d4f9b4ca9738de740ee2cd665778a04695ebe0d2566c9208b821b3f7f3",
+  "seats": {
+    "C03C-3": {
+      "code": "AC49816100",
+      "permit": "衛署藥製字第049816號",
+      "form": "錠劑",
+      "ingredient": "TORSEMIDE 5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "6576ce37cc1d6bce58f5c94c399b02764b0d46ccce8b49b9e8906f9d4bd08ae7",
+      "section_sha256": "a0a5809cf213b8db7e49010c004991e2d85c122630087189c5abbe332e02c574",
+      "pairs": {
+        "losartan": {
+          "pmid": "18399713",
+          "pmids": [
+            "18399713"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單第 7.10 節列共同經 CYP2C9 代謝而可能交互作用。研究僅報告 12 人加用三天後劑量校正的穩態 AUC 未見變化，未載區間，不能排除其他情境。",
+          "locator": "7",
+          "section_sha256": "a0a5809cf213b8db7e49010c004991e2d85c122630087189c5abbe332e02c574"
+        }
+      },
+      "withheld": {
+        "indomethacin": {
+          "status": "unresolved",
+          "pmids": [
+            "2703968",
+            "3536531"
+          ],
+          "reason": "第 7.4 節區分每日 50 和 150 mEq 鈉的排鈉反應，原始研究仍列未解。",
+          "next_step": "查飲食鈉攝取與採尿時窗，分開腎功能及個人差異。",
+          "section_sha256": "a0a5809cf213b8db7e49010c004991e2d85c122630087189c5abbe332e02c574"
+        }
+      }
+    },
+    "B02A-1": {
+      "route": "oral",
+      "next_step": "仿單列凝血酶等，未命中三個夥伴。另查口服製劑研究，勿將靜脈逆轉試驗套用於膠囊。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C03C-3": {
+      "code": "AC49816100",
+      "source_sha256s": [
+        "6576ce37cc1d6bce58f5c94c399b02764b0d46ccce8b49b9e8906f9d4bd08ae7"
+      ],
+      "studies": {
+        "25636696": {
+          "route": "unknown",
+          "basis": "未核實 torsemide 途徑，背景糖尿病用藥不能代證。"
+        },
+        "19229529": {
+          "route": "unknown",
+          "basis": "已核 torasemide 名稱，不由排鉀研究劑量推定給藥途徑。"
+        },
+        "18399713": {
+          "route": "unknown",
+          "basis": "兩個加藥組共用同一報告。穩定每日給藥未載途徑。"
+        }
+      }
+    },
+    "B02A-1": {
+      "code": "NC15392100",
+      "source_sha256s": [
+        "771eeea181884a8c952714460a8b92d4bcbf8cdc5e937f30f2c3f111b854b61b"
+      ],
+      "studies": {
+        "30459103": {
+          "route": "unknown",
+          "basis": "一年追蹤摘要未載 tranexamic acid 給藥途徑。"
+        },
+        "23426385": {
+          "route": "unknown",
+          "basis": "術前明列攝入 clopidogrel，不能用來確定 tranexamic acid 途徑。"
+        },
+        "29106076": {
+          "route": "intravenous",
+          "basis": "第 4 日隨機分組後靜脈給予 tranexamic acid 1 g。"
+        }
+      }
+    }
+  }
+}

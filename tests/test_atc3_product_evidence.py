@@ -2398,3 +2398,21 @@ def test_s48_gastric_instillation_is_not_an_oral_capsule():
         "15905731",
         "18184078",
     }
+
+
+def test_s49_torsemide_arms_and_tranexamic_acid_routes():
+    _, index, _ = M["locations"]("s49b")
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(folder), "s49b") == M["read"](index)
+    loop = M["lookup"]("AC49816100")
+    assert not loop["clinical_transfer"]
+    assert loop["withheld"]["indomethacin"]["status"] == "unresolved"
+    assert loop["pairs"]["losartan"]["status"] == "different_conditions"
+    arb = loop["route_screen"]["studies"]["18399713"]
+    assert arb["partners"] == ["irbesartan", "losartan"] and arb["status"] == "unknown"
+    capsule = M["lookup"]("NC15392100")
+    assert not capsule["pairs"] and capsule["route"] == "oral"
+    studies = capsule["route_screen"]["studies"]
+    assert studies["29106076"]["status"] == "different_route"
+    assert studies["30459103"]["status"] == "unknown"
+    assert "11882828" not in studies

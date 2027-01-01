@@ -1,0 +1,824 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "5ee4fce57a8e8e15939d5f23b2fb649a83308bb03dc0ec3ca2a9bed9c99674f4",
+  "from": "20270101-s48b",
+  "through": "20270101-s49b",
+  "patch_sha256": "64b2c6d556968d68076b851ba76e413c3ec56ab5b064901f4dabf938c4552d02",
+  "sources_added": [
+    "s49-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 41,
+    "removed": 74,
+    "reclassified": 0,
+    "unchanged": 1328
+  },
+  "changes": [
+    {
+      "pmid": "10397380",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "10815367",
+      "name": "TRANEXAMIC ACID",
+      "partner": "aprotinin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "10815367",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "11606830",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "11704449",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "11729574",
+      "name": "TRANEXAMIC ACID",
+      "partner": "aprotinin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "11729574",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "12738722",
+      "name": "HYDROXYUREA",
+      "partner": "fluorouracil",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12738722",
+      "name": "HYDROXYUREA",
+      "partner": "paclitaxel",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12846760",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "14663808",
+      "name": "TRANEXAMIC ACID",
+      "partner": "warfarin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16060124",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16060124",
+      "name": "TORSEMIDE",
+      "partner": "urea",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "16826409",
+      "name": "DANTROLENE",
+      "partner": "verapamil",
+      "before": null,
+      "after": "read_challenge_pair"
+    },
+    {
+      "pmid": "17381500",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17381500",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin detemir",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18299307",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "amlodipine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "angiotensin ii",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "atenolol",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "doxazosin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "enalapril",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "methyldopa",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18405787",
+      "name": "TORSEMIDE",
+      "partner": "prazosin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18762540",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "1934382",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "20203527",
+      "name": "TRANEXAMIC ACID",
+      "partner": "heparin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2060126",
+      "name": "TRANEXAMIC ACID",
+      "partner": "aprotinin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20873241",
+      "name": "TORSEMIDE",
+      "partner": "angiotensin ii",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20873241",
+      "name": "TORSEMIDE",
+      "partner": "digoxin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20873241",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21264446",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22102202",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22542983",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "23018431",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "23018431",
+      "name": "TORSEMIDE",
+      "partner": "lithium",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "23094597",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23114797",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "23439003",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "23596616",
+      "name": "TRANEXAMIC ACID",
+      "partner": "aprotinin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "23625867",
+      "name": "TRANEXAMIC ACID",
+      "partner": "heparin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "24574355",
+      "name": "INSULIN GLARGINE",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "25048833",
+      "name": "TRANEXAMIC ACID",
+      "partner": "dabigatran",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "25048833",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "25537835",
+      "name": "INSULIN ASPART",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "25537835",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25893307",
+      "name": "HYDROXYUREA",
+      "partner": "mitomycin c",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "25893307",
+      "name": "MITOMYCIN C",
+      "partner": "hydroxyurea",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "25981123",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26089386",
+      "name": "INSULIN GLARGINE",
+      "partner": "glimepiride",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26089386",
+      "name": "INSULIN GLARGINE",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26344676",
+      "name": "TORSEMIDE",
+      "partner": "metoprolol",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "26704029",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "27027878",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27027878",
+      "name": "INSULIN ASPART",
+      "partner": "insulin glargine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27027878",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27027878",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin aspart",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27560769",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29106076",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "29306228",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "29374327",
+      "name": "TRANEXAMIC ACID",
+      "partner": "warfarin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "29410968",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "29676875",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "30221330",
+      "name": "TRANEXAMIC ACID",
+      "partner": "heparin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "30221330",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "30259644",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "30700116",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "31138146",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "31769240",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "32676780",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "32929910",
+      "name": "TRANEXAMIC ACID",
+      "partner": "rivaroxaban",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "33377756",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "33390422",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35094925",
+      "name": "TRANEXAMIC ACID",
+      "partner": "heparin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "35906122",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "36648467",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "37522680",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "37863084",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "37955908",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "37981002",
+      "name": "TRANEXAMIC ACID",
+      "partner": "epinephrine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "38466825",
+      "name": "TRANEXAMIC ACID",
+      "partner": "warfarin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "38789809",
+      "name": "TRANEXAMIC ACID",
+      "partner": "epinephrine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "38789809",
+      "name": "TRANEXAMIC ACID",
+      "partner": "lidocaine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "39112998",
+      "name": "TRANEXAMIC ACID",
+      "partner": "warfarin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "39363809",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "39863397",
+      "name": "INSULIN ASPART",
+      "partner": "alprostadil",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39863397",
+      "name": "INSULIN ASPART",
+      "partner": "lidocaine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39863397",
+      "name": "INSULIN ASPART",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "40130803",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "40482670",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40482670",
+      "name": "INSULIN ASPART",
+      "partner": "insulin glargine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40482670",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40482670",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin aspart",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "acetaminophen",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "amoxicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "ampicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "cefixime",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "ethambutol",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "phenylpropanolamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41083751",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "41593544",
+      "name": "TRANEXAMIC ACID",
+      "partner": "oxytocin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "41841258",
+      "name": "TORSEMIDE",
+      "partner": "spironolactone",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "42345134",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "42546309",
+      "name": "TORSEMIDE",
+      "partner": "dapagliflozin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "42546309",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7694554",
+      "name": "TRANEXAMIC ACID",
+      "partner": "aprotinin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7694554",
+      "name": "TRANEXAMIC ACID",
+      "partner": "desmopressin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7694554",
+      "name": "TRANEXAMIC ACID",
+      "partner": "dipyridamole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7781259",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "8033492",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "9674715",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9725546",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "9819037",
+      "name": "TRANEXAMIC ACID",
+      "partner": "heparin",
+      "before": "read_abstract_pair",
+      "after": null
+    }
+  ]
+}

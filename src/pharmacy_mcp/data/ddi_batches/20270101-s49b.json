@@ -1,0 +1,278 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s49b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s49-tora-arb": {
+      "query": "(torasemide[tiab] OR torsemide[tiab]) AND (irbesartan[tiab] OR losartan[tiab]) AND (clearance[tiab] OR bioavailability[tiab] OR concentration*[tiab] OR pharmacokinetic*[tiab] OR drug-interactions[tiab] OR SLCO1B1[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "34181629",
+        "31169796",
+        "19082874",
+        "29746136",
+        "18399713",
+        "31169798"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s49-txa-riv": {
+      "query": "(tranexamic-acid[tiab]) AND (rivaroxaban[tiab]) AND (thrombin-potential[tiab] OR prothrombin-time[tiab] OR reversal[tiab] OR placebo[tiab] OR biopsies[tiab] OR volunteer*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "29410968",
+        "29106076",
+        "28768548",
+        "30221330",
+        "31746285",
+        "42293737",
+        "31369408",
+        "32676780",
+        "35467774",
+        "30700116",
+        "27663190",
+        "33319536"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s49-txa-ddavp": {
+      "query": "(tranexamic-acid[tiab]) AND (desmopressin[tiab] OR DDAVP[tiab]) AND (hyperfibrinolysis[tiab] OR concentration*[tiab] OR fibrinolytic-activity[tiab] OR blood-loss[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "11882828",
+        "20471874",
+        "1934382",
+        "31236704",
+        "27117753",
+        "34673921",
+        "22102202",
+        "23830689",
+        "2508219",
+        "7694554",
+        "19173686",
+        "11943936",
+        "42425562",
+        "6806950",
+        "30269889",
+        "11704449",
+        "11914650",
+        "41932577",
+        "19236375",
+        "37257847",
+        "39958575",
+        "1901629",
+        "15170275",
+        "32909724"
+      ],
+      "total": 24,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "18399713": {
+      "pmid": "18399713",
+      "title": "Determinants of steady-state torasemide pharmacokinetics: impact of pharmacogenetic factors, gender and angiotensin II receptor blockers.",
+      "year": "2008",
+      "doi": "10.2165/00003088-200847050-00003",
+      "abstract_sha256": "9a173bc13bbdca9cf9df88f0e1031ef42eff8d2d912e29b0e3aa59254bf5afb4"
+    },
+    "29106076": {
+      "pmid": "29106076",
+      "title": "Rivaroxaban reversal with prothrombin complex concentrate or tranexamic acid in healthy volunteers.",
+      "year": "2018",
+      "doi": "10.1111/jth.13894",
+      "abstract_sha256": "068afa102fac328aa9577d912b318f326f558a3e2ce3d4f16e5c65927bf23beb"
+    },
+    "11882828": {
+      "pmid": "11882828",
+      "title": "Does tranexamic acid reduce desmopressin-induced hyperfibrinolysis?",
+      "year": "2002",
+      "doi": "10.1067/mtc.2002.117281",
+      "abstract_sha256": "bbb161bbf4fb4fcc28e579d4c94ce4622ac4fb7a31dd65ba748e6a7e92775783"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "torsemide",
+        "irbesartan"
+      ],
+      "searches": [
+        "s49-tora-arb"
+      ],
+      "findings": [
+        {
+          "pmid": "18399713",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dose-normalized torasemide AUC over 24 hours at steady state",
+          "direction": "increased",
+          "observation": "穩定使用 torasemide 每日 10 mg，12 人另加 irbesartan 每日 150 mg 三日後，相較該組加藥前，劑量校正穩態 24 小時 AUC 增加 13%（P＝0.002）。半衰期亦延長。未證明由酵素抑制引起。",
+          "pathways": [],
+          "measurements": {
+            "total_patients": 24.0,
+            "group_n": 12.0,
+            "torasemide_mg_daily": 10.0,
+            "irbesartan_mg_daily": 150.0,
+            "days": 3.0,
+            "auc_interval_h": 24.0,
+            "auc_per_dose_increase_pct": 13.0,
+            "auc_p": 0.002
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "torsemide",
+        "losartan"
+      ],
+      "searches": [
+        "s49-tora-arb"
+      ],
+      "findings": [
+        {
+          "pmid": "18399713",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dose-normalized torasemide AUC over 24 hours at steady state",
+          "direction": "reported",
+          "observation": "另一組 12 人在 torasemide 每日 10 mg 基礎上加 losartan 每日 100 mg 三日，與該組加藥前相比，未觀察到劑量校正穩態 AUC 的變化。摘要未列效應量或區間，不能填零或推定等效。",
+          "pathways": [],
+          "measurements": {
+            "total_patients": 24.0,
+            "group_n": 12.0,
+            "torasemide_mg_daily": 10.0,
+            "losartan_mg_daily": 100.0,
+            "days": 3.0,
+            "auc_interval_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tranexamic acid",
+        "rivaroxaban"
+      ],
+      "searches": [
+        "s49-txa-riv"
+      ],
+      "findings": [
+        {
+          "pmid": "29106076",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal of rivaroxaban effects on PT and endogenous thrombin potential",
+          "direction": "reported",
+          "observation": "147 位健康人使用超治療劑量 rivaroxaban，每日兩次各 20 mg 三天，第 4 日晨劑後隨機分三組。相較生理食鹽水，靜脈 tranexamic acid 1 g 未見逆轉凝血酶原時間或內源性凝血酶生成潛力，切片出血時間與出血量也未減少。另組 4F-PCC 的結果不能歸給 tranexamic acid。",
+          "pathways": [],
+          "measurements": {
+            "total_volunteers": 147.0,
+            "arms": 3.0,
+            "rivaroxaban_mg_per_dose": 20.0,
+            "doses_per_day": 2.0,
+            "randomization_day": 4.0,
+            "tranexamic_acid_iv_g": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tranexamic acid",
+        "desmopressin"
+      ],
+      "searches": [
+        "s49-txa-ddavp"
+      ],
+      "findings": [
+        {
+          "pmid": "11882828",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "postoperative drainage and donor transfusion after coronary bypass",
+          "direction": "decreased",
+          "observation": "冠狀動脈繞道手術兩組各 50 人。相較單用 desmopressin，術前開始加用 tranexamic acid 的引流量較低（623 對 1010 mL，P＝0.0001），需捐血者血液或血品者 24% 對 74%。不能分離體外循環與 desmopressin 各自的纖溶效應。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 50.0,
+            "combined_drainage_ml": 623.0,
+            "alone_drainage_ml": 1010.0,
+            "drainage_p": 0.0001,
+            "combined_transfusion_pct": 24.0,
+            "alone_transfusion_pct": 74.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "losartan",
+        "torsemide"
+      ],
+      "pmid": "18399713",
+      "endpoint": "dose-normalized torasemide AUC over 24 hours at steady state",
+      "locator": "abstract",
+      "source_sha256": "9a173bc13bbdca9cf9df88f0e1031ef42eff8d2d912e29b0e3aa59254bf5afb4",
+      "index_drug": "torsemide",
+      "measured_entity": "parent",
+      "population": "穩定使用 torasemide 且須加用 ARB 的高血壓或心衰竭患者，兩組分別作前後比較",
+      "limits": "原文 torasemide，依 PMID 15592327 核對 INN。CYP2C9、SLCO1B1 基因型與性別另有獨立影響，不是合用藥效應量。排除已知 CYP2C9 抑制劑，其他長期用藥劑量不變。給藥途徑未列。"
+    },
+    {
+      "pair": [
+        "irbesartan",
+        "torsemide"
+      ],
+      "pmid": "18399713",
+      "endpoint": "dose-normalized torasemide AUC over 24 hours at steady state",
+      "locator": "abstract",
+      "source_sha256": "9a173bc13bbdca9cf9df88f0e1031ef42eff8d2d912e29b0e3aa59254bf5afb4",
+      "index_drug": "torsemide",
+      "measured_entity": "parent",
+      "population": "穩定使用 torasemide 且須加用 ARB 的高血壓或心衰竭患者，兩組分別作前後比較",
+      "limits": "原文 torasemide，依 PMID 15592327 核對 INN。CYP2C9、SLCO1B1 基因型與性別另有獨立影響，不是合用藥效應量。排除已知 CYP2C9 抑制劑，其他長期用藥劑量不變。給藥途徑未列。"
+    },
+    {
+      "pair": [
+        "rivaroxaban",
+        "tranexamic acid"
+      ],
+      "pmid": "29106076",
+      "endpoint": "reversal of rivaroxaban effects on PT and endogenous thrombin potential",
+      "locator": "abstract",
+      "source_sha256": "068afa102fac328aa9577d912b318f326f558a3e2ce3d4f16e5c65927bf23beb",
+      "index_drug": "rivaroxaban",
+      "measured_entity": "physiologic_response",
+      "population": "使用超治療劑量 rivaroxaban 的健康志願者，雙盲平行組",
+      "limits": "全試驗人數不能作為單組分母。未載數值區間，不代表等效、安全或臨床大出血處置成效。靜脈 tranexamic acid 不能直接套用口服膠囊。"
+    },
+    {
+      "pair": [
+        "desmopressin",
+        "tranexamic acid"
+      ],
+      "pmid": "11882828",
+      "endpoint": "postoperative drainage and donor transfusion after coronary bypass",
+      "locator": "abstract",
+      "source_sha256": "bbb161bbf4fb4fcc28e579d4c94ce4622ac4fb7a31dd65ba748e6a7e92775783",
+      "index_drug": "tranexamic acid",
+      "measured_entity": "physiologic_response",
+      "population": "接受冠狀動脈繞道手術及體外循環的患者",
+      "limits": "加用研究。手術前負荷後再給藥十二小時，缺獨立交互作用估計，不能由引流量推定藥物拮抗或安全。"
+    }
+  ]
+}

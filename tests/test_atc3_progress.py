@@ -215,6 +215,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s46", ("s46b",), 20, 1),
         ("s47", ("s47b",), 41, 6),
         ("s48", ("s48b",), 48, 7),
+        ("s49", ("s49b",), 66, 3),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1898,3 +1899,20 @@ def test_s48_conflicted_third_partner_stays_out():
     batch = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s48b.json")
     assert len(batch["papers"]) == 7 and len(batch["decisions"]) == 5
     assert set(batch["papers"]) <= READ(ROOT / "s48-access.json")["studies"].keys()
+
+
+def test_s49_shared_report_and_separate_add_on():
+    doc = READ(ROOT / "progress-114-s49b.json")
+    assert doc["counts"]["seats"]["after"] == {"at_least_1": 293, "at_least_3": 272}
+    assert doc["counts"]["seats"]["field_match_and_3"] == 175
+    assert doc["counts"]["names"]["after"]["at_least_3"] == 251
+    assert doc["counts"]["supplement"]["after"]["at_least_3"] == 10
+    batch = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s49b.json")
+    assert len(batch["papers"]) == 3 and len(batch["decisions"]) == 4
+    assert set(batch["papers"]) <= READ(ROOT / "s49-access.json")["studies"].keys()
+    assert set(doc["evidence"]["TRANEXAMIC ACID"]["after"]) == {
+        "aspirin",
+        "clopidogrel",
+        "rivaroxaban",
+    }
+    assert "indomethacin" in doc["evidence"]["TORSEMIDE"]["held"]

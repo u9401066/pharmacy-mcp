@@ -1794,3 +1794,19 @@ python scripts/atc3_warning_sections.py .cache/atc3/pklabels docs/architecture/a
 python scripts/atc3_trial_enrollment.py .cache/atc3 s49 > enrollment-replay.json
 diff docs/architecture/atc3/s49-enrollment.json enrollment-replay.json
 ```
+
+<a id="s49b"></a>
+## s49b 兩種 ARB 分組與靜脈逆轉研究
+
+2027-01-01。[固定 459 席](architecture/atc3/progress-114-s49b.json)有三位直接研究夥伴的席次由 270 增至 272（59.3%），離 414 差 142。至少一位仍為 293，登記欄位一致且有三位由 173 增至 175。不同名稱由 249 增至 251/436。高風險另計 10/10。下表以 agent 的 `intent=interaction` 和 `context.partner` 重播，研究涵蓋不推定臨床可用性。
+
+| 查詢成分 | 夥伴 | 原始研究與限制 |
+|---|---|---|
+| torsemide | irbesartan | [18399713](https://pubmed.ncbi.nlm.nih.gov/18399713/) 加用三天，12 人劑量校正穩態 24 小時 AUC 增加 13%，P＝0.002。CYP2C9、SLCO1B1 和性別另有影響，不能據此證明抑制機制。 |
+| torsemide | losartan | 同篇另 12 人與自身加藥前比較，未觀察到影響。未載區間。台灣錠劑第 7.10 節仍列同經 CYP2C9 代謝的可能交互作用。兩組間沒有直接比較。[15592327](https://pubmed.ncbi.nlm.nih.gov/15592327/) 只核對 torasemide 名稱。 |
+| tranexamic acid | rivaroxaban | [29106076](https://pubmed.ncbi.nlm.nih.gov/29106076/) 三組共 147 位健康人。靜脈給藥較食鹽水未見逆轉 PT 或 ETP，切片出血未減。另一組 4F-PCC 的結果不能挪用。不同於 [32676780](https://pubmed.ncbi.nlm.nih.gov/32676780/) 的序列用藥。 |
+| tranexamic acid | desmopressin | [11882828](https://pubmed.ncbi.nlm.nih.gov/11882828/) 手術加用組引流量較低，缺獨立交互項。回傳 add_on_only，不計入三位。 |
+
+另實查 losartan 和 rivaroxaban 的反向查詢。Torsemide 與 indomethacin 仍 unresolved，tranexamic acid 與 apixaban 回傳 unknown。[台灣對照](architecture/atc3/product-114-s49b-review.json)核對六筆研究途徑，五筆未知，一筆靜脈不同於口服膠囊。用 `python scripts/atc3_product_evidence.py lookup-many AC49816100 NC15392100` 查看原件雜湊和停止理由。
+
+[本次差異](architecture/audits/ddi-20270101-s49b.json)新增三篇四對，累積 1,130 對、1,049 篇。[八項終點與 46 項訊號](architecture/audits/ddi-20270101-actions-s49b.json)仍待追查。[跨批去重](architecture/atc3/sweep-114-s49b.json)有 20,256 個 PMID，225 個版本差異。[閱讀變動](architecture/atc3/reading-changes-s49b.json)新增 41、移出 74、保留 1,328 項，移出可能因成分已達標。[待查 187 席](architecture/atc3/triage-114-s49b.json)逐席列下一步。

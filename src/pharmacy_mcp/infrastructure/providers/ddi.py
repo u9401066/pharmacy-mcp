@@ -920,6 +920,20 @@ def trial_sources(
         warnings.append(
             "按血紅素調量。反應指數組間有差異，藥量組間未見顯著差異，不能據此調量。"
         )
+    if {"18399713", "19229529"} & papers:
+        yield (
+            "PubMed · 15592327 · torsemide / torasemide 名稱核對",
+            "https://pubmed.ncbi.nlm.nih.gov/15592327/",
+            "107b170d7aea9dd637216e34d14393d4e7e0389a3263c505f29e197946ab23bb",
+        )
+    if "18399713" in papers:
+        warnings.append(
+            "依 PMID 15592327 核對 torasemide 名稱。兩組各 12 人分別與加藥前比較，沒有直接比較兩種 ARB。基因型與性別的差異不能當成合用藥效應。"
+        )
+    if "29106076" in papers:
+        warnings.append(
+            "僅限健康人使用超治療劑量 rivaroxaban 後的靜脈試驗。未觀察到逆轉不代表等效或安全，不能推論口服製劑效果。"
+        )
     if "30571543" in data["research"]:
         warnings.append(
             "NCT00223691 列商品別名，2015 年美國仿單列鹽型與基質量。研究方法預覽未指明實際發藥的品牌與編號。"

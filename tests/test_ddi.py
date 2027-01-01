@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s48b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s49b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1126 and result["counts"] == {"endpoint": 8, "signal": 46}
+    assert result["pairs"] == 1130 and result["counts"] == {"endpoint": 8, "signal": 46}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3589,4 +3589,40 @@ def test_s48_aspirin_add_on_and_factorial_endpoints_stay_separate():
     studies = {s["pmid"]: s for s in data["claims"][0]["studies"]}
     assert studies["12651635"]["design"] == "randomized_add_on"
     assert studies["30459103"]["measurements"]["interaction_p"] == 0.073
-    assert lookup("tranexamic acid", partner="rivaroxaban")["resolution"] == "unknown"
+    assert set(lookup("tranexamic acid", partner="rivaroxaban")["research"]) == {
+        "29106076"
+    }
+
+
+@pytest.mark.asyncio
+async def test_s49_separate_arb_arms_and_no_transfer_between_reversal_groups():
+    h = PharmacyHarness()
+    for partner in ("irbesartan", "losartan"):
+        response = await h.query(
+            partner, intent="interaction", context={"partner": "torsemide"}
+        )
+        page = response.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"18399713"}
+        assert any("15592327" in s.title for s in response.sources)
+        study = page["claims"][0]["studies"][0]
+        measures = study["measurements"]
+        assert measures["group_n"] == 12 and measures["total_patients"] == 24
+        if partner == "irbesartan":
+            assert (
+                measures["auc_per_dose_increase_pct"] == 13
+                and measures["auc_p"] == 0.002
+            )
+        else:
+            assert "auc_per_dose_increase_pct" not in measures
+    tx = "tranexamic acid"
+    result = await h.query("rivaroxaban", intent="interaction", context={"partner": tx})
+    assert not any("15592327" in s.title for s in result.sources)
+    assert any("超治療劑量" in w for w in result.warnings)
+    assert set(result.data["provider_results"]["ddi-evidence"]["research"]) == {
+        "29106076"
+    }
+    assert (
+        lookup(tx, partner="desmopressin")["claims"][0]["studies"][0]["design"]
+        == "randomized_add_on"
+    )
+    assert lookup(tx, partner="4F-PCC")["resolution"] == "unknown"

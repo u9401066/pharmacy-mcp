@@ -16,9 +16,11 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-[s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713 需分兩組回查藥動學及 C03C-3 第 7.10 節。29106076 和 11882828 分別讀逆轉試驗與手術加用試驗。
+[s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713、29106076 與 11882828 已於 s49b 核對。
 
-最新圖譜 20270101-s48b，證據 2027.1.1.26。接續 .cache/atc3/s48bresult.json、s48baudit.json、s48delta.json。270/459，距 414 差 144。先讀 [s48b](../docs/atc3.md#s48b)。新增待讀 120 組。續查十二個已有兩位夥伴的成分，勿以同組不同終點或三藥組拆分計數。11316999 與 15905731 待核各組人年、定義和共用藥。35484175 方法確認複方，10482308 未確認外源 thiamine，均未計入。已核對第 5、8 節的警語可隨未解訊號收錄。
+最新圖譜 20270101-s49b，證據 2027.1.1.27。本機 .cache/atc3/s49bresult.json、s49baudit.json、s49delta.json 接續。[本批](../docs/atc3.md#s49b)達 272/459，差 142。十個兩位夥伴的成分為 clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride、trichlormethiazide。優先讀新增 41 組，並平行追只有一位及尚無夥伴的成分。C03C-3 仿單第 7.10 節僅列可能性，第 7.4 節爭議未解。B02A-1 仍缺口服原始研究。
+
+前期圖譜 20270101-s48b，證據 2027.1.1.26。接續 .cache/atc3/s48bresult.json、s48baudit.json、s48delta.json。270/459，距 414 差 144。先讀 [s48b](../docs/atc3.md#s48b)。新增待讀 120 組。續查十二個已有兩位夥伴的成分，勿以同組不同終點或三藥組拆分計數。11316999 與 15905731 待核各組人年、定義和共用藥。35484175 方法確認複方，10482308 未確認外源 thiamine，均未計入。已核對第 5、8 節的警語可隨未解訊號收錄。
 
 前期圖譜 20270101-s47b，證據 2027.1.1.25。接續 .cache/atc3/s47bresult.json、s47baudit.json、s47delta.json。270/459，距 414 差 144。重播 [s47b](../docs/atc3.md#s47b)，下批從 reading-changes-s47b.json 讀新組別，沿用 s47 和 s47x 已收 41 組。追 1139387 不同終點、7293706 人體部分、11489570 停藥時點與 NCT01673594 分組衝突。不以全麻靜脈研究補眼藥水產品層。保留仿單連寫藥名待原件。
 
