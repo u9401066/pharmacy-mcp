@@ -294,6 +294,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         )
     if "4079381" in pmids:
         warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
+    if "40182185" in pmids:
+        warnings.append(
+            "51 人共 55 次療程。摘要稱 rhTSH 組較年輕，正文及表二中位數為 69 對 49.13 歲。24–48 小時全身終末有效半衰期不能套用至紅骨髓、血漿或治療活度。"
+        )
     if "38069908" in pmids:
         warnings.append(
             "20% 人白蛋白輸注前後分別分析 7 人與 4 人。AUC 均值上升未達顯著，不能推論等效、安全、同袋配伍或台灣 25% 製劑的效果。"
@@ -1779,7 +1783,8 @@ class DDIEvidenceProvider:
             if data["truncated"]
             or phosphate
             or data.get("label_stops")
-            or {"30571543", "28807037", "38069908"} & data["research"].keys()
+            or {"30571543", "28807037", "38069908", "40182185"}
+            & data["research"].keys()
             or data["counts"].get("trial_reviews")
             or has_add_on
             or matched_controls

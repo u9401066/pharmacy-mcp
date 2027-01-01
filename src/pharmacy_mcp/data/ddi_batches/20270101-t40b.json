@@ -1,0 +1,121 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t40b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t40-new-1": {
+      "query": "24400077[pmid] OR 25191114[pmid] OR 25369508[pmid] OR 28662033[pmid] OR 29669803[pmid] OR 31696666[pmid] OR 33643034[pmid] OR 33688374[pmid] OR 34230618[pmid] OR 34327732[pmid] OR 35708885[pmid] OR 36168493[pmid] OR 37858247[pmid] OR 39609328[pmid] OR 40182185[pmid] OR 40998730[pmid] OR 41180609[pmid] OR 41378207[pmid] OR 41668709[pmid] OR 42365388[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "31696666",
+        "34327732",
+        "40998730",
+        "41180609",
+        "29669803",
+        "34230618",
+        "41668709",
+        "24400077",
+        "25369508",
+        "41378207",
+        "28662033",
+        "35708885",
+        "39609328",
+        "33688374",
+        "33643034",
+        "25191114",
+        "36168493",
+        "40182185",
+        "37858247",
+        "42365388"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "40182185": {
+      "pmid": "40182185",
+      "title": "Recombinant TSH Performs as Well as Thyroid Hormone Withdrawal for Iodine-131 Therapy With Dosimetry for Thyroid Cancer.",
+      "year": "2025",
+      "doi": "10.1210/jendso/bvaf050",
+      "abstract_sha256": "3e2dab9a4bb515e32b69b22147d4dab4bd0b12b09bb666971035353b7cd67a81",
+      "pmcid": "PMC11965782",
+      "xml_sha256": "31c4cf850c77f8fd77bd40b55e6c18add38c13db958bae9b6cecdbb8ed0a505f"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "年齡描述相反，且重複療程、轉移亞組與全體分母不同。",
+        "next_step": "追更正及按病人分群、年齡和分期調整的比較，分開全身與紅骨髓。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "40182185": "摘要稱 rhTSH 組年齡中位數較低，正文與表二列 69 對 49.13 歲，方向相反。rhTSH 年齡第一四分位正文 60.2、表二 60.3。"
+        },
+        "variables": [
+          "age",
+          "disease_stage",
+          "treatment_preparation",
+          "repeated_measurements"
+        ],
+        "uncertainty": "以療程分組，摘要與正文年齡方向不合，無法排除選擇偏差。"
+      },
+      "pair": [
+        "thyrotropin alfa",
+        "radioiodine i-131"
+      ],
+      "searches": [
+        "t40-new-1"
+      ],
+      "findings": [
+        {
+          "pmid": "40182185",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "whole-body terminal effective half-life at 24 to 48 hours in pretherapy dosimetry",
+          "direction": "increased",
+          "observation": "回溯劑量測定。rhTSH 與停用甲狀腺激素兩組，24–48 小時全身碘-131 終末有效半衰期中位數 21.9 與 17.1 小時（P=0.014）。遠端轉移 37 次中為 20.3 與 17.6 小時（P=0.046），同一亞組紅骨髓差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "patients": 51.0,
+            "treatments": 55.0,
+            "rhtsh_treatments": 22.0,
+            "withdrawal_treatments": 33.0,
+            "repeated_patients": 4.0,
+            "rhtsh_median_h": 21.9,
+            "withdrawal_median_h": 17.1,
+            "whole_body_p": 0.014,
+            "metastatic_n": 37.0,
+            "rhtsh_subgroup_h": 20.3,
+            "withdrawal_subgroup_h": 17.6,
+            "subgroup_p": 0.046,
+            "marrow_subgroup_p": 0.078
+          },
+          "locator": "Results / p[4]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "radioiodine i-131",
+        "thyrotropin alfa"
+      ],
+      "pmid": "40182185",
+      "endpoint": "whole-body terminal effective half-life at 24 to 48 hours in pretherapy dosimetry",
+      "locator": "Results / p[4]",
+      "source_sha256": "31c4cf850c77f8fd77bd40b55e6c18add38c13db958bae9b6cecdbb8ed0a505f",
+      "index_drug": "radioiodine i-131",
+      "measured_entity": "parent",
+      "population": "分化型甲狀腺癌。第 0 及 1 日各肌注 Thyrogen 0.9 mg，對照停 T3 兩週及 T4 四至六週。劑量測定使用示蹤活度，四人接受兩次療程。",
+      "limits": "全身有效半衰期含物理衰變與生物排除，非血漿半衰期。年齡方向不一致，組間分期與準備方案不同，無法分離個別因果或推算治療活度。"
+    }
+  ]
+}

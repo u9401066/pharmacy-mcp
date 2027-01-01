@@ -1,0 +1,264 @@
+{
+  "scope": "methods_screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "counts": {
+    "abstract_screen": 18,
+    "fulltext_review": 2
+  },
+  "categories": {
+    "different_time_window": {
+      "basis": "前 48 小時有效半衰期，停藥組 16.45 小時、rhTSH 組 12.35 小時，超過 48 小時兩組皆逾 20 小時。",
+      "next_step": "核製劑、體外測距與治療活度。不與 40182185 的 24–48 小時示蹤終末期合併。",
+      "count": 1
+    },
+    "dosimetry": {
+      "basis": "前者分析 57 人術後固定活度，後者 110 人連續外部劑量率，BMI、GFR 與糖尿病可能影響半衰期。",
+      "next_step": "核兩種準備方案的暴露和各自分母。",
+      "count": 2
+    },
+    "other_nuclide": {
+      "basis": "放射碘難治群接受砈-211。",
+      "next_step": "不能據此推算碘-131 的排除。查甲促素身分。",
+      "count": 1
+    },
+    "historical_scan": {
+      "basis": "六人 pazopanib 及碘-131 研究，與既往未給 pazopanib 的影像比較；有劑量限制毒性，未見明確攝取改善。",
+      "next_step": "核先前療程與共同甲促素條件及毒性個案時序。",
+      "count": 1
+    },
+    "switch": {
+      "basis": "十一人回溯由 nusinersen 轉 risdiplam，無對照。",
+      "next_step": "查重疊暴露及洗脫，不因轉換病例推定併用。",
+      "count": 1
+    },
+    "somatropin_addition": {
+      "basis": "心衰五人先給 GH 一年再加 testosterone。青春期 GH 合併 leuprorelin 試驗提早停藥，近成人身高無法統計比較，保留骨折訊號。",
+      "next_step": "核各自製劑和骨折分母，不把時間趨勢當作協同。",
+      "count": 2
+    },
+    "endocrine_background": {
+      "basis": "分別研究 GLP-1 與心肌糖代謝、卵巢刺激時加入生長激素。",
+      "next_step": "追詳細刺激與鉗夾方案，核對 somatropin 是否能獨立比較。",
+      "count": 2
+    },
+    "other_formulation": {
+      "basis": "YPEG-rhGH 為聚乙二醇修飾製劑。",
+      "next_step": "查原生製劑與具名併藥對照。",
+      "count": 1
+    },
+    "qt": {
+      "basis": "健康人隨機試驗為 hydroxychloroquine 對安慰劑。住院者加 azithromycin 回溯比較 172 人，14 人因 QTc 延長未繼續治療。",
+      "next_step": "分開單藥與合用，核製劑、基線 QTc、停藥及缺失追蹤。",
+      "count": 2
+    },
+    "indirect": {
+      "basis": "Teicoplanin 模型綜整、hydroxychloroquine 生理藥動模型及住院不良反應盤點。",
+      "next_step": "回溯原始患者比較，不計模型推測或警示。",
+      "count": 3
+    },
+    "other_pair": {
+      "basis": "Venetoclax 合併 obinutuzumab 的群體藥動，以及 venlafaxine 與 CYP2D6 分組。",
+      "next_step": "查具名共同用藥與原模型，不能從方法詞彙移植到 chlorambucil 或其他成分。",
+      "count": 2
+    }
+  },
+  "records": {
+    "31696666": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC6989300",
+      "abstract_sha256": "67aaaac74770d71e12a6a2e28358e84a9dbba079705e5579274f36720ba7e920",
+      "state": "abstract_screen",
+      "group": "somatropin_addition"
+    },
+    "34327732": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC8444885",
+      "abstract_sha256": "66858827d3b7917f327ec5a8cdd4d2517893a104c7fa5ef3783036a1c1a23b81",
+      "state": "abstract_screen",
+      "group": "qt"
+    },
+    "40998730": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC12676666",
+      "abstract_sha256": "9775a83b5bc59eba8b87911e9c76a5da37b26f1c8ba167d682a33c960b1e368e",
+      "state": "abstract_screen",
+      "group": "other_nuclide"
+    },
+    "41180609": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC12577477",
+      "abstract_sha256": "3bc47ac882c5daa03cd8313291d97b507c09e152748c3af1cf64f95d455ac18e",
+      "state": "abstract_screen",
+      "group": "indirect"
+    },
+    "29669803": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC5952247",
+      "abstract_sha256": "fa4433a5332ffb27174fed907017f9851a67d6115bda7075d793931bf69b3f62",
+      "state": "abstract_screen",
+      "group": "somatropin_addition"
+    },
+    "34230618": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC8260769",
+      "abstract_sha256": "b95cbb88fd13263dc1f0d10c21c3875637e9a9c09a0e05b061c054e4000d7f12",
+      "state": "abstract_screen",
+      "group": "dosimetry"
+    },
+    "41668709": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC12883809",
+      "abstract_sha256": "e5ede2915f2f39d256d7ea3a2b1414bd1ed1450f70663a5e38b0fe8ad08d8b21",
+      "state": "abstract_screen",
+      "group": "switch"
+    },
+    "24400077": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC3882300",
+      "abstract_sha256": "f479961792d996f1c354777118660de9b606bad429c9df6031247fd9cf1740ab",
+      "state": "abstract_screen",
+      "group": "endocrine_background"
+    },
+    "25369508": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC4219665",
+      "abstract_sha256": "052035ca655e493b5893ba00aec86626304bacdcc46dd12b7a32ea2fb1ea7507",
+      "state": "abstract_screen",
+      "group": "other_pair"
+    },
+    "41378207": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC12685806",
+      "abstract_sha256": "d040dff195d67016ed3949d3ac8ea95ce3b485b9d72a580abbbf312774bf09dd",
+      "state": "abstract_screen",
+      "group": "other_formulation"
+    },
+    "28662033": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC5490965",
+      "abstract_sha256": "9f5e301f4c74e4d4ba2437e3b4e17d7fea0b47c94c8842d9291e17bcd905d18d",
+      "state": "abstract_screen",
+      "group": "historical_scan"
+    },
+    "35708885": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC9309146",
+      "abstract_sha256": "b9f46b8c4fddfe0312b39b32742afa90d309614d012b263ac1d7f593afd1b18e",
+      "state": "abstract_screen",
+      "group": "other_pair"
+    },
+    "39609328": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC11604915",
+      "abstract_sha256": "6281d60309c21c5bad98f962c75b386b09d5690a47214664bec5559e5631afdb",
+      "state": "abstract_screen",
+      "group": "dosimetry"
+    },
+    "33688374": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC7924072",
+      "abstract_sha256": "47e3f669d04ae74b100bf707d2f9ca814d6caa02320d1aa8e9da5a53b0326569",
+      "state": "abstract_screen",
+      "group": "qt"
+    },
+    "33643034": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC7907647",
+      "abstract_sha256": "70cd42f579294e8a41b828d618fb6e9af202246d64c8238efaaa92f31e1eb0dc",
+      "state": "abstract_screen",
+      "group": "indirect"
+    },
+    "25191114": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC4149771",
+      "abstract_sha256": "ddfa0b6be33df33facd0599dd435865073d4768c48568f50d73113fb77b5d481",
+      "state": "abstract_screen",
+      "group": "different_time_window"
+    },
+    "36168493": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC9495530",
+      "abstract_sha256": "f8180238ed269c49bcc2770abf5996a79923cb2a7d26c2103fcb256bd9c3e48d",
+      "state": "abstract_screen",
+      "group": "indirect"
+    },
+    "40182185": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC11965782",
+      "abstract_sha256": "3e2dab9a4bb515e32b69b22147d4dab4bd0b12b09bb666971035353b7cd67a81",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "31c4cf850c77f8fd77bd40b55e6c18add38c13db958bae9b6cecdbb8ed0a505f",
+        "locations": {
+          "body": [
+            3,
+            4,
+            20,
+            25,
+            29,
+            42
+          ],
+          "Table 2.": [
+            2
+          ],
+          "Table 3.": [
+            1,
+            9,
+            10,
+            15,
+            16
+          ]
+        },
+        "basis": "51 人 55 次療程。rhTSH 與停藥準備兩組的全身 24–48 小時終末有效半衰期中位數 21.9 與 17.1 小時。",
+        "limit": "摘要稱 rhTSH 較年輕，正文及表二則為 69 對 49.13 歲。分開紅骨髓及遠端轉移亞組。",
+        "next_step": "追更正、重複療程與年齡分期調整，另核 25191114 的全身測量時窗。",
+        "pmc": "PMC11965782",
+        "receipt": "t40-new-1",
+        "text_sha256": {
+          "body[3]": "ad1a7903f7573f8ed55782d1ce2ac5577e14c81668403f555a29f01aa50c5477",
+          "body[4]": "1a25810f69878a31e520ec2707db1ddf5deed8b089671075fe3764fbda79ec40",
+          "body[20]": "2f3980e72dc17f92247735345d1bc5cdeae548a0b4525d514969d0b0959031eb",
+          "body[25]": "8999c4b344bf06752de6411047b95738c655559608b50624e9b7f289f0e19879",
+          "body[29]": "2b81abf8b5c2f1e10ba3317a4d31426c134d117d3a0b17f093e72721fc631028",
+          "body[42]": "3234c6548d850ef084fe89a5849f1538f9ae9bd18696e33fee0126f094b331e5",
+          "Table 2.[2]": "32609cd4559e586c87ce3b3cb37b9c0abc7a4a8db3de801826987e72551bb7ff",
+          "Table 3.[1]": "bf7c36d7eecbf81ab406bdd4d6438efb8a86206f129558b158d6c5edd95006f5",
+          "Table 3.[9]": "5da843f33ab58c380f9e7169f952872df4e8e266a088df008cbe02e28a9dfab5",
+          "Table 3.[10]": "458253edd9d47ca7901a6ac172f70b90cf0e9239585510df69b47dec85fc4fd0",
+          "Table 3.[15]": "517a19ebd837b4f5a2f69da2df02f306622155ba0ef954f805e5ab6e50d8df14",
+          "Table 3.[16]": "c68a26dd95dd3bd027de304ad5b2ec5edc686820702eb58b2e8ad90a907fb386"
+        }
+      }
+    },
+    "37858247": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC10585718",
+      "abstract_sha256": "7e995157ee0870c128d00c7ca70a93ca2a70aa69b8d76692509e44c190234911",
+      "state": "abstract_screen",
+      "group": "endocrine_background"
+    },
+    "42365388": {
+      "receipt": "t40-new-1",
+      "pmc": "PMC13576335",
+      "abstract_sha256": "bbf3e8d95b8641414c6d29471640ca5fa4ee14d907d15632c366a184534cd386",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "1c1775a504be728b1f76d5ed2e87e50d8cb66de28099d6238415e60eb49bc2ec",
+        "locations": {
+          "body": [
+            140
+          ]
+        },
+        "basis": "口服 ivermectin 加外用 permethrin 對單用 permethrin，網絡估計 RR 1.08，95% CI 0.84–1.38。",
+        "limit": "統合研究且跨無效值，排名無法證實協同。",
+        "next_step": "追直接試驗的分母與終點，不重計同一藥對。",
+        "pmc": "PMC13576335",
+        "receipt": "t40-new-1",
+        "text_sha256": {
+          "body[140]": "56c1fb3fae6a334c8216b9e2608722f84ad8b8a34fcc6454931c4a6378722992"
+        }
+      }
+    }
+  }
+}

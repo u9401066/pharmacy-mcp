@@ -3801,3 +3801,22 @@ PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t35b.json"
 ```
 
 依歷史收件核對頁面、摘要與 XML 及段落雜湊。缺誌、來源變更、識別碼不符或已有警示即停止。t38 原始清單不回寫，續讀時把補取的全文註記併入並移除對應重試。t33 原 405 篇待讀摘要中 42374267 已核，t37 的 150 篇待讀摘要不變。
+
+## t40b
+
+`query_pharmacy` 輸入 `{"intent":"interaction","query":"thyrotropin alfa","context":{"partner":"radioiodine i-131"}}`。兩藥互換查詢均應取得 partial 與 unresolved。勿改成 thyrotropin-releasing hormone。
+
+[PMID 40182185](https://pubmed.ncbi.nlm.nih.gov/40182185/) 回溯 51 人 55 次療程，四人各兩次。Thyrogen 準備組 22 次，停藥準備組 33 次。第 0 及 1 日各肌注 0.9 mg。全身 24–48 小時終末有效半衰期中位數 21.9 對 17.1 小時（P=0.014）。遠端轉移 37 次的全身比較 P=0.046，紅骨髓 P=0.078。摘要稱 rhTSH 組年齡較低，正文及表二中位數為 69 對 49.13 歲。年齡方向、分期和重複療程尚待核實，[暫停因果推論](architecture/audits/ddi-20270101-actions-t40b.json)。有效半衰期包含物理衰變與生物排除，不能轉推血中濃度、處方活度或個人療效。
+
+[20 篇判讀](architecture/atc3/t40-screen.json)中兩篇有 XML 定位、18 篇依摘要分流。25191114 的前 48 小時治療後全身估計方向不同，保留觀測窗與準備方案，須另核製劑。41668709 是轉換治療，42365388 是統合分析。兩者均不計新增直接配對。[九條檢索](architecture/atc3/t40-methods.json)中 teico 首次只取回 200/298，改以完整 298 筆重查。合併共 1,092 個 PMID，128 已有收件，964 個新識別碼中人工[選取 20 篇](architecture/atc3/t40-selection.json)優先查藥動、給藥準備及共同用藥。餘 944 篇尚未判讀。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t37b.json" \
+  "$c"/t40epmc-{one,two,three,thy,soma,teicofull,salt,neuro,epo}.json \
+  --selection "$d/t40-selection.json" --receipts "$d/t40-receipts.json" \
+  --preflight "$d/t40-preflight.json" --screen-plan "$d/t40-plan.json"
+```
+
+[固定分母](architecture/atc3/progress-114-t40b.json)從 10/459 到 313/459（68.19%），本批未增加直接夥伴，距 414 差 101。高風險 10/10。[圖譜出版狀態](architecture/atc3/t40b-status.json)為 1,280/1,280 有收件，1,353 對，78 組訊號與九項終點未解。續查[未滿三位的 146 席](architecture/atc3/triage-114-t40b.json)及[跨批差異](architecture/atc3/reading-changes-t40b.json)。

@@ -1,0 +1,127 @@
+{
+  "notes": {
+    "40182185": {
+      "xml_sha256": "31c4cf850c77f8fd77bd40b55e6c18add38c13db958bae9b6cecdbb8ed0a505f",
+      "locations": {
+        "body": [
+          3,
+          4,
+          20,
+          25,
+          29,
+          42
+        ],
+        "Table 2.": [
+          2
+        ],
+        "Table 3.": [
+          1,
+          9,
+          10,
+          15,
+          16
+        ]
+      },
+      "basis": "51 人 55 次療程。rhTSH 與停藥準備兩組的全身 24–48 小時終末有效半衰期中位數 21.9 與 17.1 小時。",
+      "limit": "摘要稱 rhTSH 較年輕，正文及表二則為 69 對 49.13 歲。分開紅骨髓及遠端轉移亞組。",
+      "next_step": "追更正、重複療程與年齡分期調整，另核 25191114 的全身測量時窗。"
+    },
+    "42365388": {
+      "xml_sha256": "1c1775a504be728b1f76d5ed2e87e50d8cb66de28099d6238415e60eb49bc2ec",
+      "locations": {
+        "body": [
+          140
+        ]
+      },
+      "basis": "口服 ivermectin 加外用 permethrin 對單用 permethrin，網絡估計 RR 1.08，95% CI 0.84–1.38。",
+      "limit": "統合研究且跨無效值，排名無法證實協同。",
+      "next_step": "追直接試驗的分母與終點，不重計同一藥對。"
+    }
+  },
+  "groups": {
+    "different_time_window": {
+      "pmids": [
+        "25191114"
+      ],
+      "basis": "前 48 小時有效半衰期，停藥組 16.45 小時、rhTSH 組 12.35 小時，超過 48 小時兩組皆逾 20 小時。",
+      "next_step": "核製劑、體外測距與治療活度。不與 40182185 的 24–48 小時示蹤終末期合併。"
+    },
+    "dosimetry": {
+      "pmids": [
+        "34230618",
+        "39609328"
+      ],
+      "basis": "前者分析 57 人術後固定活度，後者 110 人連續外部劑量率，BMI、GFR 與糖尿病可能影響半衰期。",
+      "next_step": "核兩種準備方案的暴露和各自分母。"
+    },
+    "other_nuclide": {
+      "pmids": [
+        "40998730"
+      ],
+      "basis": "放射碘難治群接受砈-211。",
+      "next_step": "不能據此推算碘-131 的排除。查甲促素身分。"
+    },
+    "historical_scan": {
+      "pmids": [
+        "28662033"
+      ],
+      "basis": "六人 pazopanib 及碘-131 研究，與既往未給 pazopanib 的影像比較；有劑量限制毒性，未見明確攝取改善。",
+      "next_step": "核先前療程與共同甲促素條件及毒性個案時序。"
+    },
+    "switch": {
+      "pmids": [
+        "41668709"
+      ],
+      "basis": "十一人回溯由 nusinersen 轉 risdiplam，無對照。",
+      "next_step": "查重疊暴露及洗脫，不因轉換病例推定併用。"
+    },
+    "somatropin_addition": {
+      "pmids": [
+        "31696666",
+        "29669803"
+      ],
+      "basis": "心衰五人先給 GH 一年再加 testosterone。青春期 GH 合併 leuprorelin 試驗提早停藥，近成人身高無法統計比較，保留骨折訊號。",
+      "next_step": "核各自製劑和骨折分母，不把時間趨勢當作協同。"
+    },
+    "endocrine_background": {
+      "pmids": [
+        "24400077",
+        "37858247"
+      ],
+      "basis": "分別研究 GLP-1 與心肌糖代謝、卵巢刺激時加入生長激素。",
+      "next_step": "追詳細刺激與鉗夾方案，核對 somatropin 是否能獨立比較。"
+    },
+    "other_formulation": {
+      "pmids": [
+        "41378207"
+      ],
+      "basis": "YPEG-rhGH 為聚乙二醇修飾製劑。",
+      "next_step": "查原生製劑與具名併藥對照。"
+    },
+    "qt": {
+      "pmids": [
+        "34327732",
+        "33688374"
+      ],
+      "basis": "健康人隨機試驗為 hydroxychloroquine 對安慰劑。住院者加 azithromycin 回溯比較 172 人，14 人因 QTc 延長未繼續治療。",
+      "next_step": "分開單藥與合用，核製劑、基線 QTc、停藥及缺失追蹤。"
+    },
+    "indirect": {
+      "pmids": [
+        "41180609",
+        "33643034",
+        "36168493"
+      ],
+      "basis": "Teicoplanin 模型綜整、hydroxychloroquine 生理藥動模型及住院不良反應盤點。",
+      "next_step": "回溯原始患者比較，不計模型推測或警示。"
+    },
+    "other_pair": {
+      "pmids": [
+        "35708885",
+        "25369508"
+      ],
+      "basis": "Venetoclax 合併 obinutuzumab 的群體藥動，以及 venlafaxine 與 CYP2D6 分組。",
+      "next_step": "查具名共同用藥與原模型，不能從方法詞彙移植到 chlorambucil 或其他成分。"
+    }
+  }
+}

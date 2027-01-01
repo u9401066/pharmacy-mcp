@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t37b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t40b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1352 and result["counts"] == {"endpoint": 9, "signal": 77}
+    assert result["pairs"] == 1353 and result["counts"] == {"endpoint": 9, "signal": 78}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 77,
+        "search_history": 78,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -937,6 +937,9 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
             assert row["uncertainty"] == "unresolved"
     actions = {tuple(row["pair"]): row["actions"][0] for row in result["pending"]}
     assert ("nystatin", "warfarin") in actions
+    assert (
+        "年齡描述相反" in actions["radioiodine i-131", "thyrotropin alfa"]["remaining"]
+    )
     assert ("cisatracurium", "dexamethasone") in actions
     assert actions["conivaptan", "digoxin"]["nda"] == "NDA021697"
     assert "048" in actions["conivaptan", "digoxin"]["next_step"]
@@ -5361,3 +5364,30 @@ async def test_t37_albumin_infusion_is_one_combination_with_unequal_denominators
         assert m["free_pip_before_mg_h_l"] < m["free_pip_after_mg_h_l"]
     for split in ("piperacillin", "tazobactam", "esomeprazole"):
         assert not lookup(a, partner=split)["claims"]
+
+
+@pytest.mark.asyncio
+async def test_t40_terminal_dosimetry_keeps_age_discrepancy_and_repeated_treatments():
+    harness = PharmacyHarness()
+    a, b = "thyrotropin alfa", "radioiodine i-131"
+    for query, partner in [(a, b), (b, a)]:
+        result = await harness.query(
+            query, intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and page["uncertainty"] == "unresolved"
+        assert set(page["research"]) == {"40182185"}
+        assert any("69 對 49.13" in w and "紅骨髓" in w for w in result.warnings)
+        (claim,) = page["claims"]
+        (study,) = claim["studies"]
+        assert study["design"] == "observational"
+        assert study["study_condition"]["index_drug"] == b
+        m = study["measurements"]
+        assert (
+            m["patients"] == 51
+            and m["treatments"]
+            == m["rhtsh_treatments"] + m["withdrawal_treatments"]
+            == 55
+        )
+        assert m["whole_body_p"] == 0.014 and m["marrow_subgroup_p"] == 0.078
+    assert not lookup("thyrotropin-releasing hormone", partner=b)["claims"]

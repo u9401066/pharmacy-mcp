@@ -554,3 +554,52 @@ def test_t39_reused_and_recovered_sources_have_no_direct_credit():
                 read(D / f"{tag}-selected.json"),
                 read(D / f"t39-{tag}-notes.json"),
             ) == read(D / f"t39-{tag}-sources.json")
+
+
+def test_t40_dosimetry_discrepancy_and_selected_page_replay():
+    read = M["read"]
+    merged = read(D / "t40-methods.json")
+    assert len(merged["records"]) == 1092
+    assert (
+        sum(v["action"] == "collect_pubmed" for v in merged["records"].values()) == 964
+    )
+    picked = read(D / "t40-selection.json")
+    assert len(M["plan"](merged, picked)) == 1
+    gate = read(D / "t40-preflight.json")
+    selected = read(D / "t40-selected.json")
+    screen = read(D / "t40-screen.json")
+    assert screen["counts"] == {"fulltext_review": 2, "abstract_screen": 18}
+    assert screen["records"]["25191114"]["group"] == "different_time_window"
+    assert screen["records"]["41668709"]["group"] == "switch"
+    batch = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-t40b.json")
+    runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["check_selection"](
+        gate, batch["decisions"][0]
+    )
+    (condition,) = batch["conditions"]
+    source = screen["records"]["40182185"]["review"]
+    assert condition["source_sha256"] == source["xml_sha256"]
+    progress = read(D / "progress-114-t40b.json")
+    assert progress["counts"]["seats"]["after"]["at_least_3"] == 313
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["join"](
+                cache, D / "sweep-114-t37b.json", [cache / k for k in merged["queries"]]
+            )
+            == merged
+        )
+        assert (
+            M["reconcile"](cache, merged, picked, read(D / "t40-receipts.json"), gate)
+            == selected
+        )
+        assert (
+            M["screen_sources"](cache, selected, gate, read(D / "t40-plan.json"))
+            == screen
+        )
+        update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        assert (
+            update["xml_hash"](
+                cache / "review/PMC11965782.xml", "40182185", condition["locator"]
+            )
+            == condition["source_sha256"]
+        )

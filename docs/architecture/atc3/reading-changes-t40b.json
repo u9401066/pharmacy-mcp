@@ -1,0 +1,40 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "ba884b1a3229ab428a817dc1eaabe7a1f011fb1ba9b083476c89b77ecea0491f",
+  "from": "20270101-t37b",
+  "through": "20270101-t40b",
+  "patch_sha256": "71de4cbfb8ef90408991290a9900f2008a1ed6fb619b6b2a58f882049fcd2313",
+  "sources_added": [
+    "t40-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1479
+  },
+  "changes": [
+    {
+      "pmid": "28662033",
+      "name": "THYROID",
+      "partner": "pazopanib",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "41668709",
+      "name": "NUSINERSEN",
+      "partner": "risdiplam",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "41668709",
+      "name": "RISDIPLAM",
+      "partner": "nusinersen",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}
