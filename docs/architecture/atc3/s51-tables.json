@@ -1,0 +1,79 @@
+{
+  "scope": "source_comparison",
+  "clinical_transfer": false,
+  "credit": false,
+  "urine": {
+    "pmid": "34480075",
+    "pmc": "PMC8417075",
+    "table": "Table 2",
+    "search": "s51-tri-aqua",
+    "capture_sha256": "952471fa07773eff641968768241d020a810deafc60d59d43cbdd8260a1a6ee6",
+    "abstract_sha256": "d829638e37f1a9f13f2ebae50162a46cf95ee1b620d59a79d54544d6c8b28998",
+    "xml_sha256": "dd276447c25cab66b2cee61342e32923f98861b6d7fb1dad85c3388bac6643ae",
+    "rows": {
+      "Urinary volume (mL/day)": {
+        "Trichlormethiazide−": "4255 ± 739",
+        "Trichlormethiazide+": "3348 ± 584",
+        "P value": "< 0.001"
+      },
+      "Urinary osmolarity (mOsm)": {
+        "Trichlormethiazide−": "141.5 ± 38.1",
+        "Trichlormethiazide+": "182.5 ± 27.4",
+        "P value": "< 0.001"
+      }
+    },
+    "versions": {
+      "abstract": {
+        "sd": "38.1",
+        "p": "=0.001"
+      },
+      "results": {
+        "sd": "38.1",
+        "p": "<0.001"
+      },
+      "table": {
+        "sd": "27.4",
+        "p": "<0.001"
+      }
+    },
+    "disputed_fields": [
+      "sd",
+      "p"
+    ]
+  },
+  "auc": {
+    "pmid": "37920833",
+    "pmc": "PMC10619746",
+    "table": "Table 4",
+    "search": "s50-bet-sele2",
+    "capture_sha256": "95797d7dabf600560f7ab67b459afd1b0dd3a7bc9073695d2111e87b8427c206",
+    "abstract_sha256": "1acebc4d8f570047942426b099d89ab6f7d56513f04b00430acd6e1b8a3ed9af",
+    "xml_sha256": "98a19993322d1ec0f9f53a929ac3aef8232ecca58481befbf85adce3912d00e9",
+    "rows": {
+      "Number of values": {
+        "B24": "15",
+        "B48": "15",
+        "B96": "15",
+        "B24 + S": "15",
+        "B48 + S": "15",
+        "B96 + S": "15"
+      },
+      "Mean": {
+        "B24": "0.2837",
+        "B48": "0.6406",
+        "B96": "1.293",
+        "B24 + S": "21.31",
+        "B48 + S": "53.28",
+        "B96 + S": "115.7"
+      },
+      "Std. deviation": {
+        "B24": "0.2379",
+        "B48": "0.4696",
+        "B96": "1.312",
+        "B24 + S": "15.97",
+        "B48 + S": "37.49",
+        "B96 + S": "65.61"
+      }
+    }
+  }
+}

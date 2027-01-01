@@ -1,0 +1,436 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s51-as-pram": "3d7a780ce2f7770161cf6c2bc8d0fa579731e1dfdfa2962337d8564a0e41879d",
+    "s51-as-deglu": "e12d7e55e95e08c91272f81f0b6a4dd26e43d13ffdbe48a177b105a7f59293f6",
+    "s51-as-rapid": "0c32f2f439725eceeef3ceeaca10c3703f36127241963144c707d5a015094a43",
+    "s51-as-dia": "a4965d504ec8ef74572c3c3d8bb0759a0420dc1a5aa1f146389fa660534ba71d",
+    "s51-as-basal": "1f523b3090d025419414b88b94bf06f4bf12e10198302274e44a584ec8b78e8c",
+    "s51-as-add": "25c8c9f75136af721272c7ddc7d475d89bbde779bbe38faf164a8c6dd83c826d",
+    "s51-glarg-hyal": "7ad5f271858819f3d17dcdd730c4e162cf19ec37a743cb381d9f5586e03584da",
+    "s51-glarg-mix": "c058a661b529ec92f992e7f2d600f276978f0f1daa0cf0815ef68c60d614beb8",
+    "s51-glarg-txt": "27516a7041eeff564eb6a54822562516bac685c4ad1624c710b1401bf7c5daa9",
+    "s51-glarg-mix2": "bc3b3d19c777f1947c0fc0a674c44414084bfec096da6cacd18e0527de877177",
+    "s51-neo-pk": "a0bc9d51c2a83f15a0075fe13a26ca2b4bec706c6402c52477bdfd66435c83fe",
+    "s51-neo-abs": "b3983f192be6fa7a64cbd0884176c7b1a4dac24e7e7a4e963e5a0133fffddc88",
+    "s51-neo-gi": "39d2ddba3247573bfe175e3d44181198a05360d91d3a26272fef3f357ed96ffc",
+    "s51-clot-war": "2c2b3dbe0fd6ff836b0ba51184afec61d2d0dcc6c6059afd7619fc6415990c05",
+    "s51-clot-pd": "2998eb85a102dc929a199ae0705541cb145417eb388ed1ad19f3269c1dd383fa",
+    "s51-gris-barb": "2e6bf2c161f22e66371d811cf31f54a93a3dfed143166ca160be09a0563e5b12",
+    "s51-gris-dig": "06b0546a9bcfa119df644535e447e264dc4dfbf087debe4f129ccf699052fd3f",
+    "s51-gris-horm": "b157d887c898aa9b9ebe1bbff720bf7623aaefd7d5b8948057d4321a184d838d",
+    "s51-gris-cyp": "8b699875e751ac14664c45fb7926de8a1d4935c87e6b039db6ce5fcb614e1707",
+    "s51-hy-nuc": "8b4097c867680e5c58ea4cc9c3d2e3da1de4a736c5ab3da640e1a162189db2f1",
+    "s51-hy-sickle": "0c2276d9b55101c863f21ee83b8b156e6518bfab9cb17b907a4c82cde4c82dc0",
+    "s51-hy-ery": "a292204ae3ba7c78d3c5ab543569d294db2f2af887787579365014c6f06b6d90",
+    "s51-ris-int": "2d608e8bfa7e63d6f897c2365837d38d250ba03e4f08d90e12bec37acc9ea346",
+    "s51-ris-add": "4cb89609ddd9a7c31cd925063fa1e3eef8b667ff8fedb70370d605c74689dbd5",
+    "s51-nos-gut": "daf6f785c362901d345a4ddc3931c79e75a043ca182feb91446927a8f75a14c8",
+    "s51-nos-ant": "67816bba63693e981dbc8349b42278d183df5a19e338b8c539cd31df3f42f5cc",
+    "s51-nos-pd": "40e5e9ed1514ddd0a9d9d37b7cab461c5e28fd518929d639eac3c8b113bff787",
+    "s51-traz-eth": "d080b8a5f38be533e0b4d8ab63a0640cf5edcdf3e67f06c6267cc8e6e9c3d799",
+    "s51-traz-rx": "bfd8ba7e38a57758ced741da851b1db20ee8d230b3d138af9ce6f8021cb8ef15",
+    "s51-traz-ace": "2209e665fef2fc4565b19fc6b96847999a8ade169d19aad6ed8bff468c7d5c9f",
+    "s51-traz-ser": "c54612b2d7dbcf16a070a5d4fa73e5891581b5d24788f91dafd44a2e1017aeab",
+    "s51-tri-urate": "9056769fcc722a70ba2018e4f00d2507a69529a4c664fcac9d0d777ce337e1e2",
+    "s51-tri-add": "d9d3e2fce0cdf14951bc341ce6c83ddf08c915ede85e5ef5a944c5464abf7e0e",
+    "s51-tri-combo": "2cbe01d502466e6c33e347cb599e74bdbe7533568ee2b2cf87c5b321030455e4",
+    "s51-bet-ant": "20abf44b962cf4ef4a66abe0ed5fcf8fa4ed33b4c5fdc2d718dd19dc425282dc",
+    "s51-bet-chal": "f3633e6224e1fd500243e1075f9a389eb6e4f5c80db653ca7652ee4f5704ecc1",
+    "s51-bet-cloz": "18f929fbf1ba73da6fd3302a2e4ca33f5e8aa7cd5ab0ad0c5a496ebb8e38adcb",
+    "s51-bet-add": "b03d681cd13f6b95750d0f201fabc482135e4383ac4763be45382aeffbf20bd0",
+    "s51-bet-ind": "eb686e2e743b87df7e9265ad38bfde97542f6925b5ab08682aca73b5099369ea",
+    "s51-bet-neuro": "8a16477baf8d3fcaade2a985e877e2d0b64768dc64fad0649c4b717bc53371f5",
+    "s51-nos-ace": "18e51d420991cc568e3cec1de607822506688d855f8a66542642835c3dab858d",
+    "s51-nos-chal": "5031d7e6c29f8a116593a489671fcbfecf647d6941d1afc4370c62c03acbaa56",
+    "s51-bet-hist": "5e78dd16e95db43657278deeb71b76b1067ae24bbf381e36dd2d09b16c96fecf",
+    "s51-tri-aqua": "952471fa07773eff641968768241d020a810deafc60d59d43cbdd8260a1a6ee6",
+    "s51-tri-pot": "2f87cc8b8583b758556dfa996b8079b0fae47f41758b726067fb75d43f31887e",
+    "s51-aspart-prim": "a2f4f269338878d627b379e4aa7dcb3bd0423521d72e2c6505bd3fc02c2df5c4",
+    "s51-bet-antips": "aeb84555f356d142dcee521178cee053ba1c9ef0ade17cda99aa5af61d874178",
+    "s51-gris-food": "a34cd456d6f6e90fb630deb2d7f410b5c27541383e243033fe0ff36b108a3092"
+  },
+  "excluded": {
+    "s51-clot-cyp": {
+      "id": "s51-clot-cyp",
+      "q": "(clotrimazole[tiab]) AND (CYP3A4[tiab] OR CYP3A5[tiab] OR cyclosporin[tiab] OR cyclosporine[tiab] OR sirolimus[tiab] OR everolimus[tiab] OR felodipine[tiab] OR itraconazole[tiab] OR simvastatin[tiab]) AND (troche*[tiab] OR lozenge*[tiab] OR lozenges[tiab] OR buccal[tiab] OR oral[tiab] OR tablet*[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "incomplete_page",
+      "sha256": "7a8a89072c6b1abccfa5a8f4d45400d8988ffe8ad4081233369b99c2093481e4",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 29,
+      "total": 62
+    },
+    "s51-gris-azo": {
+      "id": "s51-gris-azo",
+      "q": "(griseofulvin[tiab]) AND (cyclosporin[tiab] OR cyclosporine[tiab] OR ciclosporin[tiab] OR ketoconazole[tiab] OR salicylic-acid[tiab] OR acetylsalicylic-acid[tiab] OR rifampicin[tiab] OR rifampin[tiab] OR dapsone[tiab] OR alcohol[tiab] OR ethanol[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "incomplete_page",
+      "sha256": "92cc1fd8564815d4f3a3673c866cb055b3a146d4b4e63b1748cca7e5bcbf1540",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 29,
+      "total": 295
+    },
+    "s51-clot-cyp2": {
+      "id": "s51-clot-cyp2",
+      "q": "(clotrimazole[tiab]) AND (sirolimus[tiab] OR everolimus[tiab] OR metoprolol[tiab] OR cyclosporine[tiab] OR cyclosporin[tiab] OR oral-contraceptive[tiab]) AND (pharmacokinetic*[tiab] OR blood-level*[tiab] OR concentration*[tiab] OR dosage[tiab] OR troche*[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "incomplete_page",
+      "sha256": "682944227e6d7969404bcadeaddc0da696317a166c8dbd3c9813474248c0f1f8",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 9,
+      "total": 10
+    },
+    "s51-gris-azo2": {
+      "id": "s51-gris-azo2",
+      "q": "(griseofulvin[tiab]) AND (cyclosporine[tiab] OR cyclosporin[tiab] OR ciclosporin[tiab] OR ethanol[tiab] OR sedative*[tiab] OR alcohol[tiab] OR disulfiram[tiab]) AND (plasma[tiab] OR pharmacokinetics[tiab] OR human[tiab] OR patients[tiab] OR coadminist*[tiab] OR simultaneous[tiab] OR administration[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "incomplete_page",
+      "sha256": "39436fffdd972651523d5ed2698e9b62b33442c162a2923dc558478eef6ea4f9",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 23,
+      "total": 24
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s49b",
+    "snapshot": "4e0d56def5c44571dd16f38176691641d4399b5928e9c52545c862ed251647fd",
+    "matches": {
+      "20150302": {
+        "abstract_sha256": "516788ca0a76911b943075af20a03143103f68b342a5259c506d80670417220c",
+        "arms": [
+          {
+            "pair": [
+              "insulin glargine",
+              "insulin lispro"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "different_regimen",
+                "endpoint": "glucose infusion rate during euglycemic clamp with mixed versus separate injections",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-glarg-mix": {
+            "abstract_sha256": "516788ca0a76911b943075af20a03143103f68b342a5259c506d80670417220c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "31050109": {
+        "abstract_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+        "arms": [
+          {
+            "pair": [
+              "insulin glargine",
+              "lixisenatide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "two-hour postprandial glucose AUC for fixed combination versus same glargine dose",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-glarg-txt": {
+            "abstract_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7094972": {
+        "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+        "arms": [
+          {
+            "pair": [
+              "d-thyroxine",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "primary_source",
+                "endpoint": "cholesterol reduction after addition of d-thyroxine",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-neo-pk": {
+            "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20233179": {
+        "abstract_sha256": "c81779ece57948b36f5cc8b5fcceecaa6c242c9448f19f1ed0b34c3ffce10403",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "midazolam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "apparent oral clearance versus systemic clearance",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-clot-war": {
+            "abstract_sha256": "c81779ece57948b36f5cc8b5fcceecaa6c242c9448f19f1ed0b34c3ffce10403",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-clot-war": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11322264": {
+        "abstract_sha256": "0da7c4dec016f9e6fb1e7dd587f764045ba7c458176e8531944c68f81e8070e1",
+        "arms": [
+          {
+            "pair": [
+              "didanosine",
+              "hydroxyurea"
+            ],
+            "signals": [
+              "discordant_results"
+            ],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "supporting_endpoint",
+                "endpoint": "24-week plasma viraemia in the human randomized arms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "hydroxyurea",
+              "zidovudine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "plasma viraemia and observed bone marrow toxicity",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-hy-nuc": {
+            "abstract_sha256": "0da7c4dec016f9e6fb1e7dd587f764045ba7c458176e8531944c68f81e8070e1",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "30302786": {
+        "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+        "arms": [
+          {
+            "pair": [
+              "itraconazole",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "risdiplam plasma kinetics during CYP3A inhibition",
+                "direction": "undetermined",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-ris-int": {
+            "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20668444": {
+        "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+        "arms": [
+          {
+            "pair": [
+              "losartan",
+              "noscapine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary losartan / E3174 probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "noscapine",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "plasma omeprazole / 5-hydroxyomeprazole probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-nos-ant": {
+            "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor and subjective responses after oral challenge",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-traz-ace": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "trazodone oral clearance and adverse symptoms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-traz-ace": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "4032271": {
+        "abstract_sha256": "aca12d6676d0807b737435e5b0fe4e0f3c975cd3d6b6ded9033c0fad5876e1b9",
+        "arms": [
+          {
+            "pair": [
+              "magnesium oxide",
+              "trichlormethiazide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "early urinary recovery versus 24-hour amount",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s51-tri-add": {
+            "abstract_sha256": "aca12d6676d0807b737435e5b0fe4e0f3c975cd3d6b6ded9033c0fad5876e1b9",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

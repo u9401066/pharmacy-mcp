@@ -1842,3 +1842,20 @@ python scripts/atc3_publication_status.py "$c" "$d/s50-receipts.json" --sweep "$
 python scripts/atc3_publication_status.py "$c" "$d/s50-receipts.json" "$d/s50index-receipts.json" --sweep "$d/sweep-114-s49b.json" > status-replay.json
 diff "$d/s50-status-complete.json" status-replay.json
 ```
+
+<a id="s51-tables"></a>
+## s51 摘要、結果段與原表
+
+[48 組有效檢索](architecture/atc3/s51-receipts.json)回傳 865 筆資料，共 772 個不同 PMID。四次收件少於應有筆數，[留在隔離清單](architecture/atc3/s51-intake.json)。[出版狀態](architecture/atc3/s51-status.json)當次無標記。[逐篇追查](architecture/atc3/s51-access.json)有 15 篇。另回查 s50 一篇的全文表格。
+
+| 來源 | 資料 | 審查限制 |
+|---|---|---|
+| [34480075 表 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8417075/) | 合用時尿液滲透濃度平均 182.5 mOsm。SD 在摘要和正文為 38.1，表 2 為 27.4。摘要寫 P＝0.001，正文和表格寫 P＜0.001。 | 保留三處表達。未取得原始分析前不選定 SD。24 小時尿量另列，不能用它解決另一終點的差異。 |
+| [37920833 表 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC10619746/) | Betahistine 24、48、96 mg 三劑量各有合用 selegiline 和單用的 AUC 平均、SD 與筆數。48 mg 單用平均 0.6406，摘要四捨五入至 0.64。 | 15 位受試者重複接受試驗。不能加總各欄人數，亦不從藥動資料推論療效。 |
+
+以 PubMed Search MCP 的 Europe PMC 用戶端取得兩份 CC BY 4.0 全文。保留[數值、原件雜湊和欄名](architecture/atc3/s51-tables.json)。重播要求 PMID、PMCID、表號、欄序及列名都相符，複雜跨欄或重複列停止。需本機原件。
+
+```sh
+python scripts/atc3_jats_rows.py .cache/atc3 > jats-replay.json
+diff docs/architecture/atc3/s51-tables.json jats-replay.json
+```

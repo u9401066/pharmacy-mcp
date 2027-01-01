@@ -18,6 +18,8 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 
 [s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713、29106076 與 11882828 已於 s49b 核對。
 
+[s51 原表](../docs/atc3.md#s51-tables)已核 34480075 表 2 及 37920833 表 4。先保留 34480075 的來源差異，再獨立核對 9486936 血鉀。兩份 XML 在 .cache/atc3/review。
+
 [s50 出版狀態](../docs/atc3.md#s50-status)已回查 1,049 篇。下一批按 s50-receipts.json 核對 37920833、26839321，先取研究製劑與劑量。排除 29532287 撤稿，保留 32189109 公告。28674307 與 9407741 追病例原文，不能用動物資料解決。原始收件在 .cache/atc3/hits 與 review。s50index-receipts.json 五組專供狀態補查，須與 66 組研究檢索分開。核對新批時以 s49b 的圖譜和產品為基線，重播時帶入 s50-receipts.json。
 
 最新圖譜 20270101-s49b，證據 2027.1.1.27。本機 .cache/atc3/s49bresult.json、s49baudit.json、s49delta.json 接續。[本批](../docs/atc3.md#s49b)達 272/459，差 142。十個兩位夥伴的成分為 clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride、trichlormethiazide。已按 PMID 核對[新增 41 組](../docs/atc3.md#s49-reading)。接續追只有一位及尚無夥伴的成分。C03C-3 仿單第 7.10 節僅列可能性，第 7.4 節爭議未解。B02A-1 仍缺口服原始研究。
