@@ -339,6 +339,71 @@ def screen_sources(cache, checked, preflight, plan):
     }
 
 
+def reading_pages(cache, report, checked, preflight, notes, retry):
+    """Partition a reconciled selection without calling an unfinished record reviewed."""
+    if checked["scope"] != "selected_methods_only" or not checked["records"]:
+        raise ValueError("Expected reconciled publications")
+    reviewed = trace_sources(cache, checked, notes)["records"] if notes else {}
+    groups = defaultdict(list)
+    records = {}
+    origins = defaultdict(list)
+    for key, query in report["queries"].items():
+        for pid, pmc in query["pmids"].items():
+            if pid in checked["records"]:
+                if checked["records"][pid]["pmc"] != pmc:
+                    raise ValueError("Changed article")
+                origins[pid].append(key)
+    if not retry.keys() <= checked["records"].keys():
+        raise ValueError("Unknown retry")
+    for pid, item in sorted(checked["records"].items()):
+        source = preflight["records"][pid]
+        if (
+            not origins[pid]
+            or item["holds"] != source["holds"]
+            or item["receipt"] not in source["current"]
+        ):
+            raise ValueError("Changed selection")
+        entry = {
+            **item,
+            "queries": sorted(origins[pid]),
+            "abstract_sha256": source["abstract_sha256"],
+        }
+        records[pid] = entry
+        if pid in retry:
+            if (
+                pid in reviewed
+                or item["holds"]
+                or retry[pid].get("pmc") != item["pmc"]
+                or not retry[pid].get("reason", "").strip()
+                or not retry[pid].get("next_step", "").strip()
+            ):
+                raise ValueError("Invalid retry")
+            entry.update(action="retry_xml", failure=retry[pid])
+        elif pid in reviewed:
+            entry.update(
+                action="fulltext_review", xml_sha256=reviewed[pid]["xml_sha256"]
+            )
+        elif not item["holds"]:
+            action = (
+                "read_abstract" if entry["abstract_sha256"] else "retrieve_abstract"
+            )
+            entry.update(action=action)
+            groups[(action, entry["queries"][0])].append(pid)
+    pages = [
+        {"action": action, "query": key, "pmids": ids[i : i + 20]}
+        for (action, key), ids in sorted(groups.items())
+        for i in range(0, len(ids), 20)
+    ]
+    return {
+        "scope": "methods_reading_queue",
+        "credit": False,
+        "clinical_transfer": False,
+        "counts": dict(Counter(row["action"] for row in records.values())),
+        "pages": pages,
+        "records": records,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
@@ -374,7 +439,21 @@ if __name__ == "__main__":
         default=[],
         help="Include captured pages after the frozen sweep for identity checks only",
     )
+    parser.add_argument(
+        "--reading-pages",
+        action="store_true",
+        help="Queue remaining articles by query with separate review, hold and retry states",
+    )
+    parser.add_argument(
+        "--retry-notes", type=Path, help="Document XML failures by PMID and PMCID"
+    )
     args = parser.parse_args()
+    if args.retry_notes and not args.reading_pages:
+        parser.error("Retry notes require --reading-pages")
+    if args.reading_pages and (
+        args.screen_plan or not (args.selection and args.receipts and args.preflight)
+    ):
+        parser.error("Reading pages require reconciliation without a completed screen")
     if args.screen_plan and (
         args.source_notes or not (args.selection and args.receipts and args.preflight)
     ):
@@ -391,6 +470,7 @@ if __name__ == "__main__":
     if args.receipts or args.preflight:
         if not (args.receipts and args.preflight and args.selection):
             parser.error("Reconciliation needs selection, receipts and preflight")
+        report = result
         result = reconcile(
             args.cache,
             result,
@@ -402,7 +482,16 @@ if __name__ == "__main__":
             result = screen_sources(
                 args.cache, result, read(args.preflight), read(args.screen_plan)
             )
-        if args.source_notes:
+        if args.reading_pages:
+            result = reading_pages(
+                args.cache,
+                report,
+                result,
+                read(args.preflight),
+                read(args.source_notes) if args.source_notes else {},
+                read(args.retry_notes) if args.retry_notes else {},
+            )
+        elif args.source_notes:
             result = trace_sources(args.cache, result, read(args.source_notes))
     elif args.novel_prefix is not None:
         result = novel_pages(result, args.novel_prefix)

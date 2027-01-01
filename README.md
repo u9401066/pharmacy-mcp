@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Resume the 40 reading pages](docs/atc3.md#t38). Each PMID appears once per batch and keeps all matching queries. Holds and failed downloads remain separate.
+
 [Compare albumin infusion with a measured albumin level](docs/atc3.md#t37b). Query `human albumin` with `piperacillin and tazobactam` as one combination. Check the denominators and Taiwan product strength with `lookup KC00197248`.
 
 [Screen incidental drug mentions](docs/atc3.md#t36). Check exclusions, shared background therapy and planned rescue use before counting a partner.

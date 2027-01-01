@@ -452,3 +452,61 @@ def test_t37_replays_seven_searches_without_promoting_mentions():
         )
         notes = read(D / "t37-notes.json")
         assert M["trace_sources"](cache, fresh, notes) == read(D / "t37-sources.json")
+
+
+@pytest.mark.parametrize(
+    ("tag", "notes", "n", "pages"), [("t33", "t34", 405, 30), ("t37", "t37", 150, 10)]
+)
+def test_t38_pages_preserve_queries_without_requeueing_holds_or_reviews(
+    tag, notes, n, pages
+):
+    read = M["read"]
+    report = read(D / f"{tag}-methods.json")
+    checked = read(D / f"{tag}-selected.json")
+    gate = read(D / f"{tag}-preflight.json")
+    retry = read(D / "t38-retry.json") if tag == "t37" else {}
+    result = read(D / f"t38-{tag}.json")
+    assert len(result["pages"]) == pages and not result["credit"]
+    queue = [pid for page in result["pages"] for pid in page["pmids"]]
+    assert len(queue) == len(set(queue)) == n
+    assert all(0 < len(page["pmids"]) <= 20 for page in result["pages"])
+    assert set(queue) == {
+        pid
+        for pid, row in result["records"].items()
+        if row["action"] == "read_abstract"
+    }
+    for pid, row in result["records"].items():
+        assert row["queries"] == sorted(
+            key for key, q in report["queries"].items() if pid in q["pmids"]
+        )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["reading_pages"](
+                Path(folder),
+                report,
+                checked,
+                gate,
+                read(D / f"{notes}-notes.json"),
+                retry,
+            )
+            == result
+        )
+
+
+def test_t38_holds_and_changed_pmcids_cannot_be_queued_as_timeouts(tmp_path):
+    read = M["read"]
+    args = (
+        tmp_path,
+        read(D / "t37-methods.json"),
+        read(D / "t37-selected.json"),
+        read(D / "t37-preflight.json"),
+        {},
+    )
+    for pid, pmc in [("34707666", "PMC8545562"), ("31138247", "PMC1"), ("0", "PMC1")]:
+        with pytest.raises(ValueError, match="retry"):
+            M["reading_pages"](
+                *args, {pid: {"pmc": pmc, "reason": "timeout", "next_step": "recheck"}}
+            )
+    result = M["reading_pages"](*args, read(D / "t38-retry.json"))
+    assert result["records"]["34707666"]["action"] == "hold"
+    assert result["records"]["31138247"]["action"] == "retry_xml"

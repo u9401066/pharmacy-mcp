@@ -3769,3 +3769,20 @@ PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t35b.json"
   --preflight "$d/t37-preflight.json" --source-notes "$d/t37-notes.json"
 python scripts/atc3_product_evidence.py study-delta --batch t37b
 ```
+
+## t38
+
+在 t37b 的重播命令加 `--reading-pages --retry-notes "$d/t38-retry.json"` 產生 [t37 的十頁](architecture/atc3/t38-t37.json)。重播 [t33 的三十頁](architecture/atc3/t38-t33.json) 改用下列命令。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t28b.json" "$c"/t33epmc-*.json \
+  --additional-receipt "$d/t29-receipts.json" --selection "$d/t33-selection.json" \
+  --receipts "$d/t33-receipts.json" --preflight "$d/t33-preflight.json" \
+  --source-notes "$d/t34-notes.json" --reading-pages
+```
+
+576 筆收件中 19 篇已有全文判讀、撤稿 34707666 保留停查、31138247 [逾時待重取](architecture/atc3/t38-retry.json)。另有 405 加 150 篇摘要待審。依首個排序後的檢索式分頁，每頁至多 20 篇，同批只排一次，12 篇跨檢索式命中的紀錄保留所有來源。查詢序號不代表證據品質。已讀、撤稿或識別碼不符不得改列逾時。另兩篇逾時 40606931、35065599 已見於 [舊收件](architecture/atc3/t37-archive-preflight.json)，不重複加入新批。
+
+讀完後以新的 notes 和剩餘 retry 清單重播，待所有摘要都有判讀後再用 `--screen-plan` 結案。分頁本身不給涵蓋率分數。先查 PMID 36241872 的 ivabradine 製劑和挑戰終點，以及 42374267 單臂研究是否能分辨 darbepoetin 用量與時序。

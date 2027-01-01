@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[接續 40 頁待讀摘要](docs/atc3.md#t38)。同批每篇只排一次，保留所有命中檢索式，分開撤稿及待重取全文。
+
 [區分輸注白蛋白與血中濃度](docs/atc3.md#t37b)。查 `human albumin` 與複方 `piperacillin and tazobactam`，用 `lookup KC00197248` 核對研究分母和台灣製劑濃度。
 
 [篩出摘要中的非給藥語境](docs/atc3.md#t36)。核對既往用藥排除、共同背景治療與預定救援用藥。
