@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[只重讀有變動的 PubMed 收件](docs/atc3.md#t79)。相對 t03b，228 篇隔離紀錄中只有五篇有變動。其餘 223 篇仍保留待查原因。
+
 [查 norepinephrine 酸性酒石酸鹽的四位夥伴](docs/atc3.md#t78b)。用 `lookup AC59737219` 核對台灣仿單，或查 `norepinephrine (as bitartrate)` 與 `venlafaxine`。手背靜脈的局部反應不能用來換算全身輸注劑量。
 
 [比對摘要與正文的試驗編號](docs/atc3.md#t77)。以 `--check-registrations` 一起查可能出自同一試驗的報告，保留各自終點及分析人數。

@@ -76,7 +76,7 @@ def classify(items, pending):
     }
 
 
-def report(cache, sweep, status):
+def _replay(cache, sweep, status):
     queue, alerts = read(sweep), read(status)
     if saved_scope_invalid(queue, alerts) or alerts["sweep_sha256"] != sha(sweep):
         raise ValueError("Mixed conflict review snapshots")
@@ -113,7 +113,7 @@ def report(cache, sweep, status):
     rows = {
         pid: classify(articles[pid], pid in alerts["pending"]) for pid in sorted(wanted)
     }
-    return {
+    return wanted, {
         "scope": "conflict_review_only",
         "credit": False,
         "clinical_transfer": False,
@@ -123,6 +123,10 @@ def report(cache, sweep, status):
         "counts": dict(sorted(Counter(r["action"] for r in rows.values()).items())),
         "records": rows,
     }
+
+
+def report(cache, sweep, status):
+    return _replay(cache, sweep, status)[1]
 
 
 def saved_scope_invalid(queue, alerts):
@@ -135,13 +139,78 @@ def saved_scope_invalid(queue, alerts):
     )
 
 
+def changes(before, prior_versions, after, current_versions):
+    """Triage reading effort, never clear a publication quarantine."""
+    counts = Counter()
+    changes = {}
+    for pid in sorted(prior_versions.keys() | current_versions.keys()):
+        a, b = prior_versions.get(pid, {}), current_versions.get(pid, {})
+        old = before["records"].get(pid)
+        new = after["records"].get(pid)
+        if not a:
+            action = "new_hold"
+        elif not b:
+            action = "missing_hold"
+        elif a.keys() != b.keys():
+            action = "changed_versions"
+        elif old != new:
+            action = "changed_review"
+        elif any(sorted(a[v]) != sorted(b[v]) for v in a):
+            action = "changed_receipts"
+        else:
+            action = "unchanged"
+        counts[action] += 1
+        if action != "unchanged":
+            changes[pid] = {
+                "action": action,
+                "hold": True,
+                "prior": old,
+                "current": new,
+                "prior_versions": a,
+                "current_versions": b,
+            }
+    return {
+        "scope": "conflict_changes_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "from": before["through"],
+        "through": after["through"],
+        "inputs": [
+            {
+                "sweep_sha256": entry["sweep_sha256"],
+                "status_sha256": entry["status_sha256"],
+            }
+            for entry in (before, after)
+        ],
+        "counts": dict(sorted(counts.items())),
+        "changes": changes,
+    }
+
+
+def compare(cache, sweep, status, prior_sweep, prior_status):
+    prior, before = _replay(cache, prior_sweep, prior_status)
+    current, after = _replay(cache, sweep, status)
+    return changes(before, prior, after, current)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("cache", "sweep", "status"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--changes-from",
+        nargs=2,
+        type=Path,
+        metavar=("SWEEP", "STATUS"),
+        help="Replay two conflict ledgers and emit only changed holds",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
-            report(args.cache, args.sweep, args.status), ensure_ascii=False, indent=2
+            compare(args.cache, args.sweep, args.status, *args.changes_from)
+            if args.changes_from
+            else report(args.cache, args.sweep, args.status),
+            ensure_ascii=False,
+            indent=2,
         )
     )

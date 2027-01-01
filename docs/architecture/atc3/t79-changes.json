@@ -1,0 +1,256 @@
+{
+  "scope": "conflict_changes_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "from": "20270101-t03b",
+  "through": "20270101-t78b",
+  "inputs": [
+    {
+      "sweep_sha256": "2fd2e00372dbde2d611e47b265461d658e242a6e19017213e9346dde12f18808",
+      "status_sha256": "6c25370ebbeeb0cec64861490c2c4e87f05731ca24708bf69c3505f7db3e9a2d"
+    },
+    {
+      "sweep_sha256": "3ee3c1d97763c716724a7c039ee6a201d46c7e6ae94912359f793f8fb84ca5e6",
+      "status_sha256": "be8468d371d3e6e6659413d57478ee537ec68eb62f31e85a3ac56927a5af2166"
+    }
+  ],
+  "counts": {
+    "changed_receipts": 4,
+    "new_hold": 1,
+    "unchanged": 223
+  },
+  "changes": {
+    "21118175": {
+      "action": "changed_receipts",
+      "hold": true,
+      "prior": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 0,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "current": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 0,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "prior_versions": {
+        "33dab7e66ba1894768959f8d9162b388653a87735464bc9f5a5c4280b308b3bd": [
+          "C07A-0"
+        ],
+        "29194df65ab26b58ba0c2dc57038c599bd2db3c47f2f7f984ab750495a7c588c": [
+          "C01E-1"
+        ]
+      },
+      "current_versions": {
+        "33dab7e66ba1894768959f8d9162b388653a87735464bc9f5a5c4280b308b3bd": [
+          "C07A-0"
+        ],
+        "29194df65ab26b58ba0c2dc57038c599bd2db3c47f2f7f984ab750495a7c588c": [
+          "C01E-1",
+          "t53-human-23"
+        ]
+      }
+    },
+    "30704023": {
+      "action": "new_hold",
+      "hold": true,
+      "prior": null,
+      "current": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 1,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "prior_versions": {},
+      "current_versions": {
+        "375f67fa62b29b5594ae2c8f174a6385f72fbe858e700f2790638a7b522b1b77": [
+          "C08C-0"
+        ],
+        "e41ad23a5b11738a326e548865cf042f8f83e70b9794ee264f0e98a1aa370430": [
+          "t19-albp"
+        ]
+      }
+    },
+    "33478218": {
+      "action": "changed_receipts",
+      "hold": true,
+      "prior": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 1,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "current": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 1,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "prior_versions": {
+        "b017ac3f42eba131f7a0d425dad3728102be829009271f9de92a02d8d5a2cb5c": [
+          "s13-benzbromarone",
+          "s13-fusidic-acid",
+          "s18-benzbromarone",
+          "s18-benzbromarone-third",
+          "s34-fusidic-arms",
+          "s48-fus-pk",
+          "s94-fus",
+          "t01-probe3one",
+          "t01-probe4one"
+        ],
+        "46cf187d5f3acbac766a02058be97061851919dc03b6ea0055d59eacfa13541c": [
+          "M04A-0"
+        ]
+      },
+      "current_versions": {
+        "b017ac3f42eba131f7a0d425dad3728102be829009271f9de92a02d8d5a2cb5c": [
+          "s13-benzbromarone",
+          "s13-fusidic-acid",
+          "s18-benzbromarone",
+          "s18-benzbromarone-third",
+          "s34-fusidic-arms",
+          "s48-fus-pk",
+          "s94-fus",
+          "t01-probe3one",
+          "t01-probe4one",
+          "t22-s48-fus-pk"
+        ],
+        "46cf187d5f3acbac766a02058be97061851919dc03b6ea0055d59eacfa13541c": [
+          "M04A-0"
+        ]
+      }
+    },
+    "37042928": {
+      "action": "changed_receipts",
+      "hold": true,
+      "prior": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 1,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "current": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 1,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "prior_versions": {
+        "f5b1bd3586103c91fb090c5e0c70547876937de92e0d6ebbb2810733693fc29f": [
+          "N06A-1"
+        ],
+        "8a763925d4e2e4603c5372b0d7a8c5826c7a9e69833d7addb5f60b0f4983a406": [
+          "M01A-1"
+        ]
+      },
+      "current_versions": {
+        "f5b1bd3586103c91fb090c5e0c70547876937de92e0d6ebbb2810733693fc29f": [
+          "N06A-1",
+          "t50-mh-esc"
+        ],
+        "8a763925d4e2e4603c5372b0d7a8c5826c7a9e69833d7addb5f60b0f4983a406": [
+          "M01A-1"
+        ]
+      }
+    },
+    "9241098": {
+      "action": "changed_receipts",
+      "hold": true,
+      "prior": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 1,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "current": {
+        "changed": [
+          "abstract",
+          "mesh_terms"
+        ],
+        "distinct_dois": 1,
+        "full_abstract_variants": 1,
+        "previews": {
+          "prefix": 1
+        },
+        "action": "check_capture_format",
+        "hold": true
+      },
+      "prior_versions": {
+        "4a5fee5cf03691e305b09030dd5c66e2af35f3afc4a2a878e126781b7749621d": [
+          "s25-phenylephrine-vaso"
+        ],
+        "6102ca676f069e824353edcf28ebe8fcae242fdb711f0a23a83d6abd9649e3a5": [
+          "C07A-0"
+        ]
+      },
+      "current_versions": {
+        "4a5fee5cf03691e305b09030dd5c66e2af35f3afc4a2a878e126781b7749621d": [
+          "s25-phenylephrine-vaso",
+          "t78-acid",
+          "t78-hand"
+        ],
+        "6102ca676f069e824353edcf28ebe8fcae242fdb711f0a23a83d6abd9649e3a5": [
+          "C07A-0"
+        ]
+      }
+    }
+  }
+}

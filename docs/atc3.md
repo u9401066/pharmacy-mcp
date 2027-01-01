@@ -4518,3 +4518,18 @@ async def replay():
 
 asyncio.run(replay())
 ```
+
+## t79
+
+以原始快取重播兩批收件，逐一核對搜尋頁雜湊、PMID 順序及版本。輸出只列變動，適合交班時先決定重讀順序。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_conflict_review.py .cache/atc3 "$d/sweep-114-t78b.json" "$d/t78b-status.json" --changes-from "$d/sweep-114-t03b.json" "$d/t03b-status.json"
+```
+
+省略 `--changes-from` 及後方兩個檔名會輸出[完整 228 篇](architecture/atc3/t79-conflicts.json)。180 篇待查收件格式，八篇待查空白差異，40 篇待取文字。[前後差異](architecture/atc3/t79-changes.json)列出新增的 30704023，以及只變更收件來源的 21118175、33478218、37042928、9241098。其餘 223 篇免於本次重讀，減少 97.8% 的人工重讀項目。這個比例不代表節省同等時間或提高證據涵蓋率。
+
+[9241098](https://pubmed.ncbi.nlm.nih.gov/9241098/) 的 C07A-0 只收摘要前綴，MeSH 也有差異。s25-phenylephrine-vaso、t78-acid 和 t78-hand 的完整摘要相同。這是收件格式差異，無從認定研究結論矛盾。仍須查原文的研究用藥、順序及終點。保留隔離，不以多數決放行。
+
+若同一 PMID 同時有多種異動，依序列新增或消失、版本集合改變、判讀改變、收件來源改變。每列保留前後的判讀與來源。原本隔離的項目從新版消失也要追查，不能據此自動解決。

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Review changed PubMed captures](docs/atc3.md#t79). Five of 228 held papers changed since t03b. The other 223 remain on hold without requiring another reading for this comparison.
+
 [Check local venous responses to norepinephrine bitartrate](docs/atc3.md#t78b). Try `lookup AC59737219` or query `norepinephrine (as bitartrate)` with `venlafaxine`. Four partners have study results. A hand-vein response cannot establish a systemic dose adjustment.
 
 [Compare trial identifiers in abstracts and full texts](docs/atc3.md#t77). Use `--check-registrations` to flag reports for joint reading. A shared identifier never combines outcomes or patient counts.

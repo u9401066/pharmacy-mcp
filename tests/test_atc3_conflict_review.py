@@ -64,3 +64,50 @@ def test_conflict_dispositions_remain_bound_to_both_sources(tmp_path):
         M["report"](tmp_path, sweep, wrong)
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["report"](Path(folder), sweep, status) == report
+
+
+def test_changed_receipts_are_distinct_from_changed_text_and_dropped_holds():
+    def sample(study, review):
+        return {
+            "through": study,
+            "sweep_sha256": study,
+            "status_sha256": study,
+            "records": {p: {"hold": True, "action": v} for p, v in review.items()},
+        }
+
+    old = sample("old", {"a": "x", "b": "x", "c": "x", "d": "x"})
+    new = sample("new", {"b": "x", "c": "y", "d": "x", "e": "x"})
+    prior = {pid: {"v1": ["a"], "v2": ["b"]} for pid in old["records"]}
+    current = {pid: {"v1": ["a"], "v2": ["b"]} for pid in new["records"]}
+    current["b"]["v1"].append("extra")
+    current["d"]["v3"] = ["extra"]
+    result = M["changes"](old, prior, new, current)
+    assert {pid: row["action"] for pid, row in result["changes"].items()} == {
+        "a": "missing_hold",
+        "b": "changed_receipts",
+        "c": "changed_review",
+        "d": "changed_versions",
+        "e": "new_hold",
+    }
+    assert result["changes"]["a"]["current"] is None
+    assert all(row["hold"] for row in result["changes"].values())
+
+
+def test_t79_prior_abstract_preview_is_not_a_second_finding():
+    report = read(D / "t79-conflicts.json")
+    delta = read(D / "t79-changes.json")
+    assert delta["counts"] == {"new_hold": 1, "changed_receipts": 4, "unchanged": 223}
+    assert delta["changes"]["30704023"]["action"] == "new_hold"
+    row = delta["changes"]["9241098"]
+    assert row["prior"] == row["current"] == report["records"]["9241098"]
+    assert row["current"]["full_abstract_variants"] == 1
+    assert row["current"]["previews"] == {"prefix": 1}
+    assert row["current"]["changed"] == ["abstract", "mesh_terms"]
+    assert row["hold"] and not delta["credit"] and not delta["clinical_transfer"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        args = (Path(folder), D / "sweep-114-t78b.json", D / "t78b-status.json")
+        assert M["report"](*args) == report
+        assert (
+            M["compare"](*args, D / "sweep-114-t03b.json", D / "t03b-status.json")
+            == delta
+        )
