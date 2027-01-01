@@ -1,0 +1,821 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t15b",
+  "sweep_sha256": "e636b57833182a9ea996a6f9862da99969c588472578b412e7fbd112c9bef0c9",
+  "delta_sha256": "c43f8a52768fc4295db8a63a965a530583d4d8d32d05a94e8b5c46f7c63cf40d",
+  "counts": {
+    "reports": 24,
+    "pairs": 32,
+    "missing_abstract": 2,
+    "reports_with_mention_hints": 0,
+    "assay_reports": 0
+  },
+  "records": {
+    "1120394": {
+      "searches": [
+        "t15-retry1"
+      ],
+      "pairs": [
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "atropine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "119bf84b9d8a92335be05fcb127a377832df5df4f89c14a398fff4af3e23183d",
+        "abstract_sha256": "4af8cac343e8c7b891fbbfef47de71b735fb5791a7e252e2ebcef8b214dc7316"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "12212061": {
+      "searches": [
+        "t15-sks"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1e0a57477e0d9adadd0cccd0436540cce53f7f4d5f759be56286d83356e95209",
+        "abstract_sha256": "49b9cc4b32cc428be0ef68a536d083a9bc115a8e5fa9e9a62d52036b6cc55176"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13666023": {
+      "searches": [
+        "t15-retry2"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "tetracycline",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "65e0dd6df79de5db8ff798aaeb3243f5a127f3a12ffbe6353ae46753917cec17",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "14351853": {
+      "searches": [
+        "t15-retry1"
+      ],
+      "pairs": [
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "scopolamine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "37e366cb9e8723bc1a2a3fde4a82211e44b7150aa51780e9977e3078db8654e1",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19547993": {
+      "searches": [
+        "t15-sks"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4389ccfa31f42fb5bfb94a79e5a94e92ede90342faccebef8e8d0615702586fb",
+        "abstract_sha256": "8375d8c54d15abb9613e56fbc60c97db0ddda576b6ed49203e84cd7a6ceffe66"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19651562": {
+      "searches": [
+        "t15-sks"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5c4e81ddee4c2139b85b9b6af28999daea3cdc03d67877e1ba2df839a87548d0",
+        "abstract_sha256": "be09a2ea66ea6e8390523868d7989f83d41b31fef2b1f34b5da6d0279a3d6940"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "21787210": {
+      "searches": [
+        "t15-sks"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "clobetasol propionate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e0a8d09b84d430892249ef475cdf292d0746a7efea661a999a8cff22c39d738b",
+        "abstract_sha256": "852f9b0ca1e030d2327ba0bc0ef251da83f7f1881b6213bc1980957346f75d87"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "22591754": {
+      "searches": [
+        "t15-epo"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1e1cbea0327f8b2f3e5efde22c32ea4988bdf442c2d9456744530618e1557184",
+        "abstract_sha256": "5659a4f224db352f7565c64c7fbe67c0470279bc3273fef4495965c86b8b9249"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "22821643": {
+      "searches": [
+        "t15-sks"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "961a2f05395ea3d1b89ce827e4834f38206f5412cb24bfc99d9cc9c6c34e8ce6",
+        "abstract_sha256": "0410e130c1898a5d267b8373b73098eff1f4524f5b75065b134d16c2d029b38a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "27366373": {
+      "searches": [
+        "t15-cis-3"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "dexmedetomidine",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "remifentanil",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "af4ceb03b67140e6df3a95d9c9a00ae0b7d778a6916f4a61b0660f0809920a59",
+        "abstract_sha256": "a5615f65de0f6caf91a875985b667b6e7cfde38040c55febf17d46ee98f3c4c1"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "27889883": {
+      "searches": [
+        "t15-bh"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "chymotrypsin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHYMOTRYPSIN",
+          "partner": "bromelain",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d64c152a0929ed4faf7ffb3adfad31d90151b50b7ea14b524dba195ecebbd022",
+        "abstract_sha256": "bfb638dbcd17fcdb3edacc03f0a6bd51f7dc8aa1b47137db27b855435474fb1d"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "29123990": {
+      "searches": [
+        "t15-bone"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e7dd6bb04c09ca02dd2afb7f7db76f3b21f4078ee25be9182b8f50330357fe67",
+        "abstract_sha256": "f5cd8d63ef0ffa2fb34056a4ef7403809a5c1e8d826c431eb26a212f256f26c4"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "29269753": {
+      "searches": [
+        "t15-bis"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "hydralazine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "RESERPINE",
+          "partner": "hydrochlorothiazide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "RESERPINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bbc7ed7612d3cee95161de018930ea6832920d2a5528a59bd43b8370a9de1383",
+        "abstract_sha256": "4d5cd1600e490f5390d6303f37cf3d2308846aed16786f2ef7d3e1e77e84e3a7"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "31002319": {
+      "searches": [
+        "t15-bone"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "alendronate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7c2a9b1170b8645cdbef1e87e1b79bc34fa04f5c0c6914a18f88ac6b39f242a2",
+        "abstract_sha256": "b76a7d205f4a6c1f33b039abf6704f1d2331880d1ad0609823ac8f0de92d47ba"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "32104022": {
+      "searches": [
+        "t15-ne"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "hydrochlorothiazide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "48eee37689694aaa90c0e44e32504143c6c60d0d6f6870e7d5211d64a72a16c8",
+        "abstract_sha256": "f9877939c0264b22c99d100ede3b856fbf952d19147b3a0f93b2e98683f12937"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "35002327": {
+      "searches": [
+        "t15-sks"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b78e8b96a9bfce3837d04a6f0ed69194df31c2845e9d33f988df49d306381cd7",
+        "abstract_sha256": "3aeb18ebd7f37b886b700fe086339c11c5f51f7ea5f3d455f6d9ed60481aac35"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "37508120": {
+      "searches": [
+        "t15-ab"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "322498c2cab6d357ecf413751c83d0ff9e572d295c223560b0ab982819ea4a83",
+        "abstract_sha256": "8630022a2487e4e4c00c23cd90beb9ed29120f3dd0a8d4dfbd300a7372e093f2"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "37808402": {
+      "searches": [
+        "t15-bone"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "835fcff98c111277f2d233bf2c039ae22aa4dfab5e428b84b40eb36d92bdfd7d",
+        "abstract_sha256": "38fce6e21a08e13600a1839caafb58761fe325b851de4331b762f85293ba0672"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "42096654": {
+      "searches": [
+        "t15-bone"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "alendronate",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "82abe38fd86a0a8d5dd546646a67572ba0bb41334fbe3307fcc66fff92ea5d12",
+        "abstract_sha256": "2e02caa53333c6057e5c4e86634098a9bc510734ab5686382264ef0c1698f701"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6511918": {
+      "searches": [
+        "t15-mis"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "arginine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "05423ac20db4364a546294382b9bdc7c395e97524577d3364d519e952aa3e3fd",
+        "abstract_sha256": "6c11ba72cdacd627595ff5634c37b3e54b14c130e8f313f16e9d5b121555568e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8273637": {
+      "searches": [
+        "t15-mis2"
+      ],
+      "pairs": [
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "glucagon",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "24b469131938fd2a67217e437d27bd4088e2b056e1a8c1f69648d4ae253c8bd1",
+        "abstract_sha256": "dd2d6a79cef4de0272292a6aa2db40742a3c55d56d6e27dfed1da05e57a9bd01"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8956800": {
+      "searches": [
+        "t15-coli2"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "carboplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FILGRASTIM",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9ced437e0c22bacfca185d0cf7a59f24b15799a029da77a6167e50219390d341",
+        "abstract_sha256": "95ddd24f38d367311c0123348a070965589926a5021852fbe6806cf3280a98e4"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "9377855": {
+      "searches": [
+        "t15-coli2"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "carboplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FILGRASTIM",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fb499ea525793848d768091359655fb385e1bed7706d3fdd293837011a866ae0",
+        "abstract_sha256": "ed71e6a85246696bf08a9239ccbb9f860cf29047d378f59766919be2ebb1e9de"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "94631": {
+      "searches": [
+        "t15-retry1"
+      ],
+      "pairs": [
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "atropine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8e2272eee7233a91c6ce4b0a524316623b91e041f653b1eb3f60a0e7971fa556",
+        "abstract_sha256": "ad10f2fe72d1066529753d66673f5492c4c3f0139cc61be0932b2a7b01b26ca4"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "72725041c3963718df0180df9405f2484fe0b87c650b90701a50451d5938b2ba",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "bb278dd77ad91edc82d79fb965ce52211319f5628ecf3862224c4a38e7704a8f",
+    "progress_sha256": [
+      "e0871d0c1e10547205050d4b0fedaf4b4de3aa50b2e09d9be8bcdb0077ee7b71",
+      "84905e9e7ecc1b696947c10419707f1b1bb5c31116264721e2f626dbf8f59298"
+    ],
+    "new_terms": [],
+    "records": {}
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "1120394",
+        "name": "METHSCOPOLAMINE",
+        "partner": "atropine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "12212061",
+        "name": "FLUOROMETHOLONE",
+        "partner": "dexamethasone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "13666023",
+        "name": "NYSTATIN",
+        "partner": "tetracycline",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14351853",
+        "name": "HYOSCYAMINE",
+        "partner": "scopolamine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "19547993",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19651562",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21787210",
+        "name": "PIMECROLIMUS",
+        "partner": "clobetasol propionate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "22591754",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "22591754",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "22821643",
+        "name": "FLUOROMETHOLONE",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27366373",
+        "name": "THYROID",
+        "partner": "dexmedetomidine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27366373",
+        "name": "THYROID",
+        "partner": "remifentanil",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27889883",
+        "name": "BROMELAIN",
+        "partner": "chymotrypsin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27889883",
+        "name": "CHYMOTRYPSIN",
+        "partner": "bromelain",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "29123990",
+        "name": "DENOSUMAB",
+        "partner": "zoledronic acid",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "29269753",
+        "name": "RESERPINE",
+        "partner": "hydralazine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "29269753",
+        "name": "RESERPINE",
+        "partner": "hydrochlorothiazide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "29269753",
+        "name": "RESERPINE",
+        "partner": "insulin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "31002319",
+        "name": "DENOSUMAB",
+        "partner": "alendronate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "32104022",
+        "name": "RESERPINE",
+        "partner": "hydrochlorothiazide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35002327",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37508120",
+        "name": "SULFADIAZINE",
+        "partner": "trimethoprim",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37808402",
+        "name": "DENOSUMAB",
+        "partner": "zoledronic acid",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42096654",
+        "name": "DENOSUMAB",
+        "partner": "alendronate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42096654",
+        "name": "DENOSUMAB",
+        "partner": "zoledronic acid",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6511918",
+        "name": "UREA",
+        "partner": "arginine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8273637",
+        "name": "HYOSCYAMINE",
+        "partner": "glucagon",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8956800",
+        "name": "FILGRASTIM",
+        "partner": "carboplatin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8956800",
+        "name": "FILGRASTIM",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9377855",
+        "name": "FILGRASTIM",
+        "partner": "carboplatin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9377855",
+        "name": "FILGRASTIM",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "94631",
+        "name": "METHSCOPOLAMINE",
+        "partner": "atropine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

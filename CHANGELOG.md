@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Replay the remaining partner gaps and recover 160 candidate reports](docs/atc3.md#t16) from archived search terms. Record 32 new reading leads across 24 papers without changing coverage.
+
 - [Add six reports and six salt-specific reading leads](docs/atc3.md#t15b). Evidence 2027.1.1.62 preserves four additional discrepancies and separates injection pain, intubating conditions and onset time.
 
 - [Generate PubMed Search MCP requests from verified follow-up](docs/atc3.md#t14-access) while excluding prior attempts and holds. Retain a separate source record for each response.

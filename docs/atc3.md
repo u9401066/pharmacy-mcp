@@ -3314,3 +3314,27 @@ python scripts/atc3_reading_review.py "$d/triage-114-t13b.json" \
 核對 [t15a](../src/pharmacy_mcp/data/ddi_batches/20270101-t15a.json)、[t15b](../src/pharmacy_mcp/data/ddi_batches/20270101-t15b.json) 及[逐項後續查核](architecture/audits/ddi-20270101-actions-t15b.json)。查 `cisatracurium besylate` 與 `remifentanil` 時，`formulation_lead.source_disputed` 為真，`resolution` 維持 `unknown`。查 `levocetirizine dihydrochloride` 與 `ciclesonide` 也保留此界線。研究提及 Xyzal，仍需核實相同地區和期間的製劑。四個新疑義均不能以模擬或常見劑量代替原始紀錄。
 
 [固定分母](architecture/atc3/progress-114-t15b.json)維持 307/459，距 414 差 107。N01A-2 有七位夥伴，BC22868238 仍缺唯一藥證。M03A-2、R06A-2 未增加指定鹽型夥伴。[閱讀差異](architecture/atc3/reading-changes-t15b.json)新增 32 筆。[1,238 篇圖譜文獻](architecture/atc3/t15b-status.json)均有收件，當次無出版標記。全圖譜 1,319 對保留 66 組未決訊號和九項待查終點。
+
+## t16
+
+[32 筆新方向合為 24 篇](architecture/atc3/t16-assays.json)，另覆查 11 個僅差一位夥伴的名稱。[逐篇判讀](architecture/atc3/t16-notes.json)和[重播結果](architecture/atc3/t16-screen.json)保留 31 篇已核讀、3 篇缺摘要及 1 篇暫停。13666023 與 30809820 只有存取提示，14351853 未取得正文，15481 的警示未解除。27889883 中 bromelain 與 chymotrypsin 在不同複方組，不能把兩個方向當共同給藥。
+
+### 下一輪該往哪裡找
+
+[固定 459 席](architecture/atc3/progress-114-t15b.json)有 307 席達三位夥伴，距 414 差 107。[152 席分組](architecture/atc3/t16-focus.json)及[未核實的名稱變體](architecture/atc3/t16-variants.json)使用同一版檢索清單。[夥伴缺詞數](architecture/atc3/t16-gaps.json)排除已查夥伴、衝突及出版警示後，對各席按不同夥伴詞計數。假設每個候選詞都可對應獨立且有證據的夥伴，取所需詞數最少的 107 席，可估計最低搜尋缺口。
+
+| 檢索範圍 | 已有足夠候選詞的未達標席 | 至少須補新詞的席數 | 至少須補的席次與夥伴詞組合 |
+|---|---:|---:|---:|
+| 原名 | 52 | 55 | 132 |
+| 原名與未核實變體 | 71 | 36 | 81 |
+
+這是限定詞表下的樂觀估計，無法推算尚需多少篇論文。3,407 頁共有 34,125 個不同 PMID，227 個有版本歧異。在尚缺三位且兩種詞表均無候選的 63 席，另以[歷次檢索詞](architecture/atc3/t16-terms.json)找回 23 席的 160 篇候選。須核對實際暴露。以 1962651 為例，urea 是透析清除指標，heparin 需求另有九人分析，和清除研究重疊四人，不能把兩項都計為夥伴。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_partner_gap.py "$d/progress-114-t15b.json" "$d/sweep-114-t15b.json" \
+  "$d/t15b-status.json" "$d/t16-focus.json" "$d/t16-variants.json"
+python scripts/atc3_term_recovery.py "$d/progress-114-t15b.json" "$d/sweep-114-t15b.json" \
+  "$d/t15b-status.json" "$d/t16-focus.json" "$d/t16-variants.json" "$d/t16-gaps.json" \
+  "$PHARMACY_ATC3_CAPTURE_DIR" --extra "$d/s50index-receipts.json"
+```

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Review the remaining 152 slots](docs/atc3.md#t16). The current set of literal partner terms falls short even if every lead qualifies. A separate pass over archived search terms returns 160 reports for 23 slots. All require review.
+
 [Trace conflicting dose units](docs/atc3.md#t15b). Query `cisatracurium` with `remifentanil` for the original study. Specifying `cisatracurium besylate` keeps the pair unknown and points to the disputed source for review.
 
 [Plan missing full-text requests](docs/atc3.md#t14-access) with `--missing-requests`. Replaying the verified screen produces 11 PubMed Search MCP requests. One recovered article separates two androgens into different study arms.

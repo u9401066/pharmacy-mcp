@@ -771,6 +771,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t07b", "t09b", "t08", "t10", ["t09-nct"], 44, 12, 36),
         ("t09b", "t11b", "t10", "t12", [], 53, 12, 53),
         ("t11b", "t13b", "t12", "t14", [], 31, 11, 36),
+        ("t13b", "t15b", "t14", "t16", [], 32, 11, 35),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -820,8 +821,8 @@ def test_incremental_batch_and_follow_up(
                 progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
-                flag_salt_overlap=screen in {"t12", "t14"},
-                flag_mentions=screen == "t14",
+                flag_salt_overlap=screen in {"t12", "t14", "t16"},
+                flag_mentions=screen in {"t14", "t16"},
             )
             == batch
         )
@@ -903,3 +904,13 @@ def test_mentions_locate_roles_without_deciding_exposure():
     assert len(batch["records"]["1425889"]["pairs"]) == 2
     assert batch["records"]["1425889"]["mention_hints"][0]["role"] == "binding_assay"
     assert batch["records"]["1871327"]["mention_hints"][0]["role"] == "receptor"
+
+
+def test_prior_missing_source_attempts_are_not_resubmitted():
+    follow = runpy.run_path(str(DATA.parents[2] / "scripts/atc3_reading_review.py"))
+    screen = follow["read"](DATA / "t16-screen.json")
+    plan = follow["missing_requests"](screen)
+    assert not plan["requests"]
+    assert set(plan["prior_attempts"]) == {"13666023", "14351853", "30809820"}
+    assert screen["records"]["13666023"]["captures"][0]["state"] == "notice"
+    assert screen["records"]["14351853"]["captures"][0]["state"] == "unavailable"

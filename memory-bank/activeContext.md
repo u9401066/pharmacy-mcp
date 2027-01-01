@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t16
+
+[閱讀與夥伴缺口](../docs/atc3.md#t16)。接 t15b 的 progress、triage、product、sweep、status、t15bresult、t15baudit 及 t16-screen。下一資料批 t17a/b，2027.1.1.63。307/459，差 107。查 t16-terms 的 160 篇與 s65 比對，優先查 B03X-1 的 1962651，t04-notes 已排除 urea，另核 heparin 的分母與比較組。保留鹽型及授權缺口。
+
 ## 2027-01-01 t15b
 
 [六組待核製劑](../docs/atc3.md#t15b)。從 t15b 的 progress、triage、product、sweep、status、t15bresult、t15baudit 接續。下一版 2027.1.1.63。t14-screen 對 t13b 與 t15b 閱讀差異共有 32 筆新方向。保留 66 組訊號、九項終點及 27 項產品差異。

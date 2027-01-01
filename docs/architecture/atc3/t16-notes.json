@@ -1,0 +1,706 @@
+{
+  "1120394": {
+    "abstract_sha256": "4af8cac343e8c7b891fbbfef47de71b735fb5791a7e252e2ebcef8b214dc7316",
+    "basis": "比較 atropine 與 methscopolamine bromide 引起的心率反應，未確認共同暴露。",
+    "captures": [],
+    "leads": [
+      [
+        "METHSCOPOLAMINE",
+        "atropine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對時序與交叉期，不能直接套用到未限定鹽型的名稱。",
+    "pages": {
+      "t15-retry1": "d763a510ff408715ae132f3d8beed571ef39cd1e866123843a7b13f859953342"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12212061": {
+    "abstract_sha256": "49b9cc4b32cc428be0ef68a536d083a9bc115a8e5fa9e9a62d52036b6cc55176",
+    "basis": "屈光術後 546 眼分成三組用不同滴眼液。",
+    "captures": [],
+    "leads": [
+      [
+        "FLUOROMETHOLONE",
+        "dexamethasone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實各組患者數與是否更換藥物，不能由三組眼壓升高率推定合用。",
+    "pages": {
+      "t15-sks": "3abd469667301f313280d463a66a05e3b8f4ea3094a57535f441a5ca478dfc4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "13666023": {
+    "abstract_sha256": null,
+    "basis": "題名列 tetracycline 單用與合用 nystatin 的副作用，未收摘要，原文回應只有存取通知。",
+    "captures": [
+      {
+        "file": "t15-full-13666023.json",
+        "pmc": null,
+        "sha256": "a596baf5c4a3ae0d8999992064475f5a34d72d676631cc0da4e027c29795b566",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "NYSTATIN",
+        "tetracycline",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "追原刊組別、nystatin 單用臂、時間及分母。",
+    "pages": {
+      "t15-retry2": "a35d98d1a678ab1590fe412ea1fa3a4234b86ef9e4d78b07e8587dabdbb689b3"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "14351853": {
+    "abstract_sha256": null,
+    "basis": "茄科生物鹼藥效研究缺摘要，未取得正文。",
+    "captures": [
+      {
+        "file": "t15-full-14351853.json",
+        "pmc": null,
+        "sha256": "7fc41123149043481f1fe9786d264008ac7cb32e8fea44b05e3e796cc72287c1",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "HYOSCYAMINE",
+        "scopolamine",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "追原刊核實物種、鹽型、是否合用及對照。",
+    "pages": {
+      "t15-retry1": "d763a510ff408715ae132f3d8beed571ef39cd1e866123843a7b13f859953342"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "15481": {
+    "abstract_sha256": null,
+    "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+    "captures": [
+      {
+        "file": "s81-full-15481.json",
+        "pmc": null,
+        "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+    "pages": {
+      "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+      "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef",
+      "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554"
+    },
+    "state": "hold",
+    "target": "NICERGOLINE"
+  },
+  "17184455": {
+    "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+    "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+    "captures": [
+      {
+        "file": "s81-full-17184455.json",
+        "pmc": null,
+        "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+    "pages": {
+      "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+    },
+    "state": "reviewed",
+    "target": "NEOMYCIN (SULFATE)"
+  },
+  "17691589": {
+    "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+    "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+    "captures": [],
+    "leads": [],
+    "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+    "pages": {
+      "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+    },
+    "state": "reviewed",
+    "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)"
+  },
+  "1855277": {
+    "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+    "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+    "captures": [
+      {
+        "file": "s89-full-1855277.json",
+        "pmc": null,
+        "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+    "pages": {
+      "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+      "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+      "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+      "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+      "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+    },
+    "state": "reviewed",
+    "target": "CHLORAMBUCIL"
+  },
+  "19547993": {
+    "abstract_sha256": "8375d8c54d15abb9613e56fbc60c97db0ddda576b6ed49203e84cd7a6ceffe66",
+    "basis": "外用或眼用藥物比較，未見兩項候選成分在同一部位共同給藥的可分離對照。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對部位、左右側或分組及光照等其他介入。",
+    "pages": {
+      "t15-sks": "3abd469667301f313280d463a66a05e3b8f4ea3094a57535f441a5ca478dfc4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19651562": {
+    "abstract_sha256": "be09a2ea66ea6e8390523868d7989f83d41b31fef2b1f34b5da6d0279a3d6940",
+    "basis": "外用或眼用藥物比較，未見兩項候選成分在同一部位共同給藥的可分離對照。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對部位、左右側或分組及光照等其他介入。",
+    "pages": {
+      "t15-sks": "3abd469667301f313280d463a66a05e3b8f4ea3094a57535f441a5ca478dfc4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1977931": {
+    "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+    "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+    "captures": [
+      {
+        "file": "s81-full-1977931.json",
+        "pmc": null,
+        "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+    "pages": {
+      "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+    },
+    "state": "reviewed",
+    "target": "TRAZODONE HYDROCHLORIDE"
+  },
+  "21787210": {
+    "abstract_sha256": "852f9b0ca1e030d2327ba0bc0ef251da83f7f1881b6213bc1980957346f75d87",
+    "basis": "外用或眼用藥物比較，未見兩項候選成分在同一部位共同給藥的可分離對照。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "clobetasol propionate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對部位、左右側或分組及光照等其他介入。",
+    "pages": {
+      "t15-sks": "3abd469667301f313280d463a66a05e3b8f4ea3094a57535f441a5ca478dfc4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "21918658": {
+    "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+    "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+    "captures": [
+      {
+        "file": "t02-full-21918658.json",
+        "pmc": "PMC3029458",
+        "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": "FUSIDIC ACID"
+  },
+  "22591754": {
+    "abstract_sha256": "5659a4f224db352f7565c64c7fbe67c0470279bc3273fef4495965c86b8b9249",
+    "basis": "兩種紅血球生成刺激劑的臨床使用量與成本比較。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "確認給藥期間與切換，兩個方向共用一篇，不由劑量比推論合用。",
+    "pages": {
+      "t15-epo": "ff72b390e041fd65a5ae19859012b6317920cc3df3c1deaef8e14cfd23bcd5ef"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "22821643": {
+    "abstract_sha256": "0410e130c1898a5d267b8373b73098eff1f4524f5b75065b134d16c2d029b38a",
+    "basis": "外用或眼用藥物比較，未見兩項候選成分在同一部位共同給藥的可分離對照。",
+    "captures": [],
+    "leads": [
+      [
+        "FLUOROMETHOLONE",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對部位、左右側或分組及光照等其他介入。",
+    "pages": {
+      "t15-sks": "3abd469667301f313280d463a66a05e3b8f4ea3094a57535f441a5ca478dfc4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "26706627": {
+    "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+    "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+    "captures": [
+      {
+        "file": "s90-full-26706627.json",
+        "pmc": null,
+        "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+    "pages": {
+      "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+    },
+    "state": "reviewed",
+    "target": "PILOCARPINE HCL"
+  },
+  "27366373": {
+    "abstract_sha256": "a5615f65de0f6caf91a875985b667b6e7cfde38040c55febf17d46ee98f3c4c1",
+    "basis": "甲狀腺激素為手術後檢測終點，研究比較兩種麻醉藥。",
+    "captures": [],
+    "leads": [
+      [
+        "THYROID",
+        "dexmedetomidine",
+        "read_title_pair"
+      ],
+      [
+        "THYROID",
+        "remifentanil",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實是否實際另給甲狀腺製劑，不能以指標替代處方。",
+    "pages": {
+      "t15-cis-3": "54fc1d54658054b557bf2b1db0606e42d0144632574e79adb9533fb12d255efa"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "27889883": {
+    "abstract_sha256": "bfb638dbcd17fcdb3edacc03f0a6bd51f7dc8aa1b47137db27b855435474fb1d",
+    "basis": "75 人三組，bromelain 與 chymotrypsin 分別在不同複方，雙向候選共用同一組別資料。",
+    "captures": [],
+    "leads": [
+      [
+        "BROMELAIN",
+        "chymotrypsin",
+        "read_title_pair"
+      ],
+      [
+        "CHYMOTRYPSIN",
+        "bromelain",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查成分相同且可拆分的單藥及共同給藥試驗。",
+    "pages": {
+      "t15-bh": "30411eb326b7fd88ed2662271882bbfc736084efb5165528e9e6abae2cab0ec8"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "29123990": {
+    "abstract_sha256": "f5cd8d63ef0ffa2fb34056a4ef7403809a5c1e8d826c431eb26a212f256f26c4",
+    "basis": "出版類型列期刊文章，摘要指明為 meta-analysis，內容比較不同療法。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "zoledronic acid",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追納入的原始試驗與共同用藥臂。",
+    "pages": {
+      "t15-bone": "4970fcb71a318bf66528efc67851ec2458a03d8f10bf13783292f8df17cb6834"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "29269753": {
+    "abstract_sha256": "4d5cd1600e490f5390d6303f37cf3d2308846aed16786f2ef7d3e1e77e84e3a7",
+    "basis": "1,213 名糖尿病患者的空污研究，HHR 用藥為研究背景，胰島素阻抗為測量指標。",
+    "captures": [],
+    "leads": [
+      [
+        "RESERPINE",
+        "hydralazine",
+        "read_abstract_pair"
+      ],
+      [
+        "RESERPINE",
+        "hydrochlorothiazide",
+        "read_abstract_pair"
+      ],
+      [
+        "RESERPINE",
+        "insulin",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查各藥實際暴露及匹配對照，不能把背景變項或內生激素當作交互作用。",
+    "pages": {
+      "t15-bis": "11da2e45d50787ba577a46cf3e58d7a4f20d9972ba7b17e829ec3ad22bd9c34d"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "30809820": {
+    "abstract_sha256": null,
+    "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。此次重取仍是權限通知，NCBI PMC 亦未取得可核正文。",
+    "captures": [
+      {
+        "file": "full-30809820.json",
+        "pmc": "PMC6475677",
+        "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+        "state": "notice"
+      },
+      {
+        "file": "t12-full-30809820.json",
+        "pmc": "PMC6475677",
+        "sha256": "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+    "pages": {
+      "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+    },
+    "state": "missing_abstract",
+    "target": "NOSCAPINE"
+  },
+  "31002319": {
+    "abstract_sha256": "b76a7d205f4a6c1f33b039abf6704f1d2331880d1ad0609823ac8f0de92d47ba",
+    "basis": "骨質疏鬆症治療比較，對照藥名同時出現未能確認共同給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實替換藥物、既往治療歷程及可區分的合用臂。",
+    "pages": {
+      "t15-bone": "4970fcb71a318bf66528efc67851ec2458a03d8f10bf13783292f8df17cb6834"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "32104022": {
+    "abstract_sha256": "f9877939c0264b22c99d100ede3b856fbf952d19147b3a0f93b2e98683f12937",
+    "basis": "回溯比較含 reserpine 與 hydrochlorothiazide 的複方和其他治療。",
+    "captures": [],
+    "leads": [
+      [
+        "RESERPINE",
+        "hydrochlorothiazide",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實完整配方、單方組及治療期間，勿從複方總效果拆分。",
+    "pages": {
+      "t15-ne": "b4bc83b68e2767d0c1269ede8d7f0124c2ae6fd18fe33360b7b50d84041f0b81"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35002327": {
+    "abstract_sha256": "3aeb18ebd7f37b886b700fe086339c11c5f51f7ea5f3d455f6d9ed60481aac35",
+    "basis": "比較外用鈣調神經磷酸酶抑制劑與惡性腫瘤風險。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查療程重疊和對照，未確認兩藥同時使用。",
+    "pages": {
+      "t15-sks": "3abd469667301f313280d463a66a05e3b8f4ea3094a57535f441a5ca478dfc4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35797300": {
+    "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+    "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+    "captures": [
+      {
+        "file": "s90-full-35797300.json",
+        "pmc": null,
+        "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+    "pages": {
+      "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+      "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+    },
+    "state": "reviewed",
+    "target": "PERMETHRIN"
+  },
+  "37508120": {
+    "abstract_sha256": "8630022a2487e4e4c00c23cd90beb9ed29120f3dd0a8d4dfbd300a7372e093f2",
+    "basis": "摘要為賽馬接受抗生素與合生元的研究。",
+    "captures": [],
+    "leads": [
+      [
+        "SULFADIAZINE",
+        "trimethoprim",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "另找人體資料，不外推。",
+    "pages": {
+      "t15-ab": "80a2d3b10726238fc2b196c88aab06f9ce96fd56d487e625cd82f9fa89add9f3"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "37808402": {
+    "abstract_sha256": "38fce6e21a08e13600a1839caafb58761fe325b851de4331b762f85293ba0672",
+    "basis": "骨質疏鬆症治療比較，對照藥名同時出現未能確認共同給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "zoledronic acid",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實替換藥物、既往治療歷程及可區分的合用臂。",
+    "pages": {
+      "t15-bone": "4970fcb71a318bf66528efc67851ec2458a03d8f10bf13783292f8df17cb6834"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "40818473": {
+    "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+    "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+    "captures": [
+      {
+        "file": "s81-full-40818473.json",
+        "pmc": null,
+        "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查依背景治療分層的運動功能變化與交互項。",
+    "pages": {
+      "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+      "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+    },
+    "state": "reviewed",
+    "target": "RISDIPLAM"
+  },
+  "42096654": {
+    "abstract_sha256": "2e02caa53333c6057e5c4e86634098a9bc510734ab5686382264ef0c1698f701",
+    "basis": "骨質疏鬆症治療比較，對照藥名同時出現未能確認共同給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ],
+      [
+        "DENOSUMAB",
+        "zoledronic acid",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實替換藥物、既往治療歷程及可區分的合用臂。",
+    "pages": {
+      "t15-bone": "4970fcb71a318bf66528efc67851ec2458a03d8f10bf13783292f8df17cb6834"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "6511918": {
+    "abstract_sha256": "6c11ba72cdacd627595ff5634c37b3e54b14c130e8f313f16e9d5b121555568e",
+    "basis": "題名中的 urea 為代謝合成產物，未確認給予尿素製劑。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "arginine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否有外源尿素與 arginine 的共同給藥研究。",
+    "pages": {
+      "t15-mis": "7c991da889925bc8365dcc81cf3866773ea005a7a3a2bbf829a12edf87bd876a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7901438": {
+    "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+    "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+    "captures": [
+      {
+        "file": "s49-full-7901438.json",
+        "pmc": null,
+        "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+    "pages": {
+      "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+      "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+    },
+    "state": "reviewed",
+    "target": "DANTROLENE"
+  },
+  "8273637": {
+    "abstract_sha256": "dd2d6a79cef4de0272292a6aa2db40742a3c55d56d6e27dfed1da05e57a9bd01",
+    "basis": "349 人比較口服 hyoscyamine sulfate、靜注 glucagon 或不用藥。",
+    "captures": [],
+    "leads": [
+      [
+        "HYOSCYAMINE",
+        "glucagon",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實是否有共同給藥臂，分開途徑及鹽型。",
+    "pages": {
+      "t15-mis2": "8e5f853478367ff83b1c0255abb071cebe77c5bbab1cd371e7a15173b6d08794"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "8956800": {
+    "abstract_sha256": "95ddd24f38d367311c0123348a070965589926a5021852fbe6806cf3280a98e4",
+    "basis": "卵巢癌研究以造血細胞和 filgrastim 支持多藥化療，另提及化療後的動員。",
+    "captures": [],
+    "leads": [
+      [
+        "FILGRASTIM",
+        "carboplatin",
+        "read_abstract_pair"
+      ],
+      [
+        "FILGRASTIM",
+        "cyclophosphamide",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "區分動員與治療，追 filgrastim 單用或分期原表及每個化療藥的對照。",
+    "pages": {
+      "t15-coli2": "24b033e48fbe5a63ce4e9a9329a3328fb4ba89af895d8ab4cc8ea4ac689f6d4f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9377855": {
+    "abstract_sha256": "ed71e6a85246696bf08a9239ccbb9f860cf29047d378f59766919be2ebb1e9de",
+    "basis": "多藥化療同時使用生長因子和 thymopentin，不能分離個別夥伴。",
+    "captures": [],
+    "leads": [
+      [
+        "FILGRASTIM",
+        "carboplatin",
+        "read_abstract_pair"
+      ],
+      [
+        "FILGRASTIM",
+        "cyclophosphamide",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核對各藥暴露與劑量強度及對照設計。",
+    "pages": {
+      "t15-coli2": "24b033e48fbe5a63ce4e9a9329a3328fb4ba89af895d8ab4cc8ea4ac689f6d4f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "94631": {
+    "abstract_sha256": "ad10f2fe72d1066529753d66673f5492c4c3f0139cc61be0932b2a7b01b26ca4",
+    "basis": "比較 atropine 與 methscopolamine bromide 引起的心率反應，未確認共同暴露。",
+    "captures": [],
+    "leads": [
+      [
+        "METHSCOPOLAMINE",
+        "atropine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對時序與交叉期，不能直接套用到未限定鹽型的名稱。",
+    "pages": {
+      "t15-retry1": "d763a510ff408715ae132f3d8beed571ef39cd1e866123843a7b13f859953342"
+    },
+    "state": "reviewed",
+    "target": null
+  }
+}

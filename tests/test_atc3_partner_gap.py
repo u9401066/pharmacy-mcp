@@ -132,3 +132,40 @@ def test_one_short_rechecks_and_dose_discrepancy():
                 a: v for a, v in row.items() if a != "notes"
             }
             assert sha(cache / (k + ".raw")) == row["sha256"]
+
+
+def test_t16_slot_shortfall_uses_distinct_terms_without_granting_evidence():
+    paths = [
+        D / name
+        for name in (
+            "progress-114-t15b.json",
+            "sweep-114-t15b.json",
+            "t15b-status.json",
+            "t16-focus.json",
+            "t16-variants.json",
+        )
+    ]
+    snapshot = D / "t16-gaps.json"
+    gaps = G["report"](*paths)
+    assert gaps == read(snapshot)
+    assert (gaps["threshold"], gaps["remaining"]) == (414, 152)
+    assert gaps["literal_only"]["slots_requiring_new_terms_for_target"] == 55
+    scenario = gaps["including_unverified_names"]
+    assert scenario["slots_requiring_new_terms_for_target"] == 36
+    assert scenario["additional_slot_partner_terms_for_target"] == 81
+    recovered = read(D / "t16-terms.json")
+    assert recovered["gaps_sha256"] == sha(snapshot)
+    assert recovered["seats"] == scenario["slots_by_missing_terms"]["3"] == 63
+    assert recovered["seats_with_leads"] == 23 and recovered["pmids"] == 160
+    assert not recovered["credit"] and not recovered["clinical_transfer"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        focus = read(paths[3])
+        extras = [D / k for k in focus["extra"]]
+        assert (
+            F["focus"](*paths[:3], cache, [D / k for k in focus["notes"]], None, extras)
+            == focus
+        )
+        assert V["report"](*paths[:3], cache, extras) == read(paths[4])
+        terms = runpy.run_path(str(SCRIPTS / "atc3_term_recovery.py"))
+        assert terms["recover"](*paths, snapshot, cache, extras) == recovered

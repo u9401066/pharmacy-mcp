@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對剩餘 152 席的缺口](docs/atc3.md#t16)。現有名稱完全相符的候選即使全數成立，仍不足以達標。另以歷次檢索詞從 23 席找回 160 篇候選，尚須核實。
+
 [回查劑量單位衝突](docs/atc3.md#t15b)。查 `cisatracurium` 與 `remifentanil` 可讀原始研究條件。指定 `cisatracurium besylate` 則維持未知，只提示待核的研究來源。
 
 [從缺摘要紀錄產生取文清單](docs/atc3.md#t14-access)。使用 `--missing-requests` 重播可得到 11 項 PubMed Search MCP 請求，取回一篇全文，確認兩種雄性素分屬不同組別。
