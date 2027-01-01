@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add the nicergoline and metaraminol study](docs/atc3.md#t49b) in evidence 2027.1.1.76. Keep the original title flag, the seven-patient design and the route mismatch in both query directions.
+
 - [Trace all 86 publication alerts to NLM and Europe PMC](docs/atc3.md#t48). Keep missing notice identifiers, relation direction and original flags.
 
 - [Reconcile archived and new citations in one review](docs/atc3.md#t47). Bind the XML table and the unsuccessful full-text retrieval to separate records.

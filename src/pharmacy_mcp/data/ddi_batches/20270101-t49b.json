@@ -1,0 +1,79 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t49b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s80-nicer": {
+      "query": "nicergoline[ti] AND (propranolol[tiab] OR drug interactions[mh] OR volunteers[tiab] OR combination[tiab] OR concomitant[tiab] OR add-on[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "2127674",
+        "36753301",
+        "1772461",
+        "11274866",
+        "3020942",
+        "6876944",
+        "15481",
+        "6729761",
+        "1610415",
+        "395954"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "15481": {
+      "pmid": "15481",
+      "title": "[Correction of the alphamimetic effects of metaraminol by nicergoline].",
+      "year": "1976",
+      "doi": null,
+      "abstract_sha256": "3d630eb412846ad6d686ae330fdc4620558d1ee27f0860c77cc2da86d8dbe917"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "nicergoline",
+        "metaraminol"
+      ],
+      "searches": [
+        "s80-nicer"
+      ],
+      "findings": [
+        {
+          "pmid": "15481",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "vascular resistance after intravenous nicergoline during continuous metaraminol infusion",
+          "direction": "decreased",
+          "observation": "七名昏迷患者持續輸注 metaraminol 達穩定血管收縮，單次靜注 nicergoline 10 mg 後血管阻力降低、平均血壓中度下降，心輸出量未變。與 α 腎上腺素作用拮抗相符，未測受體占有率。",
+          "pathways": [],
+          "measurements": {
+            "patients": 7.0,
+            "nicergoline_iv_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "metaraminol",
+        "nicergoline"
+      ],
+      "pmid": "15481",
+      "endpoint": "vascular resistance after intravenous nicergoline during continuous metaraminol infusion",
+      "locator": "abstract",
+      "source_sha256": "3d630eb412846ad6d686ae330fdc4620558d1ee27f0860c77cc2da86d8dbe917",
+      "index_drug": "metaraminol",
+      "measured_entity": "physiologic_response",
+      "population": "七人，昏迷第 III 或 IV 期，持續輸注 metaraminol 達穩態血管收縮後單次靜注 nicergoline 10 mg，與注射前比較。",
+      "limits": "1976 年法文試驗英文摘要，題名 Correction of 指逆轉擬交感效應，保留原警示。無平行對照，未列阻力降幅或完整時程，未取得原表。不能外推至口服糖衣錠或推論安全。"
+    }
+  ]
+}

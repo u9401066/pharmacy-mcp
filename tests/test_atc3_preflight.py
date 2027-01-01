@@ -399,3 +399,39 @@ def test_t05b_source_spelling_and_conditions_are_not_extra_partners():
             )
             assert term in row["abstract"].casefold()
             assert gate["records"][pid]["abstract_sha256"] == digest
+
+
+def test_t49_therapeutic_correction_is_scoped_and_not_a_notice_bypass():
+    path = D / "t49-preflight.json"
+    gate = read(path)
+    item = gate["records"]["15481"]
+    assert item["action"] == "quarantine"
+    assert item["holds"] == ["check_title", "prior_alert"]
+    assert not gate["title_review"]["clinical_transfer"]
+    (decision,) = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-t49b.json")[
+        "decisions"
+    ]
+    M["check_selection"](gate, decision)
+    for change in (
+        {"pair": ["nicergoline", "adrenaline"]},
+        {"searches": []},
+        {"findings": [{**decision["findings"][0], "endpoint": "bleeding"}]},
+    ):
+        with pytest.raises(ValueError):
+            M["check_selection"](gate, {**decision, **change})
+    for change in ("omitted", "hold", "forged"):
+        altered = read(path)
+        if change == "omitted":
+            del altered["title_review"]
+        elif change == "hold":
+            altered["records"]["15481"]["holds"].append("retracted")
+        else:
+            altered["title_review"]["basis"] = "forged"
+        with pytest.raises(ValueError):
+            M["check_selection"](altered, decision)
+    assert read(D / "progress-114-t49b.json")["counts"]["seats"]["after"] == {
+        "at_least_1": 332,
+        "at_least_3": 314,
+    }
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["replay"](Path(folder), path) == gate

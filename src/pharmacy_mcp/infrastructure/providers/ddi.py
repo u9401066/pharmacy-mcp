@@ -302,6 +302,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         warnings.append(
             "suxamethonium 即 succinylcholine。20 分鐘肌紅蛋白升幅與兒童 30 分鐘濃度不能合併，不能據此推論可預防惡性高熱。"
         )
+    if "15481" in pmids:
+        warnings.append(
+            "題名 Correction of 指逆轉擬交感效應，保留題名警示。七人靜注前後比較，未取得原表。不能外推至台灣口服糖衣錠。"
+        )
     if "38088886" in pmids:
         warnings.append(
             "口服氯化銅-64 示蹤的肝影像，配對檢定待核。不能外推至治療劑量、其他鹽型或血漿濃度。"
@@ -1819,6 +1823,7 @@ class DDIEvidenceProvider:
                 "36241872",
                 "30740336",
                 "38088886",
+                "15481",
             }
             & data["research"].keys()
             or data["counts"].get("trial_reviews")

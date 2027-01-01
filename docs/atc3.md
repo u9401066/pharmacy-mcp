@@ -3946,3 +3946,18 @@ PYTHONPATH=src python scripts/atc3_citation_queue.py .cache/atc3 "$d/sweep-114-t
 ```sh
 python scripts/atc3_notice_links.py docs/architecture/atc3/t46b-status.json .cache/atc3/t48-index.json
 ```
+
+## t49b
+
+[PMID 15481](https://pubmed.ncbi.nlm.nih.gov/15481/) 的法文原題用 Correction 描述逆轉擬交感效應。NLM 編目為期刊文章、有英文摘要，兩處均未列公告關聯。[題意判讀](architecture/atc3/t49-review.json)只適用於這一對與這個終點。[七筆歷次收件](architecture/atc3/t49-preflight.json)保留題名警示與原隔離狀態。[圖譜](architecture/atc3/t49b-status.json)的 1,288 篇均有收件，其中這一篇仍有警示。若版次、公告、摘要或歷史警示改變即停查。
+
+用 `query_pharmacy` 傳入 `{"query":"nicergoline","intent":"interaction","context":{"partner":"metaraminol"}}`，對調也回傳 `partial`。七名昏迷患者持續輸注 metaraminol 後再靜注 nicergoline 10 mg，血管阻力降低、血壓中度下降，心輸出量未變。與 α 受體拮抗相符。無平行對照，需查法文原表的降幅及時程。[BC15290100](architecture/atc3/product-114-t49b-review.json) 是糖衣錠，第 7 節有類別警語，三位研究夥伴均未具名。另兩篇未確認途徑。不能判定產品適用性或安全。
+
+[固定分母](architecture/atc3/progress-114-t49b.json)從最初 10 席、上批 313 席增至 314/459（68.41%）。至少一位夥伴有 332 席，欄位相符且至少三位有 202 席。名稱 293/436，高風險另列 10/10。[缺口](architecture/atc3/triage-114-t49b.json)有 9 席缺一位、9 席缺兩位、127 席缺三位。[收件差異](architecture/atc3/reading-changes-t49b.json)移出八筆候選，沒有新增版本衝突。保留 82 組未解訊號和九個終點。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t46b.json" "$d/t46b-status.json" "$d/t49-review.json"
+python scripts/atc3_product_evidence.py lookup BC15290100
+python scripts/atc3_product_evidence.py study-delta --batch t49b
+```

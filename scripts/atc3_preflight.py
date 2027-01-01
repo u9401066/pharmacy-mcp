@@ -196,6 +196,73 @@ def case_comparisons(papers, rows):
     return matches
 
 
+# A title-prefix match is a screening heuristic. Bind a separate interpretation
+# to exact inputs, never change the original quarantine or release other PMIDs.
+TITLE_REVIEWS = {
+    "15481": (
+        "8ea4379455b614724777867d95b9f5fdad4d0f5a18322cc25757dc8f8ab5105a",
+        "480a9377bad7c7915aa452fd839067448b040c7179d7c3ca9751e8881ba28950",
+        "67ada37c07b0ecaada14a6565957e4437e2aaab2b7ac565afee842c27d6575a5",
+    )
+}
+
+
+def interpret_title(cache, status, fresh, rows, papers):
+    decision = read(fresh)["title_review"]
+    pid = decision["publication"]
+    if pid not in TITLE_REVIEWS or sha(fresh) != TITLE_REVIEWS[pid][0]:
+        raise ValueError("Unreviewed title interpretation")
+    source = fresh.parent / decision["links"]
+    if source.name != decision["links"] or sha(source) != TITLE_REVIEWS[pid][1]:
+        raise ValueError("Changed notice review")
+    links = read(source)
+    capture = cache / links["file"]
+    audit = runpy.run_path(str(Path(__file__).with_name("atc3_notice_links.py")))[
+        "audit"
+    ]
+    if capture.name != links["file"] or audit(status, capture) != links:
+        raise ValueError("Changed publication indexing")
+    entry = links["records"][pid]
+    history = read(status)["pending"][pid]
+    row = rows[pid]
+    article = papers[pid]
+    if (
+        entry["action"] != "review_title"
+        or entry["pubmed_links"]
+        or entry["epmc_links"]
+        or not entry["vernacular_sha256"]
+        or not entry["title_agrees"]
+        or set(entry["publication_types"]) != {"Journal Article", "English Abstract"}
+        or set(entry["publication_types"]) != set(entry["epmc_types"])
+        or not article["abstract"]
+        or entry["same_abstract_sha256"]
+        != hashlib.sha256(article["abstract"].encode()).hexdigest()
+        or entry["title_sha256"]
+        != hashlib.sha256(article["title"].encode()).hexdigest()
+        or not {
+            "Humans",
+            "Drug Interactions",
+            *(n.capitalize() for n in decision["pair"]),
+        }
+        <= set(article["mesh_terms"])
+        or set(row["current"] + row["previous"]) != history.keys()
+        or any(v["flags"] != ["check_title"] for v in history.values())
+        or row["holds"] != ["check_title", "prior_alert"]
+        or row["title_matches"]
+    ):
+        raise ValueError("Inconsistent title evidence")
+    return {
+        **decision,
+        "scope": "specific_title_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "original": row,
+        "abstract_sha256": entry["same_abstract_sha256"],
+        "links_sha256": sha(source),
+        "selection_sha256": sha(fresh),
+    }
+
+
 def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=False):
     queue, alerts = read(prior), read(status)
     if (
@@ -206,7 +273,8 @@ def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=Fal
     ):
         raise ValueError("Mixed history")
     selection = read(fresh)
-    reuse = set(selection) == {"reuse_searches"}
+    review = set(selection) == {"reuse_searches", "title_review"}
+    reuse = review or set(selection) == {"reuse_searches"}
     current = {} if reuse else selection
     ids = selection["reuse_searches"] if reuse else [r["id"] for r in current.values()]
     if not isinstance(ids, list) or not all(isinstance(k, str) and k for k in ids):
@@ -297,6 +365,11 @@ def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=Fal
     return {
         "scope": "preflight_only",
         **(
+            {"title_review": interpret_title(cache, status, fresh, rows, papers)}
+            if review
+            else {}
+        ),
+        **(
             {"case_comparisons": case_comparisons(papers, rows)}
             if compare_cases
             else {}
@@ -358,6 +431,30 @@ def check_selection(report, row):
     for finding in row["findings"]:
         pid = finding["pmid"]
         item = report["records"].get(pid)
+        review = report.get("title_review")
+        if review and pid == review["publication"]:
+            if (
+                TITLE_REVIEWS.get(pid)
+                == (
+                    review["selection_sha256"],
+                    review["links_sha256"],
+                    hashlib.sha256(
+                        json.dumps(review, sort_keys=True).encode()
+                    ).hexdigest(),
+                )
+                and review["selection_sha256"] in report["inputs"].values()
+                and item == review["original"]
+                and item["holds"] == ["check_title", "prior_alert"]
+                and not item["title_matches"]
+                and item["action"] == "quarantine"
+                and row["searches"] == item["current"]
+                and row["pair"] == review["pair"]
+                and finding.get("design") == review["design"]
+                and finding.get("endpoint") == review["endpoint"]
+                and finding.get("relation") == "primary_source"
+            ):
+                continue
+            raise ValueError("Different study or title review")
         if (
             not item
             or item["holds"]

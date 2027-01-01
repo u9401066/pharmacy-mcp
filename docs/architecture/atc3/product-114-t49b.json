@@ -1,0 +1,36 @@
+{
+  "patch_sha256": "a365507825e9c342702641b77d58cd8c21daa551fd24cd9e0e4742e9c8b23889",
+  "snapshot": "f6ad32b9e70de4f2ef128338035925f297a6472d2917e557a42555b54afe65a0",
+  "records": {
+    "C04A-3": {
+      "name": "NICERGOLINE",
+      "code": "BC15290100",
+      "ingredient": "NICERGOLINE 10 MG",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第015290號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第015290號",
+          "sha256": "9b65bbafafb8f5a6980824c8abd227851984293177532852a240565c862151aa",
+          "observed": "2027-01-01T11:58:08.064454+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC015290%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "24a218166facf7d99ac6add8ff78c9d54f91da691f0d48173a3ccd0e50911e11",
+            "3": "d7c59bcbf8ef973d21e867f6990a1bad2bb112ef72db36b7d765dd3177b606ce",
+            "7": "1293ea5e030a068077d06fde1c919c2089b3c2a2cb26864e6afc745450804add",
+            "11": "0907301fbd9b2016759b2166a7f6e3310289f24d5d29518aa78a2d29d250597d"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

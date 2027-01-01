@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t49b
+
+[目前基線](../docs/atc3.md#t49b)。從 t49b 的 progress、triage、sweep、product、status、t49baudit 接續。已含 t47-receipts。15481 的原始隔離與圖譜標記都要留，不能套用到其他文獻。重播需 t48-index。追九個只缺一位夥伴的名稱，依研究方法與原語核實成分、鹽型和比較臂。
+
 ## 2027-01-01 t48
 
 [公告方向核對](../docs/atc3.md#t48)。86/86，以 t46b-status 和 t48-index 重播。只有八筆到達題意判讀。保留 15481 既有警示，查法文原題與藥對。下一輪納入 t47-receipts。

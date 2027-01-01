@@ -1,0 +1,33 @@
+{
+  "index_sha256": "4da2d6be976d036396ec44e46e98069b4aeb9e4c89744e557c72fb4b79baa487",
+  "prior_sha256": "8fb51e3647ef0fe41c7a5527c61ca890473eeade362bc0663e87f63eb70861ee",
+  "seats": {
+    "C04A-3": {
+      "route": "oral",
+      "next_step": "第 7 節提及擬交感神經藥的血管收縮拮抗、β 阻斷劑的心臟作用及抗凝血藥警語。三位研究夥伴均未具名。核對第 7 節引文、試驗途徑及臨床事件，勿移植靜注結果。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C04A-3": {
+      "code": "BC15290100",
+      "source_sha256s": [
+        "9b65bbafafb8f5a6980824c8abd227851984293177532852a240565c862151aa"
+      ],
+      "studies": {
+        "15481": {
+          "route": "intravenous",
+          "basis": "七名昏迷患者摘要明列單次靜脈注射 nicergoline 10 mg，與糖衣錠途徑不符。"
+        },
+        "395954": {
+          "route": "unknown",
+          "basis": "長期 acenocoumarol 研究提及 Sermion，但摘要未明列 nicergoline 途徑。"
+        },
+        "6876944": {
+          "route": "unknown",
+          "basis": "摘要提供 nicergoline 30 mg 單用及 15 mg 合用的劑量，未明列途徑。"
+        }
+      }
+    }
+  }
+}

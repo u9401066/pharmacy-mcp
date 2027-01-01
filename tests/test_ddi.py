@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t46b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t49b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1359 and result["counts"] == {"endpoint": 9, "signal": 82}
+    assert result["pairs"] == 1360 and result["counts"] == {"endpoint": 9, "signal": 82}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5524,3 +5524,22 @@ async def test_t46_research_only_conditions_in_both_query_directions(
             assert study["design"] == "randomized_add_on"
         if pid != "36183860":
             assert claim["signals"]
+
+
+@pytest.mark.asyncio
+async def test_t49_preserves_title_warning_and_route_limit_both_ways():
+    harness = PharmacyHarness()
+    for drug, partner in [
+        ("nicergoline", "metaraminol"),
+        ("metaraminol", "nicergoline"),
+    ]:
+        result = await harness.query(
+            drug, intent="interaction", context={"partner": partner}
+        )
+        assert result.status == "partial"
+        assert any("題名" in w and "糖衣錠" in w for w in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"15481"}
+        (claim,) = page["claims"]
+        (study,) = claim["studies"]
+        assert study["measurements"] == {"patients": 7, "nicergoline_iv_mg": 10}

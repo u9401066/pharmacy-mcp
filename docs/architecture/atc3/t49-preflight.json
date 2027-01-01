@@ -1,0 +1,234 @@
+{
+  "scope": "preflight_only",
+  "title_review": {
+    "publication": "15481",
+    "links": "t48-links.json",
+    "pair": [
+      "nicergoline",
+      "metaraminol"
+    ],
+    "design": "human_pd",
+    "endpoint": "vascular resistance after intravenous nicergoline during continuous metaraminol infusion",
+    "basis": "法文題名描述 nicergoline 逆轉 metaraminol 的擬交感效應。NLM 人工編目為期刊論文、英文摘要，主題含 Humans、Drug Interactions 和兩個成分。摘要描述七人持續輸注後單次靜脈給藥的前後比較。兩處索引均未列公告關聯。",
+    "limit": "只核對出版類型與此一摘要。未取得法文原表，血管阻力降幅及時程未明，不能外推口服糖衣錠。保留原始題名警示。",
+    "next_step": "查 1976 年 Ann Anesthesiol Fr 第 17 卷第 11 期 1255–1259 頁的血流動力學原表及後續公告。",
+    "scope": "specific_title_only",
+    "credit": false,
+    "clinical_transfer": false,
+    "original": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "C04A-2",
+        "s94-nic2",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nico",
+        "t19-nicp"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "abstract_sha256": "3d630eb412846ad6d686ae330fdc4620558d1ee27f0860c77cc2da86d8dbe917",
+    "links_sha256": "480a9377bad7c7915aa452fd839067448b040c7179d7c3ca9751e8881ba28950",
+    "selection_sha256": "8ea4379455b614724777867d95b9f5fdad4d0f5a18322cc25757dc8f8ab5105a"
+  },
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t46b",
+  "inputs": {
+    "sweep-114-t46b.json": "b0fb61e83026279195f36b1fa85d29f5c8139620428c146f8f840d8c73397138",
+    "t46b-status.json": "fd6fc9a6a5d98d4d7d10e7a96dc71a378760efeae84db04de146f9027d81cb26",
+    "t49-review.json": "8ea4379455b614724777867d95b9f5fdad4d0f5a18322cc25757dc8f8ab5105a"
+  },
+  "current_sha256": {
+    "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 1,
+    "historical_searches": 3636,
+    "historical_pages_read": 14,
+    "pmids": 10,
+    "repeated": 10
+  },
+  "actions": {
+    "quarantine": 1,
+    "read_other": 8,
+    "retrieve_abstract": 1
+  },
+  "records": {
+    "11274866": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "s98-nic",
+        "t09-nic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e7984fcf68555a4f646e02ba08cd6966ce9795d78aef42c548313fed436b499"
+    },
+    "15481": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "C04A-2",
+        "s94-nic2",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nico",
+        "t19-nicp"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1610415": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "s90-nicer-3",
+        "s98-nic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "618e8a6ea60a1e3ee3c9fe67c547eadb6695f7fe4b9dd465ecd9e440938d77ac"
+    },
+    "1772461": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "s98-nic",
+        "t09-nic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f6874ff7bc4d35d7fb72e04ee3875cb5b9f80a66c906d378c7e46819470f6e5"
+    },
+    "2127674": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "s90-nicer",
+        "s90-nicer-3",
+        "s94-nic2",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t11-nic",
+        "t19-nicc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "18db2b929d42d5e0fb16a68971f63251003d550d9e94c864f6ef8f5fcae1a13c"
+    },
+    "3020942": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "s90-nicer",
+        "s90-nicer-3",
+        "s94-nic2",
+        "s96-nic",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nic",
+        "t19-nicc",
+        "t19-nicp",
+        "t19-nicst"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fdbf3f68a0a712a1aebb0d61bcc006561ebe7159c6090fc35542353d87b5d791"
+    },
+    "36753301": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "s90-nicer",
+        "t11-nic",
+        "t19-nicc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ec5cd0a2fe5ce80af027364329b30fc357f68cc85bd43025177d5a278c1803c"
+    },
+    "395954": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "C04A-2",
+        "s90-nicer",
+        "s90-nicer-3",
+        "s98-nic",
+        "t11-nic",
+        "t19-nicc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c2a96e1cb9796b00bff481985b51a103949dd73fe1fed7b5ceb618fe2ec30dc5"
+    },
+    "6729761": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "C04A-2",
+        "s98-nic"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6876944": {
+      "current": [
+        "s80-nicer"
+      ],
+      "previous": [
+        "C04A-2",
+        "s90-nicer",
+        "s90-nicer-3",
+        "s94-nic2",
+        "s96-nic",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nic",
+        "t11-nico",
+        "t19-nicc",
+        "t19-nicst"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "497ffe4ca27ca34191b85886578d980930894067cdd5825b7cf4846a8c0f0267"
+    }
+  }
+}
