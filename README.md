@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Batch trial records from methods searches](docs/atc3.md#t73). Six searches yielded 1,739 unique papers. The intake queue flags protocols and veterinary trials and keeps a retracted record out of review.
+
 [Keep disputed studies visible after the third partner](docs/atc3.md#t72). Run `python scripts/atc3_product_evidence.py lookup-many BC24027100 BC25413100 AC33873229 NC01796100`. For reviewed slots, `ranked_holds` lists disputed partners by ingredient separately from label findings.
 
 [Compare methyltestosterone with esterified estrogens](docs/atc3.md#t71b). Only the overall three-arm result is reported. Use `lookup NC01796100` to check why a combination study cannot establish the effect of the Taiwanese 10 mg tablet.

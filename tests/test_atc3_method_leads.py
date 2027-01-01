@@ -282,6 +282,15 @@ def test_t30_review_only_checks_article_version_and_table_rows(tmp_path):
             trace(tmp_path, source, {"1": note | change})
     with pytest.raises(ValueError, match="Wrong article"):
         trace(tmp_path, source | {"records": {"3": row}}, {"3": note})
+    for count in (0, 1, 2):
+        raw = b"<pmc-articleset>" + article * count + b"</pmc-articleset>"
+        (folder / "PMC2.xml").write_bytes(raw)
+        notes = {"1": note | {"xml_sha256": hashlib.sha256(raw).hexdigest()}}
+        if count == 1:
+            assert not trace(tmp_path, source, notes)["credit"]
+        else:
+            with pytest.raises(ValueError, match="exactly one"):
+                trace(tmp_path, source, notes)
     row["holds"].append("conflict")
     with pytest.raises(ValueError, match="Unverified"):
         trace(tmp_path, source, {"1": note})
@@ -835,4 +844,94 @@ def test_t70_blinded_comparators_and_background_medications():
                 read(D / "t70-old-notes.json"),
             )
             == old
+        )
+
+
+def test_trial_metadata_deduplicates_and_separates_protocols_and_conflicts(tmp_path):
+    import json
+
+    files = []
+    for i, kind in enumerate(("clinical trial", "journal article")):
+        types = [
+            kind,
+            "Clinical Trial Protocol",
+            "randomized controlled trial, veterinary",
+            "preclinical trial",
+            "clinical trial, phase iii",
+            None,
+        ]
+        hits = [
+            {
+                "pmid": str(j),
+                "pmc_id": f"PMC{j}",
+                "_source": "europe_pmc",
+                "pub_type": value,
+            }
+            for j, value in enumerate(types, 1)
+        ]
+        path = tmp_path / f"{i}.json"
+        path.write_text(
+            json.dumps(
+                {
+                    "q": "METHODS:test",
+                    "oa": True,
+                    "limit": len(hits),
+                    "r": {"results": hits, "hit_count": len(hits)},
+                }
+            )
+        )
+        files.append(path)
+    sweep = tmp_path / "sweep.json"
+    sweep.write_text('{"through":"test","receipts":{}}')
+    report = M["join"](tmp_path, sweep, files)
+    q = M["trial_queue"](report, files, "t")
+    assert q["groups"] == {
+        "conflicting_types": ["1"],
+        "protocol": ["2"],
+        "veterinary": ["3"],
+        "other_or_missing": ["4", "6"],
+        "check_population_and_arms": ["5"],
+    }
+    assert q["pages"] == {"t-1": ["2", "3", "5"]}
+    assert not q["credit"] and (not q["clinical_transfer"])
+    files[0].write_text("{}")
+    with pytest.raises(ValueError, match="Changed query file"):
+        M["trial_queue"](report, files, "t")
+
+
+def test_t73_trial_pages_and_retraction_replay():
+    read = M["read"]
+    sweep = D / "sweep-114-t71b.json"
+    report = read(D / "t73-methods.json")
+    trials = read(D / "t73-trials.json")
+    pages = read(D / "t73-selection.json")
+    checked = read(D / "t73-checked.json")
+    assert trials["pages"] == pages and len(pages) == 16
+    assert not any(
+        x["credit"] or x["clinical_transfer"] for x in (trials, report, checked)
+    )
+    assert trials["counts"] == {
+        "check_population_and_arms": 276,
+        "other_or_missing": 1185,
+        "protocol": 21,
+        "veterinary": 5,
+    }
+    assert len(report["records"]) == 1739 and len(checked["records"]) == 302
+    assert checked["records"]["34545997"]["action"] == "hold"
+    assert checked["records"]["34545997"]["holds"] == ["retracted"]
+    assert {pid for ids in pages.values() for pid in ids} == checked["records"].keys()
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        files = [c / name for name in report["queries"]]
+        assert M["join"](c, sweep, files) == report
+        assert M["trial_queue"](report, files, "t73-trial") == trials
+        assert (
+            M["reconcile"](
+                c,
+                report,
+                pages,
+                read(D / "t73-receipts.json"),
+                read(D / "t73-preflight.json"),
+            )
+            == checked
         )

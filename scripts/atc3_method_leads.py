@@ -143,14 +143,10 @@ def novel_pages(report, prefix):
     return pages
 
 
-def title_queue(report, files, prefix):
-    """Order unseen records without using a search hit as exposure evidence."""
-    novel_pages(report, prefix)
+def _verified_queries(report, files):
     inputs = {p.name: p for p in files}
     if len(inputs) != len(files) or inputs.keys() != report["queries"].keys():
         raise ValueError("Query file set changed")
-    titles = defaultdict(set)
-    terms = defaultdict(set)
     for name, query in sorted(report["queries"].items()):
         path = inputs[name]
         if sha(path) != query["sha256"]:
@@ -158,6 +154,67 @@ def title_queue(report, files, prefix):
         raw = read(path)
         if raw["q"] != query["query"] or candidates(raw, excluded={}) != query["pmids"]:
             raise ValueError("Changed search")
+        yield raw
+
+
+def trial_queue(report, files, prefix):
+    """Batch records with trial tags, preserving protocols and conflicting metadata."""
+    novel_pages(report, prefix)
+    tags = defaultdict(set)
+    for raw in _verified_queries(report, files):
+        for hit in raw["r"]["results"]:
+            pid = hit["pmid"]
+            if pid and report["records"][pid]["action"] == "collect_pubmed":
+                tags[pid].add((hit.get("pub_type") or "").strip().casefold())
+    if tags.keys() != {
+        pid
+        for pid, row in report["records"].items()
+        if row["action"] == "collect_pubmed"
+    }:
+        raise ValueError("Missing publication type source")
+    groups = defaultdict(list)
+    selected = []
+    for pid in sorted(tags, key=int):
+        values = tags[pid]
+        if len(values) != 1:
+            groups["conflicting_types"].append(pid)
+            continue
+        tag = next(iter(values))
+        if not re.search(r"\b(?:clinical trial|randomized controlled trial)\b", tag):
+            groups["other_or_missing"].append(pid)
+            continue
+        selected.append(pid)
+        if "veterinary" in tag:
+            groups["veterinary"].append(pid)
+        elif "protocol" in tag:
+            groups["protocol"].append(pid)
+        else:
+            groups["check_population_and_arms"].append(pid)
+    pages = {
+        f"{prefix}-{i // 20 + 1}": selected[i : i + 20]
+        for i in range(0, len(selected), 20)
+    }
+    if pages:
+        plan(report, pages)
+    return {
+        "scope": "trial_metadata_only",
+        "through": report["through"],
+        "sweep_sha256": report["sweep_sha256"],
+        "sources": {k: v["sha256"] for k, v in sorted(report["queries"].items())},
+        "credit": False,
+        "clinical_transfer": False,
+        "counts": {k: len(v) for k, v in sorted(groups.items())},
+        "groups": dict(groups),
+        "pages": pages,
+    }
+
+
+def title_queue(report, files, prefix):
+    """Order unseen records without using a search hit as exposure evidence."""
+    novel_pages(report, prefix)
+    titles = defaultdict(set)
+    terms = defaultdict(set)
+    for raw in _verified_queries(report, files):
         labels = re.findall(r'METHODS:(?:"([^"]+)"|([\w-]+))', raw["q"])
         for hit in raw["r"]["results"]:
             pid = hit["pmid"]
@@ -400,6 +457,13 @@ def trace_sources(cache, checked, notes):
         if hashlib.sha256(raw).hexdigest() != note["xml_sha256"]:
             raise ValueError("Changed full text")
         root = ET.fromstring(raw)
+        if root.tag == "pmc-articleset":
+            articles = root.findall("./article")
+            if len(articles) != 1:
+                raise ValueError("Expected exactly one PMC article")
+            root = articles[0]
+        if root.tag != "article":
+            raise ValueError("Unexpected PMC document")
         for kind, value in (("pmid", pid), ("pmcid", pmc)):
             nodes = root.findall(
                 f"./front/article-meta/article-id[@pub-id-type='{kind}']"
@@ -623,6 +687,10 @@ if __name__ == "__main__":
         "--title-prefix",
         help="Group unseen titles by literal methods terms and screening cues, without credit",
     )
+    source.add_argument(
+        "--trial-prefix",
+        help="Batch unseen trial-tagged publications and flag protocols and veterinary records",
+    )
     args = parser.parse_args()
     if args.archive_preflight and (
         not args.source_notes
@@ -688,6 +756,8 @@ if __name__ == "__main__":
             )
         elif args.source_notes:
             result = trace_sources(args.cache, result, read(args.source_notes))
+    elif args.trial_prefix is not None:
+        result = trial_queue(result, args.files, args.trial_prefix)
     elif args.title_prefix is not None:
         result = title_queue(result, args.files, args.title_prefix)
     elif args.novel_prefix is not None:

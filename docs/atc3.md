@@ -4347,3 +4347,19 @@ python scripts/atc3_product_evidence.py ranked-gaps --batch t71b --needed 1
 | AC33873229 oxytocin | 四位直接夥伴。另列 dinoprostone 三篇、methylergonovine maleate 兩篇。 |
 | NC01796100 methyltestosterone | 第三位夥伴出現後，仍可查 venlafaxine [16645534](https://pubmed.ncbi.nlm.nih.gov/16645534/)，不移入直接途徑或產品配對。 |
 | AC27528100 dextromethorphan | 10848718 的給藥途徑不明。未把另一探針的口服途徑或本品的鹽型補入研究。 |
+
+## t73
+
+[六組開放全文方法段檢索](architecture/atc3/t73-methods.json)依次追尚缺一位的成分、藥物刺激反應、濃度及吸收、肌鬆、合劑與單方及鹽型。合計 1,825 筆，按 PMID 去重後 1,739 篇。重用 252 篇已知收件，1,487 篇尚未收件。[類型分流](architecture/atc3/t73-trials.json)排出 302 篇帶試驗標記的文獻，另 1,185 篇留待其他路徑追查。試驗類型有衝突時另列，不自動選用任一版本。
+
+- [16 頁固定清單](architecture/atc3/t73-selection.json)以 PMID 數值排序，每頁最多 20 篇，逐一核對[PubMed 回應](architecture/atc3/t73-receipts.json)、[書目版本](architecture/atc3/t73-preflight.json)與[PMCID](architecture/atc3/t73-checked.json)。試驗類型分成計畫書 21 篇、獸醫標記 5 篇、待核族群與試驗臂 276 篇。[34545997](https://pubmed.ncbi.nlm.nih.gov/34545997/) 在最後一組，撤稿標記優先，停止採用。沒有獸醫標記也須核實族群。
+- 收件與核讀分開。若 PMC 回傳文章集合，僅在恰有一篇、PMID 和 PMCID 都符合，且原始檔雜湊及段落定位可重播時接受。原文不隨庫發布。
+- 這批不計入研究夥伴。沿用 315/459，重播需本機原始快取。對照輸出中的 `pages` 與固定清單，再以 `--selection` 驗收實際收件。
+
+```sh
+d=docs/architecture/atc3
+c=.cache/atc3
+set -- "$c" "$d/sweep-114-t71b.json" "$c"/t73epmc-*.json
+PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --trial-prefix t73-trial
+PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --selection "$d/t73-selection.json" --receipts "$d/t73-receipts.json" --preflight "$d/t73-preflight.json"
+```

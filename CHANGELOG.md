@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Group unseen trial records into replayable PubMed pages](docs/atc3.md#t73), flag conflicting metadata and accept a single article in a PMC XML set after identifier checks.
+
 - [Retain disputed partners in NHI lookups](docs/atc3.md#t72) when a representative enters product review. Freeze the ten remaining one-partner gaps.
 
 - [Add six pairs from five studies](docs/atc3.md#t71b) in evidence 2027.1.1.83. Methyltestosterone reaches three study partners. Background anaesthetic doses receive no direct credit.
