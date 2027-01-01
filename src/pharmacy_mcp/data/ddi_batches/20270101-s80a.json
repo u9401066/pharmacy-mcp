@@ -1,0 +1,843 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s80a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s80-gris": {
+      "query": "griseofulvin[ti] AND (selenium[tiab] OR ketoconazole[tiab] OR prednisolone[tiab] OR prednisone[tiab] OR topical[tiab] OR tolnaftate[tiab]) AND (random*[tiab] OR trial[tiab] OR adjunct*[tiab] OR alone[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "18378354",
+        "11385230",
+        "3916457",
+        "8002149",
+        "21701791",
+        "19487765",
+        "1657803",
+        "3214448",
+        "3822616",
+        "10361264",
+        "9071624",
+        "7591941",
+        "6303871",
+        "42646662",
+        "688767",
+        "16920284",
+        "3430295",
+        "3373408",
+        "6312952",
+        "4407837",
+        "8313635"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "s80-clot": {
+      "query": "(clotrimazole[ti] OR Canesten[tiab]) AND (hydrocortisone[tiab] OR betamethasone[tiab] OR diclofenac[tiab] OR metronidazole[tiab] OR lidocaine[tiab]) AND (random*[tiab] OR blind*[tiab] OR placebo[tiab]) NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 48,
+      "pmids": [
+        "6383734",
+        "24250695",
+        "9132982",
+        "1732321",
+        "41583317",
+        "6388585",
+        "8217759",
+        "6751707",
+        "4849985"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s80-nicer": {
+      "query": "nicergoline[ti] AND (propranolol[tiab] OR drug interactions[mh] OR volunteers[tiab] OR combination[tiab] OR concomitant[tiab] OR add-on[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "2127674",
+        "36753301",
+        "1772461",
+        "11274866",
+        "3020942",
+        "6876944",
+        "15481",
+        "6729761",
+        "1610415",
+        "395954"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s80-cdca": {
+      "query": "(chenodeoxycholic[ti] OR chenodiol[ti] OR chenodeoxycholate[ti]) AND (phenobarbital[tiab] OR phenobarbitone[tiab] OR ursodeoxycholic[tiab] OR simvastatin[tiab] OR lovastatin[tiab] OR cholestyramine[tiab] OR pravastatin[tiab]) AND (random*[tiab] OR addition[tiab] OR combined[tiab] OR alone[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "7989870",
+        "7601437",
+        "26683912",
+        "7178821",
+        "8052141",
+        "10024088",
+        "2491184",
+        "7964884",
+        "2642440",
+        "1245792",
+        "15549503",
+        "7106506",
+        "11136285",
+        "6354826",
+        "7141392",
+        "1908036",
+        "11605772",
+        "17074018",
+        "7076116",
+        "8330840",
+        "1853147",
+        "7276738",
+        "2065925",
+        "6724256",
+        "8963391",
+        "1959863",
+        "1639340",
+        "6758698",
+        "6706305",
+        "1089875",
+        "352139",
+        "1003870",
+        "835542",
+        "7324622"
+      ],
+      "total": 34,
+      "warnings": []
+    },
+    "s80-bcg-add": {
+      "query": "(BCG[ti] OR \"bacillus Calmette-Guerin\"[ti]) AND (intravesical[tiab] OR bladder[tiab]) AND (interferon[tiab] OR ofloxacin[tiab] OR levofloxacin[tiab] OR isoniazid[tiab] OR epirubicin[tiab] OR ciprofloxacin[tiab]) AND (random*[tiab] OR placebo[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "10575269",
+        "8692531",
+        "24145587",
+        "8738618",
+        "28834453",
+        "19819617",
+        "18485394",
+        "21163569",
+        "9119635",
+        "27085624",
+        "7581527",
+        "10411034",
+        "35172349",
+        "22084620",
+        "15643181",
+        "9474231",
+        "15948743",
+        "35717522",
+        "16890660",
+        "25748117",
+        "8178407",
+        "21176079",
+        "20846688",
+        "24948466",
+        "24231843",
+        "7919454",
+        "11458050",
+        "20034729",
+        "9120912",
+        "25488384",
+        "10840422",
+        "10843451",
+        "33829710",
+        "37538979",
+        "40486869",
+        "28208515",
+        "21531192",
+        "20227819",
+        "19010500"
+      ],
+      "total": 39,
+      "warnings": []
+    },
+    "s80-bcg-pd": {
+      "query": "(BCG[ti] OR \"bacillus Calmette-Guerin\"[ti]) AND (intravesical[tiab] OR bladder[tiab]) AND (durvalumab[tiab] OR sasanlimab[tiab] OR pembrolizumab[tiab] OR atezolizumab[tiab] OR oxybutynin[tiab] OR mirabegron[tiab] OR celecoxib[tiab]) AND (random*[tiab] OR placebo[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "41115436",
+        "38740030",
+        "32162533",
+        "40450141",
+        "42019224",
+        "41110692",
+        "38189180",
+        "34547193",
+        "42212670",
+        "32981029",
+        "41748387",
+        "40691368",
+        "41644375",
+        "23123375",
+        "41176433",
+        "40438876",
+        "41402160",
+        "41539604",
+        "41781283",
+        "41638957",
+        "41558887"
+      ],
+      "total": 21,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "688767": {
+      "pmid": "688767",
+      "title": "Treatment of \"tinea pedis\" with griseofulvin and topical antifungal cream.",
+      "year": "1978",
+      "doi": null,
+      "abstract_sha256": "f77a2f0c0aeff565a7df9a71244eeeb19efd3b0e9ffa630d8d2aab604e763768"
+    },
+    "6383734": {
+      "pmid": "6383734",
+      "title": "SCH 370 (clotrimazole-betamethasone dipropionate) cream in patients with tinea cruris or tinea corporis.",
+      "year": "1984",
+      "doi": null,
+      "abstract_sha256": "5ce23bb3ec621439b59b505eaffd493d2e2c5c918ba75098fd6fa71b37085a40"
+    },
+    "6388585": {
+      "pmid": "6388585",
+      "title": "[Limitations of indications of clotrimazole-hydrocortisone and its components. A double-blind study].",
+      "year": "1984",
+      "doi": null,
+      "abstract_sha256": "3938b04558a8e14a394ccc8efdeca84519b7071052137e693c089645b5ed6000"
+    },
+    "10361264": {
+      "pmid": "10361264",
+      "title": "A randomized, comparative trial of treatment of kerion celsi with griseofulvin plus oral prednisolone vs. griseofulvin alone.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "374da811692f013252e7628726e7ac3345084f29aaa2e29bd84e6f7cb28853f3"
+    },
+    "6876944": {
+      "pmid": "6876944",
+      "title": "Potentiation by an alpha-adrenolytic agent, nicergoline, of the cardiac effects of propranolol.",
+      "year": "1983",
+      "doi": null,
+      "abstract_sha256": "497ffe4ca27ca34191b85886578d980930894067cdd5825b7cf4846a8c0f0267"
+    },
+    "395954": {
+      "pmid": "395954",
+      "title": "[Interaction between anti-aggregating and anticoagulant agents. A double blind study on the concomitant administration of nicergoline and acenocoumarols].",
+      "year": "1979",
+      "doi": null,
+      "abstract_sha256": "c2a96e1cb9796b00bff481985b51a103949dd73fe1fed7b5ceb618fe2ec30dc5"
+    },
+    "1245792": {
+      "pmid": "1245792",
+      "title": "Effect of chenodeoxycholic acid and phenobarbital on the rate-limiting enzymes of hepatic cholesterol and bile acid synthesis in patients with gallstones.",
+      "year": "1976",
+      "doi": null,
+      "abstract_sha256": "7137cb5f91666c22600de1964489b25a3be8d842bea0c4e5fba5184b4f3076df"
+    },
+    "7964884": {
+      "pmid": "7964884",
+      "title": "Treatment of cerebrotendinous xanthomatosis: effects of chenodeoxycholic acid, pravastatin, and combined use.",
+      "year": "1994",
+      "doi": "10.1016/0022-510x(94)90237-2",
+      "abstract_sha256": "adcbed981053d6d9ef0f08c05f00c45fefbedb33adddea84ebca6a0bc98080b5"
+    },
+    "7076116": {
+      "pmid": "7076116",
+      "title": "A combination of chenodeoxycholic acid and ursodeoxycholic acid is more effective than either alone in reducing biliary cholesterol saturation.",
+      "year": "1982",
+      "doi": "10.1002/hep.1840020308",
+      "abstract_sha256": "6725e9572377af34480b0697485fde2530e3a5c34e2dc2a407115c659a0ee481"
+    },
+    "35717522": {
+      "pmid": "35717522",
+      "title": "Effect of Levofloxacin on the Efficacy and Adverse Events in Intravesical Bacillus Calmette-Guerin Treatment for Bladder Cancer: Results of a Randomized, Prospective, Multicenter Study.",
+      "year": "2022",
+      "doi": "10.1016/j.euf.2022.06.002",
+      "abstract_sha256": "bea626eb3c95eea0e569843a129a82f403d8eec8fd6931ba2b259b4e87949102"
+    },
+    "16890660": {
+      "pmid": "16890660",
+      "title": "The effect of ofloxacin on bacillus calmette-guerin induced toxicity in patients with superficial bladder cancer: results of a randomized, prospective, double-blind, placebo controlled, multicenter study.",
+      "year": "2006",
+      "doi": "10.1016/j.juro.2006.04.104",
+      "abstract_sha256": "6da985fdb5204bf13f10585c634c8e108ca68eabe3201f03db1d476b8ee9a3e5"
+    },
+    "34547193": {
+      "pmid": "34547193",
+      "title": "Mirabegron improves the irritative symptoms caused by BCG immunotherapy after transurethral resection of bladder tumors.",
+      "year": "2021",
+      "doi": "10.1002/cam4.4278",
+      "abstract_sha256": "03a6faa752e8929e2b5ee7d165ea53231f6bf5daf62a233b45277a9296516328",
+      "pmcid": "PMC8559481"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "clotrimazole",
+        "griseofulvin"
+      ],
+      "searches": [
+        "s80-gris"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "clotrimazole": "外用 Lotrimin 1%",
+              "griseofulvin": "超微粒 Gris-PEG"
+            },
+            "combination": "兩藥合用，未確認劑量匹配",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "688767",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "clinical and mycological cure in plantar and intertriginous tinea pedis",
+          "direction": "mixed",
+          "observation": "73 人。足底脫屑型合用不優於單用 griseofulvin，趾間型則報告合用較佳。外用 clotrimazole 單用整體不及 griseofulvin。",
+          "pathways": [],
+          "measurements": {
+            "n": 73.0,
+            "topical_pct": 1.0,
+            "plantar_treatment_months": 3.0,
+            "plantar_followup_months": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "betamethasone dipropionate",
+        "clotrimazole"
+      ],
+      "searches": [
+        "s80-clot"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "betamethasone dipropionate": "betamethasone dipropionate 乳膏",
+              "clotrimazole": "clotrimazole 乳膏"
+            },
+            "combination": "SCH 370 乳膏，0.05% 與 1%",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "6383734",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "early clinical signs and end-of-study mycological response",
+          "direction": "mixed",
+          "observation": "331 人，複方相對單用 clotrimazole 在早期與中期臨床改善較快，研究結束時真菌學結果相近，兩者皆優於單用類固醇。",
+          "pathways": [],
+          "measurements": {
+            "n": 331.0,
+            "clotrimazole_pct": 1.0,
+            "betamethasone_dipropionate_pct": 0.05,
+            "daily": 2.0,
+            "weeks": 2.0,
+            "follow_up_weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrocortisone",
+        "clotrimazole"
+      ],
+      "searches": [
+        "s80-clot"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "hydrocortisone": "hydrocortisone 單方",
+              "clotrimazole": "clotrimazole 單方"
+            },
+            "combination": "Canesten HC 外用乳劑",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "6388585",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "symptom response across four indications",
+          "direction": "reported",
+          "observation": "192 人、四組適應症，作者報告合用的症狀療效最佳。未報組間數值或顯著性。",
+          "pathways": [],
+          "measurements": {
+            "n": 192.0,
+            "indications": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prednisolone",
+        "griseofulvin"
+      ],
+      "searches": [
+        "s80-gris"
+      ],
+      "findings": [
+        {
+          "pmid": "10361264",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "clinical and mycological cure at week twelve in kerion celsi",
+          "direction": "no_significant_change",
+          "observation": "合用組 17 人，單用組 13 人。第 12 週兩組治癒率皆為 100%，P>0.05。",
+          "pathways": [],
+          "measurements": {
+            "combined": 17.0,
+            "alone": 13.0,
+            "weeks": 8.0,
+            "assessment_week": 12.0,
+            "cure_pct": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nicergoline",
+        "propranolol"
+      ],
+      "searches": [
+        "s80-nicer"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "nicergoline": "30 mg",
+              "propranolol": "20 或 40 mg"
+            },
+            "combination": "nicergoline 15 mg 與 propranolol 20 mg",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "6876944",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "cardiac output and myocardial oxygen demand versus plasma propranolol",
+          "direction": "mixed",
+          "observation": "10 名健康人隨機雙盲。合用組心輸出量與心肌需氧反應被作者描述為類似單用 propranolol 40 mg，未見 propranolol 血中濃度改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "combined_nicergoline_mg": 15.0,
+            "combined_propranolol_mg": 20.0,
+            "alone_nicergoline_mg": 30.0,
+            "alone_propranolol_mg": 20.0,
+            "higher_propranolol_mg": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nicergoline",
+        "acenocoumarol"
+      ],
+      "searches": [
+        "s80-nicer"
+      ],
+      "findings": [
+        {
+          "pmid": "395954",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prothrombin activity, thrombotest and platelet antiaggregation",
+          "direction": "mixed",
+          "observation": "60 人，雙盲安慰劑對照。隔週測量的凝血酶原活性與 thrombotest 未見顯著組間差異，三個月可見抗血小板聚集作用。出血時間未見變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "months": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenobarbital",
+        "chenodeoxycholic acid"
+      ],
+      "searches": [
+        "s80-cdca"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "phenobarbital": "90 或 180 mg",
+              "chenodeoxycholic acid": "每日 750 mg"
+            },
+            "combination": "CDCA 加 phenobarbital",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "1245792",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hepatic HMG-CoA reductase and cholesterol 7-alpha-hydroxylase",
+          "direction": "mixed",
+          "observation": "雙盲療程六個月後每組四人活檢。HMG-CoA 還原酶活性在 CDCA、phenobarbital、合用組分別減 40%、增 112%、增 40%，7α 羥化酶分別減 47%、增 20%、未變。",
+          "pathways": [],
+          "measurements": {
+            "per_arm": 4.0,
+            "months": 6.0,
+            "cdca_daily_mg": 750.0,
+            "alone_cdca_pct": -40.0,
+            "alone_pb_pct": 112.0,
+            "combination_pct": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pravastatin",
+        "chenodeoxycholic acid"
+      ],
+      "searches": [
+        "s80-cdca"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "pravastatin": "每日 10 mg",
+              "chenodeoxycholic acid": "每日 300 mg"
+            },
+            "combination": "兩藥口服，未核實各組劑量是否匹配",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "7964884",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum lipoproteins and sterols in cerebrotendinous xanthomatosis",
+          "direction": "mixed",
+          "observation": "7 人比較兩單方及合用。合用相對單用 CDCA 的脂蛋白表現改善，但 cholestanol 仍為對照 2.7 倍，lathosterol 達正常範圍。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "cdca_daily_mg": 300.0,
+            "pravastatin_daily_mg": 10.0,
+            "cholestanol_vs_controls_fold": 2.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ursodeoxycholic acid",
+        "chenodeoxycholic acid"
+      ],
+      "searches": [
+        "s80-cdca"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "ursodeoxycholic acid": "10 mg/kg/day",
+              "chenodeoxycholic acid": "10 mg/kg/day"
+            },
+            "combination": "各 5 mg/kg/day",
+            "dose_basis": "redistributed"
+          },
+          "pmid": "7076116",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "biliary cholesterol saturation with equal total bile acid dose",
+          "direction": "decreased",
+          "observation": "18 人，膽汁膽固醇莫耳百分比在 CDCA、UDCA、合用後分別為 7.2、5.4、5.2。校正 UDCA 後飽和指數為單用 UDCA 0.94、合用 0.81。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "mono_mg_kg_day": 10.0,
+            "each_mg_kg_day": 5.0,
+            "udca_index": 0.94,
+            "combination_index": 0.81
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "bacillus calmette-guerin"
+      ],
+      "searches": [
+        "s80-bcg-add"
+      ],
+      "findings": [
+        {
+          "pmid": "35717522",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "high-grade urinary frequency and fever during intravesical treatment",
+          "direction": "decreased",
+          "observation": "106 人。合用與對照的高等級頻尿 7.3% 對 25.4%（P=0.041），發熱 0% 對 9.1%（P=0.034），完成率 85.5% 對 76.5%（P=0.321）。",
+          "pathways": [],
+          "measurements": {
+            "n": 106.0,
+            "combined_frequency_pct": 7.3,
+            "control_frequency_pct": 25.4,
+            "combined_fever_pct": 0.0,
+            "control_fever_pct": 9.1,
+            "completion_p": 0.321
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ofloxacin",
+        "bacillus calmette-guerin"
+      ],
+      "searches": [
+        "s80-bcg-add"
+      ],
+      "findings": [
+        {
+          "pmid": "16890660",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "moderate or severe BCG related adverse events",
+          "direction": "decreased",
+          "observation": "115 人，合用 57 人及安慰劑 58 人。作者報告第 4 至 6 次灌注間二級以上事件減少 18.5%，一級事件未能預防。完整療程比例分別 80.7% 及 65.5%（P=0.092）。",
+          "pathways": [],
+          "measurements": {
+            "n": 115.0,
+            "combined": 57.0,
+            "control": 58.0,
+            "ofloxacin_mg": 200.0,
+            "reported_decrease_pct": 18.5,
+            "completion_p": 0.092
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mirabegron",
+        "bacillus calmette-guerin"
+      ],
+      "searches": [
+        "s80-bcg-pd"
+      ],
+      "findings": [
+        {
+          "pmid": "34547193",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "irritative symptoms after intravesical BCG",
+          "direction": "decreased",
+          "observation": "160 人隨機分組，兩組各 80 人。膀胱過動症狀分數有組間差異（P<0.001），夜尿、頻尿、急尿、尿失禁在治療組較少（P<0.05）。",
+          "pathways": [],
+          "measurements": {
+            "n": 160.0,
+            "per_group": 80.0,
+            "starting_daily_mg": 25.0,
+            "symptom_score_p_upper": 0.001
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "clotrimazole",
+        "griseofulvin"
+      ],
+      "pmid": "688767",
+      "endpoint": "clinical and mycological cure in plantar and intertriginous tinea pedis",
+      "locator": "abstract",
+      "source_sha256": "f77a2f0c0aeff565a7df9a71244eeeb19efd3b0e9ffa630d8d2aab604e763768",
+      "index_drug": "griseofulvin",
+      "measured_entity": "physiologic_response",
+      "population": "足癬且無甲癬，依臨床類型分組。足底療程和追蹤各三個月。",
+      "limits": "未提供各亞組人數、檢定或水皰型結果，不能估算協同作用或外推陰道錠。"
+    },
+    {
+      "pair": [
+        "betamethasone dipropionate",
+        "clotrimazole"
+      ],
+      "pmid": "6383734",
+      "endpoint": "early clinical signs and end-of-study mycological response",
+      "locator": "abstract",
+      "source_sha256": "5ce23bb3ec621439b59b505eaffd493d2e2c5c918ba75098fd6fa71b37085a40",
+      "index_drug": "clotrimazole",
+      "measured_entity": "physiologic_response",
+      "population": "股癬或體癬，多中心雙盲三臂平行研究。外用兩週，停用兩週後回診。",
+      "limits": "未提供各組效應量，緩解發炎不等同清除真菌。未確認台灣單方軟膏與研究乳膏之基劑或強度等同。"
+    },
+    {
+      "pair": [
+        "clotrimazole",
+        "hydrocortisone"
+      ],
+      "pmid": "6388585",
+      "endpoint": "symptom response across four indications",
+      "locator": "abstract",
+      "source_sha256": "3938b04558a8e14a394ccc8efdeca84519b7071052137e693c089645b5ed6000",
+      "index_drug": "clotrimazole",
+      "measured_entity": "physiologic_response",
+      "population": "雙盲比較外用 Canesten HC 與個別成分。",
+      "limits": "摘要未確認隨機方法、劑量或各適應症結果，不推論安全或陰道用途。"
+    },
+    {
+      "pair": [
+        "griseofulvin",
+        "prednisolone"
+      ],
+      "pmid": "10361264",
+      "endpoint": "clinical and mycological cure at week twelve in kerion celsi",
+      "locator": "abstract",
+      "source_sha256": "374da811692f013252e7628726e7ac3345084f29aaa2e29bd84e6f7cb28853f3",
+      "index_drug": "griseofulvin",
+      "measured_entity": "physiologic_response",
+      "population": "兩組口服 griseofulvin 八週，合用組加口服 prednisolone 三至四週逐步減量。",
+      "limits": "只有加藥比較，無單用類固醇臂，不能斷言等效或不存在交互作用。"
+    },
+    {
+      "pair": [
+        "nicergoline",
+        "propranolol"
+      ],
+      "pmid": "6876944",
+      "endpoint": "cardiac output and myocardial oxygen demand versus plasma propranolol",
+      "locator": "abstract",
+      "source_sha256": "497ffe4ca27ca34191b85886578d980930894067cdd5825b7cf4846a8c0f0267",
+      "index_drug": "propranolol",
+      "measured_entity": "physiologic_response",
+      "population": "安慰劑、各單方及合用組。",
+      "limits": "作者提出 α1 阻斷假說，未驗證因果路徑或劑量等效。台灣仿單第 7 節列 β 阻斷劑類別。"
+    },
+    {
+      "pair": [
+        "acenocoumarol",
+        "nicergoline"
+      ],
+      "pmid": "395954",
+      "endpoint": "prothrombin activity, thrombotest and platelet antiaggregation",
+      "locator": "abstract",
+      "source_sha256": "c2a96e1cb9796b00bff481985b51a103949dd73fe1fed7b5ceb618fe2ec30dc5",
+      "index_drug": "acenocoumarol",
+      "measured_entity": "physiologic_response",
+      "population": "長期使用 acenocoumarol 的血栓栓塞患者。",
+      "limits": "摘要未載隨機方式或效應區間，凝血指標不能等同臨床出血風險。"
+    },
+    {
+      "pair": [
+        "chenodeoxycholic acid",
+        "phenobarbital"
+      ],
+      "pmid": "1245792",
+      "endpoint": "hepatic HMG-CoA reductase and cholesterol 7-alpha-hydroxylase",
+      "locator": "abstract",
+      "source_sha256": "7137cb5f91666c22600de1964489b25a3be8d842bea0c4e5fba5184b4f3076df",
+      "index_drug": "chenodeoxycholic acid",
+      "measured_entity": "physiologic_response",
+      "population": "膽結石溶石研究，含安慰劑及未治療手術樣本。",
+      "limits": "非同一時間的手術對照未混入人數。未核對各分母、組間交互項或途徑。"
+    },
+    {
+      "pair": [
+        "chenodeoxycholic acid",
+        "pravastatin"
+      ],
+      "pmid": "7964884",
+      "endpoint": "serum lipoproteins and sterols in cerebrotendinous xanthomatosis",
+      "locator": "abstract",
+      "source_sha256": "adcbed981053d6d9ef0f08c05f00c45fefbedb33adddea84ebca6a0bc98080b5",
+      "index_drug": "chenodeoxycholic acid",
+      "measured_entity": "physiologic_response",
+      "population": "腦腱黃瘤症口服治療。",
+      "limits": "未報完整時序、各期人數與直接組間差值，不能由代謝指標推估神經症狀。"
+    },
+    {
+      "pair": [
+        "chenodeoxycholic acid",
+        "ursodeoxycholic acid"
+      ],
+      "pmid": "7076116",
+      "endpoint": "biliary cholesterol saturation with equal total bile acid dose",
+      "locator": "abstract",
+      "source_sha256": "6725e9572377af34480b0697485fde2530e3a5c34e2dc2a407115c659a0ee481",
+      "index_drug": "chenodeoxycholic acid",
+      "measured_entity": "physiologic_response",
+      "population": "膽結石患者，雙盲平衡拉丁方，治療 45 至 60 天。",
+      "limits": "固定總量下單成分劑量減半。指數經校正，未給該差異的顯著性，不判定協同或溶石率。"
+    },
+    {
+      "pair": [
+        "bacillus calmette-guerin",
+        "levofloxacin"
+      ],
+      "pmid": "35717522",
+      "endpoint": "high-grade urinary frequency and fever during intravesical treatment",
+      "locator": "abstract",
+      "source_sha256": "bea626eb3c95eea0e569843a129a82f403d8eec8fd6931ba2b259b4e87949102",
+      "index_drug": "bacillus calmette-guerin",
+      "measured_entity": "physiologic_response",
+      "population": "日本多中心，非肌肉侵犯性膀胱癌經尿道切除後，膀胱灌注後加藥或不加藥。",
+      "limits": "只比較特定毒性終點，不能由完成率推論抗腫瘤效果或菌株等同。"
+    },
+    {
+      "pair": [
+        "bacillus calmette-guerin",
+        "ofloxacin"
+      ],
+      "pmid": "16890660",
+      "endpoint": "moderate or severe BCG related adverse events",
+      "locator": "abstract",
+      "source_sha256": "6da985fdb5204bf13f10585c634c8e108ca68eabe3201f03db1d476b8ee9a3e5",
+      "index_drug": "bacillus calmette-guerin",
+      "measured_entity": "physiologic_response",
+      "population": "初次接受膀胱灌注者，雙盲多中心試驗，合用 ofloxacin 或安慰劑。",
+      "limits": "18.5% 的相對或絕對尺度未核，不能外推長期復發或眼用製劑。"
+    },
+    {
+      "pair": [
+        "bacillus calmette-guerin",
+        "mirabegron"
+      ],
+      "pmid": "34547193",
+      "endpoint": "irritative symptoms after intravesical BCG",
+      "locator": "abstract",
+      "source_sha256": "03a6faa752e8929e2b5ee7d165ea53231f6bf5daf62a233b45277a9296516328",
+      "index_drug": "bacillus calmette-guerin",
+      "measured_entity": "physiologic_response",
+      "population": "經尿道切除後首次灌注次日起予 mirabegron 或安慰劑。症狀評分於第 6、13 天追蹤。",
+      "limits": "未報各症狀差值，未核實後續調量與途徑。僅評估刺激症狀，不能推論腫瘤終點。"
+    }
+  ]
+}

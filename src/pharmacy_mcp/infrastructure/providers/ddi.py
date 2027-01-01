@@ -1547,6 +1547,15 @@ class DDIEvidenceProvider:
             warnings.append(
                 "合用與兩項等量單藥對照只支持聯合反應，未確立交互作用、協同作用、因果方向或安全性。"
             )
+        component_controls = any(
+            study.get("component_controls")
+            for claim in data["claims"]
+            for study in claim.get("studies", [])
+        )
+        if component_controls:
+            warnings.append(
+                "研究含兩個單方對照，成分劑量可能不同。不得據此推定協同、因果方向、等效或產品適用性。"
+            )
         if has_add_on:
             warnings.append(
                 "randomized_add_on 僅比較加藥後的聯合療效，不能據此判定藥物交互作用、協同作用、因果方向或安全性。"
@@ -1571,6 +1580,7 @@ class DDIEvidenceProvider:
             or data["counts"].get("trial_reviews")
             or has_add_on
             or matched_controls
+            or component_controls
             or historical
             or data["open_questions"]
             or data["registry_signals"]

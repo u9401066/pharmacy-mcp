@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s80b
+
+[295/459，距 414 差 119](../docs/atc3.md#s80b)。接續 s80b 的 sweep、status、triage 與 s80-reading。優先追七個只差一個夥伴的成分，核對 15481 出版警示和 BCG 症狀差異。缺藥證連結兩席，查原核准資料。
+
 ## 2027-01-01 s80
 
 [已讀 38 篇](../docs/atc3.md#s80)。沿用 s78b 圖譜。下批用 .cache/atc3/s80-preflight.json 與 s80-receipts.json 及封存 s80-archive-preflight。補驗 TFDA 在 s80tw。從 688767、10361264、6383734、1245792 追分組與途徑，保留 15481 題名警示。

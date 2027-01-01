@@ -92,6 +92,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s75b", "s73b", 306, 290, 188, 1095),
         ("s76b", "s75b", 306, 290, 188, 1101),
         ("s78b", "s76b", 307, 291, 188, 1111),
+        ("s80b", "s78b", 311, 295, 190, 1125),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -509,3 +510,55 @@ def test_ergot_conflict_and_oxytocin_controls():
                 None,
                 "",
             )
+
+
+def test_s80_routes_and_missing_permits_do_not_authorize_product_transfer():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    load = p["read"]
+    patch, index, review = p["locations"]("s80b")
+    evidence = load(patch)["evidence"]
+    assert set(evidence["GRISEOFULVIN"]["after"]) == {
+        "theophylline",
+        "liraglutide",
+        "clotrimazole",
+    }
+    assert evidence["CLOTRIMAZOLE"]["after"]["griseofulvin"] == ["688767"]
+    assert len(evidence["CLOTRIMAZOLE"]["after"]) == 5
+    assert len(evidence["CHENODEOXYCHOLIC ACID"]["after"]) == 3
+    assert len(evidence["BACILLUS CALMETTE-GUERIN"]["after"]) == 3
+    for tag, source in (("s80a", "s80-preflight"), ("s80b", "s80-archive-preflight")):
+        packet = load(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json")
+        for decision in packet["decisions"]:
+            gate["check_selection"](load(M["DATA"] / f"{source}.json"), decision)
+    rows = p["lookup_many"](["AC26563500", "AC28054100", "X000214545", "X000231100"])
+    for row in rows.values():
+        assert (
+            not row["pairs"]
+            and not row["clinical_transfer"]
+            and not row["approved_label_version"]
+        )
+    screen = rows["AC26563500"]["route_screen"]
+    assert screen["product_route"] == "vaginal"
+    for pid in ("20233179", "688767", "6383734"):
+        assert screen["studies"][pid]["status"] == "different_route"
+    assert screen["studies"]["16175131"]["status"] == "unknown"
+    assert "028055" in rows["AC28054100"]["next_step"]
+    for code in ("X000214545", "X000231100"):
+        row = rows[code]
+        assert row["route_screen"]["scope"] == "identity_unresolved"
+        assert not row["sources"] and not row["permit"]
+        assert all(
+            s["status"] == "unknown" for s in row["route_screen"]["studies"].values()
+        )
+        key = row["seat"]
+        raw = load(index)["records"][key]
+        bad = load(review)["route_screens"][key] | {"identity_sha256": "0" * 64}
+        with pytest.raises(ValueError, match="missing insert"):
+            p["screen_routes"](
+                raw, "identity_unresolved", evidence[raw["name"]]["after"], bad
+            )
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert p["capture"](Path(folder), "s80b") == load(index)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), M["DATA"] / "s80-preflight.json")

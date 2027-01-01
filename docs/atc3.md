@@ -2627,3 +2627,16 @@ python scripts/atc3_reading_review.py "$q" --cache "$c" --preflight "$d/s80-arch
 ```
 
 新的搜尋選單存為新檔。將它作為 `scripts/atc3_preflight.py` 第四個輸入，和來源清單放在同一資料夾。重用前比對新版本、候選及狀態，找不到相符收件或出現警示就暫停。移出清單不代表已取得證據。
+
+## s80b
+
+[新檢索](architecture/atc3/s80-preflight.json)共 14 頁、261 筆、260 個 PMID，其中 89 篇已有收件。保留 15481 的題名警示。以[新收件](../src/pharmacy_mcp/data/ddi_batches/20270101-s80a.json)及[歷史摘要](../src/pharmacy_mcp/data/ddi_batches/20270101-s80b.json)補 13 對、14 篇原始研究，合計 1,209 對、1,220 項結果、[1,125 篇](architecture/atc3/s80b-status.json)。依摘要核讀，未取得可驗算的同條件模型輸入。28674307 既已登錄同一組，9407741 缺可核對內文，均不重計。
+
+[固定分母](architecture/atc3/progress-114-s80b.json)從 10 經 291 到 **295/459（64.27%）**，距 414 差 119。至少一個夥伴 311 席，欄位相符且有三個夥伴 190 席。按名稱達三個夥伴 274/436，額外高風險 10/10 分開計。[164 席待查](architecture/atc3/triage-114-s80b.json)，[跨批清單](architecture/atc3/sweep-114-s80b.json)保留 226 項版本差異。[未決清單](architecture/audits/ddi-20270101-actions-s80b.json)仍有 52 組。
+
+- D01B-2 griseofulvin 與 G01A-2 clotrimazole 共用 688767，73 人三組，足底型聯用未優於 griseofulvin，趾間型結果不同。6383734 與 betamethasone dipropionate 合用，早期症狀改善與末期真菌學結果分列。6388585 的 hydrocortisone 另計。10361264 只追加 prednisolone，兩組治癒率均 100% 仍不算兩個單方對照。
+- A05A-3 chenodeoxycholic acid 與 phenobarbital 的肝酵素及溶石結果分開（1245792、352139），另有 pravastatin（7964884）及 ursodeoxycholic acid（7076116）。後者單方各每日 10 mg/kg，聯用各 5 mg/kg，只比較膽汁成分及飽和度。兩種單方均有對照仍須看劑量，不能推出協同作用。
+- L03A-3 膀胱灌注 BCG 與 levofloxacin、ofloxacin、mirabegron（35717522、16890660、34547193）有耐受性或症狀研究，不推定腫瘤效果或疫苗適用性。
+- Nicergoline 與 propranolol、acenocoumarol（6876944、395954）仍差一組。Digoxin 與 bisacodyl 同服濃度 0.58 對 0.66 ng/mL，間隔兩小時的比較未達顯著（1981783），不據此建議通用間隔。
+
+用 `python scripts/atc3_product_evidence.py lookup-many AC26563500 AC28054100 X000214545 X000231100` 查[產品核對](architecture/atc3/product-114-s80b-review.json)。陰道錠第 7 節缺資訊，口腔與皮膚研究不能套用。掃描件第 1 頁 028054 為 125 mg，第 2 頁 028055 為 500 mg，按證號區分。末兩碼缺藥證定位，停止產品推論。用 `study-delta --batch s80b` 追變動的試驗組，[閱讀差異](architecture/atc3/reading-changes-s80b.json)保留新增線索。

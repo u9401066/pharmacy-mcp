@@ -1,0 +1,139 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s80b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "A06A-2": {
+      "query": "\"bisacodyl\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "1195655",
+        "1981783",
+        "22843752"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "A05A-2": {
+      "query": "\"chenodeoxycholic acid\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "37301529",
+        "980043",
+        "352139",
+        "35636769",
+        "52107",
+        "332188",
+        "740267"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1981783": {
+      "pmid": "1981783",
+      "title": "[Drug interaction between digoxin and bisacodyl].",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "5d993eee1aaa51a15c1f7afca6ced8c2335b104c1d4b29ec85c1792b52da63fa"
+    },
+    "352139": {
+      "pmid": "352139",
+      "title": "Gallstone dissolution by chenodeoxycholic acid and phenobarbital.",
+      "year": "1978",
+      "doi": null,
+      "abstract_sha256": "b1a85b862d32bb22e4e86d0d06673b2c6478d2ec83109e9683928f1ebaadc3ac"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "bisacodyl",
+        "digoxin"
+      ],
+      "searches": [
+        "A06A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "1981783",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum digoxin by interval between administrations",
+          "direction": "mixed",
+          "observation": "11 人四期。同時用藥及單用平均血清濃度為 0.58 和 0.66 ng/mL（P<0.05）。先用 digoxin 兩小時後用 bisacodyl 與另一單用期為 0.65 和 0.62 ng/mL（P>0.05）。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "phases": 4.0,
+            "simultaneous_ng_ml": 0.58,
+            "first_control_ng_ml": 0.66,
+            "interval_h": 2.0,
+            "separate_ng_ml": 0.65,
+            "second_control_ng_ml": 0.62
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenobarbital",
+        "chenodeoxycholic acid"
+      ],
+      "searches": [
+        "A05A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "352139",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "dissolution of radiolucent gallstones",
+          "direction": "reported",
+          "observation": "透射性結石溶解率在單用 CDCA 及合用 phenobarbital 組分別為 53% 和 25%。另 13 名鈣化結石患者未溶解。",
+          "pathways": [],
+          "measurements": {
+            "alone_pct": 53.0,
+            "combined_pct": 25.0,
+            "calcified_n": 13.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "bisacodyl",
+        "digoxin"
+      ],
+      "pmid": "1981783",
+      "endpoint": "serum digoxin by interval between administrations",
+      "locator": "abstract",
+      "source_sha256": "5d993eee1aaa51a15c1f7afca6ced8c2335b104c1d4b29ec85c1792b52da63fa",
+      "index_drug": "digoxin",
+      "measured_entity": "parent",
+      "population": "22 至 26 歲健康受試者，35 天內四期。",
+      "limits": "摘要截斷，基準期不同，未直接比較兩種時間差。吸收干擾為假說，不能指定通用間隔。"
+    },
+    {
+      "pair": [
+        "chenodeoxycholic acid",
+        "phenobarbital"
+      ],
+      "pmid": "352139",
+      "endpoint": "dissolution of radiolucent gallstones",
+      "locator": "abstract",
+      "source_sha256": "b1a85b862d32bb22e4e86d0d06673b2c6478d2ec83109e9683928f1ebaadc3ac",
+      "index_drug": "chenodeoxycholic acid",
+      "measured_entity": "physiologic_response",
+      "population": "膽結石治療比較，結石種類分層。",
+      "limits": "摘要療程字串 11/2 有歧義，分母與顯著性未知。未核對是否與活檢研究重疊。"
+    }
+  ]
+}

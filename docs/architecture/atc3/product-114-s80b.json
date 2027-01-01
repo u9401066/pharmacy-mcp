@@ -1,0 +1,326 @@
+{
+  "patch_sha256": "ebf3314eab5a2bd3a3d1ce9410dfd0076a060eddda7b7a7027ecae43917645fb",
+  "snapshot": "0ca8927121d0f57ed8ecc1b96ea13b36bd8e41e53d0746f96c57b124a1a762e1",
+  "records": {
+    "A05A-1": {
+      "name": "URSODEOXYCHOLIC ACID",
+      "code": "AC422101G0",
+      "ingredient": "URSODEOXYCHOLIC ACID 100 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第042210號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042210號",
+          "sha256": "4470ebc902f1649a0878e31709f853cd5cd14ac79b3cc661288a5ba2c65d88d4",
+          "observed": "2026-12-31T16:27:22.421316+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC042210%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "b763272ac31820dedaf043b936f3ee13dceb6878d6ec7aa8a11d79bc2fec6d8f",
+            "3": "4516d20cf5d8ee9b60486ce5b728f0e7d3b8a3b5cacd26362f0a8e333ed651d1",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A05A-3": {
+      "name": "CHENODEOXYCHOLIC ACID",
+      "code": "X000231100",
+      "ingredient": "CHENODEOXYCHOLIC ACID 250 MG",
+      "form": "膠囊劑",
+      "identity": "no_locator",
+      "permit": null,
+      "captures": []
+    },
+    "C01A-1": {
+      "name": "DIGOXIN",
+      "code": "BC09554100",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第009554號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+          "observed": "2026-12-31T14:56:36.580485+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "acarbose",
+            "amiodarone",
+            "atorvastatin",
+            "carvedilol",
+            "diltiazem",
+            "erythromycin",
+            "gentamicin",
+            "indomethacin",
+            "itraconazole",
+            "metoclopramide",
+            "mirabegron",
+            "nefazodone",
+            "nifedipine",
+            "propafenone",
+            "quinidine",
+            "ritonavir",
+            "spironolactone",
+            "telmisartan",
+            "tolvaptan",
+            "trimethoprim",
+            "vandetanib",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "code": "AB091021G0",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009102號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009102號",
+          "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+          "observed": "2026-12-31T15:58:31.615397+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009102%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "epinephrine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "da871c217bdb52f3156eb93a916451640087907bc754d6134d7c25bc9d772a05",
+            "3": "2c0c688cf5501a698a3defe2049f0f2eeddba43bd59ab5329761fb285f3970c5",
+            "7": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+            "11": "6460dbb0357e210130795c8e8408e7a786593c4208ad9fbf490e6aab2b2b155a"
+          },
+          "hits": [
+            "epinephrine"
+          ]
+        }
+      ]
+    },
+    "D01B-2": {
+      "name": "GRISEOFULVIN",
+      "code": "AC28054100",
+      "ingredient": "GRISEOFULVIN 125 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第028054號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_32c2c846-e419-439e-9892-e7dd6833545f?c=2",
+          "sha256": "655d2d22465ab607ede313a1a9740ba02e2b41bf870877b2440397ddfc208820",
+          "observed": "2027-01-01T05:46:58.994698+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_32c2c846-e419-439e-9892-e7dd6833545f?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "G01A-2": {
+      "name": "CLOTRIMAZOLE",
+      "code": "AC26563500",
+      "ingredient": "CLOTRIMAZOLE 200 MG",
+      "form": "陰道錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第026563號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第026563號",
+          "sha256": "bd6f00cd91618979e77bd187c079190dcbd421bdb976da194ff35fee7193437f",
+          "observed": "2027-01-01T05:46:47.811416+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC026563%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "6b048e68a73e06bb171dc477ceb2f5031a6db8a30d7a1e4dd0605ec6cd5c3c29",
+            "3": "b6f02724efb8378de770a593b34343296e612311f5d953166d15584a3ccfbee1",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G04B-1": {
+      "name": "MIRABEGRON",
+      "code": "BC26216100",
+      "ingredient": "MIRABEGRON 50 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第026216號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號",
+          "sha256": "21c188b065bcdd2dc71c926b738ad3a8314a8c4b41eca317fab71ef53841519d",
+          "observed": "2026-12-31T14:57:12.799679+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026216%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "desipramine",
+              "digoxin",
+              "metoprolol",
+              "warfarin"
+            ],
+            "11": [
+              "desipramine",
+              "digoxin",
+              "metformin",
+              "metoprolol",
+              "warfarin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "8c436f45beebd615c962d4ff111d3075c632e375e0d1fd2a5ca996f4bfbf8b70",
+            "3": "6970156e93026875095b4431b8b2b210dde5649ad78aea7e060b1f53af72f64b",
+            "7": "2fe75553bf6116f0221695b73b56a3256e0b4e098ae1f7abd8cf25d96a234671",
+            "11": "34664b00b60c797201ecc1275f12dbf53ccfc3b2dc9f6d4dd0dcf376f283ce12"
+          },
+          "hits": [
+            "desipramine",
+            "digoxin",
+            "metformin",
+            "metoprolol",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "J01M-2": {
+      "name": "LEVOFLOXACIN",
+      "code": "AB47516100",
+      "ingredient": "LEVOFLOXACIN 500 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第047516號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047516號",
+          "sha256": "3883f3b6b9abb101a7c663eef0e50a7179439edb8dd3d1569e60bee07c072ef3",
+          "observed": "2026-12-31T16:57:28.266156+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047516%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "sucralfate",
+              "theophylline",
+              "warfarin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "ca46d225899a13dde300cbd9fc22d46f9e79fca997f1e96f8d2f748be3cc9073",
+            "3": "d2eef4cb12d5327c1ea4fd8ea16c3d2a6b8ce89da5a7b08c2113f8618f7e897e",
+            "7": "41e720a5efefa1f353e448c649bdf48731bffa2e26ce72d061174cd927de83ce",
+            "11": "69da664cbd3b7076c3e5b008f02975a1e55e0b9ddf5d0da3a25cbb7ae9d0e789"
+          },
+          "hits": [
+            "sucralfate",
+            "theophylline",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "J01M-3": {
+      "name": "OFLOXACIN",
+      "code": "AB38213100",
+      "ingredient": "OFLOXACIN 200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第038213號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038213號",
+          "sha256": "0afc5669878564a328128a45e75c8bf7af83e9a33b0da59a9df11abcf3cd12af",
+          "observed": "2026-12-31T15:12:58.431953+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC038213%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "0ce00850dc0b4c91f2d7329b899b09c66639fac9d4d9030eca8c472ce374636f",
+            "3": "ab2c34e777aad4ef444e3335c7a841d9cfcdf5302bb8f1b9f2d0ca377bd57297",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "L03A-3": {
+      "name": "BACILLUS CALMETTE-GUERIN",
+      "code": "X000214545",
+      "ingredient": "BACILLUS CALMETTE-GUERIN 40 MG",
+      "form": "膀胱用液劑",
+      "identity": "no_locator",
+      "permit": null,
+      "captures": []
+    },
+    "S02A-1": {
+      "name": "OFLOXACIN",
+      "code": "AC47116421",
+      "ingredient": "OFLOXACIN 3 MG/ML",
+      "form": "點耳液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047116號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047116號",
+          "sha256": "de2d119165ce2617193445b0835d3e61b5600eaf5877c6aee5a2f79c31fc9d19",
+          "observed": "2026-12-31T15:13:06.230624+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047116%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "8715d5cfaf8b7bee45c40d69feb0e7be2d57b85c56cc12edae9199c20f1ddd5f",
+            "3": "87cd2e249e148d11110325f9d6bd35501e3d46bdf4b1705c23bbb4fac3808f87",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "4824b4bd975dc94324b944e30f4545bad520a8d551555bbb4e2c040416e7f568"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

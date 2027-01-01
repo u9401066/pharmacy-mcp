@@ -91,8 +91,9 @@ PREVIOUS = {
     "s75b": "s73b",
     "s76b": "s75b",
     "s78b": "s76b",
+    "s80b": "s78b",
 }
-LATEST = "s78b"
+LATEST = "s80b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -136,6 +137,7 @@ CAPTURE_DATES = {
     "s75b": "20270101",
     "s76b": "20270101",
     "s78b": "20270101",
+    "s80b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1298,6 +1300,7 @@ def screen_routes(row, product_route, partners, screen):
         "軟膏劑": "topical",
         "乳膏劑": "topical",
         "外用凝膠劑": "topical",
+        "陰道錠": "vaginal",
     }
     captures = row["captures"]
     hashes = [c["sha256"] for c in captures]
@@ -1312,7 +1315,8 @@ def screen_routes(row, product_route, partners, screen):
         if unresolved:
             if (
                 row["permit"] is not None
-                or row["identity"] != "permit_not_unique"
+                or row["identity"] not in {"permit_not_unique", "no_locator"}
+                or (row["identity"] == "no_locator" and exemplar.get("locator"))
                 or exemplar["status"] != row["identity"]
                 or "permit" in exemplar
                 or "inserts" in exemplar
@@ -1467,6 +1471,7 @@ def screen_routes(row, product_route, partners, screen):
                 "vaginal",
                 "intramuscular",
                 "oral_and_intravenous",
+                "oromucosal",
                 "intravenous",
                 "intravitreal",
                 "intravesical",
@@ -1716,7 +1721,9 @@ def _extend_review(document, cache, batch, replay):
                 )
                 or ((case["route"] == "intranasal") != (row["form"] == "鼻用懸液劑"))
                 or (case["route"] == "intrauterine" and row["form"] != "子宮內避孕器")
-                or (case["route"] == "vaginal" and row["form"] != "栓劑")
+                or (
+                    case["route"] == "vaginal" and row["form"] not in {"栓劑", "陰道錠"}
+                )
                 or (
                     case["route"] == "ophthalmic"
                     and row["form"] not in {"點眼液劑", "眼用液劑"}

@@ -1,0 +1,733 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "cef401f72f48217bc496e33078151de2019bb307d37d7657791f3423e85cc044",
+  "from": "20270101-s78b",
+  "through": "20270101-s80b",
+  "patch_sha256": "ebf3314eab5a2bd3a3d1ce9410dfd0076a060eddda7b7a7027ecae43917645fb",
+  "sources_added": [
+    "s80-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 11,
+    "removed": 91,
+    "reclassified": 0,
+    "unchanged": 992
+  },
+  "changes": [
+    {
+      "pmid": "10024088",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "simvastatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "10367911",
+      "name": "GRISEOFULVIN",
+      "partner": "fluconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "10403417",
+      "name": "CLOTRIMAZOLE",
+      "partner": "fluconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "10403417",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ketoconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "10403417",
+      "name": "CLOTRIMAZOLE",
+      "partner": "miconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "10840422",
+      "name": "MITOMYCIN C",
+      "partner": "bacillus calmette-guerin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "11123451",
+      "name": "CLOTRIMAZOLE",
+      "partner": "itraconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "12408893",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ketoconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "12913696",
+      "name": "BACILLUS CALMETTE-GUERIN",
+      "partner": "mitomycin c",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1437059",
+      "name": "CLOTRIMAZOLE",
+      "partner": "nystatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "15078430",
+      "name": "CLOTRIMAZOLE",
+      "partner": "fluconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "1610415",
+      "name": "NICERGOLINE",
+      "partner": "pentoxifylline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1657803",
+      "name": "UREA",
+      "partner": "griseofulvin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "1657803",
+      "name": "UREA",
+      "partner": "itraconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "1681649",
+      "name": "GRISEOFULVIN",
+      "partner": "itraconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1681649",
+      "name": "GRISEOFULVIN",
+      "partner": "ketoconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1681649",
+      "name": "GRISEOFULVIN",
+      "partner": "terbinafine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "17225018",
+      "name": "FUSIDIC ACID",
+      "partner": "betamethasone 17-valerate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1732321",
+      "name": "CLOTRIMAZOLE",
+      "partner": "betamethasone dipropionate",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "1752290",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "cholecystokinin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1752290",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "insulin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1752290",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "pancreatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1752290",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "ursodeoxycholic acid",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18485394",
+      "name": "BACILLUS CALMETTE-GUERIN",
+      "partner": "epirubicin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "18639470",
+      "name": "BACILLUS CALMETTE-GUERIN",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1981783",
+      "name": "BISACODYL",
+      "partner": "digoxin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "20553863",
+      "name": "CLOTRIMAZOLE",
+      "partner": "atropine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20553863",
+      "name": "CLOTRIMAZOLE",
+      "partner": "cinnarizine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20553863",
+      "name": "CLOTRIMAZOLE",
+      "partner": "itraconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22115838",
+      "name": "DANTROLENE",
+      "partner": "urea",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22115838",
+      "name": "UREA",
+      "partner": "dantrolene",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "amoxicillin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "ampicillin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "ethinylestradiol",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "levonorgestrel",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "metronidazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "rifampin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "tetracycline",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "23307542",
+      "name": "CLOTRIMAZOLE",
+      "partner": "nystatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "26426736",
+      "name": "GRISEOFULVIN",
+      "partner": "atorvastatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "26426736",
+      "name": "GRISEOFULVIN",
+      "partner": "digoxin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "26426736",
+      "name": "GRISEOFULVIN",
+      "partner": "lisinopril",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "26683912",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "ursodeoxycholic acid",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2960577",
+      "name": "CLOTRIMAZOLE",
+      "partner": "betamethasone dipropionate",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2960577",
+      "name": "CLOTRIMAZOLE",
+      "partner": "gentamicin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "3074152",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ketoconazole",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "30809820",
+      "name": "NOSCAPINE",
+      "partner": "acenocoumarol",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "amikacin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "aprepitant",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "azithromycin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "bifonazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ciprofloxacin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "doxycycline",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "erythromycin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "gentamicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "lopinavir",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "miconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "rifampin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ritonavir",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3312658",
+      "name": "CLOTRIMAZOLE",
+      "partner": "nystatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "34104249",
+      "name": "CLOTRIMAZOLE",
+      "partner": "metronidazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "3426957",
+      "name": "GRISEOFULVIN",
+      "partner": "ketoconazole",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "34755955",
+      "name": "CLOTRIMAZOLE",
+      "partner": "betamethasone dipropionate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "34801972",
+      "name": "CLOTRIMAZOLE",
+      "partner": "bifonazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "34801972",
+      "name": "CLOTRIMAZOLE",
+      "partner": "cisplatin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "352139",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "phenobarbital",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "36214529",
+      "name": "CLOTRIMAZOLE",
+      "partner": "fluconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "36214529",
+      "name": "CLOTRIMAZOLE",
+      "partner": "voriconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3741731",
+      "name": "FUSIDIC ACID",
+      "partner": "neomycin",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "38694966",
+      "name": "GRISEOFULVIN",
+      "partner": "warfarin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3906675",
+      "name": "CLOTRIMAZOLE",
+      "partner": "hydrocortisone",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "3989375",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "cholecystokinin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "40144266",
+      "name": "CLOTRIMAZOLE",
+      "partner": "voriconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "acetaminophen",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "amoxicillin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "ampicillin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "cefixime",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "ethambutol",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "metronidazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "40790485",
+      "name": "GRISEOFULVIN",
+      "partner": "phenylpropanolamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42646662",
+      "name": "GRISEOFULVIN",
+      "partner": "itraconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "42646662",
+      "name": "GRISEOFULVIN",
+      "partner": "terbinafine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "coumarin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ketoconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "miconazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "warfarin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "6876944",
+      "name": "NICERGOLINE",
+      "partner": "propranolol",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7276738",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "ursodeoxycholic acid",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "731123",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "cholestyramine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7452463",
+      "name": "GRISEOFULVIN",
+      "partner": "tolbutamide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7452464",
+      "name": "GRISEOFULVIN",
+      "partner": "tolbutamide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7482105",
+      "name": "CLOTRIMAZOLE",
+      "partner": "fluconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7601437",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "ursodeoxycholic acid",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7678377",
+      "name": "DANTROLENE",
+      "partner": "dopamine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "7695302",
+      "name": "FUSIDIC ACID",
+      "partner": "co-trimoxazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "7726267",
+      "name": "CLOTRIMAZOLE",
+      "partner": "fluconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7854376",
+      "name": "CLOTRIMAZOLE",
+      "partner": "fluconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7949265",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "ursodeoxycholic acid",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7964884",
+      "name": "CHENODEOXYCHOLIC ACID",
+      "partner": "pravastatin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "8254467",
+      "name": "CLOTRIMAZOLE",
+      "partner": "fluconazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9029748",
+      "name": "GRISEOFULVIN",
+      "partner": "fluvoxamine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9220211",
+      "name": "CLOTRIMAZOLE",
+      "partner": "itraconazole",
+      "before": "read_title_pair",
+      "after": null
+    }
+  ]
+}

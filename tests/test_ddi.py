@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s78b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s80b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1196 and result["counts"] == {"endpoint": 9, "signal": 52}
+    assert result["pairs"] == 1209 and result["counts"] == {"endpoint": 9, "signal": 52}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4375,3 +4375,54 @@ async def test_gh_clamp_discrepancy_does_not_merge_unconfirmed_formulations():
             assert studies["32945898"]["measurements"]["excluded_visits"] == 3
             assert studies["11574412"]["measurements"]["combined_vs_acipimox_p"] == 0.19
     assert "32945898" not in lookup("somatropin", partner="acipimox")["research"]
+
+
+@pytest.mark.asyncio
+async def test_component_controls_report_joint_response_without_matched_doses():
+    harness = PharmacyHarness()
+    for left, right, pmid, basis in (
+        ("griseofulvin", "clotrimazole", "688767", "not_verified"),
+        ("clotrimazole", "griseofulvin", "688767", "not_verified"),
+        ("ursodeoxycholic acid", "chenodeoxycholic acid", "7076116", "redistributed"),
+    ):
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(
+            "成分劑量可能不同" in w for w in result.warnings
+        )
+        (claim,) = result.data["provider_results"]["ddi-evidence"]["claims"]
+        assert (
+            claim["joint_response"]
+            and not {"affected", "coadministered"} & claim.keys()
+        )
+        (study,) = claim["studies"]
+        assert study["pmid"] == pmid
+        controls = study["component_controls"]
+        assert controls["dose_basis"] == basis and set(controls["monotherapy"]) == {
+            left,
+            right,
+        }
+        assert not study.get("matched_monotherapy_mg")
+    assert lookup("griseofulvin", partner="prednisolone")["resolution"] == "add_on_only"
+
+
+@pytest.mark.parametrize("error", ["missing", "wrong", "assumed", "pathway", "design"])
+def test_component_controls_require_both_components_and_no_inferred_mechanism(error):
+    raw = json.loads(read_batch("ddi_batches/20270101-s80a.json"))
+    finding = next(
+        f for d in raw["decisions"] for f in d["findings"] if f["pmid"] == "688767"
+    )
+    controls = finding["component_controls"]
+    if error == "missing":
+        del controls["monotherapy"]["griseofulvin"]
+    if error == "wrong":
+        controls["monotherapy"]["another"] = controls["monotherapy"].pop("clotrimazole")
+    if error == "assumed":
+        controls["dose_basis"] = "matched"
+    if error == "pathway":
+        finding["pathways"] = ["CYP3A4"]
+    if error == "design":
+        finding["design"] = "randomized_add_on"
+    with pytest.raises(ValueError):
+        EvidenceBatch.model_validate(raw)

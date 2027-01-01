@@ -1,0 +1,114 @@
+{
+  "index_sha256": "bb30e0959db32f1ba18cc9ce0be165f84e5a5806623ffe0d89a9d5d318715ba8",
+  "prior_sha256": "3e7816d088a764db9b1f3ac82ebd1fbea7c8b9161e846aa12745eb4c2c5a3832",
+  "seats": {
+    "A05A-3": {
+      "route": "identity_unresolved",
+      "next_step": "健保碼缺 TFDA 有效連結，不能綁定核准膠囊。查 X000231100 對應證號及原始包裝。",
+      "pairs": {}
+    },
+    "L03A-3": {
+      "route": "identity_unresolved",
+      "next_step": "無可用 TFDA 證號連結，追 X000214545 的核准品項、菌株與版次。不能將膀胱灌注症狀結果套用到其他用途。",
+      "pairs": {}
+    },
+    "D01B-2": {
+      "route": "oral",
+      "next_step": "PDF p.1 核讀膚友錠 125 mg 衛署藥製字第028054號。同頁另有 500 mg 第028055號。p.2 相互作用列酒精、Warforin（印刷拼法）與 barbiturates，須另查原名、版本和直接試驗。未確認超微粒製劑及劑量等同。",
+      "pairs": {}
+    },
+    "G01A-2": {
+      "route": "vaginal",
+      "next_step": "仿單第 1、3 節為 200 mg 陰道錠，第 7 節尚無資訊。外用、含錠及未核實途徑研究不得套用。追同製劑資料。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A05A-3": {
+      "code": "X000231100",
+      "source_sha256s": [],
+      "studies": {
+        "1245792": {
+          "route": "unknown",
+          "basis": "肝活檢研究摘要未列給藥途徑。"
+        },
+        "7964884": {
+          "route": "oral",
+          "basis": "腦腱黃瘤症研究明載口服。"
+        },
+        "7076116": {
+          "route": "unknown",
+          "basis": "列每日每公斤用量，未列途徑。"
+        }
+      },
+      "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+    },
+    "L03A-3": {
+      "code": "X000214545",
+      "source_sha256s": [],
+      "studies": {
+        "35717522": {
+          "route": "intravesical",
+          "basis": "日本多中心研究明列膀胱灌注後加藥。"
+        },
+        "16890660": {
+          "route": "intravesical",
+          "basis": "雙盲試驗明列膀胱內治療。"
+        },
+        "34547193": {
+          "route": "intravesical",
+          "basis": "膀胱腫瘤切除後接受膀胱灌注。"
+        }
+      },
+      "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+    },
+    "D01B-2": {
+      "code": "AC28054100",
+      "source_sha256s": [
+        "655d2d22465ab607ede313a1a9740ba02e2b41bf870877b2440397ddfc208820"
+      ],
+      "studies": {
+        "9029748": {
+          "route": "unknown",
+          "basis": "摘要口服敘述指 theophylline，未核實 griseofulvin 途徑。"
+        },
+        "26426736": {
+          "route": "oral",
+          "basis": "摘要列為口服吸收試驗藥。"
+        },
+        "688767": {
+          "route": "unknown",
+          "basis": "Gris-PEG 超微粒，摘要未明示途徑。"
+        }
+      }
+    },
+    "G01A-2": {
+      "code": "AC26563500",
+      "source_sha256s": [
+        "bd6f00cd91618979e77bd187c079190dcbd421bdb976da194ff35fee7193437f"
+      ],
+      "studies": {
+        "20233179": {
+          "route": "oromucosal",
+          "basis": "口腔含錠。"
+        },
+        "16175131": {
+          "route": "unknown",
+          "basis": "口服生體可用率指 tacrolimus，未核實 clotrimazole 劑型。"
+        },
+        "688767": {
+          "route": "cutaneous",
+          "basis": "足癬外用製劑。"
+        },
+        "6383734": {
+          "route": "cutaneous",
+          "basis": "股癬及體癬外用乳膏。"
+        },
+        "6388585": {
+          "route": "unknown",
+          "basis": "外用乳劑，摘要未明列部位。"
+        }
+      }
+    }
+  }
+}

@@ -224,7 +224,16 @@ MATCHED_MONOTHERAPY_MG = {
 }
 
 
+class ComponentControls(StrictRecord):
+    """Observed arms, with no assumption that either component dose was matched."""
+
+    monotherapy: dict[Text, Text] = Field(min_length=2, max_length=2)
+    combination: Text
+    dose_basis: Literal["redistributed", "not_verified"]
+
+
 class Finding(StrictRecord):
+    component_controls: ComponentControls | None = None
     isobole: Literal["additive", "synergistic"] | None = None
     matched_monotherapy_mg: (
         dict[Text, Annotated[int, Field(strict=True, gt=0)]] | None
@@ -735,6 +744,17 @@ class EvidenceBatch(StrictRecord):
                         or f.relation != "primary_source"
                     ):
                         raise ValueError("Unbound isobolographic comparison")
+                if f.component_controls and (
+                    set(f.component_controls.monotherapy) != {a, b}
+                    or f.design not in {"randomized_trial", "human_pd"}
+                    or f.relation not in {"primary_source", "supporting_endpoint"}
+                    or f.pathways
+                    or f.matched_monotherapy_mg
+                    or f.isobole
+                    or f.silodosin_safety
+                    or f.psychomotor_context
+                ):
+                    raise ValueError("Invalid component controls")
                 matched = MATCHED_MONOTHERAPY_MG.get(f.pmid)
                 if f.matched_monotherapy_mg != matched or (
                     matched
@@ -838,6 +858,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             roles: Record = (
                 {"joint_response": True}
                 if study.matched_monotherapy_mg
+                or study.component_controls
                 or study.isobole
                 or study.silodosin_safety
                 or study.psychomotor_context
@@ -856,6 +877,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.isobole
                     else "Combination compared with both matched monotherapies. No interaction contrast, causal direction or synergy established."
                     if study.matched_monotherapy_mg
+                    else "Both monotherapy arms observed. Component doses may differ. No interaction coefficient, causal direction or synergy established."
+                    if study.component_controls
                     else "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
                     if study.design == "randomized_add_on"
                     else "Secondary safety outcomes by study arm. No causal role, effect modification or equivalence established."
