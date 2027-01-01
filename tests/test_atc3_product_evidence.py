@@ -2542,7 +2542,18 @@ def test_every_ranked_code_has_a_review_or_an_explicit_name_level_gap():
         assert result["clinical_transfer"] is False
         if seat["after"] >= 3:
             assert "ranked_gap" not in result
+            study = studies[seat["name"]]
+            if study["held"]:
+                assert result["ranked_holds"] == {
+                    "held_by_name": study["held"],
+                    "next": study["next"],
+                    "credit": False,
+                    "clinical_transfer": False,
+                }
+            else:
+                assert "ranked_holds" not in result
             continue
+        assert "ranked_holds" not in result
         gap = result["ranked_gap"]
         assert gap["seat"] == key and gap["snapshot"] == snapshot
         assert gap["partners_needed"] == 3 - seat["after"]
@@ -2599,3 +2610,27 @@ def test_t67_gap_export_exact_set_and_held_pairs(monkeypatch):
     monkeypatch.setitem(export.__globals__, "read", changed)
     with pytest.raises(ValueError, match="Changed reading priority"):
         export("t66b", 1)
+
+
+def test_methyltestosterone_retains_dispute_after_third_partner():
+    row = _frozen_product("NC01796100")
+    assert row["ranked_holds"]["held_by_name"]["venlafaxine"] == ["16645534"]
+    assert "venlafaxine" not in row["pairs"]
+    assert "16645534" not in row["route_screen"]["studies"]
+    combined = row["route_screen"]["studies"]["1497051"]
+    assert combined["partners"] == ["esterified estrogens"]
+    assert combined["status"] == "unknown"
+    assert row["clinical_transfer"] is False
+
+
+def test_ranked_holds_reject_overlap_missing_papers_and_wrong_threshold():
+    direct = {"a": ["1"], "b": ["2"], "c": ["3"]}
+    for count, held in [(3, {"a": ["4"]}), (3, {"d": []}), (2, {"d": ["5"]})]:
+        with pytest.raises(ValueError, match="Inconsistent ranked"):
+            M["_ranked_holds"]({"after": count}, {"after": direct, "held": held})
+
+
+def test_t71_remaining_one_short_replays_without_methyltestosterone():
+    frozen = M["read"](M["ROOT"] / "t72-one-short.json")
+    assert M["ranked_gaps"]("t71b", 1) == frozen
+    assert len(frozen["records"]) == 10 and "NC01796100" not in frozen["records"]

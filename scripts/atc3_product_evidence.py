@@ -2592,13 +2592,37 @@ def lookup_many(codes):
                 "clinical_transfer": False,
                 "approved_label_version": None,
             }
+        seat = seats[key]
+        study = studies[seat["name"]]
         if not reviewed:
-            seat = seats[key]
             result["ranked_gap"] = _ranked_gap(
-                key, seat, studies[seat["name"]], replay.exemplars[code], snapshot
+                key, seat, study, replay.exemplars[code], snapshot
             )
+        elif study["held"]:
+            # A product review can list only a subset of disputed research.
+            # Keep name-level holds visible once a slot leaves the gap queue.
+            result["ranked_holds"] = _ranked_holds(seat, study)
         output[code] = apply_recovery(result, recovered)
     return output
+
+
+def _ranked_holds(seat, study):
+    """A held partner is neither a label match nor a qualifying partner."""
+    direct, held = study["after"], study["held"]
+    if (
+        len(direct) != seat["after"]
+        or len(direct) < 3
+        or direct.keys() & held.keys()
+        or not all(direct.values())
+        or not all(held.values())
+    ):
+        raise ValueError("Inconsistent ranked evidence hold")
+    return {
+        "held_by_name": held,
+        "next": study["next"],
+        "credit": False,
+        "clinical_transfer": False,
+    }
 
 
 def _ranked_gap(key, seat, study, identity, snapshot):
@@ -2611,6 +2635,7 @@ def _ranked_gap(key, seat, study, identity, snapshot):
         or direct.keys() & held.keys()
         or identity["status"] != seat["identity"]
         or not all(direct.values())
+        or not all(held.values())
     ):
         raise ValueError("Inconsistent ranked evidence gap")
     return {

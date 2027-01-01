@@ -1,0 +1,342 @@
+{
+  "scope": "ranked_names_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "through": "20270101-t71b",
+  "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+  "inputs": {
+    "identity-114.json": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+    "progress-114.json": "1c1e9e313fcb438aec5a577cbb16e937a540969b2d36e3aa27369b662eb0c4a6",
+    "progress-114-t71b.json": "7d9598abc06ac9091cd70aee5911c5cfbb7d1f4730cf3c782a532467621c1a22",
+    "triage-114-t71b.json": "6247e919fde1b4691ce0390540e7655b09ddacf9796399be96f0b4577c85fe6d"
+  },
+  "records": {
+    "AC19127100": {
+      "seat": "A14A-1",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "AC19127100",
+        "ranked_name": "STANOZOLOL",
+        "registered_names": [
+          "STANOZOLOL"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "antipyrine": [
+          "6468473"
+        ],
+        "calcium": [
+          "3333017"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC46166100": {
+      "seat": "B03A-1",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "AC46166100",
+        "ranked_name": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+        "registered_names": [
+          "IRON (HYDROXIDE POLYMALTOSE COMPLEX)"
+        ],
+        "status": "literal_match",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "aluminum hydroxide": [
+          "17691589"
+        ],
+        "tetracycline": [
+          "17691587",
+          "17691588"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "check_synonyms_and_label",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC49339321": {
+      "seat": "D06A-1",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "AC49339321",
+        "ranked_name": "FUSIDIC ACID",
+        "registered_names": [
+          "FUSIDIC ACID"
+        ],
+        "status": "literal_match",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "antipyrine": [
+          "10584978"
+        ],
+        "oxytetracycline": [
+          "7880791"
+        ]
+      },
+      "held_by_name": {
+        "diltiazem": [
+          "43150982"
+        ],
+        "rifampin": [
+          "27682068",
+          "27813241",
+          "42708226"
+        ]
+      },
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC11518100": {
+      "seat": "J01G-3",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "AC11518100",
+        "ranked_name": "NEOMYCIN (SULFATE)",
+        "registered_names": [
+          "NEOMYCIN (SULFATE)"
+        ],
+        "status": "literal_match",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "digoxin": [
+          "950089"
+        ],
+        "spironolactone": [
+          "525647"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "BC09146100": {
+      "seat": "L01A-2",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "BC09146100",
+        "ranked_name": "CHLORAMBUCIL",
+        "registered_names": [
+          "CHLORAMBUCIL"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "fludarabine": [
+          "11114313",
+          "11504743"
+        ],
+        "rituximab": [
+          "28355112"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "X000014238": {
+      "seat": "M03C-1",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "X000014238",
+        "ranked_name": "DANTROLENE",
+        "registered_names": [],
+        "status": "no_registered_name",
+        "identity": "no_locator",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "metoclopramide": [
+          "8932545"
+        ],
+        "succinylcholine": [
+          "4051157",
+          "4073445"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "VC00075153": {
+      "seat": "M09A-2",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "VC00075153",
+        "ranked_name": "RISDIPLAM",
+        "registered_names": [
+          "RISDIPLAM"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "itraconazole": [
+          "30302786"
+        ],
+        "midazolam": [
+          "34347881"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC336641G0": {
+      "seat": "N06A-1",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "AC336641G0",
+        "ranked_name": "TRAZODONE HYDROCHLORIDE",
+        "registered_names": [
+          "TRAZODONE HYDROCHLORIDE"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "cocaine hydrochloride": [
+          "6380447"
+        ],
+        "ritonavir": [
+          "12723462"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "BC28575351": {
+      "seat": "P03A-1",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "BC28575351",
+        "ranked_name": "PERMETHRIN",
+        "registered_names": [
+          "PERMETHRIN"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "albendazole": [
+          "16650232"
+        ],
+        "ivermectin": [
+          "35686900"
+        ]
+      },
+      "held_by_name": {
+        "co-trimoxazole": [
+          "11230611"
+        ]
+      },
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC46403100": {
+      "seat": "R05D-2",
+      "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+      "identity": {
+        "code": "AC46403100",
+        "ranked_name": "NOSCAPINE",
+        "registered_names": [
+          "NOSCAPINE"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "losartan": [
+          "20668444"
+        ],
+        "omeprazole": [
+          "20668444"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 1,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    }
+  }
+}

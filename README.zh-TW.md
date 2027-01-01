@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[達標後仍可追未解研究](docs/atc3.md#t72)。執行 `python scripts/atc3_product_evidence.py lookup-many BC24027100 BC25413100 AC33873229 NC01796100`，看 `ranked_holds` 中未計入的成分配對，與仿單對照分開。
+
 [查甲基睪固酮與酯化雌激素](docs/atc3.md#t71b)。摘要只報三組整體比較。用 `lookup NC01796100` 查合劑研究與台灣 10 mg 單方錠的差別。
 
 [回查 18 篇全文的段落與表格](docs/atc3.md#t70)。四臂麻醉研究分開記錄咽痛發生率、等級與麻醉背景用量。

@@ -4328,3 +4328,22 @@ python scripts/atc3_product_evidence.py lookup-many NC01796100 AC27528100
 python scripts/atc3_product_evidence.py study-delta --batch t71b
 python scripts/atc3_product_evidence.py ranked-gaps --batch t71b --needed 1
 ```
+
+## t72
+
+`lookup` 和 `lookup-many` 對未達三位的席次保留 `ranked_gap.held_by_name`。進入產品審核後，仍有未解研究才會回傳 `ranked_holds.held_by_name`、下一步及兩個否定旗標。查詢以成分分組，和仿單詞彙命中後暫停的 `withheld` 分開。同一夥伴不可以同時計入和保留。缺少此欄位只表示這一版沒有列出未解配對。
+
+在 [t71b](#t71b) 以席次和研究夥伴計數，315 席中 74 席有 98 項未解配對，其餘 144 席中 14 席有 15 項。跨席可能重複，不能當作不同研究或圖譜訊號數。[仍差一位的十席](architecture/atc3/t72-one-short.json)保留來源雜湊，可按指定版本重播。
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many BC24027100 BC25413100 AC33873229 NC01796100 AC27528100
+python scripts/atc3_product_evidence.py ranked-gaps --batch t71b --needed 1
+```
+
+| 代表碼 | 查詢結果與限制 |
+| --- | --- |
+| BC24027100 imatinib mesylate | 三位直接夥伴，另列 simvastatin [14612892](https://pubmed.ncbi.nlm.nih.gov/14612892/) 的 AUC 差異。 |
+| BC25413100 tamsulosin HCl | 三位直接夥伴。產品層有 paroxetine 對照，不能把另兩位自動當作仿單命中。 |
+| AC33873229 oxytocin | 四位直接夥伴。另列 dinoprostone 三篇、methylergonovine maleate 兩篇。 |
+| NC01796100 methyltestosterone | 第三位夥伴出現後，仍可查 venlafaxine [16645534](https://pubmed.ncbi.nlm.nih.gov/16645534/)，不移入直接途徑或產品配對。 |
+| AC27528100 dextromethorphan | 10848718 的給藥途徑不明。未把另一探針的口服途徑或本品的鹽型補入研究。 |
