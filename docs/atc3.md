@@ -3095,3 +3095,13 @@ python scripts/atc3_reading_review.py "$d/triage-114-t03b.json" --cache "$c" --c
 d=docs/architecture/atc3
 python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t03b.json" "$d/t03b-status.json" "$d/t05all-receipts.json" --case-trials --compare-cases
 ```
+
+## t05b
+
+[首批](../src/pharmacy_mcp/data/ddi_batches/20270101-t05a.json)與[第二批](../src/pharmacy_mcp/data/ddi_batches/20270101-t05b.json)連結上節的凍結收件。用 `query_pharmacy` 查 `{"intent":"interaction","query":"ubidecarenone","context":{"partner":"warfarin"}}` 或反查 `warfarin` 和 `coq10`。兩個方向均提示未解條件。新配對可一次帶入隨機試驗及一篇病例，須以試驗為主、來源相異、訊號列出雙方且有追查步驟。病例無法單獨通過這個入口。
+
+[AC40042100](architecture/atc3/identity-114.json) 依 [9621803](https://pubmed.ncbi.nlm.nih.gov/9621803/) 核對 ubidecarenone 和 coenzyme Q10 名稱，[41261512](https://pubmed.ncbi.nlm.nih.gov/41261512/) 核對縮寫。僅適用成分名稱，未逐篇證實氧化還原型態或台灣品項。另查 [10220205](https://pubmed.ncbi.nlm.nih.gov/10220205/) 的可調量 insulin 試驗，不指定胰島素種類。Doxorubicin 與 insulin 各計一位。Warfarin、fenofibrate 兩組未決。[17950797](https://pubmed.ncbi.nlm.nih.gov/17950797/) 的 simvastatin 為加藥研究，[9816194](https://pubmed.ncbi.nlm.nih.gov/9816194/) 的 lovastatin 缺對應隨機對照，均未計分。
+
+[3899678](https://pubmed.ncbi.nlm.nih.gov/3899678/) 分開記錄 smectite 與 diazepam、phenylbutazone。前者峰值降至對照的 91%，達峰時間延長的百分比定義待查，未核礦物型態。[7066165](https://pubmed.ncbi.nlm.nih.gov/7066165/) 分開 activated dimethicone 與制酸複方。[34854403](https://pubmed.ncbi.nlm.nih.gov/34854403/) 的兩個加藥臂共用 methylcobalamin 組，不能將分母加總。
+
+[進度](architecture/atc3/progress-114-t05b.json)從 329 到 330 席有至少一位，至少三位維持 305/459（66.45%），其中 194 席原欄位相符，距 414 差 109。436 名稱中 309 有至少一位，284 有至少三位，另列高風險 10/10。[154 席待查](architecture/atc3/triage-114-t05b.json)中 12 席差一位、13 席差兩位、129 席差三位。[台灣品項](architecture/atc3/product-114-t05b-review.json)仍有 44 席三項核對，排除未決後 38 席。[跨批](architecture/atc3/sweep-114-t05b.json)3,271 頁共 46,624 筆，31,154 篇中 227 篇版本差異維持隔離。[新增 15 筆線索](architecture/atc3/reading-changes-t05b.json)待分流。[出版狀態](architecture/atc3/t05b-status.json)1,219 篇收件未直接命中警示，[1,300 對](architecture/audits/ddi-20270101-actions-t05b.json)中保留 61 組訊號及九組終點。用 `python scripts/atc3_product_evidence.py study-delta --batch t05b` 查差異。

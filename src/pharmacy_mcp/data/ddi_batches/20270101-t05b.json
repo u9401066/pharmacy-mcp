@@ -1,0 +1,472 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t05b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t05-fen": {
+      "query": "(coenzyme-Q10[tiab] OR CoQ10[tiab] OR ubiquinone[tiab] OR ubidecarenone[tiab]) AND (fenofibrate[tiab] OR doxorubicin[tiab] OR epirubicin[tiab] OR daunorubicin[tiab] OR anthracycline*[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR coadministration[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "37270716",
+        "24606795",
+        "31855498",
+        "41261512",
+        "10069684",
+        "22544232",
+        "12732401",
+        "12428181",
+        "38004479",
+        "16553501",
+        "18487480",
+        "38096523",
+        "32764923",
+        "39703765",
+        "19067734",
+        "27175514",
+        "15817994",
+        "6354099",
+        "12557713",
+        "7752832",
+        "15932792",
+        "6471423",
+        "6742867",
+        "8016986",
+        "3459718",
+        "6624430"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "t05-smea": {
+      "query": "(smectite[tiab] OR diosmectite[tiab] OR smecta[tiab] OR dioctahedral-smectite[tiab]) AND (zinc[tiab] OR metronidazole[tiab] OR tetracycline[tiab] OR ampicillin[tiab] OR ciprofloxacin[tiab] OR norfloxacin[tiab] OR trimethoprim[tiab] OR diazepam[tiab] OR digoxin[tiab] OR paracetamol[tiab] OR acetaminophen[tiab] OR ibuprofen[tiab] OR antacid[tiab] OR ranitidine[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR together[tiab] OR simultaneously[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combination*[tiab] OR interaction*[tiab] OR pretreat*[tiab] OR versus[tiab] OR combined[tiab] OR plus[tiab] OR potentiation[tiab] OR synerg*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "20866047",
+        "29169026",
+        "1783346",
+        "20853827",
+        "42043007",
+        "19883920",
+        "31470282",
+        "30556002",
+        "30561992",
+        "33089977",
+        "3899678",
+        "40790121",
+        "27914349",
+        "18513961"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "t05-dima": {
+      "query": "(dimethicone[tiab] OR dimeticone[tiab] OR polydimethylsiloxane[tiab] OR dimethylpolysiloxane[tiab]) AND (activated-charcoal[tiab] OR charcoal[tiab] OR antacid[tiab] OR metoclopramide[tiab] OR pancreatin[tiab] OR magnesium[tiab] OR bromide[tiab] OR almagate[tiab] OR aluminium[tiab] OR prokinetic[tiab] OR alverine[tiab] OR permethrin[tiab] OR ivermectin[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR together[tiab] OR simultaneously[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combination*[tiab] OR interaction*[tiab] OR pretreat*[tiab] OR versus[tiab] OR combined[tiab] OR plus[tiab] OR potentiation[tiab] OR synerg*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "23548062",
+        "35652936",
+        "24376027",
+        "39810867",
+        "30404345",
+        "36601891",
+        "39054602",
+        "35025196",
+        "33459014",
+        "40703042",
+        "32388288",
+        "41105476",
+        "29253584",
+        "18339393",
+        "36671976",
+        "41584442",
+        "15963520",
+        "22655012",
+        "22043937",
+        "24504688",
+        "331714",
+        "29855553",
+        "33297128",
+        "24468351",
+        "16820159",
+        "26135325",
+        "21656161",
+        "7066165",
+        "35731779",
+        "34209790",
+        "31462674",
+        "29448653",
+        "33868611",
+        "25162097",
+        "41258179",
+        "8354045",
+        "19245446",
+        "41533534",
+        "41874806",
+        "36342693",
+        "14333699",
+        "421811",
+        "8472526",
+        "36607610",
+        "31261827"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "t05-vitaa": {
+      "query": "(mecobalamin[tiab] OR methylcobalamin[tiab]) AND (pregabalin[tiab] OR gabapentin[tiab] OR carbamazepine[tiab] OR metformin[tiab] OR alpha-lipoic[tiab] OR thiamine[tiab] OR pyridoxine[tiab] OR benfotiamine[tiab] OR folic-acid[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR together[tiab] OR simultaneously[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combination*[tiab] OR interaction*[tiab] OR pretreat*[tiab] OR versus[tiab] OR combined[tiab] OR plus[tiab] OR potentiation[tiab] OR synerg*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "32332636",
+        "27916242",
+        "27689109",
+        "41361445",
+        "36057827",
+        "9427140",
+        "36900769",
+        "21216507",
+        "23354008",
+        "27338068",
+        "29408383",
+        "31787369",
+        "23279193",
+        "38344613",
+        "34854403",
+        "36420369",
+        "27693961",
+        "41628209",
+        "9125735",
+        "18781288",
+        "38287840",
+        "12021520",
+        "17109579",
+        "39297877",
+        "42023257",
+        "42255658",
+        "18042476",
+        "24753654",
+        "11981084",
+        "28096757",
+        "32410665",
+        "17425871",
+        "24047671",
+        "23761981",
+        "38833779",
+        "36826317",
+        "23218892",
+        "42438661",
+        "23181238",
+        "25506182",
+        "39507605"
+      ],
+      "total": 41,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "18487480": {
+      "pmid": "18487480",
+      "title": "Hemodynamic effects of fenofibrate and coenzyme Q10 in type 2 diabetic subjects with left ventricular diastolic dysfunction.",
+      "year": "2008",
+      "doi": "10.2337/dc08-0118",
+      "abstract_sha256": "6a73a80b043596d9aafeeab7aae8dbc5d86ef21160545b1bb5b9bf1ee8e0ae08",
+      "pmcid": "PMC2494652"
+    },
+    "3899678": {
+      "pmid": "3899678",
+      "title": "Interactions between smectite, a mucus stabilizer, and acidic and basic drugs. In vitro and in vivo studies.",
+      "year": "1985",
+      "doi": "10.1007/BF00544074",
+      "abstract_sha256": "93d31b12facf133d027ee80d760b2a205883ff6fcada3d2cf66fdb4f10d26d19"
+    },
+    "7066165": {
+      "pmid": "7066165",
+      "title": "The effect of activated dimethicone and a proprietary antacid preparation containing this agent on the absorption of phenytoin.",
+      "year": "1982",
+      "doi": "10.1111/j.1365-2125.1982.tb01411.x",
+      "abstract_sha256": "0c34b5f31a4c3bb43b7ce85b56364253f2b35ea855f2a5324f1aa503335dd8b9",
+      "pmcid": "PMC1402039"
+    },
+    "34854403": {
+      "pmid": "34854403",
+      "title": "A randomized comparative study of methylcobalamin, methylcobalamin plus pregabalin and methylcobalamin plus duloxetine in patients of painful diabetic neuropathy.",
+      "year": "2021",
+      "doi": "10.4103/ijp.ijp_1159_20",
+      "abstract_sha256": "14944527b50d179b4fd84991c79bd007d4f9e943ba54b26d6e43cc0526ce27ce",
+      "pmcid": "PMC8641739"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "摘要及原文離散值不同，動態監測人數少於完成數。",
+        "next_step": "逐欄核對表四、各組人數、離散值定義及勘誤。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "18487480": "24 小時收縮壓變化均為 −3.4 mmHg。摘要 ±0.09，PMC2494652 結果 ABP and HR 段 ±0.9。"
+        },
+        "variables": [
+          "source_section",
+          "dispersion",
+          "analysis_set"
+        ],
+        "uncertainty": "兩個來源的離散值相差十倍。未核原表前不換算信賴區間，前臂血流試驗不能補值。"
+      },
+      "pair": [
+        "coenzyme q10",
+        "fenofibrate"
+      ],
+      "searches": [
+        "t05-fen"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "coenzyme q10": "200 mg/day",
+              "fenofibrate": "160 mg/day"
+            },
+            "combination": "CoQ10 200 mg/day 和 fenofibrate 160 mg/day",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "18487480",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "ambulatory blood pressure and left ventricular diastolic function after six months",
+          "direction": "mixed",
+          "observation": "24 小時收縮壓相對安慰劑 −3.4 mmHg（P=.010），交互項 P=.001。夜間 −5.7±1.5 mmHg（P=.006）。左室舒張功能未見顯著改善。24 小時收縮壓的離散值待核。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 74.0,
+            "months": 6.0,
+            "fenofibrate_mg_day": 160.0,
+            "coq10_mg_day": 200.0,
+            "sbp_change_mmhg": -3.4,
+            "sbp_p": 0.01,
+            "interaction_p": 0.001,
+            "night_sbp_change_mmhg": -5.7,
+            "night_p": 0.006
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "smectite",
+        "diazepam"
+      ],
+      "searches": [
+        "t05-smea"
+      ],
+      "findings": [
+        {
+          "pmid": "3899678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "peak concentration and time to peak after oral dosing with smectite",
+          "direction": "mixed",
+          "observation": "峰值降至對照的 91%，達峰時間原文為 prolonged by 153%，不能判定是延長量或相對時間。",
+          "pathways": [],
+          "measurements": {
+            "cmax_pct_control": 91.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "smectite",
+        "phenylbutazone"
+      ],
+      "searches": [
+        "t05-smea"
+      ],
+      "findings": [
+        {
+          "pmid": "3899678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pharmacokinetics after oral dosing with smectite",
+          "direction": "reported",
+          "observation": "摘要稱藥動學未見實質改變，未提供效應量、區間或等效界值。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "activated dimethicone",
+        "phenytoin sodium"
+      ],
+      "searches": [
+        "t05-dima"
+      ],
+      "findings": [
+        {
+          "pmid": "7066165",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "phenytoin bioavailability with activated dimethicone",
+          "direction": "reported",
+          "observation": "六名男性，作者未見 activated dimethicone 改變人體生體可用率。另用 Asilone 複方時五人下降，三人降幅超過 30%，整體未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "asilone_decreased_n": 5.0,
+            "asilone_over_30_pct_n": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pregabalin",
+        "methylcobalamin"
+      ],
+      "searches": [
+        "t05-vitaa"
+      ],
+      "findings": [
+        {
+          "pmid": "34854403",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "pain scale reduction in painful diabetic neuropathy with added pregabalin",
+          "direction": "reported",
+          "observation": "疼痛視覺類比評分下降，合用 3.82±0.05，單用 0.58±0.14。",
+          "pathways": [],
+          "measurements": {
+            "total": 100.0,
+            "weeks": 12.0,
+            "vas_reduction": 3.82,
+            "shared_control_reduction": 0.58
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "duloxetine",
+        "methylcobalamin"
+      ],
+      "searches": [
+        "t05-vitaa"
+      ],
+      "findings": [
+        {
+          "pmid": "34854403",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "pain scale reduction in painful diabetic neuropathy with added duloxetine",
+          "direction": "reported",
+          "observation": "疼痛視覺類比評分下降，合用 4.17±0.48，單用 0.58±0.14。",
+          "pathways": [],
+          "measurements": {
+            "total": 100.0,
+            "weeks": 12.0,
+            "vas_reduction": 4.17,
+            "shared_control_reduction": 0.58
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "diazepam",
+        "smectite"
+      ],
+      "pmid": "3899678",
+      "endpoint": "peak concentration and time to peak after oral dosing with smectite",
+      "locator": "abstract",
+      "source_sha256": "93d31b12facf133d027ee80d760b2a205883ff6fcada3d2cf66fdb4f10d26d19",
+      "index_drug": "diazepam",
+      "measured_entity": "parent",
+      "population": "健康人分別口服單藥或與 smectite 同用。",
+      "limits": "離體吸附實驗與人體結果分開。未核礦物型態，不推定為台灣 dioctahedral smectite 或延伸其他藥物。"
+    },
+    {
+      "pair": [
+        "phenylbutazone",
+        "smectite"
+      ],
+      "pmid": "3899678",
+      "endpoint": "pharmacokinetics after oral dosing with smectite",
+      "locator": "abstract",
+      "source_sha256": "93d31b12facf133d027ee80d760b2a205883ff6fcada3d2cf66fdb4f10d26d19",
+      "index_drug": "phenylbutazone",
+      "measured_entity": "parent",
+      "population": "健康人分別口服單藥或與 smectite 同用。",
+      "limits": "離體吸附實驗與人體結果分開。未核礦物型態，不推定為台灣 dioctahedral smectite 或延伸其他藥物。"
+    },
+    {
+      "pair": [
+        "activated dimethicone",
+        "phenytoin sodium"
+      ],
+      "pmid": "7066165",
+      "endpoint": "phenytoin bioavailability with activated dimethicone",
+      "locator": "abstract",
+      "source_sha256": "0c34b5f31a4c3bb43b7ce85b56364253f2b35ea855f2a5324f1aa503335dd8b9",
+      "index_drug": "phenytoin sodium",
+      "measured_entity": "parent",
+      "population": "健康男性，phenytoin sodium 單用、加活化製劑或加含該成分的制酸複方。",
+      "limits": "複方結果不能歸因單一成分，不併入一般 dimethicone。離體結果不取代人體比較。"
+    },
+    {
+      "pair": [
+        "methylcobalamin",
+        "pregabalin"
+      ],
+      "pmid": "34854403",
+      "endpoint": "pain scale reduction in painful diabetic neuropathy with added pregabalin",
+      "locator": "abstract",
+      "source_sha256": "14944527b50d179b4fd84991c79bd007d4f9e943ba54b26d6e43cc0526ce27ce",
+      "index_drug": "methylcobalamin",
+      "measured_entity": "physiologic_response",
+      "population": "糖尿病疼痛性神經病變，開放隨機三組，methylcobalamin 單用或分別加 pregabalin 或 duloxetine。",
+      "limits": "PMC8641739 的三組入組數 32/34/34，完成數 26/29/29。共用對照，缺加用藥各自單方組，不能相加或推定協同。"
+    },
+    {
+      "pair": [
+        "duloxetine",
+        "methylcobalamin"
+      ],
+      "pmid": "34854403",
+      "endpoint": "pain scale reduction in painful diabetic neuropathy with added duloxetine",
+      "locator": "abstract",
+      "source_sha256": "14944527b50d179b4fd84991c79bd007d4f9e943ba54b26d6e43cc0526ce27ce",
+      "index_drug": "methylcobalamin",
+      "measured_entity": "physiologic_response",
+      "population": "糖尿病疼痛性神經病變，開放隨機三組，methylcobalamin 單用或分別加 pregabalin 或 duloxetine。",
+      "limits": "PMC8641739 的三組入組數 32/34/34，完成數 26/29/29。共用對照，缺加用藥各自單方組，不能相加或推定協同。"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "fenofibrate"
+      ],
+      "pmid": "18487480",
+      "endpoint": "ambulatory blood pressure and left ventricular diastolic function after six months",
+      "locator": "abstract",
+      "source_sha256": "6a73a80b043596d9aafeeab7aae8dbc5d86ef21160545b1bb5b9bf1ee8e0ae08",
+      "index_drug": "fenofibrate",
+      "measured_entity": "physiologic_response",
+      "population": "第二型糖尿病且左室舒張功能異常者，雙盲四組隨機。",
+      "limits": "PMC2494652 結果稱 69 人完成，八人拒絕監測、七人讀值不足。不可用入組總數推定各組分析人數。"
+    }
+  ]
+}

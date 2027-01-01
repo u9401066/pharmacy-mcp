@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t03b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t05b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1289 and result["counts"] == {"endpoint": 9, "signal": 59}
+    assert result["pairs"] == 1300 and result["counts"] == {"endpoint": 9, "signal": 61}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 59,
+        "search_history": 61,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4832,3 +4832,59 @@ def test_t03_salt_requires_an_exact_reviewed_source_and_conflicts_remain_open():
         ("darbepoetin alfa", "iron sucrose"),
     ]:
         assert lookup(drug, partner=other)["resolution"] == "add_on_only"
+
+
+def test_t05_trial_plus_case_requires_two_distinct_sources_and_a_bound_signal():
+    raw = json.loads(read_batch("ddi_batches/20270101-t05a.json"))
+    decision = raw["decisions"][0]
+    assert EvidenceBatch.model_validate(raw).decisions[0].is_trial_with_case()
+    trial, case = decision["findings"]
+    for change in [
+        {"findings": [case, trial]},
+        {"findings": [trial, {**case, "pmid": trial["pmid"]}]},
+        {"findings": [{**trial, "design": "observational"}, case]},
+        {"findings": [trial, {**case, "pathways": ["CYP3A4"]}]},
+        {"signal": None},
+        {"follow_up": None},
+        {"signal": {**decision["signal"], "contexts": {trial["pmid"]: "缺病例"}}},
+    ]:
+        with pytest.raises(ValueError, match="requires its own original study"):
+            EvidenceBatch.model_validate(
+                {**raw, "decisions": [{**decision, **change}, *raw["decisions"][1:]]}
+            )
+
+
+@pytest.mark.asyncio
+async def test_t05_coq10_keeps_case_and_trial_context_separate_in_both_directions():
+    harness = PharmacyHarness()
+    for drug, partner in [("ubidecarenone", "warfarin"), ("warfarin", "coq10")]:
+        reply = await harness.query(
+            drug, intent="interaction", context={"partner": partner}
+        )
+        page = reply.data["provider_results"]["ddi-evidence"]
+        assert reply.status == "partial" and page["uncertainty"] == "unresolved"
+        assert any("ubiquinol" in w for w in reply.warnings)
+        assert any("INR" in w for w in reply.warnings)
+        (claim,) = page["claims"]
+        assert set(claim["signals"][0]["contexts"]) == {"12772396", "9621803"}
+        by_id = {s["pmid"]: s for s in claim["studies"]}
+        assert by_id["9621803"]["relation"] == "case_signal"
+        assert by_id["12772396"]["measurements"]["weekly_mg"] == 36.5
+        if partner == "coq10":
+            assert any("41261512" in s.title for s in reply.sources)
+    assert not lookup("ubiquinol", partner="warfarin")["claims"]
+    assert not lookup("dimethicone", partner="phenytoin sodium")["claims"]
+    assert not lookup("diosmectite", partner="diazepam")["claims"]
+    assert not lookup("human insulin", partner="coq10")["claims"]
+    assert (
+        lookup("methylcobalamin", partner="duloxetine")["resolution"] == "add_on_only"
+    )
+    page = lookup("coq10", partner="fenofibrate")
+    assert page["uncertainty"] == "unresolved"
+    context = page["claims"][0]["signals"][0]["contexts"]["18487480"]
+    assert "±0.09" in context and "±0.9" in context
+    assert lookup("coq10", partner="simvastatin")["resolution"] == "add_on_only"
+    graph = load_graph.__wrapped__("20270101-t05b")
+    assert graph.reviewed_name("coq10")["target"] == "coenzyme q10"
+    graph.reports["research"]["9621803"]["abstract_sha256"] = "0" * 64
+    assert not graph.reviewed_name("coq10")

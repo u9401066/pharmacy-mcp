@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "d0bcb22e48a8303559d0c8ba69aad83da86c7f042a9ad480a8b1f766455fd923",
+  "snapshot": "01d19050d364f7aa03d8f90a7d69290354c88afc0c0fbdc3a11c8c9f82f0970a",
+  "records": {
+    "L01D-1": {
+      "name": "DOXORUBICIN",
+      "code": "BC22712221",
+      "ingredient": "DOXORUBICIN HCL 2 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022712號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022712號",
+          "sha256": "2a0c2a7f3d68eabdd8589752b0ced2a3febf26664ef1e736a35335062b97dcbc",
+          "observed": "2026-12-31T17:12:45.747338+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022712%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "paclitaxel",
+              "verapamil"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "ee0397c5507ae3aa4a78a0d260505041518078bc6130e935df6f947e6fe808c7",
+            "3": "59c802871300325166d04808ee36e231b106ef70cf2dc3032e97677736175d61",
+            "7": "ac36eb0e68de591f25b5bc4d72aa48fee668a1a74ec775aef063ac07fa7398e0",
+            "11": "68b88b33b0ef6cbe46186e2b0a6cc188c904d13d2a876dd823d7c66c1127d1d7"
+          },
+          "hits": [
+            "paclitaxel",
+            "verapamil"
+          ]
+        }
+      ]
+    }
+  }
+}

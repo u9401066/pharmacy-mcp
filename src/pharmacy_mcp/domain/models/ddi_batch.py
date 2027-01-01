@@ -626,6 +626,23 @@ class Decision(StrictRecord):
     lead_pmids: list[PMID] = Field(default_factory=list)
     new: bool = False
 
+    def is_trial_with_case(self) -> bool:
+        """Keep a newly reviewed trial and its conflicting case in one atomic decision."""
+        if len(self.findings) != 2 or not self.signal or not self.follow_up:
+            return False
+        trial, case = self.findings
+        return (
+            trial.design == "randomized_trial"
+            and trial.relation == "primary_source"
+            and case.design == "case_report"
+            and case.relation == "case_signal"
+            and not case.pathways
+            and trial.pmid != case.pmid
+            and self.signal.kind in {"context_difference", "discordant_results"}
+            and set(self.signal.contexts) == {trial.pmid, case.pmid}
+            and self.follow_up.scope == "signal"
+        )
+
 
 class HistoricalComparison(StrictRecord):
     """Study-specific route and comparator references from the full text."""
@@ -740,9 +757,13 @@ class EvidenceBatch(StrictRecord):
             hits = {p for k in decision.searches for p in self.searches[k].pmids}
             if set(decision.lead_pmids) - hits:
                 raise ValueError("Lead is absent from search results")
-            if decision.new and (
-                len(decision.findings) != 1
-                or decision.findings[0].relation != "primary_source"
+            if (
+                decision.new
+                and not decision.is_trial_with_case()
+                and (
+                    len(decision.findings) != 1
+                    or decision.findings[0].relation != "primary_source"
+                )
             ):
                 raise ValueError("A new graph edge requires its own original study")
             if decision.signal:

@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t05b
+
+[305/459，差 109](../docs/atc3.md#t05b)。接 t05b progress、triage、product、sweep、status、t05bresult、t05baudit。t06 以 t04-screen 比較 t03b 至 t05b，15 個新增線索包含兩個 CoQ10 自我配對。C01E-1 新增待查，用 t05-war 追病例，另核 t07-cofac 的 L-carnitine 分組。
+
 ## 2027-01-01 t05
 
 [305/459，差 109](../docs/atc3.md#t05)。t05all-receipts 和 t05all-preflight 已凍結，尚未計入 sweep。沿用 t03b progress、triage、product、sweep、status、t03bresult、t03baudit 與 t04-screen。下輪從 t05a、t05b 和證據 2027.1.1.57 開始，將 t05all 一次併入。查 CoQ10 的製劑與氧化還原型態，分開 9621803 個案與 12772396 調劑試驗、18487480 兩個離散值與 12732401 前臂反應。41261512 僅六人完成 300 mg/day。3899678 不能推定特定 smectite，7066165 活化製劑不同。

@@ -363,3 +363,39 @@ def test_t05_shared_terms_do_not_establish_administration_or_resolve_conflicts()
             if i["pmid"] == "18487480"
         )
         assert "-3.4 +/- 0.09 mmHg" in article["abstract"]
+
+
+def test_t05b_source_spelling_and_conditions_are_not_extra_partners():
+    preflight = D / "t05all-preflight.json"
+    gate = read(preflight)
+    for tag in ("t05a", "t05b"):
+        batch = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json")
+        for decision in batch["decisions"]:
+            M["check_selection"](gate, decision)
+    change = read(D / "progress-114-t05b.json")
+    assert change["counts"]["seats"]["after"] == {"at_least_1": 330, "at_least_3": 305}
+    evidence = change["evidence"]["UBIDECARENONE"]
+    assert evidence["after"] == {"doxorubicin": ["41261512"], "insulin": ["10220205"]}
+    assert set(evidence["held"]) == {"warfarin", "fenofibrate"}
+    match = evidence["name_match"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        hits = Path(folder) / "hits"
+        for source, term, pid, digest in [
+            (
+                "t05-war",
+                match["abstract_term"],
+                match["pmid"],
+                match["abstract_sha256"],
+            ),
+            (
+                "t05-coqa",
+                match["synonym"],
+                match["synonym_pmid"],
+                match["synonym_sha256"],
+            ),
+        ]:
+            row = next(
+                r for r in read(hits / (source + ".json"))["items"] if r["pmid"] == pid
+            )
+            assert term in row["abstract"].casefold()
+            assert gate["records"][pid]["abstract_sha256"] == digest

@@ -1,0 +1,628 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t05a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t05-war": {
+      "query": "(coenzyme-Q10[tiab] OR CoQ10[tiab] OR ubiquinone[tiab] OR ubidecarenone[tiab]) AND (warfarin[tiab] OR coumarin[tiab] OR acenocoumarol[tiab] OR phenprocoumon[tiab] OR INR[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR coadministration[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "36788244",
+        "15853759",
+        "38431600",
+        "37872943",
+        "9621803",
+        "12772396",
+        "12083489"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "t05-fen": {
+      "query": "(coenzyme-Q10[tiab] OR CoQ10[tiab] OR ubiquinone[tiab] OR ubidecarenone[tiab]) AND (fenofibrate[tiab] OR doxorubicin[tiab] OR epirubicin[tiab] OR daunorubicin[tiab] OR anthracycline*[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR coadministration[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "37270716",
+        "24606795",
+        "31855498",
+        "41261512",
+        "10069684",
+        "22544232",
+        "12732401",
+        "12428181",
+        "38004479",
+        "16553501",
+        "18487480",
+        "38096523",
+        "32764923",
+        "39703765",
+        "19067734",
+        "27175514",
+        "15817994",
+        "6354099",
+        "12557713",
+        "7752832",
+        "15932792",
+        "6471423",
+        "6742867",
+        "8016986",
+        "3459718",
+        "6624430"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "t05-coqa": {
+      "query": "(ubidecarenone[tiab] OR ubiquinone-10[tiab] OR coenzyme-Q10[tiab] OR coenzyme-Q-10[tiab] OR coq10[tiab]) AND (warfarin[tiab] OR simvastatin[tiab] OR atorvastatin[tiab] OR rosuvastatin[tiab] OR pravastatin[tiab] OR lovastatin[tiab] OR amlodipine[tiab] OR enalapril[tiab] OR propranolol[tiab] OR doxorubicin[tiab] OR fenofibrate[tiab] OR metformin[tiab] OR carvedilol[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR together[tiab] OR simultaneously[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combination*[tiab] OR interaction*[tiab] OR pretreat*[tiab] OR versus[tiab] OR combined[tiab] OR plus[tiab] OR potentiation[tiab] OR synerg*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "25262434",
+        "22524173",
+        "24606795",
+        "41810200",
+        "40653112",
+        "37276756",
+        "29997512",
+        "41261512",
+        "7819598",
+        "40281131",
+        "23301875",
+        "29204172",
+        "15853759",
+        "22544232",
+        "18398496",
+        "12732401",
+        "22112743",
+        "24963306",
+        "14695926",
+        "16872244",
+        "23496027",
+        "21827677",
+        "28424622",
+        "23725917",
+        "36139772",
+        "18487480",
+        "21458815",
+        "29081748",
+        "17047594",
+        "23901824",
+        "38096523",
+        "20883926",
+        "27175514",
+        "16219312",
+        "21368390",
+        "39703765",
+        "25545331",
+        "36076607",
+        "37179465",
+        "31929697",
+        "7752830",
+        "23198020",
+        "17005272",
+        "17950797",
+        "9621803",
+        "41261412",
+        "24637217",
+        "34891216",
+        "37092601",
+        "42083350",
+        "16827283",
+        "15821319",
+        "41026176",
+        "11074059",
+        "34879122"
+      ],
+      "total": 66,
+      "warnings": []
+    },
+    "t05-met": {
+      "query": "(coenzyme-Q10[tiab] OR CoQ10[tiab] OR ubiquinone[tiab] OR ubidecarenone[tiab]) AND (metformin[tiab] OR glibenclamide[tiab] OR insulin[tiab] OR glyburide[tiab] OR glipizide[tiab] OR liraglutide[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR coadministration[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "24606795",
+        "37929643",
+        "29454678",
+        "29143180",
+        "22113535",
+        "29158991",
+        "12653178",
+        "18296637",
+        "35241098",
+        "23789288",
+        "11720477",
+        "37363571",
+        "29936921",
+        "35703918",
+        "30202998",
+        "30505329",
+        "11868053",
+        "30135309",
+        "15469864",
+        "33639866",
+        "34574891",
+        "15784031",
+        "26255546",
+        "30273493",
+        "31924223",
+        "26239051",
+        "42806611",
+        "21703546",
+        "9628277",
+        "41863544",
+        "23452916",
+        "22887051",
+        "42846278",
+        "34061009",
+        "10204818",
+        "32899227",
+        "36798307",
+        "32768950",
+        "18803943",
+        "35123869",
+        "10220205",
+        "29421772",
+        "8591701",
+        "26385228",
+        "33307660",
+        "29933718",
+        "36192751",
+        "30251010",
+        "28949260",
+        "11733109",
+        "31929697",
+        "27657997",
+        "27339779",
+        "29111905",
+        "27171014"
+      ],
+      "total": 102,
+      "warnings": []
+    },
+    "t05-sim": {
+      "query": "(coenzyme-Q10[tiab] OR CoQ10[tiab] OR ubiquinone[tiab] OR ubidecarenone[tiab]) AND (simvastatin[tiab] OR atorvastatin[tiab] OR lovastatin[tiab] OR rosuvastatin[tiab] OR fluvastatin[tiab] OR pravastatin[tiab] OR statin-induced[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR coadministration[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "33046789",
+        "15721028",
+        "24278816",
+        "29997512",
+        "30273493",
+        "7819598",
+        "27353847",
+        "15210526",
+        "25545331",
+        "36139772",
+        "17341532",
+        "8254097",
+        "10069684",
+        "30299473",
+        "38774208",
+        "25627869",
+        "28697789",
+        "27294339",
+        "9816194",
+        "28424622",
+        "29257754",
+        "17473378",
+        "22112743",
+        "23301875",
+        "16003294",
+        "8463436",
+        "15942122",
+        "14695926",
+        "35395704",
+        "17192694",
+        "30389229",
+        "31030614",
+        "21827677",
+        "16906597",
+        "19424852",
+        "16872244",
+        "15816994",
+        "19778232",
+        "20884007",
+        "23725917",
+        "40303613",
+        "12956408",
+        "18753726",
+        "23496027",
+        "24038561",
+        "29204172",
+        "20226997",
+        "14695927",
+        "9247729",
+        "8241693",
+        "17957184",
+        "26429200",
+        "18037572",
+        "21458815",
+        "11291836"
+      ],
+      "total": 107,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "12772396": {
+      "pmid": "12772396",
+      "title": "[Effect of Coenzyme Q10 and Ginkgo biloba on warfarin dosage in patients on long-term warfarin treatment. A randomized, double-blind, placebo-controlled cross-over trial].",
+      "year": "2003",
+      "doi": null,
+      "abstract_sha256": "c763bcaaca3b76eea8d9e74920a7bd719cde95b720d8e45492eb274d74425093"
+    },
+    "9621803": {
+      "pmid": "9621803",
+      "title": "[Interaction between warfarin and coenzyme Q10].",
+      "year": "1998",
+      "doi": null,
+      "abstract_sha256": "510d412753fc2f3ff7e974beda97125c6112e530d6379145495e56fa01adb498"
+    },
+    "12732401": {
+      "pmid": "12732401",
+      "title": "Combined effect of coenzyme Q10 and fenofibrate on forearm microcirculatory function in type 2 diabetes.",
+      "year": "2003",
+      "doi": "10.1016/s0021-9150(02)00417-3",
+      "abstract_sha256": "c33505b4e238cee23645bab37653915dea2313abcf277add874947ee805ef668"
+    },
+    "41261512": {
+      "pmid": "41261512",
+      "title": "Phase I Randomized, Placebo-Controlled, Cross-Over Dose-Finding Study of Coenzyme Q10 on Doxorubicin Pharmacokinetics during Breast Cancer Treatment.",
+      "year": "2025",
+      "doi": "10.1177/15347354251388014",
+      "abstract_sha256": "7a5e58eb7add3961ad4beb0d5929667ad5c33b788f4e7af57ed33bac5fbf31f3",
+      "pmcid": "PMC12638730"
+    },
+    "10220205": {
+      "pmid": "10220205",
+      "title": "Impact of ubiquinone (coenzyme Q10) treatment on glycaemic control, insulin requirement and well-being in patients with Type 1 diabetes mellitus.",
+      "year": "1999",
+      "doi": "10.1046/j.1464-5491.1999.00064.x",
+      "abstract_sha256": "a176ccc716142175ea1d5b75ec8c9b6469c113210f50e63815c22fe1dbdbe81f"
+    },
+    "17950797": {
+      "pmid": "17950797",
+      "title": "Effect of coenzyme Q(10) supplementation on simvastatin-induced myalgia.",
+      "year": "2007",
+      "doi": "10.1016/j.amjcard.2007.06.030",
+      "abstract_sha256": "1c71a71caac01055066dc4e702e54e6d9300354ae196d979cb3a00d75a1ad1f1"
+    },
+    "9816194": {
+      "pmid": "9816194",
+      "title": "Phase I study of lovastatin, an inhibitor of the mevalonate pathway, in patients with cancer.",
+      "year": "1996",
+      "doi": null,
+      "abstract_sha256": "29bd7102531bf77523e4f7848e601b731835c1e484e8d86741dc711edce51c1a"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "病例和調劑後平均劑量回答不同問題。",
+        "next_step": "查劑量時序、INR、產品型態、飲食及共同用藥，保留兩種研究設計。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "9621803": "個案使用期間反應下降，停用後恢復。",
+          "12772396": "允許 INR 導向調量的交叉試驗，平均每週劑量未見差異。"
+        },
+        "variables": [
+          "titration",
+          "formulation",
+          "inr_sampling",
+          "individual_response"
+        ],
+        "uncertainty": "病例與試驗的調量及採血條件不一致，尚無法推定個體效應或排除風險。"
+      },
+      "pair": [
+        "coenzyme q10",
+        "warfarin"
+      ],
+      "searches": [
+        "t05-war"
+      ],
+      "findings": [
+        {
+          "pmid": "12772396",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "weekly warfarin dose under INR-guided titration across four-week periods",
+          "direction": "no_significant_change",
+          "observation": "每週幾何平均劑量 CoQ10 期 36.5 mg（95% CI 29.1–45.8），安慰劑期 36.0 mg（28.6–45.1）。作者報告 INR 穩定、劑量未變。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 24.0,
+            "withdrawn": 3.0,
+            "period_weeks": 4.0,
+            "washout_weeks": 2.0,
+            "coq10_mg_day": 100.0,
+            "inr_low": 2.0,
+            "inr_high": 4.0,
+            "weekly_mg": 36.5,
+            "weekly_ci95_low": 29.1,
+            "weekly_ci95_high": 45.8,
+            "placebo_mg": 36.0,
+            "placebo_ci95_low": 28.6,
+            "placebo_ci95_high": 45.1
+          }
+        },
+        {
+          "pmid": "9621803",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "warfarin response during and after CoQ10 use in a single report",
+          "direction": "decreased",
+          "observation": "72 歲女性服 CoQ10 期間對 warfarin 反應減弱，停用後恢復。文中列 Coenzyme Q10 (Ubidecarenone)。",
+          "pathways": [],
+          "measurements": {
+            "n": 1.0,
+            "age_years": 72.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "fenofibrate"
+      ],
+      "searches": [
+        "t05-fen"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "coenzyme q10": "200 mg/day",
+              "fenofibrate": "200 mg/day"
+            },
+            "combination": "各 200 mg/day",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "12732401",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "forearm vasodilator flow response after twelve weeks",
+          "direction": "mixed",
+          "observation": "合用組對 acetylcholine、bradykinin 和 sodium nitroprusside 的前臂血流反應曲線面積改善（P<.05），兩個單用組未見顯著改變。L-NMMA 基礎反應未見顯著改變。",
+          "pathways": [],
+          "measurements": {
+            "total": 80.0,
+            "weeks": 12.0,
+            "fenofibrate_mg_day": 200.0,
+            "coq10_mg_day": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "doxorubicin"
+      ],
+      "searches": [
+        "t05-coqa"
+      ],
+      "findings": [
+        {
+          "pmid": "41261512",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "parent and doxorubicinol pharmacokinetics during chemotherapy",
+          "direction": "reported",
+          "observation": "300 mg/day 組兩種順序各三人，報告未見具臨床意義的藥動交互作用。血清 CoQ10 變化 1.6±0.9 與安慰劑 −0.01±0.3 μg/mL（P=.01），並非 doxorubicin 濃度差。",
+          "pathways": [],
+          "measurements": {
+            "paired_n": 6.0,
+            "sequence_a": 3.0,
+            "sequence_b": 3.0,
+            "coq10_mg_day": 300.0,
+            "discontinued_at_600_mg": 1.0,
+            "coq10_change_ug_ml": 1.6,
+            "placebo_change_ug_ml": -0.01,
+            "coq10_p": 0.01
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "insulin"
+      ],
+      "searches": [
+        "t05-met"
+      ],
+      "findings": [
+        {
+          "pmid": "10220205",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "insulin requirement with self-monitoring and titration in type 1 diabetes",
+          "direction": "no_significant_change",
+          "observation": "平均 insulin 用量 52.1±13.2 與 52.6±21.4 U，每週低血糖 2.0±1.8 與 2.5±2.1 次，未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "total": 34.0,
+            "months": 3.0,
+            "coq10_mg_day": 100.0,
+            "insulin_u_1": 52.1,
+            "insulin_u_2": 52.6,
+            "episodes_week_1": 2.0,
+            "episodes_week_2": 2.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "simvastatin"
+      ],
+      "searches": [
+        "t05-coqa"
+      ],
+      "findings": [
+        {
+          "pmid": "17950797",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "myalgia change and titration tolerance with CoQ10 added to simvastatin",
+          "direction": "no_significant_change",
+          "observation": "肌痛分數改變中位數 6.0 與 2.3（P=.63），耐受 40 mg/day 者 16/22 與 13/22（P=.34）。",
+          "pathways": [],
+          "measurements": {
+            "total": 44.0,
+            "coq10_mg_day": 200.0,
+            "weeks": 12.0,
+            "score_change": 6.0,
+            "placebo_change": 2.3,
+            "p": 0.63,
+            "tolerated": 16.0,
+            "placebo_tolerated": 13.0,
+            "per_arm": 22.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "lovastatin"
+      ],
+      "searches": [
+        "t05-sim"
+      ],
+      "findings": [
+        {
+          "pmid": "9816194",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "myopathy in a dose-escalation oncology trial",
+          "direction": "reported",
+          "observation": "作者描述 ubiquinone 治療後肌病逆轉，並報告預防使用的 56 人群組。",
+          "pathways": [],
+          "measurements": {
+            "study_total": 88.0,
+            "prophylaxis_cohort": 56.0,
+            "days_per_month": 7.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "coenzyme q10",
+        "warfarin"
+      ],
+      "pmid": "12772396",
+      "endpoint": "weekly warfarin dose under INR-guided titration across four-week periods",
+      "locator": "abstract",
+      "source_sha256": "c763bcaaca3b76eea8d9e74920a7bd719cde95b720d8e45492eb274d74425093",
+      "index_drug": "warfarin",
+      "measured_entity": "physiologic_response",
+      "population": "長期穩定服 warfarin 門診者，雙盲隨機交叉，各期四週、洗脫兩週，依 INR 2–4 調劑。",
+      "limits": "Ginkgo biloba 另一期。不能由調劑後 INR 推論固定劑量下的反應。區間為各期平均值，不是配對差值。"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "fenofibrate"
+      ],
+      "pmid": "12732401",
+      "endpoint": "forearm vasodilator flow response after twelve weeks",
+      "locator": "abstract",
+      "source_sha256": "c33505b4e238cee23645bab37653915dea2313abcf277add874947ee805ef668",
+      "index_drug": "fenofibrate",
+      "measured_entity": "physiologic_response",
+      "population": "血脂異常第二型糖尿病患者，隨機四組，含安慰劑。",
+      "limits": "血流曲線不是藥物暴露量。未核交互項，不能由各組顯著性差異推定協同作用。PPAR 與一氧化氮為假說。"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "doxorubicin"
+      ],
+      "pmid": "41261512",
+      "endpoint": "parent and doxorubicinol pharmacokinetics during chemotherapy",
+      "locator": "abstract",
+      "source_sha256": "7a5e58eb7add3961ad4beb0d5929667ad5c33b788f4e7af57ed33bac5fbf31f3",
+      "index_drug": "doxorubicin",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "doxorubicinol",
+      "population": "乳癌第一期試驗，doxorubicin 加 cyclophosphamide 療程，隨機安慰劑交叉。",
+      "limits": "600 mg/day 一人因依從性不足中止。小樣本及化療週期差異，未證等效、高劑量安全或心臟保護。"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "insulin"
+      ],
+      "pmid": "10220205",
+      "endpoint": "insulin requirement with self-monitoring and titration in type 1 diabetes",
+      "locator": "abstract",
+      "source_sha256": "a176ccc716142175ea1d5b75ec8c9b6469c113210f50e63815c22fe1dbdbe81f",
+      "index_drug": "insulin",
+      "measured_entity": "physiologic_response",
+      "population": "34 名第一型糖尿病患者，ubiquinone 100 mg/day 或安慰劑，雙盲隨機三個月。",
+      "limits": "依居家血糖和低血糖經驗調整 insulin。按摘要順序列值，未核特定胰島素種類，不能推及固定劑量或排除低血糖。"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "simvastatin"
+      ],
+      "pmid": "17950797",
+      "endpoint": "myalgia change and titration tolerance with CoQ10 added to simvastatin",
+      "locator": "abstract",
+      "source_sha256": "1c71a71caac01055066dc4e702e54e6d9300354ae196d979cb3a00d75a1ad1f1",
+      "index_drug": "simvastatin",
+      "measured_entity": "physiologic_response",
+      "population": "既往 statin 肌痛者，隨機加 CoQ10 或安慰劑。Simvastatin 從 10 mg/day 每四週按耐受性遞增至最多 40 mg/day。",
+      "limits": "可減量或停藥。未設 CoQ10 單用組，不能由耐受度估交互項，未確認氧化還原型態。"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "lovastatin"
+      ],
+      "pmid": "9816194",
+      "endpoint": "myopathy in a dose-escalation oncology trial",
+      "locator": "abstract",
+      "source_sha256": "29bd7102531bf77523e4f7848e601b731835c1e484e8d86741dc711edce51c1a",
+      "index_drug": "lovastatin",
+      "measured_entity": "physiologic_response",
+      "population": "實體瘤患者第一期試驗，lovastatin 逐步增量，每月七天。",
+      "limits": "無對應隨機對照及各劑量分母，不推定預防效果或外推一般降脂治療。"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "warfarin"
+      ],
+      "pmid": "9621803",
+      "endpoint": "warfarin response during and after CoQ10 use in a single report",
+      "locator": "abstract",
+      "source_sha256": "510d412753fc2f3ff7e974beda97125c6112e530d6379145495e56fa01adb498",
+      "index_drug": "warfarin",
+      "measured_entity": "physiologic_response",
+      "population": "個案報告。未列各時點劑量與 INR。",
+      "limits": "與維生素 K 結構相似僅為作者解釋假說，未證實機制。無獨立對照，不能估發生率。"
+    }
+  ]
+}

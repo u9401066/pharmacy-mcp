@@ -387,6 +387,23 @@ REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]
         },
         {"N04A-1": ("AC395971G0", "衛署藥製字第039597號", "錠劑")},
     ),
+    (
+        "20270101-t05b",
+        {
+            "basis": "registry_spelling",
+            "term": "ubidecarenone",
+            "registered": "UBIDECARENONE",
+            "target": "coenzyme q10",
+            "pmid": "9621803",
+            "abstract_sha256": "510d412753fc2f3ff7e974beda97125c6112e530d6379145495e56fa01adb498",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+            "abstract_term": "coenzyme q10 (ubidecarenone)",
+            "synonym": "coq10",
+            "synonym_pmid": "41261512",
+            "synonym_sha256": "7a5e58eb7add3961ad4beb0d5929667ad5c33b788f4e7af57ed33bac5fbf31f3",
+        },
+        {"C01E-1": ("AC40042100", "衛署藥製字第040042號", "糖衣錠")},
+    ),
 ]
 
 
@@ -701,7 +718,10 @@ class DDIGraph:
         if phrase := match.get("abstract_term"):
             # The reviewed abstract is hash-bound below. This spelling change
             # applies to that literal only and never strips salts from a query.
-            if (
+            if match["target"] == "coenzyme q10":
+                if phrase != f"{match['target']} ({match['term']})":
+                    return None
+            elif (
                 phrase.replace("iron(iii)-hydroxide", "iron(iii) hydroxide")
                 != match["target"]
             ):

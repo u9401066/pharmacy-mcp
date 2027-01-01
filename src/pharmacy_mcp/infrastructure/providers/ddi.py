@@ -34,6 +34,20 @@ from pharmacy_mcp.infrastructure.storage.tw_profile_archive import (
 LAYER_BATCH = "20261214-revisit"
 
 
+COQ_STUDIES = frozenset(
+    {
+        "9621803",
+        "12772396",
+        "12732401",
+        "18487480",
+        "41261512",
+        "10220205",
+        "17950797",
+        "9816194",
+    }
+)
+
+
 @lru_cache(maxsize=3)
 def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIGraph:
     """Bind the frozen supplemental layers to the exact prefix they audited."""
@@ -210,6 +224,29 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     ):
         warnings.append(
             "AC46166100 的健保 B03AB04 與藥證 B03AB05 有差異，僅核對成分名稱。"
+        )
+    if pmids & COQ_STUDIES or any(
+        (page.get(field) or {}).get("target") == "coenzyme q10"
+        for field in ("name_match", "partner_name_match")
+    ):
+        warnings.append(
+            "CoQ10 僅核對成分名稱，未逐篇確認氧化還原型態、強度或產品。不可將 ubiquinol 或內源性濃度視為相同用藥。"
+        )
+    if "18487480" in pmids:
+        warnings.append(
+            "24 小時收縮壓的摘要與正文分別列 ±0.09 和 ±0.9，待核表四。暫停換算信賴區間。"
+        )
+    if "12772396" in pmids:
+        warnings.append(
+            "試驗允許依 INR 調整 warfarin，不能排除個案反應下降或推定固定劑量安全。"
+        )
+    if "3899678" in pmids:
+        warnings.append(
+            "Smectite 未確認為台灣 dioctahedral smectite。達峰時間延長的百分比定義待查。"
+        )
+    if "7066165" in pmids:
+        warnings.append(
+            "Activated dimethicone 與 Asilone 複方分列，不能歸因到一般 dimethicone。"
         )
     if "17691587" in pmids:
         warnings.append(
@@ -1333,6 +1370,21 @@ class DDIEvidenceProvider:
                         version=match["section_sha256"],
                     )
                 )
+            synonym = match.get("synonym_pmid")
+            if (
+                synonym
+                and match.get("term") == match.get("synonym")
+                and synonym not in data["research"]
+            ):
+                paper = graph.reports["research"][synonym]
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=f"{paper['title']} · PMID {synonym}",
+                        uri=paper["url"],
+                        version=match["synonym_sha256"],
+                    )
+                )
             if match["pmid"] not in data["research"]:
                 paper = graph.reports["research"][match["pmid"]]
                 sources.append(
@@ -1644,7 +1696,8 @@ class DDIEvidenceProvider:
                 (data.get(k) or {}).get("abstract_term")
                 for k in ("name_match", "partner_name_match")
             )
-            or {"17723081", "17691587"} & data["research"].keys()
+            or COQ_STUDIES.intersection(data["research"])
+            or {"17723081", "17691587", "3899678", "7066165"} & data["research"].keys()
             or component_controls
             or historical
             or data["open_questions"]
