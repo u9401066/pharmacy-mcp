@@ -1,0 +1,135 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s55b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s55-rab-1": {
+      "query": "(inactivated-rabies-vaccine[tiab] OR purified-vero-cell-rabies-vaccine[tiab] OR Rabipur[tiab] OR PCECV[tiab] OR PVRV[tiab]) AND (co-administration[tiab] OR concomitant[tiab] OR simultaneous[tiab] OR concurrently[tiab] OR coadministration[tiab]) AND (encephalitis[tiab] OR influenza[tiab] OR meningococcal[tiab] OR hepatitis[tiab] OR yellow-fever[tiab] OR typhoid[tiab] OR vaccination[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "24873986",
+        "33504524",
+        "18048461",
+        "38478634",
+        "26005163",
+        "18191971",
+        "8113740",
+        "37011066",
+        "38105138",
+        "31173772",
+        "7906747"
+      ],
+      "total": 11,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38478634": {
+      "pmid": "38478634",
+      "title": "Immunogenicity and Safety of a Purified Vero Rabies Vaccine-Serum Free, Compared With 2 Licensed Vaccines, in a Simulated Rabies Post-Exposure Regimen in Healthy Adults in France: A Randomized, Controlled, Phase 3 Trial.",
+      "year": "2024",
+      "doi": "10.1093/cid/ciae137",
+      "abstract_sha256": "dee470931b41d5452cb4cb3bbc5344aff88915ef1a34ea2a00058affda9ac3e2",
+      "pmcid": "PMC11175674"
+    },
+    "24873986": {
+      "pmid": "24873986",
+      "title": "Co-administration of a meningococcal glycoconjugate ACWY vaccine with travel vaccines: a randomized, open-label, multi-center study.",
+      "year": "2014",
+      "doi": "10.1016/j.tmaid.2014.04.011",
+      "abstract_sha256": "7612ca853d43f4e35ca3169de0259c9901f6cc2441a25a819c161841fcaa3ff5"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "inactivated rabies virus",
+        "human rabies immunoglobulin"
+      ],
+      "searches": [
+        "s55-rab-1"
+      ],
+      "findings": [
+        {
+          "pmid": "38478634",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "day 28 rabies virus neutralizing antibody response with or without HRIG",
+          "direction": "reported",
+          "observation": "成人模擬暴露後預防。固定 PVRV-NG2 五劑，第 0 日另加人類狂犬病免疫球蛋白或單用疫苗，第 28 天中和抗體達 0.5 IU/mL 比例分別 99.6% 及 100%。限次要描述比較。主要不劣分析的各組均給免疫球蛋白，不能回答此藥對或推論感染防護。",
+          "pathways": [],
+          "measurements": {
+            "total_randomized": 640.0,
+            "day": 28.0,
+            "threshold_iu_ml": 0.5,
+            "with_hrig_pct": 99.6,
+            "without_hrig_pct": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "inactivated rabies virus",
+        "menacwy-crm vaccine"
+      ],
+      "searches": [
+        "s55-rab-1"
+      ],
+      "findings": [
+        {
+          "pmid": "24873986",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "rabies neutralizing antibody response with MenACWY-CRM on a fixed JE vaccine background",
+          "direction": "reported",
+          "observation": "18 至 60 歲成人。固定日本腦炎疫苗與純化雞胚細胞狂犬病疫苗，另加四價腦膜炎雙球菌結合疫苗 MenACWY-CRM 相對未加達免疫反應不劣。接種完成後 28 天狂犬病抗體達標比例各組 100%。不能推定無干擾、臨床保護或任意品牌等效。",
+          "pathways": [],
+          "measurements": {
+            "age_min_years": 18.0,
+            "age_max_years": 60.0,
+            "days_after_series": 28.0,
+            "rabies_response_pct": 100.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "human rabies immunoglobulin",
+        "inactivated rabies virus"
+      ],
+      "pmid": "38478634",
+      "endpoint": "day 28 rabies virus neutralizing antibody response with or without HRIG",
+      "locator": "abstract",
+      "source_sha256": "dee470931b41d5452cb4cb3bbc5344aff88915ef1a34ea2a00058affda9ac3e2",
+      "index_drug": "inactivated rabies virus",
+      "measured_entity": "physiologic_response",
+      "population": "健康成人，模擬暴露，研究疫苗 PVRV-NG2 第 0、3、7、14、28 天肌注",
+      "limits": "方法段確認 S4497 批為不活化病毒。首日另於大腿肌注 HRIG。NCT03965962 第 28 天依方案有樣本 239 對 77 人。被動抗體可能影響主動免疫反應，未檢定這兩組的等效性，不得據此省略免疫球蛋白。"
+    },
+    {
+      "pair": [
+        "inactivated rabies virus",
+        "menacwy-crm vaccine"
+      ],
+      "pmid": "24873986",
+      "endpoint": "rabies neutralizing antibody response with MenACWY-CRM on a fixed JE vaccine background",
+      "locator": "abstract",
+      "source_sha256": "7612ca853d43f4e35ca3169de0259c9901f6cc2441a25a819c161841fcaa3ff5",
+      "index_drug": "inactivated rabies virus",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "japanese encephalitis vaccine"
+      ],
+      "population": "18 至 60 歲健康成人。兩組均接種三劑狂犬病及兩劑日本腦炎疫苗",
+      "limits": "NCT01466387 第 57 天狂犬病抗體濃度幾何平均比 0.91（95% CI 0.71 至 1.17），依方案 97 對 96 人。達標率採不同分析集 99 對 98 人。限 PCECV 類型與固定共同接種背景，未核實批號及途徑。"
+    }
+  ]
+}

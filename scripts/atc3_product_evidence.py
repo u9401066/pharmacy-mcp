@@ -80,8 +80,9 @@ PREVIOUS = {
     "s52b": "s51b",
     "s53b": "s52b",
     "s54b": "s53b",
+    "s55b": "s54b",
 }
-LATEST = "s54b"
+LATEST = "s55b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -114,6 +115,7 @@ CAPTURE_DATES = {
     "s52b": "20270101",
     "s53b": "20270101",
     "s54b": "20270101",
+    "s55b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1173,6 +1175,10 @@ RANIBIZUMAB_INSERT = (
 REVIEWED_INJECTION_ROUTES = {
     RANIBIZUMAB_INSERT: ["intravitreal"],
     (
+        "衛部菌疫輸字第000969號",
+        "ba8cd724bbfc0aba8d6dc787f29492ff195bee3cbe920bf52050b7ac78ac6df4",
+    ): ["intramuscular", "intradermal"],
+    (
         "衛署菌疫輸字第000936號",
         "86dfac627536e8e7aa8e3972702de480ca879e01863db81ed4928793e6a290b5",
     ): ["intravitreal"],
@@ -1204,6 +1210,7 @@ def screen_routes(row, product_route, partners, screen):
         "腸溶微粒膠囊劑": "oral",
         "注射劑": "injection",
         "乾粉注射劑": "injection",
+        "凍晶注射劑": "injection",
         "注射液劑": "injection",
         "軟膠囊劑": "oral",
         "顆粒劑": "oral",
@@ -1321,6 +1328,11 @@ def screen_routes(row, product_route, partners, screen):
         detail = screen.get("injection_route")
         multi = screen.get("injection_routes")
         key = (row["permit"], screen.get("administration_sha256"))
+        if row["form"] == "凍晶注射劑" and (
+            row["code"] != "KC00969214"
+            or REVIEWED_INJECTION_ROUTES.get(key) != ["intramuscular", "intradermal"]
+        ):
+            raise ValueError("Unbound vaccine routes")
         if row["form"] == "注射液劑" and key != RANIBIZUMAB_INSERT:
             raise ValueError("Unreviewed liquid injection route")
         routes = REVIEWED_INJECTION_ROUTES.get(key)

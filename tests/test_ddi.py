@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s54b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s55b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1146 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1148 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3756,3 +3756,31 @@ async def test_s53_agent_warns_on_nonconcurrent_iv_evidence_in_both_directions()
         doc["conditions"][0]["historical_comparison"][field] = value
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(doc)
+
+
+@pytest.mark.asyncio
+async def test_rabies_results_use_separate_study_populations():
+    ledger = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s55-trials.json").read_text()
+    )
+    h = PharmacyHarness()
+    for pid, partner, key, phrase in [
+        ("38478634", "human rabies immunoglobulin", "s38-hrig", "213 對 69"),
+        ("24873986", "menacwy-crm vaccine", "s55-NCT01466387", "99 對 98"),
+    ]:
+        source = ledger["sources"][key]
+        for query, other in (
+            ("inactivated rabies virus", partner),
+            (partner, "inactivated rabies virus"),
+        ):
+            result = await h.query(
+                query, intent="interaction", context={"partner": other}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == {pid}
+            assert any(phrase in w for w in result.warnings)
+            assert any(
+                str(s.uri) == source["request"] and s.version == source["sha256"]
+                for s in result.sources
+            )
+            assert not any("NCT02564471" in w for w in result.warnings)

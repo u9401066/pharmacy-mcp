@@ -2032,3 +2032,21 @@ python scripts/atc3_variants.py "$d/progress-114-s54b.json" "$d/sweep-114-s54b.j
 | [24873986](https://pubmed.ncbi.nlm.nih.gov/24873986/) 的 MenACWY-CRM | [NCT01466387](https://clinicaltrials.gov/study/NCT01466387) 固定日本腦炎及狂犬病疫苗。第 57 天加打對未加打的抗體濃度幾何平均比 0.91，95% CI 0.71 至 1.17，下限大於界值 0.5。 | 主要分析 97 對 96 人。達 0.5 IU/mL 比例皆為 100% 的次要分析則是 99 對 98 人。論文只述四組，登錄另有傷寒和黃熱病組。依 [CDC 對 PCECV 的說明](https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5703a1.htm)核對不活化類別，試驗批號未明。 |
 
 皮內疫苗加 chloroquine 的 [3510393](https://pubmed.ncbi.nlm.nih.gov/3510393/) 有獨立訊號。不能據此釐清 31743394。另篇兒童追蹤 [18048461](https://pubmed.ncbi.nlm.nih.gov/18048461/) 稱 72 人，兩組 30 與 32 人合計 62，待追原始分母。Rizatriptan 的 β 阻斷劑交叉研究可讀摘要，但須追實際服用的鹽型才能連到 benzoate 席次。
+
+## s55b
+
+2027-01-01。[固定 459 席](architecture/atc3/progress-114-s55b.json)至少三位研究夥伴從 279 至 **280（61.00%）**，距 414 差 134。至少一位維持 296，欄位相符且三位從 181 至 182。按名稱為 259/436，額外高風險維持 10/10。[兩篇兩對](architecture/audits/ddi-20270101-s55b.json)使圖譜達 1,148 對。[1,066 篇有收件](architecture/atc3/s55b-status.json)，當次未直接命中警訊，後續更正仍須追查。
+
+以 `interaction` 查 `inactivated rabies virus`，在 `context.partner` 依序指定下列名稱。[試驗登錄、分析分母與限制](#s55)保留在各自研究條件。查到研究不能推定安全。
+
+| 夥伴 | 實際查詢結果 |
+| --- | --- |
+| `human rabies immunoglobulin` | 38478634，固定 PVRV-NG2，限次要抗體終點。 |
+| `menacwy-crm vaccine` | 24873986，固定日本腦炎和狂犬病疫苗，合用與未合用 MenACWY-CRM。 |
+| `japanese encephalitis vaccine` | 26005163、26994987。同一試驗只算一位夥伴。 |
+| `chloroquine`、`doxycycline` 各查一次 | 31743394，均維持未解。 |
+| `atovaquone`、`proguanil` 各查一次 | 均未知，不拆複方。 |
+
+用 `python scripts/atc3_product_evidence.py lookup KC00969214` 重播[代表品項](architecture/atc3/product-114-s55b-review.json)。衛部菌疫輸字第000969號 Verorab 的第 3 節列肌肉及皮內注射。第 7 節警示狂犬病免疫球蛋白的干擾及不得混合或同部位注射，但未指明人源。仍須核對製劑及版次。不能把研究 PVRV-NG2 直接套入該品項。
+
+[待查 179 席](architecture/atc3/triage-114-s55b.json)中 24 席待讀摘要、5 席待取摘要、133 席擴查名稱與夥伴、17 席追其他來源。[原名佇列](architecture/atc3/reading-changes-s55b.json)新增 4 條、維持 1,510 條。[鹽型擴查差異](architecture/atc3/s55-variant-changes.json)新增 167 條、維持 750 條。兩份清單可能重疊，按 PMID 合併核讀，均不計分。

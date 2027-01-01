@@ -221,6 +221,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s52", ("s52b",), 26, 7),
         ("s53", ("s53b",), 60, 2),
         ("s54", ("s54b",), 16, 2),
+        ("s55", ("s55b",), 14, 2),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):

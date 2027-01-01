@@ -889,6 +889,29 @@ def trial_sources(
         warnings.append("第三週與第六週分列。第六週勝算比的信賴區間跨 1。")
     if "23962535" in papers:
         warnings.append("摘要總數與組別加總不合，免疫分析人數不能代入破傷風分析。")
+    if "38478634" in papers:
+        warnings.append(
+            "NCT03965962 同疫苗組第 14、28、42 天中和抗體幾何平均效價分別為 2.40 對 5.41、6.49 對 12.4、13.6 對 19.8 IU/mL（加 HRIG 對單用）。各期有檢體者 213 對 69、239 對 77、226 對 76 人。限次要描述，不能用主要不劣分析推定可省略 HRIG。"
+        )
+        yield (
+            "ClinicalTrials.gov · NCT03965962",
+            "https://clinicaltrials.gov/api/v2/studies/NCT03965962",
+            "685bc5e1c823e987d0ce786deec2e3fc545d33b68dc32ff49100db0c649397f7",
+        )
+    if "24873986" in papers:
+        warnings.append(
+            "NCT01466387 固定日本腦炎及狂犬病疫苗，另加 MenACWY-CRM。第 57 天主要分析 97 對 96 人，達標率分析 99 對 98 人。PCECV 為類別線索，未核實研究品牌與批號。"
+        )
+        yield (
+            "ClinicalTrials.gov · NCT01466387",
+            "https://clinicaltrials.gov/api/v2/studies/NCT01466387",
+            "6ca7165c495082978319a54cd4f6935b8314431f71b66d93df3f1730f140ec43",
+        )
+        yield (
+            "CDC · ACIP 2008 · PCECV",
+            "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5703a1.htm",
+            "92c3ccbc321b1e6653f9109f8e10e2d71ab63abcd2749bd874b3ba372837d359",
+        )
     if "31743394" in papers:
         warnings.append(
             "NCT02564471 第四劑後第 28 天為次要終點。早期採血與達標時點未解，不由組平均推算個人達標率。美國 RabAvert 後續仿單不能證明實際批號或台灣品項。"

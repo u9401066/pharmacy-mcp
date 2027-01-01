@@ -1,0 +1,38 @@
+{
+  "index_sha256": "746c8150d0fa82b8f7fd215def5ba1e64a1ee24e953877e6cf6a40b20e774e36",
+  "prior_sha256": "610a6274a477822a1408f11520ec15ebc04396865e14eb0d389d67cac85f3883",
+  "seats": {
+    "J07B-1": {
+      "route": "injection",
+      "next_step": "第 3 節列肌肉及皮內注射，第 7 節警示狂犬病免疫球蛋白可能干擾免疫反應及不得混合或同部位注射。未限定人源，不能將 PVRV-NG2 的結果套入 Verorab。與 Vi 多醣傷寒疫苗的說明也不適用於 MenACWY-CRM。追同製劑研究及仿單版次。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "J07B-1": {
+      "code": "KC00969214",
+      "source_sha256s": [
+        "2b7dd34d5f87889a301c98c47e4f7af70d11711425915736b91fb79208db7050"
+      ],
+      "studies": {
+        "26005163": {
+          "route": "unknown",
+          "basis": "摘要列 Rabipur，未核實此組接種途徑。"
+        },
+        "38478634": {
+          "route": "intramuscular",
+          "basis": "研究方法段列疫苗於三角肌肌注，HRIG 另於大腿肌注。"
+        },
+        "24873986": {
+          "route": "unknown",
+          "basis": "摘要和登錄未確認 PCECV 接種途徑。"
+        }
+      },
+      "injection_routes": [
+        "intramuscular",
+        "intradermal"
+      ],
+      "administration_sha256": "ba8cd724bbfc0aba8d6dc787f29492ff195bee3cbe920bf52050b7ac78ac6df4"
+    }
+  }
+}
