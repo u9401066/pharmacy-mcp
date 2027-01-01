@@ -1,0 +1,322 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s94b",
+  "sweep_sha256": "eb84abccb2cd60cda168524a7f79a02c9f967cdbecfd97ea8c299ddd01533fbd",
+  "delta_sha256": "665d09c3b72c72c5ab2d2a2e2cb1b44dffef3534ddc1a4930ba10f260bcb9259",
+  "counts": {
+    "reports": 15,
+    "pairs": 17,
+    "missing_abstract": 4,
+    "publication_holds": 1,
+    "assay_reports": 0
+  },
+  "records": {
+    "13295957": {
+      "searches": [
+        "s90-res-human"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "hydralazine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "82973389f52f41d5e521ea21bedb0f162697bdd8c267fa501b03d6eaaea635d8",
+        "abstract_sha256": null
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "15322325": {
+      "searches": [
+        "s48-re-clinical",
+        "s48-re-pk",
+        "s90-res-human"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "hydralazine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d32d87b26be35f5bb9c51ddabf567e19941eaec59150543b133c8f9cf0b97ab4",
+        "abstract_sha256": null
+      },
+      "assay_hints": [],
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "17178427": {
+      "searches": [
+        "s94-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "teicoplanin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "fusidic acid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d2a043d6b0f572324a5a8dd1d658b74b42471b860c6d72b4c40b6ae516417ee6",
+        "abstract_sha256": "1026f0a6c0ade7f547eee8045c55b8c9927f3053bfba80135a5398813d8e8fbd"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "22707819": {
+      "searches": [
+        "s94-ler"
+      ],
+      "pairs": [
+        {
+          "name": "LERCANIDIPINE HYDROCHLORIDE",
+          "partner": "atenolol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "70beb93f00f62204bdab3e8a4b9e2156eee8ff0256dbf9e64a381274979e1b7c",
+        "abstract_sha256": "87108a91b16aea50d84bdeaa633bf33fef681c5fd1f27b5863c3c462fa42bc86"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "23850529": {
+      "searches": [
+        "s94-drug-hyd"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLERGONOVINE MALEATE",
+          "partner": "methylergonovine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "72d676efe2388fa70d53686c1c32555e8a7fe3001020b13dc689f076ca54737d",
+        "abstract_sha256": "08b03aa5740e0683f7204fe27cb7cb4632a879e192411a66e5b25e9aadc7b1af"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2439835": {
+      "searches": [
+        "s94-nic2"
+      ],
+      "pairs": [
+        {
+          "name": "NICERGOLINE",
+          "partner": "sodium nitroprusside",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "92183e317bc88270d5f22046a1fc18e395c7111f84a32710dcab7e71421e4b69",
+        "abstract_sha256": "26f97cc6adc1370154f24db8274b6d84c9280b9e4467b6176018e9f62a54c3d8"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "26839841": {
+      "searches": [
+        "s82-hyd",
+        "s94-hyd2"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "hydralazine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bb24adda09920e0e8b7c2b0070066cba666a99bfccb225d58918a9b43aab4cb5",
+        "abstract_sha256": "7b6bcb7b147c96f67c606c04523e9fa05893aa6bbe2cc2aa2b9a70b7404505e9"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "29951455": {
+      "searches": [
+        "s94-sul3"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "sucralfate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "45f7e2eca1818326320c659765c65194bae020a28b852605520952a54ce526f1",
+        "abstract_sha256": "32aadbd941de15c81137eced20ad66978f34146f7ad13b2911a74be4cc260ffb"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "34973989": {
+      "searches": [
+        "s94-gem"
+      ],
+      "pairs": [
+        {
+          "name": "GEMCITABINE HYDROCHLORIDE",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b71f84141fd747439201595e98ce7309555c07a45f808b32861c594fab258819",
+        "abstract_sha256": "fe792b2024145a6adc18d18cc3e36cb57fcb6888f8e5abe7af075cc90680621f"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "36929845": {
+      "searches": [
+        "s94-ler"
+      ],
+      "pairs": [
+        {
+          "name": "LERCANIDIPINE HYDROCHLORIDE",
+          "partner": "atenolol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cdfb0919a37a3cb36d15ea30c685f6b29faaf07d13c93fc59cf4a0170acd676f",
+        "abstract_sha256": "ef56464cec7df1ab9564e56abef8e1f19a822088e096a6aaa604e80fd6a69432"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "38074827": {
+      "searches": [
+        "s94-sta"
+      ],
+      "pairs": [
+        {
+          "name": "STANOZOLOL",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2a2176bc6c39bbab0e464132a130e84d24187c74a6f22d4540c4366eba9c6669",
+        "abstract_sha256": "937b6df9539bb2022019014cca27a6da17a812af000ba789c48bc5dda7f01611"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "39830519": {
+      "searches": [
+        "s94-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "sulfadiazine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "SULFADIAZINE",
+          "partner": "fusidic acid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "dfedbedc5069b9eb1377da9182ac3affd4d29c919404a37d8714d4e0208090bd",
+        "abstract_sha256": "d1fb5b4fefe7d32dd2231c1e9e0f20b6fdf02dc672d33d9423796e4dc3a04b53"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "4617590": {
+      "searches": [
+        "s94-brom3",
+        "s94-broq"
+      ],
+      "pairs": [
+        {
+          "name": "BROMHEXINE HCL",
+          "partner": "oxytetracycline",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "18b92e06fc7b883ee6e91187bbccf854c2f92562af776467aa023544505563bc",
+        "abstract_sha256": null
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "4628678": {
+      "searches": [
+        "s90-res-human"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "hydralazine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "27e625afcbc6f2c7f2608bd1692bb1fd9239e52064ed731607cf39837dcf8e1c",
+        "abstract_sha256": null
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "5014738": {
+      "searches": [
+        "s82-hyd"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "hydralazine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "4a4471959d39712da7634d05b081852ccd6cd9804958c987d6372820d1449ec0",
+        "abstract_sha256": null
+      },
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "preflight_sha256": "80bbce4d953c47038da2e0b2b2cae0a3a099cc03fba3d7fa969944fea83c4c22"
+}

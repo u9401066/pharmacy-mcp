@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s95
+
+[28 篇分流](../docs/atc3.md#s95)。s94b 仍為 300/459。沿用 s94b 的各項基線及 s95-screen。s96plan 題名檢索有 26 頁可驗，查 21612319 的總病灶數及兩個單方臂、7318177 的外源 thiamine 合用條件。不修改 s14 歷史分類。
+
 ## 2027-01-01 s94b
 
 [1,264 對、1,182 篇](../docs/atc3.md#s94b)。固定 300/459，尚差 114 席。續用 s94b 的 sweep、triage、status、product、progress 與本機 s94bresult.json、s94baudit.json。s95 對 s93-screen 重查 17 筆新線索。追 propranolol 釋放型式、bromhexine 研究分泌物比值與痰中濃度，勿將未核鹽型移入代表品。

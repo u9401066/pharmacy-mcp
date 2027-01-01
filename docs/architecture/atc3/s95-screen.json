@@ -1,0 +1,631 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s94b",
+  "counts": {
+    "added_pairs": 17,
+    "papers": 28,
+    "one_short": 12,
+    "states": {
+      "hold": 2,
+      "missing_abstract": 5,
+      "reviewed": 21
+    }
+  },
+  "records": {
+    "13295957": {
+      "abstract_sha256": null,
+      "basis": "舊文題名為 reserpine 與加用 hydralazine 的血壓效果，缺摘要。",
+      "captures": [
+        {
+          "file": "s95-full-13295957.json",
+          "pmc": null,
+          "sha256": "5850a2cfb5609a49b325b1ac1013301bca98c72a3f110a5e96bee53283c6ce04",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "RESERPINE",
+          "hydralazine",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "追原刊分組、劑量及單用 hydralazine 數據。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "15322325": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，前次已有題名警示。",
+      "captures": [
+        {
+          "file": "s95-full-15322325.json",
+          "pmc": null,
+          "sha256": "0d2fd2ae9702797a90b68a3811376ad39e9e2faac48342daeb846591440b72b4",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "RESERPINE",
+          "hydralazine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "未釐清題名與勘誤關係，保留隔離。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "17178427": {
+      "abstract_sha256": "1026f0a6c0ade7f547eee8045c55b8c9927f3053bfba80135a5398813d8e8fbd",
+      "basis": "多階段療程，後續 teicoplanin 與先前口服藥分屬不同階段。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "teicoplanin",
+          "read_abstract_pair"
+        ],
+        [
+          "TEICOPLANIN",
+          "fusidic acid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核時序，不能把序貫治療視為同時給藥。",
+      "pages": {
+        "s94-fus": "2ee0dc28bc4dd8e870886f8703592b138078dec1f7636d291ecaa1c26c2bfe92"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "22103435": {
+      "abstract_sha256": "8ef7eb6ff5ff7851e9e5edbf10d837aca2d626444bbc413ce7eeb5d9b6a4426d",
+      "basis": "四種外用品各與 nadifloxacin 合用，僅有共同耐受性結論，同一夥伴已列入。",
+      "captures": [
+        {
+          "file": "s86-full-22103435.json",
+          "pmc": null,
+          "sha256": "102bcc93e1efa28042a6aaf282642731a46aa0299af5389a8ba3f5649dad4c67",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查各測試區分數，追第三位具單方對照的夥伴。",
+      "pages": {
+        "s86-azelaic": "ae16fca2355c94c1c4ff5553caf21834edd9075334b7de3c221dcb8c592f4173",
+        "s90-az-peel": "c98c3ad6f70c87c9f5521019dbbcf173c451730cfbd49dfed47aecbb166698c0"
+      },
+      "state": "reviewed",
+      "target": "AZELAIC ACID",
+      "holds": []
+    },
+    "22707819": {
+      "abstract_sha256": "87108a91b16aea50d84bdeaa633bf33fef681c5fd1f27b5863c3c462fa42bc86",
+      "basis": "Atenolol 與 lercanidipine hydrochloride 的層析定量。",
+      "captures": [],
+      "leads": [
+        [
+          "LERCANIDIPINE HYDROCHLORIDE",
+          "atenolol",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查人體給藥比較，製劑定量不能當成暴露改變。",
+      "pages": {
+        "s94-ler": "965412726f49434492e2c8181cae5e4472133867b95b71da702d2afd5eecc6b4"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23850529": {
+      "abstract_sha256": "08b03aa5740e0683f7204fe27cb7cb4632a879e192411a66e5b25e9aadc7b1af",
+      "basis": "美國生產住院紀錄之回溯世代研究，methylergonovine 與其 maleate 名稱共現。",
+      "captures": [],
+      "leads": [
+        [
+          "METHYLERGONOVINE MALEATE",
+          "methylergonovine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核查比較組與共暴露，不能把同一成分的兩種寫法當作不同夥伴。",
+      "pages": {
+        "s94-drug-hyd": "1e79d0f30fab3de8c2fe9966455a4feb3161972d9d7361e6a300c8806cd145cf"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2439835": {
+      "abstract_sha256": "26f97cc6adc1370154f24db8274b6d84c9280b9e4467b6176018e9f62a54c3d8",
+      "basis": "七人休克或術後低心輸出狀態，比較 sodium nitroprusside 與 nicergoline。",
+      "captures": [
+        {
+          "file": "s95-full-2439835.json",
+          "pmc": null,
+          "sha256": "207770cf8109086a4a53291deef6a196f83c7b540a96faf5939a01210e34c7f6",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "NICERGOLINE",
+          "sodium nitroprusside",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對兩種介入時序，找同時給藥的獨立研究。",
+      "pages": {
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26706627": {
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+      "captures": [
+        {
+          "file": "s90-full-26706627.json",
+          "pmc": null,
+          "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+      "pages": {
+        "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+      },
+      "state": "reviewed",
+      "target": "PILOCARPINE HCL",
+      "holds": []
+    },
+    "26839841": {
+      "abstract_sha256": "7b6bcb7b147c96f67c606c04523e9fa05893aa6bbe2cc2aa2b9a70b7404505e9",
+      "basis": "複方三成分同步分析，無人體合用反應。",
+      "captures": [],
+      "leads": [
+        [
+          "RESERPINE",
+          "hydralazine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查藥動原始試驗。",
+      "pages": {
+        "s82-hyd": "1ab3cd347af34749c03a31b2411d8958e22f26df613dfde33993afb7c3c72ef0"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "29951455": {
+      "abstract_sha256": "32aadbd941de15c81137eced20ad66978f34146f7ad13b2911a74be4cc260ffb",
+      "basis": "部分厚度燒傷比較外用 sucralfate 與 silver sulfadiazine。",
+      "captures": [],
+      "leads": [
+        [
+          "SULFADIAZINE",
+          "sucralfate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查同用對照，不可直接映射 sulfadiazine。",
+      "pages": {
+        "s94-sul3": "696a9bfe6910a5093016b41a10ae56ae0525218e8ee10bfda4a1ec41da237de8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "34973989": {
+      "abstract_sha256": "fe792b2024145a6adc18d18cc3e36cb57fcb6888f8e5abe7af075cc90680621f",
+      "basis": "奈米載體研究。Gemcitabine 與其鹽型不形成兩種藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "GEMCITABINE HYDROCHLORIDE",
+          "gemcitabine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "分清共同載藥和個別成分，不從材料研究推論人體配對。",
+      "pages": {
+        "s94-gem": "a61f4cb0cceed2492814017a956717ae740df0a2d3c81f9816d8fe7b6692adca"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "36204393": {
+      "abstract_sha256": "6780abe6a210c957ff9fecf198ed30992e5cd3f2402eb85c3aeb77bd94e77126",
+      "basis": "原文方法預覽載明兩單方及合用，147 人中分析 86 人。該配對已計入 s88b。",
+      "captures": [
+        {
+          "file": "s87-full-36204393.json",
+          "pmc": "PMC9531617",
+          "sha256": "cd45c8d007b1aaa0cf2554a94d8b5bee5675468d06badd90b98df6531353a8ad",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "補組間比較與缺失者處理，再追不同的第三位夥伴。",
+      "pages": {
+        "s86-thiam": "69fa1d88d92aeddcae29d106edc7413d94f04c7777dfc98fedd0f62fe140dfe2"
+      },
+      "state": "reviewed",
+      "target": "THIAMINE",
+      "holds": []
+    },
+    "36929845": {
+      "abstract_sha256": "ef56464cec7df1ab9564e56abef8e1f19a822088e096a6aaa604e80fd6a69432",
+      "basis": "Atenolol 與 lercanidipine hydrochloride 的層析定量。",
+      "captures": [],
+      "leads": [
+        [
+          "LERCANIDIPINE HYDROCHLORIDE",
+          "atenolol",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查人體給藥比較，製劑定量不能當成暴露改變。",
+      "pages": {
+        "s94-ler": "965412726f49434492e2c8181cae5e4472133867b95b71da702d2afd5eecc6b4"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "38074827": {
+      "abstract_sha256": "937b6df9539bb2022019014cca27a6da17a812af000ba789c48bc5dda7f01611",
+      "basis": "回溯 90 人各 45 人。Stanozolol 加 cyclosporine A 與單用 stanozolol 的總反應率為 91.11% 與 71.11%。",
+      "captures": [
+        {
+          "file": "s95-full-38074827.json",
+          "pmc": "PMC10703648",
+          "sha256": "94a53c9eda79b24457cb3c01b98d382a2f925ae746906e80c21e7a1c9a3a19f0",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "STANOZOLOL",
+          "cyclosporine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核分派、基線差與缺少的單用 cyclosporine 組。",
+      "pages": {
+        "s94-sta": "77a93ded665fbf8bd0291e08edf91a9e2b9aef6268aeb93541a99c04b4f0f19f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39182049": {
+      "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1",
+      "basis": "摘要靜注描述與方法段睡前口服有差異。與 39912572 的 remimazolam 為同一夥伴。",
+      "captures": [
+        {
+          "file": "s83-full-39182049.json",
+          "pmc": "PMC11344320",
+          "sha256": "bc35ec545061c634f4a93b5eff6e69f0ca7524ac494a0ece2eb4cc86ebefd540",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "查原始給藥紀錄並找另一位具對照的夥伴。",
+      "pages": {
+        "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33"
+      },
+      "state": "reviewed",
+      "target": "ESTAZOLAM",
+      "holds": []
+    },
+    "39830519": {
+      "abstract_sha256": "d1fb5b4fefe7d32dd2231c1e9e0f20b6fdf02dc672d33d9423796e4dc3a04b53",
+      "basis": "材料塗層與體外觀察，非病人同時接受兩種藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "sulfadiazine",
+          "read_abstract_pair"
+        ],
+        [
+          "SULFADIAZINE",
+          "fusidic acid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "尋找相同成分和途徑的人體試驗。",
+      "pages": {
+        "s94-fus": "2ee0dc28bc4dd8e870886f8703592b138078dec1f7636d291ecaa1c26c2bfe92"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "4617590": {
+      "abstract_sha256": null,
+      "basis": "Bromhexine HCl 與 oxytetracycline 比較試驗，無摘要。",
+      "captures": [
+        {
+          "file": "s94-full-4617590.json",
+          "pmc": null,
+          "sha256": "9d97bbcfbb64ea35831688e14cecc77beb7ed06cd6e013669183f89e25a14462",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "BROMHEXINE HCL",
+          "oxytetracycline",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "核實是單方比較還是同時合用。",
+      "pages": {
+        "s94-brom3": "b921da224e3e8f6c46d55d8f19479b22c6a3d745b6f920b99fe1c23d407e3368"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "4628678": {
+      "abstract_sha256": null,
+      "basis": "三成分複方舊文無摘要。",
+      "captures": [
+        {
+          "file": "s91-full-4628678.json",
+          "pmc": null,
+          "sha256": "3359c65d6ee6c83a4b5a18584da0baa81d4c7ffd9efb65876c9519d77aaa3474",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "RESERPINE",
+          "hydralazine",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "追原刊分組，勿拆分成多組雙藥配對。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "5014738": {
+      "abstract_sha256": null,
+      "basis": "題名提及多成分同步定量，無摘要。",
+      "captures": [
+        {
+          "file": "s95-full-5014738.json",
+          "pmc": null,
+          "sha256": "c8a8e37d366b6836947853a66a9611ac5a646c69d44f460ac497d84650468c65",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "RESERPINE",
+          "hydralazine",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "查是否包含人體條件，不能作為藥物效應。",
+      "pages": {
+        "s82-hyd": "1ab3cd347af34749c03a31b2411d8958e22f26df613dfde33993afb7c3c72ef0"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "7733128": {
+      "abstract_sha256": "543d691b2f79e4013f946f88cb79efdcbde84b0f7d461ffdcaa7e7f014c0d0d9",
+      "basis": "已入 s94b，原有 furosemide 上加 thiamine 或安慰劑，三十人。",
+      "captures": [],
+      "leads": [],
+      "next_step": "加藥研究移出候選但未成為第三位，追無利尿劑對照及各臂組間估計。",
+      "pages": {
+        "s94-th": "5523efb8ca51b9610d1411975e058957e718d87078609b71773ce59cec7942fc"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-s94b.json": "665d09c3b72c72c5ab2d2a2e2cb1b44dffef3534ddc1a4930ba10f260bcb9259",
+    "triage-114-s94b.json": "c660db170253a6bc53740496a3de3b4eea759778550a93e9ec4f36633448f8f8",
+    "s95-follow-preflight.json": "63f3ae65455aa46a7a53249f61f39e4af1c0ee0eedd7a5c5966e72f63654a98f",
+    "s95-notes.json": "29e4522d262064d0f7f7b2513495bbd59c4f589b8bb8ee008a4a1124c50aea8e"
+  }
+}

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay a batch with a publication hold](docs/atc3.md#s95). The reader checks every capture and keeps the flagged citation visible without emitting assay hints from its abstract.
+
 Query `hydralazine` with `propranolol` to see [how release formulation changes the interpretation](docs/atc3.md#s94b). The agent returns both studies and keeps the question open.
 
 [Check trial arms and denominators](docs/atc3.md#s94). For pilocarpine HCl with diclofenac sodium, the registry compares both arms with diclofenac. Neither P value tests the benefit of adding diclofenac to pilocarpine.

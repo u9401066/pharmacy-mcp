@@ -2897,3 +2897,15 @@ python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s92b.json" "$d/s92b-s
 [七項代表品](architecture/atc3/s94-follow-up.json)分開記錄證號、製劑和待查步驟。Prazosin 的四位夥伴仍欠研究用藥鹽型，不能移至 C02C-2。H01B-3 每安瓿含 terlipressin acetate 1 mg，[研究](https://pubmed.ncbi.nlm.nih.gov/1426824/)提及 Glypressin，但劑量標示基準待核。[兩種預處理](https://pubmed.ncbi.nlm.nih.gov/2035442/)在同一批十二人分期使用，不能視作兩藥互相合用。[Thiamine 試驗](https://pubmed.ncbi.nlm.nih.gov/7733128/)的 30 人均在既有 furosemide 治療上隨機加藥，查詢僅回傳 `add_on_only`。另兩篇 [10482308](https://pubmed.ncbi.nlm.nih.gov/10482308/) 與 [23907530](https://pubmed.ncbi.nlm.nih.gov/23907530/)觀察內生性 thiamine 排泄，缺外源合用對照。
 
 [閱讀差異](architecture/atc3/reading-changes-s94b.json)新增 17 筆、移出 1 筆、保留 1,301 筆。重播時以 s92b 為前版，對照 s94b 的 sweep 和 status。兩包研究共用 [s94 預查](architecture/atc3/s94-preflight.json)，依 a、b 順序載入。用 `python scripts/atc3_product_evidence.py study-delta --batch s94b` 核對已達標代表品受影響的研究臂。
+
+## s95
+
+[10 頁](architecture/atc3/s95-plan.json)合併 17 筆新增線索為 [15 篇](architecture/atc3/s95-assays.json)。四篇缺摘要，另有一篇題名警示。舊流程遇到 15322325 的原始摘要與預查刻意留空的摘要雜湊便中止。現在先依收件雜湊與 PMID 驗證各頁，保留題名雜湊、來源和雙向線索，再將警示文章的摘要雜湊和內標提示留空。來源不相符、同一 PMID 版本不一、隔離狀態和預查不一致仍停止。
+
+擴及十二個差一位的名稱後，[共回查 28 篇](architecture/atc3/s95-screen.json)。21 篇完成判讀、兩篇待查題名、五篇缺摘要。[九個既有筆記](architecture/atc3/s95-carry.json)的來源仍相符。重新核對 nicergoline、noscapine 和 thiamine。7733128 由候選移入加藥研究，沒有增加夥伴。38074827 是回溯比較，22707819 和 36929845 是製劑定量。不得由藥名共現推定交互作用。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-s92b.json" "$d/sweep-114-s94b.json" "$d/reading-changes-s94b.json" .cache/atc3 --assay-roles "$d/s95-plan-preflight.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s94b.json" --cache .cache/atc3 --changes "$d/reading-changes-s94b.json" --preflight "$d/s95-follow-preflight.json" --notes "$d/s95-notes.json"
+```

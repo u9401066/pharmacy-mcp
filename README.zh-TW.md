@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播含出版警示的閱讀批次](docs/atc3.md#s95)。保留待核篇目及檢索來源，隔離摘要提示，其餘文獻繼續判讀。
+
 查 `hydralazine` 與 `propranolol` 可見[緩釋製劑與其他口服研究的差異](docs/atc3.md#s94b)。兩個查詢方向都保留未解條件。
 
 [核對試驗組與分母](docs/atc3.md#s94)。Pilocarpine HCl 加 diclofenac sodium 的研究以單用 diclofenac 為對照。兩個 P 值都無法回答加入 diclofenac 是否有額外效益。

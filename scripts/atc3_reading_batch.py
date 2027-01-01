@@ -114,6 +114,25 @@ def review(records, notes):
         record.update(stop=note["stop"], next_step=note["next_step"])
 
 
+def bind_assay_source(row, source):
+    """A verified capture may have an abstract that preflight deliberately hides."""
+    if not source or not set(row["searches"]).intersection(source["current"]):
+        raise ValueError("Unbound assay source")
+    if source["holds"]:
+        if source["action"] != "quarantine" or source["abstract_sha256"] is not None:
+            raise ValueError("Invalid quarantine")
+        # bind() already verified every raw page and checked version agreement.
+        # Keep the directions and receipt links, suppress all text-derived hints.
+        row["source"]["abstract_sha256"] = None
+        row["assay_hints"] = []
+    elif (
+        source["action"] == "quarantine"
+        or row["source"]["abstract_sha256"] != source["abstract_sha256"]
+    ):
+        raise ValueError("Unbound assay source")
+    row["holds"] = source["holds"]
+
+
 def batch(prior, current, changes, cache, notes=None, *, assay_preflight=None):
     sweep = M["read"](current)
     records = group(prior, sweep, M["read"](changes))
@@ -147,13 +166,9 @@ def batch(prior, current, changes, cache, notes=None, *, assay_preflight=None):
         result["preflight_sha256"] = M["sha"](assay_preflight)
         for pid, row in records.items():
             source = report["records"].get(pid)
-            if (
-                not source
-                or not set(row["searches"]).intersection(source["current"])
-                or row["source"]["abstract_sha256"] != source["abstract_sha256"]
-            ):
-                raise ValueError("Unbound assay source")
-            row["holds"] = source["holds"]
+            bind_assay_source(row, source)
+        if held := sum(bool(row["holds"]) for row in records.values()):
+            result["counts"]["publication_holds"] = held
         result["counts"]["assay_reports"] = sum(
             bool(r["assay_hints"]) for r in records.values()
         )

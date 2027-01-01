@@ -540,3 +540,56 @@ def test_s93_standard_abbreviation_requires_prior_expansion():
             M["batch"](prior, current, changes, Path(folder), assay_preflight=preflight)
             == batch
         )
+
+
+def test_quarantine_suppresses_hints_but_keeps_source_validation():
+    fn = M["bind_assay_source"]
+    row = {
+        "searches": ["matched"],
+        "source": {"abstract_sha256": "a"},
+        "assay_hints": [{"term": "x"}],
+    }
+    source = {
+        "current": ["matched"],
+        "holds": ["prior_alert"],
+        "action": "quarantine",
+        "abstract_sha256": None,
+    }
+    for variant in [
+        {"action": "read_other"},
+        {"holds": []},
+        {"current": ["unrelated"]},
+        {"abstract_sha256": "a"},
+        {"holds": [], "action": "read_other", "abstract_sha256": "b"},
+    ]:
+        with pytest.raises(ValueError):
+            fn(copy.deepcopy(row), {**source, **variant})
+    fn(row, source)
+    assert row["holds"] == ["prior_alert"]
+    assert not row["assay_hints"] and row["source"]["abstract_sha256"] is None
+
+
+def test_s95_quarantine_does_not_abort_the_remaining_reports():
+    report = M["M"]["read"](DATA / "s95-assays.json")
+    assert report["counts"] == {
+        "reports": 15,
+        "pairs": 17,
+        "missing_abstract": 4,
+        "publication_holds": 1,
+        "assay_reports": 0,
+    }
+    held = report["records"]["15322325"]
+    assert held["holds"] == ["check_title", "prior_alert"]
+    assert held["source"]["abstract_sha256"] is None and held["pairs"]
+    assert len(report["records"]["17178427"]["pairs"]) == 2
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["batch"](
+                DATA / "sweep-114-s92b.json",
+                DATA / "sweep-114-s94b.json",
+                DATA / "reading-changes-s94b.json",
+                Path(folder),
+                assay_preflight=DATA / "s95-plan-preflight.json",
+            )
+            == report
+        )
