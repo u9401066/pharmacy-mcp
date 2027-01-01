@@ -47,13 +47,44 @@ CETUXIMAB_NAME = {
 # Never remove salts or punctuation from an arbitrary query.
 STUDY_SPELLINGS = [
     {
+        "term": "doxepin hydrochloride",
+        "target": "doxepin (hcl)",
+        "basis": "study_spelling",
+        "pmid": "10848721",
+        "abstract_sha256": "e7f70b8129613f445761f3910a627c8259d6cbdad8d78e411b39268de3846c2a",
+    },
+    {
+        "term": "salmon calcitonin",
+        "target": "calcitonin salmon",
+        "basis": "study_spelling",
+        "pmid": "569355",
+        "abstract_sha256": "bf349d6e397abda83e926b0d7b7692bf2f0de3ea296cf62b8db1e8ad1d8e2c67",
+    },
+    {
         "term": "montelukast sodium",
         "target": "montelukast (sodium)",
         "basis": "study_spelling",
         "pmid": "15776131",
         "abstract_sha256": "44a4d01e74d22774eece5747f6c5973b1dacb58911cebcb16a083f1e4bcac8af",
-    }
+    },
 ]
+
+
+# An exact spelling in two frozen registration records. Neither record
+# establishes a dose, route, insert version or product-level applicability.
+CALCITRIOL_NAME = {
+    "basis": "registry_spelling",
+    "term": "calcitriol (=dihydroxycholecalciferol 1-alpha， 25-)",
+    "registered": "CALCITRIOL (DIHYDROXYCHOLECALCIFEROL 1-ALPHA, 25-)",
+    "target": "calcitriol",
+    "pmid": "3131152",
+    "abstract_sha256": "98db09f1f66d6065dd4e74b113db1c9b3a99bfb8be3b5be3c8100319ecafb010",
+    "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+}
+CALCITRIOL_EXEMPLARS = {
+    "A11C-1": ("AC40864100", "衛署藥製字第040864號", "軟膠囊劑"),
+    "D05A-2": ("BC23403343", "衛署藥輸字第023403號", "軟膏劑"),
+}
 
 
 # Reviewed ingredient identities. A salt, release form or dose must never be
@@ -347,7 +378,12 @@ class DDIGraph:
             return None
         matches = [
             row
-            for row in (CETUXIMAB_NAME, *NHI_STUDY_NAMES, *STUDY_SPELLINGS)
+            for row in (
+                CETUXIMAB_NAME,
+                CALCITRIOL_NAME,
+                *NHI_STUDY_NAMES,
+                *STUDY_SPELLINGS,
+            )
             if term in (row["term"], row.get("registered", "").casefold())
             or row.get("synonym") == term
         ]
@@ -355,6 +391,11 @@ class DDIGraph:
             return None
         match = matches[0]
         pid = match["pmid"]
+        if match.get("basis") == "registry_spelling" and (
+            "(calcitriol)"
+            not in key(self.reports["research"].get(pid, {}).get("title", ""))
+        ):
+            return None
         if match.get("basis") == "study_spelling" and term not in key(
             self.reports["research"].get(pid, {}).get("title", "")
         ):

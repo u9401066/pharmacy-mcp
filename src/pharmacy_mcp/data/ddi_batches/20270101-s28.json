@@ -1,0 +1,502 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s28",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s28-calcitriol-trh": {
+      "query": "(calcitriol[tiab] OR \"1,25(OH)2D3\"[tiab] OR \"1,25-dihydroxyvitamin D3\"[tiab]) AND (TRH[tiab] OR thyrotropin releasing hormone[tiab] OR stimulation test[tiab] OR challenge test[tiab]) AND (infusion[tiab] OR pretreatment[tiab] OR treatment[tiab] OR injection[tiab]) AND (prolactin[tiab] OR thyrotropin[tiab] OR thyrotrophin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "3131152",
+        "2855317"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s28-calcitonin-trh": {
+      "query": "\"salmon calcitonin\"[tiab] AND (thyrotropin[tiab] OR TRH[tiab] OR thyrotrophin[tiab]) AND (secretion[tiab] OR administration[tiab] OR release[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "6432564",
+        "6441727",
+        "2855317",
+        "1652386",
+        "6768762",
+        "3150956",
+        "2497988",
+        "10335025",
+        "10335024"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s28-calcitonin-calcium": {
+      "query": "(\"salmon calcitonin\"[tiab] OR \"salmon calcitonin\"[ti]) AND (calcium infusion[tiab] OR pentagastrin[tiab] OR histamine[tiab] OR glucagon[tiab] OR secretin[tiab] OR cholecystokinin[tiab] OR cerulein[tiab] OR caerulein[tiab]) AND (stimulated[tiab] OR stimulation[tiab] OR induced[tiab] OR inhibition[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "7827020",
+        "7019230",
+        "8305633",
+        "7818539",
+        "7457018",
+        "6166982",
+        "7029989",
+        "64054",
+        "569355",
+        "15290870",
+        "6771179",
+        "6395913"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s28-calcitonin-pituitary": {
+      "query": "\"salmon calcitonin\"[tiab] AND (thyrotropin[tiab] OR TRH[tiab] OR insulin[tiab] OR arginine[tiab] OR metoclopramide[tiab] OR gonadotropin[tiab] OR naloxone[tiab] OR LHRH[tiab]) AND (infusion[tiab] OR injection[tiab] OR challenge[tiab]) AND (response[tiab] OR inhibition[tiab] OR release[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "2653971",
+        "672618",
+        "573770",
+        "6166982",
+        "2215826",
+        "7024392",
+        "2092324",
+        "2406330",
+        "7817804",
+        "7029989",
+        "2098841",
+        "2855317",
+        "2908103",
+        "1009903",
+        "2541589"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s28-doxepin-skin": {
+      "query": "(\"doxepin HCl\"[tiab] OR \"doxepin hydrochloride\"[tiab]) AND (histamine[tiab] OR wheal[tiab] OR flare[tiab] OR itch[tiab] OR induced pruritus[tiab] OR capsaicin[tiab] OR allergic[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "31839501",
+        "10848721",
+        "7298924",
+        "10568877",
+        "3782654",
+        "18717873",
+        "7096279",
+        "8624147",
+        "12884464",
+        "8543684"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s28-doxepin-steroid": {
+      "query": "doxepin[tiab] AND (hydrocortisone[tiab] OR triamcinolone[tiab] OR clobetasol[tiab] OR betamethasone[tiab] OR mometasone[tiab] OR corticosteroid[tiab]) AND (topical[tiab] OR cream[tiab]) AND (combination[tiab] OR combined[tiab] OR alone[tiab] OR vehicle[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "8850048",
+        "10426891"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s28-triamcinolone-cosyntropin": {
+      "query": "\"triamcinolone acetonide\"[tiab] AND (cosyntropin[tiab] OR tetracosactrin[tiab] OR tetracosactide[tiab] OR synacthen[tiab] OR metyrapone[tiab] OR corticotropin-releasing hormone[tiab]) AND (placebo[tiab] OR randomized[tiab] OR comparison[tiab] OR cortisol[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "10200011",
+        "6088157",
+        "1582280",
+        "8765815",
+        "1607550",
+        "10211538",
+        "19441606",
+        "9500747",
+        "1955633",
+        "19197811",
+        "971091"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s26-triamcinolone-challenge": {
+      "query": "\"triamcinolone acetonide\"[tiab] AND (histamine[tiab] OR methacholine[tiab] OR bradykinin[tiab] OR adenosine[tiab] OR oxymetazoline[tiab] OR xylometazoline[tiab] OR allergen[tiab]) AND (challenge[tiab] OR provocation[tiab] OR hyperresponsiveness[tiab] OR wheal[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "21969293",
+        "33784411",
+        "37539746",
+        "11799368",
+        "15236886",
+        "11136260",
+        "7842184",
+        "15104196",
+        "37794659",
+        "7582277",
+        "10482838",
+        "8626981",
+        "1955633"
+      ],
+      "total": 13,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3131152": {
+      "pmid": "3131152",
+      "title": "Effect of 1.25 (OH)2 vitamin D3 (calcitriol) on TRH-induced thyrotropin secretion in man.",
+      "year": "1988",
+      "doi": null,
+      "abstract_sha256": "98db09f1f66d6065dd4e74b113db1c9b3a99bfb8be3b5be3c8100319ecafb010"
+    },
+    "3150956": {
+      "pmid": "3150956",
+      "title": "Effects of calcitonin, 1,25(OH)2 vitamin D3 and trifluoperazine on thyrotropic secretion and their mutual interactions.",
+      "year": "1988",
+      "doi": null,
+      "abstract_sha256": "8934cc3a896a9107478b331c6d92027d5126cb2d6b13acc8e00b67d74e09b8a3"
+    },
+    "2855317": {
+      "pmid": "2855317",
+      "title": "Influence of the interaction of calcitonin and 1,25(OH)2-vitamin D3 on prolactin secretion.",
+      "year": "1988",
+      "doi": "10.1055/s-0029-1210813",
+      "abstract_sha256": "7a122baa887c8f58b03d235f795a7400e9536851ba5e64907bf0ef4b85a5a963"
+    },
+    "7457018": {
+      "pmid": "7457018",
+      "title": "Effect of calcitonin on basal and pentagastrin- and calcium-stimulated gastric acid secretion in patients with duodenal ulcer.",
+      "year": "1980",
+      "doi": null,
+      "abstract_sha256": "88f97d4b3c5e33be1b7386b2a66bc1363548505cab11af9226fe89e32d91d985"
+    },
+    "7029989": {
+      "pmid": "7029989",
+      "title": "Effect of Calcitonin on plasma glucose, C-peptide, glucagon and growth hormone responses to arginine in insulin-dependent diabetic subjects.",
+      "year": "1981",
+      "doi": "10.1007/BF02047895",
+      "abstract_sha256": "4feb8acf3f71ae4ee78e3d5277ff9eb57d4cbdacf7c2eb5608bc40dcd493257b"
+    },
+    "7298924": {
+      "pmid": "7298924",
+      "title": "Inhibition of histamine-induced pruritus by topical tricyclic antidepressants.",
+      "year": "1981",
+      "doi": "10.1016/s0190-9622(81)70120-8",
+      "abstract_sha256": "6f8f15f32ae1bf01993673bcf972b0d50b2c7d1fa2bcc24358925774b4c1a47a"
+    },
+    "10848721": {
+      "pmid": "10848721",
+      "title": "Topical application of doxepin hydrochloride, capsaicin and a combination of both produces analgesia in chronic human neuropathic pain: a randomized, double-blind, placebo-controlled study.",
+      "year": "2000",
+      "doi": "10.1046/j.1365-2125.2000.00200.x",
+      "abstract_sha256": "e7f70b8129613f445761f3910a627c8259d6cbdad8d78e411b39268de3846c2a",
+      "pmcid": "PMC2015036"
+    },
+    "10426891": {
+      "pmid": "10426891",
+      "title": "Pharmacokinetics of doxepin in subjects with pruritic atopic dermatitis.",
+      "year": "1999",
+      "doi": "10.1016/s0190-9622(99)70051-4",
+      "abstract_sha256": "f6bdcb86b294835461a595d1524d79ab4e2e11b7a8ac976e07be9d342c1d1618"
+    },
+    "9500747": {
+      "pmid": "9500747",
+      "title": "The effects of triamcinolone acetonide aqueous nasal spray on adrenocortical function in children with allergic rhinitis.",
+      "year": "1998",
+      "doi": "10.1016/S0091-6749(98)70379-3",
+      "abstract_sha256": "ba2135f884797d89bb4a1459bd10c56893ee48f14db4499d8a2c33299e77a846"
+    },
+    "11136260": {
+      "pmid": "11136260",
+      "title": "Effect of inhaled triamcinolone on the decline in pulmonary function in chronic obstructive pulmonary disease.",
+      "year": "2000",
+      "doi": "10.1056/NEJM200012283432601",
+      "abstract_sha256": "e80792769b8391c5bd45cccdef7e3092856ad73d1bef12294b3a3b9c39f82831"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "calcitriol",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s28-calcitriol-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "3131152",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "TSH response to administered TRH after four days at two oral calcitriol doses",
+          "direction": "mixed",
+          "observation": "健康志願者分組口服 calcitriol 四天。每日 1.5 μg 組 TRH 激發後 TSH 與增量未見顯著變化。每日 3 μg 組激發後 20、30、40、60 分鐘的 TSH 增量均提高（各 P<0.05）。另有加 trifluoperazine 組，不併算。未列樣本數，不能推論外用。",
+          "pathways": [],
+          "measurements": {
+            "days": 4.0,
+            "low_ug_day": 1.5,
+            "high_ug_day": 3.0,
+            "final_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "calcitriol"
+      ],
+      "searches": [
+        "s28-calcitonin-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "3150956",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "TRH-stimulated thyrotropin response after oral calcitriol with intravenous salmon calcitonin",
+          "direction": "decreased",
+          "observation": "五組健康志願者。口服 1,25(OH)2D3（calcitriol）每日 3 μg 四天後，TRH 激發的促甲狀腺素分泌增強。激發前靜脈給予合成 salmon calcitonin 50 U 消除此增強。未列人數及效應量，細胞內拮抗為假說，不能推論泌乳素。",
+          "pathways": [],
+          "measurements": {
+            "groups": 5.0,
+            "calcitriol_ug_day": 3.0,
+            "days": 4.0,
+            "calcitonin_u": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s28-calcitonin-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "2855317",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin response to administered TRH without calcitriol pretreatment",
+          "direction": "decreased",
+          "observation": "健康受試者未經 calcitriol 預處理的組別。合成 salmon calcitonin 50 U 靜脈輸注後，TRH 激發泌乳素分泌在 20、30、40、60 分鐘均受抑制（各 P<0.01）。未報人數，限泌乳素反應。",
+          "pathways": [],
+          "measurements": {
+            "calcitonin_u": 50.0,
+            "first_min": 20.0,
+            "last_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "pentagastrin"
+      ],
+      "searches": [
+        "s28-calcitonin-calcium"
+      ],
+      "findings": [
+        {
+          "pmid": "7457018",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "inhibition of pentagastrin-induced gastric acid secretion at the sixth 15-minute interval",
+          "direction": "decreased",
+          "observation": "十二指腸潰瘍患者靜脈輸注合成 salmon calcitonin 2 MRCU/kg/h。第六個 15 分鐘區間，pentagastrin 刺激的胃酸分泌受抑 51.8%，基礎分泌受抑 98.7%。另列的鈣刺激未明製劑，不能沿用。壁細胞機制為假說。",
+          "pathways": [],
+          "measurements": {
+            "rate_mrcu_kg_h": 2.0,
+            "interval": 6.0,
+            "interval_min": 15.0,
+            "stimulated_inhibition_pct": 51.8,
+            "basal_inhibition_pct": 98.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "arginine"
+      ],
+      "searches": [
+        "s28-calcitonin-pituitary"
+      ],
+      "findings": [
+        {
+          "pmid": "7029989",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "growth hormone and glucose responses during and after arginine challenge",
+          "direction": "mixed",
+          "observation": "六名需 insulin 治療的糖尿病患者隨機次序接受兩次 arginine 耐受試驗。合併輸注 salmon calcitonin 100 MRC，生長激素增幅受抑，血糖上升減弱但停藥後反彈。C-peptide 及 glucagon 反應未見顯著改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "calcitonin_mrc": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "doxepin (hcl)",
+        "histamine phosphate"
+      ],
+      "searches": [
+        "s28-doxepin-skin"
+      ],
+      "findings": [
+        {
+          "pmid": "7298924",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cutaneous histamine itch threshold on treated forearm",
+          "direction": "increased",
+          "observation": "40 人前臂分區使用 5% doxepin hydrochloride 溶液或載體等處置，滴加八種稀釋度 histamine phosphate。平均及中位癢感閾值均提高（P<0.01）。閾值至少 0.0002 mg/mL 的比例 68% 對 25%。限局部試驗，不能推論口服。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "solution_pct": 5.0,
+            "treated_pct": 68.0,
+            "vehicle_pct": 25.0,
+            "threshold_mg_ml": 0.0002
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "doxepin (hcl)",
+        "capsaicin"
+      ],
+      "searches": [
+        "s28-doxepin-skin"
+      ],
+      "findings": [
+        {
+          "pmid": "10848721",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "time to topical analgesia and magnitude of pain relief across four treatment groups",
+          "direction": "mixed",
+          "observation": "200 名慢性神經病理性疼痛成人，隨機雙盲四組，外用 3.3% doxepin hydrochloride、0.025% capsaicin、兩者合用或安慰劑四週。三個有效成分組整體疼痛下降程度相近，合用起效較快。未列起效時間或交互項，不稱協同。",
+          "pathways": [],
+          "measurements": {
+            "n": 200.0,
+            "weeks": 4.0,
+            "doxepin_pct": 3.3,
+            "capsaicin_pct": 0.025
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "triamcinolone acetonide",
+        "doxepin (hcl)"
+      ],
+      "searches": [
+        "s28-doxepin-steroid"
+      ],
+      "findings": [
+        {
+          "pmid": "10426891",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "dose-normalized serum pharmacokinetics of topical doxepin and antipruritic response",
+          "direction": "mixed",
+          "observation": "24 名異位性皮膚炎患者隨機雙盲，5% doxepin hydrochloride 乳膏單用或加 0.025% triamcinolone acetonide，每日四次七天。僅九人濃度可測（合用四人，單用五人），劑量校正藥動參數相似，合用止癢較佳。不能據此證明等效或全身安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "pk_n": 9.0,
+            "pk_combination_n": 4.0,
+            "pk_single_n": 5.0,
+            "days": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "triamcinolone acetonide",
+        "cosyntropin"
+      ],
+      "searches": [
+        "s28-triamcinolone-cosyntropin"
+      ],
+      "findings": [
+        {
+          "pmid": "9500747",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "plasma cortisol response to intravenous cosyntropin after nasal spray",
+          "direction": "no_significant_change",
+          "observation": "80 名 6 至 12 歲過敏性鼻炎兒童雙盲安慰劑對照。每日鼻噴 triamcinolone acetonide 220 或 440 μg 六週後，靜脈 cosyntropin 激發後 30、60 分鐘的皮質醇反應未見顯著影響。藥動採樣僅 19 人，不推論更長療程。",
+          "pathways": [],
+          "measurements": {
+            "n": 80.0,
+            "pk_n": 19.0,
+            "weeks": 6.0,
+            "low_ug": 220.0,
+            "high_ug": 440.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "triamcinolone acetonide",
+        "methacholine"
+      ],
+      "searches": [
+        "s26-triamcinolone-challenge"
+      ],
+      "findings": [
+        {
+          "pmid": "11136260",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "airway reactivity to methacholine at nine and thirty-three months",
+          "direction": "decreased",
+          "observation": "1,116 名慢性阻塞性肺病患者隨機接受吸入 triamcinolone acetonide 600 μg 每日兩次或安慰劑。九及 33 個月 methacholine 激發反應降低（均 P=0.02），主要終點支氣管擴張後 FEV1 年下降率未見顯著差異（P=0.50）。不能外推鼻噴。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 1116.0,
+            "dose_ug": 600.0,
+            "first_month": 9.0,
+            "last_month": 33.0,
+            "challenge_p": 0.02,
+            "primary_p": 0.5
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -55,8 +55,9 @@ PREVIOUS = {
     "s25b": "s24b",
     "s26b": "s25b",
     "s27b": "s26b",
+    "s28b": "s27b",
 }
-LATEST = "s27b"
+LATEST = "s28b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -64,6 +65,7 @@ CAPTURE_DATES = {
     "s25b": "20270101",
     "s26b": "20270101",
     "s27b": "20270101",
+    "s28b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -281,6 +283,7 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s28b": "e04e446ab6e3971857dc8f37dc933eb495ff1930e7c2ceb6496cbb8b5defa936",
     "s27b": "62bbf883354601d976fcc56afe138c40edee0c309424e7e9cb42e81e54a67dc1",
     "s26b": "1936dbf4b28bb3d20ff84a1b3acdbfe3ed174bd83ba284e3aaf5ec467522793d",
     "s25b": "7dcc6283ba1c128f19c40d2a9dfe994439ddaa5b32cc715604cd7b56333a4800",
@@ -1524,6 +1527,23 @@ def extend_review(document, cache=None, batch="r2"):
                 != link["section_sha256"]
             ):
                 raise ValueError("Unbound study name")
+            notes["seats"][seat]["name_match"] = dict(link, clinical_transfer=False)
+    if BATCHES.index(batch) >= BATCHES.index("s28b"):
+        from pharmacy_mcp.domain.models.ddi import CALCITRIOL_EXEMPLARS, CALCITRIOL_NAME
+
+        link = CALCITRIOL_NAME
+        for seat, (code, permit, form) in CALCITRIOL_EXEMPLARS.items():
+            row = records[seat]
+            product = identities[code]
+            if (
+                SHA(ROOT / "identity-114.json") != link["identity_sha256"]
+                or row["name"].casefold() != link["term"]
+                or studies[row["name"]].get("name_match") != link
+                or (row["code"], row["permit"], row["form"]) != (code, permit, form)
+                or product["ingredients"] != [link["registered"]]
+                or product["cancelled"]
+            ):
+                raise ValueError("Unbound calcitriol registration")
             notes["seats"][seat]["name_match"] = dict(link, clinical_transfer=False)
     screens = document.get("route_screens", {})
     if not screens.keys() <= records.keys():

@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s27b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s28b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 975 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 985 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2462,3 +2462,63 @@ async def test_s27_separate_units_timepoints_and_controls():
         assert any(warning in w for w in result.warnings)
     assert lookup("biperiden", partner="rivastigmine")["resolution"] == "unknown"
     assert lookup("montelukast sodium", partner="adenosine")["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_s28_exact_registry_spelling_is_not_a_label():
+    from pharmacy_mcp.domain.models.ddi import CALCITRIOL_NAME
+
+    h = PharmacyHarness()
+    for field, name in [
+        ("query", CALCITRIOL_NAME["term"]),
+        ("partner", CALCITRIOL_NAME["registered"]),
+    ]:
+        q, p = (
+            (name, "sevelamer carbonate")
+            if field == "query"
+            else ("sevelamer carbonate", name)
+        )
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        page = result.data["provider_results"]["ddi-evidence"]
+        link = page["name_match"]
+        assert link["basis"] == "registry_spelling" and link["fields"] == [field]
+        assert not link["clinical_transfer"] and set(page["research"]) == {"20921291"}
+        assert any(
+            s.version == CALCITRIOL_NAME["identity_sha256"] for s in result.sources
+        )
+        assert any(s.uri.endswith("/3131152/") for s in result.sources)
+        assert not any("exportpdf" in s.uri for s in result.sources)
+        assert any("軟膏" in w for w in result.warnings)
+    for combo in (CALCITRIOL_NAME["registered"] + ", aspirin", "aspirin，warfarin"):
+        rejected = await h.query(
+            combo, intent="interaction", context={"partner": "sevelamer carbonate"}
+        )
+        assert rejected.errors[0].code == "invalid_lookup"
+        assert not rejected.data["providers_queried"]
+    assert load_graph("20270101-s27b").reviewed_name(CALCITRIOL_NAME["term"]) is None
+    g = load_graph.__wrapped__("20270101-s28b")
+    g.reports["research"]["3131152"]["title"] = "unrelated"
+    assert g.reviewed_name(CALCITRIOL_NAME["term"]) is None
+    for name in (
+        "calcitriol (other)",
+        "calcitriol 1 mcg",
+        "calcitriol (=dihydroxycholecalciferol)",
+    ):
+        assert lookup(name, partner="sevelamer carbonate")["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_s28_study_forms_and_routes_remain_distinct():
+    h = PharmacyHarness()
+    for q, p, ids, warning in [
+        ("doxepin hydrochloride", "capsaicin", {"10848721"}, "起效較快"),
+        ("salmon calcitonin", "pentagastrin", {"7457018", "569355"}, "胃泌素"),
+        ("calcitriol", "salmon calcitonin", {"3150956", "2855317"}, "泌乳素"),
+        ("triamcinolone acetonide", "methacholine", {"11136260", "15236886"}, "鼻噴"),
+        ("triamcinolone acetonide", "doxepin hydrochloride", {"10426891"}, "僅九人"),
+    ]:
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        assert set(result.data["provider_results"]["ddi-evidence"]["research"]) == ids
+        assert any(warning in w for w in result.warnings)
+    assert lookup("doxepin", partner="capsaicin")["resolution"] == "unknown"
+    assert lookup("triamcinolone", partner="methacholine")["resolution"] == "unknown"

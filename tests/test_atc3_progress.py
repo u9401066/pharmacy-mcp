@@ -195,6 +195,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s25", ("s25", "s25b"), 41, 14),
         ("s26", ("s26", "s26b"), 47, 10),
         ("s27", ("s27", "s27b"), 46, 15),
+        ("s28", ("s28", "s28b"), 50, 13),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1143,3 +1144,65 @@ def test_s27_review_details_separate_add_on_and_direct_challenge():
         "mannitol": ["11371412"],
         "methacholine chloride": ["15776131"],
     }
+
+
+def test_s28_reuse_and_replacements_do_not_duplicate_binders():
+    report = READ(ROOT / "s28-intake.json")
+    receipts = READ(ROOT / "s28-receipts.json")
+    prior = report["prior_studies"]
+    assert prior["through"] == "20270101-s27b" and len(prior["matches"]) == 5
+    assert len(prior["matches"]["20921291"]["arms"]) == 2
+    assert report["ready"] == {k: r["sha256"] for k, r in receipts.items()}
+    issues = report["excluded"]
+    assert set(issues) == {"s28-triamcinolone-lidocaine", "s28-calcitriol-load"}
+    assert all(
+        i["reason"] == "query_warning" and i["replacement"] in receipts
+        for i in issues.values()
+    )
+    assert sum(not r["pmids"] for r in receipts.values()) == 4
+    old = "s26-triamcinolone-challenge"
+    assert receipts[old] == READ(ROOT / "s26-receipts.json")[old]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        replay, plan = cli["intake"](
+            [*receipts.values(), *issues.values()],
+            Path(cache) / "hits",
+            [(i["id"], i["replacement"]) for i in issues.values()],
+            through=prior["through"],
+            study_details=True,
+        )
+        assert replay == report
+        assert M["capture"](plan, Path(cache)) == receipts
+    patch = READ(ROOT / "progress-114-s28b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 261, "at_least_3": 236}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 154
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 215
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    name = patch["seats"]["A11C-1"]["name"]
+    assert name == patch["seats"]["D05A-2"]["name"]
+    assert patch["evidence"][name]["after"] == {
+        "calcitonin salmon": ["3150956"],
+        "lanthanum carbonate": ["20921291"],
+        "sevelamer carbonate": ["20921291"],
+        "thyrotropin-releasing hormone": ["3131152"],
+    }
+
+
+def test_calcitriol_name_requires_both_unchanged_exemplars():
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    graph = load_graph("20270101-s28b")
+    groups = READ(ROOT / "volume-114.json")["groups"]
+    ident = READ(ROOT / "identity-114.json")
+    for code, changes in [
+        ("AC40864100", {"permit": "wrong"}),
+        ("BC23403343", {"cancelled": ["cancelled"]}),
+        ("BC23403343", {"form": "軟膠囊劑"}),
+        ("AC40864100", {"ingredients": ["CALCITRIOL", "OTHER"]}),
+    ]:
+        products = ident["exemplars"]
+        changed = {"exemplars": products | {code: products[code] | changes}}
+        after = {"CALCITRIOL": {"sevelamer carbonate": ["20921291"]}}
+        with pytest.raises(ValueError, match="calcitriol exemplar"):
+            M["align_calcitriol"](graph, groups, changed, after, {})
+        assert list(after) == ["CALCITRIOL"]

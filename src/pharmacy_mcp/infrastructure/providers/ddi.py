@@ -161,6 +161,43 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
     pmids = {s.get("pmid") for s in findings}
+    if any(
+        (page.get(k) or {}).get("basis") == "registry_spelling"
+        for k in ("name_match", "partner_name_match")
+    ):
+        warnings.append(
+            "名稱僅依兩張藥證成分登記與研究題名對照。軟膠囊和軟膏的仿單均待核實。"
+        )
+    if pmids & {"20921291", "3131152", "3150956"}:
+        warnings.append("口服 calcitriol 的人體研究不能轉用至軟膏。")
+    if "20921291" in pmids:
+        warnings.append(
+            "健康志願者分期接受兩種磷結合劑，未同時使用，不能推論腎病患者的劑量。"
+        )
+    if pmids & {"2855317", "3150956"}:
+        warnings.append(
+            "TRH 刺激的 TSH 與泌乳素是不同終點。限靜脈鮭魚降鈣素，細胞內拮抗為假說。"
+        )
+    if pmids & {"7457018", "569355"}:
+        warnings.append(
+            "分開基礎與 pentagastrin 刺激的胃酸分泌。壁細胞或胃泌素機制均未確立。"
+        )
+    if pmids & {"7029989", "672618"}:
+        warnings.append(
+            "分開糖尿病及健康組的 arginine 刺激反應。血糖、胰島素與生長激素不可互換。"
+        )
+    if "7298924" in pmids:
+        warnings.append("限前臂外用溶液的局部癢感閾值，不能推論口服療效。")
+    if "10848721" in pmids:
+        warnings.append("外用合劑起效較快，不能據此推論協同或更強的止痛效果。")
+    if "10426891" in pmids:
+        warnings.append("外用乳膏的藥動比較僅九人濃度可測，止癢效果不能證明藥動改變。")
+    if "9500747" in pmids:
+        warnings.append("限兒童鼻噴六週後的 cosyntropin 刺激試驗，不能推論長期安全性。")
+    if pmids & {"11136260", "15236886"}:
+        warnings.append(
+            "分開成人吸入與兒童鼻噴的 methacholine 激發反應。不得外推口內膏。"
+        )
     if "14650101" in pmids:
         warnings.append(
             "口服六週後 AMP 激發 PC20 未變。運動耐受度與呼氣 NO 改善為其他終點，開放試驗無平行對照。"
@@ -441,7 +478,16 @@ class DDIEvidenceProvider:
         for field in ("name_match", "partner_name_match"):
             if not (match := data.get(field)):
                 continue
-            if match.get("basis") != "study_spelling":
+            if match.get("basis") == "registry_spelling":
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title="台灣健保代表品項與藥證成分登記 · 114 年",
+                        uri="https://github.com/u9401066/pharmacy-mcp/blob/7de1dd09117675833865718c9c594773d051240a/docs/architecture/atc3/identity-114.json",
+                        version=match["identity_sha256"],
+                    )
+                )
+            elif match.get("basis") != "study_spelling":
                 sources.append(
                     SourceReference(
                         provider=self.descriptor.id,

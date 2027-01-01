@@ -1771,3 +1771,31 @@ def test_s27_pending_routes_and_receipts_replay():
             route,
             "unknown",
         )
+
+
+def test_s28_registry_links_do_not_imply_insert_or_product_applicability():
+    _, index, review = M["locations"]("s28b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s28retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s28b") == M["read"](
+                M["ROOT"] / "insert-retry-s28b.json"
+            )
+        assert M["capture"](Path(cache), "s28b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s28b")
+    plan = M["retry_plan"]("s28b")
+    assert len(notes["seats"]) == 236 and len(plan) == 36
+    assert len(plan["D04A-1"]["receipts"]) == 3
+    assert sum(len(v["captures"]) for v in ix["records"].values()) == 200
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    for k in ("A11C-1", "D05A-2"):
+        case = notes["seats"][k]
+        assert not case["name_match"]["clinical_transfer"] and not case["pairs"]
+        assert case["name_match"]["basis"] == "registry_spelling"
+        assert not ix["records"][k]["captures"]
+        study = case["route_screen"]["studies"]["20921291"]
+        assert (study["route"], study["status"]) == ("oral", "unknown")
+    assert (
+        notes["seats"]["R01A-3"]["route_screen"]["studies"]["9500747"]["route"]
+        == "intranasal"
+    )

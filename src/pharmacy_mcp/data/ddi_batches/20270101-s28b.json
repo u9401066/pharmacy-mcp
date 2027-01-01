@@ -1,0 +1,369 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s28b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s28-calcitonin-trh": {
+      "query": "\"salmon calcitonin\"[tiab] AND (thyrotropin[tiab] OR TRH[tiab] OR thyrotrophin[tiab]) AND (secretion[tiab] OR administration[tiab] OR release[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "6432564",
+        "6441727",
+        "2855317",
+        "1652386",
+        "6768762",
+        "3150956",
+        "2497988",
+        "10335025",
+        "10335024"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s28-calcitonin-calcium": {
+      "query": "(\"salmon calcitonin\"[tiab] OR \"salmon calcitonin\"[ti]) AND (calcium infusion[tiab] OR pentagastrin[tiab] OR histamine[tiab] OR glucagon[tiab] OR secretin[tiab] OR cholecystokinin[tiab] OR cerulein[tiab] OR caerulein[tiab]) AND (stimulated[tiab] OR stimulation[tiab] OR induced[tiab] OR inhibition[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "7827020",
+        "7019230",
+        "8305633",
+        "7818539",
+        "7457018",
+        "6166982",
+        "7029989",
+        "64054",
+        "569355",
+        "15290870",
+        "6771179",
+        "6395913"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s28-calcitonin-pituitary": {
+      "query": "\"salmon calcitonin\"[tiab] AND (thyrotropin[tiab] OR TRH[tiab] OR insulin[tiab] OR arginine[tiab] OR metoclopramide[tiab] OR gonadotropin[tiab] OR naloxone[tiab] OR LHRH[tiab]) AND (infusion[tiab] OR injection[tiab] OR challenge[tiab]) AND (response[tiab] OR inhibition[tiab] OR release[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "2653971",
+        "672618",
+        "573770",
+        "6166982",
+        "2215826",
+        "7024392",
+        "2092324",
+        "2406330",
+        "7817804",
+        "7029989",
+        "2098841",
+        "2855317",
+        "2908103",
+        "1009903",
+        "2541589"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s26-triamcinolone-challenge": {
+      "query": "\"triamcinolone acetonide\"[tiab] AND (histamine[tiab] OR methacholine[tiab] OR bradykinin[tiab] OR adenosine[tiab] OR oxymetazoline[tiab] OR xylometazoline[tiab] OR allergen[tiab]) AND (challenge[tiab] OR provocation[tiab] OR hyperresponsiveness[tiab] OR wheal[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "21969293",
+        "33784411",
+        "37539746",
+        "11799368",
+        "15236886",
+        "11136260",
+        "7842184",
+        "15104196",
+        "37794659",
+        "7582277",
+        "10482838",
+        "8626981",
+        "1955633"
+      ],
+      "total": 13,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2855317": {
+      "pmid": "2855317",
+      "title": "Influence of the interaction of calcitonin and 1,25(OH)2-vitamin D3 on prolactin secretion.",
+      "year": "1988",
+      "doi": "10.1055/s-0029-1210813",
+      "abstract_sha256": "7a122baa887c8f58b03d235f795a7400e9536851ba5e64907bf0ef4b85a5a963"
+    },
+    "569355": {
+      "pmid": "569355",
+      "title": "Response of basal and pentagastrin-stimulated gastric secretion and of serum gastrin to short- and long-term intravenous infusion of salmon calcitonin in hyperchlorhydric subjects.",
+      "year": "1978",
+      "doi": "10.3109/00365527809181376",
+      "abstract_sha256": "bf349d6e397abda83e926b0d7b7692bf2f0de3ea296cf62b8db1e8ad1d8e2c67"
+    },
+    "672618": {
+      "pmid": "672618",
+      "title": "Inhibitory effect of calcitonin on growth hormone and insulin secretion in man.",
+      "year": "1978",
+      "doi": "10.1016/0026-0495(78)90143-9",
+      "abstract_sha256": "8821a485e44525b5881eb3e51915ed1d9bae8bcd97fe4e728856b63e38b0366c"
+    },
+    "15236886": {
+      "pmid": "15236886",
+      "title": "Effect of intranasal triamcinolone acetonide on bronchial hyper-responsiveness in children with seasonal allergic rhinitis and comparison of perceptional nasal obstruction with acoustic rhinometric assessment.",
+      "year": "2004",
+      "doi": "10.1016/j.ijporl.2004.03.006",
+      "abstract_sha256": "72c025a75fc691d8c5f3cf8993c7e72815f1126d6375384e60089277580ceb0a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "calcitriol",
+        "calcitonin salmon"
+      ],
+      "searches": [
+        "s28-calcitonin-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "2855317",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "calcitonin inhibition of stimulated prolactin with or without calcitriol pretreatment",
+          "direction": "no_significant_change",
+          "observation": "健康受試者未預處理或先用 1,25(OH)2D3 每日 3 μg 四日。兩組靜脈合成 salmon calcitonin 50 U 後，TRH 激發的泌乳素分泌在 20、30、40、60 分鐘均受抑。作者指出預處理未消除此抑制。未提供組間效應量，不能等同於促甲狀腺素結果。",
+          "pathways": [],
+          "measurements": {
+            "days": 4.0,
+            "calcitriol_ug_day": 3.0,
+            "calcitonin_u": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "pentagastrin"
+      ],
+      "searches": [
+        "s28-calcitonin-calcium"
+      ],
+      "findings": [
+        {
+          "pmid": "569355",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "pentagastrin-stimulated acid output by infusion duration",
+          "direction": "decreased",
+          "observation": "胃酸過多志願者 23 人，12 人接受 pentagastrin 激發。靜脈 salmon calcitonin 短時給藥只在用藥時抑制分泌。較小劑量持續輸注 2.5 小時使鹽酸分泌持續減少 55%。作者推測干擾胃泌素生成或釋放，與直接壁細胞假說並存。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 23.0,
+            "stimulated_n": 12.0,
+            "infusion_h": 2.5,
+            "reduction_pct": 55.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "arginine"
+      ],
+      "searches": [
+        "s28-calcitonin-pituitary"
+      ],
+      "findings": [
+        {
+          "pmid": "672618",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "growth hormone and insulin responses to arginine infusion in healthy participants",
+          "direction": "decreased",
+          "observation": "七名健康受試者在 arginine 輸注試驗前 15 分鐘接受合成 salmon calcitonin 100 U MRC。生長激素及 insulin 反應減弱（分別 P<0.025 及 P<0.005）。另五人為基礎濃度試驗，不併分母。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "minutes_before": 15.0,
+            "calcitonin_mrc": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "triamcinolone acetonide",
+        "methacholine"
+      ],
+      "searches": [
+        "s26-triamcinolone-challenge"
+      ],
+      "findings": [
+        {
+          "pmid": "15236886",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "methacholine PC20 after four weeks of intranasal treatment in seasonal allergic rhinitis",
+          "direction": "no_significant_change",
+          "observation": "34 名季節性過敏性鼻炎兒童中 12 名另有氣喘。鼻噴 triamcinolone acetonide 每日 220 μg 四週，合併氣喘及單純鼻炎組 PC20 分別從 1.60 增至 3.25 及 2.93 增至 3.93 mg/mL，變化均未達顯著。鼻阻塞改善為另一終點，不與成人吸入試驗合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 34.0,
+            "asthma_n": 12.0,
+            "weeks": 4.0,
+            "daily_ug": 220.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "calcitriol",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "3131152",
+      "endpoint": "TSH response to administered TRH after four days at two oral calcitriol doses",
+      "locator": "abstract",
+      "source_sha256": "98db09f1f66d6065dd4e74b113db1c9b3a99bfb8be3b5be3c8100319ecafb010",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "健康受試者",
+      "limits": "口服四天，兩種劑量分開，限 TSH 反應。"
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "calcitriol"
+      ],
+      "pmid": "3150956",
+      "endpoint": "TRH-stimulated thyrotropin response after oral calcitriol with intravenous salmon calcitonin",
+      "locator": "abstract",
+      "source_sha256": "8934cc3a896a9107478b331c6d92027d5126cb2d6b13acc8e00b67d74e09b8a3",
+      "index_drug": "calcitriol",
+      "measured_entity": "physiologic_response",
+      "population": "五組健康志願者",
+      "limits": "限口服 calcitriol 與靜脈 salmon calcitonin 的 TRH 刺激試驗，與泌乳素分開。"
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "2855317",
+      "endpoint": "prolactin response to administered TRH without calcitriol pretreatment",
+      "locator": "abstract",
+      "source_sha256": "7a122baa887c8f58b03d235f795a7400e9536851ba5e64907bf0ef4b85a5a963",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "未經 calcitriol 預處理的健康受試者",
+      "limits": "限靜脈給藥後泌乳素反應。"
+    },
+    {
+      "pair": [
+        "calcitonin salmon",
+        "pentagastrin"
+      ],
+      "pmid": "7457018",
+      "endpoint": "inhibition of pentagastrin-induced gastric acid secretion at the sixth 15-minute interval",
+      "locator": "abstract",
+      "source_sha256": "88f97d4b3c5e33be1b7386b2a66bc1363548505cab11af9226fe89e32d91d985",
+      "index_drug": "pentagastrin",
+      "measured_entity": "physiologic_response",
+      "population": "十二指腸潰瘍患者",
+      "limits": "區分基礎和刺激分泌，靜脈短期試驗，機制未定。"
+    },
+    {
+      "pair": [
+        "arginine",
+        "calcitonin salmon"
+      ],
+      "pmid": "7029989",
+      "endpoint": "growth hormone and glucose responses during and after arginine challenge",
+      "locator": "abstract",
+      "source_sha256": "4feb8acf3f71ae4ee78e3d5277ff9eb57d4cbdacf7c2eb5608bc40dcd493257b",
+      "index_drug": "arginine",
+      "measured_entity": "physiologic_response",
+      "population": "六名需 insulin 的糖尿病患者",
+      "limits": "限輸注試驗，分開輸注時及停藥後反應。"
+    },
+    {
+      "pair": [
+        "doxepin (hcl)",
+        "histamine phosphate"
+      ],
+      "pmid": "7298924",
+      "endpoint": "cutaneous histamine itch threshold on treated forearm",
+      "locator": "abstract",
+      "source_sha256": "6f8f15f32ae1bf01993673bcf972b0d50b2c7d1fa2bcc24358925774b4c1a47a",
+      "index_drug": "histamine phosphate",
+      "measured_entity": "physiologic_response",
+      "population": "40 人前臂分區試驗",
+      "limits": "僅限外用溶液及局部癢感。"
+    },
+    {
+      "pair": [
+        "capsaicin",
+        "doxepin (hcl)"
+      ],
+      "pmid": "10848721",
+      "endpoint": "time to topical analgesia and magnitude of pain relief across four treatment groups",
+      "locator": "abstract",
+      "source_sha256": "e7f70b8129613f445761f3910a627c8259d6cbdad8d78e411b39268de3846c2a",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "200 名慢性神經病理性疼痛成人",
+      "limits": "外用起效時間與幅度分開，未提供交互項。"
+    },
+    {
+      "pair": [
+        "doxepin (hcl)",
+        "triamcinolone acetonide"
+      ],
+      "pmid": "10426891",
+      "endpoint": "dose-normalized serum pharmacokinetics of topical doxepin and antipruritic response",
+      "locator": "abstract",
+      "source_sha256": "f6bdcb86b294835461a595d1524d79ab4e2e11b7a8ac976e07be9d342c1d1618",
+      "index_drug": "doxepin (hcl)",
+      "measured_entity": "parent",
+      "population": "24 名異位性皮膚炎患者",
+      "limits": "限皮膚乳膏，可測濃度僅九人，止癢不代表藥動改變。"
+    },
+    {
+      "pair": [
+        "cosyntropin",
+        "triamcinolone acetonide"
+      ],
+      "pmid": "9500747",
+      "endpoint": "plasma cortisol response to intravenous cosyntropin after nasal spray",
+      "locator": "abstract",
+      "source_sha256": "ba2135f884797d89bb4a1459bd10c56893ee48f14db4499d8a2c33299e77a846",
+      "index_drug": "cosyntropin",
+      "measured_entity": "physiologic_response",
+      "population": "80 名過敏性鼻炎兒童",
+      "limits": "限鼻噴六週，皮質醇與藥動樣本分開。"
+    },
+    {
+      "pair": [
+        "methacholine",
+        "triamcinolone acetonide"
+      ],
+      "pmid": "11136260",
+      "endpoint": "airway reactivity to methacholine at nine and thirty-three months",
+      "locator": "abstract",
+      "source_sha256": "e80792769b8391c5bd45cccdef7e3092856ad73d1bef12294b3a3b9c39f82831",
+      "index_drug": "methacholine",
+      "measured_entity": "physiologic_response",
+      "population": "1,116 名慢性阻塞性肺病受試者",
+      "limits": "限吸入劑的次要終點，與短期鼻噴研究分開。"
+    }
+  ]
+}

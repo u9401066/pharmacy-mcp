@@ -1,0 +1,156 @@
+{
+  "index_sha256": "88bbdc6517a87bd2f94749dca77e6ddec5ae4213063ad6dc40ab40f3b79c97f7",
+  "prior_sha256": "a06da9c425d3942f91429b70220694a605159d491ff33f93b9176655dc00425f",
+  "seats": {
+    "H05B-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。分開藥理刺激試驗，勿推論其他途徑。",
+      "pairs": {}
+    },
+    "D04A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對外用劑型與濃度。",
+      "pairs": {}
+    },
+    "A11C-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。口服研究不能外推軟膏。",
+      "pairs": {}
+    },
+    "D05A-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。口服研究不能外推軟膏。",
+      "pairs": {}
+    },
+    "A01A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。皮膚、吸入與鼻噴試驗分開，不能轉用口內膏。",
+      "pairs": {}
+    },
+    "R01A-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。皮膚、吸入與鼻噴試驗分開，不能轉用口內膏。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "H05B-1": {
+      "code": "BC16704248",
+      "source_sha256s": [],
+      "studies": {
+        "7457018": {
+          "route": "intravenous",
+          "basis": "靜脈輸注 salmon calcitonin。"
+        },
+        "2855317": {
+          "route": "intravenous",
+          "basis": "靜脈輸注 50 U。"
+        },
+        "7029989": {
+          "route": "unknown",
+          "basis": "與 arginine 同時輸注，摘要未明示途徑。"
+        },
+        "3150956": {
+          "route": "intravenous",
+          "basis": "靜脈 50 U。"
+        }
+      },
+      "attempt_sha256": "9250b60557848a117b9b272add7ca2d17b2b73d1881cd410afb3cd84b8c63799"
+    },
+    "D04A-1": {
+      "code": "AC42214335",
+      "source_sha256s": [],
+      "studies": {
+        "7298924": {
+          "route": "cutaneous",
+          "basis": "前臂外用溶液。"
+        },
+        "10848721": {
+          "route": "cutaneous",
+          "basis": "皮膚乳膏。"
+        },
+        "10426891": {
+          "route": "cutaneous",
+          "basis": "皮膚乳膏。"
+        }
+      },
+      "attempt_sha256": "27efd87164840cf17778be4b1523c183d776f36c7b18e14752da38bd0960ff52"
+    },
+    "A11C-1": {
+      "code": "AC40864100",
+      "source_sha256s": [],
+      "studies": {
+        "20921291": {
+          "route": "oral",
+          "basis": "午餐口服 calcitriol，兩種結合劑分開。"
+        },
+        "3131152": {
+          "route": "oral",
+          "basis": "口服四日。"
+        },
+        "3150956": {
+          "route": "oral",
+          "basis": "激發前口服四日。"
+        }
+      },
+      "attempt_sha256": "dca807963814c133a82aab7d84989f989c395819c56268e964bb6fb7b2511a03"
+    },
+    "D05A-2": {
+      "code": "BC23403343",
+      "source_sha256s": [],
+      "studies": {
+        "20921291": {
+          "route": "oral",
+          "basis": "午餐口服 calcitriol，兩種結合劑分開。"
+        },
+        "3131152": {
+          "route": "oral",
+          "basis": "口服四日。"
+        },
+        "3150956": {
+          "route": "oral",
+          "basis": "激發前口服四日。"
+        }
+      },
+      "attempt_sha256": "865b0fc0b11a6b7e356176f0071a97c4fed50ac357c28584d5932b51b3667716"
+    },
+    "A01A-1": {
+      "code": "AC21981423",
+      "source_sha256s": [],
+      "studies": {
+        "10426891": {
+          "route": "cutaneous",
+          "basis": "皮膚外用乳膏。"
+        },
+        "9500747": {
+          "route": "intranasal",
+          "basis": "鼻噴六週。"
+        },
+        "11136260": {
+          "route": "inhaled",
+          "basis": "慢性阻塞性肺病吸入治療。"
+        }
+      },
+      "attempt_sha256": "6e3dc71b05bf1962a9ad8bdf5c3355b6d6dafa606e44fb97bfc727838c524d6f"
+    },
+    "R01A-3": {
+      "code": "AA579194E5",
+      "source_sha256s": [],
+      "studies": {
+        "10426891": {
+          "route": "cutaneous",
+          "basis": "皮膚外用乳膏。"
+        },
+        "9500747": {
+          "route": "intranasal",
+          "basis": "鼻噴六週。"
+        },
+        "11136260": {
+          "route": "inhaled",
+          "basis": "慢性阻塞性肺病吸入治療。"
+        }
+      },
+      "attempt_sha256": "abf27e2ff40699c8a8fc2864e81570e15d8c6856b224ae0512ee9d716c61d60d"
+    }
+  }
+}

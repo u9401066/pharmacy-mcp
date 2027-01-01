@@ -585,3 +585,21 @@ def test_s27_last_partner_needs_the_direct_amp_challenge():
         files = [ROOT / file for file in sweep["receipts"]]
         assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s28_reusing_a_prior_search_keeps_all_remaining_gaps():
+    patch = ROOT / "progress-114-s28b.json"
+    notes = M["read"](ROOT / "last-partner-s28b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s27b.json", patch, ROOT / "s28-receipts.json", notes
+    )
+    assert len(remaining) == 11 and remaining.keys() == notes["records"].keys()
+    queue = M["read"](ROOT / "triage-114-s28b.json")
+    assert (queue["seats"], queue["names"]) == (223, 221)
+    sweep = M["read"](ROOT / "sweep-114-s28b.json")
+    assert sweep["counts"]["candidate_pmids"] == 514
+    assert sweep["counts"]["searches"] == 1647
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270101-s27b"
+AFTER = "20270101-s28b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -170,6 +170,43 @@ def pairs(claims):
     return selected, withheld
 
 
+def align_calcitriol(graph, groups, ident, after, held):
+    """Require both reviewed formulations before linking this single ranked name."""
+    from pharmacy_mcp.domain.models.ddi import CALCITRIOL_EXEMPLARS, CALCITRIOL_NAME
+
+    link = CALCITRIOL_NAME
+    name = link["term"].upper()
+    target = link["target"].upper()
+    found = {
+        f"{group}-{rank}": item["example_code"]
+        for group, data in groups.items()
+        for rank, item in enumerate(data["top"], 1)
+        if item["name"] == name
+    }
+    if (
+        sha(ROOT / "identity-114.json") != link["identity_sha256"]
+        or found.keys() != CALCITRIOL_EXEMPLARS.keys()
+        or graph.reviewed_name(link["term"]) != link
+        or after.get(name)
+        or held.get(name)
+        or not after.get(target)
+    ):
+        raise ValueError("Unverified calcitriol name")
+    for seat, (code, permit, form) in CALCITRIOL_EXEMPLARS.items():
+        product = ident["exemplars"].get(code, {})
+        if (
+            found[seat] != code
+            or product.get("permit") != permit
+            or product.get("cancelled") != []
+            or product.get("form") != form
+            or product.get("ingredients") != [link["registered"]]
+        ):
+            raise ValueError("Changed calcitriol exemplar")
+    after[name] = after[target]
+    held[name] = held.get(target, {})
+    return {name: link}
+
+
 def align_names(graph, groups, ident, after, held):
     """Bind exact NHI aliases to graph keys without changing historical cohorts."""
     from pharmacy_mcp.domain.models.ddi import NHI_STUDY_NAMES
@@ -217,6 +254,8 @@ def report(receipts, through, follow=None):
         if through >= "20261231-s18"
         else {}
     )
+    if through >= "20270101-s28":
+        aliases.update(align_calcitriol(latest, groups, ident, after, held))
     names = {x["name"] for v in groups.values() for x in v["top"]}
     supp = {}
     with (ROOT / "supplement-114.tsv").open(encoding="utf8", newline="") as f:

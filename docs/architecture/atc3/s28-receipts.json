@@ -1,0 +1,850 @@
+{
+  "s28-albumin-diuretic": {
+    "id": "s28-albumin-diuretic",
+    "q": "\"human albumin\"[tiab] AND (furosemide[tiab] OR frusemide[tiab] OR bumetanide[tiab] OR torasemide[tiab] OR torsemide[tiab]) AND (diuresis[tiab] OR clearance[tiab] OR sodium excretion[tiab] OR natriuresis[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-albumin-diuretic",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "e52d2cf1d086f579b3b9ee8b2966f046bede434d17b740bd48c23e3df162401b",
+    "total": 5,
+    "pmids": [
+      "11511790",
+      "17136691",
+      "1965738",
+      "19142668",
+      "4817158"
+    ]
+  },
+  "s28-albumin-pressor": {
+    "id": "s28-albumin-pressor",
+    "q": "(\"human albumin\"[tiab] OR \"human serum albumin\"[tiab]) AND (norepinephrine[tiab] OR terlipressin[tiab] OR dopamine[tiab] OR noradrenaline[tiab] OR dobutamine[tiab] OR vasopressin[tiab]) AND (response[tiab] OR clearance[tiab] OR placebo[tiab]) AND (infusion[tiab] OR administration[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-albumin-pressor",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d067d1e92c591096228220bd0fd1c5d5a804f5e49b8f1adfe15e59caf10a1a78",
+    "total": 3,
+    "pmids": [
+      "3102719",
+      "33904139",
+      "8110727"
+    ]
+  },
+  "s28-albumin-pk": {
+    "id": "s28-albumin-pk",
+    "q": "(\"human albumin\"[tiab] OR \"human serum albumin infusion\"[tiab]) AND (pharmacokinetics[tiab] OR pharmacokinetic[tiab] OR drug binding[tiab]) AND (infusion[tiab] OR randomized[tiab] OR supplementation[tiab]) AND (unbound[tiab] OR binding[tiab] OR clearance[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-albumin-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "08f3818b3adf5c7f8900647add4e7fa6651febb9769503d654a44575394fe145",
+    "total": 7,
+    "pmids": [
+      "11511790",
+      "2720707",
+      "8180014",
+      "31852380",
+      "33686177",
+      "38487528",
+      "6333257"
+    ]
+  },
+  "s28-albumin-anaesthesia": {
+    "id": "s28-albumin-anaesthesia",
+    "q": "\"human albumin\"[tiab] AND (propofol[tiab] OR rocuronium[tiab] OR lidocaine[tiab] OR bupivacaine[tiab] OR midazolam[tiab] OR atracurium[tiab] OR phenylephrine[tiab] OR ephedrine[tiab]) AND (infusion[tiab] OR randomized[tiab] OR binding[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-albumin-anaesthesia",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "306016a7d90504bc810c3f5bc06c45878b05fff4c78e3d98ef7c401b61e41f5a",
+    "total": 2,
+    "pmids": [
+      "7856904",
+      "2071261"
+    ]
+  },
+  "s28-nystatin": {
+    "id": "s28-nystatin",
+    "q": "nystatin[ti] AND (interaction*[tiab] OR absorption[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR clearance[tiab] OR concentrations[tiab]) AND (tacrolimus[tiab] OR cyclosporin*[tiab] OR amphotericin[tiab] OR chlorhexidine[tiab] OR warfarin[tiab] OR digoxin[tiab] OR sirolimus[tiab] OR ketoconazole[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-nystatin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "39b04981f1ccdd70d83dd2aa14d838eed0443676aaaab9c5043033b147b1340c",
+    "total": 15,
+    "pmids": [
+      "7686387",
+      "16890501",
+      "21332566",
+      "6122057",
+      "8769617",
+      "34160701",
+      "27416928",
+      "25388637",
+      "23773119",
+      "3722033",
+      "20092419",
+      "10511410",
+      "793632",
+      "29551534",
+      "2441593"
+    ]
+  },
+  "s28-nystatin-oral": {
+    "id": "s28-nystatin-oral",
+    "q": "nystatin[tiab] AND (chlorhexidine[tiab] OR mouthwash[tiab] OR inhaled corticosteroids[tiab] OR clotrimazole[tiab] OR miconazole[tiab]) AND (simultaneous[tiab] OR combined[tiab] OR interaction*[tiab] OR combination[tiab] OR antagonism[tiab]) AND (alone[tiab] OR placebo[tiab] OR trial[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-nystatin-oral",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9b554288420028c9179dd3cac240751c08362d69525cb8a006a953830028cf47",
+    "total": 13,
+    "pmids": [
+      "40855128",
+      "36615409",
+      "23773119",
+      "30792037",
+      "34160701",
+      "2693959",
+      "389354",
+      "42058240",
+      "40943119",
+      "2648241",
+      "31185323",
+      "39698884",
+      "12931087"
+    ]
+  },
+  "s28-cinnarizine": {
+    "id": "s28-cinnarizine",
+    "q": "cinnarizine[ti] AND (pharmacokinetic*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR absorption[tiab]) AND (interaction*[tiab] OR acid*[tiab] OR combination[tiab] OR coadminist*[tiab] OR ranitidine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-cinnarizine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "c44672cf833d0ffdd109dc61803eb0b40f4a1ff081dcf0599f25ccddd9614d43",
+    "total": 4,
+    "pmids": [
+      "25195981",
+      "35233687",
+      "26775868",
+      "7142341"
+    ]
+  },
+  "s28-cinnarizine-challenge": {
+    "id": "s28-cinnarizine-challenge",
+    "q": "cinnarizine[ti] AND (histamine[tiab] OR serotonin[tiab] OR hyperventilation[tiab] OR ergotamine[tiab] OR methacholine[tiab] OR apomorphine[tiab] OR dopamine[tiab] OR levodopa[tiab] OR noradrenaline[tiab] OR isoprenaline[tiab]) AND (inhibition[tiab] OR blockade[tiab] OR provocation[tiab] OR induced[tiab] OR antagonist[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-cinnarizine-challenge",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2fb87537ef2a4e2d877d553591169cdfe138afe24487c2b36f667baecde5aace",
+    "total": 8,
+    "pmids": [
+      "40957616",
+      "41009402",
+      "7714010",
+      "26125158",
+      "15993444",
+      "2733706",
+      "3236940",
+      "39054800"
+    ]
+  },
+  "s28-cinnarizine-drowsiness": {
+    "id": "s28-cinnarizine-drowsiness",
+    "q": "cinnarizine[tiab] AND (dimenhydrinate[tiab] OR alcohol[tiab] OR ethanol[tiab] OR amphetamine[tiab] OR diazepam[tiab]) AND (impairment[tiab] OR sedation[tiab] OR performance[tiab] OR interaction*[tiab] OR nystagmus[tiab]) AND (placebo[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-cinnarizine-drowsiness",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "e7685e0b718caa971da17c1f9e97ffe09b6b26eb005d28b3d61879b989ead6ac",
+    "total": 4,
+    "pmids": [
+      "15124980",
+      "11565623",
+      "12708605",
+      "24346808"
+    ]
+  },
+  "s28-doxepin-skin": {
+    "id": "s28-doxepin-skin",
+    "q": "(\"doxepin HCl\"[tiab] OR \"doxepin hydrochloride\"[tiab]) AND (histamine[tiab] OR wheal[tiab] OR flare[tiab] OR itch[tiab] OR induced pruritus[tiab] OR capsaicin[tiab] OR allergic[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-doxepin-skin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "469387bca67185ab1dd9ca293178a1054279f0cde434ae135e3896babfcfab14",
+    "total": 10,
+    "pmids": [
+      "31839501",
+      "10848721",
+      "7298924",
+      "10568877",
+      "3782654",
+      "18717873",
+      "7096279",
+      "8624147",
+      "12884464",
+      "8543684"
+    ]
+  },
+  "s28-doxepin-pk": {
+    "id": "s28-doxepin-pk",
+    "q": "(\"doxepin HCl\"[tiab] OR \"doxepin hydrochloride\"[tiab]) AND (levels[tiab] OR plasma[tiab] OR inhibition[tiab] OR drug interaction[tiab] OR metabolism[tiab] OR potentiation[tiab]) AND (pretreatment[tiab] OR hypnotic[tiab] OR antidepressant*[tiab] OR cimetidine[tiab] OR diazepam[tiab] OR antihistamine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-doxepin-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "632dcf6f7ccacc6250ddb7f7b99e0173d87cc5b555a021ca777b33ec26a46bc4",
+    "total": 3,
+    "pmids": [
+      "37060157",
+      "7298924",
+      "711683"
+    ]
+  },
+  "s28-prazosin-block": {
+    "id": "s28-prazosin-block",
+    "q": "(\"prazosin hydrochloride\"[tiab] OR \"prazosin HCl\"[tiab]) AND (blockade[tiab] OR blocked[tiab] OR inhibited[tiab] OR reversal[tiab] OR antagonism[tiab] OR pretreatment[tiab] OR induced[tiab]) AND (blood flow[tiab] OR alpha[tiab] OR hypertension[tiab] OR response[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-prazosin-block",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "45868cfd81a704e4e3190e54395716964167b8663feb8346d73b4d4f073f1cc2",
+    "total": 13,
+    "pmids": [
+      "25840026",
+      "1672054",
+      "2078143",
+      "6732410",
+      "14669166",
+      "1690477",
+      "361988",
+      "11546660",
+      "3282495",
+      "16518085",
+      "6695763",
+      "6391408",
+      "6364759"
+    ]
+  },
+  "s28-dicyclomine": {
+    "id": "s28-dicyclomine",
+    "q": "(dicyclomine[tiab] OR dicycloverine[tiab]) AND (absorption[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab] OR potentiation[tiab] OR antagonism[tiab] OR antagonized[tiab]) AND (volunteers[tiab] OR plasma[tiab] OR placebo[tiab] OR induced[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-dicyclomine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "c59313f7d4dd8652c351b1dea086e147b1242423e450c42f8b6d96c31e6bf169",
+    "total": 1,
+    "pmids": [
+      "34670427"
+    ]
+  },
+  "s28-hyoscyamine": {
+    "id": "s28-hyoscyamine",
+    "q": "hyoscyamine[tiab] AND (response[tiab] OR inhibition[tiab] OR blockade[tiab] OR induced[tiab]) AND (pentagastrin[tiab] OR histamine[tiab] OR bethanechol[tiab] OR neostigmine[tiab] OR edrophonium[tiab] OR glucagon[tiab] OR morphine[tiab] OR metoclopramide[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-hyoscyamine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "0a339798547064c8ee73da1928593679d59c01775e0ab95d762a4193311870d6",
+    "total": 3,
+    "pmids": [
+      "9283863",
+      "5429875",
+      "4914163"
+    ]
+  },
+  "s28-calcitonin-calcium": {
+    "id": "s28-calcitonin-calcium",
+    "q": "(\"salmon calcitonin\"[tiab] OR \"salmon calcitonin\"[ti]) AND (calcium infusion[tiab] OR pentagastrin[tiab] OR histamine[tiab] OR glucagon[tiab] OR secretin[tiab] OR cholecystokinin[tiab] OR cerulein[tiab] OR caerulein[tiab]) AND (stimulated[tiab] OR stimulation[tiab] OR induced[tiab] OR inhibition[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitonin-calcium",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "a6bf7db1c5c21049e35ec1af258b7d85f5a07bfbef09b2f183ce982cd0bb27af",
+    "total": 12,
+    "pmids": [
+      "7827020",
+      "7019230",
+      "8305633",
+      "7818539",
+      "7457018",
+      "6166982",
+      "7029989",
+      "64054",
+      "569355",
+      "15290870",
+      "6771179",
+      "6395913"
+    ]
+  },
+  "s28-calcitonin-pituitary": {
+    "id": "s28-calcitonin-pituitary",
+    "q": "\"salmon calcitonin\"[tiab] AND (thyrotropin[tiab] OR TRH[tiab] OR insulin[tiab] OR arginine[tiab] OR metoclopramide[tiab] OR gonadotropin[tiab] OR naloxone[tiab] OR LHRH[tiab]) AND (infusion[tiab] OR injection[tiab] OR challenge[tiab]) AND (response[tiab] OR inhibition[tiab] OR release[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitonin-pituitary",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2cdf3812051918118a9cdaac6c50628aca3f95f7e770df5bbab147d80797b6fa",
+    "total": 15,
+    "pmids": [
+      "2653971",
+      "672618",
+      "573770",
+      "6166982",
+      "2215826",
+      "7024392",
+      "2092324",
+      "2406330",
+      "7817804",
+      "7029989",
+      "2098841",
+      "2855317",
+      "2908103",
+      "1009903",
+      "2541589"
+    ]
+  },
+  "s28-calcitonin-renal": {
+    "id": "s28-calcitonin-renal",
+    "q": "\"salmon calcitonin\"[tiab] AND (clearance[tiab] OR response[tiab] OR secretion[tiab] OR interaction*[tiab]) AND (furosemide[tiab] OR hydrochlorothiazide[tiab] OR lithium[tiab] OR calcitriol[tiab] OR parathyroid hormone infusion[tiab] OR etidronate[tiab] OR pamidronate[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitonin-renal",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "56309df9a500f2c31e89706182fe078a40cfb8e5b1b163f3eca50559d3186ada",
+    "total": 4,
+    "pmids": [
+      "3128315",
+      "7266369",
+      "6424594",
+      "8274876"
+    ]
+  },
+  "s28-calcitonin-analgesia": {
+    "id": "s28-calcitonin-analgesia",
+    "q": "\"salmon calcitonin\"[tiab] AND (naloxone[tiab] OR morphine[tiab] OR fentanyl[tiab] OR lidocaine[tiab] OR bupivacaine[tiab]) AND (placebo[tiab] OR trial[tiab] OR randomized[tiab] OR crossover[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitonin-analgesia",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "28a1f9675850543dad62bf966cd27f7cd65c210107645d7b291855387047f819",
+    "total": 2,
+    "pmids": [
+      "10584455",
+      "3300423"
+    ]
+  },
+  "s28-estriol": {
+    "id": "s28-estriol",
+    "q": "(estriol[ti] OR oestriol[ti]) AND (challenge[tiab] OR stimulated[tiab] OR response[tiab] OR inhibition[tiab]) AND (TRH[tiab] OR dexamethasone[tiab] OR clomiphene[tiab] OR gonadotropin releasing hormone[tiab] OR LH-RH[tiab] OR LHRH[tiab] OR oxytocin[tiab] OR prostaglandin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-estriol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "a41cdf988d031e9d574f51f1c96adeba9d8add6150aec7803a981171f3c878bd",
+    "total": 15,
+    "pmids": [
+      "6386561",
+      "26634769",
+      "3513854",
+      "22137494",
+      "7086240",
+      "6869433",
+      "507132",
+      "6427528",
+      "836641",
+      "6682593",
+      "6801440",
+      "542969",
+      "979592",
+      "7252750",
+      "3942609"
+    ]
+  },
+  "s28-estriol-pk": {
+    "id": "s28-estriol-pk",
+    "q": "(estriol[ti] OR oestriol[ti]) AND (absorption[tiab] OR clearance[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab]) AND (coadministration[tiab] OR simultaneous[tiab] OR combination[tiab] OR antibiotic*[tiab] OR rifampicin[tiab] OR ampicillin[tiab] OR cholestyramine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-estriol-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "a4cca88ea88eb60979a37c2b428be1649a82dce0b1994d4b1ab1808a4646f3f7",
+    "total": 5,
+    "pmids": [
+      "33645377",
+      "479349",
+      "6789863",
+      "24718774",
+      "1168480"
+    ]
+  },
+  "s28-estriol-endometrium": {
+    "id": "s28-estriol-endometrium",
+    "q": "(estriol[ti] OR oestriol[ti]) AND (progestin[tiab] OR progesterone[tiab] OR estradiol[tiab] OR oestradiol[tiab] OR norethisterone[tiab] OR medroxyprogesterone[tiab]) AND (antagonist[tiab] OR antagonism[tiab] OR counteract*[tiab] OR inhibit*[tiab]) AND (endometrium[tiab] OR endometrial[tiab] OR vagina[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-estriol-endometrium",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d61ba7db2a8d0ab9539fdc2cca39fc68b67da687e71f1bee5106451814406801",
+    "total": 0,
+    "pmids": []
+  },
+  "s28-doxepin-steroid": {
+    "id": "s28-doxepin-steroid",
+    "q": "doxepin[tiab] AND (hydrocortisone[tiab] OR triamcinolone[tiab] OR clobetasol[tiab] OR betamethasone[tiab] OR mometasone[tiab] OR corticosteroid[tiab]) AND (topical[tiab] OR cream[tiab]) AND (combination[tiab] OR combined[tiab] OR alone[tiab] OR vehicle[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-doxepin-steroid",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "84a0b735abe3743008d84d8232c5c442f926486ece35221d4108d033be600be0",
+    "total": 2,
+    "pmids": [
+      "8850048",
+      "10426891"
+    ]
+  },
+  "s28-doxepin-challenge": {
+    "id": "s28-doxepin-challenge",
+    "q": "(\"doxepin HCl\"[tiab] OR \"doxepin hydrochloride\"[tiab]) AND (interaction*[tiab] OR antagon*[tiab] OR induced[tiab] OR combination[tiab] OR concurrently[tiab] OR premedication[tiab] OR reversal[tiab]) NOT histamine[tiab] AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-doxepin-challenge",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "6288d4f068390dc2a50ee475290541f4c933790c4901c9008b70d9efd3595307",
+    "total": 7,
+    "pmids": [
+      "9929678",
+      "24733799",
+      "10848721",
+      "4028621",
+      "10426891",
+      "41197812",
+      "6365900"
+    ]
+  },
+  "s28-doxepin-alcohol": {
+    "id": "s28-doxepin-alcohol",
+    "q": "doxepin[ti] AND (alcohol[tiab] OR ethanol[tiab] OR diazepam[tiab] OR epinephrine[tiab] OR norepinephrine[tiab] OR tyramine[tiab] OR cimetidine[tiab] OR paroxetine[tiab] OR fluoxetine[tiab] OR sertraline[tiab]) AND (interaction*[tiab] OR plasma[tiab] OR pharmacokinetic*[tiab] OR antagon*[tiab] OR induced[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-doxepin-alcohol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "e24a807671f742aab06b8ffa0b132e9734a13f165a4ef0876a024ec84bd41b03",
+    "total": 10,
+    "pmids": [
+      "6547610",
+      "23243948",
+      "10892587",
+      "8919644",
+      "2966613",
+      "4019813",
+      "39030006",
+      "3950073",
+      "2141000",
+      "3582480"
+    ]
+  },
+  "s28-pregnancy-estriol": {
+    "id": "s28-pregnancy-estriol",
+    "q": "(\"estriol administration\"[tiab] OR \"oestriol administration\"[tiab] OR \"oral estriol\"[tiab] OR \"estriol treatment\"[tiab]) AND (oxytocin[tiab] OR prostaglandin[tiab] OR dinoprostone[tiab] OR clomiphene[tiab] OR tamoxifen[tiab] OR pituitary[tiab] OR stimulation[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-pregnancy-estriol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "ccc99d92527c9c11ba308ce95dabd1754151dc671aae796dcac21f6c4b54c958",
+    "total": 5,
+    "pmids": [
+      "26634769",
+      "25496649",
+      "22137494",
+      "6778214",
+      "7623970"
+    ]
+  },
+  "s28-estriol-vessel": {
+    "id": "s28-estriol-vessel",
+    "q": "(estriol[ti] OR oestriol[ti]) AND (acetylcholine[tiab] OR nitroglycerin[tiab] OR angiotensin[tiab] OR noradrenaline[tiab] OR norepinephrine[tiab] OR vasoactive[tiab] OR vasodilation[tiab] OR blood flow[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-estriol-vessel",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "1cd7230907c31fe3359b5f6741614a9ffb34272fccba54cd157f570908f0722e",
+    "total": 6,
+    "pmids": [
+      "3668445",
+      "10811145",
+      "15128179",
+      "7409606",
+      "710977",
+      "660045"
+    ]
+  },
+  "s28-estriol-bone": {
+    "id": "s28-estriol-bone",
+    "q": "(\"oral estriol\"[tiab] OR \"estriol treatment\"[tiab] OR estriol[ti]) AND (alendronate[tiab] OR calcitriol[tiab] OR calcitonin[tiab] OR etidronate[tiab] OR alfacalcidol[tiab] OR calcium carbonate[tiab] OR parathyroid hormone[tiab]) AND (alone[tiab] OR combined[tiab] OR randomized[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-estriol-bone",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9baf82636fd95055fda898d14158cccd77a7824ea705a79681673ad9f7d022d5",
+    "total": 1,
+    "pmids": [
+      "8794438"
+    ]
+  },
+  "s28-calcitriol-trh": {
+    "id": "s28-calcitriol-trh",
+    "q": "(calcitriol[tiab] OR \"1,25(OH)2D3\"[tiab] OR \"1,25-dihydroxyvitamin D3\"[tiab]) AND (TRH[tiab] OR thyrotropin releasing hormone[tiab] OR stimulation test[tiab] OR challenge test[tiab]) AND (infusion[tiab] OR pretreatment[tiab] OR treatment[tiab] OR injection[tiab]) AND (prolactin[tiab] OR thyrotropin[tiab] OR thyrotrophin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitriol-trh",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "4b05f1f11e51c9323fda45d894c48dc8af4a3b55774c39d34e0d3cfb621fb963",
+    "total": 2,
+    "pmids": [
+      "3131152",
+      "2855317"
+    ]
+  },
+  "s28-calcitriol-therapy": {
+    "id": "s28-calcitriol-therapy",
+    "q": "calcitriol[ti] AND (alendronate[tiab] OR etidronate[tiab] OR pamidronate[tiab] OR zoledronic[tiab] OR denosumab[tiab]) AND (inhibit*[tiab] OR induced[tiab] OR response[tiab] OR suppression[tiab]) AND (hypocalcemia[tiab] OR hypercalcemia[tiab] OR parathyroid hormone[tiab]) AND (placebo[tiab] OR alone[tiab] OR controlled[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitriol-therapy",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f9979526292aba73094758948cab308d22e0a273def45de68c69c967c7ee83f7",
+    "total": 1,
+    "pmids": [
+      "26947314"
+    ]
+  },
+  "s28-calcitriol-metabolism": {
+    "id": "s28-calcitriol-metabolism",
+    "q": "(calcitriol[tiab] OR \"1,25-dihydroxyvitamin D3\"[tiab]) AND (oral dose[tiab] OR single dose[tiab] OR oral calcitriol[tiab] OR intravenous calcitriol[tiab]) AND (pharmacokinetic*[tiab] OR clearance[tiab] OR absorption[tiab]) AND (inhibitor[tiab] OR rifampicin[tiab] OR ketoconazole[tiab] OR cholestyramine[tiab] OR phenobarbital[tiab] OR phenytoin[tiab] OR interaction[tiab] OR sevelamer[tiab] OR lanthanum[tiab] OR coadminist*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitriol-metabolism",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "aaec3a2de9686a9b3c3c1a4d5b959e1c691effc5a55b1663c433b1d052e5bda4",
+    "total": 2,
+    "pmids": [
+      "20921291",
+      "17317832"
+    ]
+  },
+  "s28-phosphate-binders": {
+    "id": "s28-phosphate-binders",
+    "q": "(calcitriol[tiab] OR alfacalcidol[tiab]) AND (sevelamer[tiab] OR lanthanum[tiab] OR calcium acetate[tiab] OR calcium carbonate[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR AUC[tiab] OR hypercalcemia[tiab]) AND (crossover[tiab] OR volunteers[tiab] OR cross-over[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-phosphate-binders",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "94b0dadfd6c3cef5d8f308367cfa3a4ccae58568812566be13b5bbfe407620d1",
+    "total": 4,
+    "pmids": [
+      "20921291",
+      "9469496",
+      "9058364",
+      "8770963"
+    ]
+  },
+  "s28-calcitonin-trh": {
+    "id": "s28-calcitonin-trh",
+    "q": "\"salmon calcitonin\"[tiab] AND (thyrotropin[tiab] OR TRH[tiab] OR thyrotrophin[tiab]) AND (secretion[tiab] OR administration[tiab] OR release[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitonin-trh",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "ec1455a4c3bffdc13e8a0e02578db58e94d4a4d09e67f633ddd69f1b6b4d6dd0",
+    "total": 9,
+    "pmids": [
+      "6432564",
+      "6441727",
+      "2855317",
+      "1652386",
+      "6768762",
+      "3150956",
+      "2497988",
+      "10335025",
+      "10335024"
+    ]
+  },
+  "s28-flunarizine-anticonvulsants": {
+    "id": "s28-flunarizine-anticonvulsants",
+    "q": "flunarizine[ti] AND (concentration*[tiab] OR metabolism[tiab] OR clearance[tiab] OR half-life[tiab]) AND (antiepileptic*[tiab] OR phenytoin[tiab] OR anticonvulsant*[tiab] OR phenobarbital[tiab] OR valproate[tiab] OR carbamazepine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-flunarizine-anticonvulsants",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "c40d3b9e0b880c63cf36cd19125f06b2515dd3a561ab72cf4f63ac260118a5f1",
+    "total": 8,
+    "pmids": [
+      "3503679",
+      "3191893",
+      "1665118",
+      "8534279",
+      "9099448",
+      "8404751",
+      "8751028",
+      "7936231"
+    ]
+  },
+  "s28-oxytocin-dinoprostone": {
+    "id": "s28-oxytocin-dinoprostone",
+    "q": "dinoprostone[tiab] AND oxytocin[tiab] AND (sensitivity[tiab] OR responsiveness[tiab] OR contractility[tiab] OR tachysystole[tiab]) AND (simultaneous[tiab] OR concurrent[tiab] OR concomitant[tiab] OR interaction[tiab] OR potentiation[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-oxytocin-dinoprostone",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "cc61314dc7797375efe73f92ed5c0f65bc04b515d21be4722223648297ca620b",
+    "total": 1,
+    "pmids": [
+      "43073842"
+    ]
+  },
+  "s28-calcitriol-load-fixed": {
+    "id": "s28-calcitriol-load-fixed",
+    "q": "calcitriol[tiab] AND (calcium load[tiab] OR calcium infusion[tiab] OR calcium challenge[tiab] OR oral calcium tolerance test[tiab]) AND (calcium carbonate[tiab] OR calcium gluconate[tiab] OR calcium citrate[tiab] OR calcium chloride[tiab]) AND (after[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-calcitriol-load-fixed",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "80e560d3a20d6fc65d9b9e73d7ddff8f6cb3b90994685c991ba725a3929c4299",
+    "total": 2,
+    "pmids": [
+      "20723956",
+      "7724033"
+    ]
+  },
+  "s28-triamcinolone-cosyntropin": {
+    "id": "s28-triamcinolone-cosyntropin",
+    "q": "\"triamcinolone acetonide\"[tiab] AND (cosyntropin[tiab] OR tetracosactrin[tiab] OR tetracosactide[tiab] OR synacthen[tiab] OR metyrapone[tiab] OR corticotropin-releasing hormone[tiab]) AND (placebo[tiab] OR randomized[tiab] OR comparison[tiab] OR cortisol[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-triamcinolone-cosyntropin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2dad147b3d88180a37ea4dcb9c0c9973c1629df9fc415dfbc99789f563c93752",
+    "total": 11,
+    "pmids": [
+      "10200011",
+      "6088157",
+      "1582280",
+      "8765815",
+      "1607550",
+      "10211538",
+      "19441606",
+      "9500747",
+      "1955633",
+      "19197811",
+      "971091"
+    ]
+  },
+  "s28-triamcinolone-skin": {
+    "id": "s28-triamcinolone-skin",
+    "q": "\"triamcinolone acetonide\"[tiab] AND (histamine[tiab] OR blanching[tiab] OR vasoconstriction[tiab] OR percutaneous absorption[tiab]) AND (urea[tiab] OR salicylic acid[tiab] OR retinoic acid[tiab] OR tretinoin[tiab] OR dimethyl sulfoxide[tiab] OR histamine phosphate[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-triamcinolone-skin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "80e46c27b0d0415b4b9d3f7bba2764a2a0deb778d0b70c3163daeb62236ef4d8",
+    "total": 4,
+    "pmids": [
+      "2050230",
+      "43142",
+      "8274782",
+      "10482838"
+    ]
+  },
+  "s26-triamcinolone-challenge": {
+    "id": "s26-triamcinolone-challenge",
+    "q": "\"triamcinolone acetonide\"[tiab] AND (histamine[tiab] OR methacholine[tiab] OR bradykinin[tiab] OR adenosine[tiab] OR oxymetazoline[tiab] OR xylometazoline[tiab] OR allergen[tiab]) AND (challenge[tiab] OR provocation[tiab] OR hyperresponsiveness[tiab] OR wheal[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s26-triamcinolone-challenge",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "b7c9b76d9266f98940a5a20322706efda901ab14a6b25eac35523807b72f22d1",
+    "total": 13,
+    "pmids": [
+      "21969293",
+      "33784411",
+      "37539746",
+      "11799368",
+      "15236886",
+      "11136260",
+      "7842184",
+      "15104196",
+      "37794659",
+      "7582277",
+      "10482838",
+      "8626981",
+      "1955633"
+    ]
+  },
+  "s28-atomoxetine": {
+    "id": "s28-atomoxetine",
+    "q": "(\"atomoxetine hydrochloride\"[tiab] OR \"atomoxetine HCl\"[tiab]) AND (inhibitor*[tiab] OR pharmacokinetic*[tiab] OR metabolism[tiab] OR coadministration[tiab]) AND (CYP2D6[tiab] OR CYP3A4[tiab] OR transporter[tiab] OR metabolites[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-atomoxetine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "39b6569c6c90bb7ad5c2608e689fddd11f787e9428fa75073c34c937ec856323",
+    "total": 2,
+    "pmids": [
+      "14610241",
+      "12485958"
+    ]
+  },
+  "s28-calcium-gluconate": {
+    "id": "s28-calcium-gluconate",
+    "q": "\"calcium gluconate\"[tiab] AND (calcium channel blocker*[tiab] OR diltiazem[tiab] OR amlodipine[tiab] OR nifedipine[tiab] OR nicardipine[tiab] OR beta blocker*[tiab]) AND (pretreatment[tiab] OR reversal[tiab] OR randomized[tiab] OR prophylactic[tiab] OR prevention[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-calcium-gluconate",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "82866f84c60e1726d5b875fdbf44fdb4e3cdbfb49f4b1e087035d67f316abbb8",
+    "total": 3,
+    "pmids": [
+      "26105246",
+      "20814559",
+      "23285419"
+    ]
+  },
+  "s28-cefixime": {
+    "id": "s28-cefixime",
+    "q": "cefixime[tiab] AND (antagonism[tiab] OR inhibition[tiab] OR interaction*[tiab] OR competition[tiab]) AND (clearance[tiab] OR absorption[tiab] OR reabsorption[tiab] OR bioavailability[tiab] OR excretion[tiab]) AND (subject*[tiab] OR healthy[tiab] OR adults[tiab] OR volunteers[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-cefixime",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2a20cc7cbfaf59cb19b92e44b69442c7a75d4c49dbca718577d6a866f993b8a5",
+    "total": 2,
+    "pmids": [
+      "2610509",
+      "2530541"
+    ]
+  },
+  "s28-clotrimazole": {
+    "id": "s28-clotrimazole",
+    "q": "clotrimazole[tiab] AND (ion channel[tiab] OR hyperpolarization[tiab] OR blood flow[tiab] OR vasodilation[tiab] OR vascular response[tiab]) AND (forearm[tiab] OR intradermal[tiab] OR microdialysis[tiab] OR healthy volunteers[tiab] OR infusion[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-clotrimazole",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "24c49c4175136619e79e17bf303a79eeb9e096211e69562d95849e44c009a524",
+    "total": 1,
+    "pmids": [
+      "21760812"
+    ]
+  },
+  "s28-mosapride": {
+    "id": "s28-mosapride",
+    "q": "mosapride[ti] AND (antagonist*[tiab] OR inhibited[tiab] OR blocked[tiab] OR reversed[tiab]) AND (motility[tiab] OR gastric emptying[tiab] OR absorption[tiab]) AND (volunteer*[tiab] OR placebo[tiab] OR crossover[tiab] OR healthy subjects[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-mosapride",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "8da3bf578ffc95f53cc07a33b10091843ea538e24a20b654005dc43803600f28",
+    "total": 1,
+    "pmids": [
+      "14501621"
+    ]
+  },
+  "s28-neomycin": {
+    "id": "s28-neomycin",
+    "q": "(\"neomycin sulfate\"[tiab] OR \"neomycin sulphate\"[tiab]) AND (potentiation[tiab] OR blockade[tiab] OR reversal[tiab] OR anesthesia[tiab] OR hypotension[tiab]) AND (neuromuscular[tiab] OR tubocurarine[tiab] OR calcium[tiab] OR neostigmine[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-neomycin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "43dba1b745e59c4e70f0e5ae09880b91ebcdf296abb86a70e16f5cb4bb79f7ad",
+    "total": 0,
+    "pmids": []
+  },
+  "s28-noscapine": {
+    "id": "s28-noscapine",
+    "q": "noscapine[tiab] AND (induced cough[tiab] OR cough threshold[tiab] OR cough reflex[tiab] OR cough challenge[tiab] OR inhalation[tiab] OR capsaicin[tiab] OR citric acid[tiab] OR bradykinin[tiab] OR ACE inhibitor*[tiab]) AND (placebo[tiab] OR patients[tiab] OR volunteers[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-noscapine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "83edd8b2afcfca8d58c5629c75ae92f1ac70c7f94f3a9117efeaa8e6301cb04e",
+    "total": 4,
+    "pmids": [
+      "14517705",
+      "25874051",
+      "16109080",
+      "527635"
+    ]
+  },
+  "s28-pramipexole": {
+    "id": "s28-pramipexole",
+    "q": "pramipexole[tiab] AND (growth hormone[tiab] OR prolactin[tiab] OR pupil[tiab] OR pupillary[tiab] OR alertness[tiab]) AND (antagonist[tiab] OR blockade[tiab] OR antagonism[tiab] OR pretreatment[tiab] OR combination[tiab]) AND (placebo[tiab] OR crossover[tiab] OR volunteers[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-pramipexole",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "782cd285dafc8287101d0cd39fa42bbdec7f69705c18c7be41daab9669ff719a",
+    "total": 4,
+    "pmids": [
+      "16802163",
+      "16401653",
+      "17578485",
+      "18838500"
+    ]
+  },
+  "s28-risdiplam": {
+    "id": "s28-risdiplam",
+    "q": "risdiplam[tiab] AND (combination therapy[tiab] OR dual therapy[tiab] OR concomitant use[tiab]) AND (nusinersen[tiab] OR onasemnogene[tiab]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR concentration[tiab] OR interactions[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-risdiplam",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "08af99ecd6dc201da45aca9857b3ff04b3d0b7f0587abc62a2d8f0ecaf80dcfe",
+    "total": 0,
+    "pmids": []
+  },
+  "s28-silodosin": {
+    "id": "s28-silodosin",
+    "q": "silodosin[tiab] AND (coadminist*[tiab] OR concomitant[tiab] OR interaction*[tiab]) AND (phosphodiesterase[tiab] OR antihypertensive*[tiab] OR blood pressure[tiab] OR CYP3A[tiab] OR bioavailability[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-silodosin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9c0d5191bdd1378e7f6f2a130b94667742a63f51b8d021d9bf4a9c107ac9becf",
+    "total": 2,
+    "pmids": [
+      "22468207",
+      "20080287"
+    ]
+  },
+  "s28-trazodone": {
+    "id": "s28-trazodone",
+    "q": "(\"trazodone hydrochloride\"[tiab] OR \"trazodone HCl\"[tiab]) AND (challenge[tiab] OR agonist[tiab] OR antagonist[tiab] OR attenuated[tiab] OR antagonism[tiab] OR inhibited[tiab]) AND (cortisol[tiab] OR prolactin[tiab] OR catecholamine*[tiab] OR noradrenaline[tiab] OR growth hormone[tiab] OR fenfluramine[tiab] OR mCPP[tiab] OR clonidine[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s28-trazodone",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "6beb2f6fd4955f19fc7122c2ea85799da1701c430857db033c7cd16241098fe4",
+    "total": 0,
+    "pmids": []
+  },
+  "s28-triamcinolone-lidocaine-fixed": {
+    "id": "s28-triamcinolone-lidocaine-fixed",
+    "q": "\"triamcinolone acetonide\"[tiab] AND (lidocaine[tiab] OR lignocaine[tiab] OR bupivacaine[tiab] OR prilocaine[tiab]) AND (injection pain[tiab] OR immediate pain[tiab] OR pain of injection[tiab] OR analgesic effect[tiab]) AND (alone[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 18,
+    "name": "s28-triamcinolone-lidocaine-fixed",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "77f5fb92fd9163402b3a14fdf4a48938b8ad94a7e139b26f24bd219d128bf1fc",
+    "total": 1,
+    "pmids": [
+      "21617556"
+    ]
+  }
+}

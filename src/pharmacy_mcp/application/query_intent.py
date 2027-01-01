@@ -27,6 +27,18 @@ class LookupPlan(NamedTuple):
     text: str
 
 
+def _contains_multiple_ingredients(value: str) -> bool:
+    if not any(c in value for c in "+/,、，"):
+        return False
+    # The comma in these two reviewed spellings separates chemical locants.
+    from pharmacy_mcp.domain.models.ddi import CALCITRIOL_NAME, key
+
+    return key(value) not in {
+        CALCITRIOL_NAME["term"],
+        CALCITRIOL_NAME["registered"].casefold(),
+    }
+
+
 def plan_lookup(
     intent: QueryIntent, text: str, context: dict[str, object] | None
 ) -> LookupPlan:
@@ -127,7 +139,8 @@ def plan_lookup(
         if (
             not isinstance(partner, str)
             or not partner.strip()
-            or any(c in text or c in partner for c in "+/,、")
+            or _contains_multiple_ingredients(text)
+            or _contains_multiple_ingredients(partner)
             or text.strip().casefold() == partner.strip().casefold()
         ):
             raise ValueError("Use one ingredient in query and one in context.partner.")

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Formulation and spelling review](docs/atc3.md#s28b) links two calcitriol registrations to oral research with explicit route limits. Add 10 pairs from 13 papers, reuse one verified search and retain both sources for different physiological endpoints. Coverage reaches 236 of 459 ranked slots.
 - [Study arms and endpoints](docs/atc3.md#s27b) add 15 pairs from 15 papers. Coverage reaches 230 of 459 ranked slots. Include the previous study design and endpoint in intake with `--study-details`. Separate challenge outcomes, dose units and time-dependent responses.
 - [Local exposure studies](docs/atc3.md#s26b) add nine pairs across ten papers. Separate inhaled, nasal and other local routes. Require a separate receipt for every timed-out insert URL. Index drug names by initial character for batch review. Coverage reaches 224 of 459 ranked slots.
 - [Challenge studies](docs/atc3.md#s25b) add 16 pairs and 14 papers. Flag route limits, bind the exact spelling “montelukast sodium” to its published study and separate add-on outcomes. Generate TFDA timeout records from local receipts. Coverage rises to 218 of 459.

@@ -1137,3 +1137,38 @@ python scripts/ddi_update.py intake "$c/hits" "$c/replay27.json" "$c/s27plan.jso
 python scripts/atc3_product_evidence.py timeout-ledger "$c/s27retry-fail.jsonl" "$c/retry27.json" --batch s27b
 python scripts/atc3_product_evidence.py lookup BC22778100
 ```
+
+<a id="s28b"></a>
+
+## s28b 同成分跨劑型的研究與名稱對照
+
+2027-01-01。[達三位夥伴的席次](architecture/atc3/progress-114-s28b.json)由 230 增至 236/459（51.4%），距 414 席差 178 席。登記欄位一致且達三位由 152 增至 154 席，按名稱由 211 增至 215/436。另列高風險清單 10/10。[新增 10 對及 13 篇](architecture/audits/ddi-20270101-s28b.json)，累計 985 對、889 篇。舊 975 對中 968 對仍有研究連結。[8 項終點缺口與 36 項訊號](architecture/audits/ddi-20270101-actions-s28b.json)保留。
+
+查 `query_pharmacy` 的 `{"intent":"interaction","query":"CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-)","context":{"partner":"sevelamer carbonate"}}`。回傳 [20921291](https://pubmed.ncbi.nlm.nih.gov/20921291/) 的健康志願者口服研究，和 [3131152](https://pubmed.ncbi.nlm.nih.gov/3131152/) 的名稱依據。前一篇已在 s16 收錄，兩種磷結合劑分開試驗。後一篇探討口服四天後的 TRH 刺激反應，每日 1.5 和 3 μg 結果不同。
+
+[登記對照](architecture/atc3/identity-114.json)中的 A11C-1 AC40864100 為軟膠囊，D05A-2 BC23403343 為軟膏。查核兩席的健保碼、唯一成分、劑型、證號、註銷欄及凍結檔雜湊，再核對研究題名、摘要雜湊與圖譜連結。任一身分條件改變即停止重播。兩席均保留原欄位差異。查詢回傳 `registry_spelling` 與 `clinical_transfer=false`，兩份仿單尚待取得，不能將口服研究外推至軟膏。
+
+| 席次與研究 | 觀察範圍與限制 |
+|---|---|
+| H05B-1 calcitonin salmon | 靜脈鮭魚降鈣素與 calcitriol 在 TRH 激發後的 [TSH](https://pubmed.ncbi.nlm.nih.gov/3150956/) 和[泌乳素](https://pubmed.ncbi.nlm.nih.gov/2855317/)反應不同。胃酸分泌的[壁細胞](https://pubmed.ncbi.nlm.nih.gov/7457018/)與[胃泌素](https://pubmed.ncbi.nlm.nih.gov/569355/)機制均為假說。另見 arginine 刺激的[糖尿病](https://pubmed.ncbi.nlm.nih.gov/7029989/)及[健康](https://pubmed.ncbi.nlm.nih.gov/672618/)受試者。 |
+| D04A-1 doxepin (HCl) | [前臂溶液](https://pubmed.ncbi.nlm.nih.gov/7298924/)提高 histamine phosphate 癢感閾值。[capsaicin 合劑](https://pubmed.ncbi.nlm.nih.gov/10848721/)起效較快，不能推論協同。[合用 triamcinolone acetonide](https://pubmed.ncbi.nlm.nih.gov/10426891/)的藥動結果只來自 24 人中可測濃度的 9 人。 |
+| A01A-1、R01A-3 triamcinolone acetonide | [兒童鼻噴六週](https://pubmed.ncbi.nlm.nih.gov/9500747/)後的 cosyntropin 刺激不能證明長期安全。Methacholine 反應分開列[成人吸入](https://pubmed.ncbi.nlm.nih.gov/11136260/)及[兒童鼻噴](https://pubmed.ncbi.nlm.nih.gov/15236886/)，不得轉用口內膏。 |
+
+可查 `salmon calcitonin` 與 `doxepin hydrochloride`，各自限定研究題名及摘要雜湊。查 doxepin 與 capsaicin，或 triamcinolone 與 methacholine，未指定鹽型或酯型時回傳未知。
+
+[收件](architecture/atc3/s28-intake.json)隔離兩筆片語或用詞警告，保留替換查詢。[50 組有效檢索](architecture/atc3/s28-receipts.json)含 4 次零命中，252 筆共 237 個 PMID。其中一組重用 s26-triamcinolone-challenge。[跨批彙整](architecture/atc3/sweep-114-s28b.json)驗證同 ID 收件一致後僅算一次，累計 1,647 組、12,762 個 PMID，保留 224 個版本差異，514 個候選待讀。
+
+[十一個只差一位的成分](architecture/atc3/last-partner-s28b.json)仍待查。PMC6710514 及 PMC6475677 在 Europe PMC 重試後仍回應 HTTP 500。[527635](https://pubmed.ncbi.nlm.nih.gov/527635/) 未報 noscapine 臂效應量，另篇 [16109080](https://pubmed.ncbi.nlm.nih.gov/16109080/) 未列特定 ACE 抑制劑，暫不計入。
+
+[新增六席八筆逾時](architecture/atc3/insert-retry-s28b.json)包含 D04A-1 三個網址。[產品審查](architecture/atc3/product-114-s28b-review.json)累計 36 席 40 個網址待重試，200 份仿單收件、258 項對照中 25 項來源差異，另有 33 項暫停。38 席至少三項對照，排除差異後 32 席。
+
+前兩項重播需本機原始收件及未占用的輸出路徑。最後一項可直接讀取已提交的紀錄。
+
+```sh
+c=.cache/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/replay28.json" "$c/s28plan.json" "$c/s28more.json" "$c/s28extra.json" "$c/s28reuse.json" "$c/s28last.json" "$c/s28fixed.json" --through 20270101-s27b --study-details --replace s28-calcitriol-load s28-calcitriol-load-fixed --replace s28-triamcinolone-lidocaine s28-triamcinolone-lidocaine-fixed
+python scripts/atc3_product_evidence.py timeout-ledger "$c/s28retry-fail.jsonl" "$c/retry28.json" --batch s28b
+python scripts/atc3_product_evidence.py lookup BC23403343
+```
+
+共用查詢的主藥與夥伴欄位均保留 calcitriol 兩個完整登記寫法中定位數字間的逗號。附加成分、逗號分隔的清單或未核實的名稱都不能藉此擴充配對。
