@@ -1,0 +1,33 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "a675d0688fe0bf1d083377f8857081d0ebbaa81bb3d1b7799ba59cc2aabdd755",
+  "from": "20270101-s62b",
+  "through": "20270101-s66b",
+  "patch_sha256": "05beea5f3956b4e3250936a171cf0d183e7dffaa425bc5e81e968493dcda5e7d",
+  "sources_added": [
+    "s66-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1533
+  },
+  "changes": [
+    {
+      "pmid": "1732321",
+      "name": "CLOTRIMAZOLE",
+      "partner": "betamethasone dipropionate",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "35803531",
+      "name": "FUSIDIC ACID",
+      "partner": "betamethasone dipropionate",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}

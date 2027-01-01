@@ -84,8 +84,9 @@ PREVIOUS = {
     "s57b": "s55b",
     "s60b": "s57b",
     "s62b": "s60b",
+    "s66b": "s62b",
 }
-LATEST = "s62b"
+LATEST = "s66b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -122,6 +123,7 @@ CAPTURE_DATES = {
     "s57b": "20270101",
     "s60b": "20270101",
     "s62b": "20270101",
+    "s66b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1313,6 +1315,11 @@ def screen_routes(row, product_route, partners, screen):
         reviewed = {
             ADAPALENE_GEL: ADAPALENE_GEL_HASH,
             (
+                "AC37622323",
+                "衛署藥製字第037622號",
+                "外用凝膠劑",
+            ): "12b539630c918407dc621ba7af455d29459e50af27349499d7692209100796e8",
+            (
                 "BC20230343",
                 "衛署藥輸字第020230號",
                 "軟膏劑",
@@ -1890,9 +1897,28 @@ def _extend_review(document, cache, batch, replay):
     from pharmacy_mcp.domain.models.ddi import REGISTRY_NAMES
 
     for start, link, exemplars in REGISTRY_NAMES:
-        if BATCHES.index(batch) < BATCHES.index(start.split("-")[1] + "b"):
+        if BATCHES.index(batch) < BATCHES.index(
+            start.split("-")[1].removesuffix("b") + "b"
+        ):
             continue
         for seat, (code, permit, form) in exemplars.items():
+            # Ingredient aliases can be verified before the third partner.
+            # The product index only includes seats meeting its threshold.
+            if seat not in records:
+                candidate = seats[seat]
+                if (
+                    candidate["after"] >= 3
+                    or candidate["name"].casefold() != link["term"]
+                    or candidate["example_code"] != code
+                    or studies[candidate["name"]].get("name_match") != link
+                    or identities[code].get("ingredients") != [link["registered"]]
+                    or identities[code].get("permit") != permit
+                    or identities[code].get("form") != form
+                    or identities[code].get("cancelled") != []
+                    or replay.identity_sha != link["identity_sha256"]
+                ):
+                    raise ValueError("Unbound incomplete seat")
+                continue
             row = records[seat]
             product = identities[code]
             if (

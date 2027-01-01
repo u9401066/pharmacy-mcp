@@ -1,0 +1,203 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s66b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s66-cl-tr": {
+      "query": "(clindamycin-phosphate[tiab]) AND (tretinoin[tiab]) AND (erythema[tiab] OR irritation[tiab] OR absorption[tiab] OR sensitization[tiab] OR burning[tiab] OR stinging[tiab] OR drying[tiab] OR tolerability[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "18937624",
+        "31012560",
+        "21760743",
+        "9872337",
+        "23377509",
+        "6219964",
+        "21284283",
+        "26155323",
+        "12963899",
+        "22395582",
+        "24385115",
+        "24704684",
+        "22798973",
+        "35833564",
+        "19090341",
+        "9883434",
+        "20666879",
+        "28274863"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s66-bd-cal": {
+      "query": "(betamethasone-dipropionate[tiab]) AND (calcipotriol[tiab] OR calcipotriene[tiab]) AND (monotherapies[tiab] OR monotherapy[tiab] OR blanching[tiab] OR adverse-reactions[tiab] OR local-adverse[tiab] OR skin-thinning[tiab] OR tolerability[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 60,
+      "pmids": [
+        "23178916",
+        "33346509",
+        "35254755",
+        "33026749",
+        "33619777",
+        "27531752",
+        "30070356",
+        "22845045",
+        "33745399",
+        "23986173",
+        "12444337",
+        "25078031",
+        "31705000",
+        "32965655",
+        "35531463",
+        "23724615",
+        "33048333",
+        "30349342",
+        "20964660",
+        "26444907",
+        "15009104",
+        "33723715",
+        "30253049",
+        "15595576",
+        "19585059",
+        "23135000",
+        "41950051",
+        "9892909",
+        "12920367",
+        "24256460",
+        "36877880",
+        "27306589",
+        "30582717",
+        "28488449",
+        "20055694",
+        "24684739",
+        "11586014",
+        "15304191",
+        "34510404",
+        "17163256",
+        "21785396",
+        "15377355",
+        "12125943",
+        "35848089",
+        "16405606",
+        "21507079",
+        "12174105",
+        "31012564",
+        "33852251",
+        "18728704",
+        "29502110",
+        "18955206",
+        "18480933",
+        "42518333",
+        "38797809",
+        "42573965"
+      ],
+      "total": 56,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6219964": {
+      "pmid": "6219964",
+      "title": "Clindamycin phosphate used in combination with tretinoin in the treatment of acne.",
+      "year": "1983",
+      "doi": "10.1111/j.1365-4362.1983.tb02113.x",
+      "abstract_sha256": "d89d12721091c4f67c2478f33698a1d2cb0c2ccc04348cc3ca6907b37bb4b3ed"
+    },
+    "12444337": {
+      "pmid": "12444337",
+      "title": "A new calcipotriol/betamethasone dipropionate formulation (Daivobet) is an effective once-daily treatment for psoriasis vulgaris.",
+      "year": "2002",
+      "doi": "10.1159/000066440",
+      "abstract_sha256": "d855bf14792fb911b4059541caa421e2ee6a34bdb1f4b21707d7f2ef11993c69"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "clindamycin phosphate",
+        "tretinoin"
+      ],
+      "searches": [
+        "s66-cl-tr"
+      ],
+      "findings": [
+        {
+          "pmid": "6219964",
+          "design": "human_pk_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "local irritation and patient complaints with combination versus each component",
+          "direction": "mixed",
+          "observation": "64 名痤瘡患者。外用 clindamycin phosphate 1% 加 tretinoin 0.025% 凝膠，較單用 clindamycin 刺激，較單用 tretinoin 主訴少。第 2、8 週未檢出 clindamycin 全身吸收，未提供檢測下限。",
+          "pathways": [],
+          "measurements": {
+            "n": 64.0,
+            "clindamycin_phosphate_pct": 1.0,
+            "tretinoin_pct": 0.025,
+            "first_week": 2.0,
+            "last_week": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "betamethasone dipropionate"
+      ],
+      "searches": [
+        "s66-bd-cal"
+      ],
+      "findings": [
+        {
+          "pmid": "12444337",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "local adverse reaction percentages with ointment versus each monotherapy and vehicle",
+          "direction": "mixed",
+          "observation": "乾癬患者 1603 人隨機分四組，雙盲外用軟膏每日一次四週。局部不良反應比例為合劑 6.0%、單用 betamethasone dipropionate 4.9%、單用 calcipotriol 11.4%、基劑 13.6%。僅描述各組，未將療效檢定套用到安全性。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 1603.0,
+            "weeks": 4.0,
+            "combination_pct": 6.0,
+            "betamethasone_dipropionate_pct": 4.9,
+            "calcipotriol_pct": 11.4,
+            "vehicle_pct": 13.6
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "clindamycin phosphate",
+        "tretinoin"
+      ],
+      "pmid": "6219964",
+      "endpoint": "local irritation and patient complaints with combination versus each component",
+      "locator": "abstract",
+      "source_sha256": "d89d12721091c4f67c2478f33698a1d2cb0c2ccc04348cc3ca6907b37bb4b3ed",
+      "index_drug": "tretinoin",
+      "measured_entity": "physiologic_response",
+      "population": "64 名痤瘡患者的三種局部療程。",
+      "limits": "主訴少是相對單用 tretinoin。刺激較多是相對單用 clindamycin，不能合併為單一方向。未檢出不代表零吸收。"
+    },
+    {
+      "pair": [
+        "betamethasone dipropionate",
+        "calcipotriol"
+      ],
+      "pmid": "12444337",
+      "endpoint": "local adverse reaction percentages with ointment versus each monotherapy and vehicle",
+      "locator": "abstract",
+      "source_sha256": "d855bf14792fb911b4059541caa421e2ee6a34bdb1f4b21707d7f2ef11993c69",
+      "index_drug": "calcipotriol",
+      "measured_entity": "physiologic_response",
+      "population": "乾癬患者 1603 人，外用軟膏四組。",
+      "limits": "局部反應比例相對 calcipotriol 較低，相對類固醇較高。無組間安全性檢定數據，不得以 PASI 的顯著性替代。"
+    }
+  ]
+}

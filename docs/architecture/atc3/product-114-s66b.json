@@ -1,0 +1,56 @@
+{
+  "patch_sha256": "05beea5f3956b4e3250936a171cf0d183e7dffaa425bc5e81e968493dcda5e7d",
+  "snapshot": "4d191aabdeaadabe91f8fcfb9e38a28f390dc3217dae0f072a05bc2801363173",
+  "records": {
+    "D05A-1": {
+      "name": "CALCIPOTRIOL",
+      "code": "BC20230343",
+      "ingredient": "CALCIPOTRIOL .05 MG/GM",
+      "form": "軟膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第020230號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_df4ac602-2da9-48c0-a267-c4aecbbdafef?c=2",
+          "sha256": "b798c4e644aad919e5579d368712f89a602b4e6e0dc4d874d929d861ed615f01",
+          "observed": "2027-01-01T04:59:46.665855+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_df4ac602-2da9-48c0-a267-c4aecbbdafef?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": []
+        }
+      ]
+    },
+    "D10A-1": {
+      "name": "CLINDAMYCIN (PHOSPHATE)",
+      "code": "AC37622323",
+      "ingredient": "CLINDAMYCIN (PHOSPHATE) 10 MG/GM",
+      "form": "外用凝膠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第037622號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037622號",
+          "sha256": "12b539630c918407dc621ba7af455d29459e50af27349499d7692209100796e8",
+          "observed": "2027-01-01T05:13:52.980314+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC037622%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "8c397249c7f7886ddf9c4d8174090c965c0c4676ace3a98f9776bb2c983fef86",
+            "3": "88e33a78ff9db17d17a81e52d684fab368c0fb57d0abd56e8cdeab6a2af1d0c3",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

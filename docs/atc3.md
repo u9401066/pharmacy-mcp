@@ -2256,3 +2256,18 @@ uv run python scripts/atc3_arm_review.py "$d/s65-terms.json" "$d/s66-arms.json" 
 [重播結果](architecture/atc3/s66-replay.json)有 56 篇重現相同題名及摘要，包含全部四篇終點候選。另 27 篇未在這批結果中，仍保留原紀錄。遇到版本變更重新審查，出版警示或同批版本衝突先隔離。不得單憑 PMID 沿用判讀。
 
 [21284283](https://pubmed.ncbi.nlm.nih.gov/21284283/) 題名與方法段的 clindamycin phosphate 濃度為 1.2% 與 7.2%，另有 tretinoin 背景。[19706084](https://pubmed.ncbi.nlm.nih.gov/19706084/) 的 tretinoin 題名 0.25% 與內文 0.025% 也須核對。這兩項差異與台灣電子仿單的含量衝突各自追查，不用其中一方訂正另一方。
+
+## s66b
+
+2027-01-01。[固定名單](architecture/atc3/progress-114-s66b.json)至少三位夥伴由 287 增至 **288/459（62.75%）**，距 414 差 126。至少一位從 304 增至 306，達三位的不同名稱從 266 增至 267/436，登記欄位一致且達標維持 186 席。另有高風險 10/10。[未滿三位的 171 席](architecture/atc3/triage-114-s66b.json)有 23 席可讀摘要、5 席先取摘要、126 席檢查名稱與夥伴、17 席找其他來源。
+
+[圖譜差異](architecture/audits/ddi-20270101-s66b.json)新增兩個藥對、四篇原始研究，合計 1174 對。[出版檢查](architecture/atc3/s66b-status.json)涵蓋 1085/1085 篇。[跨批收件](architecture/atc3/sweep-114-s66b.json)共 2759 組查詢、23221 個 PMID，226 筆版本衝突繼續隔離。[產品審查](architecture/atc3/product-114-s66b-review.json)累計 288 席、231 份仿單，284 項對照仍有 27 項來源差異。
+
+| 健保登記與夥伴 | 可核對的原始研究 | 停止條件 |
+| --- | --- | --- |
+| D10A-1 clindamycin (phosphate) 與 adapalene | [17921613](https://pubmed.ncbi.nlm.nih.gov/17921613/) 沿用 s44b 人體皮膚前處置研究 | 19% 不當作增幅或全身吸收率 |
+| 與 tretinoin | [9883434](https://pubmed.ncbi.nlm.nih.gov/9883434/) 合劑 72 人、單方 73 人，合劑組灼熱感較少。[6219964](https://pubmed.ncbi.nlm.nih.gov/6219964/) 64 人，合用較單用 clindamycin 刺激，較單用 tretinoin 主訴少 | 比較組與終點不同，不能推論整體安全。未檢出不代表零吸收 |
+| 與 benzoyl peroxide | [12182256](https://pubmed.ncbi.nlm.nih.gov/12182256/) 79 人隨機分組，70 人納入意向分析。16 週合用組耐藥菌數較低 | 菌數與耐藥發生率分開。逾 1600% 是單藥組相較基線的增幅 |
+| D07A-2 betamethasone (dipropionate) 與 calcipotriol | [12444337](https://pubmed.ncbi.nlm.nih.gov/12444337/) 1603 人，四週軟膏局部反應率合劑 6.0%、類固醇 4.9%、calcipotriol 11.4%、基劑 13.6% | 不能套用 PASI 檢定。[27306589](https://pubmed.ncbi.nlm.nih.gov/27306589/) 為泡沫褪色終點。同一夥伴只計一次 |
+
+用 `query_pharmacy` 查 `{"intent":"interaction","query":"clindamycin (phosphate)","context":{"partner":"benzoyl peroxide"}}`。看 `strength_conflicts` 的台灣代表品項與兩份官方來源。[含量衝突](#s65)未解，保留部分結果，禁止換算。用 `python scripts/atc3_product_evidence.py lookup AC37622323` 追查皮膚途徑。第七節沒有可比對內容。達標限研究名稱層級，不表示個別產品可併用或互換。

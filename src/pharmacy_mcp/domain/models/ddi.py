@@ -228,6 +228,32 @@ CALCITRIOL_EXEMPLARS = {
 
 # Require the exact frozen name, every representative product and the named study.
 REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]] = [
+    (
+        "20270101-s66b",
+        {
+            "basis": "registry_spelling",
+            "term": "clindamycin (phosphate)",
+            "registered": "CLINDAMYCIN PHOSPHATE",
+            "target": "clindamycin phosphate",
+            "pmid": "9883434",
+            "abstract_sha256": "2a42a9491db462ad882ff8d84b136ff2400e61ed9a5d7136c9aa547464ea4265",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"D10A-1": ("AC37622323", "衛署藥製字第037622號", "外用凝膠劑")},
+    ),
+    (
+        "20270101-s66b",
+        {
+            "basis": "registry_spelling",
+            "term": "betamethasone (dipropionate)",
+            "registered": "BETAMETHASONE (AS DIPROPIONATE)",
+            "target": "betamethasone dipropionate",
+            "pmid": "12444337",
+            "abstract_sha256": "d855bf14792fb911b4059541caa421e2ee6a34bdb1f4b21707d7f2ef11993c69",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"D07A-2": ("AC19616321", "衛署藥製字第019616號", "軟膏劑")},
+    ),
     ("20270101-s28", CALCITRIOL_NAME, CALCITRIOL_EXEMPLARS),
     (
         "20270101-s29",

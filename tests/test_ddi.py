@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s62b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s66b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1172 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1174 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3310,7 +3310,9 @@ async def test_s43_ingredient_only_names_and_distinct_arms():
     ]:
         r = await h.query(drug, intent="interaction", context={"partner": partner})
         page = r.data["provider_results"]["ddi-evidence"]
-        assert set(page["research"]) == {pmid}
+        assert set(page["research"]) == (
+            {pmid, "12444337"} if pmid == "27306589" else {pmid}
+        )
         assert any(warn in w for w in r.warnings)
         if pmid == "2318583":
             assert not page["name_match"]["clinical_transfer"]
@@ -4035,3 +4037,53 @@ async def test_s62_pairs_never_transfer_unqualified_studies():
         ]["shared_control_n"]
         == 4
     )
+
+
+@pytest.mark.asyncio
+async def test_s66_topical_endpoints_do_not_clear_the_local_strength_conflict():
+    base = SCRIPT.parents[1] / "docs/architecture/atc3"
+    item = json.loads((base / "s65-strength.json").read_bytes())["records"]["D10A-1"]
+    table = json.loads((base / "identity-114.json").read_bytes())["sources"]["43"]
+    harness = PharmacyHarness()
+    drug = "clindamycin (phosphate)"
+    for primary, partner, papers in [
+        (drug, "adapalene", {"17921613"}),
+        (drug, "tretinoin", {"6219964", "9883434"}),
+        (drug, "benzoyl peroxide", {"12182256"}),
+        ("betamethasone (dipropionate)", "calcipotriol", {"27306589", "12444337"}),
+    ]:
+        assert load_graph("20270101-s62b").reviewed_name(primary) is None
+        for a, b in [(primary, partner), (partner, primary)]:
+            result = await harness.query(
+                a, intent="interaction", context={"partner": b}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == papers
+            assert page["name_match"]["clinical_transfer"] is False
+            if primary != drug:
+                assert "strength_conflicts" not in page
+                continue
+            assert any("磷酸酯 12 mg" in w for w in result.warnings)
+            assert {table["sha256"], item["insert"]["sha256"]} <= {
+                s.version for s in result.sources
+            }
+            (conflict,) = page["strength_conflicts"]
+            assert conflict["code"] == item["code"]
+            assert conflict["tfda43_mg_per_g"] == float(item["tfda43"][0]["含量"])
+            assert conflict["insert_mg_per_g"] == int(
+                item["insert"]["mg_per_g"]["clindamycin_phosphate"]
+            )
+            assert conflict["insert_clindamycin_base_equivalent_mg_per_g"] == 10
+            assert (
+                not conflict["allow_conversion"] and not conflict["clinical_transfer"]
+            )
+            if partner == "benzoyl peroxide":
+                (finding,) = page["claims"][0]["studies"]
+                assert finding["measurements"]["randomized_n"] == 79
+                assert finding["measurements"]["itt_n"] == 70
+    for other in ("clindamycin", "clindamycin hcl", "clindamycin (phosphate) 1%"):
+        result = await harness.query(
+            other, intent="interaction", context={"partner": "benzoyl peroxide"}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert "12182256" not in page["research"] and "strength_conflicts" not in page

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Link two Taiwan registry names to topical studies](docs/atc3.md#s66b), adding two pairs and four primary papers. Return a product-specific strength conflict for AC37622323.
 - [Compare two topical drug screens](docs/atc3.md#s66), keeping repeat abstracts, missing reports and version changes separate.
 - [Recover search leads](docs/atc3.md#s65) for 22 previously empty slots from archived PubMed responses. Track two topical products and retain the 12 vs 120 mg/g phosphate discrepancy.
 - [Count distinct partner terms](docs/atc3.md#s64) across the 172 outstanding slots. Preserve 18 abstract rechecks and a dose discrepancy without awarding credit.

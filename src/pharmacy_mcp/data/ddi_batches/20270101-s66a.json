@@ -1,0 +1,208 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s66a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s66-cl-tr": {
+      "query": "(clindamycin-phosphate[tiab]) AND (tretinoin[tiab]) AND (erythema[tiab] OR irritation[tiab] OR absorption[tiab] OR sensitization[tiab] OR burning[tiab] OR stinging[tiab] OR drying[tiab] OR tolerability[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "18937624",
+        "31012560",
+        "21760743",
+        "9872337",
+        "23377509",
+        "6219964",
+        "21284283",
+        "26155323",
+        "12963899",
+        "22395582",
+        "24385115",
+        "24704684",
+        "22798973",
+        "35833564",
+        "19090341",
+        "9883434",
+        "20666879",
+        "28274863"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s66-cl-matched": {
+      "query": "(clindamycin-phosphate[tiab]) AND (benzoyl-peroxide[tiab]) AND (matching[tiab] OR clindamycin-resistant[tiab] OR counts[tiab] OR antimicrobial-efficacy[tiab] OR double-blind[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 60,
+      "pmids": [
+        "41329145",
+        "34674160",
+        "40773616",
+        "42555077",
+        "40122140",
+        "25040180",
+        "39433524",
+        "12227872",
+        "17309451",
+        "39361705",
+        "12182256",
+        "39630680",
+        "22134562",
+        "22328957",
+        "9204088",
+        "38443130",
+        "28686771",
+        "2974719",
+        "39496135",
+        "11236211",
+        "22035285",
+        "18047518",
+        "40403331",
+        "26355615",
+        "23617089",
+        "38834226",
+        "25844612",
+        "26060514",
+        "28979655",
+        "29905384",
+        "30365592",
+        "26029332",
+        "25226009",
+        "37656094",
+        "26705445",
+        "22527435",
+        "11236229",
+        "21214129",
+        "2970159",
+        "23377514",
+        "23839176",
+        "19438817",
+        "20214175",
+        "18805603",
+        "37341243",
+        "22777222",
+        "36949579",
+        "19663111",
+        "22453581",
+        "40256338",
+        "40377868",
+        "38724841",
+        "12223978",
+        "43147506"
+      ],
+      "total": 54,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9883434": {
+      "pmid": "9883434",
+      "title": "Efficacy of the fixed 1.2% clindamycin phosphate, 0.025% tretinoin gel formulation (Velac) and a proprietary 0.025% tretinoin gel formulation (Aberela) in the topical control of facial acne.",
+      "year": "1998",
+      "doi": null,
+      "abstract_sha256": "2a42a9491db462ad882ff8d84b136ff2400e61ed9a5d7136c9aa547464ea4265"
+    },
+    "12182256": {
+      "pmid": "12182256",
+      "title": "A randomized, double-blind comparison of a clindamycin phosphate/benzoyl peroxide gel formulation and a matching clindamycin gel with respect to microbiologic activity and clinical efficacy in the topical treatment of acne vulgaris.",
+      "year": "2002",
+      "doi": "10.1016/s0149-2918(02)80023-6",
+      "abstract_sha256": "e7345cb3b9c1d8509abcc8c81e6b01a9db8002944f396d70747e12b5c5fdb0ae"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "clindamycin phosphate",
+        "tretinoin"
+      ],
+      "searches": [
+        "s66-cl-tr"
+      ],
+      "findings": [
+        {
+          "pmid": "9883434",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "reported burning with topical clindamycin phosphate plus tretinoin versus tretinoin gel",
+          "direction": "decreased",
+          "observation": "雙盲隨機試驗。合劑組 72 人（clindamycin phosphate 1.2% 與 tretinoin 0.025%），tretinoin 0.025% 凝膠組 73 人，每日一次共 12 週。合劑組灼熱感顯著較少。停藥人數分別為 5 與 3，不能由灼熱感推論總體安全性。",
+          "pathways": [],
+          "measurements": {
+            "combination_n": 72.0,
+            "tretinoin_n": 73.0,
+            "combination_discontinued": 5.0,
+            "tretinoin_discontinued": 3.0,
+            "weeks": 12.0,
+            "clindamycin_phosphate_pct": 1.2,
+            "tretinoin_pct": 0.025
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "benzoyl peroxide",
+        "clindamycin phosphate"
+      ],
+      "searches": [
+        "s66-cl-matched"
+      ],
+      "findings": [
+        {
+          "pmid": "12182256",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "clindamycin-resistant P. acnes counts at week 16 versus matching clindamycin gel",
+          "direction": "decreased",
+          "observation": "雙盲隨機試驗 79 人。每日兩次外用，clindamycin phosphate 1% 加 benzoyl peroxide 5% 凝膠 40 人，對照 clindamycin 1% 凝膠 39 人。70 人納入意向分析。第 16 週合用組耐藥菌數低於單藥組（P＝0.018），不可當成耐藥發生率。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 79.0,
+            "combination_n": 40.0,
+            "clindamycin_n": 39.0,
+            "itt_n": 70.0,
+            "weeks": 16.0,
+            "clindamycin_phosphate_pct": 1.0,
+            "benzoyl_peroxide_pct": 5.0,
+            "resistant_count_p": 0.018,
+            "total_count_p": 0.002
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "clindamycin phosphate",
+        "tretinoin"
+      ],
+      "pmid": "9883434",
+      "endpoint": "reported burning with topical clindamycin phosphate plus tretinoin versus tretinoin gel",
+      "locator": "abstract",
+      "source_sha256": "2a42a9491db462ad882ff8d84b136ff2400e61ed9a5d7136c9aa547464ea4265",
+      "index_drug": "tretinoin",
+      "measured_entity": "physiologic_response",
+      "population": "臉部中重度痤瘡患者，兩組每日一次。",
+      "limits": "兩款凝膠比較，未排除基劑影響。灼熱與停藥為不同終點，未確立停藥原因或抗發炎機制。"
+    },
+    {
+      "pair": [
+        "benzoyl peroxide",
+        "clindamycin phosphate"
+      ],
+      "pmid": "12182256",
+      "endpoint": "clindamycin-resistant P. acnes counts at week 16 versus matching clindamycin gel",
+      "locator": "abstract",
+      "source_sha256": "e7345cb3b9c1d8509abcc8c81e6b01a9db8002944f396d70747e12b5c5fdb0ae",
+      "index_drug": "clindamycin phosphate",
+      "measured_entity": "physiologic_response",
+      "population": "13 至 30 歲輕中度痤瘡，隨機 79 人，70 人納入意向分析。",
+      "limits": "菌數為局部藥效終點，非抗藥發生率。摘要所列上升逾 1600% 是單藥組相對基線變化，不是組間降幅。未證實協同。"
+    }
+  ]
+}

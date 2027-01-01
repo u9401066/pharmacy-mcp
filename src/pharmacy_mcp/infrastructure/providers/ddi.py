@@ -1382,6 +1382,52 @@ class DDIEvidenceProvider:
                     provider=self.descriptor.id, title=title, uri=url, version=version
                 )
             )
+        # Bind the local strength discrepancy to the phosphate, never generic
+        # clindamycin, hydrochloride, or a comparison candidate.
+        phosphate = any(
+            "clindamycin phosphate" in claim["pair"] for claim in data["claims"]
+        )
+        if phosphate:
+            data["strength_conflicts"] = [
+                {
+                    "code": "AC37622323",
+                    "permit": "衛署藥製字第037622號",
+                    "form": "外用凝膠劑",
+                    "basis": "clindamycin phosphate",
+                    "tfda43_mg_per_g": 12,
+                    "insert_mg_per_g": 120,
+                    "insert_clindamycin_base_equivalent_mg_per_g": 10,
+                    "allow_conversion": False,
+                    "clinical_transfer": False,
+                }
+            ]
+            warnings.append(
+                "僅限 AC37622323。TFDA 成分表每克磷酸酯 12 mg，仿單 1.1 列 120 mg，另列相當於 clindamycin 10 mg。含量衝突待核，禁止換算或由研究推定產品劑量。"
+            )
+            for title, url, digest, observed in [
+                (
+                    "TFDA 43 · 衛署藥製字第037622號 · 成分含量",
+                    "https://data.fda.gov.tw/data/opendata/export/43/csv",
+                    "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+                    "2026-12-14T03:46:42.705390+00:00",
+                ),
+                (
+                    "TFDA · 衛署藥製字第037622號 · 第 1.1 節",
+                    "https://mcp.fda.gov.tw/exportpdf/"
+                    + quote("衛署藥製字第037622號", safe=""),
+                    "12b539630c918407dc621ba7af455d29459e50af27349499d7692209100796e8",
+                    "2027-01-01T05:13:52.980314+00:00",
+                ),
+            ]:
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=title,
+                        uri=url,
+                        version=digest,
+                        retrieved_at=observed,
+                    )
+                )
         warnings.extend(kinetic_warnings(data))
         if any("dose_conflict" in r for r in data["regulatory_reviews"]):
             warnings.append(CONFLICT_WARNING)
@@ -1452,6 +1498,7 @@ class DDIEvidenceProvider:
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
             if data["truncated"]
+            or phosphate
             or data.get("label_stops")
             or "30571543" in data["research"]
             or data["counts"].get("trial_reviews")

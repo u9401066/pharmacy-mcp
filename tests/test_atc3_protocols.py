@@ -85,6 +85,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s57b", "s55b", 299, 283, 183, 1071),
         ("s60b", "s57b", 301, 284, 184, 1075),
         ("s62b", "s60b", 304, 287, 186, 1081),
+        ("s66b", "s62b", 306, 288, 186, 1085),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -209,3 +210,32 @@ def test_epirubicin_routes_and_shared_pasireotide_control():
     }
     with pytest.raises(ValueError, match="injection route"):
         product["screen_routes"](doc["records"]["H01C-3"], "injection", {}, wrong)
+
+
+def test_topical_route_and_partial_ingredient():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    patch, index, review = product["locations"]("s66b")
+    current = json.loads(patch.read_bytes())
+    assert current["evidence"]["BETAMETHASONE (DIPROPIONATE)"]["after"] == {
+        "calcipotriol": ["12444337", "27306589"]
+    }
+    assert set(current["evidence"]["CLINDAMYCIN (PHOSPHATE)"]["after"]) == {
+        "adapalene",
+        "benzoyl peroxide",
+        "tretinoin",
+    }
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert product["capture"](Path(cache), "s66b") == json.loads(index.read_bytes())
+    _, notes = product["extend_review"](json.loads(review.read_bytes()), batch="s66b")
+    assert len(notes["seats"]) == 288
+    assert "D07A-2" not in notes["seats"]
+    row = notes["seats"]["D10A-1"]
+    assert not row["pairs"] and not row["name_match"]["clinical_transfer"]
+    assert set(row["route_screen"]["studies"]) == {
+        "17921613",
+        "12182256",
+        "9883434",
+        "6219964",
+    }
+    assert len(product["study_delta"]("s66b")["changes"]) == 7
