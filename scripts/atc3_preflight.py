@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import runpy
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -22,7 +23,93 @@ def title_key(title):
     )
 
 
-def collect(cache, prior, status, fresh):
+def case_trial_hint(item):
+    """Find mixed indexing and trial mentions, including negated statements."""
+    types = item.get("publication_types") or []
+    if not any(t.casefold() in {"case report", "case reports"} for t in types):
+        return None
+    if any(
+        re.search(r"\bclinical trial\b|\brandomi[sz]ed controlled trial\b", t, re.I)
+        for t in types
+    ):
+        return "mixed_index"
+    if re.search(
+        r"\brandomi[sz]ed\b|\bdouble[ -]masked\b", item.get("abstract") or "", re.I
+    ):
+        return "text_only"
+    return None
+
+
+def participant_counts(outcome):
+    """Bind one posted binary outcome to its own arm IDs and actual denominators."""
+    if (
+        outcome["reportingStatus"] != "POSTED"
+        or outcome["paramType"] != "COUNT_OF_PARTICIPANTS"
+        or outcome["unitOfMeasure"] != "Participants"
+        or not outcome.get("timeFrame")
+    ):
+        raise ValueError("Expected a posted participant count")
+    (denom,) = outcome["denoms"]
+    (strata,) = outcome["classes"]
+    (category,) = strata["categories"]
+    if denom["units"] != "Participants":
+        raise ValueError("Wrong denominator unit")
+    arms = {g["id"]: g["title"] for g in outcome["groups"]}
+    if (
+        len(arms) < 2
+        or len(arms) != len(outcome["groups"])
+        or not all(arms)
+        or not all(arms.values())
+    ):
+        raise ValueError("Invalid arm identifiers")
+
+    def counts(rows):
+        values = {r["groupId"]: r["value"] for r in rows}
+        if (
+            values.keys() != arms.keys()
+            or len(rows) != len(arms)
+            or any(not re.fullmatch(r"[0-9]+", str(v)) for v in values.values())
+        ):
+            raise ValueError("Unmatched participant counts")
+        return {k: int(v) for k, v in values.items()}
+
+    totals = counts(denom["counts"])
+    events = counts(category["measurements"])
+    if any(not totals[k] or totals[k] < events[k] for k in arms):
+        raise ValueError("Impossible participant counts")
+    comparisons = []
+    for analysis in outcome.get("analyses", []):
+        ids = analysis["groupIds"]
+        if len(ids) != 2 or len(set(ids)) != 2 or not set(ids) <= arms.keys():
+            raise ValueError("Expected two distinct registered arms")
+        comparisons.append(
+            {
+                k: v
+                for k, v in analysis.items()
+                if k
+                in (
+                    "groupIds",
+                    "pValue",
+                    "statisticalMethod",
+                    "paramType",
+                    "paramValue",
+                    "ciPctValue",
+                    "ciNumSides",
+                    "ciLowerLimit",
+                    "ciUpperLimit",
+                )
+            }
+        )
+    return {
+        "time": outcome["timeFrame"],
+        "arms": {
+            k: {"name": v, "events": events[k], "n": totals[k]} for k, v in arms.items()
+        },
+        "comparisons": comparisons,
+    }
+
+
+def collect(cache, prior, status, fresh, *, case_trials=False):
     queue, alerts = read(prior), read(status)
     if (
         alerts["sweep_sha256"] != sha(prior)
@@ -91,6 +178,7 @@ def collect(cache, prior, status, fresh):
             if key in keys:
                 papers[pid] = item
     rows = {}
+    hints = {}
     for pid, item in sorted(papers.items()):
         reasons = sorted(flagged[pid])
         if pid in alerts["pending"]:
@@ -112,8 +200,16 @@ def collect(cache, prior, status, fresh):
             if abstract and not reasons
             else None,
         }
+        if case_trials and (hint := case_trial_hint(item)):
+            hints[pid] = {
+                "reason": hint,
+                "types": item["publication_types"],
+                "credit": False,
+                "holds": reasons,
+            }
     return {
         "scope": "preflight_only",
+        **({"case_trial_hints": hints} if case_trials else {}),
         "credit": False,
         "clinical_transfer": False,
         "through": queue["through"],
@@ -147,7 +243,10 @@ def replay(cache, path):
     prior = files.pop(f"sweep-114-{tag}.json")
     status = files.pop(f"{tag}-status.json")
     (fresh,) = files.values()
-    if collect(cache, prior, status, fresh) != report:
+    if (
+        collect(cache, prior, status, fresh, case_trials="case_trial_hints" in report)
+        != report
+    ):
         raise ValueError("Changed preflight")
     return report
 
@@ -173,10 +272,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("cache", "prior", "status", "fresh"):
         parser.add_argument(key, type=Path)
+    parser.add_argument(
+        "--case-trials",
+        action="store_true",
+        help="Flag trial mentions on case reports without changing eligibility",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
-            collect(args.cache, args.prior, args.status, args.fresh),
+            collect(
+                args.cache,
+                args.prior,
+                args.status,
+                args.fresh,
+                case_trials=args.case_trials,
+            ),
             indent=2,
             ensure_ascii=False,
         )

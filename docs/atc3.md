@@ -2860,3 +2860,27 @@ python scripts/atc3_reading_focus.py "$d/progress-114-s92b.json" "$d/sweep-114-s
 python scripts/atc3_reading_batch.py "$d/sweep-114-s90b.json" "$d/sweep-114-s92b.json" "$d/reading-changes-s92b.json" .cache/atc3 --assay-roles "$d/s93-plan-preflight.json"
 python scripts/atc3_reading_review.py "$d/triage-114-s92b.json" --cache .cache/atc3 --changes "$d/reading-changes-s92b.json" --preflight "$d/s93-follow-preflight.json" --notes "$d/s93-notes.json"
 ```
+
+## s94
+
+[53 頁完整收件](architecture/atc3/s94-receipts.json)共 1,522 筆，去重後 1,411 篇，464 篇見於舊收件。查詢詞警示或不足應回傳筆數的頁面未採用。[預查](architecture/atc3/s94-preflight.json)加上 `--case-trials` 可找出同時有病例、試驗索引的文獻，也會提示只在摘要提及隨機試驗的病例。後者包括 16921410 尚在進行的另一試驗、40787531 和 42961161 提到欠缺試驗。提示不改變出版狀態和收錄門檻。
+
+[回查 16 篇](architecture/atc3/s94-review.json)，七篇只有存取提示，七篇未取到正文，兩篇從 PubMed Search MCP 的完整檔案讀到末段，另核三筆 ClinicalTrials.gov 登錄。均不加分。
+
+[39606177](https://pubmed.ncbi.nlm.nih.gov/39606177/) 同時有病例和試驗索引。[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11600938/)方法和圖二、[NCT03885011](https://clinicaltrials.gov/study/NCT03885011?tab=results) 列出三組隨機試驗。166 人隨機，依試驗計畫分析 160 人，分組人數 52、52、56。終點為給藥一小時後、40 cm 距離近視力改善至少三行。按登錄各時點組別代碼取得達標人數和分母。
+
+| 時點 | Pilocarpine HCl 加 diclofenac sodium | Pilocarpine HCl | Diclofenac sodium 0.006% | 合計分母 |
+|---|---:|---:|---:|---:|
+| 第 8 天，pilocarpine 0.2% | 10/51 | 12/50 | 10/56 | 157 |
+| 第 15 天，pilocarpine 0.4% | 22/51 | 23/49 | 9/56 | 156 |
+
+第 15 天兩個比較分別為複方對 diclofenac（OR 3.664，95% CI 1.646–8.154）和 pilocarpine 對 diclofenac（OR 4.745，95% CI 2.088–10.786）。沒有列出複方對 pilocarpine 的直接檢定。保留分類衝突，追查缺值與各時點可評估分母，勿套用至台灣口服錠。
+
+[36246939](https://pmc.ncbi.nlm.nih.gov/articles/PMC9562347/) 的短期與延長試驗分別登錄 [163 人](https://clinicaltrials.gov/study/NCT02595528) 和 [151 人](https://clinicaltrials.gov/study/NCT02780115)。短期研究未見 oxymetazoline 對近視力字母增益有顯著影響（P=0.4797）。仍須核對開發代號、遮盲和試驗製劑鹽型。不能用後續 1.25% 配方補入前期試驗。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s92b.json" "$d/s92b-status.json" "$d/s94-receipts.json" --case-trials
+```
+
+試驗重播讀取本機保存的 ClinicalTrials.gov v2 登錄結果。將單一時點的 outcome 交給 `scripts.atc3_preflight.participant_counts`，只接受已公布、單一分層和類別的參與者人數。分母缺漏、重複代碼、事件人數超出分母、未知或相同的比較組別均停止。原始登錄、論文及摘要留在本機。

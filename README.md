@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check trial arms and denominators](docs/atc3.md#s94). For pilocarpine HCl with diclofenac sodium, the registry compares both arms with diclofenac. Neither P value tests the benefit of adding diclofenac to pilocarpine.
+
 [Replay the reading queue](docs/atc3.md#s93) across 143 new leads. The assay check requires an explicit definition before interpreting “as IS” as an internal standard.
 
 Query `tenapanor` with `cefadroxil` to compare [exposure and peak concentration](docs/atc3.md#s92b). The trial does not establish the hydrate form of the Taiwan capsule.

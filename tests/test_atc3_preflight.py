@@ -166,3 +166,131 @@ def test_s73_replay_does_not_transfer_group_values_or_assign_a_trial_product():
         )
         == saved
     )
+
+
+def test_case_index_is_a_prompt_to_read_not_a_trial_classification():
+    hint = M["case_trial_hint"]
+    assert hint({"publication_types": ["Clinical Trial"]}) is None
+    assert (
+        hint(
+            {
+                "publication_types": ["Case Reports"],
+                "abstract": "Randomised trials are lacking.",
+            }
+        )
+        == "text_only"
+    )
+    assert (
+        hint({"publication_types": ["Case Reports", "Clinical Trial, Phase II"]})
+        == "mixed_index"
+    )
+    assert hint({"publication_types": ["Case Reports"]}) is None
+
+
+def test_participant_counts_join_on_id_and_stop_on_bad_denominators():
+    counts = M["participant_counts"]
+    rows = [{"groupId": "b", "value": "4"}, {"groupId": "a", "value": "1"}]
+    denoms = [{"groupId": "a", "value": "3"}, {"groupId": "b", "value": "7"}]
+    result = {
+        "reportingStatus": "POSTED",
+        "paramType": "COUNT_OF_PARTICIPANTS",
+        "unitOfMeasure": "Participants",
+        "timeFrame": "Day 8",
+        "groups": [{"id": "a", "title": "A"}, {"id": "b", "title": "B"}],
+        "denoms": [{"units": "Participants", "counts": denoms}],
+        "classes": [{"categories": [{"measurements": rows}]}],
+    }
+    assert counts(result)["arms"]["b"] == {"name": "B", "events": 4, "n": 7}
+    for bad in [
+        denoms[:1],
+        denoms + denoms[:1],
+        [denoms[0], {"groupId": "b", "value": "3"}],
+        [denoms[0], {"groupId": "c", "value": "5"}],
+    ]:
+        with pytest.raises(ValueError):
+            counts({**result, "denoms": [{"units": "Participants", "counts": bad}]})
+    for bad_ids in (["a", "a"], ["a", "c"]):
+        with pytest.raises(ValueError):
+            counts({**result, "analyses": [{"groupIds": bad_ids}]})
+    with pytest.raises(ValueError):
+        counts({**result, "classes": result["classes"] * 2})
+
+
+def test_s94_case_trial_review_and_registry_results():
+    path = D / "s94-preflight.json"
+    screen = read(path)
+    report = read(D / "s94-review.json")
+    assert report["preflight_sha256"] == M["sha"](path)
+    assert not (report["credit"] or report["clinical_transfer"])
+    assert screen["counts"]["pmids"] == 1411 and screen["counts"]["repeated"] == 464
+    hints = screen["case_trial_hints"]
+    assert {p: r["reason"] for p, r in hints.items()} == {
+        "16921410": "text_only",
+        "40787531": "text_only",
+        "42961161": "text_only",
+        "39606177": "mixed_index",
+    }
+    assert all(
+        not row["credit"] and row["holds"] == screen["records"][pid]["holds"]
+        for pid, row in hints.items()
+    )
+    assert set(report["records"]) == set(report["access"]) | set(hints)
+    assert all(v["next_step"] and v["basis"] for v in report["records"].values())
+    trial = report["registry"]["NCT03885011"]
+    assert (
+        trial["registered"]["count"] == 166 and sum(trial["paper_pp"].values()) == 160
+    )
+    assert [sum(v["n"] for v in o["arms"].values()) for o in trial["outcomes"]] == [
+        157,
+        156,
+    ]
+    day15 = trial["outcomes"][1]
+    assert [(r["events"], r["n"]) for r in day15["arms"].values()] == [
+        (22, 51),
+        (23, 49),
+        (9, 56),
+    ]
+    assert [r["groupIds"] for r in day15["comparisons"]] == [
+        ["OG000", "OG002"],
+        ["OG001", "OG002"],
+    ]
+    if not (base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    cache = Path(base)
+    assert M["replay"](cache, path) == screen
+    methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
+    files = [r["file"] for rows in report["access"].values() for r in rows]
+    assert methods["cached_responses"](cache / "review", files) == report["access"]
+    for nct, entry in report["registry"].items():
+        source = cache / f"s94-{nct}.raw"
+        assert M["sha"](source) == entry["sha256"]
+        data = read(source)
+        p = data["protocolSection"]
+        assert p["identificationModule"]["nctId"] == nct
+        assert p["designModule"]["enrollmentInfo"] == entry["registered"]
+        assert (
+            p["designModule"]["designInfo"]["allocation"]
+            == entry["allocation"]
+            == "RANDOMIZED"
+        )
+        assert [r["label"] for r in p["armsInterventionsModule"]["armGroups"]] == entry[
+            "arms"
+        ]
+        if "outcomes" in entry:
+            assert [
+                M["participant_counts"](o)
+                for o in data["resultsSection"]["outcomeMeasuresModule"][
+                    "outcomeMeasures"
+                ]
+                if o["type"] == "PRIMARY"
+            ] == entry["outcomes"]
+        pid = entry["pmid"]
+        artifact = report["artifacts"][pid]
+        f = cache / "review" / artifact["file"]
+        assert M["sha"](f) == artifact["sha256"]
+        blob = read(f)
+        assert blob["success"] and not blob["truncated"]
+        body = json.loads(blob["content"])
+        assert body["identifiers"]["pmid"] == pid
+        assert body["identifiers"]["pmcid"] == artifact["pmc"]
+        assert nct in body["content"] and len(body["content"]) == artifact["characters"]

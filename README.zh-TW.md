@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對試驗組與分母](docs/atc3.md#s94)。Pilocarpine HCl 加 diclofenac sodium 的研究以單用 diclofenac 為對照。兩個 P 值都無法回答加入 diclofenac 是否有額外效益。
+
 [重播 143 筆新增線索](docs/atc3.md#s93)。原文先定義內標縮寫後，才會標記「as IS」，仍需核對實際給藥。
 
 查 `tenapanor` 與 `cefadroxil` 可見[暴露量與峰值的不同區間](docs/atc3.md#s92b)。尚未核實研究使用台灣名單所列的一水合物。
