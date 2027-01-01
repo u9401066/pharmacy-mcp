@@ -4082,3 +4082,23 @@ python -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))["bound
 python scripts/atc3_page_extension.py "$d/sweep-114-t55b.json" t56 --windows /tmp/t56-years.json --cache .cache/atc3
 python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t55b.json" "$d/t55b-status.json" "$d/t56-receipts.json"
 ```
+
+## t59
+
+如何在夥伴名單未建立時找出人體刺激試驗？[方法與結果段檢索](architecture/atc3/t57-methods.json)以 PubMed Search MCP 的 Europe PMC 介面查六組開放全文。304 個不同 PMID 中，67 篇已有檢索收件，237 篇待查 PubMed。方法提及的成分也可能是分析內標、對照或賦形劑。
+
+另查刺激、輸注及拮抗。[20 個完整查詢](architecture/atc3/t59-receipts.json)收齊 647 筆，包含換寫 terlipressin 加 acetate 及分開查肉毒桿菌素和抗膽鹼藥的年代窗。[收件](architecture/atc3/t59-intake.json)經[預檢](architecture/atc3/t59-preflight.json)合併為 627 篇，264 篇先前看過。按摘要原始 Unicode 字元定位刺激詞及反應句，左含右不含。以 PMID 分派一次，[113 篇先讀](architecture/atc3/t59-challenges.json)，其中 108 篇原分在 read_other。另 40 篇缺摘要，474 篇未命中規則。這是工作排序，未量測節省時間或漏失率。
+
+- [9851788](https://pubmed.ncbi.nlm.nih.gov/9851788/) 要區分外加 insulin 與內源性分泌，依鉗夾方法、劑量和分母拆讀。
+- [463446](https://pubmed.ncbi.nlm.nih.gov/463446/) 的 22 人中 20 人用 testosterone propionate，只有兩人用 methyltestosterone。向原表追查個別刺激反應，不能把整組 arginine 反應歸給兩人。
+- [14706012](https://pubmed.ncbi.nlm.nih.gov/14706012/) 的三組包含兩種可選膽鹼藥，需分開 bethanechol chloride 與 distigmine bromide。
+- [7733281](https://pubmed.ncbi.nlm.nih.gov/7733281/) 的刺激來自視覺運動。不同藥物分開試驗，摘要同現不代表合用。
+
+使用既有收件重播。輸出只存位置與雜湊，原文留在本機。若摘要或版本改變，重新預檢。未入列及無顯著差異均不能解讀成安全。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t55b.json" "$c"/t57epmc-*.json
+python scripts/atc3_challenges.py "$c" "$d/sweep-114-t55b.json" "$d/t55b-status.json" "$d/t59-receipts.json" "$d/t59-preflight.json"
+```

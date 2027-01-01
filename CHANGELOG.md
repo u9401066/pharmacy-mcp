@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Locate challenge and response passages](docs/atc3.md#t59) in verified PubMed receipts. Preserve 40 missing abstracts, prior classifications and separate methods leads.
+
 - [Complete two capped searches](docs/atc3.md#t56) and preserve all 14 new reading decisions, including an early stop and two treatment sequences.
 
 - [Trace nine pair reviews to eight original reports](docs/atc3.md#t55b) in evidence 2027.1.1.79. Separate concentrations, timing, shared treatments, formulation limits and two Taiwanese label sources.
