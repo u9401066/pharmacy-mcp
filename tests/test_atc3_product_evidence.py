@@ -2474,3 +2474,30 @@ def test_s53_intravitreal_product_cannot_inherit_iv_cancer_studies():
     ):
         with pytest.raises(ValueError):
             M["screen_routes"](product, "injection", partners, params | change)
+
+
+def test_unresolved_exemplar_never_inherits_a_study_route():
+    delta, index, review = M["locations"]("s54b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s54b") == M["read"](index)
+    item = M["lookup"]("BC27080100")
+    assert not item["pairs"] and not item["clinical_transfer"]
+    assert not item["sources"] and item["permit"] is None
+    assert item["route_screen"]["scope"] == "identity_unresolved"
+    assert {s["status"] for s in item["route_screen"]["studies"].values()} == {
+        "unknown"
+    }
+    screen = M["read"](review)["route_screens"]["N06B-2"]
+    product = M["read"](index)["records"]["N06B-2"]
+    partners = M["read"](delta)["evidence"]["METHYLPHENIDATE HCL"]["after"]
+    for change in (
+        {"identity": "concordant_fields"},
+        {"permit": "衛部藥輸字第027080號"},
+        {"form": "注射劑"},
+    ):
+        with pytest.raises(ValueError):
+            M["screen_routes"](
+                product | change, "identity_unresolved", partners, screen
+            )
+    with pytest.raises(ValueError):
+        M["screen_routes"](product, "oral", partners, screen)

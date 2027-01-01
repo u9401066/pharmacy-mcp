@@ -220,6 +220,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s51", ("s51b",), 48, 2),
         ("s52", ("s52b",), 26, 7),
         ("s53", ("s53b",), 60, 2),
+        ("s54", ("s54b",), 16, 2),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -2030,6 +2031,54 @@ def test_s53_iv_chemotherapy_arms_share_a_report_but_not_analytes():
             history(
                 Path(cache),
                 ROOT / "sweep-114-s53b.json",
+                [ROOT / "s50index-receipts.json"],
+            )
+            == status
+        )
+
+
+def test_s54_trial_records_never_credit_the_mdma_alias():
+    patch = READ(ROOT / "progress-114-s54b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 296, "at_least_3": 279}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 181
+    assert patch["evidence"]["METHYLPHENIDATE HCL"]["after"] == {
+        "guanfacine": ["23519656"],
+        "levodopa": ["17353373"],
+        "cannabidiol": ["36467779"],
+    }
+    studies = READ(ROOT / "s54-trials.json")["studies"]
+    data = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s54b.json")
+    assert set(data["papers"]) == {
+        pid for pid, r in studies.items() if r["decision"] != "hold"
+    }
+    for row in data["decisions"]:
+        (finding,) = row["findings"]
+        m = finding["measurements"]
+        if finding["pmid"] == "17353373":
+            assert m["completed"] == 12 and m["on_time_tapping_p"] == 0.09
+        else:
+            assert finding["direction"] == "reported" and m["subjects"] == 12
+            for k in ["auc_inf", "cmax"]:
+                assert (
+                    m[k + "_ci90_upper"]
+                    == float(studies["36467779"][k]["ci90"][1])
+                    > 1.25
+                )
+    status = READ(ROOT / "s54b-status.json")
+    assert status["graph"] == {
+        "total": 1064,
+        "seen": 1064,
+        "missing": [],
+        "flagged": [],
+    }
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        history = runpy.run_path(str(REPO / "scripts/atc3_publication_status.py"))[
+            "history"
+        ]
+        assert (
+            history(
+                Path(cache),
+                ROOT / "sweep-114-s54b.json",
                 [ROOT / "s50index-receipts.json"],
             )
             == status

@@ -79,8 +79,9 @@ PREVIOUS = {
     "s51b": "s49b",
     "s52b": "s51b",
     "s53b": "s52b",
+    "s54b": "s53b",
 }
-LATEST = "s53b"
+LATEST = "s54b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -112,6 +113,7 @@ CAPTURE_DATES = {
     "s51b": "20270101",
     "s52b": "20270101",
     "s53b": "20270101",
+    "s54b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1217,14 +1219,28 @@ def screen_routes(row, product_route, partners, screen):
     bound = screen.get("source_sha256s", [screen.get("source_sha256")])
     pending = row.get("retrieval_pending")
     missing = product_route == "unavailable"
-    if missing:
+    unresolved = product_route == "identity_unresolved"
+    if missing or unresolved:
         identity = ROOT / "identity-114.json"
         exemplar = read(identity)["exemplars"][row["code"]]
+        if unresolved:
+            if (
+                row["permit"] is not None
+                or row["identity"] != "permit_not_unique"
+                or exemplar["status"] != row["identity"]
+                or "permit" in exemplar
+                or "inserts" in exemplar
+                or row["form"] != exemplar["form"]
+            ):
+                raise ValueError("Unbound unresolved permit")
+        elif exemplar.get("inserts") != [] or (row["permit"], row["form"]) != (
+            exemplar["permit"],
+            exemplar["form"],
+        ):
+            raise ValueError("Unbound missing insert")
         if (
             pending
             or captures
-            or exemplar.get("inserts") != []
-            or (row["permit"], row["form"]) != (exemplar["permit"], exemplar["form"])
             or set(screen) != {"code", "studies", "source_sha256s", "identity_sha256"}
             or screen["identity_sha256"] != SHA(identity)
         ):
@@ -1239,10 +1255,11 @@ def screen_routes(row, product_route, partners, screen):
     ):
         raise ValueError("Invalid pending route screen")
     if (
-        not row.get("permit")
+        (not unresolved and not row.get("permit"))
         or (
             not pending
             and not missing
+            and not unresolved
             and (forms.get(row["form"]) != product_route or not captures)
         )
         or screen.get("code") != row["code"]
@@ -1372,7 +1389,7 @@ def screen_routes(row, product_route, partners, screen):
             **item,
             "partners": sorted(k for k, ids in partners.items() if pid in ids),
             "status": "unknown"
-            if pending or missing or route == "unknown"
+            if pending or missing or unresolved or route == "unknown"
             else "mixed_routes"
             if route == "oral_and_intravenous"
             and allowed.intersection({"oral", "intravenous"})
@@ -1406,14 +1423,16 @@ def screen_routes(row, product_route, partners, screen):
         ),
         "product_route": product_route,
         "studies": out,
-        "scope": "missing_insert_link"
+        "scope": "identity_unresolved"
+        if unresolved
+        else "missing_insert_link"
         if missing
         else "retrieval_pending"
         if pending
         else "route_only",
         **(
             {"clinical_transfer": False, "identity_sha256": screen["identity_sha256"]}
-            if missing
+            if missing or unresolved
             else {}
         ),
         **({"product_routes": sorted(allowed)} if len(allowed) > 1 else {}),
@@ -1585,6 +1604,7 @@ def _extend_review(document, cache, batch, replay):
                 not in (
                     "pending",
                     "unavailable",
+                    "identity_unresolved",
                     "topical",
                     "oral",
                     "injection",
@@ -1601,7 +1621,10 @@ def _extend_review(document, cache, batch, replay):
                     case["route"] == "ophthalmic"
                     and row["form"] not in {"點眼液劑", "眼用液劑"}
                 )
-                or (not row["permit"] and case["route"] != "pending")
+                or (
+                    not row["permit"]
+                    and case["route"] not in ("pending", "identity_unresolved")
+                )
             ):
                 raise ValueError("Invalid stop")
             for p, stop in stops.items():

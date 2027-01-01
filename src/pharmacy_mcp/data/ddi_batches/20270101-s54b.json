@@ -1,0 +1,166 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s54b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s54-mph-ld": {
+      "query": "(methylphenidate[tiab]) AND (levodopa[tiab]) AND (response[tiab] OR dose[tiab] OR pharmacodynamic[tiab] OR combination[tiab] OR interaction[tiab] OR infusion[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "28633996",
+        "21800056",
+        "34221568",
+        "15174010",
+        "25805645",
+        "24119823",
+        "30921235",
+        "33090574",
+        "17353373",
+        "12710012",
+        "19183257",
+        "28622210",
+        "31771803",
+        "20569228",
+        "20697890",
+        "21701174",
+        "39015832"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "s54-mph-cbd": {
+      "query": "(methylphenidate[tiab] OR ritalin[tiab]) AND (cannabidiol[tiab] OR CBD[tiab] OR epidiolex[tiab] OR tetrahydrocannabinol[tiab]) AND (pharmacokinetics[tiab] OR pharmacokinetic[tiab] OR subjects[tiab] OR volunteers[tiab] OR placebo[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "19018520",
+        "36467779",
+        "24071815",
+        "25175495",
+        "19949319",
+        "30530155",
+        "35512806",
+        "20838217",
+        "42375473"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17353373": {
+      "pmid": "17353373",
+      "title": "Effects of methylphenidate on response to oral levodopa: a double-blind clinical trial.",
+      "year": "2007",
+      "doi": "10.1001/archneur.64.3.319",
+      "abstract_sha256": "2669e60559c2bfc1d158a261fca2ba848542d26b21f775d594e8d55d6c7959d5"
+    },
+    "36467779": {
+      "pmid": "36467779",
+      "title": "The Influence of Cannabidiol on the Pharmacokinetics of Methylphenidate in Healthy Subjects.",
+      "year": "2022",
+      "doi": "10.1159/000527189",
+      "abstract_sha256": "55215b244378007d9efcddfcf69135901c6ad888d4316e0ba50fb24f7cf59654",
+      "pmcid": "PMC9710314"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "methylphenidate hcl",
+        "levodopa"
+      ],
+      "searches": [
+        "s54-mph-ld"
+      ],
+      "findings": [
+        {
+          "pmid": "17353373",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "levodopa on time by 10 percent increase in tapping speed",
+          "direction": "no_significant_change",
+          "observation": "巴金森病 13 人中 1 人未達 levodopa 敲擊反應門檻，12 人完成交叉。口服 methylphenidate HCl 0.4 mg/kg 每日三次或安慰劑加入調整後療程，敲擊判定的開期時間有延長趨勢（P＝0.09）。步行與異動症對應 P＝0.40、0.42，另見顫抖減少，不能視為整體改善。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 13.0,
+            "completed": 12.0,
+            "methylphenidate_mg_per_kg": 0.4,
+            "doses_per_day": 3.0,
+            "tapping_threshold_pct": 10.0,
+            "on_time_tapping_p": 0.09,
+            "on_time_walking_p": 0.4,
+            "on_time_dyskinesia_p": 0.42
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methylphenidate hcl",
+        "cannabidiol"
+      ],
+      "searches": [
+        "s54-mph-cbd"
+      ],
+      "findings": [
+        {
+          "pmid": "36467779",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "methylphenidate AUC to infinity and peak concentration ratios",
+          "direction": "reported",
+          "observation": "12 人各兩期，cannabidiol 750 mg 或安慰劑每日兩次三日後再給一次，合併單次 dl-methylphenidate 10 mg。合用相對安慰劑的 AUC∞ 幾何平均比 1.09（90% CI 0.89 至 1.32），Cmax 比 1.08（0.85 至 1.37）。兩者上界均超過 1.25，不能宣稱等效或排除作用。",
+          "pathways": [],
+          "measurements": {
+            "subjects": 12.0,
+            "cannabidiol_mg": 750.0,
+            "run_in_days": 3.0,
+            "run_in_doses_per_day": 2.0,
+            "methylphenidate_mg": 10.0,
+            "auc_inf_gmr": 1.09,
+            "auc_inf_ci90_lower": 0.89,
+            "auc_inf_ci90_upper": 1.32,
+            "cmax_gmr": 1.08,
+            "cmax_ci90_lower": 0.85,
+            "cmax_ci90_upper": 1.37
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "levodopa",
+        "methylphenidate hcl"
+      ],
+      "pmid": "17353373",
+      "endpoint": "levodopa on time by 10 percent increase in tapping speed",
+      "locator": "abstract",
+      "source_sha256": "2669e60559c2bfc1d158a261fca2ba848542d26b21f775d594e8d55d6c7959d5",
+      "index_drug": "levodopa",
+      "measured_entity": "physiologic_response",
+      "population": "口服 levodopa 反應波動的原發性巴金森病患者。以其他口服抗巴金森病藥為背景",
+      "limits": "前四天開放加藥調降 levodopa，隔一及兩週各測一日。多巴胺轉運體抑制為研究理據。NCT00359723 登錄四種盲化角色，摘要稱雙盲。無法隔離背景用藥，未證明純雙藥機制。"
+    },
+    {
+      "pair": [
+        "cannabidiol",
+        "methylphenidate hcl"
+      ],
+      "pmid": "36467779",
+      "endpoint": "methylphenidate AUC to infinity and peak concentration ratios",
+      "locator": "abstract",
+      "source_sha256": "55215b244378007d9efcddfcf69135901c6ad888d4316e0ba50fb24f7cf59654",
+      "index_drug": "methylphenidate hcl",
+      "measured_entity": "parent",
+      "population": "隨機安慰劑交叉試驗完成兩期的 12 人，口服單次 dl-methylphenidate 錠",
+      "limits": "PMC9710314 記 American Health Packaging 10 mg，DailyMed 68084-823 第 6、7 版與 NCT04603391 別名 Ritalin 的 FDA NDA010187 品項 006 均支持 HCl。品牌記載有別，實際 NDC 和批號未知。CES1 抑制為體外假說，不能外推長效劑型。"
+    }
+  ]
+}

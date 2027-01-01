@@ -1991,3 +1991,16 @@ python scripts/atc3_reading_focus.py "$d/progress-114-s53b.json" "$d/sweep-114-s
 - [NCT00359723](https://clinicaltrials.gov/study/NCT00359723) 登錄 13 人，論文排除一位未達敲擊反應門檻者。登錄列四種盲化角色，摘要稱雙盲。可核對主要終點，沒有登錄結果可作第二組估計。
 - [NCT04603391](https://clinicaltrials.gov/study/NCT04603391) 登錄 14 人，首期兩組分別從 8、6 人開始，6、6 人完成兩期。兩個主要終點的分母欄標 24 人，但分析說明明載每人兩期。兩個比值及其 90% 區間與摘要相符。論文列 American Health Packaging 的單批 10 mg 錠，研究期間前後適用的 DailyMed 第 6、7 版列 68084-823，登錄別名 Ritalin 對照 FDA NDA 010187 品項 006。兩條線索支持相同鹽型。沒有發藥記錄，研究品號、品牌及批號不能確定。美國標示不能確認台灣產品。
 - [NCT01465685](https://clinicaltrials.gov/study/NCT01465685) 列單組、Ritalin 和 Concerta 別名。未釐清釋放型式、研究分期與終點前，MDMA 不計分。
+
+## s54b
+
+2027-01-01。[固定分母](architecture/atc3/progress-114-s54b.json)至少三位夥伴由 278 增至 **279/459（60.78%）**，距 414 差 135。至少一位維持 296 席，欄位吻合且有三位維持 181 席。按名稱為 258/436，額外高風險仍 10/10。[兩篇兩對](architecture/audits/ddi-20270101-s54b.json)使圖譜達 1,146 對，[1,064 篇](architecture/atc3/s54b-status.json)有收件且未直接命中出版警訊。撤稿及更正仍須另查。
+
+N06B-2 methylphenidate HCl 原有 [guanfacine](https://pubmed.ncbi.nlm.nih.gov/23519656/) 長效研究。依[試驗核對表](#s54-trials)增加兩個研究夥伴。
+
+- [Levodopa](https://pubmed.ncbi.nlm.nih.gov/17353373/) 的敲擊開期時間 P＝0.09。先在開放期調藥，再比較兩個盲測日，保留其他口服治療背景。多巴胺轉運體抑制是試驗理據。次要顫抖差異不能取代主要終點。
+- [Cannabidiol](https://pmc.ncbi.nlm.nih.gov/articles/PMC9710314/) 合用相對安慰劑的 methylphenidate AUC∞ 及 Cmax 幾何平均比分別為 1.09（90% CI 0.89 至 1.32）、1.08（0.85 至 1.37）。CES1 抑制仍是體外假說。不能推定等效、長效製劑效果或安全。
+
+用 `python scripts/atc3_product_evidence.py study-delta --batch s54b` 列兩個增量，用 `python scripts/atc3_product_evidence.py lookup BC27080100` 重播[品項停止條件](architecture/atc3/product-114-s54b-review.json)。凍結來源僅有 52027080 及雙語品名線索，沒有唯一藥證。三篇口服研究的品項途徑對照均為未知，不套入候選藥證、不列為取檔逾時。
+
+[閱讀差異](architecture/atc3/reading-changes-s54b.json)保留 1,509 項，新增 PMID 40456820 一項待查。[180 席待辦](architecture/atc3/triage-114-s54b.json)中 24 席待讀摘要、5 席待取摘要、134 席擴查名稱與夥伴、17 席追其他來源。

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add two methylphenidate studies](docs/atc3.md#s54b). Stop product matching when the NHI code has no unique permit, even if all studies use the same route.
 - [Reconcile three trial registrations](docs/atc3.md#s54-trials) with publication records and two historical tablet labels. Preserve the unresolved study product.
 - [Recheck three names with no pending leads](docs/atc3.md#s54) and record why assay standards, different schedules and different exposure groups cannot establish a match.
 - [Plan one reading pass](docs/atc3.md#s53-focus) for all names with the same shortfall. Keep empty queues and flag assay standards before interpreting co-mentions.

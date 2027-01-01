@@ -1,0 +1,32 @@
+{
+  "index_sha256": "e9d487a8a8599010a09b02feaeefccadd9e1b04cc0fc5796e3880f02f40575b6",
+  "prior_sha256": "f3f8e571763d1269035583b7beb5789038239db85ccfa603f899d5dfa3c0332a",
+  "seats": {
+    "N06B-2": {
+      "route": "identity_unresolved",
+      "next_step": "代表證號未唯一對應。先回查 52027080 與雙語品名候選、釋放型式及版本，不把美國研究錠劑套入台灣品項。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "N06B-2": {
+      "code": "BC27080100",
+      "source_sha256s": [],
+      "studies": {
+        "23519656": {
+          "route": "oral",
+          "basis": "口服長效 guanfacine 與長效 methylphenidate。"
+        },
+        "17353373": {
+          "route": "oral",
+          "basis": "口服每日三次，另有調整過的 levodopa 及其他治療。"
+        },
+        "36467779": {
+          "route": "oral",
+          "basis": "單次口服 10 mg 錠。錠劑來源與登錄別名不同。"
+        }
+      },
+      "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+    }
+  }
+}
