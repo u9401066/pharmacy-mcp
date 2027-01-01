@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t07b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t09b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1301 and result["counts"] == {"endpoint": 9, "signal": 61}
+    assert result["pairs"] == 1303 and result["counts"] == {"endpoint": 9, "signal": 61}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4936,3 +4936,35 @@ async def test_t07_warfarin_stop_is_specific_to_one_taiwan_product():
         studies = {s["pmid"]: s["measurements"] for s in claim["studies"]}
         assert studies["30157357"]["randomized"] == 262
         assert studies["41509099"]["completed"] == 174
+
+
+@pytest.mark.asyncio
+async def test_zinc_factorial_main_effects_are_not_an_interaction_estimate():
+    harness = PharmacyHarness()
+    for drug, partner in [
+        ("zinc gluconate", "vitamin d3"),
+        ("vitamin d3", "zinc gluconate"),
+    ]:
+        reply = await harness.query(
+            drug, intent="interaction", context={"partner": partner}
+        )
+        page = reply.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        (result,) = claim["studies"]
+        assert result["pmid"] == "37560461"
+        assert "主效應" in result["observation"]
+        condition = result["study_condition"]
+        assert "NCT04641195" in condition["population"]
+        assert (
+            "元素量待核" in condition["limits"] and not condition["clinical_transfer"]
+        )
+        stats = result["measurements"]
+        assert stats["randomized"] == 181 and stats["primary_n"] == 132
+        assert stats["symptomatic_at_baseline"] == 133 and stats["endline_n"] == 156
+        assert any("不得據此推定協同" in w for w in reply.warnings)
+    assert (
+        lookup("zinc gluconate", partner="ferrous sulfate")["resolution"]
+        == "add_on_only"
+    )
+    assert not lookup("zinc sulfate", partner="vitamin d3")["claims"]

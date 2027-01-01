@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace zinc gluconate to the vitamin D₃ factorial trial](docs/atc3.md#t09b). Keep the iron add-on result separate. Evidence 2027.1.1.59 covers 1,303 pairs from 1,223 papers and additional sources.
+
 - [Group papers by trial ID](docs/atc3.md#t09) and check registration, publications, interventions and enrollment together. Isolate multi-trial abstracts, publication alerts and missing abstracts.
 
 - [Replay section 4 against current partners](docs/atc3.md#t08) using original and recovered receipts. Keep all 13 reviews separate from evidence counts. Screen three new literature leads with no new qualifying pairs.

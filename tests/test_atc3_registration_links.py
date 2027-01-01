@@ -83,3 +83,39 @@ def test_registry_and_two_reports_share_only_one_enrollment():
                 == row["response_sha256"]
             )
         runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"](cache, gate)
+
+
+def test_trial_endpoints_use_original_results_and_do_not_credit_add_on():
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    plan = read(D / "t09-registered.json")
+    packets = ROOT / "src/pharmacy_mcp/data/ddi_batches"
+    preflight = read(D / "t09all-preflight.json")
+    for tag in ("t09a", "t09b"):
+        packet = read(packets / f"20270101-{tag}.json")
+        for decision in packet["decisions"]:
+            gate["check_selection"](preflight, decision)
+    trial = read(packets / "20270101-t09a.json")
+    study = trial["decisions"][0]["findings"][0]
+    assert study["pmid"] == plan["result"]
+    assert study["measurements"]["primary_n"] == plan["analyzed"]
+    assert study["measurements"]["randomized"] == plan["reported"]
+    condition = trial["conditions"][0]
+    assert condition["locator"] == "Results / p[1-5]"
+    triage = read(D / "triage-114-t09b.json")
+    assert triage["records"]["ZINC GLUCONATE"]["needed"] == 1
+    patch = read(D / "progress-114-t09b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 330, "at_least_3": 306}
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        assert (
+            update["xml_hash"](
+                Path(folder) / "review/PMC10407567.xml",
+                study["pmid"],
+                condition["locator"],
+            )
+            == condition["source_sha256"]
+        )
+        product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+        product["extend_review"](
+            read(D / "product-114-t09b-review.json"), Path(folder) / "pklabels", "t09b"
+        )

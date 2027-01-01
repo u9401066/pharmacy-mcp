@@ -1,0 +1,113 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t09a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t09-nct": {
+      "query": "NCT04641195[All Fields] OR (zinc[ti] AND vitamin-D[ti] AND India[ti] AND COVID-19[ti])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "36441522",
+        "36096498",
+        "37560461",
+        "36038172",
+        "36366796",
+        "35869321",
+        "36744416",
+        "39022781",
+        "39329240",
+        "39345832",
+        "36215226",
+        "41282877",
+        "36145196",
+        "43149001",
+        "38585948",
+        "39345833",
+        "37211272",
+        "37292864",
+        "38477739",
+        "38048799",
+        "40089464",
+        "41097106",
+        "42664277",
+        "39798949"
+      ],
+      "total": 24,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "37560461": {
+      "pmid": "37560461",
+      "title": "Vitamin D and Zinc Supplementation to Improve Treatment Outcomes among COVID-19 Patients in India: Results from a Double-Blind Randomized Placebo-Controlled Trial.",
+      "year": "2023",
+      "doi": "10.1016/j.cdnut.2023.101971",
+      "abstract_sha256": "2d5c7516f5c6b12a0daa83928c67133df91cbbd756909835d4749e47c92490a7",
+      "pmcid": "PMC10407567",
+      "xml_sha256": "4e6149bc2c09e96ac4dee50b404dc6949fd6838fd479ceacd1dcc38bed3e2b30"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "zinc gluconate",
+        "vitamin d3"
+      ],
+      "searches": [
+        "t09-nct"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "zinc gluconate": "登錄列 zinc gluconate 40 mg 每日一次",
+              "vitamin d3": "D₃ 首次 180000 IU，後每日 2000 IU"
+            },
+            "combination": "登錄列相同方案合用八週",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "37560461",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "time to resolution of COVID-19 symptoms and factorial interaction at 8 weeks",
+          "direction": "no_significant_change",
+          "observation": "基線有症狀 133 人，主要終點 132 人。作者未見鋅和 D₃ 的交互作用。症狀緩解時間的兩個主效應 HR 分別為鋅 0.94（95% CI 0.67–1.33）及 D₃ 0.92（0.66–1.30），不是交互作用估計。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 181.0,
+            "combination_n": 44.0,
+            "d3_n": 46.0,
+            "zinc_n": 48.0,
+            "placebo_n": 43.0,
+            "endline_n": 156.0,
+            "primary_n": 132.0,
+            "zinc_hr": 0.94,
+            "d3_hr": 0.92,
+            "weeks": 8.0,
+            "symptomatic_at_baseline": 133.0
+          },
+          "locator": "Results / p[1-5]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "vitamin d3",
+        "zinc gluconate"
+      ],
+      "pmid": "37560461",
+      "endpoint": "time to resolution of COVID-19 symptoms and factorial interaction at 8 weeks",
+      "locator": "Results / p[1-5]",
+      "source_sha256": "4e6149bc2c09e96ac4dee50b404dc6949fd6838fd479ceacd1dcc38bed3e2b30",
+      "index_drug": "vitamin d3",
+      "measured_entity": "physiologic_response",
+      "population": "印度非孕成人 COVID-19，雙盲四組。NCT04641195 及研究計畫 PMID 36038172 明列 zinc gluconate。PMC10407567 表二、三為相同受試者的兩個主效應。",
+      "limits": "登錄列葡萄糖酸鋅 40 mg，報告僅列鋅 40 mg，元素量待核。因病例減少提早結束，原擬 700 人。補充表 8、9 交互項數值待核，不推定等效、安全或特定產品適用。基線有症狀與主要分析相差一人，原因待核。"
+    }
+  ]
+}

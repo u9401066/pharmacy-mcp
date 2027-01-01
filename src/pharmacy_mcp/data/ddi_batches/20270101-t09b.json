@@ -1,0 +1,88 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t09b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t09-zform": {
+      "query": "(zinc-gluconate[tiab] OR zinc-gluconate-supplementation[tiab]) AND (selenomethionine[tiab] OR selenium-yeast[tiab] OR vitamin-D3[tiab] OR cholecalciferol[tiab] OR vitamin-D[tiab] OR ergocalciferol[tiab] OR iron-sulfate[tiab] OR ferrous-sulphate[tiab] OR ferrous-fumarate[tiab] OR ferrous-sulfate[tiab]) AND (random*[tiab] OR trial[tiab] OR placebo[tiab] OR participants[tiab] OR double-blind[tiab] OR patients[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "25758370",
+        "31178967",
+        "16684385",
+        "23661841",
+        "25246239",
+        "16549451",
+        "32744704",
+        "37513551",
+        "26461290",
+        "31837640",
+        "36038172",
+        "39125336",
+        "39351495",
+        "35631257",
+        "19902797"
+      ],
+      "total": 15,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "23661841": {
+      "pmid": "23661841",
+      "title": "Combined iron and zinc supplementation improves haematologic status of pregnant women in Upper West Region of Ghana.",
+      "year": "2012",
+      "doi": null,
+      "abstract_sha256": "7c94105d59aeb7ae312038736d6dbb3502870eff1079c547f0eb9b1b50a4b48d",
+      "pmcid": "PMC3645177"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "zinc gluconate",
+        "ferrous sulfate"
+      ],
+      "searches": [
+        "t09-zform"
+      ],
+      "findings": [
+        {
+          "pmid": "23661841",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "adjusted hemoglobin increase in women with low iron stores after zinc add-on",
+          "direction": "increased",
+          "observation": "鐵儲存不足者（血清 ferritin ≤20 μg/L）合用組血色素調整後平均增幅多 0.6 g/dL（F(1,99)=4.356，P=.039）。初期鐵充足者未見同樣效益。",
+          "pathways": [],
+          "measurements": {
+            "ferritin_cutoff_ug_l": 20.0,
+            "adjusted_hb_difference_g_dl": 0.6,
+            "p": 0.039,
+            "zinc_mg": 40.0,
+            "iron_mg": 40.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ferrous sulfate",
+        "zinc gluconate"
+      ],
+      "pmid": "23661841",
+      "endpoint": "adjusted hemoglobin increase in women with low iron stores after zinc add-on",
+      "locator": "abstract",
+      "source_sha256": "7c94105d59aeb7ae312038736d6dbb3502870eff1079c547f0eb9b1b50a4b48d",
+      "index_drug": "ferrous sulfate",
+      "measured_entity": "physiologic_response",
+      "population": "迦納孕婦，雙盲隨機。兩組均以硫酸亞鐵補充鐵 40 mg，介入組加葡萄糖酸鋅供鋅 40 mg。",
+      "limits": "缺鋅單用對照，摘要未列亞組人數和補充頻次。收案時缺鐵勝算比不是治療效果。不可推定吸收機制、交互作用或外推至其他鐵劑。"
+    }
+  ]
+}

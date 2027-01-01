@@ -3172,3 +3172,14 @@ PYTHONPATH=src python scripts/atc3_contraindications.py t07b .cache/atc3/pklabel
 d=docs/architecture/atc3
 PYTHONPATH=src python scripts/atc3_registration_links.py .cache/atc3 "$d/t09all-receipts.json" "$d/t09all-preflight.json" --plan "$d/t09-link-plan.json"
 ```
+
+## t09b
+
+以 `query_pharmacy` 查 `{"intent":"interaction","query":"zinc gluconate","context":{"partner":"vitamin d3"}}`，反向查詢亦可。對照[原文結果第 1–5 段與表二、三](https://pmc.ncbi.nlm.nih.gov/articles/PMC10407567/)及[結構化資料](../src/pharmacy_mcp/data/ddi_batches/20270101-t09a.json)。
+
+- 181 人隨機分組，133 人基線有症狀，主要終點分析 132 人。保留差一人的原因待核。鋅相對無鋅的緩解時間 HR 為 0.94（95% CI 0.67–1.33），D₃ 相對無 D₃ 為 0.92（0.66–1.30）。兩者皆為主效應。作者稱未見交互作用，補充表 8、9 的交互項估計待核。未達預定 700 人，不推定等效或安全。
+- 改查 `ferrous sulfate` 得 `add_on_only`。[23661841](https://pubmed.ncbi.nlm.nih.gov/23661841/) 中兩組孕婦均補鐵，初期 ferritin ≤20 μg/L 者加鋅的血色素調整後平均增幅多 0.6 g/dL，P=.039。[原始研究摘要](../src/pharmacy_mcp/data/ddi_batches/20270101-t09b.json)未提供各亞組人數。PMC3645177 未取得可核正文。缺鋅單用對照，不計入獨立夥伴。
+
+[圖譜差異](architecture/audits/ddi-20270101-t09b.json)新增兩對和兩篇，累計 1,303 對、1,223 篇。[出版狀態](architecture/atc3/t09b-status.json)當次均有收件且未直接命中警示。保留 61 組訊號與九組待核終點。[台灣仿單差異](architecture/atc3/product-114-t09b-review.json)無新增核定對照，原 27 項差異保留。
+
+[固定 459 席](architecture/atc3/progress-114-t09b.json)中至少一位 330，至少三位 306（66.67%），其中原欄位一致 195。A12C-1 從一位至兩位，不外推至 A12C-2 硫酸鋅。[153 席未達](architecture/atc3/triage-114-t09b.json)中差一位與差兩位各 12 席，129 席尚無夥伴。距 414 席差 108。[跨批合併](architecture/atc3/sweep-114-t09b.json)共 3,310 頁、48,219 筆、31,885 個 PMID，227 篇有版本差異。[增量](architecture/atc3/reading-changes-t09b.json)44 筆候選不計分。
