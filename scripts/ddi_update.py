@@ -408,6 +408,7 @@ def intake(
     through: str | None = None,
     study_details: bool = False,
     receipts: dict | None = None,
+    emit_receipts: dict | None = None,
 ) -> tuple[dict, list[dict]]:
     """Partition search captures before review. Never repair a query silently."""
     if study_details and not through:
@@ -419,6 +420,9 @@ def intake(
 
         graph = load_graph(through)
         index = prior_studies(graph.reports, study_details=study_details)
+    if emit_receipts:
+        raise ValueError("Need an empty receipt destination")
+    captured = {}
     ready = {}
     excluded = {}
     plan = []
@@ -465,13 +469,14 @@ def intake(
                 }
             ready[code] = digest
             plan.append({**query, "name": code, "engine": "sdk"})
-            if receipts is not None and receipts.get(code) != {
+            captured[code] = {
                 **plan[-1],
                 "observed": page["observed"],
                 "sha256": digest,
                 "total": page["total"],
                 "pmids": [item["pmid"] for item in page["items"]],
-            }:
+            }
+            if receipts is not None and receipts.get(code) != captured[code]:
                 raise ValueError(f"Changed search receipt {code}")
     queries = {r["id"]: r["q"] for r in plan}
     for old, new in replacements:
@@ -490,6 +495,8 @@ def intake(
             "snapshot": graph.snapshot,
             "matches": matches,
         }
+    if emit_receipts is not None:
+        emit_receipts.update(captured)
     return result, plan
 
 
@@ -659,12 +666,14 @@ def xml_hash(path: Path, pmid: str, locator: str) -> str:
                 ):
                     return sha(raw)
             raise ValueError("Unknown or ambiguous direct results paragraphs")
-        if match := re.fullmatch(r"Results / ([^/]+) / p\[([1-9][0-9]*)\]", locator):
-            heading, number = match.groups()
+        if match := re.fullmatch(
+            r"((?:[1-9]\d*\. )?Results) / ([^/]+) / p\[([1-9][0-9]*)\]", locator
+        ):
+            parent, heading, number = match.groups()
             sections = [
                 sub
                 for section in article.findall("./body/sec")
-                if section.findtext("title") == "Results"
+                if section.findtext("title") == parent
                 for sub in section.findall("sec")
                 if sub.findtext("title") == heading
             ]
@@ -915,6 +924,11 @@ def main() -> None:
     intake_parser.add_argument(
         "--ready", type=Path, help="Write accepted queries as an ATC capture plan"
     )
+    intake_parser.add_argument(
+        "--receipts",
+        type=Path,
+        help="Write validated SDK receipts alongside intake without rereading the pages",
+    )
     replay = sub.add_parser(
         "replay-intake",
         help="Compare local SDK captures to a frozen intake and its receipts offline",
@@ -951,17 +965,26 @@ def main() -> None:
         rows = [row for path in args.plans for row in json.loads(path.read_bytes())]
         if args.study_details and not args.through:
             parser.error("--study-details requires --through")
+        outputs = [
+            path.resolve()
+            for path in (args.output, args.ready, args.receipts)
+            if path is not None
+        ]
+        if len(set(outputs)) != len(outputs) or any(path.exists() for path in outputs):
+            parser.error(
+                "Need separate unused output paths for intake, --ready and --receipts"
+            )
+        capture_rows = {}
         report, accepted = intake(
             rows,
             args.cache,
             args.replace,
             through=args.through,
             study_details=args.study_details,
+            emit_receipts=capture_rows,
         )
-        if args.ready and (
-            args.ready.exists() or args.ready.resolve() == args.output.resolve()
-        ):
-            parser.error("Need a separate unused path for --ready")
+        if args.receipts:
+            write(args.receipts, capture_rows)
         write(args.output, report)
         if args.ready:
             write(args.ready, accepted)

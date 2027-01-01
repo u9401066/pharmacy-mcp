@@ -1,0 +1,36 @@
+{
+  "index_sha256": "e416da1d4c76cd68b4ebb3ecff11ec9c5b62ac7c3c425b06b8b69f2aa8687a24",
+  "prior_sha256": "30f9336c3b3b3d5cbea1ae9ab21628bdcb13b31a9b67bd4e18bfe03fe4344bfd",
+  "seats": {
+    "J07A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核實單價品項，不能從含相同抗原的疫苗推論製劑、接種途徑及效力。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "J07A-1": {
+      "code": "KC01218206",
+      "source_sha256s": [],
+      "studies": {
+        "25636714": {
+          "route": "unknown",
+          "basis": "摘要載追加接種時點，未列途徑。"
+        },
+        "32727835": {
+          "route": "unknown",
+          "basis": "摘要列含破傷風類毒素疫苗，未列該疫苗途徑。"
+        },
+        "30092324": {
+          "route": "unknown",
+          "basis": "摘要列 Tdap，未列接種途徑。"
+        },
+        "24448345": {
+          "route": "unknown",
+          "basis": "摘要列靜脈途徑屬 tocilizumab，不能轉用類毒素。"
+        }
+      },
+      "attempt_sha256": "4bf7cb9315ef3f5e29c5ccfc710e3752b4eb16bb1bc28b9596ff4d22cb401ebf"
+    }
+  }
+}

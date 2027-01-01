@@ -2136,3 +2136,20 @@ def test_s37_access_details_preserve_historical_preview_receipts(tmp_path):
             ] and raw.read_bytes().lstrip().lower().startswith(
                 (b"<!doctype html", b"<html")
             )
+
+
+def test_s38_antigen_route_is_not_the_immunomodulator_route():
+    _, index, review = M["locations"]("s38b")
+    ledger = M["read"](M["ROOT"] / "insert-retry-s38b.json")
+    assert ledger["candidates"] == ["B03X-3", "J07B-1", "L03A-1"]
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s38retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s38b") == ledger
+        assert M["capture"](Path(cache), "s38b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s38b")
+    assert len(notes["seats"]) == 256
+    assert ix["records"]["J07A-1"]["code"] == "KC01218206"
+    seat = notes["seats"]["J07A-1"]
+    assert not seat["pairs"] and seat["route"] == "pending"
+    assert seat["route_screen"]["studies"]["24448345"]["route"] == "unknown"

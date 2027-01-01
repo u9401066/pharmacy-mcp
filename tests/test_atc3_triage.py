@@ -795,3 +795,19 @@ def test_s37_challenge_replay_preserves_unverified_pairs():
             == sweep
         )
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s38_replay_keeps_candidates_separate_from_coverage():
+    patch = ROOT / "progress-114-s38b.json"
+    queue = M["read"](ROOT / "triage-114-s38b.json")
+    assert (queue["seats"], queue["names"]) == (203, 201)
+    sweep = M["read"](ROOT / "sweep-114-s38b.json")
+    assert sweep["counts"]["candidate_pmids"] == 771
+    assert sweep["counts"]["version_conflicts"] == 225
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == queue

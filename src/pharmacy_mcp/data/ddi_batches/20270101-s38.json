@@ -1,0 +1,606 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s38",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s38-tt-immune": {
+      "query": "(tetanus-toxoid[tiab]) AND (rituximab[tiab] OR ocrelizumab[tiab] OR abatacept[tiab] OR belimumab[tiab] OR tocilizumab[tiab] OR ofatumumab[tiab] OR eculizumab[tiab] OR adalimumab[tiab] OR infliximab[tiab] OR etanercept[tiab] OR secukinumab[tiab] OR canakinumab[tiab] OR ustekinumab[tiab] OR anakinra[tiab] OR dupilumab[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "32727835",
+        "29643191",
+        "36032111",
+        "23962535",
+        "18250115",
+        "25816809",
+        "17075806",
+        "20199367",
+        "14965378",
+        "24448345",
+        "18563178",
+        "22218276",
+        "20039397",
+        "24085047",
+        "16814270",
+        "28870657",
+        "17570702",
+        "17425783",
+        "21704732",
+        "24819618",
+        "22275291",
+        "26725061",
+        "30092324",
+        "16508933"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "s38-tt-cell": {
+      "query": "(tetanus-toxoid[tiab]) AND (cyclosporine[tiab] OR ciclosporin[tiab] OR mycophenolate[tiab] OR azathioprine[tiab] OR prednisone[tiab] OR prednisolone[tiab] OR methylprednisolone[tiab] OR tacrolimus[tiab] OR methotrexate[tiab] OR fingolimod[tiab] OR teriflunomide[tiab] OR natalizumab[tiab] OR cyclophosphamide[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "25636714",
+        "24731783",
+        "10919590",
+        "11985532",
+        "24448345",
+        "22174429",
+        "29545464",
+        "27861289",
+        "17286800",
+        "30999933",
+        "20039397",
+        "17124279",
+        "12081594",
+        "19300195",
+        "3872878",
+        "35132838",
+        "1717561",
+        "22218276",
+        "3040862",
+        "28870657",
+        "3276761",
+        "22378502",
+        "20703211",
+        "26827664"
+      ],
+      "total": 43,
+      "warnings": []
+    },
+    "s38-rabies-titer": {
+      "query": "(rabies[tiab]) AND (purified-chick-embryo-cell[tiab] OR human-diploid-cell-vaccine[tiab] OR inactivated-vaccine[tiab] OR vero-cell[tiab]) AND (concurrent*[tiab] OR concomitant*[tiab] OR interference*[tiab] OR impaired[tiab] OR reduced[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "30454946",
+        "24873986",
+        "28045585",
+        "26083005",
+        "8136732",
+        "16202617",
+        "18048461",
+        "12009276",
+        "3620048",
+        "9711804",
+        "3734433",
+        "15308344",
+        "26005163",
+        "8615542",
+        "25803132",
+        "35449223",
+        "26994987",
+        "11535311",
+        "19333080",
+        "18511158",
+        "33309752",
+        "11137239",
+        "38478634",
+        "39741409",
+        "2718606",
+        "10450451",
+        "40424340",
+        "38105138",
+        "18191971",
+        "21444598"
+      ],
+      "total": 32,
+      "warnings": []
+    },
+    "s38-rabies-antimalarial": {
+      "query": "(rabies[tiab]) AND (antimalarial*[tiab] OR anti-malarial*[tiab] OR chloroquine[tiab] OR doxycycline[tiab] OR mefloquine[tiab]) AND (titer*[tiab] OR titr*[tiab] OR immunogenicity[tiab] OR antibody[tiab] OR vaccine*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "6145850",
+        "15777061",
+        "31743394",
+        "40439411",
+        "3510393",
+        "11792090",
+        "27978537",
+        "42115643",
+        "25947165",
+        "24957561",
+        "17360872",
+        "1996743",
+        "31660916",
+        "19930381",
+        "15996439"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s38-epo-iron": {
+      "query": "(epoetin-alfa[tiab]) AND (iron-sucrose[tiab] OR ferric-gluconate[tiab] OR ferric-carboxymaltose[tiab] OR ferrous-sulfate[tiab] OR iron-dextran[tiab] OR ferrous-sulphate[tiab]) AND (placebo[tiab] OR random*[tiab] OR hemoglobin-response[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 35,
+      "pmids": [
+        "17687066",
+        "17296819",
+        "14979736"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s38-epo-other": {
+      "query": "(epoetin-alfa[tiab] OR epoetin-alpha[tiab]) AND (iron[tiab] OR zinc[tiab] OR vitamin[tiab] OR folate[tiab] OR folic-acid[tiab] OR roxadustat[tiab] OR levocarnitine[tiab] OR vitamin-D[tiab] OR cinacalcet[tiab] OR carnitine[tiab] OR ascorbate[tiab]) AND (resistance[tiab] OR requirements[tiab] OR responsiveness[tiab] OR dose-reduction[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "9010613",
+        "29742267",
+        "19143877",
+        "16929448",
+        "26511877",
+        "35442486",
+        "12169903",
+        "8723580",
+        "21091595",
+        "25988769",
+        "19921283",
+        "26846333",
+        "12135299",
+        "19856789",
+        "17347977",
+        "8723587",
+        "8723577",
+        "10641779",
+        "8723574",
+        "16118109",
+        "15153710",
+        "39097886",
+        "12203664",
+        "17210593"
+      ],
+      "total": 29,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17425783": {
+      "pmid": "17425783",
+      "title": "Vaccination response to tetanus toxoid and 23-valent pneumococcal vaccines following administration of a single dose of abatacept: a randomized, open-label, parallel group study in healthy subjects.",
+      "year": "2007",
+      "doi": "10.1186/ar2174",
+      "abstract_sha256": "45b4dc6949ee6f609c3536f3363688417a5ef232313b7e033e9bbb49b8d13517",
+      "pmcid": "PMC1906816"
+    },
+    "25636714": {
+      "pmid": "25636714",
+      "title": "Randomized trial of vaccination in fingolimod-treated patients with multiple sclerosis.",
+      "year": "2015",
+      "doi": "10.1212/WNL.0000000000001302",
+      "abstract_sha256": "38ce0b1c683db74527cd0d69bb0aa5c4572a17df48e4cafc0c9044ec2bc95329"
+    },
+    "32727835": {
+      "pmid": "32727835",
+      "title": "Effect of ocrelizumab on vaccine responses in patients with multiple sclerosis: The VELOCE study.",
+      "year": "2020",
+      "doi": "10.1212/WNL.0000000000010380",
+      "abstract_sha256": "ce85594d5b91868b32ef7b8a88e1e969d2fe477ffb7203f8063838de455158dd",
+      "pmcid": "PMC7843152"
+    },
+    "30092324": {
+      "pmid": "30092324",
+      "title": "Dupilumab does not affect correlates of vaccine-induced immunity: A randomized, placebo-controlled trial in adults with moderate-to-severe atopic dermatitis.",
+      "year": "2019",
+      "doi": "10.1016/j.jaad.2018.07.048",
+      "abstract_sha256": "50732623e72122fefae45fc8c0756650dba8f9ddd6c5b0a44ed8369285fa4f35"
+    },
+    "24448345": {
+      "pmid": "24448345",
+      "title": "Humoral immune response to vaccines in patients with rheumatoid arthritis treated with tocilizumab: results of a randomised controlled trial (VISARA).",
+      "year": "2015",
+      "doi": "10.1136/annrheumdis-2013-204427",
+      "abstract_sha256": "344bfc7aa6cdf15486256bcabfe9673e63e82ad51ebe68b77a93992af3b3b481",
+      "pmcid": "PMC4392200"
+    },
+    "26005163": {
+      "pmid": "26005163",
+      "title": "Evaluation of rabies immunogenicity and tolerability following a purified chick embryo cell rabies vaccine administered concomitantly with a Japanese encephalitis vaccine.",
+      "year": "2015",
+      "doi": "10.1016/j.tmaid.2015.05.008",
+      "abstract_sha256": "130b10023d4d9ae7599fdd7273fb272c222a5611095f37c6b811a10af040ac28"
+    },
+    "31743394": {
+      "pmid": "31743394",
+      "title": "Effect of Antimalarial Drugs on the Immune Response to Intramuscular Rabies Vaccination Using a Postexposure Prophylaxis Regimen.",
+      "year": "2020",
+      "doi": "10.1093/infdis/jiz558",
+      "abstract_sha256": "5d383b672233f6ba125d0eed768521152e0e5dade705f65e8786e45c42a14906"
+    },
+    "17296819": {
+      "pmid": "17296819",
+      "title": "Intravenous ferric gluconate significantly improves response to epoetin alfa versus oral iron or no iron in anemic patients with cancer receiving chemotherapy.",
+      "year": "2007",
+      "doi": "10.1634/theoncologist.12-2-231",
+      "abstract_sha256": "503071934d5d8538f859ba587ec2da4b420d99633883f2589c7676dbaf094524"
+    },
+    "25988769": {
+      "pmid": "25988769",
+      "title": "Oral zinc supplementation reduces the erythropoietin responsiveness index in patients on hemodialysis.",
+      "year": "2015",
+      "doi": "10.3390/nu7053783",
+      "abstract_sha256": "258d5c1d37e824f9c19a9ddde1ad1f0f2c7cab46bf2f697a2015e14d95a036bd",
+      "pmcid": "PMC4446779",
+      "xml_sha256": "bfd526839345d560c1d54e4051964d020739df98132a7e8fbb5dbf89623d1d25"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "abatacept",
+        "tetanus toxoid"
+      ],
+      "searches": [
+        "s38-tt-immune"
+      ],
+      "findings": [
+        {
+          "pmid": "17425783",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "day 28 antibody response to tetanus toxoid by timing relative to abatacept",
+          "direction": "no_significant_change",
+          "observation": "80 位健康成人隨機四組，單次 abatacept 750 mg 輸注前兩週、後兩週、後八週給予肌注類毒素或僅接種。第 28 天以抗體效價至少為基線兩倍為反應，各治療組至少 60%，對照 75%。輸注後兩週接種組幾何平均效價有較低趨勢，組間未見顯著差異。不能推定相等。",
+          "pathways": [],
+          "measurements": {
+            "n": 80.0,
+            "abatacept_mg": 750.0,
+            "day": 28.0,
+            "response_fold": 2.0,
+            "treated_min_pct": 60.0,
+            "control_pct": 75.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fingolimod",
+        "tetanus toxoid"
+      ],
+      "searches": [
+        "s38-tt-cell"
+      ],
+      "findings": [
+        {
+          "pmid": "25636714",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "tetanus booster antibody response at 3 and 6 weeks",
+          "direction": "decreased",
+          "observation": "復發型多發性硬化症隨機分組 95 人使用 fingolimod 0.5 mg、43 人安慰劑，136 人完成。第六週追加接種。三週後抗體反應率 40% 對 61%，OR 0.43（95% CI 0.20 至 0.92）。六週後 38% 對 49%，OR 0.62（0.29 至 1.33），此時區間跨 1。不沿用流感主要終點判準。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 138.0,
+            "completed": 136.0,
+            "week3_pct": 40.0,
+            "week3_control_pct": 61.0,
+            "week3_or": 0.43,
+            "week3_low": 0.2,
+            "week3_high": 0.92,
+            "week6_pct": 38.0,
+            "week6_control_pct": 49.0,
+            "week6_or": 0.62,
+            "week6_low": 0.29,
+            "week6_high": 1.33
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ocrelizumab",
+        "tetanus toxoid"
+      ],
+      "searches": [
+        "s38-tt-immune"
+      ],
+      "findings": [
+        {
+          "pmid": "32727835",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "antigen-specific positive response at eight weeks after a TT-containing vaccine",
+          "direction": "decreased",
+          "observation": "VELOCE 隨機試驗中，復發型多發性硬化症患者接受 ocrelizumab 600 mg 共 68 人，對照 34 人使用 interferon beta 或未用疾病修飾治療。接種分別自給藥後 12 週與對照第一天開始。含破傷風類毒素疫苗接種八週後，該抗原陽性反應率 23.9% 對 54.5%。B 細胞耗竭為背景，非感染結局。",
+          "pathways": [],
+          "measurements": {
+            "treated": 68.0,
+            "control": 34.0,
+            "ocrelizumab_mg": 600.0,
+            "weeks": 8.0,
+            "treated_pct": 23.9,
+            "control_pct": 54.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dupilumab",
+        "tetanus toxoid"
+      ],
+      "searches": [
+        "s38-tt-immune"
+      ],
+      "findings": [
+        {
+          "pmid": "30092324",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "tetanus-specific IgG after Tdap in atopic dermatitis",
+          "direction": "reported",
+          "observation": "中重度異位性皮膚炎成人隨機雙盲試驗，178 人完成。dupilumab 每週 300 mg 或安慰劑共 16 週，第 12 週使用 Tdap。第 16 週破傷風抗原特異 IgG 反應率 83.3% 及 83.7%。先前接種史不明，不推定單價產品等效，不與 Tdap-IgE 結果合併。",
+          "pathways": [],
+          "measurements": {
+            "completed": 178.0,
+            "treated_pct": 83.3,
+            "control_pct": 83.7,
+            "assessment_week": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tetanus toxoid",
+        "tocilizumab"
+      ],
+      "searches": [
+        "s38-tt-immune"
+      ],
+      "findings": [
+        {
+          "pmid": "24448345",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "tetanus toxoid antibody response with methotrexate background",
+          "direction": "no_significant_change",
+          "observation": "91 位類風濕關節炎患者隨機分組。methotrexate 背景有無合併 tocilizumab，第三週接種，第八週類毒素反應率 42.0% 對 39.1%。作者未見短期反應明顯減弱。此為次要終點，不能借用肺炎鏈球菌主要終點的信賴區間。",
+          "pathways": [],
+          "measurements": {
+            "n": 91.0,
+            "vaccination_week": 3.0,
+            "assessment_week": 8.0,
+            "treated_pct": 42.0,
+            "control_pct": 39.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "inactivated rabies virus",
+        "japanese encephalitis vaccine"
+      ],
+      "searches": [
+        "s38-rabies-titer"
+      ],
+      "findings": [
+        {
+          "pmid": "26005163",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "rabies neutralizing antibody response under matched conventional schedules",
+          "direction": "reported",
+          "observation": "NCT01662440 健康成人隨機試驗，常規時間表合用 Ixiaro 相對單用 Rabipur 的狂犬病中和抗體反應達不劣性。摘要列第 57 天達標範圍 97% 至 100%，未逐組分列。不將加速組混入同時程比較，不推論台灣品項或感染防護。",
+          "pathways": [],
+          "measurements": {
+            "day": 57.0,
+            "min_pct": 97.0,
+            "max_pct": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。",
+        "next_step": "查原表相對接種時點、分母及門檻。不可用組平均反推個人達標率。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "31743394": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。"
+        },
+        "variables": [
+          "sampling_time",
+          "analysis_set",
+          "threshold"
+        ],
+        "uncertainty": "早期採血與達標定義未解，第四劑後第 28 天結果另列。"
+      },
+      "pair": [
+        "chloroquine",
+        "inactivated rabies virus"
+      ],
+      "searches": [
+        "s38-rabies-antimalarial"
+      ],
+      "findings": [
+        {
+          "pmid": "31743394",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "day 28 postvaccination rabies antibody geometric mean titer",
+          "direction": "decreased",
+          "observation": "NCT02564471 隨機開放試驗共 103 人。肌注 PCECV 下，chloroquine 相對單用疫苗的抗體幾何平均效價 2.30 對 6.87 IU/mL，P < 0.001。數值對應登錄第四劑後第 28 天，與第 14 天主要終點分開。摘要稱第二劑後均達標，登錄第三劑前數值待核。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 103.0,
+            "day": 28.0,
+            "treated_IU_ml": 2.3,
+            "control_IU_ml": 6.87
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。",
+        "next_step": "查原表相對接種時點、分母及門檻。不可用組平均反推個人達標率。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "31743394": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。"
+        },
+        "variables": [
+          "sampling_time",
+          "analysis_set",
+          "threshold"
+        ],
+        "uncertainty": "早期採血與達標定義未解，第四劑後第 28 天結果另列。"
+      },
+      "pair": [
+        "doxycycline",
+        "inactivated rabies virus"
+      ],
+      "searches": [
+        "s38-rabies-antimalarial"
+      ],
+      "findings": [
+        {
+          "pmid": "31743394",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "postvaccination rabies antibody comparison in the doxycycline arm",
+          "direction": "no_significant_change",
+          "observation": "NCT02564471 隨機開放試驗共 103 人。肌注 PCECV 下，doxycycline 相對單用疫苗未見抗體反應有顯著差異。摘要未分列該組效價。合併 atovaquone 及 proguanil 為另一臂，不拆成兩個夥伴。第二劑後達標時間待核，不能推論感染防護。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 103.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "epoetin alfa",
+        "sodium ferric gluconate complex"
+      ],
+      "searches": [
+        "s38-epo-iron"
+      ],
+      "findings": [
+        {
+          "pmid": "17296819",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "hemoglobin change during eight weeks of epoetin alfa and sodium ferric gluconate complex",
+          "direction": "increased",
+          "observation": "化療貧血隨機開放試驗共 187 人，129 人可評估。每週皮下注射 epoetin alfa 40000 U 背景下，靜脈 sodium ferric gluconate complex 加藥組 41 人對未加鐵組 44 人。八週內血紅素平均增加 2.4 對 1.5 g/dL，P=0.0044。增加至少 2 g/dL 者 73% 對 41%。兩鐵劑共用對照，不能分離加成或交互效應。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 187.0,
+            "evaluable": 129.0,
+            "treated": 41.0,
+            "control": 44.0,
+            "change_g_dl": 2.4,
+            "control_change_g_dl": 1.5,
+            "p": 0.0044,
+            "response_pct": 73.0,
+            "control_pct": 41.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "epoetin alfa",
+        "ferrous sulfate"
+      ],
+      "searches": [
+        "s38-epo-iron"
+      ],
+      "findings": [
+        {
+          "pmid": "17296819",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "hemoglobin change during eight weeks of epoetin alfa and ferrous sulfate",
+          "direction": "no_significant_change",
+          "observation": "化療貧血隨機開放試驗共 187 人，129 人可評估。每週皮下注射 epoetin alfa 40000 U 背景下，口服 ferrous sulfate 加藥組 44 人對未加鐵組 44 人。八週內血紅素平均增加 1.6 對 1.5 g/dL，P=0.7695。增加至少 2 g/dL 者 46% 對 41%。兩鐵劑共用對照，不能分離加成或交互效應。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 187.0,
+            "evaluable": 129.0,
+            "treated": 44.0,
+            "control": 44.0,
+            "change_g_dl": 1.6,
+            "control_change_g_dl": 1.5,
+            "p": 0.7695,
+            "response_pct": 46.0,
+            "control_pct": 41.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "epoetin alfa",
+        "polaprezinc"
+      ],
+      "searches": [
+        "s38-epo-other"
+      ],
+      "findings": [
+        {
+          "pmid": "25988769",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "erythropoietin responsiveness index and ESA dose in hemodialysis",
+          "direction": "mixed",
+          "observation": "70 位血液透析且低血鋅患者隨機每組 35 人，最終各 33 人。均用靜脈 epoetin alpha 並按血紅素調量。polaprezinc 組的反應指數第九月較基線下降，第十至十二月才有組間差異。藥量第十月起較基線下降，組間差異未顯著。不推論固定劑量效應或其他鋅鹽。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 70.0,
+            "each_analyzed": 33.0,
+            "eri_within_start": 9.0,
+            "eri_between_start": 10.0,
+            "eri_between_end": 12.0
+          },
+          "locator": "3. Results / 3.2. Effects of Polaprezinc Supplementation on Anemia Management / p[2]"
+        }
+      ],
+      "new": true
+    }
+  ]
+}

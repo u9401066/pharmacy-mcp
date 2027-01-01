@@ -1,0 +1,253 @@
+{
+  "scope": "study_readback_only",
+  "clinical_transfer": false,
+  "registries": [
+    {
+      "observed": "2027-01-01T04:00:57+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02564471",
+      "sha256": "3919abc9af7074f3f543cec6dff5d2c5fe0bcca64ac1f2c5920c408578fe615d",
+      "trial": "NCT02564471",
+      "version": {
+        "date": "2021-05-13",
+        "type": "ACTUAL"
+      },
+      "pmids": [
+        "31743394"
+      ],
+      "randomized": 103,
+      "outcomes": [
+        {
+          "title": "Geometric Mean Titer (GMT) 14 Days Post Fourth Dose Post Exposure Prophylaxis (PEP) With Purified Chick Embryo Cell Vaccine (PCECV) in Each Malaria Prophylaxis Group Compared to Control to Determine if a Fifth Dose of PEP Would Add Value",
+          "unit": "IU/ml",
+          "statistic": "GEOMETRIC_MEAN",
+          "groups": [
+            "Chloroquine",
+            "Atovaquone and Proguanil (Malarone)",
+            "Doxycycline",
+            "Rabies"
+          ],
+          "n": [
+            20,
+            24,
+            23,
+            25
+          ],
+          "values": [
+            "3.45",
+            "7.95",
+            "8.51",
+            "10.26"
+          ]
+        },
+        {
+          "title": "GMT Over Protective Titer Prior to Third Dose of PCECV",
+          "unit": "IU/ml",
+          "statistic": "GEOMETRIC_MEAN",
+          "groups": [
+            "Chloroquine",
+            "Atovaquone and Proguanil (Malarone)",
+            "Doxycycline",
+            "Rabies"
+          ],
+          "n": [
+            21,
+            25,
+            23,
+            25
+          ],
+          "values": [
+            "0.14",
+            "0.11",
+            "0.16",
+            "0.17"
+          ]
+        },
+        {
+          "title": "GMT Over Protective Titer Prior Fourth Dose of PCECV",
+          "unit": "IU/ml",
+          "statistic": "GEOMETRIC_MEAN",
+          "groups": [
+            "Chloroquine",
+            "Atovaquone and Proguanil (Malarone)",
+            "Doxycycline",
+            "Rabies"
+          ],
+          "n": [
+            21,
+            25,
+            23,
+            25
+          ],
+          "values": [
+            "4.15",
+            "6.45",
+            "7.04",
+            "6.98"
+          ]
+        },
+        {
+          "title": "GMT Over Protective Titer 28 Days Post Fourth Dose of PCECV",
+          "unit": "IU/ml",
+          "statistic": "GEOMETRIC_MEAN",
+          "groups": [
+            "Chloroquine",
+            "Atovaquone and Proguanil (Malarone)",
+            "Doxycycline",
+            "Rabies"
+          ],
+          "n": [
+            20,
+            23,
+            23,
+            25
+          ],
+          "values": [
+            "2.3",
+            "4.96",
+            "5.18",
+            "6.87"
+          ]
+        }
+      ],
+      "product": "RabAvert",
+      "status": "unresolved_timing",
+      "finding": "第四劑後28天次要終點之 chloroquine 與對照組 GMT 和論文數值相符，不能與主要終點合併。第三劑前 GMT 皆低於 0.5 IU/mL，與摘要稱第二劑後所有人達標之時間關係待核。",
+      "next_step": "追分母、採血相對給藥時點、效價判準及第 4 劑前 OG000 的 spread 289。不得由組平均推算個人達標率或擅改小數點。"
+    },
+    {
+      "observed": "2027-01-01T04:01:38.939500+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01662440",
+      "sha256": "dc1ec078a9e6ae004c6c6c1059dade85ef08c26542c5488b8cdcc8dc41ba8fb0",
+      "trial": "NCT01662440",
+      "version": {
+        "date": "2014-12-08",
+        "type": "ESTIMATED"
+      },
+      "pmids": [
+        "26005163",
+        "26994987"
+      ],
+      "randomized": 661,
+      "outcomes": [
+        {
+          "title": "RVNA Geometric Mean Concentrations (GMCs) At 28 Days After Last Active Vaccination",
+          "unit": "IU/mL",
+          "statistic": "GEOMETRIC_MEAN",
+          "groups": [
+            "R/JE - Conv",
+            "R - Conv"
+          ],
+          "n": [
+            157,
+            204
+          ],
+          "values": [
+            "11",
+            "9.9"
+          ]
+        }
+      ],
+      "product": "Rabipur",
+      "status": "same_trial",
+      "finding": "登錄載明不活化全病毒疫苗，論文載明 Rabipur。只對照同為常規時程的第 57 天結果，兩篇不能重複計人。",
+      "next_step": "核准版本及受試者製劑批號未核實，不轉用到台灣品項。"
+    }
+  ],
+  "label": {
+    "observed": "2027-01-01T04:02:03.872962+00:00",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/84b7a672-eeb1-4527-84ac-68196b156be2.xml",
+    "sha256": "130951abdde6be9dda57086a2ab3e0ad8d91a8d3da36c9136c8b78697ea26c62",
+    "jurisdiction": "US",
+    "product": "RabAvert",
+    "version": 9,
+    "effective": "2026-12-04",
+    "finding": "有效成分為不活化狂犬病病毒抗原。此為試驗後的版本，不證明實際接種批號。"
+  },
+  "requests": [
+    {
+      "sha256": "2855a887debf2cdb2e7d1228041b98242f52248a2fd39ba9d0e24a76162e8fd6",
+      "response": "preview_only",
+      "pmid": "25988769",
+      "observed": "2027-01-01T03:59:16.594354+00:00",
+      "doi": "10.3390/nu7053783"
+    },
+    {
+      "sha256": "11f23cf9217cab05ba22f4dcac3ac071af8049e831b3246b65578643d650c27c",
+      "response": "access_notice",
+      "pmid": "31743394",
+      "observed": "2027-01-01T03:59:24.346433+00:00",
+      "doi": "10.1093/infdis/jiz558"
+    },
+    {
+      "sha256": "f7efe1a326d05b7fb0aaa3a6411c260f07088c72e234007efedc8437b55a3330",
+      "response": "preview_only",
+      "pmid": "23962535",
+      "observed": "2027-01-01T03:59:32.149993+00:00",
+      "doi": "10.1016/j.vaccine.2013.07.086"
+    },
+    {
+      "sha256": "d1d1c8d67aabf38ad98e129cc1ee7a762a61cad3bf08ce2b8af241173f76ce77",
+      "response": "access_notice",
+      "pmid": "9523740",
+      "observed": "2027-01-01T03:59:34.736348+00:00",
+      "doi": "10.1007/s002800050761"
+    },
+    {
+      "sha256": "f3cab1dd978062c0f433ace6adbc3c54c88ab4287944e1969603e20bdde2b96e",
+      "response": "access_notice",
+      "pmid": "17296819",
+      "observed": "2027-01-01T03:59:42.516320+00:00",
+      "doi": "10.1634/theoncologist.12-2-231"
+    }
+  ],
+  "followup": {
+    "23962535": {
+      "status": "unresolved_denominator",
+      "abstract_total": 115,
+      "arms": [
+        71,
+        34
+      ],
+      "parent": 112,
+      "immune_analysis": 105,
+      "next_step": "核實 Table 4 的破傷風分析人數與缺測，不以 105 代入。"
+    },
+    "25988769": {
+      "status": "distinct_endpoints",
+      "xml_sha256": "bfd526839345d560c1d54e4051964d020739df98132a7e8fbb5dbf89623d1d25",
+      "sections": [
+        "2.3",
+        "3.1",
+        "3.2"
+      ],
+      "term": "epoetin alpha",
+      "mesh": "Epoetin Alfa",
+      "next_step": "按血紅素調量，不能推定固定劑量下的效果。"
+    },
+    "9523740": {
+      "status": "held",
+      "next_step": "核實摘要前文 M4 與後文 M2 代謝物名稱及歷史對照，暫不建邊。"
+    },
+    "17296819": {
+      "status": "abstract_only",
+      "next_step": "查未列入療效分析的 58 人及鐵狀態分層。"
+    },
+    "31743394": {
+      "status": "abstract_only",
+      "next_step": "追分母、採血相對給藥時點、效價判準及第 4 劑前 OG000 的 spread 289。不得由組平均推算個人達標率或擅改小數點。"
+    },
+    "38478634": {
+      "status": "held",
+      "trial": "NCT03965962",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT03965962",
+      "sha256": "685bc5e1c823e987d0ce786deec2e3fc545d33b68dc32ff49100db0c649397f7",
+      "observed": "2027-01-01T04:06:15.558888+00:00",
+      "version": {
+        "date": "2025-09-18",
+        "type": "ACTUAL"
+      },
+      "reason": "登錄主要不劣性分析的三臂均使用 HRIG，明載不活化的 Verorab 組無對應單用臂。",
+      "next_step": "核對候選 VRVg-2 成分與單用對照，不把疫苗間比較當成免疫球蛋白的效果。"
+    }
+  }
+}

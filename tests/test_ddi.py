@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s37b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s38b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1064 and result["counts"] == {"endpoint": 8, "signal": 39}
+    assert result["pairs"] == 1075 and result["counts"] == {"endpoint": 8, "signal": 42}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 38,
+        "search_history": 41,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -3009,3 +3009,106 @@ async def test_l_carnitine_bound_spelling_and_endpoint_limits():
     assert not lookup("carnitine l-", partner="insulin aspart")["research"]
     for name in ("acetyl-l-carnitine", "carnitine", "propionyl-l-carnitine"):
         assert not lookup(name, partner="insulin")["research"]
+
+
+def test_intake_receipts_are_exact_and_not_published_on_failure(tmp_path):
+    cli = runpy.run_path(str(SCRIPT))
+    row = {"id": "a", "q": "one", "limit": 2}
+    page = {
+        "q": "one",
+        "limit": 2,
+        "total": 1,
+        "observed": "2027-01-01",
+        "warnings": [],
+        "items": [{"pmid": "9"}],
+    }
+    (tmp_path / "a.json").write_text(json.dumps(page))
+    dest = {}
+    with pytest.raises(ValueError, match="Duplicate"):
+        cli["intake"]([row, row], tmp_path, [], emit_receipts=dest)
+    assert dest == {}
+    report, plan = cli["intake"](
+        [row, row | {"id": "missing"}], tmp_path, [], emit_receipts=dest
+    )
+    assert dest == {
+        "a": plan[0]
+        | {
+            "observed": "2027-01-01",
+            "total": 1,
+            "pmids": ["9"],
+            "sha256": report["ready"]["a"],
+        }
+    }
+    assert cli["replay_intake"](tmp_path, report, dest)["excluded"] == 1
+    with pytest.raises(ValueError, match="empty"):
+        cli["intake"]([row], tmp_path, [], emit_receipts=dest)
+
+
+def test_numbered_results_require_an_exact_parent_and_one_paragraph(tmp_path):
+    digest = runpy.run_path(str(SCRIPT))["xml_hash"]
+    path = tmp_path / "article.xml"
+    section = "<sec><title>3.2. Effect</title><p>First</p><p>Second</p></sec>"
+    template = '<article><front><article-meta><article-id pub-id-type="pmid">11</article-id></article-meta></front><body><sec><title>3. Results</title>{}</sec></body></article>'
+    path.write_text(template.format(section))
+    locator = "3. Results / 3.2. Effect / p[2]"
+    assert digest(path, "11", locator) == hashlib.sha256(path.read_bytes()).hexdigest()
+    for bad in (
+        locator[3:],
+        locator.replace("3.2.", "3.1."),
+        locator.replace("[2]", "[3]"),
+    ):
+        with pytest.raises(ValueError):
+            digest(path, "11", bad)
+    with pytest.raises(ValueError):
+        digest(path, "12", locator)
+    path.write_text(template.format(section * 2))
+    with pytest.raises(ValueError):
+        digest(path, "11", locator)
+
+
+@pytest.mark.asyncio
+async def test_antigen_reports_hold_conflicts_and_do_not_split_combinations():
+    doc = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s38-access.json").read_text()
+    )
+    first, second = doc["registries"]
+    h = PharmacyHarness()
+    rabies = "inactivated rabies virus"
+    tt = "tetanus toxoid"
+    for query, partner, ids, sources, reason, held in [
+        (tt, "abatacept", {"17425783", "23962535"}, [], "組別加總", True),
+        (tt, "fingolimod", {"25636714"}, [], "跨 1", False),
+        (rabies, "doxycycline", {"31743394"}, [first, doc["label"]], "次要終點", True),
+        ("chloroquine", rabies, {"31743394"}, [first, doc["label"]], "次要終點", True),
+        (
+            rabies,
+            "japanese encephalitis vaccine",
+            {"26005163", "26994987"},
+            [second],
+            "共用受試者",
+            False,
+        ),
+    ]:
+        result = await h.query(
+            query, intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert (page["uncertainty"] == "unresolved") == held
+        assert (result.status == "partial") == held
+        assert set(page["research"]) == ids
+        assert any(reason in warning for warning in result.warnings)
+        assert {(s["url"], s["sha256"]) for s in sources} <= {
+            (str(s.uri), s.version) for s in result.sources
+        }
+    for partner in ["atovaquone", "proguanil"]:
+        assert not lookup(rabies, partner=partner)["research"]
+    for drug in ["polaprezinc", "ferrous sulfate", "sodium ferric gluconate complex"]:
+        response = await h.query(
+            "epoetin alfa", intent="interaction", context={"partner": drug}
+        )
+        assert response.status == "partial"
+        assert (
+            response.data["provider_results"]["ddi-evidence"]["resolution"]
+            == "add_on_only"
+        )
+    assert not lookup("epoetin alfa", partner="zinc gluconate")["research"]

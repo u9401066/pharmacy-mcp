@@ -1,0 +1,282 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s38b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s38-tt-immune": {
+      "query": "(tetanus-toxoid[tiab]) AND (rituximab[tiab] OR ocrelizumab[tiab] OR abatacept[tiab] OR belimumab[tiab] OR tocilizumab[tiab] OR ofatumumab[tiab] OR eculizumab[tiab] OR adalimumab[tiab] OR infliximab[tiab] OR etanercept[tiab] OR secukinumab[tiab] OR canakinumab[tiab] OR ustekinumab[tiab] OR anakinra[tiab] OR dupilumab[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "32727835",
+        "29643191",
+        "36032111",
+        "23962535",
+        "18250115",
+        "25816809",
+        "17075806",
+        "20199367",
+        "14965378",
+        "24448345",
+        "18563178",
+        "22218276",
+        "20039397",
+        "24085047",
+        "16814270",
+        "28870657",
+        "17570702",
+        "17425783",
+        "21704732",
+        "24819618",
+        "22275291",
+        "26725061",
+        "30092324",
+        "16508933"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "s38-rabies-titer": {
+      "query": "(rabies[tiab]) AND (purified-chick-embryo-cell[tiab] OR human-diploid-cell-vaccine[tiab] OR inactivated-vaccine[tiab] OR vero-cell[tiab]) AND (concurrent*[tiab] OR concomitant*[tiab] OR interference*[tiab] OR impaired[tiab] OR reduced[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "30454946",
+        "24873986",
+        "28045585",
+        "26083005",
+        "8136732",
+        "16202617",
+        "18048461",
+        "12009276",
+        "3620048",
+        "9711804",
+        "3734433",
+        "15308344",
+        "26005163",
+        "8615542",
+        "25803132",
+        "35449223",
+        "26994987",
+        "11535311",
+        "19333080",
+        "18511158",
+        "33309752",
+        "11137239",
+        "38478634",
+        "39741409",
+        "2718606",
+        "10450451",
+        "40424340",
+        "38105138",
+        "18191971",
+        "21444598"
+      ],
+      "total": 32,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "23962535": {
+      "pmid": "23962535",
+      "title": "Effect of abatacept on immunogenicity of vaccines in individuals with type 1 diabetes.",
+      "year": "2013",
+      "doi": "10.1016/j.vaccine.2013.07.086",
+      "abstract_sha256": "49d84acc5151eda6e6167ca31aadc9f66e844eb13f99dd9f70b4db2385c969f9",
+      "pmcid": "PMC3803163"
+    },
+    "26994987": {
+      "pmid": "26994987",
+      "title": "One-year immunogenicity kinetics and safety of a purified chick embryo cell rabies vaccine and an inactivated Vero cell-derived Japanese encephalitis vaccine administered concomitantly according to a new, 1-week, accelerated primary series.",
+      "year": "2016",
+      "doi": "10.1093/jtm/taw011",
+      "abstract_sha256": "fac320b1652329646c2753be28976b23385011242cb2508cca618e90f875cf65"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "摘要報 115 人，分組 71 加 34。正文母試驗 112 人，免疫分析 105 人。",
+        "next_step": "取 Table 4 核對各組基線、追加後採血及失訪人數。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "23962535": "摘要報 115 人，分組 71 加 34。正文母試驗 112 人，免疫分析 105 人。"
+        },
+        "variables": [
+          "analysis_set",
+          "missing_data"
+        ],
+        "uncertainty": "追加接種後的破傷風分析人數不明，不能用母試驗或免疫分析人數代入。"
+      },
+      "pair": [
+        "abatacept",
+        "tetanus toxoid"
+      ],
+      "searches": [
+        "s38-tt-immune"
+      ],
+      "findings": [
+        {
+          "pmid": "23962535",
+          "design": "randomized_trial",
+          "relation": "different_regimen",
+          "endpoint": "tetanus booster response after two years in early type 1 diabetes",
+          "direction": "reported",
+          "observation": "第一型糖尿病治療 24 個月後追加接種，abatacept 組抗體增幅較低趨勢 P=0.06，達保護效價比例未見差異。摘要總人數 115 與分組 71 加 34 不合。正文母試驗 112、免疫分析 105，不當作破傷風分析人數。",
+          "pathways": [],
+          "measurements": {
+            "months": 24.0,
+            "p": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "inactivated rabies virus",
+        "japanese encephalitis vaccine"
+      ],
+      "searches": [
+        "s38-rabies-titer"
+      ],
+      "findings": [
+        {
+          "pmid": "26994987",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "one-year antibody persistence by different vaccine schedules",
+          "direction": "reported",
+          "observation": "NCT01662440 同一試驗 661 人，非另一獨立樣本。第 366 天達 0.5 IU/mL 的比例在加速合用組為 68%，常規單用組 80%。時程及共同接種同時不同，不能歸因日本腦炎疫苗。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 661.0,
+            "day": 366.0,
+            "accelerated_combined_pct": 68.0,
+            "conventional_single_pct": 80.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "abatacept",
+        "tetanus toxoid"
+      ],
+      "pmid": "17425783",
+      "endpoint": "day 28 antibody response to tetanus toxoid by timing relative to abatacept",
+      "locator": "abstract",
+      "source_sha256": "45b4dc6949ee6f609c3536f3363688417a5ef232313b7e033e9bbb49b8d13517",
+      "index_drug": "tetanus toxoid",
+      "measured_entity": "physiologic_response",
+      "population": "80 位健康成人",
+      "limits": "單次輸注與肌注的相對時間不同，未達顯著差異不證明等效。"
+    },
+    {
+      "pair": [
+        "fingolimod",
+        "tetanus toxoid"
+      ],
+      "pmid": "25636714",
+      "endpoint": "tetanus booster antibody response at 3 and 6 weeks",
+      "locator": "abstract",
+      "source_sha256": "38ce0b1c683db74527cd0d69bb0aa5c4572a17df48e4cafc0c9044ec2bc95329",
+      "index_drug": "tetanus toxoid",
+      "measured_entity": "physiologic_response",
+      "population": "138 位復發型多發性硬化症患者",
+      "limits": "第三週與第六週抗體反應的信賴區間分開。"
+    },
+    {
+      "pair": [
+        "ocrelizumab",
+        "tetanus toxoid"
+      ],
+      "pmid": "32727835",
+      "endpoint": "antigen-specific positive response at eight weeks after a TT-containing vaccine",
+      "locator": "abstract",
+      "source_sha256": "ce85594d5b91868b32ef7b8a88e1e969d2fe477ffb7203f8063838de455158dd",
+      "index_drug": "tetanus toxoid",
+      "measured_entity": "physiologic_response",
+      "population": "102 位復發型多發性硬化症患者",
+      "limits": "兩組基礎治療和接種時間不同，未確定單價製劑。"
+    },
+    {
+      "pair": [
+        "dupilumab",
+        "tetanus toxoid"
+      ],
+      "pmid": "30092324",
+      "endpoint": "tetanus-specific IgG after Tdap in atopic dermatitis",
+      "locator": "abstract",
+      "source_sha256": "50732623e72122fefae45fc8c0756650dba8f9ddd6c5b0a44ed8369285fa4f35",
+      "index_drug": "tetanus toxoid",
+      "measured_entity": "physiologic_response",
+      "population": "中重度異位性皮膚炎成人 178 人完成",
+      "limits": "限 Tdap 中破傷風抗原的 IgG，不能換算單價產品。"
+    },
+    {
+      "pair": [
+        "tetanus toxoid",
+        "tocilizumab"
+      ],
+      "pmid": "24448345",
+      "endpoint": "tetanus toxoid antibody response with methotrexate background",
+      "locator": "abstract",
+      "source_sha256": "344bfc7aa6cdf15486256bcabfe9673e63e82ad51ebe68b77a93992af3b3b481",
+      "index_drug": "tetanus toxoid",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "methotrexate"
+      ],
+      "population": "類風濕關節炎患者 91 人",
+      "limits": "限 methotrexate 背景下第八週次要終點。"
+    },
+    {
+      "pair": [
+        "inactivated rabies virus",
+        "japanese encephalitis vaccine"
+      ],
+      "pmid": "26005163",
+      "endpoint": "rabies neutralizing antibody response under matched conventional schedules",
+      "locator": "abstract",
+      "source_sha256": "130b10023d4d9ae7599fdd7273fb272c222a5611095f37c6b811a10af040ac28",
+      "index_drug": "inactivated rabies virus",
+      "measured_entity": "physiologic_response",
+      "population": "18 至 65 歲健康成人",
+      "limits": "限常規時程的 Rabipur 與 Ixiaro。不以加速組推論合用效果。"
+    },
+    {
+      "pair": [
+        "chloroquine",
+        "inactivated rabies virus"
+      ],
+      "pmid": "31743394",
+      "endpoint": "day 28 postvaccination rabies antibody geometric mean titer",
+      "locator": "abstract",
+      "source_sha256": "5d383b672233f6ba125d0eed768521152e0e5dade705f65e8786e45c42a14906",
+      "index_drug": "inactivated rabies virus",
+      "measured_entity": "physiologic_response",
+      "population": "未接種過狂犬病疫苗的成人，四組共 103 人",
+      "limits": "隨機總數不同於各時點分析人數，早期達標時間未解。"
+    },
+    {
+      "pair": [
+        "doxycycline",
+        "inactivated rabies virus"
+      ],
+      "pmid": "31743394",
+      "endpoint": "postvaccination rabies antibody comparison in the doxycycline arm",
+      "locator": "abstract",
+      "source_sha256": "5d383b672233f6ba125d0eed768521152e0e5dade705f65e8786e45c42a14906",
+      "index_drug": "inactivated rabies virus",
+      "measured_entity": "physiologic_response",
+      "population": "未接種過狂犬病疫苗的成人，四組共 103 人",
+      "limits": "隨機總數不同於各時點分析人數，早期達標時間未解。"
+    }
+  ]
+}

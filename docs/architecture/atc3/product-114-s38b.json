@@ -1,0 +1,56 @@
+{
+  "patch_sha256": "ffa9a531794e56e586214bae098253e25a2bacb5561f2522ffb96d3d77573b79",
+  "snapshot": "f221e6328cbd6587ec522657460979109ab62bd6c615ada1429f448e2bc46c75",
+  "records": {
+    "J01A-1": {
+      "name": "DOXYCYCLINE",
+      "code": "AC35692100",
+      "ingredient": "DOXYCYCLINE (HCL) 100 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第035692號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035692號",
+          "sha256": "34ab4c99b8507074f0a9e4b004c3eb8413f134ec51898bb3ec8208f3d7d4e7df",
+          "observed": "2026-12-31T16:57:20.349948+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC035692%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "614e252c501ee16433d4b9381d22280d55bff8bf8d7a94d501956168cf289833",
+            "3": "581724e48f4ad87a864909583d1006de2879354291d75627f8659d8cf153defb",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J07A-1": {
+      "name": "TETANUS TOXOID",
+      "code": "KC01218206",
+      "ingredient": "TETANUS TOXOID 5 LF(UNITS)/",
+      "form": "滅菌懸液注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛部菌疫輸字第001218號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "J07A-1",
+        "code": "KC01218206",
+        "permit": "衛部菌疫輸字第001218號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001218號",
+        "observed": "2027-01-01T03:59:09.476220+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "4bf7cb9315ef3f5e29c5ccfc710e3752b4eb16bb1bc28b9596ff4d22cb401ebf"
+      }
+    }
+  }
+}

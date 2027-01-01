@@ -205,6 +205,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s35", ("s35b",), 22, 1),
         ("s36", ("s36", "s36b"), 41, 15),
         ("s37", ("s37", "s37b"), 30, 4),
+        ("s38", ("s38", "s38b"), 25, 11),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1574,3 +1575,72 @@ def test_s37_carnitine_replay_counts_partners_not_endpoints():
             "replaced": 1,
             "prior_pmids": 14,
         }
+
+
+def test_s38_specific_antigen_endpoints_and_trial_provenance():
+    patch = READ(ROOT / "progress-114-s38b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 280, "at_least_3": 256}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 162
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 235
+    tt = patch["evidence"]["TETANUS TOXOID"]
+    assert tt["after"].keys() == {
+        "dupilumab",
+        "tocilizumab",
+        "ocrelizumab",
+        "fingolimod",
+    }
+    assert tt["held"].keys() == {"abatacept"}
+    rabies = patch["evidence"]["INACTIVATED RABIES VIRUS"]
+    assert rabies["held"].keys() == {"doxycycline", "chloroquine"}
+    assert rabies["after"] == {"japanese encephalitis vaccine": ["26005163"]}
+    baseline = READ(ROOT / "progress-114.json")
+    assert not baseline["evidence"]["EPOETIN ALFA"]["after"]
+    assert "EPOETIN ALFA" not in patch["evidence"] and "B03X-3" not in patch["seats"]
+    doc = READ(ROOT / "s38-access.json")
+    assert not doc["clinical_transfer"]
+    first, second = doc["registries"]
+    assert second["randomized"] == 661
+    assert first["outcomes"][3]["values"] == ["2.3", "4.96", "5.18", "6.87"]
+    assert first["outcomes"][3]["n"] == [20, 23, 23, 25]
+    assert first["status"] == "unresolved_timing"
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            cache / "hits",
+            READ(ROOT / "s38-intake.json"),
+            READ(ROOT / "s38-receipts.json"),
+        ) == {
+            "ready": 25,
+            "excluded": 1,
+            "replaced": 1,
+            "prior_pmids": 0,
+            "zero_hits": 0,
+        }
+        for row, file in [
+            (first, "s38-NCT02564471.json"),
+            (second, "s38-rabipur.raw"),
+            (doc["label"], "s38-84b7a672-eeb1-4527-84ac-68196b156be2.raw"),
+            (doc["followup"]["38478634"], "s38-hrig.raw"),
+        ]:
+            assert M["sha"](cache / file) == row["sha256"]
+        for req in doc["requests"]:
+            assert (
+                M["sha"](cache / "review" / f"s38-full-{req['pmid']}.json")
+                == req["sha256"]
+            )
+        for item, indices, path in [
+            (first, [0, 1, 2, 3], "s38-NCT02564471.json"),
+            (second, [2], "s38-rabipur.raw"),
+        ]:
+            outcomes = READ(cache / path)["resultsSection"]["outcomeMeasuresModule"][
+                "outcomeMeasures"
+            ]
+            for i, obs in zip(indices, item["outcomes"], strict=True):
+                raw = outcomes[i]
+                assert obs["groups"] == [g["title"] for g in raw["groups"]]
+                assert obs["values"] == [
+                    v["value"]
+                    for v in raw["classes"][0]["categories"][0]["measurements"]
+                ]
+                assert obs["n"] == [int(v["value"]) for v in raw["denoms"][0]["counts"]]

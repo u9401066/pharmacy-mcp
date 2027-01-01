@@ -619,6 +619,53 @@ def case_sources(
 def trial_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
+    papers = set(data["research"])
+    if papers & {
+        "25636714",
+        "32727835",
+        "30092324",
+        "24448345",
+        "17425783",
+        "23962535",
+    }:
+        warnings.append(
+            "限破傷風抗原的抗體反應。疫苗組成、接種時序與各研究反應門檻不同，不能推定單價產品等效或臨床防護。"
+        )
+    if "25636714" in papers:
+        warnings.append("第三週與第六週分列。第六週勝算比的信賴區間跨 1。")
+    if "23962535" in papers:
+        warnings.append("摘要總數與組別加總不合，免疫分析人數不能代入破傷風分析。")
+    if "31743394" in papers:
+        warnings.append(
+            "NCT02564471 第四劑後第 28 天為次要終點。早期採血與達標時點未解，不由組平均推算個人達標率。美國 RabAvert 後續仿單不能證明實際批號或台灣品項。"
+        )
+        yield (
+            "ClinicalTrials.gov · NCT02564471",
+            "https://clinicaltrials.gov/api/v2/studies/NCT02564471",
+            "3919abc9af7074f3f543cec6dff5d2c5fe0bcca64ac1f2c5920c408578fe615d",
+        )
+        yield (
+            "DailyMed · RabAvert · v9",
+            "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/84b7a672-eeb1-4527-84ac-68196b156be2.xml",
+            "130951abdde6be9dda57086a2ab3e0ad8d91a8d3da36c9136c8b78697ea26c62",
+        )
+    if papers & {"26005163", "26994987"}:
+        warnings.append(
+            "NCT01662440 的兩篇報告共用受試者。以同一時程比較共同接種，不將加速組的差異歸因於單一成分。"
+        )
+        yield (
+            "ClinicalTrials.gov · NCT01662440",
+            "https://clinicaltrials.gov/api/v2/studies/NCT01662440",
+            "dc1ec078a9e6ae004c6c6c1059dade85ef08c26542c5488b8cdcc8dc41ba8fb0",
+        )
+    if "17296819" in papers:
+        warnings.append(
+            "兩個加鐵組共用同一對照，187 人隨機分組，129 人可評估，不能重複計算。"
+        )
+    if "25988769" in papers:
+        warnings.append(
+            "按血紅素調量。反應指數組間有差異，藥量組間未見顯著差異，不能據此調量。"
+        )
     if "30571543" in data["research"]:
         warnings.append(
             "NCT00223691 列商品別名，2015 年美國仿單列鹽型與基質量。研究方法預覽未指明實際發藥的品牌與編號。"

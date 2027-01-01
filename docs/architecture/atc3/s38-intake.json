@@ -1,0 +1,51 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s38-tt-immune": "21d07bea29f37584538b753788d958500c7b2db8538701029032e63e14d52286",
+    "s38-tt-cell": "fc36b8346f4fc3a6405ee9d2cf9f0e196a14f0518da65a4bccf0f961aa8aed52",
+    "s38-tt-volunteer": "409ff6b8be0616c6edca4ca6912bc79f1a50e7bab90ed6cce54954bd8e38f0cd",
+    "s38-tt-passive": "e6c36b258dec69cdf66e8de5ceca2897734f67324a0bed1e6e5bdb3911cdcfbf",
+    "s38-tt-rx": "70619aeeadf2ac5f34e76f3d68a848ece4dd328f6f2607bb3533db2b58da863c",
+    "s38-tt-topical": "2c694d196b18376638c28253b074d37623818b99cc5a4093cc6a3e165090a37f",
+    "s38-rabies-pk": "23ef9d43f628d5c5e9d7d53cefde0dd8c29cae47b1568e3eb9b9150311034e56",
+    "s38-rabies-immune": "034acc87bfdef5b41e3e34478651ecfc6a452f042831c5804ed3768456ee40ef",
+    "s38-epo-iron": "e0d04e3ac6ef1ecd293398e1bba01b3759983f453f20492667a7a346fb0f86f1",
+    "s38-epo-rx": "b3aaf827c0fd6e63ecbd9dc127faac86c5e75b974456c8e5b8637906df09cba0",
+    "s38-fil-g": "f58fb4bc226a6190b62ea3e53b704deac1724f697ab51f93696ec86c46454a15",
+    "s38-fil-kin": "4d598e235e922b6cad2bbc9a1ee7fa9d514b9ad0cba31c948b72c305318cfed8",
+    "s38-pim-vacc": "203841ebe58f30a4f0434a24f85ad487f5d8204a76f32341278f68410ef7687e",
+    "s38-txa-anticoag": "fe0a577ab28db70c0429ced2932aa5c22849132f4379b3907bbf7a8c65af1a39",
+    "s38-rabies-antimalarial": "eb6afdd0d96f39653046eb5a95fb90c39da2116a3c2304c90b98d9c58929865a",
+    "s38-rabies-titer": "90d6edd82b23001ba6ec11d5b2362aeffeb866b83eef90ba57fa2fedd08b4cc4",
+    "s38-epo-asco": "169686d964763586aea30d2e9306261943d727ac60e7d4676a13199a78208735",
+    "s38-epo-other": "33fee685ee98d6cd52078963415aee2ed9a555208a2cbd563b3a11589d966ffe",
+    "s38-epo-a": "953cddef171ad455908c538aac88ac7d98a1031341cf819650205a42ab330feb",
+    "s38-epo-hct": "257464916abaf55de390594f0e6801918ff625937904b5a2129d83506dfc9aec",
+    "s38-tt-immune2": "8cd8ef79077883baa8097d39fbe6d0c2bcdeccfc7e7f00c204fb8eb2ed0bdca5",
+    "s38-fil-cd": "dd68b1e2449103bbaf23079e6438e1d52e2ac4d5381e74ccff6ce50975d961e8",
+    "s38-fil-chem": "d3682cf1aa4ee77c08771abe8d54d6ab49816c02991802c6f102e6da4a422c53",
+    "s38-fil-mot": "60677070838f38d7f55ce463ed100c4d1209b1612ee5a1c0595d70c88ccf9d4e",
+    "s38-tt-tet-redo": "4b7740a8755a2812b30e8e791bc74d575216e652655f43bf5f719c6962ed7b9b"
+  },
+  "excluded": {
+    "s38-tt-tet": {
+      "id": "s38-tt-tet",
+      "q": "(tetanus-toxoid[tiab]) AND (tetanus-booster[tiab] OR antitetanus-booster[tiab] OR primary-vaccination[tiab] OR tetanus-vaccination[tiab]) AND (immunosuppression[tiab] OR placebo[tiab] OR response-rate[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 24,
+      "reason": "query_warning",
+      "sha256": "d87601b42064c74693bfd1ed958e2e2b4f17fb211159b2b6fafd0fa0d2b2facb",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'antitetanus-booster'; that clause matched nothing."
+      ],
+      "returned": 3,
+      "total": 3,
+      "replacement": "s38-tt-tet-redo"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s37b",
+    "snapshot": "21331382c7deeb9db26ebe1d795d0ff1deff7cff4562e072b435e70e5c145fc4",
+    "matches": {}
+  }
+}

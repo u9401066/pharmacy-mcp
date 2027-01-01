@@ -1393,3 +1393,39 @@ python scripts/atc3_triage.py "$a/progress-114-s35b.json" .cache/atc3 .cache/atc
 [30 組檢索](architecture/atc3/s37-receipts.json)共 622 筆、617 個 PMID，[一組警告](architecture/atc3/s37-intake.json)有替代收據。[跨批](architecture/atc3/sweep-114-s37b.json)共 2,002 組，16,528 個 PMID 中隔離 225 個版本差異，留下 752 個閱讀候選。[204 席待查](architecture/atc3/triage-114-s37b.json)，含[十二個差一位的名稱](architecture/atc3/last-partner-s37b.json)。
 
 使用 `python scripts/atc3_product_evidence.py study-delta --batch s37b` 重播兩端產品變化。以 `python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s37-intake.json docs/architecture/atc3/s37-receipts.json` 重播本機收件。處理 PubMed Search MCP 回覆時用 `fulltext_receipt(path, pmid, detail=True)` 區分存取提示、缺章及僅有 PDF 指標。舊收據沿用原模式。[兩篇追查](architecture/atc3/s37-access.json)均未讀到原表。兩個 PDF 網址回傳 HTTP 200 的 HTML，不能作為可讀 PDF，暫停推算合用臂效果及白蛋白研究的 AUC 單位。
+
+<a id="s38b"></a>
+
+## s38b 抗原特異反應與加藥試驗
+
+[固定分母](architecture/atc3/progress-114-s38b.json)由 255 增至 256/459（55.8%），距 414 差 158。至少一位研究夥伴從 278 增至 280 席，至少三位由 234 增至 235/436 個名稱。登記欄位一致且滿三位有 162 席，高風險 10/10。[新增 11 對、11 篇](architecture/audits/ddi-20270101-s38b.json)，合計 1,075 對、986 篇。[未解清單](architecture/audits/ddi-20270101-actions-s38b.json)保留 8 組指定終點缺口，未解訊號由 39 增至 42 對。兩個來源問題影響三對，暫停整對計分。
+
+查 `query_pharmacy` 的 `{"query":"tetanus toxoid","intent":"interaction","context":{"partner":"fingolimod"}}`，再替換夥伴。抗體反應不可推論感染防護、替代性或單價產品適用性。
+
+| 夥伴 | 原始研究與限制 |
+|---|---|
+| [fingolimod](https://pubmed.ncbi.nlm.nih.gov/25636714/) | 追加接種後第三週 40% 對 61%，OR 0.43（95% CI 0.20 至 0.92）。第六週 38% 對 49%，OR 0.62（0.29 至 1.33），區間跨 1。 |
+| [ocrelizumab](https://pubmed.ncbi.nlm.nih.gov/32727835/) | 八週陽性反應率 23.9% 對 54.5%。基礎治療及接種時間不同。 |
+| [dupilumab](https://pubmed.ncbi.nlm.nih.gov/30092324/) | Tdap 中破傷風特異 IgG 反應率 83.3% 對 83.7%，先前接種史不明。 |
+| [tocilizumab](https://pubmed.ncbi.nlm.nih.gov/24448345/) | methotrexate 背景下第八週次要終點 42.0% 對 39.1%，不能借用另一抗原的區間。 |
+| abatacept 暫停 | [80 位健康成人](https://pubmed.ncbi.nlm.nih.gov/17425783/)單次輸注研究與[糖尿病研究](https://pubmed.ncbi.nlm.nih.gov/23962535/)療程不同。後者摘要報 115，兩組人數加總 105。正文母試驗 112，免疫分析 105，須查 Table 4 的破傷風分母。 |
+
+查 `inactivated rabies virus` 與 `japanese encephalitis vaccine` 可見[同時程比較](https://pubmed.ncbi.nlm.nih.gov/26005163/)及[一年追蹤](https://pubmed.ncbi.nlm.nih.gov/26994987/)，同屬 NCT01662440，只計一名夥伴。改查 chloroquine 或 doxycycline 時回傳未解。[論文](https://pubmed.ncbi.nlm.nih.gov/31743394/)所列 chloroquine 和對照組 2.30 及 6.87 IU/mL 對應[登錄](https://clinicaltrials.gov/study/NCT02564471)第四劑後 28 天次要終點。摘要稱第二劑後均達標，第三劑前各組幾何平均值僅 0.11 至 0.17 IU/mL。追查採血時點與分母，不由組平均回推個人結果，不拆分複方。另查 [NCT03965962](https://clinicaltrials.gov/study/NCT03965962)，主要不劣性分析各組均有 HRIG，暫停藥對推論。[來源、版本、缺口及下一步](architecture/atc3/s38-access.json)含美國 DailyMed 第 9 版，不能據此核實試驗批號。
+
+查 `epoetin alfa` 與 [ferrous sulfate 或 sodium ferric gluconate complex](https://pubmed.ncbi.nlm.nih.gov/17296819/) 可見兩個加鐵組共用對照。另查 [polaprezinc](https://pmc.ncbi.nlm.nih.gov/articles/PMC4446779/) 的 2.3、3.1、3.2 節，兩組各 33 人納入分析。第十至十二月反應指數組間有差異，藥量組間未達顯著差異。三者均為 `add_on_only`，不計直接夥伴。
+
+[四席仿單逾時](architecture/atc3/insert-retry-s38b.json)中 J07A-1 新達門檻。[產品對照](architecture/atc3/product-114-s38b-review.json)保留 201 份收件，54 席共 59 個網址逾時，另有一席缺連結。接種途徑不沿用免疫調節藥的給藥途徑。
+
+### 批次收據重播
+
+[25 組有效查詢](architecture/atc3/s38-receipts.json)共 467 筆、423 個 PMID。[一組警告](architecture/atc3/s38-intake.json)保留原查詢及替代收據。新增 `--receipts` 後同一輪讀取可產生報告、可用清單及收據。輸出須使用不同且未使用的路徑。下列命令需有本機原始收件及計畫檔。重跑第一條前換用新的輸出路徑。
+
+```sh
+c=.cache/atc3
+a=docs/architecture/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/check38.json" "$c/s38plan.json" "$c/s38extra.json" "$c/s38redo.json" --replace s38-tt-tet s38-tt-tet-redo --through 20270101-s37b --study-details --ready "$c/check38-ready.json" --receipts "$c/check38-receipts.json"
+python scripts/ddi_update.py replay-intake "$c/hits" "$a/s38-intake.json" "$a/s38-receipts.json"
+python scripts/atc3_product_evidence.py study-delta --batch s38b
+```
+
+[跨批清單](architecture/atc3/sweep-114-s38b.json)共 2,027 次檢索、16,915 個 PMID。隔離 225 個版本差異，771 個候選待讀。[203 席待查](architecture/atc3/triage-114-s38b.json)，上批十二個只差一位的名稱仍未解。

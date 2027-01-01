@@ -65,8 +65,9 @@ PREVIOUS = {
     "s35b": "s34b",
     "s36b": "s35b",
     "s37b": "s36b",
+    "s38b": "s37b",
 }
-LATEST = "s37b"
+LATEST = "s38b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -84,6 +85,7 @@ CAPTURE_DATES = {
     "s35b": "20270101",
     "s36b": "20270101",
     "s37b": "20270101",
+    "s38b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -376,6 +378,7 @@ def changed_products(seats, studies, batch, replay):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s38b": "bc1236e5e9cf20f7d0ea69ea743f127cae88d6683d81f04dfeb789c3c04519c1",
     "s37b": "99e1959b5dd36727162e7a475419f4777f74af7ac269a0c4e73fd781dd7d2f3b",
     "s34b": "872501fcf40a29709d309dd74bcf3c6ec9f2c85c520af1a49675685ef2e6b64f",
     "s35b": "d41325fef00034708f999276f45f663bc868b7e8e1a8ab658e09d8d4483075bb",
