@@ -52,3 +52,74 @@ def test_t69_one_short_queries_are_bound_to_all_frozen_gaps():
             )
             == r
         )
+
+
+def test_each_new_study_needs_a_supported_disposition_for_each_code():
+    gate = {
+        "records": {
+            "1": {"abstract_sha256": "x", "holds": []},
+            "2": {"abstract_sha256": None, "holds": []},
+            "3": {"abstract_sha256": None, "holds": ["version_conflict"]},
+        }
+    }
+
+    def tasks():
+        return {
+            "a": {"read_sha256": {"1": "x"}, "new_pmids": ["1", "2", "3"]},
+            "b": {"read_sha256": {"1": "x"}, "new_pmids": ["1"]},
+        }
+
+    def entry(code, pid, status):
+        return {
+            "code": code,
+            "pmids": [pid],
+            "status": status,
+            "basis": "review",
+            "next_step": "verify",
+        }
+
+    groups = {
+        "first": entry("a", "1", "abstract_review"),
+        "second": entry("a", "2", "retrieve_text"),
+        "third": entry("a", "3", "hold"),
+    }
+    check = M["adjudicate_new"]
+    with pytest.raises(ValueError, match="Missing new"):
+        check(gate, tasks(), groups)
+    groups["other"] = entry("b", "1", "abstract_review")
+    assert check(gate, tasks(), groups)["new_code_pmids"] == 4
+    for changed in (
+        {"other": entry("a", "1", "abstract_review")},
+        {"second": entry("a", "2", "abstract_review")},
+        {"third": entry("a", "3", "retrieve_text")},
+        {"first": entry("b", "3", "hold")},
+    ):
+        with pytest.raises(ValueError):
+            check(gate, tasks(), groups | changed)
+
+
+def test_t80_complete_mapping_includes_a_missing_abstract_and_an_empty_query():
+    r = read(D / "t80-recheck.json")
+    assert r["new"] == r["new_code_pmids"] == 22
+    assert r["distinct"] == 231 and not r["credit"] and not r["clinical_transfer"]
+    assert len(r["records"]) == 10
+    assert r["records"]["BC09146100"]["decisions"]["29170253"] == "letter"
+    assert "29170253" not in r["records"]["BC09146100"]["read_sha256"]
+    assert r["decisions"]["letter"]["status"] == "retrieve_text"
+    assert read(D / "t80-receipts.json")["t80-ri"]["total"] == 0
+    intake = read(D / "t80-intake.json")
+    assert len(intake["excluded"]) == 7 and all(
+        row["replacement"] in intake["ready"] for row in intake["excluded"].values()
+    )
+    assert all(M["sha"](D / name) == digest for name, digest in r["inputs"].items())
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["report"](
+                Path(folder),
+                *(
+                    D / f"t80-{tag}.json"
+                    for tag in ["one-short", "receipts", "preflight", "notes"]
+                ),
+            )
+            == r
+        )

@@ -1,0 +1,273 @@
+{
+  "windows": {},
+  "records": {
+    "AC19127100": {
+      "pages": [
+        "t80-st"
+      ],
+      "read": [
+        "4003344",
+        "29070131",
+        "28663159"
+      ],
+      "basis": "4003344 單一患者按血栓暴露另給 heparin、必要時加 AT-III。",
+      "next_step": "追獨立介入組及測量時序。"
+    },
+    "AC46166100": {
+      "pages": [
+        "t80-fe"
+      ],
+      "read": [
+        "472964",
+        "8226711"
+      ],
+      "basis": "472964 有動物及人體資料，8226711 針對捐血者，硫酸亞鐵為比較製劑。",
+      "next_step": "核對相同鐵劑有無同步用藥的吸收量，不能以另一種鐵當夥伴。"
+    },
+    "AC49339321": {
+      "pages": [
+        "t80y-fu"
+      ],
+      "read": [
+        "3903779",
+        "6719973",
+        "3902374"
+      ],
+      "basis": "3903779 左右側比較 steroid 單方與複方。6719973 只有 fusidic acid 單用與加 steroid 的摘要資訊。",
+      "next_step": "追齊兩種單方與複方，保留 rifampin 及 diltiazem 爭議。"
+    },
+    "AC11518100": {
+      "pages": [
+        "t80-ne"
+      ],
+      "read": [
+        "38038148",
+        "30977136",
+        "12890102",
+        "18759876",
+        "19069359",
+        "9034686",
+        "2976753",
+        "1401492",
+        "29188591",
+        "2238664"
+      ],
+      "basis": "貼布試驗陽性或不同複方的處方紀錄不能證實共同暴露的因果效應。",
+      "next_step": "先核對 fradiomycin 與鹽型，再追同一成分單用對照。"
+    },
+    "BC09146100": {
+      "pages": [
+        "t80x-cl"
+      ],
+      "read": [
+        "32305093",
+        "29775768"
+      ],
+      "basis": "比較不同療程，未分離 chlorambucil 的合用效應。",
+      "next_step": "查獨立單藥參考臂及藥動終點。"
+    },
+    "X000014238": {
+      "pages": [
+        "t80x-da"
+      ],
+      "read": [
+        "15105208",
+        "40894163",
+        "43189996"
+      ],
+      "basis": "15105208 比較寒顫閾值與對照日，40894163 為 medRxiv 預印本，分開保留。",
+      "next_step": "追 NCT04134845 正式論文、誘發方式及是否有藥物對照。"
+    },
+    "VC00075153": {
+      "pages": [
+        "t80-ri",
+        "t80x-ri"
+      ],
+      "read": [
+        "34347881"
+      ],
+      "basis": "首頁零命中。擴展後 midazolam 暴露比 1.11 已收，兒童 1.09 至 1.18 為模型外推。",
+      "next_step": "查另一藥的實測暴露。勿將兒童外推當成新夥伴。"
+    },
+    "AC336641G0": {
+      "pages": [
+        "t80-tr"
+      ],
+      "read": [
+        "9542685",
+        "2354895",
+        "9315494",
+        "7974947"
+      ],
+      "basis": "勃起功能研究須核對鹽型、共同給藥及單方對照。",
+      "next_step": "查 hydrochloride 製劑及兩種單方組。"
+    },
+    "BC28575351": {
+      "pages": [
+        "t80y-pe"
+      ],
+      "read": [
+        "41219692",
+        "10748911",
+        "8308344"
+      ],
+      "basis": "觀察性 permethrin 加 ivermectin 與單用比較，已收同名夥伴。",
+      "next_step": "核對不良事件人數、比率與事件總數，保留 co-trimoxazole 爭議。"
+    },
+    "AC46403100": {
+      "pages": [
+        "t80x-no"
+      ],
+      "read": [
+        "16109080",
+        "20668444"
+      ],
+      "basis": "16109080 描述 ACE 抑制劑引起的咳嗽，摘要未指明個別抑制劑。20668444 的兩個具名人體探針已收。",
+      "next_step": "追完整方法與各探針結果，不能從動物試驗代填人體 ACE 抑制劑。"
+    }
+  },
+  "decisions": {
+    "multidrug": {
+      "code": "AC19127100",
+      "status": "abstract_review",
+      "pmids": [
+        "29070131"
+      ],
+      "basis": "再生不良性貧血合用 stanozolol、mycophenolate mofetil、中藥與骨內輸注，療效屬整個療程。",
+      "next_step": "查有無控制其他治療的獨立比較。"
+    },
+    "insulinoma": {
+      "code": "AC19127100",
+      "status": "abstract_review",
+      "pmids": [
+        "28663159"
+      ],
+      "basis": "MEN1 青少年病例有胰島素瘤，無藥對比較。",
+      "next_step": "查確定劑量的人體代謝刺激試驗。"
+    },
+    "unnamed_antibiotic": {
+      "code": "AC49339321",
+      "status": "abstract_review",
+      "pmids": [
+        "3902374"
+      ],
+      "basis": "20 人中 5 人單用，15 人併另一抗生素，摘要未列藥名及分層反應。",
+      "next_step": "核對原表的抗生素名稱、途徑及分層。"
+    },
+    "patch_panel": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "38038148",
+        "30977136",
+        "12890102",
+        "18759876",
+        "19069359",
+        "9034686",
+        "2976753"
+      ],
+      "basis": "接觸過敏原調查、貼布試驗或陽性結果評分，未分離兩藥同服或塗用的效應。",
+      "next_step": "查用藥對照，不以共同致敏計分。"
+    },
+    "patch_case": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "1401492"
+      ],
+      "basis": "單一外用病例的貼布測試對 methylprednisolone 陽性，fradiomycin 陰性。",
+      "next_step": "不可從個案推定交互作用或安全。"
+    },
+    "claims_controls": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "29188591"
+      ],
+      "basis": "日本眼膏處方資料，以抗生素類和類固醇類為比較組，需依表一核對實際成分。",
+      "next_step": "分清處方、給藥及診斷，追對應單方。"
+    },
+    "animal_probe": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "2238664"
+      ],
+      "basis": "尿中 PABA 變化來自大鼠，另合併多種抗生素。",
+      "next_step": "尋找具名鹽型的人體吸收探針試驗。"
+    },
+    "canine": {
+      "code": "BC09146100",
+      "status": "abstract_review",
+      "pmids": [
+        "29775768"
+      ],
+      "basis": "膠瘤組織濃度來自八隻犬，非人體給藥。",
+      "next_step": "追人體同時給藥及採血。"
+    },
+    "letter": {
+      "code": "BC09146100",
+      "status": "retrieve_text",
+      "pmids": [
+        "29170253"
+      ],
+      "basis": "無摘要的通信，標題為 crossover 校正的存活分析，不能從題名認定共同給藥。",
+      "next_step": "查合法全文及附錄，先確認轉組時間。"
+    },
+    "service": {
+      "code": "X000014238",
+      "status": "abstract_review",
+      "pmids": [
+        "43189996"
+      ],
+      "basis": "兒童醫院晚班藥師工作量研究，藥名列於服務紀錄。",
+      "next_step": "改查實際配對給藥及藥效量測。"
+    },
+    "separate_cases": {
+      "code": "AC336641G0",
+      "status": "abstract_review",
+      "pmids": [
+        "9542685",
+        "2354895"
+      ],
+      "basis": "病例按不同藥物或病因分類，不能把 trazodone 與 papaverine 併成藥對。",
+      "next_step": "查共同暴露紀錄和對照研究。"
+    },
+    "placebo_single": {
+      "code": "AC336641G0",
+      "status": "abstract_review",
+      "pmids": [
+        "9315494"
+      ],
+      "basis": "口服 trazodone 150 mg/day 對安慰劑。",
+      "next_step": "核對鹽型及實際合用組。"
+    },
+    "placebo_dual": {
+      "code": "AC336641G0",
+      "status": "abstract_review",
+      "pmids": [
+        "7974947"
+      ],
+      "basis": "63 人進入、55 人完成。yohimbine 加 trazodone 與安慰劑比較，缺單方臂。",
+      "next_step": "追完整給藥資料及含單方的其他研究。"
+    },
+    "ex_vivo": {
+      "code": "BC28575351",
+      "status": "abstract_review",
+      "pmids": [
+        "10748911"
+      ],
+      "basis": "離體疥蟲對藥物的反應。",
+      "next_step": "查受試者層級的治療比較。"
+    },
+    "alternatives": {
+      "code": "BC28575351",
+      "status": "abstract_review",
+      "pmids": [
+        "8308344"
+      ],
+      "basis": "16 人使用硫磺或 permethrin 的療程描述，無可分離的共同用藥效應。",
+      "next_step": "追獨立合用對照。"
+    }
+  }
+}

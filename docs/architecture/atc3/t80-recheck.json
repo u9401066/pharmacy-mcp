@@ -1,0 +1,445 @@
+{
+  "decisions": {
+    "multidrug": {
+      "code": "AC19127100",
+      "status": "abstract_review",
+      "pmids": [
+        "29070131"
+      ],
+      "basis": "再生不良性貧血合用 stanozolol、mycophenolate mofetil、中藥與骨內輸注，療效屬整個療程。",
+      "next_step": "查有無控制其他治療的獨立比較。"
+    },
+    "insulinoma": {
+      "code": "AC19127100",
+      "status": "abstract_review",
+      "pmids": [
+        "28663159"
+      ],
+      "basis": "MEN1 青少年病例有胰島素瘤，無藥對比較。",
+      "next_step": "查確定劑量的人體代謝刺激試驗。"
+    },
+    "unnamed_antibiotic": {
+      "code": "AC49339321",
+      "status": "abstract_review",
+      "pmids": [
+        "3902374"
+      ],
+      "basis": "20 人中 5 人單用，15 人併另一抗生素，摘要未列藥名及分層反應。",
+      "next_step": "核對原表的抗生素名稱、途徑及分層。"
+    },
+    "patch_panel": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "38038148",
+        "30977136",
+        "12890102",
+        "18759876",
+        "19069359",
+        "9034686",
+        "2976753"
+      ],
+      "basis": "接觸過敏原調查、貼布試驗或陽性結果評分，未分離兩藥同服或塗用的效應。",
+      "next_step": "查用藥對照，不以共同致敏計分。"
+    },
+    "patch_case": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "1401492"
+      ],
+      "basis": "單一外用病例的貼布測試對 methylprednisolone 陽性，fradiomycin 陰性。",
+      "next_step": "不可從個案推定交互作用或安全。"
+    },
+    "claims_controls": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "29188591"
+      ],
+      "basis": "日本眼膏處方資料，以抗生素類和類固醇類為比較組，需依表一核對實際成分。",
+      "next_step": "分清處方、給藥及診斷，追對應單方。"
+    },
+    "animal_probe": {
+      "code": "AC11518100",
+      "status": "abstract_review",
+      "pmids": [
+        "2238664"
+      ],
+      "basis": "尿中 PABA 變化來自大鼠，另合併多種抗生素。",
+      "next_step": "尋找具名鹽型的人體吸收探針試驗。"
+    },
+    "canine": {
+      "code": "BC09146100",
+      "status": "abstract_review",
+      "pmids": [
+        "29775768"
+      ],
+      "basis": "膠瘤組織濃度來自八隻犬，非人體給藥。",
+      "next_step": "追人體同時給藥及採血。"
+    },
+    "letter": {
+      "code": "BC09146100",
+      "status": "retrieve_text",
+      "pmids": [
+        "29170253"
+      ],
+      "basis": "無摘要的通信，標題為 crossover 校正的存活分析，不能從題名認定共同給藥。",
+      "next_step": "查合法全文及附錄，先確認轉組時間。"
+    },
+    "service": {
+      "code": "X000014238",
+      "status": "abstract_review",
+      "pmids": [
+        "43189996"
+      ],
+      "basis": "兒童醫院晚班藥師工作量研究，藥名列於服務紀錄。",
+      "next_step": "改查實際配對給藥及藥效量測。"
+    },
+    "separate_cases": {
+      "code": "AC336641G0",
+      "status": "abstract_review",
+      "pmids": [
+        "9542685",
+        "2354895"
+      ],
+      "basis": "病例按不同藥物或病因分類，不能把 trazodone 與 papaverine 併成藥對。",
+      "next_step": "查共同暴露紀錄和對照研究。"
+    },
+    "placebo_single": {
+      "code": "AC336641G0",
+      "status": "abstract_review",
+      "pmids": [
+        "9315494"
+      ],
+      "basis": "口服 trazodone 150 mg/day 對安慰劑。",
+      "next_step": "核對鹽型及實際合用組。"
+    },
+    "placebo_dual": {
+      "code": "AC336641G0",
+      "status": "abstract_review",
+      "pmids": [
+        "7974947"
+      ],
+      "basis": "63 人進入、55 人完成。yohimbine 加 trazodone 與安慰劑比較，缺單方臂。",
+      "next_step": "追完整給藥資料及含單方的其他研究。"
+    },
+    "ex_vivo": {
+      "code": "BC28575351",
+      "status": "abstract_review",
+      "pmids": [
+        "10748911"
+      ],
+      "basis": "離體疥蟲對藥物的反應。",
+      "next_step": "查受試者層級的治療比較。"
+    },
+    "alternatives": {
+      "code": "BC28575351",
+      "status": "abstract_review",
+      "pmids": [
+        "8308344"
+      ],
+      "basis": "16 人使用硫磺或 permethrin 的療程描述，無可分離的共同用藥效應。",
+      "next_step": "追獨立合用對照。"
+    }
+  },
+  "new_code_pmids": 22,
+  "scope": "search_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t80-one-short.json": "5a527378ce1b921d05023512f2b01a428a3d1cae1afbd51b374014cf9389a842",
+    "t80-receipts.json": "20b445b8a3284e8c34345608b1f3dac7f257acf4e3808a0139e5355c6ebc7141",
+    "t80-preflight.json": "6c1d610918fc328342a2431aa708a409eca21354ec4acdd34226b7109c9bb220",
+    "t80-notes.json": "1d67f69b8b41879b1a9b5f74b3ae5486a8397af75a0c5d9df1ce259ee487e6f2"
+  },
+  "through": "20270101-t78b",
+  "distinct": 231,
+  "page_hits": 231,
+  "new": 22,
+  "additional_after_split": {},
+  "records": {
+    "AC19127100": {
+      "pages": [
+        "t80-st"
+      ],
+      "read": [
+        "4003344",
+        "29070131",
+        "28663159"
+      ],
+      "basis": "4003344 單一患者按血栓暴露另給 heparin、必要時加 AT-III。",
+      "next_step": "追獨立介入組及測量時序。",
+      "seat": "A14A-1",
+      "distinct": 8,
+      "held": [],
+      "new_pmids": [
+        "28663159",
+        "29070131"
+      ],
+      "read_sha256": {
+        "4003344": "8fd6de135a4cb8f0956052ebc093f763f1b883253aa79c983ba33189bec33671",
+        "29070131": "47f92d383af15a5288c783eacc35c2515a9b98d1674118dc027eb62ac3d9c918",
+        "28663159": "331254ee63ffffeb1e7d747630295cd56cb7f51dcb6d981b522128c822d36290"
+      },
+      "decisions": {
+        "29070131": "multidrug",
+        "28663159": "insulinoma"
+      }
+    },
+    "AC46166100": {
+      "pages": [
+        "t80-fe"
+      ],
+      "read": [
+        "472964",
+        "8226711"
+      ],
+      "basis": "472964 有動物及人體資料，8226711 針對捐血者，硫酸亞鐵為比較製劑。",
+      "next_step": "核對相同鐵劑有無同步用藥的吸收量，不能以另一種鐵當夥伴。",
+      "seat": "B03A-1",
+      "distinct": 25,
+      "held": [],
+      "new_pmids": [],
+      "read_sha256": {
+        "472964": "e4c1863b309bde208868427ea184f116a888c0a832f16814b1cb741a45689bac",
+        "8226711": "eba8e801bcabd4ca35302857deb6082299852f13526336bdb242cb80218622a3"
+      }
+    },
+    "AC49339321": {
+      "pages": [
+        "t80y-fu"
+      ],
+      "read": [
+        "3903779",
+        "6719973",
+        "3902374"
+      ],
+      "basis": "3903779 左右側比較 steroid 單方與複方。6719973 只有 fusidic acid 單用與加 steroid 的摘要資訊。",
+      "next_step": "追齊兩種單方與複方，保留 rifampin 及 diltiazem 爭議。",
+      "seat": "D06A-1",
+      "distinct": 19,
+      "held": [],
+      "new_pmids": [
+        "3902374"
+      ],
+      "read_sha256": {
+        "3903779": "a528f003f2773726b5a925e76640f0fba0f846a3d7d2df4cbcfaf807169e8f38",
+        "6719973": "a1055dcdef767cbe2e97e32b4f3606821afbe6b028406e454e37739b613280b0",
+        "3902374": "dcb5c0d41118e254b9d258128747a48239713ac8e14434ab394a26df2186160b"
+      },
+      "decisions": {
+        "3902374": "unnamed_antibiotic"
+      }
+    },
+    "AC11518100": {
+      "pages": [
+        "t80-ne"
+      ],
+      "read": [
+        "38038148",
+        "30977136",
+        "12890102",
+        "18759876",
+        "19069359",
+        "9034686",
+        "2976753",
+        "1401492",
+        "29188591",
+        "2238664"
+      ],
+      "basis": "貼布試驗陽性或不同複方的處方紀錄不能證實共同暴露的因果效應。",
+      "next_step": "先核對 fradiomycin 與鹽型，再追同一成分單用對照。",
+      "seat": "J01G-3",
+      "distinct": 24,
+      "held": [],
+      "new_pmids": [
+        "12890102",
+        "1401492",
+        "18759876",
+        "19069359",
+        "2238664",
+        "29188591",
+        "2976753",
+        "30977136",
+        "38038148",
+        "9034686"
+      ],
+      "read_sha256": {
+        "38038148": "393077ab754a62acaf6d38e05e7b8a0753563e04aa2816f0c399dc29fb4cf0f0",
+        "30977136": "a0f9d7f08432c59ff006822890116fb9d08dc07d1825f7af92469d21c817728e",
+        "12890102": "9c5f3caa33e03c702ac184c9ba2ee4a4962cacb5658b0ba5ed40b442c8b6f4f9",
+        "18759876": "3a8131a9a20bcd67d872d6d4a0475a7af5a651d9d4873045a8f6b6a02267165a",
+        "19069359": "0724b76ac9aa8f745a60d799ff6d9653a697ab56d5d2a76f0c198994d1a11e2a",
+        "9034686": "892cfd1653f2dae9d5035fac57d61ecaadaec40e911b65e916dd08b6620cc0fc",
+        "2976753": "bd2fb1658406f6d0b5f86a0708f88f97f5dfd4a9f4f7335c7360cf362f6f797a",
+        "1401492": "81eea99669481fcf0532e78b8010cac647bee36bad10f28b4582560dee5e4ac0",
+        "29188591": "42ff1fd07131b6059ee7097e6bb446626ca6482987e6d857dc871eaea8ced9ca",
+        "2238664": "8f541d1338385eebf7c6d94a3406ceff8215e71d5408ec00dcbd36c24c479f27"
+      },
+      "decisions": {
+        "38038148": "patch_panel",
+        "30977136": "patch_panel",
+        "12890102": "patch_panel",
+        "18759876": "patch_panel",
+        "19069359": "patch_panel",
+        "9034686": "patch_panel",
+        "2976753": "patch_panel",
+        "1401492": "patch_case",
+        "29188591": "claims_controls",
+        "2238664": "animal_probe"
+      }
+    },
+    "BC09146100": {
+      "pages": [
+        "t80x-cl"
+      ],
+      "read": [
+        "32305093",
+        "29775768"
+      ],
+      "basis": "比較不同療程，未分離 chlorambucil 的合用效應。",
+      "next_step": "查獨立單藥參考臂及藥動終點。",
+      "seat": "L01A-2",
+      "distinct": 38,
+      "held": [],
+      "new_pmids": [
+        "29170253",
+        "29775768"
+      ],
+      "read_sha256": {
+        "32305093": "cd279e403d3a734828f46cb42e6561ade56f6655f18861fab44c31a9ef71121e",
+        "29775768": "90cc21402addbb37b49823a3656c828a08b5e2048fa52ea5be53174d41c8c7db"
+      },
+      "decisions": {
+        "29775768": "canine",
+        "29170253": "letter"
+      }
+    },
+    "X000014238": {
+      "pages": [
+        "t80x-da"
+      ],
+      "read": [
+        "15105208",
+        "40894163",
+        "43189996"
+      ],
+      "basis": "15105208 比較寒顫閾值與對照日，40894163 為 medRxiv 預印本，分開保留。",
+      "next_step": "追 NCT04134845 正式論文、誘發方式及是否有藥物對照。",
+      "seat": "M03C-1",
+      "distinct": 19,
+      "held": [],
+      "new_pmids": [
+        "43189996"
+      ],
+      "read_sha256": {
+        "15105208": "cf1f2064321d80ed360f2fbf81ca4ae0b6f07b362ebd5e0b2daf0ebbd4e5138e",
+        "40894163": "b7734f1c83703faeb120638f6f5fe45aa86d3747c91a6467daa12a13b984c7dc",
+        "43189996": "f69885ef2cda8b6b8e931d53da9dcce64f332041e0be6ce45b763186869a372d"
+      },
+      "decisions": {
+        "43189996": "service"
+      }
+    },
+    "VC00075153": {
+      "pages": [
+        "t80-ri",
+        "t80x-ri"
+      ],
+      "read": [
+        "34347881"
+      ],
+      "basis": "首頁零命中。擴展後 midazolam 暴露比 1.11 已收，兒童 1.09 至 1.18 為模型外推。",
+      "next_step": "查另一藥的實測暴露。勿將兒童外推當成新夥伴。",
+      "seat": "M09A-2",
+      "distinct": 21,
+      "held": [],
+      "new_pmids": [],
+      "read_sha256": {
+        "34347881": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec"
+      }
+    },
+    "AC336641G0": {
+      "pages": [
+        "t80-tr"
+      ],
+      "read": [
+        "9542685",
+        "2354895",
+        "9315494",
+        "7974947"
+      ],
+      "basis": "勃起功能研究須核對鹽型、共同給藥及單方對照。",
+      "next_step": "查 hydrochloride 製劑及兩種單方組。",
+      "seat": "N06A-1",
+      "distinct": 13,
+      "held": [],
+      "new_pmids": [
+        "2354895",
+        "7974947",
+        "9315494",
+        "9542685"
+      ],
+      "read_sha256": {
+        "9542685": "5242cb643a7340468fdbf9b7207dc40f55dd0c87f5389b80006ff61d1c460014",
+        "2354895": "8847435824b7432fccff8f454de96c1ad6e63bace3a373a887f314697b0b6692",
+        "9315494": "1c5bc8ddeb3ccbd82bcf64620bd2bd7269ad591a044e4a15c47f58200c58de81",
+        "7974947": "2d737dd390eb29e5a2a4efcf2a93dde353b57b07cd964870f29b48687ba8478a"
+      },
+      "decisions": {
+        "9542685": "separate_cases",
+        "2354895": "separate_cases",
+        "9315494": "placebo_single",
+        "7974947": "placebo_dual"
+      }
+    },
+    "BC28575351": {
+      "pages": [
+        "t80y-pe"
+      ],
+      "read": [
+        "41219692",
+        "10748911",
+        "8308344"
+      ],
+      "basis": "觀察性 permethrin 加 ivermectin 與單用比較，已收同名夥伴。",
+      "next_step": "核對不良事件人數、比率與事件總數，保留 co-trimoxazole 爭議。",
+      "seat": "P03A-1",
+      "distinct": 26,
+      "held": [],
+      "new_pmids": [
+        "10748911",
+        "8308344"
+      ],
+      "read_sha256": {
+        "41219692": "31f2afcecf9eb9f5256094bef4c0f2e57879cb7ac11b29aa91611b3a3a830fd3",
+        "10748911": "5b1567e3d4891a3006b2cf8f602b12e995ba8050327fd29b521eaeca3f835c44",
+        "8308344": "c4b0b56b5463eec55956aa6620fae015a2cb672c8ce6f0f8c5ab4e5847a75861"
+      },
+      "decisions": {
+        "10748911": "ex_vivo",
+        "8308344": "alternatives"
+      }
+    },
+    "AC46403100": {
+      "pages": [
+        "t80x-no"
+      ],
+      "read": [
+        "16109080",
+        "20668444"
+      ],
+      "basis": "16109080 描述 ACE 抑制劑引起的咳嗽，摘要未指明個別抑制劑。20668444 的兩個具名人體探針已收。",
+      "next_step": "追完整方法與各探針結果，不能從動物試驗代填人體 ACE 抑制劑。",
+      "seat": "R05D-2",
+      "distinct": 38,
+      "held": [],
+      "new_pmids": [],
+      "read_sha256": {
+        "16109080": "3d1bf77a8a5b4dbe66ecc0ccf27b6f265333410b10209cf3acf2ed46a5553537",
+        "20668444": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c"
+      }
+    }
+  }
+}

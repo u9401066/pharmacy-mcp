@@ -1,0 +1,128 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "t80-tr": "520b35030727db14d2c66def60d23335f0017ce9d5caa6305400defe34c1dd16",
+    "t80-st": "7e7d2b97778fea35a51e66a37cee4162b6d958b48083d3d2e43d0710fc2fdbab",
+    "t80-ne": "4a1168d4eeb4e8656d8126f6f1be9799bc9b82456a274f652f8c0dae659f5fc4",
+    "t80-fe": "8169d30047d1c9c7726d5b2a3b33b215839b4ec056680bda1730757edce969ab",
+    "t80-ri": "12f50ec6fe99faed5316f386a705013bbf3cb5597612bfaa66ca4ff4cfb7a65d",
+    "t80x-no": "13031a56d1ffa582c8d82428e125c332de0a1b2776fa550c3dc67e7df85be7c5",
+    "t80x-cl": "3bdbf7873380a6026c2a7023ecaffb963d97f4511c2fc475b8319177db5fe9ec",
+    "t80x-da": "80f6170d885e6bb37292d46360e97ae3ffb07ed08112f26c5ea08583b4a63796",
+    "t80x-ri": "1df5161cec2cc6c21d88ccaae7fd6ffb0f02650a4f37901d141e9e9595a0ff8f",
+    "t80y-pe": "4571dc5b83316ac19f041c363dfc8961ca748a1a4d9ea3330855dbb320511413",
+    "t80y-fu": "94c87fea3ae5d50138994818e4a36adc8555be42dbce5c776a30fe7d1f5f1987"
+  },
+  "excluded": {
+    "t80-no": {
+      "id": "t80-no",
+      "q": "(noscapine[tiab] OR narcotine[tiab] OR noskapin[tiab] OR noscapin[tiab] OR noscapan[tiab] OR noscapinum[tiab]) AND (cough challenge[tiab] OR cough suppression[tiab] OR induced cough[tiab] OR converting enzyme[tiab] OR warfarin[tiab] OR acenocoumarol[tiab] OR coumarins[tiab] OR vitamin k antagonists[tiab] OR probe drug[tiab] OR phenotype[tiab] OR cough threshold[tiab] OR induced bronchoconstriction[tiab] OR cough reflex[tiab] OR induced coughing[tiab] OR depression of respiration[tiab] OR potentiation[tiab] OR antagonized by[tiab] OR response to codeine[tiab] OR combined with[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "5fdf7262212cfc9c4d8dc9990a38f193c66882d603e40c9b9f9a20a486e7f3d6",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'noskapin'; that clause matched nothing.",
+        "PubMed did not find term 'noscapin'; that clause matched nothing.",
+        "PubMed did not find term 'noscapan'; that clause matched nothing.",
+        "PubMed did not find term 'noscapinum'; that clause matched nothing.",
+        "PubMed did not find term 'by'; that clause matched nothing.",
+        "PubMed ignored 'to' (stopword)."
+      ],
+      "returned": 26,
+      "total": 26,
+      "replacement": "t80x-no"
+    },
+    "t80-cl": {
+      "id": "t80-cl",
+      "q": "(chlorambucil[tiab] OR leukeran[tiab] OR chlorbutin[tiab] OR chloraminophene[tiab] OR chlorambucilum[tiab]) AND (cross over[tiab] OR drug disposition[tiab] OR plasma elimination[tiab] OR drug levels[tiab] OR metabolite levels[tiab] OR pharmacokinetic interaction[tiab] OR crossover[tiab] OR interaction effect[tiab] OR metabolic clearance[tiab] OR plasma half life[tiab] OR absorption of chlorambucil[tiab] OR synergistic action[tiab] OR randomised factorial[tiab] OR monotherapy groups[tiab] OR as single agents[tiab] OR each alone[tiab] OR as monotherapies[tiab] OR combined or alone[tiab] OR combined and alone[tiab] OR single agents and in combination[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "46847d60c312df16b549875fbc11656ba8a741128e50660867265dfc41341442",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed ignored 'of' (stopword).",
+        "PubMed ignored 'as' (stopword).",
+        "PubMed ignored 'each' (stopword).",
+        "PubMed ignored 'and' (stopword)."
+      ],
+      "returned": 100,
+      "total": 974,
+      "replacement": "t80x-cl"
+    },
+    "t80-da": {
+      "id": "t80-da",
+      "q": "(dantrolene[tiab] OR dantrium[tiab] OR dantrolen[tiab] OR dantrolene sodium[tiab] OR ryanodex[tiab]) AND (meperidine[tiab] OR pethidine[tiab] OR morphine[tiab] OR pressor response[tiab] OR clonidine[tiab] OR agonist challenge[tiab] OR ergometric[tiab] OR induced hyperthermia[tiab] OR hypothermia[tiab] OR sodium nitroprusside[tiab] OR muscle twitch[tiab] OR response to stimulation[tiab] OR threshold for shivering[tiab] OR exercise challenge[tiab] OR 4-aminopyridine[tiab] OR neostigmine[tiab] OR edrophonium[tiab] OR diazepam pretreatment[tiab] OR muscle relaxants[tiab] OR rocuronium[tiab] OR atracurium[tiab] OR vecuronium[tiab] OR pancuronium[tiab] OR rapacuronium[tiab] OR priming dose[tiab] OR vecuronium bromide[tiab] OR acetaminophen[tiab] OR paracetamol[tiab] OR chlorzoxazone[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "f2314e7a7a80722230830dfc1c5dfb094a41150d23ba5c353cdd6848100dda85",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed ignored 'for' (stopword)."
+      ],
+      "returned": 99,
+      "total": 117,
+      "replacement": "t80x-da"
+    },
+    "t80-pe": {
+      "id": "t80-pe",
+      "q": "(permethrin[tiab] OR permetrin[tiab] OR permethrine[tiab]) AND (plus ivermectin[tiab] OR and sulfur[tiab] OR sulphur ointment[tiab] OR permethrin alone[tiab] OR permethrin monotherapy[tiab] OR co-treatment[tiab] OR combined regimen[tiab] OR oral therapy[tiab] OR combination regimen[tiab] OR oral ivermectin and topical permethrin[tiab] OR combined use[tiab] OR in addition to[tiab] OR antibiotics[tiab] OR sulfamethoxazole[tiab] OR azithromycin[tiab] OR benzyl benzoate[tiab] OR topical ivermectin[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "98524a05c1c5fdf784734a90a02c19095820754ec3a71bc292f1d587b737a013",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed ignored 'and' (stopword)."
+      ],
+      "returned": 100,
+      "total": 166,
+      "replacement": "t80y-pe"
+    },
+    "t80-fu": {
+      "id": "t80-fu",
+      "q": "(fusidic acid[tiab] OR fusidin[tiab] OR fucidin[tiab]) AND (corticosteroid alone[tiab] OR alone and combined[tiab] OR each component[tiab] OR separately and together[tiab] OR hydrocortisone alone[tiab] OR betamethasone alone[tiab] OR fusidic acid alone[tiab] OR fusidic acid monotherapy[tiab] OR each drug alone[tiab] OR as monotherapy and[tiab] OR given separately[tiab] OR alone and together[tiab] OR combined effect[tiab] OR additive effect[tiab] OR combination cream[tiab] OR in combination and separately[tiab] OR topical antibiotic alone[tiab] OR fixed dose combination[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "a450043c52b7f959ced18a1cf0c3a49ebc06046fbd32579599f15ff6fb848fff",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed ignored 'each' (stopword).",
+        "PubMed ignored 'in' (stopword).",
+        "PubMed ignored 'and' (stopword)."
+      ],
+      "returned": 19,
+      "total": 19,
+      "replacement": "t80y-fu"
+    },
+    "t80x-pe": {
+      "id": "t80x-pe",
+      "q": "permethrin[tiab] AND (scabies[tiab] OR pediculosis[tiab] OR head lice[tiab]) AND (combined[tiab] OR \"benzyl benzoate\"[tiab] OR \"permethrin alone\"[tiab] OR \"combination therapy\"[tiab] OR sulfur[tiab] OR \"concomitant\"[tiab]) AND (clinical trial[pt] OR comparative study[pt] OR randomized[tiab] OR randomised[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "11a071030a44a41ee1010cce90ce17dd03199ade54a2b6d33c77f69eda68b20e",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find quoted phrase \"permethrin alone\"[tiab]; that clause matched nothing."
+      ],
+      "returned": 26,
+      "total": 26,
+      "replacement": "t80y-pe"
+    },
+    "t80x-fu": {
+      "id": "t80x-fu",
+      "q": "\"fusidic acid\"[tiab] AND (\"hydrocortisone alone\"[tiab] OR \"betamethasone alone\"[tiab] OR \"fusidic acid alone\"[tiab] OR \"combination cream\"[tiab] OR \"topical antibiotic alone\"[tiab] OR \"monotherapy combination\"[Title/Abstract:~5] OR \"alone combined\"[Title/Abstract:~4] OR \"alone together\"[Title/Abstract:~4] OR \"alone separately\"[Title/Abstract:~5]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "5d151c8603a47f51f8aabef200ac8f8e24ab2b6b079db6d3faf4ed439d23b930",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find quoted phrase \"hydrocortisone alone\"[tiab]; that clause matched nothing.",
+        "PubMed did not find quoted phrase \"fusidic acid alone\"[tiab]; that clause matched nothing.",
+        "PubMed did not find quoted phrase \"topical antibiotic alone\"[tiab]; that clause matched nothing."
+      ],
+      "returned": 4,
+      "total": 4,
+      "replacement": "t80y-fu"
+    }
+  }
+}

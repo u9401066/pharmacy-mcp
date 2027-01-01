@@ -4533,3 +4533,20 @@ PYTHONPATH=src python scripts/atc3_conflict_review.py .cache/atc3 "$d/sweep-114-
 [9241098](https://pubmed.ncbi.nlm.nih.gov/9241098/) 的 C07A-0 只收摘要前綴，MeSH 也有差異。s25-phenylephrine-vaso、t78-acid 和 t78-hand 的完整摘要相同。這是收件格式差異，無從認定研究結論矛盾。仍須查原文的研究用藥、順序及終點。保留隔離，不以多數決放行。
 
 若同一 PMID 同時有多種異動，依序列新增或消失、版本集合改變、判讀改變、收件來源改變。每列保留前後的判讀與來源。原本隔離的項目從新版消失也要追查，不能據此自動解決。
+
+## t80
+
+[凍結十席](architecture/atc3/t80-one-short.json)逐碼再查，涵蓋 stanozolol、iron hydroxide polymaltose complex、fusidic acid、neomycin sulfate、chlorambucil、dantrolene、risdiplam、trazodone hydrochloride、permethrin 與 noscapine。[七頁有檢索警示](architecture/atc3/t80-intake.json)，改查精確詞與鄰近詞並保留原警示。[11 頁有效收件](architecture/atc3/t80-receipts.json)含一次零命中，經[歷史核對](architecture/atc3/t80-preflight.json)共 231 篇，209 篇曾收件。新增 22 篇逐碼記錄原因和下一步，21 篇有可核對的摘要。這十席仍各有兩位計分夥伴，總計 316/459。
+
+- [7974947](https://pubmed.ncbi.nlm.nih.gov/7974947/) 的 63 人中 55 人完成。yohimbine 加 trazodone 比較安慰劑，缺兩種單方對照，鹽型也待核。
+- [3902374](https://pubmed.ncbi.nlm.nih.gov/3902374/) 有 5 人單用 fusidic acid，15 人合併其他抗生素。摘要未明列夥伴與分層反應。
+- [29170253](https://pubmed.ncbi.nlm.nih.gov/29170253/) 通信無摘要。Europe PMC 取文失敗，NCBI PMC6058772 XML 僅提供前置資料。取得合法全文後先查轉組時序，不從題名推算合用。
+- [40894163](https://pubmed.ncbi.nlm.nih.gov/40894163/) 是先前收件的預印本。需追正式論文及 NCT04134845 的誘發方式。不能把靜脈給藥後的反應視為兩藥交互作用。
+
+[閱讀筆記](architecture/atc3/t80-notes.json)提供 `decisions` 時，每個新 PMID 在每個相關健保碼都須恰有一次處置。隔離、缺摘要及已讀摘要不可互換。重複收件仍可重讀，不能充作新增。重播[逐席差異](architecture/atc3/t80-recheck.json)須有同版原始快取。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/ddi_update.py replay-intake .cache/atc3/hits "$d/t80-intake.json" "$d/t80-receipts.json"
+PYTHONPATH=src python scripts/atc3_gap_recheck.py .cache/atc3 "$d/t80-one-short.json" "$d/t80-receipts.json" "$d/t80-preflight.json" "$d/t80-notes.json"
+```

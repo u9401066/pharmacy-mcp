@@ -31,6 +31,45 @@ def split_ids(pages, parent, windows):
     return ids
 
 
+def adjudicate_new(gate, tasks, groups):
+    """Require one explicit disposition per new PMID and per affected code."""
+    expected = {
+        (code, pid) for code, task in tasks.items() for pid in task["new_pmids"]
+    }
+    seen = set()
+    for label, group in groups.items():
+        task = tasks.get(group["code"])
+        if (
+            not task
+            or not label.strip()
+            or not group["pmids"]
+            or not group["basis"].strip()
+            or not group["next_step"].strip()
+        ):
+            raise ValueError("Missing decision or code")
+        for pid in group["pmids"]:
+            key = group["code"], pid
+            if key not in expected or key in seen:
+                raise ValueError("Unknown or repeated decision")
+            seen.add(key)
+            row = gate["records"][pid]
+            status = (
+                "hold"
+                if row["holds"]
+                else "retrieve_text"
+                if not row["abstract_sha256"]
+                else "abstract_review"
+            )
+            if status != group["status"] or (status == "abstract_review") != (
+                pid in task["read_sha256"]
+            ):
+                raise ValueError("Decision not supported by capture")
+            task.setdefault("decisions", {})[pid] = label
+    if expected != seen:
+        raise ValueError("Missing new PMID")
+    return {"decisions": groups, "new_code_pmids": len(expected)}
+
+
 def report(cache, gaps, receipts, preflight, notes):
     source = read(gaps)
     batch = source["through"].split("-", 1)[1]
@@ -66,7 +105,8 @@ def report(cache, gaps, receipts, preflight, notes):
             raise ValueError("Split windows must stay together")
         ids = {p for k in keys for p in pages[k]["pmids"]}
         if (
-            not row["basis"].strip()
+            "decisions" in row
+            or not row["basis"].strip()
             or not row["next_step"].strip()
             or not set(row["read"]) <= ids
         ):
@@ -81,8 +121,12 @@ def report(cache, gaps, receipts, preflight, notes):
         ):
             raise ValueError("Unbound study access")
         held = sorted(pid for pid in ids if gate["records"][pid]["holds"])
-        if set(held) & set(row["read"]):
-            raise ValueError("Quarantined study")
+        if (
+            len(row["read"]) != len(set(row["read"]))
+            or any(not gate["records"][pid]["abstract_sha256"] for pid in row["read"])
+            or set(held) & set(row["read"])
+        ):
+            raise ValueError("Quarantined, repeated or missing abstract")
         tasks[code] = {
             **row,
             "seat": source["records"][code]["seat"],
@@ -97,7 +141,13 @@ def report(cache, gaps, receipts, preflight, notes):
         }
     if all_ids != gate["records"].keys():
         raise ValueError("Different study cohort")
+    extra_review = (
+        adjudicate_new(gate, tasks, review["decisions"])
+        if "decisions" in review
+        else {}
+    )
     return {
+        **extra_review,
         "scope": "search_review_only",
         "credit": False,
         "clinical_transfer": False,
