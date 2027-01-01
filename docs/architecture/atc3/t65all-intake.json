@@ -1,0 +1,40 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "t65-pi-gel": "73afaf7d8814754c35269397496fc6bc018b8632841366993178617948b3f8fe",
+    "t65-pi-ant": "cbcdb89da64934569ee8a1f1f6542cf1c662df564105253a18fa9e4d7c6563d8",
+    "t65-pi-steroid": "aa18e49c3a22c96ebf5dd1888ce91a6c506dfda390e6d25af74497b46317792d",
+    "t65-eye-hpmc": "a84bef1381cb6732f087211955d389b923cc64f1f4091b320c89456dd86f854e",
+    "t65-eye-bak": "b2b0e6262c1267b013595f15b514a109fb5aa66fa65d2113be512aba2618f36a",
+    "t65x-prov": "0fe50c9ccaed1464411cb3c59ece8ee9788c7df1d5ff5e754c4736e294937976",
+    "t65y-dex": "ee89484738e1d6bb5840707c88547166a848fc17f772ed8856826b3f614a7a68"
+  },
+  "excluded": {
+    "t65-anti-h1": {
+      "id": "t65-anti-h1",
+      "q": "(levocetirizine-dihydrochloride[tiab] OR dexchlorpheniramine-maleate[tiab] OR emedastine-difumarate[tiab] OR dextrochlorpheniramine-maleate[tiab] OR chlorpheniramine-d[tiab]) AND (histamine[tiab] OR methacholine[tiab] OR flare[tiab] OR wheal[tiab] OR provocation[tiab] OR psychomotor[tiab] OR ethanol[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "ed5292da624e440537cffbb37b9b99a9090b3aeb27396e771d653dfc67b88143",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'chlorpheniramine-d'; that clause matched nothing."
+      ],
+      "returned": 18,
+      "total": 18
+    },
+    "t65x-dex": {
+      "id": "t65x-dex",
+      "q": "(dexchlorpheniramine[tiab] OR dexchlorphenamine[tiab] OR polaramine[tiab]) AND (challenge[tiab] OR induced[tiab] OR alcohol[tiab] OR induced[tiab] OR interaction*[tiab] OR pretreat*[tiab] OR psychomotor[tiab] OR potentiation[tiab] OR provocation[tiab] OR histamine[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "c8fee80a08dd139d2b32e4bc4415800c93fa08c0d3bfdc94a4b40a297610b4ed",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'dexchlorphenamine'; that clause matched nothing."
+      ],
+      "returned": 35,
+      "total": 35
+    }
+  }
+}

@@ -127,3 +127,66 @@ def test_t61_retracted_trial_and_failed_fulltext_stay_out():
                 )
                 == report
             )
+
+
+def test_mixed_trial_retains_lab_flag_and_requires_manual_review():
+    text = "In vitro results differed. Patients in a crossover trial received an AMP challenge. PC(20) increased."
+    item = {"abstract": text, "publication_types": ["Randomized Controlled Trial"]}
+    assert M["locate"](item) is None
+    result = M["mixed_trial"](item)
+    assert [text[a:b] for a, b in result["experiment"]] == ["In vitro"]
+    assert not M["mixed_trial"]({**item, "publication_types": ["Journal Article"]})
+    assert not M["mixed_trial"](
+        {**item, "publication_types": ["Clinical Trial", "Retracted Publication"]}
+    )
+    assert not M["mixed_trial"]({**item, "abstract": text.replace("Patients", "Mice")})
+    row = {
+        "current": ["mixed"],
+        "action": "check_species",
+        "abstract_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "holds": ["correction"],
+    }
+    gate = {
+        "scope": "preflight_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": "test",
+        "records": {"9": row},
+    }
+    assert M["select"]({"9": item}, gate, mixed=True)["counts"] == {"held": 1}
+
+
+def test_t65_human_challenge_survives_only_as_a_reading_lead():
+    path = D / "t65all-preflight.json"
+    gate = read(path)
+    intake = read(D / "t65all-intake.json")
+    review = read(D / "t65all-mixed.json")
+    assert gate["current_sha256"] == intake["ready"]
+    assert (
+        len(intake["excluded"]) == 2
+        and not intake["excluded"].keys() & intake["ready"].keys()
+    )
+    assert (
+        review["scope"] == "verify_human_arm_only"
+        and not review["credit"]
+        and not review["clinical_transfer"]
+    )
+    assert review["preflight_sha256"] == M["sha"](path)
+    assert review["counts"] == {
+        "outside_filter": 207,
+        "missing_abstract": 12,
+        "read": 1,
+    }
+    assert review["records"]["12589354"]["prior_action"] == "check_species"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["report"](
+                Path(folder),
+                D / "sweep-114-t63b.json",
+                D / "t63b-status.json",
+                D / "t65all-receipts.json",
+                path,
+                mixed=True,
+            )
+            == review
+        )

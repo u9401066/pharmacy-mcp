@@ -4205,3 +4205,16 @@ set -- "$@" --preflight "$d/t64-preflight.json"
 PYTHONPATH=src python scripts/atc3_missing_text.py "$@" --captures "$d/t64-before.json" --requests
 PYTHONPATH=src python scripts/atc3_missing_text.py "$@" --captures "$d/t64-after.json"
 ```
+
+## t65
+
+眼科與抗組織胺[七組收件](architecture/atc3/t65all-receipts.json)共 220 篇，46 篇重見。兩組[檢索警示](architecture/atc3/t65all-intake.json)的 chlorpheniramine-d、dexchlorphenamine 未獲辨識，保留原歸檔，改用文獻可定位的名稱查詢。只用沒有警示的頁面。[版本核對](architecture/atc3/t65all-preflight.json)後啟用 `--mixed`，保留物種警示，按人體、設計、刺激、反應與實驗用詞在摘要內的位置[另外分派複核](architecture/atc3/t65all-mixed.json)。12 篇缺摘要，207 篇在此篩選範圍外，一篇待核。分流不改變圖譜或 314/459 的分數。
+
+- [12589354](https://pubmed.ncbi.nlm.nih.gov/12589354/) 在背景與結論提到體外親和力，摘要也載有 16 名患者的交叉試驗。需核對各臂、安慰劑、刺激時間與 PC20，不把三種抗組織胺視為彼此合用。
+- [2873107](https://pubmed.ncbi.nlm.nih.gov/2873107/) 的血漿 histamine 是量測值，[2972549](https://pubmed.ncbi.nlm.nih.gov/2972549/) 則以 histamine 作皮膚刺激。兩者不能互換。
+- [8951684](https://pubmed.ncbi.nlm.nih.gov/8951684/) 的示蹤殘留百分比只列參考液、xanthan gum 和 Gelrite，另查 hypromellose 的分別資料。[42087126](https://pubmed.ncbi.nlm.nih.gov/42087126/) 是試驗計畫。[21366185](https://pubmed.ncbi.nlm.nih.gov/21366185/) 是體外試驗，禁止以人體結果建檔。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_challenges.py .cache/atc3 "$d/sweep-114-t63b.json" "$d/t63b-status.json" "$d/t65all-receipts.json" "$d/t65all-preflight.json" --mixed
+```
