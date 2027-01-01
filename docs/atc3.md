@@ -1267,3 +1267,21 @@ python scripts/atc3_product_evidence.py lookup BC257091G0
 python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s32-intake.json docs/architecture/atc3/s32-receipts.json
 python scripts/atc3_product_evidence.py lookup-many N004564321 AC56316100 BC21914100
 ```
+
+<a id="s33b"></a>
+
+## s33b 分開耐受量、激素反應及分時暴露
+
+2027-01-01。[重播](architecture/atc3/progress-114-s33b.json)由 247 增至 250/459（54.5%），距 414 差 164 席。226 增至 229/436 個名稱，登記欄位相符且達標者由 157 增至 160 席，額外高風險 10/10。[增量](architecture/audits/ddi-20270101-s33b.json)新增 11 對、11 篇，累計 1,035 對與 942 篇。
+
+- J01D-2 cefixime 的[兒童第一期研究](https://pubmed.ncbi.nlm.nih.gov/16446328/)比較分開遞增隊列，口服 irinotecan 最大耐受量 40 與 60 mg/m²/日。兩組 SN-38 AUC 在不同劑量測得，不能據此推論相同劑量的交互作用或調整劑量。追兩組均有的 45 mg/m²/日階段。全文工具只回傳權限限制。[後續回顧](https://pubmed.ncbi.nlm.nih.gov/42492490/)多為靜脈療程，短期與原預防療程均有用藥。
+- L02A-3 leuprorelin acetate 與 leuprolide acetate 的[名稱依據](architecture/atc3/s33-ingredient.json)只供核對同鹽異名。動物研究未用於人體效應。[兩個前置組](https://pubmed.ncbi.nlm.nih.gov/11019371/)共用 16 名對照。[Flutamide](https://pubmed.ncbi.nlm.nih.gov/11316974/)的睪固酮驟升與 PSA 分開判讀。[Tibolone](https://pubmed.ncbi.nlm.nih.gov/15631865/)的熱潮紅比較不能推論腫瘤反應。
+- G03C-3 estriol 的[骨代謝](https://pubmed.ncbi.nlm.nih.gov/10685331/)與[肝蛋白](https://pubmed.ncbi.nlm.nih.gov/2972159/)研究限口服與各自的背景治療，固定 desogestrel 不另計。phenylpropanolamine 配合[口服](https://pubmed.ncbi.nlm.nih.gov/2227611/)及[陰道栓劑](https://pubmed.ncbi.nlm.nih.gov/6541387/)的結果不轉用陰道錠。[Glatiramer acetate](https://pubmed.ncbi.nlm.nih.gov/26621682/)的復發率比較只列聯合療效，95% 信賴區間跨 1。
+- A10A-2 insulin aspart [全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3554283/) RESULTS 第 2、3 段依第三組讀取，合用 rHuPH20 時首小時暴露比 266%，兩小時後 41%，總暴露比 101%。[另篇](https://pmc.ncbi.nlm.nih.gov/articles/PMC2909056/)的招募 18 人與分析 14 人分開。未見顯著差異不證明相容，不可據此混合注射。仍缺第三夥伴。[30972995](https://pubmed.ncbi.nlm.nih.gov/30972995/)未核實幫浦所用胰島素，HOMA-IR 文字和 P 值有疑問。[32795167](https://pubmed.ncbi.nlm.nih.gov/32795167/)多項降糖藥改變，缺分組劑量。兩篇未取回全文。
+
+[收件](architecture/atc3/s33-intake.json)45 組含 2 組重用、1 組零命中，552 筆命中共 487 個 PMID，13 篇已收。保留 denosumab 與 teriparatide 的既有終點差異。[前批差一位的十一個名稱](architecture/atc3/last-partner-s33b.json)仍缺十個，另加 insulin aspart。[產品](architecture/atc3/product-114-s33b-review.json)的 AC48892100 第 7 節僅提示 warfarin 可能增效，不能算作已確認原始研究。201 份仿單、258 項對照、25 項來源差異、33 項暫停。38 席至少三項對照，排除差異後 32 席。48 席 53 個網址待重試，一席缺網址。[逾時紀錄](architecture/atc3/insert-retry-s33b.json)另保留兩席未達標的候選。第一行需本機收件。
+
+```sh
+python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s33-intake.json docs/architecture/atc3/s33-receipts.json
+python scripts/atc3_product_evidence.py lookup-many AC48892100 BC259342AA AC59868500
+```

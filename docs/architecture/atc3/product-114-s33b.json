@@ -1,0 +1,76 @@
+{
+  "patch_sha256": "2bd6a1d5de76d7dca57b76a6c99f09888f9f86f249da213e96252c28521f52d1",
+  "snapshot": "a91d91801deddf699303a254e95044b4d01e100fd6571902c2fae0a1dd830918",
+  "records": {
+    "G03C-3": {
+      "name": "ESTRIOL",
+      "code": "AC59868500",
+      "ingredient": "ESTRIOL .5 MG",
+      "form": "陰道錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥製字第059868號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03C-3",
+        "code": "AC59868500",
+        "permit": "衛部藥製字第059868號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第059868號",
+        "observed": "2027-01-01T02:33:10.087979+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "1577f99eaa2728afd0aa0fa0d10b219a2a3f9f88f72d9e321ff9845209433557"
+      }
+    },
+    "J01D-2": {
+      "name": "CEFIXIME",
+      "code": "AC48892100",
+      "ingredient": "CEFIXIME 100 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第048892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048892號",
+          "sha256": "a60b21f6dcc00f7541da569f28c22a6a289bf55b56e798fe1496c8d5b8fc4632",
+          "observed": "2026-12-31T19:52:19.302889+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC048892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "a8b224165842b3824f6dc614725ba7a59f407f3e7d727039acfc35e29d0bb8a2",
+            "3": "aa0dd9249514c0091c1db034b26088cc9304acce2dcb1b9bf5f85c2423835856",
+            "7": "f20ad2fc9eba1ec1cac8db069f11c65c2d9694f00ddbd75122ada3436da8c74f",
+            "11": "ef8bd3a981e690bf096a4b0bd5449861c06e49dac7f19e752998721afd4254ad"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "L02A-3": {
+      "name": "LEUPRORELIN ACETATE",
+      "code": "BC259342AA",
+      "ingredient": "LEUPRORELIN ACETATE 3.75 MG",
+      "form": "凍晶乾粉注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025934號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "L02A-3",
+        "code": "BC259342AA",
+        "permit": "衛署藥輸字第025934號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025934號",
+        "observed": "2027-01-01T02:34:23.474065+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "c109a61ac6dec2e3e0413ac8dde0cf82ff794bb3f388f3cdd8da808b30a19990"
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "index_sha256": "2a4861d88482bbb4b7e4765069ad07be5def27cea252e1a7540beeb92efb052c",
+  "prior_sha256": "2d5f32e9c8be3e6157d9b3a43c3436c9c00290cf09d91557675ee5627f2da273",
+  "seats": {
+    "J01D-2": {
+      "route": "oral",
+      "next_step": "第 1 節每粒 cefixime 100 mg，第 3 節列口服。第 7 節提示 warfarin 可能增效並稱無相關病例報告，未核對三個研究夥伴。追兒童試驗製劑、給藥途徑與單一劑量下的比較。",
+      "pairs": {}
+    },
+    "L02A-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對 depot 劑型、適應症、鹽型及用藥次序，同義名稱不等於製劑相容。",
+      "pairs": {}
+    },
+    "G03C-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。凍結品項為陰道錠，核對局部劑型，口服研究不得套用。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "J01D-2": {
+      "code": "AC48892100",
+      "source_sha256s": [
+        "a60b21f6dcc00f7541da569f28c22a6a289bf55b56e798fe1496c8d5b8fc4632"
+      ],
+      "studies": {
+        "16446328": {
+          "route": "unknown",
+          "basis": "摘要明列口服 irinotecan，未指明 cefixime 使用方式。"
+        },
+        "1489189": {
+          "route": "unknown",
+          "basis": "摘要明列 xylose 口服，未逐臂列 cefixime 途徑。回查全文未取得。"
+        },
+        "2610509": {
+          "route": "oral",
+          "basis": "口服 cefixime 與制酸劑的不同間隔。"
+        }
+      }
+    },
+    "L02A-3": {
+      "code": "BC259342AA",
+      "source_sha256s": [],
+      "studies": {
+        "11316974": {
+          "route": "subcutaneous",
+          "basis": "研究明列首劑皮下注射。"
+        },
+        "11019371": {
+          "route": "unknown",
+          "basis": "僅指出注射，途徑不明。"
+        },
+        "10685331": {
+          "route": "subcutaneous",
+          "basis": "每月皮下注射長效製劑。"
+        },
+        "15631865": {
+          "route": "unknown",
+          "basis": "摘要未列給藥途徑。"
+        }
+      },
+      "attempt_sha256": "c109a61ac6dec2e3e0413ac8dde0cf82ff794bb3f388f3cdd8da808b30a19990"
+    },
+    "G03C-3": {
+      "code": "AC59868500",
+      "source_sha256s": [],
+      "studies": {
+        "2227611": {
+          "route": "oral",
+          "basis": "口服 estriol 4 mg 每日一次。"
+        },
+        "10685331": {
+          "route": "oral",
+          "basis": "第三次注射時開始加口服 estriol。"
+        },
+        "2972159": {
+          "route": "oral",
+          "basis": "口服避孕製劑，含固定 desogestrel。"
+        }
+      },
+      "attempt_sha256": "1577f99eaa2728afd0aa0fa0d10b219a2a3f9f88f72d9e321ff9845209433557"
+    }
+  }
+}

@@ -200,6 +200,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s30", ("s30", "s30b"), 33, 8),
         ("s31", ("s31", "s31b"), 33, 9),
         ("s32", ("s32", "s32b"), 40, 10),
+        ("s33", ("s33", "s33b"), 45, 11),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1351,3 +1352,56 @@ def test_s32_histamine_challenges_distinguish_partners_and_arms():
     assert row["methacholine"] == ["6354023"]
     assert row["histamine"] == row["ranitidine hydrochloride"] == ["6179976"]
     assert "phenylpropanolamine" in row and len(row) == 4
+
+
+def test_s33_names_and_add_on_only_are_not_additional_partners():
+    report = READ(ROOT / "s33-intake.json")
+    receipts = READ(ROOT / "s33-receipts.json")
+    prior = READ(ROOT / "s32-receipts.json")
+    doc = READ(ROOT / "s33-ingredient.json")
+    assert doc["scope"] == "name_only" and doc["clinical_transfer"] is False
+    assert doc["receipt_sha256"] == receipts[doc["receipt"]]["sha256"]
+    assert set(doc["sources"]) == {"12556096", "16393460"}
+    assert set(doc["applies_to_pmids"]) == {"11019371", "10685331"}
+    assert set(doc["sources"]) <= set(receipts[doc["receipt"]]["pmids"])
+    for rid in ["s32-aspart-hyal", "s32-aspart-delivery"]:
+        assert receipts[rid] == prior[rid]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](Path(cache) / "hits", report, receipts) == {
+            "ready": 45,
+            "zero_hits": 1,
+            "excluded": 0,
+            "replaced": 0,
+            "prior_pmids": 13,
+        }
+        items = READ(Path(cache) / "hits" / (doc["receipt"] + ".json"))["items"]
+        for pid, row in doc["sources"].items():
+            abstract = next(a["abstract"] for a in items if a["pmid"] == pid)
+            assert (
+                hashlib.sha256(abstract.encode()).hexdigest() == row["abstract_sha256"]
+            )
+            assert (
+                doc["term"] in abstract.lower()
+                and doc["as_reported"] in abstract.lower()
+            )
+    patch = READ(ROOT / "progress-114-s33b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 273, "at_least_3": 250}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 160
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 229
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    assert patch["evidence"]["CEFIXIME"]["after"]["irinotecan"] == ["16446328"]
+    estriol = patch["evidence"]["ESTRIOL"]["after"]
+    assert set(estriol) == {
+        "leuprorelin acetate",
+        "ethinylestradiol",
+        "phenylpropanolamine",
+    }
+    hormone = patch["evidence"]["LEUPRORELIN ACETATE"]["after"]
+    assert (
+        hormone["diethylstilbestrol diphosphate"]
+        == hormone["chlormadinone acetate"]
+        == ["11019371"]
+    )
+    assert "danazol" not in hormone
+    assert len(patch["evidence"]["INSULIN ASPART"]["after"]) == 2

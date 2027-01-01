@@ -1,0 +1,574 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s33",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s33-cefixime-irinotecan": {
+      "query": "cefixime[tiab] AND (irinotecan[tiab] OR SN-38[tiab] OR glucuronidase[tiab] OR camptothecin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "21819212",
+        "10050682",
+        "11555202",
+        "10792673",
+        "16446328",
+        "19171709",
+        "25602966",
+        "20049936",
+        "23630159",
+        "42492490"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s33-leup-androgen": {
+      "query": "\"leuprorelin acetate\"[tiab] AND (flutamide[tiab] OR chlormadinone[tiab] OR cyproterone[tiab] OR bicalutamide[tiab] OR enzalutamide[tiab] OR abiraterone[tiab] OR apalutamide[tiab] OR nilutamide[tiab] OR finasteride[tiab] OR phosphate[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "10037405",
+        "15517879",
+        "19644954",
+        "9563140",
+        "19399647",
+        "36378038",
+        "10081700",
+        "32804697",
+        "29211833",
+        "28133135",
+        "11316974",
+        "10798540",
+        "34285388",
+        "15028100",
+        "22937608",
+        "20420116",
+        "9178803",
+        "17316966",
+        "35234109",
+        "15852680",
+        "22608407",
+        "31956217",
+        "2108887",
+        "42897111",
+        "14633092"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "s33-leup-flare": {
+      "query": "(leuprolide[tiab] OR leuprorelin[tiab]) AND (flare[tiab] OR surge[tiab]) AND (nilutamide[tiab] OR bicalutamide[tiab] OR chlormadinone[tiab] OR cyproterone[tiab] OR abiraterone[tiab] OR apalutamide[tiab] OR estramustine[tiab] OR diethylstilbestrol[tiab] OR ketoconazole[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 28,
+      "pmids": [
+        "11912385",
+        "23512333",
+        "2429815",
+        "11019371",
+        "2108887",
+        "9490144",
+        "8776812",
+        "3927551",
+        "11502441"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s33-estriol": {
+      "query": "estriol[ti] AND (combined[tiab] OR combination[tiab] OR coadministration[tiab] OR concomitant[tiab] OR pretreatment[tiab]) AND (alone[tiab] OR monotherapy[tiab] OR placebo[tiab] OR challenge[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 25,
+      "pmids": [
+        "26621682",
+        "2972159",
+        "6869433",
+        "14992164",
+        "10685331",
+        "8979148",
+        "2227611",
+        "23347400",
+        "28763401",
+        "35370104",
+        "12325070",
+        "15542934",
+        "41888405",
+        "7677967",
+        "42276807"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s33-leup-endocrine": {
+      "query": "\"leuprorelin acetate\"[tiab] AND (gonadotropin[tiab] OR stimulation[tiab] OR agonist[tiab]) AND (combined[tiab] OR combination[tiab] OR treated[tiab] OR suppression[tiab]) NOT (prostate[tiab] OR endometriosis[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "16169408",
+        "38160030",
+        "32827543",
+        "19641297",
+        "31721934",
+        "27017207",
+        "9659699",
+        "31322674",
+        "17321426",
+        "19269125",
+        "29552942",
+        "11788622",
+        "17577027",
+        "33638810",
+        "38216945",
+        "11957148",
+        "14557488",
+        "12090591",
+        "2126912",
+        "25963350",
+        "29063390",
+        "14501815",
+        "1606593",
+        "11152322",
+        "28193643",
+        "15631865",
+        "34298591",
+        "25089901",
+        "19996602",
+        "17128560"
+      ],
+      "total": 36,
+      "warnings": []
+    },
+    "s32-aspart-delivery": {
+      "query": "aspart[tiab] AND (hyaluronidase[tiab] OR rHuPH20[tiab] OR glucagon[tiab] OR pramlintide[tiab] OR glucagon-like peptide[tiab]) AND (peak[tiab] OR absorption[tiab] OR clamp[tiab] OR infusion[tiab] OR plasma concentration[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "23043164",
+        "24351176",
+        "26485621",
+        "32902125"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s32-aspart-hyal": {
+      "query": "\"insulin aspart\"[tiab] AND (hyaluronidase[tiab] OR mixing[tiab] OR admixing[tiab] OR rHuPH20[tiab] OR mixed together[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "17697911",
+        "20504899"
+      ],
+      "total": 2,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "16446328": {
+      "pmid": "16446328",
+      "title": "Cefixime allows greater dose escalation of oral irinotecan: a phase I study in pediatric patients with refractory solid tumors.",
+      "year": "2006",
+      "doi": "10.1200/JCO.2005.03.2847",
+      "abstract_sha256": "56c7784da0b08009e70d0d0043e7755cf2cc8e202068608d38fe1e95af18b86b"
+    },
+    "11316974": {
+      "pmid": "11316974",
+      "title": "Optimal starting time for flutamide to prevent disease flare in prostate cancer patients treated with a gonadotropin-releasing hormone agonist.",
+      "year": "2001",
+      "doi": "10.1159/000056592",
+      "abstract_sha256": "b7de8d02a46f00ca690c66812db3a01848df38910d8122e7006b04660498961a"
+    },
+    "11019371": {
+      "pmid": "11019371",
+      "title": "Inhibition of disease flare with diethylstilbestrol diphosphate and chlormadinone acetate administration for two weeks prior to slow-releasing leuprolide acetate in prostatic cancer patients.",
+      "year": "2000",
+      "doi": null,
+      "abstract_sha256": "c89c034b911a4ffbb17e06091dbdcb90075213010cbdffb519207b52876953f5"
+    },
+    "10685331": {
+      "pmid": "10685331",
+      "title": "Estriol add-back therapy in the long-acting gonadotropin-releasing hormone agonist treatment of uterine leiomyomata.",
+      "year": "1999",
+      "doi": "10.3109/09513599909167584",
+      "abstract_sha256": "e92a5050e3429669b2608e9248218e2d94ab86251a5cf706785003ec20b5fa2f"
+    },
+    "15631865": {
+      "pmid": "15631865",
+      "title": "Preoperative administration of GnRH-a plus tibolone to premenopausal women with uterine fibroids: evaluation of the clinical response, the immunohistochemical expression of PDGF, bFGF and VEGF and the vascular pattern.",
+      "year": "2005",
+      "doi": "10.1016/j.steroids.2004.10.008",
+      "abstract_sha256": "0f095171e5424ba4b431a063131a5a9edd03b50ba8d0f49348b39b5940c896ea"
+    },
+    "2227611": {
+      "pmid": "2227611",
+      "title": "Effect of combined treatment with phenylpropanolamine and estriol, compared with estriol treatment alone, in postmenopausal women with stress urinary incontinence.",
+      "year": "1990",
+      "doi": "10.1159/000293211",
+      "abstract_sha256": "25983b108c43d8c09cdf2815a08993f1e24cc0273745621450a23d356979bea6"
+    },
+    "2972159": {
+      "pmid": "2972159",
+      "title": "Ethinylestradiol and desogestrel, alone or in combination with two doses of estriol. Effects on plasma proteins.",
+      "year": "1988",
+      "doi": "10.3109/00016348809004192",
+      "abstract_sha256": "38ab4dea0b84ea1b8c8f94136b9cf8c6285e9d8d749471f577381bbca5d5d1da"
+    },
+    "26621682": {
+      "pmid": "26621682",
+      "title": "Estriol combined with glatiramer acetate for women with relapsing-remitting multiple sclerosis: a randomised, placebo-controlled, phase 2 trial.",
+      "year": "2016",
+      "doi": "10.1016/S1474-4422(15)00322-1",
+      "abstract_sha256": "b73b372f05a5fc7d578e9e9cf2e7c7e6149d2db89811113aae0f92155950310d"
+    },
+    "23043164": {
+      "pmid": "23043164",
+      "title": "Comparative pharmacokinetics and insulin action for three rapid-acting insulin analogs injected subcutaneously with and without hyaluronidase.",
+      "year": "2013",
+      "doi": "10.2337/dc12-0808",
+      "abstract_sha256": "b114cca7f6c2408aa56ac9861df15d64e4285b8159fb0b3ae7057069e5820091",
+      "pmcid": "PMC3554283",
+      "xml_sha256": "5491701460b1864050c4f2eef24f16e2468647e77bd196179fab8a0641ae40f9"
+    },
+    "20504899": {
+      "pmid": "20504899",
+      "title": "Mixing insulin aspart with detemir does not affect glucose excursion in children with type 1 diabetes.",
+      "year": "2010",
+      "doi": "10.2337/dc10-0169",
+      "abstract_sha256": "0936d5fa7db629169bceca463f752a97d9665264816e215be17aa2f70862d326",
+      "pmcid": "PMC2909056",
+      "xml_sha256": "7da0c90c4583ec22ccac08deed7a0e53ec1cfd023bf8d08babba12efc81ef9fd"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "cefixime",
+        "irinotecan"
+      ],
+      "searches": [
+        "s33-cefixime-irinotecan"
+      ],
+      "findings": [
+        {
+          "pmid": "16446328",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "maximum tolerated daily oral irinotecan dose in separate pediatric escalation cohorts",
+          "direction": "increased",
+          "observation": "難治實體腫瘤兒童第一期試驗，將靜脈製劑改經口，連續兩週各五天。分開隊列，無 cefixime 從 15 遞增至 45 mg/m²/日，45 時腹瀉限量。併用隊列自 45 開始，cefixime 自前五日開始。最大耐受量分別為 40、60 mg/m²/日。各自最大耐受量的 SN-38 平均 AUC 10.4、19.5 ng·h/mL（P=0.030），不能當成等劑量暴露效應。未列人數，不能據此調整劑量或外推靜脈療程。",
+          "pathways": [],
+          "measurements": {
+            "common_step_mg_m2_day": 45.0,
+            "without_mtd": 40.0,
+            "with_mtd": 60.0,
+            "cefixime_lead_days": 5.0,
+            "without_auc_at_mtd": 10.4,
+            "with_auc_at_mtd": 19.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "flutamide",
+        "leuprorelin acetate"
+      ],
+      "searches": [
+        "s33-leup-androgen"
+      ],
+      "findings": [
+        {
+          "pmid": "11316974",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "testosterone surge after the initial leuprorelin depot injection across pretreatment intervals",
+          "direction": "reported",
+          "observation": "26 名攝護腺癌患者隨機比較 leuprorelin acetate 皮下長效製劑 3.75 mg 單用 6 人及加 flutamide 375 mg/日四組各 5 人，後者自同日或前 1、2、4 週起始。預處理使基礎睪固酮上升，注射後五組睪固酮驟升程度近似，合用組平均 PSA 未超過治療前。摘要未列組間檢定與效應量，不宣稱等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 26.0,
+            "control_n": 6.0,
+            "each_combination_n": 5.0,
+            "depot_mg": 3.75,
+            "flutamide_mg_day": 375.0,
+            "max_lead_weeks": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diethylstilbestrol diphosphate",
+        "leuprorelin acetate"
+      ],
+      "searches": [
+        "s33-leup-flare"
+      ],
+      "findings": [
+        {
+          "pmid": "11019371",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "testosterone and PSA rebound after leuprolide acetate with two weeks of hormone pretreatment",
+          "direction": "decreased",
+          "observation": "攝護腺癌比較研究，diethylstilbestrol diphosphate 300 mg/日預處理兩週（17 人），與無預處理 16 人共用對照。首次注射 leuprolide acetate 後，預處理組平均睪固酮未超過預處理前基線，PSA 無顯著二次上升。對照兩者均上升。採血至第 84 天，未報組間幅度及檢定。名稱依據 PMID 12556096，同鹽異名不表示製劑等效。",
+          "pathways": [],
+          "measurements": {
+            "active_n": 17.0,
+            "control_n": 16.0,
+            "pretreatment_days": 14.0,
+            "pretreatment_mg_day": 300.0,
+            "last_day": 84.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chlormadinone acetate",
+        "leuprorelin acetate"
+      ],
+      "searches": [
+        "s33-leup-flare"
+      ],
+      "findings": [
+        {
+          "pmid": "11019371",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "testosterone and PSA rebound after leuprolide acetate with two weeks of hormone pretreatment",
+          "direction": "decreased",
+          "observation": "攝護腺癌比較研究，chlormadinone acetate 100 mg/日預處理兩週（16 人），與無預處理 16 人共用對照。首次注射 leuprolide acetate 後，預處理組平均睪固酮未超過預處理前基線，PSA 無顯著二次上升。對照兩者均上升。採血至第 84 天，未報組間幅度及檢定。名稱依據 PMID 12556096，同鹽異名不表示製劑等效。",
+          "pathways": [],
+          "measurements": {
+            "active_n": 16.0,
+            "control_n": 16.0,
+            "pretreatment_days": 14.0,
+            "pretreatment_mg_day": 100.0,
+            "last_day": 84.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estriol",
+        "leuprorelin acetate"
+      ],
+      "searches": [
+        "s33-estriol"
+      ],
+      "findings": [
+        {
+          "pmid": "10685331",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "bone turnover during estriol add-back from the third leuprolide acetate depot injection",
+          "direction": "decreased",
+          "observation": "子宮肌瘤停經前女性 12 人隨機各 6 人，leuprolide acetate 每月皮下 3.75 mg 共六個月，第三針起加口服 estriol 4 mg/日四個月。單用組骨代謝指標上升，合用下受抑制。單用組腰椎骨密度降 7.5%，合用組未見顯著變化。肌瘤體積變化須另看，未報組間差值，不能推定骨折效益。名稱依據 PMID 12556096。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "group_n": 6.0,
+            "depot_mg": 3.75,
+            "months": 6.0,
+            "estriol_mg_day": 4.0,
+            "add_months": 4.0,
+            "control_bmd_loss_pct": 7.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tibolone",
+        "leuprorelin acetate"
+      ],
+      "searches": [
+        "s33-leup-endocrine"
+      ],
+      "findings": [
+        {
+          "pmid": "15631865",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hot flushes during four months of preoperative leuprorelin acetate treatment",
+          "direction": "decreased",
+          "observation": "70 名有症狀子宮肌瘤女性的術前研究，四個月 leuprorelin acetate 單用或合用 tibolone。合用組熱潮紅較少，未列分組人數、減幅及檢定，不能推論對其他低雌激素症狀或腫瘤血管新生有同方向作用。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 70.0,
+            "months": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenylpropanolamine",
+        "estriol"
+      ],
+      "searches": [
+        "s33-estriol"
+      ],
+      "findings": [
+        {
+          "pmid": "2227611",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "maximum urethral closure pressure on oral estriol with and without phenylpropanolamine",
+          "direction": "increased",
+          "observation": "29 名停經後壓力性尿失禁女性雙盲隨機交叉，口服 estriol 4 mg/日加 phenylpropanolamine 50 mg 每日兩次或安慰劑，每期六週。合用時最大尿道閉合壓增加 22%（P<0.001），額外效應 P=0.022，22% 不能當作組間差。兩療程壓力傳導比均增加約 15%，未明鹽型。",
+          "pathways": [],
+          "measurements": {
+            "n": 29.0,
+            "weeks": 6.0,
+            "estriol_mg_day": 4.0,
+            "partner_mg": 50.0,
+            "combined_increase_pct": 22.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estriol",
+        "ethinylestradiol"
+      ],
+      "searches": [
+        "s33-estriol"
+      ],
+      "findings": [
+        {
+          "pmid": "2972159",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hepatic protein induction on ethinylestradiol and fixed desogestrel with differing estriol doses",
+          "direction": "no_significant_change",
+          "observation": "19 名育齡女性三種口服製劑交叉研究，各使用兩個週期。ethinylestradiol 0.030 mg 及 desogestrel 0.15 mg 固定，加 estriol 0.5 或 2 mg 與未加相比，五項肝蛋白誘導未見差異。作者解讀為未影響 ethinylestradiol 的誘導作用。不能拆出 desogestrel 的獨立效應或推論避孕效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "cycles_each": 2.0,
+            "ethinylestradiol_mg": 0.03,
+            "desogestrel_mg": 0.15,
+            "low_mg": 0.5,
+            "high_mg": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estriol",
+        "glatiramer acetate"
+      ],
+      "searches": [
+        "s33-estriol"
+      ],
+      "findings": [
+        {
+          "pmid": "26621682",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "annualized confirmed relapse rate with oral estriol added to glatiramer acetate",
+          "direction": "decreased",
+          "observation": "復發緩解型多發性硬化症女性 164 人二期隨機雙盲。每日注射 glatiramer acetate 20 mg，加口服 estriol 8 mg 83 人或安慰劑 81 人。24 個月年化復發率 0.25 對 0.37，校正率比 0.63（95% CI 0.37–1.05，P=0.077）。符合研究預設 0.10 門檻，信賴區間跨 1。僅聯合療效，不推論藥物交互作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 164.0,
+            "active_n": 83.0,
+            "control_n": 81.0,
+            "months": 24.0,
+            "active_rate": 0.25,
+            "control_rate": 0.37,
+            "adjusted_ratio": 0.63,
+            "ci_low": 0.37,
+            "ci_high": 1.05,
+            "p": 0.077,
+            "alpha": 0.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "recombinant human hyaluronidase",
+        "insulin aspart"
+      ],
+      "searches": [
+        "s32-aspart-delivery"
+      ],
+      "findings": [
+        {
+          "pmid": "23043164",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "early and late insulin aspart exposure with recombinant human hyaluronidase",
+          "direction": "mixed",
+          "observation": "14 名健康志願者雙盲六期交叉，皮下 insulin aspart 0.15 U/kg 有無合用 rHuPH20。依原文 glulisine、lispro、aspart 順序取第三組。合用時達總暴露一半的時間從 131 縮至 73 分鐘，峰值比 187%，達峰由 86 縮至 44 分鐘。首小時暴露比 266%，兩小時後 41%（均 P<0.0001）。總暴露比 101%（90% CI 91–112%）。不能將早期峰值當作總量或建議混合。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "units_per_kg": 0.15,
+            "control_half_exposure_min": 131.0,
+            "combined_half_exposure_min": 73.0,
+            "peak_pct": 187.0,
+            "control_tmax_min": 86.0,
+            "combined_tmax_min": 44.0,
+            "first_hour_pct": 266.0,
+            "beyond_two_hours_pct": 41.0,
+            "total_pct": 101.0,
+            "total_ci_low_pct": 91.0,
+            "total_ci_high_pct": 112.0
+          },
+          "locator": "RESULTS / p[2-3]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "insulin detemir",
+        "insulin aspart"
+      ],
+      "searches": [
+        "s32-aspart-hyal"
+      ],
+      "findings": [
+        {
+          "pmid": "20504899",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "48 hour glucose excursions with mixed versus separate insulin injections in children",
+          "direction": "no_significant_change",
+          "observation": "第一型糖尿病兒童開放隨機交叉，原文列 18 人招募，退出 1 人、監測問題排除 3 人，分析 14 人。每期十天，混合相對分開注射的 48 小時血糖 AUC 457 對 469（照原文 mmol/hour/l，P=0.58），MAGE 6.35 對 5.98 mmol/L（P=0.42）。摘要與內文人數敘述不同，未見顯著差異不能證明等效、混合相容或安全。",
+          "pathways": [],
+          "measurements": {
+            "recruited_n": 18.0,
+            "withdrawn_n": 1.0,
+            "excluded_n": 3.0,
+            "analysis_n": 14.0,
+            "period_days": 10.0,
+            "auc_hours": 48.0,
+            "mixed_auc": 457.0,
+            "separate_auc": 469.0,
+            "mixed_mage": 6.35,
+            "separate_mage": 5.98
+          },
+          "locator": "RESULTS / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ]
+}

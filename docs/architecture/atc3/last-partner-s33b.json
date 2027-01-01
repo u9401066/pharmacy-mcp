@@ -1,0 +1,134 @@
+{
+  "inputs": [
+    "327a38557bf6d04fe4b10fffeda2905d732298ec9e167a69271a59e55c3b5a32",
+    "2bd6a1d5de76d7dca57b76a6c99f09888f9f86f249da213e96252c28521f52d1",
+    "5cf6ed3c71515e75996b1a7e57ad9e766761fccc79796f63a99a3ba8aaaf770b"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s33-atomoxetine": [
+          "14610241",
+          "40301192"
+        ]
+      },
+      "reason": "兩個受質都已建檔。另篇為製劑研究，不能由體外預測推定新夥伴。",
+      "next_step": "追有明確鹽型的人體升壓與暴露對照。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s33-cefixime": [
+          "16446328",
+          "2530541"
+        ],
+        "s33-cefixime-irinotecan": [
+          "16446328",
+          "42492490"
+        ]
+      },
+      "reason": "可核第一期口服 irinotecan 分開隊列耐受量，兩組最大耐受量不同，不能推定同劑量 SN-38 AUC 效應。全文工具只回傳 API 存取限制。後續回顧性研究多為靜脈，短療程對原方案不等於有無合用。制酸商品名未拆。",
+      "next_step": "追同為 45 mg/m²/日的腹瀉分母、實際暴露及兩隊列差異。",
+      "added": [
+        "irinotecan"
+      ]
+    },
+    "CLOBETASOL PROPIONATE": {
+      "searches": {
+        "s33-clobetasol": []
+      },
+      "reason": "指定暴露和比較條件零命中，交替洗髮僅聯合療效。",
+      "next_step": "追局部製劑對另一種藥物的皮膚吸收影響。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s33-clotrimazole": [
+          "16175131",
+          "3263862"
+        ]
+      },
+      "reason": "前者為已收 tacrolimus，後者為體外研究。",
+      "next_step": "查不同給藥途徑對具名受質的清除率。",
+      "added": []
+    },
+    "INSULIN GLARGINE": {
+      "searches": {
+        "s33-glargine": [
+          "31050109",
+          "33299890"
+        ],
+        "s33-glargine-absorb": [
+          "22564116",
+          "20150302",
+          "31810389"
+        ]
+      },
+      "reason": "已收 lixisenatide 和 lispro，事後分析未增加新夥伴。多種口服降糖藥背景的療效比較不計。",
+      "next_step": "查非 lispro 速效製劑有分臂數據的鉗夾研究。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s33-neomycin": [
+          "525647"
+        ]
+      },
+      "reason": "命中既有 spironolactone 比較。",
+      "next_step": "追腸胃道作用及脂溶性藥物的原始暴露研究。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s33-noscapine": [
+          "15899371",
+          "24046330"
+        ]
+      },
+      "reason": "同步定量方法及 warfarin 代謝抑制動力學均不足以建立第三個人體比較。",
+      "next_step": "追有無合用的受試者資料與製劑。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s33-pramipexole": [
+          "36350455"
+        ]
+      },
+      "reason": "衝動控制障礙風險研究，未找到第三種受質或激發藥。",
+      "next_step": "追咪唑類及腎轉運人體交叉研究。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s33-risdiplam": [
+          "34347881"
+        ]
+      },
+      "reason": "midazolam 已收，兒童推估不另計。",
+      "next_step": "追其他受質的實測資料。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s33-silodosin": [
+          "41154665"
+        ]
+      },
+      "reason": "葡萄膜黑色素瘤研究，缺受試者直接併用試驗。",
+      "next_step": "追 α 受體藥與抑制劑人體血壓變化。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s33-trazodone": [
+          "6380447",
+          "12723462"
+        ]
+      },
+      "reason": "兩篇均為已收研究，未找到第三個有對照的夥伴。",
+      "next_step": "追藥動抑制或合用前後的中樞效應。",
+      "added": []
+    }
+  }
+}

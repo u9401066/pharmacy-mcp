@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s32b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s33b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1024 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 1035 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2692,3 +2692,62 @@ async def test_s32_endpoints_keep_study_route_and_formulation_limits():
         ]
         == "unknown"
     )
+
+
+def test_s33_xml_direct_range_must_be_unique_and_complete(tmp_path):
+    import hashlib
+
+    xml_hash = runpy.run_path(str(SCRIPT))["xml_hash"]
+    source = tmp_path / "source.xml"
+    section = "<sec><title>RESULTS</title><p>one</p><p><bold>two</bold></p><p>three</p><p> </p></sec>"
+    template = '<article><front><article-meta><article-id pub-id-type="pmid">12345</article-id></article-meta></front><body>{}</body></article>'
+    source.write_text(template.format(section))
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    assert xml_hash(source, "12345", "RESULTS / p[2-3]") == digest
+    assert xml_hash(source, "12345", "RESULTS / p[1]") == digest
+    for locator in [
+        "RESULTS / p[0]",
+        "RESULTS / p[1-4]",
+        "RESULTS / p[3-2]",
+        "RESULTS / p[5]",
+        "RESULT / p[1]",
+    ]:
+        with pytest.raises(ValueError):
+            xml_hash(source, "12345", locator)
+    source.write_text(template.format(section * 2))
+    with pytest.raises(ValueError, match="ambiguous"):
+        xml_hash(source, "12345", "RESULTS / p[1]")
+
+
+@pytest.mark.asyncio
+async def test_s33_trial_boundaries_and_early_late_aspart_exposure():
+    h = PharmacyHarness()
+    for q, p, pmids, warning in [
+        ("cefixime", "irinotecan", {"16446328"}, "等劑量"),
+        ("leuprorelin acetate", "chlormadinone acetate", {"11019371"}, "12556096"),
+        ("leuprorelin acetate", "estriol", {"10685331"}, "陰道製劑"),
+        ("estriol", "phenylpropanolamine", {"2227611", "6541387"}, "栓劑"),
+        ("estriol", "ethinylestradiol", {"2972159"}, "desogestrel"),
+        ("estriol", "glatiramer acetate", {"26621682"}, "信賴區間"),
+        ("insulin aspart", "recombinant human hyaluronidase", {"23043164"}, "首小時"),
+        ("insulin detemir", "insulin aspart", {"20504899"}, "混合注射"),
+    ]:
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert any(warning in w for w in result.warnings)
+        if p == "glatiramer acetate":
+            assert page["resolution"] == "add_on_only"
+        elif q == "insulin aspart":
+            study = page["claims"][0]["studies"][0]
+            assert (
+                study["direction"] == "mixed" and study["locator"] == "RESULTS / p[2-3]"
+            )
+            v = study["measurements"]
+            assert (v["first_hour_pct"], v["beyond_two_hours_pct"], v["total_pct"]) == (
+                266,
+                41,
+                101,
+            )
+    assert lookup("leuprolide acetate", partner="flutamide")["resolution"] == "unknown"
+    assert lookup("estriol", partner="desogestrel")["resolution"] == "unknown"

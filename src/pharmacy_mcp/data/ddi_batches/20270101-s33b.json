@@ -1,0 +1,228 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s33b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s33-estriol-adverse": {
+      "query": "estriol[ti] AND (hot flush*[tiab] OR bone loss[tiab] OR adverse effect*[tiab] OR side effect*[tiab] OR antagonis*[tiab] OR permeability[tiab] OR absorption[tiab]) AND (treatment[tiab] OR therapy[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 28,
+      "pmids": [
+        "7896490",
+        "377743",
+        "32459035",
+        "8350884",
+        "6507057",
+        "27546524",
+        "10685331",
+        "8840712",
+        "633576",
+        "11293929",
+        "9391990",
+        "8718542",
+        "12958572",
+        "8741364",
+        "6562990",
+        "736633",
+        "21226657",
+        "7446012",
+        "41065268",
+        "24718774",
+        "6421083",
+        "6541387",
+        "12589417",
+        "26786399",
+        "11574185",
+        "14535635",
+        "8746880",
+        "7641124"
+      ],
+      "total": 40,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6541387": {
+      "pmid": "6541387",
+      "title": "Urethral sphincteric insufficiency in postmenopausal females: treatment with phenylpropanolamine and estriol separately and in combination. A urodynamic and clinical evaluation.",
+      "year": "1984",
+      "doi": "10.1159/000280978",
+      "abstract_sha256": "860facea3f888366d2acdaaf11da3c5f174c41d2674f5b7bfe006303f894ccff"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "phenylpropanolamine",
+        "estriol"
+      ],
+      "searches": [
+        "s33-estriol-adverse"
+      ],
+      "findings": [
+        {
+          "pmid": "6541387",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "urethral closure pressure during vaginal estriol and oral phenylpropanolamine",
+          "direction": "increased",
+          "observation": "20 名停經後女性隨機開放交叉，每期四週，陰道 estriol 栓劑 1 mg/日及口服 phenylpropanolamine 50 mg 每日兩次，分別單用與合用。合用時最大尿道閉合壓及控尿區面積改善較大，兩人因副作用退出。摘要未列合用對單用的差值與檢定。不能套用口服 estriol 的幅度。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "weeks": 4.0,
+            "estriol_mg_day": 1.0,
+            "partner_mg": 50.0,
+            "withdrawn_n": 2.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cefixime",
+        "irinotecan"
+      ],
+      "pmid": "16446328",
+      "endpoint": "maximum tolerated daily oral irinotecan dose in separate pediatric escalation cohorts",
+      "locator": "abstract",
+      "source_sha256": "56c7784da0b08009e70d0d0043e7755cf2cc8e202068608d38fe1e95af18b86b",
+      "index_drug": "irinotecan",
+      "measured_entity": "physiologic_response",
+      "population": "難治實體腫瘤兒童，第一期獨立遞增隊列",
+      "limits": "僅描述口服研究的耐受量。兩組最大耐受量不同，不能由各自最大耐受量的 SN-38 AUC 分離暴露效應。"
+    },
+    {
+      "pair": [
+        "flutamide",
+        "leuprorelin acetate"
+      ],
+      "pmid": "11316974",
+      "endpoint": "testosterone surge after the initial leuprorelin depot injection across pretreatment intervals",
+      "locator": "abstract",
+      "source_sha256": "b7de8d02a46f00ca690c66812db3a01848df38910d8122e7006b04660498961a",
+      "index_drug": "leuprorelin acetate",
+      "measured_entity": "physiologic_response",
+      "population": "26 名攝護腺癌患者",
+      "limits": "分開預處理期基礎值及首次注射後睪固酮驟升，不能推論臨床等效。"
+    },
+    {
+      "pair": [
+        "diethylstilbestrol diphosphate",
+        "leuprorelin acetate"
+      ],
+      "pmid": "11019371",
+      "endpoint": "testosterone and PSA rebound after leuprolide acetate with two weeks of hormone pretreatment",
+      "locator": "abstract",
+      "source_sha256": "c89c034b911a4ffbb17e06091dbdcb90075213010cbdffb519207b52876953f5",
+      "index_drug": "leuprorelin acetate",
+      "measured_entity": "physiologic_response",
+      "population": "攝護腺癌患者，兩預處理組共用 16 名對照",
+      "limits": "研究稱 leuprolide acetate。只比較睪固酮及 PSA，未明組間效應量與製劑。"
+    },
+    {
+      "pair": [
+        "chlormadinone acetate",
+        "leuprorelin acetate"
+      ],
+      "pmid": "11019371",
+      "endpoint": "testosterone and PSA rebound after leuprolide acetate with two weeks of hormone pretreatment",
+      "locator": "abstract",
+      "source_sha256": "c89c034b911a4ffbb17e06091dbdcb90075213010cbdffb519207b52876953f5",
+      "index_drug": "leuprorelin acetate",
+      "measured_entity": "physiologic_response",
+      "population": "攝護腺癌患者，兩預處理組共用 16 名對照",
+      "limits": "研究稱 leuprolide acetate。只比較睪固酮及 PSA，未明組間效應量與製劑。"
+    },
+    {
+      "pair": [
+        "estriol",
+        "leuprorelin acetate"
+      ],
+      "pmid": "10685331",
+      "endpoint": "bone turnover during estriol add-back from the third leuprolide acetate depot injection",
+      "locator": "abstract",
+      "source_sha256": "e92a5050e3429669b2608e9248218e2d94ab86251a5cf706785003ec20b5fa2f",
+      "index_drug": "leuprorelin acetate",
+      "measured_entity": "physiologic_response",
+      "population": "12 名有症狀子宮肌瘤女性",
+      "limits": "研究稱 leuprolide acetate。僅第三針起加口服 estriol 後的骨代謝指標，不轉用陰道錠。"
+    },
+    {
+      "pair": [
+        "leuprorelin acetate",
+        "tibolone"
+      ],
+      "pmid": "15631865",
+      "endpoint": "hot flushes during four months of preoperative leuprorelin acetate treatment",
+      "locator": "abstract",
+      "source_sha256": "0f095171e5424ba4b431a063131a5a9edd03b50ba8d0f49348b39b5940c896ea",
+      "index_drug": "leuprorelin acetate",
+      "measured_entity": "physiologic_response",
+      "population": "有症狀子宮肌瘤女性",
+      "limits": "僅限術前四個月的熱潮紅，未報組間減幅。"
+    },
+    {
+      "pair": [
+        "estriol",
+        "phenylpropanolamine"
+      ],
+      "pmid": "2227611",
+      "endpoint": "maximum urethral closure pressure on oral estriol with and without phenylpropanolamine",
+      "locator": "abstract",
+      "source_sha256": "25983b108c43d8c09cdf2815a08993f1e24cc0273745621450a23d356979bea6",
+      "index_drug": "estriol",
+      "measured_entity": "physiologic_response",
+      "population": "29 名停經後壓力性尿失禁女性",
+      "limits": "限尿道閉合壓與口服療程，不能套用陰道製劑。"
+    },
+    {
+      "pair": [
+        "estriol",
+        "ethinylestradiol"
+      ],
+      "pmid": "2972159",
+      "endpoint": "hepatic protein induction on ethinylestradiol and fixed desogestrel with differing estriol doses",
+      "locator": "abstract",
+      "source_sha256": "38ab4dea0b84ea1b8c8f94136b9cf8c6285e9d8d749471f577381bbca5d5d1da",
+      "index_drug": "ethinylestradiol",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "desogestrel"
+      ],
+      "population": "19 名育齡女性",
+      "limits": "固定 desogestrel 背景下比較肝蛋白誘導，不能獨立歸因或預測避孕效果。"
+    },
+    {
+      "pair": [
+        "insulin aspart",
+        "recombinant human hyaluronidase"
+      ],
+      "pmid": "23043164",
+      "endpoint": "early and late insulin aspart exposure with recombinant human hyaluronidase",
+      "locator": "RESULTS / p[2-3]",
+      "source_sha256": "5491701460b1864050c4f2eef24f16e2468647e77bd196179fab8a0641ae40f9",
+      "index_drug": "insulin aspart",
+      "measured_entity": "parent",
+      "population": "14 名健康志願者",
+      "limits": "原文第三組為 aspart，分開首小時、兩小時後與總暴露。"
+    },
+    {
+      "pair": [
+        "insulin aspart",
+        "insulin detemir"
+      ],
+      "pmid": "20504899",
+      "endpoint": "48 hour glucose excursions with mixed versus separate insulin injections in children",
+      "locator": "RESULTS / p[1]",
+      "source_sha256": "7da0c90c4583ec22ccac08deed7a0e53ec1cfd023bf8d08babba12efc81ef9fd",
+      "index_drug": "insulin aspart",
+      "measured_entity": "physiologic_response",
+      "population": "第一型糖尿病兒童，招募 18 人，分析 14 人",
+      "limits": "監測 72 小時取其中 48 小時分析。不代表製劑相容或臨床等效。"
+    }
+  ]
+}

@@ -1950,3 +1950,27 @@ def test_batch_lookup_replays_once_and_does_not_hide_missing_links(monkeypatch):
         M["lookup_many"]([codes[0], "N00456432"])
     with pytest.raises(ValueError, match="at least one"):
         M["lookup_many"]([])
+
+
+def test_s33_candidate_timeouts_remain_outside_the_review():
+    _, index, review = M["locations"]("s33b")
+    ledger = M["read"](M["ROOT"] / "insert-retry-s33b.json")
+    assert set(ledger["candidates"]) == {"A11C-2", "M05B-1"}
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s33retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s33b") == ledger
+        assert M["capture"](Path(cache), "s33b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s33b")
+    assert len(notes["seats"]) == 250
+    assert sum(len(x["captures"]) for x in ix["records"].values()) == 201
+    assert not notes["seats"]["J01D-2"]["pairs"]
+    assert "warfarin" in notes["seats"]["J01D-2"]["next_step"]
+    assert (
+        notes["seats"]["J01D-2"]["route_screen"]["studies"]["16446328"]["status"]
+        == "unknown"
+    )
+    for seat, pid in [("G03C-3", "10685331"), ("L02A-3", "11019371")]:
+        route = notes["seats"][seat]["route_screen"]
+        assert route["scope"] == "retrieval_pending"
+        assert route["studies"][pid]["status"] == "unknown"

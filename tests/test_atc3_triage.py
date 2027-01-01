@@ -678,3 +678,23 @@ def test_s32_review_retains_all_nine_gaps():
         files = [ROOT / file for file in sweep["receipts"]]
         assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s33_review_adds_cefixime_and_retains_ten_gaps():
+    patch = ROOT / "progress-114-s33b.json"
+    notes = M["read"](ROOT / "last-partner-s33b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s32b.json", patch, ROOT / "s33-receipts.json", notes
+    )
+    assert len(remaining) == 10 and remaining.keys() == notes["records"].keys() - {
+        "CEFIXIME"
+    }
+    queue = M["read"](ROOT / "triage-114-s33b.json")
+    assert (queue["seats"], queue["names"]) == (209, 207)
+    sweep = M["read"](ROOT / "sweep-114-s33b.json")
+    assert sweep["counts"]["candidate_pmids"] == 568
+    assert sweep["counts"]["searches"] == 1832
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

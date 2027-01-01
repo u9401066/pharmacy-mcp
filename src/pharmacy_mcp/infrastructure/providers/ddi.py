@@ -166,6 +166,38 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if "16446328" in pmids:
+        warnings.append(
+            "僅限兒童口服研究的分隊列耐受量，不同劑量下的 SN-38 AUC 不能解讀為等劑量交互作用。不可據此調整劑量。"
+        )
+    if pmids & {"11019371", "10685331"}:
+        warnings.append(
+            "原文採 leuprolide acetate，同鹽異名參見 PMID 12556096。不能推定製劑可互換或不同適應症共用結果。"
+        )
+    if pmids & {"11019371", "11316974"}:
+        warnings.append(
+            "分開預處理前基線、首次注射後睪固酮與 PSA 反應，不推論存活效益。"
+        )
+    if "15631865" in pmids:
+        warnings.append("僅限術前熱潮紅，未報幅度，不能推論肌瘤反應。")
+    if "10685331" in pmids:
+        warnings.append(
+            "限第三次注射起加入口服 estriol 的骨代謝指標，不推論骨折風險或陰道製劑效果。"
+        )
+    if pmids & {"2227611", "6541387"}:
+        warnings.append("尿道閉合壓的研究須分開口服及陰道栓劑，不等同特定陰道錠。")
+    if "2972159" in pmids:
+        warnings.append("固定 desogestrel 背景，只測肝蛋白誘導，不能推論避孕效果。")
+    if "26621682" in pmids:
+        warnings.append("二期研究預設門檻 0.10，率比的 95% 信賴區間跨 1。")
+    if "23043164" in pmids:
+        warnings.append(
+            "限原文第三組 insulin aspart，首小時及兩小時後方向不同，總暴露另列。"
+        )
+    if "20504899" in pmids:
+        warnings.append(
+            "摘要與原文須分開招募及分析人數，未見顯著差異不代表等效，不可據此混合注射。"
+        )
     if "10716040" in pmids:
         warnings.append("吸收速率依給藥鐘點不同，總暴露與受質鹽型待核。")
     if "6179976" in pmids:
