@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t61
+
+[八份全文缺口](../docs/atc3.md#t61)。下一個 sweep 補 t61-receipts。12700295 撤稿，9360530 第二方案未見個別 GRF 數據。t60b 仍為圖譜基線。先核新鈣候選的角色，尤其 33742787 的 rosuvastatin calcium 與 11716045 的 calcium carbonate。
+
 ## 2027-01-01 t60b
 
 [七篇研究交班](../docs/atc3.md#t60b)。t60b 為 progress、triage、sweep、product、status、audit 基線，已含 t56、t59。145 席分別 11、8、126 席缺 1、2、3 位。G03B-2、A14A-1 均缺一位。A03B-3 尚缺兩位且鹽型不明。先分流 55 項新 calcium 候選，查 659621 原表、3333017 鈣鹽與 1988776 製劑。

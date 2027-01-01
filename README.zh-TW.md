@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對試驗被隔離的原因](docs/atc3.md#t61)。PMID 12700295 同時標為隨機試驗與撤稿，未用來補 dantrolene 的第三位夥伴。
+
 查 `methyltestosterone` 與 `insulin` 可[比較胰島素輸注速率](docs/atc3.md#t60b)。七人正常血糖鉗夾僅在較高速率見明顯下降。另八人內源性分泌試驗分開看。
 
 [找出尚未列入夥伴詞表的刺激試驗](docs/atc3.md#t59)。627 篇先讀 113 篇，定位給藥與反應句，逐一確認是否合用。

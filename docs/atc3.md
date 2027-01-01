@@ -4126,3 +4126,12 @@ python scripts/atc3_challenges.py "$c" "$d/sweep-114-t55b.json" "$d/t55b-status.
 [圖譜差異](architecture/audits/ddi-20270101-t60b.json)有 1,380 對，1,306 篇皆有[檢索收件](architecture/atc3/t60b-status.json)，保留 15481 題名警示。[未解追查](architecture/audits/ddi-20270101-actions-t60b.json)仍有 84 組訊號及九組終點。重播[品項](architecture/atc3/product-114-t60b.json)與[仿單對照](architecture/atc3/product-114-t60b-review.json)後仍有 286 項，含 27 項來源差異。
 
 [跨批檢索](architecture/atc3/sweep-114-t60b.json)含 t56、t59，共 3,728 頁、39,376 篇，隔離 228 篇版本差異。[閱讀異動](architecture/atc3/reading-changes-t60b.json)新增 78 項，其中 55 項涉及 calcium。應先找明確給藥。血鈣、細胞內鈣離子、鹽名及給藥需分開。例如 [10780986](https://pubmed.ncbi.nlm.nih.gov/10780986/) 在離體神經末梢研究，不當作人體聯用。
+
+## t61
+
+對尚缺一位夥伴的成分加查凝血、內分泌與藥物刺激。[八組檢索](architecture/atc3/t61-receipts.json)包含 dantrolene 的三個完整年代窗。[收件](architecture/atc3/t61-intake.json)共 260 筆，[預檢](architecture/atc3/t61-preflight.json)有 259 篇，191 篇重見。[優先閱讀 12 篇](architecture/atc3/t61-challenges.json)，另 53 篇缺摘要、193 篇在篩選條件外、一篇撤稿。
+
+- [12700295](https://pubmed.ncbi.nlm.nih.gov/12700295/) 同時標示隨機試驗及撤稿，隔離。即使忽略撤稿，兩組同用三種藥也無法確認 dantrolene 的獨立影響。
+- [15105208](https://pubmed.ncbi.nlm.nih.gov/15105208/) 的冷乳酸林格液用於降溫。未分離液溫與成分效果。[39106541](https://pubmed.ncbi.nlm.nih.gov/39106541/) 允許三種背景抗痙攣藥，不能把整組結果歸於 dantrolene。
+- [9360530](https://pubmed.ncbi.nlm.nih.gov/9360530/) 第一方案五人，第二方案從中選三人給 stanozolol。未確認三人均接受 GRF 刺激與個別反應，不計第三位。[9371526](https://pubmed.ncbi.nlm.nih.gov/9371526/) 的胰島素是血中檢驗值。
+- 用 PubMed Search MCP 取[四篇前批試驗](architecture/atc3/t61-t59-access.json)與[四篇新一輪追查](architecture/atc3/t61-t61-access.json)全文，五份僅回存取通知、三份無可讀內容。分列雜湊及下一步，保留既有摘要判讀。無法以模型推回缺失的對照資料。

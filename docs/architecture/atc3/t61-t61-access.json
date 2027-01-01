@@ -1,0 +1,46 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "cab7bab9f9322bbb5409dae7b53121f7706d0f0c2c29d38c5c3592f8833295ad",
+  "studies": {
+    "9360530": {
+      "searches": [
+        "t61-sts"
+      ],
+      "basis": "五名男性受三種激素處理，另取其中三人使用 stanozolol。第二方案結果只概述未影響 GH 分泌。",
+      "next_step": "查第二方案是否也給 GRF、劑型、用量、三人的刺激結果與分母。不能用第一方案的數字。",
+      "response_sha256": "0ee0eb97f3862fc1919140effe314bb534db7631a1a4c1ab6a713a31a8f5f170",
+      "observed": "2027-01-01T21:06:52.307470+00:00",
+      "access": "unavailable"
+    },
+    "3911479": {
+      "searches": [
+        "t61-fibrin"
+      ],
+      "basis": "術後 protein C 抗原是量測。碘標記 fibrinogen 用於掃描。",
+      "next_step": "查抗凝背景與分組，不能把掃描當作合併療法。",
+      "response_sha256": "ad973f31924ed721fa542fcb1f56624a0837af868554e8cdddd594790e09a945",
+      "observed": "2027-01-01T21:07:40.514645+00:00",
+      "access": "notice"
+    },
+    "6891506": {
+      "searches": [
+        "t61-fibrin"
+      ],
+      "basis": "12 名志願者肌注 stanozolol 後測內源性纖溶活性。",
+      "next_step": "找實際給予纖溶藥物的試驗，不能把 plasminogen activator 濃度當給藥。",
+      "response_sha256": "50f1614a73da136b898c399f6ad296bc701f5d676f3107cb8644f0c89f813163",
+      "observed": "2027-01-01T21:07:46.774386+00:00",
+      "access": "notice"
+    },
+    "20218001": {
+      "searches": [
+        "t61-fibrin"
+      ],
+      "basis": "術前肌注 stanozolol 後與對照比較，14 對 13 人。",
+      "next_step": "查兩組預防血栓的共同背景，不以術後纖溶活性代替第二藥物。",
+      "response_sha256": "eec8780157985b2ec4a5984d033102895efd34202a52b23c81fde08344703117",
+      "observed": "2027-01-01T21:08:00.464070+00:00",
+      "access": "notice"
+    }
+  }
+}

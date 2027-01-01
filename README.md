@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check why a trial was withheld](docs/atc3.md#t61). PMID 12700295 is indexed as both randomized and retracted. The publication warning takes precedence.
+
 [Compare insulin infusion rates](docs/atc3.md#t60b) with `methyltestosterone` and `insulin`. The seven-person clamp study found reduced glucose uptake at the higher rate. Keep the separate endogenous response out of that comparison.
 
 [Locate challenge tests without a partner dictionary](docs/atc3.md#t59). Review 113 of 627 abstracts or records first. The offsets identify what to read and carry no interaction credit.

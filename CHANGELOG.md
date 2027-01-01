@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Quarantine a retracted trial](docs/atc3.md#t61) and document eight unsuccessful full-text requests without promoting abstracts.
+
 - [Add six pairs from seven original reports](docs/atc3.md#t60b) in evidence 2027.1.1.80. Separate challenge doses, hormone measurements, salt forms and conflicting analyses.
 
 - [Locate challenge and response passages](docs/atc3.md#t59) in verified PubMed receipts. Preserve 40 missing abstracts, prior classifications and separate methods leads.
