@@ -1,0 +1,1700 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "80a364e096885582853a92b341e859aba9e3b3660025bbd681c9a88b626f7c9e",
+  "from": "20270101-s49b",
+  "through": "20270101-s51b",
+  "patch_sha256": "f17f2b61f51469e065846af763432afa8dd3ce7071e8cf48ff8ccf5e6a2f5ec4",
+  "sources_added": [
+    "s50-receipts.json",
+    "s51-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 226,
+    "removed": 14,
+    "reclassified": 0,
+    "unchanged": 1355
+  },
+  "changes": [
+    {
+      "pmid": "10439886",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "amiloride",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "11096748",
+      "name": "RESERPINE",
+      "partner": "clonazepam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11096748",
+      "name": "RESERPINE",
+      "partner": "dopamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11096748",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11096748",
+      "name": "TETRABENAZINE",
+      "partner": "clonazepam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11096748",
+      "name": "TETRABENAZINE",
+      "partner": "dopamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11096748",
+      "name": "TETRABENAZINE",
+      "partner": "reserpine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11427551",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11917241",
+      "name": "HYDROXYUREA",
+      "partner": "nevirapine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12077738",
+      "name": "INSULIN ASPART",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12077738",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12142389",
+      "name": "MEGESTROL ACETATE",
+      "partner": "progesterone",
+      "before": null,
+      "after": "read_challenge_pair"
+    },
+    {
+      "pmid": "12408893",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ketoconazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12460192",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12586855",
+      "name": "MEGESTROL ACETATE",
+      "partner": "testosterone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12875580",
+      "name": "BETAHISTINE",
+      "partner": "flunarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12902916",
+      "name": "HYDROXYUREA",
+      "partner": "arginine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "13815400",
+      "name": "RESERPINE",
+      "partner": "chlorpromazine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14763223",
+      "name": "BETAHISTINE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "14763223",
+      "name": "CINNARIZINE",
+      "partner": "betahistine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15992080",
+      "name": "INSULIN GLARGINE",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "15992080",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1600261",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "enalapril",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16368057",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16368057",
+      "name": "INSULIN ASPART",
+      "partner": "insulin glargine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16368057",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16368057",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin aspart",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16563061",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16563061",
+      "name": "INSULIN ASPART",
+      "partner": "insulin glargine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16563061",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16563061",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin aspart",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17047400",
+      "name": "MITOMYCIN C",
+      "partner": "capecitabine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17532678",
+      "name": "BETAHISTINE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17532678",
+      "name": "CINNARIZINE",
+      "partner": "betahistine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1763646",
+      "name": "BETAHISTINE",
+      "partner": "flunarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17695463",
+      "name": "MITOMYCIN C",
+      "partner": "capecitabine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18197742",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19081219",
+      "name": "NOSCAPINE",
+      "partner": "codeine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19175369",
+      "name": "INSULIN ASPART",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19175369",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19372586",
+      "name": "HYDROXYUREA",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19372586",
+      "name": "HYDROXYUREA",
+      "partner": "doxorubicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19372586",
+      "name": "HYDROXYUREA",
+      "partner": "mitomycin c",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19372586",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19372586",
+      "name": "MITOMYCIN C",
+      "partner": "doxorubicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19372586",
+      "name": "MITOMYCIN C",
+      "partner": "hydroxyurea",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19885176",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19885176",
+      "name": "INSULIN ASPART",
+      "partner": "insulin glargine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19885176",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19885176",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin aspart",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20553863",
+      "name": "CINNARIZINE",
+      "partner": "atropine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20553863",
+      "name": "CINNARIZINE",
+      "partner": "clotrimazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20553863",
+      "name": "CINNARIZINE",
+      "partner": "itraconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20553863",
+      "name": "CLOTRIMAZOLE",
+      "partner": "atropine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20553863",
+      "name": "CLOTRIMAZOLE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20553863",
+      "name": "CLOTRIMAZOLE",
+      "partner": "itraconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21285389",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "amantadine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "dopamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "levetiracetam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "quetiapine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "TETRABENAZINE",
+      "partner": "amantadine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "TETRABENAZINE",
+      "partner": "dopamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "TETRABENAZINE",
+      "partner": "levetiracetam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "TETRABENAZINE",
+      "partner": "quetiapine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "TETRABENAZINE",
+      "partner": "reserpine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "21605415",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "urea",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22073053",
+      "name": "BETAHISTINE",
+      "partner": "scopolamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "amoxicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "ampicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "ethinylestradiol",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "levonorgestrel",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "rifampin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22346401",
+      "name": "GRISEOFULVIN",
+      "partner": "tetracycline",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22506537",
+      "name": "BETAHISTINE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22506537",
+      "name": "CINNARIZINE",
+      "partner": "betahistine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22641195",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22641195",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin detemir",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "22879797",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23299065",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23409520",
+      "name": "BETAHISTINE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23409520",
+      "name": "CINNARIZINE",
+      "partner": "betahistine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23633415",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23715753",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23900000",
+      "name": "HYDROXYUREA",
+      "partner": "bevacizumab",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23900000",
+      "name": "HYDROXYUREA",
+      "partner": "fluorouracil",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23900000",
+      "name": "HYDROXYUREA",
+      "partner": "thyroid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23900000",
+      "name": "THYROID",
+      "partner": "bevacizumab",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23900000",
+      "name": "THYROID",
+      "partner": "fluorouracil",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23900000",
+      "name": "THYROID",
+      "partner": "hydroxyurea",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN ASPART",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN ASPART",
+      "partner": "insulin glargine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN ASPART",
+      "partner": "insulin lispro",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN GLARGINE",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin aspart",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23997930",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin detemir",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "2449",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "metoprolol",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "2497704",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "25105209",
+      "name": "UREA",
+      "partner": "ibuprofen",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25105209",
+      "name": "UREA",
+      "partner": "propofol",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25563978",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2559336",
+      "name": "BETAHISTINE",
+      "partner": "histamine",
+      "before": null,
+      "after": "read_challenge_pair"
+    },
+    {
+      "pmid": "25819531",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25961707",
+      "name": "UREA",
+      "partner": "diazepam",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2609140",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "amiloride",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "26208913",
+      "name": "BETAHISTINE",
+      "partner": "histamine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26426736",
+      "name": "GRISEOFULVIN",
+      "partner": "lisinopril",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "26548028",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "27366727",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27553066",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "28040350",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "28055230",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2808210",
+      "name": "TEICOPLANIN",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "2808210",
+      "name": "TEICOPLANIN",
+      "partner": "co-trimoxazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "2808210",
+      "name": "TEICOPLANIN",
+      "partner": "imipenem",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "2808210",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "28185141",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "28357772",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "28912879",
+      "name": "INSULIN ASPART",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29172732",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "amlodipine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "29686454",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29686454",
+      "name": "INSULIN GLARGINE",
+      "partner": "liraglutide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29695895",
+      "name": "BETAHISTINE",
+      "partner": "carbamazepine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29695895",
+      "name": "BETAHISTINE",
+      "partner": "oxcarbazepine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29942281",
+      "name": "BETAHISTINE",
+      "partner": "histamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "30058868",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "30302721",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "30302721",
+      "name": "INSULIN GLARGINE",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "30542300",
+      "name": "BETAHISTINE",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3074614",
+      "name": "BETAHISTINE",
+      "partner": "flunarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "30826487",
+      "name": "TEICOPLANIN",
+      "partner": "linezolid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "30826487",
+      "name": "TEICOPLANIN",
+      "partner": "piperacillin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "amikacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "aprepitant",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "azithromycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "clotrimazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "doxycycline",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "erythromycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "gentamicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "lopinavir",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "miconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "rifampin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "BIFONAZOLE",
+      "partner": "ritonavir",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "amikacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "aprepitant",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "azithromycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "bifonazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "doxycycline",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "erythromycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "gentamicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "lopinavir",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "miconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "rifampin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31035691",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ritonavir",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31135391",
+      "name": "BETAHISTINE",
+      "partner": "histamine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "31420703",
+      "name": "BETAHISTINE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31420703",
+      "name": "CINNARIZINE",
+      "partner": "betahistine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31571128",
+      "name": "BETAHISTINE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31571128",
+      "name": "CINNARIZINE",
+      "partner": "betahistine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31746124",
+      "name": "CISATRACURIUM BESYLATE",
+      "partner": "propofol",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "32306477",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "32337298",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "32828",
+      "name": "THIAMINE",
+      "partner": "ascorbic acid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "32828",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "32928372",
+      "name": "MITOMYCIN C",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "33212933",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "33637370",
+      "name": "TEICOPLANIN",
+      "partner": "piperacillin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33637370",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "34184423",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34184423",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin detemir",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34480075",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "tolvaptan",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "34801972",
+      "name": "BIFONAZOLE",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34801972",
+      "name": "BIFONAZOLE",
+      "partner": "clotrimazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34801972",
+      "name": "CLOTRIMAZOLE",
+      "partner": "bifonazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34801972",
+      "name": "CLOTRIMAZOLE",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "35352995",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35713873",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "36381308",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36505311",
+      "name": "BETAHISTINE",
+      "partner": "flunarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "36780114",
+      "name": "NUSINERSEN",
+      "partner": "risdiplam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36780114",
+      "name": "RISDIPLAM",
+      "partner": "nusinersen",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36940537",
+      "name": "IVABRADINE HYDROCHLORIDE",
+      "partner": "atenolol",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "37292224",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "37329393",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "3780284",
+      "name": "BETAHISTINE",
+      "partner": "cinnarizine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3780284",
+      "name": "CINNARIZINE",
+      "partner": "betahistine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "37920833",
+      "name": "BETAHISTINE",
+      "partner": "carbidopa",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "38258482",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38258482",
+      "name": "INSULIN GLARGINE",
+      "partner": "liraglutide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38694966",
+      "name": "GRISEOFULVIN",
+      "partner": "warfarin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39691397",
+      "name": "TEICOPLANIN",
+      "partner": "isavuconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39691397",
+      "name": "TEICOPLANIN",
+      "partner": "posaconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39691397",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39691397",
+      "name": "TEICOPLANIN",
+      "partner": "voriconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39839147",
+      "name": "BETAHISTINE",
+      "partner": "histamine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "39877917",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "40624881",
+      "name": "BETAHISTINE",
+      "partner": "risperidone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "41540943",
+      "name": "NUSINERSEN",
+      "partner": "risdiplam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41540943",
+      "name": "RISDIPLAM",
+      "partner": "nusinersen",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41645306",
+      "name": "TEICOPLANIN",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42090081",
+      "name": "NUSINERSEN",
+      "partner": "risdiplam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42090081",
+      "name": "RISDIPLAM",
+      "partner": "nusinersen",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42207484",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN ASPART",
+      "partner": "empagliflozin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN ASPART",
+      "partner": "insulin glargine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN ASPART",
+      "partner": "insulin lispro",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN ASPART",
+      "partner": "liraglutide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN ASPART",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN GLARGINE",
+      "partner": "empagliflozin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN GLARGINE",
+      "partner": "insulin aspart",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN GLARGINE",
+      "partner": "liraglutide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42355840",
+      "name": "INSULIN GLARGINE",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42626503",
+      "name": "NUSINERSEN",
+      "partner": "risdiplam",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "42626503",
+      "name": "RISDIPLAM",
+      "partner": "nusinersen",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "42646662",
+      "name": "GRISEOFULVIN",
+      "partner": "itraconazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "42646662",
+      "name": "GRISEOFULVIN",
+      "partner": "terbinafine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "coumarin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "ketoconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "miconazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "43023505",
+      "name": "CLOTRIMAZOLE",
+      "partner": "warfarin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "43552",
+      "name": "ESTAZOLAM",
+      "partner": "diazepam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "43552",
+      "name": "ESTAZOLAM",
+      "partner": "oxazepam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "467465",
+      "name": "HUMAN ALBUMIN",
+      "partner": "phenytoin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "469152",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "sodium chloride",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "469152",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "urea",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "4777951",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "furosemide",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "5761863",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "insulin",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "6021627",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "urea",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "6174195",
+      "name": "MEGESTROL ACETATE",
+      "partner": "tamoxifen",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "6371331",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "spironolactone",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "8060584",
+      "name": "TRICHLORMETHIAZIDE",
+      "partner": "insulin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9421314",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

@@ -18,11 +18,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 
 [s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713、29106076 與 11882828 已於 s49b 核對。
 
-[s51 原表](../docs/atc3.md#s51-tables)已核 34480075 表 2 及 37920833 表 4。先保留 34480075 的來源差異，再獨立核對 9486936 血鉀。兩份 XML 在 .cache/atc3/review。
+最新圖譜 20270101-s51b，證據 2027.1.1.28。接續 .cache/atc3/s51bresult.json、s51baudit.json、s51delta.json。[本批](../docs/atc3.md#s51b) 273/459，距 414 差 141。s50b、s51b 兩個研究檔共用一份產品與差異盤點。新增待讀 226 組，先按篇分組。兩位夥伴的成分為 betahistine、clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride。追 9407741 來函、34480075 勘誤及四例 34047449 的自動輸注量。勿以動物資料或 ACE 抑制劑類別補 noscapine 特定夥伴。出版狀態補查 s50index-receipts.json 與閱讀清單檢索分開。保留 29532287 撤稿。
 
-[s50 出版狀態](../docs/atc3.md#s50-status)已回查 1,049 篇。下一批按 s50-receipts.json 核對 37920833、26839321，先取研究製劑與劑量。排除 29532287 撤稿，保留 32189109 公告。28674307 與 9407741 追病例原文，不能用動物資料解決。原始收件在 .cache/atc3/hits 與 review。s50index-receipts.json 五組專供狀態補查，須與 66 組研究檢索分開。核對新批時以 s49b 的圖譜和產品為基線，重播時帶入 s50-receipts.json。
-
-最新圖譜 20270101-s49b，證據 2027.1.1.27。本機 .cache/atc3/s49bresult.json、s49baudit.json、s49delta.json 接續。[本批](../docs/atc3.md#s49b)達 272/459，差 142。十個兩位夥伴的成分為 clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride、trichlormethiazide。已按 PMID 核對[新增 41 組](../docs/atc3.md#s49-reading)。接續追只有一位及尚無夥伴的成分。C03C-3 仿單第 7.10 節僅列可能性，第 7.4 節爭議未解。B02A-1 仍缺口服原始研究。
+前期圖譜 20270101-s49b，證據 2027.1.1.27。本機 .cache/atc3/s49bresult.json、s49baudit.json、s49delta.json 接續。[本批](../docs/atc3.md#s49b)達 272/459，差 142。十個兩位夥伴的成分為 clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride、trichlormethiazide。已按 PMID 核對[新增 41 組](../docs/atc3.md#s49-reading)。接續追只有一位及尚無夥伴的成分。C03C-3 仿單第 7.10 節僅列可能性，第 7.4 節爭議未解。B02A-1 仍缺口服原始研究。
 
 前期圖譜 20270101-s48b，證據 2027.1.1.26。接續 .cache/atc3/s48bresult.json、s48baudit.json、s48delta.json。270/459，距 414 差 144。先讀 [s48b](../docs/atc3.md#s48b)。新增待讀 120 組。續查十二個已有兩位夥伴的成分，勿以同組不同終點或三藥組拆分計數。11316999 與 15905731 待核各組人年、定義和共用藥。35484175 方法確認複方，10482308 未確認外源 thiamine，均未計入。已核對第 5、8 節的警語可隨未解訊號收錄。
 

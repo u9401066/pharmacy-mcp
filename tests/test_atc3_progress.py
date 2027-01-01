@@ -216,6 +216,8 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s47", ("s47b",), 41, 6),
         ("s48", ("s48b",), 48, 7),
         ("s49", ("s49b",), 66, 3),
+        ("s50", ("s50b",), 66, 2),
+        ("s51", ("s51b",), 48, 2),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1916,3 +1918,47 @@ def test_s49_shared_report_and_separate_add_on():
         "rivaroxaban",
     }
     assert "indomethacin" in doc["evidence"]["TORSEMIDE"]["held"]
+
+
+def test_s51_multiple_reports_are_counted_independently_of_disputed_signals():
+    patch = READ(ROOT / "progress-114-s51b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 294, "at_least_3": 273}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 176
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 252
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    tri = patch["evidence"]["TRICHLORMETHIAZIDE"]
+    assert tri["held"]["tolvaptan"] == ["34480075"]
+    assert tri["after"]["lisinopril"] == ["9486936"]
+    assert len(tri["after"]) == 3
+    assert set(patch["evidence"]["BETAHISTINE"]["after"]) == {
+        "selegiline",
+        "olanzapine",
+    }
+    tables = READ(ROOT / "s51-tables.json")
+    for batch, kind in (("s50", "auc"), ("s51", "urine")):
+        record = tables[kind]
+        data = READ(REPO / f"src/pharmacy_mcp/data/ddi_batches/20270101-{batch}b.json")
+        assert (
+            set(data["papers"]) <= READ(ROOT / f"{batch}-access.json")["studies"].keys()
+        )
+        src = data["papers"][record["pmid"]]
+        assert all(src[key] == record[key] for key in ("xml_sha256", "abstract_sha256"))
+    status = READ(ROOT / "s51b-status.json")
+    assert status["graph"] == {
+        "total": 1053,
+        "seen": 1053,
+        "missing": [],
+        "flagged": [],
+    }
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        history = runpy.run_path(str(REPO / "scripts/atc3_publication_status.py"))[
+            "history"
+        ]
+        assert (
+            history(
+                Path(cache),
+                ROOT / "sweep-114-s51b.json",
+                [ROOT / "s50index-receipts.json"],
+            )
+            == status
+        )

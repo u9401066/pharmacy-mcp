@@ -1,0 +1,33 @@
+{
+  "index_sha256": "b09287d917a4326f45421f0e2af4521d19c5b8aa9c741406ba2d495aafb20023",
+  "prior_sha256": "1b3d212db7947dcad48397c8f027125c21138e7138269b32b1640e694024bf66",
+  "seats": {
+    "C03A-1": {
+      "route": "oral",
+      "next_step": "仿單第 7 節提醒 ACE 抑制劑類別的降壓作用，不足以核實 lisinopril 的血鉀觀察。另列特定適應症的 desmopressin acetate hydrate 併用禁忌，不能套給 tolvaptan。追核准版次及分組原始資料。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C03A-1": {
+      "code": "AC460281G0",
+      "source_sha256s": [
+        "386eec43858f09b5c35c4534a18ff21186a4e0fc0700185dbc19f05319f76441"
+      ],
+      "studies": {
+        "4032271": {
+          "route": "oral",
+          "basis": "健康受試者 4 mg 單次口服，摘要明列途徑。"
+        },
+        "8338977": {
+          "route": "unknown",
+          "basis": "骨質疏鬆試驗僅列每日 2 mg 及四週，摘要截斷，無法由劑量推定途徑。"
+        },
+        "9486936": {
+          "route": "unknown",
+          "basis": "報告 lisinopril 維持量及血鉀變化，未核實 trichlormethiazide 給藥途徑。"
+        }
+      }
+    }
+  }
+}

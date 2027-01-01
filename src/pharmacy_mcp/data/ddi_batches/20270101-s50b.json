@@ -1,0 +1,206 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s50b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s50-bet-sele2": {
+      "query": "(betahistine[tiab]) AND (selegiline[tiab] OR rasagiline[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "39316620",
+        "29532287",
+        "35656811",
+        "29942281",
+        "37538257",
+        "37920833",
+        "32189109"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s50-bet-ola": {
+      "query": "(betahistine[tiab]) AND (olanzapine[tiab] OR risperidone[tiab] OR clozapine[tiab] OR aripiprazole[tiab] OR quetiapine[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "28827965",
+        "24786852",
+        "27751876",
+        "26839321",
+        "23994047",
+        "30382354",
+        "24992721",
+        "37298094",
+        "26218603",
+        "22695490",
+        "25149912",
+        "23239133",
+        "34450172",
+        "25084453",
+        "27028981",
+        "15729086",
+        "31135391",
+        "40624881",
+        "42490271",
+        "33843821",
+        "39839147",
+        "39564225"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "s50-teic-inr": {
+      "query": "(teicoplanin[tiab]) AND (warfarin[tiab] OR prothrombin-time[tiab] OR INR[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "27885969",
+        "28658795",
+        "8459261",
+        "36250239",
+        "28674307",
+        "1833514",
+        "43090104",
+        "2963587",
+        "9407741"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "37920833": {
+      "pmid": "37920833",
+      "title": "Examination of betahistine bioavailability in combination with the monoamine oxidase B inhibitor, selegiline, in humans-a non-randomized, single-sequence, two-period titration, open label single-center phase 1 study (PK-BeST).",
+      "year": "2023",
+      "doi": "10.3389/fneur.2023.1271640",
+      "abstract_sha256": "1acebc4d8f570047942426b099d89ab6f7d56513f04b00430acd6e1b8a3ed9af",
+      "pmcid": "PMC10619746",
+      "xml_sha256": "98a19993322d1ec0f9f53a929ac3aef8232ecca58481befbf85adce3912d00e9"
+    },
+    "26839321": {
+      "pmid": "26839321",
+      "title": "Betahistine decreases olanzapine-induced weight gain and somnolence in humans.",
+      "year": "2016",
+      "doi": "10.1177/0269881115626349",
+      "abstract_sha256": "07df3351a2e2a2981baf8260118087fa0daa6d5871c4549afd5eb2eedc479c12"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "selegiline",
+        "betahistine"
+      ],
+      "searches": [
+        "s50-bet-sele2"
+      ],
+      "findings": [
+        {
+          "pmid": "37920833",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "betahistine AUC from 0 to 240 minutes at three oral doses",
+          "direction": "increased",
+          "observation": "15 位健康人固定先單用後合用。Selegiline 每日 5 mg 預先使用 7 日。Betahistine 單次 24、48、96 mg 的平均 AUC 依序從 0.2837、0.6406、1.293 升至 21.31、53.28、115.7 h·ng/mL。MAO 抑制可能減少首渡代謝。不同於已撤稿的眩暈研究 PMID 29532287。",
+          "pathways": [],
+          "measurements": {
+            "participants": 15.0,
+            "auc_window_min": 240.0,
+            "selegiline_mg_per_day": 5.0,
+            "preload_days": 7.0,
+            "alone_24mg_auc": 0.2837,
+            "alone_48mg_auc": 0.6406,
+            "alone_96mg_auc": 1.293,
+            "combined_24mg_auc": 21.31,
+            "combined_48mg_auc": 53.28,
+            "combined_96mg_auc": 115.7
+          },
+          "locator": "Table 4, AUC descriptive statistics"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "betahistine",
+        "olanzapine"
+      ],
+      "searches": [
+        "s50-bet-ola"
+      ],
+      "findings": [
+        {
+          "pmid": "26839321",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "olanzapine-induced weight gain and daytime sleepiness in healthy women",
+          "direction": "decreased",
+          "observation": "48 位健康女性隨機接受 betahistine 或安慰劑，第二週開始 olanzapine。合用組與安慰劑組均增重，平均增重 1.24 對 1.93 kg（P＝0.049）。白天嗜睡分數平均增加 1.82 對 3.57（P＝0.042）。只描述誘發反應的減幅，不代表體重下降。",
+          "pathways": [],
+          "measurements": {
+            "recruited": 48.0,
+            "betahistine_mg_per_day": 144.0,
+            "combined_gain_kg": 1.24,
+            "placebo_gain_kg": 1.93,
+            "gain_p": 0.049,
+            "combined_sleepiness_increase": 1.82,
+            "placebo_sleepiness_increase": 3.57,
+            "sleepiness_p": 0.042
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "PMID 9407741 個案來函題名提示抗性，無摘要。無法比對 PT-INR 時序或確認方向衝突。",
+        "next_step": "取來函原文、抗凝劑調量與停藥數據，核對感染嚴重度及其他抗生素。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "teicoplanin",
+        "warfarin"
+      ],
+      "searches": [
+        "s50-teic-inr"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "9407741"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "betahistine",
+        "selegiline"
+      ],
+      "pmid": "37920833",
+      "endpoint": "betahistine AUC from 0 to 240 minutes at three oral doses",
+      "locator": "Table 4, AUC descriptive statistics",
+      "source_sha256": "98a19993322d1ec0f9f53a929ac3aef8232ecca58481befbf85adce3912d00e9",
+      "index_drug": "betahistine",
+      "measured_entity": "parent",
+      "population": "15 位健康志願者，一期開放非隨機固定序列試驗",
+      "limits": "三個劑量重複測量，表 4 為算術平均。各劑量間至少洗除兩天，無法排除期別效應。未檢驗眩暈控制或長期安全。"
+    },
+    {
+      "pair": [
+        "betahistine",
+        "olanzapine"
+      ],
+      "pmid": "26839321",
+      "endpoint": "olanzapine-induced weight gain and daytime sleepiness in healthy women",
+      "locator": "abstract",
+      "source_sha256": "07df3351a2e2a2981baf8260118087fa0daa6d5871c4549afd5eb2eedc479c12",
+      "index_drug": "olanzapine",
+      "measured_entity": "physiologic_response",
+      "population": "隨機接受 betahistine 或安慰劑的健康女性",
+      "limits": "第二週開始 olanzapine 並調至每日 10 mg。未核對各組完成人數，不能由健康族群直接推定患者反應或機制。"
+    }
+  ]
+}

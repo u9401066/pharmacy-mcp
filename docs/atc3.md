@@ -1859,3 +1859,24 @@ diff "$d/s50-status-complete.json" status-replay.json
 python scripts/atc3_jats_rows.py .cache/atc3 > jats-replay.json
 diff docs/architecture/atc3/s51-tables.json jats-replay.json
 ```
+
+<a id="s51b"></a>
+## s50b 與 s51b 分開核對藥效、暴露及來源差異
+
+2027-01-01。[固定分母](architecture/atc3/progress-114-s51b.json)三位研究夥伴由 272 增至 273/459（59.5%），距 414 席還差 141。至少一位由 293 增至 294，登記欄位一致且有三位為 176 席。不同名稱由 251 增至 252/436。額外高風險清單維持 10/10。
+
+用 `query_pharmacy` 查 `{"intent":"interaction","query":"trichlormethiazide","context":{"partner":"tolvaptan"}}`，換成下列夥伴可重播。
+
+| 查詢 | 夥伴 | 研究和限制 |
+|---|---|---|
+| trichlormethiazide | lisinopril | [9486936](https://pubmed.ncbi.nlm.nih.gov/9486936/) 一年開放臨床試驗，單用 360 人，合用 106 人。報告單用時血鉀升高在合用時逆轉。兩組 lisinopril 維持量不同，缺血鉀數值。只計成分層的藥效比較。 |
+| trichlormethiazide | tolvaptan | [34480075](https://pubmed.ncbi.nlm.nih.gov/34480075/) 兩方向都回傳 partial，保留 [SD 和 P 值差異](#s51-tables)。交叉期間可調降壓藥，不能推斷長期安全，雙方均不計分。 |
+| betahistine | selegiline | [37920833](https://pubmed.ncbi.nlm.nih.gov/37920833/) 表 4 核對三個劑量的 0 至 240 分鐘 AUC。兩方向只連到這篇試驗，不收已撤稿的療效報告。 |
+| betahistine | olanzapine | [26839321](https://pubmed.ncbi.nlm.nih.gov/26839321/) 健康女性兩組均增重，平均 1.24 與 1.93 kg。不能改稱減重。另查 clozapine，混合子群未拆分，仍為 unknown。 |
+| teicoplanin | warfarin | 沿用 [28674307](https://pubmed.ncbi.nlm.nih.gov/28674307/) 回溯研究。[9407741](https://pubmed.ncbi.nlm.nih.gov/9407741/) 題名提示反向訊號，僅列 open_questions。Vancomycin 為另一組，查 teicoplanin 與 vancomycin 為 unknown。 |
+
+[新增四篇四對](architecture/audits/ddi-20270101-s51b.json)，累計 1,134 對、1,053 篇。[九項終點及 47 項訊號](architecture/audits/ddi-20270101-actions-s51b.json)保留下一步。[出版狀態](architecture/atc3/s51b-status.json)涵蓋庫內 1,053 篇，依各次收件時間核對，未展開所有另刊公告。
+
+`python scripts/atc3_product_evidence.py lookup AC460281G0` 可看[三項途徑與台灣仿單](architecture/atc3/product-114-s51b-review.json)。只有 magnesium oxide 試驗明列口服。第 7 節的 ACE 抑制劑類別提醒不能直接核實 lisinopril 的血鉀變化。另列特定 desmopressin 製劑及用途，不適用於判定 tolvaptan。
+
+[閱讀差異](architecture/atc3/reading-changes-s51b.json)新增 226 筆，移出 14 筆，保留 1,355 筆。[尚未達標 186 席](architecture/atc3/triage-114-s51b.json)中有 26 席須讀摘要、5 席須尋摘要、138 席須擴充名稱與夥伴、17 席須另查來源。

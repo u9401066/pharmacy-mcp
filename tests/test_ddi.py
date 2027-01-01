@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s49b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s51b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1130 and result["counts"] == {"endpoint": 8, "signal": 46}
+    assert result["pairs"] == 1134 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 45,
+        "search_history": 47,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -3626,3 +3626,47 @@ async def test_s49_separate_arb_arms_and_no_transfer_between_reversal_groups():
         == "randomized_add_on"
     )
     assert lookup(tx, partner="4F-PCC")["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_s51_disputed_osmolarity_cannot_confirm_a_different_report():
+    h = PharmacyHarness()
+    t = "trichlormethiazide"
+    for q, p in [(t, "tolvaptan"), ("tolvaptan", t)]:
+        r = await h.query(q, intent="interaction", context={"partner": p})
+        data = r.data["provider_results"]["ddi-evidence"]
+        assert r.status == "partial" and data["uncertainty"] == "unresolved"
+        assert data["open_questions"][0]["scope"] == "signal"
+        assert set(data["research"]) == {"34480075"}
+        obs = data["claims"][0]["studies"][0]["measurements"]
+        assert (
+            obs["combined_osm_sd_table"] == 27.4 and obs["combined_osm_sd_text"] == 38.1
+        )
+    pressure = lookup(t, partner="lisinopril")
+    assert set(pressure["research"]) == {"9486936"} and not pressure["open_questions"]
+    serum = pressure["claims"][0]["studies"][0]
+    assert serum["measurements"]["monotherapy_n"] == 360
+    assert "未列血鉀變化量" in serum["observation"]
+    anticoag = lookup("warfarin", partner="teicoplanin")
+    assert set(anticoag["research"]) == {"28674307"}
+    assert "9407741" in anticoag["open_questions"][0]["reason"]
+    assert anticoag["open_questions"][0]["scope"] == "endpoint"
+    assert lookup("teicoplanin", partner="vancomycin")["resolution"] == "unknown"
+
+
+def test_s50_three_doses_do_not_triple_the_population_or_import_retraction():
+    data = lookup("betahistine", partner="selegiline")
+    assert set(data["research"]) == {"37920833"}
+    item = data["claims"][0]["studies"][0]
+    values = item["measurements"]
+    assert values["participants"] == 15 and "撤稿" in item["observation"]
+    rows = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s51-tables.json").read_bytes()
+    )["auc"]["rows"]
+    for dose in (24, 48, 96):
+        for tag, suffix in [("combined", " + S"), ("alone", "")]:
+            assert values[f"{tag}_{dose}mg_auc"] == float(
+                rows["Mean"][f"B{dose}{suffix}"]
+            )
+    assert lookup("betahistine", partner="clozapine")["resolution"] == "unknown"
+    assert set(lookup("betahistine", partner="olanzapine")["research"]) == {"26839321"}

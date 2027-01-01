@@ -2416,3 +2416,20 @@ def test_s49_torsemide_arms_and_tranexamic_acid_routes():
     assert studies["29106076"]["status"] == "different_route"
     assert studies["30459103"]["status"] == "unknown"
     assert "11882828" not in studies
+
+
+def test_s51_product_route_and_no_transfer_of_class_warning():
+    _, index, _ = M["locations"]("s51b")
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(folder), "s51b") == M["read"](index)
+    data = M["lookup"]("AC460281G0")
+    assert data["seat"] == "C03A-1" and not data["clinical_transfer"]
+    assert not data["pairs"] and "ACE" in data["next_step"]
+    studies = data["route_screen"]["studies"]
+    assert studies["4032271"]["status"] == "same_route"
+    assert studies["8338977"]["status"] == studies["9486936"]["status"] == "unknown"
+    assert "34480075" not in studies
+    changes = M["study_delta"]("s51b")["changes"]
+    assert {
+        i["name"] for i in changes if i["after"] == "held" and i["pmid"] == "34480075"
+    } == {"TRICHLORMETHIAZIDE", "TOLVAPTAN"}

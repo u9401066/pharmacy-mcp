@@ -1,0 +1,168 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s51b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s51-tri-pot": {
+      "query": "(trichlormethiazide[tiab]) AND (lisinopril[tiab] OR ACE-inhibitor[tiab]) AND (potassium[tiab] OR cough[tiab] OR hyperkalemia[tiab] OR electrolyte*[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "9486936"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "s51-tri-aqua": {
+      "query": "(trichlormethiazide[tiab]) AND (tolvaptan[tiab] OR polyuria[tiab] OR water-diuresis[tiab] OR V2-receptor[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "34765734",
+        "37229364",
+        "34480075",
+        "15249704",
+        "33125666",
+        "38643357",
+        "23428925"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9486936": {
+      "pmid": "9486936",
+      "title": "Long-term evaluation of combined antihypertensive therapy with lisinopril and a thiazide diuretic in patients with essential hypertension.",
+      "year": "1997",
+      "doi": "10.1536/ihj.38.831",
+      "abstract_sha256": "db2f7c9cd17fdb2c7571cbf5daf68640f70371bd40a6a9d9999fb429926ca4c4"
+    },
+    "34480075": {
+      "pmid": "34480075",
+      "title": "The effect of trichlormethiazide in autosomal dominant polycystic kidney disease patients receiving tolvaptan: a randomized crossover controlled trial.",
+      "year": "2021",
+      "doi": "10.1038/s41598-021-97113-w",
+      "abstract_sha256": "d829638e37f1a9f13f2ebae50162a46cf95ee1b620d59a79d54544d6c8b28998",
+      "pmcid": "PMC8417075",
+      "xml_sha256": "dd276447c25cab66b2cee61342e32923f98861b6d7fb1dad85c3388bac6643ae"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "trichlormethiazide",
+        "lisinopril"
+      ],
+      "searches": [
+        "s51-tri-pot"
+      ],
+      "findings": [
+        {
+          "pmid": "9486936",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum potassium response on lisinopril monotherapy versus combined therapy",
+          "direction": "reported",
+          "observation": "一年多中心開放臨床試驗。Lisinopril 單用 360 人、合用 106 人。摘要報告合用逆轉單用時的血鉀升高，未列血鉀變化量。Lisinopril 平均維持量分別 11.5、9.8 mg/日，不能由此分離固定劑量效果。乾咳比例未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "monotherapy_n": 360.0,
+            "combination_n": 106.0,
+            "months": 12.0,
+            "monotherapy_lisinopril_mg_daily": 11.5,
+            "combination_lisinopril_mg_daily": 9.8,
+            "monotherapy_cough_pct": 13.1,
+            "combination_cough_pct": 11.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "正文、表格與摘要的標準差和 P 值表達不同。",
+        "next_step": "查勘誤及原始分析表，核對各期降壓藥調整、劑量及測量時點。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "34480075": "合用組尿液滲透濃度的 SD 在摘要及正文為 38.1，表 2 為 27.4。摘要 P＝0.001，正文與表 2 為 P＜0.001。"
+        },
+        "variables": [
+          "24 小時尿液滲透濃度的標準差",
+          "P 值比較符號",
+          "其他降壓藥調整",
+          "交叉試驗期別"
+        ],
+        "uncertainty": "來源內數值差異未解。尿量終點相符，仍不足以判定滲透濃度的正確離散程度。"
+      },
+      "pair": [
+        "trichlormethiazide",
+        "tolvaptan"
+      ],
+      "searches": [
+        "s51-tri-aqua"
+      ],
+      "findings": [
+        {
+          "pmid": "34480075",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "24-hour urine volume and osmolarity on tolvaptan with versus without thiazide",
+          "direction": "mixed",
+          "observation": "10 人開放隨機交叉。合用 trichlormethiazide 時平均尿量 3348 對 4255 mL/日（P＜0.001），尿液滲透濃度平均 182.5 對 141.5 mOsm。合用時的標準差和 P 值表達在表 2、正文和摘要不一致。其他降壓藥亦有調整。",
+          "pathways": [],
+          "measurements": {
+            "completed": 10.0,
+            "period_weeks": 12.0,
+            "washout_weeks": 4.0,
+            "combined_volume_ml_day": 3348.0,
+            "control_volume_ml_day": 4255.0,
+            "volume_p_less_than": 0.001,
+            "combined_osm_mosm": 182.5,
+            "control_osm_mosm": 141.5,
+            "combined_osm_sd_table": 27.4,
+            "combined_osm_sd_text": 38.1,
+            "osm_p_abstract": 0.001,
+            "osm_p_table_less_than": 0.001
+          },
+          "locator": "Table 2, urinary volume and osmolarity"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "lisinopril",
+        "trichlormethiazide"
+      ],
+      "pmid": "9486936",
+      "endpoint": "serum potassium response on lisinopril monotherapy versus combined therapy",
+      "locator": "abstract",
+      "source_sha256": "db2f7c9cd17fdb2c7571cbf5daf68640f70371bd40a6a9d9999fb429926ca4c4",
+      "index_drug": "lisinopril",
+      "measured_entity": "physiologic_response",
+      "population": "原發性高血壓患者，一年多中心開放臨床試驗",
+      "limits": "血鉀為藥效觀察。未確認隨機分派，兩組使用的 lisinopril 維持量不同。未提供血鉀估計值、起始濃度或給藥途徑。不能推定不會高血鉀。"
+    },
+    {
+      "pair": [
+        "tolvaptan",
+        "trichlormethiazide"
+      ],
+      "pmid": "34480075",
+      "endpoint": "24-hour urine volume and osmolarity on tolvaptan with versus without thiazide",
+      "locator": "Table 2, urinary volume and osmolarity",
+      "source_sha256": "dd276447c25cab66b2cee61342e32923f98861b6d7fb1dad85c3388bac6643ae",
+      "index_drug": "tolvaptan",
+      "measured_entity": "physiologic_response",
+      "population": "使用 tolvaptan 的成人常染色體顯性多囊腎病患者",
+      "limits": "各期 12 週，洗除 4 週。兩期內可調其他降壓藥，表 5 血鉀較低，合用期一人低血鉀。不能據此判定腎保護、耐受性或長期安全。"
+    }
+  ]
+}
