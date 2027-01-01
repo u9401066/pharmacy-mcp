@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t74b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t76b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1400 and result["counts"] == {"endpoint": 9, "signal": 86}
+    assert result["pairs"] == 1404 and result["counts"] == {"endpoint": 9, "signal": 87}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 86,
+        "search_history": 87,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -6022,5 +6022,54 @@ def test_t74_unverified_salt_and_excipient_are_not_study_partners():
         ("betamethasone dipropionate", "colchicine", "37789351"),
         ("donepezil hcl", "tak-071", "34240455"),
         ("hypromellose", "donepezil", "34240455"),
+    ]:
+        assert pid not in lookup(a, partner=b)["research"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "a,b,pid,cue",
+    [
+        ("methotrexate", "maraviroc", "22251436", "四小時"),
+        ("methotrexate", "vidofludimus", "31621054", "背景劑量"),
+        ("sodium chloride", "telmisartan", "19549737", "低鹽層"),
+        ("testosterone", "vitamin d3", "38552276", "人時"),
+    ],
+)
+async def test_t76_arms_ratios_and_subgroup_stop_in_either_direction(a, b, pid, cue):
+    harness = PharmacyHarness()
+    for left, right in ((a, b), (b, a)):
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(cue in msg for msg in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        claim, finding = next(
+            (c, f) for c in page["claims"] for f in c["studies"] if f["pmid"] == pid
+        )
+        m = finding["measurements"]
+        if pid == "19549737":
+            assert page["uncertainty"] == "unresolved"
+            assert m["low_diet_abstract_p"] == m["overall_p"] == 0.004
+            assert m["low_diet_body_p"] == 0.02
+            assert "LDD" in claim["signals"][0]["contexts"][pid]
+        elif pid == "22251436":
+            assert m["pk_assigned_n"] == 16 and m["auc_window_h"] == 4
+            assert [m["low_auc_ratio"], m["high_auc_ratio"]] == [0.96, 1.18]
+            assert claim["affected"] == "methotrexate"
+        elif pid == "31621054":
+            assert finding["design"] == "observational" and m["trough_p"] == 0.023
+            assert not finding.get("pathways")
+        else:
+            assert m["fallers"] == 37 and m["falls"] == 72
+            assert m["combination_vs_placebo_irr"] == 1.01
+            assert "interaction_p" not in m
+
+
+def test_t76_fixed_sequence_and_formulation_do_not_create_extra_partners():
+    for a, b, pid in [
+        ("sodium chloride", "hydrochlorothiazide", "19549737"),
+        ("maraviroc", "vidofludimus", "22251436"),
+        ("testosterone cypionate", "vitamin d3", "38552276"),
     ]:
         assert pid not in lookup(a, partner=b)["research"]

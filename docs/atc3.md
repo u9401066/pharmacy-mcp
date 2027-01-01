@@ -4411,3 +4411,14 @@ set -- .cache/atc3 "$d/sweep-114-t71b.json" "$d/t71b-status.json" "$d/t73-receip
 PYTHONPATH=src python scripts/atc3_trial_priority.py "$@"
 PYTHONPATH=src python scripts/atc3_trial_priority.py "$@" --additional-notes "$d/t75-notes.json"
 ```
+
+## t76b
+
+從 [t75 全文定位與雜湊](architecture/atc3/t75-sources.json)回查[四組配對](../src/pharmacy_mcp/data/ddi_batches/20270101-t76b.json)。[文獻收件核對](architecture/atc3/t76b-status.json)涵蓋 1,326 篇。[未解清單](architecture/audits/ddi-20270101-t76b-queue.json)保留 87 組訊號及九組終點。
+
+- [22251436](https://pubmed.ncbi.nlm.nih.gov/22251436/) 的藥動學部分收 16 人，一人退出，另有 110 人療效部分。穩定 methotrexate 下加入每日兩次 maraviroc 150 或 300 mg，第一週相對篩檢期的 AUC₀₋₄ 比為 0.96、1.18。沒有區間可判等效，口服描述須核對指的是哪一藥。
+- [31621054](https://pubmed.ncbi.nlm.nih.gov/31621054/) 依原有 methotrexate 劑量分層，vidofludimus 谷濃度呈反向關聯（P＝0.023）。劑量未隨機分派，BCRP 仍是假說，不計分。
+- [19549737](https://pubmed.ncbi.nlm.nih.gov/19549737/) 表三所列 telmisartan 下尿白蛋白排泄量降幅，低鹽飲食組安慰劑與補鹽為 42.3% 與 9.5%，高鹽組為 30.9% 與 28.1%。摘要把 P＝0.004 放在低鹽層，正文將它列在整體分析，飲食交互項與低鹽段落各見 P＝0.02。待核原分析與更正，三席都暫緩。固定順序加入的利尿劑不另計。
+- [38552276](https://pubmed.ncbi.nlm.nih.gov/38552276/) 的 2×2 試驗有 91 名男性，37 人跌倒共 72 次。未見顯著交互作用。1.01（95% CI 0.39–2.64）是合併給藥對安慰劑的比值，不能當成交互項。經皮 testosterone 與 AC13985209 肌注酯劑途徑不同。
+
+重播 `python scripts/atc3_product_evidence.py lookup-many BC22726100 AC13985209 NA15737209 AC35639312 AA10654277`，對照[品項覆核](architecture/atc3/product-114-t76b-review.json)及[閱讀差異](architecture/atc3/reading-changes-t76b.json)。五碼均不可直接移用於臨床。[固定分母](architecture/atc3/progress-114-t76b.json)中 methotrexate 8 → 9、testosterone 3 → 4。至少一夥伴 335/459，至少三夥伴仍為 315/459（68.63%）。距 414 尚差 99。
