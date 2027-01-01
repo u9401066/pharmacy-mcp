@@ -2640,3 +2640,19 @@ python scripts/atc3_reading_review.py "$q" --cache "$c" --preflight "$d/s80-arch
 - Nicergoline 與 propranolol、acenocoumarol（6876944、395954）仍差一組。Digoxin 與 bisacodyl 同服濃度 0.58 對 0.66 ng/mL，間隔兩小時的比較未達顯著（1981783），不據此建議通用間隔。
 
 用 `python scripts/atc3_product_evidence.py lookup-many AC26563500 AC28054100 X000214545 X000231100` 查[產品核對](architecture/atc3/product-114-s80b-review.json)。陰道錠第 7 節缺資訊，口腔與皮膚研究不能套用。掃描件第 1 頁 028054 為 125 mg，第 2 頁 028055 為 500 mg，按證號區分。末兩碼缺藥證定位，停止產品推論。用 `study-delta --batch s80b` 追變動的試驗組，[閱讀差異](architecture/atc3/reading-changes-s80b.json)保留新增線索。
+
+## s81
+
+[版本差異](architecture/atc3/s81-delta.json)顯示上一批 38 筆摘要判讀中 33 筆可沿用，5 筆離開目前閱讀清單。離開清單不代表解決問題。再由[11 頁歷史收件](architecture/atc3/s81-follow-preflight.json)逐一檢視新增 11 筆藥對線索（9 篇），另核對只差一位的七個成分與 BCG 試驗差異。[合計 17 篇](architecture/atc3/s81-screen.json)，14 篇讀到摘要、2 篇缺摘要、1 篇保留警示。十份原文請求中八份新取、兩份重用，只有 23123375 取得可讀內文。收件檔僅留在本機。以下問題均未計分，仍為 295/459。
+
+- [23123375](https://pmc.ncbi.nlm.nih.gov/articles/PMC4150693/) 逐日評估，緩釋 oxybutynin 10 mg 在 BCG 灌注當晚灼痛增加較大，尿急差異未達顯著。[32981029](https://pubmed.ncbi.nlm.nih.gov/32981029/) 每週評估，報告尿急及排尿疼痛較少。待比對製劑、量表與記錄時間，不將兩篇合算為一個效應。
+- [1657803](https://pubmed.ncbi.nlm.nih.gov/1657803/) 摘要列 6/15 為 42.8%、7/15 為 46.1%，與按分母計算的 40%、約 46.7% 有異。原文回應只有存取通知，不修正分母。追查原表與失訪者。
+- 追查 noscapine 的通信、nicergoline 的法文原刊、risdiplam 分層與 dantrolene 對照。另三席分別涉及 betamethasone dipropionate 的重複夥伴、neomycin 同加類固醇及 trazodone 的比較組。各自的 PMID、收件與下一步見[判讀](architecture/atc3/s81-notes.json)。
+
+開發環境有原始收件時，可用以下兩個命令重播。更動摘要、頁面雜湊、未解警示、夥伴、原文回應或遺漏目標會重開判讀或停止。沒有收件時由離線測例對照固定輸入與預期結果。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_review.py "$d/triage-114-s80b.json" --cache .cache/atc3 --preflight "$d/s81-archive-preflight.json" --previous "$d/s80-reading.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s80b.json" --cache .cache/atc3 --preflight "$d/s81-follow-preflight.json" --changes "$d/reading-changes-s80b.json" --notes "$d/s81-notes.json"
+```

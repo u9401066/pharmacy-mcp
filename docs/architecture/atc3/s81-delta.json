@@ -1,0 +1,42 @@
+{
+  "scope": "reading_delta_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s80b",
+  "counts": {
+    "left_queue": 5,
+    "unchanged": 33
+  },
+  "changes": [
+    {
+      "name": "BACILLUS CALMETTE-GUERIN",
+      "pmid": "18485394",
+      "action": "left_queue"
+    },
+    {
+      "name": "BISACODYL",
+      "pmid": "1981783",
+      "action": "left_queue"
+    },
+    {
+      "name": "CHENODEOXYCHOLIC ACID",
+      "pmid": "352139",
+      "action": "left_queue"
+    },
+    {
+      "name": "GRISEOFULVIN",
+      "pmid": "9029748",
+      "action": "left_queue"
+    },
+    {
+      "name": "NICERGOLINE",
+      "pmid": "6876944",
+      "action": "left_queue"
+    }
+  ],
+  "inputs": {
+    "triage-114-s80b.json": "0215bea2603aeeac7eb0d961456d7bdc994b9525eb762f40fc6750e64e0581ca",
+    "s81-archive-preflight.json": "bda79250d1ca0889a7b9c202d803f05e9c0f2312eec9ee034701079c5ae9f9a7",
+    "s80-reading.json": "08d1fea7a69605907cf70ad37fcc168b28297f846a38316554eef315b4be8fad"
+  }
+}

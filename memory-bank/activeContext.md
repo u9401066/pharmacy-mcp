@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s81
+
+[交班](../docs/atc3.md#s81)仍為 295/459。沿用 s80b 的 sweep、status、進度及圖譜，不重計 s81 的文獻。七席逐項下一步見 s81-screen。續查九個差兩位的成分，優先 cisatracurium besylate、escitalopram oxalate 的逐試驗鹽型及 human albumin 的直接研究。不能從通名推定製劑。
+
 ## 2027-01-01 s80b
 
 [295/459，距 414 差 119](../docs/atc3.md#s80b)。接續 s80b 的 sweep、status、triage 與 s80-reading。優先追七個只差一個夥伴的成分，核對 15481 出版警示和 BCG 症狀差異。缺藥證連結兩席，查原核准資料。

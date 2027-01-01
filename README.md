@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay follow-up](docs/atc3.md#s81) for 11 new leads and seven ingredients missing one partner. The two oxybutynin trials during intravesical BCG treatment used different symptom assessments. Keep the results separate.
+
 Query `griseofulvin` with `clotrimazole` for [site-specific results and both single-drug controls](docs/atc3.md#s80b). Check `lookup AC26563500` before interpreting the route. The Taiwanese vaginal tablet differs from the topical study product.
 
 [Reuse 38 reviewed abstracts](docs/atc3.md#s80) across 23 slots. Reopen a decision when a partner, source page or abstract changes. Publication alerts stop reuse.

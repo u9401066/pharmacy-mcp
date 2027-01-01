@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Replay changed leads and one-partner gaps](docs/atc3.md#s81) against PubMed receipts. Keep the two BCG symptom reports separate. Retain access notices and a numerical discrepancy without awarding credit.
+
 - [Trace 13 more pairs across 14 primary reports](docs/atc3.md#s80b). Keep both monotherapy controls, dose differences and route limits visible. Stop product matching on missing permit links. Evidence 2027.1.1.44.
 
 - [Replay 38 abstract decisions](docs/atc3.md#s80) with version and partner checks. Preserve conflicting assessments of nystatin and warfarin.

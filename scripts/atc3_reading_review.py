@@ -159,15 +159,121 @@ def delta(previous, queue, preflight):
     }
 
 
+def follow_up(changes, queue, preflight, notes, captures):
+    """Cover all new pair leads and revisit each ingredient needing one partner."""
+    if (
+        changes["scope"] != "reading_changes_only"
+        or preflight["scope"] != "preflight_only"
+        or queue["scope"] != "reading_leads_only"
+        or changes["patch_sha256"] != queue["patch_sha256"]
+        or any(
+            r.get("credit") or r.get("clinical_transfer")
+            for r in (queue, preflight, changes)
+        )
+        or not changes["through"] == queue["through"] == preflight["through"]
+    ):
+        raise ValueError("Mixed follow-up snapshots")
+    leads = {}
+    for change in changes["changes"]:
+        if change["before"] is None and change["after"]:
+            leads.setdefault(change["pmid"], []).append(
+                [change["name"], change["partner"], change["after"]]
+            )
+    if (
+        sum(map(len, leads.values())) != changes["counts"]["added"]
+        or leads.keys() - notes.keys()
+    ):
+        raise ValueError("Missing new pair")
+    targets = {n for n, row in queue["records"].items() if row["needed"] == 1}
+    if {row["target"] for row in notes.values() if row["target"]} != targets:
+        raise ValueError("Missing or extra one-partner target")
+    output = {}
+    if captures.keys() - notes.keys():
+        raise ValueError("Unassigned capture")
+    for pid, note in sorted(notes.items()):
+        src = preflight["records"].get(pid)
+        if not src or not src["current"]:
+            raise ValueError("Missing search")
+        state = (
+            "hold"
+            if src["holds"]
+            else "missing_abstract"
+            if not src["abstract_sha256"]
+            else "reviewed"
+        )
+        if (
+            set(note)
+            != {
+                "target",
+                "state",
+                "basis",
+                "next_step",
+                "abstract_sha256",
+                "leads",
+                "pages",
+                "captures",
+            }
+            or note["state"] != state
+            or note["leads"] != sorted(leads.get(pid, []))
+            or note["pages"]
+            != {k: preflight["current_sha256"][k] for k in src["current"]}
+            or note["abstract_sha256"] != src["abstract_sha256"]
+            or note["captures"] != captures.get(pid, [])
+            or not note["basis"].strip()
+            or not note["next_step"].strip()
+        ):
+            raise ValueError("Stale follow-up or incorrect disposition")
+        output[pid] = dict(note, holds=src["holds"])
+    return {
+        "scope": "follow_up_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": queue["through"],
+        "counts": {
+            "added_pairs": changes["counts"]["added"],
+            "papers": len(output),
+            "one_short": len(targets),
+            "states": dict(
+                sorted(Counter(r["state"] for r in output.values()).items())
+            ),
+        },
+        "records": output,
+    }
+
+
+def replay_follow_up(cache, changes, queue, preflight, notes):
+    methods = runpy.run_path(str(Path(__file__).with_name("atc3_methods.py")))
+    rows = read(notes)
+    files = [r["file"] for row in rows.values() for r in row["captures"]]
+    if len(files) != len(set(files)):
+        raise ValueError("Repeated capture")
+    captures = methods["cached_responses"](cache / "review", files)
+    result = follow_up(
+        read(changes), read(queue), P["replay"](cache, preflight), rows, captures
+    )
+    result["inputs"] = {p.name: sha(p) for p in (changes, queue, preflight, notes)}
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("queue", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--preflight", type=Path)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--changes", type=Path)
+    parser.add_argument("--notes", type=Path)
     args = parser.parse_args()
     q = read(args.queue)
-    if args.previous:
+    if args.changes or args.notes:
+        if args.previous or not all(
+            (args.cache, args.preflight, args.changes, args.notes)
+        ):
+            parser.error("follow-up requires --cache --preflight --changes --notes")
+        result = replay_follow_up(
+            args.cache, args.changes, args.queue, args.preflight, args.notes
+        )
+    elif args.previous:
         if not args.cache or not args.preflight:
             parser.error("comparison requires --cache and --preflight")
         result = delta(read(args.previous), q, P["replay"](args.cache, args.preflight))

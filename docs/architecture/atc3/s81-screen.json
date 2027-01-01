@@ -1,0 +1,382 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s80b",
+  "counts": {
+    "added_pairs": 11,
+    "papers": 17,
+    "one_short": 7,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 2,
+      "reviewed": 14
+    }
+  },
+  "records": {
+    "10840422": {
+      "abstract_sha256": "7ab180565d9f0263e9773766f8824c4431b80749d9e303b45db49b14ad7a8c39",
+      "basis": "Mitomycin C 是全部患者共同前處置，後續隨機分組為 BCG 或 BCG 與 interferon-alpha2b 交替。",
+      "captures": [],
+      "leads": [
+        [
+          "MITOMYCIN C",
+          "bacillus calmette-guerin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "找同 BCG 療程有無 mitomycin C 的對照及時序。",
+      "pages": {
+        "s80-bcg-add": "97e552f8a15ac4b2420a79d59cc2603e69665b4306cf32f7848e8c3ada20c9fe"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "1610415": {
+      "abstract_sha256": "618e8a6ea60a1e3ee3c9fe67c547eadb6695f7fe4b9dd465ecd9e440938d77ac",
+      "basis": "五位志願者接受不同單方，比較紅血球變形能力，未建立 nicergoline 與 pentoxifylline 聯用。",
+      "captures": [],
+      "leads": [
+        [
+          "NICERGOLINE",
+          "pentoxifylline",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追聯用時的血液流變學及血壓對照。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16503885": {
+      "abstract_sha256": "9bb033ee1be76580db0cfb184ba3072008f098006840ebc908e09cf497f389f3",
+      "basis": "白斑試驗另有兩個單方對照，但 calcipotriol 已為 betamethasone dipropionate 的夥伴，不能重計。",
+      "captures": [],
+      "leads": [],
+      "next_step": "另查同酯配 salicylic acid 的單方對照及吸收。",
+      "pages": {
+        "s80-beta": "c6f52b5d6ef769750eca0d06ff035b4692eee803d356b9c48c2b61eca8379db1"
+      },
+      "state": "reviewed",
+      "target": "BETAMETHASONE (DIPROPIONATE)",
+      "holds": []
+    },
+    "1657803": {
+      "abstract_sha256": "4d1f77cf35c99c1f1b75e2c15e0bafdd3be315d737143201b8fddb189ef17d37",
+      "basis": "口服抗黴菌藥下分局部 40% urea、1% isoconazole 或安慰劑。Griseofulvin 組分別報 6/15（42.8%）及 7/15（46.1%），重算為 40% 和約 46.7%。全文回應僅有權限通知。",
+      "captures": [
+        {
+          "file": "s81-full-1657803.json",
+          "pmc": null,
+          "sha256": "b6f8f5e8e226eb4e5662430580a154d74e1761aa6a2a60a7e5bae0738363da31",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "UREA",
+          "griseofulvin",
+          "read_abstract_pair"
+        ],
+        [
+          "UREA",
+          "itraconazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "取得原表核對兩組分母、失訪及各口服藥內局部對照，保留兩項差異。",
+      "pages": {
+        "s80-gris": "ddca4d9fd238712790e56afb1ee8f102d51f21b719ffa142be12bfa8e9ebc03a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17225018": {
+      "abstract_sha256": "953f66b8569116c81ff4dcbd5833c9a7394fe6163091d6ebb7791427263dec45",
+      "basis": "兩款 fusidic acid 與 betamethasone 17-valerate 複方比較基劑，另有賦形劑對照。缺兩種單方，酯亦不同於 dipropionate。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "betamethasone 17-valerate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另找同酯同基劑的單方及聯用對照。",
+      "pages": {
+        "s80-fus": "61342b8c8263f1fcfd9ac2cb1579b599f89fc63b8e771b49f86edfaed06ca359"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "22115838": {
+      "abstract_sha256": "58d6176d3bd52cf527d73195d13bd36e061d0a819a14557191822c6fcc92e4c9",
+      "basis": "研究為 dantrolene 同位素標記，urea 涉及製備，雙向命中同一篇。",
+      "captures": [],
+      "leads": [
+        [
+          "DANTROLENE",
+          "urea",
+          "read_abstract_pair"
+        ],
+        [
+          "UREA",
+          "dantrolene",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除製備用途，另找人體合併暴露。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23123375": {
+      "abstract_sha256": "cf693aaed8b7b03a7e9be8c792cdfc3c27ff37a54da378ec8692b3c2d1fe3dfc",
+      "basis": "PMC4150693 結果段，50 人隨機分組。BCG 前一天起 oxybutynin 緩釋每日 10 mg，逐日記錄，當晚灼痛增加較大（p=0.04），尿急組間未達顯著（p=0.49）。",
+      "captures": [
+        {
+          "file": "s81-full-23123375.json",
+          "pmc": "PMC4150693",
+          "sha256": "2387a2e3944b0a7d506af83d2bee3c8b52a640a6785c8033b4f512f6842e1a0d",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "對照 32981029 的每週評估，區分灼痛、排尿疼痛、頻尿與尿急。",
+      "pages": {
+        "s80-bcg-pd": "de4f4c69e4a6d55efd5f5105a2b62b730ca52d7e90db41aa5ad551bf31c1106a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "acenocoumarol",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "32981029": {
+      "abstract_sha256": "931899e53cb27f198171580e41858162651fd0a8f994d14dfde470a77b25fd86",
+      "basis": "120 人四組，每週記錄。膀胱灌注 BCG 下 oxybutynin 比安慰劑尿急 OR 0.05（95% CI 0.02–0.12），排尿疼痛也較少。和 23123375 的結果有差異。",
+      "captures": [
+        {
+          "file": "s81-full-32981029.json",
+          "pmc": null,
+          "sha256": "32a89bcd3ccbf4aeb46b302bb35ce56b302c08b580a42579208630030cacd24b",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "追劑型、時點、量表和基線，未核實前不合併。",
+      "pages": {
+        "s80-bcg-pd": "de4f4c69e4a6d55efd5f5105a2b62b730ca52d7e90db41aa5ad551bf31c1106a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3741731": {
+      "abstract_sha256": null,
+      "basis": "Fusidic acid 與 neomycin 題名命中，未取得摘要或可讀原文。",
+      "captures": [
+        {
+          "file": "s81-full-3741731.json",
+          "pmc": null,
+          "sha256": "a665a4e8450cca27b991d62772f370d50969588944098d9a8d2e0c37c98a50a6",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "neomycin",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "取分組與配方原表，先釐清比較或聯用。",
+      "pages": {
+        "s80-fus": "61342b8c8263f1fcfd9ac2cb1579b599f89fc63b8e771b49f86edfaed06ca359"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "7678377": {
+      "abstract_sha256": "ceb8efccb3a0f773a5ee7599fbc84bd055eaf0392744b596a553dd07b566b5c5",
+      "basis": "惡性症候群九例檢測腦脊髓液代謝物，dopamine 為研究途徑，未證實外源給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "DANTROLENE",
+          "dopamine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "限實際 dopamine 輸注與 dantrolene 暴露。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7695302": {
+      "abstract_sha256": "67654dc78ad483d05bb82613dcd15646b5e1f6557b3b311cb7a9e8a1523caf40",
+      "basis": "比較不同去定殖療程，抗菌藥物多項同時改變，無法分離 fusidic acid 與 co-trimoxazole 的作用。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "co-trimoxazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查同背景療程的分組清菌結果。",
+      "pages": {
+        "s80-fus": "61342b8c8263f1fcfd9ac2cb1579b599f89fc63b8e771b49f86edfaed06ca359"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-s80b.json": "3019e72b16f3884424af3321de668c282067ef678317feed4362e346d61907bf",
+    "triage-114-s80b.json": "0215bea2603aeeac7eb0d961456d7bdc994b9525eb762f40fc6750e64e0581ca",
+    "s81-follow-preflight.json": "d8de9fc3da2f01c0510fbf4194e70c6a3ff95df76c3e7cfe39564e2f6a63f9a9",
+    "s81-notes.json": "036e502f7efdd6841c952e2b505f481edc6a8534208b245644a6e2cf5faedd5e"
+  }
+}

@@ -76,3 +76,75 @@ def test_reopen_a_changed_candidate_without_adding_credit(edit, action):
     assert diff["counts"] == {"unchanged": 37, action: 1}
     assert diff["changes"][0]["pmid"] == pid
     assert not diff["credit"] and not diff["clinical_transfer"]
+
+
+def test_s81_reading_delta_and_all_new_pairs():
+    queue = D / "triage-114-s80b.json"
+    prev = D / "s80-reading.json"
+    archived = D / "s81-archive-preflight.json"
+    q = read(queue)
+    delta = read(D / "s81-delta.json")
+    assert M["selection"](q) == read(D / "s81-archive.json")
+    assert delta.pop("inputs") == {p.name: M["sha"](p) for p in (queue, prev, archived)}
+    assert M["delta"](read(prev), q, read(archived)) == delta
+    assert delta["counts"] == {"left_queue": 5, "unchanged": 33}
+
+    changes = D / "reading-changes-s80b.json"
+    preflight = D / "s81-follow-preflight.json"
+    notes = D / "s81-notes.json"
+    screen = read(D / "s81-screen.json")
+    rows = read(notes)
+    captures = {pid: r["captures"] for pid, r in rows.items() if r["captures"]}
+    assert screen["counts"] == {
+        "added_pairs": 11,
+        "papers": 17,
+        "one_short": 7,
+        "states": {"hold": 1, "missing_abstract": 2, "reviewed": 14},
+    }
+    assert not screen["credit"] and not screen["clinical_transfer"]
+    assert captures["1657803"][0]["state"] == "notice"
+    assert captures["23123375"][0]["pmc"] == "PMC4150693"
+    assert screen["records"]["15481"]["holds"] == ["check_title", "prior_alert"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["P"]["replay"](Path(cache), archived) == read(archived)
+        assert (
+            M["replay_follow_up"](Path(cache), changes, queue, preflight, notes)
+            == screen
+        )
+    assert screen.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, queue, preflight, notes)
+    }
+    assert M["follow_up"](read(changes), q, read(preflight), rows, captures) == screen
+
+
+@pytest.mark.parametrize(
+    "edit", ["drop", "arm", "target", "hold", "version", "notice", "credit", "patch"]
+)
+def test_reject_stale_or_promoted_follow_up(edit):
+    q = read(D / "triage-114-s80b.json")
+    changes = read(D / "reading-changes-s80b.json")
+    source = read(D / "s81-follow-preflight.json")
+    notes = read(D / "s81-notes.json")
+    captures = {
+        pid: r["captures"]
+        for pid, r in read(D / "s81-notes.json").items()
+        if r["captures"]
+    }
+    if edit == "drop":
+        del notes["10840422"]
+    if edit == "arm":
+        notes["1657803"]["leads"].pop()
+    if edit == "target":
+        notes["7901438"]["target"] = None
+    if edit == "hold":
+        notes["15481"]["state"] = "reviewed"
+    if edit == "version":
+        source["records"]["32981029"]["abstract_sha256"] = "a" * 64
+    if edit == "notice":
+        notes["1657803"]["captures"][0]["state"] = "preview"
+    if edit == "credit":
+        notes["30809820"]["credit"] = True
+    if edit == "patch":
+        changes["patch_sha256"] = "a" * 64
+    with pytest.raises(ValueError):
+        M["follow_up"](changes, q, source, notes, captures)

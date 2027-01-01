@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播 11 筆新增線索與 7 成分追查](docs/atc3.md#s81)。膀胱灌注 BCG 期間使用 oxybutynin 的兩篇試驗，評估時點和量表有別，保留差異。
+
 查 `griseofulvin` 與 `clotrimazole`，比較[兩種足癬部位與兩組單方對照](docs/atc3.md#s80b)。用 `lookup AC26563500` 核對台灣陰道錠，不能套用皮膚外用的結果。
 
 [重用 23 席的 38 篇摘要核讀](docs/atc3.md#s80)。換夥伴、換版本或收到出版警示時重新查核。
