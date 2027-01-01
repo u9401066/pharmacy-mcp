@@ -1,0 +1,299 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s70b",
+  "sweep_sha256": "b168c5713fcb5751f0c408096821efe921602857e27a0fdfd2bbd2600667ad3c",
+  "delta_sha256": "d12d66f1b45e1b9b4778021876e662bfd20b55f434585bbf3b0739f03818e56a",
+  "counts": {
+    "reports": 14,
+    "pairs": 17,
+    "missing_abstract": 1
+  },
+  "records": {
+    "15078430": {
+      "searches": [
+        "s70-cl-vag-limited"
+      ],
+      "pairs": [
+        {
+          "name": "CLOTRIMAZOLE",
+          "partner": "fluconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d340814f8d600f76de928cae2ffc278d53b64d1a9ab2c5c7ba9e410d58905c93",
+        "abstract_sha256": "2554d5a80918d2505f955629b52c0987f2353d80c169b57f404db6a3708ed21d"
+      },
+      "stop": "陰道與外陰局部 clotrimazole 為同一成分，fluconazole 為另一組。",
+      "next_step": "找兩藥同用的獨立比較。"
+    },
+    "15298338": {
+      "searches": [
+        "s70-as-pk"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "human insulin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "aed6cdeba971f9230a82cd46950be92a6a7b73df578163cc3d00864ffa07db50",
+        "abstract_sha256": "6575a27357b0a57c2283b2195d6ace2c81f8fe35a5a091cc43de30a6e36a34c2"
+      },
+      "stop": "detemir 與 aspart 對照 NPH 與一般人胰島素，兩項同時不同。",
+      "next_step": "人胰島素在比較組，勿當合用。"
+    },
+    "19821654": {
+      "searches": [
+        "s70-as-fix"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin glargine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "34c3a9b5dc7faa750c7a7f95f27ad46471016c257c05a24fbe0f70c5666edff0",
+        "abstract_sha256": "9b2ea5c6c34ff1c0c51907fd5d919a319764d397c6c40445150e5893e6569a2d"
+      },
+      "stop": "餐前預混 aspart 30 對睡前 glargine，各組背景均有 metformin 與 glimepiride。",
+      "next_step": "找同藥背景的獨立給藥對照。"
+    },
+    "25739586": {
+      "searches": [
+        "s70-as-faster"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f275541ae88dd8b26e9273fc7b57023365d77beea92c8f3de84c014acb6d03c8",
+        "abstract_sha256": "d0bc130a74f62f9f96511e9f2ba2c10b411c9ba317f1aa55258216b5a462b358"
+      },
+      "stop": "glulisine 和 aspart 是交叉比較的兩種速效類似物。",
+      "next_step": "不將 insulin 泛詞當額外夥伴。"
+    },
+    "26816605": {
+      "searches": [
+        "s70-as-fix"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "human insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d08ae95920ef704dd7a00db6f7845488e14876e9280709228684b7cdb0ef0e5a",
+        "abstract_sha256": "8b4dacbde4a40120419577974292ee4a13185df314362eb592198c043951a50e"
+      },
+      "stop": "原先使用人胰島素，隨機比較患者與研究者兩種調量策略。",
+      "next_step": "查同期給藥和調量前後暴露。"
+    },
+    "29129018": {
+      "searches": [
+        "s70-as-fix"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "40e68fb65b0951619c38b04df94a64eea25ca87961d22bbad29f5663c2cc622c",
+        "abstract_sha256": "d8ce2cfaef104c8c7ce1c2340ef62ecafe1eee788c5b8b7728d40d6c7db72fcb"
+      },
+      "stop": "比較預混與基礎餐時強化方案，沒有把泛稱 insulin 分離為獨立第二藥。",
+      "next_step": "追相同劑型及劑量。"
+    },
+    "3074152": {
+      "searches": [
+        "s70-cl-liver"
+      ],
+      "pairs": [
+        {
+          "name": "CLOTRIMAZOLE",
+          "partner": "ketoconazole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "b1712a37c2e6357771c6170ddea729b1b39e76036b0c80298036dddb109b20fa",
+        "abstract_sha256": null
+      },
+      "stop": "只有題名，無摘要。取文未取得正文。",
+      "next_step": "追原刊，釐清兩藥是對照或同時使用。"
+    },
+    "34104249": {
+      "searches": [
+        "s70-cl-vag-limited"
+      ],
+      "pairs": [
+        {
+          "name": "CLOTRIMAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "37eba0db31af6d4273f62ace2eee547f0e9601ffc19176703a2cae42a8e9e459",
+        "abstract_sha256": "f2ed505e997e94be07d9651ecd63950599111befee0e704c03aee26a428986c3"
+      },
+      "stop": "非特異性陰道炎為兩藥合用對 chlorhexidine。單用兩藥的資料來自不同診斷，不能跨組拼湊。",
+      "next_step": "追表二與正文的兩項差異及勘誤，同一診斷內核對。"
+    },
+    "35111536": {
+      "searches": [
+        "s70-as-pk"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bef65c5501e2eb65cb76d0df94ed6bbc3e50ee89ae9e6ffbe8081e01d4bc875e",
+        "abstract_sha256": "1f34a9c4509158263346814c68961a732afb8519c4602fc8c010b577c192d30a"
+      },
+      "stop": "aspart 與磺醯脲類、預混或 detemir 與 glinide 分屬不同方案，容許調量與口服藥背景。",
+      "next_step": "核對實際藥名及同背景對照。"
+    },
+    "36176818": {
+      "searches": [
+        "s70-as-pk"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "53880a392ce55f5a7c07bd96da034db67b0a20aa97b3713dde75f49065873b6c",
+        "abstract_sha256": "7c75c4768b89856594cf61e9e9ad29b2a7a39d39e570a1646aa376ff38fdff8c"
+      },
+      "stop": "換用速效製劑的幫浦觀察，insulin 為泛稱。",
+      "next_step": "辨別換藥與同期使用。"
+    },
+    "37404205": {
+      "searches": [
+        "s70-as-faster"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c3b5d5ca20493f74dbdf1aa4a5d05b8d8c30d14a32f2c2aedc016f48e8b8f1d7",
+        "abstract_sha256": "0342a5bf3dbeb9fda993f7b378bd044d2791652a4fc9b463b2efa593021c2a14"
+      },
+      "stop": "兩種 aspart 製劑搭配混合閉環系統分期比較。",
+      "next_step": "同成分不同劑型不可另計夥伴。"
+    },
+    "37898509": {
+      "searches": [
+        "s70-ris-names"
+      ],
+      "pairs": [
+        {
+          "name": "NUSINERSEN",
+          "partner": "risdiplam",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "RISDIPLAM",
+          "partner": "nusinersen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b354e4c02acb9a0e17bb77b9fb5461c15fe354e513318199da36db2d98b54aa1",
+        "abstract_sha256": "02055094e301e074e29262a1eb6da91f52a1506c52a4b202ba49c984023eef5c"
+      },
+      "stop": "三年預算衝擊分析，兩藥分屬不同情境。",
+      "next_step": "雙向都不列人體同時用藥。"
+    },
+    "38705943": {
+      "searches": [
+        "s70-ris-names"
+      ],
+      "pairs": [
+        {
+          "name": "NUSINERSEN",
+          "partner": "risdiplam",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "RISDIPLAM",
+          "partner": "nusinersen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "31070abc226b4bdb139abd5b377e22ace4c4c3bf46bf1da9b302d0d56586bd7e",
+        "abstract_sha256": "4500511724a6832dc91f958e03050eac02e2909b2eb604ed5b161f14687b0e78"
+      },
+      "stop": "族群校正的間接療效與安全性比較。",
+      "next_step": "兩方向都須查實際同期用藥。"
+    },
+    "7482105": {
+      "searches": [
+        "s70-cl-vag-limited"
+      ],
+      "pairs": [
+        {
+          "name": "CLOTRIMAZOLE",
+          "partner": "fluconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e7371f076a502f628a030b38277252e5deed5b45ba9a733e021def841eff0426",
+        "abstract_sha256": "ada47bf363e89f639f7683aa793beeeab07dd768050341ced75e6fca666f01e7"
+      },
+      "stop": "口服 fluconazole 與陰道 clotrimazole 為不同治療組。",
+      "next_step": "追同時使用及途徑。"
+    }
+  }
+}

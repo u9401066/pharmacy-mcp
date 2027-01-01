@@ -1,0 +1,42 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "68862c257cf98ff9e56c7f68be5f3619f6cfbea36c75f0e0952ce28a981fc121",
+  "studies": {
+    "3074152": {
+      "searches": [
+        "s70-cl-liver"
+      ],
+      "basis": "只有題名，無摘要。取文未取得正文。",
+      "next_step": "追原刊，釐清兩藥是對照或同時使用。",
+      "response_sha256": "58826d7b33d5d5fa927c1c979f2a7f335dd9fa3d2a2bf3c31695a76f5af279b4",
+      "observed": "2027-01-01T10:33:31.963539+00:00",
+      "access": "unavailable"
+    },
+    "34104249": {
+      "searches": [
+        "s70-cl-vag-limited"
+      ],
+      "basis": "非特異性陰道炎為兩藥合用對 chlorhexidine。單用兩藥的資料來自不同診斷，不能跨組拼湊。",
+      "next_step": "追表二與正文的兩項差異及勘誤，同一診斷內核對。",
+      "response_sha256": "257d06fada1bd0f391d7caa6c35f1d72b84ec3489786d2a1e331e6f30a2532fa",
+      "observed": "2027-01-01T10:33:41.106695+00:00",
+      "access": "preview",
+      "xml_sha256": "91538162e5e4d6b2c9fb1afd1604d018bff1c3d4462974b44b6adda26a0dd90c",
+      "pmc": "PMC8169144",
+      "xml_observed": "2027-01-01T10:33:53.754590+00:00"
+    },
+    "35111536": {
+      "searches": [
+        "s70-as-pk"
+      ],
+      "basis": "aspart 與磺醯脲類、預混或 detemir 與 glinide 分屬不同方案，容許調量與口服藥背景。",
+      "next_step": "核對實際藥名及同背景對照。",
+      "response_sha256": "e63c7d2871f81c96270211704b74d8312c4594616ac13c2e5c6dfab010b5d771",
+      "observed": "2027-01-01T10:33:48.688089+00:00",
+      "access": "preview",
+      "xml_sha256": "2d458b71c0ac235516331d27a9e18323a59fce35c5bb2b18fbe5d2f7379a4bf6",
+      "pmc": "PMC8749489",
+      "xml_observed": "2027-01-01T10:33:54.290412+00:00"
+    }
+  }
+}

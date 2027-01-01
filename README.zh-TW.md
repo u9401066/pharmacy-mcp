@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對同篇研究的數值衝突](docs/atc3.md#s71)。兩個單藥組和合用組分屬三種診斷，不能用來估計共用藥物的影響。
+
 查 `insulin aspart` 搭配 `metformin` 或 `rosiglitazone`，可見[同一試驗兩項加藥比較](docs/atc3.md#s70b)。兩組共用對照、按血糖調量，均保留 `add_on_only`。
 
 [收錄前先對照歷史版本與撤稿公告](docs/atc3.md#s70)。用 `pack --preflight` 重播新批及重疊的舊收件。

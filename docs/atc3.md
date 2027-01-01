@@ -2387,3 +2387,22 @@ uv run python scripts/atc3_preflight.py "$c" "$d/sweep-114-s68b.json" "$d/s68b-s
 劑量依餐後血糖調整。表二百分比與表一基線人數不能直接互算，需核對安全性分析分母。主效應合併了其他組，沒有這兩項單獨比較的檢定。不可推論固定劑量的交互作用、協同、安全性或調藥方向。KC00823266 仍只有兩個直接研究夥伴。
 
 [新批](architecture/audits/ddi-20270101-s70b.json)透過收錄前檢查加入兩對及一篇原始研究，共 1177 對、[1087/1087 篇有收件](architecture/atc3/s70b-status.json)。[直接研究](architecture/atc3/progress-114-s70b.json)仍為至少一位 306 席、至少三位 **289/459（62.96%）**，距離 414 差 125。登記欄位一致且達標 187 席，額外高風險 10/10。[台灣產品增量為空](architecture/atc3/product-114-s70b.json)。[170 席待辦](architecture/atc3/triage-114-s70b.json)仍保留。[跨批](architecture/atc3/sweep-114-s70b.json)共 2802 組、23480 篇，226 個版本衝突。[新增 17 個閱讀線索](architecture/atc3/reading-changes-s70b.json)需再核對。
+
+## s71
+
+[逐一閱讀](architecture/atc3/s71-reading-review.json) s70b 新增的 17 個方向，合併為 14 篇核讀。PMID 37898509 和 38705943 各保留兩個方向，經濟分析與間接比較都不能證明同時給藥。[追加全文紀錄](architecture/atc3/s71-access.json)中，3074152 無摘要且未取得全文，題名不足以確認合用。35111536 的治療組同時改變胰島素與搭配藥，不能單獨歸因。沒有新增達標席次，仍為 289/459。
+
+[PMID 34104249](https://pmc.ncbi.nlm.nih.gov/articles/PMC8169144/) 的終點為滿意度 VAS。各診斷內以陰道 chlorhexidine 為參照，[原表與敘述逐欄對照](architecture/atc3/s71-conflicts.json)如下。
+
+|診斷|比較組|參照組均值|比較組均值及未解問題|
+|---|---|---|---|
+|外陰陰道念珠菌感染|clotrimazole|9.06|8.29。摘要與結果寫未顯著卻列 P=0.027，方法門檻為 0.05，表二列 P>0.05|
+|細菌性陰道病|口服 metronidazole|8.91|摘要與表二為 8.72，正文為 8.27|
+|非特異性陰道炎|metronidazole 合用 clotrimazole|8.83|9.17。正文列 P=0.401|
+
+不可將前兩列當作第三列的單藥對照。待核勘誤、原表與乳膏或凝膠用詞，保留衝突，不由滿意度推論療效或交互作用。保有原始收件的工作區可重播閱讀佇列，缺原文則維持待查。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_reading_batch.py "$d/sweep-114-s68b.json" "$d/sweep-114-s70b.json" "$d/reading-changes-s70b.json" .cache/atc3 --review "$d/s71-reading-review.json"
+```

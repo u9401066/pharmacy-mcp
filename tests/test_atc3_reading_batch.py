@@ -346,3 +346,85 @@ def test_batch_intake_and_access(tag):
                 entry.pop("observed")
                 entry.pop("xml_observed", None)
         assert replay == ledger
+
+
+def test_s71_replay_keeps_directions_and_distinct_diagnoses():
+    read = M["M"]["read"]
+    sha = M["M"]["sha"]
+    work = read(DATA / "s71-reading-review.json")
+    claims = read(DATA / "s71-conflicts.json")
+    for name, digest in claims["inputs"].items():
+        assert sha(DATA / name) == digest
+    assert claims["status"] == "unresolved" and claims["credit"] is False
+    assert work["counts"] == {"reports": 14, "pairs": 17, "missing_abstract": 1}
+    for pid in ["37898509", "38705943"]:
+        assert len(work["records"][pid]["pairs"]) == 2
+    a, b, c = claims["rows"]
+    assert len({row["population"] for row in (a, b, c)}) == 3
+    assert a["abstract_p"] == a["results_p"] == "=0.027" and a["table_2_p"] == ">0.05"
+    assert b["abstract_mean"] == b["table_2_mean"] == 8.72 and b["results_mean"] == 8.27
+    assert c["comparator"] == ["metronidazole", "clotrimazole"]
+    assert a["conflict"] and b["conflict"] and not c["conflict"]
+    access = read(DATA / "s71-access.json")
+    assert access["studies"]["3074152"]["access"] == "unavailable"
+    assert access["studies"][claims["pmid"]]["xml_sha256"] == claims["xml_sha256"]
+    assert access["receipts_sha256"] == sha(DATA / "s70-receipts.json")
+
+
+@pytest.mark.skipif(
+    not os.getenv("PHARMACY_ATC3_CAPTURE_DIR"), reason="local text and XML captures"
+)
+def test_s71_compare_reported_values_with_original_table():
+    import xml.etree.ElementTree as ET
+
+    cache = Path(os.environ["PHARMACY_ATC3_CAPTURE_DIR"])
+    read = M["M"]["read"]
+    sha = M["M"]["sha"]
+    work = read(DATA / "s71-reading-review.json")
+    assert (
+        M["batch"](
+            DATA / "sweep-114-s68b.json",
+            DATA / "sweep-114-s70b.json",
+            DATA / "reading-changes-s70b.json",
+            cache,
+            work["records"],
+        )
+        == work
+    )
+    access = read(DATA / "s71-access.json")
+    for pid, entry in access["studies"].items():
+        assert (
+            sha(cache / "review" / f"s70-full-{pid}.json") == entry["response_sha256"]
+        )
+        if "pmc" in entry:
+            assert (
+                sha(cache / "review" / (entry["pmc"] + ".xml")) == entry["xml_sha256"]
+            )
+    claims = read(DATA / "s71-conflicts.json")
+    root = ET.parse(cache / "review" / (claims["pmc"] + ".xml"))
+    assert (
+        root.findtext("./front/article-meta/article-id[@pub-id-type='pmid']")
+        == claims["pmid"]
+    )
+    abstract = " ".join("".join(p.itertext()) for p in root.findall(".//abstract//p"))
+    body = ["".join(p.itertext()) for p in root.findall(".//body//p")]
+    (result,) = [p for p in body if "According to Table 2, the mean satisfaction" in p]
+    assert any("significance level was set at 0.05" in p for p in body)
+    (table,) = root.findall(".//table-wrap[@id='T2']")
+    header, _, *rows = [
+        ["".join(c.itertext()) for c in row] for row in table.findall(".//tr")
+    ]
+    assert (
+        "clotrimazole" in header[2]
+        and "metronidazole" in header[3]
+        and "Combination" in header[4]
+    )
+    for i, (row, source) in enumerate(zip(claims["rows"], rows, strict=True)):
+        assert (
+            source[0] == row["population"] and float(source[1]) == row["reference_mean"]
+        )
+        assert float(source[3 + i * 3]) == row["table_2_mean"]
+        assert source[5 + i * 3] == row["table_2_p"]
+        for label, paragraph in (("abstract", abstract), ("results", result)):
+            assert str(row[label + "_mean"]) in paragraph
+            assert "P" + row[label + "_p"] in paragraph

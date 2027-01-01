@@ -1,0 +1,62 @@
+{
+  "scope": "within_article_conflict_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "pmid": "34104249",
+  "pmc": "PMC8169144",
+  "xml_sha256": "91538162e5e4d6b2c9fb1afd1604d018bff1c3d4462974b44b6adda26a0dd90c",
+  "status": "unresolved",
+  "endpoint": "mean satisfaction VAS",
+  "reference": "chlorhexidine vaginal gel",
+  "threshold": 0.05,
+  "rows": [
+    {
+      "population": "Vulvovaginal candidiasis",
+      "comparator": [
+        "clotrimazole"
+      ],
+      "reference_mean": 9.06,
+      "abstract_mean": 8.29,
+      "results_mean": 8.29,
+      "table_2_mean": 8.29,
+      "abstract_p": "=0.027",
+      "results_p": "=0.027",
+      "table_2_p": ">0.05",
+      "conflict": "正文與摘要稱未顯著，列 0.027，表二列大於 0.05。方法門檻 0.05。"
+    },
+    {
+      "population": "Bacterial vaginosis",
+      "comparator": [
+        "metronidazole"
+      ],
+      "reference_mean": 8.91,
+      "abstract_mean": 8.72,
+      "results_mean": 8.27,
+      "table_2_mean": 8.72,
+      "abstract_p": "=0.607",
+      "results_p": "=0.607",
+      "table_2_p": ">0.05",
+      "conflict": "同一比較的口服組平均滿意度在正文與摘要、表二不同。"
+    },
+    {
+      "population": "Nonspecific vaginitis",
+      "comparator": [
+        "metronidazole",
+        "clotrimazole"
+      ],
+      "reference_mean": 8.83,
+      "abstract_mean": 9.17,
+      "results_mean": 9.17,
+      "table_2_mean": 9.17,
+      "abstract_p": "=0.401",
+      "results_p": "=0.401",
+      "table_2_p": ">0.05",
+      "conflict": null
+    }
+  ],
+  "next_step": "追原表及勘誤。不能將兩種不同診斷的單藥結果拼成合用對照，也不能把滿意度量表當療效。乳膏與凝膠措辭待核。",
+  "inputs": {
+    "s71-access.json": "9a7c98d15132617a469f38a1e95ab989b7640831dc4da9356f4299af182eab36",
+    "s71-reading-review.json": "4cbdf908509e3b31114b75c714c89c6f09a99b590ba95b471c21c8e2ed91b257"
+  }
+}
