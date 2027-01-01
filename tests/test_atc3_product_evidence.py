@@ -2046,3 +2046,28 @@ def test_s35_skin_blood_flow_is_not_an_oral_product_study():
     for seat, status in (("D07A-1", "unknown"), ("M01A-1", "different_route")):
         row = notes["seats"][seat]["route_screen"]["studies"]["2364573"]
         assert row["route"] == "cutaneous" and row["status"] == status
+
+
+def test_s36_cancelled_ingredient_and_missing_label_do_not_establish_a_product():
+    _, index, review = M["locations"]("s36b")
+    ledger = M["read"](M["ROOT"] / "insert-retry-s36b.json")
+    assert ledger["candidates"] == ["B05A-1"]
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s36retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s36b") == ledger
+        assert M["capture"](Path(cache), "s36b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s36b")
+    assert len(notes["seats"]) == 254
+    assert sum(len(x["captures"]) for x in ix["records"].values()) == 201
+    assert M["read"](M["ROOT"] / "identity-114.json")["exemplars"]["B015458221"][
+        "cancelled"
+    ] == ["已註銷"]
+    for key, pid, route in [
+        ("G03G-2", "10611182", "intramuscular"),
+        ("G03G-2", "2595319", "unknown"),
+        ("G03G-1", "4079381", "oral"),
+        ("N07A-3", "30571543", "oral"),
+    ]:
+        item = notes["seats"][key]["route_screen"]["studies"][pid]
+        assert item["route"] == route and item["status"] == "unknown"

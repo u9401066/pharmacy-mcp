@@ -1344,3 +1344,34 @@ python scripts/atc3_product_evidence.py study-delta --batch s35b
 python scripts/atc3_product_evidence.py lookup-many AC29279329 BC201571G0
 python scripts/atc3_triage.py "$a/progress-114-s35b.json" .cache/atc3 .cache/atc3/s35-sweep-replay.json --split-reviewed --challenges --sweep "$a"/{screen-114,follow-114}.json "$a"/{pk,q3,r*,s1*,s20,s21,s22,s23,s24,s25,s26,s27,s28,s29,s30,s31,s32,s33,s34,s35}-receipts.json
 ```
+
+<a id="s36b"></a>
+
+## 2027-01-01 hCG 激發、白蛋白前輸注與升壓試驗
+
+[固定分母](architecture/atc3/progress-114-s36b.json)從 253 增至 254/459（55.3%），距 414 差 160。至少一個夥伴由 275 增至 277 席，至少三個夥伴由 232 增至 233/436 個名稱。登記欄位一致且三夥伴維持 161 席，高風險 10/10。[圖譜增量](architecture/audits/ddi-20270101-s36b.json)共 10 對、15 篇，累計 1,061 對、971 篇。
+
+用 `gonadotropin chorionic` 查原始研究的刺激反應。文獻主題詞為 Chorionic Gonadotropin，沒有據此判定相同生產來源。四對列入成分調查，三對保留未解差異。[台灣代表品項](architecture/atc3/product-114-s36b-review.json) B015458221 登記已註銷，仿單逾時。不能從成分計數推論可供應、療效或替代性。
+
+| 夥伴與來源 | 研究判讀 |
+| --- | --- |
+| [aspirin](https://pubmed.ncbi.nlm.nih.gov/10600792/) | 部分類固醇積分反應下降，雌二醇反應未見改變。不能當作 hCG 藥動 AUC。 |
+| [metformin](https://pubmed.ncbi.nlm.nih.gov/10611182/) | 11 人，肌注激發至 24 小時，17OH 黃體素反應降低。[另篇](https://pubmed.ncbi.nlm.nih.gov/11726572/)測至第 4 日，分開兩個雄性素指標。 |
+| [clomiphene citrate](https://pubmed.ncbi.nlm.nih.gov/4079381/) | 五人治療前後組內顯著性不同，未證實組間交互作用。 |
+| [tamoxifen](https://pubmed.ncbi.nlm.nih.gov/2595319/) | 基礎濃度變化與刺激反應分開。型態相似不能當作等效。 |
+| testolactone 暫停 | [九人](https://pubmed.ncbi.nlm.nih.gov/3923019/)睪固酮反應近乎減半，[五人](https://pubmed.ncbi.nlm.nih.gov/3922804/)未改變。核對劑量、時點及基線。 |
+| sulpiride、bromocriptine 暫停 | [時間差](https://pubmed.ncbi.nlm.nih.gov/6643949/)、[基礎濃度與積分反應](https://pubmed.ncbi.nlm.nih.gov/3182393/)、[峰值](https://pubmed.ncbi.nlm.nih.gov/1899397/)和[三組趨勢](https://pubmed.ncbi.nlm.nih.gov/7074975/)無法直接合併。保留缺少的個別組間對照。 |
+
+[白蛋白前輸注](https://pubmed.ncbi.nlm.nih.gov/11511790/)在七人交叉試驗中增加 furosemide 的尿量反應，未見排鈉增幅差異。AUC 單位待查。B05A-1 仍低於三組門檻。[逾時收據](architecture/atc3/insert-retry-s36b.json)與 G03G-2 分列。達門檻者有 201 份收件，52 席逾時，另有一席無連結。
+
+[升壓研究](https://pubmed.ncbi.nlm.nih.gov/30571543/)方法預覽列 Lilly atomoxetine 18 mg 與 pyridostigmine bromide 60 mg。[試驗登錄](https://clinicaltrials.gov/study/NCT00223691)列 Strattera 別名。[2015 年仿單](https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021411s046lbl.pdf)第 3 及 16.1 節確認市售膠囊為鹽酸鹽、按鹼基量標示。未確認該臂發藥規格，[保留來源鏈](architecture/atc3/s36-access.json)並分開[另一篇 yohimbine 研究](https://pubmed.ncbi.nlm.nih.gov/22311903/)。兩組均不增加 N06B-3 的鹽型夥伴。
+
+```jsonl
+{"intent":"interaction","query":"gonadotropin chorionic","context":{"partner":"testolactone"}}
+{"intent":"interaction","query":"atomoxetine","context":{"partner":"pyridostigmine bromide"}}
+{"intent":"interaction","query":"atomoxetine (hydrochloride)","context":{"partner":"pyridostigmine bromide"}}
+```
+
+[41 組檢索](architecture/atc3/s36-receipts.json)共 1,195 筆、1,127 個 PMID，[兩項警告](architecture/atc3/s36-intake.json)已保留替代檢索。[跨批](architecture/atc3/sweep-114-s36b.json)共 1,972 組，16,118 個 PMID 中 225 個版本差異隔離。[205 席待查](architecture/atc3/triage-114-s36b.json)，含[十二個差一位的名稱](architecture/atc3/last-partner-s36b.json)。使用 `python scripts/atc3_product_evidence.py study-delta --batch s36b` 重播變動。依上批指令改用 s36 收件、s36b 進度，並在跨批收據末尾加 s36。
+
+[後續處理清單](architecture/audits/ddi-20270101-actions-s36b.json)保留 8 組指定終點缺口。未解訊號由 36 增至 39 組，三個新增項目均為 hCG 激發差異，未刪除舊項。

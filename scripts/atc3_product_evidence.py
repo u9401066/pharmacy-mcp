@@ -63,8 +63,9 @@ PREVIOUS = {
     "s33b": "s32b",
     "s34b": "s33b",
     "s35b": "s34b",
+    "s36b": "s35b",
 }
-LATEST = "s35b"
+LATEST = "s36b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -80,6 +81,7 @@ CAPTURE_DATES = {
     "s33b": "20270101",
     "s34b": "20270101",
     "s35b": "20270101",
+    "s36b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -374,6 +376,7 @@ def changed_products(seats, studies, batch, replay):
 RETRY_LOGS = {
     "s34b": "872501fcf40a29709d309dd74bcf3c6ec9f2c85c520af1a49675685ef2e6b64f",
     "s35b": "d41325fef00034708f999276f45f663bc868b7e8e1a8ab658e09d8d4483075bb",
+    "s36b": "4d30b505de167b013dd668c5b7f97fb21537b4a36d59b18a1177ab7a3b84f010",
     "s33b": "cd49f7fb793005f78f45f8d0e0eeb9d76166c8d918f9a03e9d53a3a6ea538694",
     "s32b": "4866246890ce81e6f04e96a43960a87acef21a183921cbf40e1f360f3e7c2322",
     "s31b": "309f3c01f9c4ac959560bf1f93da171e65063004a4574508d2c75975b8347733",

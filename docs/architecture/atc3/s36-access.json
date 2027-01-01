@@ -1,0 +1,63 @@
+{
+  "scope": "identity_review_only",
+  "pmid": "30571543",
+  "pmcid": "PMC6309809",
+  "search": "s36-follow-atom",
+  "search_sha256": "a3fe84db61a4f1f58c397fd8b05e7ac0512fda1df00ee49a93886eca96e7fa61",
+  "abstract_sha256": "5644b0d09da742d0d4f32f8b17eb9160cd24b7190a936992957918f2e3544210",
+  "methods": {
+    "source": "s22-access.json",
+    "source_sha256": "d0f4c3b0b40f5c72ad0af0cf1d63a8dc864ce2d462db0371bfe61fda2168cd57",
+    "sha256": "4b60fd433796c9cb2a2859ed5ae52f27ff769a02fd95eacf988a44ca0bcbbbe9",
+    "response": "preview_only",
+    "locator": "Methods, Subjects and General Protocol",
+    "description": "研究登錄 NCT00223691。單次口服 Eli Lilly atomoxetine 18 mg、pyridostigmine bromide 60 mg 或兩者合用，另有安慰劑組。"
+  },
+  "registry": {
+    "sha256": "871b72a940fc7c9a802285e7769c96fe2a987ab6a6f05579d108e4d65e32b604",
+    "bytes": 28368,
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT00223691",
+    "observed": "2027-01-01T03:36:32Z",
+    "registration": "NCT00223691",
+    "jurisdiction": "US",
+    "last_update_posted": {
+      "date": "2017-01-18",
+      "type": "ESTIMATED"
+    },
+    "effective_on": null,
+    "locator": "protocolSection.armsInterventionsModule.interventions",
+    "finding": "Atomoxetine 10–50 mg 口服，別名 Strattera。Pyridostigmine Bromide 30–180 mg，別名 Mestinon。兩者可單獨或聯合，並列其他藥物。未指明本文 12 人實際給藥品項。"
+  },
+  "application": {
+    "source": "ddi_regulatory_20270101.json",
+    "source_sha256": "55fe266c4ec73c91035ffbc36f91e395c52fb0a394dbcdf5e49423e81df43504",
+    "nda": "NDA021411",
+    "sha256": "97772a1aab09972d64488f58117db7860f9a7fc8f6d1085f00f14333d15c6943",
+    "product": "003",
+    "sponsor": "LILLY",
+    "brand": "STRATTERA",
+    "ingredient": "ATOMOXETINE HYDROCHLORIDE",
+    "route": "ORAL",
+    "form": "CAPSULE",
+    "strength_base_mg": 18,
+    "marketing_status": "Discontinued"
+  },
+  "label": {
+    "sha256": "490111608b0572a24d372d50ce114456c61dd2758222c16c4177c4f6079fccfa",
+    "bytes": 851300,
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021411s046lbl.pdf",
+    "observed": "2027-01-01T03:37:06Z",
+    "document_id": "15411",
+    "jurisdiction": "US",
+    "submission_status_date": "2015-05-26",
+    "document_date": "2015-05-29",
+    "effective_on": null,
+    "locator": "3 and 16.1",
+    "finding": "Strattera 18 mg 為 atomoxetine HCl 折合 18 mg atomoxetine 鹼基量。識別為 LILLY 3238，30 粒裝 NDC 0002-3238-30。"
+  },
+  "status": "unresolved",
+  "salt_transfer": false,
+  "clinical_transfer": false,
+  "reason": "試驗登錄列商品別名，方法僅明載廠商和劑量。仿單證明市售規格而未確認實際發藥。不能以 MeSH、劑量或候選包裝代替原文。",
+  "next_step": "追研究藥局製劑紀錄、試驗藥編號或明列鹽型的補充方法。另核對台灣品項及仿單版本。"
+}

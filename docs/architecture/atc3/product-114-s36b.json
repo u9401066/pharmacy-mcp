@@ -1,0 +1,230 @@
+{
+  "patch_sha256": "5b355f1d6ed37f3a780c71b4fb3105a6fd4570ea648aaee2cefa5ae549facd7e",
+  "snapshot": "19792dd2033f729a3199de716e3adf2e4be7a5dc0387f814c154ac961646036e",
+  "records": {
+    "A10B-1": {
+      "name": "METFORMIN",
+      "code": "AC470861G0",
+      "ingredient": "METFORMIN HCL 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第047086號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047086號",
+          "sha256": "f9a7259dbec418d532f0f552c93fbcbea5f118feff72a081a2ae6c25b0cb41ef",
+          "observed": "2026-12-31T14:56:22.575686+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047086%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d00c5246d25c5bd8a7cb55e0b3ca96a03b1902f62fddc440a0cfaaa02d36e47b",
+            "3": "9f0868e3bafce1ce4680038dcf5ecdb208340d45c50ed5772b47b85cf820aade",
+            "7": "db16a9bf203d1cbaed5d9e69aa7059a1b99efb1c1c57fddf304383aed153a383",
+            "11": "ef046c27d1b445343ce880a606371d18fd00834c79d77ea63430ca5d1daba7ca"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "B01A-1": {
+      "name": "ASPIRIN",
+      "code": "AC373441G0",
+      "ingredient": "ASPIRIN 100 MG",
+      "form": "腸溶微粒膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第037344號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037344號",
+          "sha256": "e14ced864756ae8e2abd2947eeb28c8d607f921bbe1abe7803d28036b0cdc399",
+          "observed": "2026-12-31T15:12:46.364463+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC037344%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "methotrexate",
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b34fd16685f7d77777ab164cd71c9fb72763a0b38d84fe514f07729efd5d39b7",
+            "3": "bba280d2251b6955699a6178c138b29dc6cfdedded6cd527e33017356fbf603d",
+            "7": "c9c6b763734ed8bcbb8786a3d8daf13b71e6e0acd0721e79f8a2dc22ace63339",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": [
+            "digoxin",
+            "methotrexate",
+            "probenecid"
+          ]
+        }
+      ]
+    },
+    "C03C-1": {
+      "name": "FUROSEMIDE",
+      "code": "AC010471G0",
+      "ingredient": "FUROSEMIDE 40 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第001047號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第001047號",
+          "sha256": "877e4086006ced42d388f58d454f697b50890dbb1062a823972ba21bce5279fc",
+          "observed": "2026-12-31T15:12:51.039266+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC001047%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "96a7c96c0f723890b27eca7addf585822f6b6a4ff2b8d463e203a3b65491a862",
+            "3": "e7e908f8b61a02e97af85f060106df13570fcc2d583a99e2a5ce23042273c03f",
+            "7": "bbff83aa9085feda77305e5384791b5709e154efe58603af422680f10e2d6925",
+            "11": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G03G-1": {
+      "name": "CLOMIPHENE CITRATE",
+      "code": "AC27338100",
+      "ingredient": "CLOMIPHENE CITRATE 50 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第027338號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03G-1",
+        "code": "AC27338100",
+        "permit": "衛署藥製字第027338號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027338號",
+        "observed": "2027-01-01T01:18:46.604229+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "973cfc0aaff52e4cb6a2a30234eb1f34138a45d2eadefcdc45b1c18941d2b231"
+      }
+    },
+    "G03G-2": {
+      "name": "GONADOTROPIN CHORIONIC",
+      "code": "B015458221",
+      "ingredient": "GONADOTROPIN CHORIONIC 5000 IU",
+      "form": "凍晶注射劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第015458號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03G-2",
+        "code": "B015458221",
+        "permit": "衛署藥輸字第015458號",
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9bec2325-556f-489d-886e-bb6b0fa030d1?c=2",
+        "observed": "2027-01-01T03:33:15.646026+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "ae7a20079d38ac2388221d2faad32114a60fa5884f172a0a0e7cb298d26e3505"
+      }
+    },
+    "L02B-1": {
+      "name": "TAMOXIFEN",
+      "code": "BC22154100",
+      "ingredient": "TAMOXIFEN CITRATE 15.2 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022154號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022154號",
+          "sha256": "fa831cf00de707b08169c486e0a86376f6ed69f9b4fc29b0d5819634ece95471",
+          "observed": "2026-12-31T15:58:51.149995+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022154%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "paroxetine",
+              "rifampin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "70feebf235cbc9e3f06c373e619330d07c3296c5451d3220416d0c0cd6fac74f",
+            "3": "49d74695b2929c4d43b44e58bb436c3370ebc68a30bbec6e08beb65fb9359a58",
+            "7": "00d63ce0562a1dedb7ee56cd9db48c7265ec7fe4eaa3f92d0f8293f6b3f4e7f9",
+            "11": "1926e60e848104c95589e195838b42a7d4ed53e0cb649e38484b9748e4d8ed8c"
+          },
+          "hits": [
+            "paroxetine",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "N05A-2": {
+      "name": "SULPIRIDE",
+      "code": "AC365061G0",
+      "ingredient": "SULPIRIDE 50 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036506號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036506號",
+          "sha256": "d087b80a85118253476735ec3bfb5a0fca34f7574bf6a8ca3884aae3a0d9d95f",
+          "observed": "2026-12-31T19:15:48.828214+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036506%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d5bc856398da32e3d8d7cf3afe0d0253fb6556101a1722771d8b9311367afc3e",
+            "3": "5d3dbeafe4f087717793a6b9242e098e47563dab7f62bb5bdef1258a31460a61",
+            "7": "3cba5983b4cbfa2c31a5ae4356f3b22188ef1c0ca22bd74b8c2f00a8ae4d273e",
+            "11": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "N07A-3": {
+      "name": "PYRIDOSTIGMINE BROMIDE",
+      "code": "AC36008100",
+      "ingredient": "PYRIDOSTIGMINE BROMIDE 60 MG",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036008號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "N07A-3",
+        "code": "AC36008100",
+        "permit": "衛署藥製字第036008號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036008號",
+        "observed": "2027-01-01T02:10:01.998675+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "ceb6940be8955b6466be51777f9907cbc2e6c655bd1a3dc3e42cbbe3dc89e56a"
+      }
+    }
+  }
+}

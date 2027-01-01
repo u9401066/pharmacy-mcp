@@ -1,0 +1,78 @@
+{
+  "index_sha256": "ed54f0d2a007bb50cf29fd5883e4598c37827b481693da9d8b1961e8836d2cb8",
+  "prior_sha256": "9d1a6e2afa22f4dc618991ee829e3581b4dc6048454b3d2ffe24aa98def149e4",
+  "seats": {
+    "G03G-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。登記已註銷，不推定仍可供應、核准用途或實際製劑。查原仿單與歷史版本。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "G03G-2": {
+      "code": "B015458221",
+      "source_sha256s": [],
+      "studies": {
+        "10600792": {
+          "route": "unknown",
+          "basis": "摘要僅明列 hCG 刺激，未列給藥途徑。"
+        },
+        "10611182": {
+          "route": "intramuscular",
+          "basis": "肌注 10000 IU。"
+        },
+        "4079381": {
+          "route": "intramuscular",
+          "basis": "肌注 5000 IU，clomiphene citrate 口服。"
+        },
+        "2595319": {
+          "route": "unknown",
+          "basis": "僅列急性刺激。"
+        }
+      },
+      "attempt_sha256": "ae7a20079d38ac2388221d2faad32114a60fa5884f172a0a0e7cb298d26e3505"
+    },
+    "G03G-1": {
+      "code": "AC27338100",
+      "source_sha256s": [],
+      "studies": {
+        "2209876": {
+          "route": "unknown",
+          "basis": "Clomiphene citrate 的給藥途徑未明示。"
+        },
+        "1730327": {
+          "route": "unknown",
+          "basis": "週期監測，摘要未明示途徑。"
+        },
+        "4079381": {
+          "route": "oral",
+          "basis": "每日口服 50 mg 三個月，hCG 另行肌注。"
+        }
+      },
+      "attempt_sha256": "973cfc0aaff52e4cb6a2a30234eb1f34138a45d2eadefcdc45b1c18941d2b231"
+    },
+    "N07A-3": {
+      "code": "AC36008100",
+      "source_sha256s": [],
+      "studies": {
+        "8310710": {
+          "route": "oral",
+          "basis": "志願者口服 60 mg，患者途徑未明。"
+        },
+        "3093909": {
+          "route": "oral",
+          "basis": "口服 120 mg。"
+        },
+        "8930940": {
+          "route": "oral",
+          "basis": "口服 120 mg 後比較自主神經反應。"
+        },
+        "30571543": {
+          "route": "oral",
+          "basis": "方法預覽載單次口服 60 mg，與口服 atomoxetine 區分。"
+        }
+      },
+      "attempt_sha256": "ceb6940be8955b6466be51777f9907cbc2e6c655bd1a3dc3e42cbbe3dc89e56a"
+    }
+  }
+}

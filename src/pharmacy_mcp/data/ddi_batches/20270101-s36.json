@@ -1,0 +1,605 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s36",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s36-hcg-nsaid-response": {
+      "query": "(hCG[ti] OR chorionic-gonadotropin[ti] OR chorionic-gonadotrophin[ti]) AND (stimulated[tiab] OR induced[tiab] OR response*[tiab] OR challenge*[tiab] OR stimulation*[tiab] OR testicular[tiab] OR Leydig[tiab] OR testosterone[tiab] OR androgen*[tiab] OR steroidogenic[tiab]) AND (indomethacin[tiab] OR naproxen[tiab] OR ibuprofen[tiab] OR acetylsalicylic-acid[tiab] OR aspirin[tiab] OR paracetamol[tiab] OR diclofenac[tiab] OR sulindac[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "1904453",
+        "8730421",
+        "9363730",
+        "20347141",
+        "10600792",
+        "6766948",
+        "8694072",
+        "11267722",
+        "17259080",
+        "10678273",
+        "15941869",
+        "2785528",
+        "3031128"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "s36-hcg-pancreas-response": {
+      "query": "(hCG[ti] OR chorionic-gonadotropin[ti] OR chorionic-gonadotrophin[ti]) AND (stimulated[tiab] OR induced[tiab] OR response*[tiab] OR challenge*[tiab] OR stimulation*[tiab] OR testicular[tiab] OR Leydig[tiab] OR testosterone[tiab] OR androgen*[tiab] OR steroidogenic[tiab]) AND (metformin[tiab] OR insulin[tiab] OR diazoxide[tiab] OR pioglitazone[tiab] OR troglitazone[tiab] OR rosiglitazone[tiab] OR octreotide[tiab] OR somatostatin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "32593193",
+        "8829766",
+        "25691497",
+        "2461850",
+        "17382384",
+        "1695225",
+        "14611671",
+        "1999176",
+        "7512196",
+        "17504916",
+        "9683795",
+        "15769984",
+        "2362432",
+        "8156915",
+        "3322017",
+        "3253031",
+        "11726572",
+        "167375",
+        "30609309",
+        "15388676",
+        "10726907",
+        "45471",
+        "9590136",
+        "2990678",
+        "15749784",
+        "25565299",
+        "6309887",
+        "37673783",
+        "10611182",
+        "10459564"
+      ],
+      "total": 49,
+      "warnings": []
+    },
+    "s36-hcg-anti-response": {
+      "query": "(hCG[ti] OR chorionic-gonadotropin[ti] OR chorionic-gonadotrophin[ti]) AND (stimulated[tiab] OR induced[tiab] OR response*[tiab] OR challenge*[tiab] OR stimulation*[tiab] OR testicular[tiab] OR Leydig[tiab] OR testosterone[tiab] OR androgen*[tiab] OR steroidogenic[tiab]) AND (spironolactone[tiab] OR flutamide[tiab] OR cyproterone[tiab] OR cimetidine[tiab] OR ranitidine[tiab] OR famotidine[tiab] OR tamoxifen[tiab] OR clomiphene[tiab] OR finasteride[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "1633896",
+        "4079381",
+        "35473701",
+        "12551786",
+        "29772111",
+        "1806563",
+        "2595319",
+        "3938148",
+        "2501335",
+        "10360912",
+        "15970844",
+        "6797954",
+        "8299789",
+        "3653416",
+        "15586646",
+        "8520180",
+        "31041823",
+        "16021859",
+        "8567766",
+        "2209880",
+        "1752926",
+        "2458294",
+        "6628708",
+        "25033719",
+        "7286252",
+        "8174724",
+        "467699",
+        "2571598",
+        "20218821",
+        "2598478"
+      ],
+      "total": 83,
+      "warnings": []
+    },
+    "s36-hcg-arom": {
+      "query": "(chorionic-gonadotropin[tiab] OR hCG[tiab]) AND (aromatase-inhibitor*[tiab] OR letrozole[tiab] OR anastrozole[tiab] OR ketoconazole[tiab] OR aminoglutethimide[tiab] OR testolactone[tiab] OR finasteride[tiab] OR dutasteride[tiab]) AND (inhibit*[tiab] OR suppress*[tiab] OR induced[tiab] OR stimulated[tiab] OR pretreatment[tiab] OR administration[tiab] OR attenuat*[tiab] OR response*[tiab]) AND (testosterone[tiab] OR androgen*[tiab] OR progesterone[tiab] OR estradiol[tiab] OR steroidogenesis[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 40,
+      "pmids": [
+        "3923019",
+        "31099174",
+        "31974029",
+        "31977842",
+        "24121690",
+        "22829102",
+        "31091047",
+        "12871867",
+        "29303236",
+        "19087489",
+        "35701686",
+        "31077214",
+        "22704105",
+        "19616796",
+        "2022270",
+        "17192292",
+        "25608991",
+        "20506674",
+        "29177442",
+        "9526707",
+        "23281376",
+        "16882752",
+        "33045448",
+        "28187961",
+        "3539979",
+        "16785262",
+        "18764999",
+        "39523302",
+        "24850255",
+        "21056314",
+        "29564925",
+        "23471549",
+        "2924980",
+        "16478764",
+        "22302719",
+        "33085706",
+        "11096352",
+        "21693030",
+        "3922804",
+        "17356042"
+      ],
+      "total": 89,
+      "warnings": []
+    },
+    "s36-hcg-dopamine-response": {
+      "query": "(hCG[ti] OR chorionic-gonadotropin[ti] OR chorionic-gonadotrophin[ti]) AND (stimulated[tiab] OR induced[tiab] OR response*[tiab] OR challenge*[tiab] OR stimulation*[tiab] OR testicular[tiab] OR Leydig[tiab] OR testosterone[tiab] OR androgen*[tiab] OR steroidogenic[tiab]) AND (bromocriptine[tiab] OR cabergoline[tiab] OR naloxone[tiab] OR morphine[tiab] OR lisuride[tiab] OR haloperidol[tiab] OR domperidone[tiab] OR sulpiride[tiab] OR metoclopramide[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "23117930",
+        "7957976",
+        "12519858",
+        "6773818",
+        "27321641",
+        "6643949",
+        "956353",
+        "3182393",
+        "467699",
+        "4016167",
+        "9397935",
+        "7502693",
+        "35932297",
+        "6425086",
+        "20439242",
+        "7352519",
+        "1899397",
+        "7074975",
+        "3362038",
+        "7243090",
+        "6792265",
+        "6436078"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "s36-albumin-iv": {
+      "query": "(human-albumin[tiab] OR albumin-infusion[tiab] OR albumin-administration[tiab]) AND (furosemide[tiab] OR frusemide[tiab] OR torsemide[tiab] OR bumetanide[tiab] OR diuresis[tiab] OR natriuresis[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 40,
+      "pmids": [
+        "29861076",
+        "6727137",
+        "27917793",
+        "9286238",
+        "3297907",
+        "2970621",
+        "1832746",
+        "31443924",
+        "1300971",
+        "21455322",
+        "1879250",
+        "17136691",
+        "17134488",
+        "11897546",
+        "1825077",
+        "29879013",
+        "653303",
+        "235396",
+        "28443947",
+        "28209267",
+        "3121349",
+        "7863230",
+        "33904139",
+        "6845168",
+        "36866603",
+        "40311834",
+        "37989140",
+        "1965738",
+        "37266627",
+        "1986555",
+        "25056504",
+        "2533297",
+        "42413681",
+        "21566302",
+        "8395457",
+        "11511790",
+        "18945246",
+        "40922353",
+        "17300303",
+        "2123913"
+      ],
+      "total": 79,
+      "warnings": []
+    },
+    "s36-follow-atom": {
+      "query": "(atomoxetine[tiab] OR atomoxetine-hydrochloride[tiab]) AND (phenylephrine[tiab] OR yohimbine[tiab] OR midodrine[tiab] OR pyridostigmine[tiab] OR droxidopa[tiab] OR tyramine[tiab] OR orthostatic-hypotension[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 25,
+      "pmids": [
+        "39294522",
+        "37838507",
+        "30604163",
+        "20855046",
+        "30571543",
+        "26406777",
+        "25185131",
+        "31856425",
+        "33977339",
+        "22311903",
+        "34958348",
+        "25757803",
+        "36434307",
+        "34176285",
+        "28232237"
+      ],
+      "total": 15,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10600792": {
+      "pmid": "10600792",
+      "title": "Aspirin inhibits androgen response to chorionic gonadotropin in humans.",
+      "year": "1999",
+      "doi": "10.1152/ajpendo.1999.277.6.E1032",
+      "abstract_sha256": "67c7791f9d0dc7d99a38691a7112c4ed28131b38a9c37fffaac1b773a4cf05c4"
+    },
+    "10611182": {
+      "pmid": "10611182",
+      "title": "Metformin treatment reduces ovarian cytochrome P-450c17alpha response to human chorionic gonadotrophin in women with insulin resistance-related polycystic ovary syndrome.",
+      "year": "2000",
+      "doi": "10.1093/humrep/15.1.21",
+      "abstract_sha256": "51bf2a621e32b0eced20bf3e11c1cd877aae5b43726b0c596a95a87de469fa54"
+    },
+    "4079381": {
+      "pmid": "4079381",
+      "title": "Testicular responsiveness to hCG before and after long-term antiestrogen treatment in oligozoospermic men.",
+      "year": "1985",
+      "doi": "10.1016/0022-4731(85)90017-2",
+      "abstract_sha256": "3b2462dba269430d50b1a0fddaea5def2bf30e0d5c906c796048ff9200a9a984"
+    },
+    "2595319": {
+      "pmid": "2595319",
+      "title": "Tamoxifen treatment of idiopathic oligozoospermia: effect on hCG-induced testicular steroidogenesis and semen variables.",
+      "year": "1989",
+      "doi": "10.3109/00365598909180331",
+      "abstract_sha256": "0e4af7e2dd73e2252d6114b4f0aefec412557a6dad8074b64d0a2871763801bf"
+    },
+    "3923019": {
+      "pmid": "3923019",
+      "title": "Aromatase inhibition by delta 1-testolactone does not relieve the gonadotropin-induced late steroidogenic block in normal men.",
+      "year": "1985",
+      "doi": "10.1210/jcem-60-6-1127",
+      "abstract_sha256": "7d71b0f7b34a9bbd1323062141ea5d1003978f9296c5a5b7ee8ec2b895943dcc"
+    },
+    "6643949": {
+      "pmid": "6643949",
+      "title": "Effects of sulpiride induced hyperprolactinemia on testosterone secretion and metabolism before and after HCG in normal men.",
+      "year": "1983",
+      "doi": "10.1007/BF03347591",
+      "abstract_sha256": "baf9a7bbaba344be1c7a9ad38f88e1cc1dee09b7c65ace54daab801f51754f24"
+    },
+    "1899397": {
+      "pmid": "1899397",
+      "title": "Effects of chronic bromocriptine-induced hypoprolactinemia on plasma testosterone responses to human chorionic gonadotropin stimulation in normal men.",
+      "year": "1991",
+      "doi": "10.1016/s0015-0282(16)54129-6",
+      "abstract_sha256": "c8fa9971f2ab9b67d77fd75e38adfb9855b2dad77c2ced6525f65f3e443bbc7a"
+    },
+    "11511790": {
+      "pmid": "11511790",
+      "title": "Does albumin preinfusion potentiate diuretic action of furosemide in patients with nephrotic syndrome?",
+      "year": "2001",
+      "doi": "10.3346/jkms.2001.16.4.448",
+      "abstract_sha256": "37e475c9a012fbb5d4b5895c069827f20d0b168e98b7bf4bb2f4990401acfe34",
+      "pmcid": "PMC3054772"
+    },
+    "30571543": {
+      "pmid": "30571543",
+      "title": "Synergistic Pressor Effect of Atomoxetine and Pyridostigmine in Patients With Neurogenic Orthostatic Hypotension.",
+      "year": "2019",
+      "doi": "10.1161/HYPERTENSIONAHA.118.11790",
+      "abstract_sha256": "5644b0d09da742d0d4f32f8b17eb9160cd24b7190a936992957918f2e3544210",
+      "pmcid": "PMC6309809"
+    },
+    "22311903": {
+      "pmid": "22311903",
+      "title": "Synergistic effect of norepinephrine transporter blockade and α-2 antagonism on blood pressure in autonomic failure.",
+      "year": "2012",
+      "doi": "10.1161/HYPERTENSIONAHA.111.184812",
+      "abstract_sha256": "4681a3743d7e97f40922cb0885b2473c36693bce0aaf4fc1dddde5a9ad6ba765",
+      "pmcid": "PMC3312003"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "aspirin",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-nsaid-response"
+      ],
+      "findings": [
+        {
+          "pmid": "10600792",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "integrated steroid response after hCG stimulation",
+          "direction": "mixed",
+          "observation": "健康男性單盲安慰劑對照，aspirin 處理後精液 PGE₂ 降低，無外源 hCG 時類固醇濃度未變。hCG 刺激後睪固酮、17OH 黃體素、雄烯二酮及 DHEA 的積分反應顯著降低，17β 雌二醇反應未見影響。作者提出環氧化酶阻斷。未列人數、劑量及效應量。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metformin",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-pancreas-response"
+      ],
+      "findings": [
+        {
+          "pmid": "10611182",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "17-hydroxyprogesterone response to intramuscular hCG",
+          "direction": "decreased",
+          "observation": "11 位有胰島素阻抗的多囊性卵巢症候群女性，肌注 10000 IU hCG，採血至 24 小時。次日開始 metformin 500 mg 每日三次，30–32 日後重複激發，17OH 黃體素反應顯著降低。作者以此評估卵巢 P450c17α 活性。不能排除代謝狀態隨時間改變。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "hcg_iu": 10000.0,
+            "last_sample_h": 24.0,
+            "metformin_mg_each": 500.0,
+            "days_min": 30.0,
+            "days_max": 32.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clomiphene citrate",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-anti-response"
+      ],
+      "findings": [
+        {
+          "pmid": "4079381",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "steroid response pattern before and after clomiphene citrate",
+          "direction": "reported",
+          "observation": "5 位促性腺激素正常的少精症男性，口服 clomiphene citrate 每日 50 mg 三個月前後各肌注 hCG 5000 IU。用藥前第 1 日 17OH 黃體素及雌二醇、第 4 日睪固酮上升達顯著。用藥後僅見 17OH 黃體素顯著上升。組內顯著性不同不代表前後變化有顯著差異。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "clomiphene_mg_daily": 50.0,
+            "months": 3.0,
+            "hcg_iu": 5000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tamoxifen",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-anti-response"
+      ],
+      "findings": [
+        {
+          "pmid": "2595319",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "steroidogenic pattern during acute hCG stimulation",
+          "direction": "reported",
+          "observation": "特發性少精症患者用藥前及治療期間比較。部分基礎類固醇及促性腺激素濃度升高，作者稱 hCG 激發類固醇反應型態相近。未列人數、劑量、各時點數值或等效性檢定。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "testolactone",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-arom"
+      ],
+      "findings": [
+        {
+          "pmid": "3923019",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "testosterone response to hCG during aromatase inhibition",
+          "direction": "mixed",
+          "observation": "9 位健康男性，Δ1-testolactone 500 mg 每日兩次共十日。對 Pregnyl 1500 IU 的睪固酮反應減少近半，17OH 黃體素反應未見影響。作者提出可能抑制 17,20-lyase。MeSH 另列 Testolactone。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "mg_each": 500.0,
+            "days": 10.0,
+            "hcg_iu": 1500.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sulpiride",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-dopamine-response"
+      ],
+      "findings": [
+        {
+          "pmid": "6643949",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "testosterone response by duration of induced hyperprolactinemia",
+          "direction": "mixed",
+          "observation": "7 位男性志願者及 6 名未用藥對照。hCG 5000 IU 連續三日，sulpiride 每日 150 mg 第 12 日睪固酮反應與基線相近，第 26 日平均增幅顯著較大。泌乳素及芳香化酶作用仍屬解釋假說。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "treated_n": 7.0,
+            "control_n": 6.0,
+            "daily_mg": 150.0,
+            "early_day": 12.0,
+            "late_day": 26.0,
+            "hcg_iu": 5000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bromocriptine",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-dopamine-response"
+      ],
+      "findings": [
+        {
+          "pmid": "1899397",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "maximal testosterone response to hCG",
+          "direction": "decreased",
+          "observation": "5 位健康男性每日口服 bromocriptine 5 mg 八週，每兩週評估。第 2 週基礎睪固酮降低，第 4 週 hCG 刺激後最大反應顯著降低。泌乳素的作用待確認，未指定鹽型。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "mg_daily": 5.0,
+            "weeks": 8.0,
+            "peak_response_week": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "human albumin",
+        "furosemide"
+      ],
+      "searches": [
+        "s36-albumin-iv"
+      ],
+      "findings": [
+        {
+          "pmid": "11511790",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "diuresis, natriuresis and kinetics following albumin preinfusion",
+          "direction": "mixed",
+          "observation": "腎病症候群 7 人隨機順序交叉。先輸注對照液或 20% human albumin 100 mL，再給 furosemide 160 mg。白蛋白前處理後尿量增幅較大，排鈉、排氯增幅未見差異，藥動參數亦無顯著差異。摘要 AUC 單位待查原表，不換算。不可推論混合輸注相容或整體腎臟結局。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "albumin_pct": 20.0,
+            "albumin_ml": 100.0,
+            "furosemide_mg": 160.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pyridostigmine bromide",
+        "atomoxetine"
+      ],
+      "searches": [
+        "s36-follow-atom"
+      ],
+      "findings": [
+        {
+          "pmid": "30571543",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "seated blood pressure one hour after combined oral dosing",
+          "direction": "increased",
+          "observation": "嚴重自主神經衰竭 12 人單盲交叉試驗，單次口服 atomoxetine 18 mg、pyridostigmine 60 mg、兩者或安慰劑。合用坐姿血壓 133/80，單用依序 105/67、99/64，安慰劑 107/66 mmHg。合用後 60 分鐘坐姿最大增幅 33/18 mmHg。作者提出神經節傳遞與正腎上腺素再吸收共同作用。方法預覽明載 pyridostigmine bromide。NCT00223691 列 Strattera 別名，未證明本臂實際藥品。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "atomoxetine_mg": 18.0,
+            "pyridostigmine_mg": 60.0,
+            "combined_sbp": 133.0,
+            "combined_dbp": 80.0,
+            "peak_min": 60.0,
+            "peak_change_sbp": 33.0,
+            "peak_change_dbp": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "yohimbine",
+        "atomoxetine"
+      ],
+      "searches": [
+        "s36-follow-atom"
+      ],
+      "findings": [
+        {
+          "pmid": "22311903",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "seated systolic blood pressure and orthostatic tolerance after oral exposure",
+          "direction": "increased",
+          "observation": "周邊自主神經衰竭 17 人單盲交叉，單次口服 yohimbine 5.4 mg、atomoxetine 18 mg、兩者或安慰劑。單藥未見顯著提高坐姿收縮壓或直立耐受，合用時兩者顯著增加，60 分鐘坐姿收縮壓最大增幅 31±33 mmHg。作者提出 α2 拮抗與正腎上腺素轉運抑制。未明示鹽型，不與其他試驗合併或外推長期安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "yohimbine_mg": 5.4,
+            "atomoxetine_mg": 18.0,
+            "peak_min": 60.0,
+            "peak_change_sbp": 31.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

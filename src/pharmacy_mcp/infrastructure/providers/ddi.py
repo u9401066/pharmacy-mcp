@@ -180,6 +180,33 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if pmids & {
+        "10600792",
+        "10611182",
+        "11726572",
+        "4079381",
+        "2595319",
+        "3923019",
+        "3922804",
+        "6643949",
+        "956353",
+        "3182393",
+        "1899397",
+        "7074975",
+    }:
+        warnings.append(
+            "限 hCG 激發研究。基礎濃度、峰值、積分及時點反應分開，不代表生殖療效，亦不證明歷史品項仍有供應。"
+        )
+    if "4079381" in pmids:
+        warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
+    if "11511790" in pmids:
+        warnings.append(
+            "白蛋白前輸注後尿量與排鈉反應不同，摘要 AUC 單位待核，不支持混合配製。"
+        )
+    if pmids & {"30571543", "22311903"}:
+        warnings.append(
+            "限單次口服後的急性升壓，未證實 atomoxetine 鹽型，不外推長期療效或安全。"
+        )
     if "2364573" in pmids:
         warnings.append(
             "同一篇 16 人研究的不同組別。限外用封包與局部血流激發，不能加總人數、套用口服製劑或推論時間交互作用。"
@@ -580,6 +607,20 @@ def case_sources(
 def trial_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
+    if "30571543" in data["research"]:
+        warnings.append(
+            "NCT00223691 列商品別名，2015 年美國仿單列鹽型與基質量。研究方法預覽未指明實際發藥的品牌與編號。"
+        )
+        yield (
+            "ClinicalTrials.gov · NCT00223691",
+            "https://clinicaltrials.gov/api/v2/studies/NCT00223691",
+            "871b72a940fc7c9a802285e7769c96fe2a987ab6a6f05579d108e4d65e32b604",
+        )
+        yield (
+            "FDA · STRATTERA · 2015 · 3, 16.1",
+            "https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021411s046lbl.pdf",
+            "490111608b0572a24d372d50ce114456c61dd2758222c16c4177c4f6079fccfa",
+        )
     if not data["counts"].get("trial_reviews"):
         return
     warnings.append(
@@ -812,6 +853,7 @@ class DDIEvidenceProvider:
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
             if data["truncated"]
+            or "30571543" in data["research"]
             or data["counts"].get("trial_reviews")
             or has_add_on
             or data["open_questions"]

@@ -753,3 +753,24 @@ def test_s35_challenge_replay_preserves_unverified_pairs():
             == sweep
         )
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s36_challenge_replay_preserves_unverified_pairs():
+    patch = ROOT / "progress-114-s36b.json"
+    notes = M["read"](ROOT / "last-partner-s36b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s35b.json", patch, ROOT / "s36-receipts.json", notes
+    )
+    assert len(remaining) == 12
+    assert notes["records"].keys() == remaining.keys()
+    queue = M["read"](ROOT / "triage-114-s36b.json")
+    assert (queue["seats"], queue["names"]) == (205, 203)
+    sweep = M["read"](ROOT / "sweep-114-s36b.json")
+    assert sweep["include_challenges"] and sweep["counts"]["candidate_pmids"] == 736
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == queue

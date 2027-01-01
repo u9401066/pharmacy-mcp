@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s35b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s36b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1051 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 1061 and result["counts"] == {"endpoint": 8, "signal": 39}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 35,
+        "search_history": 38,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -2936,3 +2936,55 @@ async def test_s35_same_skin_probe_different_arms():
     assert (s["measurements"]["early_min"], s["measurements"]["late_h"]) == (30, 44)
     for name in ["clobetasol", "ibuprofen"]:
         assert lookup(name, partner=probe)["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_hcg_challenges_and_distinct_ingredient_evidence():
+    h = PharmacyHarness()
+    g = "gonadotropin chorionic"
+    for partner, pmids in [
+        ("testolactone", {"3923019", "3922804"}),
+        ("sulpiride", {"6643949", "3182393", "956353", "7074975"}),
+        ("bromocriptine", {"1899397", "7074975"}),
+    ]:
+        r = await h.query(partner, intent="interaction", context={"partner": g})
+        page = r.data["provider_results"]["ddi-evidence"]
+        assert r.status == "partial" and page["uncertainty"] == "unresolved"
+        assert set(page["research"]) == pmids
+        assert any("激發" in w for w in r.warnings)
+    assert set(lookup(g, partner="metformin")["research"]) == {"10611182", "11726572"}
+    assert not lookup(g, partner="bromocriptine (mesylate)")["research"]
+    for name, co, pid, word in [
+        ("human albumin", "furosemide", "11511790", "排鈉"),
+        ("atomoxetine", "yohimbine", "22311903", "急性升壓"),
+        (g, "clomiphene citrate", "4079381", "組內"),
+    ]:
+        r = await h.query(name, intent="interaction", context={"partner": co})
+        assert set(r.data["provider_results"]["ddi-evidence"]["research"]) == {pid}
+        assert any(word in w for w in r.warnings)
+
+
+@pytest.mark.asyncio
+async def test_trial_alias_does_not_identify_the_dispensed_drug():
+    record = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s36-access.json").read_text()
+    )
+    assert not record["salt_transfer"] and not record["clinical_transfer"]
+    assert record["status"] == "unresolved"
+    co = "pyridostigmine bromide"
+    r = await PharmacyHarness().query(
+        "atomoxetine", intent="interaction", context={"partner": co}
+    )
+    page = r.data["provider_results"]["ddi-evidence"]
+    assert r.status == "partial" and set(page["research"]) == {"30571543"}
+    assert not lookup("atomoxetine (hydrochloride)", partner=co)["research"]
+    assert any("NCT00223691" in w for w in r.warnings)
+    assert {(record[k]["url"], record[k]["sha256"]) for k in ("registry", "label")} <= {
+        (str(s.uri), s.version) for s in r.sources
+    }
+    doc = read_batch(record["application"]["source"])
+    assert hashlib.sha256(doc).hexdigest() == record["application"]["source_sha256"]
+    assert (
+        json.loads(doc)["documents"]["NDA021411"]["application"]["sha256"]
+        == record["application"]["sha256"]
+    )

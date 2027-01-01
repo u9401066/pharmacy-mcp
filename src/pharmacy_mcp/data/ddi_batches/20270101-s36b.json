@@ -1,0 +1,562 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s36b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s36-hcg-pancreas-response": {
+      "query": "(hCG[ti] OR chorionic-gonadotropin[ti] OR chorionic-gonadotrophin[ti]) AND (stimulated[tiab] OR induced[tiab] OR response*[tiab] OR challenge*[tiab] OR stimulation*[tiab] OR testicular[tiab] OR Leydig[tiab] OR testosterone[tiab] OR androgen*[tiab] OR steroidogenic[tiab]) AND (metformin[tiab] OR insulin[tiab] OR diazoxide[tiab] OR pioglitazone[tiab] OR troglitazone[tiab] OR rosiglitazone[tiab] OR octreotide[tiab] OR somatostatin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "32593193",
+        "8829766",
+        "25691497",
+        "2461850",
+        "17382384",
+        "1695225",
+        "14611671",
+        "1999176",
+        "7512196",
+        "17504916",
+        "9683795",
+        "15769984",
+        "2362432",
+        "8156915",
+        "3322017",
+        "3253031",
+        "11726572",
+        "167375",
+        "30609309",
+        "15388676",
+        "10726907",
+        "45471",
+        "9590136",
+        "2990678",
+        "15749784",
+        "25565299",
+        "6309887",
+        "37673783",
+        "10611182",
+        "10459564"
+      ],
+      "total": 49,
+      "warnings": []
+    },
+    "s36-hcg-arom": {
+      "query": "(chorionic-gonadotropin[tiab] OR hCG[tiab]) AND (aromatase-inhibitor*[tiab] OR letrozole[tiab] OR anastrozole[tiab] OR ketoconazole[tiab] OR aminoglutethimide[tiab] OR testolactone[tiab] OR finasteride[tiab] OR dutasteride[tiab]) AND (inhibit*[tiab] OR suppress*[tiab] OR induced[tiab] OR stimulated[tiab] OR pretreatment[tiab] OR administration[tiab] OR attenuat*[tiab] OR response*[tiab]) AND (testosterone[tiab] OR androgen*[tiab] OR progesterone[tiab] OR estradiol[tiab] OR steroidogenesis[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 40,
+      "pmids": [
+        "3923019",
+        "31099174",
+        "31974029",
+        "31977842",
+        "24121690",
+        "22829102",
+        "31091047",
+        "12871867",
+        "29303236",
+        "19087489",
+        "35701686",
+        "31077214",
+        "22704105",
+        "19616796",
+        "2022270",
+        "17192292",
+        "25608991",
+        "20506674",
+        "29177442",
+        "9526707",
+        "23281376",
+        "16882752",
+        "33045448",
+        "28187961",
+        "3539979",
+        "16785262",
+        "18764999",
+        "39523302",
+        "24850255",
+        "21056314",
+        "29564925",
+        "23471549",
+        "2924980",
+        "16478764",
+        "22302719",
+        "33085706",
+        "11096352",
+        "21693030",
+        "3922804",
+        "17356042"
+      ],
+      "total": 89,
+      "warnings": []
+    },
+    "s36-hcg-dopamine-response": {
+      "query": "(hCG[ti] OR chorionic-gonadotropin[ti] OR chorionic-gonadotrophin[ti]) AND (stimulated[tiab] OR induced[tiab] OR response*[tiab] OR challenge*[tiab] OR stimulation*[tiab] OR testicular[tiab] OR Leydig[tiab] OR testosterone[tiab] OR androgen*[tiab] OR steroidogenic[tiab]) AND (bromocriptine[tiab] OR cabergoline[tiab] OR naloxone[tiab] OR morphine[tiab] OR lisuride[tiab] OR haloperidol[tiab] OR domperidone[tiab] OR sulpiride[tiab] OR metoclopramide[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "23117930",
+        "7957976",
+        "12519858",
+        "6773818",
+        "27321641",
+        "6643949",
+        "956353",
+        "3182393",
+        "467699",
+        "4016167",
+        "9397935",
+        "7502693",
+        "35932297",
+        "6425086",
+        "20439242",
+        "7352519",
+        "1899397",
+        "7074975",
+        "3362038",
+        "7243090",
+        "6792265",
+        "6436078"
+      ],
+      "total": 22,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11726572": {
+      "pmid": "11726572",
+      "title": "Ovarian steroidogenic response to human chorionic gonadotrophin in obese women with polycystic ovary syndrome: effect of metformin.",
+      "year": "2001",
+      "doi": "10.1093/humrep/16.12.2546",
+      "abstract_sha256": "913e5b5a3fa2d7032418c5d87cac8dcaf14199c5bee2d3f5074fe079b9008a4f"
+    },
+    "3923019": {
+      "pmid": "3923019",
+      "title": "Aromatase inhibition by delta 1-testolactone does not relieve the gonadotropin-induced late steroidogenic block in normal men.",
+      "year": "1985",
+      "doi": "10.1210/jcem-60-6-1127",
+      "abstract_sha256": "7d71b0f7b34a9bbd1323062141ea5d1003978f9296c5a5b7ee8ec2b895943dcc"
+    },
+    "3922804": {
+      "pmid": "3922804",
+      "title": "Short-term effects of testolactone on human testicular steroid production and on the response to human chorionic gonadotropin.",
+      "year": "1985",
+      "doi": "10.1016/s0015-0282(16)48568-7",
+      "abstract_sha256": "7d466ff93aecbf6c8141853633570204120b1bf291740745fc7901fe93c300fa"
+    },
+    "6643949": {
+      "pmid": "6643949",
+      "title": "Effects of sulpiride induced hyperprolactinemia on testosterone secretion and metabolism before and after HCG in normal men.",
+      "year": "1983",
+      "doi": "10.1007/BF03347591",
+      "abstract_sha256": "baf9a7bbaba344be1c7a9ad38f88e1cc1dee09b7c65ace54daab801f51754f24"
+    },
+    "3182393": {
+      "pmid": "3182393",
+      "title": "Effects of chronic sulpiride-induced hyperprolactinemia on plasma testosterone and its responses to hCG in normal men.",
+      "year": "1988",
+      "doi": "10.1002/j.1939-4640.1988.tb01042.x",
+      "abstract_sha256": "33aba9f6182dc0003e45e67af75e60aabaa3762bee21c38d3e4a0a5d8e3bd5b1"
+    },
+    "956353": {
+      "pmid": "956353",
+      "title": "Effect of sulpiride-induced hyperprolactinemia on serum testosterone response to HCG in normal men.",
+      "year": "1976",
+      "doi": "10.1210/jcem-43-3-700",
+      "abstract_sha256": "c93f35a96052cee4b58f30932d895874b30d75a1ccbab0451eca723b0455b7dc"
+    },
+    "7074975": {
+      "pmid": "7074975",
+      "title": "HCG-stimulation of testicular steroidogenesis during induced hyper- and hypoprolactinaemia in man.",
+      "year": "1982",
+      "doi": "10.1111/j.1365-2265.1982.tb00711.x",
+      "abstract_sha256": "c98396c56fd0a02fdb9419428d27158335a66b629cc5400a92f2b3c36bea5505"
+    },
+    "1899397": {
+      "pmid": "1899397",
+      "title": "Effects of chronic bromocriptine-induced hypoprolactinemia on plasma testosterone responses to human chorionic gonadotropin stimulation in normal men.",
+      "year": "1991",
+      "doi": "10.1016/s0015-0282(16)54129-6",
+      "abstract_sha256": "c8fa9971f2ab9b67d77fd75e38adfb9855b2dad77c2ced6525f65f3e443bbc7a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "metformin",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-pancreas-response"
+      ],
+      "findings": [
+        {
+          "pmid": "11726572",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "androgen response curves after hCG with metformin",
+          "direction": "decreased",
+          "observation": "肥胖合併多囊性卵巢症候群 12 人，對照女性 27 人。hCG 注射 5000 IU，採樣至第 4 日。患者每日三次 metformin 500 mg 兩個月後，基礎睪固酮、激發後雄烯二酮與睪固酮反應曲線面積下降。未報定量幅度，不能補另一試驗的 17OH 黃體素。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "pcos_n": 12.0,
+            "controls": 27.0,
+            "hcg_iu": 5000.0,
+            "months": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "同為男性 hCG 刺激，睪固酮反應方向未能核對。",
+        "next_step": "追兩篇全文的製劑、採樣、基線調整與直接對照。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "3923019": "9 人，睪固酮反應近乎減半。",
+          "3922804": "5 人，睪固酮反應未變。"
+        },
+        "variables": [
+          "試驗用藥劑量",
+          "刺激時點",
+          "基礎類固醇濃度"
+        ],
+        "uncertainty": "同為男性 hCG 刺激，睪固酮反應方向未能核對。"
+      },
+      "pair": [
+        "testolactone",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-arom"
+      ],
+      "findings": [
+        {
+          "pmid": "3923019",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "testosterone response to hCG during aromatase inhibition",
+          "direction": "mixed",
+          "observation": "9 位健康男性，Δ1-testolactone 500 mg 每日兩次共十日。對 Pregnyl 1500 IU 的睪固酮反應減少近半，17OH 黃體素反應未見影響。作者提出可能抑制 17,20-lyase。MeSH 另列 Testolactone。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "mg_each": 500.0,
+            "days": 10.0,
+            "hcg_iu": 1500.0
+          }
+        },
+        {
+          "pmid": "3922804",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "testosterone and estradiol response to single hCG stimulation",
+          "direction": "mixed",
+          "observation": "5 位健康男性，短期 testolactone 治療前及治療期間單次刺激。雌二醇反應顯著降低，睪固酮反應未變。前驅物變化不能代替睪固酮終點。劑量及時點未列。MeSH 另列 Testolactone。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "不同療程、基線與積分反應不能合併。",
+        "next_step": "取各時點血中濃度與原始統計模型，核對納入者是否重疊。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "6643949": "150 mg 每日，第 12 日相近，第 26 日反應增加。",
+          "3182393": "300 mg 每日，積分反應未見顯著改變。",
+          "956353": "150 mg 每日十日，反應較高，未列檢定。",
+          "7074975": "三組比較，高泌乳素組反應較大趨勢未達顯著。"
+        },
+        "variables": [
+          "劑量",
+          "時間",
+          "泌乳素與基礎睪固酮",
+          "積分或時點"
+        ],
+        "uncertainty": "不同療程、基線與積分反應不能合併。"
+      },
+      "pair": [
+        "sulpiride",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-dopamine-response"
+      ],
+      "findings": [
+        {
+          "pmid": "6643949",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "testosterone response by duration of induced hyperprolactinemia",
+          "direction": "mixed",
+          "observation": "7 位男性志願者及 6 名未用藥對照。hCG 5000 IU 連續三日，sulpiride 每日 150 mg 第 12 日睪固酮反應與基線相近，第 26 日平均增幅顯著較大。泌乳素及芳香化酶作用仍屬解釋假說。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "treated_n": 7.0,
+            "control_n": 6.0,
+            "daily_mg": 150.0,
+            "early_day": 12.0,
+            "late_day": 26.0,
+            "hcg_iu": 5000.0
+          }
+        },
+        {
+          "pmid": "3182393",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "integrated testosterone response relative to baseline",
+          "direction": "no_significant_change",
+          "observation": "5 位健康男性，sulpiride 每日 300 mg 共 64 日，hCG 激發於用藥前及第 2、4、6、8 週。睪固酮積分反應相對基線未見顯著差異，基礎濃度則由 1011 降至第 8 週 554 ng/dL。兩個終點不可互換。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "mg_daily": 300.0,
+            "days": 64.0,
+            "basal_ng_dl": 1011.0,
+            "week8_ng_dl": 554.0
+          }
+        },
+        {
+          "pmid": "956353",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "testosterone response during short hyperprolactinemia",
+          "direction": "increased",
+          "observation": "6 位志願者，每日 150 mg 共十日。用藥前及用藥時注射 hCG，泌乳素增加時睪固酮反應較高，未列差值及統計檢定。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "daily_mg": 150.0,
+            "days": 10.0
+          }
+        },
+        {
+          "pmid": "7074975",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "steroid response to single hCG bolus across prolactin states",
+          "direction": "reported",
+          "observation": "男性三組，基礎組 8、sulpiride 組 8、bromocriptine 組 9 人，單次 5000 IU hCG。高泌乳素組相對其他兩組睪固酮等反應較大趨勢未達顯著，雌二醇反應小於低泌乳素組。未提供個別對照差值。兩藥分組給予。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 8.0,
+            "control_n": 8.0,
+            "hcg_iu": 5000.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "峰值與組間趨勢缺少相同對照。",
+        "next_step": "核對三組峰值、給藥時間及個別估計。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "1899397": "第 4 週最大反應降低。",
+          "7074975": "三組結果未給低泌乳素與基礎組直接差值。"
+        },
+        "variables": [
+          "療程",
+          "泌乳素狀態",
+          "對照選擇"
+        ],
+        "uncertainty": "峰值與組間趨勢缺少相同對照。"
+      },
+      "pair": [
+        "bromocriptine",
+        "gonadotropin chorionic"
+      ],
+      "searches": [
+        "s36-hcg-dopamine-response"
+      ],
+      "findings": [
+        {
+          "pmid": "1899397",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "maximal testosterone response to hCG",
+          "direction": "decreased",
+          "observation": "5 位健康男性每日口服 bromocriptine 5 mg 八週，每兩週評估。第 2 週基礎睪固酮降低，第 4 週 hCG 刺激後最大反應顯著降低。泌乳素的作用待確認，未指定鹽型。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "mg_daily": 5.0,
+            "weeks": 8.0,
+            "peak_response_week": 4.0
+          }
+        },
+        {
+          "pmid": "7074975",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "steroid response to single hCG bolus across prolactin states",
+          "direction": "reported",
+          "observation": "男性三組，基礎組 8、sulpiride 組 8、bromocriptine 組 9 人，單次 5000 IU hCG。高泌乳素組相對其他兩組睪固酮等反應較大趨勢未達顯著，雌二醇反應小於低泌乳素組。未提供個別對照差值。兩藥分組給予。 MeSH 為 Chorionic Gonadotropin。限激發反應，不推定製劑來源、生殖療效或產品適用性。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 9.0,
+            "control_n": 8.0,
+            "hcg_iu": 5000.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "aspirin",
+        "gonadotropin chorionic"
+      ],
+      "pmid": "10600792",
+      "endpoint": "integrated steroid response after hCG stimulation",
+      "locator": "abstract",
+      "source_sha256": "67c7791f9d0dc7d99a38691a7112c4ed28131b38a9c37fffaac1b773a4cf05c4",
+      "index_drug": "gonadotropin chorionic",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性志願者，單盲安慰劑對照",
+      "limits": "激發類固醇反應非藥物 AUC，未列各組人數及大小。"
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "metformin"
+      ],
+      "pmid": "10611182",
+      "endpoint": "17-hydroxyprogesterone response to intramuscular hCG",
+      "locator": "abstract",
+      "source_sha256": "51bf2a621e32b0eced20bf3e11c1cd877aae5b43726b0c596a95a87de469fa54",
+      "index_drug": "gonadotropin chorionic",
+      "measured_entity": "physiologic_response",
+      "population": "有胰島素阻抗的多囊性卵巢症候群女性 11 人",
+      "limits": "肌注 10000 IU，測至 24 小時。不可代替另篇四日反應。"
+    },
+    {
+      "pair": [
+        "clomiphene citrate",
+        "gonadotropin chorionic"
+      ],
+      "pmid": "4079381",
+      "endpoint": "steroid response pattern before and after clomiphene citrate",
+      "locator": "abstract",
+      "source_sha256": "3b2462dba269430d50b1a0fddaea5def2bf30e0d5c906c796048ff9200a9a984",
+      "index_drug": "gonadotropin chorionic",
+      "measured_entity": "physiologic_response",
+      "population": "促性腺激素正常的少精症男性 5 人",
+      "limits": "分開治療前後組內比較，非直接交互作用檢定。"
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "tamoxifen"
+      ],
+      "pmid": "2595319",
+      "endpoint": "steroidogenic pattern during acute hCG stimulation",
+      "locator": "abstract",
+      "source_sha256": "0e4af7e2dd73e2252d6114b4f0aefec412557a6dad8074b64d0a2871763801bf",
+      "index_drug": "gonadotropin chorionic",
+      "measured_entity": "physiologic_response",
+      "population": "特發性少精症患者",
+      "limits": "作者描述相似型態，無等效檢定。"
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "testolactone"
+      ],
+      "pmid": "3923019",
+      "endpoint": "testosterone response to hCG during aromatase inhibition",
+      "locator": "abstract",
+      "source_sha256": "7d71b0f7b34a9bbd1323062141ea5d1003978f9296c5a5b7ee8ec2b895943dcc",
+      "index_drug": "gonadotropin chorionic",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性 9 人",
+      "limits": "睪固酮與 17OH 黃體素分開，另篇睪固酮結果有差異。"
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "sulpiride"
+      ],
+      "pmid": "6643949",
+      "endpoint": "testosterone response by duration of induced hyperprolactinemia",
+      "locator": "abstract",
+      "source_sha256": "baf9a7bbaba344be1c7a9ad38f88e1cc1dee09b7c65ace54daab801f51754f24",
+      "index_drug": "gonadotropin chorionic",
+      "measured_entity": "physiologic_response",
+      "population": "7 位男性志願者及 6 位對照",
+      "limits": "第 12、26 日反應分列，不能用基礎值替代。"
+    },
+    {
+      "pair": [
+        "bromocriptine",
+        "gonadotropin chorionic"
+      ],
+      "pmid": "1899397",
+      "endpoint": "maximal testosterone response to hCG",
+      "locator": "abstract",
+      "source_sha256": "c8fa9971f2ab9b67d77fd75e38adfb9855b2dad77c2ced6525f65f3e443bbc7a",
+      "index_drug": "gonadotropin chorionic",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性 5 人",
+      "limits": "限低泌乳素與最大反應，不能推定 mesylate 鹽型。"
+    },
+    {
+      "pair": [
+        "furosemide",
+        "human albumin"
+      ],
+      "pmid": "11511790",
+      "endpoint": "diuresis, natriuresis and kinetics following albumin preinfusion",
+      "locator": "abstract",
+      "source_sha256": "37e475c9a012fbb5d4b5895c069827f20d0b168e98b7bf4bb2f4990401acfe34",
+      "index_drug": "furosemide",
+      "measured_entity": "physiologic_response",
+      "population": "腎病症候群 7 人隨機交叉",
+      "limits": "分開尿量、排鈉與排氯，不推論預先混合或產品相容。"
+    },
+    {
+      "pair": [
+        "atomoxetine",
+        "pyridostigmine bromide"
+      ],
+      "pmid": "30571543",
+      "endpoint": "seated blood pressure one hour after combined oral dosing",
+      "locator": "abstract",
+      "source_sha256": "5644b0d09da742d0d4f32f8b17eb9160cd24b7190a936992957918f2e3544210",
+      "index_drug": "atomoxetine",
+      "measured_entity": "physiologic_response",
+      "population": "嚴重自主神經衰竭患者 12 人",
+      "limits": "升壓終點，限定一小時。未確認 atomoxetine 鹽型或台灣品項。"
+    },
+    {
+      "pair": [
+        "atomoxetine",
+        "yohimbine"
+      ],
+      "pmid": "22311903",
+      "endpoint": "seated systolic blood pressure and orthostatic tolerance after oral exposure",
+      "locator": "abstract",
+      "source_sha256": "4681a3743d7e97f40922cb0885b2473c36693bce0aaf4fc1dddde5a9ad6ba765",
+      "index_drug": "atomoxetine",
+      "measured_entity": "physiologic_response",
+      "population": "周邊自主神經衰竭患者 17 人",
+      "limits": "單次口服，不推論其他族群或兩藥鹽型。"
+    }
+  ]
+}

@@ -203,6 +203,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s33", ("s33", "s33b"), 45, 11),
         ("s34", ("s34", "s34b"), 78, 13),
         ("s35", ("s35b",), 22, 1),
+        ("s36", ("s36", "s36b"), 41, 15),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1482,3 +1483,67 @@ def test_s35_only_the_first_skin_probe_changes_the_threshold():
             "replaced": 4,
             "prior_pmids": 14,
         }
+
+
+def test_s36_hormone_stimulation_does_not_count_discrepancies():
+    patch = READ(ROOT / "progress-114-s36b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 277, "at_least_3": 254}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 161
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 233
+    hcg = patch["evidence"]["GONADOTROPIN CHORIONIC"]
+    assert hcg["after"].keys() == {
+        "aspirin",
+        "clomiphene citrate",
+        "metformin",
+        "tamoxifen",
+    }
+    assert hcg["held"].keys() == {"sulpiride", "bromocriptine", "testolactone"}
+    record = READ(ROOT / "s36-access.json")
+    receipts = READ(ROOT / "s36-receipts.json")
+    source = receipts[record["search"]]
+    assert (
+        record["pmid"] in source["pmids"]
+        and source["sha256"] == record["search_sha256"]
+    )
+    assert (
+        M["sha"](ROOT / record["methods"]["source"])
+        == record["methods"]["source_sha256"]
+    )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            cache / "hits", READ(ROOT / "s36-intake.json"), receipts
+        ) == {
+            "ready": 41,
+            "zero_hits": 0,
+            "excluded": 2,
+            "replaced": 2,
+            "prior_pmids": 7,
+        }
+        for key, name in [
+            ("methods", "review/full-30571543.json"),
+            ("registry", "s36-NCT00223691.json"),
+            ("label", "s36-021411s046lbl.pdf"),
+            ("application", "agency35/NDA021411.json"),
+        ]:
+            assert M["sha"](cache / name) == record[key]["sha256"]
+        methods = (cache / "review/full-30571543.json").read_text()
+        assert "NCT00223691" in methods and "pyridostigmine bromide 60 mg" in methods
+        trial = READ(cache / "s36-NCT00223691.json")["protocolSection"]
+        assert (
+            trial["identificationModule"]["nctId"] == record["registry"]["registration"]
+        )
+        assert any(
+            a["name"] == "Atomoxetine" and "Strattera" in a.get("otherNames", [])
+            for a in trial["armsInterventionsModule"]["interventions"]
+        )
+        nda = READ(cache / "agency35/NDA021411.json")["results"][0]
+        assert any(
+            p["product_number"] == "003"
+            and p["brand_name"] == "STRATTERA"
+            and p["active_ingredients"][0]["name"]
+            == record["application"]["ingredient"]
+            and p["active_ingredients"][0]["strength"].startswith("EQ 18MG BASE")
+            for p in nda["products"]
+        )

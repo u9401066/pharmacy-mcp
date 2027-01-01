@@ -1,0 +1,130 @@
+{
+  "inputs": [
+    "96702034870d5ac90c037cc704451d656eb64d298fe2e4253689d5993733af5b",
+    "5b355f1d6ed37f3a780c71b4fb3105a6fd4570ea648aaee2cefa5ae549facd7e",
+    "02e66b9b11488d67c68d1077b8ad3d85cecd8d986d8b461380d3cd381a7581e1"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s36-follow-atom": [
+          "30571543",
+          "22311903"
+        ]
+      },
+      "reason": "兩篇升壓試驗只計未註明鹽型的 atomoxetine。研究方法及 NCT00223691 提供廠商、劑量及商品別名，未給實際用藥規格。",
+      "next_step": "核試驗用藥記錄與品牌藥編號，勿把商品別名當作已發藥。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s36-follow-clotr": [
+          "30251062"
+        ]
+      },
+      "reason": "CYP3A5 分層的 tacrolimus 研究不新增夥伴。",
+      "next_step": "查其他免疫抑制劑的直接量測。",
+      "added": []
+    },
+    "INSULIN ASPART": {
+      "searches": {
+        "s36-follow-aspart-clean": [
+          "27500713"
+        ]
+      },
+      "reason": "微針及給藥途徑改變，不是另一藥物。",
+      "next_step": "確認具名的合用前後對照。",
+      "added": []
+    },
+    "INSULIN GLARGINE": {
+      "searches": {
+        "s36-follow-glargine-clean": [
+          "31411498"
+        ]
+      },
+      "reason": "比較 U300 及 U100，不是夥伴。",
+      "next_step": "核有無其他藥物的鉗夾研究。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s36-follow-neo": [
+          "7094972"
+        ]
+      },
+      "reason": "D-thyroxine 的血脂變化未區分加藥與交互作用。",
+      "next_step": "查腸道吸收及藥物濃度。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s36-follow-nosca": [
+          "20233183"
+        ]
+      },
+      "reason": "體外抑制不可代替人體 warfarin 暴露。",
+      "next_step": "追臨床代謝表型試驗全文。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s36-follow-prami": [
+          "16401653"
+        ]
+      },
+      "reason": "16 人試驗確有 modafinil 合用臂，但摘要未給可歸屬於合用對單用的效應。",
+      "next_step": "追 ANOVA 交互項與各組清醒度、瞳孔數值。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s36-follow-risdi": [
+          "40624473"
+        ]
+      },
+      "reason": "基因療法後治療的個案系列不構成具對照的交互作用結果。",
+      "next_step": "追受質的藥動學原始研究。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s36-follow-silo": [
+          "23226423"
+        ]
+      },
+      "reason": "攝護腺平滑肌的轉錄因子終點，未證實人體合用反應。",
+      "next_step": "查人體血壓激發試驗及 KMD-307-UK 原始報告。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s36-follow-trazo": [
+          "6380447"
+        ]
+      },
+      "reason": "已建檔口服 cocaine，不能重複計數。",
+      "next_step": "追同鹽型其他中樞作用藥物。",
+      "added": []
+    },
+    "TORSEMIDE": {
+      "searches": {
+        "s36-follow-tora": [
+          "2703968"
+        ]
+      },
+      "reason": "再次命中限鈉研究，不能以重複命中消除不一致。",
+      "next_step": "比較原始方案、鈉攝取及兩研究母群。",
+      "added": []
+    },
+    "TRICHLORMETHIAZIDE": {
+      "searches": {
+        "s36-follow-thiazide": [
+          "40189653"
+        ]
+      },
+      "reason": "兩種降壓藥為平行組比較。",
+      "next_step": "核實具名背景藥與對照。",
+      "added": []
+    }
+  }
+}
