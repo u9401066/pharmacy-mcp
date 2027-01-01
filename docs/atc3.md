@@ -2700,3 +2700,18 @@ python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s82b.json" --e
 4. 查 chlorambucil 與 rituximab（28355112），五年無事件存活率合用 68%，兩單方 51% 與 50%，各組五年總存活率約 90%。另一疾病的 theophylline（15370247）僅有加藥對照，不算第二位夥伴。
 
 [閱讀差異](architecture/atc3/reading-changes-s84b.json)與[達標品項差異](architecture/atc3/product-114-s84b.json)分開處理。本輪沒有新增達三位的產品，亦無足夠參數進行四庫驗算。
+
+## s85
+
+由[前後批差異](architecture/atc3/reading-changes-s84b.json)找出仍需閱讀的新增或改分類藥對，將同一 PMID 的多組比較排在一起。每次選出包含最多尚未涵蓋 PMID 的收件頁，平手依查詢代碼排序。[五頁](architecture/atc3/s85-plan.json)已可重播本批八筆新增線索的七篇來源，無須重送查詢。演算法未保證最少頁數。收件的重疊版本與出版警示仍需[預檢](architecture/atc3/s85-plan-preflight.json)。空清單表示這次沒有新增或改分類可讀項目，停止取件。
+
+[逐項複查](architecture/atc3/s85-screen.json)另含八個只差一位的成分。實際判讀使用[擴充頁面清單](architecture/atc3/s85-follow.json)，12678152 採既有眼科檢索頁，與五頁計畫的同篇摘要雜湊相同。合計 15 篇，13 篇取得摘要、30809820 缺摘要、15481 保留待核題名。未新增夥伴或解除警示。
+
+[Imatinib mesylate 與 chlorambucil 的第一期研究](https://pubmed.ncbi.nlm.nih.gov/21120481/)只有 11 人。摘要前後分別出現 mg/m² 和 mg/m³，不能任選單位。原文收件只含存取通知，需追 [原刊](https://doi.org/10.1007/s00280-010-1530-7)、試驗登錄及更正。缺少人體單方對照，體外結果不能確立臨床協同。保留在追查層，未納入 53 組圖譜訊號，也未改動 imatinib 已核對的三位研究夥伴。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_review.py "$d/sweep-114-s84b.json" --changes-from "$d/sweep-114-s82b.json"
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s84b.json" "$d/s84b-status.json" "$d/s85-plan.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s84b.json" --cache .cache/atc3 --preflight "$d/s85-follow-preflight.json" --changes "$d/reading-changes-s84b.json" --notes "$d/s85-notes.json"
+```

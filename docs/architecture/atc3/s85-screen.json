@@ -1,0 +1,333 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s84b",
+  "counts": {
+    "added_pairs": 8,
+    "papers": 15,
+    "one_short": 8,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 1,
+      "reviewed": 13
+    }
+  },
+  "records": {
+    "11054327": {
+      "abstract_sha256": "47f24e6ed097b9d2503d0cbe86a8b5707a6aecc211c8f007f8a55dee281296db",
+      "basis": "原始摘要總數 16/26，分組相加 18/26。已列圖譜 source_discrepancy，未計入第三位夥伴。",
+      "captures": [
+        {
+          "file": "s84-full-11054327.json",
+          "pmc": null,
+          "sha256": "e52f65f01a9c58c8e994abee14bd443b7016cb4a6a4d80d3c1cf68750c3215cd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查各訪視與更正，另找同條件獨立試驗。",
+      "pages": {
+        "s47-pred-acet": "41cb62dcb14e2cfefcf3864b496d61ba916feed88910952804188b35af1b8415",
+        "s84-pa-ket": "62fd4ae00bbf27cab71f56808ff9fa128c20b29cec3073b59149f18a5a89d6ef"
+      },
+      "state": "reviewed",
+      "target": "PREDNISOLONE ACETATE",
+      "holds": []
+    },
+    "12678152": {
+      "abstract_sha256": "f44d320c3e55a0824796e50e7ab5a415da3e3f7ecfb1a0cdf4234294aaff1bc9",
+      "basis": "白內障術後 120 眼三個比較組，含 fluorometholone acetate。未證實與 ketorolac 合用，酯型亦待核。",
+      "captures": [],
+      "leads": [
+        [
+          "FLUOROMETHOLONE",
+          "ketorolac tromethamine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對各組實際給藥與酯型。",
+      "pages": {
+        "s47-pred-acet": "41cb62dcb14e2cfefcf3864b496d61ba916feed88910952804188b35af1b8415"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17420513": {
+      "abstract_sha256": "00bdf9a0a46b341a74bfaed24ae9ed7a9b93ee5888b4361e2c50a420813d4785",
+      "basis": "共同化療背景含 mitoxantrone、chlorambucil 及 prednisolone，兩臂差別為 rituximab。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查獨立組分對照，不把整組效果歸給其中兩藥。",
+      "pages": {
+        "s84-chl": "2a30798603d644c9846138dd5128557abb78ae121aaef2b7c4813fc5b98ad66a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "21120481": {
+      "abstract_sha256": "b795fb4d86dfe3727659f8b7b2b0392686b44a73da86486e9db44698b5b2ef1d",
+      "basis": "慢性淋巴性白血病一期合用 imatinib mesylate 與 chlorambucil，11 人，報反應率 45%，含兩例未確認完全緩解與三例部分緩解。缺人體單方對照。摘要的 chlorambucil 單位前段為 mg/m²，末段為 mg/m³。原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "s85-full-21120481.json",
+          "pmc": null,
+          "sha256": "1074ef3e07830f1ad4678d4b63e14d26abc6f2e94cde0bb9d4d6ddc461d28399",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "imatinib mesylate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追 DOI 10.1007/s00280-010-1530-7 原表、登錄方案及更正。禁止選定單位、換算劑量或以體外敏化推定臨床協同。",
+      "pages": {
+        "s84-chl": "2a30798603d644c9846138dd5128557abb78ae121aaef2b7c4813fc5b98ad66a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21855758": {
+      "abstract_sha256": "67cfcdec84ef8003e49ca95c8fac6dc42c1f6ae900cafaecd89657c29c8d7daf",
+      "basis": "白內障術後預防黃斑水腫，分別給予 nepafenac 或 fluorometholone。",
+      "captures": [],
+      "leads": [
+        [
+          "FLUOROMETHOLONE",
+          "nepafenac",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "找兩單方與合用的試驗，保留術後時序。",
+      "pages": {
+        "s47x-fml-enhance": "4399579f5ac831ea5c2e1e4246bba011651c614b63448c60f268c500e3965514"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23429038": {
+      "abstract_sha256": "a8bf4855ceee8e17fbea8326bc4828bce265c772e6efab93d762b96e2d684221",
+      "basis": "Bromfenac 不同療程與兩款單方類固醇比較，未見可隔離的合用結果。",
+      "captures": [],
+      "leads": [
+        [
+          "FLUOROMETHOLONE",
+          "bromfenac",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "先分清療程差異及同時用藥。",
+      "pages": {
+        "s47x-fml-enhance": "4399579f5ac831ea5c2e1e4246bba011651c614b63448c60f268c500e3965514"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "27876365": {
+      "abstract_sha256": "58e12be7b2b82806192e900bcfe0b66dbe8ff66bc0d685d769e75484f21ca80c",
+      "basis": "生物相似藥評論同列多個品項，非 filgrastim 或 somatropin 與 rituximab 的人體合用研究。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "rituximab",
+          "read_abstract_pair"
+        ],
+        [
+          "SOMATROPIN",
+          "rituximab",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "回查原始療程，排除同篇列舉。",
+      "pages": {
+        "s38-fil-kin": "4d598e235e922b6cad2bbc9a1ee7fa9d514b9ad0cba31c948b72c305318cfed8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "33245790": {
+      "abstract_sha256": "21189c8047e1b9a500e0f4ca3a601be9f776a5e0a8bd28c7e5c0529742dd4141",
+      "basis": "澳洲顎骨壞死通報資料，藥名並列不足以建立 denosumab 與 rituximab 的配對暴露及分母。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "rituximab",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查個案層級用藥順序與共同腫瘤治療。",
+      "pages": {
+        "s47-deno-ra": "2fd95045cbe4d101b8471d1bdcbbcceb18826beb2ddadce569db24a0ca0dff0f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39182049": {
+      "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1",
+      "basis": "摘要靜注描述與方法段睡前口服有差異。與 39912572 的 remimazolam 為同一夥伴。",
+      "captures": [
+        {
+          "file": "s83-full-39182049.json",
+          "pmc": "PMC11344320",
+          "sha256": "bc35ec545061c634f4a93b5eff6e69f0ca7524ac494a0ece2eb4cc86ebefd540",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "查原始給藥紀錄並找另一位具對照的夥伴。",
+      "pages": {
+        "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33"
+      },
+      "state": "reviewed",
+      "target": "ESTAZOLAM",
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-s84b.json": "0345002ef0ab446ba3c78bd7cd96477e85743b62c05debacef819012abee4e6d",
+    "triage-114-s84b.json": "fffd9f784d2abdff7aea24d87b7c881338b6c9da28f8d31e976ab189b3266caf",
+    "s85-follow-preflight.json": "3afeeb42e4124d7b1287fc07274ccc3facf156441f9318643d45725adb71fde9",
+    "s85-notes.json": "8bcaa9e1de134ca4691063699f480369f94c66c847e261a663e74cae8afc6acf"
+  }
+}

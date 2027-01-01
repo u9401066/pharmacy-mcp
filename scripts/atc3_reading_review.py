@@ -159,6 +159,27 @@ def delta(previous, queue, preflight):
     }
 
 
+def changed_pages(previous, current):
+    """Greedily cover new and reclassified PMIDs without searching PubMed again."""
+    changes = P["T"]["reading_changes"](previous, current)
+    needed = {r["pmid"] for r in changes["changes"] if r["after"]}
+    pages = {}
+    for row in current["candidates"]:
+        if row["pmid"] in needed:
+            for key in row["searches"]:
+                pages.setdefault(key, set()).add(row["pmid"])
+    selection = []
+    while needed:
+        if not pages:
+            raise ValueError("Missing archived pages")
+        key = min(pages, key=lambda k: (-len(pages[k] & needed), k))
+        if not pages[key] & needed:
+            raise ValueError("Missing archived pages")
+        needed -= pages.pop(key)
+        selection.append(key)
+    return {"reuse_searches": sorted(selection)}
+
+
 def follow_up(changes, queue, preflight, notes, captures):
     """Cover all new pair leads and revisit each ingredient needing one partner."""
     if (
@@ -263,9 +284,18 @@ if __name__ == "__main__":
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--changes", type=Path)
     parser.add_argument("--notes", type=Path)
+    parser.add_argument(
+        "--changes-from",
+        type=Path,
+        help="Select archived search pages from two sweep files",
+    )
     args = parser.parse_args()
     q = read(args.queue)
-    if args.changes or args.notes:
+    if args.changes_from:
+        if any((args.previous, args.changes, args.notes, args.preflight, args.cache)):
+            parser.error("--changes-from expects just the current and previous sweeps")
+        result = changed_pages(args.changes_from, q)
+    elif args.changes or args.notes:
         if args.previous or not all(
             (args.cache, args.preflight, args.changes, args.notes)
         ):

@@ -148,3 +148,53 @@ def test_reject_stale_or_promoted_follow_up(edit):
         changes["patch_sha256"] = "a" * 64
     with pytest.raises(ValueError):
         M["follow_up"](changes, q, source, notes, captures)
+
+
+def test_s85_five_archived_pages_cover_all_new_arms_and_replay_follow_up():
+    old = D / "sweep-114-s82b.json"
+    sweep = read(D / "sweep-114-s84b.json")
+    plan = M["changed_pages"](old, sweep)
+    assert plan == read(D / "s85-plan.json")
+    assert len(plan["reuse_searches"]) == 5
+    changes = D / "reading-changes-s84b.json"
+    added = {r["pmid"] for r in read(changes)["changes"] if r["after"]}
+    assert len(added) == 7
+    batch = D / "s85-plan-preflight.json"
+    follow = D / "s85-follow-preflight.json"
+    notes = D / "s85-notes.json"
+    queue = D / "triage-114-s84b.json"
+    screen = read(D / "s85-screen.json")
+    assert screen["counts"] == {
+        "added_pairs": 8,
+        "papers": 15,
+        "one_short": 8,
+        "states": {"hold": 1, "missing_abstract": 1, "reviewed": 13},
+    }
+    assert screen["credit"] is False and screen["clinical_transfer"] is False
+    assert set(read(batch)["current_sha256"]) == set(plan["reuse_searches"])
+    for pid in added:
+        record = read(batch)["records"][pid]
+        assert record["current"] and not record["holds"]
+        assert record["abstract_sha256"] == screen["records"][pid]["abstract_sha256"]
+    warning = screen["records"]["21120481"]
+    assert "mg/m²" in warning["basis"] and "mg/m³" in warning["basis"]
+    assert warning["captures"][0]["state"] == "notice"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        M["P"]["replay"](Path(folder), batch)
+        assert (
+            M["replay_follow_up"](Path(folder), changes, queue, follow, notes) == screen
+        )
+    rows = read(notes)
+    assert screen.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, queue, follow, notes)
+    }
+    captures = {pid: r["captures"] for pid, r in rows.items() if r["captures"]}
+    assert (
+        M["follow_up"](read(changes), read(queue), read(follow), rows, captures)
+        == screen
+    )
+    for row in sweep["candidates"]:
+        if row["pmid"] == "21120481":
+            row["searches"] = []
+    with pytest.raises(ValueError, match="Missing archived"):
+        M["changed_pages"](old, sweep)

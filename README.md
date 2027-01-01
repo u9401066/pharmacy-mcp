@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Select archived pages for changed leads](docs/atc3.md#s85). Five pages cover eight new leads. A phase I imatinib study reports inconsistent units for chlorambucil. Do not calculate a dose from that record.
+
 Query `prednisolone acetate` with `ketorolac tromethamine` to reproduce an [unresolved responder count](docs/atc3.md#s84b). The abstract reports 16 of 26 overall, yet its three arms sum to 18 of 26. Both directions retain the discrepancy.
 
 [Find trial arms before identifying the partner](docs/atc3.md#s83). Review 192 candidate papers by PMID across 49 names. A three-arm trial can still involve a multivitamin or a shared background treatment.

@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[依閱讀差異選擇歷史收件](docs/atc3.md#s85)，五頁涵蓋八筆新線索。Imatinib 一期研究的 chlorambucil 單位不一致，停止劑量推論。
+
 查 `prednisolone acetate` 與 `ketorolac tromethamine`，重播[應答者總數矛盾](docs/atc3.md#s84b)。摘要報 16/26，三組合計 18/26。正反查詢都保留差異。
 
 [先從試驗分組找線索](docs/atc3.md#s83)，不知道夥伴名稱也可從 49 個名稱查 192 篇候選。需另核對複方與共同背景治療。

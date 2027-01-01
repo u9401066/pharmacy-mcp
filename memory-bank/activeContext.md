@@ -2,6 +2,12 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s85
+
+[八席複查](../docs/atc3.md#s85)。續用 s84b 的分母、圖譜、sweep、status 與產品資料。297/459，距 414 差 117。保留 21120481 單位矛盾與 11054327 應答人數差異。下一輪回查每個缺兩位的成分及未進入 s83-arms 的名稱。勿將同一夥伴多篇試驗當作多位。
+
+下一批收件暫存於 .cache/atc3，s86all.json、s86-receipts.json、s86-preflight.json 及 hits/s86-*.json，26 組 215 篇、78 篇重見。s86-terli 有查詢警示，已改以 s86-gly 收件。未計分，勿混入 s84b。先看 s86-fen 的 3563116、2105675、2974463。R03A-3 凍結名稱 FENOTEROL HBR，BC23074163 的 TFDA 文字為 FENOTEROL HYDROBROMIDE，仿單收件於 s86tw。核對酯鹽、吸入途徑、裝置和 FEV1 基準後再建檔。保留不同年齡與分母。
+
 ## 2027-01-01 s84b
 
 [314 席至少一位，297 席至少三位](../docs/atc3.md#s84b)。差 117 席。接續 s84b 圖譜、sweep、status、triage、product 與本機 .cache/atc3/s84bresult.json、s84baudit.json。53 組未解，勿以 18 覆寫 16。S01B-3 另有 s84tw 收件，未計入已達標品項。
