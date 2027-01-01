@@ -1545,3 +1545,41 @@ def test_s21_failed_download_is_bound_to_one_attempt_and_cannot_match_route():
     bad["seats"]["G03D-2"]["route"] = "oral"
     with pytest.raises(ValueError, match="pending insert"):
         M["extend_review"](bad, batch="s21b")
+
+
+def test_s22_retry_is_append_only_and_unranked_attempts_cannot_create_matches():
+    _, path, review = M["locations"]("s22b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s22b") == M["read"](path)
+    index, notes = M["extend_review"](M["read"](review), batch="s22b")
+    assert len(notes["seats"]) == 204
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 257
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 200
+    queue = M["retry_plan"]("s22b")
+    assert queue.keys() == {"G03D-2", "J01A-2", "L01A-3", "D06A-3"}
+    history = notes["seats"]["L01A-3"]["attempt_history"]
+    assert len(history) == 2 and history[-1]["observed"] == queue["L01A-3"]["observed"]
+    assert not notes["seats"]["C03D-2"]["pairs"]
+    assert not index["records"]["D06A-3"]["captures"]
+    for digest, attempt in [
+        (history[0]["receipt_sha256"], history[1]),
+        (history[1]["receipt_sha256"], history[0]),
+        (history[1]["receipt_sha256"], queue["G03D-2"]),
+    ]:
+        with pytest.raises(ValueError, match="Broken retry chain"):
+            M["append_attempts"](notes, index["records"], {"L01A-3": (digest, attempt)})
+    for pid, row in M["read"](M["ROOT"] / "s22-access.json")["papers"].items():
+        source = M["ROOT"] / row["source"]
+        assert (
+            M["SHA"](source) == row["source_sha256"]
+            and row["next_step"]
+            and row["limits"]
+        )
+        if pid == "32006590":
+            assert M["read"](source)["papers"][pid]["search"] == row["search"]
+        else:
+            assert pid in M["read"](source)[row["search"]]["pmids"]
+        if directory := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            assert row["fulltext_request"] == M["fulltext_receipt"](
+                Path(directory) / f"review/full-{pid}.json", pid
+            )

@@ -951,3 +951,29 @@ python scripts/atc3_triage.py "$a/progress-114-s21b.json" .cache/atc3 .cache/atc
 ```
 
 末行需本機原始檢索快取與未占用的輸出檔。[跨批清單](architecture/atc3/sweep-114-s21b.json)去重至 1,366 次檢索、14,467 筆命中、11,548 個 PMID。隔離 223 個收件差異，582 篇為待讀候選。[八個原先差一位的名稱](architecture/atc3/last-partner-s21b.json)仍缺直接研究。[剩餘 257 席](architecture/atc3/triage-114-s21b.json)中另有 calcium gluconate、mosapride、neomycin 現在差一組。先逐一核對同時給藥、劑型與獨立終點。
+
+<a id="s22b"></a>
+
+## s22b 正文段落、重複收件與產品重試
+
+2027-01-01。以 114 年 459 席為[固定分母](architecture/atc3/progress-114-s22b.json)，具三位研究夥伴由 202 增至 204 席（44.4%），距 414 席差 210 席。登記欄位一致且滿三位由 134 增至 136 席。不同名稱由 187 增至 189/436，另列高風險 10/10。累計 908 對、813 篇。[新增 11 對及 15 篇](architecture/audits/ddi-20270101-s22b.json)，原 897 對中有研究連結的 890 對仍可追查。保留 [8 項終點缺口與 36 項訊號](architecture/audits/ddi-20270101-actions-s22b.json)。
+
+- Eplerenone 的 [CKD 交叉試驗](https://pubmed.ncbi.nlm.nih.gov/35440501/)有 ACE 抑制劑或 ARB 背景，尿白蛋白為次要終點。高血鉀的整體檢定不能代表個別組間比較。另查 [ramipril](https://pubmed.ncbi.nlm.nih.gov/32998143/) 與 [cinacalcet](https://pubmed.ncbi.nlm.nih.gov/36316798/)。BC24306100 的類別警示未計為直接指名。
+- [Neomycin 與 metronidazole](https://pubmed.ncbi.nlm.nih.gov/115830/) 的志願者糞便菌群研究，未核實給藥途徑，不能套用 N011122342 軟膏。另列 [neomycin sulfate 與 spironolactone](https://pubmed.ncbi.nlm.nih.gov/525647/)，只測 canrenone。
+- [Mosapride 與 omeprazole](https://pmc.ncbi.nlm.nih.gov/articles/PMC3342890/) 摘要列 3.22、4.21，正文 Results 下 Average pH 首段反向排列。保留未解，追圖一及勘誤。[Rabeprazole 試驗](https://pmc.ncbi.nlm.nih.gov/articles/PMC5479994/) 兩併用組直接比較 P=0.116。原文統計量標示仍待核對。
+- Calcium gluconate 與 verapamil 的[先補鈣](https://pubmed.ncbi.nlm.nih.gov/3662276/)、[長期治療後](https://pubmed.ncbi.nlm.nih.gov/3615342/)及[單次口服後](https://pubmed.ncbi.nlm.nih.gov/3438222/)研究，給藥時序與族群不同，血壓、心率及傳導分開解讀。此對及前述 omeprazole 均不計第三位夥伴。
+- [Denosumab 與 midazolam](https://pmc.ncbi.nlm.nih.gov/articles/PMC4184705/) 表 2 分析 17 人，峰值幾何平均比 1.04，90% CI 0.93–1.17。表 3 的算術平均不代替原比值。
+
+[本批 26 份收據](architecture/atc3/s22-receipts.json)含一次重用，184 筆命中、183 個 PMID、一項零命中。[十一個原本差一位的名稱](architecture/atc3/last-partner-s22b.json)十個仍缺，另新增 neomycin sulfate。[九項全文請求](architecture/atc3/s22-access.json)分開標示預覽、存取提示與無法取得。Atomoxetine 試驗方法預覽記載 18 mg 及廠商，鹽型仍未核實。
+
+[產品增量](architecture/atc3/product-114-s22b-review.json)累計 200 份仿單收件，257 項對照，25 項來源差異，另 33 項暫停。排除差異後 31 席有三項對照。[六次逾時](architecture/atc3/insert-retry-s22b.json)中三席再試、一席新增，另兩席僅為候選。重試須綁定原收據、網址、證號及較晚觀測時間。
+
+```bash
+a=docs/architecture/atc3
+python scripts/atc3_product_evidence.py lookup N011122342
+python scripts/atc3_product_evidence.py retry-plan --batch s22b
+python scripts/atc3_triage.py "$a/progress-114-s22b.json" .cache/atc3 .cache/atc3/s22-replay.json --split-reviewed --sweep \
+  "$a"/{screen-114,follow-114}.json "$a"/{pk,q3,r*,s1*,s20,s21,s22}-receipts.json
+```
+
+末行需原始快取及未占用輸出路徑。[跨批結果](architecture/atc3/sweep-114-s22b.json)共 1,391 次檢索，14,649 筆命中，11,650 個 PMID，隔離 223 個版本差異。按 PMID、雙向藥對及摘要雜湊分離十項已讀，同篇其他藥對仍待審。摘要不同或缺失時標記 recheck_capture。570 篇待讀，優先核對 55 篇只差一位的候選。逐席工作見[剩餘 255 席](architecture/atc3/triage-114-s22b.json)。

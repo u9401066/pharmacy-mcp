@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s21b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s22b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 897 and result["counts"] == {"endpoint": 8, "signal": 34}
+    assert result["pairs"] == 908 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 33,
+        "search_history": 35,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -2202,3 +2202,51 @@ def test_s21_cycles_and_challenge_endpoints_cannot_establish_safety():
         for c in page["claims"]
         for s in c["studies"]
     )
+
+
+def test_s22_direct_comparison_and_contradictory_source_orders():
+    from pharmacy_mcp.infrastructure.providers.ddi import kinetic_warnings
+
+    for a, b in [("omeprazole", "mosapride"), ("calcium gluconate", "verapamil")]:
+        page = lookup(a, partner=b)
+        assert page["uncertainty"] == "unresolved" and kinetic_warnings(page)
+    page = lookup("mosapride", partner="rabeprazole")
+    combined = next(
+        s
+        for c in page["claims"]
+        for s in c["studies"]
+        if s["locator"].startswith("Results /")
+    )
+    assert combined["measurements"]["direct_p"] == 0.116
+    study = lookup("midazolam", partner="denosumab")["claims"][0]["studies"][0]
+    assert study["locator"] == "Table 2 and Table 3"
+    assert study["measurements"]["cmax_ratio"] == 1.04
+    assert (
+        "高血鉀" in kinetic_warnings(lookup("eplerenone", partner="dapagliflozin"))[0]
+    )
+
+
+def test_s22_prose_requires_exact_unique_locator(tmp_path):
+    import hashlib
+
+    source = tmp_path / "source.xml"
+    xml_hash = runpy.run_path(str(SCRIPT))["xml_hash"]
+    section = "<sec><title>Average pH</title><p>Example <italic>P</italic> value</p><p> </p></sec>"
+    template = '<article><front><article-meta><article-id pub-id-type="pmid">12345</article-id></article-meta></front><body><sec><title>Results</title>{}</sec></body></article>'
+    locator = "Results / Average pH / p[1]"
+    source.write_text(template.format(section))
+    assert (
+        xml_hash(source, "12345", locator)
+        == hashlib.sha256(source.read_bytes()).hexdigest()
+    )
+    for pid, where in [
+        ("12346", locator),
+        ("12345", locator.replace("pH", "p")),
+        ("12345", locator.replace("1", "2")),
+        ("12345", locator.replace("1", "3")),
+    ]:
+        with pytest.raises(ValueError):
+            xml_hash(source, pid, where)
+    source.write_text(template.format(section * 2))
+    with pytest.raises(ValueError, match="ambiguous"):
+        xml_hash(source, "12345", locator)

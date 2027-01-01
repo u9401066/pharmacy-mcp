@@ -160,6 +160,18 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     )
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
+    if any(s.get("pmid") == "22448810" for s in findings):
+        warnings.append(
+            "摘要與正文對胃內 pH 的數值順序相反，保留兩處紀錄，不能推定較佳給藥方式。"
+        )
+    if any(s.get("pmid") in {"3438222", "3615342", "3662276"} for s in findings):
+        warnings.append(
+            "先給鈣與後給鈣、單次與長期 verapamil 的族群及結果不同。血壓反應不能代表心率或房室傳導。"
+        )
+    if any(s.get("pmid") == "35440501" for s in findings):
+        warnings.append(
+            "受試者已使用 ACE 抑制劑或 ARB。短期尿白蛋白變化與高血鉀分開評估，三組整體檢定不能當作個別比較。"
+        )
     if any(s.get("pmid") == "18612799" for s in findings):
         warnings.append(
             "10 人可分析，同一人有多個療程。比較筆數不能當成人數。oxcarbazepine 只測 MHD，早期基準值單位待查。未達顯著不能證明等效。"

@@ -189,6 +189,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s19", ("s19", "s19b"), 61, 12),
         ("s20", ("s20", "s20b"), 50, 6),
         ("s21", ("s21", "s21b"), 30, 14),
+        ("s22", ("s22", "s22b"), 26, 16),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -202,7 +203,8 @@ def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_pape
         assert M["capture"](M["plan"](logs), Path(cache)) == logs
     papers = set()
     for num in batches:
-        batch = READ(REPO / f"src/pharmacy_mcp/data/ddi_batches/20261231-{num}.json")
+        prefix = max(r["observed"] for r in receipts.values()).replace("-", "")
+        batch = READ(REPO / f"src/pharmacy_mcp/data/ddi_batches/{prefix}-{num}.json")
         papers.update(batch["papers"])
         for key, search in batch["searches"].items():
             row = receipts[key]
@@ -958,3 +960,24 @@ def test_s21_replay_ingredient_delta_and_separate_registration_matches():
     assert counts["names"]["after"]["at_least_3"] == 187
     assert counts["supplement"]["after"]["at_least_3"] == 10
     assert current["evidence"]["PROGESTERONE"]["after"]["triazolam"] == ["7714225"]
+
+
+def test_s22_conflicts_not_counted_as_third_partners():
+    patch = READ(ROOT / "progress-114-s22b.json")
+    seats = patch["counts"]["seats"]
+    assert seats["after"] == {"at_least_1": 238, "at_least_3": 204}
+    assert seats["field_match_and_3"] == 136
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 189
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    evidence = patch["evidence"]
+    for drug, partner in [
+        ("MOSAPRIDE", "omeprazole"),
+        ("CALCIUM GLUCONATE", "verapamil"),
+    ]:
+        assert partner in evidence[drug]["held"] and len(evidence[drug]["after"]) == 2
+    assert evidence["NEOMYCIN"]["after"]["metronidazole"] == ["115830"]
+    assert set(evidence["EPLERENONE"]["after"]) == {
+        "ramipril",
+        "dapagliflozin",
+        "cinacalcet",
+    }

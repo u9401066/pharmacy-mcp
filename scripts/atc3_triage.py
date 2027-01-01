@@ -233,7 +233,39 @@ def pooled_articles(paths, cache):
     )
 
 
-def sweep(patch_path, cache, paths):
+def reviewed_pairs(reports):
+    """Keep study arms distinct, including non-scoring add-on evidence."""
+    indexed = {}
+    for claim in reports["claims"]:
+        key = tuple(sorted(claim["pair"]))
+        for study in claim.get("studies", []):
+            pid = study["pmid"]
+            paper = reports["research"][pid]
+            indexed[pid, key] = paper.get("abstract_sha256")
+    return indexed
+
+
+def split_pairs(pairs, pid, article, indexed):
+    """Only suppress identical, already curated pair/abstract combinations."""
+    abstract = article.get("abstract")
+    digest = hashlib.sha256(abstract.encode()).hexdigest() if abstract else None
+    pending, reviewed = {}, {}
+    for name, partners in pairs.items():
+        for partner, kind in partners.items():
+            key = pid, tuple(sorted((name.casefold(), partner)))
+            if key not in indexed:
+                pending.setdefault(name, {})[partner] = kind
+            else:
+                state = (
+                    "same_abstract"
+                    if digest and indexed[key] == digest
+                    else "recheck_capture"
+                )
+                reviewed.setdefault(name, {})[partner] = state
+    return pending, reviewed
+
+
+def sweep(patch_path, cache, paths, *, split_reviewed=False):
     """Look across searches for unreviewed pairs. A candidate never changes the denominator."""
     patch, evidence, names = verified_cohort(patch_path)
     files = {path.name: sha(path) for path in paths}
@@ -248,6 +280,11 @@ def sweep(patch_path, cache, paths):
     )
     pattern = matcher(evidence)
     candidates = []
+    separated = []
+    if split_reviewed:
+        from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+        indexed = reviewed_pairs(load_graph(patch["through"]).reports)
     for pid, article in articles.items():
         if pid in conflicts or not focus:
             continue
@@ -261,6 +298,16 @@ def sweep(patch_path, cache, paths):
             row = evidence[name]
             for partner, kind in leads(term, row, article, pattern).items():
                 pairs.setdefault(name, {})[partner] = kind
+        if pairs and split_reviewed:
+            pairs, known = split_pairs(pairs, pid, article, indexed)
+            if known:
+                separated.append(
+                    {
+                        "pmid": pid,
+                        "searches": sorted(next(iter(sources[pid].values()))),
+                        "pairs": {n: dict(sorted(d.items())) for n, d in known.items()},
+                    }
+                )
         if pairs:
             candidates.append(
                 {
@@ -283,6 +330,11 @@ def sweep(patch_path, cache, paths):
             "candidate_names": len({n for c in candidates for n in c["pairs"]}),
         },
         "conflicts": conflicts,
+        **(
+            {"previously_reviewed": sorted(separated, key=lambda row: row["pmid"])}
+            if split_reviewed
+            else {}
+        ),
         "candidates": candidates,
     }
 
@@ -350,7 +402,14 @@ if __name__ == "__main__":
         metavar="RECEIPTS",
         help="Pool verified receipts across all still-open names",
     )
+    parser.add_argument(
+        "--split-reviewed",
+        action="store_true",
+        help="Separate already reviewed PMID/pair combinations in a sweep",
+    )
     args = parser.parse_args()
+    if args.split_reviewed and not args.sweep:
+        parser.error("--split-reviewed requires --sweep")
     if args.last_partner:
         prior, receipts, notes = args.last_partner
         print(
@@ -360,7 +419,7 @@ if __name__ == "__main__":
             )
         )
     report = (
-        sweep(args.patch, args.cache, args.sweep)
+        sweep(args.patch, args.cache, args.sweep, split_reviewed=args.split_reviewed)
         if args.sweep
         else queue(args.patch, args.cache)
     )

@@ -1,0 +1,103 @@
+{
+  "papers": {
+    "30571543": {
+      "search": "s22-atomoxetine",
+      "source": "s22-receipts.json",
+      "source_sha256": "dab9b1d88b4edcb64ee59154a32d39ca1295faed448d029ca8ec997cc808790b",
+      "fulltext_request": {
+        "sha256": "4b60fd433796c9cb2a2859ed5ae52f27ff769a02fd95eacf988a44ca0bcbbbe9",
+        "response": "preview_only"
+      },
+      "limits": "方法節可核對 atomoxetine 18 mg，未見鹽型。",
+      "next_step": "查試驗用藥紀錄。"
+    },
+    "35440501": {
+      "search": "s22-eplerenone",
+      "source": "s22-receipts.json",
+      "source_sha256": "dab9b1d88b4edcb64ee59154a32d39ca1295faed448d029ca8ec997cc808790b",
+      "fulltext_request": {
+        "sha256": "1fb3c69af450c227c16e447e7909f6f60eff680fc812005eb0d6f1ae62646e2a",
+        "response": "access_notice"
+      },
+      "limits": "XML 取得失敗，MCP 僅回存取提示。",
+      "next_step": "查原表高血鉀各臂分母及口服製劑。"
+    },
+    "36316798": {
+      "search": "s22-eplerenone",
+      "source": "s22-receipts.json",
+      "source_sha256": "dab9b1d88b4edcb64ee59154a32d39ca1295faed448d029ca8ec997cc808790b",
+      "fulltext_request": {
+        "sha256": "85bf9ee86fd4d90ff50d01495241c012cce7e2d813aad568f3bd142bc9b9d44c",
+        "response": "preview_only"
+      },
+      "limits": "XML 取得失敗，方法預覽可見 eplerenone 最高 50 mg 每日兩次，未核對途徑。",
+      "next_step": "追逐組實際用量及途徑。"
+    },
+    "30302786": {
+      "search": "s22-risdiplam",
+      "source": "s22-receipts.json",
+      "source_sha256": "dab9b1d88b4edcb64ee59154a32d39ca1295faed448d029ca8ec997cc808790b",
+      "fulltext_request": {
+        "sha256": "45850f4413e603646413ed0617c6ea00a239298c2c60aeb67141b81808eda628",
+        "response": "access_notice"
+      },
+      "limits": "僅得存取提示。",
+      "next_step": "查轉運受質的原表。"
+    },
+    "32006590": {
+      "search": "r9-oxybutynin-focus",
+      "source": "s19-access.json",
+      "source_sha256": "cad2fe91b864a3d8d0216bd6ea2a611a592494d907625faa15b69403a10dcb71",
+      "fulltext_request": {
+        "sha256": "a3e53b31ff239ebc5cfe53b93b6ca6931465f535b3627f3cf39ec0253b21a760",
+        "response": "access_notice"
+      },
+      "limits": "前批 atomoxetine 的 XML 缺口再查僅得存取提示。",
+      "next_step": "查原試驗製劑。"
+    },
+    "18612799": {
+      "search": "s20-temozolomide",
+      "source": "s20-receipts.json",
+      "source_sha256": "aa50111fea94a1234b13318d2ab70bf9186a3e71efd779a6a81f4db7f30499a4",
+      "fulltext_request": {
+        "sha256": "f88a1511158af337dda3ca53f92339007afa909b019d03a8c37ec521a62e0c45",
+        "response": "access_notice"
+      },
+      "limits": "僅得存取提示，MHD 單位仍未核對。",
+      "next_step": "取原始濃度表。"
+    },
+    "23053900": {
+      "search": "s22-mosapride",
+      "source": "s22-receipts.json",
+      "source_sha256": "dab9b1d88b4edcb64ee59154a32d39ca1295faed448d029ca8ec997cc808790b",
+      "fulltext_request": {
+        "sha256": "60ee10d01070f7248f39458414449e9cb5d4ccdee85c1642f0c1e56e9738a44c",
+        "response": "unavailable"
+      },
+      "limits": "未取得全文。",
+      "next_step": "核對壓力及振幅的組間比較。"
+    },
+    "525647": {
+      "search": "s22-neomycin",
+      "source": "s22-receipts.json",
+      "source_sha256": "dab9b1d88b4edcb64ee59154a32d39ca1295faed448d029ca8ec997cc808790b",
+      "fulltext_request": {
+        "sha256": "b74aa1c685e9a3bf44121f41e404d50c4b3839ec15eb0e4485ad0859b9262b6f",
+        "response": "access_notice"
+      },
+      "limits": "僅得存取提示。",
+      "next_step": "核對 canrenone 採樣原表。"
+    },
+    "115830": {
+      "search": "s22-neomycin",
+      "source": "s22-receipts.json",
+      "source_sha256": "dab9b1d88b4edcb64ee59154a32d39ca1295faed448d029ca8ec997cc808790b",
+      "fulltext_request": {
+        "sha256": "64dce33df1863ba709fd4bfa43c122bb73dad0d050a17da40b469b3f8cd748a1",
+        "response": "access_notice"
+      },
+      "limits": "未能核實合用菌群字句與途徑。",
+      "next_step": "查菌群種類與用法原文。"
+    }
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "s22-calcium-gluconate": {
+    "id": "s22-calcium-gluconate",
+    "q": "\"calcium gluconate\"[tiab] AND (verapamil[tiab] OR diltiazem[tiab] OR nifedipine[tiab] OR calcium-channel[tiab] OR nicardipine[tiab]) AND (trial[tiab] OR placebo[tiab] OR prevention[tiab] OR pretreatment[tiab] OR pressure[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-calcium-gluconate",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "dbd2875584ce26c9c024db16126cb902c3edaa4f2763742f8bf7cb756656b246",
+    "total": 24,
+    "pmids": [
+      "3662276",
+      "37501199",
+      "26105246",
+      "33981424",
+      "3615342",
+      "3438222",
+      "28687552",
+      "29383633",
+      "20814559",
+      "6642762",
+      "39698542",
+      "2272708",
+      "1439198",
+      "39434856",
+      "35031171",
+      "18403171"
+    ]
+  },
+  "s22-mosapride": {
+    "id": "s22-mosapride",
+    "q": "mosapride[ti] AND (esomeprazole[ti] OR pantoprazole[ti] OR omeprazole[ti] OR lansoprazole[ti]) AND (pH[tiab] OR placebo[tiab] OR pressure[tiab] OR pharmacokinetic*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-mosapride",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "6e7c8bb8dd0df7cfff2c949afc23323367a43b90137e46c9c19d23884ab75caf",
+    "total": 7,
+    "pmids": [
+      "21118395",
+      "20653670",
+      "15569362",
+      "31440072",
+      "28192647",
+      "22448810",
+      "23053900"
+    ]
+  },
+  "s22-neomycin": {
+    "id": "s22-neomycin",
+    "q": "neomycin[ti] AND (metronidazole[ti] OR spironolactone[ti] OR absorption[ti] OR rifaximin[ti] OR hydrolysis[ti]) AND (combination[tiab] OR crossover[tiab] OR volunteers[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-neomycin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "4809442983ad05356f0fd07a027c4a343e31094fbf68d588b2d8673438f370a1",
+    "total": 8,
+    "pmids": [
+      "19996983",
+      "1109175",
+      "950089",
+      "115830",
+      "7017122",
+      "40143118",
+      "525647",
+      "7136329"
+    ]
+  },
+  "s22-eplerenone": {
+    "id": "s22-eplerenone",
+    "q": "eplerenone[ti] AND (crossover[tiab] OR cross-over[tiab] OR trial[tiab]) AND (amiloride[tiab] OR enalapril[tiab] OR losartan[tiab] OR ramipril[tiab] OR hydrochlorothiazide[tiab] OR dapagliflozin[tiab] OR valsartan[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-eplerenone",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "607875916ab5c09063a9c8a9fb6400b2da29f3fc2d2d26bbceaa7a56eb9e89cd",
+    "total": 8,
+    "pmids": [
+      "35440501",
+      "32998143",
+      "25012174",
+      "17488800",
+      "16169319",
+      "37926904",
+      "36316798",
+      "16379883"
+    ]
+  },
+  "s22-eplerenone-pk": {
+    "id": "s22-eplerenone-pk",
+    "q": "eplerenone[tiab] AND (pharmacokinetic*[tiab] OR cyp3a[tiab] OR CYP3A4[tiab]) AND (verapamil[tiab] OR fluconazole[tiab] OR erythromycin[tiab] OR ketoconazole[tiab] OR digoxin[tiab] OR warfarin[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-eplerenone-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "e209ea0a899b3d2b420534cfdd5e438679eb7d279c9b25990d186f7df95389a3",
+    "total": 3,
+    "pmids": [
+      "15204695",
+      "12433801",
+      "18220561"
+    ]
+  },
+  "s22-mannitol": {
+    "id": "s22-mannitol",
+    "q": "mannitol[ti] AND (furosemide[ti] OR loop diuretic[tiab] OR acetazolamide[ti]) AND (combined[tiab] OR combination[tiab] OR coadministration[tiab] OR concomitant[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-mannitol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "bd93392d0d3e1835d6b73759bf4391ebceb34479326f54833d4cc2a2113b41ac",
+    "total": 5,
+    "pmids": [
+      "28276070",
+      "18612627",
+      "23237936",
+      "38714773",
+      "6785722"
+    ]
+  },
+  "s22-teicoplanin": {
+    "id": "s22-teicoplanin",
+    "q": "teicoplanin[ti] AND (interaction*[tiab] OR concomitant[tiab] OR coadminist*[tiab]) AND (trough[tiab] OR plasma[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-teicoplanin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f6c93ec4e413f79ebfd9b940257bbc2294d54abcb7e1c83cee4f0019808391ca",
+    "total": 10,
+    "pmids": [
+      "36916436",
+      "8576842",
+      "28674307",
+      "2961570",
+      "41849094",
+      "15546968",
+      "41995939",
+      "22577909",
+      "2950065",
+      "42471168"
+    ]
+  },
+  "s22-palonosetron": {
+    "id": "s22-palonosetron",
+    "q": "palonosetron[ti] AND (aprepitant[tiab] OR midazolam[tiab] OR dexamethasone[tiab] OR fosaprepitant[tiab] OR tramadol[tiab]) AND (cross-over[tiab] OR crossover[tiab] OR pharmacokinetic*[tiab] OR analgesic[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-palonosetron",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "3376435c439be8b5423226d19fd36d0fec1d51c256a9a7c4b4d832d0ebf81cf0",
+    "total": 21,
+    "pmids": [
+      "40866861",
+      "40876663",
+      "25822106",
+      "30016902",
+      "19561037",
+      "33835230",
+      "24590375",
+      "25533447",
+      "17436025",
+      "30013436",
+      "16988202",
+      "30197265",
+      "25435944",
+      "34021341",
+      "27254283",
+      "36742568"
+    ]
+  },
+  "s22-griseofulvin": {
+    "id": "s22-griseofulvin",
+    "q": "griseofulvin[ti] AND (induction[tiab] OR clearance[tiab] OR absorption[tiab] OR bioavailability[tiab] OR metabolism[tiab]) AND (phenobarbital[tiab] OR barbiturate*[tiab] OR warfarin[tiab] OR antipyrine[tiab] OR contraceptive*[tiab] OR phenobarbitone[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-griseofulvin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "7f9ad4d7580787871925e8a5cd9feb902bdd539e50eac0ca8258453b6481a24c",
+    "total": 0,
+    "pmids": []
+  },
+  "s22-entecavir": {
+    "id": "s22-entecavir",
+    "q": "entecavir[ti] AND (tenofovir[tiab] OR lamivudine[tiab] OR telbivudine[tiab] OR tacrolimus[tiab] OR ritonavir[tiab]) AND (pharmacokinetic*[tiab] OR steady-state[tiab] OR interaction*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-entecavir",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f21c1c9a129cfbe4be329d66978398af730517137ef2d425e6cd3e81260dcd8b",
+    "total": 10,
+    "pmids": [
+      "19006481",
+      "27319000",
+      "38130795",
+      "20970638",
+      "39987903",
+      "26336997",
+      "42522680",
+      "26779022",
+      "34776974",
+      "23237841"
+    ]
+  },
+  "s22-torsemide": {
+    "id": "s22-torsemide",
+    "q": "(torasemide[ti] OR torsemide[ti]) AND (probenecid[tiab] OR indomethacin[tiab] OR spironolactone[tiab] OR warfarin[tiab] OR digoxin[tiab]) AND (clearance[tiab] OR response[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-torsemide",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "aecaa60298702763d208c332401fa1b79f815f47d30188075706b559ee4bb688",
+    "total": 12,
+    "pmids": [
+      "11305520",
+      "23837587",
+      "3536531",
+      "8374255",
+      "7986964",
+      "33279441",
+      "7954550",
+      "36254546",
+      "19017829",
+      "42060815",
+      "3608350",
+      "28523460"
+    ]
+  },
+  "s22-tranexamic-acid": {
+    "id": "s22-tranexamic-acid",
+    "q": "\"tranexamic acid\"[ti] AND (desmopressin[ti] OR oxytocin[ti] OR fibrinogen[ti] OR aspirin[ti] OR clopidogrel[ti]) AND (aggregation[tiab] OR thromboelastography[tiab] OR platelet function[tiab] OR fibrinolysis[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-tranexamic-acid",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "07ffe47e1f0a70c4b32fd0d8ef252782383f3ee0d41825c72048bac7a28dc69d",
+    "total": 10,
+    "pmids": [
+      "23426385",
+      "27388281",
+      "12651635",
+      "31115109",
+      "34409492",
+      "11704449",
+      "23360261",
+      "11606830",
+      "31894349",
+      "39895347"
+    ]
+  },
+  "s22-insulin-aspart": {
+    "id": "s22-insulin-aspart",
+    "q": "\"insulin aspart\"[ti] AND (pramlintide[tiab] OR exenatide[tiab] OR liraglutide[tiab] OR sitagliptin[tiab] OR faster-acting[tiab]) AND (gastric emptying[tiab] OR clamp[tiab] OR absorption[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-insulin-aspart",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "6cbe26dd1c8d7eb8b996e1d028f7e7696080c275e2077fdefdbd732ef2868023",
+    "total": 5,
+    "pmids": [
+      "25846340",
+      "27873152",
+      "27878566",
+      "27709762",
+      "34428585"
+    ]
+  },
+  "s22-insulin-glargine": {
+    "id": "s22-insulin-glargine",
+    "q": "\"insulin glargine\"[ti] AND (exenatide[ti] OR lixisenatide[ti] OR liraglutide[ti] OR sitagliptin[ti]) AND (clamp[tiab] OR gastric emptying[tiab] OR pharmacokinetic*[tiab] OR crossover[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-insulin-glargine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "71444072aac9c99aaa27a71b40b9fceeff9267a872a00e233476593bad2072a1",
+    "total": 7,
+    "pmids": [
+      "29164973",
+      "25887358",
+      "31050109",
+      "31793165",
+      "28345162",
+      "19196887",
+      "18158075"
+    ]
+  },
+  "s22-somatropin": {
+    "id": "s22-somatropin",
+    "q": "(somatropin[tiab] OR \"growth hormone replacement\"[ti]) AND (clearance[tiab] OR metabolism[tiab] OR pharmacokinetic*[tiab]) AND (hydrocortisone[tiab] OR cortisone[tiab] OR estradiol[tiab] OR thyroxine[tiab] OR cytochrome[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-somatropin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "04f13e871c5841584c6fa2622904dd10d499af7134d4d1947d7fa4d6496ea8eb",
+    "total": 9,
+    "pmids": [
+      "9828916",
+      "7828353",
+      "11124860",
+      "11465341",
+      "10770221",
+      "11105553",
+      "9579226",
+      "18840375",
+      "12153551"
+    ]
+  },
+  "s22-potassium-chloride": {
+    "id": "s22-potassium-chloride",
+    "q": "\"potassium chloride\"[tiab] AND (amiloride[tiab] OR spironolactone[tiab] OR enalapril[tiab] OR eplerenone[tiab] OR captopril[tiab]) AND (load[tiab] OR challenge[tiab] OR acute[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-potassium-chloride",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "daada6bc2a9c01e29936955cdf1e4a39047e09e8667410d36922a708bc4c1056",
+    "total": 5,
+    "pmids": [
+      "1221939",
+      "2485263",
+      "8747669",
+      "42299583",
+      "7926395"
+    ]
+  },
+  "s22-denosumab": {
+    "id": "s22-denosumab",
+    "q": "denosumab[ti] AND (teriparatide[ti] OR romosozumab[ti] OR midazolam[ti] OR zoledron*[ti]) AND (combination[ti] OR concomitant[tiab] OR interaction*[tiab]) AND (CTX[tiab] OR pharmacokinetic*[tiab] OR resorption[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 16,
+    "name": "s22-denosumab",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "dafe40ff909ffc3a97fcfc0b0fea7d1aae377f456a8f983278b0e6f8ba82e308",
+    "total": 12,
+    "pmids": [
+      "41327832",
+      "42261419",
+      "31447409",
+      "42823542",
+      "41924523",
+      "27250971",
+      "42235813",
+      "41949681",
+      "25505582",
+      "41790191",
+      "38062162",
+      "40821653"
+    ]
+  },
+  "s22-atomoxetine": {
+    "id": "s22-atomoxetine",
+    "q": "(atomoxetine[ti] OR strattera[ti]) AND (pyridostigmine[tiab] OR yohimbine[tiab] OR pressor[tiab] OR autonomic[tiab]) AND (combined[tiab] OR combination[tiab] OR concomitant[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-atomoxetine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "50a4b97837b67ef4df199fb26ffc23031196cb9e5ee5ec0c70bd25637d4f6667",
+    "total": 3,
+    "pmids": [
+      "30571543",
+      "38868692",
+      "36647224"
+    ]
+  },
+  "s22-cefixime": {
+    "id": "s22-cefixime",
+    "q": "cefixime[ti] AND (coadminist*[tiab] OR co-administ*[tiab] OR absorption[tiab]) AND (probenecid[tiab] OR antacid*[tiab] OR azithromycin[tiab] OR famotidine[tiab] OR acetylcysteine[tiab] OR ranitidine[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-cefixime",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "e1e7a8968294622f45d2044c236eb56ffae02bf396f360b724c8d5643960c9e6",
+    "total": 3,
+    "pmids": [
+      "25016073",
+      "3395672",
+      "2530541"
+    ]
+  },
+  "s22-clotrimazole": {
+    "id": "s22-clotrimazole",
+    "q": "clotrimazole[tiab] AND (cyclosporine[tiab] OR ciclosporin[tiab] OR sirolimus[tiab] OR everolimus[tiab] OR CYP3A[tiab]) AND (trough[tiab] OR pharmacokinetic*[tiab] OR levels[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-clotrimazole",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "cb3faf3c4dd88b193fb99c115d093d3dfef973bb2356bca25b4f8d1b979a1c9f",
+    "total": 7,
+    "pmids": [
+      "35689488",
+      "10875679",
+      "10731522",
+      "12673034",
+      "26684920",
+      "22094953",
+      "31243774"
+    ]
+  },
+  "s22-noscapine": {
+    "id": "s22-noscapine",
+    "q": "noscapine[tiab] AND (coumarin*[tiab] OR acenocoumarol[tiab] OR warfarin[tiab] OR anticoagulant*[tiab] OR CYP2C9[tiab]) AND (interaction*[tiab] OR INR[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-noscapine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "14ca13d34e0db65d790f81089869ab222efe8010cbf1a9413b555d1420848a40",
+    "total": 6,
+    "pmids": [
+      "20233183",
+      "20668444",
+      "24046330",
+      "30809820",
+      "19282895",
+      "18303135"
+    ]
+  },
+  "s22-pramipexole": {
+    "id": "s22-pramipexole",
+    "q": "pramipexole[tiab] AND (renal clearance[tiab] OR cimetidine[tiab] OR amantadine[tiab] OR inhibitors[tiab]) AND (volunteers[tiab] OR pharmacokinetic*[tiab] OR transport*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-pramipexole",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "5f5eb1941ffe8af25507496041d89021cc1429d3f53a78a67ac06397a59dbb8d",
+    "total": 6,
+    "pmids": [
+      "29358902",
+      "15111235",
+      "26360835",
+      "9208359",
+      "20680652",
+      "42693661"
+    ]
+  },
+  "s22-risdiplam": {
+    "id": "s22-risdiplam",
+    "q": "risdiplam[tiab] AND (substrate*[tiab] OR inhibitor*[tiab] OR metformin[tiab] OR transporter*[tiab] OR concomitant[tiab]) AND (interaction*[tiab] OR AUC[tiab] OR pharmacokinetic*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-risdiplam",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d5e34f81df3009de7d4b42403276156ed527126758dcf9548fed0675c2efa173",
+    "total": 4,
+    "pmids": [
+      "39389991",
+      "30302786",
+      "38659798",
+      "37148485"
+    ]
+  },
+  "s22-silodosin": {
+    "id": "s22-silodosin",
+    "q": "silodosin[tiab] AND (inhibitor*[tiab] OR ritonavir[tiab] OR clarithromycin[tiab] OR ketoconazole[tiab] OR cyclosporine[tiab]) AND (exposure[tiab] OR bioavailability[tiab] OR interaction*[tiab] OR pharmacokinetic*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-silodosin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "01460223b94ba4a6065712f878231721dae4562ca76a1731483eb8bfc7dd83a9",
+    "total": 6,
+    "pmids": [
+      "20080287",
+      "33103586",
+      "41184150",
+      "21205739",
+      "22468207",
+      "40339156"
+    ]
+  },
+  "s22-trazodone": {
+    "id": "s22-trazodone",
+    "q": "(\"trazodone hydrochloride\"[tiab] OR \"trazodone HCl\"[tiab]) AND (interaction*[tiab] OR double-blind[tiab] OR plasma[tiab]) AND (alcohol[tiab] OR ethanol[tiab] OR imipramine[tiab] OR fluoxetine[tiab] OR diazepam[tiab] OR antidepressants[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s22-trazodone",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d29e533e0701e5134ad95a8364cf3f8324a58196a69eaea358e29dc91df8bfa0",
+    "total": 4,
+    "pmids": [
+      "8215814",
+      "31027753",
+      "41338217",
+      "38853880"
+    ]
+  },
+  "s21-mosapride": {
+    "id": "s21-mosapride",
+    "q": "mosapride[ti] AND (crossover[tiab] OR cross-over[tiab]) AND (gastric[tiab] OR pH[tiab] OR pharmacokinetic*[tiab]) AND (PPI[tiab] OR rabeprazole[tiab] OR lansoprazole[tiab] OR omeprazole[tiab] OR esomeprazole[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 19,
+    "name": "s21-mosapride",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "1d6fb218b4f8726f9529efd83649e481c3cd52edacda3140c55fd45f38d60d8f",
+    "total": 2,
+    "pmids": [
+      "28655978",
+      "22448810"
+    ]
+  }
+}

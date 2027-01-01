@@ -1,0 +1,57 @@
+{
+  "index_sha256": "ea8b19a708dd5445d1ffc4833260c9d7834e4acda7eea2f5d8c586c6f86f11e1",
+  "prior_sha256": "bd1ef5fae174401676ea51111884f0ce665418f9ef524c0d91bfff60e215ed7e",
+  "seats": {
+    "C03D-2": {
+      "route": "oral",
+      "next_step": "第 1 節口服 50 mg，第 7 節 ACE 抑制劑為類別警示，未直接指名 ramipril。核對血鉀、腎功能與研究途徑，不將試驗未顯著推為無風險。",
+      "pairs": {}
+    },
+    "D06A-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，重試原證號並核實局部製劑。代表品項為軟膏，腸道菌群及代謝研究不得套用。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C03D-2": {
+      "code": "BC24306100",
+      "source_sha256s": [
+        "686dfe8d54a5605fdbc16726ba41914973220d3eaff95e6e11f8da8609b51269"
+      ],
+      "studies": {
+        "35440501": {
+          "route": "unknown",
+          "basis": "摘要僅記載 50 mg 每日，未明示途徑。"
+        },
+        "32998143": {
+          "route": "unknown",
+          "basis": "單盲三組摘要未明示途徑。"
+        },
+        "36316798": {
+          "route": "unknown",
+          "basis": "方法段有最高劑量及頻率，未明示途徑。"
+        }
+      }
+    },
+    "D06A-3": {
+      "code": "N011122342",
+      "source_sha256s": [],
+      "studies": {
+        "387820": {
+          "route": "unknown",
+          "basis": "血脂及糞便固醇研究未明載途徑。"
+        },
+        "7054022": {
+          "route": "unknown",
+          "basis": "肝硬化尿素代謝研究未核實途徑。"
+        },
+        "115830": {
+          "route": "unknown",
+          "basis": "糞便菌數與濃度研究未明示途徑。"
+        }
+      },
+      "attempt_sha256": "3525338036a73f893959caf0699775178ad34ce4884139cf54396e5fb4f2a233"
+    }
+  }
+}

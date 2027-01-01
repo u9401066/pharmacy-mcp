@@ -49,8 +49,10 @@ PREVIOUS = {
     "s19b": "s18b",
     "s20b": "s19b",
     "s21b": "s20b",
+    "s22b": "s21b",
 }
-LATEST = "s21b"
+LATEST = "s22b"
+CAPTURE_DATES = {"s22b": "20270101"}
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -229,7 +231,7 @@ def cohort(batch="pk2"):
     if (
         patch["from"] != prior["snapshot"]
         or patch["prior_sha256"] != SHA(base)
-        or patch["through"] != "20261231-" + batch
+        or patch["through"] != CAPTURE_DATES.get(batch, "20261231") + "-" + batch
         or prior["identity_sha256"] != SHA(ROOT / "identity-114.json")
         or prior["volume_sha256"] != SHA(ROOT / "volume-114.json")
     ):
@@ -267,13 +269,50 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s22b": "41087cdd82b5b2195571aa7f008e6b6c0530460c9a510040d3e9279f269215ec",
     "s21b": "bda14d6936f591b5259d6e21fa498f41f1c9f60f6f0847b76e3d463de0c5be9c",
 }
 
 
+def split_attempts(doc, seats):
+    """Only first failures for eligible products belong in the new index."""
+    attempts = doc["attempts"]
+    repeated = doc.get("retry_of", {})
+    candidates = set(doc.get("candidates", []))
+    if (
+        not (repeated.keys() | candidates) <= attempts.keys()
+        or candidates != {key for key in attempts if seats[key]["after"] < 3}
+        or repeated.keys() & candidates
+    ):
+        raise ValueError("Invalid retry cohort")
+    new = {
+        k: a for k, a in attempts.items() if k not in candidates and k not in repeated
+    }
+    return new, {k: (digest, attempts[k]) for k, digest in repeated.items()}
+
+
+def append_attempts(notes, records, retries):
+    for key, (digest, attempt) in retries.items():
+        record = records.get(key, {})
+        original = record.get("retrieval_pending")
+        if not original or record["captures"]:
+            raise ValueError("Retry without a pending insert")
+        history = notes["seats"][key].setdefault("attempt_history", [original])
+        last = history[-1]
+        if (
+            digest != last["receipt_sha256"]
+            or last["receipt_sha256"] == attempt["receipt_sha256"]
+            or any(last[k] != attempt[k] for k in ("key", "code", "permit", "source"))
+            or datetime.fromisoformat(attempt["observed"])
+            <= datetime.fromisoformat(last["observed"])
+        ):
+            raise ValueError("Broken retry chain")
+        history.append(attempt)
+
+
 def pending_inserts(batch, seats, cache=None):
     if batch not in RETRY_LOGS:
-        return {}
+        return {}, {}
     path = ROOT / f"insert-retry-{batch}.json"
     identity = ROOT / "identity-114.json"
     doc = read(path)
@@ -285,7 +324,8 @@ def pending_inserts(batch, seats, cache=None):
         code = seats[key]["example_code"]
         product = products[code]
         if (
-            attempt["code"] != code
+            attempt["key"] != key
+            or attempt["code"] != code
             or attempt["permit"] != product["permit"]
             or list(ATC["links"](product["inserts"])) != [attempt["source"]]
             or datetime.fromisoformat(attempt["observed"]).tzinfo is None
@@ -313,7 +353,7 @@ def pending_inserts(batch, seats, cache=None):
                 }
             if observed != attempts:
                 raise ValueError("Changed timeout receipts")
-    return attempts
+    return split_attempts(doc, seats)
 
 
 def capture(cache, batch="pk2"):
@@ -325,7 +365,7 @@ def capture(cache, batch="pk2"):
     )
     volume = read(ROOT / "volume-114.json")["groups"]
     ids = read(ROOT / "identity-114.json")["exemplars"]
-    pending = pending_inserts(batch, seats, cache)
+    pending, _ = pending_inserts(batch, seats, cache)
     if not pending.keys() <= selected:
         raise ValueError("Unexpected insertion delay")
     records = {}
@@ -993,7 +1033,7 @@ def extend_review(document, cache=None, batch="r2"):
     patch, path, _ = locations(batch)
     seats, studies, snapshot = cohort(batch)
     index = read(path)
-    pending = pending_inserts(batch, seats, cache)
+    pending, retries = pending_inserts(batch, seats, cache)
     delta = index["records"]
     if {
         k: r["retrieval_pending"] for k, r in delta.items() if "retrieval_pending" in r
@@ -1365,6 +1405,7 @@ def extend_review(document, cache=None, batch="r2"):
                 (pid, k) for k, ids in evidence["after"].items() for pid in ids
             }:
                 raise ValueError("Changed studies require renewed route screen")
+    append_attempts(notes, records, retries)
     return index, {"index_sha256": document["index_sha256"], "seats": notes["seats"]}
 
 
@@ -1509,7 +1550,12 @@ def name_audit():
 def retry_plan(batch=LATEST):
     index, notes = extend_review(read(locations(batch)[2]), batch=batch)
     return {
-        key: {**row["retrieval_pending"], "next_step": notes["seats"][key]["next_step"]}
+        key: {
+            **notes["seats"][key].get("attempt_history", [row["retrieval_pending"]])[
+                -1
+            ],
+            "next_step": notes["seats"][key]["next_step"],
+        }
         for key, row in index["records"].items()
         if "retrieval_pending" in row
     }
@@ -1577,7 +1623,11 @@ def lookup(code):
         ],
         **review,
         **(
-            {"retrieval_pending": item["retrieval_pending"]}
+            {
+                "retrieval_pending": review.get(
+                    "attempt_history", [item["retrieval_pending"]]
+                )[-1]
+            }
             if "retrieval_pending" in item
             else {}
         ),

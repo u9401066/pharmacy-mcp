@@ -439,3 +439,39 @@ def test_s21_reused_receipt_does_not_double_count_searches():
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["sweep"](patch, Path(cache), paths) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s22_split_only_exact_pairs_without_losing_another_arm():
+    text = "same"
+    import hashlib
+
+    indexed = {("111", ("a", "b")): hashlib.sha256(text.encode()).hexdigest()}
+    pending, prior = M["split_pairs"](
+        {"B": {"a": "read_title_pair", "c": "read_abstract_pair"}},
+        "111",
+        {"abstract": text},
+        indexed,
+    )
+    assert pending == {"B": {"c": "read_abstract_pair"}}
+    assert prior == {"B": {"a": "same_abstract"}}
+    assert M["split_pairs"](
+        {"A": {"b": "read_title_pair"}}, "111", {"abstract": "changed"}, indexed
+    )[1] == {"A": {"b": "recheck_capture"}}
+    patch = ROOT / "progress-114-s22b.json"
+    report = M["read"](ROOT / "sweep-114-s22b.json")
+    assert report["counts"]["candidate_pmids"] == 570
+    assert len(report["previously_reviewed"]) == 10
+    assert report["counts"]["version_conflicts"] == 223
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        paths = [ROOT / file for file in report["receipts"]]
+        assert M["sweep"](patch, Path(cache), paths, split_reviewed=True) == report
+        assert M["queue"](patch, Path(cache)) == M["read"](
+            ROOT / "triage-114-s22b.json"
+        )
+    notes = M["read"](ROOT / "last-partner-s22b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s21b.json", patch, ROOT / "s22-receipts.json", notes
+    )
+    assert len(remaining) == 10 and notes["records"].keys() - remaining.keys() == {
+        "NEOMYCIN"
+    }

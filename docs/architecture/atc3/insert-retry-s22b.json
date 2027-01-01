@@ -1,0 +1,80 @@
+{
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "attempts": {
+    "D06A-3": {
+      "key": "D06A-3",
+      "code": "N011122342",
+      "permit": "內衛藥製字第011122號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第011122號",
+      "observed": "2027-01-01T00:09:37.407979+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "3525338036a73f893959caf0699775178ad34ce4884139cf54396e5fb4f2a233"
+    },
+    "A03F-1": {
+      "key": "A03F-1",
+      "code": "AC476561G0",
+      "permit": "衛署藥製字第047656號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047656號",
+      "observed": "2027-01-01T00:10:09.433355+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "e313ad8ec1410691c82394380ac92b0a94c01fc30c8635790d5979b3a7472cc1"
+    },
+    "A12A-3": {
+      "key": "A12A-3",
+      "code": "AC58006229",
+      "permit": "衛署藥製字第058006號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第058006號",
+      "observed": "2027-01-01T00:10:41.458992+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "039bc1b7dc0afa7d021216208b4c10677a05c5b9c8cdd6b689a0d4799977d555"
+    },
+    "L01A-3": {
+      "key": "L01A-3",
+      "code": "AC56316100",
+      "permit": "衛署藥製字第056316號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第056316號",
+      "observed": "2027-01-01T00:11:13.480427+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "5cc9fae5d0cf3b0a0c8b51241a183809afe667a3bb549fe826916a37e35e4531"
+    },
+    "J01A-2": {
+      "key": "J01A-2",
+      "code": "AC36815100",
+      "permit": "衛署藥製字第036815號",
+      "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7c379220-81bb-4ac8-9537-02a0d15f8806?c=2",
+      "observed": "2027-01-01T00:11:45.568345+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "ab7aba141b758f0607a7aa44a548ac22630b89aa581ab912c021455777cea5be"
+    },
+    "G03D-2": {
+      "key": "G03D-2",
+      "code": "BC25923100",
+      "permit": "衛署藥輸字第025923號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025923號",
+      "observed": "2027-01-01T00:12:17.608108+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "601ed26d2628188977a473cb58be967a1c79c05490f189d57e84e467bc852cef"
+    }
+  },
+  "retry_of": {
+    "L01A-3": "ce8760c12deaffabdb50dd4106afa45816ab758260a3603cf08fc41f8a1858b7",
+    "J01A-2": "63760637babfd4c86c37e3963d16be52fef259ea166a5be597bbf6bf5f802a42",
+    "G03D-2": "0d3cccf11972925c072704ae0a6fa9a6de4ed9a80123540e1954bdb7ecdf5a7a"
+  },
+  "candidates": [
+    "A03F-1",
+    "A12A-3"
+  ]
+}

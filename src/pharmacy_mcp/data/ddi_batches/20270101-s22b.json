@@ -1,0 +1,441 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s22b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s22-mosapride": {
+      "query": "mosapride[ti] AND (esomeprazole[ti] OR pantoprazole[ti] OR omeprazole[ti] OR lansoprazole[ti]) AND (pH[tiab] OR placebo[tiab] OR pressure[tiab] OR pharmacokinetic*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "21118395",
+        "20653670",
+        "15569362",
+        "31440072",
+        "28192647",
+        "22448810",
+        "23053900"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s22-calcium-gluconate": {
+      "query": "\"calcium gluconate\"[tiab] AND (verapamil[tiab] OR diltiazem[tiab] OR nifedipine[tiab] OR calcium-channel[tiab] OR nicardipine[tiab]) AND (trial[tiab] OR placebo[tiab] OR prevention[tiab] OR pretreatment[tiab] OR pressure[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "3662276",
+        "37501199",
+        "26105246",
+        "33981424",
+        "3615342",
+        "3438222",
+        "28687552",
+        "29383633",
+        "20814559",
+        "6642762",
+        "39698542",
+        "2272708",
+        "1439198",
+        "39434856",
+        "35031171",
+        "18403171"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s22-mannitol": {
+      "query": "mannitol[ti] AND (furosemide[ti] OR loop diuretic[tiab] OR acetazolamide[ti]) AND (combined[tiab] OR combination[tiab] OR coadministration[tiab] OR concomitant[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "28276070",
+        "18612627",
+        "23237936",
+        "38714773",
+        "6785722"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s21-mosapride": {
+      "query": "mosapride[ti] AND (crossover[tiab] OR cross-over[tiab]) AND (gastric[tiab] OR pH[tiab] OR pharmacokinetic*[tiab]) AND (PPI[tiab] OR rabeprazole[tiab] OR lansoprazole[tiab] OR omeprazole[tiab] OR esomeprazole[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "28655978",
+        "22448810"
+      ],
+      "total": 2,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "22448810": {
+      "pmid": "22448810",
+      "title": "Early effect of oral administration of omeprazole with mosapride as compared with those of omeprazole alone on the intragastric pH.",
+      "year": "2012",
+      "doi": "10.1186/1471-230X-12-25",
+      "abstract_sha256": "92ca0da1aabb3ea6578145ea6e60b66349e08c8682e7de778bf8193d80909af2",
+      "pmcid": "PMC3342890",
+      "xml_sha256": "5d5fa5960936d3319d3b14e03d3f6cd4e1dda6e6df81179ff00c1b583f1bcd94"
+    },
+    "3615342": {
+      "pmid": "3615342",
+      "title": "Can blood pressure reduction induced by slow calcium channel blockade (verapamil) be reversed by calcium infusion?",
+      "year": "1987",
+      "doi": "10.1111/j.1600-0773.1987.tb01520.x",
+      "abstract_sha256": "9ea96a05fa8f1ea4d3f45ca8e4aa88a8f8a4038f0656aee08f6ecaa1aeac618f"
+    },
+    "3438222": {
+      "pmid": "3438222",
+      "title": "Oral verapamil and calcium infusion in patients with sick sinus syndrome.",
+      "year": "1987",
+      "doi": "10.1111/j.1600-0773.1987.tb01821.x",
+      "abstract_sha256": "590a5fd236974dfbf6209d17845424519c598f8ffd8e4951c59eb45524a4ffb2"
+    },
+    "18612627": {
+      "pmid": "18612627",
+      "title": "Effects of mannitol alone and mannitol plus furosemide on renal oxygen consumption, blood flow and glomerular filtration after cardiac surgery.",
+      "year": "2009",
+      "doi": "10.1007/s00134-008-1206-5",
+      "abstract_sha256": "ccc4ff50684473f8230dd5979eef1b74239a663bf18664fabbe66d22cee13d32"
+    },
+    "28655978": {
+      "pmid": "28655978",
+      "title": "Early effect on intragastric pH of oral administration of rabeprazole with mosapride compared with rabeprazole alone.",
+      "year": "2017",
+      "doi": "10.20524/aog.2017.0161",
+      "abstract_sha256": "427cb81f6d8c21e90196f33c532833bd0a77b8af1267c80dbfbfc1469d132283",
+      "pmcid": "PMC5479994",
+      "xml_sha256": "12f7abf74c4d6fb1a734b21d738b75f601f19a8614e115ae7bc4a9068141be94"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "同篇原文與摘要數字相反。",
+        "next_step": "查圖一、勘誤及逐人資料。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "22448810": "摘要與正文對相同給藥順序列出相反的數值順序。"
+        },
+        "variables": [
+          "arm_order",
+          "summary_statistic"
+        ],
+        "uncertainty": "六小時平均值的中位數須核實分組順序，不能自行改寫摘要。"
+      },
+      "pair": [
+        "mosapride",
+        "omeprazole"
+      ],
+      "searches": [
+        "s22-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "22448810",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "Results order of intragastric pH summaries versus abstract",
+          "direction": "increased",
+          "observation": "同一交叉試驗正文 Results 的 Average pH 段落，六小時胃內 pH 合用 4.21、單用 3.22，P=0.0247。摘要按相同敘述順序列為 3.22 與 4.21。正文與摘要文字方向相符，數字順序有差異，未取得勘誤。",
+          "pathways": [],
+          "measurements": {
+            "results_combination": 4.21,
+            "results_alone": 3.22,
+            "abstract_first": 3.22,
+            "abstract_second": 4.21,
+            "p": 0.0247
+          },
+          "locator": "Results / Average pH / p[1]"
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "治療期別和基礎疾病不同。",
+        "next_step": "查同族群給藥次序、個別心電圖與血壓時間序列。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "3615342": "長期 verapamil 治療高血壓後補鈣，平均血壓未變。",
+          "3438222": "病竇症候群患者單次口服後補鈣，血壓下降部分逆轉。"
+        },
+        "variables": [
+          "population",
+          "treatment_duration",
+          "timing",
+          "route"
+        ],
+        "uncertainty": "不能由不同用藥時序及族群推定一致的血壓及傳導反應。"
+      },
+      "pair": [
+        "calcium gluconate",
+        "verapamil"
+      ],
+      "searches": [
+        "s22-calcium-gluconate"
+      ],
+      "findings": [
+        {
+          "pmid": "3615342",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "blood pressure and heart rate after calcium on chronic verapamil for hypertension",
+          "direction": "no_significant_change",
+          "observation": "20 名輕中度高血壓患者長期使用 verapamil，單次輸注 1375 mg calcium gluconate。平均血壓及心率未改變，個人反應不同。限長期治療後給鈣。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "calcium_gluconate_mg": 1375.0
+          }
+        },
+        {
+          "pmid": "3438222",
+          "design": "human_pd",
+          "relation": "contrasting_result",
+          "endpoint": "sinus and atrioventricular conduction and blood pressure after oral verapamil then calcium",
+          "direction": "mixed",
+          "observation": "八名有症狀的病竇症候群患者，口服 verapamil 120 mg 後 90 分鐘靜脈給 calcium gluconate 1375 mg。血壓下降部分逆轉、心率進一步減慢，竇房結恢復時間和房室傳導時間未顯著改變。不同於長期治療族群。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "verapamil_mg": 120.0,
+            "elapsed_min": 90.0,
+            "calcium_gluconate_mg": 1375.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "furosemide",
+        "mannitol"
+      ],
+      "searches": [
+        "s22-mannitol"
+      ],
+      "findings": [
+        {
+          "pmid": "18612627",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "renal oxygenation after cardiac surgery with normal preoperative kidney function",
+          "direction": "mixed",
+          "observation": "十名術前腎功能正常、術後鎮靜及機械通氣的心臟手術患者接受輸注。單用 mannitol 時腎耗氧增加 19%、腎氧攝取增加 21%，加用 furosemide 後兩者恢復正常。腎絲球過濾率及過濾分率仍較對照高。未證實預防腎損傷。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "mannitol_oxygen_consumption_change_pct": 19.0,
+            "mannitol_oxygen_extraction_change_pct": 21.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "mosapride",
+        "rabeprazole"
+      ],
+      "searches": [
+        "s21-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "28655978",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "direct comparison of simultaneous and staggered oral dosing on six-hour pH",
+          "direction": "no_significant_change",
+          "observation": "同一試驗正文結果。mosapride 5 mg 與 rabeprazole 20 mg 同時口服或相隔一小時，六小時胃內 pH 分別 3.81 與 4.41，兩併用組直接比較 P=0.116。各組對單藥的顯著性不同不能推論前後順序較佳。正文仍並列 median 及 mean±SD。",
+          "pathways": [],
+          "measurements": {
+            "simultaneous": 3.81,
+            "sequential": 4.41,
+            "direct_p": 0.116
+          },
+          "locator": "Results / Intragastric pH and holding times (%) of various pH levels / p[1]"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "mosapride",
+        "omeprazole"
+      ],
+      "pmid": "22448810",
+      "endpoint": "six-hour intragastric pH with mosapride one hour earlier",
+      "locator": "abstract",
+      "source_sha256": "92ca0da1aabb3ea6578145ea6e60b66349e08c8682e7de778bf8193d80909af2",
+      "index_drug": "mosapride",
+      "measured_entity": "physiologic_response",
+      "population": "十名幽門螺旋桿菌陰性男性",
+      "limits": "提前一小時給 mosapride。摘要數字順序與正文相反。"
+    },
+    {
+      "pair": [
+        "metronidazole",
+        "neomycin"
+      ],
+      "pmid": "115830",
+      "endpoint": "colonic microbial counts with either antibiotic alone and in combination",
+      "locator": "abstract",
+      "source_sha256": "eedec95b9ab332757199c6603b56e0bd6e3d88b8628d71c83db1d05441184d78",
+      "index_drug": "neomycin",
+      "measured_entity": "physiologic_response",
+      "population": "一般飲食志願者",
+      "limits": "腸道菌群反應，菌群描述不完整，未核對給藥途徑，不能套用皮膚製劑。"
+    },
+    {
+      "pair": [
+        "neomycin (sulfate)",
+        "spironolactone"
+      ],
+      "pmid": "525647",
+      "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+      "locator": "abstract",
+      "source_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+      "index_drug": "spironolactone",
+      "measured_entity": "metabolite",
+      "metabolite": "canrenone",
+      "population": "12 名健康空腹男性",
+      "limits": "前四小時與 48 小時尿排泄分開。"
+    },
+    {
+      "pair": [
+        "dapagliflozin",
+        "eplerenone"
+      ],
+      "pmid": "35440501",
+      "endpoint": "four-week urinary albumin to creatinine ratio and hyperkalemia on background RAS blockade",
+      "locator": "abstract",
+      "source_sha256": "478cae8229d306082f031e6743dbca57be010eba35b657ad95aab4d5fdf76425",
+      "index_drug": "eplerenone",
+      "measured_entity": "physiologic_response",
+      "population": "46 名慢性腎病患者，eGFR 入選範圍 30 至 90 mL/min/1.73 m²",
+      "limits": "固定背景為最大耐受 ACE 抑制劑或 ARB，單一背景藥不明。高血鉀為整體檢定。"
+    },
+    {
+      "pair": [
+        "eplerenone",
+        "ramipril"
+      ],
+      "pmid": "32998143",
+      "endpoint": "albuminuria and blood pressure on combination versus each monotherapy",
+      "locator": "abstract",
+      "source_sha256": "2b19bb7dd9fdfcb20c590cd4fc864ac7e6a05e38e2f9f37b6eec6640b55165c9",
+      "index_drug": "eplerenone",
+      "measured_entity": "physiologic_response",
+      "population": "75 名第一期高血壓、糖尿病及微量白蛋白尿患者",
+      "limits": "限 24 週，未報各組平均幅度及長期腎臟事件。"
+    },
+    {
+      "pair": [
+        "cinacalcet",
+        "eplerenone"
+      ],
+      "pmid": "36316798",
+      "endpoint": "PTH and serum calcium after cinacalcet addition by pretreatment arm",
+      "locator": "abstract",
+      "source_sha256": "7a5510cde61cafd92e779a7c64367ed1435633f92732724a50e4ac722b855c99",
+      "index_drug": "eplerenone",
+      "measured_entity": "physiologic_response",
+      "population": "原發性副甲狀腺機能亢進患者",
+      "limits": "各組先處理四週，之後兩週全加 cinacalcet，amiloride 為不同臂。"
+    },
+    {
+      "pair": [
+        "calcium gluconate",
+        "verapamil"
+      ],
+      "pmid": "3662276",
+      "endpoint": "systolic pressure and heart rate after calcium pretreatment before IV verapamil",
+      "locator": "abstract",
+      "source_sha256": "0a30f1ba5780967c34f78cad635bf558ad1c6abd8ddd22d97be0e6a3cbf403d3",
+      "index_drug": "verapamil",
+      "measured_entity": "physiologic_response",
+      "population": "16 名多源性心房頻脈患者",
+      "limits": "後五人先給鈣，心率與收縮壓分開比較。"
+    },
+    {
+      "pair": [
+        "enalapril",
+        "potassium chloride"
+      ],
+      "pmid": "2485263",
+      "endpoint": "incremental plasma potassium AUC after potassium load during ACE inhibition",
+      "locator": "abstract",
+      "source_sha256": "76827e3d5f349ed742119a81790fd204b8880153030cde5e8279febb6225bf3d",
+      "index_drug": "potassium chloride",
+      "measured_entity": "physiologic_response",
+      "population": "八名原發性高血壓患者",
+      "limits": "血鉀相對基準的增量曲線下面積。"
+    },
+    {
+      "pair": [
+        "insulin glargine",
+        "lixisenatide"
+      ],
+      "pmid": "31050109",
+      "endpoint": "two-hour postprandial glucose AUC for fixed combination versus same glargine dose",
+      "locator": "abstract",
+      "source_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+      "index_drug": "insulin glargine",
+      "measured_entity": "physiologic_response",
+      "population": "20 名日本第二型糖尿病患者",
+      "limits": "只比較相同 glargine 劑量。"
+    },
+    {
+      "pair": [
+        "aspirin",
+        "tranexamic acid"
+      ],
+      "pmid": "12651635",
+      "endpoint": "sixteen-hour postoperative bleeding on recent aspirin treatment during CABG",
+      "locator": "abstract",
+      "source_sha256": "163bb7d149436b39913ebca7b8bf547934d2be861e21df4c3ce470635830e773",
+      "index_drug": "tranexamic acid",
+      "measured_entity": "physiologic_response",
+      "population": "80 名近期用 aspirin 的繞道術患者",
+      "limits": "兩臂均有 aspirin，不能分離其效應。"
+    },
+    {
+      "pair": [
+        "denosumab",
+        "midazolam"
+      ],
+      "pmid": "25505582",
+      "endpoint": "midazolam day 16 versus day 1 least squares geometric mean ratios",
+      "locator": "Table 2 and Table 3",
+      "source_sha256": "8c623b1df42696890530513711978a9d3fa3542ee1cf797c55680bf4277bf4c1",
+      "index_drug": "midazolam",
+      "measured_entity": "parent",
+      "population": "停經後骨質疏鬆女性，合用組 17 人可分析",
+      "limits": "表 2 為幾何平均比，表 3 為算術平均。"
+    },
+    {
+      "pair": [
+        "furosemide",
+        "mannitol"
+      ],
+      "pmid": "23237936",
+      "endpoint": "intraoperative total diuresis with low dose furosemide",
+      "locator": "abstract",
+      "source_sha256": "e1ebf0d175b2ff169acf53e1d6a78da2c38e8837182354334e161570c259786a",
+      "index_drug": "mannitol",
+      "measured_entity": "physiologic_response",
+      "population": "23 名顱內腫瘤手術患者",
+      "limits": "總尿量與前 90 分鐘尿流率是不同終點。"
+    }
+  ]
+}

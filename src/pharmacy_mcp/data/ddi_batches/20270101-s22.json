@@ -1,0 +1,592 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s22",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s22-mosapride": {
+      "query": "mosapride[ti] AND (esomeprazole[ti] OR pantoprazole[ti] OR omeprazole[ti] OR lansoprazole[ti]) AND (pH[tiab] OR placebo[tiab] OR pressure[tiab] OR pharmacokinetic*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "21118395",
+        "20653670",
+        "15569362",
+        "31440072",
+        "28192647",
+        "22448810",
+        "23053900"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s22-neomycin": {
+      "query": "neomycin[ti] AND (metronidazole[ti] OR spironolactone[ti] OR absorption[ti] OR rifaximin[ti] OR hydrolysis[ti]) AND (combination[tiab] OR crossover[tiab] OR volunteers[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "19996983",
+        "1109175",
+        "950089",
+        "115830",
+        "7017122",
+        "40143118",
+        "525647",
+        "7136329"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s22-eplerenone": {
+      "query": "eplerenone[ti] AND (crossover[tiab] OR cross-over[tiab] OR trial[tiab]) AND (amiloride[tiab] OR enalapril[tiab] OR losartan[tiab] OR ramipril[tiab] OR hydrochlorothiazide[tiab] OR dapagliflozin[tiab] OR valsartan[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "35440501",
+        "32998143",
+        "25012174",
+        "17488800",
+        "16169319",
+        "37926904",
+        "36316798",
+        "16379883"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s22-calcium-gluconate": {
+      "query": "\"calcium gluconate\"[tiab] AND (verapamil[tiab] OR diltiazem[tiab] OR nifedipine[tiab] OR calcium-channel[tiab] OR nicardipine[tiab]) AND (trial[tiab] OR placebo[tiab] OR prevention[tiab] OR pretreatment[tiab] OR pressure[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "3662276",
+        "37501199",
+        "26105246",
+        "33981424",
+        "3615342",
+        "3438222",
+        "28687552",
+        "29383633",
+        "20814559",
+        "6642762",
+        "39698542",
+        "2272708",
+        "1439198",
+        "39434856",
+        "35031171",
+        "18403171"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s22-potassium-chloride": {
+      "query": "\"potassium chloride\"[tiab] AND (amiloride[tiab] OR spironolactone[tiab] OR enalapril[tiab] OR eplerenone[tiab] OR captopril[tiab]) AND (load[tiab] OR challenge[tiab] OR acute[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "1221939",
+        "2485263",
+        "8747669",
+        "42299583",
+        "7926395"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s22-insulin-glargine": {
+      "query": "\"insulin glargine\"[ti] AND (exenatide[ti] OR lixisenatide[ti] OR liraglutide[ti] OR sitagliptin[ti]) AND (clamp[tiab] OR gastric emptying[tiab] OR pharmacokinetic*[tiab] OR crossover[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "29164973",
+        "25887358",
+        "31050109",
+        "31793165",
+        "28345162",
+        "19196887",
+        "18158075"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s22-tranexamic-acid": {
+      "query": "\"tranexamic acid\"[ti] AND (desmopressin[ti] OR oxytocin[ti] OR fibrinogen[ti] OR aspirin[ti] OR clopidogrel[ti]) AND (aggregation[tiab] OR thromboelastography[tiab] OR platelet function[tiab] OR fibrinolysis[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "23426385",
+        "27388281",
+        "12651635",
+        "31115109",
+        "34409492",
+        "11704449",
+        "23360261",
+        "11606830",
+        "31894349",
+        "39895347"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s22-denosumab": {
+      "query": "denosumab[ti] AND (teriparatide[ti] OR romosozumab[ti] OR midazolam[ti] OR zoledron*[ti]) AND (combination[ti] OR concomitant[tiab] OR interaction*[tiab]) AND (CTX[tiab] OR pharmacokinetic*[tiab] OR resorption[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "41327832",
+        "42261419",
+        "31447409",
+        "42823542",
+        "41924523",
+        "27250971",
+        "42235813",
+        "41949681",
+        "25505582",
+        "41790191",
+        "38062162",
+        "40821653"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s22-mannitol": {
+      "query": "mannitol[ti] AND (furosemide[ti] OR loop diuretic[tiab] OR acetazolamide[ti]) AND (combined[tiab] OR combination[tiab] OR coadministration[tiab] OR concomitant[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "28276070",
+        "18612627",
+        "23237936",
+        "38714773",
+        "6785722"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "22448810": {
+      "pmid": "22448810",
+      "title": "Early effect of oral administration of omeprazole with mosapride as compared with those of omeprazole alone on the intragastric pH.",
+      "year": "2012",
+      "doi": "10.1186/1471-230X-12-25",
+      "abstract_sha256": "92ca0da1aabb3ea6578145ea6e60b66349e08c8682e7de778bf8193d80909af2",
+      "pmcid": "PMC3342890"
+    },
+    "115830": {
+      "pmid": "115830",
+      "title": "Influence of neomycin and metronidazole on colonic microflora of volunteers.",
+      "year": "1979",
+      "doi": "10.1093/jac/5.5.531",
+      "abstract_sha256": "eedec95b9ab332757199c6603b56e0bd6e3d88b8628d71c83db1d05441184d78"
+    },
+    "525647": {
+      "pmid": "525647",
+      "title": "Effect of neomycin on the bioavailability of spironolactone: a single-dose study.",
+      "year": "1979",
+      "doi": null,
+      "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92"
+    },
+    "35440501": {
+      "pmid": "35440501",
+      "title": "Albuminuria-Lowering Effect of Dapagliflozin, Eplerenone, and Their Combination in Patients with Chronic Kidney Disease: A Randomized Crossover Clinical Trial.",
+      "year": "2022",
+      "doi": "10.1681/ASN.2022020207",
+      "abstract_sha256": "478cae8229d306082f031e6743dbca57be010eba35b657ad95aab4d5fdf76425",
+      "pmcid": "PMC9342643"
+    },
+    "32998143": {
+      "pmid": "32998143",
+      "title": "A Prospective Single-Blind Randomized Trial of Ramipril, Eplerenone and Their Combination in Type 2 Diabetic Nephropathy.",
+      "year": "2020",
+      "doi": "10.1159/000508670",
+      "abstract_sha256": "2b19bb7dd9fdfcb20c590cd4fc864ac7e6a05e38e2f9f37b6eec6640b55165c9"
+    },
+    "36316798": {
+      "pmid": "36316798",
+      "title": "Evaluating the clinical and mechanistic effects of eplerenone and amiloride monotherapy, and combination therapy with cinacalcet, in primary hyperparathyroidism: A placebo-controlled randomized trial.",
+      "year": "2023",
+      "doi": "10.1111/cen.14840",
+      "abstract_sha256": "7a5510cde61cafd92e779a7c64367ed1435633f92732724a50e4ac722b855c99",
+      "pmcid": "PMC10006290"
+    },
+    "3662276": {
+      "pmid": "3662276",
+      "title": "Intravenous verapamil for treatment of multifocal atrial tachycardia with and without calcium pretreatment.",
+      "year": "1987",
+      "doi": "10.7326/0003-4819-107-5-623",
+      "abstract_sha256": "0a30f1ba5780967c34f78cad635bf558ad1c6abd8ddd22d97be0e6a3cbf403d3"
+    },
+    "2485263": {
+      "pmid": "2485263",
+      "title": "Effect of angiotensin converting-enzyme inhibition on potassium-mediated aldosterone secretion in essential hypertension.",
+      "year": "1985",
+      "doi": "10.1042/cs0680625",
+      "abstract_sha256": "76827e3d5f349ed742119a81790fd204b8880153030cde5e8279febb6225bf3d"
+    },
+    "31050109": {
+      "pmid": "31050109",
+      "title": "Effect of a single dose of insulin glargine/lixisenatide fixed ratio combination (iGlarLixi) on postprandial glucodynamic response in Japanese patients with type 2 diabetes mellitus: A phase I randomized trial.",
+      "year": "2019",
+      "doi": "10.1111/dom.13757",
+      "abstract_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+      "pmcid": "PMC6771557"
+    },
+    "12651635": {
+      "pmid": "12651635",
+      "title": "Single-dose tranexamic acid reduces postoperative bleeding after coronary surgery in patients treated with aspirin until surgery.",
+      "year": "2003",
+      "doi": "10.1213/01.ANE.0000054001.37346.03",
+      "abstract_sha256": "163bb7d149436b39913ebca7b8bf547934d2be861e21df4c3ce470635830e773"
+    },
+    "25505582": {
+      "pmid": "25505582",
+      "title": "A clinical therapeutic protein drug-drug interaction study: coadministration of denosumab and midazolam in postmenopausal women with osteoporosis.",
+      "year": "2014",
+      "doi": "10.1002/prp2.33",
+      "abstract_sha256": "dbe649e6d97fbc7c807ebcdde201d73b79b70aab0a1a2ffa6e8f25e60ee6d5bb",
+      "pmcid": "PMC4184705",
+      "xml_sha256": "8c623b1df42696890530513711978a9d3fa3542ee1cf797c55680bf4277bf4c1"
+    },
+    "23237936": {
+      "pmid": "23237936",
+      "title": "The effect of furosemide on intravascular volume status and electrolytes in patients receiving mannitol: an intraoperative safety analysis.",
+      "year": "2013",
+      "doi": "10.1097/ANA.0b013e318269c335",
+      "abstract_sha256": "e1ebf0d175b2ff169acf53e1d6a78da2c38e8837182354334e161570c259786a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "mosapride",
+        "omeprazole"
+      ],
+      "searches": [
+        "s22-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "22448810",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "six-hour intragastric pH with mosapride one hour earlier",
+          "direction": "increased",
+          "observation": "十名幽門螺旋桿菌陰性男性口服隨機交叉，洗脫七天，omeprazole 20 mg 單用或一小時前先給 mosapride 5 mg。摘要文字稱合用較高但依序列 3.22 與 4.21，正文結果順序相反，標記待查。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "washout_days": 7.0,
+            "p": 0.0247
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "neomycin",
+        "metronidazole"
+      ],
+      "searches": [
+        "s22-neomycin"
+      ],
+      "findings": [
+        {
+          "pmid": "115830",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "colonic microbial counts with either antibiotic alone and in combination",
+          "direction": "decreased",
+          "observation": "一般飲食志願者每日糞便檢查，分別單用及合併兩藥。metronidazole 單用對厭氧菌未見影響，neomycin 對敏感需氧菌有效，合用時菌數明顯減少。摘要合用菌群字句不完整，未報人數及幅度，不能推論特定菌種或臨床協同。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "neomycin (sulfate)",
+        "spironolactone"
+      ],
+      "searches": [
+        "s22-neomycin"
+      ],
+      "findings": [
+        {
+          "pmid": "525647",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+          "direction": "mixed",
+          "observation": "12 名健康空腹男性隨機口服交叉，spironolactone 100 mg 單用或合併 neomycin sulfate 兩錠各 500 mg。活性代謝物 canrenone 峰值下降、達峰延遲，前四小時尿排泄下降。半衰期、曲線下面積及 48 小時尿排泄無顯著差異。無母藥直接測定，不能據此推斷療效。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "spironolactone_mg": 100.0,
+            "neomycin_sulfate_mg": 1000.0,
+            "plasma_h": 32.0,
+            "urine_h": 48.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "eplerenone",
+        "dapagliflozin"
+      ],
+      "searches": [
+        "s22-eplerenone"
+      ],
+      "findings": [
+        {
+          "pmid": "35440501",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "four-week urinary albumin to creatinine ratio and hyperkalemia on background RAS blockade",
+          "direction": "mixed",
+          "observation": "46 名慢性腎病患者隨機開放交叉，背景為最大耐受的 ACE 抑制劑或 ARB，治療及洗脫期各四週。dapagliflozin 10 mg、eplerenone 50 mg、兩者合併的尿白蛋白肌酸酐比相對基準各降 19.6%、33.7%、53%，為次要終點。高血鉀依次 0、8、2 人，P=0.003 為三組間比較。不能據此推論長期腎臟效益或無高血鉀風險。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 46.0,
+            "dapagliflozin_change_pct": -19.6,
+            "eplerenone_change_pct": -33.7,
+            "combined_change_pct": -53.0,
+            "combined_ci_low_pct": -61.7,
+            "combined_ci_high_pct": -42.4,
+            "dapagliflozin_hyperkalemia": 0.0,
+            "eplerenone_hyperkalemia": 8.0,
+            "combined_hyperkalemia": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "eplerenone",
+        "ramipril"
+      ],
+      "searches": [
+        "s22-eplerenone"
+      ],
+      "findings": [
+        {
+          "pmid": "32998143",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "albuminuria and blood pressure on combination versus each monotherapy",
+          "direction": "decreased",
+          "observation": "75 名第一期高血壓合併第二型糖尿病及微量白蛋白尿患者，單盲隨機三組各 25 人，24 週。合用 eplerenone 50 mg 與 ramipril 10 mg 時尿白蛋白肌酸酐比及收縮壓較兩個單用組下降更多。血鉀、肌酸酐及 eGFR 無顯著組間變化，未確立安全性。",
+          "pathways": [],
+          "measurements": {
+            "n": 75.0,
+            "per_arm": 25.0,
+            "weeks": 24.0,
+            "uacr_p": 0.0001
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "eplerenone",
+        "cinacalcet"
+      ],
+      "searches": [
+        "s22-eplerenone"
+      ],
+      "findings": [
+        {
+          "pmid": "36316798",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "PTH and serum calcium after cinacalcet addition by pretreatment arm",
+          "direction": "no_significant_change",
+          "observation": "原發性副甲狀腺機能亢進患者雙盲隨機平行試驗，前四週分別給 eplerenone、amiloride 或安慰劑，再各加 cinacalcet 兩週。PTH 及血鈣均下降，降幅未見顯著組間差異。限加藥階段，兩種利尿劑分屬不同組。",
+          "pathways": [],
+          "measurements": {
+            "pretreatment_weeks": 4.0,
+            "add_on_weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium gluconate",
+        "verapamil"
+      ],
+      "searches": [
+        "s22-calcium-gluconate"
+      ],
+      "findings": [
+        {
+          "pmid": "3662276",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "systolic pressure and heart rate after calcium pretreatment before IV verapamil",
+          "direction": "mixed",
+          "observation": "多源性心房頻脈連續收案 16 人，前 11 人單用靜脈 verapamil，後 5 人於五分鐘前靜脈給 calcium gluconate 1 g。合用與單用收縮壓分別降 11% 及 27%，差 16 個百分點，95% CI 7 至 27。心率降 27% 及 19%，組間 P=0.29。非隨機先後分組，與口服後補鈣及長期治療分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "pretreated_n": 5.0,
+            "sbp_drop_combination_pct": 11.0,
+            "sbp_drop_control_pct": 27.0,
+            "hr_drop_combination_pct": 27.0,
+            "hr_drop_control_pct": 19.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "enalapril",
+        "potassium chloride"
+      ],
+      "searches": [
+        "s22-potassium-chloride"
+      ],
+      "findings": [
+        {
+          "pmid": "2485263",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "incremental plasma potassium AUC after potassium load during ACE inhibition",
+          "direction": "increased",
+          "observation": "八名原發性高血壓患者在 enalapril 治療前後接受含 32 mmol 氯化鉀的生理食鹽水輸注。與安慰劑比較，治療期間血鉀相對基準增量的曲線下面積較高。醛固酮增幅相近但絕對濃度較低。摘要未報 AUC 幅度，限此負荷試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "kcl_mmol": 32.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lixisenatide",
+        "insulin glargine"
+      ],
+      "searches": [
+        "s22-insulin-glargine"
+      ],
+      "findings": [
+        {
+          "pmid": "31050109",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "two-hour postprandial glucose AUC for fixed combination versus same glargine dose",
+          "direction": "decreased",
+          "observation": "20 名日本第二型糖尿病患者完成隨機開放交叉。單次皮下 insulin glargine 5 U 加 lixisenatide 5 μg 固定複方較 glargine 5 U 單用，兩小時餐後血糖曲線下面積差 −0.76 mmol·h/L，P<0.0001。另有高劑量和安慰劑臂，不混入等量比較。不據此推論分開注射或長期低血糖風險。",
+          "pathways": [],
+          "measurements": {
+            "completers": 20.0,
+            "glargine_units": 5.0,
+            "lixisenatide_ug": 5.0,
+            "ppg_auc_difference_mmol_h_l": -0.76
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tranexamic acid",
+        "aspirin"
+      ],
+      "searches": [
+        "s22-tranexamic-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "12651635",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "sixteen-hour postoperative bleeding on recent aspirin treatment during CABG",
+          "direction": "decreased",
+          "observation": "80 名冠狀動脈繞道術患者均使用 aspirin 至術前一天，心肺繞道前雙盲隨機單次注射 tranexamic acid 30 mg/kg 或安慰劑。術後 16 小時失血量平均 475 對 713 mL，P<0.001。固定近期 aspirin 背景，沒有未用 aspirin 的對照，不能證明交互作用項或血栓安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 80.0,
+            "window_h": 16.0,
+            "blood_loss_ml": 475.0,
+            "control_blood_loss_ml": 713.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "denosumab",
+        "midazolam"
+      ],
+      "searches": [
+        "s22-denosumab"
+      ],
+      "findings": [
+        {
+          "pmid": "25505582",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "midazolam day 16 versus day 1 least squares geometric mean ratios",
+          "direction": "no_significant_change",
+          "observation": "停經後骨質疏鬆女性第 1 與 16 天口服 midazolam 2 mg，第 2 天皮下給 denosumab 60 mg。表 2 合用組 18 人完成，排除一人使用 diltiazem 後 17 人分析。第 16 天對第 1 天最小平方法幾何平均比及 90% CI，AUC0–t 1.02（0.95–1.09）、AUC0–∞ 1.02（0.96–1.09）、峰值 1.04（0.93–1.17）。表 3 另列算術平均，不能相除取代比值。限特定 CYP3A4 探針與族群。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "completed": 18.0,
+            "analyzed": 17.0,
+            "auc_t_ratio": 1.02,
+            "auc_t_low90": 0.95,
+            "auc_t_high90": 1.09,
+            "auc_inf_ratio": 1.02,
+            "auc_inf_low90": 0.96,
+            "auc_inf_high90": 1.09,
+            "cmax_ratio": 1.04,
+            "cmax_low90": 0.93,
+            "cmax_high90": 1.17
+          },
+          "locator": "Table 2 and Table 3"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "furosemide",
+        "mannitol"
+      ],
+      "searches": [
+        "s22-mannitol"
+      ],
+      "findings": [
+        {
+          "pmid": "23237936",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "intraoperative total diuresis with low dose furosemide",
+          "direction": "increased",
+          "observation": "23 名顱內腫瘤手術患者區塊隨機雙盲。mannitol 1 g/kg 合用 furosemide 0.3 mg/kg 相對合用安慰劑，前 90 分鐘尿流率增加，總尿量 2561±611 對 1533±335 mL，P<0.001。血鉀、血鈉及乳酸未見組間差異，不能排除低血容量。",
+          "pathways": [],
+          "measurements": {
+            "n": 23.0,
+            "mannitol_g_kg": 1.0,
+            "furosemide_mg_kg": 0.3,
+            "combined_volume_ml": 2561.0,
+            "control_volume_ml": 1533.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}
