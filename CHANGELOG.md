@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile larger PubMed result pages](docs/atc3.md#t22) against the frozen archive. Isolate incomplete pages, changed reports and equal-count replacements. Separate 641 new PMIDs from 1,141 additions to individual searches.
+
 - [Recover two bisacodyl studies from archived searches](docs/atc3.md#t21b). Evidence 2027.1.1.65 covers 310/459 slots. Separate rectal exposure from oral tablets and retain each transit time reference.
 
 - [Prepare source-bound reading forms](docs/atc3.md#t20) by PMID. Reconcile 92 reports, keep two on hold and retain access attempts for all eleven missing abstracts. Separate trial arms in the only new term match.

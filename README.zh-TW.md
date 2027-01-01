@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[補回被截斷的搜尋頁](docs/atc3.md#t22)。39 頁擴查新增 641 個先前未收的 PMID。通過版本核對後仍須閱讀原始研究，才能計入夥伴。
+
 [區分 bisacodyl 給藥途徑](docs/atc3.md#t21b)。查 `bisacodyl` 與 `misoprostol` 可見灌腸研究。用 `lookup BC256961G0` 對照台灣口服腸溶糖衣錠的限制。
 
 [預填批次閱讀表](docs/atc3.md#t20)。用 `--draft-notes` 將新增 129 筆藥對線索合併成 81 篇，再附上十一個仍差一位夥伴的成分紀錄。判讀及下一步需逐篇填寫。

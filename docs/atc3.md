@@ -3495,3 +3495,18 @@ python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t19b
 python scripts/atc3_product_evidence.py lookup BC256961G0
 python scripts/atc3_product_evidence.py study-delta --batch t21b
 ```
+
+## t22
+
+[39 個先前有上限的查詢](architecture/atc3/t22-extension.json)沿用原式，將 SDK 回傳上限增加到 100。每一頁都找回原來的 PMID，且其題名與摘要均相同。相對各自原頁多出的 PMID 去重後為 1,141 個，其中 500 個已在其他搜尋收件。相對完整舊檔新增 **641** 個。[重新收件](architecture/atc3/t22-receipts.json)合計去重 2,419 篇，[預檢](architecture/atc3/t22-preflight.json)另查歷史版本、出版標記及病例重疊。此步無臨床計分。
+
+從專案根目錄以本機收件重播。前兩個位置參數為基線及新批號，其後為原查詢 ID。只產生收件計畫時移除 `--cache`，另選新批號，交由 PubMed Search MCP 的 `ddi_update.py collect` 收件。要送交預檢時加上 `--receipts`，僅匯出已重現的頁面。
+
+```sh
+d=docs/architecture/atc3
+set -- $(python -c 'import json,sys; print(*json.load(open(sys.argv[1]))["parents"])' "$d/t22-extension.json")
+python scripts/atc3_page_extension.py "$d/sweep-114-t21b.json" t22 "$@" --cache "$PHARMACY_ATC3_CAPTURE_DIR"
+python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t21b.json" "$d/t21b-status.json" "$d/t22-receipts.json" --case-trials --compare-cases
+```
+
+原收件被更動或查詢式不符時停止。新頁有缺筆、警告、原文更版、同數換篇或總數改變時，分開保留該頁指紋及原因，其他完整頁可繼續。原查詢超過 100 篇則[分年重查](#t19-years)。

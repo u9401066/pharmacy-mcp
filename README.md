@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recover capped PubMed pages](docs/atc3.md#t22). Extending 39 searches recovered 641 previously unseen PMIDs. Review the original studies before counting partners.
+
 [Check bisacodyl by study route](docs/atc3.md#t21b). Query `bisacodyl` with `misoprostol` for the rectal experiment. Use `lookup BC256961G0` to see why it cannot establish effects of the Taiwanese oral tablet.
 
 [Prepare a reading batch](docs/atc3.md#t20) with `--draft-notes`. This groups 129 new leads into 81 papers and attaches the prior records for eleven ingredients still one partner short. Each decision requires a source review.
