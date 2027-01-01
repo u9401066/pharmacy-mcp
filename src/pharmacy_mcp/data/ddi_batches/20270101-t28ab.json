@@ -1,0 +1,134 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t28ab",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s82-den": {
+      "query": "(denosumab[ti]) AND (cinacalcet[tiab] OR evocalcet[tiab] OR etelcalcetide[tiab] OR calcimimetic*[tiab] OR romosozumab[tiab] OR teriparatide[tiab]) AND (concomitant[tiab] OR combination[tiab] OR combined[tiab] OR coadminist*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "26144908",
+        "41327832",
+        "23683600",
+        "32588816",
+        "41498097",
+        "41340777",
+        "24517156",
+        "38544922",
+        "30179720",
+        "29691303",
+        "32333877",
+        "31674641",
+        "32790196",
+        "26964731",
+        "31447409",
+        "38107811",
+        "29721807",
+        "28608571",
+        "41924523",
+        "30217118",
+        "33541775",
+        "28624340",
+        "42261419",
+        "27830384",
+        "27250971",
+        "33507574",
+        "42823542",
+        "35370235",
+        "36333954",
+        "27840301",
+        "28286299",
+        "25933031",
+        "39951226",
+        "42761068",
+        "41949681",
+        "25043459",
+        "42235813",
+        "28690911",
+        "39289209",
+        "26900146",
+        "40309441",
+        "27486947",
+        "34993886",
+        "41128757",
+        "38942353",
+        "37944971",
+        "28025616",
+        "38062162"
+      ],
+      "total": 48,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38544922": {
+      "pmid": "38544922",
+      "title": "Romosozumab added to ongoing denosumab in postmenopausal osteoporosis, a prospective observational study.",
+      "year": "2024",
+      "doi": "10.1093/jbmrpl/ziae016",
+      "abstract_sha256": "97e158d967a9691db699edb565d572ae2979386f43bf76c102b3a77b98dfd7d8",
+      "pmcid": "PMC10972672",
+      "xml_sha256": "969d03583aca8918e2429f4e51ccc6e6c90ef05cfe328d92f99629c069323a53"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "romosozumab",
+        "denosumab"
+      ],
+      "searches": [
+        "s82-den"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "romosozumab": "19 人，每月 210 mg，無長期 denosumab 前治療。",
+              "denosumab": "22 人，續用逾兩年，治療中位數三年。"
+            },
+            "combination": "11 人，既往 denosumab 治療中位數四年且發生椎體骨折，加用 romosozumab。",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "38544922",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "six month lumbar bone mineral density versus ongoing denosumab",
+          "direction": "increased",
+          "observation": "合用組腰椎骨密度六個月增幅 7.2%，續用 denosumab 組 1.5%，重複測量組間 P=0.041。單用 romosozumab 組增幅 7.9%。合用組髖部及股骨頸較基線未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 11.0,
+            "denosumab_n": 22.0,
+            "romosozumab_n": 19.0,
+            "month": 6.0,
+            "combined_pct": 7.2,
+            "denosumab_pct": 1.5,
+            "romosozumab_pct": 7.9,
+            "combined_vs_den_p": 0.041
+          },
+          "locator": "Results / Group comparisons / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "denosumab",
+        "romosozumab"
+      ],
+      "pmid": "38544922",
+      "endpoint": "six month lumbar bone mineral density versus ongoing denosumab",
+      "locator": "Results / Group comparisons / p[1]",
+      "source_sha256": "969d03583aca8918e2429f4e51ccc6e6c90ef05cfe328d92f99629c069323a53",
+      "index_drug": "denosumab",
+      "measured_entity": "physiologic_response",
+      "population": "52 名停經後女性，合用組已用 denosumab 超過兩年且發生椎體骨折，60 mg 注射距開始 romosozumab 210 mg 每月一次在三週內。",
+      "limits": "三組非隨機，單用 romosozumab 組無相同治療史。腰椎起始值不平衡。缺因果交互項與骨折效果。"
+    }
+  ]
+}

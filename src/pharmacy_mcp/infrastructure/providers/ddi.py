@@ -1705,6 +1705,14 @@ class DDIEvidenceProvider:
             for study in claim.get("studies", [])
         )
         if component_controls:
+            if any(
+                study.get("component_controls") and study["design"] == "observational"
+                for claim in data["claims"]
+                for study in claim.get("studies", [])
+            ):
+                warnings.append(
+                    "觀察性三組比較，組間基線與既往治療可能不同。不得從組間差推定藥物交互作用。"
+                )
             from pharmacy_mcp.domain.models.ddi import FENOTEROL_DEVICES
 
             if any(

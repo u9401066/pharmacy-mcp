@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Link three original denosumab studies and preserve both unresolved questions](docs/atc3.md#t28b). Report observational arms without assigning a causal direction. Evidence 2027.1.1.69 includes 1,275 publications.
+
 - [Group 58 new directions into 38 reports](docs/atc3.md#t27). Locate tracer, formulation, binding and anatomical mentions while retaining every lead.
 
 - [Check trial timing against archived articles and registry records](docs/atc3.md#t26b). Surface three unresolved comparisons in agent queries and retain four additional publications.

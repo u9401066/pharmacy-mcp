@@ -1,0 +1,1438 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t26b",
+  "inputs": {
+    "sweep-114-t26b.json": "fc067aa1ca255a9f142146c7c4fc6053c3cf1f4bee2b6324271428f8c573d81f",
+    "t26b-status.json": "5a8cdd04e3e8a5815e551760febd17012570599c7097937b348882f855997cf8",
+    "t28-archive.json": "221b75484fe594b0600dc453b58ae30ccd4a29406bffb155dfe97ec2abbc51be"
+  },
+  "current_sha256": {
+    "s33-denosumab-rheum": "b318314f86f4682bbc1ca550c68597684086ba01abe86c4f01edb0dd92e327f3",
+    "s82-den": "b3d483043b837fa833ee972c058ee1e982210279d7361001a908e262ac737abd",
+    "s96-stano": "dc0ac4146717ae825b269a230c55b0c7ef4d2880c4e97fcede346a2417325320"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 3,
+    "historical_searches": 3599,
+    "historical_pages_read": 31,
+    "pmids": 108,
+    "repeated": 108
+  },
+  "actions": {
+    "check_species": 7,
+    "inspect_control_and_endpoint": 7,
+    "quarantine": 1,
+    "read_other": 84,
+    "retrieve_abstract": 9
+  },
+  "records": {
+    "11476107": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e6854a2c450a9e9b621b7718b91598fb158542caafdc448d6e0d29fb7da1f525"
+    },
+    "139671": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe709ebed691fbbdf5a6e286d10943479df7d298da01369ee1168de6b1fb24ed"
+    },
+    "1657503": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cea431ddb7e8c7124e4501c24b8a156fb630b8acf02221e2d8c4ad07ace08166"
+    },
+    "16726297": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t17-stz"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5db8b8a1ce90bcc888433641f43c2f23fb5ca67d0ead6d69effe2875e9b303b4"
+    },
+    "17340812": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t19-stzh"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a4d53705d6713e760a8d527f77ca6b625c1ef101b7e55c76142f592335d6ee70"
+    },
+    "17765757": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7031d0bd05e5ba2ff8cf2408f9d5d0c26650db95fd78a591d5c211f7b4939486"
+    },
+    "1837614": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t01-st"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31da44691efd95a11d4d6cad8c04bf11e7784abdc130ee3e917b3fbc30fbcaba"
+    },
+    "18438830": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "74bad3c98790deea25e5bc4be7786fba1323a5c39929452fe9ff87a61a3fdc78"
+    },
+    "18700104": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "20eaf60a0323366dc710569b0453352c0cb6933600cc64a310c4dd8ae44d4f77"
+    },
+    "2018441": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t01-st"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "862acca97c4c546bf0144dc755712a23ef4b6fecefad1d4a250ed1682a61eaf9"
+    },
+    "20218001": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t01-st",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f03fc4a947a1aa3fec55ab956ccecd8d43c06a8e02f32d1c30e86605070d8679"
+    },
+    "20391509": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bdc027bceae6dd5dd0e4707ca78467c79f3c35bd284e07f44ce9c817cab8b176"
+    },
+    "20391513": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc9bc641938e6d44b87ed910bb5009ed02c5c86ef3cdec0b9fc5d0501b30e3c9"
+    },
+    "23624757": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s94-sta"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "37cac9c4e1eaf010b224057e2d9575672465179d1e5bb2d2e48b860cba4a2f00"
+    },
+    "23683600": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0f016aa204ddf4c7e2a1adf0d303cfd02c8438e34d7804c9f37034dc542700d"
+    },
+    "24517156": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-kin",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "t01-den",
+        "t15-bone",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0bd1bccac43b30463d7576939b8080ed8d2d7d9784eef96af22a0a21460c0c30"
+    },
+    "24639803": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t17-stz"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c09945d9d4eafbcd42f8f24a2f7e9898633cedfb1e56b0cc7373f9f307e6addb"
+    },
+    "25043459": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s33-denosumab-anabolic",
+        "s90-deno-human",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc53cd18e172dd39f275c428ded9c809830d3e66283d2255b74585bb5bb6d9ea"
+    },
+    "25652757": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d63d3c9f015df738313d89ac1f795c6f5448d5e834dac791d9418a8510bdd4d"
+    },
+    "25824243": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t13-stza",
+        "t17-stz",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23205fbd77583dfcee705c68b85968b739c17f3d14c68d903a21087fc8e49eb1"
+    },
+    "25933031": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-teriparatide",
+        "s25-denosumab-challenge",
+        "s25-denosumab-combo",
+        "s53-deno-1",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "531e0dfc0853dcf10cceebf07db78f5906e79b238e566e0e8eca1623aa081c5d"
+    },
+    "26144908": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-kin",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "178d2bc50cc0ca4957649c7e35cf34ba40bad81d9b257a9aa9983eee8b3c2024"
+    },
+    "26174462": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ddf5ac2076ec9d6d01e305125f5629bb806dcbadbea0fc26588c5e43144f3d36"
+    },
+    "26585988": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca84fab71c77119c435c4336698ea270cdd246219ef41f8aa7a1d26437a33215"
+    },
+    "26900146": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e405590f1f212c0fd5ae7b3a8aca66e168624ab28b59a138d14b32bae1c0e26"
+    },
+    "26964731": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s90-deno-human",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "621b09576423cb8ad595077e2084a28da624981a1b43a41d36dfdfcb56bd3d80"
+    },
+    "2723028": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "963b1aee1f247278138317243e9328b209ab1c116606f700e7d9847502a62ac5"
+    },
+    "27250971": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic",
+        "s53-deno-1",
+        "s96-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4421575c2fb32157ada62e3442bd7b3545940a5b3710e6e144c5fab3f49de5fd"
+    },
+    "27338779": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "27486947": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "27830384": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s96-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "80cc85af85afd367f7829612dc595031bd6d7b379ba726d37b5e5ce1a9f5ca16"
+    },
+    "27840301": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31ebef4f1b6c76f7b95b07abe7ef4ae9987b9215dc0f3fe44433fa30f607f9e4"
+    },
+    "28025616": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "28286299": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "s33-denosumab-anti",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a2726f4d6cd5650dabb4ce0ea4b7a0850cb1060209c1f329dcd8ed3b98dfd8b"
+    },
+    "28608571": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bfe73a25cbb0aa0e3720e199234eb10aa21ad889ac1edeaa88c7d41759d4b699"
+    },
+    "28624340": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e351697de7b26db23f69fc8a00043d99a999749d83dbff1b6d80fe306e407e6"
+    },
+    "28690911": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2be0c96d7bf035b43782f63f9163654e9231977b14159762e47813fb0d1d5b69"
+    },
+    "2915439": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t17-stz"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ebe02ae27742797072c633aa4eed3f34bf06a498ee57a82d5c589b150884a77"
+    },
+    "29574517": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1455d38cc80b80d11f609a000435abf4e6dcc4de80bdb2d6d1ca293bb73fc409"
+    },
+    "29691303": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4e26dbf01b01e42f761470c6e5839591f247c9d06b9fddf6af1860e2b3d7021f"
+    },
+    "29721807": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s96-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a92f943815f48c54ca527fd731c0e6da824039c198b30b27f800b51f51dc7aee"
+    },
+    "30179720": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e7e6e79b4d4c1f48e9407693fb290a5c793c4190790c80611add06546178383"
+    },
+    "30217118": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ec784809d923eff6823236e4b896ca6544eb3f1338a1faa11bd1a57bb395654"
+    },
+    "30602032": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5f0be674c225d39b2262bd5200090b627ffec47934f31e3c06be045e067b1066"
+    },
+    "31242816": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t13-stza",
+        "t17-stz",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ca13ae017a8cae6b4027fc549976975bb579928bb6e0b14af1d2cae2d459b77"
+    },
+    "31447409": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "09bcfd9a336ad2938143eca983f9f5a66ca11e43e4a551326be62007be8667bc"
+    },
+    "31674641": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s47-deno-safety",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c945aae2e823240a4339a2a63984fd8605647ceafe0ebde27de15aa760efdef"
+    },
+    "32333877": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s47-deno-safety",
+        "s90-deno-human",
+        "s96-den"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7792ed894ae9bae9cce1a7c2dc31db7dd7a741c0f8912c00f0294dd7c4b9a5b5"
+    },
+    "32588816": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08a7ed4cd6e6c2b04c5904682855a96e7b16c1c2d6647d80cc50cb5fd4837cf5"
+    },
+    "32732353": {
+      "current": [
+        "s33-denosumab-rheum"
+      ],
+      "previous": [
+        "s20-denosumab",
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5bfbd847682584f1b3d8f0ede99334f4c95ece8a2fc8648c5d3df644d772cc09"
+    },
+    "32790196": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s47-deno-safety",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9af84363ad678507fdf639a9f17ef81e115e62151451a4ddb4d69d7f23dd7504"
+    },
+    "3333017": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc6ba7c8c9d336689a4691511eee0bc1dc21de40bbce540d53467e6535779ba7"
+    },
+    "33507574": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-teriparatide-pk",
+        "s25-denosumab-combo",
+        "s33-denosumab-anti",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6dc51c435da20a82b9abfef464f48b61090969e6b1767dbc4096abce4add7512"
+    },
+    "33537353": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t19-stzh"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "retracted",
+        "prior_alert"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "33541775": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fbd9c29ef2a7b2c4d0f6b80ff0d45d3bed4059d6fb81e325b8eb38ccf85586b3"
+    },
+    "33646527": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f2d922a86ad39f0c06fec871e63c51d8d0628146104455ec501e926130022b3"
+    },
+    "33837816": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t19-epoy4",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41a546f9c84d7675dfaea02a7ec327f3bd69c9e466e9aab9e2c85e7807ecd582"
+    },
+    "34124083": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t17-stz",
+        "t19-stzh"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "321f0773c8d8da837fdf9984c2cf2d985333be5ab742cd5e21e3df7831519e49"
+    },
+    "34177807": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t13-stza",
+        "t17-stz",
+        "t19-stzh"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "434d707be1b5733fe113964609cfeb6334a61e52456072cbdb6066c104eea452"
+    },
+    "3488854": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea81295a9e95862cfc940466f552ed5f785afe165a6f1521ed6935328dc9b76a"
+    },
+    "34993886": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2612e33f98dc630b353b58c13fe6703ef40b6b43646af95d8916d6b32da2b079"
+    },
+    "3517926": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t01-st",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e89b4fa2f6c5dda86315e46ca6744c84260eb9864d7d89635c2d68879854aea4"
+    },
+    "35370235": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "212d799f5567f694b55500a91519d67eec878218efe0c5126a2b9617e986bc95"
+    },
+    "3590078": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s53-ch-12",
+        "s94-sta",
+        "s98-stano",
+        "t01-st",
+        "t13-stz",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "48cb3ea2d776476335f7b8497b11afd570f5e224ed5497ccce4032eceecfb850"
+    },
+    "36333954": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-teriparatide-pk",
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a32b5814642370b6df7a374f5e74191a57d38dbdba956dab0aeed192299016b0"
+    },
+    "3693762": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "193fb587f55ec839210253eb9cf73bd6680ba8eb67f43e0a695da1e6dc51dda1"
+    },
+    "37944971": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9327dc703fb7d40da561611d291ff0ed0662ae5281057b1ab37cc959272e00e5"
+    },
+    "38062162": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2baad3141e9877658c3810f1ba98a1f1e4551c6925061125923924641a51623a"
+    },
+    "38074827": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s94-sta",
+        "t17-stz",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "937b6df9539bb2022019014cca27a6da17a812af000ba789c48bc5dda7f01611"
+    },
+    "38107811": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a762e979860f1fb5bdecb56ac25188dce0d105d8f22f3eb76c25bd2ed946712"
+    },
+    "38544922": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s96-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "97e158d967a9691db699edb565d572ae2979386f43bf76c102b3a77b98dfd7d8"
+    },
+    "3873118": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t01-st",
+        "t13-stz"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e656a5427a4808cec6fc831d9254bef9c6d66879a5a62979b436ebbeb1b7736"
+    },
+    "38731355": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0dd99c788ae035ec445c663102d4dbe6c5b26904f4df908d1c2d247555ecb1a4"
+    },
+    "38942353": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s96-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4171189da07c0597adb0821a4fc52f7130c84418554b24cd19fe9f4bf193a9b7"
+    },
+    "3911479": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23b5de160681b3c8649263ab4cd615574acca281f05e9aa1162e080e37e1e07f"
+    },
+    "39289209": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s33-denosumab-anabolic",
+        "s90-deno-human",
+        "s96-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e803f8c2bdff04975c4fca0c9b40402335fffc186cdeb56f436847b9fa3e6f85"
+    },
+    "3931287": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t13-stz",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e182dc91fc682bb0138cab9a2bf65fd282a65300045721650fd4736a9562314b"
+    },
+    "3983908": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t01-st"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a533febcef9fcd1fb421fe4688fbb059f82df8ccf31253013683563654ee783c"
+    },
+    "39951226": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s96-den"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b769c9cb62c7324c28aaf0aa07ab3ad625bb8cf392be58df794a245d370a364d"
+    },
+    "4003344": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t01-st",
+        "t13-stz",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8fd6de135a4cb8f0956052ebc093f763f1b883253aa79c983ba33189bec33671"
+    },
+    "40040852": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "05630c0ead2a2309a2e3a1c7815fbbe5e8883fe4f041c9152bba7ddcc75d3757"
+    },
+    "40309441": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6cb5f04bac9a080d185f2b7b9b7ca72b75bbe8b6e80421e105c16487c64035be"
+    },
+    "4076841": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t01-st",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ee25cb04f1b2d7bb9c39d5f6ca5e2052e292b7ec7c1c0d4baa567f5ac894aa96"
+    },
+    "40909442": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5a91d89512f279a617b4a9a9be6c04d9811b32d8450744ea8bc86796547a4665"
+    },
+    "40936140": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t01-st",
+        "t13-stza",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f35701a7edb7803869bb4458c1163ee7fc465057ffe603aff2f7d6fe7eabbca3"
+    },
+    "41128757": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6746f4e9941c39265e6e180c3e1697fa45fe7ddcde0a19c5ea9eeda962fe4cef"
+    },
+    "41327832": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s22-denosumab",
+        "s23-denosumab-pth",
+        "s25-denosumab-combo",
+        "s96-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90698ef655591a32754d16edb2f14236c53fbc99fa36bb62371c5289dfca2a89"
+    },
+    "41340777": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "t01-den"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0bc3a5b31f9f6144ae3573a324ef275b025d34255dcc5e548461bfd4fa27190"
+    },
+    "4139068": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t01-st"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "41498097": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s96-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f916f2435c30c4f182b5ce93c17f2a43df406bb1e456bc620189e5918f474469"
+    },
+    "41924523": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s22-denosumab",
+        "s47-deno-kin",
+        "s53-deno-1",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9ce08c63577a5b58e8dad8c6945f08b55600ce30bc007461efc263e7f8e6507"
+    },
+    "41949681": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s22-denosumab",
+        "s96-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "27439533d026f769e7ef6b71d1074a64cebeeac3091399fa3efa423da269a25d"
+    },
+    "42235813": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "s53-deno-1",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf23c5b0eeb889bdd037ec1e423547dda5b28d908a09ba9a8f71f00d0cbc52fa"
+    },
+    "42261419": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0162fb2390bf57b81db386f44c03ac4f9567510efd3ab99ab22f34067bba095"
+    },
+    "42761068": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s23-denosumab-pth",
+        "s25-denosumab-combo",
+        "s96-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5b1e55bd5417fe33f83a9a48625bd8c69e79e0489e22eaae954e332bd543d28b"
+    },
+    "42823542": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic",
+        "s90-deno-human",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9280546cd9f8811af387e5d9dec0cae31487db2f74bc67b21d331dc3858fef6"
+    },
+    "43134731": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t19-stzh"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "401155906d7e3eac6a7c1075b89aa733c51965d843518c69c3ca3633f53d90f1"
+    },
+    "5146185": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6152419": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t13-stza"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6341772": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "926f5cc0bc0acef55e6edc5513cea930d44b770dabb0f8b88a72743c8f97c685"
+    },
+    "6437007": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e37e434bd6cd46474c9d209f5db45eea2ebe5811faa5131103a9586c9ef5e007"
+    },
+    "6546815": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s53-ch-12",
+        "s94-sta",
+        "t13-stz",
+        "t13-stza",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e03422688218cddadaa4891162b5fd8d42f2e29422df0e99ca5ebb357ac5a63"
+    },
+    "6547787": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6685353": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6740547": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t01-st",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "644177a98b044847f676325f77c3245a75620731c9871e94eea1b7966df6466d"
+    },
+    "6790595": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "s98-stano",
+        "t01-st",
+        "t17-stz",
+        "t19-stzh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12f6dcc480de4b42b417001800d30f07d34c696fbb368a03fe10c6c9e090401a"
+    },
+    "7199120": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "8425973": {
+      "current": [
+        "s96-stano"
+      ],
+      "previous": [
+        "t01-st"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "60f13ea3c3b787748e6496403cd94dcac28d4e9e7d6356ad64e3805a97c24296"
+    }
+  }
+}

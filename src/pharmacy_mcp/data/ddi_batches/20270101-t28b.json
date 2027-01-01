@@ -1,0 +1,85 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t28b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s33-denosumab-rheum": {
+      "query": "denosumab[ti] AND methotrexate[tiab] AND (placebo[tiab] OR erosion*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "30602032",
+        "20391509",
+        "32732353",
+        "26585988",
+        "27338779",
+        "29574517",
+        "18438830",
+        "20391513"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "26585988": {
+      "pmid": "26585988",
+      "title": "Effect of denosumab on Japanese patients with rheumatoid arthritis: a dose-response study of AMG 162 (Denosumab) in patients with RheumatoId arthritis on methotrexate to Validate inhibitory effect on bone Erosion (DRIVE)-a 12-month, multicentre, randomised, double-blind, placebo-controlled, phase II clinical trial.",
+      "year": "2016",
+      "doi": "10.1136/annrheumdis-2015-208052",
+      "abstract_sha256": "ca84fab71c77119c435c4336698ea270cdd246219ef41f8aa7a1d26437a33215",
+      "pmcid": "PMC4893103",
+      "xml_sha256": "dc5aa4c408380f90bab8c7d7c7d4fe356ecf2efc5de83f75023708c6942e2840"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "denosumab",
+        "methotrexate"
+      ],
+      "searches": [
+        "s33-denosumab-rheum"
+      ],
+      "findings": [
+        {
+          "pmid": "26585988",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "modified Sharp erosion score change from baseline at month twelve",
+          "direction": "decreased",
+          "observation": "日本第二期研究隨機分派 350 人。安慰劑與 denosumab 60 mg 每六、三、二個月組的十二月骨侵蝕分數平均變化分別為 0.99、0.27、0.14、0.09。對安慰劑 P=0.0082、0.0036、<0.0001。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 350.0,
+            "month": 12.0,
+            "denosumab_mg": 60.0,
+            "placebo_change": 0.99,
+            "q6m_change": 0.27,
+            "q3m_change": 0.14,
+            "q2m_change": 0.09
+          },
+          "locator": "Results / Efficacy / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "denosumab",
+        "methotrexate"
+      ],
+      "pmid": "26585988",
+      "endpoint": "modified Sharp erosion score change from baseline at month twelve",
+      "locator": "Results / Efficacy / p[1]",
+      "source_sha256": "dc5aa4c408380f90bab8c7d7c7d4fe356ecf2efc5de83f75023708c6942e2840",
+      "index_drug": "methotrexate",
+      "measured_entity": "physiologic_response",
+      "population": "類風濕性關節炎，原則上續用 methotrexate，允許調整每週 6–16 mg，並補鈣和維生素 D。",
+      "limits": "RANKL 抑制背景不代表 methotrexate 暴露改變。缺少無 methotrexate 組，不能隔離藥物交互作用或推定協同。"
+    }
+  ]
+}

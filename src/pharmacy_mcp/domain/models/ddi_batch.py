@@ -941,7 +941,21 @@ class EvidenceBatch(StrictRecord):
                         raise ValueError("Unbound isobolographic comparison")
                 if f.component_controls and (
                     set(f.component_controls.monotherapy) != {a, b}
-                    or f.design not in {"randomized_trial", "human_pd"}
+                    or f.design not in {"randomized_trial", "human_pd", "observational"}
+                    or (
+                        f.design == "observational"
+                        and (
+                            f.component_controls.dose_basis != "not_verified"
+                            or not any(
+                                condition.pmid == f.pmid
+                                and set(condition.pair) == {a, b}
+                                and condition.endpoint == f.endpoint
+                                and condition.locator == f.locator
+                                and condition.measured_entity == "physiologic_response"
+                                for condition in self.conditions
+                            )
+                        )
+                    )
                     or f.relation not in {"primary_source", "supporting_endpoint"}
                     or f.pathways
                     or f.matched_monotherapy_mg

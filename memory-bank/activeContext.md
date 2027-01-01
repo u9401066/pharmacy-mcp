@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t28b
+
+[三個終點](../docs/atc3.md#t28b)有三份全文。下輪以 t28b sweep、status、triage、progress、product 及 t28baudit 接續。跨批審讀從 t26b 及 t27-screen 起算，詞彙從 t23-terms 起算。t28-methods 的檢索基準為 t26b，補查 85 個新候選須用同一版核對。
+
 ## 2027-01-01 t27
 
 [逐篇審讀](../docs/atc3.md#t27)已涵蓋 t22b 至 t26b。下輪以 t26b、t27-screen 起算，詞彙差異仍以 t23-terms 起算。先查 denosumab 新文與舊 CTX 差異，不能由骨密度解除。

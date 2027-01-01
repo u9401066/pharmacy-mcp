@@ -178,3 +178,28 @@ def test_t26_method_search_preserves_the_full_selection():
             == report
         )
         assert M["reconcile"](cache, report, chosen, receipts, gate) == checked
+
+
+def test_t28_method_hits_reuse_exact_archived_sources_without_direct_credit():
+    read = M["read"]
+    report = read(D / "t28-methods.json")
+    assert not report["credit"] and len(report["records"]) == 128
+    assert sum(r["action"] == "run_preflight" for r in report["records"].values()) == 43
+    gate = read(D / "t28-archive-preflight.json")
+    for pid in ["38544922", "26585988", "28690911"]:
+        row = gate["records"][pid]
+        assert not row["holds"] and row["current"]
+        assert set(row["current"]) <= report["records"][pid]["receipts"].keys()
+    evidence = read(D / "progress-114-t28b.json")["evidence"]["DENOSUMAB"]
+    assert evidence["after"] == {"midazolam": ["25505582"]}
+    assert "28690911" in evidence["held"]["teriparatide"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["join"](
+                cache,
+                D / "sweep-114-t26b.json",
+                [cache / name for name in report["queries"]],
+            )
+            == report
+        )

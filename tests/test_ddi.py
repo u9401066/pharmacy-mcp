@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t26b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t28b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1346 and result["counts"] == {"endpoint": 9, "signal": 75}
+    assert result["pairs"] == 1348 and result["counts"] == {"endpoint": 9, "signal": 75}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5242,3 +5242,48 @@ async def test_t26_agent_queries_keep_trial_discrepancies():
         assert result.status == "partial" and page["uncertainty"] == "unresolved"
         assert set(page["research"]) == pmids
         assert any(cue in msg for msg in result.warnings)
+
+
+@pytest.mark.asyncio
+async def test_denosumab_study_designs_stay_separate():
+    harness = PharmacyHarness()
+    for partner, pmid in [
+        ("romosozumab", "38544922"),
+        ("methotrexate", "26585988"),
+        ("teriparatide", "28690911"),
+    ]:
+        result = await harness.query(
+            "denosumab", intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and pmid in page["research"]
+        claim = next(
+            c for c in page["claims"] if any(f["pmid"] == pmid for f in c["studies"])
+        )
+        if partner == "teriparatide":
+            assert {"25933031", "27250971", "23683600"} <= page["research"].keys()
+            assert page["uncertainty"] == "unresolved"
+            assert {s["kind"] for s in claim["signals"]} == {
+                "source_discrepancy",
+                "context_difference",
+            }
+            continue
+        assert claim["joint_response"] and "affected" not in claim
+        if partner == "methotrexate":
+            assert page["resolution"] == "add_on_only"
+        else:
+            assert claim["studies"][0]["design"] == "observational"
+            assert any("觀察性三組" in msg for msg in result.warnings)
+
+
+def test_observational_controls_need_bound_conditions_and_no_dose_assumption():
+    for key in ("conditions", "dose_basis"):
+        doc = json.loads(read_batch("ddi_batches/20270101-t28ab.json"))
+        if key == "conditions":
+            doc[key] = []
+        else:
+            doc["decisions"][0]["findings"][0]["component_controls"][key] = (
+                "redistributed"
+            )
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(doc)

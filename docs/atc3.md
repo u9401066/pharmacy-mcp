@@ -3627,3 +3627,17 @@ d=docs/architecture/atc3
 python scripts/atc3_reading_batch.py "$d/sweep-114-t22b.json" "$d/sweep-114-t26b.json" "$d/t27-changes.json" "$PHARMACY_ATC3_CAPTURE_DIR" --assay-roles "$d/t27-plan-preflight.json" --viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context --progress "$d/progress-114-t22b.json" "$d/progress-114-t26b.json"
 python scripts/atc3_reading_review.py "$d/triage-114-t26b.json" --cache "$PHARMACY_ATC3_CAPTURE_DIR" --changes "$d/t27-changes.json" --preflight "$d/t27-follow-preflight.json" --notes "$d/t27-notes.json"
 ```
+
+## t28b
+
+[459 席](architecture/atc3/progress-114-t28b.json)由基線 10 席達三位直接夥伴，至本批 312 席（67.97%），距 414 席差 102 席。與 t26b 相同。至少一位 332 席。未滿三位的 [147 席](architecture/atc3/triage-114-t28b.json)有 11 席差一位、9 席差兩位、127 席差三位。高風險另列 10/10。圖譜 [1,348 個配對](architecture/audits/ddi-20270101-t28b.json)，[出版資訊](architecture/atc3/t28b-status.json) 1,275/1,275，當次無警示。仍須追查後續更正。[75 組訊號和九項終點](architecture/audits/ddi-20270101-actions-t28b.json)依配對計數，同對可有多個待解問題。
+
+用 `query_pharmacy` 輸入 `{"intent":"interaction","query":"denosumab","context":{"partner":"romosozumab"}}`，再換下列夥伴。三種查詢均回傳 `partial`。Denosumab 目前只有 midazolam 計入直接夥伴。
+
+| 夥伴與原文 | 試驗條件和結果 | 停止條件 |
+| --- | --- | --- |
+| [romosozumab](https://pmc.ncbi.nlm.nih.gov/articles/PMC10972672/) | 52 名停經後女性。合用 11 人、續用 denosumab 22 人、單用 romosozumab 19 人。六個月腰椎骨密度增幅 7.2%、1.5%、7.9%。前兩組比較 P=0.041。 | 觀察性分組。合用組有既往椎體骨折，基線及治療史不平衡。只回傳共同反應，不能推論因果方向。 |
+| [methotrexate](https://pmc.ncbi.nlm.nih.gov/articles/PMC4893103/) | 類風濕性關節炎隨機加藥。背景劑量可調。十二個月骨侵蝕分數變化在安慰劑及每六、三、二個月給藥組為 0.99、0.27、0.14、0.09。 | 缺無 methotrexate 組，保留 `add_on_only`。未測得該藥暴露變化。 |
+| [teriparatide](https://pmc.ncbi.nlm.nih.gov/articles/PMC5494185/) | 二十四個月合用與單用 denosumab 腰椎骨密度增幅 17.2% 與 9.6%。髖部組間差未達顯著。 | 摘要稱隨機分派 30 人，方法段從 39 人排除六人資料不足及三名男性。追分派與排除時序。保留[急性和長期 CTX 差異](#s14b-聯合療效與交互作用)，不能由骨密度推知骨折率。 |
+
+[六組方法段檢索](architecture/atc3/t28-methods.json)共 128 篇，43 篇命中舊收件，85 篇待取得 PubMed 收件。上述三篇均已[核對原頁版本](architecture/atc3/t28-archive-preflight.json)。另查 [43134731](https://pmc.ncbi.nlm.nih.gov/articles/PMC13830830/) 的 stanozolol 與 avatrombopag，作者明列無對照組。保留為缺證，續查同期比較。
