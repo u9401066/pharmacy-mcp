@@ -3839,3 +3839,21 @@ PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t37b.json"
 [兩篇均已取回](architecture/atc3/t42-preflight.json)。t38 的 t33 命令移除 `--reading-pages` 並改用 t42-t33-notes.json。另以 t40b 的九份檢索檔與 sweep-114-t41b.json 取代原始輸入，僅加 `--archive-preflight "$d/t42-preflight.json" --source-notes "$d/t42-archive-notes.json"`，重播[消融研究](architecture/atc3/t42-archive-sources.json)。兩批皆保留舊結果。
 
 [固定分母](architecture/atc3/progress-114-t42b.json)從 10 到 313/459（68.19%），距 414 差 101。高風險仍 10/10。[來源收件](architecture/atc3/t42b-status.json)為 1,284/1,284，1,355 對。[待查](architecture/audits/ddi-20270101-actions-t42b.json)有 79 組訊號及九項終點。
+
+## t43
+
+以[人工核讀計畫](architecture/atc3/t43-plan.json)指定獨立兩組的反應終點、先後順序與分析分母。[核算](architecture/atc3/t43-audit.json)核對原收件及摘要雜湊、數字位置及印刷精度。雙側 Fisher 精確檢定固定邊際，累加機率不大於觀測表的所有表格。0.05 僅用於標記待查。此處未重建校正模型或原始統計計畫，結果不得替代作者報告或當成藥品交互作用證據。
+
+| PMID | 摘要反應分母 | 核算及下一步 |
+|---|---|---|
+| [22574377](https://pubmed.ncbi.nlm.nih.gov/22574377/) | Yimusake 18/32、加 trazodone hydrochloride 25/36 | 作者報告 P<0.05，二元計數核算 P≈0.318。查原表、反應等級與校正方法，缺單用 trazodone 組。 |
+| [1799473](https://pubmed.ncbi.nlm.nih.gov/1799473/) | chlorambucil 42/59、加 interferon alfa-2b 27/49 | P≈0.108，摘要列未達顯著。124 人隨機、108 人可評估。緩解期間另有 P=0.02。 |
+| [17107904](https://pubmed.ncbi.nlm.nih.gov/17107904/) | 三藥 87/91、兩藥 86/92 | P≈0.747。原報告未列整體反應率的 P 值，治療失敗時間 P=0.03 不可移用。 |
+| [30650266](https://pubmed.ncbi.nlm.nih.gov/30650266/) | fusidic acid 組分隔符損壞 | 停止計算。回查原表，不以百分比猜測。 |
+
+```bash
+d=docs/architecture/atc3
+python scripts/atc3_response_audit.py .cache/atc3 "$d/t43-preflight.json" "$d/t43-plan.json"
+```
+
+只支援兩組明列反應人數與百分比的特定摘要格式。交叉、配對、僅百分比或無法定位時停止。臨床與產品結論維持待查。與 t42b 的 79 組圖譜訊號分開追蹤。

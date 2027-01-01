@@ -1,0 +1,43 @@
+{
+  "22574377": {
+    "receipt": "t19-tra2",
+    "design": "independent_parallel_response",
+    "format": "control_response",
+    "endpoint": "四週反應",
+    "arms": ["Yimusake", "Yimusake + trazodone hydrochloride"],
+    "analyzed_n": 68,
+    "reported": "lt_0.05",
+    "limit": "未核原文檢定方法、反應定義或產品組成。加藥設計缺 trazodone 單用。",
+    "next_step": "取原表與統計計畫，核對作者比較的是二元反應、等級或校正結果。"
+  },
+  "1799473": {
+    "receipt": "t25-s90-chl-3-1",
+    "design": "independent_parallel_response",
+    "format": "ratios",
+    "endpoint": "初步報告的完全或良好部分緩解",
+    "arms": ["chlorambucil", "chlorambucil + interferon alfa-2b"],
+    "analyzed_n": 108,
+    "reported": "NS",
+    "limit": "124 人隨機，僅 108 人可評估。緩解期間 P=0.02 屬另一終點。",
+    "next_step": "查最終報告及第二次隨機維持治療分母。"
+  },
+  "17107904": {
+    "receipt": "t25-s90-chl-3-2",
+    "design": "independent_parallel_response",
+    "format": "ratios",
+    "endpoint": "整體反應率",
+    "arms": ["chlorambucil + idarubicin + dexamethasone", "chlorambucil + dexamethasone"],
+    "analyzed_n": 183,
+    "reported": "not_reported",
+    "limit": "200 人隨機，183 人有反應分母。治療失敗時間 P=0.03 不可套用到整體反應率。",
+    "next_step": "核對原表分母、隨機維持治療及排除原因，勿把三藥策略拆成藥對。"
+  },
+  "30650266": {
+    "receipt": "s88-fus",
+    "design": "stop",
+    "marker": "25)39)",
+    "endpoint": "痤瘡單療組總有效率",
+    "limit": "摘要計數分隔損壞，另按嚴重度決定是否加 minocycline。",
+    "next_step": "取得原表核實分母及分層，不由百分比反推人數。"
+  }
+}

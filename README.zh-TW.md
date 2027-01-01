@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對摘要的反應人數](docs/atc3.md#t43)。並列作者敘述與獨立雙側 Fisher 檢定，分母損壞時停止。
+
 [分辨自發痛與觸誘發痛面積](docs/atc3.md#t42b)。查 `ivabradine` 與 `capsaicin`。指定鹽酸鹽時只提供研究線索。
 
 [核對 QTc 分母與肌紅蛋白終點](docs/atc3.md#t41b)。區分 20 分鐘升幅及 30 分鐘濃度。

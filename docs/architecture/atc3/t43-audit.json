@@ -1,0 +1,115 @@
+{
+  "scope": "response_count_check_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t42b",
+  "records": {
+    "17107904": {
+      "receipt": "t25-s90-chl-3-2",
+      "abstract_sha256": "2896ae431978cc2b7783c333024e433e463cf2e22dfddbf78b7f9f6c2b6da345",
+      "endpoint": "整體反應率",
+      "limit": "200 人隨機，183 人有反應分母。治療失敗時間 P=0.03 不可套用到整體反應率。",
+      "next_step": "核對原表分母、隨機維持治療及排除原因，勿把三藥策略拆成藥對。",
+      "arms": [
+        {
+          "label": "chlorambucil + idarubicin + dexamethasone",
+          "events": 87,
+          "n": 91,
+          "percent": "96"
+        },
+        {
+          "label": "chlorambucil + dexamethasone",
+          "events": 86,
+          "n": 92,
+          "percent": "93"
+        }
+      ],
+      "spans": [
+        [
+          528,
+          539
+        ],
+        [
+          543,
+          554
+        ]
+      ],
+      "reported": "not_reported",
+      "fisher_two_sided": 0.746953136,
+      "review": "no_numeric_claim"
+    },
+    "1799473": {
+      "receipt": "t25-s90-chl-3-1",
+      "abstract_sha256": "227e97fd05f2fa9f8e93a64921e4dde5205047756b106bc55ddfe9ac85145fe5",
+      "endpoint": "初步報告的完全或良好部分緩解",
+      "limit": "124 人隨機，僅 108 人可評估。緩解期間 P=0.02 屬另一終點。",
+      "next_step": "查最終報告及第二次隨機維持治療分母。",
+      "arms": [
+        {
+          "label": "chlorambucil",
+          "events": 42,
+          "n": 59,
+          "percent": "71"
+        },
+        {
+          "label": "chlorambucil + interferon alfa-2b",
+          "events": 27,
+          "n": 49,
+          "percent": "55"
+        }
+      ],
+      "spans": [
+        [
+          527,
+          538
+        ],
+        [
+          584,
+          595
+        ]
+      ],
+      "reported": "NS",
+      "fisher_two_sided": 0.107970099,
+      "review": "same_side_at_0.05"
+    },
+    "22574377": {
+      "receipt": "t19-tra2",
+      "abstract_sha256": "445c66e31e63442618b5dba5c1ddb103e904def948307bccf285222ad7afb5dd",
+      "endpoint": "四週反應",
+      "limit": "未核原文檢定方法、反應定義或產品組成。加藥設計缺 trazodone 單用。",
+      "next_step": "取原表與統計計畫，核對作者比較的是二元反應、等級或校正結果。",
+      "arms": [
+        {
+          "label": "Yimusake",
+          "events": 18,
+          "n": 32,
+          "percent": "56.25"
+        },
+        {
+          "label": "Yimusake + trazodone hydrochloride",
+          "events": 25,
+          "n": 36,
+          "percent": "69.44"
+        }
+      ],
+      "spans": [
+        [
+          211,
+          595
+        ]
+      ],
+      "reported": "lt_0.05",
+      "fisher_two_sided": 0.317740773,
+      "review": "check_analysis"
+    },
+    "30650266": {
+      "receipt": "s88-fus",
+      "abstract_sha256": "9a0a316b4883a17d82c7f08bf1a5892d504365940487c8716458385d0f586c6a",
+      "endpoint": "痤瘡單療組總有效率",
+      "limit": "摘要計數分隔損壞，另按嚴重度決定是否加 minocycline。",
+      "next_step": "取得原表核實分母及分層，不由百分比反推人數。",
+      "review": "hold",
+      "marker_offset": 1278
+    }
+  }
+}

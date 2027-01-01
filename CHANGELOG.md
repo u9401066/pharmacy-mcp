@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Audit four independent-arm reports](docs/atc3.md#t43). Flag the trazodone response discrepancy, retain the original claim and block malformed counts.
+
 - [Keep ivabradine challenge endpoints separate and retain two radioiodine observations](docs/atc3.md#t42b). Evidence 2027.1.1.74 includes 1,284 publications.
 
 - [Reconcile separately stored JATS tables and keep QTc discrepancies open](docs/atc3.md#t41b). Trace another dantrolene trial without double counting suxamethonium. Evidence 2027.1.1.73 includes 1,282 publications.

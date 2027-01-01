@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recheck published response counts](docs/atc3.md#t43). Keep the paper’s claim alongside a separate two-sided Fisher test. Stop on damaged denominators.
+
 [Compare primary pain scores with secondary allodynia area](docs/atc3.md#t42b). Query `ivabradine` and `capsaicin`. The hydrochloride query returns a study lead only.
 
 [Verify QTc denominators and muscle injury endpoints](docs/atc3.md#t41b). Distinguish a 20-minute rise from a 30-minute concentration.
