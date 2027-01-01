@@ -1,0 +1,547 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s49b",
+  "sweep_sha256": "80a364e096885582853a92b341e859aba9e3b3660025bbd681c9a88b626f7c9e",
+  "delta_sha256": "d15623825cebc17312200b2b7f16830d061ab24c6321504db4fb6d9c035cb73a",
+  "counts": {
+    "reports": 22,
+    "pairs": 41,
+    "missing_abstract": 1
+  },
+  "records": {
+    "12738722": {
+      "searches": [
+        "s49-hy-epo2"
+      ],
+      "pairs": [
+        {
+          "name": "HYDROXYUREA",
+          "partner": "fluorouracil",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "HYDROXYUREA",
+          "partner": "paclitaxel",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d69c67560d9e46e0202c92ddbc2eed8d3dc530c6d5d16346eba81d39e9746f84",
+        "abstract_sha256": "06b731fa85ea6c964ad5ef3579985fcf1d39d452d863e272c96a7e5c950bbb93"
+      },
+      "stop": "T-FHX 同時含 paclitaxel、fluorouracil、hydroxyurea 和放療，隨機項為 r-HuEpo。",
+      "next_step": "追單獨改變 hydroxyurea 的對照，勿拆出兩個夥伴。"
+    },
+    "16826409": {
+      "searches": [
+        "s49-dant-test"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "verapamil",
+          "before": null,
+          "after": "read_challenge_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9cc3b04844352f6c492be663acf2fa3dbc2941ccc7e6652c53083b32f02cbd7e",
+        "abstract_sha256": "f5ed96efb41e40890f5495307b878b946efb51a4e39d37183cea0f0854e849ce"
+      },
+      "stop": "離體血液淋巴球暴露，不能代表患者合用 dantrolene 與 verapamil。",
+      "next_step": "追人體合用後的藥動或生理反應。"
+    },
+    "17381500": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin detemir",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3290589adef8b0f4c3eaafc74029475d7970b1dbc79c5000f39c3f247eaa6f7e",
+        "abstract_sha256": "0dd611e7b4bf64aec08aa0ec1c3c4750c187c1dffc552dbd731571d0012eba64"
+      },
+      "stop": "Detemir 與 glargine 分屬兩個比較組。",
+      "next_step": "核對同一組共同用藥及交互項，排除泛稱 insulin。"
+    },
+    "18299307": {
+      "searches": [
+        "s49-glarg-mix"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "88d28aac560833a6d7dfa91a5a2a4716cb053f4b6e0c411e78a09386a194ab37",
+        "abstract_sha256": "a322024b9890ab19fc965498608344519a07bb53c6ffaeadcf0d92dbeb3094f8"
+      },
+      "stop": "未指明快速類似物的確切成分，另允許加用午餐劑量。",
+      "next_step": "追藥品身分及各組補打次數，勿據此建議混合。"
+    },
+    "18762540": {
+      "searches": [
+        "s49-glarg-mix"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "a490bb0a44873eeef92ef9d66f55ceae4ffa08422ccbb9ad8082cf25fd574e3f",
+        "abstract_sha256": null
+      },
+      "stop": "收件僅有題名，可能與 18299307 重疊。",
+      "next_step": "取摘要或原始報告，先查作者與試驗群體是否相同。"
+    },
+    "23094597": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6a3055a9e9517a95384ecd078034d7ec701f83397bfe5e2472bcab7b5e92efdc",
+        "abstract_sha256": "5f046677174ff5e1476cb05c99f0b4d7f113d16c8f77499aaa078dc7c1a1a761"
+      },
+      "stop": "兒童 detemir 對照 NPH，兩組皆有 insulin aspart。",
+      "next_step": "追固定基礎藥與改變餐時藥的獨立估計。"
+    },
+    "24574355": {
+      "searches": [
+        "s49-glarg-gly2"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "metformin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "60df87ffc5de01d47d78cdc4c0b816872dcef1c9102e4a7bfa8f54710230db14",
+        "abstract_sha256": "6b714dc03e63aca3623413949388d9998c6027520ce6fb34f31146a5d66e3749"
+      },
+      "stop": "ORIGIN 因子試驗的隨機項為 glargine 與 n-3 脂肪酸。metformin 暴露不是另一個隨機項。",
+      "next_step": "查 glargine 與 metformin 的特定交互項和暴露時序。"
+    },
+    "25537835": {
+      "searches": [
+        "s49-aspart-mix"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "human insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "704a350df9503fb9096c4698c6c5b701d5998d8dac7626e9399a098fb0deb9d1",
+        "abstract_sha256": "ce1fb45dd3568347b8c4739c38a5dc068711b0805f74f73feb0d8141c5ab256a"
+      },
+      "stop": "B28Asp human insulin 指 insulin aspart 本身。20 與 100 U/mL 比較為同成分不同濃度。",
+      "next_step": "另查確有兩種成分的研究，避免重複計數。"
+    },
+    "25893307": {
+      "searches": [
+        "s49-hy-adjust2"
+      ],
+      "pairs": [
+        {
+          "name": "HYDROXYUREA",
+          "partner": "mitomycin c",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "hydroxyurea",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d0e7ea9877c2841deb08008d5779cd40120ef4c7f57ac6658823aa1821c84fb8",
+        "abstract_sha256": "d03fd6146900f2ee9870f021a1d053a2a97a19ec7fb53330820a7ef2a4eb9186"
+      },
+      "stop": "FANCD2 研究比較不同 DNA 損傷反應，未證實兩藥於人體合用。",
+      "next_step": "追人體同組暴露及比較，保留兩個查詢方向。"
+    },
+    "25981123": {
+      "searches": [
+        "s49-glarg-gly2"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4ab79667b9c6a844ec2efedb5993dea47b50fae62c0d730e0c0b96ab5614f574",
+        "abstract_sha256": "942b04b610a82dcad7f1de9f1e566bfc9d5bb4561119f9107251168fa986b18c"
+      },
+      "stop": "含或不含 glulisine 的 glargine 方案對照預混製劑。",
+      "next_step": "追同一基礎方案的控制比較，先核對 insulin 名稱。"
+    },
+    "26089386": {
+      "searches": [
+        "s49-glarg-gcg"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "glimepiride",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "metformin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0bfd8db905006cddcb3867a9350d4263e1bf26082cb91e710d22a3e20d88e626",
+        "abstract_sha256": "8aa104b01c57d928e51b5e40ebf122d39d99948342d4f434a48d3c861e3ee808"
+      },
+      "stop": "隨機組為 dulaglutide 不同劑量與 glargine，metformin 及 glimepiride 為背景用藥。",
+      "next_step": "追兩項背景用藥各自的修改效應估計。"
+    },
+    "27027878": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin glargine",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin aspart",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4160e163817951a2ce7cead2341dc66f7db8c68d0375d5fbc1f8e66bf1b4543a",
+        "abstract_sha256": "72f7510cdd9428c5286e2dee5aa44f844bea651ea6575ffec5a3b314ce15dfb9"
+      },
+      "stop": "IDegAsp 與 glargine 是對照方案，不能將兩組視為合用。",
+      "next_step": "核對個別組成與同組時序，避免雙向誤計。"
+    },
+    "27560769": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b0c050220f38364f79fb710f50b035036285c6445dfa573f9fbbc7a641d29904",
+        "abstract_sha256": "3406900f12de8593c3c19867e21d5146b04666f11d18c8f4f8056f5f2bf8424d"
+      },
+      "stop": "IDegAsp 對照雙相 aspart 製劑。同時改變基礎與餐時配方。",
+      "next_step": "追以單一成分為變項的估計。"
+    },
+    "29676875": {
+      "searches": [
+        "s49-aspart-niacin"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "33e0334f271103e4b4692ce38b5f62eb98bd10a48303c2a158f53678d66b624f",
+        "abstract_sha256": "996ad4a102aa6c9d7bab9c1018f960da7f54bda1fb35cd7bff3e41d3709911f6"
+      },
+      "stop": "Fiasp 與一般 aspart 的出現時間和暴露量比較，未確認第二成分。",
+      "next_step": "回溯原始配方研究，辨識賦形劑與活性成分。"
+    },
+    "30259644": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "671f213b3b46c7da0381f66c19cadf3c56424967c3d648338926fe80e8b0e0fe",
+        "abstract_sha256": "e4a2f084f19ccfa1a1a0e7ca59375d3d25471631412b34da7545068a70b72654"
+      },
+      "stop": "快速與一般 insulin aspart 的製劑、餐時或餐後比較，insulin 泛稱不能另算夥伴。",
+      "next_step": "查原始分組與分析群體是否重疊，追第二成分。"
+    },
+    "31769240": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "92a0bb5d6f1a92ed6951238419b45fd897c87abe9f784b3d6c562ad5e62eefa8",
+        "abstract_sha256": "e963b7c57c346946ebe6feb495f58b97fe876fd562bb70892ea3d074a22f5a2a"
+      },
+      "stop": "基礎胰島素轉換為 IDegAsp 的方案比較。",
+      "next_step": "追同成分同時序的獨立交互項。"
+    },
+    "33390422": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "eea9329a7430acaee649b767b0bccbfd3bc7a3d50433282b8886334cff8c7a0f",
+        "abstract_sha256": "2e024fe5364d0122e16584974233981b6780e3f79956d59744b389d70d01da75"
+      },
+      "stop": "快速與一般 insulin aspart 的製劑、餐時或餐後比較，insulin 泛稱不能另算夥伴。",
+      "next_step": "查原始分組與分析群體是否重疊，追第二成分。"
+    },
+    "37522680": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7510fd63bc37315b9fc018fdc663f41f5f152c21dd984f95fe1dc407db3693e1",
+        "abstract_sha256": "70cf18e4f71c0535ba5fcd4493b5805ed3d3c36aa511c62d0d03c87b42e6ad2b"
+      },
+      "stop": "改用每日兩次 IDegAsp，整個方案隨之改變。",
+      "next_step": "追固定注射次數的對照與分組資料。"
+    },
+    "37863084": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2044a22de4e964ad2a5ea37cca7db11dabfcd013f72afc662256ed5bfffadda6",
+        "abstract_sha256": "8b1f22419a4551d4286ed7d33a616a39d66ef26118ce1f37f3449d2d0b31b645"
+      },
+      "stop": "ONWARDS 6 比較 icodec 和 degludec，aspart 為共同用藥。",
+      "next_step": "查 aspart 分層估計，勿以 insulin 泛稱計數。"
+    },
+    "39863397": {
+      "searches": [
+        "s49-aspart-fiasp"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "alprostadil",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "lidocaine",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "98901f206245aeae573ff063bddb7dce9b084c52c7854a521c0701e2a2cb93a1",
+        "abstract_sha256": "720d86930d8382a7f63f3db31f00824afa0e2feadc5c87d8501998cc5553053b"
+      },
+      "stop": "新生兒靜脈營養相容性試驗。物理相容性不代表患者的藥動或藥效。",
+      "next_step": "追同組人體暴露，勿將輸注混合物拆成三組臨床證據。"
+    },
+    "40482670": {
+      "searches": [
+        "s49-aspart-ph"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin glargine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin aspart",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "79b3932c6345e5867d1ff2bc9a9b6e35475792ad4e75b4b084bcb5c9155eec05",
+        "abstract_sha256": "e2e3a696ade83a2885379d2d7155c90706930fe4790583d7109b656fea95a266"
+      },
+      "stop": "COMBINE 3 比較 IcoSema 與整套基礎及餐時治療，未分離 glargine 與 aspart 的作用。",
+      "next_step": "追同一治療組的獨立比較及交互項，保留雙向配對。"
+    },
+    "40790485": {
+      "searches": [
+        "s49-gris-gi"
+      ],
+      "pairs": [
+        {
+          "name": "GRISEOFULVIN",
+          "partner": "acetaminophen",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "GRISEOFULVIN",
+          "partner": "amoxicillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "GRISEOFULVIN",
+          "partner": "ampicillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "GRISEOFULVIN",
+          "partner": "cefixime",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "GRISEOFULVIN",
+          "partner": "ethambutol",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "GRISEOFULVIN",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "GRISEOFULVIN",
+          "partner": "phenylpropanolamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e5ace253a8ded5889b41f76d6bb2113578c23977fbd3550bd4d77671734966e3",
+        "abstract_sha256": "cd445603eb5078f8987aca16f04acafabbd0d40943446ee908923439c859e2a2"
+      },
+      "stop": "哺乳族群用藥調查，多種名稱同列未證實同時服用。",
+      "next_step": "查個別配對的暴露時序與對照終點，勿計為七個夥伴。"
+    }
+  }
+}

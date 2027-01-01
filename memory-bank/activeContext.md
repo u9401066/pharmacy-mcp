@@ -18,7 +18,7 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 
 [s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713、29106076 與 11882828 已於 s49b 核對。
 
-最新圖譜 20270101-s49b，證據 2027.1.1.27。本機 .cache/atc3/s49bresult.json、s49baudit.json、s49delta.json 接續。[本批](../docs/atc3.md#s49b)達 272/459，差 142。十個兩位夥伴的成分為 clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride、trichlormethiazide。優先讀新增 41 組，並平行追只有一位及尚無夥伴的成分。C03C-3 仿單第 7.10 節僅列可能性，第 7.4 節爭議未解。B02A-1 仍缺口服原始研究。
+最新圖譜 20270101-s49b，證據 2027.1.1.27。本機 .cache/atc3/s49bresult.json、s49baudit.json、s49delta.json 接續。[本批](../docs/atc3.md#s49b)達 272/459，差 142。十個兩位夥伴的成分為 clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride、trichlormethiazide。已按 PMID 核對[新增 41 組](../docs/atc3.md#s49-reading)。接續追只有一位及尚無夥伴的成分。C03C-3 仿單第 7.10 節僅列可能性，第 7.4 節爭議未解。B02A-1 仍缺口服原始研究。
 
 前期圖譜 20270101-s48b，證據 2027.1.1.26。接續 .cache/atc3/s48bresult.json、s48baudit.json、s48delta.json。270/459，距 414 差 144。先讀 [s48b](../docs/atc3.md#s48b)。新增待讀 120 組。續查十二個已有兩位夥伴的成分，勿以同組不同終點或三藥組拆分計數。11316999 與 15905731 待核各組人年、定義和共用藥。35484175 方法確認複方，10482308 未確認外源 thiamine，均未計入。已核對第 5、8 節的警語可隨未解訊號收錄。
 

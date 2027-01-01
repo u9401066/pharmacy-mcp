@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[按篇核讀增量](docs/atc3.md#s49-reading)保留雙向配對。每批先排除名稱自指、兩組對照誤認合用與物理相容性資料，保留追查原因。
+
 [收案與分析人數核對](docs/atc3.md#s49-enrollment)已區分實收差異與預估人數。追固定報餐條件、試驗計畫版本與組別分母。
 
 [研究與警語整合](docs/atc3.md#s48b)已把 hydroxyurea 與 didanosine 留在未解清單。續查 hydroxyurea 第三位直接夥伴。[兩個新增達標成分](docs/atc3.md#s49b)仍缺口服途徑與試驗產品對照。

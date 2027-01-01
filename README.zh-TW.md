@@ -24,6 +24,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [按 PMID 去重核讀研究方法](docs/atc3.md#s45-methods)。可加用[摘要重疊檢查](docs/atc3.md#s46-overlap)，先辨識不同 PMID 可能重複報告同批受試者的情形。離線清單會辨識既有預覽、取文限制及編號衝突。搜尋用詞不會建立成分別名。
 
+先把新增與改分類的配對[按 PMID 彙整](docs/atc3.md#s49-reading)。41 筆有方向的候選對應 22 篇報告，其中一篇只有題名。
+
 先核對[登錄、論文收案與分析人數](docs/atc3.md#s49-enrollment)。兩筆登錄均未公布分組結果，無法補出論文缺少的比較。
 
 查台灣仿單時，也要讀[警語及不良反應章節](docs/atc3.md#s48-warnings)。HYDREA 的警語列出 didanosine 與 stavudine，須分開核對雙藥及三藥組合。

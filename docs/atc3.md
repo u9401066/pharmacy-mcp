@@ -1810,3 +1810,16 @@ diff docs/architecture/atc3/s49-enrollment.json enrollment-replay.json
 另實查 losartan 和 rivaroxaban 的反向查詢。Torsemide 與 indomethacin 仍 unresolved，tranexamic acid 與 apixaban 回傳 unknown。[台灣對照](architecture/atc3/product-114-s49b-review.json)核對六筆研究途徑，五筆未知，一筆靜脈不同於口服膠囊。用 `python scripts/atc3_product_evidence.py lookup-many AC49816100 NC15392100` 查看原件雜湊和停止理由。
 
 [本次差異](architecture/audits/ddi-20270101-s49b.json)新增三篇四對，累積 1,130 對、1,049 篇。[八項終點與 46 項訊號](architecture/audits/ddi-20270101-actions-s49b.json)仍待追查。[跨批去重](architecture/atc3/sweep-114-s49b.json)有 20,256 個 PMID，225 個版本差異。[閱讀變動](architecture/atc3/reading-changes-s49b.json)新增 41、移出 74、保留 1,328 項，移出可能因成分已達標。[待查 187 席](architecture/atc3/triage-114-s49b.json)逐席列下一步。
+
+<a id="s49-reading"></a>
+## s49 按篇核讀增量
+
+[41 筆新增配對](architecture/atc3/reading-changes-s49b.json)整理成 [22 份核讀紀錄](architecture/atc3/s49-reading-review.json)，少開 19 次重複報告，仍保留每個檢索方向。這是閱讀份數的差異，未量測節省時間或 token。21 篇有摘要，18762540 只有題名，先核對是否與 18299307 重疊。40790485 的七個配對只反映用藥調查中的名稱。25537835 的 B28Asp human insulin 是 insulin aspart 本身，39863397 的物理相容性不能當成人體交互作用。每篇均已記錄停止理由與下一步，沒有新夥伴。
+
+以本機原收件重播。第一次產生工作清單時省略 `--review`，人工在每篇補上 `stop`、`next_step` 再重播。只收新增或改分類的項目，移出清單不等於解決。程式先核對前後清單及增量，再依檢索憑證讀取候選文章，核對題名、摘要雜湊、檢索來源與雙向配對。這份紀錄不會自動加入證據庫。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-s48b.json" "$d/sweep-114-s49b.json" "$d/reading-changes-s49b.json" .cache/atc3 --review "$d/s49-reading-review.json" > reading-replay.json
+diff "$d/s49-reading-review.json" reading-replay.json
+```
