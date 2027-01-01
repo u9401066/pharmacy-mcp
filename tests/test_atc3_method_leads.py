@@ -67,3 +67,90 @@ def test_cross_query_identifier_conflict_is_held(tmp_path):
     report = M["join"](tmp_path, sweep, files)
     assert set(report["records"]) == {"10", "11"}
     assert all(r["action"] == "hold_identity" for r in report["records"].values())
+
+
+def test_preprint_without_either_id_is_a_named_exclusion():
+    hit = {"_source": "europe_pmc", "pmid": "", "pmc_id": "", "_epmc_id": "PPR253"}
+    raw = {
+        "q": "METHODS:x",
+        "limit": 2,
+        "oa": True,
+        "r": {"hit_count": 1, "results": [hit]},
+    }
+    excluded = {}
+    assert M["candidates"](raw, excluded=excluded) == {}
+    assert excluded == {"PPR253": "preprint_without_pmid_or_pmcid"}
+    for key, value in (("pmid", "7"), ("_epmc_id", "PMC1")):
+        raw["r"]["results"] = [{**hit, key: value}]
+        with pytest.raises(ValueError):
+            M["candidates"](raw, excluded={})
+
+
+def test_selected_new_pmids_check_actual_pmcid_and_count():
+    import xml.etree.ElementTree as ET
+    from copy import deepcopy
+
+    read = M["read"]
+
+    def get(name):
+        return read(D / f"s76-{name}.json")
+
+    report = get("methods")
+    selection = get("selection")
+    receipts = get("receipts")
+    preflight = get("preflight")
+    checked = get("reconcile")
+    notes = get("review")
+    for file, digest in notes["inputs"].items():
+        assert M["sha"](D / file) == digest
+    assert len(report["records"]) == 477
+    assert sum(len(q.get("excluded", {})) for q in report["queries"].values()) == 4
+    assert not notes["credit"] and not checked["credit"]
+    assert len(checked["records"]) == 13
+    assert checked["records"].keys() <= notes["records"].keys()
+    plan = M["plan"](report, selection)
+    assert len(plan) == 2
+    for ids in (["25955245"] * 2, ["32488885"], ["12"], ["1 OR 2"]):
+        with pytest.raises(ValueError):
+            M["plan"](report, {"x": ids})
+    bad = deepcopy(receipts)
+    bad["s76-forms"]["pmids"][0] = "123"
+    with pytest.raises(ValueError, match="Unexpected PubMed response"):
+        M["reconcile"](D, report, selection, bad, preflight)
+    if not (folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    cache = Path(folder)
+    sweep = D / "sweep-114-s75b.json"
+    assert M["join"](cache, sweep, [cache / f for f in report["queries"]]) == report
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    assert gate["replay"](cache, D / "s76-preflight.json") == preflight
+    cli = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+    assert cli["replay_intake"](cache / "hits", get("intake"), receipts)["ready"] == 5
+    assert M["reconcile"](cache, report, selection, receipts, preflight) == checked
+    bad = deepcopy(report)
+    bad["queries"]["s76epmc-dant.json"]["pmids"]["25955245"] = "PMC7"
+    with pytest.raises(ValueError, match="Different article identity"):
+        M["reconcile"](cache, bad, selection, receipts, preflight)
+    for pid, row in notes["records"].items():
+        if "file" in row:
+            path = cache / "review" / row["file"]
+            assert M["sha"](path) == row["xml_sha256"]
+            assert (
+                ET.parse(path).findtext(
+                    ".//article-meta/article-id[@pub-id-type='pmid']"
+                )
+                == pid
+            )
+    xml = ET.parse(cache / "review/s76-PMC5139861.xml")
+    levels = notes["unresolved"]["27957023"]
+    abstract = " ".join("".join(xml.find(".//abstract").itertext()).split())
+    body = " ".join("".join(xml.find(".//body").itertext()).split())
+    assert f"{levels['abstract_zinc_mg_per_dose']} mg zinc, twice daily" in abstract
+    assert f"{levels['methods_zinc_mg_daily']} mg of zinc per day" in body
+    assert (
+        "five subjects on chronic PPI" in body
+        and "Six patients on chronic PPIs" in body
+    )
+    methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
+    files = [f["file"] for responses in notes["access"].values() for f in responses]
+    assert methods["cached_responses"](cache / "review", files) == notes["access"]

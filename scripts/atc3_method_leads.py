@@ -11,7 +11,7 @@ T = runpy.run_path(str(Path(__file__).with_name("atc3_triage.py")))
 read, sha = T["read"], T["sha"]
 
 
-def candidates(raw):
+def candidates(raw, *, excluded=None):
     result = raw["r"]
     hits = result["results"]
     if (
@@ -24,6 +24,17 @@ def candidates(raw):
     ids = {}
     for hit in hits:
         pid, pmc = hit["pmid"], hit["pmc_id"]
+        if (
+            excluded is not None
+            and pid == pmc == ""
+            and hit["_source"] == "europe_pmc"
+            and re.fullmatch(r"PPR[1-9][0-9]*", hit.get("_epmc_id", ""))
+        ):
+            preprint = hit["_epmc_id"]
+            if preprint in excluded:
+                raise ValueError("Repeated preprint")
+            excluded[preprint] = "preprint_without_pmid_or_pmcid"
+            continue
         if (
             hit["_source"] != "europe_pmc"
             or not re.fullmatch(r"[1-9]\d*", pid or "")
@@ -41,7 +52,8 @@ def join(cache, sweep, files):
     target = set()
     for file in files:
         raw = read(file)
-        ids = candidates(raw)
+        excluded = {}
+        ids = candidates(raw, excluded=excluded)
         if file.name in queries:
             raise ValueError("Repeated file")
         queries[file.name] = {
@@ -51,6 +63,8 @@ def join(cache, sweep, files):
             "limit": raw["limit"],
             "pmids": ids,
         }
+        if excluded:
+            queries[file.name]["excluded"] = excluded
         target.update(ids)
     sources = defaultdict(dict)
     for name, digest in read(sweep)["receipts"].items():
@@ -98,14 +112,99 @@ def join(cache, sweep, files):
     }
 
 
+def plan(report, selection):
+    """Compile selected novel candidates to bounded PubMed Search MCP pages."""
+    rows = []
+    seen = set()
+    for name, ids in selection.items():
+        if (
+            not re.fullmatch("[a-zA-Z0-9_-]{1,80}", name)
+            or not isinstance(ids, list)
+            or not 1 <= len(ids) <= 20
+        ):
+            raise ValueError("Invalid selection")
+        for pid in ids:
+            if (
+                not re.fullmatch("[1-9][0-9]*", pid)
+                or pid in seen
+                or report["records"].get(pid, {}).get("action") != "collect_pubmed"
+            ):
+                raise ValueError("Repeated, unknown or held PMID")
+            seen.add(pid)
+        rows.append(
+            {
+                "id": name,
+                "q": " OR ".join(pid + "[pmid]" for pid in ids),
+                "limit": len(ids),
+            }
+        )
+    if not rows:
+        raise ValueError("No selection")
+    return rows
+
+
+def reconcile(cache, report, selection, receipts, preflight):
+    """Fail closed if a valid-looking response substitutes a different study."""
+    checks = {}
+    if report["through"] != preflight["through"] or report["sweep_sha256"] != preflight[
+        "inputs"
+    ].get("sweep-114-" + report["through"].split("-", 1)[1] + ".json"):
+        raise ValueError("Changed history")
+    for page in plan(report, selection):
+        key = page["id"]
+        receipt = receipts[key]
+        ids = selection[key]
+        if (
+            any(receipt[k] != v for k, v in page.items())
+            or receipt["engine"] != "sdk"
+            or len(receipt["pmids"]) != receipt["total"]
+            or sorted(ids) != sorted(receipt["pmids"])
+            or receipt["sha256"] != preflight["current_sha256"].get(key)
+        ):
+            raise ValueError("Unexpected PubMed response")
+        for item in T["verified_articles"](receipt, cache):
+            pid = item["pmid"]
+            pmc = item.get("pmc_id")
+            match = {
+                q["pmids"][pid] for q in report["queries"].values() if pid in q["pmids"]
+            }
+            flags = preflight["records"][pid]
+            if not pmc or match != {pmc} or key not in flags["current"]:
+                raise ValueError("Different article identity")
+            checks[pid] = {
+                "pmc": pmc,
+                "receipt": key,
+                "holds": flags["holds"],
+                "action": "hold" if flags["holds"] else "inspect_source",
+            }
+    return {
+        "scope": "selected_methods_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "records": checks,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
     parser.add_argument("sweep", type=Path)
     parser.add_argument("files", type=Path, nargs="+")
+    parser.add_argument("--selection", type=Path)
+    parser.add_argument("--receipts", type=Path)
+    parser.add_argument("--preflight", type=Path)
     args = parser.parse_args()
-    print(
-        json.dumps(
-            join(args.cache, args.sweep, args.files), ensure_ascii=False, indent=2
+    result = join(args.cache, args.sweep, args.files)
+    if args.receipts or args.preflight:
+        if not (args.receipts and args.preflight and args.selection):
+            parser.error("Reconciliation needs selection, receipts and preflight")
+        result = reconcile(
+            args.cache,
+            result,
+            read(args.selection),
+            read(args.receipts),
+            read(args.preflight),
         )
-    )
+    elif args.selection:
+        result = plan(result, read(args.selection))
+    print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Batch selected PMID lookups](docs/atc3.md#s76) and reconcile each response with its full-text identifier. Preserve four unlinked preprints and two discrepancies in a zinc supplementation study.
+
 - [Trace insulin aspart during a controlled clamp and oral dantrolene in spinal cord injury](docs/atc3.md#s75b). Match methods hits to saved receipts and check nested results paragraphs. Evidence 2027.1.1.41 covers 290 of 459 slots with three partners.
 
 - [Locate literal drug names in archived JATS](docs/atc3.md#s74) with PMID and PMCID checks. Keep nested tables separate from methods and preserve inaccessible studies.

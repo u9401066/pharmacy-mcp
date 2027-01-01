@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[批次補取指定研究](docs/atc3.md#s76)可比對 PMID 和全文識別碼。回傳筆數相同仍可能取錯文獻，四份缺號預印本另列。
+
 查 `insulin aspart` 與 `dapagliflozin` 可看[14 人靜脈鉗夾配對](docs/atc3.md#s75b)。低血糖期葡萄糖輸注率較低，主要症狀評分差異未達顯著。不能據此換算皮下胰島素劑量。
 
 [從全文定位藥名](docs/atc3.md#s74)，分開方法段和表格。基線用藥分布無法證明特定製劑的效果。

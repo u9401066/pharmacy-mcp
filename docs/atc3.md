@@ -2501,3 +2501,32 @@ d=docs/architecture/atc3
 uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-s75b.json" "$c"/s75epmc-*.json
 uv run python scripts/atc3_product_evidence.py lookup KC00823266
 ```
+
+## s76
+
+以 PubMed Search MCP 0.12.0 的 Europe PMC 來源搜尋方法段。七個只差一個直接夥伴的成分共回傳 329 筆，另五項延伸檢索 152 筆。[查詢與識別碼](architecture/atc3/s76-methods.json)保留 477 組 PMID 與 PMCID，其中 49 組已有 PubMed 收件。另 4 筆只有 PPR 編號，保留缺號原因待追正式出版，不憑相同題名併入。缺頁、號碼重複或其他缺號仍停止。
+
+從 428 筆未匹配候選中[選出 13 筆](architecture/atc3/s76-selection.json)，共兩頁。每頁上限 20 筆，可改變回傳順序，須核對整組 PMID、逐篇 PMCID 及[版本檢查](architecture/atc3/s76-preflight.json)。[逐篇核對](architecture/atc3/s76-reconcile.json)只許進入閱讀。再加三次延伸查詢，[五個 PubMed 收件](architecture/atc3/s76-receipts.json)共 72 個不同 PMID，7 個已見，僅讀 2,809 份歷史收件中相交的 9 頁。未將所有候選當作已讀研究。
+
+| 成分 | [逐篇來源與下一步](architecture/atc3/s76-review.json) |
+|---|---|
+| Dantrolene | [25955245](https://pmc.ncbi.nlm.nih.gov/articles/PMC4425399/) 六人維持不同 β 阻斷劑。[28808649](https://pmc.ncbi.nlm.nih.gov/articles/PMC5539667/) 兩組各 16 人，同時有多項常規治療。原文列 Nifedipine，藥名及給藥條件待核。 |
+| Clotrimazole | [40144236](https://pmc.ncbi.nlm.nih.gov/articles/PMC11935520/) 基線表 23 人分在兩種抗凝治療組，不可當作按 clotrimazole 分層的結果。 |
+| Trazodone hydrochloride | [32488885](https://pmc.ncbi.nlm.nih.gov/articles/PMC7586935/) 6% 滴劑可核實，moxifloxacin 為另期陽性對照。 |
+| Noscapine | [25874051](https://pmc.ncbi.nlm.nih.gov/articles/PMC4395801/) 兩組皆未用 rtPA。[36873992](https://pmc.ncbi.nlm.nih.gov/articles/PMC9981666/) 的 diphenhydramine 是對照組。 |
+| Neomycin sulfate | [37704832](https://pubmed.ncbi.nlm.nih.gov/37704832/) 是人白蛋白的體外實驗。 |
+| Griseofulvin | [35526121](https://pubmed.ncbi.nlm.nih.gov/35526121/) 主要比較 risedronate 劑型與進食，未確認合用。 |
+| Risdiplam | [41964328](https://pubmed.ncbi.nlm.nih.gov/41964328/) 前治療後加藥，仍須分離年齡、病程與用藥時序。 |
+
+### 保留不同版本與不同分母
+
+[鋅補充試驗 27957023](https://pmc.ncbi.nlm.nih.gov/articles/PMC5139861/) 的 Europe PMC XML 請求達重試上限，改由同一 SDK 的 NCBI PMC 取回。摘要列元素鋅每次 26.2 mg、每日兩次，方法列每錠 13.3 mg、每日四錠、每日共 53.2 mg。第二部分方法段列 PPI 組納入 5 人，結果段列 6 人、1 人退出。分析兩組各 5 人。不能自行改正劑量或推定特定 PPI 成分。以上差異保留在調查紀錄，未新增圖譜主張。維持 290/459，距 414 差 124。
+
+下列指令從同一組 SDK 本機回應產出補取計畫，接著核對已取回的原始收件。新增時以新代號建立計畫，經 `ddi_update.py collect`、`intake --receipts` 和 `atc3_preflight.py` 另存新檔。
+
+```bash
+c=.cache/atc3
+d=docs/architecture/atc3
+uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-s75b.json" "$c"/s76epmc-*.json "$c"/s77epmc-*.json --selection "$d/s76-selection.json"
+uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-s75b.json" "$c"/s76epmc-*.json "$c"/s77epmc-*.json --selection "$d/s76-selection.json" --receipts "$d/s76-receipts.json" --preflight "$d/s76-preflight.json"
+```

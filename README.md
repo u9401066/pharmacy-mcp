@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Collect selected full-text leads](docs/atc3.md#s76) in small PubMed batches. The replay checks the exact identifiers even when the number of results matches. Four unlinked preprints remain separate.
+
 Query `insulin aspart` with `dapagliflozin` for [14 paired intravenous clamps](docs/atc3.md#s75b). The lower glucose infusion rate during hypoglycemia does not establish an insulin dose change. The primary symptom score did not differ significantly.
 
 [Find drug names in full text](docs/atc3.md#s74) and distinguish an intervention from a baseline medication table. A brand mention alone cannot identify the treatment effect.

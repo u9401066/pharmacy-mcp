@@ -1,0 +1,178 @@
+{
+  "scope": "manual_methods_review",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-01",
+  "inputs": {
+    "s76-methods.json": "e65488230d9a88a4b69d623c5db1dd7168cbb649bc860a2f872ba69db8914845",
+    "s76-selection.json": "40e6ad6863328878bf4468b2b1185f48a11b0fa4ae07b61eefd7209752e5c3fd",
+    "s76-reconcile.json": "48a786a9ce3ae0cfaebd460924351ad90523c00620d49ed4994173e3130cccb4",
+    "s76-preflight.json": "9449d6ca54dbf6f2fb849f92a6cd0dd42e6f3203a132d1d9f09561169fad9695",
+    "s76-intake.json": "b49703e67397051505ed380090c1361a037bfffd3c1562f2ded65364a25adbd1",
+    "s76-receipts.json": "94f237ae92a1d031bee677d6f85c6005ac9d40565e8feefd873a1c5cff3639eb"
+  },
+  "records": {
+    "25955245": {
+      "reason": "六人運動測試前後使用 dantrolene。各期維持 β 阻斷劑，列 propranolol、bisoprolol、metoprolol，但未依個別阻斷劑做有無合用對照。",
+      "next_step": "追個別暴露與基因型分層，不能把三種背景藥拆成三個夥伴。",
+      "locator": "Materials and Methods",
+      "file": "PMC4425399.xml",
+      "xml_sha256": "6241e06922afdd9a6a9b6e9cf0c17970aa10b2ea628d6bdc671c180d53b31aad"
+    },
+    "28808649": {
+      "reason": "32 人各組 16 人。原文常規治療同含生理食鹽水、白蛋白與 Nifedipine，僅一組加 dantrolene，未拆解配對。",
+      "next_step": "回查試驗計畫中的藥名、劑量及獨立對照，保留原拼寫，不改猜其他鈣離子阻斷劑。",
+      "locator": "Materials and Methods / Results",
+      "file": "PMC5539667.xml",
+      "xml_sha256": "1b3ce3162c33b3bff3736d84964da1d3b9c94d89bb4944894b9833e3a4111f71"
+    },
+    "40144236": {
+      "reason": "基線列 clotrimazole 共 23 人，warfarin 組 5 人、直接口服抗凝血劑組 18 人。未據此表判斷獨立藥效。",
+      "next_step": "找實際重疊給藥日及分層出血、濃度或 INR 結果。",
+      "locator": "Methods / Results",
+      "file": "PMC11935520.xml",
+      "xml_sha256": "c511c435f3d5ac1463240a745892d97cb7385e72b3ee23279b6e54ab2cd8835c"
+    },
+    "38648490": {
+      "reason": "未由摘要確認 neomycin sulfate 和另一藥物的人體直接比較。",
+      "next_step": "核實人體製劑、鹽型和對照，動物結果不外推。",
+      "locator": "abstract"
+    },
+    "37704832": {
+      "reason": "人白蛋白的光譜與微量熱實驗，不是受試者合用。",
+      "next_step": "僅作結合研究線索，需另找人體給藥。",
+      "locator": "abstract"
+    },
+    "40229541": {
+      "reason": "Sodium oxybate、trazodone 和安慰劑是替代試驗組。",
+      "next_step": "找同時給藥與單藥對照。",
+      "locator": "abstract"
+    },
+    "32488885": {
+      "reason": "6% trazodone hydrochloride 口服滴劑已確認，moxifloxacin 是另一期陽性對照，各期至少洗脫七天。",
+      "next_step": "查同時暴露試驗，不從不同時期推論 QT 合用。",
+      "locator": "Study Procedures",
+      "file": "PMC7586935.xml",
+      "xml_sha256": "7510475b1f9d58992f171b23ed8999e2a80b8dc47455c44c1d07b003113f29b7"
+    },
+    "35526121": {
+      "reason": "九組比較 risedronate 劑型與進食條件，未證明 griseofulvin 合用。",
+      "next_step": "核對是否為排除用藥或分析方法用物質，另查實際暴露。",
+      "locator": "abstract"
+    },
+    "25874051": {
+      "reason": "原文方法明示兩組均未接受 rtPA。",
+      "next_step": "另找明確同時給藥的 noscapine 研究。",
+      "locator": "Materials and Methods",
+      "file": "PMC4395801.xml",
+      "xml_sha256": "9da06f12e89bee4a59ae21542ddf0dfcac4b01c089ae73f3fd2bea62875ed3aa"
+    },
+    "36873992": {
+      "reason": "Noscapine 與甘草萃取物同一糖漿，diphenhydramine 為對照。",
+      "next_step": "核對只有一種成分改變的比較臂。",
+      "locator": "Methods",
+      "file": "PMC9981666.xml",
+      "xml_sha256": "d2e6832e22594cf22661efc663e37908c805a6211b6b7dad3e1cc325184d9fc3"
+    },
+    "41964328": {
+      "reason": "既有 onasemnogene abeparvovec 後加 risdiplam 為線索。單靠題名不認定有配對作用。",
+      "next_step": "查可分離前治療、年齡與自然病程的對照及效應量。",
+      "locator": "abstract"
+    },
+    "27957023": {
+      "reason": "第二部分只有 PPI 類別，未分列個別成分。摘要與方法段的元素鋅量不合，方法段與結果段的納入人數也不一致。",
+      "next_step": "追更正、原始補充劑量、分子及退出紀錄，保留兩種數字。",
+      "locator": "Abstract / Methods / Measurement of zinc levels / Results",
+      "file": "s76-PMC5139861.xml",
+      "xml_sha256": "e7a57810d90b15afdb4bd14c51a7207b8ec0d6e8a8b56709af7ef1c2ea0f3ce2"
+    },
+    "35734514": {
+      "reason": "Thiamine mononitrate 與安慰劑的單一補充比較，缺特定夥伴。",
+      "next_step": "先確認藥物分層。",
+      "locator": "abstract"
+    },
+    "23781325": {
+      "reason": "研究二有 Norditropin 及 Actrapid，結果段與方法段所稱血糖條件不一致。",
+      "next_step": "依引文 20 另查 PMID 17132823，先查圖三與研究條件。",
+      "locator": "Results / Study 2",
+      "file": "PMC3682232.xml",
+      "xml_sha256": "8ad58b0bf8351c534573313680252408e59b6fc1729976a17ee6ac3c4324e558"
+    },
+    "31668393": {
+      "reason": "GH 注射和 pegvisomant 分處不同試驗日，另有 GH 與禁食因子的胰島素鉗夾。",
+      "next_step": "分開兩項研究，核對第二項實際報告的終點與原報告。",
+      "locator": "Material and methods",
+      "file": "PMC6731350.xml",
+      "xml_sha256": "26806e8df0460af43be66d3144b7d80c5e47f31caae274f12a373c88337bc0fb"
+    },
+    "20980459": {
+      "reason": "Humatrope 為鉗夾背景補充，不能因方法段命中便拆成另一個 GH 交互作用。",
+      "next_step": "查是否有獨立改變 GH 暴露並比較生理反應的試驗。",
+      "locator": "Methods",
+      "file": "PMC3028336.xml",
+      "xml_sha256": "e79fae904c019d8dde6e2439f5b5f96041a8aa2501941cdae0cb88339bc92aee"
+    },
+    "23543638": {
+      "reason": "Genotropin Miniquik 為鉗夾背景補充，不能因方法段命中便拆成另一個 GH 交互作用。",
+      "next_step": "查是否有獨立改變 GH 暴露並比較生理反應的試驗。",
+      "locator": "Methods",
+      "file": "PMC3608902.xml",
+      "xml_sha256": "e0d8ca7ca37a5430aa14edb844352f027f458ced32635d54c1627bbaccdc59f4"
+    },
+    "36001750": {
+      "reason": "Genotropin 為鉗夾背景補充，不能因方法段命中便拆成另一個 GH 交互作用。",
+      "next_step": "查是否有獨立改變 GH 暴露並比較生理反應的試驗。",
+      "locator": "Methods",
+      "file": "PMC9630084.xml",
+      "xml_sha256": "e032aa1f6684991a99e418a79241531bad4eeae0251690ae6ee05676722abaf5"
+    }
+  },
+  "unresolved": {
+    "27957023": {
+      "abstract_zinc_mg_per_dose": 26.2,
+      "abstract_doses_daily": 2,
+      "methods_zinc_mg_per_lozenge": 13.3,
+      "methods_lozenges_daily": 4,
+      "methods_zinc_mg_daily": 53.2,
+      "methods_ppi_enrolled": 5,
+      "results_ppi_enrolled": 6,
+      "results_ppi_withdrew": 1,
+      "ppi_analyzed": 5,
+      "controls_analyzed": 5
+    }
+  },
+  "access": {
+    "11574412": [
+      {
+        "file": "s76-full-11574412.json",
+        "sha256": "274a9c5ad2c92651a5fa5730097740cb6e8ffab366eb76e7e4dc45c442335c18",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "17132823": [
+      {
+        "file": "s76-full-17132823.json",
+        "sha256": "1426a8eb5f9346e5643740fdd008e7267a34eedec32a941c0f95de92cbba2e73",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "19567515": [
+      {
+        "file": "s76-full-19567515.json",
+        "sha256": "2cd2867bdd8c09330e0f1242f36493c27189d1fdda86467debc3a2b15940f9bf",
+        "state": "notice",
+        "pmc": "PMC2846959"
+      }
+    ],
+    "27957023": [
+      {
+        "file": "s76-full-27957023.json",
+        "sha256": "2ac3340faec6fe7194b740e7824ac44c00740c50eeb3ce0df2b50b928cb9276f",
+        "state": "preview",
+        "pmc": "PMC5139861"
+      }
+    ]
+  }
+}

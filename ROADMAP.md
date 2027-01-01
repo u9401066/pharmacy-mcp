@@ -13,6 +13,8 @@ Updated: 2027-01-01
 
 [追溯 Requip 和 Lexapro](docs/atc3.md#s60b) 共四篇。續查 levodopa 峰值估計量、theophylline 單位及 escitalopram 鹽型。
 
+[七個僅差一位的成分已再查](docs/atc3.md#s76)。候選清單另列無 PMID 的預印本。續核對生長激素、胰島素與 acipimox 試驗的製劑、鉗夾及脂解條件，保留元素鋅劑量與人數差異。
+
 [依方法段反查](docs/atc3.md#s75b)已補足 insulin aspart。下批先看 dantrolene 的第三組對照與 clotrimazole 的製劑，追查 30582774 和 40828947。
 
 [依全文位置分流](docs/atc3.md#s74)先核對 12 篇胰島素線索，續追試驗製劑及可分層的合用終點。
