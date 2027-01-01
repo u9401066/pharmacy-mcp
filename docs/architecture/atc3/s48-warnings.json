@@ -1,0 +1,155 @@
+{
+  "scope": "mentions_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "records": {
+    "L01X-1": {
+      "name": "HYDROXYUREA",
+      "code": "BC23135100",
+      "permit": "衛署藥輸字第023135號",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "record_modified": [
+        "2025/12/01"
+      ],
+      "terms": [
+        "didanosine",
+        "stavudine",
+        "zidovudine",
+        "tenofovir disoproxil fumarate"
+      ],
+      "source": {
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023135%E8%99%9F?export=opendata",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023135號",
+        "sha256": "e0096c430cd3e876ec44d6672d5f5fcf2d03d044f90b89f85178e821d3bee496",
+        "observed": "2027-01-01T06:21:47.618153+00:00",
+        "scope": "html_section_7"
+      },
+      "sections": {
+        "5": {
+          "heading": "警語及注意事項",
+          "sha256": "cc840109059e633bf5a9ed5513d0b79a0ff31781dcb66dc04942f80320dee20c",
+          "mentions": [
+            "didanosine",
+            "stavudine"
+          ]
+        },
+        "7": {
+          "heading": "交互作用",
+          "sha256": "210fbb3ffb822ab36120be9b9a4c15efccf45d2db83ce8f644f5f0a4f68c04d0",
+          "mentions": []
+        },
+        "8": {
+          "heading": "副作用/不良反應",
+          "sha256": "86c11c3825c38840c8e87b99800d6d9de07ae71e525ee1114ae3113b2884fea4",
+          "mentions": [
+            "didanosine",
+            "stavudine"
+          ]
+        },
+        "11": {
+          "heading": "藥物動力學特性",
+          "sha256": "35f7d0fa61c6012af32ad3b397cbb4604fd2f1ff40778b15932edc5b28dd6b44",
+          "mentions": []
+        }
+      },
+      "additional_mentions": [
+        "didanosine",
+        "stavudine"
+      ]
+    },
+    "B02A-1": {
+      "name": "TRANEXAMIC ACID",
+      "code": "NC15392100",
+      "permit": "內衛藥製字第015392號",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "record_modified": [
+        "2024/07/15"
+      ],
+      "terms": [
+        "aspirin",
+        "clopidogrel",
+        "rivaroxaban",
+        "thrombin"
+      ],
+      "source": {
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC015392%E8%99%9F?export=opendata",
+        "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第015392號",
+        "sha256": "771eeea181884a8c952714460a8b92d4bcbf8cdc5e937f30f2c3f111b854b61b",
+        "observed": "2027-01-01T06:21:55.990885+00:00",
+        "scope": "html_section_7"
+      },
+      "sections": {
+        "5": {
+          "heading": "警語及注意事項",
+          "sha256": "6d6d8f711003229f224514ebf932ab2a0aad9a4be62ffd3e8465e0f08f7e528a",
+          "mentions": []
+        },
+        "7": {
+          "heading": "交互作用",
+          "sha256": "e92f0fb10aad760b6fcdaadcaf3942548081e2a3ac61fc966861b7b3e2cb539f",
+          "mentions": [
+            "thrombin"
+          ]
+        },
+        "8": {
+          "heading": "副作用/不良反應",
+          "sha256": "e13759e6f9b28bfedf240ced5156f8510d59d7d6ce5aec84b7cfc336cd1e75a3",
+          "mentions": []
+        },
+        "11": {
+          "heading": "藥物動力學特性",
+          "sha256": "54ecfb7a4d36de5df7a55e156c191fb17fac467a36522adc9956d8c713f74d14",
+          "mentions": []
+        }
+      },
+      "additional_mentions": []
+    },
+    "D06A-1": {
+      "name": "FUSIDIC ACID",
+      "code": "AC49339321",
+      "permit": "衛署藥製字第049339號",
+      "form": "乳膏劑",
+      "identity": "review",
+      "record_modified": [
+        "2024/11/26"
+      ],
+      "terms": [
+        "rifampin",
+        "atorvastatin"
+      ],
+      "source": {
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC049339%E8%99%9F?export=opendata",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049339號",
+        "sha256": "e5646f5eb0afc545fa0adac7ec00be432fce5eba364772932946c32865ccfe06",
+        "observed": "2027-01-01T06:21:58.599200+00:00",
+        "scope": "no_information"
+      },
+      "sections": {
+        "5": {
+          "heading": "警語及注意事項",
+          "sha256": "b7839dbe7e45bfa30bbbbf32f344eb2352fe7ad5fa2deadd787723371e3381c5",
+          "mentions": []
+        },
+        "7": {
+          "heading": "交互作用",
+          "sha256": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+          "mentions": []
+        },
+        "8": {
+          "heading": "副作用/不良反應",
+          "sha256": "3482a1420bc1916d8c1871f772e961bbad4939430918fe64c40838edd2e56a03",
+          "mentions": []
+        },
+        "11": {
+          "heading": "藥物動力學特性",
+          "sha256": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+          "mentions": []
+        }
+      },
+      "additional_mentions": []
+    }
+  }
+}

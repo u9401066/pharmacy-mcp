@@ -1742,3 +1742,24 @@ python scripts/atc3_product_evidence.py lookup-many AC42879214 AC29343429 AC4747
 ```
 
 [圖譜增量](architecture/audits/ddi-20270101-s47b.json)共 1,123 對、1,039 篇，另列 [8 個終點缺口及 45 項訊號](architecture/audits/ddi-20270101-s47b-queue.json)。[閱讀差異](architecture/atc3/reading-changes-s47b.json)新增 13 組、移出 12 組。[189 席缺口](architecture/atc3/triage-114-s47b.json)對應 187 名稱，先讀 28 席摘要，另 6 席取摘要、138 席擴查名稱及其他夥伴、17 席追其他來源。跨批 225 個版本差異仍保留。論文、登錄與仿單差異須回到原件，無法靠算式判定哪個來源正確。
+
+<a id="s48-warnings"></a>
+## s48 從仿單警語找出漏讀的用藥組合
+
+先查[三份 TFDA 原件的章節雜湊和命中項目](architecture/atc3/s48-warnings.json)，再看研究怎麼分組。以下比較只適用於本次收件和[指定藥名](architecture/atc3/s48-warning-plan.json)。
+
+| 健保碼 | 章節核讀結果 | 要追查的問題 |
+|---|---|---|
+| BC23135100 HYDREA 膠囊 | 第 5 節警語及第 8 節副作用均列 didanosine、stavudine，第 7、11 節未匹配這兩個名稱 | 警語記載與 didanosine 合用、伴或不伴 stavudine 的致命及非致命胰臟炎。另列多藥組合的肝毒性與神經病變。不可把每組結果都歸給雙藥 |
+| NC15392100 tranexamic acid 膠囊 | 第 7 節列 thrombin，警語及副作用章節未新增指定名稱 | 須分開口服、靜脈與手術局部使用條件 |
+| AC49339321 fusidic acid 乳膏 | 第 7 節明載目前尚無資訊 | 不能套用口服研究，也不能推定沒有交互作用 |
+
+[Johns Hopkins 觀察研究 11316999](https://pubmed.ncbi.nlm.nih.gov/11316999/) 的 2,613 人共發生 33 件胰臟炎。相對於 didanosine 單用，合用 hydroxyurea 的調整 RR 為 8.56（95% CI 1.85–35.59），再含 stavudine 的三藥組為 2.35（0.46–11.89）。[20 項 ACTG 試驗的彙整分析 15905731](https://pubmed.ncbi.nlm.nih.gov/15905731/) 共 8,451 人，兩藥組與 didanosine 單用未見顯著差異。兩者未解，不能由此推定安全。下一步核對各組人年、事件的臨床和檢驗定義、didanosine 劑量、CD4、胰臟炎病史和背景藥。台灣仿單另述 ACTG 5025 的四藥組，不能拆成雙藥證據。
+
+[48 組檢索](architecture/atc3/s48-intake.json)有一組零命中。[1,012 筆結果](architecture/atc3/s48-receipts.json)涉及 861 個不同 PMID，其中 6 篇已在前批圖譜出現。[取文收件及缺證下一步](architecture/atc3/s48-access.json)有 17 筆，其中 10 筆未取得、6 筆僅收到提示、1 筆有預覽。例如 [35484175](https://pmc.ncbi.nlm.nih.gov/articles/PMC9051209/) 方法指出 thiamine 使用靜脈 Pabrinex 複方，不能分離單一維生素的效果。
+
+有本機原件時可重播下列指令。只接受凍結代表品項、單一連結及證號相符的結構化 HTML。證號或雜湊不符、缺章、重複章節或標題異動即停止。清單只掃指定英文字詞，沿用既有 rifampicin 與 rifampin 對照。未命中可能來自拼法、中文名稱或非文字資料。產品紀錄異動日不能充當仿單核准日。章節命中只供人工核讀，不計入夥伴或產品對照。
+
+```sh
+python scripts/atc3_warning_sections.py .cache/atc3/pklabels docs/architecture/atc3/s48-warning-plan.json warning-replay.json
+```

@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[跨章節比對](docs/atc3.md#s48-warnings)先查 HYDREA 的胰臟炎警語和兩份研究的事件定義、人年及共用藥。保留雙藥、三藥與四藥原始分組。
+
 [靜脈和點眼途徑](docs/atc3.md#s47b)已分開。續核 atracurium 第 7 節連寫的藥名和 neostigmine 眼用研究。
 
 [按組別 ID 核對登錄與論文](docs/atc3.md#s47-arms)。待核 NCT01673594 原始分組、分析集與勘誤。速放製劑另核鹽型。

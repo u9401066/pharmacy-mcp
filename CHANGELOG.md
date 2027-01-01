@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Screen [Taiwan label warnings and adverse reactions](docs/atc3.md#s48-warnings) for terms missed in sections 7 and 11. Keep the two pancreatitis studies separate pending review.
 - Add [seven study pairs](docs/atc3.md#s47b) from six original reports. Separate intravenous observations from ophthalmic products and retain postoperative add-on evidence outside direct partner counts.
 - Share one retrieval record per PMID across explicitly selected search batches. [Match trial groups by ID](docs/atc3.md#s47-arms) and withhold the reversed safety means in NCT01673594.
 - Return [silodosin and mirabegron adverse events by arm](docs/atc3.md#s46b) with subgroup denominators, comparator-specific p values and an explicit missing comparison. Keep the two Taiwan insert discrepancies open.

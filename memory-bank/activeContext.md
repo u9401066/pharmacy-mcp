@@ -16,6 +16,8 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
+[s48 警語](../docs/atc3.md#s48-warnings)三份原件已核，48 組檢索可重播。優先合併閱讀 11322264、11707669 與 11316999、15905731、10716503。先保留 didanosine 與 hydroxyurea 的胰臟炎差異，勿單獨發布受益終點。轉酮酶研究 35484175 方法確認 Pabrinex 為複方。先核成分與途徑。本機可接續 .cache/atc3/s48draft.py，先按既有邊核對來源與新終點。
+
 最新圖譜 20270101-s47b，證據 2027.1.1.25。接續 .cache/atc3/s47bresult.json、s47baudit.json、s47delta.json。270/459，距 414 差 144。重播 [s47b](../docs/atc3.md#s47b)，下批從 reading-changes-s47b.json 讀新組別，沿用 s47 和 s47x 已收 41 組。追 1139387 不同終點、7293706 人體部分、11489570 停藥時點與 NCT01673594 分組衝突。不以全麻靜脈研究補眼藥水產品層。保留仿單連寫藥名待原件。
 
 前期圖譜 20270101-s46b，證據 2027.1.1.24。接續 .cache/atc3/s46bresult.json、s46baudit.json、s46delta.json。268/459，距 414 差 146。先讀 [s46b](../docs/atc3.md#s46b)。已加入 s46 收據，保留 s46x-*、review/s46-full-*、review/s46-38041752.pdf、pklabels 11 席。待查 PMID 38041752 勘誤、39792210 兩處組別互換、20080287 的 22 人與仿單 24 人。下批用 intake --through 20270101-s46b --study-details --receipts、study-access 和 --split-reviewed --challenges，方法核對可用 --overlap。先查剩餘十個已有兩位夥伴的成分，硫酸鹽不能直接引用 neomycin 的 7054022。保留 clotrimazole 皮膚乳膏與陰道錠差異。
