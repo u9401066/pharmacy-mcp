@@ -182,3 +182,47 @@ def test_bad_window_stops_only_its_query_and_cannot_claim_other_pages(tmp_path, 
         ["batch-a-1"] if fault == "missing" else []
     )
     assert not result["credit"]
+
+
+def test_t56_complete_two_capped_searches_preserving_regimen_order():
+    source = D / "sweep-114-t55b.json"
+    windows = M["read"](D / "t56-windows.json")
+    gate = D / "t56-preflight.json"
+    report = M["read"](gate)
+    rows = report["records"]
+    notes = M["read"](D / "t56-notes.json")
+    assert (
+        M["sha"](gate) == notes["preflight_sha256"]
+        and not notes["credit"]
+        and not notes["clinical_transfer"]
+    )
+    assert windows["receipts"] == M["read"](D / "t56-receipts.json")
+    assert windows["sweep_sha256"] == M["sha"](source)
+    assert not windows["held"] and sorted(
+        r["unique"] for r in windows["reconciled"].values()
+    ) == [105, 109]
+    assert (
+        set(windows["new_to_archive"])
+        == set(notes["records"])
+        == {k for k, v in rows.items() if not v["previous"]}
+    )
+    assert len(notes["records"]) == 14
+    for pid, r in notes["records"].items():
+        assert not rows[pid]["holds"] and rows[pid]["current"] == r["searches"]
+        assert rows[pid]["abstract_sha256"] == r["abstract_sha256"] and r["next_step"]
+    assert notes["records"]["3818026"]["abstract_sha256"] is None
+    assert {k for k, v in rows.items() if v["holds"]} == {"22138653", "39653981"}
+    arms = notes["records"]["18612156"]["grade_3_or_higher"]
+    assert arms["capecitabine_first"] == {"events": 5, "denominator": 18}
+    assert arms["capecitabine_after_fu_lv"] == {"events": 11, "denominator": 14}
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["window_report"](source, windows["boundaries"], "t56", cache) == windows
+        )
+        assert (
+            runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"](
+                cache, gate
+            )
+            == report
+        )

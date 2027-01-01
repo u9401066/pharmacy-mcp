@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對交替療程的順序](docs/atc3.md#t56)。PMID 18612156 因嚴重毒性提前停止，四個期別的分母不同，無法單獨歸因於 leucovorin。
+
 [查峰值增加 40% 的出處](docs/atc3.md#t55b)。查 `verapamil` 與 `prazosin`，百分比來自台灣仿單。八人研究摘要對峰值只報方向。
 
 [檢查同一席次的全部品項](docs/atc3.md#t54)。145 席共 1,346 個健保碼。A11H-3 的 15 個品項均標註銷，R05D-2 則同時有 noscapine 及鹽酸鹽的登記寫法。

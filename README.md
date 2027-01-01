@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check treatment order in a crossover trial](docs/atc3.md#t56). Compare four separate toxicity denominators in PMID 18612156. The trial stopped early and cannot isolate the effect of leucovorin.
+
 [Trace the 40% peak increase to its source](docs/atc3.md#t55b). Query `verapamil` with `prazosin`. The Taiwanese insert gives the percentage. The eight-person study abstract reports only the direction of the peak change.
 
 [Inspect all products behind a ranked ingredient](docs/atc3.md#t54). The 145 incomplete slots cover 1,346 NHI codes. Look up A11H-3 for cancelled registrations or R05D-2 for different salt descriptions.

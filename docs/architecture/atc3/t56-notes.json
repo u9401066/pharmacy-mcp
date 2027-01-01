@@ -1,0 +1,157 @@
+{
+  "scope": "review_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "preflight_sha256": "c3526bb0e02f373d8a25db2aee563663a8b4451daf579834511108e9bca14b16",
+  "records": {
+    "9104075": {
+      "reason": "case",
+      "basis": "單一個案合用 penicillamine 和鋅後改善。",
+      "next_step": "追成分與對照，不能推定交互作用。",
+      "searches": [
+        "t56-t52-wz-1-0"
+      ],
+      "abstract_sha256": "5f393b9e1cf95fe58f63795feabad4cb664cb55ccf6f3ab97b362f239611f4f9"
+    },
+    "3818026": {
+      "reason": "species",
+      "basis": "僅題名，明列大鼠與 zinc sulphate。",
+      "next_step": "排除人體外推，另查二水合醋酸鋅。",
+      "searches": [
+        "t56-t52-wz-1-0"
+      ],
+      "abstract_sha256": null
+    },
+    "34365189": {
+      "reason": "assay",
+      "basis": "偵測 dopamine 的感測材料。",
+      "next_step": "改查有人體給藥的試驗。",
+      "searches": [
+        "t56-t52-wz-1-1"
+      ],
+      "abstract_sha256": "87e647c5d5606e6674eda32d4cfb6c5778b6b09d6c306284be1818b2a1bea952"
+    },
+    "39257138": {
+      "reason": "surveillance",
+      "basis": "印度 358 人市售後觀察，維生素 C 和鋅的製品。",
+      "next_step": "查對照組、鹽型和共用劑量。不能由耐受性判定安全。",
+      "searches": [
+        "t56-t52-wz-1-1"
+      ],
+      "abstract_sha256": "ac78840863421aed1feeef7621450e4357496f956ef32ced69b502cf9e29f753"
+    },
+    "21476286": {
+      "reason": "mixture",
+      "basis": "合併成分包括氧化鋅，與醋酸鹽不同。",
+      "next_step": "查個別成分對照與製劑，勿跨鹽型。",
+      "searches": [
+        "t56-t52-wz-1-1"
+      ],
+      "abstract_sha256": "5ea48077d2504efd922515fd8e82ff89ba378c0fdf057846ece831986a1a44fc"
+    },
+    "8358059": {
+      "reason": "regimen",
+      "basis": "37 人三藥合用，35 人可評估。",
+      "next_step": "另查未加 leucovorin 的相同背景組。",
+      "searches": [
+        "t56-t53-human-24-0"
+      ],
+      "abstract_sha256": "ff9b33d780031769b5b2b7ee6f50f8d06c0f5a855f708d7174ebb895d7dd7793"
+    },
+    "8669846": {
+      "reason": "rescue",
+      "basis": "methotrexate 後接 fluorouracil，leucovorin 是救援用藥。",
+      "next_step": "查給藥順序及救援對照。",
+      "searches": [
+        "t56-t53-human-24-0"
+      ],
+      "abstract_sha256": "4631c4dda88fd578141bb6bbf1c5f6cd9d945b38c47da93c8b94e3b236f10b36"
+    },
+    "2500406": {
+      "reason": "methods",
+      "basis": "描述腫瘤組織指標，給 fluorouracil 或 folinic acid 的方法範例。",
+      "next_step": "查同一受試者是否有合併暴露，勿由機制推算。",
+      "searches": [
+        "t56-t53-human-24-0"
+      ],
+      "abstract_sha256": "d78d5ba843fd93066353a66dc8d71583488f28bbc0870c18a189a5e0c00abe2d"
+    },
+    "1376779": {
+      "reason": "cells",
+      "basis": "人類來源細胞株實驗。",
+      "next_step": "查病人試驗，勿把細胞反應當成病人量測。",
+      "searches": [
+        "t56-t53-human-24-0"
+      ],
+      "abstract_sha256": "dffea79e5333c21e28376eb50db0785360e101c508effb5e10df89c8de253666"
+    },
+    "1498068": {
+      "reason": "regimen",
+      "basis": "fluorouracil、leucovorin 和 interferon alfa-2b 的合併療程。",
+      "next_step": "追同背景下單一成分變動的比較。",
+      "searches": [
+        "t56-t53-human-24-0"
+      ],
+      "abstract_sha256": "98eca35f3b1ca0f69b5fb74958158c6770cc08c5654935f9611244747498c0ad"
+    },
+    "11014408": {
+      "reason": "model",
+      "basis": "21 人的 fluorouracil 藥動學模型。",
+      "next_step": "查個別合併用藥，不把模型擬合當作實測交互作用。",
+      "searches": [
+        "t56-t53-human-24-1"
+      ],
+      "abstract_sha256": "b9348c48d8c8ef469b621f02372863de9d3b6b0f968c8a1bca3b371278774dc3"
+    },
+    "8931675": {
+      "reason": "regimen",
+      "basis": "31 人合用 cisplatin、leucovorin 及 fluorouracil。",
+      "next_step": "查是否另有未加 leucovorin 的同期對照。",
+      "searches": [
+        "t56-t53-human-24-1"
+      ],
+      "abstract_sha256": "8378acad31118adf996ee7de5060803ebe65a647f12d0a93fa5b4ab1fd3c4165"
+    },
+    "10752655": {
+      "reason": "dose_selection",
+      "basis": "interferon 逐次增量，達 12 MU 時 fluorouracil 峰值及 AUC 上升，固定合用 leucovorin。",
+      "next_step": "查毒性退出、劑量降低、個人配對與 interferon 亞型。",
+      "searches": [
+        "t56-t53-human-24-1"
+      ],
+      "abstract_sha256": "716afaa69e02e20e9bb4c21fe01a8867efa998582840d6b4c8c3c18f8e132fc8",
+      "enrolled": 55,
+      "reached_12_mu": 5,
+      "unavailable_after_reduction": 22
+    },
+    "18612156": {
+      "reason": "sequence",
+      "basis": "隨機交替療程，嚴重毒性因順序而異，主要終點為病人偏好。提早停止。",
+      "next_step": "須核對退出人數、期別效應、交叉分母與先前暴露。不能將合併療程歸因於 leucovorin 或單獨 fluorouracil。",
+      "searches": [
+        "t56-t53-human-24-1"
+      ],
+      "abstract_sha256": "c4d5a1791afc957618212ff682f2fe22d3d2a1b6591d887717948a2629016f73",
+      "randomized": 40,
+      "planned": 74,
+      "grade_3_or_higher": {
+        "capecitabine_first": {
+          "events": 5,
+          "denominator": 18
+        },
+        "capecitabine_after_fu_lv": {
+          "events": 11,
+          "denominator": 14
+        },
+        "fu_lv_first": {
+          "events": 0,
+          "denominator": 16
+        },
+        "fu_lv_after_capecitabine": {
+          "events": 0,
+          "denominator": 12
+        }
+      }
+    }
+  }
+}

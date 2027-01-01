@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Complete two capped searches](docs/atc3.md#t56) and preserve all 14 new reading decisions, including an early stop and two treatment sequences.
+
 - [Trace nine pair reviews to eight original reports](docs/atc3.md#t55b) in evidence 2027.1.1.79. Separate concentrations, timing, shared treatments, formulation limits and two Taiwanese label sources.
 
 - [Recheck every product for 145 incomplete slots](docs/atc3.md#t54) against the original TFDA tables. Keep cancelled registrations, ambiguous links and the original highest-volume item.

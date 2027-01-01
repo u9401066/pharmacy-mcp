@@ -4062,3 +4062,23 @@ python scripts/atc3_members.py "$PHARMACY_ATC3_MASTER" "$PHARMACY_ATC3_CLAIMS" "
 | [10483607](https://pubmed.ncbi.nlm.nih.gov/10483607/) | 兩組皆合用 calcium folinate，劑量不同。未見 fluorouracil 藥動學改變，6S 暴露與黏膜炎相關。不能據此解除 AA58033238 第 7 節的毒性警語。 |
 
 [固定分母](architecture/atc3/progress-114-t55b.json)維持 314/459。Imatinib mesylate、tamsulosin HCl、oxytocin 分別有 3、3、4 位計分夥伴。Simvastatin、dinoprostone、methylergonovine maleate 的未解差異分開保留。[未滿三位的 145 席](architecture/atc3/triage-114-t55b.json)仍有 100 席需達門檻。新資料不能推定產品適用性或合用安全。
+
+## t56
+
+按出版年拆開 t52-wz-1 與 t53-human-24，核對每篇原始頁面的題名、摘要與分頁聯集。[105/105 和 109/109](architecture/atc3/t56-windows.json)均已收齊。[預檢](architecture/atc3/t56-preflight.json)有 200 篇重複，保留 22138653 及 39653981 的撤稿警示。[14 筆新增判讀與下一步](architecture/atc3/t56-notes.json)逐一核對，沒有直接計入藥對。
+
+[PMID 18612156](https://pubmed.ncbi.nlm.nih.gov/18612156/) 以病人偏好為主要終點，預計 74 人，40 人隨機後因毒性提前停止。第 3 級以上毒性分母依實際療程及先後分列。
+
+| 療程 | 先用 | 後用 |
+|---|---:|---:|
+| Capecitabine | 5/18 | 11/14 |
+| Fluorouracil 加 leucovorin | 0/16 | 0/12 |
+
+同一人可進入兩個期別，不合計人數。要核實退出、期別效應與先前暴露。殘留葉酸是機制假說，不能將後用 capecitabine 的風險歸給單一先前用藥。[PMID 10752655](https://pubmed.ncbi.nlm.nih.gov/10752655/) 有 55 人起始，僅 5 人依方案達 interferon 12 MU，22 人因 fluorouracil 減量無法分析，不能把最高劑量的峰值和 AUC 結果當成全組估計。
+
+```sh
+d=docs/architecture/atc3
+python -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))["boundaries"]))' "$d/t56-windows.json" > /tmp/t56-years.json
+python scripts/atc3_page_extension.py "$d/sweep-114-t55b.json" t56 --windows /tmp/t56-years.json --cache .cache/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t55b.json" "$d/t55b-status.json" "$d/t56-receipts.json"
+```
