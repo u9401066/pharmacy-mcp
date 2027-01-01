@@ -1,0 +1,189 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s26b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s26-mometasone-airway": {
+      "query": "\"mometasone furoate\"[tiab] AND (methacholine[tiab] OR histamine[tiab] OR adenosine[tiab] OR mannitol[tiab] OR salbutamol[tiab]) AND (challenge[tiab] OR response[tiab]) AND (placebo[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "9860036",
+        "11520717",
+        "11167952",
+        "12680883",
+        "12677735",
+        "17002709",
+        "10808170"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10808170": {
+      "pmid": "10808170",
+      "title": "Mometasone furoate antagonizes AMP-induced bronchoconstriction in patients with mild asthma.",
+      "year": "2000",
+      "doi": "10.1067/mai.2000.105709",
+      "abstract_sha256": "bf905de81c2ead6a0f56168f7b7b21fdb8a01873de6e4bed1e424088d2ce5c73"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "mometasone furoate",
+        "adenosine monophosphate"
+      ],
+      "searches": [
+        "s26-mometasone-airway"
+      ],
+      "findings": [
+        {
+          "pmid": "10808170",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "bronchoconstriction dose response during AMP challenge after inhaled corticosteroid",
+          "direction": "decreased",
+          "observation": "15 名輕度氣喘患者隨機三期交叉，13 人完成。乾粉吸入 mometasone furoate 50 或 100 μg 每日兩次兩週後，AMP 所致支氣管收縮減弱，劑量反應曲線相對安慰劑分別右移 2.81 與 3.11 個倍比稀釋階（P<0.001）。分開鼻內與下氣道激發。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 15.0,
+            "completed_n": 13.0,
+            "low_doublings": 2.81,
+            "high_doublings": 3.11
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "nedocromil sodium",
+        "sodium chloride"
+      ],
+      "pmid": "1359818",
+      "endpoint": "provoking dose for a 20 percent FEV1 fall with nebulized hypertonic sodium chloride",
+      "locator": "abstract",
+      "source_sha256": "e19d4244bca5151e0fdf7b7d4395e279eaf2e41607457323a7b897a7abb0fa04",
+      "index_drug": "sodium chloride",
+      "measured_entity": "physiologic_response",
+      "population": "16 名氣喘患者",
+      "limits": "限霧化吸入高張食鹽水氣道刺激，不能轉用到注射液或沖洗液。"
+    },
+    {
+      "pair": [
+        "salbutamol",
+        "sodium chloride"
+      ],
+      "pmid": "10231333",
+      "endpoint": "bronchoconstriction and time tolerated during sputum induction with increasing sodium chloride concentrations",
+      "locator": "abstract",
+      "source_sha256": "a7eb76191f872ceaee95b9f0b64ee7d05354f2fb59b1d7ffb5009af7df50da88",
+      "index_drug": "sodium chloride",
+      "measured_entity": "physiologic_response",
+      "population": "22 名接受誘痰試驗的受試者",
+      "limits": "限霧化吸入高張食鹽水氣道刺激，不能轉用到注射液或沖洗液。"
+    },
+    {
+      "pair": [
+        "furosemide",
+        "sodium chloride"
+      ],
+      "pmid": "8497817",
+      "endpoint": "geometric mean PD20 after inhaled frusemide before hypertonic sodium chloride aerosol",
+      "locator": "abstract",
+      "source_sha256": "5ccb25199d8df89a2942fa66602a3563932af7c7cc7771cface62001069de047",
+      "index_drug": "sodium chloride",
+      "measured_entity": "physiologic_response",
+      "population": "11 名氣喘患者",
+      "limits": "限霧化吸入高張食鹽水氣道刺激，不能轉用到注射液或沖洗液。"
+    },
+    {
+      "pair": [
+        "formoterol fumarate",
+        "mometasone furoate"
+      ],
+      "pmid": "27128612",
+      "endpoint": "single-dose mometasone AUC0-tf with separate inhalers compared with monotherapy",
+      "locator": "abstract",
+      "source_sha256": "4463d7862813231464dbfdf32e6c1a0fc8029ae8803ca461055398828a45b741",
+      "index_drug": "mometasone furoate",
+      "measured_entity": "parent",
+      "population": "健康受試者",
+      "limits": "比較分開吸入與單方，試驗界值不能當作一般等效性或安全性結論。"
+    },
+    {
+      "pair": [
+        "indacaterol acetate",
+        "mometasone furoate"
+      ],
+      "pmid": "26845343",
+      "endpoint": "steady-state mometasone AUC0-24 and peak with QMF149 compared with inhaled mometasone alone",
+      "locator": "abstract",
+      "source_sha256": "e856d48af05dbb98b0da351f848dd086781b9c6da99680b26c9eb210f6ea0807",
+      "index_drug": "mometasone furoate",
+      "measured_entity": "parent",
+      "population": "健康成人",
+      "limits": "吸入固定複方，無法分離劑型影響，峰值區間上限超過 1.25。"
+    },
+    {
+      "pair": [
+        "adenosine monophosphate",
+        "mometasone furoate"
+      ],
+      "pmid": "17002709",
+      "endpoint": "nasal inspiratory flow after exogenous nasal AMP challenge",
+      "locator": "abstract",
+      "source_sha256": "102d2bf3830e36efe90a90b2e8fdfa07502780230e92b4b9b2370ddbcb262146",
+      "index_drug": "adenosine monophosphate",
+      "measured_entity": "physiologic_response",
+      "population": "20 名完成試驗的持續性過敏性鼻炎患者",
+      "limits": "限鼻內 AMP 激發，流速與症狀不同，不併下氣道結果。"
+    },
+    {
+      "pair": [
+        "alprostadil",
+        "prazosin"
+      ],
+      "pmid": "9554347",
+      "endpoint": "full enlargement or rigidity per transurethral dose across several dose combinations",
+      "locator": "abstract",
+      "source_sha256": "187f55835c4832b8e6ff4a5c376ca8220fe88f8d320cd29f7f99931686a2cb4a",
+      "index_drug": "alprostadil",
+      "measured_entity": "physiologic_response",
+      "population": "234 名男性",
+      "limits": "限尿道內給藥，反應百分比按給藥次數算，低血壓依組合而異。"
+    },
+    {
+      "pair": [
+        "alprostadil",
+        "procaine"
+      ],
+      "pmid": "8072075",
+      "endpoint": "local pain following intracavernosal prostaglandin E1 with two procaine doses",
+      "locator": "abstract",
+      "source_sha256": "0385ef2ee7adac915ed2f358f04ed9426f0b6be9cf1db41201b04b428ad41dd7",
+      "index_drug": "alprostadil",
+      "measured_entity": "physiologic_response",
+      "population": "24 名曾有局部注射疼痛的患者",
+      "limits": "限海綿體內注射 prostaglandin E1 的局部反應，無法外推全身給藥。"
+    },
+    {
+      "pair": [
+        "alprostadil",
+        "lidocaine"
+      ],
+      "pmid": "7771004",
+      "endpoint": "local pain, erectile response and duration after intracorporeal prostaglandin E1",
+      "locator": "abstract",
+      "source_sha256": "b5ecfa2bdd99e4d9c44f61c5d2b1a769c049500711d2dae54bb897a1e9334ae9",
+      "index_drug": "alprostadil",
+      "measured_entity": "physiologic_response",
+      "population": "22 名曾有局部注射疼痛的患者",
+      "limits": "限海綿體內注射 prostaglandin E1 的局部反應，無法外推全身給藥。"
+    }
+  ]
+}

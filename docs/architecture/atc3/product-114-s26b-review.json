@@ -1,0 +1,152 @@
+{
+  "index_sha256": "48763b3e415c0f0839556d4479d28f74e07037f2c79afb754423c6d1bf2830ef",
+  "prior_sha256": "4918481689b3126acce65f4d176b5781f7a78fe626842064bcba0cd8fb2ac95b",
+  "seats": {
+    "B05B-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對濃度與給藥目的，不外推高張氣霧試驗。",
+      "pairs": {}
+    },
+    "B05C-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對濃度與給藥目的，不外推高張氣霧試驗。",
+      "pairs": {}
+    },
+    "B05X-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對濃度與給藥目的，不外推高張氣霧試驗。",
+      "pairs": {}
+    },
+    "D07X-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。分開鼻噴、下氣道吸入與皮膚外用。另見 PMID 10808170 乾粉吸入後的下氣道 AMP 激發，不重複計數。",
+      "pairs": {}
+    },
+    "R01A-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。分開鼻噴、下氣道吸入與皮膚外用。另見 PMID 10808170 乾粉吸入後的下氣道 AMP 激發，不重複計數。",
+      "pairs": {}
+    },
+    "C01E-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。尿道內及海綿體內研究均不得轉用全身途徑。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "B05B-2": {
+      "code": "NA15737209",
+      "source_sha256s": [],
+      "studies": {
+        "1359818": {
+          "route": "inhaled",
+          "basis": "霧化 4.5% NaCl 激發。"
+        },
+        "10231333": {
+          "route": "inhaled",
+          "basis": "吸入遞增濃度食鹽水誘痰。"
+        },
+        "8497817": {
+          "route": "inhaled",
+          "basis": "吸入 4.5% 氯化鈉氣霧。"
+        }
+      },
+      "attempt_sha256": "65e25dde4a9172454abd9b98ccd61f23479eed80726eaa125710d29c487e5dc4"
+    },
+    "B05C-1": {
+      "code": "AC35639312",
+      "source_sha256s": [],
+      "studies": {
+        "1359818": {
+          "route": "inhaled",
+          "basis": "霧化 4.5% NaCl 激發。"
+        },
+        "10231333": {
+          "route": "inhaled",
+          "basis": "吸入遞增濃度食鹽水誘痰。"
+        },
+        "8497817": {
+          "route": "inhaled",
+          "basis": "吸入 4.5% 氯化鈉氣霧。"
+        }
+      },
+      "attempt_sha256": "41d0535d3c57d1c3b1e3cf9de381868a9837c1f9a845a221279837297e45e518"
+    },
+    "B05X-1": {
+      "code": "AA10654277",
+      "source_sha256s": [],
+      "studies": {
+        "1359818": {
+          "route": "inhaled",
+          "basis": "霧化 4.5% NaCl 激發。"
+        },
+        "10231333": {
+          "route": "inhaled",
+          "basis": "吸入遞增濃度食鹽水誘痰。"
+        },
+        "8497817": {
+          "route": "inhaled",
+          "basis": "吸入 4.5% 氯化鈉氣霧。"
+        }
+      },
+      "attempt_sha256": "ac0db5e6ec436e1a51351f20efe790792bc241c48674ce161ca8fc7c401036e6"
+    },
+    "D07X-1": {
+      "code": "AC48391321",
+      "source_sha256s": [],
+      "studies": {
+        "27128612": {
+          "route": "inhaled",
+          "basis": "定量吸入器。"
+        },
+        "26845343": {
+          "route": "inhaled",
+          "basis": "吸入 QMF149。"
+        },
+        "17002709": {
+          "route": "intranasal",
+          "basis": "鼻噴後鼻內 AMP 激發。"
+        }
+      },
+      "attempt_sha256": "6ba64beb8ea7d49877a2c547e00718a2664428fce19a356b7831c8ab7bf7e6db"
+    },
+    "R01A-2": {
+      "code": "AC58777424",
+      "source_sha256s": [],
+      "studies": {
+        "27128612": {
+          "route": "inhaled",
+          "basis": "定量吸入器。"
+        },
+        "26845343": {
+          "route": "inhaled",
+          "basis": "吸入 QMF149。"
+        },
+        "17002709": {
+          "route": "intranasal",
+          "basis": "鼻噴後鼻內 AMP 激發。"
+        }
+      },
+      "attempt_sha256": "04d6d38ea71bf3bb7eab52a74829943afd7b0e6abb86c6c65bccbe48a9b11dc6"
+    },
+    "C01E-3": {
+      "code": "BC18720238",
+      "source_sha256s": [],
+      "studies": {
+        "9554347": {
+          "route": "intraurethral",
+          "basis": "尿道內組合。"
+        },
+        "8072075": {
+          "route": "intracavernosal",
+          "basis": "海綿體內 PGE1 加 procaine。"
+        },
+        "7771004": {
+          "route": "intracavernosal",
+          "basis": "海綿體內 PGE1 加 lidocaine。"
+        }
+      },
+      "attempt_sha256": "2b14b6aec17f138a41abd3689f66aa68d3314d3e4e944aebfea61cf20aa08b7d"
+    }
+  }
+}

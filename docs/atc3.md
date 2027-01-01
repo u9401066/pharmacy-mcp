@@ -1077,3 +1077,31 @@ python scripts/atc3_product_evidence.py lookup AC30859421
 ```
 
 [六筆新逾時](architecture/atc3/insert-retry-s25b.json)中的 R03D-2 僅列候選，其餘五席使待重試累計十八席。[產品審查](architecture/atc3/product-114-s25b-review.json)仍為 200 份收件、258 項對照、33 項暫停。38 席有三項以上對照，扣除 25 項來源差異後為 32 席。
+
+<a id="s26b"></a>
+
+## s26b 局部給藥的證據邊界與同證多檔
+
+2027-01-01。[固定分母](architecture/atc3/progress-114-s26b.json)由 218 增至 224/459（48.8%），距 414 席差 190 席。登記欄位一致且達三位夥伴由 146 增至 148 席，按名稱則由 202 增至 205/436。額外高風險清單 10/10。三種成分跨六席，僅代表成分有研究。[新增 9 對、10 篇](architecture/audits/ddi-20270101-s26b.json)，累計 960 對、861 篇。舊 951 對中的 944 對研究連結保留。[8 項終點缺口及 36 項訊號](architecture/audits/ddi-20270101-actions-s26b.json)仍待釐清。
+
+| 席次與人體研究 | 判讀與停止條件 |
+|---|---|
+| B05B-2、B05C-1、B05X-1 氯化鈉 | [nedocromil sodium](https://pubmed.ncbi.nlm.nih.gov/1359818/) 及 [furosemide](https://pubmed.ncbi.nlm.nih.gov/8497817/) 提高吸入高張氣霧造成 FEV1 降低 20% 的劑量。[salbutamol](https://pubmed.ncbi.nlm.nih.gov/10231333/) 減輕誘痰時支氣管收縮。三項都不支持推論注射或外用。 |
+| D07X-1、R01A-2 mometasone furoate | [formoterol fumarate](https://pubmed.ncbi.nlm.nih.gov/27128612/) 分開吸入對單方的 AUC 比 0.98。[indacaterol acetate](https://pubmed.ncbi.nlm.nih.gov/26845343/) 固定複方峰值比 1.19，上限 1.26。作者認為無臨床相關作用，無法分離配方影響。AMP [鼻內](https://pubmed.ncbi.nlm.nih.gov/17002709/)及[下氣道](https://pubmed.ncbi.nlm.nih.gov/10808170/)激發的終點不同，只計一位夥伴。不得轉用到乳膏。 |
+| C01E-3 alprostadil | [prazosin](https://pubmed.ncbi.nlm.nih.gov/9554347/) 尿道內組合反應按給藥次數計，高劑量組合低血壓最常見。[procaine](https://pubmed.ncbi.nlm.nih.gov/8072075/) 和 [lidocaine](https://pubmed.ncbi.nlm.nih.gov/7771004/) 分別研究海綿體內注射疼痛。不能轉用至其他注射途徑。 |
+
+查 `query_pharmacy` 的 `{"intent":"interaction","query":"sodium chloride","context":{"partner":"furosemide"}}` 取得吸入警示。更換夥伴為 mannitol 時回傳未知，不能排除交互作用。
+
+[47 組檢索](architecture/atc3/s26-receipts.json)共 320 筆、301 個 PMID，2 次零命中。[收件核對](architecture/atc3/s26-intake.json)標出 6 篇已讀研究。[十二個只差一位夥伴的成分](architecture/atc3/last-partner-s26b.json)皆保留下一步。[26360835](https://pubmed.ncbi.nlm.nih.gov/26360835/) 的細胞運輸結果無法代替 pramipexole 人體清除率比較，參考文獻工具未回傳清單。[21169002](https://pubmed.ncbi.nlm.nih.gov/21169002/) 全文有商品名，[14680080](https://pubmed.ncbi.nlm.nih.gov/14680080/) 未取得正文，未確認研究用 montelukast 鹽型。[跨批重播](architecture/atc3/sweep-114-s26b.json)彙整 12,425 個 PMID，隔離 224 個版本差異，485 個待讀。詞典按首字分組，同組優先完整長名稱，保留詞界及連字號限制。
+
+[仿單逾時](architecture/atc3/insert-retry-s26b.json)新增六席、八個網址。AA10654277 原欄位含分號，串接網址的失敗紀錄已排除。用 `atc3_inserts.links` 拆分、去重及排序。每個網址均須獨立回傳逾時且零位元組。多檔依網址排序記錄於 `receipts`，逐筆保留觀測時間及原始列 SHA-256，串接摘要的原始位元組再取 SHA-256。缺檔、重複、混入成功或錯誤證號即停止，不能視為全數逾時。[產品審查](architecture/atc3/product-114-s26b-review.json)累計 24 席待重試，未增加仿單證據。200 份收件、258 項對照中 25 項來源差異，38 席有至少三項對照，排除來源差異後 32 席。另有 33 項暫停。
+
+在開發環境重播，前兩項需保留原始本機收件及新的輸出路徑。後兩項可直接讀取已提交的紀錄。
+
+```sh
+c=.cache/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/replay26.json" "$c/s26plan.json" "$c/s26more.json" "$c/s26last.json" --through 20270101-s25b
+python scripts/atc3_product_evidence.py timeout-ledger "$c/s26retry-fail.jsonl" "$c/retry26.json" --batch s26b
+python scripts/atc3_product_evidence.py retry-plan --batch s26b
+python scripts/atc3_product_evidence.py lookup AA10654277
+```

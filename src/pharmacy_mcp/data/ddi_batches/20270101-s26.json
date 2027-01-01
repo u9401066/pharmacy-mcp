@@ -1,0 +1,421 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s26",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s26-saline-airway-na": {
+      "query": "(\"sodium chloride\"[tiab] OR NaCl[tiab]) AND (hypertonic[tiab] OR hyperosmolar[tiab] OR hyperosmotic[tiab]) AND (bronchoconstriction[tiab] OR bronchoprotection[tiab] OR \"bronchial challenge\"[tiab]) AND (placebo[tiab] OR pretreatment[tiab] OR double-blind[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "1359818",
+        "10231333",
+        "38354286",
+        "11675838",
+        "2534283",
+        "8497817"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s26-mometasone": {
+      "query": "\"mometasone furoate\"[ti] AND (ketoconazole[tiab] OR ritonavir[tiab] OR itraconazole[tiab] OR indacaterol[tiab] OR formoterol[tiab] OR glycopyrronium[tiab]) AND (cortisol[tiab] OR pharmacokinetic*[tiab] OR exposure[tiab] OR plasma[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "33035700",
+        "27310329",
+        "33413291",
+        "20874458",
+        "26845343",
+        "27128613",
+        "24077095",
+        "23525511",
+        "27128612",
+        "38599686",
+        "33771722"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s26-mometasone-airway": {
+      "query": "\"mometasone furoate\"[tiab] AND (methacholine[tiab] OR histamine[tiab] OR adenosine[tiab] OR mannitol[tiab] OR salbutamol[tiab]) AND (challenge[tiab] OR response[tiab]) AND (placebo[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "9860036",
+        "11520717",
+        "11167952",
+        "12680883",
+        "12677735",
+        "17002709",
+        "10808170"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s26-alprostadil-block": {
+      "query": "(alprostadil[tiab] OR \"prostaglandin E1\"[tiab]) AND (doxazosin[tiab] OR prazosin[tiab] OR yohimbine[tiab] OR moxisylyte[tiab] OR ketanserin[tiab] OR forskolin[tiab] OR chlorpromazine[tiab] OR atropine[tiab]) AND (intracav*[tiab] OR penile[tiab] OR erection[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "9400450",
+        "9801091",
+        "8729195",
+        "9334594",
+        "15905987",
+        "10624607",
+        "7951610",
+        "8072124",
+        "8689122",
+        "26393163",
+        "11587653",
+        "10688876",
+        "9554347",
+        "7694416",
+        "7683061",
+        "10909609"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s26-alprostadil-lidocaine": {
+      "query": "(alprostadil[tiab] OR \"prostaglandin E1\"[tiab]) AND (lidocaine[tiab] OR lignocaine[tiab] OR procaine[tiab] OR bicarbonate[tiab] OR prilocaine[tiab] OR bupivacaine[tiab]) AND (intracav*[tiab] OR penile[tiab] OR erection[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "31342492",
+        "28612401",
+        "8072075",
+        "8709384",
+        "8386779",
+        "30276065",
+        "7771004",
+        "20235039",
+        "8019618",
+        "1404654"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1359818": {
+      "pmid": "1359818",
+      "title": "Nedocromil sodium inhibits the airway response to hyperosmolar challenge in patients with asthma.",
+      "year": "1992",
+      "doi": "10.1164/ajrccm/146.5_Pt_1.1149",
+      "abstract_sha256": "e19d4244bca5151e0fdf7b7d4395e279eaf2e41607457323a7b897a7abb0fa04"
+    },
+    "10231333": {
+      "pmid": "10231333",
+      "title": "Salbutamol pretreatment does not change eosinophil percentage and eosinophilic cationic protein concentration in hypertonic saline-induced sputum in asthmatic subjects.",
+      "year": "1999",
+      "doi": "10.1046/j.1365-2222.1999.00519.x",
+      "abstract_sha256": "a7eb76191f872ceaee95b9f0b64ee7d05354f2fb59b1d7ffb5009af7df50da88"
+    },
+    "8497817": {
+      "pmid": "8497817",
+      "title": "The effect of inhaled frusemide on airway sensitivity to inhaled 4.5% sodium chloride aerosol in asthmatic subjects.",
+      "year": "1993",
+      "doi": "10.1136/thx.48.3.208",
+      "abstract_sha256": "5ccb25199d8df89a2942fa66602a3563932af7c7cc7771cface62001069de047",
+      "pmcid": "PMC464355"
+    },
+    "27128612": {
+      "pmid": "27128612",
+      "title": "Evaluation of potential for pharmacokinetic interaction between mometasone furoate and formoterol fumarate after oral inhalation from a fixed-dose combination metered-dose inhaler device.",
+      "year": "2014",
+      "doi": "10.1002/cpdd.94",
+      "abstract_sha256": "4463d7862813231464dbfdf32e6c1a0fc8029ae8803ca461055398828a45b741"
+    },
+    "26845343": {
+      "pmid": "26845343",
+      "title": "Pharmacokinetics of indacaterol and mometasone furoate delivered alone or in a free or fixed dose combination in healthy subjects.",
+      "year": "2016",
+      "doi": "10.1016/j.pupt.2016.01.004",
+      "abstract_sha256": "e856d48af05dbb98b0da351f848dd086781b9c6da99680b26c9eb210f6ea0807"
+    },
+    "17002709": {
+      "pmid": "17002709",
+      "title": "Effects of intranasal corticosteroid on nasal adenosine monophosphate challenge in persistent allergic rhinitis.",
+      "year": "2006",
+      "doi": "10.1111/j.1398-9995.2006.01165.x",
+      "abstract_sha256": "102d2bf3830e36efe90a90b2e8fdfa07502780230e92b4b9b2370ddbcb262146"
+    },
+    "9554347": {
+      "pmid": "9554347",
+      "title": "Erectile response to transurethral alprostadil, prazosin and alprostadil-prazosin combinations.",
+      "year": "1998",
+      "doi": "10.1097/00005392-199805000-00030",
+      "abstract_sha256": "187f55835c4832b8e6ff4a5c376ca8220fe88f8d320cd29f7f99931686a2cb4a"
+    },
+    "8072075": {
+      "pmid": "8072075",
+      "title": "Intracavernous injection of prostaglandin E1 plus procaine in the treatment of erectile dysfunction.",
+      "year": "1994",
+      "doi": "10.1016/s0022-5347(17)32515-6",
+      "abstract_sha256": "0385ef2ee7adac915ed2f358f04ed9426f0b6be9cf1db41201b04b428ad41dd7"
+    },
+    "7771004": {
+      "pmid": "7771004",
+      "title": "Double-blind randomized crossover study comparing intracorporeal prostaglandin E1 with combination of prostaglandin E1 and lidocaine in the treatment of organic impotence.",
+      "year": "1995",
+      "doi": "10.1016/s0090-4295(99)80126-5",
+      "abstract_sha256": "b5ecfa2bdd99e4d9c44f61c5d2b1a769c049500711d2dae54bb897a1e9334ae9"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "nedocromil sodium",
+        "sodium chloride"
+      ],
+      "searches": [
+        "s26-saline-airway-na"
+      ],
+      "findings": [
+        {
+          "pmid": "1359818",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "provoking dose for a 20 percent FEV1 fall with nebulized hypertonic sodium chloride",
+          "direction": "increased",
+          "observation": "16 名氣喘患者，吸入 nedocromil sodium 10 mg 或載體，十分鐘後霧化吸入 4.5% NaCl。相對載體，誘發 FEV1 降低 20% 所需劑量 PD20 提高 3.95 倍（P<0.001）。兩人完全受保護，六人反應達平台。只限此激發試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "nacl_pct": 4.5,
+            "pd20_fold": 3.95,
+            "plateau_n": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "salbutamol",
+        "sodium chloride"
+      ],
+      "searches": [
+        "s26-saline-airway-na"
+      ],
+      "findings": [
+        {
+          "pmid": "10231333",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "bronchoconstriction and time tolerated during sputum induction with increasing sodium chloride concentrations",
+          "direction": "decreased",
+          "observation": "22 人隨機接受 salbutamol 200 μg 或安慰劑預處理後，依序吸入 3%、4%、5% NaCl 誘痰。支氣管收縮減輕，測試時間中位數由 15 增至 30 分鐘。發炎細胞比例與可溶介質未見顯著變化，採樣時間不同。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "placebo_min": 15.0,
+            "salbutamol_min": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "furosemide",
+        "sodium chloride"
+      ],
+      "searches": [
+        "s26-saline-airway-na"
+      ],
+      "findings": [
+        {
+          "pmid": "8497817",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "geometric mean PD20 after inhaled frusemide before hypertonic sodium chloride aerosol",
+          "direction": "increased",
+          "observation": "11 名氣喘患者雙盲交叉。吸入 frusemide（furosemide）33.2 mg 或載體，十分鐘後吸入 4.5% 氯化鈉氣霧。誘發 FEV1 下降 20% 的幾何平均劑量由 1.3 mL（95% CI 0.7 至 2.3）增至 8.2 mL（4.7 至 14.1）。限氣道刺激，不能外推靜脈利尿效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "nacl_pct": 4.5,
+            "vehicle_pd20_ml": 1.3,
+            "with_pd20_ml": 8.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "formoterol fumarate",
+        "mometasone furoate"
+      ],
+      "searches": [
+        "s26-mometasone"
+      ],
+      "findings": [
+        {
+          "pmid": "27128612",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose mometasone AUC0-tf with separate inhalers compared with monotherapy",
+          "direction": "no_significant_change",
+          "observation": "健康受試者隨機四期交叉，mometasone furoate 800 μg 與 formoterol fumarate 20 μg。兩個定量吸入器合用對 mometasone 單用的 AUC0-tf 幾何平均比 0.98（90% CI 0.85 至 1.13）。另比較固定複方與分開併用為 0.95（0.82 至 1.09）。研究界值為 0.70 至 1.43，非一般等效性結論。",
+          "pathways": [],
+          "measurements": {
+            "mf_ug": 800.0,
+            "formoterol_ug": 20.0,
+            "free_vs_single_ratio": 0.98,
+            "lower90": 0.85,
+            "upper90": 1.13,
+            "fixed_vs_free_ratio": 0.95
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indacaterol acetate",
+        "mometasone furoate"
+      ],
+      "searches": [
+        "s26-mometasone"
+      ],
+      "findings": [
+        {
+          "pmid": "26845343",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state mometasone AUC0-24 and peak with QMF149 compared with inhaled mometasone alone",
+          "direction": "increased",
+          "observation": "健康成人隨機四期交叉，各期 14 天。固定複方 QMF149（indacaterol acetate 150 μg 和 mometasone furoate 320 μg）相對 mometasone 單方，後者穩態 AUC0–24 比 1.14（90% CI 1.09 至 1.20），峰值比 1.19（1.13 至 1.26）。峰值區間上限越過 1.25，作者認為無臨床相關作用。不能區分配方與成分影響。",
+          "pathways": [],
+          "measurements": {
+            "days": 14.0,
+            "auc_ratio": 1.14,
+            "auc_lower90": 1.09,
+            "auc_upper90": 1.2,
+            "cmax_ratio": 1.19,
+            "cmax_lower90": 1.13,
+            "cmax_upper90": 1.26
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mometasone furoate",
+        "adenosine monophosphate"
+      ],
+      "searches": [
+        "s26-mometasone-airway"
+      ],
+      "findings": [
+        {
+          "pmid": "17002709",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "nasal inspiratory flow after exogenous nasal AMP challenge",
+          "direction": "mixed",
+          "observation": "20 名持續性過敏性鼻炎受試者完成雙盲交叉試驗，鼻噴 mometasone furoate 200 μg 每日一次四週對照安慰劑。鼻內 AMP 160 mg 激發後，鼻吸氣峰流速下降幅度減輕，最大百分比降幅平均差 9.6%（95% CI 1.3 至 17.9），總鼻症狀評分的反應未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "completers": 20.0,
+            "challenge_mg": 160.0,
+            "weeks": 4.0,
+            "mean_difference_pct": 9.6,
+            "lower95": 1.3,
+            "upper95": 17.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prazosin",
+        "alprostadil"
+      ],
+      "searches": [
+        "s26-alprostadil-block"
+      ],
+      "findings": [
+        {
+          "pmid": "9554347",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "full enlargement or rigidity per transurethral dose across several dose combinations",
+          "direction": "mixed",
+          "observation": "234 名男性在四週內按隨機順序接受七種尿道內處理，雙盲安慰劑對照。Alprostadil 500 μg 單用及加 prazosin 2000 μg 達完全膨大或硬度的給藥次數比例為 51.8% 和 58.9%。較低兩種組合較對應單用更有效（P<0.01）。高劑量合用低血壓最常見，勿把給藥次數當作人數。",
+          "pathways": [],
+          "measurements": {
+            "n": 234.0,
+            "conditions": 7.0,
+            "high_single_pct": 51.8,
+            "high_combination_pct": 58.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "procaine",
+        "alprostadil"
+      ],
+      "searches": [
+        "s26-alprostadil-lidocaine"
+      ],
+      "findings": [
+        {
+          "pmid": "8072075",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "local pain following intracavernosal prostaglandin E1 with two procaine doses",
+          "direction": "mixed",
+          "observation": "24 名曾有局部注射疼痛的患者隨機雙盲交叉，海綿體內注射 prostaglandin E1（alprostadil）20 μg。加 procaine 10 mg 未改善疼痛，20 mg 組疼痛發生率降低（P<0.01）。未列每組發生率，不能推論全身途徑。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "pge1_ug": 20.0,
+            "low_mg": 10.0,
+            "high_mg": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lidocaine",
+        "alprostadil"
+      ],
+      "searches": [
+        "s26-alprostadil-lidocaine"
+      ],
+      "findings": [
+        {
+          "pmid": "7771004",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "local pain, erectile response and duration after intracorporeal prostaglandin E1",
+          "direction": "mixed",
+          "observation": "22 名曾有注射疼痛的患者隨機雙盲交叉。海綿體內 prostaglandin E1（alprostadil）20 μg 單用或加 1% lidocaine 1 mL，疼痛比例 86.3% 對 45.4%，足夠反應比例 27.2% 對 63.6%。疼痛及反應程度差異均 P<0.01，持續時間增加未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "pain_single_pct": 86.3,
+            "pain_with_pct": 45.4,
+            "response_single_pct": 27.2,
+            "response_with_pct": 63.6
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "inputs": [
+    "a6cf4f04d7c6f80f0418f74b57535c5e19c5ca0a6a7a1c03e3d865af22973369",
+    "50fbbe5b259ad68283ffebc56f759af02debaaf20ba34eafe12f0049721d93d1",
+    "b2372acdfe68c5282b7b333877d721b80e3d8a2eac6f5f781460a77f85737962"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s26-atomoxetine": [
+          "14610241"
+        ]
+      },
+      "reason": "既有兩個探針研究，未提供第三種併用藥物。",
+      "next_step": "追同鹽型與其他心血管受質的分臂數據。",
+      "added": []
+    },
+    "CALCIUM GLUCONATE": {
+      "searches": {
+        "s26-calcium-gluconate": [
+          "39536834"
+        ]
+      },
+      "reason": "既有 magnesium sulfate 研究。救援所需 phenylephrine 量下降，沒有獨立的該藥併用比較。",
+      "next_step": "查固定劑量升壓劑下的反應。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s26-cefixime": [
+          "2086819"
+        ]
+      },
+      "reason": "研究藥為 cefdinir，不能將提到的 cefixime 當作同一成分。",
+      "next_step": "另查與腎排泄藥物同時使用的人體試驗。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s26-clotrimazole": [
+          "26684920"
+        ]
+      },
+      "reason": "多藥個案涉及 tacrolimus 及 sirolimus，不能當成新的直接對照。",
+      "next_step": "追停藥與再給藥期間的谷濃度時間序列。",
+      "added": []
+    },
+    "MOSAPRIDE": {
+      "searches": {
+        "s26-mosapride": []
+      },
+      "reason": "指定併用藥及吸收濃度條件零命中，omeprazole 爭議未解。",
+      "next_step": "回查 PMC3342890 圖與勘誤。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s26-neomycin": [
+          "40946518"
+        ]
+      },
+      "reason": "實驗性抗菌研究，無人體直接合用對照。",
+      "next_step": "追同鹽型口服吸收的交叉研究。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s26-noscapine": [
+          "20668444"
+        ]
+      },
+      "reason": "只辨認出已收兩個人體探針。",
+      "next_step": "追抗凝案例用量、時間序列及其他併用藥。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s26-pramipexole": [
+          "26360835"
+        ]
+      },
+      "reason": "細胞運輸研究只在背景提到 cimetidine 人體清除率，MCP 未回傳其參考文獻。",
+      "next_step": "追原始人體比較與分組清除率，不能使用細胞值代替。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s26-risdiplam": [
+          "42611165"
+        ]
+      },
+      "reason": "glecaprevir 與 pibrentasvir 合用個案，無法分離。",
+      "next_step": "追比較組及單獨暴露。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s26-silodosin": [
+          "23543140"
+        ]
+      },
+      "reason": "排石治療，背景提及 phenylephrine，無同時給藥對照。",
+      "next_step": "追受質與抑制劑人體動力學報告。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s26-trazodone": [
+          "32488885"
+        ]
+      },
+      "reason": "單劑試驗，沒有直接合用比較。",
+      "next_step": "查確切鹽型與併用藥的受控研究。",
+      "added": []
+    },
+    "MONTELUKAST (SODIUM)": {
+      "searches": {
+        "s26-montelukast-salt-provocation": [
+          "15776131",
+          "10979060",
+          "11371412"
+        ],
+        "s26-saline-airway": [
+          "21169002",
+          "14680080"
+        ]
+      },
+      "reason": "已收兩項直接激發及 loratadine 加藥試驗。食鹽水試驗未確認鹽型，一篇全文列商品名，另一篇未取得正文。",
+      "next_step": "查研究當時美國 Singulair 仿單、產品與使用批次，不直接合併母體。",
+      "added": []
+    }
+  }
+}

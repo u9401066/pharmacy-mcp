@@ -193,6 +193,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s23", ("s23", "s23b"), 44, 14),
         ("s24", ("s24", "s24b"), 29, 10),
         ("s25", ("s25", "s25b"), 41, 14),
+        ("s26", ("s26", "s26b"), 47, 10),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1074,4 +1075,32 @@ def test_s25_two_challenges_and_one_add_on_do_not_reach_the_threshold():
     assert patch["evidence"]["MONTELUKAST (SODIUM)"]["after"] == {
         "mannitol": ["11371412"],
         "methacholine chloride": ["15776131"],
+    }
+
+
+def test_s26_replays_with_distinct_ingredients_and_repeated_routes():
+    report = READ(ROOT / "s26-intake.json")
+    receipts = READ(ROOT / "s26-receipts.json")
+    prior = report["prior_studies"]
+    assert prior["through"] == "20270101-s25b" and len(prior["matches"]) == 6
+    assert report["ready"] == {k: r["sha256"] for k, r in receipts.items()}
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        replay, plan = cli["intake"](
+            list(receipts.values()), Path(cache) / "hits", [], through=prior["through"]
+        )
+        assert replay == report
+        assert M["capture"](plan, Path(cache)) == receipts
+    patch = READ(ROOT / "progress-114-s26b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 251, "at_least_3": 224}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 148
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 205
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    assert patch["evidence"]["MOMETASONE FUROATE"]["after"][
+        "adenosine monophosphate"
+    ] == ["17002709"]
+    assert set(patch["evidence"]["SODIUM CHLORIDE"]["after"]) == {
+        "furosemide",
+        "salbutamol",
+        "nedocromil sodium",
     }

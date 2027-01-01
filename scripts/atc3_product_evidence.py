@@ -53,13 +53,15 @@ PREVIOUS = {
     "s23b": "s22b",
     "s24b": "s23b",
     "s25b": "s24b",
+    "s26b": "s25b",
 }
-LATEST = "s25b"
+LATEST = "s26b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
     "s24b": "20270101",
     "s25b": "20270101",
+    "s26b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -277,6 +279,7 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s26b": "1936dbf4b28bb3d20ff84a1b3acdbfe3ed174bd83ba284e3aaf5ec467522793d",
     "s25b": "7dcc6283ba1c128f19c40d2a9dfe994439ddaa5b32cc715604cd7b56333a4800",
     "s24b": "c08155959877c86f067cc8355bcc88e5b0860552eb1e975043cb08a92befc4f2",
     "s23b": "f2b2f1d56030fd843126fce7d57882436eadfbeac70e91fc188b91c353ff5456",
@@ -313,12 +316,40 @@ def append_attempts(notes, records, retries):
         if (
             digest != last["receipt_sha256"]
             or last["receipt_sha256"] == attempt["receipt_sha256"]
-            or any(last[k] != attempt[k] for k in ("key", "code", "permit", "source"))
+            or any(last[k] != attempt[k] for k in ("key", "code", "permit"))
+            or last.get("source") != attempt.get("source")
+            or last.get("sources") != attempt.get("sources")
+            or any(
+                datetime.fromisoformat(r["observed"])
+                <= datetime.fromisoformat(last["observed"])
+                for r in attempt.get("receipts", [])
+            )
             or datetime.fromisoformat(attempt["observed"])
             <= datetime.fromisoformat(last["observed"])
         ):
             raise ValueError("Broken retry chain")
         history.append(attempt)
+
+
+def group_timeouts(rows):
+    """One seat can have multiple versions. Bind all of them in URL order."""
+    if len(rows) == 1:
+        return rows[0]
+    ordered = sorted(rows, key=lambda row: row["source"])
+    urls = [row["source"] for row in ordered]
+    if len(set(urls)) != len(urls):
+        raise ValueError("Duplicate timeout source")
+    digest = hashlib.sha256(
+        b"".join(bytes.fromhex(r["receipt_sha256"]) for r in ordered)
+    )
+    return {
+        **{k: ordered[0][k] for k in ("key", "code", "permit")},
+        "observed": max((r["observed"] for r in ordered), key=datetime.fromisoformat),
+        "sources": urls,
+        "reason": "timeout_no_response",
+        "receipt_sha256": digest.hexdigest(),
+        "receipts": ordered,
+    }
 
 
 def timeout_attempts(raw):
@@ -338,18 +369,18 @@ def timeout_attempts(raw):
         }:
             raise ValueError("Unexpected timeout fields")
         key = row["key"]
-        if key in observed or not row.pop("error").startswith(
-            "curl: (28) Operation timed out"
-        ):
+        if not row.pop("error").startswith("curl: (28) Operation timed out"):
             raise ValueError("Invalid timeout receipt")
-        observed[key] = {
-            **row,
-            "reason": "timeout_no_response",
-            "receipt_sha256": hashlib.sha256(line).hexdigest(),
-        }
+        observed.setdefault(key, []).append(
+            {
+                **row,
+                "reason": "timeout_no_response",
+                "receipt_sha256": hashlib.sha256(line).hexdigest(),
+            }
+        )
     if not observed:
         raise ValueError("Empty timeout ledger")
-    return observed
+    return {key: group_timeouts(rows) for key, rows in observed.items()}
 
 
 def validate_attempts(attempts, seats):
@@ -360,19 +391,28 @@ def validate_attempts(attempts, seats):
             raise ValueError("Unknown timeout seat")
         code = seats[key]["example_code"]
         product = products[code]
+        urls = list(ATC["links"](product["inserts"]))
+        rows = attempt.get("receipts", [attempt])
         if (
-            attempt["key"] != key
-            or attempt["code"] != code
-            or attempt["permit"] != product["permit"]
-            or list(ATC["links"](product["inserts"])) != [attempt["source"]]
-            or datetime.fromisoformat(attempt["observed"]).tzinfo is None
-            or type(attempt["exit_code"]) is not int
-            or type(attempt["bytes"]) is not int
-            or attempt["exit_code"] != 28
-            or attempt["bytes"] != 0
-            or attempt["reason"] != "timeout_no_response"
+            not urls
+            or [r["source"] for r in rows] != urls
+            or group_timeouts(rows) != attempt
         ):
             raise ValueError("Unbound insert timeout")
+        for row in rows:
+            if (
+                row["key"] != key
+                or row["code"] != code
+                or row["permit"] != product["permit"]
+                or datetime.fromisoformat(row["observed"]).tzinfo is None
+                or type(row["exit_code"]) is not int
+                or type(row["bytes"]) is not int
+                or row["exit_code"] != 28
+                or row["bytes"] != 0
+                or row["reason"] != "timeout_no_response"
+                or not re.fullmatch("[0-9a-f]{64}", row["receipt_sha256"])
+            ):
+                raise ValueError("Unbound insert timeout")
 
 
 def timeout_ledger(raw, batch):
@@ -1064,6 +1104,9 @@ def screen_routes(row, product_route, partners, screen):
                 "intracoronary",
                 "intraarterial",
                 "inhaled",
+                "intranasal",
+                "intraurethral",
+                "intracavernosal",
                 "subcutaneous",
                 "unknown",
             }

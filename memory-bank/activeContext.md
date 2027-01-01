@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20270101-s25b，證據 2027.1.1.3。下輪以 .cache/atc3/s25bresult.json、s25baudit.json 和產品前版 s25b 為準。218/459，距目標差 196 席。先用 ddi_update.py intake --through 20270101-s25b 核對 PMID，別重收 7094972 的 D-thyroxine 異名。十二個差一位夥伴的名稱包括 montelukast (sodium)，loratadine 為加藥試驗。用 [timeout-ledger](../docs/atc3.md#s25b) 產生新逾時檔，人工固定雜湊後重播。十八席待重試。追 PMC9302254 表二和 PMID 30156361 原始分母。保留鹽型和跨途徑停止條件。
+最新圖譜 20270101-s26b，證據 2027.1.1.4。接續 .cache/atc3/s26bresult.json、s26baudit.json 與產品前版 s26b。224/459，差 190 席。先執行 ddi_update.py intake --through 20270101-s26b，從 12 個只差一位夥伴的成分及 15 個差兩位的成分追原始人體研究。PMID 26360835 僅細胞研究，續查 cimetidine 原始比較及 Singulair 試驗使用鹽型。24 席共 26 個網址待重試。用 atc3_inserts.links 拆開同證多檔，單檔讀 source，多檔讀 receipts，僅所有網址都有獨立零位元組逾時時才收整組。保留未明途徑及既有爭議。詳見[交班與重播](../docs/atc3.md#s26b)。
+
+前期圖譜 20270101-s25b，證據 2027.1.1.3。下輪以 .cache/atc3/s25bresult.json、s25baudit.json 和產品前版 s25b 為準。218/459，距目標差 196 席。先用 ddi_update.py intake --through 20270101-s25b 核對 PMID，別重收 7094972 的 D-thyroxine 異名。十二個差一位夥伴的名稱包括 montelukast (sodium)，loratadine 為加藥試驗。用 [timeout-ledger](../docs/atc3.md#s25b) 產生新逾時檔，人工固定雜湊後重播。十八席待重試。追 PMC9302254 表二和 PMID 30156361 原始分母。保留鹽型和跨途徑停止條件。
 
 前期圖譜 20270101-s24b，證據 2027.1.1.2。下輪以 .cache/atc3/s24bresult.json 和 s24baudit.json、產品前版 s24b 為準。213/459 席達三位夥伴，距目標 201 席。先跑 ddi_update.py intake 加 --through 20270101-s24b 查已讀及爭議，保留不同臂。從 [十一個未補足的名稱](../docs/architecture/atc3/last-partner-s24b.json)和 491 篇候選續查。查 pramipexole 合用臂原表及 mosapride 圖一。十三席仿單逾時，先用 retry-plan，重核原證號與雜湊，新增研究若涉及原逾時席仍須更新 route_screens。葡萄糖酸鈣與 verapamil 要追給藥順序，NAC 與 nitroglycerin 追血管床、途徑及時程。不要把不同條件當作矛盾已解。
 

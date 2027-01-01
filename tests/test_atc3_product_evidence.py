@@ -1686,3 +1686,52 @@ def test_s25_timeout_ledger_replay_and_route_limits():
             route,
             "unknown",
         )
+
+
+def test_s26_all_insert_versions_must_timeout_independently():
+    attempts = M["read"](M["ROOT"] / "insert-retry-s26b.json")["attempts"]
+    group = attempts["B05X-1"]
+    rows = group["receipts"]
+    seats = M["cohort"]("s26b")[0]
+    assert len(rows) == len(set(group["sources"])) == 3
+    assert M["group_timeouts"](rows[::-1]) == group
+    with pytest.raises(ValueError, match="Duplicate timeout"):
+        M["group_timeouts"]([rows[0], rows[0]])
+    for changed in [
+        M["group_timeouts"](rows[:2]),
+        rows[0] | {"source": ";".join(group["sources"])},
+        M["group_timeouts"]([rows[0] | {"bytes": 1}, *rows[1:]]),
+        M["group_timeouts"]([rows[0] | {"permit": "unrelated"}, *rows[1:]]),
+        group | {"receipt_sha256": "0" * 64},
+    ]:
+        with pytest.raises(ValueError, match="Unbound"):
+            M["validate_attempts"]({"B05X-1": changed}, seats)
+
+
+def test_s26_pending_routes_and_receipts_replay():
+    _, index, review = M["locations"]("s26b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s26retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s26b") == M["read"](
+                M["ROOT"] / "insert-retry-s26b.json"
+            )
+        assert M["capture"](Path(cache), "s26b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s26b")
+    plan = M["retry_plan"]("s26b")
+    assert len(notes["seats"]) == 224 and len(plan) == 24
+    assert len(plan["B05X-1"]["receipts"]) == 3
+    assert sum(len(v["captures"]) for v in ix["records"].values()) == 200
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    for key, pmid, route in [
+        ("B05X-1", "8497817", "inhaled"),
+        ("R01A-2", "17002709", "intranasal"),
+        ("C01E-3", "9554347", "intraurethral"),
+        ("C01E-3", "7771004", "intracavernosal"),
+    ]:
+        case = notes["seats"][key]
+        study = case["route_screen"]["studies"][pmid]
+        assert not case["pairs"] and (study["route"], study["status"]) == (
+            route,
+            "unknown",
+        )

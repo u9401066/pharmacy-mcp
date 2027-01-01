@@ -31,7 +31,15 @@ def matcher(evidence):
         terms.update(row["after"])
         terms.update(row["held"])
     # Prefer the entire expression, e.g. gabapentin enacarbil over gabapentin.
-    pattern = "|".join(re.escape(t) for t in sorted(terms, key=lambda t: (-len(t), t)))
+    # Dispatch on the first character before trying long lists of drug names.
+    # Sort suffixes within each bucket so nested names keep longest-first precedence.
+    buckets = defaultdict(list)
+    for term in sorted(terms, key=lambda t: (-len(t), t)):
+        buckets[term[:1]].append(re.escape(term[1:]))
+    pattern = "|".join(
+        re.escape(first) + "(?:" + "|".join(suffixes) + ")"
+        for first, suffixes in buckets.items()
+    )
     return re.compile(r"(?<![\w-])(?:" + pattern + r")(?![\w-])")
 
 

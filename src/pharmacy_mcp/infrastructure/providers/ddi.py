@@ -161,6 +161,24 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
     pmids = {s.get("pmid") for s in findings}
+    if pmids & {"1359818", "10231333", "8497817"}:
+        warnings.append(
+            "高張氯化鈉在試驗中用於吸入激發或誘痰，不能推論注射、沖洗或一般補液。"
+        )
+    if pmids & {"27128612", "26845343", "17002709", "10808170"}:
+        warnings.append(
+            "鼻內與下氣道研究的途徑和終點不同，不能推論皮膚外用 mometasone furoate。"
+        )
+    if "26845343" in pmids:
+        warnings.append(
+            "固定複方峰值比的 90% 信賴區間上限為 1.26。作者判斷無臨床相關作用，仍無法分離配方影響。"
+        )
+    if "9554347" in pmids:
+        warnings.append(
+            "尿道內給藥的反應以給藥次數計算，高劑量組合較常發生低血壓。不能推論全身給藥。"
+        )
+    if pmids & {"8072075", "7771004"}:
+        warnings.append("海綿體內注射的局部疼痛研究不能外推至其他注射途徑。")
     if pmids & {"11371412", "16135166", "20528598"}:
         warnings.append(
             "吸入 mannitol 激發試驗不能套用至注射製劑。請分開氣道敏感度、咳嗽和恢復時間。"

@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s25b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s26b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 951 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 960 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2382,3 +2382,25 @@ def test_s25_experimental_endpoints_and_routes_remain_separate():
         ("mannitol", "nedocromil sodium", "注射製劑"),
     ]:
         assert any(warning in w for w in kinetic_warnings(lookup(q, partner=partner)))
+
+
+@pytest.mark.asyncio
+async def test_s26_local_exposures_do_not_imply_systemic_interactions():
+    h = PharmacyHarness()
+    for drug, partner, expected, warning in [
+        ("sodium chloride", "furosemide", {"8497817"}, "一般補液"),
+        (
+            "adenosine monophosphate",
+            "mometasone furoate",
+            {"17002709", "10808170"},
+            "皮膚外用",
+        ),
+        ("indacaterol acetate", "mometasone furoate", {"26845343"}, "1.26"),
+        ("alprostadil", "lidocaine", {"7771004"}, "海綿體內"),
+        ("alprostadil", "prazosin", {"9554347"}, "給藥次數"),
+    ]:
+        result = await h.query(drug, intent="interaction", context={"partner": partner})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == expected
+        assert any(warning in w for w in result.warnings)
+    assert lookup("sodium chloride", partner="mannitol")["resolution"] == "unknown"
