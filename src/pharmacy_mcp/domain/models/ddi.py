@@ -227,6 +227,16 @@ CALCITRIOL_EXEMPLARS = {
 
 
 # Require the exact frozen name, every representative product and the named study.
+# Only explicitly described devices. A common route cannot establish dose equivalence.
+FENOTEROL_DEVICES = {
+    "2879458": "nebulizer",
+    "2974463": "nebulizer",
+    "1530836": "dry_powder",
+    "3563116": "unknown",
+    "2105675": "unknown",
+}
+
+
 REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]] = [
     (
         "20270101-s66b",
@@ -319,6 +329,19 @@ REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]
             "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
         },
         {"A16A-1": ("VC00006100", "衛署罕藥輸字第000006號", "咀嚼錠")},
+    ),
+    (
+        "20270101-s86b",
+        {
+            "basis": "registry_spelling",
+            "term": "fenoterol hbr",
+            "registered": "FENOTEROL HYDROBROMIDE",
+            "target": "fenoterol hydrobromide",
+            "pmid": "2105675",
+            "abstract_sha256": "f85bfc857d5121b33070fa7ebb696d8da31db73dd726f0f4242465324b117fac",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"R03A-3": ("BC23074163", "衛署藥輸字第023074號", "口腔氣化噴霧劑")},
     ),
 ]
 

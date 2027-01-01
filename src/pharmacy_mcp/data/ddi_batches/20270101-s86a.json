@@ -1,0 +1,345 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s86a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s86-fen": {
+      "query": "(\"fenoterol hydrobromide\"[tiab] OR \"fenoterol hbr\"[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "3563116",
+        "2105675",
+        "2879458",
+        "6223289",
+        "2974463",
+        "1530836",
+        "2967164"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s86-azelaic": {
+      "query": "(\"azelaic acid\"[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "11701404",
+        "22103435",
+        "20394495",
+        "10469091",
+        "21637900",
+        "24438951",
+        "27500896",
+        "16281587",
+        "19588640",
+        "23378709",
+        "12399672",
+        "39487327",
+        "38656631",
+        "16167417"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s86-ambro": {
+      "query": "(\"ambroxol hydrochloride\"[tiab] OR \"ambroxol hcl\"[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "38581325",
+        "14512130",
+        "24941836",
+        "23290037",
+        "42099522",
+        "40355915"
+      ],
+      "total": 6,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2105675": {
+      "pmid": "2105675",
+      "title": "Effect of fenoterol hydrobromide and sodium cromoglycate individually and in combination on postexercise asthma.",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "f85bfc857d5121b33070fa7ebb696d8da31db73dd726f0f4242465324b117fac"
+    },
+    "3563116": {
+      "pmid": "3563116",
+      "title": "Effects of inhaled oxitropium and fenoterol, alone and in combination, in chronic airflow obstruction.",
+      "year": "1986",
+      "doi": "10.1159/000195149",
+      "abstract_sha256": "de2c79c85e27458acaa7c71392598679caa33db459147039d4d8be0af0ccb341"
+    },
+    "2879458": {
+      "pmid": "2879458",
+      "title": "Nebulized anticholinergic and sympathomimetic treatment of asthma and chronic obstructive airways disease in the emergency room.",
+      "year": "1987",
+      "doi": "10.1016/0002-9343(87)90378-0",
+      "abstract_sha256": "614e1052869fe4962d56a2c39fab8ab753b1c2fb7f5b617b886af94d8fe0bcbc"
+    },
+    "22103435": {
+      "pmid": "22103435",
+      "title": "Lack of irritative potential of nadifloxacin 1% when combined with other topical anti-acne agents.",
+      "year": "2012",
+      "doi": "10.1111/j.1365-2230.2011.04214.x",
+      "abstract_sha256": "8ef7eb6ff5ff7851e9e5edbf10d837aca2d626444bbc413ce7eeb5d9b6a4426d"
+    },
+    "14512130": {
+      "pmid": "14512130",
+      "title": "Pharmacokinetic properties of single-dose loratadine and ambroxol alone and combined in tablet formulations in healthy men.",
+      "year": "2003",
+      "doi": "10.1016/s0149-2918(03)80215-1",
+      "abstract_sha256": "ff890f8cf0f6f135e28c1becc66e02d4caa292e41df7f0c1f1e2011828cdfd49"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "sodium cromoglycate",
+        "fenoterol hydrobromide"
+      ],
+      "searches": [
+        "s86-fen"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "sodium cromoglycate": "sodium cromoglycate 單用",
+              "fenoterol hydrobromide": "fenoterol 單用"
+            },
+            "combination": "兩者合用，劑量未列",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "2105675",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "FEV1 at rest and after exercise one hour after medication",
+          "direction": "reported",
+          "observation": "20 人，fenoterol 單用或合用在休息與運動後 FEV1 增幅最高達 25%。使用 fenoterol 者至少 80% 通氣改善。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "assessment_hours": 1.0,
+            "fev1_gain_up_to_pct": 25.0,
+            "ventilation_improved_at_least_pct": 80.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "oxitropium bromide",
+        "fenoterol hydrobromide"
+      ],
+      "searches": [
+        "s86-fen"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "oxitropium bromide": "吸入 100、200 或 300 微克",
+              "fenoterol hydrobromide": "吸入 400 微克"
+            },
+            "combination": "吸入 oxitropium 200 微克與 fenoterol 400 微克",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "3563116",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "peak delta FEV1 and duration within five percent of peak",
+          "direction": "mixed",
+          "observation": "30 分鐘平均 FEV1 變化單用 fenoterol 41.6%、合用 39.5%，維持在峰值 5% 以內分別為 60、180 分鐘。oxitropium 200 微克單用於 120 分鐘達峰 29.9%。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "peak_min": 30.0,
+            "fenoterol_peak_pct": 41.6,
+            "combined_peak_pct": 39.5,
+            "fenoterol_duration_min": 60.0,
+            "combined_duration_min": 180.0,
+            "oxitropium_peak_min": 120.0,
+            "oxitropium_peak_pct": 29.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "fenoterol hydrobromide"
+      ],
+      "searches": [
+        "s86-fen"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "ipratropium bromide": "霧化 0.5 mg",
+              "fenoterol hydrobromide": "霧化 1.25 mg"
+            },
+            "combination": "霧化 ipratropium 0.5 mg 與 fenoterol 1.25 mg",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "2879458",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "nebulized FEV1 response at 45 and 90 minutes by acute disease subgroup",
+          "direction": "mixed",
+          "observation": "氣喘組合用後 45、90 分鐘 FEV1 增加 0.53 ± 0.40、0.57 ± 0.51 L，優於各單方。COPD 三組各自改善，組間無顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 199.0,
+            "asthma_n": 148.0,
+            "copd_n": 51.0,
+            "asthma_combined_45min_l": 0.53,
+            "asthma_combined_90min_l": 0.57
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nadifloxacin",
+        "azelaic acid"
+      ],
+      "searches": [
+        "s86-azelaic"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "nadifloxacin": "1% 乳膏",
+              "azelaic acid": "azelaic acid 單用"
+            },
+            "combination": "同一測試區合用，另設未治療區",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "22103435",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "irritation with and without nadifloxacin in an open application panel",
+          "direction": "reported",
+          "observation": "四種外用藥各與 nadifloxacin 併用，摘要稱各組相對單用未見明顯不耐受。多數平均刺激分數為 0，所有平均值均小於 1。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "days": 21.0,
+            "nadifloxacin_pct": 1.0,
+            "mean_score_lt": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "loratadine",
+        "ambroxol hydrochloride"
+      ],
+      "searches": [
+        "s86-ambro"
+      ],
+      "findings": [
+        {
+          "pmid": "14512130",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single dose ambroxol peak time concentration and AUC through 24 hours",
+          "direction": "reported",
+          "observation": "合方與單方 ambroxol 的 Cmax、Tmax 和 AUC0–24 相近。loratadine 及其活性代謝物 DCL 的 AUC0–24 相近，峰值則母藥略高、代謝物略低。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "washout_days": 14.0,
+            "periods": 3.0,
+            "auc_hours": 24.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "fenoterol hydrobromide",
+        "sodium cromoglycate"
+      ],
+      "pmid": "2105675",
+      "endpoint": "FEV1 at rest and after exercise one hour after medication",
+      "locator": "abstract",
+      "source_sha256": "f85bfc857d5121b33070fa7ebb696d8da31db73dd726f0f4242465324b117fac",
+      "index_drug": "fenoterol hydrobromide",
+      "measured_entity": "physiologic_response",
+      "population": "氣喘，雙盲對照，給藥後一小時評估。",
+      "limits": "摘要未給合用相對單用差值、各組劑量或裝置。上限不能當成平均效果。"
+    },
+    {
+      "pair": [
+        "fenoterol hydrobromide",
+        "oxitropium bromide"
+      ],
+      "pmid": "3563116",
+      "endpoint": "peak delta FEV1 and duration within five percent of peak",
+      "locator": "abstract",
+      "source_sha256": "de2c79c85e27458acaa7c71392598679caa33db459147039d4d8be0af0ccb341",
+      "index_drug": "fenoterol hydrobromide",
+      "measured_entity": "physiologic_response",
+      "population": "24 名年長男性，中重度慢性氣道阻塞，雙盲隨機六個試驗日，各觀察八小時。",
+      "limits": "峰值與持續時間分開，不能推定合用提高峰值。吸入裝置規格待核。"
+    },
+    {
+      "pair": [
+        "fenoterol hydrobromide",
+        "ipratropium bromide"
+      ],
+      "pmid": "2879458",
+      "endpoint": "nebulized FEV1 response at 45 and 90 minutes by acute disease subgroup",
+      "locator": "abstract",
+      "source_sha256": "614e1052869fe4962d56a2c39fab8ab753b1c2fb7f5b617b886af94d8fe0bcbc",
+      "index_drug": "fenoterol hydrobromide",
+      "measured_entity": "physiologic_response",
+      "population": "雙盲隨機，急性氣道阻塞。148 人氣喘急性發作、51 人 COPD 急性惡化。",
+      "limits": "分層結果不可互推。升數是合用組相對自身的變化，無組間差值。"
+    },
+    {
+      "pair": [
+        "azelaic acid",
+        "nadifloxacin"
+      ],
+      "pmid": "22103435",
+      "endpoint": "irritation with and without nadifloxacin in an open application panel",
+      "locator": "abstract",
+      "source_sha256": "8ef7eb6ff5ff7851e9e5edbf10d837aca2d626444bbc413ce7eeb5d9b6a4426d",
+      "index_drug": "azelaic acid",
+      "measured_entity": "physiologic_response",
+      "population": "40 名健康志願者，第一期觀察者盲性隨機個體內比較，非封閉塗抹 21 日。",
+      "limits": "四項比較共用敘述，缺 azelaic acid 特定分數及濃度，不推定療效或全身安全。"
+    },
+    {
+      "pair": [
+        "ambroxol hydrochloride",
+        "loratadine"
+      ],
+      "pmid": "14512130",
+      "endpoint": "single dose ambroxol peak time concentration and AUC through 24 hours",
+      "locator": "abstract",
+      "source_sha256": "ff890f8cf0f6f135e28c1becc66e02d4caa292e41df7f0c1f1e2011828cdfd49",
+      "index_drug": "ambroxol hydrochloride",
+      "measured_entity": "parent",
+      "population": "30 名健康男性，開放隨機三期單次口服交叉試驗，洗脫 14 日。",
+      "limits": "摘要未列比值及信賴區間，合方錠數表述待核。原文使用 failure to demonstrate bioinequivalence，不推定等效或無交互作用。"
+    }
+  ]
+}

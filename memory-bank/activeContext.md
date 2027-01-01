@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s86b
+
+[298/459，差 116 席](../docs/atc3.md#s86b)。續用 s86b 進度、sweep、status、triage、product 與本機 .cache/atc3/s86bresult.json、s86baudit.json。先查 21 筆閱讀增量與九席最後一位夥伴，9040452 的 nitrendipine 是對照，19060462 的 colchicine 單位待核。保留 53 組訊號，不由同一夥伴重複計分。
+
 ## 2027-01-01 s85
 
 [八席複查](../docs/atc3.md#s85)。續用 s84b 的分母、圖譜、sweep、status 與產品資料。297/459，距 414 差 117。保留 21120481 單位矛盾與 11054327 應答人數差異。下一輪回查每個缺兩位的成分及未進入 s83-arms 的名稱。勿將同一夥伴多篇試驗當作多位。

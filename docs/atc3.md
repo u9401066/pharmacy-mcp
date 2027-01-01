@@ -2715,3 +2715,23 @@ python scripts/atc3_reading_review.py "$d/sweep-114-s84b.json" --changes-from "$
 python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s84b.json" "$d/s84b-status.json" "$d/s85-plan.json"
 python scripts/atc3_reading_review.py "$d/triage-114-s84b.json" --cache .cache/atc3 --preflight "$d/s85-follow-preflight.json" --changes "$d/reading-changes-s84b.json" --notes "$d/s85-notes.json"
 ```
+
+## s86b
+
+[健保固定名單](architecture/atc3/progress-114-s86b.json)從最初 10 席、前批 297 席增至 **298/459（64.92%）** 達三位研究夥伴，距 414 差 116。至少一位由 314 增至 316。436 個名稱中 295 個至少一位、277 個至少三位。登記欄位一致且達三位維持 190 席，額外高風險 10/10。[161 席未達](architecture/atc3/triage-114-s86b.json)中 9 席差一位、9 席差兩位。優先三藥仍為 imatinib mesylate 3、tamsulosin HCl 3、oxytocin 4。研究合用對照可檢索，不能由此推定交互作用機制或可替代性。
+
+[26 組搜尋](architecture/atc3/s86-receipts.json)取得 215 個 PMID，[78 篇重見](architecture/atc3/s86-preflight.json)。另有 terlipressin acetate 引號檢索警告，改以 s86-gly 查找，警告頁未採用。[新增五對](architecture/audits/ddi-20270101-s86b.json)，共 1,227 對、[1,145 篇](architecture/atc3/s86b-status.json)。以下依原始研究摘要，保留 53 組未解訊號及九項端點追查。[21 筆新線索](architecture/atc3/reading-changes-s86b.json)不計分。
+
+以 `{"intent":"interaction","query":"fenoterol hbr","context":{"partner":"ipratropium bromide"}}` 查詢。三篇只計同一夥伴。另有未指明鹽型的 fenoterol 研究，不自動套用。
+
+| PMID | 試驗條件 | 判讀界線 |
+|---|---|---|
+| [2879458](https://pubmed.ncbi.nlm.nih.gov/2879458/) | 霧化，148 人氣喘、51 人 COPD 急性惡化 | 氣喘合用組 45、90 分鐘 FEV₁ 增加 0.53、0.57 L，優於各單方。COPD 組間差異未達顯著。 |
+| [2974463](https://pubmed.ncbi.nlm.nih.gov/2974463/) | 47 名兒童，面罩霧化 | 相對 fenoterol 單用，僅基線變化百分比達顯著。絕對變化及預測值百分比變化未達。摘要截斷，追原表。 |
+| [1530836](https://pubmed.ncbi.nlm.nih.gov/1530836/) | 穩定 COPD，22 人乾粉吸入 | 合用時 fenoterol 由 200 減至 100 微克，不能由 38% 和 34% 推定合用優於單用。 |
+| [3563116](https://pubmed.ncbi.nlm.nih.gov/3563116/) | 24 人合用 oxitropium bromide | 與 fenoterol 單方相比，接近峰值的持續時間由 60 到 180 分鐘，不能推定提高峰值。 |
+| [2105675](https://pubmed.ncbi.nlm.nih.gov/2105675/) | 20 人合用 sodium cromoglycate | 單用或合用增幅最高 25%，缺組間差值與途徑。不可轉用點眼製劑。 |
+
+開發環境執行 `python scripts/atc3_product_evidence.py lookup BC23074163`。由[台灣藥證](architecture/atc3/product-114-s86b.json)及 PMID 2105675 核對鹽型。每噴 100 微克加壓定量噴霧，三篇裝置相異、兩篇裝置未明。[第 7 節列出類別](architecture/atc3/product-114-s86b-review.json)，未具名對應這三個夥伴。不由共同途徑換算劑量。累計 239 份仿單收件，284 項具名對照含 27 項來源差異，排除差異後 38 席至少三項對照。
+
+另查 [azelaic acid 與 nadifloxacin](https://pubmed.ncbi.nlm.nih.gov/22103435/) 的局部刺激。四個比較只提供共同敘述，待核個別分數。[Ambroxol hydrochloride 與 loratadine](https://pubmed.ncbi.nlm.nih.gov/14512130/) 的三期交叉試驗，母藥和代謝物峰值方向不同。缺區間與明確合方錠數，不推定等效。

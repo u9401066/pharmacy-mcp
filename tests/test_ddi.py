@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s84b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s86b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1222 and result["counts"] == {"endpoint": 9, "signal": 53}
+    assert result["pairs"] == 1227 and result["counts"] == {"endpoint": 9, "signal": 53}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4463,3 +4463,30 @@ async def test_s84_different_responder_totals_stop_in_both_directions():
         )
     assert lookup("chlorambucil", partner="theophylline")["resolution"] == "add_on_only"
     assert lookup("estazolam", partner="remimazolam")["claims"][0]["joint_response"]
+
+
+@pytest.mark.asyncio
+async def test_fenoterol_hbr_studies_do_not_transfer_to_unspecified_fenoterol():
+    harness = PharmacyHarness()
+    for left, right in (
+        ("fenoterol hbr", "ipratropium bromide"),
+        ("ipratropium bromide", "fenoterol hydrobromide"),
+    ):
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial"
+        assert any("乾粉裝置" in w and "基線" in w for w in result.warnings)
+        (claim,) = result.data["provider_results"]["ddi-evidence"]["claims"]
+        assert claim["joint_response"]
+        rows = {s["pmid"]: s for s in claim["studies"]}
+        assert rows.keys() == {"1530836", "2879458", "2974463"}
+        assert (
+            rows["1530836"]["component_controls"]["dose_basis"] == "different_strength"
+        )
+    assert (
+        "2105675" in lookup("fenoterol hbr", partner="sodium cromoglycate")["research"]
+    )
+    assert (
+        "2105675" not in lookup("fenoterol", partner="sodium cromoglycate")["research"]
+    )

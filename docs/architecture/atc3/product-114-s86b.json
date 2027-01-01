@@ -1,0 +1,86 @@
+{
+  "patch_sha256": "8a4483c51a0cba048187105ba02979537a3c945337ef46f577ede4add4c956dd",
+  "snapshot": "d91183e4809bb01bb1532ddf125fa8855313f0365a32854b0caa3b16d3457d69",
+  "records": {
+    "R03A-3": {
+      "name": "FENOTEROL HBR",
+      "code": "BC23074163",
+      "ingredient": "FENOTEROL HBR 100 MCG/DOSE",
+      "form": "口腔氣化噴霧劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第023074號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023074號",
+          "sha256": "ab90eff1ad1c5fe2418e419bf1eee1597bbacff374883b94411e1df48a15a8ed",
+          "observed": "2027-01-01T12:41:55.624323+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023074%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "0ca452c4599c8ee97aa1bc30035c16318c258f30a615f2e00cd28270cd220db0",
+            "3": "446252ff6f6de22a943e4f80a8b4a458dd1527e9568dc4ed48de7d69fcd8422e",
+            "7": "1c5568d40aa580936bc5a016c96f255807b344e726e4b7bf48ca9a7fba23d3b5",
+            "11": "e7a23fd1be4b9d5ee777a22109fc1dd5949fad77bfaa737142529cdae98925ed"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "R03B-1": {
+      "name": "IPRATROPIUM BROMIDE",
+      "code": "AB43943412",
+      "ingredient": "IPRATROPIUM BROMIDE .25 MG/ML",
+      "form": "吸入用液劑",
+      "identity": "review",
+      "permit": "衛署藥製字第043943號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043943號",
+          "sha256": "a80af6982f0329cbed1d0462c8f4afe2296e5647dd29fb5872c7f87d580090f8",
+          "observed": "2026-12-31T17:44:04.437887+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043943%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "94c26e1d3ea5098ff4fed8d67f95f42c7fb958e575d6ef43948834fc64ec4bb4",
+            "3": "4ac89bec5a7914c208ffce2f3429210e71cd0324cb477f4582ce5e15936c4bc6",
+            "7": "43135ca56a269479e67360c0e5780b13e3d7a88d33fe8de84bf2e575792c22f0",
+            "11": "5a5556e1b6671e404cdae33f5b6d7f63b708c4bfcc3f25b1cbf576693b0667f3"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01G-1": {
+      "name": "CROMOLYN SODIUM(=SODIUM CROMOGLYCATE)",
+      "code": "AC39964477",
+      "ingredient": "CROMOLYN SODIUM(=SODIUM CROMOGLYCATE) 20 MG/ML",
+      "form": "點眼液劑",
+      "identity": "review",
+      "permit": "衛署藥製字第039964號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "S01G-1",
+        "code": "AC39964477",
+        "permit": "衛署藥製字第039964號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039964號",
+        "observed": "2027-01-01T01:42:49.376809+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "318f072eedb6833ee43f63ca7ef7fe3e5f2ee403f8b7368f58f033837b7d49b0"
+      }
+    }
+  }
+}

@@ -1553,6 +1553,16 @@ class DDIEvidenceProvider:
             for study in claim.get("studies", [])
         )
         if component_controls:
+            from pharmacy_mcp.domain.models.ddi import FENOTEROL_DEVICES
+
+            if any(
+                study.get("pmid") in FENOTEROL_DEVICES
+                for claim in data["claims"]
+                for study in claim.get("studies", [])
+            ):
+                warnings.append(
+                    "不可跨定量噴霧、霧化器與乾粉裝置換算劑量。FEV1 絕對變化、預測值百分比變化與基線變化百分比須分開判讀。"
+                )
             warnings.append(
                 "研究含兩個單方對照，成分劑量可能不同。不得據此推定協同、因果方向、等效或產品適用性。"
             )

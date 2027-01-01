@@ -1,0 +1,72 @@
+{
+  "index_sha256": "5e8169a3d3ba7df8bb2086be89d1d4a72d79cc461d2ae686d1445f6750effd51",
+  "prior_sha256": "d2b22a3c311fd6b2228d43bcc2c72d0a1ecbb634f7afa9cb7a9f95b0740e286b",
+  "seats": {
+    "R03A-3": {
+      "route": "inhaled",
+      "next_step": "第 1、3 節每噴 100 微克之加壓定量噴霧，第 7 節列抗膽鹼劑類別。未列三個研究夥伴名稱。保留成分旗標，追查原裝置、急慢性與年齡分層，不按噴數換算。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "R03A-3": {
+      "code": "BC23074163",
+      "source_sha256s": [
+        "ab90eff1ad1c5fe2418e419bf1eee1597bbacff374883b94411e1df48a15a8ed"
+      ],
+      "studies": {
+        "2105675": {
+          "route": "unknown",
+          "basis": "僅述休息及運動後通氣，未載途徑。"
+        },
+        "3563116": {
+          "route": "inhaled",
+          "basis": "吸入支氣管擴張劑，裝置型式未明。"
+        },
+        "2879458": {
+          "route": "inhaled",
+          "basis": "急性阻塞，霧化給藥。"
+        },
+        "2974463": {
+          "route": "inhaled",
+          "basis": "兒童面罩霧化，60 分鐘後重複。"
+        },
+        "1530836": {
+          "route": "inhaled",
+          "basis": "乾粉吸入，合用劑量較單方低。"
+        }
+      }
+    },
+    "S01G-1": {
+      "code": "AC39964477",
+      "source_sha256s": [],
+      "studies": {
+        "20528598": {
+          "route": "unknown",
+          "basis": "明示 mannitol 吸入，須查預處理原文。"
+        },
+        "2455927": {
+          "route": "unknown",
+          "basis": "明示霧化 adenosine，摘要截短。"
+        },
+        "2547408": {
+          "route": "inhaled",
+          "basis": "吸入 10 mg。"
+        },
+        "1576060": {
+          "route": "inhaled",
+          "basis": "吸入氣霧劑。"
+        },
+        "3105472": {
+          "route": "inhaled",
+          "basis": "霧化後激發。"
+        },
+        "2105675": {
+          "route": "unknown",
+          "basis": "氣喘試驗未列途徑，不得推至眼用。"
+        }
+      },
+      "attempt_sha256": "318f072eedb6833ee43f63ca7ef7fe3e5f2ee403f8b7368f58f033837b7d49b0"
+    }
+  }
+}

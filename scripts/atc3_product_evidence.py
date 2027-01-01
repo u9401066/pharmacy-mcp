@@ -94,8 +94,9 @@ PREVIOUS = {
     "s80b": "s78b",
     "s82b": "s80b",
     "s84b": "s82b",
+    "s86b": "s84b",
 }
-LATEST = "s84b"
+LATEST = "s86b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -142,6 +143,7 @@ CAPTURE_DATES = {
     "s80b": "20270101",
     "s82b": "20270101",
     "s84b": "20270101",
+    "s86b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1305,6 +1307,7 @@ def screen_routes(row, product_route, partners, screen):
         "乳膏劑": "topical",
         "外用凝膠劑": "topical",
         "陰道錠": "vaginal",
+        "口腔氣化噴霧劑": "inhaled",
     }
     captures = row["captures"]
     hashes = [c["sha256"] for c in captures]
@@ -1362,6 +1365,15 @@ def screen_routes(row, product_route, partners, screen):
     ):
         raise ValueError("Route screen needs the original product and insert")
     allowed = {product_route}
+    if product_route == "inhaled":
+        if (row["code"], row["permit"], hashes) != (
+            "BC23074163",
+            "衛署藥輸字第023074號",
+            ["ab90eff1ad1c5fe2418e419bf1eee1597bbacff374883b94411e1df48a15a8ed"],
+        ):
+            raise ValueError("Unreviewed inhaler")
+        from pharmacy_mcp.domain.models.ddi import FENOTEROL_DEVICES
+
     if product_route == "topical":
         # Only reviewed skin preparations. The form alone does not rule out mucosal use.
         reviewed = {
@@ -1511,6 +1523,16 @@ def screen_routes(row, product_route, partners, screen):
             if route in allowed
             else "different_route",
         }
+        if product_route == "inhaled":
+            device = FENOTEROL_DEVICES.get(pid, "unknown")
+            if device != "unknown" and route != "inhaled":
+                raise ValueError("Inconsistent inhalation route")
+            out[pid].update(
+                product_device="pressurized_metered_dose",
+                study_device=device,
+                device_status="unknown" if device == "unknown" else "different_device",
+                clinical_transfer=False,
+            )
         if by_use:
             matches = {
                 indication: "unknown"

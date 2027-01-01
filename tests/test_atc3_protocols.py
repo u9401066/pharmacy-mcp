@@ -95,6 +95,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s80b", "s78b", 311, 295, 190, 1125),
         ("s82b", "s80b", 312, 297, 190, 1132),
         ("s84b", "s82b", 314, 297, 190, 1138),
+        ("s86b", "s84b", 316, 298, 190, 1145),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -675,3 +676,37 @@ def test_s84_screened_arms_keep_an_unsettled_numerator():
             )
             == trail["capture"]
         )
+
+
+def test_s86_shared_route_does_not_match_inhaler_or_extrapolate_to_eye_drops():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    read = p["read"]
+    patch, index, review = p["locations"]("s86b")
+    partners = read(patch)["evidence"]["FENOTEROL HBR"]["after"]
+    assert len(partners) == 3
+    screens = read(review)["route_screens"]
+    row = read(index)["records"]["R03A-3"]
+    screen = screens["R03A-3"]
+    trials = p["screen_routes"](row, "inhaled", partners, screen)["studies"]
+    for pid in ("2879458", "2974463", "1530836"):
+        assert trials[pid]["status"] == "same_route"
+        assert trials[pid]["device_status"] == "different_device"
+        assert not trials[pid]["clinical_transfer"]
+    assert trials["1530836"]["study_device"] == "dry_powder"
+    assert (
+        trials["3563116"]["device_status"] == trials["2105675"]["status"] == "unknown"
+    )
+    assert screens["S01G-1"]["studies"]["2105675"]["route"] == "unknown"
+    with pytest.raises(ValueError, match="Unreviewed inhaler"):
+        p["screen_routes"](dict(row, permit="other"), "inhaled", partners, screen)
+    screen["studies"]["1530836"]["route"] = "oral"
+    with pytest.raises(ValueError, match="Inconsistent inhalation"):
+        p["screen_routes"](row, "inhaled", partners, screen)
+    path = M["DATA"] / "s86-preflight.json"
+    for tag in ("s86a", "s86b"):
+        packet = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json")
+        for decision in packet["decisions"]:
+            gate["check_selection"](read(path), decision)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), path)

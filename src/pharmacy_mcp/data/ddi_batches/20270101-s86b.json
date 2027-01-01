@@ -1,0 +1,129 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s86b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s86-fen": {
+      "query": "(\"fenoterol hydrobromide\"[tiab] OR \"fenoterol hbr\"[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "3563116",
+        "2105675",
+        "2879458",
+        "6223289",
+        "2974463",
+        "1530836",
+        "2967164"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2974463": {
+      "pmid": "2974463",
+      "title": "Comparison of ipratropium solution, fenoterol solution, and their combination administered by nebulizer and face mask to children with acute asthma.",
+      "year": "1988",
+      "doi": "10.1016/0091-6749(88)90138-8",
+      "abstract_sha256": "335c4b102db14b76edaa24872830f7a705acc60774de6a593cbe733fdc3d68bd"
+    },
+    "1530836": {
+      "pmid": "1530836",
+      "title": "A comparison of the effects of anticholinergic and beta 2-agonist and combination therapy on respiratory impedance in COPD.",
+      "year": "1992",
+      "doi": "10.1378/chest.101.1.166",
+      "abstract_sha256": "b022bc62248b453d2a8f5be9edaf34ffc8b339a9bd5638b4d460867de674eba8"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ipratropium bromide",
+        "fenoterol hydrobromide"
+      ],
+      "searches": [
+        "s86-fen"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "ipratropium bromide": "每次 250 微克",
+              "fenoterol hydrobromide": "每次 625 微克"
+            },
+            "combination": "每次 ipratropium 250 微克與 fenoterol 625 微克",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "2974463",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "pediatric FEV1 by absolute change percent predicted and percent change from baseline",
+          "direction": "mixed",
+          "observation": "合用相較 fenoterol 單方，僅 FEV1 相對基線變化百分比達顯著，絕對變化與預測值百分比變化未達。中低肺容積流量優於 ipratropium 單方，與 fenoterol 單方無顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "children": 47.0,
+            "repeat_min": 60.0,
+            "last_min": 120.0
+          }
+        },
+        {
+          "component_controls": {
+            "monotherapy": {
+              "ipratropium bromide": "40 微克",
+              "fenoterol hydrobromide": "200 微克"
+            },
+            "combination": "ipratropium 40 微克與 fenoterol 100 微克",
+            "dose_basis": "different_strength"
+          },
+          "pmid": "1530836",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "stable COPD dry powder FEV1 response to repeat dosing",
+          "direction": "reported",
+          "observation": "FEV1 增幅 fenoterol 單方 34%、合用 38%，兩者均顯著大於 ipratropium 單方 17%。第二劑後至 120 分鐘前兩組進一步改善。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "fenoterol_pct": 34.0,
+            "combined_pct": 38.0,
+            "ipratropium_pct": 17.0,
+            "repeat_min": 60.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "fenoterol hydrobromide",
+        "ipratropium bromide"
+      ],
+      "pmid": "2974463",
+      "endpoint": "pediatric FEV1 by absolute change percent predicted and percent change from baseline",
+      "locator": "abstract",
+      "source_sha256": "335c4b102db14b76edaa24872830f7a705acc60774de6a593cbe733fdc3d68bd",
+      "index_drug": "fenoterol hydrobromide",
+      "measured_entity": "physiologic_response",
+      "population": "47 名急性氣喘兒童，隨機雙盲平行組，面罩霧化，60 分鐘重複，追蹤至 120 分鐘。",
+      "limits": "摘要截斷。三種尺度不可互換，未核全文與分組數值。"
+    },
+    {
+      "pair": [
+        "fenoterol hydrobromide",
+        "ipratropium bromide"
+      ],
+      "pmid": "1530836",
+      "endpoint": "stable COPD dry powder FEV1 response to repeat dosing",
+      "locator": "abstract",
+      "source_sha256": "b022bc62248b453d2a8f5be9edaf34ffc8b339a9bd5638b4d460867de674eba8",
+      "index_drug": "fenoterol hydrobromide",
+      "measured_entity": "physiologic_response",
+      "population": "穩定 COPD，22 人，FEV1 低於預測值 70%，三日隨機順序雙盲交叉，乾粉吸入。",
+      "limits": "合用時 fenoterol 劑量減半，不能由兩百分比推定合用優於 fenoterol。"
+    }
+  ]
+}

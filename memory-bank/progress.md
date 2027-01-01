@@ -1,5 +1,9 @@
 # Progress (Updated: 2027-01-01)
 
+## 2027-01-01 s86b
+
+[1,227 對、1,145 篇](../docs/atc3.md#s86b)。新增五對，七篇均為原始研究摘要。Fenoterol HBr 達三位，azelaic acid 達兩位，ambroxol hydrochloride 達一位。三項裝置相異，兩項裝置未知。產品具名對照未增加。
+
 ## 2027-01-01 s85
 
 [五頁涵蓋八筆新增線索](../docs/atc3.md#s85)，七個 PMID。另含八個差一位的成分，共 15 篇，13 篇判讀、1 篇無摘要、1 篇保留出版警示。Imatinib 仍為三個夥伴，新增線索未算入。
