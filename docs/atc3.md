@@ -4723,3 +4723,19 @@ PYTHONPATH=src python scripts/atc3_product_evidence.py study-delta --batch t88b
 [PMDA 審查](https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_A100_1.pdf) PDF 第 2 頁明列二鹽酸鹽與化學式，第 24 頁對應兩項試驗。[申請資料](https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K100_1.pdf)第 21 頁列早期膠囊。[個別試驗表](https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K101_1.pdf)第 71、78–79 頁核給藥與分母。[核讀結果](architecture/atc3/t89-protocols.json)不外推到其他試驗及台灣錠劑。阻力與壓力分開，未用換算推估療效。
 
 [收件](architecture/atc3/t89-intake.json)保留兩個未命中代碼的檢索警示，以去掉這兩個代碼的查詢替換。[三頁](architecture/atc3/t89-receipts.json)共 61 筆，[去重](architecture/atc3/t89-preflight.json)40 篇、7 篇曾收件。[圖譜增量](architecture/audits/ddi-20270101-t89b.json)新增一對兩篇。檢索累計 40,402 個 PMID，原有 228 項版本差異未變。
+
+## t90
+
+[規格](architecture/atc3/t90-protocols.json)把試驗識別碼連到 PMID、成分對、終點及批次內的研究條件。兩項 escitalopram 研究共用一篇文章，另兩項 levocetirizine 研究共用一個夥伴。[重播結果](architecture/atc3/t90-replay.json)共核對四項試驗、三篇論文、五份 PMDA 文件與十三個指定頁面。每份 PDF 一次取出所需頁面範圍，每頁 PubMed 收件只讀一次。
+
+重播需有 `pdftotext` 與同版原始收件。PMDA 使用 `t88-esR`、`t88-esL`、`t88-leR`、`t88-leK0`、`t88-leK1` 各自的 `.raw` 與 `.log`。[來源](architecture/atc3/t88-protocols.json)及[申請資料](architecture/atc3/t89-protocols.json)含原址、版本雜湊和觀測時間。PubMed 使用 `hits/pk-omeprazole.json`、`hits/t89-l3.json`。只在本機保留原始檔，缺檔時可查已提交結果，不能視為已重跑。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_protocol_replay.py .cache/atc3 "$d/t90-protocols.json" | diff -u "$d/t90-replay.json" -
+PYTHONPATH=src python scripts/atc3_product_evidence.py ranked-gaps --batch t89b --needed 1
+```
+
+新版本另建檔。先確認原文的成分、劑量、比較組、分母與時點，再指定 PDF 實體頁序（從 1 起算）及各頁應有的字詞或數值。文件雜湊、回應網址、摘要、藥對、終點、頁面或指定內容不符即停止。數字不得落在另一數值中，例如 2.5 mg 不能通過 5 mg 的檢查。此步只能確認指定內容仍存在，無法判讀表格欄位、證實等效或自動計分。
+
+[11 席](architecture/atc3/t90-one-short.json)各已有兩位直接研究夥伴。即使這 11 席全部補齊，距 414 席仍差 86 席，須同時擴及其餘名單。下一輪先分開製劑待核、缺單用對照及研究間未解差異。凍結原始收件與缺口，不以同一夥伴多篇研究重複計數。

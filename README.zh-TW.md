@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[一次重播四組試驗核對](docs/atc3.md#t90)。批次比對 PubMed 摘要、PMDA 指定頁面與圖譜研究條件，可追到同篇論文中的各項試驗。
+
 [核對皮膚與鼻腔刺激試驗](docs/atc3.md#t89b)。查 `levocetirizine dihydrochloride` 和 `histamine`，兩篇人體研究共用一位夥伴。
 
 [追草酸鹽與兩項交叉試驗](docs/atc3.md#t88b)。用 `escitalopram oxalate` 分別查 `omeprazole`、`cimetidine`，或用健保碼 `AA49629100` 核對仿單與研究條件。

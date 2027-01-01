@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay four trial reviews in one batch](docs/atc3.md#t90). Reuse verified PubMed receipts and PMDA pages across study arms. Missing page references and changed documents stop the replay.
+
 [Check skin and nasal responses to histamine](docs/atc3.md#t89b). The two crossover studies add one partner for levocetirizine dihydrochloride. The other antihistamines were given in separate periods.
 
 [Trace escitalopram oxalate with omeprazole or cimetidine](docs/atc3.md#t88b). Two crossover trials share one PMID. Their product evidence applies only to those two pairs.

@@ -1,0 +1,284 @@
+{
+  "files": {
+    "t88-protocols": "32d23c25047c2d0a6ba0212bac76aa415bcdbdc013a5cb8727db8aa2176dc4db",
+    "t89-protocols": "96ebc427dd44c7e23eeac55b2677c4fd38219e3baf83a67cd8e624cf17541142",
+    "pk-receipts": "a2208eec2a05d02b665b01cc574356a0cc61ac230e8a75ec9bb4fd0e18e47029",
+    "t89-receipts": "271fd82b9e3a1c1c13e5dfa73e5dbe7e1a637f93d9baf7942710adcc0c968eeb"
+  },
+  "batches": {
+    "20270101-t88b": "a726d85c06a2876f5de74ffb18d47cc103ec00688f377205e3ac2c2711bf68b6",
+    "20270101-t89a": "27105f53bcabf0f1b7fdd077ed911e8f71b871c840d04b4cc476bf97f16a3eda",
+    "20270101-t89b": "5e15605807591c2e0bfdcd3c0c5b8c6e0a90cb7d14605c8d59c895ed46097f81"
+  },
+  "pdf": {
+    "t88-esR": [
+      "t88-protocols",
+      [
+        "review"
+      ]
+    ],
+    "t88-esL": [
+      "t88-protocols",
+      [
+        "label"
+      ]
+    ],
+    "t88-leR": [
+      "t89-protocols",
+      [
+        "sources",
+        "leR"
+      ]
+    ],
+    "t88-leK0": [
+      "t89-protocols",
+      [
+        "sources",
+        "leK0"
+      ]
+    ],
+    "t88-leK1": [
+      "t89-protocols",
+      [
+        "sources",
+        "leK1"
+      ]
+    ]
+  },
+  "trials": [
+    {
+      "protocol": "5.3.3.4-1",
+      "batch": "20270101-t88b",
+      "pmid": "16120067",
+      "pair": [
+        "escitalopram",
+        "omeprazole"
+      ],
+      "endpoint": "escitalopram AUC0-infinity",
+      "receipt": [
+        "pk-receipts",
+        "OMEPRAZOLE"
+      ],
+      "abstract_terms": [
+        "omeprazole",
+        "sixteen",
+        "30 mg",
+        "20 mg",
+        "1.51",
+        "34.8 h"
+      ],
+      "condition_terms": [
+        "5.3.3.4-1",
+        "20 mg",
+        "1.51",
+        "90% CI",
+        "95% CI"
+      ],
+      "pages": {
+        "t88-esR": {
+          "4": [
+            "エスシタロプラムシュウ酸塩"
+          ],
+          "5": [
+            "欧州市販製剤と同一処方"
+          ],
+          "45": [
+            "5.3.3.4-1",
+            "オメプラゾール30mg",
+            "欧州市販製剤20mg錠",
+            "1.51[1.41,1.62]",
+            "34.8時間"
+          ]
+        },
+        "t88-esL": {
+          "5": [
+            "16.7.1",
+            "オメプラゾール30mg",
+            "1.51倍"
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "5.3.3.4-5",
+      "batch": "20270101-t88b",
+      "pmid": "16120067",
+      "pair": [
+        "cimetidine",
+        "escitalopram"
+      ],
+      "endpoint": "escitalopram AUC0-infinity",
+      "receipt": [
+        "pk-receipts",
+        "OMEPRAZOLE"
+      ],
+      "abstract_terms": [
+        "cimetidine",
+        "sixteen",
+        "400 mg",
+        "20 mg",
+        "1.72",
+        "29.0 h"
+      ],
+      "condition_terms": [
+        "5.3.3.4-5",
+        "20 mg",
+        "1.72",
+        "90% CI",
+        "95% CI"
+      ],
+      "pages": {
+        "t88-esR": {
+          "4": [
+            "エスシタロプラムシュウ酸塩"
+          ],
+          "5": [
+            "欧州市販製剤と同一処方"
+          ],
+          "46": [
+            "5.3.3.4-5",
+            "シメチジン400mg",
+            "欧州市販製剤20mg錠",
+            "1.72[1.41,2.11]",
+            "29.0時間"
+          ]
+        },
+        "t88-esL": {
+          "5": [
+            "16.7.1",
+            "シメチジン400mg",
+            "1.72倍"
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "A184",
+      "batch": "20270101-t89a",
+      "pmid": "11167352",
+      "pair": [
+        "histamine",
+        "levocetirizine dihydrochloride"
+      ],
+      "endpoint": "cutaneous histamine challenge wheal and flare after levocetirizine in healthy volunteers",
+      "receipt": [
+        "t89-receipts",
+        "t89-l3"
+      ],
+      "abstract_terms": [
+        "2.5 mg levocetirizine",
+        "histamine",
+        "18 healthy",
+        "32 h",
+        "83.8%",
+        "83.6%",
+        "28.4 h"
+      ],
+      "condition_terms": [
+        "A184",
+        "18人完成",
+        "二鹽酸鹽膠囊"
+      ],
+      "pages": {
+        "t88-leR": {
+          "2": [
+            "C21H25ClN2O3·2HCl",
+            "dihydrochloride"
+          ],
+          "24": [
+            "A184",
+            "83.8%",
+            "83.6%",
+            "79.5%"
+          ]
+        },
+        "t88-leK0": {
+          "21": [
+            "A184試験:2.5mg",
+            "カプセル剤"
+          ],
+          "61": [
+            "A184"
+          ]
+        },
+        "t88-leK1": {
+          "71": [
+            "A184",
+            "レボセチリジン2.5mgカプセル",
+            "完了例:18/例",
+            "19例",
+            "中止例:1例",
+            "100mg/mL"
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "A190",
+      "batch": "20270101-t89b",
+      "pmid": "11284803",
+      "pair": [
+        "histamine",
+        "levocetirizine dihydrochloride"
+      ],
+      "endpoint": "median nasal resistance at maximum aerosol histamine concentration four hours after levocetirizine",
+      "receipt": [
+        "t89-receipts",
+        "t89-l3"
+      ],
+      "abstract_terms": [
+        "5 mg levocetirizine",
+        "histamine",
+        "24 healthy",
+        "four hours",
+        "32 mg/ml",
+        "2.51",
+        "1.29"
+      ],
+      "condition_terms": [
+        "A190",
+        "24人完成",
+        "二鹽酸鹽膠囊"
+      ],
+      "pages": {
+        "t88-leR": {
+          "2": [
+            "C21H25ClN2O3·2HCl",
+            "dihydrochloride"
+          ],
+          "24": [
+            "A190",
+            "32mg/mL",
+            "8mg/mL",
+            "p=0.026"
+          ]
+        },
+        "t88-leK0": {
+          "21": [
+            "A190試験:5mg",
+            "カプセル剤"
+          ],
+          "63": [
+            "A190"
+          ]
+        },
+        "t88-leK1": {
+          "78": [
+            "A190",
+            "レボセチリジン5mgカプセル",
+            "完了例:24/例",
+            "30例",
+            "中止例:6例",
+            "dextrocetirizine2.5mg",
+            "dextrocetirizine5mgカプセル"
+          ],
+          "79": [
+            "32mg/mL",
+            "8mg/mL",
+            "28"
+          ]
+        }
+      }
+    }
+  ]
+}

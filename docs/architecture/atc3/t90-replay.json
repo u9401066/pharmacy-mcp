@@ -1,0 +1,98 @@
+{
+  "spec_sha256": "c43f15bd1a363221dd1bd18e3cadbf46053888406399ad39a3ba36fdd86d6dd7",
+  "scope": "protocol_anchors_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "documents": 5,
+  "pages": 13,
+  "search_pages": 2,
+  "records": {
+    "5.3.3.4-1": {
+      "pmid": "16120067",
+      "pair": [
+        "escitalopram",
+        "omeprazole"
+      ],
+      "endpoint": "escitalopram AUC0-infinity",
+      "abstract_terms": 6,
+      "condition_terms": 5,
+      "pages": {
+        "t88-esR": {
+          "4": 1,
+          "5": 1,
+          "45": 5
+        },
+        "t88-esL": {
+          "5": 3
+        }
+      }
+    },
+    "5.3.3.4-5": {
+      "pmid": "16120067",
+      "pair": [
+        "cimetidine",
+        "escitalopram"
+      ],
+      "endpoint": "escitalopram AUC0-infinity",
+      "abstract_terms": 6,
+      "condition_terms": 5,
+      "pages": {
+        "t88-esR": {
+          "4": 1,
+          "5": 1,
+          "46": 5
+        },
+        "t88-esL": {
+          "5": 3
+        }
+      }
+    },
+    "A184": {
+      "pmid": "11167352",
+      "pair": [
+        "histamine",
+        "levocetirizine dihydrochloride"
+      ],
+      "endpoint": "cutaneous histamine challenge wheal and flare after levocetirizine in healthy volunteers",
+      "abstract_terms": 7,
+      "condition_terms": 3,
+      "pages": {
+        "t88-leR": {
+          "2": 2,
+          "24": 4
+        },
+        "t88-leK0": {
+          "21": 2,
+          "61": 1
+        },
+        "t88-leK1": {
+          "71": 6
+        }
+      }
+    },
+    "A190": {
+      "pmid": "11284803",
+      "pair": [
+        "histamine",
+        "levocetirizine dihydrochloride"
+      ],
+      "endpoint": "median nasal resistance at maximum aerosol histamine concentration four hours after levocetirizine",
+      "abstract_terms": 7,
+      "condition_terms": 3,
+      "pages": {
+        "t88-leR": {
+          "2": 2,
+          "24": 4
+        },
+        "t88-leK0": {
+          "21": 2,
+          "63": 1
+        },
+        "t88-leK1": {
+          "78": 7,
+          "79": 3
+        }
+      }
+    }
+  }
+}
