@@ -26,6 +26,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 [Review candidate methods once per PMID](docs/atc3.md#s45-methods). Use [abstract overlap checks](docs/atc3.md#s46-overlap) to flag possible repeat reports across different PMIDs before counting independent studies. The offline queue checks cached responses and flags conflicting identifiers. Drug names in a search plan do not establish ingredient identity.
 
+[Check each trial arm](docs/atc3.md#s57) against the registry and the FDA review. For posaconazole, the trial enrolled 23 people, the reported cohort had 17 and the exposure estimates used 16.
+
 [Recover shortened PubMed Search MCP results](docs/atc3.md#s56) from saved sessions. A longer response can reveal a changed formulation or a smaller analysis group.
 
 [Check the trial arms](docs/atc3.md#s55) before quoting a non-inferiority finding. Only the secondary rabies analysis included the same vaccine without immunoglobulin.

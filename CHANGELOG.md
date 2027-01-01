@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Cross-check 12 exposure estimates](docs/atc3.md#s57) with arm, denominator, analyte, contrast and confidence limits. Keep label and publication discrepancies visible.
 - [Recover saved papers once](docs/atc3.md#s56) and verify the complete file against the MCP receipt. Keep six formulation comparisons outside direct interaction counts.
 - [Return two rabies vaccine comparisons](docs/atc3.md#s55b) with registry sources. Keep the two earlier unresolved antimalarial comparisons on hold.
 - [Recover a previously held vaccine comparison](docs/atc3.md#s55) by verifying the formulation, trial arms and visit-specific denominators.

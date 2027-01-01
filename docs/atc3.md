@@ -2063,3 +2063,13 @@ python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s55b.json" --e
 重播需要同批本機封存檔。受權使用原 MCP 工作階段且尚有原回應時，可於具 MCP SDK 的環境加 `--retrieve`，只讀缺少的檔案。下一批省略 `--existing` 後另存新清單。工作階段失效、內容仍截短、PMID 多版本或雜湊不合即停止。讀取時間取自首次本機檔案時間，複製後重播保留原紀錄。
 
 [PMID 40456820](https://doi.org/10.1038/s41598-025-04573-5) 是三組平行試驗，36 人完成。[表 9 的六個原藥估計](architecture/atc3/s56-formulation.json)以 IHL-675 A 比各自單方參照，保留每個終點的分析人數及 90% 區間。Hydroxychloroquine 的 Cmax 比為 96.5%，但區間為 69.83% 至 133.43%。AUC∞ 僅能用複方組 5 人及參照組 10 人估計，不能代入原先每組 12 人。作者在討論提出配方差異的可能性。因產品組成及劑型同時改變，維持未計分，續尋同配方有無另一成分的比較。
+
+## s57
+
+2027-01-01。[檢索差異](architecture/atc3/s57-intake.json)排除兩組帶警告的查詢，改用可重播查詢。[15 組收件](architecture/atc3/s57-receipts.json)共 [142 個 PMID](architecture/atc3/s57-status.json)，三篇已有研究組別。[七次全文請求](architecture/atc3/s57-access.json)中四次只得到通知，三次未取得內容。暫以原研究摘要、審查資料及登錄分層核對，未變動 280/459。
+
+[人工核讀表](architecture/atc3/s57-protocols.json)列出審查頁次、試驗組、文獻和待解差異。[重播結果](architecture/atc3/s57-replay.json)保存抓取時間、網址和 SHA-256。在原收件目錄執行 `python scripts/atc3_protocols.py .cache/atc3`，與結果逐欄比較。程式核對來源檔及摘要關鍵字，PDF 讀表和方案對照仍需人工核閱。新版本另存，不能覆寫舊收件。
+
+- FDA 3842065 圖 1、表 15–17 與登錄的 12 個估計相符。每列依次為合用相對單用的幾何平均比百分數、雙側 90% 信賴區間下限和上限。分別比較原藥及 M4 的峰值和無限時間 AUC。合併暴露六個估計只出自 FDA，不能把兩個比值直接相加。
+- NP28990 排除低劑量組六人。NP28991 依食物與抑酸劑兩部分設計和人數對照，摘要未列方案號。表 17 標題與方法對患者及穩態的描述有異，限定健康人單劑條件。NP28673 全試驗 138 人無法說明 midazolam 子研究的 10 與 15 人落差。
+- 核對 benzoate 審查 019、038 和鹽酸 duloxetine 的 HMAZ、SBAG。保留 moclobemide 頻次、rizatriptan 劑量、paroxetine 穩態、theophylline 研究歸屬、warfarin 分母及 INR 符號差異。方案相符不能證明台灣特定製劑或批次，也不能推定安全。

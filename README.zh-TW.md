@@ -24,6 +24,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [按 PMID 去重核讀研究方法](docs/atc3.md#s45-methods)。可加用[摘要重疊檢查](docs/atc3.md#s46-overlap)，先辨識不同 PMID 可能重複報告同批受試者的情形。離線清單會辨識既有預覽、取文限制及編號衝突。搜尋用詞不會建立成分別名。
 
+[逐組核對試驗登錄及 FDA 審查](docs/atc3.md#s57)。Posaconazole 試驗登錄 23 人，論文研究組 17 人，暴露量分析 16 人。
+
 [取回被截短的 PubMed Search MCP 回應](docs/atc3.md#s56)，核對各終點的實際人數與製劑。
 
 [核對疫苗試驗組別](docs/atc3.md#s55)。同款狂犬病疫苗有無合用免疫球蛋白的比較只在次要分析中出現。

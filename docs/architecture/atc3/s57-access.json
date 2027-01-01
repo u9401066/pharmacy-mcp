@@ -1,0 +1,81 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "bd13f7de582cb903c4a4f507253fff37b510b583b5e26583dd8733ca64d98c35",
+  "studies": {
+    "27545757": {
+      "searches": [
+        "s57-alec-patients",
+        "s57-alec-clean"
+      ],
+      "basis": "原摘要 NP28990、NP29042 為健康人單劑兩項試驗，相反的 CYP3A 作用下原藥和 M4 合併暴露變化較小。另有 NSCLC 受試者的 midazolam 子研究。",
+      "next_step": "分核 posaconazole 17 人與 16 人分析集。NP28673 摘要 15 人和 FDA 10 人須追截止日與分析集。",
+      "response_sha256": "ac427b163c8e53c6ef234e72543f9f6434c9746041e1d8f57080f6b8e5df76d4",
+      "observed": "2027-01-01T08:37:49.065686+00:00",
+      "access": "notice"
+    },
+    "27545320": {
+      "searches": [
+        "s57-alec-patients",
+        "s57-alec-clean"
+      ],
+      "basis": "第 2 組 24 人固定順序，esomeprazole 對合併暴露未見作者認為具臨床意義的影響。",
+      "next_step": "排除 18 人食物效應的兩個比值。核 NP28991 同一試驗組別，保留 FDA 表題疑義。",
+      "response_sha256": "44c433288e5bf4d793f2a2a100b0815630bbd0ddcd178868ba6e78b05ad3b707",
+      "observed": "2027-01-01T08:37:57.438563+00:00",
+      "access": "notice"
+    },
+    "12621382": {
+      "searches": [
+        "s57-dul-ssri",
+        "s57-dul-probe"
+      ],
+      "basis": "CYP2D6 正常廣泛代謝者的兩個方向。Desipramine AUC 為 2.9 倍，另試驗 paroxetine 使 duloxetine AUC 為 1.6 倍。",
+      "next_step": "查 HMAZ 與 SBAG 給藥製劑。核對 paroxetine 穩態定義與 FDA 所述五天未達穩態。",
+      "response_sha256": "f0826e8d20de184ee265395bf841f6694ee973bae701062b77ad93abcb39cfc8",
+      "observed": "2027-01-01T08:38:10.817213+00:00",
+      "access": "notice"
+    },
+    "18307373": {
+      "searches": [
+        "s57-dul-ssri",
+        "s57-dul-probe"
+      ],
+      "basis": "Fluvoxamine 使口服 duloxetine AUC 增加 460%。另試驗為靜注 aminophylline，測得 theophylline AUC 增加 13%。",
+      "next_step": "分離靜脈與口服劑量，核 HMBF 和其他試驗，不把分析物當實際給藥品。",
+      "response_sha256": "c5dda9b8b6549d9ed47bd237d1d8011897a7b3c9c11680b6f99d67f8d05d31f9",
+      "observed": "2027-01-01T08:38:18.539479+00:00",
+      "access": "notice"
+    },
+    "15089819": {
+      "searches": [
+        "s57-dul-probe"
+      ],
+      "basis": "16 人交叉研究，tolterodine AUC 增加 71%，未觀察到相同的 5-HM 變化。",
+      "next_step": "追 duloxetine 40 mg 每日兩次製劑來源和代謝型。",
+      "response_sha256": "e9a07396d2d6bd70f766ee4cd8c78e0392e0daa95a3818cf2c0fca7df7a0b03b",
+      "observed": "2027-01-01T08:39:01.940155+00:00",
+      "access": "unavailable"
+    },
+    "17224709": {
+      "searches": [
+        "s57-dul-bb",
+        "s57-esc-ind"
+      ],
+      "basis": "Metoprolol 探針於三種抗憂鬱劑各自的療程前後量測，duloxetine 組 AUC 變化 180%。",
+      "next_step": "查三臂製劑與分母，不把三臂互配。",
+      "response_sha256": "21385da8e20fd6fbad06fb15f1078c834df9706479231fd7a8d76189c30bd6be",
+      "observed": "2027-01-01T08:39:33.213720+00:00",
+      "access": "unavailable"
+    },
+    "19793910": {
+      "searches": [
+        "s57-dul-probe"
+      ],
+      "basis": "Warfarin 穩定 INR 的健康受試者分兩種 duloxetine 療程。60 mg 報出血時間延長，120 mg 未達顯著。",
+      "next_step": "追實際製劑與分組，不把凝血指標或出血時間換算成臨床出血率。",
+      "response_sha256": "f4ad65623f94eb2a444d4eac84cbeedef4e6a16e00871166f66b28eb7604de1a",
+      "observed": "2027-01-01T08:40:03.483536+00:00",
+      "access": "unavailable"
+    }
+  }
+}

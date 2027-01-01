@@ -1,0 +1,185 @@
+{
+  "credit": false,
+  "clinical_transfer": false,
+  "sources": {
+    "alecensa0208434Orig1s000ClinPharmR": {
+      "observed": "2027-01-01T08:34:48.551586+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/208434Orig1s000ClinPharmR.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/208434Orig1s000ClinPharmR.pdf application/pdf",
+      "size": 7347038,
+      "sha256": "c7379468f7d2908465d0c2f17ac358bcc653a765337ed4fa29279febd7b69e2c"
+    },
+    "maxalt1020864a-stat-clinpharm-14": {
+      "observed": "2027-01-01T08:34:35.738766+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020864a-stat-clinpharm-14.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020864a-stat-clinpharm-14.pdf application/pdf",
+      "size": 3433768,
+      "sha256": "08804fd33d06de4bfd157ac9072389b9f96220f8207d2c3e1e83d8b65425c514"
+    },
+    "maxalt1020864a-clinpharm-15": {
+      "observed": "2027-01-01T08:34:33.154829+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020864a-clinpharm-15.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020864a-clinpharm-15.pdf application/pdf",
+      "size": 2776716,
+      "sha256": "28261b9d837574171eb406479b666bad77456346d8d64a037c80a147e852bbb2"
+    },
+    "maxalt-label": {
+      "observed": "2027-01-01T08:33:39.851075+00:00",
+      "request": "https://api.fda.gov/drug/label.json?search=openfda.application_number:NDA020864&limit=5",
+      "response": "200 https://api.fda.gov/drug/label.json?search=openfda.application_number:NDA020864&limit=5 application/json; charset=utf-8",
+      "size": 93111,
+      "sha256": "d4fdebf96a524ca274c8a6eebf44890a23a0926e633ed6f263b846eb07ee5a82"
+    },
+    "cymbalta0021427_s000_Cymbalta_BioPharmr_P2": {
+      "observed": "2027-01-01T08:34:51.314309+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/021427_s000_Cymbalta_BioPharmr_P2.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/021427_s000_Cymbalta_BioPharmr_P2.pdf application/pdf",
+      "size": 2312984,
+      "sha256": "57231aaeb945b57c2bed26cb9922776b279ea94ceced7a9e6d6be9fe90000e98"
+    },
+    "cymbalta0021427_s000_Cymbalta_BioPharmr_P1": {
+      "observed": "2027-01-01T08:34:50.581721+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/021427_s000_Cymbalta_BioPharmr_P1.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/021427_s000_Cymbalta_BioPharmr_P1.pdf application/pdf",
+      "size": 2433965,
+      "sha256": "5d6f93391ecd9ae2c3f8862df3893f8ad84c6db1c554b19977f1e1025fb3c1bf"
+    },
+    "cym-prescribing": {
+      "observed": "2027-01-01T08:41:29.491469+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/021427s055s057lbl.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/021427s055s057lbl.pdf application/pdf",
+      "size": 3026014,
+      "sha256": "f3ce1e0e83e144a92e4dd90cdb304621937225dd2b447d9bda7549a43935d700"
+    },
+    "NP28990": {
+      "observed": "2027-01-01T08:36:47.388593+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.term=NP28990&pageSize=16",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies?query.term=NP28990&pageSize=16 application/json",
+      "size": 62389,
+      "sha256": "d1ccc54ad422f83dcbb552031d2f531dbd934900681293abeb8050d387f812e5"
+    },
+    "NP29042": {
+      "observed": "2027-01-01T08:36:47.689429+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.term=NP29042&pageSize=16",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies?query.term=NP29042&pageSize=16 application/json",
+      "size": 44559,
+      "sha256": "2f7f7240f4c35b5dcd116b336ac6be1176cb0ad2a7cdd39c5129d9c8d12fc33c"
+    },
+    "NP28991": {
+      "observed": "2027-01-01T08:36:48.267137+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.term=NP28991&pageSize=16",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies?query.term=NP28991&pageSize=16 application/json",
+      "size": 88934,
+      "sha256": "a4b1062642f33e50358861362b27ebd81ff2c7acdd7b7245db886d1bbb054757"
+    },
+    "NP28673": {
+      "observed": "2027-01-01T08:36:48.762204+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.term=NP28673&pageSize=16",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies?query.term=NP28673&pageSize=16 application/json",
+      "size": 128299,
+      "sha256": "9853bafcae29209c1fe3633c413271d988c6a9f3396fabe4960d39c7db50e9f7"
+    }
+  },
+  "trials": {
+    "NP28990": {
+      "last_update": {
+        "date": "2016-10-11",
+        "type": "ESTIMATED"
+      },
+      "registry_pct_90ci": {
+        "parent_cmax": [
+          118.0,
+          102.0,
+          137.0
+        ],
+        "parent_auc_inf": [
+          175.0,
+          157.0,
+          195.0
+        ],
+        "M4_cmax": [
+          28.7,
+          23.1,
+          35.5
+        ],
+        "M4_auc_inf": [
+          75.1,
+          64.4,
+          87.7
+        ]
+      }
+    },
+    "NP29042": {
+      "last_update": {
+        "date": "2016-12-21",
+        "type": "ESTIMATED"
+      },
+      "registry_pct_90ci": {
+        "parent_cmax": [
+          48.6,
+          43.5,
+          54.3
+        ],
+        "parent_auc_inf": [
+          26.8,
+          23.8,
+          30.1
+        ],
+        "M4_cmax": [
+          220.0,
+          190.0,
+          255.0
+        ],
+        "M4_auc_inf": [
+          179.0,
+          158.0,
+          202.0
+        ]
+      }
+    },
+    "NP28991": {
+      "last_update": {
+        "date": "2016-10-07",
+        "type": "ESTIMATED"
+      },
+      "registry_pct_90ci": {
+        "parent_cmax": [
+          116.0,
+          103.0,
+          132.0
+        ],
+        "parent_auc_inf": [
+          122.0,
+          109.0,
+          136.0
+        ],
+        "M4_cmax": [
+          102.0,
+          87.0,
+          119.0
+        ],
+        "M4_auc_inf": [
+          110.0,
+          96.3,
+          126.0
+        ]
+      }
+    },
+    "NP28673": {
+      "last_update": {
+        "date": "2018-11-02",
+        "type": "ACTUAL"
+      }
+    }
+  },
+  "abstract_sha256": {
+    "27545757": "9aed178755dc2f9ea02dfa32dffa16f34f815228ec14289d81cd638b1a26c924",
+    "27545320": "170f3591090da441adcc692eaf3c70c971634b73c809050044bd28d420440937",
+    "11453892": "c2e08ef204a42c7867d4e510c66b76cb6f8d7b9ea2e557d1dc1682037b97446b",
+    "11563413": "da28d60197e0c2afb8853e694211d2977a641ae92d7ac1472e7c38458ef5db28",
+    "10417495": "cff7077d27801a92aacc4a6c131c009598082de12a9aa1b0440a9c203152953e",
+    "12621382": "d7256545f07dceab57df2ff7e3d1ff8c704f07c9858c0618d2bbf4efbea1f9f3",
+    "18307373": "5b1f7c4a634801b0a0a47866be3a7de13189e9ce94e29b5b18ebe8c977e56482",
+    "19793910": "91430310d987b4c7637ded6c71377bf689e27f1e80d6f778d208e4dea5ec17dc"
+  }
+}

@@ -168,7 +168,7 @@ def test_s52_links_only_versions_checked_in_both_batches():
         )
 
 
-@pytest.mark.parametrize("tag", ["s52", "s53", "s54", "s55"])
+@pytest.mark.parametrize("tag", ["s52", "s53", "s54", "s55", "s57"])
 def test_batch_intake_and_access(tag):
     def read_batch(suffix):
         return json.loads((DATA / f"{tag}-{suffix}.json").read_bytes())
@@ -204,6 +204,21 @@ def test_batch_intake_and_access(tag):
             "replaced": 1,
             "prior_pmids": 6,
             "zero_hits": 4,
+        }
+    elif tag == "s57":
+        assert len(ledger["studies"]) == 7
+        assert ledger["studies"]["27545757"]["access"] == "notice"
+        assert read_batch("status")["counts"] == {
+            "searches": 15,
+            "pmids": 142,
+            "flagged": 0,
+        }
+        expected = {
+            "ready": 15,
+            "excluded": 2,
+            "replaced": 2,
+            "prior_pmids": 3,
+            "zero_hits": 0,
         }
     elif tag == "s55":
         assert len(ledger["studies"]) == 13

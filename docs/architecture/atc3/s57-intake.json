@@ -1,0 +1,153 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s57-alec-patients": "0b4294f09a180811ffc03306245564e08ab53437e8facb2b560fd2afe34e08e5",
+    "s57-pit-protocol": "b91da6cbb8edd45ce5af6ace1a70f4339ebd094c4c2614cb5eb35dea87700d07",
+    "s57-pit-other": "b62e1b75abb0e5019a8a47a0c1d2359f72e4978ca2afeecfdff40e649f410f23",
+    "s57-dul-ssri": "b9d8d16a403a3eb1098a315575469e3c3d0a493fd9b669665728a9d07f56312b",
+    "s57-dul-probe": "0a03f5f3152c2be670f0c9e7f3510d201e9538f7f60384d4cbee24ac22ae1dc3",
+    "s57-dul-bb": "5b362ca871b18ed3f0b5c14097dde147b0da4294f41cc414253bdde76f1e3ed1",
+    "s57-esc-np": "afb1f85c4dc4b3a03ebaa7e966201467418eda7474ffa56099b43e1decc5c260",
+    "s57-esc-ind": "d716dc89be6bec73a9e6c59ca8a6d56b3214c404e9d31379595643f79833d6be",
+    "s57-riz-trial": "fee20a097646c7b007c181f61681f27e652d6797a627b33a8ca3785515daed1e",
+    "s57-riz-contraceptive": "1ef990d3d9ffe4bd02ff44b67dad2cf43e30613403e6ee90f27fabe9b212407a",
+    "s57-gris-warf": "79c206943cecb1b957d2c56f9d6c665c102efbd4498cdfe794c514f6ef936d49",
+    "s57-gris-oc": "89ffe963d90a3628bf95fe54f33ead74c8c0f90537581e281e09fc09b41535a8",
+    "s57-traz-hcl": "9af15f416b595672eda0358bf90fa8961a47549d0dba60d729dc18611be77e36",
+    "s57-alec-clean": "352ffec1275b9215297d4315b95b3d839bed282c09a5cdad91f1738a90cd04ac",
+    "s57-clot-clean": "64c82480fcd8694761e608852cade1ea3a2cd86fa4e187462222667bd131f808"
+  },
+  "excluded": {
+    "s57-alec-protocol": {
+      "id": "s57-alec-protocol",
+      "q": "(alectinib[tiab] OR RO5424802[tiab] OR CH5424802[tiab]) AND (NP28990[tiab] OR NP29042[tiab] OR NP28991[tiab] OR NP28673[tiab] OR esomeprazole[tiab] OR posaconazole[tiab]) AND (M4[tiab] OR bioavailability[tiab] OR pharmacokinetic[tiab] OR pharmacokinetics[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "query_warning",
+      "sha256": "f911f2f6ebc3dfcd16db804e04679dbff0fa58a90cce62a7d1a3ba5c8e576735",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'NP28991'; that clause matched nothing."
+      ],
+      "returned": 5,
+      "total": 5,
+      "replacement": "s57-alec-clean"
+    },
+    "s57-clot-cyp": {
+      "id": "s57-clot-cyp",
+      "q": "(clotrimazole-troches[tiab] OR clotrimazole-lozenges[tiab] OR clotrimazole[tiab]) AND (cyclosporin[tiab] OR cyclosporine[tiab] OR sirolimus[tiab] OR everolimus[tiab] OR tacrolimus[tiab]) AND (levels[tiab] OR trough[tiab] OR concentration[tiab] OR drug-interaction[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "query_warning",
+      "sha256": "615737230a6b3633e51734c4798c6e78b89b7760f4c82612241ba0ac80197a88",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'clotrimazole-lozenges'; that clause matched nothing."
+      ],
+      "returned": 17,
+      "total": 17,
+      "replacement": "s57-clot-clean"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s55b",
+    "snapshot": "20ef8beb0774afade97eb4de40ae1bf23e8b5eccf76cdfbb1aa6abedab68eda8",
+    "matches": {
+      "16120067": {
+        "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+        "arms": [
+          {
+            "pair": [
+              "cimetidine",
+              "escitalopram"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "escitalopram AUC0-infinity",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "escitalopram",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "escitalopram AUC0-infinity",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s57-esc-np": {
+            "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s57-clot-clean": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16175131": {
+        "abstract_sha256": "45c78c7036f6924d4c1d2fa325a351f1b7f9e5d3fecf82df202b81cb73f79201",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "tacrolimus whole blood AUC over twelve hours",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s57-clot-clean": {
+            "abstract_sha256": "45c78c7036f6924d4c1d2fa325a351f1b7f9e5d3fecf82df202b81cb73f79201",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}
