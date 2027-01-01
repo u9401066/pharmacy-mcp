@@ -1,0 +1,165 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s60-rop-met": "78f39e4d591b9c82b94ab97b67207f578ac8ab4fb353eff97688598fb68215c8",
+    "s60-rop-response": "1f0e9054eced65e0902ea580018255bf929033f6fd169da9ae36cb0dd7b36b90",
+    "s60-rop-domp": "3aec7e4ce2b5407a9a3172a87723b5a22311fda713383f690b5167ae342c604c",
+    "s60-rop-dopa": "9ab68185504dd5f7fd49afbf3cdedfe3ff7207feef53e55eb6f88973c8a75b2c",
+    "s60-rop-salt": "ccdd169d1e74685ad22e3c28bac27b06515b5b4d973edd66f960fd42d60ab5eb",
+    "s60-cis-cyp": "a6c7e08d9ad58ba618cc28a6efdd25a6fdeb9a222038a45001c2177d4a5a6e1e",
+    "s60-cis-anes": "ac8cc57ff1c9d4e8658901cc68764db468d7e64b049d27285e5ae32ec4f9c452",
+    "s60-cis-mag": "8f13f0a2dc98d7fc4ad978e63af95ca962d44524fbe1f388069c482c486ad508",
+    "s60-iva-clin": "8a4825a12628b8c1a147eca7f4d128892b07a860ccb44b21d88ff5e235a137ab",
+    "s60-iva-tablet": "88b7c8f8f004dd58486379390fd75d5df724dd9f761940e96c19ffee9d8e7f8b",
+    "s60-esc-rit": "1bc9ac9156ec09f0f8315055efea3cb68dc2602de20256554d8af997b753d0d2",
+    "s60-esc-probe": "decaec4ad936c1075c3bda23e443f64ab7977d1cad770882208734f9b7320c68",
+    "s60-clot-sirol": "c4705a2a6c95bef6e10a06c09a009f108a62225473835e017988c9b9c8f12b47",
+    "s60-griseo-abs": "d05a88c43b1078fb0c2b8993544e016da87623f35697ef17ad6c3d68e9bf6238",
+    "s60-gras-oral": "648750fd589db1404de5c901fa4827d3a38d286d2b6bb1726fb03e5c58757eed",
+    "s60-lev-isomer": "fcae97ace903dfa88d253bd9e31cd51a12d8bb36609eee22bb8060219bd40af8",
+    "s60-traz-vol": "6aa28fd64be88dddf6bf45d14e2d3725dbfaf84ed8d99d3e2f8dc807d569ec0e",
+    "s60-praz-form": "c594c8886dc8dc089b65234119a5e5c72f08126a094a2c7b131cac278e62ceaa",
+    "s60-brom-form": "caab542aaa0fd3bcbc61583140bb3245d24876738cb397e854a2ed190f7a20d6",
+    "s60-agryl-ip": "9f881ccaa13e4738831a423e9d1a42c9972dc7df2995e4b9829b7544851e8e5a",
+    "s60-az-qt": "bd5924701b3a4ed787b22bef0e8aafc2183fcdc7723f8fdb234f5de9fc19102f",
+    "s60-clot-trans": "c20afa973dd4419ada8180892bd6fd8bdde170275333d3195e0e4b208685cdab",
+    "s60-hydroxy-az": "eea8c4837398e9fd021f3448f59a9df735f51f47d2f24ecac629a77e357422df",
+    "s60-rop-check": "691cd51b972f7d0029e8a3de998c8c205273b1645a4cba1ca290046e6267f8a6",
+    "s60-rop-adjunct": "49b937a7f6917bca582e215787981274e55c83a1077111d0268d606e55b41cce"
+  },
+  "excluded": {
+    "s60-pha-derm": {
+      "id": "s60-pha-derm",
+      "q": "(clotrimazole[tiab]) AND (cyclosporine[tiab] OR cyclosporin[tiab] OR everolimus[tiab] OR sirolimus[tiab]) AND (oral[tiab] OR concentrations[tiab] OR transplant[tiab] OR monitoring[tiab] OR troche[tiab] OR pharmacokinetics[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "incomplete_page",
+      "sha256": "b082e0e2232269c05521eaf2ec7a22bcb81e20143581ed3fd17bb96f62d5b69e",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 6,
+      "total": 7,
+      "replacement": "s60-clot-trans"
+    },
+    "s60-hydroxy-met": {
+      "id": "s60-hydroxy-met",
+      "q": "(hydroxychloroquine[tiab]) AND (metoprolol[tiab] OR methotrexate[tiab] OR azithromycin[tiab] OR praziquantel[tiab] OR rifampicin[tiab] OR rifampin[tiab]) AND (bioavailability[tiab] OR enzyme[tiab] OR inhibitor[tiab] OR pharmacokinetic[tiab] OR interaction[tiab] OR metabolism[tiab] OR AUC[tiab] OR clearance[tiab] OR healthy[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 64,
+      "reason": "incomplete_page",
+      "sha256": "fee9c0de42c1d35d46e2ccde7fe36a8d8dbde4c2355ae88c64a3e89d9d48d7d8",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 63,
+      "total": 208,
+      "replacement": "s60-hydroxy-az"
+    },
+    "s60-hydroxy-abs": {
+      "id": "s60-hydroxy-abs",
+      "q": "(hydroxychloroquine[tiab]) AND (metoprolol[tiab] OR methotrexate[tiab] OR praziquantel[tiab] OR rifampicin[tiab] OR rifampin[tiab]) AND (bioavailability[tiab] OR interaction[tiab] OR crossover[tiab] OR clearance[tiab] OR AUC[tiab] OR exposure[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 50,
+      "reason": "incomplete_page",
+      "sha256": "3c7e322cbd847fcbda4bc98452a91af45e78420a78e037d2296f333ca9b0449c",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 49,
+      "total": 54
+    },
+    "s60-hydroxy-metoprolol": {
+      "id": "s60-hydroxy-metoprolol",
+      "q": "(hydroxychloroquine[tiab]) AND (metoprolol[tiab] OR praziquantel[tiab] OR rifampicin[tiab] OR rifampin[tiab]) AND (bioavailability[tiab] OR interaction[tiab] OR crossover[tiab] OR clearance[tiab] OR AUC[tiab] OR exposure[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 40,
+      "reason": "incomplete_page",
+      "sha256": "bd13f4aa9142fcd144e569de562d04c66cb9325b0213d1be131a02a93eacc738",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 3,
+      "total": 4
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s57b",
+    "snapshot": "c00ada921e2ef474227269d3e84683b373dd4eec94fd853ac2233b1ce0521e44",
+    "matches": {
+      "19710642": {
+        "abstract_sha256": "db29d23623ddf5b1f28168806d7db9dd2235b858be532d0544ed8c0c4c5b6d77",
+        "arms": [
+          {
+            "pair": [
+              "escitalopram",
+              "tramadol"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "active (+)-M1 exposure and cold pressor response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s60-esc-probe": {
+            "abstract_sha256": "db29d23623ddf5b1f28168806d7db9dd2235b858be532d0544ed8c0c4c5b6d77",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26426736": {
+        "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+        "arms": [
+          {
+            "pair": [
+              "griseofulvin",
+              "liraglutide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "griseofulvin peak concentration after steady-state liraglutide",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s60-gras-oral": {
+            "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s60-clot-trans": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

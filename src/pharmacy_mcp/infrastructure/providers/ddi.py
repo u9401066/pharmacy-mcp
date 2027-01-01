@@ -653,6 +653,26 @@ def taiwan_warning_sources(
 
 # Fixed receipt URLs and digests. Never attach a sibling arm by PMID alone.
 _PROTOCOL_SOURCES = {
+    "REQUIP": (
+        "FDA · REQUIP · 4824770 · pp.19,22",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/020658s038lbl.pdf",
+        "3be014ca572734952504bc8409b529d66e8563a5204c48e3323306cddbdf7033",
+    ),
+    "SCT PK 02": (
+        "FDA · NDA 021323 · SCT PK 02 · Table 23",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-323.pdf_Lexapro_BioPharmr.pdf",
+        "3d47bfab0cf6c2644f3cf4f9d0a52ad3b28fc808a1fce007b6db09aa77262f9c",
+    ),
+    "N04B-3": (
+        "TFDA · 衛署藥輸字第022882號 · 第 1、3、7 節",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022882%E8%99%9F?export=opendata",
+        "4b77c5bddf972994433fbdc37a44dfa20803d5c654726579e5f926b87930085d",
+    ),
+    "N06A-2": (
+        "TFDA · 衛署藥製字第049629號 · 第 1 節成分，未列此藥對",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC049629%E8%99%9F?export=opendata",
+        "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235",
+    ),
     "NP28990": (
         "ClinicalTrials.gov · NCT01984229",
         "https://clinicaltrials.gov/api/v2/studies?query.term=NP28990&pageSize=16",
@@ -727,10 +747,21 @@ def protocol_sources(
     keys: dict[str, None] = {}
     for claim in data["claims"]:
         for study in claim.get("studies", []):
-            if (study.get("study_condition") or {}).get("batch") != "20270101-s57b":
+            batch = (study.get("study_condition") or {}).get("batch")
+            if batch not in {"20270101-s57b", "20270101-s60b"}:
                 continue
             pair = set(claim["pair"])
-            if "alectinib hcl" in pair:
+            if "ropinirole hydrochloride" in pair:
+                keys.update(dict.fromkeys(("N04B-3", "REQUIP")))
+                note = {
+                    "10190658": "FDA 概述穩態藥動未改變，研究報 digoxin 峰值降低 25%，谷值比為 0.99。不能以單項取代其他終點。",
+                    "10030765": "僅限合併脫羧酶抑制劑。Levodopa 峰值增幅在摘要為 16%，FDA 標示為 20%。兩個分析分母為 23 與 28 人，不可相加。",
+                    "10424323": "兩個方向使用不同途徑的 theophylline。僅反向探針為靜注，不能合算。",
+                }[study["pmid"]]
+            elif "escitalopram (as oxalate)" in pair:
+                keys.update(dict.fromkeys(("N06A-2", "SCT PK 02")))
+                note = "SCT PK 02 是草酸鹽單劑研究。台灣仿單只用於核對成分。保留 Vz/F 的 P 值差異，不能推及長期使用。"
+            elif "alectinib hcl" in pair:
                 (partner,) = pair - {"alectinib hcl"}
                 trial = {
                     "posaconazole": "NP28990",

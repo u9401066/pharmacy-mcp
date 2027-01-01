@@ -2120,3 +2120,15 @@ python scripts/atc3_label_leads.py "$d/progress-114-s57b.json" .cache/atc3/pklab
 - 9849281 的等效線分析和 14693597 的序列給藥研究不能混算。16988209 與 22765768 的 ivabradine 鹽型及製劑仍待核。
 - 7196243 為大鼠、22050700 為犬。1342582 使用固定比例眼藥水，不能外推至 BC23548100 口服錠。4066084 的支氣管及血清濃度比不能代替臨床療效。
 - BC22882100 仿單列 digoxin、theophylline 和 domperidone，須分開評估藥動、姿勢症狀與泌乳素。1683559 的研究用藥代號未完整對上，不憑仿單提及計分。
+
+## s60b
+
+[固定 459 席](architecture/atc3/progress-114-s60b.json)有三位夥伴者從 283 增至 284（61.87%），有一位者從 299 增至 301。436 個名稱中 263 個達三位，另列高風險 10/10。圖譜共 1,161 對，[1,075 篇出版紀錄](architecture/atc3/s60b-status.json)在觀測版本未命中警示。三位夥伴且品項匹配者為 184 席，另按仿單逐對核對者中僅 36 席有至少三項排除來源差異的對照。皆不可當作產品可直接適用或可安全併用的保證。
+
+[25 組檢索](architecture/atc3/s60-intake.json)有 367 個相異 PMID。[警訊清單](architecture/atc3/s60-status.json)隔離 17250745、30631289 兩篇撤稿和 42529512 公告。[取文紀錄](architecture/atc3/s60-access.json)保留未取得內容的結果。[原始資料對照](architecture/atc3/s60-protocols.json)列版本、頁次、檔案雜湊與待查事項。
+
+- 查 `ropinirole` 與 `levodopa`，PMID 10030765 共 30 人，兩藥可分析人數分別 28 與 23。左多巴峰值摘要增加 16%，FDA Requip 仿單第 22 頁為 20%。未確認統計量，兩者並列。Carbidopa 只列背景治療。
+- PMID 10190658 共 10 人，digoxin 峰值降低 25%，谷值比 0.99。保留與仿單穩態概述的差異。PMID 10424323 分開記錄靜脈 theophylline 探針及反向口服研究，摘要 AUC 單位待核。用 `python scripts/atc3_product_evidence.py lookup BC22882100` 可核對台灣品項和第 7 節「左多巴」。Domperidone 試驗 1683559 的代號後綴待核，ciprofloxacin 僅有仿單線索。
+- 查 `escitalopram` 與 `ritonavir`，PMID 12809966 對照 FDA SCT PK 02 表 23。21 人納入、18 人完成，單次口服 20 mg 與 600 mg。Vz/F 的 P 值分別寫成小於 0.001 與 0.001。未將消旋品項或未核鹽型的 16120067 移入 N06A-2。
+
+[待辦](architecture/atc3/triage-114-s60b.json)剩 175 席，23 席讀摘要、5 席取摘要、130 席核名稱與其他夥伴、17 席另尋來源。[跨批差異](architecture/atc3/reading-changes-s60b.json)新增九項，移出一項。未解項不靠模擬補證。

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add four research pairs](docs/atc3.md#s60b) for ropinirole and escitalopram. Preserve endpoint differences and separate carbidopa background therapy.
 - [Index section 7 before research coverage is complete](docs/atc3.md#s58). Bind eight Taiwan inserts, check 466 PMIDs and quarantine two retracted records.
 - [Resolve eight exact spellings](docs/atc3.md#s57-names) only for a reviewed pair. Keep CYP role paths and the original ingredient names.
 - [Add nine study pairs](docs/atc3.md#s57b) for alectinib, rizatriptan and duloxetine, including two null comparisons. Return the matching TFDA, FDA and trial records in either query order.

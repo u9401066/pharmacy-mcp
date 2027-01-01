@@ -100,6 +100,18 @@ CETUXIMAB_NAME = {
 
 # Pair-specific spelling bridge. Never infer a salt by stripping a suffix.
 PROTOCOL_NAMES = {
+    "ropinirole hydrochloride": {
+        "terms": ["ropinirole", "ropinirole hcl"],
+        "batch": "20270101-s60b",
+        "permit": "衛署藥輸字第022882號",
+        "section_sha256": "aa1886e4e9f63eb157fc8796d7752a0559adf070feb3da5ffe219c08554f302f",
+    },
+    "escitalopram (as oxalate)": {
+        "terms": ["escitalopram", "escitalopram oxalate"],
+        "batch": "20270101-s60b",
+        "permit": "衛署藥製字第049629號",
+        "section_sha256": "046828726788096885377cd791ac7cb471272ee31ac7e163b07c522ade873c95",
+    },
     "alectinib hcl": {
         "terms": ["alectinib", "alectinib hydrochloride"],
         "permit": "衛部藥輸字第027028號",
@@ -622,7 +634,7 @@ class DDIGraph:
                     continue
                 for study in claim.get("studies", ()):
                     condition = study.get("study_condition", {})
-                    if condition.get("batch") != "20270101-s57b":
+                    if condition.get("batch") != record.get("batch", "20270101-s57b"):
                         continue
                     pid = study["pmid"]
                     paper = self.reports["research"].get(pid, {})

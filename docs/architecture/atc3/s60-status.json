@@ -1,0 +1,48 @@
+{
+  "scope": "publication_status_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "receipt_files": [
+    "fb6dac6266e3331704ddb23583b866facd67cfb82cd044bfe1fb0a5a9e850f36"
+  ],
+  "counts": {
+    "searches": 25,
+    "pmids": 367,
+    "flagged": 3
+  },
+  "pending": {
+    "17250745": {
+      "s60-cis-anes": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1111/j.1399-6576.2006.01238.x",
+        "title_sha256": "fd780d66ef3bf5798f3a588176502bddd3db20ac975cb62ef028bdfb851491d4",
+        "receipt_sha256": "ac8cc57ff1c9d4e8658901cc68764db468d7e64b049d27285e5ae32ec4f9c452",
+        "observed": "2027-01-01"
+      }
+    },
+    "30631289": {
+      "s60-esc-probe": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.3389/fpsyt.2018.00696",
+        "title_sha256": "1562a4a02503bd1643b87ceaae3c734617c33713ab678330c0a9986ea33e630c",
+        "receipt_sha256": "decaec4ad936c1075c3bda23e443f64ab7977d1cad770882208734f9b7320c68",
+        "observed": "2027-01-01"
+      }
+    },
+    "42529512": {
+      "s60-esc-probe": {
+        "flags": [
+          "notice"
+        ],
+        "doi": "10.3389/fpsyt.2026.1932740",
+        "title_sha256": "9e4225455286ef9858769588de4b88f34176a4234d463fe7d851e87ab2c9e5c2",
+        "receipt_sha256": "decaec4ad936c1075c3bda23e443f64ab7977d1cad770882208734f9b7320c68",
+        "observed": "2027-01-01"
+      }
+    }
+  }
+}

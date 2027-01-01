@@ -1,0 +1,288 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s60b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s60-rop-check": {
+      "query": "(ropinirole[tiab]) AND (theophylline[tiab] OR digoxin[tiab] OR domperidone[tiab]) AND (steady-state[tiab] OR CYP1A2[tiab] OR prolactin[tiab] OR Cmax[tiab] OR AUC[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "1683559",
+        "10190658",
+        "10424323"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s60-rop-met": {
+      "query": "(ropinirole[tiab] OR 101468[tiab]) AND (L-dopa[tiab] OR carbidopa[tiab] OR benserazide[tiab] OR ciprofloxacin[tiab] OR estrogens[tiab] OR estrogen[tiab] OR oestradiol[tiab] OR smoking[tiab]) AND (bioavailability[tiab] OR population[tiab] OR kinetics[tiab] OR plasma[tiab] OR clearance[tiab] OR disposition[tiab] OR Cmax[tiab] OR exposure[tiab] OR concentrations[tiab] OR pharmacokinetics[tiab] OR metabolism[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "40394869",
+        "25495896",
+        "35076270",
+        "18978485",
+        "21035472",
+        "33497892",
+        "23391874",
+        "21244307",
+        "10868315",
+        "23357114",
+        "21615558",
+        "22390368",
+        "19995567",
+        "40007330",
+        "37123809",
+        "18321484",
+        "33255761",
+        "10030765",
+        "42336230",
+        "12784269",
+        "17055209",
+        "22001994",
+        "21687007",
+        "18763430"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s60-esc-rit": {
+      "query": "(escitalopram[tiab]) AND (ritonavir[tiab]) AND (600[tiab] OR S-DCT[tiab] OR distribution[tiab] OR oxidative[tiab] OR inhibition[tiab] OR CYP3A4[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "12809966"
+      ],
+      "total": 1,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10190658": {
+      "pmid": "10190658",
+      "title": "The effect of steady-state ropinirole on plasma concentrations of digoxin in patients with Parkinson's disease.",
+      "year": "1999",
+      "doi": "10.1046/j.1365-2125.1999.00867.x",
+      "abstract_sha256": "19c2e1dc05135e6df56fac08dbb8281bd0eec976937aa52b6a12c65489e53935",
+      "pmcid": "PMC2014176"
+    },
+    "10424323": {
+      "pmid": "10424323",
+      "title": "Lack of pharmacokinetic interaction between ropinirole and theophylline in patients with Parkinson's disease.",
+      "year": "1999",
+      "doi": "10.1007/s002280050632",
+      "abstract_sha256": "0ec1398f7ce83ee2e2bf65b830a1cd2f3606274f0887918e525e827beb6abb92"
+    },
+    "10030765": {
+      "pmid": "10030765",
+      "title": "Lack of a pharmacokinetic interaction at steady state between ropinirole and L-dopa in patients with Parkinson's disease.",
+      "year": "1999",
+      "doi": "10.1592/phco.19.3.150.30927",
+      "abstract_sha256": "df16a39d674eb0e5e698a7ac81759818c79d85cf69dfdeb140c5b2fa8278c3e1"
+    },
+    "12809966": {
+      "pmid": "12809966",
+      "title": "An evaluation of the potential for pharmacokinetic interaction between escitalopram and the cytochrome P450 3A4 inhibitor ritonavir.",
+      "year": "2003",
+      "doi": "10.1016/s0149-2918(03)80076-0",
+      "abstract_sha256": "49e50cbe3b19397459aa91fa37a54f886e0da6b30d5427b19ace33ba434d13ee"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ropinirole hydrochloride",
+        "digoxin"
+      ],
+      "searches": [
+        "s60-rop-check"
+      ],
+      "findings": [
+        {
+          "pmid": "10190658",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "digoxin AUC over the dosing interval, peak and trough",
+          "direction": "mixed",
+          "observation": "巴金森病患者 10 人，digoxin 固定每日一次，前後各一週合用安慰劑，中間六週合用 ropinirole。Digoxin AUC 平均減少 10%（比值 90% CI 0.79–1.01）、峰值減少 25%（0.58–0.97）。谷值比為 0.99（95% CI 0.85–1.15）。不可由谷值穩定推論峰值不變。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "coadministration_weeks": 6.0,
+            "auc_change_pct": -10.0,
+            "auc_ratio_low90": 0.79,
+            "auc_ratio_high90": 1.01,
+            "cmax_change_pct": -25.0,
+            "cmax_ratio_low90": 0.58,
+            "cmax_ratio_high90": 0.97,
+            "cmin_ratio": 0.99,
+            "cmin_ratio_low95": 0.85,
+            "cmin_ratio_high95": 1.15
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "theophylline",
+        "ropinirole hydrochloride"
+      ],
+      "searches": [
+        "s60-rop-check"
+      ],
+      "findings": [
+        {
+          "pmid": "10424323",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral ropinirole exposure during oral theophylline and reverse IV probe",
+          "direction": "no_significant_change",
+          "observation": "兩藥共用 CYP1A2。合用口服 theophylline 時 ropinirole 的平均 AUC 21.91 對 22.09，峰值 5.65 對 5.54 ng/mL。反向以 12 人靜注 theophylline 測得 AUC 68.6 對 70.0，峰值 11.07 對 11.83 微克/mL。兩方向藥動均未見顯著變化。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "iv_probe_n": 12.0,
+            "ropinirole_tid_mg": 2.0,
+            "oral_theophylline_max_bid_mg": 300.0,
+            "ropinirole_auc_with": 21.91,
+            "ropinirole_auc_without": 22.09,
+            "ropinirole_peak_with": 5.65,
+            "ropinirole_peak_without": 5.54,
+            "iv_theophylline_auc_with": 68.6,
+            "iv_theophylline_auc_without": 70.0,
+            "iv_theophylline_peak_with": 11.07,
+            "iv_theophylline_peak_without": 11.83
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ropinirole hydrochloride",
+        "levodopa"
+      ],
+      "searches": [
+        "s60-rop-met"
+      ],
+      "findings": [
+        {
+          "pmid": "10030765",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levodopa peak on a decarboxylase inhibitor background",
+          "direction": "increased",
+          "observation": "六週開放隨機重疊試驗，30 人分 14 與 16 人兩組。Levodopa 可分析 23 人，合用 ropinirole 時峰值增加 16%，作者指峰值變異大。反方向 ropinirole 可分析 28 人，峰值與 AUC0–8 幾何平均比均接近一。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 30.0,
+            "group_a_n": 14.0,
+            "group_b_n": 16.0,
+            "levodopa_n": 23.0,
+            "ropinirole_n": 28.0,
+            "levodopa_cmax_increase_pct": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "escitalopram (as oxalate)"
+      ],
+      "searches": [
+        "s60-esc-rit"
+      ],
+      "findings": [
+        {
+          "pmid": "12809966",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "escitalopram distribution and S-demethylcitalopram time to peak",
+          "direction": "mixed",
+          "observation": "健康人單劑三期交叉試驗，21 人納入、18 人完成。合用 ritonavir 600 mg 時 escitalopram 20 mg 的表觀分布容積約降 10%（P＜0.001），其他原藥藥動參數未見顯著變化。S-DCT 達峰時間延長，未見 ritonavir 藥動改變。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "enrolled_n": 21.0,
+            "completed_n": 18.0,
+            "ritonavir_mg": 600.0,
+            "escitalopram_mg": 20.0,
+            "apparent_volume_approx_change_pct": -10.0,
+            "volume_p_lt": 0.001
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "digoxin",
+        "ropinirole hydrochloride"
+      ],
+      "pmid": "10190658",
+      "endpoint": "digoxin AUC over the dosing interval, peak and trough",
+      "locator": "abstract",
+      "source_sha256": "19c2e1dc05135e6df56fac08dbb8281bd0eec976937aa52b6a12c65489e53935",
+      "index_drug": "digoxin",
+      "measured_entity": "parent",
+      "population": "巴金森病患者。依 FDA 4824770 第 19、22 頁對照鹽酸 ropinirole 速釋錠 2 mg 每日三次，未核實批號。",
+      "limits": "FDA 依 10 人試驗概述穩態藥動未改變，摘要另報峰值下降。峰值與谷值指標及區間層級有別。機制未確立，不據此推論無風險。"
+    },
+    {
+      "pair": [
+        "ropinirole hydrochloride",
+        "theophylline"
+      ],
+      "pmid": "10424323",
+      "endpoint": "oral ropinirole exposure during oral theophylline and reverse IV probe",
+      "locator": "abstract",
+      "source_sha256": "0ec1398f7ce83ee2e2bf65b830a1cd2f3606274f0887918e525e827beb6abb92",
+      "index_drug": "ropinirole hydrochloride",
+      "measured_entity": "parent",
+      "population": "巴金森病患者。依 FDA 4824770 第 19、22 頁對照鹽酸 ropinirole 速釋錠 2 mg 每日三次，未核實批號。",
+      "limits": "先後評估四週口服 ropinirole 對靜注探針及口服 theophylline 對 ropinirole 的影響。摘要 AUC 單位有異，僅存原數字供各組內對照。共用代謝路徑未證實抑制。"
+    },
+    {
+      "pair": [
+        "levodopa",
+        "ropinirole hydrochloride"
+      ],
+      "pmid": "10030765",
+      "endpoint": "levodopa peak on a decarboxylase inhibitor background",
+      "locator": "abstract",
+      "source_sha256": "df16a39d674eb0e5e698a7ac81759818c79d85cf69dfdeb140c5b2fa8278c3e1",
+      "index_drug": "levodopa",
+      "measured_entity": "parent",
+      "documented_background": [
+        "carbidopa"
+      ],
+      "population": "巴金森病患者。依 FDA 4824770 第 19、22 頁對照鹽酸 ropinirole 速釋錠 2 mg 每日三次，未核實批號。",
+      "limits": "納入未用過多巴胺致效劑者。原摘要載合併脫羧酶抑制劑，FDA 以相符分母列 carbidopa 10 mg 加 levodopa 100 mg 每日兩次，峰值增 20%、AUC 未變。摘要為 16%，估計方式待查。非單用 levodopa，不能分離背景或推定機制。"
+    },
+    {
+      "pair": [
+        "escitalopram (as oxalate)",
+        "ritonavir"
+      ],
+      "pmid": "12809966",
+      "endpoint": "escitalopram distribution and S-demethylcitalopram time to peak",
+      "locator": "abstract",
+      "source_sha256": "49e50cbe3b19397459aa91fa37a54f886e0da6b30d5427b19ace33ba434d13ee",
+      "index_drug": "escitalopram (as oxalate)",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "S-DCT",
+      "population": "健康成人。FDA NDA 021323 審查 PDF 第 11、57–58 頁 SCT PK 02 對應草酸鹽錠，間隔 14 天。",
+      "limits": "表 23 按未合用、合用順序，原藥 AUC∞ 607.4、658.9 ng·h/mL（P＝0.256），Vz/F 1079.0、947.6 L（P＝0.001，摘要為小於 0.001）。S-DCT 達峰 20.3、36.3 小時。CYP3A4 僅屬假說，限單次給藥。"
+    }
+  ]
+}

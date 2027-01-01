@@ -1,0 +1,90 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "b723076c360b81647ff667fd3165a061a96a2017a845c96f878824a2bcb047ba",
+  "from": "20270101-s57b",
+  "through": "20270101-s60b",
+  "patch_sha256": "877663535dbd36de8cfa9cd5ddac9a47eaacab3cce17efa5bd5faf51e7a21446",
+  "sources_added": [
+    "s58-receipts.json",
+    "s60-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 9,
+    "removed": 1,
+    "reclassified": 0,
+    "unchanged": 1513
+  },
+  "changes": [
+    {
+      "pmid": "18603398",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "amoxicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "18970307",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "doxycycline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "20046721",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "levocetirizine dihydrochloride",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "20046721",
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "partner": "ambroxol hydrochloride",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22390368",
+      "name": "ROPINIROLE HYDROCHLORIDE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "37674954",
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "partner": "cefixime",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "37674954",
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "37674954",
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "partner": "valproate",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "38725766",
+      "name": "CISATRACURIUM BESYLATE",
+      "partner": "rocuronium",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39192358",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "budesonide",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}

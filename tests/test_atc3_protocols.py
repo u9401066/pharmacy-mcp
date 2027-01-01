@@ -79,31 +79,38 @@ def test_refuse_wrong_trial_comparison(field):
         check(outcome, "parent_cmax", row)
 
 
-def test_s57_receipts_and_sweep():
+@pytest.mark.parametrize(
+    "tag,prev,one,three,matched,papers",
+    [("s57b", "s55b", 299, 283, 183, 1071), ("s60b", "s57b", 301, 284, 184, 1075)],
+)
+def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
     DATA = M["DATA"]
 
     def read(path):
         return json.loads(path.read_bytes())
 
-    patch = DATA / "progress-114-s57b.json"
+    patch = DATA / f"progress-114-{tag}.json"
     current = read(patch)
-    assert current["counts"]["seats"]["after"] == {"at_least_1": 299, "at_least_3": 283}
-    assert current["counts"]["seats"]["field_match_and_3"] == 183
+    assert current["counts"]["seats"]["after"] == {
+        "at_least_1": one,
+        "at_least_3": three,
+    }
+    assert current["counts"]["seats"]["field_match_and_3"] == matched
     triage = runpy.run_path(str(ROOT / "scripts/atc3_triage.py"))
-    queue = read(DATA / "sweep-114-s57b.json")
-    assert triage["reading_changes"](DATA / "sweep-114-s55b.json", queue) == read(
-        DATA / "reading-changes-s57b.json"
+    queue = read(DATA / f"sweep-114-{tag}.json")
+    assert triage["reading_changes"](DATA / f"sweep-114-{prev}.json", queue) == read(
+        DATA / f"reading-changes-{tag}.json"
     )
-    status = read(DATA / "s57b-status.json")
+    status = read(DATA / f"{tag}-status.json")
     assert status["graph"] == {
-        "total": 1071,
-        "seen": 1071,
+        "total": papers,
+        "seen": papers,
         "missing": [],
         "flagged": [],
     }
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert triage["queue"](patch, Path(cache)) == read(
-            DATA / "triage-114-s57b.json"
+            DATA / f"triage-114-{tag}.json"
         )
         files = [DATA / file for file in queue["receipts"]]
         assert (
@@ -121,7 +128,7 @@ def test_s57_receipts_and_sweep():
         assert (
             history(
                 Path(cache),
-                DATA / "sweep-114-s57b.json",
+                DATA / f"sweep-114-{tag}.json",
                 [DATA / "s50index-receipts.json"],
             )
             == status
@@ -141,3 +148,19 @@ def test_three_protocols_per_product():
             t["status"] == "same_route" for t in row["route_screen"]["studies"].values()
         )
     assert "穩態" in notes["seats"]["N06A-3"]["pairs"]["paroxetine"]["limits"]
+
+
+def test_requip_chinese_mention_needs_exact_section_and_permit():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    _, index, review = product["locations"]("s60b")
+    doc = json.loads(index.read_bytes())
+    item = doc["records"]["N04B-3"]
+    (capture,) = item["captures"]
+    assert capture["reviewed_chinese"] == {"levodopa": ["左多巴"]}
+    assert product["reviewed_terms"](item["permit"], "左多巴", {"levodopa"}) == {}
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(cache), "s60b") == doc
+    _, notes = product["extend_review"](json.loads(review.read_bytes()), batch="s60b")
+    pairs = notes["seats"]["N04B-3"]["pairs"]
+    assert set(pairs) == {"levodopa", "digoxin", "theophylline"}
+    assert "16%" in pairs["levodopa"]["limits"]

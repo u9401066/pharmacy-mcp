@@ -1,0 +1,76 @@
+{
+  "scope": "protocol_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "sources": {
+    "s57-lexapro021-323": {
+      "observed": "2027-01-01T08:34:52.803320+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-323.pdf_Lexapro_BioPharmr.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-323.pdf_Lexapro_BioPharmr.pdf application/pdf",
+      "size": 2349840,
+      "sha256": "3d47bfab0cf6c2644f3cf4f9d0a52ad3b28fc808a1fce007b6db09aa77262f9c"
+    },
+    "s58-requip-pdf": {
+      "observed": "2027-01-01T08:55:21.349341+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/020658s038lbl.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/020658s038lbl.pdf application/pdf",
+      "size": 1305402,
+      "sha256": "3be014ca572734952504bc8409b529d66e8563a5204c48e3323306cddbdf7033"
+    }
+  },
+  "papers": {
+    "10030765": {
+      "page": 22,
+      "code": "4824770",
+      "enrollment": 30,
+      "ropinirole_n": 28,
+      "levodopa_n": 23,
+      "peak_increase_pct": {
+        "abstract": 16,
+        "FDA": 20
+      },
+      "next_step": "追原始分析、四捨五入及是否使用相同之統計量。保留脫羧酶抑制劑背景。"
+    },
+    "10190658": {
+      "page": 22,
+      "code": "4824770",
+      "enrollment": 10,
+      "peak_change_pct": -25,
+      "trough_ratio": 0.99,
+      "next_step": "FDA 描述穩態藥動未變，另核個別指標及臨床相關性。"
+    },
+    "10424323": {
+      "page": 22,
+      "code": "4824770",
+      "iv_probe_n": 12,
+      "next_step": "原摘要 AUC 單位異常，核論文表格，分離口服及靜脈探針。"
+    },
+    "12809966": {
+      "pdf_pages": [
+        11,
+        57,
+        58
+      ],
+      "table": 23,
+      "code": "SCT PK 02",
+      "enrollment": 21,
+      "completed": 18,
+      "escitalopram_auc_inf_ng_h_ml": {
+        "alone": 607.4,
+        "with_ritonavir": 658.9,
+        "p": 0.256
+      },
+      "vz_f_l": {
+        "alone": 1079.0,
+        "with_ritonavir": 947.6,
+        "table_p": "0.001",
+        "abstract_p": "<0.001"
+      },
+      "s_dct_tmax_h": {
+        "alone": 20.3,
+        "with_ritonavir": 36.3
+      },
+      "next_step": "查原統計值及精度，表 23 以欄名為準。不可推論長期暴露。"
+    }
+  }
+}

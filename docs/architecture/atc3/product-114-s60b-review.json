@@ -1,0 +1,71 @@
+{
+  "index_sha256": "a8d8e568af797de19ba2c4c0c432d99ad8eb1d9a025ee6f89c5911460da831c9",
+  "prior_sha256": "6f6fd5d61ba89726706033d044e9cd88fec2ef1dd08b0ca86feb39959e638b2b",
+  "seats": {
+    "N04B-3": {
+      "code": "BC22882100",
+      "permit": "衛署藥輸字第022882號",
+      "form": "膜衣錠",
+      "ingredient": "ROPINIROLE HYDROCHLORIDE .25 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "4b77c5bddf972994433fbdc37a44dfa20803d5c654726579e5f926b87930085d",
+      "section_sha256": "ab1ab429f1aad2bbe51f9961bf35ac85f80ed24dc97a53c1657db570a8ce88ef",
+      "pairs": {
+        "digoxin": {
+          "pmid": "10190658",
+          "pmids": [
+            "10190658"
+          ],
+          "status": "different_conditions",
+          "limits": "台灣仿單稱未發現須調整劑量的交互作用。摘要峰值降低 25%，谷值比 0.99，不能把臨床概述解讀成每項藥動參數不變。",
+          "locator": "7",
+          "section_sha256": "ab1ab429f1aad2bbe51f9961bf35ac85f80ed24dc97a53c1657db570a8ce88ef"
+        },
+        "theophylline": {
+          "pmid": "10424323",
+          "pmids": [
+            "10424323"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列兩方向均未見藥動變化。研究中口服及靜注 theophylline 分屬不同方向，未證明等效。",
+          "locator": "7",
+          "section_sha256": "ab1ab429f1aad2bbe51f9961bf35ac85f80ed24dc97a53c1657db570a8ce88ef"
+        },
+        "levodopa": {
+          "pmid": "10030765",
+          "pmids": [
+            "10030765"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單原詞為左多巴。研究另有脫羧酶抑制劑，峰值增幅摘要為 16%，美國標示為 20%。不能從仿單的劑量說明推論無差異。",
+          "locator": "7",
+          "section_sha256": "ab1ab429f1aad2bbe51f9961bf35ac85f80ed24dc97a53c1657db570a8ce88ef"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "N04B-3": {
+      "code": "BC22882100",
+      "source_sha256s": [
+        "4b77c5bddf972994433fbdc37a44dfa20803d5c654726579e5f926b87930085d"
+      ],
+      "studies": {
+        "10190658": {
+          "route": "oral",
+          "basis": "FDA 4824770 第 19、22 頁 REQUIP 口服錠與 digoxin 共用試驗 10 人。"
+        },
+        "10424323": {
+          "route": "oral",
+          "basis": "摘要明列口服 ropinirole，靜注者為 theophylline。"
+        },
+        "10030765": {
+          "route": "oral",
+          "basis": "FDA 4824770 第 22 頁 N＝28 及 23 人分析，明載口服 ropinirole。"
+        }
+      }
+    }
+  }
+}

@@ -82,8 +82,9 @@ PREVIOUS = {
     "s54b": "s53b",
     "s55b": "s54b",
     "s57b": "s55b",
+    "s60b": "s57b",
 }
-LATEST = "s57b"
+LATEST = "s60b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -118,6 +119,7 @@ CAPTURE_DATES = {
     "s54b": "20270101",
     "s55b": "20270101",
     "s57b": "20270101",
+    "s60b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -156,10 +158,16 @@ def terms(text, partners):
 
 def reviewed_terms(permit, text, partners):
     digest = hashlib.sha256(text.encode()).hexdigest()
-    if (permit, digest) == (
-        "衛署藥輸字第025258號",
-        "2ff0fecde774a0ef6a311bc9361272693160ed35f4651d716956d65970c80be9",
-    ):
+    if (permit, digest) in {
+        (
+            "衛署藥輸字第025258號",
+            "2ff0fecde774a0ef6a311bc9361272693160ed35f4651d716956d65970c80be9",
+        ),
+        (
+            "衛署藥輸字第022882號",
+            "ab1ab429f1aad2bbe51f9961bf35ac85f80ed24dc97a53c1657db570a8ce88ef",
+        ),
+    }:
         return (
             {"levodopa": ["左多巴"]}
             if "levodopa" in partners and "左多巴" in text

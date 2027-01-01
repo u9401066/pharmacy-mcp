@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s57b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s60b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1157 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1161 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3902,3 +3902,62 @@ async def test_reviewed_protocol_spellings_require_the_exact_pair_and_snapshot()
         assert "name_match" not in old
         new = lookup("duloxetine", partner=partner)
         assert new["paths"] == old["paths"] and new["claims"]
+
+
+@pytest.mark.asyncio
+async def test_requip_and_ritonavir_aliases_preserve_observed_endpoints():
+    doc = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s60-protocols.json").read_bytes()
+    )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        for name, meta in doc["sources"].items():
+            path = Path(base) / name
+            raw = path.with_suffix(".raw").read_bytes()
+            assert json.loads(path.with_suffix(".log").read_bytes()) == meta
+            assert hashlib.sha256(raw).hexdigest() == meta["sha256"] and raw.startswith(
+                b"%PDF"
+            )
+    h = PharmacyHarness()
+    for name, partner, pid, affected, warning in [
+        ("ropinirole", "levodopa", "10030765", "levodopa", "20%"),
+        ("ropinirole hcl", "digoxin", "10190658", "digoxin", "谷值比"),
+        (
+            "ropinirole",
+            "theophylline",
+            "10424323",
+            "ropinirole hydrochloride",
+            "反向探針",
+        ),
+        ("escitalopram", "ritonavir", "12809966", "escitalopram (as oxalate)", "Vz/F"),
+    ]:
+        source = doc["sources"][
+            "s57-lexapro021-323" if pid == "12809966" else "s58-requip-pdf"
+        ]
+        for query, other in [(name, partner), (partner, name)]:
+            result = await h.query(
+                query, intent="interaction", context={"partner": other}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == {pid}
+            assert page["name_match"]["clinical_transfer"] is False
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            assert (
+                claim["affected"] == study["study_condition"]["index_drug"] == affected
+            )
+            assert any(warning in w for w in result.warnings)
+            assert any(
+                s.version == source["sha256"] and str(s.uri) == source["request"]
+                for s in result.sources
+            )
+            if pid == "10030765":
+                assert study["study_condition"]["documented_background"] == [
+                    "carbidopa"
+                ]
+                assert study["measurements"]["levodopa_cmax_increase_pct"] == 16
+            elif pid == "12809966":
+                assert study["study_condition"]["metabolite"] == "S-DCT"
+    for other in ("carbidopa", "domperidone", "ciprofloxacin"):
+        assert not lookup("ropinirole", partner=other)["claims"]
+    assert "name_match" not in lookup("escitalopram", partner="cimetidine")
+    assert "name_match" not in lookup("citalopram", partner="ritonavir")
