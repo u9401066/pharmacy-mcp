@@ -2543,6 +2543,10 @@ def test_every_ranked_code_has_a_review_or_an_explicit_name_level_gap():
         if seat["after"] >= 3:
             assert "ranked_gap" not in result
             study = studies[seat["name"]]
+            direct = result["ranked_evidence"]
+            assert direct["seat"] == key and direct["snapshot"] == snapshot
+            assert direct["clinical_transfer"] is False
+            assert direct["direct_by_name"] == study["after"]
             if study["held"]:
                 assert result["ranked_holds"] == {
                     "held_by_name": study["held"],
@@ -2554,6 +2558,7 @@ def test_every_ranked_code_has_a_review_or_an_explicit_name_level_gap():
                 assert "ranked_holds" not in result
             continue
         assert "ranked_holds" not in result
+        assert "ranked_evidence" not in result
         gap = result["ranked_gap"]
         assert gap["seat"] == key and gap["snapshot"] == snapshot
         assert gap["partners_needed"] == 3 - seat["after"]
@@ -2623,14 +2628,52 @@ def test_methyltestosterone_retains_dispute_after_third_partner():
     assert row["clinical_transfer"] is False
 
 
-def test_ranked_holds_reject_overlap_missing_papers_and_wrong_threshold():
+def test_ranked_evidence_reject_overlap_missing_papers_and_wrong_threshold():
     direct = {"a": ["1"], "b": ["2"], "c": ["3"]}
     for count, held in [(3, {"a": ["4"]}), (3, {"d": []}), (2, {"d": ["5"]})]:
         with pytest.raises(ValueError, match="Inconsistent ranked"):
-            M["_ranked_holds"]({"after": count}, {"after": direct, "held": held})
+            M["_ranked_evidence"](
+                "slot", {"after": count}, {"after": direct, "held": held}, "hash", {}
+            )
 
 
 def test_t71_remaining_one_short_replays_without_methyltestosterone():
     frozen = M["read"](M["ROOT"] / "t72-one-short.json")
     assert M["ranked_gaps"]("t71b", 1) == frozen
     assert len(frozen["records"]) == 10 and "NC01796100" not in frozen["records"]
+
+
+def test_pending_routes_distinguish_arms_and_preserve_each_code():
+    direct = {"a": ["1", "2"], "b": ["1"], "c": ["3", "4"]}
+    screens = {
+        "1": {"partners": ["a"], "route": "oral", "status": "different_route"},
+        "2": {"partners": ["a"], "route": "unknown", "status": "unknown"},
+        "3": {"partners": ["c"], "route": "oral", "status": "unknown"},
+    }
+    row = M["_ranked_evidence"](
+        "slot",
+        {"after": 3},
+        {"after": direct, "held": {"d": ["5"]}},
+        "hash",
+        {"route_screen": {"studies": screens}},
+    )
+    queue = M["pending_routes"]({code: {"ranked_evidence": row} for code in ("x", "y")})
+    assert queue["pending_arms"] == 8 and queue["paper_count"] == 4
+    assert set(queue["papers"]["1"]) == {"x", "y"}
+    assert row["pending_routes"] == {
+        "1": {"b": "arm_not_screened"},
+        "2": {"a": "study_route_unknown"},
+        "3": {"c": "product_comparison_pending"},
+        "4": {"c": "arm_not_screened"},
+    }
+
+
+def test_ranked_evidence_keeps_methotrexate_studies_separate_from_holds():
+    products = _static_products()
+    mtx = products["BC22726100"]["ranked_evidence"]
+    assert mtx["direct_by_name"]["maraviroc"] == ["22251436"]
+    assert "aspirin" not in mtx["direct_by_name"]
+    assert "38552276" not in products["AC13985209"]["ranked_evidence"]["pending_routes"]
+    queue = M["pending_routes"](products)
+    assert queue["reviewed_codes"] == 315
+    assert queue["clinical_transfer"] is False

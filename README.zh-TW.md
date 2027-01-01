@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[按代表健保碼查計分配對與文獻](docs/atc3.md#t77a)。三藥用 `lookup-many BC24027100 BC25413100 AC33873229`，途徑待查用 `pending-routes` 按 PMID 合併。
+
 [比較兩篇 methotrexate 研究](docs/atc3.md#t76b)。分開看穩定劑量下的暴露量與非隨機劑量分層。查台灣品項時另核對製劑及途徑。
 
 [從多批全文筆記續查](docs/atc3.md#t75)。將藥物暴露與心率曲線、模型分類效能分開。重複 PMID 會停止合併。

@@ -2602,16 +2602,20 @@ def lookup_many(codes):
             result["ranked_gap"] = _ranked_gap(
                 key, seat, study, replay.exemplars[code], snapshot
             )
-        elif study["held"]:
+        else:
+            result["ranked_evidence"] = _ranked_evidence(
+                key, seat, study, snapshot, result
+            )
+        if reviewed and study["held"]:
             # A product review can list only a subset of disputed research.
             # Keep name-level holds visible once a slot leaves the gap queue.
-            result["ranked_holds"] = _ranked_holds(seat, study)
+            result["ranked_holds"] = _ranked_holds(study)
         output[code] = apply_recovery(result, recovered)
     return output
 
 
-def _ranked_holds(seat, study):
-    """A held partner is neither a label match nor a qualifying partner."""
+def _ranked_evidence(key, seat, study, snapshot, result):
+    """Link counted names to research without inferring a product match."""
     direct, held = study["after"], study["held"]
     if (
         len(direct) != seat["after"]
@@ -2620,7 +2624,62 @@ def _ranked_holds(seat, study):
         or not all(direct.values())
         or not all(held.values())
     ):
-        raise ValueError("Inconsistent ranked evidence hold")
+        raise ValueError("Inconsistent ranked evidence")
+    screens = result.get("route_screen", {}).get("studies", {})
+    pending = {}
+    for (partner, pid), state in _arm_states(study).items():
+        if state != "counted":
+            continue
+        screen = screens.get(pid)
+        if not screen or partner not in screen["partners"]:
+            reason = "arm_not_screened"
+        elif screen["route"] == "unknown":
+            reason = "study_route_unknown"
+        elif screen["status"] == "unknown":
+            reason = "product_comparison_pending"
+        else:
+            continue
+        pending.setdefault(pid, {})[partner] = reason
+    return {
+        "seat": key,
+        "snapshot": snapshot,
+        "direct_by_name": direct,
+        "pending_routes": pending,
+        "clinical_transfer": False,
+    }
+
+
+def pending_routes(products):
+    """Share one reading task across codes. Keep each arm and direction separate."""
+    papers = {}
+    reviewed = arms = 0
+    for code, row in products.items():
+        if "ranked_evidence" not in row:
+            continue
+        reviewed += 1
+        evidence = row["ranked_evidence"]
+        for pid, partners in evidence["pending_routes"].items():
+            papers.setdefault(pid, {})[code] = {
+                "seat": evidence["seat"],
+                "partners": partners,
+            }
+            arms += len(partners)
+    return {
+        "batch": LATEST,
+        "scope": "reviewed_ranked_names_only",
+        "clinical_transfer": False,
+        "reviewed_codes": reviewed,
+        "pending_arms": arms,
+        "paper_count": len(papers),
+        "papers": dict(
+            sorted(papers.items(), key=lambda item: (-len(item[1]), int(item[0])))
+        ),
+    }
+
+
+def _ranked_holds(study):
+    """A held partner is neither a label match nor a qualifying partner."""
+    held = study["held"]
     return {
         "held_by_name": held,
         "next": study["next"],
@@ -2891,6 +2950,9 @@ if __name__ == "__main__":
     )
     gaps.add_argument("--batch", choices=BATCHES, default=LATEST)
     gaps.add_argument("--needed", type=int, choices=(1, 2, 3), required=True)
+    sub.add_parser(
+        "pending-routes", help="Group pending route checks on counted partners by PMID"
+    )
     sub.add_parser("names")
     sub.add_parser(
         "study-delta", help="List changed study arms and their NHI representatives"
@@ -2916,6 +2978,10 @@ if __name__ == "__main__":
             )
         except (FileNotFoundError, ValueError) as exc:
             parser.error(str(exc))
+    elif args.mode == "pending-routes":
+        seats, _, _ = cohort(LATEST)
+        products = lookup_many(row["example_code"] for row in seats.values())
+        print(json.dumps(pending_routes(products), ensure_ascii=False, indent=2))
     elif args.mode == "names":
         print(json.dumps(name_audit(), ensure_ascii=False, indent=2))
     elif args.mode == "study-delta":

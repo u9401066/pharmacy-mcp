@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Show counted partners in reviewed NHI lookups](docs/atc3.md#t77a). Batch unresolved route checks by publication while retaining the drug, partner and code.
+
 - [Trace four pairs to full texts](docs/atc3.md#t76b) in evidence 2027.1.1.85. Retain the sodium subgroup discrepancy and distinguish a combination contrast from a factorial interaction.
 
 - [Prioritize trial abstracts and replay additional full-text reviews](docs/atc3.md#t75) with source hashes, retained exclusions and checks against duplicate decisions.

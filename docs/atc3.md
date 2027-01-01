@@ -4422,3 +4422,24 @@ PYTHONPATH=src python scripts/atc3_trial_priority.py "$@" --additional-notes "$d
 - [38552276](https://pubmed.ncbi.nlm.nih.gov/38552276/) 的 2×2 試驗有 91 名男性，37 人跌倒共 72 次。未見顯著交互作用。1.01（95% CI 0.39–2.64）是合併給藥對安慰劑的比值，不能當成交互項。經皮 testosterone 與 AC13985209 肌注酯劑途徑不同。
 
 重播 `python scripts/atc3_product_evidence.py lookup-many BC22726100 AC13985209 NA15737209 AC35639312 AA10654277`，對照[品項覆核](architecture/atc3/product-114-t76b-review.json)及[閱讀差異](architecture/atc3/reading-changes-t76b.json)。五碼均不可直接移用於臨床。[固定分母](architecture/atc3/progress-114-t76b.json)中 methotrexate 8 → 9、testosterone 3 → 4。至少一夥伴 335/459，至少三夥伴仍為 315/459（68.63%）。距 414 尚差 99。
+
+## t77a
+
+在開發環境從代表健保碼核對研究。只接受凍結清單內的完整碼，批次中有未知碼就中止。
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many BC24027100 BC25413100 AC33873229 BC22726100
+python scripts/atc3_product_evidence.py pending-routes
+```
+
+低於三位夥伴的 144 席仍用 `ranked_gap`。其餘 315 席查 `ranked_evidence.direct_by_name` 可取得完整計分夥伴及 PMID，爭議另看 `ranked_holds`。以 t76b 實查，三藥依序 3、3、4 位。[21219400](https://pubmed.ncbi.nlm.nih.gov/21219400/) 的摘要明載 acetaminophen 口服，imatinib 途徑仍待查。[19741494](https://pubmed.ncbi.nlm.nih.gov/19741494/) 產後 20 人亞組的 oxytocin 途徑待查。BC22726100 的九位夥伴包含 maraviroc，aspirin 留在爭議欄。
+
+`pending_routes` 逐一核對當前代表碼、夥伴與 PMID。批次輸出按受影響的代表碼數排序，先看能同時核對多碼的原文。t76b 的 1,428 筆待辦合併為 795 篇。
+
+| 狀態 | 筆數 | 下一步 |
+|---|---:|---|
+| arm_not_screened | 1,052 | 本碼此夥伴尚無途徑紀錄，不能借同篇另一組的資料 |
+| study_route_unknown | 245 | 核原文方法、劑型及研究對象 |
+| product_comparison_pending | 131 | 研究途徑已記錄，續核台灣品項身分與仿單 |
+
+同篇可含多種藥物或方向，不能整篇一併放行。已知途徑不同的紀錄仍在 `route_screen`，不重列為缺失。待辦為空不代表產品相符或可安全併用。這份工作表不更動三夥伴計分。
