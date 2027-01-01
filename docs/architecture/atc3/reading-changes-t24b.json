@@ -1,0 +1,68 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "507a106b562724e518718ab8eae6d2a7658ad9b9d5e67dafe2dec0111bc54ce0",
+  "from": "20270101-t22b",
+  "through": "20270101-t24b",
+  "patch_sha256": "ddb5fe871e37d72437d1faef0853048ffd04d70b2d0b2cca247a5d0faac0ee13",
+  "sources_added": [
+    "t24-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 5,
+    "removed": 2,
+    "reclassified": 0,
+    "unchanged": 1456
+  },
+  "changes": [
+    {
+      "pmid": "11910567",
+      "name": "HUMAN ALBUMIN",
+      "partner": "tacrolimus",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "15810908",
+      "name": "HUMAN ALBUMIN",
+      "partner": "sodium chloride",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "18089356",
+      "name": "HUMAN ALBUMIN",
+      "partner": "tacrolimus",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3353875",
+      "name": "HUMAN ALBUMIN",
+      "partner": "terbutaline",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39597850",
+      "name": "HUMAN ALBUMIN",
+      "partner": "rivaroxaban",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39828116",
+      "name": "PLASMA PROTEIN",
+      "partner": "cannabidiol",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39828116",
+      "name": "PLASMA PROTEIN",
+      "partner": "diclofenac",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

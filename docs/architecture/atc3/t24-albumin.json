@@ -1,0 +1,81 @@
+{
+  "scope": "route_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "seat": "B05A-1",
+  "product": {
+    "name": "HUMAN ALBUMIN",
+    "code": "KC00197248",
+    "ingredient": "ALBUMIN HUMAN 250 MG/ML",
+    "form": "注射劑",
+    "identity": "concordant_fields",
+    "permit": "衛署菌疫輸字第000197號",
+    "captures": [
+      {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000197號",
+        "sha256": "7c734f0f96940500d2e2e9924cd4eb6e3e0e51a6ef5d4d38ecb5bf1ecfd83489",
+        "observed": "2027-01-01T09:00:09.340677+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000197%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "exit": 0,
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "2a87c4e8e6d1638a59666a9ec5fd93fd45706a58c0ae0f7316be55de4919a5cc",
+          "3": "f7b2c56773496486399edcb8bebecd38de07d9cee92f24de523f99ffcd794101",
+          "7": "d1293f962b867cbc3c1a9dfc8c703ae45f7e8a5c554e7698513e05c468cf6a48",
+          "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+        },
+        "hits": []
+      }
+    ]
+  },
+  "review": {
+    "route": "injection",
+    "next_step": "台灣 Plasbumin-25 為 25% 人白蛋白靜脈輸注。第 7 節列輸液混合限制，未具名核實三對，也不確定研究製劑。查輸注時序、濃度和配伍原始測試，不能以 20% 的研究推定本品或混合相容性。",
+    "pairs": {}
+  },
+  "screen": {
+    "code": "KC00197248",
+    "source_sha256s": [
+      "7c734f0f96940500d2e2e9924cd4eb6e3e0e51a6ef5d4d38ecb5bf1ecfd83489"
+    ],
+    "studies": {
+      "11511790": {
+        "route": "unknown",
+        "basis": "摘要描述預輸注 20% 人白蛋白，未核實本品。"
+      },
+      "9987087": {
+        "route": "intravenous",
+        "basis": "20% 人白蛋白與 furosemide 靜脈投予一小時。"
+      },
+      "19142668": {
+        "route": "unknown",
+        "basis": "摘要記載 20% 人白蛋白和 frusemide infusion，待查途徑。"
+      },
+      "42413681": {
+        "route": "intravenous",
+        "basis": "急性心衰研究兩臂均靜脈使用 furosemide，合併臂靜脈給白蛋白。"
+      },
+      "18089356": {
+        "route": "unknown",
+        "basis": "20% 人白蛋白，摘要未指明途徑。"
+      },
+      "40609902": {
+        "route": "intravenous",
+        "basis": "原 ATTIRE 計畫 30344180 規定介入組靜脈輸注 20% 人白蛋白。未核個人給藥紀錄。"
+      }
+    },
+    "injection_route": "intravenous",
+    "administration_sha256": "f7b2c56773496486399edcb8bebecd38de07d9cee92f24de523f99ffcd794101"
+  },
+  "context_only": {
+    "terlipressin": [
+      "40609902"
+    ]
+  }
+}

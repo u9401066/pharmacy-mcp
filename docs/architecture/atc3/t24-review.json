@@ -1,0 +1,183 @@
+{
+  "scope": "reading_only",
+  "through": "20270101-t22b",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t24-preflight.json": "5929e7282b1e053e5c519c5978d2be56b30876d75b85fc1f4fda8f8e996759ae",
+    "t24-archive-preflight.json": "b876c06086bd1789ea26e7a6f00343bbc3dcd09a41649765bd2f9b2189005451",
+    "t23-notes.json": "e33ba3263df37db200c5264d45e239411495f84980e6a9d5f1dfada4efb0eeea"
+  },
+  "records": {
+    "18089356": {
+      "gate": "t24-archive-preflight.json",
+      "abstract_sha256": "833cc433979f2f08949e54c3f275d25413c8ad666d65deeb221e17125074b293",
+      "searches": [
+        "t22-s37-albumin-drug"
+      ],
+      "captures": [
+        {
+          "file": "t23-full-18089356.json",
+          "pmc": null,
+          "sha256": "40e84328a63ff35cb147b797026bfb09b7b4b8c0e94242e4b1526104f959ce1d",
+          "state": "unavailable"
+        }
+      ],
+      "basis": "移植後 40 人隨機比較，未見 tacrolimus 濃度或維持劑量有顯著差異。",
+      "next_step": "追劑量與採樣時間。取文回應見 t23-notes。"
+    },
+    "30344180": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "b41800df2b9899245e911a11d470d1beaaa64a6199ee94176138ec46e3fbe31d",
+      "searches": [
+        "t24-att"
+      ],
+      "captures": [],
+      "basis": "ATTIRE 計畫第六版。摘要寫目標至少 35 g/L，正文指出維持至少 30 g/L，若低於 35 g/L 則依介入方案給藥。",
+      "next_step": "區分目標、給藥門檻和納入條件。計畫不能當觀察結果。",
+      "protocol": {
+        "pmc": "PMC6196858",
+        "xml_sha256": "4eb7d0ef460475b5c42d0f938cf1cdcd67524801ee3e9202f28d0b24fd62d805",
+        "locator": "body / To verify whether raising and maintaining",
+        "target_g_l": 30,
+        "intervention_below_g_l": 35
+      }
+    },
+    "33657293": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "d582bfbb6b499e8b1359b1fa5e6dd0c5e93fd2ee6d786444a3da1d30aa3d9878",
+      "searches": [
+        "t24-att"
+      ],
+      "captures": [],
+      "basis": "ATTIRE 隨機 777 人，20% 人白蛋白對標準照護。新感染、腎功能異常或死亡的主要複合終點 113/380 對 120/397，校正 OR 0.98，95% CI 0.71–1.33。事件時間分析 HR 1.04，95% CI 0.81–1.35。",
+      "next_step": "核對主試驗與事後分析不同終點。主試驗未隨機分派 terlipressin。"
+    },
+    "40609902": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "6ee4b09037e1c473609baea29ca692d1632de6f47dfe27dc1f42c303115e86f1",
+      "searches": [
+        "t24-att",
+        "t24-hep"
+      ],
+      "captures": [
+        {
+          "file": "t24-full-40609902.json",
+          "sha256": "4ce69c0f22ba6580ec763b870d95dbb0541e09d2f74be7c5c65f08db37658a29",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "ATTIRE 事後分析。基線使用 terlipressin 者 42 對 41。15 日死亡與體液併發症複合終點增加，靜脈曲張出血次群未達顯著。",
+      "next_step": "核對各成分事件數、劑量、適應症及殘餘混雜。不可推導因果或將次群當獨立試驗。"
+    },
+    "10432325": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "1dc190990fef3f5a7858f8e32c4c1bcb0c1c187615e842934bc3b62ab7fd4415",
+      "searches": [
+        "t24-sbp"
+      ],
+      "captures": [
+        {
+          "file": "t24-full-10432325.json",
+          "sha256": "eed66f4a0fc5a1b366eee9679c43046f0034d010551810fe372657fddeb2d9bc",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "basis": "126 人隨機比較 cefotaxime 加靜脈 albumin 與 cefotaxime。",
+      "next_step": "查 albumin 製劑原文，未明示來源不增加 human albumin 夥伴。"
+    },
+    "18471512": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "c4fb5da227ad8c457eda6e4661a948aa80e6ceaeec1654a7c06d9cf74e80eefd",
+      "searches": [
+        "t24-hep"
+      ],
+      "captures": [
+        {
+          "file": "t24-full-18471512.json",
+          "sha256": "cd7242a93f70abdc8c24cb71426aec8f03360b5da14c71879b2d2e33af3533ed",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "46 人，terlipressin 加 albumin 相較 albumin 單用，腎功能改善 10 對 2 人。",
+      "next_step": "查 albumin 製劑來源。不同於 ATTIRE 的介入方向與結局。"
+    },
+    "33657294": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "d554e628cad61ce3e44aac1f0b0e1b846c618aba843a134316f1295f7a5a9773",
+      "searches": [
+        "t24-hep"
+      ],
+      "captures": [
+        {
+          "file": "t24-full-33657294.json",
+          "sha256": "18f7bed9b4910383f9faefc76240bd4be5f692bb15dd4e9c662239fc1c04b093",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "CONFIRM 為另一項肝腎症候群試驗。",
+      "next_step": "查實際輸注製劑與用量，勿併入 ATTIRE。"
+    },
+    "7470183": {
+      "gate": "t24-archive-preflight.json",
+      "abstract_sha256": "8a2ee5efa11a81648b86c2aba02990b197377e7a87cac3f367362dec5e76e378",
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "captures": [
+        {
+          "file": "t24-full-7470183.json",
+          "sha256": "01f05868506c712a0d4709f805dbaa856932438bc58cfdeefdcd54322eec4697",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "basis": "摘要描述 cefadroxil 與 dicloxacillin 合用，未取到原文。",
+      "next_step": "向原刊追單藥對照、水合型及血尿濃度。"
+    },
+    "9987087": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "581579c2740583c63e53e46f2408229fb92fa457030f43c3dfb2c4b16630c9cd",
+      "searches": [
+        "t24-dose"
+      ],
+      "captures": [],
+      "basis": "九人交叉，合併輸注後八小時累積尿量及排鈉較多。",
+      "next_step": "追腎血流指標及交叉期，與預先輸注的 11511790 分列。"
+    },
+    "19142668": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "13121412d9e6aa9f7d33a2f1faa4a2d66f663936598aecfad10485fb4d206aa3",
+      "searches": [
+        "t24-dose"
+      ],
+      "captures": [],
+      "basis": "十六名兒童交叉研究。尿量增加，每日排鈉 P=0.08，與結論對排鈉的措辭有落差。",
+      "next_step": "追每日排鈉表格、期間及分析集，未將排鈉視為顯著增加。"
+    },
+    "42413681": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "61f6b3ec9e5399a9e6f1cefb955f1473adf9ebc8fb7612c6a55aeecaa68bb132",
+      "searches": [
+        "t24-dose"
+      ],
+      "captures": [],
+      "basis": "241 人實務試驗，合併組症狀改善與肌酐升幅較小。",
+      "next_step": "確認症狀量表及開放設計的偏差，勿外推腎病症候群。"
+    },
+    "26810999": {
+      "gate": "t24-preflight.json",
+      "abstract_sha256": "ca247551f575b7fb0fb963c7a103382d863ac45def5901e0e4bba2956f627c43",
+      "searches": [
+        "t24-att"
+      ],
+      "captures": [],
+      "basis": "ATTIRE 第一階段可行性計畫，預定 80 人。另提未來隨機試驗擬納入 866 人。",
+      "next_step": "與第二階段使用同一組登錄號。計畫人數不可相加或代替最終隨機分派的 777 人。"
+    }
+  }
+}

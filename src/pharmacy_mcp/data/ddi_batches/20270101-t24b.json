@@ -1,0 +1,328 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t24b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t24-hep": {
+      "query": "(\"human albumin\"[tiab] OR \"human serum albumin\"[tiab] OR albumin[ti]) AND (terlipressin[tiab] OR noradrenaline[tiab] OR norepinephrine[tiab] OR midodrine[tiab]) AND (random*[tiab] OR controlled[tiab] OR groups[tiab] OR placebo[tiab] OR comparative[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "33657294",
+        "25644760",
+        "40609902",
+        "8953120",
+        "32166286",
+        "16789980",
+        "18471512",
+        "23194432",
+        "1536439",
+        "37440947",
+        "23842215",
+        "30138685",
+        "28370090",
+        "26896734",
+        "8942332",
+        "27048451",
+        "40614032",
+        "34034268",
+        "22801062",
+        "37975538",
+        "36894877",
+        "25612289",
+        "36072778",
+        "16460491",
+        "40725675",
+        "11772973",
+        "21167235",
+        "41496084",
+        "37302573",
+        "18492024",
+        "26900268",
+        "18251131",
+        "30312183",
+        "18410283",
+        "18547224",
+        "42813964",
+        "42722591",
+        "19841499",
+        "24620819",
+        "6168840"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "t24-dose": {
+      "query": "(\"human albumin\"[tiab] OR \"human serum albumin\"[tiab]) AND (coadminist*[tiab] OR concomitant*[tiab] OR co-administ*[tiab] OR adjunct*[tiab]) AND humans[mh] AND (trial[tiab] OR efficacy[tiab] OR effects[tiab] OR random*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "41437379",
+        "26582873",
+        "37055803",
+        "30670427",
+        "16113331",
+        "23676205",
+        "15213855",
+        "16234272",
+        "27476944",
+        "20225277",
+        "30407369",
+        "10547156",
+        "11597289",
+        "35163693",
+        "32926859",
+        "11041396",
+        "12049481",
+        "1615175",
+        "19649211",
+        "29807217",
+        "31699587",
+        "29620419",
+        "16831575",
+        "35489393",
+        "12389020",
+        "21914218",
+        "35367785",
+        "24485296",
+        "39530129",
+        "29327435",
+        "33369073",
+        "32966669",
+        "38363806",
+        "42562248",
+        "42413681",
+        "39487711",
+        "39116592",
+        "7625000",
+        "11020070",
+        "25707701",
+        "10068460",
+        "26926393",
+        "35973286",
+        "27453381",
+        "30101645",
+        "32985928",
+        "30399482",
+        "9520946",
+        "41514160",
+        "3756177",
+        "19142668",
+        "8589592",
+        "37909264",
+        "8528806",
+        "17387768",
+        "39828116",
+        "41241303",
+        "30067958",
+        "10658898",
+        "41629746",
+        "30779435",
+        "3353875",
+        "2170483",
+        "14695724",
+        "6724050",
+        "41529110",
+        "6937939",
+        "38250068",
+        "9987087",
+        "42010744",
+        "9417216",
+        "39273644",
+        "21182313",
+        "3453753"
+      ],
+      "total": 74,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "40609902": {
+      "pmid": "40609902",
+      "title": "Targeted albumin infusions in hospitalized patients with cirrhosis receiving terlipressin: A post-hoc analysis of ATTIRE.",
+      "year": "2025",
+      "doi": "10.1016/j.aohep.2025.101941",
+      "abstract_sha256": "6ee4b09037e1c473609baea29ca692d1632de6f47dfe27dc1f42c303115e86f1"
+    },
+    "9987087": {
+      "pmid": "9987087",
+      "title": "Coadministration of albumin and furosemide in patients with the nephrotic syndrome.",
+      "year": "1999",
+      "doi": "10.1046/j.1523-1755.1999.00298.x",
+      "abstract_sha256": "581579c2740583c63e53e46f2408229fb92fa457030f43c3dfb2c4b16630c9cd"
+    },
+    "19142668": {
+      "pmid": "19142668",
+      "title": "Randomized cross-over trial comparing albumin and frusemide infusions in nephrotic syndrome.",
+      "year": "2009",
+      "doi": "10.1007/s00467-008-1062-0",
+      "abstract_sha256": "13121412d9e6aa9f7d33a2f1faa4a2d66f663936598aecfad10485fb4d206aa3"
+    },
+    "42413681": {
+      "pmid": "42413681",
+      "title": "Efficacy and safety of human albumin combined with furosemide in acute decompensated heart failure with hepatic dysfunction.",
+      "year": "2026",
+      "doi": "10.1016/j.ahj.2026.107526",
+      "abstract_sha256": "61f6b3ec9e5399a9e6f1cefb955f1473adf9ebc8fb7612c6a55aeecaa68bb132"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "human albumin",
+        "terlipressin"
+      ],
+      "searches": [
+        "t24-hep"
+      ],
+      "findings": [
+        {
+          "pmid": "40609902",
+          "design": "subgroup",
+          "relation": "primary_source",
+          "endpoint": "post hoc composite of death and fluid-related complications in baseline terlipressin recipients during ATTIRE",
+          "direction": "increased",
+          "observation": "ATTIRE 777 人中，隨機時使用 terlipressin 者於目標白蛋白組 42 人、標準照護組 41 人。15 日死亡與體液相關併發症複合終點於目標組較多，log-rank P=0.011。靜脈曲張出血次群 7 對 2 例，P=0.064，未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "target_n": 42.0,
+            "standard_n": 41.0,
+            "days": 15.0,
+            "composite_p": 0.011,
+            "bleeding_target_events": 7.0,
+            "bleeding_standard_events": 2.0,
+            "bleeding_p": 0.064
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "human albumin",
+        "furosemide"
+      ],
+      "searches": [
+        "t24-dose"
+      ],
+      "findings": [
+        {
+          "pmid": "9987087",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "eight-hour urinary sodium and volume with simultaneous infusion",
+          "direction": "increased",
+          "observation": "九人交叉。合用對單用 furosemide，八小時尿鈉 312±28 對 259±30 mmol，尿量 3230±201 對 2684±167 mL，報告比較 P<0.05。尿中 furosemide 排泄未改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "hours": 8.0,
+            "furosemide_mg": 60.0,
+            "albumin_pct": 20.0,
+            "albumin_ml": 200.0,
+            "combined_mmol": 312.0,
+            "alone_mmol": 259.0,
+            "combined_ml": 3230.0,
+            "alone_ml": 2684.0
+          }
+        },
+        {
+          "pmid": "19142668",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "pediatric urine volume and daily sodium excretion during combination infusion",
+          "direction": "mixed",
+          "observation": "兒童交叉試驗，合用對單用 furosemide，尿量中位數 3.27 對 1.33 mL/kg/h，P=0.01。每日排鈉中位數 58 對 30 mEq，P=0.08。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "albumin_pct": 20.0,
+            "combined_ml_kg_h": 3.27,
+            "alone_ml_kg_h": 1.33,
+            "urine_p": 0.01,
+            "combined_meq": 58.0,
+            "alone_meq": 30.0,
+            "sodium_p": 0.08
+          }
+        },
+        {
+          "pmid": "42413681",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "symptom score area and creatinine change over 72 hours in acute decompensated heart failure",
+          "direction": "mixed",
+          "observation": "合用對單用靜脈 furosemide，72 小時症狀分數曲線下面積 3767 對 3457 點，P<0.001。肌酐增加 0.07 對 0.18 mg/dL，P=0.045。",
+          "pathways": [],
+          "measurements": {
+            "n": 241.0,
+            "hours": 72.0,
+            "combined_points": 3767.0,
+            "alone_points": 3457.0,
+            "combined_mg_dl": 0.07,
+            "alone_mg_dl": 0.18,
+            "creatinine_p": 0.045
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "human albumin",
+        "terlipressin"
+      ],
+      "pmid": "40609902",
+      "endpoint": "post hoc composite of death and fluid-related complications in baseline terlipressin recipients during ATTIRE",
+      "locator": "abstract",
+      "source_sha256": "6ee4b09037e1c473609baea29ca692d1632de6f47dfe27dc1f42c303115e86f1",
+      "index_drug": "terlipressin",
+      "measured_entity": "physiologic_response",
+      "population": "失代償性肝硬化住院患者。原試驗 33657293 隨機比較 20% 人白蛋白目標策略與標準照護。計畫 30344180，登錄 14174793。",
+      "limits": "事後次群，terlipressin 未隨機分派。對照可能使用白蛋白，肝腎症候群兩組中位用量 220 與 230 g。無法分離因果機制、單項死亡或劑量效應。不可外推為醋酸鹽或台灣 25% 製劑。"
+    },
+    {
+      "pair": [
+        "furosemide",
+        "human albumin"
+      ],
+      "pmid": "9987087",
+      "endpoint": "eight-hour urinary sodium and volume with simultaneous infusion",
+      "locator": "abstract",
+      "source_sha256": "581579c2740583c63e53e46f2408229fb92fa457030f43c3dfb2c4b16630c9cd",
+      "index_drug": "furosemide",
+      "measured_entity": "physiologic_response",
+      "population": "腎病症候群，標準化氯化鈉攝取，雙盲三期，輸注 60 分鐘。",
+      "limits": "作者提出腎血流動力學改變。不同於先輸白蛋白的 11511790，排鈉結果不可合併。"
+    },
+    {
+      "pair": [
+        "furosemide",
+        "human albumin"
+      ],
+      "pmid": "19142668",
+      "endpoint": "pediatric urine volume and daily sodium excretion during combination infusion",
+      "locator": "abstract",
+      "source_sha256": "13121412d9e6aa9f7d33a2f1faa4a2d66f663936598aecfad10485fb4d206aa3",
+      "index_drug": "furosemide",
+      "measured_entity": "physiologic_response",
+      "population": "腎病症候群合併頑固水腫兒童，20% 人白蛋白與 frusemide 合用對單用後者。",
+      "limits": "作者結論提及排鈉較佳，摘要每日排鈉檢定未達顯著。與成人八小時累積量分列，查全表及交叉期效應。"
+    },
+    {
+      "pair": [
+        "furosemide",
+        "human albumin"
+      ],
+      "pmid": "42413681",
+      "endpoint": "symptom score area and creatinine change over 72 hours in acute decompensated heart failure",
+      "locator": "abstract",
+      "source_sha256": "61f6b3ec9e5399a9e6f1cefb955f1473adf9ebc8fb7612c6a55aeecaa68bb132",
+      "index_drug": "furosemide",
+      "measured_entity": "physiologic_response",
+      "population": "急性失代償心衰合併肝功能異常，開放隨機實務試驗。",
+      "limits": "假說生成，未提供製劑強度。症狀評分面積不同於藥物暴露量，不能移用腎病症候群或預測安全性。"
+    }
+  ]
+}

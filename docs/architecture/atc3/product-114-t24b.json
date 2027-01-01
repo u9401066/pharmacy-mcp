@@ -1,0 +1,108 @@
+{
+  "patch_sha256": "ddb5fe871e37d72437d1faef0853048ffd04d70b2d0b2cca247a5d0faac0ee13",
+  "snapshot": "17040af1117dd56c9c84fdb73080bbf7d2be1c79b542a107bf2dba03d5a749e3",
+  "records": {
+    "C03C-1": {
+      "name": "FUROSEMIDE",
+      "code": "AC010471G0",
+      "ingredient": "FUROSEMIDE 40 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第001047號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第001047號",
+          "sha256": "877e4086006ced42d388f58d454f697b50890dbb1062a823972ba21bce5279fc",
+          "observed": "2026-12-31T15:12:51.039266+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC001047%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "96a7c96c0f723890b27eca7addf585822f6b6a4ff2b8d463e203a3b65491a862",
+            "3": "e7e908f8b61a02e97af85f060106df13570fcc2d583a99e2a5ce23042273c03f",
+            "7": "bbff83aa9085feda77305e5384791b5709e154efe58603af422680f10e2d6925",
+            "11": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "D11A-2": {
+      "name": "TACROLIMUS",
+      "code": "BC23346329",
+      "ingredient": "TACROLIMUS 1 MG/GM",
+      "form": "軟膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023346號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023346號",
+          "sha256": "38579d5ee47d4b60fe06c52b0347eb6c28a67c438277b217668cf63705180122",
+          "observed": "2026-12-31T15:58:45.569487+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023346%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "ketoconazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "e6b9612a7eb85d8e2c9d913fb4c094e63fc8fac46fa18e2eeac42bfaaa37fe7f",
+            "3": "eb664637dcba2a6c365fadb86dda49476261166d5bbfbd5b17609c7c19314c9e",
+            "7": "c819bdb1ad5559c3eeccf765ede93c7f076e8075ec8fca589f7165e0b960c9ef",
+            "11": "7e089d30ee7c9ff9fe5075e93e2c02f6547194a7a4ecabdb553e255ad6bd3b24"
+          },
+          "hits": [
+            "ketoconazole"
+          ]
+        }
+      ]
+    },
+    "L04A-1": {
+      "name": "TACROLIMUS",
+      "code": "BC22043100",
+      "ingredient": "TACROLIMUS 1 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022043號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022043號",
+          "sha256": "bf5bbf84b550f10ef692a49f5679beeb0db837e87d9de203ffa25d6186b4db34",
+          "observed": "2026-12-31T15:59:02.721214+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022043%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "fluconazole",
+              "rifampin",
+              "voriconazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "2b8e8fb8b99b15a484b57f9f86a5361da27ec88f2b2d729cb547be3dfa16cc57",
+            "3": "f6ce31813cb46821bf708f44e12bcc64efef86813337012e9fe9686733e38ae8",
+            "7": "29052beb9037538244b4152bc75c1aed80a89fa7d00b95a641e96ffcad3d67ee",
+            "11": "512fc85e885e342b1f0154a0f31fb4e99120aad2a7a48130842a0b8eb0485226"
+          },
+          "hits": [
+            "fluconazole",
+            "rifampin",
+            "voriconazole"
+          ]
+        }
+      ]
+    }
+  }
+}

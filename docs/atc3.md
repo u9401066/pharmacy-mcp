@@ -3548,3 +3548,34 @@ d=docs/architecture/atc3
 python scripts/atc3_reading_review.py "$d/triage-114-t22b.json" --cache "$PHARMACY_ATC3_CAPTURE_DIR" --changes "$d/t23-changes.json" --preflight "$d/t23-follow-preflight.json" --carry-from "$d/t20-screen.json" --draft-notes
 python scripts/atc3_term_delta.py "$d/t20-terms.json" "$d/t23-terms.json"
 ```
+
+## t24b
+
+[進度](architecture/atc3/progress-114-t24b.json)按研究成分名稱計算。基線 10/459，本批維持 312/459（67.97%），仍差 102 席。200 席同時有一致的登記欄位。另列高風險 10/10 不抵分母。[147 席待查](architecture/atc3/triage-114-t24b.json)中 11 席缺一位夥伴，九席缺兩位，127 席缺三位。新增兩對、五篇，其中 terlipressin 僅列次群關聯。人白蛋白由一位增至兩位直接夥伴。圖譜共 1,344 對、1,268 篇。[72 組訊號、九項終點](architecture/audits/ddi-20270101-t24b-queue.json)仍開放。研究席次不代表可臨床套用或產品已驗證。
+
+### 人白蛋白 B05A-1
+
+- [18089356](https://pubmed.ncbi.nlm.nih.gov/18089356/) 活體肝移植後 40 人隨機分組，20% 人白蛋白矯正與對照組的 tacrolimus 濃度及維持劑量未見顯著差異，缺效應量與區間，無法確定等效。
+- Furosemide 只計一位夥伴。[預先輸注](https://pubmed.ncbi.nlm.nih.gov/11511790/)與[同時輸注](https://pubmed.ncbi.nlm.nih.gov/9987087/)得到不同的排鈉結果。[兒童交叉研究](https://pubmed.ncbi.nlm.nih.gov/19142668/)尿量增加，作者稱排鈉改善但每日排鈉 P=0.08，須追原表。[心衰合併肝功能異常](https://pubmed.ncbi.nlm.nih.gov/42413681/)評估 72 小時症狀及肌酐，不能合併不同族群的終點。
+- [ATTIRE 事後分析](https://pubmed.ncbi.nlm.nih.gov/40609902/)以隨機時使用 terlipressin 的 83 人比較兩種白蛋白策略。15 日死亡與體液相關併發症複合終點在目標組較多（P=0.011），靜脈曲張出血次群為 7 對 2 例（P=0.064）。隨機分派的是白蛋白策略，標準照護亦可能給白蛋白。只保留次群關聯，不計入直接夥伴，無法推論死亡單項、因果交互作用或 terlipressin acetate 的產品效果。
+- [KC00197248](architecture/atc3/t24-albumin.json)為靜脈注射用 25% 人白蛋白。第 7 節列混合限制，未具名核實三組研究。不能將 20% 的研究直接套用，亦不推論混合相容性。
+
+### 以兩個登錄號縮小回查範圍
+
+[九頁收件](architecture/atc3/t24-receipts.json)共 438 個不同 PMID，228 個曾收錄。t24-alb 只取得 100/133，缺頁須續查。[逐篇註記](architecture/atc3/t24-review.json)列出證據與追查工作。保留未取得正文及版本差異。39828116 的 plasma protein 是親和力測量，不能視為給藥。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_registration_links.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t24-receipts.json" "$d/t24-preflight.json" --paired-registrations
+python scripts/atc3_product_evidence.py lookup KC00197248
+python scripts/atc3_product_evidence.py study-delta --batch t24b
+```
+
+[雙登錄號清單](architecture/atc3/t24-registrations.json)要求已核摘要中的 EudraCT 和 ISRCTN 同時相符。僅識別特定標記及數字分隔格式，不猜缺碼。歧義、相反映射及來源暫停均不合併。此分組只供審讀，尚無登錄站確認。ATTIRE 的[可行性計畫](https://pubmed.ncbi.nlm.nih.gov/26810999/)和[第二階段計畫](https://pmc.ncbi.nlm.nih.gov/articles/PMC6196858/)共用編號。後者正文區分維持至少 30 g/L 與低於 35 g/L 時的給藥門檻。[主報告](https://pubmed.ncbi.nlm.nih.gov/33657293/)共 777 人。計畫人數、主報告及事後次群不得相加。
+
+### 續查時不要拆算的組合
+
+- [7540363](https://pubmed.ncbi.nlm.nih.gov/7540363/) 與 [9222229](https://pubmed.ncbi.nlm.nih.gov/9222229/) 都列 42 眼，分別來自 40 人與 35 人。術後抗生素複方和 povidone-iodine 分屬不同臂，不能建立 neomycin sulfate 與 povidone-iodine 聯用邊。檢查原始試驗是否另有分組及病例重疊。
+- [2021473](https://pubmed.ncbi.nlm.nih.gov/2021473/) 60 人以兩耳比較四成分滴劑和對照。[6703529](https://pubmed.ncbi.nlm.nih.gov/6703529/) 用歷史系列對照。兩者皆未分離 neomycin sulfate 與另一成分的交互作用，續查固定背景及單成分對照。
+
+[新舊閱讀差異](architecture/atc3/reading-changes-t24b.json)新增五個方向，共四篇。除了 39828116 的兩個結合測量，[15810908](https://pubmed.ncbi.nlm.nih.gov/15810908/) 的重組凝血因子配方明示不含人白蛋白，氯化鈉用於復溶。[3353875](https://pubmed.ncbi.nlm.nih.gov/3353875/) 用放射標記人白蛋白微粒追蹤清除。[39597850](https://pubmed.ncbi.nlm.nih.gov/39597850/) 取十名志願者血液後才加藥及稀釋。這些命中各自缺少人體共同治療暴露。後續可把「不含成分、示蹤物、離體加入、蛋白結合」作為人工審讀提示，保留原文指紋，不自動刪除。

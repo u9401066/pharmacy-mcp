@@ -114,8 +114,9 @@ PREVIOUS = {
     "t19b": "t17b",
     "t21b": "t19b",
     "t22b": "t21b",
+    "t24b": "t22b",
 }
-LATEST = "t22b"
+LATEST = "t24b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -182,6 +183,7 @@ CAPTURE_DATES = {
     "t19b": "20270101",
     "t21b": "20270101",
     "t22b": "20270101",
+    "t24b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1444,6 +1446,30 @@ def screen_routes(row, product_route, partners, screen):
         from pharmacy_mcp.domain.models.ddi import FENOTEROL_DEVICES
 
     site_limits = {}
+    if row["code"] == "KC00197248":
+        if (
+            row["permit"],
+            row["form"],
+            row["ingredient"],
+            product_route,
+            hashes,
+            screen.get("injection_route"),
+        ) != (
+            "衛署菌疫輸字第000197號",
+            "注射劑",
+            "ALBUMIN HUMAN 250 MG/ML",
+            "injection",
+            ["7c734f0f96940500d2e2e9924cd4eb6e3e0e51a6ef5d4d38ecb5bf1ecfd83489"],
+            "intravenous",
+        ):
+            raise ValueError("Changed albumin injection strength or source")
+        site_limits = {
+            "clinical_transfer": False,
+            "strength_pct": 25,
+            "locator": "1, 3, 7",
+            "source_sha256": hashes[0],
+            "limits": "僅核對靜脈途徑。20% 研究與本品濃度不同，第 7 節配伍限制不能確認藥效或混合相容性。",
+        }
     if product_route == "topical":
         # Only reviewed skin preparations. The form alone does not rule out mucosal use.
         reviewed = {
@@ -2525,7 +2551,62 @@ def lookup_many(codes):
     }
 
 
+def albumin_route_review(exemplar, cache=None):
+    """Keep the post hoc arm visible outside the three-partner cohort."""
+    source = ROOT / "t24-albumin.json"
+    if (
+        SHA(source)
+        != "5c6dd4dffa9fbf9af2c5b1040264edd85b6e9aaad2ee7661d2ce83e97a398d4d"
+    ):
+        raise ValueError("Changed supplemental route review")
+    note = read(source)
+    row = note["product"]
+    progress = read(ROOT / "progress-114-t24b.json")
+    seat = progress["seats"][note["seat"]]
+    if (seat["example_code"], seat["name"], exemplar["permit"], exemplar["form"]) != (
+        row["code"],
+        row["name"],
+        row["permit"],
+        row["form"],
+    ):
+        raise ValueError("Changed supplemental product")
+    partners = progress["evidence"][row["name"]]["after"]
+    if partners.keys() & note["context_only"].keys():
+        raise ValueError("Subgroup cannot be counted")
+    studies = partners | note["context_only"]
+    if cache is not None:
+        captures = [
+            extract(
+                cache / f"{note['seat']}-{n}",
+                row["permit"],
+                url,
+                studies,
+                include_pk=True,
+                record_stops=True,
+            )
+            for n, url in enumerate(ATC["links"](exemplar.get("inserts", [])), 1)
+        ]
+        if captures != row["captures"]:
+            raise ValueError("Changed supplemental insert")
+    return {
+        **row,
+        "seat": note["seat"],
+        "snapshot": progress["snapshot"],
+        "evidence_scope": "supplemental_route_review",
+        "clinical_transfer": False,
+        "approved_label_version": None,
+        "direct_partners": partners,
+        "context_only": note["context_only"],
+        "route_screen": screen_routes(
+            row, note["review"]["route"], studies, note["screen"]
+        ),
+        "next_step": note["review"]["next_step"],
+    }
+
+
 def _product_result(code, matches, index, notes, exemplars, registry):
+    if not matches and code == "KC00197248":
+        return albumin_route_review(exemplars[code])
     records = index["records"]
     if not matches and registry:
         return {

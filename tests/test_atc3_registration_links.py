@@ -119,3 +119,64 @@ def test_trial_endpoints_use_original_results_and_do_not_credit_add_on():
         product["extend_review"](
             read(D / "product-114-t09b-review.json"), Path(folder) / "pklabels", "t09b"
         )
+
+
+def test_paired_ids_are_leads_only_and_conflicting_registrations_stop():
+    paired = M["paired_registration"]
+    eu = "EudraCT 2014-002300-24"
+    assert paired(eu + "; ISRCT number, N14174793") == ("2014-002300-24", "14174793")
+    assert paired(
+        "EudraCT number: 2014-002,300-24 and International Standard RCT Number: 14,174,793"
+    ) == ("2014-002300-24", "14174793")
+    assert not paired(eu + "; 14174793")
+    assert not paired(eu + "; ISRCTN 14174793,123")
+    assert not paired(eu + "; ISRCTN 14174793 NCT00000001")
+    texts = [
+        eu + " ISRCTN 14174793",
+        eu + " ISRCTN 14174794",
+        eu + " ISRCTN 14174793 ISRCTN 14174794",
+    ]
+    page = [{"pmid": str(i), "abstract": s} for i, s in enumerate(texts)]
+    gate = {
+        "scope": "preflight_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": "sample",
+        "records": {
+            row["pmid"]: {
+                "current": ["test"],
+                "holds": [],
+                "abstract_sha256": hashlib.sha256(row["abstract"].encode()).hexdigest(),
+            }
+            for row in page
+        },
+    }
+    result = M["group"]({"test": page}, gate, paired=True)
+    assert not result["review"] and not result["search"]
+    assert result["skipped"] == {
+        "discordant_ids": ["0", "1"],
+        "check_registrations": ["2"],
+    }
+
+
+def test_attire_feasibility_protocol_and_subgroup_do_not_add_participants():
+    lead = read(D / "t24-registrations.json")
+    assert not lead["credit"] and not lead["clinical_transfer"]
+    assert lead["review"] == {
+        "EudraCT 2014-002300-24 / ISRCTN 14174793": [
+            "26810999",
+            "30344180",
+            "33657293",
+            "40609902",
+        ]
+    }
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["links"](
+                Path(folder),
+                D / "t24-receipts.json",
+                D / "t24-preflight.json",
+                paired=True,
+            )
+            == lead
+        )

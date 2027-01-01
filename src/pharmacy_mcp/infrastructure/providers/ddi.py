@@ -294,6 +294,18 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         )
     if "4079381" in pmids:
         warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
+    if "40609902" in pmids:
+        warnings.append(
+            "ATTIRE 事後次群。隨機分派的是白蛋白策略，對照亦可能給白蛋白，不能推定死亡單項或因果交互作用。"
+        )
+    if "18089356" in pmids:
+        warnings.append(
+            "移植後 20% 人白蛋白研究未見顯著差異，不能判定等效或套用 25% 製劑。"
+        )
+    if "19142668" in pmids:
+        warnings.append(
+            "兒童尿量與每日排鈉須分開看。排鈉 P=0.08，不能與其他輸注時序或族群合併。"
+        )
     if "11511790" in pmids:
         warnings.append(
             "白蛋白前輸注後尿量與排鈉反應不同，摘要 AUC 單位待核，不支持混合配製。"

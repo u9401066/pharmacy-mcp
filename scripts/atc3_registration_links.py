@@ -1,4 +1,4 @@
-"""Group verified abstracts by literal NCT identifiers. Never combine endpoints or enrollments."""
+"""Group verified abstracts by NCT or paired EudraCT and ISRCTN identifiers. Never combine endpoints or enrollments."""
 
 import argparse
 import hashlib
@@ -13,7 +13,28 @@ TRIAGE = ENROLLMENT["TRIAGE"]
 sha, read = TRIAGE["sha"], TRIAGE["read"]
 
 
-def group(pages, gate):
+def paired_registration(text):
+    """Require both labelled IDs, preserving only unambiguous reading leads."""
+    eu = re.findall(
+        r"\bEudraCT(?:\s+number)?[\s:,]*([0-9]{4}-(?:[0-9]{6}|[0-9]{3},[0-9]{3})-[0-9]{2})\b",
+        text,
+        re.I,
+    )
+    uk = re.findall(
+        r"\b(?:ISRCTN?|International Standard RCT Number)(?:\s+number)?[\s:,]*N?([0-9]{8}|[0-9]{2},[0-9]{3},[0-9]{3})\b(?!,[0-9])",
+        text,
+        re.I,
+    )
+    if not (eu or uk):
+        return None
+    a = {v.replace(",", "") for v in eu}
+    b = {v.replace(",", "") for v in uk}
+    if len(a) != 1 or len(b) != 1 or re.search(r"\bNCT[0-9]{8}\b", text, re.I):
+        return ()
+    return (a.pop(), b.pop())
+
+
+def group(pages, gate, *, paired=False):
     records = gate["records"]
     if gate["scope"] != "preflight_only" or gate["credit"] or gate["clinical_transfer"]:
         raise ValueError("Expected reading preflight")
@@ -32,6 +53,13 @@ def group(pages, gate):
             abstract = paper["abstract"]
             if hashlib.sha256(abstract.encode()).hexdigest() != row["abstract_sha256"]:
                 raise ValueError("Changed abstract")
+            if paired:
+                ids = paired_registration(abstract)
+                if ids:
+                    grouped[ids].add(pid)
+                elif ids is not None:
+                    skipped["check_registrations"].append(pid)
+                continue
             numbers = sorted(set(re.findall(r"\bNCT[0-9]{8}\b", abstract)))
             if len(numbers) > 1:
                 skipped["multiple_registrations"].append(pid)
@@ -46,8 +74,22 @@ def group(pages, gate):
             skipped["hold"].append(pid)
         elif not row["abstract_sha256"]:
             skipped["no_abstract"].append(pid)
+    if paired:
+        mapping = defaultdict(set)
+        for eu, uk in grouped:
+            mapping[eu].add(uk)
+            mapping[uk].add(eu)
+        accepted = {}
+        for (eu, uk), papers in grouped.items():
+            if len(mapping[eu]) > 1 or len(mapping[uk]) > 1:
+                skipped["discordant_ids"].extend(papers)
+            else:
+                accepted[f"EudraCT {eu} / ISRCTN {uk}"] = papers
+        grouped = accepted
     return {
-        "scope": "registration_leads_only",
+        "scope": "paired_registration_leads_only"
+        if paired
+        else "registration_leads_only",
         "credit": False,
         "clinical_transfer": False,
         "through": gate["through"],
@@ -65,7 +107,7 @@ def group(pages, gate):
     }
 
 
-def links(cache, receipts, preflight):
+def links(cache, receipts, preflight, *, paired=False):
     pages = read(receipts)
     gate = read(preflight)
     if (
@@ -80,6 +122,7 @@ def links(cache, receipts, preflight):
             for k, receipt in pages.items()
         },
         gate,
+        paired=paired,
     )
     return {**result, "inputs": {p.name: sha(p) for p in (receipts, preflight)}}
 
@@ -148,11 +191,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("cache", "receipts", "preflight"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--plan", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--plan", type=Path)
+    mode.add_argument(
+        "--paired-registrations",
+        action="store_true",
+        help="Require both EudraCT and ISRCTN identifiers for a reading lead",
+    )
     args = parser.parse_args()
     data = (
         reconcile(args.cache, args.receipts, args.preflight, read(args.plan))
         if args.plan
-        else links(args.cache, args.receipts, args.preflight)
+        else links(
+            args.cache, args.receipts, args.preflight, paired=args.paired_registrations
+        )
     )
     print(json.dumps(data, ensure_ascii=False, indent=2))

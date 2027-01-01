@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t22b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t24b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1342 and result["counts"] == {"endpoint": 9, "signal": 72}
+    assert result["pairs"] == 1344 and result["counts"] == {"endpoint": 9, "signal": 72}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2967,13 +2967,20 @@ async def test_hcg_challenges_and_distinct_ingredient_evidence():
         assert any("激發" in w for w in r.warnings)
     assert set(lookup(g, partner="metformin")["research"]) == {"10611182", "11726572"}
     assert not lookup(g, partner="bromocriptine (mesylate)")["research"]
-    for name, co, pid, word in [
-        ("human albumin", "furosemide", "11511790", "排鈉"),
-        ("atomoxetine", "yohimbine", "22311903", "急性升壓"),
-        (g, "clomiphene citrate", "4079381", "組內"),
+    for name, co, expected, word in [
+        (
+            "human albumin",
+            "furosemide",
+            {"11511790", "9987087", "19142668", "42413681"},
+            "排鈉",
+        ),
+        ("human albumin", "terlipressin", {"40609902"}, "事後次群"),
+        ("tacrolimus", "human albumin", {"18089356"}, "不能判定等效"),
+        ("atomoxetine", "yohimbine", {"22311903"}, "急性升壓"),
+        (g, "clomiphene citrate", {"4079381"}, "組內"),
     ]:
         r = await h.query(name, intent="interaction", context={"partner": co})
-        assert set(r.data["provider_results"]["ddi-evidence"]["research"]) == {pid}
+        assert set(r.data["provider_results"]["ddi-evidence"]["research"]) == expected
         assert any(word in w for w in r.warnings)
 
 

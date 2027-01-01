@@ -1,0 +1,145 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t24a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t22-s37-albumin-drug": {
+      "query": "(human-albumin[tiab] OR human-serum-albumin[tiab] OR albumin-infusion[tiab]) AND (ceftriaxone[tiab] OR cefazolin[tiab] OR cefotaxime[tiab] OR meropenem[tiab] OR ertapenem[tiab] OR phenytoin[tiab] OR valproate[tiab] OR propofol[tiab] OR midazolam[tiab] OR warfarin[tiab] OR tacrolimus[tiab]) AND (randomized[tiab] OR placebo[tiab] OR cross-over[tiab] OR crossover[tiab] OR patients[tiab] OR volunteers[tiab] OR subjects[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "28147426",
+        "17007153",
+        "21955219",
+        "32994501",
+        "14572790",
+        "23483064",
+        "2496656",
+        "25633891",
+        "24416365",
+        "11910567",
+        "3084268",
+        "31974145",
+        "34292735",
+        "1536439",
+        "6781341",
+        "25556343",
+        "31759874",
+        "29409811",
+        "22149258",
+        "37834259",
+        "20225277",
+        "8799872",
+        "20345510",
+        "6862728",
+        "33025511",
+        "4090962",
+        "6790449",
+        "11341362",
+        "23863489",
+        "6201451",
+        "2297464",
+        "8453960",
+        "25565675",
+        "12486852",
+        "16619226",
+        "21672049",
+        "18390890",
+        "1394684",
+        "16819188",
+        "23668298",
+        "25586596",
+        "22987806",
+        "8887741",
+        "22833246",
+        "24619893",
+        "18657993",
+        "18089356",
+        "14749548",
+        "3875635",
+        "3149736",
+        "22980594",
+        "14718607",
+        "3651341",
+        "6806105",
+        "20069467",
+        "15466280",
+        "1376972",
+        "22924488",
+        "15046641",
+        "6744779",
+        "35268736",
+        "6937939",
+        "19571374",
+        "10728776",
+        "7042121",
+        "15984605",
+        "12036201",
+        "1869346",
+        "24962030",
+        "41956223",
+        "1803996",
+        "21441035",
+        "22627382",
+        "3362278"
+      ],
+      "total": 74,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "18089356": {
+      "pmid": "18089356",
+      "title": "The impact of maintaining normal serum albumin level following living related liver transplantation: does serum albumin level affect the course? A pilot study.",
+      "year": "2007",
+      "doi": "10.1016/j.transproceed.2007.06.084",
+      "abstract_sha256": "833cc433979f2f08949e54c3f275d25413c8ad666d65deeb221e17125074b293"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "human albumin",
+        "tacrolimus"
+      ],
+      "searches": [
+        "t22-s37-albumin-drug"
+      ],
+      "findings": [
+        {
+          "pmid": "18089356",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tacrolimus level and dose to maintain therapeutic concentration after living related liver transplant",
+          "direction": "no_significant_change",
+          "observation": "40 人隨機分組，每組 20 人。以 20% 人白蛋白將血清白蛋白維持至少 3 g/dL，相較不矯正，作者報告 tacrolimus 濃度和維持治療濃度所需劑量未見顯著組間差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "per_arm": 20.0,
+            "albumin_pct": 20.0,
+            "target_g_dl": 3.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "human albumin",
+        "tacrolimus"
+      ],
+      "pmid": "18089356",
+      "endpoint": "tacrolimus level and dose to maintain therapeutic concentration after living related liver transplant",
+      "locator": "abstract",
+      "source_sha256": "833cc433979f2f08949e54c3f275d25413c8ad666d65deeb221e17125074b293",
+      "index_drug": "tacrolimus",
+      "measured_entity": "parent",
+      "population": "活體肝移植後，記錄加護病房前五天指標。",
+      "limits": "未見確切採樣時間、劑量、濃度差值或信賴區間，不能據此判定等效。研究製劑濃度與台灣 25% 製劑有別。"
+    }
+  ]
+}

@@ -298,3 +298,104 @@ def test_t22_studies_and_protocol_are_bound_to_separate_sources():
                     ["".join(cell.itertext()).strip() for cell in row.findall("td")]
                     for row in table.findall(".//tbody/tr")
                 ]
+
+
+def test_albumin_routes_and_post_hoc_population_are_bounded_by_sources():
+    import xml.etree.ElementTree as ET
+
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    report = read(D / "t24-review.json")
+    assert not report["credit"] and not report["clinical_transfer"]
+    for filename, digest in report["inputs"].items():
+        assert M["sha"](D / filename) == digest
+    rows = report["records"]
+    for pid, row in rows.items():
+        source = read(D / row["gate"])["records"][pid]
+        assert row["abstract_sha256"] == source["abstract_sha256"]
+        assert row["searches"] == source["current"]
+        assert row["basis"] and row["next_step"]
+    for suffix, gate in (
+        ("a", "t24-archive-preflight.json"),
+        ("b", "t24-preflight.json"),
+    ):
+        packet = read(
+            ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-t24{suffix}.json"
+        )
+        for decision in packet["decisions"]:
+            pre["check_selection"](read(D / gate), decision)
+            if "terlipressin" in decision["pair"]:
+                (finding,) = decision["findings"]
+                assert finding["pmid"] == "40609902"
+                assert finding["design"] == "subgroup"
+                assert "post hoc" in finding["endpoint"]
+                assert finding["measurements"]["target_n"] == 42
+                assert finding["measurements"]["standard_n"] == 41
+        for item in packet["conditions"]:
+            note = rows[item["pmid"]]
+            assert (
+                note["gate"] == gate
+                and item["source_sha256"] == note["abstract_sha256"]
+            )
+    progress = read(D / "progress-114-t24b.json")
+    assert progress["counts"]["seats"]["after"]["at_least_3"] == 312
+    partners = progress["evidence"]["HUMAN ALBUMIN"]["after"]
+    assert partners == {
+        "tacrolimus": ["18089356"],
+        "furosemide": sorted(["9987087", "11511790", "19142668", "42413681"]),
+    }
+    key = "B05A-1"
+    assert key not in read(D / "product-114-t24b.json")["records"]
+    note = read(D / "t24-albumin.json")
+    row = note["product"]
+    exemplar = read(D / "identity-114.json")["exemplars"][row["code"]]
+    result = product["albumin_route_review"](exemplar)
+    assert result["context_only"] == {"terlipressin": ["40609902"]}
+    assert result["direct_partners"] == partners and not result["clinical_transfer"]
+    partners = partners | result["context_only"]
+    with pytest.raises(ValueError, match="supplemental product"):
+        product["albumin_route_review"]({**exemplar, "form": "錠劑"})
+    review = read(D / "product-114-t24b-review.json")
+    assert not note["review"]["pairs"]
+    screen = note["screen"]
+    assert row["ingredient"] == "ALBUMIN HUMAN 250 MG/ML"
+    result = product["screen_routes"](row, "injection", partners, screen)
+    assert not result["clinical_transfer"]
+    assert result["studies"]["18089356"]["status"] == "unknown"
+    assert result["strength_pct"] == 25
+    with pytest.raises(ValueError, match="strength"):
+        product["screen_routes"](
+            {**row, "ingredient": "ALBUMIN HUMAN 200 MG/ML"},
+            "injection",
+            partners,
+            screen,
+        )
+    with pytest.raises(ValueError, match="injection"):
+        product["screen_routes"](
+            row, "injection", partners, {**screen, "administration_sha256": "0" * 64}
+        )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        for name in ("t24-preflight.json", "t24-archive-preflight.json"):
+            pre["replay"](cache, D / name)
+        product["extend_review"](review, cache / "pklabels", "t24b")
+        product["albumin_route_review"](exemplar, cache / "pklabels")
+        for row in rows.values():
+            for cap in row["captures"]:
+                assert M["sha"](cache / "review" / cap["file"]) == cap["sha256"]
+        protocol = rows["30344180"]["protocol"]
+        path = cache / "review" / (protocol["pmc"] + ".xml")
+        assert M["sha"](path) == protocol["xml_sha256"]
+        xml = ET.parse(path)
+        assert (
+            xml.findtext("./front/article-meta/article-id[@pub-id-type='pmid']")
+            == "30344180"
+        )
+        paras = [
+            " ".join("".join(q.itertext()).split()) for q in xml.findall(".//body//p")
+        ]
+        (para,) = [
+            t for t in paras if t.startswith(protocol["locator"].split(" / ")[1])
+        ]
+        assert f"≥{protocol['target_g_l']} g/L" in para
+        assert f"below {protocol['intervention_below_g_l']} g/L" in para

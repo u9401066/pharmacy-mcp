@@ -1,0 +1,1975 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t22b",
+  "inputs": {
+    "sweep-114-t22b.json": "507a106b562724e518718ab8eae6d2a7658ad9b9d5e67dafe2dec0111bc54ce0",
+    "t22b-status.json": "fc67a367140349a62cb5eadcbffec24e785e64d6b61ce798503c0c5efcddf55e",
+    "t24-archive.json": "ff5db0ea6eba5b97d5da9862cfbd5ad850c5dbf4cd2cd9659e332c9f6396af04"
+  },
+  "current_sha256": {
+    "t22-s37-albumin-drug": "f6e8bd8b99a06625a9c07cf566a881b06ebf9d966e72785e51f3049c3246df6d",
+    "t22-s92-cef": "629120e535ec4c0da9a1459b8a8452c6f65ad8e8bed9e66490c33021bad4f69c"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 2,
+    "historical_searches": 3539,
+    "historical_pages_read": 39,
+    "pmids": 169,
+    "repeated": 169
+  },
+  "actions": {
+    "check_species": 58,
+    "inspect_control_and_endpoint": 20,
+    "read_other": 87,
+    "retrieve_abstract": 4
+  },
+  "records": {
+    "10728776": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad5a3514cfa6477503e872935b6984880cc494b6afc26c6617aa76c5361e462c"
+    },
+    "11304723": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0b94034d36e64a13a6d5f9bd6ea250c4f5539d0d65f1d0d6f7f3160510c0f547"
+    },
+    "11341362": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86dcbcb17469c09b2cfbd24bc752d3e0bc7cf8e1731e7f4e3fcf1c041f218cd5"
+    },
+    "11910567": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug",
+        "t01-ant1two"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8555c125760916a0340ce0be7d87d17c9517120c3c4d32df53e16a1f6e7bf62c"
+    },
+    "12036201": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "af38bbf86c3e26e2269cb13fa0525b7be5bcb03ffb81d35ba8c5394c22ea7071"
+    },
+    "12065310": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f02bac89ffc1df16ba8c7f6bf6c2af751ba26ae5b4198cd64b1aad517da04500"
+    },
+    "12486852": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f821b650d101c5ea2882608f22cc84e36d2cc7b2370054504b6db4c9f91ba6cc"
+    },
+    "1286574": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "62688c783b715e6366ba5c6e2fff2dd797918f6a1e74c173e2c7e1bc8e1c6c2c"
+    },
+    "12935434": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "303b8e9ab318498571f9ca4070863ac8915025822538b9b990b41f7fff6e500b"
+    },
+    "1376972": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "14e46cede95db563148aa8b546e73851dbebfeb8e6ea4a649c60b34423e89e0c"
+    },
+    "1394684": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "t09-album"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e88cf55da7035fc4c192a71beb4e0e7ad01846f8971413f0bf305199fb3c60fd"
+    },
+    "14572790": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug",
+        "s50-alb"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bb86400903945cac0364676c33146ac104f00c5bb13741d73e381e9605c859f0"
+    },
+    "14718607": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0837d6622f8b86d44be7f36b798e39b2f18b164be22fcae4f6107a21cd002a5"
+    },
+    "14749548": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "82ff3d46d24524f110301be9f5897e12a4e210e18bf5135aedae6c4ab6d740cb"
+    },
+    "1482154": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2b2fce7fa06938eb9e1398ce981287f1378ae0fe48ed0c49366097cc51fc7f1f"
+    },
+    "15046641": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "t01-probe3two",
+        "t09-album"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e729ed58c67e9c31a3f5a5b1f11a93fd3778317e453efc1243b919957442deb2"
+    },
+    "1506330": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "849d6a498037865d8b41808a96da889ced9d775a8835f9537ea41f80fb990564"
+    },
+    "15236630": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd3d1807756db0a0504af56a2b6be6dc09bb8fb654cf13406765721a20439257"
+    },
+    "1536439": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s36-albumin-volume",
+        "s37-albumin-drug",
+        "s47-albumin-vaso",
+        "t01-album",
+        "t01-probe2two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b1a2db91fba5b299294159b15f62c7906ba06f452f03fe675d7c14e027176680"
+    },
+    "15466280": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eddbcd9430ad0ede02b72255cc16c173337720595a4d73c2cb124b2a7f3baea8"
+    },
+    "15984605": {
+      "current": [
+        "t22-s37-albumin-drug",
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "541454ee98235cd1905432327f090839e1ea689fcd005edb5ebc873b969749ba"
+    },
+    "16619226": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug",
+        "s53-ch-21"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "43335e7dd78bb496425a95eb9bbe648e119c37eabdde3f0771c64d2e8665d507"
+    },
+    "16819188": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da5296e82abea387a3734a35307594b23e45a60c8393304e404fd3a77d0645fe"
+    },
+    "17007153": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef357993858514599996c6326a35cd2fb6d661a9ee78f46afc9c51deea8d47df"
+    },
+    "1738968": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "be44107ba0bf9c748e7950d5ff8ec72ad54adc8df074a07fce2d9d52b24d92ea"
+    },
+    "1743250": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "J01D-2",
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bc86785d4839009932e8e7d4585bb89532610dc311da73a29dc07fa2d1d16ef"
+    },
+    "1758716": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5294204f5540934abc7de7074390ec5a9678d13beb9eab7ba1091efcce3cc0b5"
+    },
+    "1781807": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "J01D-2",
+        "s13-acetylcysteine",
+        "s92-thia"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6276269fcda892ab414320c08775d32cefbed8cf2cdc74a88c0193f455835c71"
+    },
+    "1803996": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0282769824d7d8aff98eeabad914e7fb046fbd63f960af3c85ae3fe034da15a3"
+    },
+    "1805138": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2c68d85de1191dcefd6cd5dcfdfd55122ead7783371e888c98e17c082c8b6dfd"
+    },
+    "18089356": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "833cc433979f2f08949e54c3f275d25413c8ad666d65deeb221e17125074b293"
+    },
+    "18368950": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd0c0dcbb5353b9b18d717dc1a3a546b03e08fb5f4ea8e2753b708f3eaa08dc0"
+    },
+    "18390890": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ffd59cb93f24aa39821de48ef3b6334599a62877ffa7393e1e3b02a420826a92"
+    },
+    "18505790": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s51-gris-horm",
+        "s92-cef",
+        "s94-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1bda59fddaf0b2067d4f7c60c1b90456fc12f29219f0dc242589066c31a0198f"
+    },
+    "18657993": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "20e15840a2d31768b8f086516f9bb718aff1f294e083f992f6941bab94758f3d"
+    },
+    "1869346": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ab24d03e99116c619c9a5dae7839f6483143c782cda9a61601053bd248898ad6"
+    },
+    "19571374": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s47-albumin-ant",
+        "s48-ald-pk",
+        "s53-ch-19"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "895e7fe0557b9baec92c46363a3438ba7fa812871afc89795660b0cacae702bf"
+    },
+    "20069467": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d4578b61b7ecddff3a84a369dcef2cdf2557c0a5567a1457a49efa137f93cc8f"
+    },
+    "20225277": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s36-humanalbumin-interaction",
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7952e2b7a4d14e7bf2cb2da6a407c67181f19185eaea859f0cbac76fa2a2f1d8"
+    },
+    "20345510": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8a82b97627a264095f17301d718d5a1025f6f46e9a15560b8659d6b81fb11fea"
+    },
+    "21441035": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "616b93b01f394faa704b3adeb6781ace66c515aa51b56fecdd5adb6e2d6e8967"
+    },
+    "21672049": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4cbc757ac7ecc29f41de1b79d09140a1537155a1c5aa4aac7f02346b38dca831"
+    },
+    "21955219": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8579bca832c9d1aef3b786437d9fa3b6511838471e41a0612bd73ed37df21164"
+    },
+    "22149258": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a30c52c52078d913fd857a2b45e4cfced2b366d8ffb983762988320c657b32e4"
+    },
+    "22490229": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s94-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad3a96a595166686b184f807d208131913371a605a73db1ada8215da091540eb"
+    },
+    "2261923": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da3c9c99c3b1ac334b9bed2331c0fef3012af5aa53ce0329176075cb676aec71"
+    },
+    "22627382": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "t01-probe3two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cfddb707ac6f2d5a0ec0c5ed31e9365cbd1a00ead1de53a9e1b3ef30da1f5c46"
+    },
+    "22833246": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f2e48bcfe34a1b02acc56317dbc686631328278ab2c5cb7e0364807a4127ebd6"
+    },
+    "2292202": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7f1dba6bf891a3a794c909b4b7d7a2d88d9dd389307fb23c486c6ba12de9b06c"
+    },
+    "22924488": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "816fa7a4105ad223a12582232d867a8dda2a204ab3420b4ea2b65f9482d3e270"
+    },
+    "2297464": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc77e220a034ba1b38924c401ac797518be81d86fd13473efa4ec08a37700115"
+    },
+    "22980594": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe5efe5b6073be938c5621161682113c66cb868895b07521eefa0d9c148a0d62"
+    },
+    "22987806": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ac533a5ca892582edb807084c830ec656fb8d4a0eb5ab9c7a7eb40533f9f92de"
+    },
+    "23200389": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3f9f0d493291457823b3deeda645ae2ac06ec059def18c425a963e2f06ccee4d"
+    },
+    "23483064": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s16-vancomycin",
+        "s37-albumin-drug",
+        "s53-ch-19",
+        "t01-album"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8cf031b073f38fd3ed6d9d774c78891b330f6103ca4909e05041929a640ff614"
+    },
+    "23668298": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "22c7fba6044b755d7269a502315df4a7fb54f23831ee7b849f1b87b099f8ab3a"
+    },
+    "23863489": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug",
+        "s47-albumin-ant",
+        "s48-ald-pk"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bc0e57d16416e624f7ed8d77cf108a173c1b2cb8b91acf21aadb9db3d167f00"
+    },
+    "23961224": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef",
+        "s94-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "156a28926aea7cc9a520728abd4fd864d21ad3920df9b9a0c556cec7b59eabb7"
+    },
+    "24047808": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b8700d0984efc37d8e288f77474436eb224ab3481c65218b84a8cdeadd187528"
+    },
+    "24416365": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s36-humanalbumin-interaction",
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "93eed52958d2caefc57ba949d46f1e9c241511dca12e839c94cf19cdd70074ca"
+    },
+    "24619893": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5eb8f0f56533bf5f400a69a73e978c4627fed940c94279ab7b382e7d50c2e62"
+    },
+    "24962030": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3f07566540548a03d02140091d0b71ec8f3c0181b5bff34fd046f96fcce19d78"
+    },
+    "2496656": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug",
+        "s48-ald-pk",
+        "s50-alb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8eaecd63c4637919ddba42693554d52fdd1e1fd64a49eb4a93f7568c785eab6"
+    },
+    "25176230": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "01cfa5f0a7aeee57b313995605e4470c40494c2d35159bab4e372ccf13948819"
+    },
+    "25556343": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2da4740f5d308efaa69c1724e7d557a1fd48f31abf56c5d67836709b05f317b6"
+    },
+    "25565675": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "deac94141cff8db6b0ab36dd5b2ddde6895bfbd23e4c8abfe88e43967fad7e0a"
+    },
+    "25586596": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "63c0674b7e6d8ff2ca4bc5ed20f5d68005c05f295c8f85b5030e9e6769340a09"
+    },
+    "2562789": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "52a176fdf0a0e79016f0e20495c3477964822540a2a33437a15c640d8cfc0e32"
+    },
+    "25633891": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s13-vancomycin",
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "68a600694e542d3a34032e6a433862887a604b92ac3f544501230d5ead1ace5c"
+    },
+    "2664817": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "414362175e34cd4fbe524a471a965357a43090c1db0ba0233754a104a2c32752"
+    },
+    "2681864": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "503a91bda48d628c415cc279910da6e2303bbe7c0e70c9dd7aa3c744d9f10913"
+    },
+    "26979860": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ee95d1cf501a375b80bc7ea2f6896fcd389079a1e0847df768c5d2019c0d6ce5"
+    },
+    "27087092": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a8597dcd9d9a90e287175872f224f44b962c3ffc2b4b58807ad035d8add840b0"
+    },
+    "27121338": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e2cb01eab90d674966e7afb8668662f5168f0a7adbadd514375a971f4d1f85b8"
+    },
+    "27713232": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s94-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7f148c90eb2a3c78e98dc0075bab5767592eeaec84bbeb3cde7a809cffe9c24"
+    },
+    "28147426": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4a5f5d05d0fcb409ee77824dab54486c3dff21361bfb46441c5e781a10ffae15"
+    },
+    "28432691": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef",
+        "s94-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6cf877ea27c4bf36400372d44c842ae556a15306660858e836b9c87b0323e59c"
+    },
+    "28455333": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b96c4ed0633dec7e0622e5f08536508d9deff4c875a99292fce457842fd88428"
+    },
+    "28561232": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e96d82e0f7e422e2b28b6bc192a9f949916670b250ff0aa365f43e0ccdf66ff0"
+    },
+    "29403829": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7daa1eee0e447555418c0af9a8af2b1c94a666e4731fca5045dff9fe4d86e98"
+    },
+    "29409811": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9f157f700d8374912771cbc5ee87622a250d1ff3db3a014e5345b6ba7884df71"
+    },
+    "29913468": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "s92-cef",
+        "s94-cef",
+        "t22-s48-tin-pk"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3084268": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd764c8390e6a90d622f3637b6e25275ca939f4ee739a59b54f97f22551d59f5"
+    },
+    "3125047": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "00318cff0fcff5d851cf1af84549f70289b56e9f2f856d3bba1e632e2fd2808b"
+    },
+    "3149736": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s53-ch-21"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f80424f8e8334b17ab97638860c67cd773999bb221a39641297ea002a0f936d3"
+    },
+    "31759874": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fadad0785554211566a6ecceaeb3b85c3f4f68a43d055c501dcbba79953da8bf"
+    },
+    "31974145": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s36-humanalbumin-interaction",
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df76a91602de17f635c1ea9933c8e83048399c58113806c1e3923f9b930a1bec"
+    },
+    "3243093": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "04812d558e66e3837ecee88a3a7e2b64c110843a60562b7deb4ad24997d1b061"
+    },
+    "32994501": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19151d1a4c485e719b0f7aec4906a5b0760d50a145424a4e97635f405d8d9cbc"
+    },
+    "33025511": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89a132f59f0eea1c2b757e43a37953688a0ab33e378c68f256ab0211e77be6ec"
+    },
+    "33292516": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b0fee6179246202dca9230ef7c085290a931ba4be22985e996a31ad2532c53da"
+    },
+    "3362278": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1aa47acc7db959e14ea42c95a6b78f045ffb214a76ad7c3a69105fd067da2242"
+    },
+    "33830084": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1c0a4b25bb198817eecd3ae77988edba8dc51c11e6c7cac59fa2cc7a5d1325f"
+    },
+    "34292735": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s18-ascorbic-acid",
+        "s36-humanalbumin-interaction",
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cb31e3d00aeae05d04c86229e23f96f959365dd2a5a36d27e53125b68b2d3eda"
+    },
+    "3488425": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f2ee7cc0febc9f9787b33b2e2a6067aed0b8b02f77f8487ca072c10795e95c3"
+    },
+    "35002687": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7d84c9378f1400000fa59baa45876216194b9b0e9ad38ed092d5256c668202e6"
+    },
+    "35268736": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e09f6c6280e395e806d3596bc36c9d666089da28efe35093f21c31524c8f217e"
+    },
+    "357229": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5911f1ac8c0da591c25dd88ff3eac1cc075ea88f1e398d4d25681f3378f35413"
+    },
+    "35730963": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a6a5dff06a98c6cd4679e8b948ca40a2ba57b02b51e726ed79d2814a5cf77824"
+    },
+    "3610900": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "25914d06580b43821616a7ba0f0f95de170f189f63a9d3176b130cf428e3d68b"
+    },
+    "363481": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "33647acfd306df2cd114f7f42a86d3fb2d40a8cc10e9701ba1f261fd82336d86"
+    },
+    "3651341": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8383cd5e37ae7134467d05099afbc15110534149b583d4b7e9a08966dc1863bc"
+    },
+    "3660122": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a1f811ce9e3da14c9caa392376bda464c334682d96e89eda21af337052bc1b42"
+    },
+    "36830246": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef",
+        "s94-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "638dc60e77613a00dbdabdd8a65dabb5b81247e0e1029ab8e1e1167d335960a8"
+    },
+    "37016170": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f43ad5262b7be5cfb043c818446569230840ca0c97f5d5d89eea311add22de1"
+    },
+    "37834259": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eed611e7beb612a804425b5c3fd50cdf8d39bf835e07cef48289a23d6ba77c39"
+    },
+    "3803249": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c5cc8c6d7c9258af985eae9300a75858e3ff994d911c1bdae77748166e5098ec"
+    },
+    "3836867": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "54346ece41baae7585599843d30d83f02e629265143b49db1f05f2183b9245e4"
+    },
+    "38597672": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a6e06beef622f045b011b94adb15e58474fedad4d7e3d2722410ca1208624021"
+    },
+    "38714602": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a8d941d730a0967dc7d5f0aea53b9032d5ae437d0299401b55f657f301d872ff"
+    },
+    "3875635": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0c62c2c91e5ec32c7794c4308ac8274d661954cf6a7f24f22afe61c07eb70c1"
+    },
+    "3878415": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "04a0015219fa3f7f9fd280c08d76fed8c03592e95c0e1edca0b1d958c3356a04"
+    },
+    "39394664": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9bb159f144b399edf655423d6e00575034f6e27bb76278d12795ba5070a78f59"
+    },
+    "3996087": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca26b37e9dae11ba889c5efdef032b1689199a272ad70679cbcabb7b052494b3"
+    },
+    "4005394": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5d7d437c64cadfb282d42bd28b6ab968c2c07da4312bd019e48f64bebbe95d2"
+    },
+    "4090962": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s13-fusidic-acid",
+        "s37-albumin-drug",
+        "s48-fus-clinical",
+        "s48-fus-pk",
+        "s98-fus",
+        "t01-probe3one",
+        "t01-probe4one",
+        "t22-s48-fus-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4294c0fe6a9aab23a6d6dd8f9fd32cb51ccf3e9008199ac2c8c0a327a34ce034"
+    },
+    "41936830": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b692e909c449e4b1022abab763693ed326e3498df62c71f059df6c8ad4b03585"
+    },
+    "41956223": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1127c56a6f20022c5fb6beb32b8b2e77cd1a52b2dad8846f4de7a7b5eadfce25"
+    },
+    "42572117": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s94-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5720ae10889a9c45f50141fcf3aea23933ad87c9885f8a9644698a9f5f23dbad"
+    },
+    "42577802": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "16d7c1d209a470875cb3e6b4d5c5e8a50964f52a2aee38fbfc1b72d76977f490"
+    },
+    "42819616": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f4cdcbf2eb9f4e1c5ea7735f7867909472cf5735c7279a30655541acc70f4ec8"
+    },
+    "436355": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "beb164c1bdd752bb6c23ceed1a9c4aad23b9b50bf1b285098bdcb7faba8e6e2d"
+    },
+    "456077": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b0a9c325ce11447a6be1625a8bc9af977fcff10321cfb0449dc5a7467bc4d73"
+    },
+    "475366": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7436c07fa45682045b38e34cb152b7aa6f27a9ea2920c929f7c2df33849fe5ae"
+    },
+    "541265": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aed9f8e6ebcb681cc5aa6b7d36990144535da943a4dfd7bfdbe5c3ad760a7f01"
+    },
+    "6201451": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "875c330f25793d587c24dd763589df364b2d681761792a9fc4bdfb1fd8bdef17"
+    },
+    "6401833": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "55448a7f0b51d484c72c0474b23b407a3005f126e23dc8b9b15c04f7049f9778"
+    },
+    "666305": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df4e8ba0cd414974c7ff69de7c58642197219de7aee5ac876955bc5ced9772a4"
+    },
+    "6685518": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ee0bcd05e91f731c040e9fd2e79e97f177a8969c9fd94e053eeb9a76e911026"
+    },
+    "6744779": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "t09-album"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "33dfcf5764ce0f33863307a45690712e14b0074f5d534afe84573bc0491f49a0"
+    },
+    "6781341": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1a7879cb7a58ecd675b425e9ce96dca92407479918122103b3c1a39996dd8e98"
+    },
+    "6790449": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "74b9245fddaac6c0003b686763a37343dc6650b925a75bf2663557fdfd330029"
+    },
+    "6806105": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "726a67f4c44c723814cc20c1919611b3c3a94c1738a3ba7611550d9316302156"
+    },
+    "6821594": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6fefb02d588e9f7c8f9f7e48f4e5df2711af85be8b7c57e7aba77f22b76cb9bb"
+    },
+    "6842830": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f2b67f58307140f04c3c830537a112bc57c4a95cd92998f670bed9151fdf1c51"
+    },
+    "6862728": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug",
+        "s50-alb",
+        "s53-ch-21"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f97ebf63755c5a2e40bbc54129d17bd34d262cc8d50a4c55b5b32e2e435a5a9"
+    },
+    "6937939": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8f3d2848094c07346609f5bcb0df450fce935fb0749b69fb5727bc4ff0359dcb"
+    },
+    "7042121": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "371a8af4c7d4091067e86a17e1a6f151568300ccd8fb048329e197d7b6336c40"
+    },
+    "7061182": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf04c99b0862d879e5d975d24aa173d4b9ff05c14f5fa1674d9994c4ee08391e"
+    },
+    "7073267": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7021493d3b704c607cc24c15a8abd0787035aaae906fef200b8b566369db04d"
+    },
+    "7142092": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7142099": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7159069": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0631f858661678da989e069e9629a8cc87254c1998646e58395378d3762b7fcd"
+    },
+    "7241807": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d94530e7f1956fb5a20bcb14c8e8665c241d84154b8a2a691ac8f6d2ca3a19a2"
+    },
+    "7241809": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0757abbebbd735c56ce3a70f9615b978e7eb1823a578e2985ada510ca92aa476"
+    },
+    "7253191": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aabe00ce5a84f8e7613a3eab0f72324efb8893738e909bc108445e3a08a7d338"
+    },
+    "7253192": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c709c621d7a80d8eb92b0c0bb76530f504d42c2cf48dfb9a7b7876e9a4c15162"
+    },
+    "7387765": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "78a260ed3f98a19e6c93cc380dd99781946670c4875905c408e8a8ff5452b07f"
+    },
+    "7439512": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7461017": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ae2b1b72cbcc3fba1a75a0bb5618b4796493bdaa531b7d2c380f9a8485fbbd8"
+    },
+    "7470183": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8a2ee5efa11a81648b86c2aba02990b197377e7a87cac3f367362dec5e76e378"
+    },
+    "7939052": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2cc566aa5394d0a2bfa8fef62fa7b15f4ed3e825b7d2183b535a477c32375cbe"
+    },
+    "8226426": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7722461212e3436ce7e4873e711023bb48436d1592a610f6676cf42230079470"
+    },
+    "8243035": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7fd46b20c41d31f1bff411a38fc4fd7c394f5fea06f4abca661513cc4fec2e42"
+    },
+    "8444057": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "63cc5e54a1811f9e5445dcbbbb9de1120e43c9f9536201378d0b27b06a81e61d"
+    },
+    "8453960": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df539924b348a7be2cdf7834cf60b41f989c53421f59f6533fb24627743ab9a2"
+    },
+    "848940": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "36dd32aafd6ce0786df389926f783fdc73a987ae6b6b95e10ed7e79d9b608984"
+    },
+    "8509232": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "J01D-2",
+        "s94-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "82b58d405149e08372572e3d3967dc88317b3a7b6885df28e80e06ce185d7cd3"
+    },
+    "8588960": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dac511fde82a962f7412d80b025390fcdb0864a75c2e30a90a313b42cc48025d"
+    },
+    "8619576": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7c5fa6a26b6748603de3cd561de14a43378d5c9617f409de8191dbf019066dda"
+    },
+    "8743403": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce7cfe0762d031b1316971146399c8e2ea682fe8a9fc4b738cd5c1c940d93089"
+    },
+    "8799872": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [
+        "s37-albumin-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "658c80155329ed7f85df9e4926db828bd4d8af2335d395022b0ee829530ab173"
+    },
+    "8828545": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e22e239e8b906e9f2c0c62d2e71e63951726c34ebde51adbbcd01f384ad14a5a"
+    },
+    "883822": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "542506a7a8af927bf86beb171b427807e06577545f49612d78016b28b64a660c"
+    },
+    "8887741": {
+      "current": [
+        "t22-s37-albumin-drug"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b013c56ca76033b2eb35e31f7c21d1678ab719cea0653329ec181dd110a8cf9e"
+    },
+    "9055496": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "924191c67936701705e59d013144413f5570d59ed4bf2f78fa31a7270c0b3234"
+    },
+    "9686684": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ac33e3abf7414310f63dd7d3bcf86774554ab5831254b0a3229b4b4f73679717"
+    },
+    "9817512": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "s92-cef"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8fdea89240ebd4ca5527b7a5b50bad21fcaa8ecd591c6a483b2225e814b6857"
+    },
+    "9842977": {
+      "current": [
+        "t22-s92-cef"
+      ],
+      "previous": [
+        "J01D-1",
+        "J01D-2",
+        "s14-cefixime-pk",
+        "s17-cefixime-absorption",
+        "s31-cefixime",
+        "s33-cefixime",
+        "s92-cef",
+        "s94-cef"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1b25046bb84ef04c58664fb8ca6215da2fd6cb0e6da02582758d91e36773578e"
+    }
+  }
+}
