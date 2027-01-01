@@ -1,0 +1,358 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s23b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s23-tiotropium": {
+      "query": "tiotropium[ti] AND (ipratropium[ti] OR salbutamol[ti] OR albuterol[ti] OR formoterol[ti]) AND (crossover[tiab] OR cross-over[tiab]) AND (additional[tiab] OR add-on[tiab] OR additive[tiab] OR combined[tiab]) AND (FEV1[tiab] OR bronchodilation[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "20580216",
+        "23875741",
+        "14643169",
+        "16537846",
+        "16055868",
+        "20418370"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s23-nicorandil": {
+      "query": "nicorandil[tiab] AND (glibenclamide[tiab] OR glimepiride[tiab] OR aminophylline[tiab] OR theophylline[tiab] OR glyburide[tiab]) AND (coronary[tiab] OR dilation[tiab] OR forearm[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "11804989",
+        "8968344",
+        "15901241",
+        "10848537",
+        "12574175",
+        "11026640",
+        "15772515"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "16055868": {
+      "pmid": "16055868",
+      "title": "Comparison of tiotropium once daily, formoterol twice daily and both combined once daily in patients with COPD.",
+      "year": "2005",
+      "doi": "10.1183/09031936.05.00140404",
+      "abstract_sha256": "c0725ab5f07b01e07892022f60a051c2214d3c299baeb5fbf45b5b29aabe5519"
+    },
+    "11804989": {
+      "pmid": "11804989",
+      "title": "Loss of preconditioning by attenuated activation of myocardial ATP-sensitive potassium channels in elderly patients undergoing coronary angioplasty.",
+      "year": "2002",
+      "doi": "10.1161/hc0302.102572",
+      "abstract_sha256": "91977b429e0346f2a2ce7232d621ed0706fdbaa156ebd32b59e2ae8f8dc1f42b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "formoterol",
+        "tiotropium"
+      ],
+      "searches": [
+        "s23-tiotropium"
+      ],
+      "findings": [
+        {
+          "pmid": "16055868",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "daytime and nighttime spirometry after six weeks of combined treatment",
+          "direction": "increased",
+          "observation": "71 名 COPD 患者隨機雙盲三期交叉，各期六週。tiotropium 18 μg 每日一次、formoterol 12 μg 每日兩次或兩者每日一次。以第一期首次給藥前為基準，日間 FEV1 各增加 127、86、234 mL，夜間增加 43、38、86 mL。合用與單用 formoterol 的頻率不同。",
+          "pathways": [],
+          "measurements": {
+            "n": 71.0,
+            "weeks": 6.0,
+            "combined_day_ml": 234.0,
+            "combined_night_ml": 86.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "glyburide",
+        "nicorandil"
+      ],
+      "searches": [
+        "s23-nicorandil"
+      ],
+      "findings": [
+        {
+          "pmid": "11804989",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "ischemic burden and preconditioning during coronary angioplasty",
+          "direction": "decreased",
+          "observation": "56 名血管成形術患者，成人 26 名、老年 30 名，依年齡分層隨機研究。兩年齡層給 glibenclamide（glyburide）後 nicorandil 所致的心肌保護效應消失。限冠狀動脈缺血預適應，摘要未報共用臂人數與幅度，與前臂血流分開。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 56.0,
+            "adult_n": 26.0,
+            "older_n": 30.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "potassium chloride",
+        "propranolol"
+      ],
+      "pmid": "6101508",
+      "endpoint": "serum potassium increment after intravenous load under beta blockade",
+      "locator": "abstract",
+      "source_sha256": "519aaf97adb9c35b76d4adc2b245a40884de0bafebdabc8adabe7e81b666a869",
+      "index_drug": "potassium chloride",
+      "measured_entity": "physiologic_response",
+      "population": "九名健康人",
+      "limits": "靜脈氯化鉀。尿鉀排泄未減少，不能外推口服製劑。"
+    },
+    {
+      "pair": [
+        "epinephrine",
+        "potassium chloride"
+      ],
+      "pmid": "6101508",
+      "endpoint": "serum potassium increment during separate concomitant epinephrine infusion",
+      "locator": "abstract",
+      "source_sha256": "519aaf97adb9c35b76d4adc2b245a40884de0bafebdabc8adabe7e81b666a869",
+      "index_drug": "potassium chloride",
+      "measured_entity": "physiologic_response",
+      "population": "同篇另一個五人實驗",
+      "limits": "不借用九人實驗的對照值。"
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "potassium chloride"
+      ],
+      "pmid": "1739077",
+      "endpoint": "baseline potassium versus maximal increment and urinary excretion during acute loading",
+      "locator": "abstract",
+      "source_sha256": "38cc7fcec9e3c0e4024364d09a6ba9334d8e8d7949e073ad00c60a6db3b35420",
+      "index_drug": "potassium chloride",
+      "measured_entity": "physiologic_response",
+      "population": "13 名年輕健康人",
+      "limits": "基準血鉀較高，負荷後增量和尿鉀排泄分開。"
+    },
+    {
+      "pair": [
+        "glyburide",
+        "nicorandil"
+      ],
+      "pmid": "15772515",
+      "endpoint": "local forearm blood flow response to intra-arterial nicorandil during glibenclamide challenge",
+      "locator": "abstract",
+      "source_sha256": "f3fefc013ec4de8557351efaeae54bfa439f9b61328ba491228112676375680d",
+      "index_drug": "nicorandil",
+      "measured_entity": "physiologic_response",
+      "population": "同一前臂血流研究共 24 名健康男性",
+      "limits": "限動脈內 nicorandil。未報各臂人數，勿外推全身暴露或口服製劑。"
+    },
+    {
+      "pair": [
+        "miconazole",
+        "nicorandil"
+      ],
+      "pmid": "15772515",
+      "endpoint": "local forearm blood flow response to intra-arterial nicorandil during miconazole challenge",
+      "locator": "abstract",
+      "source_sha256": "f3fefc013ec4de8557351efaeae54bfa439f9b61328ba491228112676375680d",
+      "index_drug": "nicorandil",
+      "measured_entity": "physiologic_response",
+      "population": "同一前臂血流研究共 24 名健康男性",
+      "limits": "限動脈內 nicorandil。未報各臂人數，勿外推全身暴露或口服製劑。"
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "nicorandil"
+      ],
+      "pmid": "15772515",
+      "endpoint": "local forearm blood flow response to intra-arterial nicorandil during cyclooxygenase inhibition",
+      "locator": "abstract",
+      "source_sha256": "f3fefc013ec4de8557351efaeae54bfa439f9b61328ba491228112676375680d",
+      "index_drug": "nicorandil",
+      "measured_entity": "physiologic_response",
+      "population": "同一前臂血流研究共 24 名健康男性",
+      "limits": "限動脈內 nicorandil。未報各臂人數，勿外推全身暴露或口服製劑。"
+    },
+    {
+      "pair": [
+        "formoterol",
+        "tiotropium"
+      ],
+      "pmid": "14643169",
+      "endpoint": "onset of bronchodilation and persistence at 24 hours in single-dose crossover",
+      "locator": "abstract",
+      "source_sha256": "89446e6630bbbfbefa74a4e62770b4a2d9b366be826d9a586eeafeebb6ae65d7",
+      "index_drug": "tiotropium",
+      "measured_entity": "physiologic_response",
+      "population": "20 名穩定 COPD 患者",
+      "limits": "急性起效與 24 小時相對基準值分列。"
+    },
+    {
+      "pair": [
+        "olodaterol",
+        "tiotropium"
+      ],
+      "pmid": "25956072",
+      "endpoint": "twenty-four-hour FEV1 AUC response on fixed dose inhaler compared to each component",
+      "locator": "abstract",
+      "source_sha256": "e14dc08c41fbb4d57a596125b3bc9156b94461557d4a29be462820eee3ec55d0",
+      "index_drug": "tiotropium",
+      "measured_entity": "physiologic_response",
+      "population": "NCT01559116，COPD 不完全交叉試驗",
+      "limits": "僅比較相同 5 μg 劑量的單方與固定複方。"
+    },
+    {
+      "pair": [
+        "salmeterol",
+        "tiotropium"
+      ],
+      "pmid": "20303247",
+      "endpoint": "twenty-four-hour spirometry comparing combined and single agents",
+      "locator": "abstract",
+      "source_sha256": "b86de9db1a8b1ea6d372186f600ee61a9e51f07680cbd63198d8cdde6414fe9a",
+      "index_drug": "tiotropium",
+      "measured_entity": "physiologic_response",
+      "population": "95 名 COPD 患者",
+      "limits": "區分單用比較與頻率比較。"
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "tiotropium"
+      ],
+      "pmid": "17890476",
+      "endpoint": "peak spirometric response after ipratropium bromide on maintenance tiotropium",
+      "locator": "abstract",
+      "source_sha256": "25d50c9c5c77950ebf3c727fa93202259235fd78bf60f5a64a5a9d2d0868528e",
+      "index_drug": "tiotropium",
+      "measured_entity": "physiologic_response",
+      "population": "NCT00274066 共 60 名 COPD 患者",
+      "limits": "兩種短效支氣管擴張劑為不同臂。限 tiotropium 維持期加藥後肺功能。"
+    },
+    {
+      "pair": [
+        "fenoterol",
+        "tiotropium"
+      ],
+      "pmid": "17890476",
+      "endpoint": "peak spirometric response after fenoterol on maintenance tiotropium",
+      "locator": "abstract",
+      "source_sha256": "25d50c9c5c77950ebf3c727fa93202259235fd78bf60f5a64a5a9d2d0868528e",
+      "index_drug": "tiotropium",
+      "measured_entity": "physiologic_response",
+      "population": "NCT00274066 共 60 名 COPD 患者",
+      "limits": "兩種短效支氣管擴張劑為不同臂。限 tiotropium 維持期加藥後肺功能。"
+    },
+    {
+      "pair": [
+        "aprotinin",
+        "human insulin"
+      ],
+      "pmid": "2454647",
+      "endpoint": "early immunoreactive insulin after subcutaneous thigh injection",
+      "locator": "abstract",
+      "source_sha256": "760077d165e37fcf2a49589e4f5eb1a2cba916df0e3c02fbc4f04048af2bb99d",
+      "index_drug": "human insulin",
+      "measured_entity": "parent",
+      "documented_background": [
+        "somatostatin"
+      ],
+      "population": "健康受試者",
+      "limits": "同一大腿部位的皮下比較，限早期吸收。"
+    },
+    {
+      "pair": [
+        "human insulin",
+        "pramlintide"
+      ],
+      "pmid": "30213882",
+      "endpoint": "mean 24-hour glucose on simultaneous separate pumps",
+      "locator": "abstract",
+      "source_sha256": "a3576d970425123dd5efd9bb3fc1b3901f422dab665d9a70a751dd208a8ac717",
+      "index_drug": "human insulin",
+      "measured_entity": "physiologic_response",
+      "population": "第一型糖尿病患者住院 24 小時",
+      "limits": "regular human insulin 與 pramlintide 分開幫浦給藥，lispro 只在穩定期。"
+    },
+    {
+      "pair": [
+        "human insulin",
+        "recombinant human hyaluronidase"
+      ],
+      "pmid": "19459762",
+      "endpoint": "subcutaneous human insulin time to peak, peak and interval exposure with rHuPH20",
+      "locator": "abstract",
+      "source_sha256": "5fcdf8d4379bcbb5fd8cbbcdf7d4cfa5bca2d96840374e1024b0d2761877de57",
+      "index_drug": "human insulin",
+      "measured_entity": "parent",
+      "population": "26 名健康男性分屬兩隊列",
+      "limits": "分時段 AUC，兩隊列的 rHuPH20 劑量不同。"
+    },
+    {
+      "pair": [
+        "insulin lispro",
+        "recombinant human hyaluronidase"
+      ],
+      "pmid": "19459762",
+      "endpoint": "subcutaneous insulin lispro time to peak, peak and interval exposure with rHuPH20",
+      "locator": "abstract",
+      "source_sha256": "5fcdf8d4379bcbb5fd8cbbcdf7d4cfa5bca2d96840374e1024b0d2761877de57",
+      "index_drug": "insulin lispro",
+      "measured_entity": "parent",
+      "population": "26 名健康男性分屬兩隊列",
+      "limits": "分時段 AUC，兩隊列的 rHuPH20 劑量不同。"
+    },
+    {
+      "pair": [
+        "hydroxyzine",
+        "palonosetron"
+      ],
+      "pmid": "27712113",
+      "endpoint": "objective withdrawal score at 15 minutes after naloxone challenge",
+      "locator": "abstract",
+      "source_sha256": "668fa37ab1f2a3ad639b9c8226b6e9847cff30b52c7e154c7b9e494b59d078e0",
+      "index_drug": "palonosetron",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "morphine",
+        "naloxone"
+      ],
+      "population": "十名健康男性",
+      "limits": "限急性誘發試驗，未報單用與合用的直接比較 P 值。"
+    },
+    {
+      "pair": [
+        "palonosetron",
+        "rocuronium"
+      ],
+      "pmid": "28040235",
+      "endpoint": "withdrawal movement during rocuronium injection after pretreatment",
+      "locator": "abstract",
+      "source_sha256": "ce6972c543b93bf2c2671f6ef515bc338d61cd02af8d6eb70f39e7da7a18a891",
+      "index_drug": "rocuronium",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "thiopental sodium"
+      ],
+      "population": "120 名受試者三臂隨機試驗",
+      "limits": "僅限退縮動作。疼痛分級描述和數字不符。"
+    }
+  ]
+}

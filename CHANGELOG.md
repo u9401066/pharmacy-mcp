@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 17 pairs and 14 studies. Separate cohorts, formulations and routes for potassium chloride, insulin, tiotropium, nicorandil and palonosetron. Exclude incomplete or flagged PubMed pages before packing and retain explicit replacement IDs.
 - Add 11 study pairs and 15 papers. Link exact Results paragraphs, preserve two new unresolved signals, separate reviewed pairs within each PMID and chain repeat TFDA timeouts.
 - Add 14 study pairs and two follow-up observations. Retain the nitrate dispute and distinguish repeated cycles from patients. Replay three TFDA timeouts separately from captured inserts.
 - Add six study pairs for imatinib mesylate, tamsulosin HCl and oxytocin. Withhold the simvastatin signal and preserve both original tables. Pool verified searches by PMID and separate changed records before review.

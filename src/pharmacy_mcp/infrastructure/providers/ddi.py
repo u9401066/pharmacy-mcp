@@ -160,6 +160,22 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     )
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
+    if any(s.get("pmid") == "6101508" for s in findings):
+        warnings.append(
+            "靜脈氯化鉀負荷研究中，propranolol 九人和 epinephrine 五人為不同實驗。不可借用對照值或套用口服緩釋錠。"
+        )
+    if any(s.get("pmid") == "15772515" for s in findings):
+        warnings.append(
+            "前臂血流試驗共 24 人，三個夥伴來自同一研究。動脈內 nicorandil 的局部反應不能推論口服療效。"
+        )
+    if any(s.get("pmid") == "19459762" for s in findings):
+        warnings.append(
+            "兩個隊列共 26 人。普通人類胰島素與 lispro 搭配不同劑量的 rHuPH20，早晚時段 AUC 不能當作總暴露。"
+        )
+    if any(s.get("pmid") == "28040235" for s in findings):
+        warnings.append(
+            "僅比較 rocuronium 注射後的退縮動作。疼痛分級文字與數字不符，不推論主觀疼痛或藥物戒斷。"
+        )
     if any(s.get("pmid") == "22448810" for s in findings):
         warnings.append(
             "摘要與正文對胃內 pH 的數值順序相反，保留兩處紀錄，不能推定較佳給藥方式。"

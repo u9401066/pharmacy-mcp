@@ -1,0 +1,224 @@
+{
+  "patch_sha256": "f3df6cdbfe98d907c55c8d75b861d449af5f5b447d9ce6c878ade7795e02d0c5",
+  "snapshot": "eaa4ad283452096b65daf44dc88a08732fce5984b393b769e814c43860852a34",
+  "records": {
+    "A04A-2": {
+      "name": "PALONOSETRON",
+      "code": "BC24785221",
+      "ingredient": "PALONOSETRON (AS HYDROCHLORIDE) .05 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第024785號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A04A-2",
+        "code": "BC24785221",
+        "permit": "衛署藥輸字第024785號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024785號",
+        "observed": "2027-01-01T00:25:00.960434+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "99e9321a6280e12c150da566d816ffb04d0500b9b58cc446868d61b7ef027c98"
+      }
+    },
+    "A10A-1": {
+      "name": "HUMAN INSULIN",
+      "code": "K000739299",
+      "ingredient": "INSULIN MONOCOMPONENT， HUMAN 100 IU/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署菌疫輸字第000739號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A10A-1",
+        "code": "K000739299",
+        "permit": "衛署菌疫輸字第000739號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000739號",
+        "observed": "2027-01-01T00:25:50.798124+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "d628fe89e39e63dd5db24e9459e122a3e6b9ca2ce35ea7dbef0a7ade86c52462"
+      }
+    },
+    "A12B-1": {
+      "name": "POTASSIUM CHLORIDE",
+      "code": "AC60560100",
+      "ingredient": "POTASSIUM CHLORIDE 750 MG",
+      "form": "持續性藥效膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥製字第060560號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A12B-1",
+        "code": "AC60560100",
+        "permit": "衛部藥製字第060560號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第060560號",
+        "observed": "2027-01-01T00:22:46.392881+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "f8373c8db9759f23c69f15c686679ad9e3eab18cef4225f39268b017b3ade834"
+      }
+    },
+    "B05X-3": {
+      "name": "POTASSIUM CHLORIDE",
+      "code": "AC24751221",
+      "ingredient": "POTASSIUM CHLORIDE 150 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第024751號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "B05X-3",
+        "code": "AC24751221",
+        "permit": "衛署藥製字第024751號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024751號",
+        "observed": "2027-01-01T00:23:18.422326+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "1bbeca13fc22a7791219391b5de8305143493613dadeb2b4b978db7bbe8c4e84"
+      }
+    },
+    "C01C-3": {
+      "name": "EPINEPHRINE",
+      "code": "AC00480209",
+      "ingredient": "EPINEPHRINE (=ADRENALIN=EPIRENAMINE) 1 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥製字第000480號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第000480號",
+          "sha256": "21871a16bb162074240aaca1afaf59054ba1898ec3e29bdad9cc50ad63269105",
+          "observed": "2026-12-31T17:29:07.174777+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC000480%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "propranolol"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "97148cb1ff49d8609c7ee9dca13348e12ae8cf61f90cf5d8c26336e25bceb00a",
+            "3": "a063a6265c25caf7f4cdbbfc7126231852f5c0bd3cc52700362f413749d65b99",
+            "7": "cb86afdbdd330924fc34cc0fe9aca99f0ca7291aa5e4167807bff6a38cf05adc",
+            "11": "853132d27df36f39e6538f5c4b1315aa8a772d27339210efc6abf8fa7d80b437"
+          },
+          "hits": [
+            "propranolol"
+          ]
+        }
+      ]
+    },
+    "C01D-1": {
+      "name": "NICORANDIL",
+      "code": "BC20991100",
+      "ingredient": "NICORANDIL 5 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第020991號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "C01D-1",
+        "code": "BC20991100",
+        "permit": "衛署藥輸字第020991號",
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f9bd5520-f1ed-412f-be17-54880158417b?c=2",
+        "observed": "2027-01-01T00:23:12.947128+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "d918ba4986d38bb75ef61ca3abbcfc4ecc6cd752f64c40f029f69398e6e25a61"
+      }
+    },
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "code": "AB091021G0",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009102號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009102號",
+          "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+          "observed": "2026-12-31T15:58:31.615397+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009102%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "epinephrine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "da871c217bdb52f3156eb93a916451640087907bc754d6134d7c25bc9d772a05",
+            "3": "2c0c688cf5501a698a3defe2049f0f2eeddba43bd59ab5329761fb285f3970c5",
+            "7": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+            "11": "6460dbb0357e210130795c8e8408e7a786593c4208ad9fbf490e6aab2b2b155a"
+          },
+          "hits": [
+            "epinephrine"
+          ]
+        }
+      ]
+    },
+    "R03B-1": {
+      "name": "IPRATROPIUM BROMIDE",
+      "code": "AB43943412",
+      "ingredient": "IPRATROPIUM BROMIDE .25 MG/ML",
+      "form": "吸入用液劑",
+      "identity": "review",
+      "permit": "衛署藥製字第043943號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043943號",
+          "sha256": "a80af6982f0329cbed1d0462c8f4afe2296e5647dd29fb5872c7f87d580090f8",
+          "observed": "2026-12-31T17:44:04.437887+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043943%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "94c26e1d3ea5098ff4fed8d67f95f42c7fb958e575d6ef43948834fc64ec4bb4",
+            "3": "4ac89bec5a7914c208ffce2f3429210e71cd0324cb477f4582ce5e15936c4bc6",
+            "7": "43135ca56a269479e67360c0e5780b13e3d7a88d33fe8de84bf2e575792c22f0",
+            "11": "5a5556e1b6671e404cdae33f5b6d7f63b708c4bfcc3f25b1cbf576693b0667f3"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "R03B-3": {
+      "name": "TIOTROPIUM",
+      "code": "BC25033161",
+      "ingredient": "TIOTROPIUM 5 MCG/DOSE",
+      "form": "口腔吸入劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025033號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "R03B-3",
+        "code": "BC25033161",
+        "permit": "衛署藥輸字第025033號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025033號",
+        "observed": "2027-01-01T00:24:28.874261+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "d21ecf6ff3431946e14cc96a51634028e9707dfa440cc646c63b04a6a0bb30ab"
+      }
+    }
+  }
+}

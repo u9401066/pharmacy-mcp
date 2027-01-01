@@ -1,0 +1,737 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s23",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s23-potassium-chloride": {
+      "query": "\"potassium chloride\"[tiab] AND (aldosterone[tiab] OR kaliuresis[tiab] OR hyperkalaemia[tiab] OR hyperkalemia[tiab]) AND (propranolol[tiab] OR atenolol[tiab] OR metoprolol[tiab] OR losartan[tiab] OR indomethacin[tiab] OR lisinopril[tiab] OR furosemide[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "8242249",
+        "37382933",
+        "8498392",
+        "3883934",
+        "6101508",
+        "12790384",
+        "10445349",
+        "34341",
+        "6379486",
+        "1166859",
+        "7146310",
+        "26983216",
+        "7404582",
+        "2450456",
+        "1739077",
+        "4002013",
+        "41288308",
+        "19002009"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "s23-nicorandil": {
+      "query": "nicorandil[tiab] AND (glibenclamide[tiab] OR glimepiride[tiab] OR aminophylline[tiab] OR theophylline[tiab] OR glyburide[tiab]) AND (coronary[tiab] OR dilation[tiab] OR forearm[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "11804989",
+        "8968344",
+        "15901241",
+        "10848537",
+        "12574175",
+        "11026640",
+        "15772515"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s23-tiotropium": {
+      "query": "tiotropium[ti] AND (ipratropium[ti] OR salbutamol[ti] OR albuterol[ti] OR formoterol[ti]) AND (crossover[tiab] OR cross-over[tiab]) AND (additional[tiab] OR add-on[tiab] OR additive[tiab] OR combined[tiab]) AND (FEV1[tiab] OR bronchodilation[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "20580216",
+        "23875741",
+        "14643169",
+        "16537846",
+        "16055868",
+        "20418370"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s23-tiotropium-olodaterol": {
+      "query": "tiotropium[ti] AND olodaterol[ti] AND (monocomponent*[tiab] OR alone[tiab] OR monotherap*[tiab]) AND (bronchodilation[tiab] OR FEV1[tiab]) AND (cross-over[tiab] OR crossover[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 15,
+      "pmids": [
+        "30655277",
+        "25956072",
+        "32026389",
+        "26404912"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s23-tiotropium-salmeterol": {
+      "query": "tiotropium[ti] AND (salmeterol[ti] OR indacaterol[ti] OR arformoterol[ti]) AND (combination[tiab] OR combined[tiab]) AND (monotherap*[tiab] OR alone[tiab] OR crossover[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 15,
+      "pmids": [
+        "19208459",
+        "20303247",
+        "25445929",
+        "17867631",
+        "21975275",
+        "22040533",
+        "15588043",
+        "17310045",
+        "24708031",
+        "29317812",
+        "29138547",
+        "20920142",
+        "15766465",
+        "19080533",
+        "18245142"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "s23-insulin-human": {
+      "query": "\"human insulin\"[tiab] AND (hyaluronidase[tiab] OR aprotinin[tiab] OR heparin[tiab] OR phenol[tiab]) AND (absorption[tiab] OR kinetics[tiab] OR bioavailability[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "8976561",
+        "9034217",
+        "9353376",
+        "28472911",
+        "2454647",
+        "8590022",
+        "22920800",
+        "22136324"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s23-human-insulin-pk": {
+      "query": "\"regular human insulin\"[tiab] AND (pramlintide[tiab] OR hyaluronidase[tiab] OR heparin[tiab] OR absorption[ti]) AND (pharmacokinetic*[tiab] OR pharmacodynam*[tiab] OR clamp[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 15,
+      "pmids": [
+        "19459762",
+        "21303633",
+        "30213882",
+        "21273493",
+        "22920800",
+        "10480516",
+        "22136324"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s23-palonosetron": {
+      "query": "palonosetron[ti] AND (tramadol[tiab] OR morphine[tiab] OR fentanyl[tiab] OR rocuronium[tiab] OR propofol[tiab]) AND (analgesic[tiab] OR withdrawal[tiab] OR injection pain[tiab] OR consumption[tiab]) AND placebo[tiab] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "29758039",
+        "27712113"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s23-palonosetron-pain": {
+      "query": "palonosetron[tiab] AND (propofol[ti] OR rocuronium[ti] OR sufentanil[ti] OR tramadol[ti]) AND (pain[tiab] OR cough[tiab] OR injection[tiab] OR withdrawal[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 15,
+      "pmids": [
+        "31856760",
+        "28040235"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s23-tiotropium-rescue-fixed": {
+      "query": "tiotropium[tiab] AND (ipratropium[tiab] OR albuterol[tiab] OR salbutamol[tiab] OR fenoterol[tiab]) AND (additional[tiab] OR additive[tiab] OR \"add-on\"[tiab] OR increment*[tiab] OR supplemental[tiab]) AND (FEV1[tiab] OR bronchodilation[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 15,
+      "pmids": [
+        "23593932",
+        "16916333",
+        "12608440",
+        "19537837",
+        "30166326",
+        "16537846",
+        "15338802",
+        "17056241",
+        "14979498",
+        "19038356",
+        "17890476",
+        "16914336",
+        "21482091",
+        "16055868",
+        "15764761"
+      ],
+      "total": 16,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6101508": {
+      "pmid": "6101508",
+      "title": "Adrenergic modulation of extrarenal potassium disposal.",
+      "year": "1980",
+      "doi": "10.1056/NEJM198002213020803",
+      "abstract_sha256": "519aaf97adb9c35b76d4adc2b245a40884de0bafebdabc8adabe7e81b666a869"
+    },
+    "1739077": {
+      "pmid": "1739077",
+      "title": "Potassium homeostasis with indomethacin therapy in normal subjects.",
+      "year": "1992",
+      "doi": "10.1016/s0272-6386(12)70197-x",
+      "abstract_sha256": "38cc7fcec9e3c0e4024364d09a6ba9334d8e8d7949e073ad00c60a6db3b35420"
+    },
+    "15772515": {
+      "pmid": "15772515",
+      "title": "The nicorandil-induced vasodilation in humans is inhibited by miconazole.",
+      "year": "2005",
+      "doi": "10.1097/01.fjc.0000155382.06799.20",
+      "abstract_sha256": "f3fefc013ec4de8557351efaeae54bfa439f9b61328ba491228112676375680d"
+    },
+    "14643169": {
+      "pmid": "14643169",
+      "title": "The pharmacodynamic effects of single inhaled doses of formoterol, tiotropium and their combination in patients with COPD.",
+      "year": "2004",
+      "doi": "10.1016/j.pupt.2003.09.001",
+      "abstract_sha256": "89446e6630bbbfbefa74a4e62770b4a2d9b366be826d9a586eeafeebb6ae65d7"
+    },
+    "25956072": {
+      "pmid": "25956072",
+      "title": "The 24-h lung-function profile of once-daily tiotropium and olodaterol fixed-dose combination in chronic obstructive pulmonary disease.",
+      "year": "2015",
+      "doi": "10.1016/j.pupt.2015.04.002",
+      "abstract_sha256": "e14dc08c41fbb4d57a596125b3bc9156b94461557d4a29be462820eee3ec55d0"
+    },
+    "20303247": {
+      "pmid": "20303247",
+      "title": "Combining tiotropium and salmeterol in COPD: Effects on airflow obstruction and symptoms.",
+      "year": "2010",
+      "doi": "10.1016/j.rmed.2010.02.017",
+      "abstract_sha256": "b86de9db1a8b1ea6d372186f600ee61a9e51f07680cbd63198d8cdde6414fe9a"
+    },
+    "2454647": {
+      "pmid": "2454647",
+      "title": "The influence of aprotinin on regional absorption of soluble human insulin.",
+      "year": "1988",
+      "doi": "10.1111/j.1365-2125.1988.tb03329.x",
+      "abstract_sha256": "760077d165e37fcf2a49589e4f5eb1a2cba916df0e3c02fbc4f04048af2bb99d",
+      "pmcid": "PMC1387807"
+    },
+    "30213882": {
+      "pmid": "30213882",
+      "title": "Control of Postprandial Hyperglycemia in Type 1 Diabetes by 24-Hour Fixed-Dose Coadministration of Pramlintide and Regular Human Insulin: A Randomized, Two-Way Crossover Study.",
+      "year": "2018",
+      "doi": "10.2337/dc18-1091",
+      "abstract_sha256": "a3576d970425123dd5efd9bb3fc1b3901f422dab665d9a70a751dd208a8ac717"
+    },
+    "19459762": {
+      "pmid": "19459762",
+      "title": "Accelerated pharmacokinetics and glucodynamics of prandial insulins injected with recombinant human hyaluronidase.",
+      "year": "2009",
+      "doi": "10.1089/dia.2009.0013",
+      "abstract_sha256": "5fcdf8d4379bcbb5fd8cbbcdf7d4cfa5bca2d96840374e1024b0d2761877de57"
+    },
+    "27712113": {
+      "pmid": "27712113",
+      "title": "Palonosetron and hydroxyzine pre-treatment reduces the objective signs of experimentally-induced acute opioid withdrawal in humans: a double-blinded, randomized, placebo-controlled crossover study.",
+      "year": "2017",
+      "doi": "10.1080/00952990.2016.1210614",
+      "abstract_sha256": "668fa37ab1f2a3ad639b9c8226b6e9847cff30b52c7e154c7b9e494b59d078e0",
+      "pmcid": "PMC5728104"
+    },
+    "28040235": {
+      "pmid": "28040235",
+      "title": "[The effect of palonosetron on rocuronium-induced withdrawal movement].",
+      "year": "2017",
+      "doi": "10.1016/j.bjan.2016.04.010",
+      "abstract_sha256": "ce6972c543b93bf2c2671f6ef515bc338d61cd02af8d6eb70f39e7da7a18a891"
+    },
+    "17890476": {
+      "pmid": "17890476",
+      "title": "Effects of short-acting bronchodilators added to maintenance tiotropium therapy.",
+      "year": "2007",
+      "doi": "10.1378/chest.06-3059",
+      "abstract_sha256": "25d50c9c5c77950ebf3c727fa93202259235fd78bf60f5a64a5a9d2d0868528e"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "propranolol",
+        "potassium chloride"
+      ],
+      "searches": [
+        "s23-potassium-chloride"
+      ],
+      "findings": [
+        {
+          "pmid": "6101508",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum potassium increment after intravenous load under beta blockade",
+          "direction": "increased",
+          "observation": "九名健康人靜脈給氯化鉀 0.5 mEq/kg，比較合用與未用 propranolol。血鉀升幅由 0.6±0.09 增至 0.9±0.05 mEq/L（平均±SEM）並延長，尿鉀排泄未減少。支持腎外處理改變。不能外推口服緩釋錠。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "load_meq_kg": 0.5,
+            "control_increment_meq_l": 0.6,
+            "with_increment_meq_l": 0.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "epinephrine",
+        "potassium chloride"
+      ],
+      "searches": [
+        "s23-potassium-chloride"
+      ],
+      "findings": [
+        {
+          "pmid": "6101508",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum potassium increment during separate concomitant epinephrine infusion",
+          "direction": "decreased",
+          "observation": "同篇另一實驗五人接受相同氯化鉀負荷並輸注 epinephrine。血鉀升幅減至 0.1±0.06 mEq/L，腎鉀排泄也減少，支持腎外處理增加。摘要未另列此五人的對照值，不借用九人組。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "with_increment_meq_l": 0.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "potassium chloride"
+      ],
+      "searches": [
+        "s23-potassium-chloride"
+      ],
+      "findings": [
+        {
+          "pmid": "1739077",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "baseline potassium versus maximal increment and urinary excretion during acute loading",
+          "direction": "mixed",
+          "observation": "13 名年輕健康人，口服 indomethacin 25 mg 每日三次四天前後，氯化鉀輸注 50 分鐘，追蹤 180 分鐘。處理後基準血鉀較高（3.83 對 3.68 mmol/L，P<0.01），最大增量 0.86 對 0.82 mmol/L，三小時尿鉀排泄未受影響。基準差異和負荷反應分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 13.0,
+            "baseline_control": 3.68,
+            "baseline_with": 3.83,
+            "increment_control": 0.82,
+            "increment_with": 0.86
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glyburide",
+        "nicorandil"
+      ],
+      "searches": [
+        "s23-nicorandil"
+      ],
+      "findings": [
+        {
+          "pmid": "15772515",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "local forearm blood flow response to intra-arterial nicorandil during glibenclamide challenge",
+          "direction": "decreased",
+          "observation": "同一前臂血流研究共 24 名健康男性，動脈內輸注 nicorandil，合用 glibenclamide 後血流反應由 160.9% 降為 90.2%，P<0.01。支持ATP 敏感鉀通道可能參與，不代表全身藥動交互作用。摘要未列各臂人數。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 24.0,
+            "alone_pct": 160.9,
+            "with_pct": 90.2,
+            "p_upper_bound": 0.01
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "miconazole",
+        "nicorandil"
+      ],
+      "searches": [
+        "s23-nicorandil"
+      ],
+      "findings": [
+        {
+          "pmid": "15772515",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "local forearm blood flow response to intra-arterial nicorandil during miconazole challenge",
+          "direction": "decreased",
+          "observation": "同一前臂血流研究共 24 名健康男性，動脈內輸注 nicorandil，合用 miconazole 後血流反應由 160.9% 降為 66.1%，P<0.001。支持細胞色素 P450 相關途徑可能參與，不代表全身藥動交互作用。摘要未列各臂人數。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 24.0,
+            "alone_pct": 160.9,
+            "with_pct": 66.1,
+            "p_upper_bound": 0.001
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "nicorandil"
+      ],
+      "searches": [
+        "s23-nicorandil"
+      ],
+      "findings": [
+        {
+          "pmid": "15772515",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "local forearm blood flow response to intra-arterial nicorandil during cyclooxygenase inhibition",
+          "direction": "no_significant_change",
+          "observation": "同一前臂血流研究共 24 名健康男性，動脈內輸注 nicorandil，加入環氧化酶抑制劑 indomethacin 未見血流反應改變。未報此臂人數與效應量，不能據此排除其他血管床效應。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "formoterol",
+        "tiotropium"
+      ],
+      "searches": [
+        "s23-tiotropium"
+      ],
+      "findings": [
+        {
+          "pmid": "14643169",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "onset of bronchodilation and persistence at 24 hours in single-dose crossover",
+          "direction": "mixed",
+          "observation": "20 名穩定 COPD 門診患者，隨機雙盲雙模擬交叉吸入，單次 formoterol 12 μg、tiotropium 18 μg 或兩者合用。含 formoterol 的兩組較單用 tiotropium 起效快。24 小時時合用及單用 tiotropium 的 FEV1 仍高於各自給藥前。與基準比較不能證明合用較佳。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "formoterol_ug": 12.0,
+            "tiotropium_ug": 18.0,
+            "hours": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "olodaterol",
+        "tiotropium"
+      ],
+      "searches": [
+        "s23-tiotropium-olodaterol"
+      ],
+      "findings": [
+        {
+          "pmid": "25956072",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "twenty-four-hour FEV1 AUC response on fixed dose inhaler compared to each component",
+          "direction": "increased",
+          "observation": "NCT01559116，COPD 隨機雙盲不完全交叉，每人接受六種處理中的四種，各六週。Respimat 吸入 tiotropium/olodaterol 5/5 μg 固定複方，24 小時 FEV1 AUC 反應較安慰劑高 0.280 L，較單用 olodaterol 5 μg 高 0.115 L，較單用 tiotropium 5 μg 高 0.110 L，均 P<0.0001。不同於 2.5 μg 對照。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 6.0,
+            "delta_placebo_l": 0.28,
+            "delta_olodaterol_l": 0.115,
+            "delta_tiotropium_l": 0.11
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "salmeterol",
+        "tiotropium"
+      ],
+      "searches": [
+        "s23-tiotropium-salmeterol"
+      ],
+      "findings": [
+        {
+          "pmid": "20303247",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "twenty-four-hour spirometry comparing combined and single agents",
+          "direction": "increased",
+          "observation": "95 名 COPD 患者，雙盲隨機四期交叉，每期六週。tiotropium 18 μg 合用 salmeterol 50 μg 每日一次，24 小時平均 FEV1 分別比單用 tiotropium 或 salmeterol 高 72 與 97 mL。改為 salmeterol 每日兩次的夜間差 73 mL，日間差 12 mL 未達顯著，後者為不同頻率的比較。",
+          "pathways": [],
+          "measurements": {
+            "n": 95.0,
+            "weeks": 6.0,
+            "versus_tiotropium_ml": 72.0,
+            "versus_salmeterol_ml": 97.0,
+            "night_frequency_delta_ml": 73.0,
+            "day_frequency_delta_ml": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aprotinin",
+        "human insulin"
+      ],
+      "searches": [
+        "s23-insulin-human"
+      ],
+      "findings": [
+        {
+          "pmid": "2454647",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "early immunoreactive insulin after subcutaneous thigh injection",
+          "direction": "increased",
+          "observation": "健康受試者合併 somatostatin 抑制內源性分泌，追蹤六小時。大腿皮下注射可溶性人類胰島素 6 U，混入 aprotinin 相對相同部位單用，第 10 及 20 分鐘免疫反應性胰島素較高，分別 P<0.001、P<0.05。作者提出局部充血機制。另有腹壁注射對照，不能混用。",
+          "pathways": [],
+          "measurements": {
+            "insulin_units": 6.0,
+            "sampling_h": 6.0,
+            "early_min": 10.0,
+            "second_min": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pramlintide",
+        "human insulin"
+      ],
+      "searches": [
+        "s23-human-insulin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "30213882",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "mean 24-hour glucose on simultaneous separate pumps",
+          "direction": "decreased",
+          "observation": "第一型糖尿病患者住院隨機單盲交叉，regular human insulin 搭配 pramlintide 每單位胰島素 9 μg 或安慰劑，使用兩台幫浦，兩期餐點與胰島素劑量相同。連續監測平均血糖為 8.5 對 9.7 mmol/L，P=0.012，前組腸胃副作用較多。lispro 僅用於穩定期，不套用混合製劑。",
+          "pathways": [],
+          "measurements": {
+            "hours": 24.0,
+            "combination_mmol_l": 8.5,
+            "control_mmol_l": 9.7,
+            "p": 0.012
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "recombinant human hyaluronidase",
+        "human insulin"
+      ],
+      "searches": [
+        "s23-human-insulin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "19459762",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "subcutaneous human insulin time to peak, peak and interval exposure with rHuPH20",
+          "direction": "mixed",
+          "observation": "健康男性共 26 人，兩隊列內隨機交叉，皮下 human insulin 20 U 單用或合併重組人類透明質酸酶 rHuPH20 240 U，六小時正常血糖鉗夾。合用時達峰時間縮短 58%，峰值增加 142%，0–2 小時暴露增加 211%，4–6 小時減少 48%。分時窗結果不能當總暴露，26 人為整體分母。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 26.0,
+            "insulin_units": 20.0,
+            "rhuph20_units": 240.0,
+            "tmax_decrease_pct": 58.0,
+            "cmax_increase_pct": 142.0,
+            "early_auc_increase_pct": 211.0,
+            "late_auc_decrease_pct": 48.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "recombinant human hyaluronidase",
+        "insulin lispro"
+      ],
+      "searches": [
+        "s23-human-insulin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "19459762",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "subcutaneous insulin lispro time to peak, peak and interval exposure with rHuPH20",
+          "direction": "mixed",
+          "observation": "健康男性共 26 人，兩隊列內隨機交叉，皮下 insulin lispro 20 U 單用或合併重組人類透明質酸酶 rHuPH20 300 U，六小時正常血糖鉗夾。合用時達峰時間縮短 51%，峰值增加 90%，0–2 小時暴露增加 85%，4–6 小時減少 41%。分時窗結果不能當總暴露，26 人為整體分母。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 26.0,
+            "insulin_units": 20.0,
+            "rhuph20_units": 300.0,
+            "tmax_decrease_pct": 51.0,
+            "cmax_increase_pct": 90.0,
+            "early_auc_increase_pct": 85.0,
+            "late_auc_decrease_pct": 41.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydroxyzine",
+        "palonosetron"
+      ],
+      "searches": [
+        "s23-palonosetron"
+      ],
+      "findings": [
+        {
+          "pmid": "27712113",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "objective withdrawal score at 15 minutes after naloxone challenge",
+          "direction": "decreased",
+          "observation": "十名健康男性雙盲安慰劑對照交叉試驗，靜脈 palonosetron 單用、另加口服 hydroxyzine 或安慰劑預處理，均有 morphine 和 naloxone 背景。誘發後 15 分鐘客觀量表依序為 1.5、0.2、3.7。限實驗性急性模式，未列兩併用成分直接比較的 P 值，不推論日常治療。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "postchallenge_min": 15.0,
+            "alone": 1.5,
+            "combined": 0.2,
+            "placebo": 3.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "palonosetron",
+        "rocuronium"
+      ],
+      "searches": [
+        "s23-palonosetron-pain"
+      ],
+      "findings": [
+        {
+          "pmid": "28040235",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "withdrawal movement during rocuronium injection after pretreatment",
+          "direction": "decreased",
+          "observation": "120 人隨機三臂，靜脈阻斷下給 palonosetron 0.075 mg、lidocaine 20 mg 或生理食鹽水，thiopental 誘導後給 rocuronium。雙盲評估退縮動作發生率依序 38%、50%、75%，palonosetron 對生理食鹽水 P=0.006。摘要另述無痛至輕痛比例的方向與數字不符，該終點待核。退縮動作不能直接當主觀疼痛。",
+          "pathways": [],
+          "measurements": {
+            "n": 120.0,
+            "palonosetron_pct": 38.0,
+            "lidocaine_pct": 50.0,
+            "saline_pct": 75.0,
+            "p": 0.006
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "tiotropium"
+      ],
+      "searches": [
+        "s23-tiotropium-rescue-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "17890476",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "peak spirometric response after ipratropium bromide on maintenance tiotropium",
+          "direction": "increased",
+          "observation": "NCT00274066，60 名 COPD 患者經三週 tiotropium 後，於給藥後 2 及 8 小時另給短效支氣管擴張劑或安慰劑。ipratropium bromide 40 μg 較安慰劑六小時內峰值 FEV1 增量為 52 mL，FVC 增量 42 mL（未達顯著）。兩種短效藥分臂，不是同時合用。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 60.0,
+            "dose_ug": 40.0,
+            "peak_fev1_diff_ml": 52.0,
+            "peak_fvc_diff_ml": 42.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fenoterol",
+        "tiotropium"
+      ],
+      "searches": [
+        "s23-tiotropium-rescue-fixed"
+      ],
+      "findings": [
+        {
+          "pmid": "17890476",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "peak spirometric response after fenoterol on maintenance tiotropium",
+          "direction": "increased",
+          "observation": "NCT00274066，60 名 COPD 患者經三週 tiotropium 後，於給藥後 2 及 8 小時另給短效支氣管擴張劑或安慰劑。fenoterol 200 μg 較安慰劑六小時內峰值 FEV1 增量為 137 mL，FVC 增量 249 mL（達顯著）。兩種短效藥分臂，不是同時合用。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 60.0,
+            "dose_ug": 200.0,
+            "peak_fev1_diff_ml": 137.0,
+            "peak_fvc_diff_ml": 249.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

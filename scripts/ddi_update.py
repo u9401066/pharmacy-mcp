@@ -339,6 +339,73 @@ def search_file(cache: Path, code: str) -> Path:
     return cache / (code + ".json")
 
 
+def page_issue(page: dict) -> str | None:
+    """Check the requested first page, not the total size of the literature."""
+    limit = page["limit"]
+    total = page["total"]
+    if type(limit) is not int or not 1 <= limit <= 100 or not page["q"].strip():
+        raise ValueError("Invalid search")
+    if page["warnings"]:
+        return "query_warning"
+    if type(total) is not int or total < 0:
+        return "unknown_total"
+    ids = [str(item["pmid"]) for item in page["items"]]
+    if len(ids) != min(limit, total):
+        return "incomplete_page"
+    if len(set(ids)) != len(ids) or any(
+        not re.fullmatch("[1-9][0-9]{0,11}", pid) for pid in ids
+    ):
+        return "invalid_pmids"
+    return None
+
+
+def intake(
+    rows: list[dict], cache: Path, replacements: list[tuple[str, str]]
+) -> tuple[dict, list[dict]]:
+    """Partition search captures before review. Never repair a query silently."""
+    ready = {}
+    excluded = {}
+    plan = []
+    for row in rows:
+        code = row["id"]
+        if code in ready or code in excluded:
+            raise ValueError("Duplicate search id")
+        path = search_file(cache, code)
+        query = {k: row[k] for k in ("id", "q", "limit")}
+        if not path.exists():
+            excluded[code] = {**query, "reason": "missing_capture"}
+            continue
+        data = path.read_bytes()
+        page = json.loads(data)
+        if (row["q"], row["limit"]) != (page["q"], page["limit"]):
+            raise ValueError("Different query in cache")
+        digest = sha(data)
+        if issue := page_issue(page):
+            excluded[code] = {
+                **query,
+                "reason": issue,
+                "sha256": digest,
+                "observed": page["observed"],
+                "warnings": page["warnings"],
+                "returned": len(page["items"]),
+                "total": page["total"],
+            }
+        else:
+            ready[code] = digest
+            plan.append({**query, "name": code, "engine": "sdk"})
+    queries = {r["id"]: r["q"] for r in plan}
+    for old, new in replacements:
+        if (
+            old not in excluded
+            or new not in ready
+            or "replacement" in excluded[old]
+            or queries[new] == excluded[old]["q"]
+        ):
+            raise ValueError("Invalid search replacement")
+        excluded[old]["replacement"] = new
+    return {"engine": ENGINE, "ready": ready, "excluded": excluded}, plan
+
+
 async def collect(rows: list[dict], cache: Path) -> None:
     from importlib.metadata import version
 
@@ -552,9 +619,9 @@ def pack(
         for code in row["searches"]:
             if code not in results:
                 raw = json.loads(search_file(cache, code).read_text())
+                if issue := page_issue(raw):
+                    raise ValueError(f"Review search {code}: {issue}")
                 results[code] = {str(i["pmid"]): i for i in raw["items"]}
-                if not results[code] and (raw["total"] != 0 or raw["warnings"]):
-                    raise ValueError("Unconfirmed empty result")
                 searches[code] = {
                     "query": raw["q"],
                     "observed": raw["observed"],
@@ -563,7 +630,20 @@ def pack(
                     "total": raw["total"],
                     "warnings": raw["warnings"],
                 }
-            hits.update(results[code])
+            for pid, article in results[code].items():
+                prior = hits.setdefault(pid, article)
+                if prior is not article and any(
+                    prior.get(k) != article.get(k)
+                    for k in (
+                        "abstract",
+                        "title",
+                        "publication_types",
+                        "doi",
+                        "pmc_id",
+                        "year",
+                    )
+                ):
+                    raise ValueError(f"Conflicting PubMed captures for {pid}")
         for f in row["findings"]:
             pmid = f["pmid"]
             item = hits[pmid]
@@ -670,6 +750,22 @@ def main() -> None:
     c = sub.add_parser("collect")
     c.add_argument("plan", type=Path)
     c.add_argument("cache", type=Path)
+    intake_parser = sub.add_parser(
+        "intake", help="Partition SDK pages before preparing evidence"
+    )
+    intake_parser.add_argument("cache", type=Path)
+    intake_parser.add_argument("output", type=Path)
+    intake_parser.add_argument("plans", nargs="+", type=Path)
+    intake_parser.add_argument(
+        "--replace",
+        action="append",
+        nargs=2,
+        default=[],
+        metavar=("REJECTED_ID", "NEW_ID"),
+    )
+    intake_parser.add_argument(
+        "--ready", type=Path, help="Write accepted queries as an ATC capture plan"
+    )
     b = sub.add_parser("pack")
     b.add_argument("cache", type=Path)
     b.add_argument("review", type=Path)
@@ -695,6 +791,17 @@ def main() -> None:
         )
     elif args.command == "plan":
         write(args.output, plan(args.scope, args.since, args.limit, args.add_pairs))
+    elif args.command == "intake":
+        rows = [row for path in args.plans for row in json.loads(path.read_bytes())]
+        report, accepted = intake(rows, args.cache, args.replace)
+        if args.ready and (
+            args.ready.exists() or args.ready.resolve() == args.output.resolve()
+        ):
+            parser.error("Need a separate unused path for --ready")
+        write(args.output, report)
+        if args.ready:
+            write(args.ready, accepted)
+        print(len(accepted), "ready,", len(report["excluded"]), "excluded")
     elif args.command == "collect":
         asyncio.run(collect(json.loads(args.plan.read_text()), args.cache))
     else:

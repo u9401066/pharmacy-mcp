@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s22b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s23b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 908 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 925 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2250,3 +2250,59 @@ def test_s22_prose_requires_exact_unique_locator(tmp_path):
     source.write_text(template.format(section * 2))
     with pytest.raises(ValueError, match="ambiguous"):
         xml_hash(source, "12345", locator)
+
+
+def test_intake_and_pack_stop_on_warnings_partial_and_duplicate_pmids(tmp_path):
+    cli = runpy.run_path(str(SCRIPT))
+    query = {"id": "x", "q": "example", "limit": 2}
+    original = {
+        **query,
+        "total": 1,
+        "items": [{"pmid": "1"}],
+        "warnings": [],
+        "observed": "2027-01-01",
+    }
+    review = tmp_path / "review.jsonl"
+    review.write_text(json.dumps({"searches": ["x"], "findings": []}))
+    for change, reason in [
+        ({"warnings": ["unsupported field"]}, "query_warning"),
+        ({"total": 2}, "incomplete_page"),
+        ({"total": None}, "unknown_total"),
+        ({"total": 2, "items": [{"pmid": "1"}] * 2}, "invalid_pmids"),
+    ]:
+        (tmp_path / "x.json").write_text(json.dumps(original | change))
+        report, accepted = cli["intake"]([query], tmp_path, [])
+        assert not accepted and report["excluded"]["x"]["reason"] == reason
+        with pytest.raises(ValueError, match=reason):
+            cli["pack"](tmp_path, review, tmp_path / "no.json")
+    with pytest.raises(ValueError, match="Duplicate search"):
+        cli["intake"]([query, query], tmp_path, [])
+    with pytest.raises(ValueError, match="replacement"):
+        cli["intake"]([query], tmp_path, [("x", "x")])
+    (tmp_path / "x.json").write_text(json.dumps(original))
+    (tmp_path / "y.json").write_text(
+        json.dumps(original | {"items": [{"pmid": "1", "abstract": "changed"}]})
+    )
+    review.write_text(json.dumps({"searches": ["x", "y"], "findings": [{"pmid": "1"}]}))
+    with pytest.raises(ValueError, match="Conflicting PubMed"):
+        cli["pack"](tmp_path, review, tmp_path / "no.json")
+    assert not (tmp_path / "no.json").exists()
+
+
+def test_s23_separate_shared_cohorts_from_independent_experiments():
+    from pharmacy_mcp.infrastructure.providers.ddi import kinetic_warnings
+
+    for partner, n in [("propranolol", 9), ("epinephrine", 5)]:
+        page = lookup("potassium chloride", partner=partner)
+        study = page["claims"][0]["studies"][0]
+        assert study["pmid"] == "6101508" and study["measurements"]["n"] == n
+        assert "緩釋" in kinetic_warnings(page)[0]
+    for drug, units in [("human insulin", 240), ("insulin lispro", 300)]:
+        page = lookup(drug, partner="recombinant human hyaluronidase")
+        study = page["claims"][0]["studies"][0]
+        assert study["measurements"]["rhuph20_units"] == units
+        assert "26" in kinetic_warnings(page)[0]
+    assert (
+        "主觀疼痛" in kinetic_warnings(lookup("palonosetron", partner="rocuronium"))[0]
+    )
+    assert "前臂" in kinetic_warnings(lookup("miconazole", partner="nicorandil"))[0]

@@ -1,0 +1,872 @@
+{
+  "s23-megestrol": {
+    "id": "s23-megestrol",
+    "q": "\"megestrol acetate\"[tiab] AND (interaction*[ti] OR pharmacokinetic*[ti] OR metabolism[ti] OR clearance[ti]) AND (tamoxifen[tiab] OR aminoglutethimide[tiab] OR antiretroviral*[tiab] OR rifabutin[tiab] OR indinavir[tiab] OR efavirenz[tiab] OR zidovudine[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-megestrol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "ed821220953589ad97a220f6fb6f827d29c00b97bbbe629ac6adf442b3210f46",
+    "total": 2,
+    "pmids": [
+      "9371353",
+      "2249324"
+    ]
+  },
+  "s23-megestrol-cortisol": {
+    "id": "s23-megestrol-cortisol",
+    "q": "\"megestrol acetate\"[tiab] AND (cortisol[tiab] OR adrenal[tiab]) AND (stimulation[tiab] OR suppression test[tiab]) AND (cosyntropin[tiab] OR tetracosactide[tiab] OR dexamethasone[tiab] OR corticotropin[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-megestrol-cortisol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "8dd340b5c9f8664cc58b9df700f871bc0d168d5356411695544524d242d26fba",
+    "total": 5,
+    "pmids": [
+      "18775392",
+      "7741369",
+      "21850416",
+      "9140272",
+      "26463869"
+    ]
+  },
+  "s23-tiotropium": {
+    "id": "s23-tiotropium",
+    "q": "tiotropium[ti] AND (ipratropium[ti] OR salbutamol[ti] OR albuterol[ti] OR formoterol[ti]) AND (crossover[tiab] OR cross-over[tiab]) AND (additional[tiab] OR add-on[tiab] OR additive[tiab] OR combined[tiab]) AND (FEV1[tiab] OR bronchodilation[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-tiotropium",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f7fc37e6b5d83a9c9fd08ab720301662b747b598584a542103384fbb60597515",
+    "total": 6,
+    "pmids": [
+      "20580216",
+      "23875741",
+      "14643169",
+      "16537846",
+      "16055868",
+      "20418370"
+    ]
+  },
+  "s23-tiotropium-pk": {
+    "id": "s23-tiotropium-pk",
+    "q": "tiotropium[tiab] AND (cimetidine[tiab] OR digoxin[tiab] OR inhibitor*[tiab] OR olodaterol[tiab]) AND (pharmacokinetic*[ti] OR interaction*[ti] OR renal clearance[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-tiotropium-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "3266701b3792d5f4675ef4a86b046f8e8d161677fdc952fd576cdab1d30253a8",
+    "total": 3,
+    "pmids": [
+      "32916296",
+      "30876907",
+      "20962061"
+    ]
+  },
+  "s23-insulin-aspart": {
+    "id": "s23-insulin-aspart",
+    "q": "\"insulin aspart\"[tiab] AND (hyaluronidase[tiab] OR pramlintide[tiab] OR glucagon[tiab]) AND (admixture[tiab] OR coadministration[tiab] OR co-administration[tiab] OR coformulation[tiab] OR co-formulation[tiab] OR pharmacokinetic*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-insulin-aspart",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "b4f58e946552720d0150a2a17db7eb7dcb4e0ec20cebe87bc9a0a76b4a30f97e",
+    "total": 6,
+    "pmids": [
+      "24351176",
+      "36633505",
+      "35752730",
+      "39703112",
+      "32902125",
+      "38511103"
+    ]
+  },
+  "s23-insulin-human": {
+    "id": "s23-insulin-human",
+    "q": "\"human insulin\"[tiab] AND (hyaluronidase[tiab] OR aprotinin[tiab] OR heparin[tiab] OR phenol[tiab]) AND (absorption[tiab] OR kinetics[tiab] OR bioavailability[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-insulin-human",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "ae40e5d3f0bbea06acfb781aeea2682c9848adef64b0846e91c2087dab3ec7ef",
+    "total": 8,
+    "pmids": [
+      "8976561",
+      "9034217",
+      "9353376",
+      "28472911",
+      "2454647",
+      "8590022",
+      "22920800",
+      "22136324"
+    ]
+  },
+  "s23-insulin-glargine": {
+    "id": "s23-insulin-glargine",
+    "q": "\"insulin glargine\"[tiab] AND (dapagliflozin[ti] OR exenatide[ti] OR pramlintide[ti] OR empagliflozin[ti] OR semaglutide[ti] OR liraglutide[ti]) AND (glucagon[tiab] OR glycemic excursions[tiab] OR clamp[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab] OR cross-over[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-insulin-glargine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "3cd740b013ab7db87fdb4bbe79cf7372be4fe63365d63812ee6866cc826aeec9",
+    "total": 58,
+    "pmids": [
+      "28344112",
+      "32966971",
+      "31769496",
+      "34625598",
+      "31641522",
+      "24731672",
+      "29473704",
+      "21868779",
+      "31955491",
+      "26264399",
+      "22884767",
+      "32567433",
+      "28029018",
+      "28669463",
+      "32576561",
+      "27466218",
+      "29164973",
+      "42498959"
+    ]
+  },
+  "s23-clobetasol": {
+    "id": "s23-clobetasol",
+    "q": "\"clobetasol propionate\"[tiab] AND (penetration[tiab] OR absorption[tiab] OR permeation[tiab] OR blanching[tiab] OR vasoconstrictor[tiab]) AND (salicylic[tiab] OR urea[tiab] OR calcipotriol[tiab] OR propylene[tiab] OR tacrolimus[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-clobetasol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "e654dcd411e31ff364e6ea5016b7c8c4683dd6521fbf160eb5ad6bc9b299d55c",
+    "total": 3,
+    "pmids": [
+      "30582717",
+      "27306589",
+      "28260894"
+    ]
+  },
+  "s23-dantrolene": {
+    "id": "s23-dantrolene",
+    "q": "dantrolene[tiab] AND (vecuronium[tiab] OR rocuronium[tiab] OR pancuronium[tiab] OR atracurium[tiab] OR tubocurarine[tiab] OR verapamil[tiab]) AND (blockade[tiab] OR relaxant[tiab] OR depression[tiab] OR twitch[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-dantrolene",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "ce76b6af749255dba8de0f389d9f26a5adf7b5017bd8864625725dd39e014fa5",
+    "total": 13,
+    "pmids": [
+      "2612062",
+      "11758332",
+      "7874895",
+      "19462806",
+      "42218780",
+      "2729540",
+      "26437561",
+      "3402020",
+      "8189626",
+      "7901438",
+      "3993899",
+      "2858994",
+      "7103032"
+    ]
+  },
+  "s23-potassium-chloride": {
+    "id": "s23-potassium-chloride",
+    "q": "\"potassium chloride\"[tiab] AND (aldosterone[tiab] OR kaliuresis[tiab] OR hyperkalaemia[tiab] OR hyperkalemia[tiab]) AND (propranolol[tiab] OR atenolol[tiab] OR metoprolol[tiab] OR losartan[tiab] OR indomethacin[tiab] OR lisinopril[tiab] OR furosemide[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-potassium-chloride",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "984697a6bd7a3a81e89068f29540729f474d2a33f9d393b21d4d8cc33c0d4976",
+    "total": 21,
+    "pmids": [
+      "8242249",
+      "37382933",
+      "8498392",
+      "3883934",
+      "6101508",
+      "12790384",
+      "10445349",
+      "34341",
+      "6379486",
+      "1166859",
+      "7146310",
+      "26983216",
+      "7404582",
+      "2450456",
+      "1739077",
+      "4002013",
+      "41288308",
+      "19002009"
+    ]
+  },
+  "s23-potassium-chloride-gi": {
+    "id": "s23-potassium-chloride-gi",
+    "q": "\"potassium chloride\"[tiab] AND (glycopyrrolate[tiab] OR anticholinergic[tiab] OR atropine[tiab] OR glycopyrronium[tiab]) AND (ulcer*[tiab] OR endoscop*[tiab] OR gastric[tiab] OR gastrointestinal[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-potassium-chloride-gi",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f14c49fef67116fc430703aad588280cac7e489cdbfdb47fff0e2832a40ad404",
+    "total": 9,
+    "pmids": [
+      "6734038",
+      "3698061",
+      "6747020",
+      "25046841",
+      "6690174",
+      "33068044",
+      "6127542",
+      "3891194",
+      "37631286"
+    ]
+  },
+  "s23-thiamine": {
+    "id": "s23-thiamine",
+    "q": "thiamin*[ti] AND (excretion[tiab] OR clearance[tiab] OR urinary[tiab] OR blood levels[tiab]) AND (frusemide[tiab] OR furosemide[tiab] OR spironolactone[tiab] OR metformin[tiab] OR diuretics[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-thiamine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "35b1f9f2a09dfa8075588b1ea2e4a4ee80f3e7cd18549ee74f67f7b92a574b8f",
+    "total": 14,
+    "pmids": [
+      "41872295",
+      "16412860",
+      "18516403",
+      "10482307",
+      "33037045",
+      "26923517",
+      "36437201",
+      "7733128",
+      "10482308",
+      "1867241",
+      "15195837",
+      "10842416",
+      "13064258",
+      "21066673"
+    ]
+  },
+  "s23-thiamine-transport": {
+    "id": "s23-thiamine-transport",
+    "q": "thiamin*[tiab] AND (fedratinib[tiab] OR trimethoprim[tiab] OR metformin[tiab] OR amprolium[tiab]) AND (drug interaction*[tiab] OR kinetics[tiab] OR transporter*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-thiamine-transport",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "ab45b7118b2f13fef37dd1ae5daf4bf82efda5777581e58e57346117a4040b10",
+    "total": 27,
+    "pmids": [
+      "39738067",
+      "16889681",
+      "30138624",
+      "31764942",
+      "28878400",
+      "33008889",
+      "37151050",
+      "38305087",
+      "22387857",
+      "27803021",
+      "37562957",
+      "30544975",
+      "40243602",
+      "25063672",
+      "25970282",
+      "18201975",
+      "41743550",
+      "39358356"
+    ]
+  },
+  "s23-pyridoxine": {
+    "id": "s23-pyridoxine",
+    "q": "pyridoxine[ti] AND (carbidopa[tiab] OR L-dopa[tiab] OR levodopa[tiab] OR phenytoin[tiab] OR cycloserine[tiab] OR penicillamine[tiab]) AND humans[mh] AND (concentration*[tiab] OR absorption[tiab] OR antagonis*[tiab] OR interaction*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-pyridoxine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2379a48c688668104ca21ef916c8032dd6196aa0a765a40bfe0d986871884470",
+    "total": 10,
+    "pmids": [
+      "263321",
+      "1167634",
+      "1117978",
+      "2269609",
+      "5171069",
+      "18353902",
+      "4827061",
+      "972198",
+      "55569",
+      "4784941"
+    ]
+  },
+  "s23-acitretin": {
+    "id": "s23-acitretin",
+    "q": "acitretin[ti] AND (contraceptive*[tiab] OR ethinyl*[tiab] OR alcohol[tiab] OR ethanol[tiab] OR etretinate[tiab] OR phenytoin[tiab] OR methotrexate[tiab] OR digoxin[tiab]) AND (plasma[tiab] OR pharmacokinetic*[tiab] OR formation[tiab] OR concentration*[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-acitretin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "23c54a3b720c4e7c96b5e4f32dc5ef4185e09e420e540fd228041426c23f979a",
+    "total": 25,
+    "pmids": [
+      "2971692",
+      "8491984",
+      "8234165",
+      "8073811",
+      "1828865",
+      "2139439",
+      "2459874",
+      "7826824",
+      "8103254",
+      "8847958",
+      "2139274",
+      "18657077",
+      "19640355",
+      "2532847",
+      "11122016",
+      "1460119",
+      "2146974",
+      "2977389"
+    ]
+  },
+  "s23-atracurium": {
+    "id": "s23-atracurium",
+    "q": "(\"atracurium besylate\"[tiab] OR \"atracurium besilate\"[tiab]) AND (isoflurane[tiab] OR sevoflurane[tiab] OR neostigmine[tiab] OR desflurane[tiab] OR magnesium[tiab] OR aminoglycoside*[tiab]) AND (recovery[tiab] OR twitch[tiab] OR onset[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-atracurium",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d0313547337c4e4c02827657b6eae2b9b639f1483152e48cb002d6264b1a1c50",
+    "total": 6,
+    "pmids": [
+      "2574836",
+      "16269882",
+      "37340813",
+      "1965590",
+      "6305381",
+      "7293706"
+    ]
+  },
+  "s23-cisatracurium": {
+    "id": "s23-cisatracurium",
+    "q": "(\"cisatracurium besylate\"[tiab] OR \"cisatracurium besilate\"[tiab]) AND (magnesium[tiab] OR isoflurane[tiab] OR sevoflurane[tiab] OR dexmedetomidine[tiab] OR lidocaine[tiab]) AND (block*[tiab] OR onset[tiab] OR duration[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-cisatracurium",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "abac00e3e00e346e42ae016a9401f7098a9755c60ca00c1b078f222fdb185c7c",
+    "total": 5,
+    "pmids": [
+      "35253564",
+      "10680107",
+      "23659825",
+      "32311965",
+      "19266825"
+    ]
+  },
+  "s23-mitomycin": {
+    "id": "s23-mitomycin",
+    "q": "\"mitomycin C\"[ti] AND (plasma[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR interaction*[tiab]) AND (cisplatin[tiab] OR fluorouracil[tiab] OR verapamil[tiab] OR doxorubicin[tiab] OR leucovorin[tiab] OR irinotecan[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-mitomycin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9270363a4feef9a564b68a74434a82274aa1c33c687666129c28d2dad6b39817",
+    "total": 30,
+    "pmids": [
+      "2842080",
+      "29053672",
+      "8428687",
+      "9499187",
+      "18447000",
+      "19707832",
+      "12174375",
+      "2176134",
+      "8412167",
+      "18795290",
+      "10100600",
+      "24672057",
+      "14981990",
+      "26772427",
+      "1900087",
+      "7815285",
+      "11128563",
+      "11311122"
+    ]
+  },
+  "s23-palonosetron": {
+    "id": "s23-palonosetron",
+    "q": "palonosetron[ti] AND (tramadol[tiab] OR morphine[tiab] OR fentanyl[tiab] OR rocuronium[tiab] OR propofol[tiab]) AND (analgesic[tiab] OR withdrawal[tiab] OR injection pain[tiab] OR consumption[tiab]) AND placebo[tiab] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-palonosetron",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "85919c4e02d1d4396799bd1de4c6f8a55d98a3ce09e345d985db639e11659e0e",
+    "total": 2,
+    "pmids": [
+      "29758039",
+      "27712113"
+    ]
+  },
+  "s23-tranexamic-acid": {
+    "id": "s23-tranexamic-acid",
+    "q": "\"tranexamic acid\"[ti] AND (ticagrelor[tiab] OR clopidogrel[tiab] OR heparin[tiab] OR desmopressin[tiab] OR thrombolysis[tiab]) AND (interaction[tiab] OR potentiation[tiab] OR reversal[tiab] OR antagonis*[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-tranexamic-acid",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9f0d77ee257948c2c1a9a44a5c89b575a86493fe75b3d9a85a803f1593647482",
+    "total": 5,
+    "pmids": [
+      "22311234",
+      "27607599",
+      "23426385",
+      "35094925",
+      "28068786"
+    ]
+  },
+  "s23-oxy-estriol": {
+    "id": "s23-oxy-estriol",
+    "q": "estriol[ti] AND (intravaginal[tiab] OR oral[tiab]) AND (levonorgestrel[tiab] OR medroxyprogesterone[tiab] OR norethisterone[tiab] OR progesterone[tiab]) AND (concentration*[tiab] OR pharmacokinetic*[tiab] OR randomized[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-oxy-estriol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "8af9cef6d3ed3ad69eed1b6e58de9df860e1aa2de31a125b4a50ad68186bb38a",
+    "total": 4,
+    "pmids": [
+      "18317605",
+      "12804359",
+      "18094894",
+      "6426230"
+    ]
+  },
+  "s23-nicorandil": {
+    "id": "s23-nicorandil",
+    "q": "nicorandil[tiab] AND (glibenclamide[tiab] OR glimepiride[tiab] OR aminophylline[tiab] OR theophylline[tiab] OR glyburide[tiab]) AND (coronary[tiab] OR dilation[tiab] OR forearm[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-nicorandil",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d83a455115ad01aedfe8b02170256f0f844b8b9275b31ac7a87e65585914c27e",
+    "total": 7,
+    "pmids": [
+      "11804989",
+      "8968344",
+      "15901241",
+      "10848537",
+      "12574175",
+      "11026640",
+      "15772515"
+    ]
+  },
+  "s23-neomycin-sulfate": {
+    "id": "s23-neomycin-sulfate",
+    "q": "\"neomycin sulfate\"[tiab] AND (absorption[tiab] OR concentration*[tiab] OR metabolism[tiab]) AND (oral[tiab] OR orally[tiab]) AND humans[mh] AND (combination[tiab] OR pretreatment[tiab] OR interaction*[tiab] OR antibiotics[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 18,
+    "name": "s23-neomycin-sulfate",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "85d6aea3b05eb44e71fc47b248d126c839d192b80258f9e372b75d2efc4127c3",
+    "total": 1,
+    "pmids": [
+      "6336937"
+    ]
+  },
+  "s23-tiotropium-olodaterol": {
+    "id": "s23-tiotropium-olodaterol",
+    "q": "tiotropium[ti] AND olodaterol[ti] AND (monocomponent*[tiab] OR alone[tiab] OR monotherap*[tiab]) AND (bronchodilation[tiab] OR FEV1[tiab]) AND (cross-over[tiab] OR crossover[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-tiotropium-olodaterol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d8293a9a8c4cdc5758ef6d7b8545fbddade4231f34eecaf48f9e2552f423de1a",
+    "total": 4,
+    "pmids": [
+      "30655277",
+      "25956072",
+      "32026389",
+      "26404912"
+    ]
+  },
+  "s23-tiotropium-salmeterol": {
+    "id": "s23-tiotropium-salmeterol",
+    "q": "tiotropium[ti] AND (salmeterol[ti] OR indacaterol[ti] OR arformoterol[ti]) AND (combination[tiab] OR combined[tiab]) AND (monotherap*[tiab] OR alone[tiab] OR crossover[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-tiotropium-salmeterol",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "768d87ce1c6736ebae99f0e62253d6116b7b53ebff1168124950fa63df13640e",
+    "total": 22,
+    "pmids": [
+      "19208459",
+      "20303247",
+      "25445929",
+      "17867631",
+      "21975275",
+      "22040533",
+      "15588043",
+      "17310045",
+      "24708031",
+      "29317812",
+      "29138547",
+      "20920142",
+      "15766465",
+      "19080533",
+      "18245142"
+    ]
+  },
+  "s23-human-insulin": {
+    "id": "s23-human-insulin",
+    "q": "\"human insulin\"[tiab] AND (glucagon[ti] OR propranolol[ti] OR metoprolol[ti] OR terbutaline[ti] OR adrenaline[ti] OR epinephrine[ti]) AND (hypoglycaemi*[tiab] OR hypoglycemi*[tiab]) AND (crossover[tiab] OR double-blind[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-human-insulin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "19590498d3ea82eba49d7ef2a32ca89bc9c98bcc0d5d1fdaf1197ac6367e5b35",
+    "total": 1,
+    "pmids": [
+      "9773721"
+    ]
+  },
+  "s23-human-insulin-pk": {
+    "id": "s23-human-insulin-pk",
+    "q": "\"regular human insulin\"[tiab] AND (pramlintide[tiab] OR hyaluronidase[tiab] OR heparin[tiab] OR absorption[ti]) AND (pharmacokinetic*[tiab] OR pharmacodynam*[tiab] OR clamp[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-human-insulin-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "898c6cbe08a796315fa563ac3c4f3c4473006e9a4818ae7b72dfe786a7ae1e20",
+    "total": 7,
+    "pmids": [
+      "19459762",
+      "21303633",
+      "30213882",
+      "21273493",
+      "22920800",
+      "10480516",
+      "22136324"
+    ]
+  },
+  "s23-aspart-pk": {
+    "id": "s23-aspart-pk",
+    "q": "\"insulin aspart\"[tiab] AND (pramlintide[tiab] OR GLP-1[ti] OR exenatide[ti] OR liraglutide[ti] OR glucagon[ti] OR sitagliptin[ti] OR acarbose[ti]) AND (placebo[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-aspart-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "c825d69bac8946e3a75512ba32e2c18ef12b67539e5d503d8f582f3ab1a34181",
+    "total": 6,
+    "pmids": [
+      "34580055",
+      "18087791",
+      "38906614",
+      "20920044",
+      "40808225",
+      "36633505"
+    ]
+  },
+  "s23-glargine-pk": {
+    "id": "s23-glargine-pk",
+    "q": "\"insulin glargine\"[tiab] AND (glulisine[tiab] OR aspart[tiab] OR lispro[tiab]) AND (mixing[tiab] OR mixed[tiab] OR admixture[tiab]) AND (pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR clamp[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-glargine-pk",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "fa2a20d17db6c4536b8d51e78a866aa387187d98429b85009f9f5fa996ffd62d",
+    "total": 1,
+    "pmids": [
+      "30828929"
+    ]
+  },
+  "s23-palonosetron-pain": {
+    "id": "s23-palonosetron-pain",
+    "q": "palonosetron[tiab] AND (propofol[ti] OR rocuronium[ti] OR sufentanil[ti] OR tramadol[ti]) AND (pain[tiab] OR cough[tiab] OR injection[tiab] OR withdrawal[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-palonosetron-pain",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "381bc4ff1b2f5ee19feba8de026c5f2424241202b26874af7cb143497d936d3c",
+    "total": 2,
+    "pmids": [
+      "31856760",
+      "28040235"
+    ]
+  },
+  "s23-potassium-chloride-calcium": {
+    "id": "s23-potassium-chloride-calcium",
+    "q": "\"potassium chloride\"[tiab] AND (salbutamol[tiab] OR albuterol[tiab] OR epinephrine[tiab] OR glucose[tiab] OR insulin[tiab] OR beta-block*[tiab]) AND (potassium load[tiab] OR extrarenal[tiab] OR redistribution[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-potassium-chloride-calcium",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2f1b18722192635acc10fa70dec55e1f983f557dc5d21ad5beae820b9cebdc02",
+    "total": 12,
+    "pmids": [
+      "10213645",
+      "8498392",
+      "7300118",
+      "3960016",
+      "621284",
+      "15612514",
+      "6101508",
+      "42197878",
+      "7629581",
+      "1739077",
+      "6330550",
+      "3320723"
+    ]
+  },
+  "s23-denosumab-pth": {
+    "id": "s23-denosumab-pth",
+    "q": "denosumab[ti] AND (romosozumab[tiab] OR calcitriol[tiab] OR cinacalcet[tiab] OR prednisone[tiab] OR zoledronic[tiab]) AND (CTX[tiab] OR calcium levels[tiab] OR hypocalcemia[tiab]) AND (concomitant[tiab] OR add-on[tiab] OR combination[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-denosumab-pth",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "d897592a9468467c029f22489d6326dc409ebbfe11ae3a7fc9bcd732585733fa",
+    "total": 6,
+    "pmids": [
+      "41327832",
+      "26947314",
+      "42761068",
+      "30279115",
+      "35383950",
+      "26345558"
+    ]
+  },
+  "s23-atomoxetine-salt": {
+    "id": "s23-atomoxetine-salt",
+    "q": "(\"atomoxetine hydrochloride\"[tiab] OR \"atomoxetine HCl\"[tiab]) AND (interaction*[tiab] OR concomitant[tiab] OR coadminist*[tiab] OR combination[tiab] OR clearance[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-atomoxetine-salt",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "508a1d6cb1074f37bee3033ed2424406005dcb0f7170e09482d1b1a21eea066b",
+    "total": 3,
+    "pmids": [
+      "14610241",
+      "40107719",
+      "23952189"
+    ]
+  },
+  "s23-neomycin-sulphate": {
+    "id": "s23-neomycin-sulphate",
+    "q": "(\"neomycin sulphate\"[tiab] OR \"neomycin sulfate\"[tiab]) AND (bioavailability[tiab] OR half-life[tiab] OR absorption[tiab] OR clearance[tiab] OR excretion[tiab] OR pharmacokinetic*[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-neomycin-sulphate",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "6bdfac87b015b3c0dc5084b493b37b3365fdf2d595a6320815f0eed56f90735e",
+    "total": 13,
+    "pmids": [
+      "26562819",
+      "40497655",
+      "10604827",
+      "7198477",
+      "6712398",
+      "2764615",
+      "15153904",
+      "950089",
+      "5540170",
+      "577287",
+      "7151637",
+      "525647",
+      "5694535"
+    ]
+  },
+  "s23-tiotropium-rescue-fixed": {
+    "id": "s23-tiotropium-rescue-fixed",
+    "q": "tiotropium[tiab] AND (ipratropium[tiab] OR albuterol[tiab] OR salbutamol[tiab] OR fenoterol[tiab]) AND (additional[tiab] OR additive[tiab] OR \"add-on\"[tiab] OR increment*[tiab] OR supplemental[tiab]) AND (FEV1[tiab] OR bronchodilation[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-tiotropium-rescue-fixed",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "e04cfff986f9a06cb46ab376d0447830df710787079a81278be2874306d7a116",
+    "total": 16,
+    "pmids": [
+      "23593932",
+      "16916333",
+      "12608440",
+      "19537837",
+      "30166326",
+      "16537846",
+      "15338802",
+      "17056241",
+      "14979498",
+      "19038356",
+      "17890476",
+      "16914336",
+      "21482091",
+      "16055868",
+      "15764761"
+    ]
+  },
+  "s23-calcium-gluconate": {
+    "id": "s23-calcium-gluconate",
+    "q": "\"calcium gluconate\"[tiab] AND (blockade[tiab] OR neuromuscular[tiab] OR reversal[tiab]) AND (sugammadex[tiab] OR rocuronium[tiab] OR atracurium[tiab] OR vecuronium[tiab] OR succinylcholine[tiab] OR tubocurarine[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-calcium-gluconate",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "51bb013d467797c2786f941d133c825b64466254e0a7b532dc6dcc1709b82c39",
+    "total": 0,
+    "pmids": []
+  },
+  "s23-mosapride": {
+    "id": "s23-mosapride",
+    "q": "mosapride[ti] AND (interaction*[tiab] OR bioavailability[tiab] OR QT[tiab] OR pharmacokinetic*[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR combination[tiab] OR combined[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-mosapride",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9db681a068f7afaed07a911876ad18d2985f57e78c1a528e7a289fb9eec339c3",
+    "total": 3,
+    "pmids": [
+      "34837418",
+      "21970660",
+      "12718484"
+    ]
+  },
+  "s23-cefixime": {
+    "id": "s23-cefixime",
+    "q": "cefixime[tiab] AND (probenecid[ti] OR famotidine[ti] OR antacid[ti] OR warfarin[ti] OR coumarin[ti] OR iron[ti] OR clarithromycin[ti]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-cefixime",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2484c3b096dd56d70e5e81a79529952dc4784dc06b8632bbb5dbb7574b33be03",
+    "total": 8,
+    "pmids": [
+      "31561580",
+      "2610509",
+      "34937524",
+      "2183719",
+      "8222794",
+      "16944260",
+      "12039897",
+      "17024793"
+    ]
+  },
+  "s23-clotrimazole": {
+    "id": "s23-clotrimazole",
+    "q": "\"clotrimazole\"[ti] AND (torisel[tiab] OR sirolimus[tiab] OR calcineurin[tiab] OR cyclosporin*[tiab] OR rapamycin[tiab] OR immunosuppres*[tiab] OR concentration*[tiab]) AND (transplant*[tiab] OR crossover[tiab] OR volunteers[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-clotrimazole",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "bda6af2cfbc7e01318f65384b77d4411660e5f2ce2d0bd3337b4912896cbe2f5",
+    "total": 19,
+    "pmids": [
+      "16175131",
+      "30251062",
+      "33962777",
+      "7882513",
+      "24314941",
+      "30120865",
+      "546177",
+      "11063355",
+      "20233179",
+      "26877191",
+      "19404692",
+      "35689488",
+      "31654150",
+      "1437059",
+      "26684920"
+    ]
+  },
+  "s23-noscapine": {
+    "id": "s23-noscapine",
+    "q": "noscapine[tiab] AND (pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR plasma[tiab] OR serum[tiab]) AND (combined[tiab] OR combination[tiab] OR additive[tiab] OR interaction*[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-noscapine",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9f377bd425fba66042e085221fb449bea07ce87e52b51fe9835e2570b1c764ee",
+    "total": 9,
+    "pmids": [
+      "29301012",
+      "26026989",
+      "25281069",
+      "24046330",
+      "30629454",
+      "23872211",
+      "23502046",
+      "37804789",
+      "20668444"
+    ]
+  },
+  "s23-pramipexole": {
+    "id": "s23-pramipexole",
+    "q": "pramipexole[ti] AND (domperidone[tiab] OR sulpiride[tiab] OR haloperidol[tiab] OR metoclopramide[tiab] OR ondansetron[tiab] OR pretreatment[tiab]) AND (volunteers[tiab] OR crossover[tiab] OR effects[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-pramipexole",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f2b7e437512d063280d4f26323c32272f948aa7a0178e295e341b26f60336871",
+    "total": 9,
+    "pmids": [
+      "32040562",
+      "21757401",
+      "9855633",
+      "32735501",
+      "15569251",
+      "17578485",
+      "12242580",
+      "11054156",
+      "12539211"
+    ]
+  },
+  "s23-risdiplam": {
+    "id": "s23-risdiplam",
+    "q": "(risdiplam[tiab] OR RG7916[tiab]) AND (MATE1[tiab] OR MATE2[tiab] OR inhibitor[tiab] OR probe[tiab] OR drug-drug[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-risdiplam",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "248a74560a83015c0d9cba738f9da79556be6de1c0ae6b7e28e568ca31101161",
+    "total": 6,
+    "pmids": [
+      "32056234",
+      "39192734",
+      "34347881",
+      "30302786",
+      "39093767",
+      "37148485"
+    ]
+  },
+  "s23-silodosin": {
+    "id": "s23-silodosin",
+    "q": "silodosin[tiab] AND (combination[ti] OR blockade[tiab] OR add-on[tiab]) AND (pressure[tiab] OR hemodynamic*[tiab] OR hypotension[tiab] OR perfusion[tiab]) AND (tadalafil[tiab] OR mirabegron[tiab] OR solifenacin[tiab] OR vardenafil[tiab] OR dutasteride[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-silodosin",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "bcca9be2db19594463464af17bec64daac51a1eaafe59965c8043e59ae5076a4",
+    "total": 0,
+    "pmids": []
+  },
+  "s23-trazodone": {
+    "id": "s23-trazodone",
+    "q": "\"trazodone hydrochloride\"[tiab] AND (interaction*[tiab] OR pretreatment[tiab] OR coadminist*[tiab] OR inhibition[tiab] OR concentrations[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 15,
+    "name": "s23-trazodone",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "7f277fbe690e69dd429d5523b62472b644835636f732495d75e5cdc25c88da0d",
+    "total": 10,
+    "pmids": [
+      "6380447",
+      "36141553",
+      "32488885",
+      "31262398",
+      "39587861",
+      "24291719",
+      "20581790",
+      "3302841",
+      "12723462",
+      "31027753"
+    ]
+  }
+}

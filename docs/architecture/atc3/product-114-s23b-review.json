@@ -1,0 +1,148 @@
+{
+  "index_sha256": "11265648835922138a76ce69e6b5f1baacc5f5473993e6a00ec303437161d568",
+  "prior_sha256": "215ead24a7e658423d85d6401ddfbfd6e747bc0b346f7af4a1aab656926d77cb",
+  "seats": {
+    "A04A-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對注射途徑與適應症。退縮動作不同於主觀疼痛或誘發的戒斷反應。",
+      "pairs": {}
+    },
+    "A10A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。先核對成分異文與普通人類胰島素製劑。不可套用 lispro 隊列。",
+      "pairs": {}
+    },
+    "A12B-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。緩釋膜衣錠不得直接套用靜脈負荷結果。",
+      "pairs": {}
+    },
+    "B05X-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。注射劑的濃度、輸注途徑和速度仍待核實。",
+      "pairs": {}
+    },
+    "C01D-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。前臂動脈內試驗不能推論口服錠劑。",
+      "pairs": {}
+    },
+    "R03B-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。確認吸入裝置、劑量及單複方。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A04A-2": {
+      "code": "BC24785221",
+      "source_sha256s": [],
+      "studies": {
+        "27712113": {
+          "route": "intravenous",
+          "basis": "palonosetron 靜脈注射，hydroxyzine 為口服。"
+        },
+        "28040235": {
+          "route": "unknown",
+          "basis": "摘要提到靜脈阻斷與後續麻醉，仍須確認預處理的具體途徑。"
+        },
+        "23748441": {
+          "route": "unknown",
+          "basis": "第一個交叉試驗未明載途徑，不能套用其他兩個固定複方試驗。"
+        }
+      },
+      "attempt_sha256": "99e9321a6280e12c150da566d816ffb04d0500b9b58cc446868d61b7ef027c98"
+    },
+    "A10A-1": {
+      "code": "K000739299",
+      "source_sha256s": [],
+      "studies": {
+        "2454647": {
+          "route": "subcutaneous",
+          "basis": "皮下注射於大腿或腹壁。"
+        },
+        "30213882": {
+          "route": "unknown",
+          "basis": "兩台幫浦，摘要未明載輸注途徑。"
+        },
+        "19459762": {
+          "route": "subcutaneous",
+          "basis": "皮下給予普通人類胰島素，lispro 屬另一隊列。"
+        }
+      },
+      "attempt_sha256": "d628fe89e39e63dd5db24e9459e122a3e6b9ca2ce35ea7dbef0a7ade86c52462"
+    },
+    "A12B-1": {
+      "code": "AC60560100",
+      "source_sha256s": [],
+      "studies": {
+        "2485263": {
+          "route": "unknown",
+          "basis": "摘要記載生理食鹽水中輸注氯化鉀，未明示血管途徑。"
+        },
+        "6101508": {
+          "route": "intravenous",
+          "basis": "靜脈氯化鉀負荷，兩個實驗分母分開。"
+        },
+        "1739077": {
+          "route": "unknown",
+          "basis": "氯化鉀輸注 50 分鐘，摘要未明示途徑。"
+        }
+      },
+      "attempt_sha256": "f8373c8db9759f23c69f15c686679ad9e3eab18cef4225f39268b017b3ade834"
+    },
+    "B05X-3": {
+      "code": "AC24751221",
+      "source_sha256s": [],
+      "studies": {
+        "2485263": {
+          "route": "unknown",
+          "basis": "摘要記載生理食鹽水中輸注氯化鉀，未明示血管途徑。"
+        },
+        "6101508": {
+          "route": "intravenous",
+          "basis": "靜脈氯化鉀負荷，兩個實驗分母分開。"
+        },
+        "1739077": {
+          "route": "unknown",
+          "basis": "氯化鉀輸注 50 分鐘，摘要未明示途徑。"
+        }
+      },
+      "attempt_sha256": "1bbeca13fc22a7791219391b5de8305143493613dadeb2b4b978db7bbe8c4e84"
+    },
+    "C01D-1": {
+      "code": "BC20991100",
+      "source_sha256s": [],
+      "studies": {
+        "15772515": {
+          "route": "intraarterial",
+          "basis": "動脈內給 nicorandil 觀察前臂血流。"
+        }
+      },
+      "attempt_sha256": "d918ba4986d38bb75ef61ca3abbcfc4ecc6cd752f64c40f029f69398e6e25a61"
+    },
+    "R03B-3": {
+      "code": "BC25033161",
+      "source_sha256s": [],
+      "studies": {
+        "14643169": {
+          "route": "inhaled",
+          "basis": "研究題名載明單次吸入。"
+        },
+        "25956072": {
+          "route": "inhaled",
+          "basis": "Respimat 吸入裝置。"
+        },
+        "17890476": {
+          "route": "unknown",
+          "basis": "維持三週後測加藥反應，摘要未明示 tiotropium 途徑。"
+        },
+        "20303247": {
+          "route": "unknown",
+          "basis": "四期交叉試驗摘要僅列劑量及頻率。"
+        }
+      },
+      "attempt_sha256": "d21ecf6ff3431946e14cc96a51634028e9707dfa440cc646c63b04a6a0bb30ab"
+    }
+  }
+}

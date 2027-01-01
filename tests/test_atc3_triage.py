@@ -475,3 +475,21 @@ def test_s22_split_only_exact_pairs_without_losing_another_arm():
     assert len(remaining) == 10 and notes["records"].keys() - remaining.keys() == {
         "NEOMYCIN"
     }
+
+
+def test_s23_follow_all_previous_last_partners_and_leave_gaps():
+    patch = ROOT / "progress-114-s23b.json"
+    sweep = M["read"](ROOT / "sweep-114-s23b.json")
+    notes = M["read"](ROOT / "last-partner-s23b.json")
+    left = M["last_partner"](
+        ROOT / "progress-114-s22b.json", patch, ROOT / "s23-receipts.json", notes
+    )
+    assert left.keys() == notes["records"].keys() and len(left) == 11
+    assert sweep["counts"]["candidate_pmids"] == 483
+    assert len(sweep["previously_reviewed"]) == 8
+    queue = M["read"](ROOT / "triage-114-s23b.json")
+    assert (queue["seats"], queue["names"]) == (249, 242)
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / f for f in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

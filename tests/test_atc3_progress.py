@@ -190,6 +190,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s20", ("s20", "s20b"), 50, 6),
         ("s21", ("s21", "s21b"), 30, 14),
         ("s22", ("s22", "s22b"), 26, 16),
+        ("s23", ("s23", "s23b"), 44, 14),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -981,3 +982,31 @@ def test_s22_conflicts_not_counted_as_third_partners():
         "dapagliflozin",
         "cinacalcet",
     }
+
+
+def test_s23_intake_separates_warning_from_valid_zero_and_replays_all_accepted():
+    report = READ(ROOT / "s23-intake.json")
+    receipts = READ(ROOT / "s23-receipts.json")
+    assert {k: r["sha256"] for k, r in receipts.items()} == report["ready"]
+    assert len(report["excluded"]) == 1
+    issue = report["excluded"]["s23-tiotropium-rescue"]
+    assert issue["reason"] == "query_warning" and issue["returned"] == 2
+    assert len(receipts[issue["replacement"]]["pmids"]) == 15
+    assert sum(r["total"] == 0 for r in receipts.values()) == 2
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        replay, accepted = cli["intake"](
+            [*receipts.values(), issue],
+            Path(cache) / "hits",
+            [(issue["id"], issue["replacement"])],
+        )
+        assert replay == report
+        assert M["capture"](accepted, Path(cache)) == receipts
+    patch = READ(ROOT / "progress-114-s23b.json")
+    counts = patch["counts"]
+    assert counts["seats"]["after"] == {"at_least_1": 241, "at_least_3": 210}
+    assert counts["seats"]["field_match_and_3"] == 141
+    assert counts["names"]["after"]["at_least_3"] == 194
+    assert counts["supplement"]["after"]["at_least_3"] == 10
+    nico = patch["evidence"]["NICORANDIL"]["after"]
+    assert len(nico) == 3 and all(v == ["15772515"] for v in nico.values())

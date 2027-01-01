@@ -1583,3 +1583,25 @@ def test_s22_retry_is_append_only_and_unranked_attempts_cannot_create_matches():
             assert row["fulltext_request"] == M["fulltext_receipt"](
                 Path(directory) / f"review/full-{pid}.json", pid
             )
+
+
+def test_s23_distinct_exemplars_do_not_inherit_research_routes():
+    _, path, review = M["locations"]("s23b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s23b") == M["read"](path)
+    ix, notes = M["extend_review"](M["read"](review), batch="s23b")
+    assert len(notes["seats"]) == 210
+    assert sum(len(r["captures"]) for r in ix["records"].values()) == 200
+    assert sum(len(r["pairs"]) for r in notes["seats"].values()) == 257
+    assert len(M["retry_plan"]("s23b")) == 10
+    for key, pid, route in [
+        ("A12B-1", "6101508", "intravenous"),
+        ("B05X-3", "6101508", "intravenous"),
+        ("R03B-3", "25956072", "inhaled"),
+        ("C01D-1", "15772515", "intraarterial"),
+    ]:
+        row = notes["seats"][key]
+        assert not row["pairs"] and row["route"] == "pending"
+        study = row["route_screen"]["studies"][pid]
+        assert (study["route"], study["status"]) == (route, "unknown")
+    assert ix["records"]["A12B-1"]["form"] != ix["records"]["B05X-3"]["form"]

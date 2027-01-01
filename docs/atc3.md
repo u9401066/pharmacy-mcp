@@ -977,3 +977,39 @@ python scripts/atc3_triage.py "$a/progress-114-s22b.json" .cache/atc3 .cache/atc
 ```
 
 末行需原始快取及未占用輸出路徑。[跨批結果](architecture/atc3/sweep-114-s22b.json)共 1,391 次檢索，14,649 筆命中，11,650 個 PMID，隔離 223 個版本差異。按 PMID、雙向藥對及摘要雜湊分離十項已讀，同篇其他藥對仍待審。摘要不同或缺失時標記 recheck_capture。570 篇待讀，優先核對 55 篇只差一位的候選。逐席工作見[剩餘 255 席](architecture/atc3/triage-114-s22b.json)。
+
+<a id="s23b"></a>
+
+## s23b 檢索收件與多組研究
+
+2027-01-01。[固定分母](architecture/atc3/progress-114-s23b.json)滿三位研究夥伴由 204 增至 210/459（45.8%），距 414 席差 204 席。登記欄位一致且滿三位由 136 增至 141 席，不同名稱由 189 增至 194/436。另列高風險 10/10。[新增 17 對](architecture/audits/ddi-20270101-s23b.json)及 14 篇，累計 925 對與 827 篇。舊 908 對中有研究連結的 901 對仍可追溯。保留 [8 項終點缺口及 36 項未解訊號](architecture/audits/ddi-20270101-actions-s23b.json)。
+
+| 成分與研究 | 核對結果及停止條件 |
+|---|---|
+| Potassium chloride [6101508](https://pubmed.ncbi.nlm.nih.gov/6101508/) | Propranolol 九人，epinephrine 五人，分開計算。不可將 0.6 mEq/L 當作另一實驗的對照值。A12B-1 緩釋錠與 B05X-3 注射劑共用成分名稱，靜脈負荷不能直接套用至產品。 |
+| Human insulin [19459762](https://pubmed.ncbi.nlm.nih.gov/19459762/) | 兩隊列合計 26 人。普通胰島素與 lispro 各搭配 240 與 300 U rHuPH20。早期及晚期暴露方向相反，不推論總暴露。另核 K000739299 成分異文。 |
+| Nicorandil [15772515](https://pubmed.ncbi.nlm.nih.gov/15772515/) | 24 名健康男性的前臂血流研究。Glibenclamide（glyburide）、miconazole、indomethacin 共用一篇，未取得各臂人數。局部動脈內試驗不能代替口服錠劑資料。 |
+| Tiotropium [17890476](https://pubmed.ncbi.nlm.nih.gov/17890476/) | 60 人在維持治療後分別加用不同短效支氣管擴張劑。兩個加藥組不計為彼此併用。另查 [25956072](https://pubmed.ncbi.nlm.nih.gov/25956072/) 的吸入裝置、單方劑量及固定複方。 |
+| Palonosetron [28040235](https://pubmed.ncbi.nlm.nih.gov/28040235/) | Rocuronium 注射後退縮動作發生率 38%，生理食鹽水對照 75%。疼痛分級文字與數字方向不符，待查原表。另篇 [27712113](https://pubmed.ncbi.nlm.nih.gov/27712113/) 評估誘發戒斷症狀，背景及量表不同。 |
+
+[六席新逾時](architecture/atc3/insert-retry-s23b.json)均未取得仿單，累計十席待重試。[產品審查](architecture/atc3/product-114-s23b-review.json)仍為 200 份收件、257 項對照，含 25 項來源差異。排除差異後 31 席達三項對照。另有 33 項暫停。
+
+### 從本機檢索快取分批收錄
+
+使用 Bash，保留原始檢索計畫及未占用輸出路徑。前兩行指令以本批開發機的暫存檔為例。未持有快取可讀取版控中的[收件結果](architecture/atc3/s23-intake.json)、[有效收據](architecture/atc3/s23-receipts.json)及產品查詢。
+
+```bash
+c=.cache/atc3
+a=docs/architecture/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/intake.json" "$c"/s23{plan,more,fixed,last}.json \
+  --replace s23-tiotropium-rescue s23-tiotropium-rescue-fixed --ready "$c/accepted.json"
+python scripts/atc3_progress.py capture "$c/accepted.json" "$c/receipts.json" --cache "$c"
+python scripts/atc3_triage.py "$a/progress-114-s23b.json" "$c" "$c/sweep.json" --split-reviewed --sweep \
+  "$a"/{screen-114,follow-114}.json "$a"/{pk,q3,r*,s1*,s20,s21,s22,s23}-receipts.json
+python scripts/atc3_product_evidence.py lookup AC60560100
+python scripts/atc3_product_evidence.py retry-plan --batch s23b
+```
+
+45 次查詢中一次帶欄位警告，兩筆命中均隔離。人工移除 FEV(1) 欄位寫法後以新 ID 重查，取得 15 筆。有效 44 次共 344 筆、336 個 PMID，兩次確認零命中。警告、頁面不完整、總數未知或 PMID 異常皆停止封裝。同一決策引用多次檢索，若同一 PMID 內容不同也須回查。收件成功仍須逐篇核對。
+
+[跨批結果](architecture/atc3/sweep-114-s23b.json)共 1,435 次查詢、14,993 筆命中、11,856 個 PMID。隔離 223 個版本差異、分離八項已收，483 篇待讀，優先核對 57 篇只差一位的候選。[前批差一位的十一個名稱](architecture/atc3/last-partner-s23b.json)仍未補足。其餘工作見[249 席清單](architecture/atc3/triage-114-s23b.json)。

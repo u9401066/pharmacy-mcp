@@ -50,9 +50,10 @@ PREVIOUS = {
     "s20b": "s19b",
     "s21b": "s20b",
     "s22b": "s21b",
+    "s23b": "s22b",
 }
-LATEST = "s22b"
-CAPTURE_DATES = {"s22b": "20270101"}
+LATEST = "s23b"
+CAPTURE_DATES = {"s22b": "20270101", "s23b": "20270101"}
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -269,6 +270,7 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s23b": "f2b2f1d56030fd843126fce7d57882436eadfbeac70e91fc188b91c353ff5456",
     "s22b": "41087cdd82b5b2195571aa7f008e6b6c0530460c9a510040d3e9279f269215ec",
     "s21b": "bda14d6936f591b5259d6e21fa498f41f1c9f60f6f0847b76e3d463de0c5be9c",
 }
@@ -979,6 +981,8 @@ def screen_routes(row, product_route, partners, screen):
                 "oral_and_intravenous",
                 "intravenous",
                 "intracoronary",
+                "intraarterial",
+                "inhaled",
                 "subcutaneous",
                 "unknown",
             }
