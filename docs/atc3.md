@@ -4563,3 +4563,29 @@ PYTHONPATH=src python scripts/atc3_cohort_rows.py .cache/atc3 docs/architecture/
 - [兒童疥瘡研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC12606935/)依支付能力等因素選擇療程。表五先列 permethrin 單用，再列加 ivermectin。全組分母 150、80，配對後各 70。用表頭人數計算粗比例並四捨五入至小數一位，第 2 至 4 週治癒率 12 格相符。全組單用復發 26/150 算得 17.3%，刊載 17.1%。復發與任一不良事件共八格均保留雙值，待查有效分母、失訪及加權。無法據此判定原文錯誤。表六先列合用組，18 與 4 是事件件數，不能換成人數。
 
 兩篇均不新增可計分夥伴。316/459，距 414 席仍差 98。
+
+## t82b
+
+用 `query_pharmacy` 傳入 `{"intent":"interaction","query":"somatropin","context":{"partner":"leuprorelin"}}`。反查仍以 somatropin 為觀察對象，回傳 partial 和提前停藥警語。
+
+[PMID 29669803](https://pmc.ncbi.nlm.nih.gov/articles/PMC5952247/) 方法段列 Humatrope 及 Enantone 三個月劑型。[EMA](https://www.ema.europa.eu/en/medicines/human/referrals/somatropin) 的 somatropin 名單包含 Humatrope，沿用[歐盟收件的 nordiEU 雜湊](architecture/atc3/s76b-labels.json)。此處只對照成分。台灣 KC00932244 不能據此認定與試驗品相同。
+
+| 研究群體或終點 | 加 leuprorelin | 單用 somatropin | 判讀範圍 |
+|---|---:|---:|---|
+| 隨機分派 | 45 | 44 | 一人未治療，生長分析共 88 人 |
+| 兩年生長速度，平均值（SD）cm/年 | 4.9（1.3） | 7.8（3.4） | 各訪視觀察值，分母待核。停用 leuprorelin 後見追趕現象 |
+| 治療中骨折人數／安全性群體 | 7/46 | 3/45 | 摘要人數與此一致。按實際給藥重分一人，另納三人只做安全性分析 |
+| 可評估近成人身高 | 19 | 16 | 提前停藥，無法正式比較 |
+
+[圖譜](../src/pharmacy_mcp/data/ddi_batches/20270101-t82b.json)只將兩年描述性次要終點列為觀察方向。不可推論分子拮抗、最終身高、因果風險或劑量調整。[方法段檢索](architecture/atc3/t82-methods.json)的 408 篇中，116 篇已有收件，292 篇待查。重用 t40-new-1，依[筆記](architecture/atc3/t82-notes.json)鎖定[段落](architecture/atc3/t82-sources.json)。用同一批本機快取重播。
+
+```sh
+export PYTHONPATH=src
+c=.cache/atc3
+d=docs/architecture/atc3
+python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t78b.json" "$c"/t82epmc-*.json "$c"/t83epmc-*.json --additional-receipt "$d/t80-receipts.json"
+python scripts/atc3_preflight.py "$c" "$d/sweep-114-t78b.json" "$d/t78b-status.json" "$d/t82-archive.json"
+python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t78b.json" "$c/t83epmc-co.json" --archive-preflight "$d/t82-preflight.json" --source-notes "$d/t82-notes.json"
+```
+
+[圖譜差異](architecture/audits/ddi-20270101-t82b.json)新增一對一篇，共 1,409 對、[1,330 篇](architecture/atc3/t82b-status.json)，保留 15481 題名警示。[固定分母](architecture/atc3/progress-114-t82b.json)至少一位由 336 增至 337，至少三位維持 316/459，距 414 差 98。另列高風險 10/10。加入 t80 收件後累計 3,790 頁、40,077 篇、228 項版本衝突，[待讀變動](architecture/atc3/reading-changes-t82b.json)為零，仍有 1,559 項。

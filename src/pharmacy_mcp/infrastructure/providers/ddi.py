@@ -194,6 +194,7 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "29669803": "兩年生長速度為描述性次要終點。提前停藥，近成人身高不能正式比較。隨機分組與安全性分母不同。",
     "10510145": "手背局部靜脈反應。僅核對 bitartrate 鹽名，含水狀態不明。150 mg 的效應不能套用至 75 mg 或全身升壓。",
     "8703648": "手背局部靜脈反應。僅核對 bitartrate 鹽名，不能把刺激劑量比解釋為臨床劑量換算。",
     "9517371": "手背局部靜脈反應。nadolol 比較的區間跨零。另一臂 bisoprolol 的收縮反應與 log ED50 區間須分開核對。",

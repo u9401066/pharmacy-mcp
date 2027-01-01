@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t78b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t82b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1408 and result["counts"] == {"endpoint": 9, "signal": 87}
+    assert result["pairs"] == 1409 and result["counts"] == {"endpoint": 9, "signal": 87}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6160,3 +6160,33 @@ def test_t78_salt_lookup_keeps_the_hydrate_and_stereoisomer_distinct():
             assert {
                 k: source[k] for k in ("CID", "IUPACName", "InChI", "MolecularFormula")
             } in json.loads(props.read_bytes())["PropertyTable"]["Properties"]
+
+
+@pytest.mark.asyncio
+async def test_t82_growth_velocity_preserves_populations_and_early_stop():
+    harness = PharmacyHarness()
+    for left, right in [("somatropin", "leuprorelin"), ("leuprorelin", "somatropin")]:
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial"
+        assert any("近成人身高不能正式比較" in s for s in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"29669803"}
+        (claim,) = page["claims"]
+        assert claim["affected"] == "somatropin"
+        (finding,) = claim["studies"]
+        assert finding["direction"] == "decreased"
+        values = finding["measurements"]
+        assert (values["combination_cm_per_year"], values["alone_cm_per_year"]) == (
+            4.9,
+            7.8,
+        )
+        assert (values["randomized_combination"], values["randomized_alone"]) == (
+            45,
+            44,
+        )
+        assert values["auxology_population"] == 88
+        assert (values["safety_combination"], values["safety_alone"]) == (46, 45)
+    for partner in ("triptorelin", "testosterone undecanoate", "leuprorelin acetate"):
+        assert "29669803" not in lookup("somatropin", partner=partner)["research"]

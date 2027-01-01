@@ -1,0 +1,100 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t82b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t40-new-1": {
+      "query": "24400077[pmid] OR 25191114[pmid] OR 25369508[pmid] OR 28662033[pmid] OR 29669803[pmid] OR 31696666[pmid] OR 33643034[pmid] OR 33688374[pmid] OR 34230618[pmid] OR 34327732[pmid] OR 35708885[pmid] OR 36168493[pmid] OR 37858247[pmid] OR 39609328[pmid] OR 40182185[pmid] OR 40998730[pmid] OR 41180609[pmid] OR 41378207[pmid] OR 41668709[pmid] OR 42365388[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "31696666",
+        "34327732",
+        "40998730",
+        "41180609",
+        "29669803",
+        "34230618",
+        "41668709",
+        "24400077",
+        "25369508",
+        "41378207",
+        "28662033",
+        "35708885",
+        "39609328",
+        "33688374",
+        "33643034",
+        "25191114",
+        "36168493",
+        "40182185",
+        "37858247",
+        "42365388"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "29669803": {
+      "pmid": "29669803",
+      "title": "Growth hormone in combination with leuprorelin in pubertal children with idiopathic short stature.",
+      "year": "2018",
+      "doi": "10.1530/EC-18-0137",
+      "abstract_sha256": "fa4433a5332ffb27174fed907017f9851a67d6115bda7075d793931bf69b3f62",
+      "pmcid": "PMC5952247",
+      "xml_sha256": "bf63dca52654b30cc203b6f8a991f160dfa9043a376e92613f3f85167db7765e"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "leuprorelin",
+        "somatropin"
+      ],
+      "searches": [
+        "t40-new-1"
+      ],
+      "findings": [
+        {
+          "pmid": "29669803",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "observed year two height velocity during daily somatropin with depot leuprorelin versus somatropin alone",
+          "direction": "decreased",
+          "observation": "兩年平均生長速度合用組 4.9（SD 1.3）、單用組 7.8（SD 3.4）cm/年。合用組觀察值較低，為描述性次要終點。停止 leuprorelin 後身高標準差分數有追趕現象。未證實直接分子作用。",
+          "pathways": [],
+          "measurements": {
+            "years": 2.0,
+            "combination_cm_per_year": 4.9,
+            "combination_sd": 1.3,
+            "alone_cm_per_year": 7.8,
+            "alone_sd": 3.4,
+            "randomized_combination": 45.0,
+            "randomized_alone": 44.0,
+            "auxology_population": 88.0,
+            "safety_combination": 46.0,
+            "safety_alone": 45.0
+          },
+          "locator": "Results / Effects on auxology / p[2]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "leuprorelin",
+        "somatropin"
+      ],
+      "pmid": "29669803",
+      "endpoint": "observed year two height velocity during daily somatropin with depot leuprorelin versus somatropin alone",
+      "locator": "Results / Effects on auxology / p[2]",
+      "source_sha256": "bf63dca52654b30cc203b6f8a991f160dfa9043a376e92613f3f85167db7765e",
+      "index_drug": "somatropin",
+      "measured_entity": "physiologic_response",
+      "population": "青春期特發性矮小兒童。Humatrope 每日皮下起始 0.05 mg/kg，可減量。加用 Enantone 11.25 mg 皮下或肌注每三個月，或單用 Humatrope。生長分析按原分組、各訪視僅計可觀察值。",
+      "limits": "試驗提前停藥。隨機 45/44，生長分析共 88 人，兩年分母待核。摘要 46/45 對應安全性群體，骨折各 7/3 人。近成人身高可評估 19/16 人，不能正式比較、推定終身效應或據此調藥。EMA 成分對照不代表台灣同一品項。"
+    }
+  ]
+}
