@@ -1,0 +1,4074 @@
+{
+  "scope": "section_7_reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s60b",
+  "patch_sha256": "877663535dbd36de8cfa9cd5ddac9a47eaacab3cce17efa5bd5faf51e7a21446",
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "remaining": 175,
+  "selected": 175,
+  "without_link": 16,
+  "with_mentions": 37,
+  "statuses": {
+    "check_sections": 13,
+    "html_section_7": 77,
+    "no_information": 41,
+    "pdf_needs_review": 35
+  },
+  "records": {
+    "A01A-3": {
+      "name": "CHOLINE SALICYLATE",
+      "code": "B021417329",
+      "permit": "衛署藥輸字第021417號",
+      "identity": "review",
+      "form": "外用凝膠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "9710313cc44ede6b16900224fc233bf5277d5361fc10fea7e3762df9b20d746d",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021417號",
+          "observed": "2027-01-01T09:00:25.785458+00:00",
+          "code": "200",
+          "sha256": "709836e5165830e009cadb87d08361860d77e58f234cd05ec677b07189b03555",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "A02A-2": {
+      "name": "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)",
+      "code": "BC160661G0",
+      "permit": "衛署藥輸字第016066號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "037a0bb490fc93e0b43efe88ec0a914c9c9e062ccc7713abaae2e221b0245c68",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第016066號",
+          "observed": "2027-01-01T09:00:30.432204+00:00",
+          "code": "200",
+          "sha256": "04b8e4b92652d076b421c2cddd15e53467cb02778fb7018af54cadd2572cdc41",
+          "status": "html_section_7",
+          "sections": {
+            "1": "428af01e2b1e970ce6e4fc6f82091059291d384b53516ccd48907041e534a7f0",
+            "3": "6d09069aef1aea9a52487f6ef07fcd869cbba1ccf515b04c48ba911bd5347943",
+            "7": "f5081f7ded78a81541e875cf2af50b81846b1ad3a1859fdfe26f358586fe2536"
+          },
+          "mentions": [
+            "ciprofloxacin",
+            "norfloxacin",
+            "ofloxacin",
+            "tetracycline"
+          ]
+        }
+      ]
+    },
+    "A03A-1": {
+      "name": "DIMETHICONE (=DIMETHYLPOLYSILOXANE=POLYMETHYL SILOXANE)",
+      "code": "A029828100",
+      "permit": "衛署藥製字第029828號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "d45ef386a87b8e5d91f75fc81f2f8649d30f5b7998260e0b8d5d62776a7b54ba",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029828號",
+          "observed": "2027-01-01T09:00:34.308376+00:00",
+          "code": "200",
+          "sha256": "6508d509e9be199a7f6eea923560c322274c68f439362522a3a8e2a3fa0738b5",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "A03A-2": {
+      "name": "OTILONIUM BROMIDE",
+      "code": "AC49193100",
+      "permit": "衛署藥製字第049193號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "2d2acd83c2b59fba816d64e8d66e7cdf6d9ab7462f317988e018ae17b416645a",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049193號",
+          "observed": "2027-01-01T09:00:38.514207+00:00",
+          "code": "200",
+          "sha256": "aa8967e5c9f477f5b5343189fa178c2b682e1b5b78f5a0f1806b884b315b985e",
+          "status": "no_information",
+          "sections": {
+            "1": "031de1fc54e562de2edd69eb94b0db79993bf4043740aa3383cddf59d62ad793",
+            "3": "460b9d5c0b23673df3d573f185b6f4bc98bf0d09d4c7b245ab077244943be13a",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A03A-3": {
+      "name": "DICYCLOMINE",
+      "code": "AC16972100",
+      "permit": "衛署藥製字第016972號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "16e4bbc3d8cf7d61859b333620d64e6904867d64c303ca4e55485d4318d6497a",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第016972號",
+          "observed": "2027-01-01T09:00:42.014265+00:00",
+          "code": "200",
+          "sha256": "4419244806febb2df97418f19f102886e6c1332f4a6fae147afcf50da6912a47",
+          "status": "no_information",
+          "sections": {
+            "1": "e863497b586c2439b089d07f3b74887a05e41c2ac3c9301594d083d12087c5e3",
+            "3": "963ef99e98f38f188b2b15205ec0b4a579edeb1c17874b8d87ab3774f7496175",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A03B-1": {
+      "name": "HYOSCYAMINE",
+      "code": "AC44317100",
+      "permit": "衛署藥製字第044317號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "23d164fd4e4d97f6e757c641d583494fcfeb20329020fc33f590fdfbd539562c",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044317號",
+          "observed": "2027-01-01T09:00:47.520558+00:00",
+          "code": "200",
+          "sha256": "cf2e2b29daccecb6375de6e06fe8489448424e36f5f41f9da0044cc430432ad7",
+          "status": "html_section_7",
+          "sections": {
+            "1": "fe94608542dc5afa9467491b2f9949f4d3bd438ce2c55769c532c6ce22971cd8",
+            "3": "915bb75fc06e466d87db7305f9c321d67b1857bd333ad5f1cb3a7074bc137f09",
+            "7": "1145b405d7474e3a6d87047c9b8b008a216d05c5b196d3af4dff8f4069bdb688"
+          },
+          "mentions": [
+            "amantadine"
+          ]
+        }
+      ]
+    },
+    "A03B-3": {
+      "name": "METHSCOPOLAMINE",
+      "code": "AC19263100",
+      "permit": "衛署藥製字第019263號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "a2ccff105ac304483b84dafbb9993b1ad540b1f7d94cdadd5f4db5d5cf501c46",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019263號",
+          "observed": "2027-01-01T09:00:52.433561+00:00",
+          "code": "200",
+          "sha256": "bdca5bd003fe54aee1071572fa0f2045ba2185552fc654545dbcb8dc015d3373",
+          "status": "html_section_7",
+          "sections": {
+            "1": "44f6b7d59a1ee2c6b23839b3d6f1863daf68d468770b7af50a534e4271c3ec86",
+            "3": "1796a029da556118976b14e9d294a812430d17ddbf0d45384fdb45c5a6dd6d6b",
+            "7": "e9f5bc52fefa2b4513abfb2d60d15586f57d993b497516c7a82154374093c5ad"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A05A-2": {
+      "name": "HYMECROMONE (=IMECROMONE)",
+      "code": "AC55889100",
+      "permit": "衛署藥製字第055889號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "b612d8b104146998f697767e02611aa085a870de044c456d215f0fde91022c7d",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第055889號",
+          "observed": "2027-01-01T09:00:55.989767+00:00",
+          "code": "200",
+          "sha256": "e73044b9091eda4bcd5086761505bfa6245a9efe83bd948d6c7abd1452d63f13",
+          "status": "no_information",
+          "sections": {
+            "1": "2a890d5b487009e06bdf96d66019a409e506d07e231dd02ec5de2a007c900222",
+            "3": "014d8354b7be2b40700bf8badc75798e8d659e6f977bb7ef17247ab25bd925a9",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A05A-3": {
+      "name": "CHENODEOXYCHOLIC ACID",
+      "code": "X000231100",
+      "permit": null,
+      "identity": "no_locator",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": []
+    },
+    "A05B-2": {
+      "name": "DIISOPROPYLAMINE DICHLORACETATE",
+      "code": "A018281100",
+      "permit": "衛署藥製字第018281號",
+      "identity": "review",
+      "form": "糖衣錠",
+      "needed": 3,
+      "captures": []
+    },
+    "A06A-1": {
+      "name": "SENNOSIDE A+B(CALCIUM)",
+      "code": "A037697100",
+      "permit": "衛署藥製字第037697號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "5e872e9229288df3ce71e8db33a4cbead9fe9e7e3b3bd403e2b8e581daec649e",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037697號",
+          "observed": "2027-01-01T09:00:59.669236+00:00",
+          "code": "200",
+          "sha256": "52cb01ad5dd8217294b3b60fc24141ee649fe3216a6b6203532f61d530616a87",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "A06A-3": {
+      "name": "BISACODYL",
+      "code": "BC256961G0",
+      "permit": "衛署藥輸字第025696號",
+      "identity": "concordant_fields",
+      "form": "腸溶糖衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "663e715fba9568b007eaa8db9f1531e998b3ca035fc5cca7e79bce58c4393b6f",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025696號",
+          "observed": "2027-01-01T09:01:03.273287+00:00",
+          "code": "200",
+          "sha256": "c0b883e0460500e3db5906cdcf2015cdcb90c0b51a08658b34ad24b873b5d2cf",
+          "status": "html_section_7",
+          "sections": {
+            "1": "91f107192b155951a7b5c3ab2fb20608f63bd81b55c0ba3ea0d92a8c634327da",
+            "3": "a2830b9cab33e0fb363ca91cf940cb682f371b1998639204714e911282c6c190",
+            "7": "4b097bcbce782b18f624398d87826b7a37d8f6756891a12892862cd5a76f6d97"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A07A-1": {
+      "name": "NYSTATIN",
+      "code": "AC18895100",
+      "permit": "衛署藥製字第018895號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "81897baeba726f8de0585d940ed7249b4d37fb32d5db74869d0348187bdf65d7",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第018895號",
+          "observed": "2027-01-01T09:01:06.536366+00:00",
+          "code": "200",
+          "sha256": "a6beb37992f58cc16d1ce452de1c960a9ef409dc953ad311feb5da544ee60e1e",
+          "status": "no_information",
+          "sections": {
+            "1": "b255de0ee01ce5d4695f6975387f9b68a4bbc6e12fd5a3e8dd7bd2ca51b3f32c",
+            "3": "0d144c04665790f7354658a3168bd5fdff41559be71c0826db3eec9645f42813",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A07A-2": {
+      "name": "NIFUROXAZIDE",
+      "code": "AC41022100",
+      "permit": "衛署藥製字第041022號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "04060168caf204fa2da89be24497e6e70ba784b7e75c9ccfac9ebbee0afdc210",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第041022號",
+          "observed": "2027-01-01T09:01:12.553274+00:00",
+          "code": "200",
+          "sha256": "af13905331e5eb34510448ee4b9223f40d0519928f9d8719cf7a22a40e192cc6",
+          "status": "no_information",
+          "sections": {
+            "1": "3aa5730cfc2782ffc43d2a1c34f5d87a1f15d309fd6ec3eb2799b2679744c364",
+            "3": "452f7589abb5eb56a761412c1c4d8852ab5db2899adb5e63ca480fcd6b50fde3",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A07A-3": {
+      "name": "PANAZON",
+      "code": "AC21539100",
+      "permit": "衛署藥製字第021539號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "a6dc0347e9a3df1fabd2fcbd3050bffca4819903e9ff6be7cb18293354676c7d",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第021539號",
+          "observed": "2027-01-01T09:01:21.627181+00:00",
+          "code": "200",
+          "sha256": "fbf74d17ec2f89d88f4cf8031eb821ec986de90fc8f62cd1c88c316baabb141c",
+          "status": "no_information",
+          "sections": {
+            "1": "bcdd098de4a21cf2d2d217bf4f08b4bf8d3fc7487cc998acdd2f37364e653f50",
+            "3": "2b9207f56a471184e3c85fe8141aa81ff93bc9203bd1bf0f655cfbc61f226b37",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A07B-1": {
+      "name": "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)",
+      "code": "BC23349116",
+      "permit": "衛署藥輸字第023349號",
+      "identity": "review",
+      "form": "口服懸液用粉劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "ec849cc1a82b87d97d0d80c812891ed3033e554b187c2820e0cb37898f3b5284",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023349號",
+          "observed": "2027-01-01T09:01:26.575356+00:00",
+          "code": "200",
+          "sha256": "9ac61007e9a10b325513fd3492e7535aaf0f080adf4c4d002129b4c3fd4cf2f4",
+          "status": "html_section_7",
+          "sections": {
+            "1": "1a6e6dde6d0371821ff0b10f7d956259f87802c7cbb10752c0628d962130f571",
+            "3": "b11effb7eda66f28bbdeffddc48b8427ba9d0e6141c80f49c963958772941998",
+            "7": "d1b117af41c109a3d413124d7b0a09c493cdfc4a1cd77b12e361cdc0b1a7d623"
+          },
+          "mentions": [
+            "quinidine"
+          ]
+        }
+      ]
+    },
+    "A07F-1": {
+      "name": "ANTIBIOTICS-RESISTANT LACTIC ACID BACTERIAE",
+      "code": "B020043109",
+      "permit": "衛署藥輸字第020043號",
+      "identity": "concordant_fields",
+      "form": "粉劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "bf3f5fbfc6f1bd17ff6b31dac3cf67848d7e50cc8ebc31848de1bed4cea4ceda",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第020043號",
+          "observed": "2027-01-01T09:01:31.623390+00:00",
+          "code": "200",
+          "sha256": "c8167153d3fb8d580fc6afa685d76c349328a8800e60ac047533798c5f66ff88",
+          "status": "no_information",
+          "sections": {
+            "1": "f042fd5aacdfd1d373928575381f2db3546dc924d4207d177520c088fbc2fa28",
+            "3": "8f6843b2c285e4a0e8fbea066043c13d891f870b892fac1101c0435cd98c4971",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A07F-2": {
+      "name": "LACTOBACILLUS CASEI VARIETY RHAMNOSUS",
+      "code": "B015456100",
+      "permit": "衛署藥輸字第015456號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "8d3c53fda0a1f0feafe26fcc4b79bab5700d96636d940b6a67fb761b02059ad5",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第015456號",
+          "observed": "2027-01-01T09:01:35.168928+00:00",
+          "code": "200",
+          "sha256": "731a3cd62236c11c8b9d74a050aa3459eb0989a5a8ef3d489b1ba58857fd4d87",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "A07F-3": {
+      "name": "LACTOBACILLI",
+      "code": "N004462100",
+      "permit": "內衛藥製字第004462號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": []
+    },
+    "A07X-1": {
+      "name": "RACECADOTRIL",
+      "code": "BC26651109",
+      "permit": "衛部藥輸字第026651號",
+      "identity": "concordant_fields",
+      "form": "懸浮液用顆粒劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "f8837459625b58505df2cc90b71545c7128dfe64178f2c6c3301e28cf7b709d6",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026651號",
+          "observed": "2027-01-01T09:01:41.713726+00:00",
+          "code": "200",
+          "sha256": "f7a458d1ed82a33340bad7f82badd67bdd52654e0864d773ed573b46dda3b5c8",
+          "status": "html_section_7",
+          "sections": {
+            "1": "553d32fe9e40357249e3aac038fe3096ef85337b9c55e11100e5836b129ca57b",
+            "3": "3a09bd1e315f4dfb404afd58274cf93bbd3d36de39962dd66f7bc31ee138960c",
+            "7": "f0cae18858f620c3820383045d256d6596ea8c028d9f0edcea59544d8d3bdb9e"
+          },
+          "mentions": [
+            "captopril",
+            "enalapril",
+            "lisinopril",
+            "loperamide",
+            "nifuroxazide",
+            "ramipril"
+          ]
+        }
+      ]
+    },
+    "A07X-2": {
+      "name": "ALBUMIN TANNATE (=TANNALBIN)",
+      "code": "A026711100",
+      "permit": "衛署藥製字第026711號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "b669a246aba96314bd09d05ccc2dc747302814914afbf1d84c0fa705e02f7171",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_54f30408-fdbd-461b-a5f9-80c4f687700f?c=2",
+          "observed": "2027-01-01T09:01:44.248314+00:00",
+          "code": "200",
+          "sha256": "c376de045d24b8a882f1aa9d79dd9ed59c2d886e200cd74b43734bf307a3f010",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A10A-2": {
+      "name": "INSULIN ASPART",
+      "code": "KC00823266",
+      "permit": "衛署菌疫輸字第000823號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "ac02e2246a2679d926a019374c45d1677230f89320a21a52e13534d4e8836159",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000823號",
+          "observed": "2027-01-01T05:46:38.286454+00:00",
+          "code": "200",
+          "sha256": "5a60deebdf6928b91ff1e696daa19ad9cda3e83d11e1993691ca6d446d4f5586",
+          "status": "html_section_7",
+          "sections": {
+            "1": "7e0f4f4a92095bd20cd5c095622f9adcac1063be62d7b0799b52cd8268316b75",
+            "3": "561d4d57634109a7e98871756fe71beac3fc7a79b7fa3d9cfc30c38d666783ab",
+            "7": "424d9de8516a1b93d119883c7165433f46be2a8d4f2454bb53c399bd3851670b"
+          },
+          "mentions": [
+            "danazol",
+            "octreotide",
+            "thyroid"
+          ]
+        }
+      ]
+    },
+    "A10A-3": {
+      "name": "INSULIN GLARGINE",
+      "code": "KC01011272",
+      "permit": "衛部菌疫輸字第001011號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "d33e5fe2bc5af4ce7f05f2bf6c87d00e64e7be186bbd08860a51965a35a65ea3",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001011號",
+          "observed": "2027-01-01T05:46:35.184189+00:00",
+          "code": "200",
+          "sha256": "5374968ac3880f7cbb0c37c305c7e2097e68bd1b47baa26c470fdd924304073e",
+          "status": "html_section_7",
+          "sections": {
+            "1": "6e06a362e3909662d2ccfc4edc41e73575f9dbe693b9b8fc682e321d3907f7b0",
+            "3": "a8ff2630e5e691f6841956b8e7daac587bcb9de708d9e19fefc6fd71a16a6c6f",
+            "7": "cdaebcc8054182a8267ccfd9e272c6963d0a1be620eedf0b6d8f0aad247a4362"
+          },
+          "mentions": [
+            "clonidine",
+            "danazol",
+            "epinephrine",
+            "fluoxetine",
+            "octreotide",
+            "olanzapine",
+            "pramlintide",
+            "reserpine",
+            "somatropin",
+            "terbutaline"
+          ]
+        }
+      ]
+    },
+    "A11C-2": {
+      "name": "ALFACALCIDOL",
+      "code": "BC21175100",
+      "permit": "衛署藥輸字第021175號",
+      "identity": "concordant_fields",
+      "form": "軟膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "b5c4ab5a0329a22e06f8f08dd7b43619d1b41bc8f18eeba2b45120817cf1d5c6",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021175號",
+          "observed": "2027-01-01T09:01:47.902198+00:00",
+          "code": "200",
+          "sha256": "b14de9691b2055f5779bd15ae4197b8fed4cbb99413dfb982fac7caf771d2d4e",
+          "status": "html_section_7",
+          "sections": {
+            "1": "5405ff02000efb5af50a1c2def71e8b995fbac51a6d9432e9c960d6fca7bf335",
+            "3": "53fdf437993e483b8da2d59336650890175053c51552e8c2d96097fffda28770",
+            "7": "2f246042d9c03f6341807fd4d4da1e3b9f8a60264dac01effe0caeecd0959e18"
+          },
+          "mentions": [
+            "calcitriol"
+          ]
+        }
+      ]
+    },
+    "A11D-1": {
+      "name": "THIAMINE",
+      "code": "NC10004212",
+      "permit": "內衛藥製字第010004號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "f92a240bc7f85dda8c321df80ba06e13344b52185e7384320982545400cfdb99",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0c6448af-fb90-4212-a575-ba859f2984b1?c=2",
+          "observed": "2027-01-01T06:21:49.841937+00:00",
+          "code": "200",
+          "sha256": "e3045e4361366ba008ed9c97cabefc97758a7abbf16b2612b2b756a3d533b36f",
+          "status": "pdf_needs_review"
+        },
+        {
+          "receipt_sha256": "f21c3e7eaef8a0d6cfed27fd6a281cc1cb2504fed1a3b6143945c672e5910eab",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_61eef262-9ec4-4aa2-9b8c-8dced8e22bdc?c=2",
+          "observed": "2027-01-01T06:21:52.508273+00:00",
+          "code": "200",
+          "sha256": "b831af566224452f1911294288c545bc653e6ea435222ed3221062f6403497d7",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A11D-2": {
+      "name": "DICETHIAMINE HCL",
+      "code": "NC00230100",
+      "permit": "內衛藥製字第000230號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3680f8a1d98c8a8f4d38a877e46ef633f5dda39565f010f27de5f7daddded5c1",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4a1dfaca-fed7-48ea-87ac-37cbe27e2eda?c=2",
+          "observed": "2027-01-01T09:01:55.608928+00:00",
+          "code": "200",
+          "sha256": "bc321065e08e767f9ea2523489ef88c600e45b2bcd8930c0039b273e0e494e22",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A11D-3": {
+      "name": "COCARBOXYLASE (=THIAMINE PYROPHOSPHATE)",
+      "code": "A015396100",
+      "permit": "衛署藥製字第015396號",
+      "identity": "review",
+      "form": "糖衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "2ca8042b649004151a37c3161c9881aa27cdedef818dbf4d5a0f576d599b3c71",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6a6df012-d052-4da0-950c-ab28ffa0ce38?c=2",
+          "observed": "2027-01-01T09:02:00.172020+00:00",
+          "code": "200",
+          "sha256": "47d7fe3fec93c7f9ee7a85a30de26f8946f4acb4bf0f542c67d4aba9eb6e8d05",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A11H-2": {
+      "name": "TOCOPHEROL NICOTINATE",
+      "code": "BC16973100",
+      "permit": "衛署藥輸字第016973號",
+      "identity": "concordant_fields",
+      "form": "軟膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "db12011a436cc77d6db0661b3a53ab96f2e41538f0059d86333089ac35f6c1d9",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/9f0436e1-3c17-4f5b-8450-6bc4d269d234?c=2",
+          "observed": "2027-01-01T09:02:03.291725+00:00",
+          "code": "200",
+          "sha256": "058928fe7067bbedffd2ce8e7bb6641f05615ca7a4af2dbc68150b7aa3a36e54",
+          "status": "pdf_needs_review"
+        },
+        {
+          "receipt_sha256": "03f8e4ddcd990de2b17509c59439111c694b7574450760a6d67f73542c36438d",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8a1e0013-7796-4c1b-aeee-bac6004c6feb?c=2",
+          "observed": "2027-01-01T09:02:06.823692+00:00",
+          "code": "200",
+          "sha256": "e15c0dd2fee4548fc0e0d338945e057865b45556071fb16c58f47dcf7e75e404",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A11H-3": {
+      "name": "RIBOFLAVIN (=VIT B2)",
+      "code": "N016796100",
+      "permit": "內衛藥製字第016796號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "4f629c8becd4e1c21274f361dffc2cda5b62d4817daccfc59add64ec51596aca",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6454f139-55db-4ac4-9af0-92396f7bcb91?c=2",
+          "observed": "2027-01-01T09:02:09.885973+00:00",
+          "code": "200",
+          "sha256": "52eac7e9f0455292f88c48a2f25eb6261baf9c038a7a7331ec0369a9d4494956",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A12A-1": {
+      "name": "ASPARTATE CALCIUM",
+      "code": "AC01741100",
+      "permit": "衛署藥製字第001741號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "6b86011ee9d94ea867923fe825092edf6a4c5b2b46614b88d68fe50acbe59f38",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第001741號",
+          "observed": "2027-01-01T09:02:12.780321+00:00",
+          "code": "200",
+          "sha256": "e5c1fe242546fb9d851ac31c89b17dee2697848d6ea032e98a9af623ab7cc639",
+          "status": "no_information",
+          "sections": {
+            "1": "eca1d01e4a637a8ca75f9fbe49d56eb6e4338af184f1c369392e2f075aff7394",
+            "3": "c356502936224950e599c95dbea9e674a7087f42f561f978e9559c19efa79bbb",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A12B-2": {
+      "name": "POTASSIUM GLUCONATE",
+      "code": "AC58956135",
+      "permit": "衛部藥製字第058956號",
+      "identity": "concordant_fields",
+      "form": "內服液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "9daf7bf316cf0c1e61c817d327c1b325ebc8d08128dccd782210c5ef2c0f4108",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0e19b26d-bbf8-499b-b318-246e02d562fe?c=2",
+          "observed": "2027-01-01T09:02:15.524898+00:00",
+          "code": "200",
+          "sha256": "71bb3c4ea3cff5d9a6cb8f2061835498a1b0ac41832ee35043cb2b1df93020cb",
+          "status": "pdf_needs_review"
+        },
+        {
+          "receipt_sha256": "48f3c2bd6bb359b5993747dbfbc8dd8659099917a501ff61922373ed63e45169",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e21aab28-d090-4c08-8ff9-be900239ff7c?c=2",
+          "observed": "2027-01-01T09:02:18.592229+00:00",
+          "code": "200",
+          "sha256": "9d342e75b8350833187ddd7612c4b21c47a8bc45ed5996043a621edc53695c60",
+          "status": "pdf_needs_review"
+        },
+        {
+          "receipt_sha256": "3ee678fc8a27ba5171f468f2742a2893703f33c62f83e525b8f1fc62516a93c9",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f1629c64-9245-4901-84ee-26b16a437a42?c=2",
+          "observed": "2027-01-01T09:02:20.600860+00:00",
+          "code": "200",
+          "sha256": "5e27258cd590c4c3f80bb81b40a733973502b6cf76d4b57a00f9001ecca2860a",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A12B-3": {
+      "name": "ASPARTATE POTASSIUM L-",
+      "code": "A008472100",
+      "permit": "衛署藥製字第008472號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "fb6a001b71c52d44d9f9f37a6dad91aabe57d1de7b4459ee000d8730878ab97e",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_42d94b7f-da45-41b6-962e-74658fb80940?c=2",
+          "observed": "2027-01-01T09:02:23.846770+00:00",
+          "code": "200",
+          "sha256": "e11305d0305b43096ffbc3d9e393fa5e8656c9f029b6ec0ad954ab8cba3119c6",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A12C-1": {
+      "name": "ZINC GLUCONATE",
+      "code": "AC22960100",
+      "permit": "衛署藥製字第022960號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "fdf0b94ca456afcfcc76807e86f264b40073696cfee25f41e818ac2894154604",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第022960號",
+          "observed": "2027-01-01T09:02:27.695156+00:00",
+          "code": "200",
+          "sha256": "5373ddedfb3d46f3d34885a161285febbc0a5835ad8ea1b2140bc9865e9022b8",
+          "status": "no_information",
+          "sections": {
+            "1": "635ec1865bdee3fe420a1fe4bd6134d12f09cd7499a9aa448fecb413dad11c0a",
+            "3": "44ae66b521b8ee863242b095541e24486f71edb52175a71137db7923afafc955",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A14A-1": {
+      "name": "STANOZOLOL",
+      "code": "AC19127100",
+      "permit": "衛署藥製字第019127號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "7ceed59a997f7d57aebdc9448e11a1a850c7a0965391659292bd64e454fcac8f",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_918b8904-06d2-4240-8770-1564f3bde58e?c=2",
+          "observed": "2027-01-01T09:02:31.842461+00:00",
+          "code": "200",
+          "sha256": "db51eab53edaacc32ff3e6554b35b563bdd327dee61fadb841df55e559ac7bd4",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "A14A-2": {
+      "name": "NANDROLONE 19-PHENYLPROPIONATE",
+      "code": "A034527212",
+      "permit": "衛署藥製字第034527號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": []
+    },
+    "A16A-2": {
+      "name": "ZINC (ACETATE DIHYDRATE)",
+      "code": "W000009100",
+      "permit": "衛署罕藥製字第000009號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "966aee0e0a58a6f86871a739cb3cad37c2a15462bfaff8a13226af6da4e27436",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥製字第000009號",
+          "observed": "2027-01-01T09:02:35.569141+00:00",
+          "code": "200",
+          "sha256": "4787d62f8db20c4a8edb1d80e8f839d81a31b39a92d640669463ff87b0421de2",
+          "status": "html_section_7",
+          "sections": {
+            "1": "418f031a8a0fb850c29c5580d2ad5c0265a7a6b669f8a35332c367442ec01721",
+            "3": "13a44efdff4da5da3c040a7d907cdb4e0a4737c29329ebebf4485ab7514ae05d",
+            "7": "fd64a3bef814aaf21ee8b577c0465ef9087887c52c182f934b04178372eecc12"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "A16A-3": {
+      "name": "TRIENTINE HCL",
+      "code": "WC00019100",
+      "permit": "衛部罕藥製字第000019號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "0a2e322b45ae4d1a831b3bb2b0d3ab5a9ce3fe3e0e8a67ad11828d8f8bb5de17",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部罕藥製字第000019號",
+          "observed": "2027-01-01T09:02:39.310333+00:00",
+          "code": "200",
+          "sha256": "feca37982b512f18a90ce64e4907f81f1249ac27890c9b25a05eefffbe274c37",
+          "status": "html_section_7",
+          "sections": {
+            "1": "bf7a672b1b553e3e071b122ea48989ac79d69003e3b9e6d5eec444644f86927c",
+            "3": "c02ac224788a2d1a58e1f9b2a9b40895140883d5ae31a2ba9fd997a0f986d43e",
+            "7": "a3610ec2c144afbf61b384d645e2d0c538af54f433275af3834aa4ddfbb56b95"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B02A-2": {
+      "name": "GABEXATE MESILATE",
+      "code": "BC18669255",
+      "permit": "衛署藥輸字第018669號",
+      "identity": "review",
+      "form": "凍晶注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "63e8eb3c460acf028286621aa586a7f7fe0fdd9c4fe35be4cfeb842f27422f89",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第018669號",
+          "observed": "2027-01-01T09:02:42.722465+00:00",
+          "code": "200",
+          "sha256": "bf1831b0c431f38cf590dd5490cf4c3b60391a299acd8da95b311ddc4b983dcc",
+          "status": "no_information",
+          "sections": {
+            "1": "64654e5d1f107b8498a33b8112c9350f8c82734cd2a6553c18a1c18f0da01a12",
+            "3": "a78dae11920894cfc87678bd90ee6751518fe174181a79e23673bb64581688a6",
+            "7": "b75272f2554c036fedb97b8bdf7806b6f4ae8923342fae957960fc3561fdd0a4"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B02A-3": {
+      "name": "AMINOCAPROIC ACID EPSILON-",
+      "code": "A007679100",
+      "permit": "衛署藥製字第007679號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "a308fff2665072c011b426aec025817917adfb2a3bf47dfd2ee2af0d868c3ab9",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9a3202bb-834d-4950-897c-c8207e165289?c=2",
+          "observed": "2027-01-01T09:02:45.173608+00:00",
+          "code": "200",
+          "sha256": "cb73fe82ba6d73b207e58943e1097ad105ead453e985d39a0d7503cecc66b75b",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "B02B-1": {
+      "name": "EFANESOCTOCOG ALFA (BIVV001)",
+      "code": "KC01237299",
+      "permit": "衛部菌疫輸字第001237號",
+      "identity": "concordant_fields",
+      "form": "凍晶注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "d7507b10dcbe1458b59ebaaa215985b6cb1abdb907bcb45d1dd2143a1d245d3e",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001237號",
+          "observed": "2027-01-01T09:02:49.446861+00:00",
+          "code": "200",
+          "sha256": "eaadb397142fcb5deebaae78e681d72d5ea6792b7a6df09397d0302c2f50a439",
+          "status": "no_information",
+          "sections": {
+            "1": "a0c2b354798ab53295dfdd4a290ee46061ad8ee3496ce3a79f1bd06b7598dded",
+            "3": "854a502ccbcbabde402ebd7dd552c4abf3c322776157494e4980d779c08c53a9",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B02B-2": {
+      "name": "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)",
+      "code": "KC01104299",
+      "permit": "衛部菌疫輸字第001104號",
+      "identity": "review",
+      "form": "凍晶乾燥注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "0103371019fc438c4e3a0fcaeb07af436cda183e1970d788b5bd41a79009aef0",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001104號",
+          "observed": "2027-01-01T09:02:53.044530+00:00",
+          "code": "200",
+          "sha256": "89cfcf344ac5a8ffb0026e405ead786a886feddcd012c2d378152ca4038fec95",
+          "status": "html_section_7",
+          "sections": {
+            "1": "00f1f8fc3cb7649fe2b4353f009338cb034521d71c0a715346471594855b245d",
+            "3": "34cd05a3ea73b9d979150cb7968da4ef3959bb1990bff2985f37a3d8f22f04b5",
+            "7": "e5cdb2c65fef143a659a2e6b419a5fe4975500acbc9819dc6db531c97458551e"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B02B-3": {
+      "name": "ANTIHEMOPHILIC FACTOR (RECOMBINANT) PEGYLATED",
+      "code": "KC01072299",
+      "permit": "衛部菌疫輸字第001072號",
+      "identity": "concordant_fields",
+      "form": "凍晶注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3c9df5ca7d45f5f2962ee8a9c592797d6d950923ca9403815a55937fe6b70a11",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001072號",
+          "observed": "2027-01-01T09:02:56.832167+00:00",
+          "code": "200",
+          "sha256": "df5ba66b338c06a29551731c54cd27eac394391b2258b27f3796ac4a243ecae6",
+          "status": "no_information",
+          "sections": {
+            "1": "3c83ca178f05ac428ec21fd4a69da24c72bea7bbf2ed5dabe882c1d379dae2e3",
+            "3": "71123ce501956a5332ed1a6d5e4ed8c5214c19b748d7f49592c13facaa2d643a",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B03A-1": {
+      "name": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "code": "AC46166100",
+      "permit": "衛署藥製字第046166號",
+      "identity": "review",
+      "form": "咀嚼錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "25f17141f05693bfeee00c63d1e99460ff4c49beba2752f2ec31d2ed9dd10e0c",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046166號",
+          "observed": "2027-01-01T09:03:00.114598+00:00",
+          "code": "200",
+          "sha256": "95279070dcb2ca62dd1248e08d09f4271840bc300bfd401a5c67c8b1f65d75a3",
+          "status": "no_information",
+          "sections": {
+            "1": "a6765fb2af7b88a0af401ceeeb361debdf00fc9912135d513e411d4d47048e63",
+            "3": "52581976a9f246da16dbe1794b948c30ac8f06cbf9a7e22a2aa36c008a2dbc4d",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B03A-2": {
+      "name": "IRON (POLYSACCHARIDE COMPLEX)",
+      "code": "AC45855100",
+      "permit": "衛署藥製字第045855號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "1556dad1bdd97f4e8aa685fa95e17bb64d891362dc436c04de2623520cf6035a",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_820c0fa3-4714-48c5-81f9-ee321896c2b1?c=2",
+          "observed": "2027-01-01T09:03:02.761405+00:00",
+          "code": "200",
+          "sha256": "69429bd995c22337bf82cd4103a3b4b302b7e81b39e2e3e2903042e64365d155",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "B03B-1": {
+      "name": "MECOBALAMIN",
+      "code": "AC296301G0",
+      "permit": "衛署藥製字第029630號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "e68125acfe63997b4074d70488b3435ade93b8581333da89d83a624fc16f93f3",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029630號",
+          "observed": "2027-01-01T09:03:07.437674+00:00",
+          "code": "200",
+          "sha256": "e3255a95842e7bbddd85dbb76e97169ff199ee5aff9d697673704490e357148c",
+          "status": "no_information",
+          "sections": {
+            "1": "0233ce3fdf9795284a27a3fc7e04527084c43da1e27d6fe1a1bfcf12910e6ea4",
+            "3": "2a5a5a2906199d09a5a4ab4207cc20f6820273b16ec985756a6786a323a7c866",
+            "7": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B03B-3": {
+      "name": "COBAMAMIDE",
+      "code": "AC199841G0",
+      "permit": "衛署藥製字第019984號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "8bf134c04a8f98a2803dc4ea528477db28d7b115bb5e63a28c512744013f3c9a",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019984號",
+          "observed": "2027-01-01T09:03:10.466995+00:00",
+          "code": "200",
+          "sha256": "206d613aa288f239e18062403eafb6f4b3ff938be26037dfafdc3a5e1dfb06b2",
+          "status": "no_information",
+          "sections": {
+            "1": "ea3f2711ffc751bc10502dc76ff738f4f7218088ac29eab0a84f2acec0b7dde4",
+            "3": "c80018ff2e89aa49bb8ad2ea6530c713c6d3ec8a97ee3ce21850edde8f7da557",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B03X-1": {
+      "name": "EPOETIN BETA (GENETICAL RECOMBINANT)",
+      "code": "KC00876212",
+      "permit": "衛署菌疫輸字第000876號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "ea45c5d19d0a08363c3d2b33f25d4d19ded8fedd4fc1a90f359ec7c1f9baa24b",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000876號",
+          "observed": "2027-01-01T09:03:14.799578+00:00",
+          "code": "200",
+          "sha256": "922245b7a1cb7897544968a502e7682f9b61cc3333aa25cb90010c58a9f0711c",
+          "status": "html_section_7",
+          "sections": {
+            "1": "95f376643b5c5b692d6f21941cde423ab57b2ecee374d2ff7425d4e7c7f90085",
+            "3": "9f668b72d4353e47a27190074efcbef05e0414aa7523cbbacc6ecbca2c0480cb",
+            "7": "82ee3bc80cbf159f3a8513f83ad2940c3c2385da0bde215c4c59ee03cbaeced1"
+          },
+          "mentions": [
+            "cisplatin",
+            "cyclophosphamide",
+            "fluorouracil"
+          ]
+        }
+      ]
+    },
+    "B03X-2": {
+      "name": "DARBEPOETIN ALFA",
+      "code": "KC00955206",
+      "permit": "衛部菌疫輸字第000955號",
+      "identity": "concordant_fields",
+      "form": "注射液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "d5ef51a12ab6033d7f822d16159bc3e2009bfdac60e8dd0160bab74af245fe0a",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第000955號",
+          "observed": "2027-01-01T09:03:18.477572+00:00",
+          "code": "200",
+          "sha256": "f803bbbe8e9e3f322329a848bb133aa43fd5051120d81769c6fcb2140cb29b3c",
+          "status": "html_section_7",
+          "sections": {
+            "1": "1acfd26d72598100352612332a05ed1ebc4ce12f522f2e182b0cb1ee216263b8",
+            "3": "853246cecffd0a10cdf04ed7d081d8f01536d3b07da04f604c854d480823d277",
+            "7": "44b714a1873882d8ad34de0b2b6940775c27465cc1b6c622b306d86e1ab40656"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B03X-3": {
+      "name": "EPOETIN ALFA",
+      "code": "KC00582212",
+      "permit": "衛署菌疫輸字第000582號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "08ec5cb145fb587222b6c5ec6c862a9f60c66e44028814407f8a59143e9922b8",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000582號",
+          "observed": "2027-01-01T09:03:21.482051+00:00",
+          "code": "200",
+          "sha256": "229fb150d89a350cc2c7e5af3bcf271adce185bccefe54eef2f9af943e361151",
+          "status": "html_section_7",
+          "sections": {
+            "1": "14e14fff8bf8f1a552ba85ba3ec3ef0ff12adf055fb3ee402133b6accb3c4965",
+            "3": "816fcd256d9b3be81a1e1c928c83d8de3e428a12388d94a0c0108a39cb863033",
+            "7": "a20b955647bcc414111814430518c08e5405dd6f7992369bfae85d9ddd0e7541"
+          },
+          "mentions": [
+            "trastuzumab"
+          ]
+        }
+      ]
+    },
+    "B05A-1": {
+      "name": "HUMAN ALBUMIN",
+      "code": "KC00197248",
+      "permit": "衛署菌疫輸字第000197號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "b389c86c7a39273a29aede78d49f0f1e793ff79244074f073627d0d7aa54276f",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000197號",
+          "observed": "2027-01-01T09:00:09.340677+00:00",
+          "code": "200",
+          "sha256": "7c734f0f96940500d2e2e9924cd4eb6e3e0e51a6ef5d4d38ecb5bf1ecfd83489",
+          "status": "html_section_7",
+          "sections": {
+            "1": "2a87c4e8e6d1638a59666a9ec5fd93fd45706a58c0ae0f7316be55de4919a5cc",
+            "3": "f7b2c56773496486399edcb8bebecd38de07d9cee92f24de523f99ffcd794101",
+            "7": "d1293f962b867cbc3c1a9dfc8c703ae45f7e8a5c554e7698513e05c468cf6a48"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B05A-2": {
+      "name": "PLASMA PROTEIN",
+      "code": "KC00842248",
+      "permit": "衛署菌疫輸字第000842號",
+      "identity": "review",
+      "form": "靜脈點滴注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "21a2c6e15a91817e7c37056b51b304c3e9d92ab32dde5f63e558579f810e3420",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000842號",
+          "observed": "2027-01-01T09:03:24.857405+00:00",
+          "code": "200",
+          "sha256": "8760e88fa081f162e15a73448efe2be2db03b75a4a70448e830b58b2afd7ea87",
+          "status": "html_section_7",
+          "sections": {
+            "1": "7a2730aca2c843f729ab0d12396daf123dd4219a5d665b5da5540799ab067e17",
+            "3": "0d38a3e00a16299ca61111b347bc7ce1ec4c487fe13c465de7069ca63502b096",
+            "7": "9f0ab2024d95e35f80a20a4d72440941afdc18557446b5f4d4ff6aa014e8972e"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B05A-3": {
+      "name": "HYDROXYETHYL STARCH 70000",
+      "code": "AC42623277",
+      "permit": "衛署藥製字第042623號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "34aabb134db970c6eafd03b675ac79f38595f7ac077e1f35dec96c3c6c3008e6",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042623號",
+          "observed": "2027-01-01T09:03:27.932459+00:00",
+          "code": "200",
+          "sha256": "a20b8ae2f335d87d59d716fda9a285c93b5dde2d3413dfa0badb4643ee950c37",
+          "status": "html_section_7",
+          "sections": {
+            "1": "e1d89df290a43ea00d6dd6c242adfd11a37c144b3d605bec05d3c646bb3e28e1",
+            "3": "bbc6cc456bf55c6770ce5b2671f9374a3e6fc5e8af8042b00e1d56831324b9e6",
+            "7": "488a03fdc3dfa751654745e1bbdb2266e0da69a9a590fd64880f5614f36fb068"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "B06A-1": {
+      "name": "SEAPROSE S",
+      "code": "AB26442100",
+      "permit": "衛署藥製字第026442號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "66bad6db86530755f74658035f275889e0df60d793f7707f0fa2358efdba56dd",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1d6ca96f-b4fb-4311-b3fd-42997061b208?c=2",
+          "observed": "2027-01-01T09:03:34.660647+00:00",
+          "code": "200",
+          "sha256": "db3b4fa1c178f3765880f095e46ee4e9384aeaed8a6c2e99922ff2b2495c84f8",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "B06A-2": {
+      "name": "SERRAPEPTASE (=SERRATIOPEPTIDASE)",
+      "code": "AC39719100",
+      "permit": "衛署藥製字第039719號",
+      "identity": "review",
+      "form": "腸溶膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "19e9240b6eb809fa1faa351f0527c00bc3ddd37eee7f89d6dea989fd4ffbedd0",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_dce7f45d-a100-4b8e-80cc-179a794ded0a?c=2",
+          "observed": "2027-01-01T09:03:37.169659+00:00",
+          "code": "200",
+          "sha256": "31bd7dfd676a9fcb427bdb20f07b012e00ae4624460d7c91744236dab4eaaf9f",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "B06A-3": {
+      "name": "CHYMOTRYPSIN",
+      "code": "AC16500100",
+      "permit": "衛署藥製字第016500號",
+      "identity": "concordant_fields",
+      "form": "腸溶錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "5a2492880200749d466fbc9b2fe4594f8b2352d547c227ecb14dabc933c0d555",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_30273005-821b-4ff6-903f-ba3b27183794?c=2",
+          "observed": "2027-01-01T09:03:42.609288+00:00",
+          "code": "200",
+          "sha256": "f9781a2fafc267af2e997510dd61212f7bbb4c4bb33fbeb6d1cb5f2a26870187",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "C01C-1": {
+      "name": "MIDODRINE HCL",
+      "code": "AC45334100",
+      "permit": "衛署藥製字第045334號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "4a69e17b82f5805c7cbee8784c3f8c7ebec55a49f7847da19d6ad8d05548d8f2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第045334號",
+          "observed": "2027-01-01T09:03:47.513939+00:00",
+          "code": "200",
+          "sha256": "ec643b342916d1389bfd4fa10c24d3cc2cdbf871afe2bf1c85b9d177cdc348d8",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a0fdb2f6515ab5bbe2f7567349854f494528fa0e5c743efc88eea63564f277c7",
+            "3": "365ee49889e8b7349481811605433a8905345fcc1ee57a88446b7d2c0cd5b6c4",
+            "7": "4f1e9fd8086b602572b1b9cc381e239906c2b466cef8c63c33f5a9b649a8d62e"
+          },
+          "mentions": [
+            "atropine",
+            "prazosin",
+            "reserpine"
+          ]
+        }
+      ]
+    },
+    "C01C-2": {
+      "name": "NOREPINEPHRINE (AS BITARTRATE)",
+      "code": "AC59737219",
+      "permit": "衛部藥製字第059737號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "978c7ef2f75e05d8c2e0ace8228f425dd79b3805ce19772679138d9684d51f35",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第059737號",
+          "observed": "2027-01-01T09:03:50.917493+00:00",
+          "code": "200",
+          "sha256": "3582e086cfe066e24f6318ff72271b3a93e0e0974252f13bb57c6cb60217e68b",
+          "status": "html_section_7",
+          "sections": {
+            "1": "c9249884318741ece2d4fffd96c3b0281a8b1292c5a96a941dd94948dcbe448d",
+            "3": "776f5f8821999195e2d90ae8d385ad2ec4ec6ff2d26baa9225343a238a8345e1",
+            "7": "b74b66ed0659c47fa9d5acc4eba473f95e1ae57ce3b883a2bfd83fe20c7ff60c"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "C01E-1": {
+      "name": "UBIDECARENONE",
+      "code": "AC40042100",
+      "permit": "衛署藥製字第040042號",
+      "identity": "concordant_fields",
+      "form": "糖衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "923f875e165c48e7110982f13d67a2e1593f5e6971b9e1dc493853434fbc4f89",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040042號",
+          "observed": "2027-01-01T09:03:53.870128+00:00",
+          "code": "200",
+          "sha256": "c836356cd6c36b1ec8e39836bda1836e8ba7e16a87151c7e45f5c7b48c9de28a",
+          "status": "no_information",
+          "sections": {
+            "1": "43e7a75e2ba8cc5a893c7be28aa2990d5ba5c8066ca005c9ef14de0cabb2c8da",
+            "3": "a9383cfc88e6a17e6e8cfaae577cf24d0a875e468d7d4094dbab5b844da06363",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "C01E-2": {
+      "name": "IVABRADINE HYDROCHLORIDE",
+      "code": "BC26097100",
+      "permit": "衛部藥輸字第026097號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "23e0c6567f627a5ad313959bb323422e1da9d1fda64afd6a2bf78cbb991a14bd",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026097號",
+          "observed": "2027-01-01T08:58:01.459249+00:00",
+          "code": "200",
+          "sha256": "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280",
+          "status": "html_section_7",
+          "sections": {
+            "1": "28736042898317216b25e5cd7bc49d6cf85b4bd5a971d33f12cab34eaf6ec42a",
+            "3": "30f3afd75480e8d35e3db8294ad73e328b9e45369b844dc7d301e3143c8cc00c",
+            "7": "7fffd76bfb89c8993e9fd3f5c47adf0890abd59bb75395a8bf40ff334774a056"
+          },
+          "mentions": [
+            "amiodarone",
+            "amlodipine",
+            "angiotensin ii",
+            "aspirin",
+            "clarithromycin",
+            "digoxin",
+            "diltiazem",
+            "erythromycin",
+            "fluconazole",
+            "itraconazole",
+            "ketoconazole",
+            "lansoprazole",
+            "mefloquine",
+            "nefazodone",
+            "nelfinavir",
+            "omeprazole",
+            "phenytoin",
+            "quinidine",
+            "rifampin",
+            "ritonavir",
+            "sildenafil",
+            "simvastatin",
+            "verapamil",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "C02A-3": {
+      "name": "RESERPINE",
+      "code": "A012836100",
+      "permit": "衛署藥製字第012836號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": []
+    },
+    "C02C-2": {
+      "name": "PRAZOSIN (HCL)",
+      "code": "AC39962100",
+      "permit": "衛署藥製字第039962號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "aa40d8dc6fc655491ad64a54a8eb378b25c19ce0d94fac4d2244039357da8205",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f4785b46-134c-41ce-807b-e16c96fa399e?c=2",
+          "observed": "2027-01-01T09:04:04.359212+00:00",
+          "code": "200",
+          "sha256": "1c1fde519b72ada188ad9fd5cdb1e7f20d77b63f16d49e088c24e2f1bbba092c",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "C02C-3": {
+      "name": "GUANETHIDINE SULFATE",
+      "code": "N000242100",
+      "permit": "內衛藥製字第000242號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": []
+    },
+    "C02D-1": {
+      "name": "HYDRALAZINE HCL",
+      "code": "AC315341G0",
+      "permit": "衛署藥製字第031534號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "98e245c3f767ac6500827e289c54a8f73a725b91a8fc939d8056a1deee6e6932",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031534號",
+          "observed": "2027-01-01T09:04:07.365127+00:00",
+          "code": "200",
+          "sha256": "39d9af4f45f83779f1c13af40ae5b7e9cc621df8f196b9d0ef19742786ce229b",
+          "status": "html_section_7",
+          "sections": {
+            "1": "c37ddec389de1860707033ee2a4cb9d6a34b15f18fbdac7056c8ce9896ce4863",
+            "3": "3ed4754267819ea31f075c834020505f830d2f09332bfb97c3bee82fd0532ed3",
+            "7": "aeb8212de925ae2808dc8f2ee44d7061290bfb0bb3410e1d373d22f067d5c528"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "C04A-2": {
+      "name": "DIHYDROERGOTOXINE",
+      "code": "AC261051G0",
+      "permit": "衛署藥製字第026105號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "9c0c835ffb73e568c40af191a734c7afbd7a2e45225fb6e0e053c6885d614084",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第026105號",
+          "observed": "2027-01-01T09:04:10.387318+00:00",
+          "code": "200",
+          "sha256": "953158d4fe5509197614676b62d6dde5b2b72969db12bf32ee818593cbaf75bc",
+          "status": "no_information",
+          "sections": {
+            "1": "0131f6bb0798ae995c45965d5dc4c0fb7f9839f8a77f32096f75406216fa6df4",
+            "3": "d420dd7e28b9e97255da180ebfde01a7ac1533d30828e10f096ac37e18d114b0",
+            "7": "5f495dc3d0c0badb5167ea004e75fe03dc0c91cab769f0cf85ed85600a476525"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "C04A-3": {
+      "name": "NICERGOLINE",
+      "code": "BC15290100",
+      "permit": "衛署藥輸字第015290號",
+      "identity": "concordant_fields",
+      "form": "糖衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "c70387693767a3085ed38a2ad197e98577030f6ce707404be8512d21e6428af3",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第015290號",
+          "observed": "2027-01-01T09:04:13.191185+00:00",
+          "code": "200",
+          "sha256": "a5288f97c8e9e73d07cb2b837c1feea6959a79cb1a4846254fa855f0ab4d4bbe",
+          "status": "html_section_7",
+          "sections": {
+            "1": "24a218166facf7d99ac6add8ff78c9d54f91da691f0d48173a3ccd0e50911e11",
+            "3": "d7c59bcbf8ef973d21e867f6990a1bad2bb112ef72db36b7d765dd3177b606ce",
+            "7": "1293ea5e030a068077d06fde1c919c2089b3c2a2cb26864e6afc745450804add"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "C05B-1": {
+      "name": "HEPARINOID (=SODIUM POLYANHYDROMANNURONIC ACID SULFATE)",
+      "code": "A023231338",
+      "permit": "衛署藥製字第023231號",
+      "identity": "review",
+      "form": "外用凝膠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "90542a46944a8dd25f4e09c5078e9bc2ff1f9d96461840a063c49311e2150598",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第023231號",
+          "observed": "2027-01-01T09:04:16.458333+00:00",
+          "code": "200",
+          "sha256": "90ab537e94bca7576cadfadd551e400a80b8f4b84be3a82790afb721a493b7b0",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "C05C-1": {
+      "name": "AESCULUS HIPPOCASTANUM L EXTRACT",
+      "code": "AC20857100",
+      "permit": "衛署藥製字第020857號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "df86cd420a771f6701bd34253b4e9a0ca535592a3ea6cddb7df6747c8324c121",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第020857號",
+          "observed": "2027-01-01T09:04:19.346345+00:00",
+          "code": "200",
+          "sha256": "74c5bac6cac7f84d53fd799c7b568c99bc667d9fa302247ee7b9c19e7d4d422c",
+          "status": "no_information",
+          "sections": {
+            "1": "74dc7a64b1a59cae6c337c651b2be1d00963e684014a72e5fc059dfbf5e0c824",
+            "3": "e5558320bcad6fd0709c4b7e127ba58df33c97ea2ba6f12aa2396ccdb4c3dbf4",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "C05C-2": {
+      "name": "ESCIN",
+      "code": "AC23683100",
+      "permit": "衛署藥製字第023683號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3c110effde25d30239608a0152df81e5272097da4e5fab16e066809e200f012b",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第023683號",
+          "observed": "2027-01-01T09:04:22.050016+00:00",
+          "code": "200",
+          "sha256": "0bc9b8361ba5ef046904dc045b3aceb09f3ada9249e70688f27fd16fe7a7d55d",
+          "status": "no_information",
+          "sections": {
+            "1": "fc02bed54ffdfd546221a2e243280becc317b9fdc21036c8ccc4ad135156952a",
+            "3": "1b935962eda9ab22d11d8caa1f55152ae393c08b64219b7365dc0dc6c2393906",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "C05C-3": {
+      "name": "BENZARONE",
+      "code": "AC58984100",
+      "permit": "衛部藥製字第058984號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "a6f6c3bdd7c0444a9b467352514afbae1b2d1c46d74d695617284cb4b0afce05",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a273bedf-c781-44c2-a2b3-fce1d0f06f80?c=2",
+          "observed": "2027-01-01T09:04:24.647790+00:00",
+          "code": "200",
+          "sha256": "e40c4510387e284176f1445b009f6f021fd54952f7fc344b5709f1c7e22af9cf",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "C08C-3": {
+      "name": "LERCANIDIPINE HYDROCHLORIDE",
+      "code": "BC23293100",
+      "permit": "衛署藥輸字第023293號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "2d9f9c644e6b78642b1ac184126fe5736604ecafff30c0e406ef298f2c161361",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023293號",
+          "observed": "2027-01-01T09:04:27.610078+00:00",
+          "code": "200",
+          "sha256": "ea8c33e8ca8234aa0a6bfc992c536f65b040e3082012af00ffa7841bb8f62b3e",
+          "status": "html_section_7",
+          "sections": {
+            "1": "9aec2fefd3a909320b4bdc56e929a9086459b4a25191dfd1eaf01faa7f61d213",
+            "3": "40a94b8ff1a5e97a068ddf3fa0a56c484034e873314faed19c6a01e345fdc88a",
+            "7": "11d08e7553eeed36bdf4aef512eef5284052a8c354eb117444b73243393aa209"
+          },
+          "mentions": [
+            "amiodarone",
+            "carbamazepine",
+            "cimetidine",
+            "digoxin",
+            "erythromycin",
+            "fluoxetine",
+            "itraconazole",
+            "ketoconazole",
+            "metoprolol",
+            "midazolam",
+            "phenobarbital",
+            "phenytoin",
+            "quinidine",
+            "rifampin",
+            "ritonavir",
+            "simvastatin",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "D01A-1": {
+      "name": "BIFONAZOLE",
+      "code": "AC42339321",
+      "permit": "衛署藥製字第042339號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "30d89236185affe33b551228c6e12c51406e19c7fdf2a4bd76765ef0bbe60377",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042339號",
+          "observed": "2027-01-01T09:04:30.301922+00:00",
+          "code": "200",
+          "sha256": "5851bc25373f3d7820fedc314b6a3713ed1bb7835733c956a621f7808c691979",
+          "status": "no_information",
+          "sections": {
+            "1": "f13580628183481c2662dd8f7a7e0811a3c469cfa90356d36acf0e32efcaed35",
+            "3": "fec0ffb03f5ba51b5f2e96f00a966a210ae2bddd289ed7b6d7d955d6f98b5999",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D01A-2": {
+      "name": "BUTENAFINE HCL",
+      "code": "AC44012329",
+      "permit": "衛署藥製字第044012號",
+      "identity": "review",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "26d8542f0bc1b1a777909dc5fa1f9f222fc24026813bc8385db580acb068fc8f",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044012號",
+          "observed": "2027-01-01T09:04:33.198439+00:00",
+          "code": "200",
+          "sha256": "30544648651704d9f547355b7af01260e4b5590592fb316962191bc6bada9f47",
+          "status": "html_section_7",
+          "sections": {
+            "1": "6cc159c71e4d828bbe9d4be5037875cd1ab72f899f5091573466b0d54b6d9d7e",
+            "3": "b60a5f40d93a3462b2be03b72cdf814d9950b13d8aaf228a918c318afd1d196c",
+            "7": "78cc4b7dfc2bb43099b400d36a8ae11803a432d3145c548224e7b5edbe82ad27"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D01A-3": {
+      "name": "SULCONAZOLE NITRATE",
+      "code": "AC29790329",
+      "permit": "衛署藥製字第029790號",
+      "identity": "concordant_fields",
+      "form": "外用液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "09ad771007742d2b31bb1e750e16feef8349a3333d2e95a86887d2e6bb648cb2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029790號",
+          "observed": "2027-01-01T09:04:36.117423+00:00",
+          "code": "200",
+          "sha256": "6eb4ea5f347d3da68ad787eb78caca366f6a8944a873a3897264c3a5d0c4c307",
+          "status": "no_information",
+          "sections": {
+            "1": "36924eacbd3fead24f6b5a4c7995606203c67b41bdbc5e4f1a2dbbd7c9e18b99",
+            "3": "7d1d1294f039f2a552459a448a6f1cac370a927b29d3c6a6ebb21c6df06fcab1",
+            "7": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D01B-2": {
+      "name": "GRISEOFULVIN",
+      "code": "AC28054100",
+      "permit": "衛署藥製字第028054號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "e425c7c4ac645da1e0d1be88359229b4d331d565e87324be73cd25d050d9cc8d",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_32c2c846-e419-439e-9892-e7dd6833545f?c=2",
+          "observed": "2027-01-01T05:46:58.994698+00:00",
+          "code": "200",
+          "sha256": "655d2d22465ab607ede313a1a9740ba02e2b41bf870877b2440397ddfc208820",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "D02A-1": {
+      "name": "UREA",
+      "code": "A020892343",
+      "permit": "衛署藥製字第020892號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "113695364ca93daf451b48d0c88a4d2078ecd2137c422e650e77d18a8ee02e1b",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第020892號",
+          "observed": "2027-01-01T09:04:39.573413+00:00",
+          "code": "200",
+          "sha256": "d132dd40e42f5a6b106c02f192fcb1ea56391378460ca5ebb19cd48971ad7d6c",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "D03A-1": {
+      "name": "CENTELLA ASIATICA",
+      "code": "AC38540329",
+      "permit": "衛署藥製字第038540號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "7a7acd9bf8987733d9a63bc1a28221dd732d16bd63dff004065c1087c521cce2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038540號",
+          "observed": "2027-01-01T09:04:42.352950+00:00",
+          "code": "200",
+          "sha256": "1f97ad1dd9b0364aae3ad3eb4c6032ac592add017e236118686e1202a97cf80b",
+          "status": "no_information",
+          "sections": {
+            "1": "0af10ec07e1c6942dffe27ba173621b4d95dea347c8d759d400ecaad993e42f0",
+            "3": "aa1b1c4e118c0971cd0fe5739aaee930a2248ec0e43c6edfba2bdbb5cebe68a5",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D03A-2": {
+      "name": "CENTELLA",
+      "code": "AC41934329",
+      "permit": "衛署藥製字第041934號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "e4f4b1d0aa5ef3712eb0f669288014d34f254f7dfc8e65b50a76e7595f02715c",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_54988d44-ac2d-43d9-9f0e-efac15640489?c=2",
+          "observed": "2027-01-01T09:04:44.740908+00:00",
+          "code": "200",
+          "sha256": "b79809bb4b0d46c35f52781fdd2279ea14c4b7d2afcd530a4c6a3b8c0b5317d9",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "D03A-3": {
+      "name": "CADEXOMER IODINE",
+      "code": "BC17039316",
+      "permit": "衛署藥輸字第017039號",
+      "identity": "concordant_fields",
+      "form": "外用粉劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "9524e4ccd72494dd994ad8c98cdd2a5ba0224485a51d4b4dd6cd5a71bad1edc5",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4e34ce6b-8fc4-4922-88d3-47f882d5823e?c=2",
+          "observed": "2027-01-01T09:04:50.229951+00:00",
+          "code": "200",
+          "sha256": "5a436549c06552a75267db840e033c0c87b0d7c2b7198db44e836934a307c70a",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "D05B-1": {
+      "name": "ACITRETIN",
+      "code": "BC22118100",
+      "permit": "衛署藥輸字第022118號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "8ca17b675fbf2df08b950de047b368f822743f139bc356ab27c8da9eb1fd7f75",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022118號",
+          "observed": "2027-01-01T05:13:59.392185+00:00",
+          "code": "200",
+          "sha256": "8c6667371df3ddc7e43a83f658f54c48aea2805edcfee51b4f694d3ce6a117ce",
+          "status": "html_section_7",
+          "sections": {
+            "1": "c2605a182dd4b2e645f4bf1e8fcaa0d1bfb9371c8c685efa2bd1388730e7d84f",
+            "3": "318c1b82749b332728728ef23181183ad5ab530c05b4afa9b6ecd15c25e2cdbf",
+            "7": "dab3ceeaaadc82e03157f27c75bbe33c132f23def340fa78c6a2320d5b9cd8a1"
+          },
+          "mentions": [
+            "cimetidine",
+            "coumarin",
+            "digoxin",
+            "methotrexate",
+            "phenytoin",
+            "tetracycline",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "D06A-1": {
+      "name": "FUSIDIC ACID",
+      "code": "AC49339321",
+      "permit": "衛署藥製字第049339號",
+      "identity": "review",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "f312ad45b75c819ad6a81ea6f823f4858767bdcb67dec994cada999e7071bc42",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049339號",
+          "observed": "2027-01-01T06:21:58.599200+00:00",
+          "code": "200",
+          "sha256": "e5646f5eb0afc545fa0adac7ec00be432fce5eba364772932946c32865ccfe06",
+          "status": "no_information",
+          "sections": {
+            "1": "b6b9089027776f887a87c80312e0c3e72e9e4b6a9b10984128d53824b1d76460",
+            "3": "1f2c0408b1032fcea3754e3ce39873d2fa44af8ef537eb592afb637c387dde8d",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D06B-1": {
+      "name": "SULFADIAZINE SILVER",
+      "code": "AC32571338",
+      "permit": "衛署藥製字第032571號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "7121a5e388a16399c534783d6553a87f8a6ce92a96f2a254654d2e79519df6b1",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032571號",
+          "observed": "2027-01-01T09:04:53.632910+00:00",
+          "code": "200",
+          "sha256": "0c896b93ed920b82f4120d3ac2aee8e10f74afb1bbb87f4674c89c234d84d6dc",
+          "status": "no_information",
+          "sections": {
+            "1": "7be1cb5b237a580ac8d74388d690bc4b3aa914592e6c2bfdfc3d108f0f6e626d",
+            "3": "189be6dac551b39d7855fb05513eb81698a27df88d8dd08ecf310d680a556db2",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D07A-2": {
+      "name": "BETAMETHASONE (DIPROPIONATE)",
+      "code": "AC19616321",
+      "permit": "衛署藥製字第019616號",
+      "identity": "review",
+      "form": "軟膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3871f74550c8cb39af2c72dbf6da6527759232f3e6dfa826d1c77823b02f4f33",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019616號",
+          "observed": "2027-01-01T09:04:56.650454+00:00",
+          "code": "200",
+          "sha256": "048b17f03ee4887b0f04ced150864012b386737cb2b2f21e85ec7fdb6b42a3ec",
+          "status": "html_section_7",
+          "sections": {
+            "1": "82662c0187818b51357c08c1e19485eaa64ebdd24139164c52cd4b1f757850de",
+            "3": "e548b6fe4d77d33bc4d859a2abb7f3f0d3bef50f55578b697f53ac03eecb9107",
+            "7": "99b14f5035838c81b2cdd3ee631245b62c870466df3b4bfb922d29311f18d152"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D07A-3": {
+      "name": "FLUOCINONIDE",
+      "code": "AC18063329",
+      "permit": "衛署藥製字第018063號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "7d6a940b2ded70dfc5b1ee45b74e58aa99651782d52bfeb2f0be44d14628ce66",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第018063號",
+          "observed": "2027-01-01T09:05:00.822668+00:00",
+          "code": "200",
+          "sha256": "5d16315d35361bf70d87850a34f6531beb6a0f5d5c13034f0f926944d4769947",
+          "status": "no_information",
+          "sections": {
+            "1": "56b4cebfda04dec7f01c8df06e675aaf1ee65892aac0609ab65c420b85f250c0",
+            "3": "c950782544d7389805fcc9ad4fa91240ab970a44e2797e9df18cc8db613cec49",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D08A-1": {
+      "name": "IODINE (POVIDONE)",
+      "code": "A029286329",
+      "permit": "衛署藥製字第029286號",
+      "identity": "concordant_fields",
+      "form": "軟膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "8d949fd10bc4cbd34a3b202381b4f45a3969e5e52774e580f3b7024d4fb1ead6",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029286號",
+          "observed": "2027-01-01T09:05:04.508039+00:00",
+          "code": "200",
+          "sha256": "89746e9147ce8dbde2d9968a634db159c480b7acc36e6d0d1431fbdd840207e2",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "D08A-2": {
+      "name": "NITROFURAZONE",
+      "code": "A019961342",
+      "permit": "衛署藥製字第019961號",
+      "identity": "concordant_fields",
+      "form": "軟膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "cf409ffcf6819b521ae9d436bfe1135ece1b7668c883cb6305d8ea538a5d646c",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9f52fe03-692c-4356-88eb-1d31e29e759f?c=2",
+          "observed": "2027-01-01T09:05:06.758946+00:00",
+          "code": "200",
+          "sha256": "529195342e3d04e5f2b7cb175375713e1191226466ff0c740dbd0eaaf1355f50",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "D10A-1": {
+      "name": "CLINDAMYCIN (PHOSPHATE)",
+      "code": "AC37622323",
+      "permit": "衛署藥製字第037622號",
+      "identity": "review",
+      "form": "外用凝膠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "c1791503c5d89fe0031037270d7a66b99a7526dafd376e2bccda058a747d89d9",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037622號",
+          "observed": "2027-01-01T05:13:52.980314+00:00",
+          "code": "200",
+          "sha256": "12b539630c918407dc621ba7af455d29459e50af27349499d7692209100796e8",
+          "status": "no_information",
+          "sections": {
+            "1": "8c397249c7f7886ddf9c4d8174090c965c0c4676ace3a98f9776bb2c983fef86",
+            "3": "88e33a78ff9db17d17a81e52d684fab368c0fb57d0abd56e8cdeab6a2af1d0c3",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D10A-3": {
+      "name": "AZELAIC ACID",
+      "code": "AC44649321",
+      "permit": "衛署藥製字第044649號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "0b13c526efa3c03ed8168ec573e115d9746210e2fe8f6dc889b13c0286765c1a",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044649號",
+          "observed": "2027-01-01T09:05:09.391623+00:00",
+          "code": "200",
+          "sha256": "42e22c30732269be1a60893001711f9298907717f1e7cbbf551bcba46d56b3a1",
+          "status": "no_information",
+          "sections": {
+            "1": "3e644b48c31005951b00883a1203674b4ce8c142894a8d443f717213ebfa226c",
+            "3": "689b16baee31b0522bcafc29e0b3aebb95dbb9be8c2953ce62272ed781edb7de",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "D11A-1": {
+      "name": "PIMECROLIMUS",
+      "code": "BC23645335",
+      "permit": "衛署藥輸字第023645號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "db6ccf55c9432fc6cc84e072f30eac47eb6b81fcfd89365fc90a05407d837cda",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023645號",
+          "observed": "2027-01-01T09:05:12.502755+00:00",
+          "code": "200",
+          "sha256": "4fd64b50e464cdd647478997ccd4e616795a8f6cf9f9c756d448129051c3f7b6",
+          "status": "html_section_7",
+          "sections": {
+            "1": "abaa2c95840e8851211f1479ab4090f7d331199bb4c2f2a56c416b1cc9ffe772",
+            "3": "0b26cc0c30ac1c8e08e38e28faa120c64a08947940716ea5252ebeded950f31c",
+            "7": "97cd659cb20c2248ef2f50b337d1c3629b274e6e80e81c1747ec674346b69495"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "G01A-1": {
+      "name": "NYSTATIN",
+      "code": "AC14596500",
+      "permit": "衛署藥製字第014596號",
+      "identity": "concordant_fields",
+      "form": "陰道錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "fad1d50ad638eca379c68784a1c8d9d8d8ff49774b77152e636f8a2f297187e6",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第014596號",
+          "observed": "2027-01-01T09:05:15.998619+00:00",
+          "code": "200",
+          "sha256": "d30cd93f8c34e8f99fd09e158386c20c98e47e42e3a29b884b02796d9ade3999",
+          "status": "no_information",
+          "sections": {
+            "1": "ed8a3d2fb64ca10025b66c3c0ce906b5937f432c8820c2f0ced065dc79352d2f",
+            "3": "8a6adab8988c8509bcaa91441a9968c76405c39bf64b133b654f552230dd42e5",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "G01A-2": {
+      "name": "CLOTRIMAZOLE",
+      "code": "AC26563500",
+      "permit": "衛署藥製字第026563號",
+      "identity": "concordant_fields",
+      "form": "陰道錠",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "7166facea677490e14587ba7ce95b78f6a11c1cc51f1121a38db5a3871db6167",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第026563號",
+          "observed": "2027-01-01T05:46:47.811416+00:00",
+          "code": "200",
+          "sha256": "bd6f00cd91618979e77bd187c079190dcbd421bdb976da194ff35fee7193437f",
+          "status": "no_information",
+          "sections": {
+            "1": "6b048e68a73e06bb171dc477ceb2f5031a6db8a30d7a1e4dd0605ec6cd5c3c29",
+            "3": "b6f02724efb8378de770a593b34343296e612311f5d953166d15584a3ccfbee1",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "G02A-1": {
+      "name": "ERGONOVINE MALEATE",
+      "code": "AC29784100",
+      "permit": "衛署藥製字第029784號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "59a265fe7d6de898eba7dafdf6300fe4baa2bbddc261fdc4afff8f8116845967",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029784號",
+          "observed": "2027-01-01T09:05:18.892434+00:00",
+          "code": "200",
+          "sha256": "b8eaeb5c55580355991233f795e1c472912305934a1f53a7e3eb3d337483b168",
+          "status": "html_section_7",
+          "sections": {
+            "1": "e897c2c676868b5e86d620fd6799b2e9e3d581462b98a9940775ad3416c7919b",
+            "3": "f31f6f0ecbd52ac009c131e2e8cd8d8b7d81f980a775d07f57b67939d51b7386",
+            "7": "d1ca733420709f01194caf4d68fa4deeef82009fba4c8b31c24c5d1d7a478fbd"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "G02A-2": {
+      "name": "METHYLERGONOVINE MALEATE",
+      "code": "AC21893209",
+      "permit": "衛署藥製字第021893號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "ad67e4c27eba00e91a05b65e6411e4fd141d8aa9de4febc1ab9e0bb35a4eea96",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第021893號",
+          "observed": "2027-01-01T09:05:23.178075+00:00",
+          "code": "200",
+          "sha256": "b4c25f7bdb5d8182a0e76d69098ae53d8e8c9fb4cef1735ea5b02803281840d7",
+          "status": "html_section_7",
+          "sections": {
+            "1": "69cdf33b6d5e8ab482211a665c4f2075c0a48548d051656b43e67a174c467280",
+            "3": "76e8500792bc8aa67a08111ddec26bd49c5904c47e667a9ba3fa86fcd73c6a55",
+            "7": "92ae7299a6cba76d3ddb1be47163b80e2bf80c05c9e20b44456a81a2bddc9590"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "G02C-1": {
+      "name": "RITODRINE HCL",
+      "code": "AB37196100",
+      "permit": "衛署藥製字第037196號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "f7a1d477ed8d00cc74b218823045a32b9f33cd7a06cbe3b96c28bd95adf72c12",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037196號",
+          "observed": "2027-01-01T09:05:26.314301+00:00",
+          "code": "200",
+          "sha256": "9ecc7d7ad8c57a3ca5fc13651a209232fc64a6ee0f9ac6178a55090e7a1f7442",
+          "status": "html_section_7",
+          "sections": {
+            "1": "f6b55e4bf0b3f52bc7a5fefc03b8564842e8a385d255b199a4b4ed34cb4f74a7",
+            "3": "d992817ccfd34edb5947e77d3dbf88f9472513347b0267393e1818d6ac0331c5",
+            "7": "ba952bb5160f8767d93ba56283867dc86d959c11aa8eb1b04c95fe2e1abf5e0f"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "G02C-3": {
+      "name": "BROMOCRIPTINE (MESYLATE)",
+      "code": "AC32942100",
+      "permit": "衛署藥製字第032942號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "80930ff46f895a6bfa77a7392a346d884a122dd24d38a9d3a391a470c31458c6",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032942號",
+          "observed": "2027-01-01T09:05:29.627020+00:00",
+          "code": "200",
+          "sha256": "ea98a5bd10e6514987d71dc2550b0939d897c4826cdfabafbabedc8918dbc214",
+          "status": "html_section_7",
+          "sections": {
+            "1": "410b44026aa4176c4b0fce9ec1f0918b323321fb4b68b087d6b51073dd5a56d0",
+            "3": "88de18db2e1b9337ba4a31380d337dac8da9a4977d1cbd99a0b8d5bc92978001",
+            "7": "e16fe4d728bf5c6ba882fa101739f90fa9d43552b733cf23493cc184fa70cab6"
+          },
+          "mentions": [
+            "clarithromycin",
+            "cobicistat",
+            "erythromycin",
+            "itraconazole",
+            "posaconazole",
+            "ritonavir",
+            "voriconazole"
+          ]
+        }
+      ]
+    },
+    "G03B-2": {
+      "name": "METHYLTESTOSTERONE",
+      "code": "NC01796100",
+      "permit": "內衛藥製字第001796號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "8c6f81061fa0f1820ab3f6ffecfd52dc126abfb37be1f7296f79ac0778319863",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_365b8e1e-18a4-4ca6-b64d-e57e14e6f54b?c=2",
+          "observed": "2027-01-01T09:05:32.299748+00:00",
+          "code": "200",
+          "sha256": "83793628ca2ad37d1875eac05888d948e04c181de761975c9de94ae1bfc6a878",
+          "status": "pdf_needs_review"
+        },
+        {
+          "receipt_sha256": "1c2ecd2879589b7011ff3f5adb828d99f5ed903f00f801b8292c88fe314283d7",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_57251618-6566-4b3d-aa55-bd26db9e1c1f?c=2",
+          "observed": "2027-01-01T09:05:39.071583+00:00",
+          "code": "200",
+          "sha256": "cd05537a110d57003684d3a2eff0b96542d94bc28c1db0e16b6e3719e3f8af7b",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "G03X-3": {
+      "name": "GESTRINONE",
+      "code": "AC47913100",
+      "permit": "衛署藥製字第047913號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "f9196ace689d7b9dcf4b3d3aa55644f3688885b001db40e48df5e7f4b56feed2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047913號",
+          "observed": "2027-01-01T09:05:42.073632+00:00",
+          "code": "200",
+          "sha256": "1d10df9faac425be0b27364d0b3e238d4a9f46e0922bd2eb40626069f540d0f4",
+          "status": "html_section_7",
+          "sections": {
+            "1": "940bb34fad0a24d80d07728d088b4b63b7725c6924664a4247dfefbb5874887d",
+            "3": "53f1e3f6cbb71f70ebba525a2eb987f1a4ef637433ae98a312964246c55f2785",
+            "7": "6613f53d054409e859a541391fe28f07585786d0319ace0d9734244f9a6bbfd5"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "G04B-3": {
+      "name": "PHENAZOPYRIDINE HCL",
+      "code": "NC00102100",
+      "permit": "內衛藥製字第000102號",
+      "identity": "concordant_fields",
+      "form": "糖衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "09ba36d9c353455110ca882bbbd7df40982b3f98a992c09434986ba7838ea58b",
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第000102號",
+          "observed": "2027-01-01T09:05:44.887684+00:00",
+          "code": "200",
+          "sha256": "d1e978bfe694b6ef04dcb55714f200a6efb7b7c5879d51efd8517ae07910c2b7",
+          "status": "no_information",
+          "sections": {
+            "1": "c27c80614607a222af1ac80cc250c5379e3c1ba8af4016fab479d05aeb6be397",
+            "3": "fb749ef5e1d83eb2f2f65bce28583ac71eb3a73980ae011dd2cf66bdedbedc78",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "H01A-1": {
+      "name": "SOMATROPIN",
+      "code": "KC00932244",
+      "permit": "衛署菌疫輸字第000932號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "0573085ad00eb29e6af4ccecc522cc3f6c4881a3a5b4891dede1307c31b55d82",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000932號",
+          "observed": "2027-01-01T05:13:56.735809+00:00",
+          "code": "200",
+          "sha256": "d76289726d26fb03c954753128ab7c7dc385e3eb72a2acba0215456c0d2bf848",
+          "status": "html_section_7",
+          "sections": {
+            "1": "55af5f1923c575ff19903e66a13cd624790c9a6c4d5967908703406b5560d0e0",
+            "3": "52cc3f7b381adfd0c2691ff561a23db79c8c73f2195c6cec868f6a82eff8ff6f",
+            "7": "6c996980359a4ee0871eb388ad908598dbc7ddbcf1c3dd4d31ccd31335b55f10"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "H01A-2": {
+      "name": "THYROTROPIN ALFA",
+      "code": "X0000262D2",
+      "permit": null,
+      "identity": "no_locator",
+      "form": "凍晶注射劑",
+      "needed": 3,
+      "captures": []
+    },
+    "H01B-3": {
+      "name": "TERLIPRESSIN-ACETATE (=GLYPRESSIN)",
+      "code": "BC25557229",
+      "permit": "衛署藥輸字第025557號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "1f53cb6d06981a52b2c4a0457d836abf05c0b047f5ecdddcf031928d716d27b6",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025557號",
+          "observed": "2027-01-01T09:05:48.742471+00:00",
+          "code": "200",
+          "sha256": "67a9d782e50a17d9058fb06a84f849c759a454e4ed07e243555f9468b9c1dd34",
+          "status": "html_section_7",
+          "sections": {
+            "1": "5ac9994c4df27bc4f5b8e418586d6795afeef8cfedb52dd5f1c908236a92fb1c",
+            "3": "bcb58a009902dc361ca1004f0c0b0debfbadd065140a8e6809f3fca83e55461c",
+            "7": "9735c1c83f355dbdcc3aac6d7211f14649910c5b3297e37099a64106aa121159"
+          },
+          "mentions": [
+            "propofol"
+          ]
+        }
+      ]
+    },
+    "H01C-2": {
+      "name": "SOMATOSTATIN (ACETATE)",
+      "code": "BC21333216",
+      "permit": "衛署藥輸字第021333號",
+      "identity": "concordant_fields",
+      "form": "凍晶注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "8c49a6dc5f5996e9072eb682cb947c3ab07f1cec46b7fb3033f0261266af8a93",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021333號",
+          "observed": "2027-01-01T09:05:53.517658+00:00",
+          "code": "200",
+          "sha256": "0fc6b7df7cf426ff05eebee0640295da8359d708ba5fb31c9739015ccd34de6f",
+          "status": "html_section_7",
+          "sections": {
+            "1": "0349cca8beb1511f54ef5e839e7ace024c200d46a76fec444189bb9df606daac",
+            "3": "954f5a8d5f5767eafe66826938b31b9d5b79ee062b9c07b1583b73e0c23b7a5a",
+            "7": "14fbf214f2dcf21a3757ad725c92030b16bd498d69174488d3f2d0d84aee3da2"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "H01C-3": {
+      "name": "PASIREOTIDE DIASPARTATE",
+      "code": "BC26095208",
+      "permit": "衛署藥輸字第026095號",
+      "identity": "concordant_fields",
+      "form": "注射液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "03f10d5d69d01a08e90a02d3ad19b19db4cf2d1d69c43405b94d8137a3207690",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第026095號",
+          "observed": "2027-01-01T09:05:58.189223+00:00",
+          "code": "200",
+          "sha256": "c1eae294d90190660bf64067087f6f3e196050212e06a7e77781c1ca9d70ebf3",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a679146dfbab53de18e7f850b8a07d33ec93ae77303757271b4be9863782f818",
+            "3": "bb4efad1476e48760d35db2aa9cd926e614d068fea82967aacdaa9bb30ba5d31",
+            "7": "c23cc194215c52f024de71a5da6fb8ced798938c2c0454d1ca0e7921a62a78f6"
+          },
+          "mentions": [
+            "bromocriptine",
+            "cyclosporine",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "H03A-2": {
+      "name": "THYROID",
+      "code": "NC01109100",
+      "permit": "內衛藥製字第001109號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "fbd884a3d58cd90bc49dbcbd55131b0deff78f41d52201a12e80e284e90bcbda",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_69dac728-22d6-4073-8f62-d582611bcdcf?c=2",
+          "observed": "2027-01-01T09:06:01.241838+00:00",
+          "code": "200",
+          "sha256": "4e479f52d8dbb7427b8eeefec39f29f146619d12a4661b8c29f4ed305aeb285b",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "J01B-1": {
+      "name": "THIAMPHENICOL",
+      "code": "AC33591100",
+      "permit": "衛署藥製字第033591號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "e010997df7b57876faec70368913e0e1d62c61927459c083f3013bd4cdcdd4b7",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033591號",
+          "observed": "2027-01-01T09:06:05.626278+00:00",
+          "code": "200",
+          "sha256": "515b372073950d10ba867116b96cd41ed8d0eccb05ec052ba394091693f616c5",
+          "status": "no_information",
+          "sections": {
+            "1": "bc5887a05921d7fc2b70101dabe4758453ade46bfed8dc97c2b62500e8301d5b",
+            "3": "99934f578aef8a4d7d961402e00d552838d1d69d6d80c7236c732273a7e00bb8",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "J01D-3": {
+      "name": "CEFADROXIL (MONOHYDRATE)",
+      "code": "AC25659100",
+      "permit": "衛署藥製字第025659號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "11fb58a72b6096d11469fbcfed1eeadaeb875cb6cb72baeaffd16041095e8f60",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_50d45712-eb6b-4399-9505-97ea178fe28b?c=2",
+          "observed": "2027-01-01T09:06:09.411171+00:00",
+          "code": "200",
+          "sha256": "5b4c7cbc685f674061a2ad2545ec9596eb6a40ae27ab9916bb30e5d1eb8a6723",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "J01E-3": {
+      "name": "SULFADIAZINE",
+      "code": "NC09236100",
+      "permit": "內衛藥製字第009236號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": []
+    },
+    "J01G-3": {
+      "name": "NEOMYCIN (SULFATE)",
+      "code": "AC11518100",
+      "permit": "衛署藥製字第011518號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "149429e42cfacb129afaec92d080b309fc7941febf1dd356e9b4241ee5894917",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011518號",
+          "observed": "2027-01-01T05:46:41.822421+00:00",
+          "code": "200",
+          "sha256": "b31e879de34c8575dae1bdd62c66e26877c1141ed6d5cde58828b6224dd30aaf",
+          "status": "no_information",
+          "sections": {
+            "1": "224c24026a95ccac62beba30391630734445b145f04dc9ce428bc0142f31f979",
+            "3": "4ded0c11e562ac1e7bb690ac60c72bfe615a6990605ac80fb2da98e2be0cfd9a",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "J01X-1": {
+      "name": "TEICOPLANIN",
+      "code": "BC21848263",
+      "permit": "衛署藥輸字第021848號",
+      "identity": "review",
+      "form": "凍晶注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "d283391703b6b555f348bd3602ef8e3f80547a6ed1922526be408775fea8fe77",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021848號",
+          "observed": "2027-01-01T09:06:12.760231+00:00",
+          "code": "200",
+          "sha256": "59f9569a37033401e1a067e2c76cae26ac16de542b8eec1c71e5aac8b9982b5c",
+          "status": "html_section_7",
+          "sections": {
+            "1": "adc26cee9559c295f538f714b5e3538294c61f1e3ec4124572218ceb27085e0f",
+            "3": "f563ac3599c5a35ced6cd61433e05ba778b072695d3ec56520284a266bf9662f",
+            "7": "af773563d169abaf95d7c1980f98c2e21058f18626ef8b77b39bb4355589aa17"
+          },
+          "mentions": [
+            "cisplatin",
+            "furosemide"
+          ]
+        }
+      ]
+    },
+    "J06A-1": {
+      "name": "ANTIVENIN OF D.RUSSELLII",
+      "code": "ZC00001209",
+      "permit": "衛署罕菌疫製字第000001號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "f07b5bea0a1029375553324c7b1218237c8654c71b8a492f24cd34dd78a0b72b",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕菌疫製字第000001號",
+          "observed": "2027-01-01T09:06:15.516314+00:00",
+          "code": "200",
+          "sha256": "80c18037d0d39c7d31718be191eb933e9cc4f2c73c6ce07261aa20da70b1bef0",
+          "status": "no_information",
+          "sections": {
+            "1": "226c8c1289b8af57b2f5e9f2871252346344d7ea4dbc365d641d32ac25af975f",
+            "3": "a4ccfb054332f4001c165d0e56c663ed5f039d8b9013c0fcdc434bcf6d399749",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "J06A-2": {
+      "name": "A. ACUTUS ANTIVENIN 1000 TYROSINE U",
+      "code": "JC00010209",
+      "permit": "衛署菌疫製字第000010號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "92d34573756688213d943a1542b97e5956152f9bad84dcea85b98035a76c7334",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫製字第000010號",
+          "observed": "2027-01-01T09:06:18.355575+00:00",
+          "code": "200",
+          "sha256": "1edd86cbefcd345be45e178a4905c609c8a1b2bc8f77f027d19a4f329fc228b8",
+          "status": "no_information",
+          "sections": {
+            "1": "08fa7342c018c7e74e64ea18c76e8ac24a2d4db1d23992098b92af4e35b30aea",
+            "3": "0c75290c956520a61b70a32f2444486c48f464f810738794f57c94db674fa62e",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "J06B-1": {
+      "name": "HUMAN IMMUNOGLOBULIN",
+      "code": "KC00965248",
+      "permit": "衛部菌疫輸字第000965號",
+      "identity": "concordant_fields",
+      "form": "注射液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "e2032441720de1325bd17e2af479339fc77ed2e937b50c9e8de4feb329887481",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第000965號",
+          "observed": "2027-01-01T09:06:21.976127+00:00",
+          "code": "200",
+          "sha256": "38a05ffca363b686f6edb79a613f6d3b2d3413b43b93977f6d3b02dc9ab8849f",
+          "status": "html_section_7",
+          "sections": {
+            "1": "59ae05079288b28ea67791159c7c19b3c7c5f40e3a711e27605e9a70e9daf927",
+            "3": "9ba9dea97daab6dfa4e6c876017e1059e2f93f2e712a74972b5937917d0c9d64",
+            "7": "334a1194c80dac7325212a21930ed68617f4550f0384850421d17cafad36ca28"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "J06B-2": {
+      "name": "PALIVIZUMAB",
+      "code": "KC01010206",
+      "permit": "衛部菌疫輸字第001010號",
+      "identity": "concordant_fields",
+      "form": "注射液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "6018625b120332ff95967bc62a819bc97f7d990b264917aab1f5616c57001a65",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001010號",
+          "observed": "2027-01-01T09:06:24.947575+00:00",
+          "code": "200",
+          "sha256": "566788736dd1d145dfd3e65437a8bf47ee6bf3953bfa001d366cec9a07c34627",
+          "status": "html_section_7",
+          "sections": {
+            "1": "5522243cd4663bb300d21247145be7e915c5eb4dcb1a0d57b4283f79ac85e4e3",
+            "3": "ad22a04bca9b97e91f1a71fae4600d2c33464e43523f76ea682e83bc3b585299",
+            "7": "9e209dc9bdd6b12cfd9a8a397711cfbbd64896acfe2078aa18305bc4b7b0e284"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "J06B-3": {
+      "name": "HUMAN PLASMA PROTEIN THEREOF IMMUNOGLOBULIN G≧96％ W",
+      "code": "KC00274229",
+      "permit": "衛署菌疫輸字第000274號",
+      "identity": "review",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "6d1402ebd7bd06d8bc680620906f5fae27320e3cfbcdcb3ee5843e98684d0d91",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000274號",
+          "observed": "2027-01-01T09:06:28.335713+00:00",
+          "code": "200",
+          "sha256": "a8d138108ea9c067a2b2941f6c51dcf78b22493eb6574a9cbc0a186e216205cb",
+          "status": "html_section_7",
+          "sections": {
+            "1": "7b85a05effb922e44d7eee4e35760d3914d0546ffdbbf9dab3f8115bda0b330c",
+            "3": "c59a72ace9dbfc56e1de4b5f33e1b9f33cc2c4017a8bd9cfec67169c6a2188ef",
+            "7": "08005c91f26b172b0b3e725a9a2563b1e45526196ec6b1230578e67b3dd57934"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "L01A-2": {
+      "name": "CHLORAMBUCIL",
+      "code": "BC09146100",
+      "permit": "衛署藥輸字第009146號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "12a182d86ec21681904da3f56e59cfa3325109c10483fc629eb736658d29dc78",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a3b75506-59a5-4a79-ac79-525e23bfea3a?c=2",
+          "observed": "2027-01-01T09:06:31.322109+00:00",
+          "code": "200",
+          "sha256": "7ed7dbfac21f81b275fb48892c01f30d1db43507a9dfbc51e401f308d9d47c21",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "L01B-3": {
+      "name": "GEMCITABINE HYDROCHLORIDE",
+      "code": "AB47872223",
+      "permit": "衛署藥製字第047872號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "c599ee0d9312a8b14c51f39a3322ed0fed9df31aa6e4e7e15374b7320a0543d7",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047872號",
+          "observed": "2027-01-01T09:06:34.890534+00:00",
+          "code": "200",
+          "sha256": "28bf893395bcbf4e9608b1587ba0bb6f1668e94a4225dc7ec75b2e371132aa30",
+          "status": "html_section_7",
+          "sections": {
+            "1": "b507d262641fd533dbcbebf155ac56c82e0b60fec8e15afbd536274f66a9bf04",
+            "3": "2726cee0e9bef8511d2c52c30c193de200816e91b164ba6c3c6dde491b3fb175",
+            "7": "a78940113f18b8bcf484b086c90cfc093ad502e1941696165d6e8af921408574"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "L01C-1": {
+      "name": "VINORELBINE TARTRATE",
+      "code": "BC24269100",
+      "permit": "衛署藥輸字第024269號",
+      "identity": "concordant_fields",
+      "form": "軟膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "dfad36981140b95f5f19fce4635b11c52b633c0c2eb81d99b596b21c50e687ca",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024269號",
+          "observed": "2027-01-01T09:06:38.325906+00:00",
+          "code": "200",
+          "sha256": "70979928754180794ed36eac425dc8b29acf15d9e96adf62e6f4b7093b42af31",
+          "status": "html_section_7",
+          "sections": {
+            "1": "91f0081cb0d2bd4c78d9f010d898d7b0c958e8a3ec8ac1a64891b40c7c0ca0a4",
+            "3": "774a1a63ea3e941ea8d11e2bb61810f2e707f9d731ca18ffe24b9ab0af69b551",
+            "7": "7ce5c8b9475fb47d1710e9b001eebfd45d8a089656a9c5eb5c8070ed8ce98524"
+          },
+          "mentions": [
+            "doxorubicin",
+            "fluoxetine",
+            "granisetron",
+            "itraconazole",
+            "ketoconazole",
+            "lapatinib",
+            "mitomycin c",
+            "phenytoin",
+            "posaconazole",
+            "tacrolimus"
+          ]
+        }
+      ]
+    },
+    "L01D-2": {
+      "name": "EPIRUBICIN HCL",
+      "code": "AB47003221",
+      "permit": "衛署藥製字第047003號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "4a1285066face93b402cedc08b707e409c5dad12b65389e239f74e7f451d39c3",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047003號",
+          "observed": "2027-01-01T09:06:42.882347+00:00",
+          "code": "200",
+          "sha256": "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a",
+          "status": "html_section_7",
+          "sections": {
+            "1": "65d489a42d3d927e38ee1be60f3875ecc1b69d025ffd30cba797a014e7ca1ae8",
+            "3": "eba202370ff255396b60b513b2a71ea6abd41cf6e52f1d26bed04ff0c210d257",
+            "7": "99975794c64615b46acf75f8662eb7c168abc67fd1b7e0b350a220628a60cc62"
+          },
+          "mentions": [
+            "cimetidine",
+            "cisplatin",
+            "cyclophosphamide",
+            "docetaxel",
+            "paclitaxel",
+            "propranolol",
+            "trastuzumab"
+          ]
+        }
+      ]
+    },
+    "L01D-3": {
+      "name": "MITOMYCIN C",
+      "code": "BC28315229",
+      "permit": "衛部藥輸字第028315號",
+      "identity": "concordant_fields",
+      "form": "凍晶注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "d1502ba7163d2768f18918f940953b92a0039b49995e67aa961f0a30a340e363",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028315號",
+          "observed": "2027-01-01T09:06:47.096563+00:00",
+          "code": "200",
+          "sha256": "05d1d0964604afc2b25e5bbf88cb0b6e36d0db5230f2d0c4a4e4aa045de6b4bd",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a064b94643128aefb6048a280f03a53354709fec13e85f11680e2050f829109e",
+            "3": "c675dab16b98dd2a4a31928ada6bfe364f249fbca038b14a4c0e0f423735bd33",
+            "7": "fca177da8883669f75d2c148609713985edf6157004bdd33ffd80c8e5a88178e"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "L01X-2": {
+      "name": "ANAGRELIDE HCL",
+      "code": "VC00007100",
+      "permit": "衛署罕藥輸字第000007號",
+      "identity": "review",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "bd5f44e764eb67bb14e41d0f88c53f8fbe900e73fb1a1e5f6ccdfde421533fd0",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000007號",
+          "observed": "2027-01-01T08:58:06.035500+00:00",
+          "code": "200",
+          "sha256": "f77c99c7071d8be73f0737f1e3077320f16ea236ffabb1f3a1a34ebdeb440136",
+          "status": "html_section_7",
+          "sections": {
+            "1": "0be88d12743847d4001e380a0c5b270890c3252914fa24192d3cd0364cfbd459",
+            "3": "fc560ae0a5ca4366d76a251a66859f64ad0404fdb3dae389e651297cf3abd93e",
+            "7": "575ea4851d2606a04e448cf2b239cfd0941b5447c81b5a36d252b7346a7b36c2"
+          },
+          "mentions": [
+            "amiodarone",
+            "aspirin",
+            "chloroquine",
+            "ciprofloxacin",
+            "clarithromycin",
+            "fluvoxamine",
+            "omeprazole",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "L03A-1": {
+      "name": "FILGRASTIM",
+      "code": "KC00670282",
+      "permit": "衛署菌疫輸字第000670號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "973933b37919bb8e1cc600044c180e8c846ad14fb5a0707a19bc544d1ac7c0c8",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000670號",
+          "observed": "2027-01-01T09:06:51.717832+00:00",
+          "code": "200",
+          "sha256": "8c4365fcac0e15a7e2155d59f01410012b5ebbadbdc1fa2904c458b7185e5dd1",
+          "status": "html_section_7",
+          "sections": {
+            "1": "6f801db6d0d8b96ca9db3097a5151ca474306322d21b9430db80b80ea80befe2",
+            "3": "00254147d3befc6155684da17b189a1b76db5b61fd55ca0f442595465615ab01",
+            "7": "f42736c5ba54bd360c17212d3fcbb1d4afd0eefaa776f88ec6c33e07beed15e2"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "L03A-2": {
+      "name": "LENOGRASTIM(GENETICAL RECOMBINATION)",
+      "code": "KC00756265",
+      "permit": "衛署菌疫輸字第000756號",
+      "identity": "review",
+      "form": "凍晶乾燥注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "101d39ad2c04937f57a3fab1fe0de74c30cefd37b2686a23fe749e2d36eba3ef",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000756號",
+          "observed": "2027-01-01T09:06:55.116214+00:00",
+          "code": "200",
+          "sha256": "ecb05311932b0eb76f6cb8008ea630087b201a8d4eb6a9804e1ccc694c357de2",
+          "status": "no_information",
+          "sections": {
+            "1": "3dd17e831439794768bc8a2232708178490c1091d3adba99f881803e1d1e8737",
+            "3": "b07667ee605ea46759b93b428997af8d5321835fc2bf6f7acaf58ac6be188fe3",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "L03A-3": {
+      "name": "BACILLUS CALMETTE-GUERIN",
+      "code": "X000214545",
+      "permit": null,
+      "identity": "no_locator",
+      "form": "膀胱用液劑",
+      "needed": 3,
+      "captures": []
+    },
+    "M01C-1": {
+      "name": "PENICILLAMINE D-",
+      "code": "X000210100",
+      "permit": null,
+      "identity": "no_locator",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": []
+    },
+    "M02A-2": {
+      "name": "ETOFENAMATE",
+      "code": "AA36015345",
+      "permit": "衛署藥製字第036015號",
+      "identity": "concordant_fields",
+      "form": "外用凝膠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "21a43ae41cc38f0a6ae066ab2cc8c2d66e1c7ae308c52c35b2233d3613a6ca91",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036015號",
+          "observed": "2027-01-01T09:06:58.818002+00:00",
+          "code": "200",
+          "sha256": "c7509691d5cf38c5a3cf3cc34aa72197a83ccc02fefd7bc8b97bb138497fe4b2",
+          "status": "no_information",
+          "sections": {
+            "1": "9ad6c36c8633b77319b184f53ee92684abb1dfc4b48f386892b9993749004700",
+            "3": "53e91f185dfa1b4f1098a5c778f24384dc6b59622673d7648b656d93008b44be",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "M03A-1": {
+      "name": "BOTULINUM TOXIN TYPE A",
+      "code": "KC00525299",
+      "permit": "衛署菌疫輸字第000525號",
+      "identity": "concordant_fields",
+      "form": "乾粉注射劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "313a04ec90526973e877081e6b7a52e9d79facd94934bc0e14f8e1fd76249f41",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000525號",
+          "observed": "2027-01-01T09:07:03.635135+00:00",
+          "code": "200",
+          "sha256": "53971b558432e796e5d6f3f8ca221f742e4107de8687a55ca6e3c38826a55819",
+          "status": "html_section_7",
+          "sections": {
+            "1": "39dbcf625d145033212c7e20deeaf8b1442ade9db73b144314fe38276328e00d",
+            "3": "390bd601f33daa55a5afb62c818dfa38d53a63653a1a04aeff84fa888a785d30",
+            "7": "40708101e8eea9d3e79817c0fe013fe0ef4601fb5ecaede9acf8390d87bcad49"
+          },
+          "mentions": [
+            "amikacin",
+            "neomycin"
+          ]
+        }
+      ]
+    },
+    "M03A-2": {
+      "name": "CISATRACURIUM BESYLATE",
+      "code": "BC22770221",
+      "permit": "衛署藥輸字第022770號",
+      "identity": "concordant_fields",
+      "form": "注射液劑",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "889e54209fc94c06a858fdb5fa603463bf05e63f9d9376e914698556f0621c7d",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022770號",
+          "observed": "2027-01-01T06:04:35.161784+00:00",
+          "code": "200",
+          "sha256": "d8b050126ba8fbf3e495c74e21c69bf3cda9f5fa6592be7f3ef212d91b0c2ac5",
+          "status": "html_section_7",
+          "sections": {
+            "1": "30afd024b2b5968b380759fda347fc7489b41cdfd851608fc5a10aa362e4afd6",
+            "3": "0f029c6e21161de1b2a0aaa819c4cb47ac6acf76b9e8344900805b480e0c2e36",
+            "7": "ff03b79dc1495b39b334f66719dc00e012d6ee1f531db1439e05a30f9be8a779"
+          },
+          "mentions": [
+            "acetazolamide",
+            "carbamazepine",
+            "chloroquine",
+            "chlorpromazine",
+            "clindamycin",
+            "enflurane",
+            "furosemide",
+            "lidocaine",
+            "mannitol",
+            "phenytoin",
+            "propranolol",
+            "quinidine"
+          ]
+        }
+      ]
+    },
+    "M03B-3": {
+      "name": "PHENPROBAMATE",
+      "code": "AC58589100",
+      "permit": "衛部藥製字第058589號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3e3429e5852566eb40b7e88ad53963fedf79d0f761e8fe0d11f79f7ab5395ca4",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058589號",
+          "observed": "2027-01-01T09:07:07.008298+00:00",
+          "code": "200",
+          "sha256": "b5b60e6332a3134791e5ea131021da9f53576f05415489046a996edf70d27b28",
+          "status": "html_section_7",
+          "sections": {
+            "1": "af92f2e06583e66aeb72d358e155b1db9977a1d335850941ed92278758474f65",
+            "3": "f73fb2f5b47a1e9d2e723aebc4ca642bb2c7eec0b07d8070aa0ef80cf8999929",
+            "7": "f26c6bada81ca56a1d3822c613ea1c2b6ac3a7fb99fb258cf7777e81fc00143d"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "M03C-1": {
+      "name": "DANTROLENE",
+      "code": "X000014238",
+      "permit": null,
+      "identity": "no_locator",
+      "form": "注射劑",
+      "needed": 2,
+      "captures": []
+    },
+    "M05B-1": {
+      "name": "DENOSUMAB",
+      "code": "KC00918209",
+      "permit": "衛署菌疫輸字第000918號",
+      "identity": "concordant_fields",
+      "form": "注射劑",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "180c37865d55a9198a49cdc649cee57de26c7b941e52edd62345c302aed56fe0",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000918號",
+          "observed": "2027-01-01T09:00:16.873837+00:00",
+          "code": "200",
+          "sha256": "f8b1e2a1de24eb0f8fa7ffc6a208b1a10a2fb5ddbe9f7fd1e3c36febb4365f7f",
+          "status": "html_section_7",
+          "sections": {
+            "1": "7c75d3aa4e55322509d4205992263dbb05bd0da83e3a86f1cf2ee2ad5092e214",
+            "3": "91c89a57912681cfbb193ae6527147d8ffef8ecec85c4b863f10d0d9ec5c2c92",
+            "7": "110f1d184907fb929491ebb9cc7553518c4dd65d904f39abe53f033014882c1d"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "M05B-2": {
+      "name": "DISODIUM CLODRONATE (TETRAHYDRATE)",
+      "code": "AC47874100",
+      "permit": "衛署藥製字第047874號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "7ab32dd53bb763b5bed9098705e49cc2d4132542a1e69e88a29f65baf71f29bf",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047874號",
+          "observed": "2027-01-01T09:07:09.973576+00:00",
+          "code": "200",
+          "sha256": "d0bb4f0b6ace6c1aa34e6b79ac6d26c584b85142a3f7e175506cdca204b9fb3f",
+          "status": "html_section_7",
+          "sections": {
+            "1": "7a64ba9d376e8b8b52c1af9a55db7fc3529bd696580673061703501709bdec9c",
+            "3": "eff161800e5d7d8e90fa5a34de57367926a16f585ebb264e97fa8ef82e1f38fe",
+            "7": "b6c6b03c0596821cdcbff280dc0957b977554aaf10ca56b23e16c3f01587f774"
+          },
+          "mentions": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
+    "M09A-1": {
+      "name": "BROMELAIN",
+      "code": "AC19987100",
+      "permit": "衛署藥製字第019987號",
+      "identity": "concordant_fields",
+      "form": "糖衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "66abddabc98918d12e7ebe52839f91dd7025b9056aa4992c077c35a1deb531af",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019987號",
+          "observed": "2027-01-01T09:07:13.639168+00:00",
+          "code": "200",
+          "sha256": "e4253ed77f59cc33e76f27cd8bcffa505ddada9c7b4feacce014d1ffc9cebd3b",
+          "status": "no_information",
+          "sections": {
+            "1": "e0624427986a446611f51068397d9e978f9cc7af4ca1819885b2771a25a18d83",
+            "3": "23c25dfc08247acb153f8f91a3a9b111f27f5206eddc8662d2c0f0dbc81d96b6",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "M09A-2": {
+      "name": "RISDIPLAM",
+      "code": "VC00075153",
+      "permit": "衛部罕藥輸字第000075號",
+      "identity": "concordant_fields",
+      "form": "口服溶液用粉劑",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "f31d8a0efd1f32d65fee1344850148213bdfc1785f62c0361301bf48253eac1e",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部罕藥輸字第000075號",
+          "observed": "2027-01-01T05:46:54.353245+00:00",
+          "code": "200",
+          "sha256": "0105cfcbf44b0d35a32ee7e9a4d4d065ea0cfb8560d0afe2793a64dbcec323b3",
+          "status": "html_section_7",
+          "sections": {
+            "1": "94f2ff55eeaeb32e8cc9035c13efb8a6fd153d750d5de42a50fab8c05ff9e111",
+            "3": "9a2d205aa2934c74e945b43c34aebccdf6f03662de84d1db828e311bdda09f05",
+            "7": "71f0c898a8201ff8046a4e0825dc514d65a7ae7331aa77dceb55028f259c26cc"
+          },
+          "mentions": [
+            "metformin"
+          ]
+        }
+      ]
+    },
+    "M09A-3": {
+      "name": "NUSINERSEN",
+      "code": "VC00057221",
+      "permit": "衛部罕藥輸字第000057號",
+      "identity": "concordant_fields",
+      "form": "注射液",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "9840a7a3c9944eed1d0a135cfebf5fe2118bac2cb2e752a6bfa51fd59c1e5dde",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部罕藥輸字第000057號",
+          "observed": "2027-01-01T09:07:18.060399+00:00",
+          "code": "200",
+          "sha256": "6a4cc8006e4e1985ceebe57cbaba4867985bd51c61eddc9ea2e5265a2d4e5f04",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a7c48b7ab44394843e7a09c006e4cfade1bc23d965103d060cf514568d136e91",
+            "3": "e5d0d85029cb266f92d07405c2b757168d74ce6a8acc700a83f7d07021cc25ea",
+            "7": "e468962e5977f4f54051b4d1703d2cd812e45fec84ed8aa54d7977dc9b6ec004"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "N02C-1": {
+      "name": "DIHYDROERGOTAMINE METHANESULPHONATE",
+      "code": "AC57356100",
+      "permit": "衛署藥製字第057356號",
+      "identity": "concordant_fields",
+      "form": "膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "c0afc83bca2cb05beedbb1b01171011296f6dbe7b8b7dee9cc92db32059e5785",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057356號",
+          "observed": "2027-01-01T09:07:20.864481+00:00",
+          "code": "200",
+          "sha256": "6632dfb7915477fe88a9093f1f74c53cb27716feaef632106dc2f7341e12c585",
+          "status": "html_section_7",
+          "sections": {
+            "1": "6799cda9441e9fb7dec7ed9cc2281cbc3b6b25ea12caf4fd7d3a7750bcd01c53",
+            "3": "3dc6051b7918dad0bccc5a10f93ac261d4931e611b8cb3b431eb3ce2a9863385",
+            "7": "39ad58f05b97d014f7afd17ebcb9aee57de1eaed9f04df3b6468034074d22c2c"
+          },
+          "mentions": [
+            "bromocriptine",
+            "cabergoline",
+            "clarithromycin",
+            "efavirenz",
+            "erythromycin",
+            "indinavir",
+            "lopinavir",
+            "nelfinavir",
+            "phenylpropanolamine",
+            "ritonavir",
+            "sumatriptan",
+            "voriconazole"
+          ]
+        }
+      ]
+    },
+    "N04A-1": {
+      "name": "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)",
+      "code": "AC395971G0",
+      "permit": "衛署藥製字第039597號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "b96709f4c7d0f360fa816cd6fa3413d5b2c2784f65f18392f77c5e97e9f68f25",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039597號",
+          "observed": "2027-01-01T09:07:23.787426+00:00",
+          "code": "200",
+          "sha256": "35a232c3a4c95ba028864f5779fec6df60eed66dbfe3de8bf649231e673dfa8f",
+          "status": "no_information",
+          "sections": {
+            "1": "55c0924c961eadb4a7a8d458860cb2ea1e0854fe9484f31e66af0c16bb221ea1",
+            "3": "30f5f98f3746e816b171b30213ab239e5f004e04582ed4dc0cd2d681edf827a7",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "N05B-3": {
+      "name": "FLUDIAZEPAM",
+      "code": "AC467291G0",
+      "permit": null,
+      "identity": "permit_not_unique",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": []
+    },
+    "N05C-2": {
+      "name": "ESTAZOLAM",
+      "code": "AC124581G0",
+      "permit": null,
+      "identity": "permit_not_unique",
+      "form": "錠劑",
+      "needed": 2,
+      "captures": []
+    },
+    "N06A-1": {
+      "name": "TRAZODONE HYDROCHLORIDE",
+      "code": "AC336641G0",
+      "permit": "衛署藥製字第033664號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "bdf6af83f45cc607676cec3313ad27bdf788c2d91607cab51c5bdb398339ab87",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033664號",
+          "observed": "2027-01-01T05:46:50.719046+00:00",
+          "code": "200",
+          "sha256": "0a38b69168abedaae4bf33acd5ce87e4d63f94a8ea0dd9328a08fb63b1be8b64",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a81787562070cd61287eec725f096a37b8ac75f2bb0717f7a57c56062963db0f",
+            "3": "b04e1cb49e26dfcea15bbd9406f45e7af5d8a2c81a9df889736c68e909eedcdd",
+            "7": "8749c6b072de57f380551efc2f89f53b1a36bd554610d8ab1e406a4312929c55"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "N06A-2": {
+      "name": "ESCITALOPRAM (AS OXALATE)",
+      "code": "AA49629100",
+      "permit": "衛署藥製字第049629號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "af8968fbc98fe86f27ae09e6e84ffd4a6daa1581bb2c6248603e0ded062bc9d2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049629號",
+          "observed": "2027-01-01T08:58:14.911232+00:00",
+          "code": "200",
+          "sha256": "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235",
+          "status": "html_section_7",
+          "sections": {
+            "1": "046828726788096885377cd791ac7cb471272ee31ac7e163b07c522ade873c95",
+            "3": "89ad189292dc28b9467c9a1c6b8ab13affd45995b8e5befcfd9a17c9f3790cb4",
+            "7": "651c77d85975d6a59e6feee4a50872ced3bc312aa6c1140421e6f904446f5cf3"
+          },
+          "mentions": [
+            "bupropion",
+            "cimetidine",
+            "citalopram",
+            "desipramine",
+            "fluoxetine",
+            "fluvoxamine",
+            "lansoprazole",
+            "lithium",
+            "mefloquine",
+            "metoprolol",
+            "omeprazole",
+            "propafenone",
+            "risperidone",
+            "selegiline",
+            "sumatriptan",
+            "tramadol"
+          ]
+        }
+      ]
+    },
+    "N06B-1": {
+      "name": "PIRACETAM",
+      "code": "AC466811G0",
+      "permit": "衛署藥製字第046681號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "341601955ab89daf23b9170448bf3d59396ac70c861563a92f608953326c9c04",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046681號",
+          "observed": "2027-01-01T09:07:26.857083+00:00",
+          "code": "200",
+          "sha256": "cb4e62c9f79ee60cbf217090bec5a8dd4e620bde87419f92973806417a0cdd37",
+          "status": "html_section_7",
+          "sections": {
+            "1": "4a8ce9c7e605ab0e013502f4d7a2ccf24ed1a368622cacf4f3bb48019ffb4a07",
+            "3": "16fd7cc13bd8aa6919da43bbf7eff7899a3995edcd3f7203f7a9d705d56f0a3f",
+            "7": "3c6605a6d37ba8551f3b2fe9b385a92d9c17f213e786a11c5d893cc22ea5dd55"
+          },
+          "mentions": [
+            "carbamazepine",
+            "clonazepam",
+            "phenytoin",
+            "thyroid",
+            "valproate"
+          ]
+        }
+      ]
+    },
+    "N07A-1": {
+      "name": "BETHANECHOL CHLORIDE",
+      "code": "AC372251G0",
+      "permit": "衛署藥製字第037225號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "853acf7fa278777ec095bf39d7ed27217e7c7af140137e10dbc59eb1310565d4",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037225號",
+          "observed": "2027-01-01T09:07:30.145950+00:00",
+          "code": "200",
+          "sha256": "4767df871555ccaa9b90275f7ed950a5cf7fe3f44db1e9761a74ef4bb86fab1e",
+          "status": "html_section_7",
+          "sections": {
+            "1": "5da26e4facd3d9b2227d6c4f3cb992b87cbd362d5a3989518a6690541f4d1f34",
+            "3": "bf17bd32e29cc8a9a0fc2f291fae3b3a64f4fbe65429f1e4a1f956beb02668ed",
+            "7": "7712dc08e9ddceaa7764433b00d9e440ddae5f3471b40cca78fb3fa4b43e9616"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "N07A-2": {
+      "name": "PILOCARPINE HCL",
+      "code": "BC23548100",
+      "permit": "衛署藥輸字第023548號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "879abb91d458093c7553e934f7a7e3c0a2554735ac4af6099a92546851b06e1b",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023548號",
+          "observed": "2027-01-01T08:58:19.584499+00:00",
+          "code": "200",
+          "sha256": "62a16bbb8f6a2363c9e361ce5af8db91411c31befd307fde2e8f2feb6bc724fa",
+          "status": "html_section_7",
+          "sections": {
+            "1": "93e3a3737234c3141bbbb08f7bef6cba7333df660f05f2f5223e9b6ce4e406a7",
+            "3": "b351698a5671a7131ceff6c0e4c3ae8adf66c5cf4a8394a5160c3e232c9051a9",
+            "7": "d51d8d280dcd99b4cbffe4ebe1003f15ad28e988f05ae5b6f5c66efb995c97fe"
+          },
+          "mentions": [
+            "atropine",
+            "ibuprofen",
+            "levothyroxine",
+            "medroxyprogesterone acetate",
+            "methotrexate",
+            "naproxen",
+            "omeprazole",
+            "prednisone"
+          ]
+        }
+      ]
+    },
+    "N07X-2": {
+      "name": "TETRABENAZINE",
+      "code": "VC00026100",
+      "permit": "衛署罕藥輸字第000026號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "99d52ad7c17532c69373fe7a5f860d31c9fe5d7735aa62232d264904ce7a4210",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000026號",
+          "observed": "2027-01-01T09:07:33.724868+00:00",
+          "code": "200",
+          "sha256": "d21199b20ef64e8931f6513069bd4b1ef5e0260f5a9d8f9085b8a44fac66bb00",
+          "status": "html_section_7",
+          "sections": {
+            "1": "483d015809456b7b593863237dd867c7e84959c73524d43f31ff986de88d3884",
+            "3": "16e119a23e7b0599c605281faee07e81028cc71fdcae2a9ca1e36f6f68984f63",
+            "7": "1487b324d0e525eb8165a7281132736d73f69fc8375096ba409670086120a31a"
+          },
+          "mentions": [
+            "amiodarone",
+            "chlorpromazine",
+            "fluoxetine",
+            "olanzapine",
+            "paroxetine",
+            "quinidine",
+            "reserpine",
+            "risperidone"
+          ]
+        }
+      ]
+    },
+    "N07X-3": {
+      "name": "PITOLISANT HYDROCHLORIDE",
+      "code": "BC28104100",
+      "permit": "衛部藥輸字第028104號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "7fafc96380039680713625fd9c69c5035d2bcd3e27b6d75bfe1aa99ba708d371",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028104號",
+          "observed": "2027-01-01T09:07:37.755212+00:00",
+          "code": "200",
+          "sha256": "1b4eb2f0cad378bd061c56e36ece7df8656ae9f24088a2586d8362e7fc5a22b4",
+          "status": "html_section_7",
+          "sections": {
+            "1": "b9b9ae1357c912245f94d1bf0a24429ef95de5431069294d1b34a36aaa2824d1",
+            "3": "56381e41b554f154e862a2670685deaef7da449681da0270e69eac5553730273",
+            "7": "eadba2f542d7a21f91e5d848e4704208fa54882e0a81c1a057d2d61b64930872"
+          },
+          "mentions": [
+            "amiodarone",
+            "bupropion",
+            "carbamazepine",
+            "chlorpromazine",
+            "cyclosporine",
+            "diphenhydramine",
+            "ethinyl estradiol",
+            "fluoxetine",
+            "ketoconazole",
+            "midazolam",
+            "paroxetine",
+            "phenytoin",
+            "quinidine",
+            "rifampin",
+            "risperidone",
+            "sildenafil"
+          ]
+        }
+      ]
+    },
+    "P01A-2": {
+      "name": "TINIDAZOLE",
+      "code": "AC29627100",
+      "permit": "衛署藥製字第029627號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "35d78b391661254a280d7960cc49428eba09546cb2fd4a485957e66b880eb027",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f2b66fff-a59b-41f6-ad81-780b889edb30?c=2",
+          "observed": "2027-01-01T09:07:40.013298+00:00",
+          "code": "200",
+          "sha256": "15975d88d9ed9d391efa3f8dce760ee5da3c036ea83d2b19c3f86dff52111158",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "P01A-3": {
+      "name": "QUINACRINE (HCL)",
+      "code": "B006690100",
+      "permit": "衛署藥輸字第006690號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": []
+    },
+    "P01B-1": {
+      "name": "HYDROXYCHLOROQUINE SULFATE",
+      "code": "BC223761G0",
+      "permit": "衛署藥輸字第022376號",
+      "identity": "concordant_fields",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "d762a4c39af7ade4b2b04541d76ccd8fa3716520e5f6a687a516fe41c2cd78c4",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022376號",
+          "observed": "2027-01-01T09:07:43.626059+00:00",
+          "code": "200",
+          "sha256": "a6579e1b2817c903a1e3336407ddad12a8e79bd9ea19cf378b5987f0d34bb498",
+          "status": "html_section_7",
+          "sections": {
+            "1": "95059dbb0c032005398816de0c0c3a3bb8f41d04728c1e30d6542a8aae78f8f5",
+            "3": "5df7bd56d3c581a392527b10cc71d438ff17631a19cda42bb2aeea5a46377e7a",
+            "7": "694cbe925114cac851b5cb3499dd36ba71e86f7176204e64ca6f02abe09b32e4"
+          },
+          "mentions": [
+            "azithromycin",
+            "carbamazepine",
+            "chloroquine",
+            "cimetidine",
+            "clarithromycin",
+            "clopidogrel",
+            "dabigatran",
+            "digoxin",
+            "erythromycin",
+            "gemfibrozil",
+            "insulin",
+            "itraconazole",
+            "mefloquine",
+            "metoprolol",
+            "midazolam",
+            "neostigmine",
+            "phenobarbital",
+            "praziquantel",
+            "propafenone",
+            "rifampin",
+            "ritonavir",
+            "simvastatin"
+          ]
+        }
+      ]
+    },
+    "P03A-1": {
+      "name": "PERMETHRIN",
+      "code": "BC28575351",
+      "permit": "衛部藥輸字第028575號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "1e196704f34b3ee1e2a3dc46609aa45848c1b1bf1e9468f673ad738534986459",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028575號",
+          "observed": "2027-01-01T09:07:46.406621+00:00",
+          "code": "200",
+          "sha256": "a7580b6605e19d76dcd2b27ed9f597be960138f2d1dae2511331e01edeb321e3",
+          "status": "html_section_7",
+          "sections": {
+            "1": "ed85b168a47ffe0146a379243bf1a58cff7943ecc2a055ec754d843a1cb2c951",
+            "3": "ab83a572fe7c99cbf94658722ea33292dd6f10961a68ffae0e7576f055a8021c",
+            "7": "5bdd0279ef42650dce03b74e2aaad9a9aa4cc56f5cabbc7ef51893be35df4837"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "P03A-2": {
+      "name": "LINDANE",
+      "code": "AC20964329",
+      "permit": "衛署藥製字第020964號",
+      "identity": "concordant_fields",
+      "form": "乳膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "11af79072b04b79d23b2046412d671aede894dcfd44de0f551cf1c0b3bc946cb",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_abb1d6da-cb51-481c-b6d1-78a0bf083b8a?c=2",
+          "observed": "2027-01-01T09:07:57.940174+00:00",
+          "code": "200",
+          "sha256": "46767e4152230696698dd94fcef2f4ac274ab603c3061d1920cbc8c96ef61895",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "P03A-3": {
+      "name": "CROTAMITON",
+      "code": "A012901321",
+      "permit": "衛署藥製字第012901號",
+      "identity": "review",
+      "form": "軟膏劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "01d4faa25bdeb3c1894a88093ae5943bd518794dbf66dad05c535baec97be42c",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第012901號",
+          "observed": "2027-01-01T09:08:00.835593+00:00",
+          "code": "200",
+          "sha256": "68dbc2b3cc53beae050c2876d1f6c7944d815de56bf0ef29cbb29a5658c40d05",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "R01B-2": {
+      "name": "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL)",
+      "code": "A012754140",
+      "permit": "衛署藥製字第012754號",
+      "identity": "review",
+      "form": "內服顆粒劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "197adf14b4a597d9eaf806950506c331a1b6c7d4bc773dc6d9efd969523418c9",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ad30e489-dbf3-4c1a-a4fe-1d97f47b22b2?c=2",
+          "observed": "2027-01-01T09:08:04.539584+00:00",
+          "code": "200",
+          "sha256": "6ba37b0299a42147abc2ed00f518dd2f29ad17dea9a2ba68cfa8b2a1c763a016",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "R02A-1": {
+      "name": "FUSAFUNGINE",
+      "code": "B022091448",
+      "permit": "衛署藥輸字第022091號",
+      "identity": "review",
+      "form": "吸入用液劑",
+      "needed": 3,
+      "captures": []
+    },
+    "R02A-2": {
+      "name": "IODINE (POVIDONE)",
+      "code": "A019686309",
+      "permit": "衛署藥製字第019686號",
+      "identity": "review",
+      "form": "液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "2b24467ff8c624415eb7b681db9e7c9d4f58dc8b8c8c6d6082b30b0044d040d4",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019686號",
+          "observed": "2027-01-01T09:08:07.699270+00:00",
+          "code": "200",
+          "sha256": "440f9d317d1c318b0ad25196ab99cac62e00a42f4eed5aa8c005791fd6a321dc",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "R03A-3": {
+      "name": "FENOTEROL HBR",
+      "code": "BC23074163",
+      "permit": "衛署藥輸字第023074號",
+      "identity": "review",
+      "form": "口腔氣化噴霧劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "b9ced26f3d823e0472bc05053bbb1b93578c799802e8d6b0129e73c1b51046c1",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023074號",
+          "observed": "2027-01-01T09:08:10.809831+00:00",
+          "code": "200",
+          "sha256": "a29a739756ec65363a2f072e40093e68b696394287cda0175c84880ea7550ca4",
+          "status": "html_section_7",
+          "sections": {
+            "1": "0ca452c4599c8ee97aa1bc30035c16318c258f30a615f2e00cd28270cd220db0",
+            "3": "446252ff6f6de22a943e4f80a8b4a458dd1527e9568dc4ed48de7d69fcd8422e",
+            "7": "1c5568d40aa580936bc5a016c96f255807b344e726e4b7bf48ca9a7fba23d3b5"
+          },
+          "mentions": [
+            "enflurane",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "R03C-1": {
+      "name": "PROCATEROL HYDROCHLORIDE HEMIHYDRATE",
+      "code": "AB437001G0",
+      "permit": "衛署藥製字第043700號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3a7bcd1cbc12f01324e1431f277490c578242c6cfe76871e2cc712542f0985ce",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043700號",
+          "observed": "2027-01-01T09:08:14.392412+00:00",
+          "code": "200",
+          "sha256": "7034406fbf9963b84a03d3f899871165bff16e5985a1ccae6bcf228a4d6e7b05",
+          "status": "html_section_7",
+          "sections": {
+            "1": "22ea663015e26dfd73aeab0ae35a04b3c8a94cbbdee72864388ce765a83fbd6c",
+            "3": "fe3d07c7d2537f59c9cd14e90e97ee5b9d4495df908c2f38c6383f508b65960f",
+            "7": "d69109d7726e26827c96a73f8ad7ecd1697b137864e39c7ec27ab134a98a5810"
+          },
+          "mentions": [
+            "aminophylline",
+            "furosemide",
+            "hydrocortisone",
+            "prednisolone",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "R03C-2": {
+      "name": "METHYLEPHEDRINE",
+      "code": "NC16650100",
+      "permit": "內衛藥製字第016650號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "042dbb213b51a08e8bc23bdba724682f0f9dc536ce62b63b23a433525154e3e2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第016650號",
+          "observed": "2027-01-01T09:08:17.257552+00:00",
+          "code": "200",
+          "sha256": "65eedfcf16986fedaf0a6256fb6c9a298767d89d012fab8b1f7c1d2cce277c34",
+          "status": "html_section_7",
+          "sections": {
+            "1": "55a3cf9558d29ad38b7ee105ec396bd7630f31a82d274a711e050a0431a412e6",
+            "3": "021d962c06f66bb888da09cb3c86f81e13a984086cf7b2ba330361f51d3958cc",
+            "7": "3f53becafe4b5ef616ba58c8edc740ba7bb649acda3621434ef7a4fbadcb4347"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "R03C-3": {
+      "name": "TRIMETOQUINOL HCL",
+      "code": "AC37378100",
+      "permit": "衛署藥製字第037378號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "29294b09f76b1b99a9007e888bb310124b0cdac317a04cf7c767799671d76704",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037378號",
+          "observed": "2027-01-01T09:08:20.597316+00:00",
+          "code": "200",
+          "sha256": "4c75c0b8bc081ab69766cd82c25835c81c834a7012864df6a264c7b44c2c232a",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a47efc55d215bde40faafd33dfe2ccfe4497857a324a2d5f2271a19fb30115eb",
+            "3": "a180c14fe056ebe879095232f3f398325aaac11341e212797254dd48fb3057d2",
+            "7": "7c13d7daad053ea688ae100815e2cf5901bcddbdea2b6007c656f2b200a677de"
+          },
+          "mentions": [
+            "epinephrine"
+          ]
+        }
+      ]
+    },
+    "R03D-3": {
+      "name": "DYPHYLLINE",
+      "code": "NC01580100",
+      "permit": "內衛藥製字第001580號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 2,
+      "captures": [
+        {
+          "receipt_sha256": "ef4e2c75e4017ca87788be63447c55205cb26ab6d6d6f03ce328388a87984735",
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第001580號",
+          "observed": "2027-01-01T09:00:21.366893+00:00",
+          "code": "200",
+          "sha256": "1f2c262ad57a26901c1f54e6776d739f95a1830bfd79ead476022cc6df7f0115",
+          "status": "no_information",
+          "sections": {
+            "1": "ba2341a57487ea5ab35abf72fb4ab5cf7864549f54bc336b5ad8ea75b98b8eec",
+            "3": "e320600a1d3169e20a8e49f5bbbd266900e148b9dc055348beacba21ef9c9b01",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "R05C-2": {
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "code": "AB318961G0",
+      "permit": "衛署藥製字第031896號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "c0563c4cbe49424058c9bcbad117a4c7be3ceb501b9a152a8f77406c794b6b7a",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031896號",
+          "observed": "2027-01-01T08:58:23.617603+00:00",
+          "code": "200",
+          "sha256": "39ad6e04b34f2bcb68ba8495dbb0eceea5f8b1f128a632b0452bda69d0342c1b",
+          "status": "html_section_7",
+          "sections": {
+            "1": "a43d1f8a22a19c86f6c6516da7068c8a029c7599857d1b40db48b73a57ebf05c",
+            "3": "0b0a7032847468611bb3e1eb56e01eda5820b24b31da7d6848348b2e3abc3eb1",
+            "7": "702a5faff0a6ff0b66dbf3b06833e6946b4ae50def6abaa5f6f57c22fc4a9429"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "R05C-3": {
+      "name": "BROMHEXINE HCL",
+      "code": "A009038100",
+      "permit": "衛署藥製字第009038號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "0a4bc7d58f28d6c0a67df64b18f60ab4cd76546fdc8ccf24426294d3435a45b7",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009038號",
+          "observed": "2027-01-01T08:58:27.199046+00:00",
+          "code": "200",
+          "sha256": "e0b246d8dd38d76270e5e7b051bde01ec9702528feb22672ed1f89f801283403",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "R05D-2": {
+      "name": "NOSCAPINE",
+      "code": "AC46403100",
+      "permit": "衛署藥製字第046403號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 1,
+      "captures": [
+        {
+          "receipt_sha256": "2f3f59f77fa50d8554354f2904f2c24cdf7eaecfda872c89dc66b9a4c2cafc00",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046403號",
+          "observed": "2027-01-01T05:47:04.085045+00:00",
+          "code": "200",
+          "sha256": "e3fa2d4ef5a9786ce988fab8030cf44f6f2496b829f1446b547e7f45e79a44f8",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "R05D-3": {
+      "name": "BENZONATATE",
+      "code": "AC58202100",
+      "permit": "衛部藥製字第058202號",
+      "identity": "concordant_fields",
+      "form": "軟膠囊劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "19e0667238c961cce109b175818a2c027c193f0b6dfedbc4fb27d19930b1b85f",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_78393f64-2d75-40e7-bba3-a43e55ecfa37?c=2",
+          "observed": "2027-01-01T09:08:27.307380+00:00",
+          "code": "200",
+          "sha256": "35bf91ff063fe132f124199822389f964518b518714a09544323a206780a7788",
+          "status": "pdf_needs_review"
+        },
+        {
+          "receipt_sha256": "226650f4a19f1c9cb51e41c06b16c2a33ea241e3af3375271189ac0d2852bcb6",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c4d115fe-ef50-4833-a210-86703551c249?c=2",
+          "observed": "2027-01-01T09:08:34.134437+00:00",
+          "code": "200",
+          "sha256": "73cd58ab3f13bd36602ef120c9a8df58691a124883ca0aecaee139b8b344aded",
+          "status": "pdf_needs_review"
+        },
+        {
+          "receipt_sha256": "b52df1f2b4d276f2dc285c3f059a75490da438d3610ccc361c5cd963201163fa",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fb06f70d-b63c-4c28-a4b0-6bf82d401a6a?c=2",
+          "observed": "2027-01-01T09:08:38.035042+00:00",
+          "code": "200",
+          "sha256": "56a3489a8cd98558895197f6f750c2dfde17b2c0c4c4788502993a51c584cf4c",
+          "status": "pdf_needs_review"
+        }
+      ]
+    },
+    "R06A-2": {
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "code": "BC23792100",
+      "permit": "衛署藥輸字第023792號",
+      "identity": "review",
+      "form": "膜衣錠",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "44cfbb35198e8dea9c89891d76f316c899094484c6962613a66166560cc5b1e4",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023792號",
+          "observed": "2027-01-01T09:08:42.337745+00:00",
+          "code": "200",
+          "sha256": "12a6b14749dfccb7026d88e5a3d13a4502a21621a30923e6e1b291afd56895f9",
+          "status": "html_section_7",
+          "sections": {
+            "1": "19e09f1d96c09efff14048e32a82306b80f486c8f91eb52cc0a503569fcfca04",
+            "3": "81062c9f31e9d848708cd073a73f405001947e8c9c9c9087a40bfe60f3c229a9",
+            "7": "e236e67f5c370737d95efe25cc896a9c9dcc723d6a025203626d01f00cec320e"
+          },
+          "mentions": [
+            "azithromycin",
+            "cimetidine",
+            "diazepam",
+            "erythromycin",
+            "glipizide",
+            "ketoconazole",
+            "ritonavir",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "R06A-3": {
+      "name": "DEXCHLORPHENIRAMINE MALEATE",
+      "code": "A027040100",
+      "permit": "衛署藥製字第027040號",
+      "identity": "concordant_fields",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "e600c8eed46f477768d8a37db451b7a474bb7acc4f30d6f35e99cf4838878b22",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027040號",
+          "observed": "2027-01-01T09:08:45.197434+00:00",
+          "code": "200",
+          "sha256": "d37375664165e63441034d8c26092a1b0aa3bd14f26122fbf37ea6f9aa8a3bef",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "R07A-1": {
+      "name": "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG",
+      "code": "BC24768410",
+      "permit": "衛署藥輸字第024768號",
+      "identity": "concordant_fields",
+      "form": "懸液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3a59c8c0f5e93013e375c1853e21ce3191a116b1187062682d5f3e983ece2c69",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024768號",
+          "observed": "2027-01-01T09:08:48.852329+00:00",
+          "code": "200",
+          "sha256": "0beb93592fc09120914eec2d1c0ff3aa9aef56d8e2eb7653c841742d8d52ecd8",
+          "status": "html_section_7",
+          "sections": {
+            "1": "6277578c4b2c16cd798d16ffa0704661c44258f23a368e57a6acbd803053b1d3",
+            "3": "6ec27736610fa38f1552ac76fdf66787e3ffaf94bc740233e4b4bac5d2084d40",
+            "7": "ec781cf8f423feb926bf84e33ca2f59fc5447bd21ed5655457f83d2126b85655"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "S01B-1": {
+      "name": "FLUOROMETHOLONE",
+      "code": "AC44167421",
+      "permit": "衛署藥製字第044167號",
+      "identity": "concordant_fields",
+      "form": "點眼液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "02358f9fd32a12050432c22f01472c89792683391a4964080f3ae1e7726b6902",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044167號",
+          "observed": "2027-01-01T06:04:32.077947+00:00",
+          "code": "200",
+          "sha256": "481c26d62c003983f9b31df5a5ef2ff6cbb096f5e587cd126ed395bcfc1f6aa2",
+          "status": "no_information",
+          "sections": {
+            "1": "f0f69d2d6645938b6f80f55de9a0b2e4214adef8f5c24f95299e20ee70780559",
+            "3": "08a3f347c7e0185399775ef735505ecdabecb6349678058c45bfd51547da6ab2",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "S01B-2": {
+      "name": "BETAMETHASONE SODIUM PHOSPHATE",
+      "code": "AC36654477",
+      "permit": "衛署藥製字第036654號",
+      "identity": "concordant_fields",
+      "form": "點眼液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "3debb25ce6e9a2258722e1a2158cd63a1fd2adea8fe3bd6d7a63de07440c86fd",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036654號",
+          "observed": "2027-01-01T09:08:52.820668+00:00",
+          "code": "200",
+          "sha256": "5a27bdae297f27b7d270b16271a5f8b39f2230f028263068a5c9bc98ebb232e6",
+          "status": "html_section_7",
+          "sections": {
+            "1": "4a4576b368bdc17d32a08397adba5bc673b9f294a2fa131bc05cbcacf3c169d1",
+            "3": "df57926d68ac9df2d6e2c91ebeda84a0d5a9d2cb418b36f6daf2ea421eb34abe",
+            "7": "bc704885c26312447a14d8a9ca0d8416e59dda2c3b14bd682693c6748c2b5e92"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "S01B-3": {
+      "name": "PREDNISOLONE ACETATE",
+      "code": "BC18654421",
+      "permit": "衛署藥輸字第018654號",
+      "identity": "concordant_fields",
+      "form": "點眼懸液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "93a66240f7e7f520a4e7ae255d01ce5862480b7cd7c49d99567fdb11314e0b51",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第018654號",
+          "observed": "2027-01-01T09:08:58.099617+00:00",
+          "code": "200",
+          "sha256": "f6c4c6db46bb0361513cdf4873f91109a275cd5f8e9ac5f2c696a00a45692a56",
+          "status": "html_section_7",
+          "sections": {
+            "1": "120662b99da14b5ecfd17338b12084a5ec9714ac135ce8b9a7ec319dc796ad5d",
+            "3": "75b7b68d991839d3310bdcad15b5d9441774a8ad49c283c504144da73ef154c5",
+            "7": "fdf940d834ec549f971afaab6307a5c074cd8c8c0006b9e38f93ee34de862e03"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "S01G-3": {
+      "name": "EMEDASTINE (AS DIFUMARATE)",
+      "code": "AC57881421",
+      "permit": "衛署藥製字第057881號",
+      "identity": "concordant_fields",
+      "form": "點眼液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "1c3a4a2240349897f227b037c42dd643772b84398f0e5102341e4fe249d7776e",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057881號",
+          "observed": "2027-01-01T09:09:00.994426+00:00",
+          "code": "200",
+          "sha256": "c83070744af90afde3b06e5cfdbbcffed596d2bdae5ecc40c34ff656ba9a6282",
+          "status": "no_information",
+          "sections": {
+            "1": "ed68ede2fc1090e0f8189d26a4252eb4b917784163b4b18348da82db2c7d194a",
+            "3": "af6ce25207d99d2f862167df43d9cedc0ccc047cee36573fc670fb95b405f8ef",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "S01L-2": {
+      "name": "FARICIMAB",
+      "code": "KC01214248",
+      "permit": "衛部菌疫輸字第001214號",
+      "identity": "concordant_fields",
+      "form": "注射液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "5b280fbedcb87df24971f6e57d5d1c7b9a411f6ee7fc7b3f88f4207c5cf2fb42",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001214號",
+          "observed": "2027-01-01T09:09:05.217059+00:00",
+          "code": "200",
+          "sha256": "4acba8a1d197b88dc7f70ad322631944814c712e0d7ae48241773af2994e6499",
+          "status": "html_section_7",
+          "sections": {
+            "1": "3bf2704af0fdf3095364f8f4654f35ffbe914b7c36990ba7827b9d694e9a995b",
+            "3": "487d0fc0659b7f9bcade3296b3eeec8f2fce5c564f00aa21b47e4f1e6f28d75f",
+            "7": "301cf3c53a1ba1790dbb77b922991cbc3cca7742c609c23b72ba893f5f7c6edf"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "S01X-1": {
+      "name": "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)",
+      "code": "BC21277429",
+      "permit": "衛署藥輸字第021277號",
+      "identity": "review",
+      "form": "眼用凝膠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "4fb1aad2adfc42bc38b02070d5b8dc54f70cfe3e82d0251fa21d659067b288b2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021277號",
+          "observed": "2027-01-01T09:09:08.830628+00:00",
+          "code": "200",
+          "sha256": "173e5bdd4634e49cee45e02647b491f38a6d3618477589384abbfd31c20ef067",
+          "status": "html_section_7",
+          "sections": {
+            "1": "188d753c7694c4cbd2fc7b6c96d1ee1b9d2cb4527d80ded152fe4b71cd6a3a2d",
+            "3": "438c5b86fcdff79d44d9175becf1e6c712a813aeb44554638563015b4b5c5ecd",
+            "7": "5a43a0216485f3870c3578d37f5132e43728625a9694d73633136020abfc0bc1"
+          },
+          "mentions": []
+        }
+      ]
+    },
+    "S01X-2": {
+      "name": "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)",
+      "code": "B020735429",
+      "permit": "衛署藥輸字第020735號",
+      "identity": "review",
+      "form": "點眼液劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "c9b45fefdcbe99c38b3ed474488e9be9e4d032c606a01ae1db4245275226c131",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第020735號",
+          "observed": "2027-01-01T09:09:12.076308+00:00",
+          "code": "200",
+          "sha256": "383167dc9da1967e6f5e5fd18f64d86202e1cab0e26dbb7b0ce791deb70a1cca",
+          "status": "check_sections"
+        }
+      ]
+    },
+    "V03A-2": {
+      "name": "POLYSTYRENE SULFONATE (CALCIUM) 9 ％",
+      "code": "BC13086121",
+      "permit": "衛署藥輸字第013086號",
+      "identity": "review",
+      "form": "粉劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "1ecbd285d685ecadeae51aa2a9453d3e7a18c52639fd904c383a340da5451ed2",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第013086號",
+          "observed": "2027-01-01T09:09:15.155756+00:00",
+          "code": "200",
+          "sha256": "ec43544a428853f07edc22fd907757125f642969d35e2d13a49ce43092cedba0",
+          "status": "html_section_7",
+          "sections": {
+            "1": "6832e6b7d8577c32c0e6320d01ca68c63015662e1159e4c3d472ce094abd3894",
+            "3": "eaea97e9de8fa7875f7e1eba1d9e096312c14dac811e7c8aa104ba853c75cd50",
+            "7": "6a0a7031d0cad5b191795bccf3f9eac981a25226f6a00ced6e2ce3759178de56"
+          },
+          "mentions": [
+            "digoxin"
+          ]
+        }
+      ]
+    },
+    "V03A-3": {
+      "name": "LEUCOVORIN CALCIUM",
+      "code": "AC44248100",
+      "permit": "衛署藥製字第044248號",
+      "identity": "review",
+      "form": "錠劑",
+      "needed": 3,
+      "captures": [
+        {
+          "receipt_sha256": "fd6f7a5d145a7cbf6507a941ccc93a017775127258b9448a990f40fb0bc87354",
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044248號",
+          "observed": "2027-01-01T09:09:18.144266+00:00",
+          "code": "200",
+          "sha256": "14bfe5e26c1af8b4882305e9d299ecf0202fcafea07a8c5fe18c63f86e68c928",
+          "status": "html_section_7",
+          "sections": {
+            "1": "65e35d88171b251e71ec0bde456ddbc625319459467b9bf5255252417b61118f",
+            "3": "e4259b2a33d6a7fcddda230aead643607a2bb4911131a124a2d6e84a65dd13c9",
+            "7": "a01e94b24c48f9c1836b714c21680763bddbbba7b9d8979707979859ec48db43"
+          },
+          "mentions": [
+            "fluorouracil",
+            "folic acid",
+            "methotrexate",
+            "phenobarbital",
+            "phenytoin",
+            "primidone",
+            "pyrimethamine",
+            "trimethoprim"
+          ]
+        }
+      ]
+    },
+    "V10X-1": {
+      "name": "RADIUM-223 CHLORIDE",
+      "code": "BR00091223",
+      "permit": null,
+      "identity": "no_locator",
+      "form": "注射液劑",
+      "needed": 3,
+      "captures": []
+    }
+  }
+}

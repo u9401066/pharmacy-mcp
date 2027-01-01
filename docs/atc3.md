@@ -2132,3 +2132,23 @@ python scripts/atc3_label_leads.py "$d/progress-114-s57b.json" .cache/atc3/pklab
 - 查 `escitalopram` 與 `ritonavir`，PMID 12809966 對照 FDA SCT PK 02 表 23。21 人納入、18 人完成，單次口服 20 mg 與 600 mg。Vz/F 的 P 值分別寫成小於 0.001 與 0.001。未將消旋品項或未核鹽型的 16120067 移入 N06A-2。
 
 [待辦](architecture/atc3/triage-114-s60b.json)剩 175 席，23 席讀摘要、5 席取摘要、130 席核名稱與其他夥伴、17 席另尋來源。[跨批差異](architecture/atc3/reading-changes-s60b.json)新增九項，移出一項。未解項不靠模擬補證。
+
+## s60-labels
+
+先比對同一批 TFDA 收件與兩個圖譜版本，再決定要重抓哪些資料。[s57b 未達三位的 176 席](architecture/atc3/s59-labels.json)有 160 席附連結，取得 167 份相異檔案。[s60b 尚待查的 175 席](architecture/atc3/s60-labels.json)沿用其中 166 份，僅 N04B-3 移出，N06A-2 從差三位改為差兩位。這是研究進度差異，未重新觀測仿單改版。
+
+- 按檔案計，第 7 節可篩詞 77 份，明載無資料 41 份，PDF 待核 35 份，章節待核 13 份。按席計，有 16 席無連結，28 席需核 PDF。同一席可有多份檔案。
+- [逐席待辦](architecture/atc3/s60-label-queue.json)涵蓋 175 席。37 席有夥伴詞，共 247 組。和既有 22,871 個 PMID 比對後，18 席有 106 篇候選，共 152 個藥對與 PMID 組合，其中 12 席須核對研究用藥的名稱或鹽型。搜尋識別碼可回查原收件。排除出版警訊與 226 個版本衝突，兩者都保留在各自的稽核清單。
+- 空的夥伴清單要求補查來源或人工讀原文。夥伴詞下空的 PMID 清單要求先核對檢索歷史。命中不表示實際合用，沒有命中也不能排除交互作用。不得以本清單計分。
+
+從保有授權收件的開發環境重播。兩次仿單輸出可先與各自的凍結檔比對。每個輸入的版本與雜湊見輸出，原件不入庫。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+python scripts/atc3_label_leads.py "$d/progress-114-s57b.json" "$c/s59labels"
+python scripts/atc3_label_leads.py "$d/progress-114-s60b.json" "$c/s59labels"
+python scripts/atc3_label_queue.py "$d/s59-labels.json" "$d/s60-labels.json" \
+  "$d/progress-114-s60b.json" "$d/sweep-114-s60b.json" "$d/s60b-status.json" \
+  "$c" --extra "$d/s50index-receipts.json"
+```

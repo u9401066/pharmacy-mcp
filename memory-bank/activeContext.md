@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s60 仿單待辦
+
+[兩批差異](../docs/atc3.md#s60-labels)見 s60-label-queue.json。仿單收件 .cache/atc3/s59labels，共用 s57b 和 s60b。接續核對 L01D-2 的 10561171 和 12881383、H01C-3 的 24788408。s61-full 六份均為權限提示。
+
 ## 2027-01-01 s60b 交班
 
 [核對原始研究](../docs/atc3.md#s60b)見 s60-protocols.json。N06A-2 只確認 ritonavir，續查 16120067 試驗製劑。N04B-3 的 domperidone 研究代號仍欠證。以 s57b 與 s60b 比較 .cache/atc3/s59labels，勿重抓未變仿單。

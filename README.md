@@ -26,6 +26,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 [Review candidate methods once per PMID](docs/atc3.md#s45-methods). Use [abstract overlap checks](docs/atc3.md#s46-overlap) to flag possible repeat reports across different PMIDs before counting independent studies. The offline queue checks cached responses and flags conflicting identifiers. Drug names in a search plan do not establish ingredient identity.
 
+[Cross-check Taiwan insert terms against existing abstracts](docs/atc3.md#s60-labels). The reading queue links 106 candidate PMIDs to 18 outstanding slots and keeps publication alerts separate.
+
 Query `ropinirole` with `levodopa` for [two estimates of the peak change](docs/atc3.md#s60b). The study abstract reports 16% and the US label reports 20%.
 
 [Find search terms in Taiwan inserts](docs/atc3.md#s58) even when a Latin drug name touches Chinese text. A mention may describe background therapy, a warning or a negative study.
