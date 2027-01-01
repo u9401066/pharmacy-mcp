@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[方法段追查](docs/atc3.md#s45-methods)先核對商品名、製劑和活性成分，再處理同篇劑量寫法差異。完整保存尚未取得的原始方法。
+
 [外用時程及禁忌](docs/atc3.md#s44b)保留回溯資料與仿單警示。追查 acitretin 單劑量酒精研究與製劑差異。
 
 [待核讀研究](docs/atc3.md#s44-access)追查生長激素實際製劑、成人與兒童咖啡因探針差異、adapalene 併用時程及 acitretin 禁忌。收件不改變涵蓋率。

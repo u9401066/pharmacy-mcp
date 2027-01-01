@@ -1,0 +1,235 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s45-atom-stim": "640a657962ef68742ea4273b0fec6384505cfb0a2de3c6312141fd5cbaf6693a",
+    "s45-atom-cocaine": "64cf75561b68de0676b80b22e809256ffd8b171d1d4a358d2e8a85e9235341ab",
+    "s45-atom-gh": "be7230a71095caf74280edba30cbb3657f6107d11c44ddcec6bc38aeffe182e8",
+    "s45-atom-proof": "dfc8536034ad540c8017da561ef0f5a9c3cda2e8ef08603782a6a7e6bd7a34d8",
+    "s45-atom-pk": "f91e34a722958103a53c1bacfcc4f9bae09f2059c47545c7fc8652c85350d0e7",
+    "s45-prz-bp": "51a35f11353115583c1e60f21d65a5c49bc4cdb330a993ad49031bce4cb0f250",
+    "s45-prz-eye": "120704a3aa6deb5ce685f2585e85390fca9dcdc5f0fd35d2b0f653c4e8b99945",
+    "s45-prz-pk": "08f10bf09389b6c44bbdacc47119cafa3b8d676c26586c57c6da577afe7ccc79",
+    "s45-prz-block": "75b2f6bfeeb7ba8cb2d9be1be8c193a40cfc33d8ae5dbeaaab36bc4f25f4bcb2",
+    "s45-escit-met": "bf742f0b6f7e31cad0a6dc7d46ad39648c115bd25853867e82087a6925146aaf",
+    "s45-escit-chal": "5cf30337f109cf13f139304862b22e70f2f8c82fdd928fce02496c3cf2046959",
+    "s45-brom-cr": "9bdf83a12270952885aabc097586d730fcacd57008161da86dd6034ae99f1ec3",
+    "s45-silod-cyp": "d84ba74e79b902d3c0c55b209139e233867d9584ae19684bd394dbe79015de30",
+    "s45-risdi-met": "34db0aa55ae9c0d9f42b18b419bf05da6db6e71bbea7acd166b6c2dae5ba1cbf",
+    "s45-ins-mix": "e8649d563e38d28e8ab876de945e23afd434e2634bd3cbb707e4f5272d942cba",
+    "s45-ins-glarg": "e2f5c0c57a2916b6f2914cedde5154e07bdbc60950c97d3c344edf4125cf2f18",
+    "s45-ins-pram": "a810c7ad0324e2749cf3ff4e3ddec22c93bc54452768e34b6a160075ac481af6",
+    "s45-ins-spread": "3dbd390e3ea8b9feb99bd86141829ff5cc0ed1839abcd0e295a4bdf3df03c663"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270101-s44b",
+    "snapshot": "3d2d74ded5f39c7ab01827d3be7de5059982ff7528c6b0697544455bc9fef332",
+    "matches": {
+      "30571543": {
+        "abstract_sha256": "5644b0d09da742d0d4f32f8b17eb9160cd24b7190a936992957918f2e3544210",
+        "arms": [
+          {
+            "pair": [
+              "atomoxetine",
+              "pyridostigmine bromide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "seated blood pressure one hour after combined oral dosing",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s45-atom-gh": {
+            "abstract_sha256": "5644b0d09da742d0d4f32f8b17eb9160cd24b7190a936992957918f2e3544210",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "39815060": {
+        "abstract_sha256": "82e092549ec64d11309d24eddc152c498ad53bf49bdb077d26d67f1be8a201d8",
+        "arms": [
+          {
+            "pair": [
+              "phenylephrine hcl",
+              "prazosin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor response to intravenous phenylephrine after oral alpha-1 blockade",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s45-prz-pk": {
+            "abstract_sha256": "82e092549ec64d11309d24eddc152c498ad53bf49bdb077d26d67f1be8a201d8",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6319278": {
+        "abstract_sha256": "1c36f9f6fe63cce92351dc9ee63ac4d98e88e658e6f9a9e8046dc85a6caefc7f",
+        "arms": [
+          {
+            "pair": [
+              "ketanserin",
+              "phenylephrine hcl"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor response to bolus phenylephrine following intravenous ketanserin",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s45-prz-block": {
+            "abstract_sha256": "1c36f9f6fe63cce92351dc9ee63ac4d98e88e658e6f9a9e8046dc85a6caefc7f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16120067": {
+        "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+        "arms": [
+          {
+            "pair": [
+              "cimetidine",
+              "escitalopram"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "escitalopram AUC0-infinity",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "escitalopram",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "escitalopram AUC0-infinity",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s45-escit-met": {
+            "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "19710642": {
+        "abstract_sha256": "db29d23623ddf5b1f28168806d7db9dd2235b858be532d0544ed8c0c4c5b6d77",
+        "arms": [
+          {
+            "pair": [
+              "escitalopram",
+              "tramadol"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "active (+)-M1 exposure and cold pressor response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s45-escit-met": {
+            "abstract_sha256": "db29d23623ddf5b1f28168806d7db9dd2235b858be532d0544ed8c0c4c5b6d77",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8045964": {
+        "abstract_sha256": "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da",
+        "arms": [
+          {
+            "pair": [
+              "bromocriptine",
+              "octreotide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "oral bromocriptine bioavailability",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s45-brom-cr": {
+            "abstract_sha256": "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2375243": {
+        "abstract_sha256": "f2c208572a66775085d5649f50873bcf03af9954193534e0921be4a19adb62be",
+        "arms": [
+          {
+            "pair": [
+              "biperiden",
+              "bromocriptine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "bromocriptine plasma profile over four hours in the biperiden arm",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s45-brom-cr": {
+            "abstract_sha256": "f2c208572a66775085d5649f50873bcf03af9954193534e0921be4a19adb62be",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

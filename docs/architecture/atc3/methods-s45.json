@@ -1,0 +1,776 @@
+{
+  "scope": "reading_leads_only",
+  "clinical_transfer": false,
+  "through": "20270101-s44b",
+  "search_mentions": 86,
+  "distinct_pmids": 47,
+  "sweep_sha256": "2c00f3d5b00937df3c385a0fd161b10df7019b009e95782b17d890054bf2ca38",
+  "plan_sha256": "e5acfbfae63956119697980d5818d223a831d7212b7f2d80a6182c643605eb26",
+  "counts": {
+    "check_access": 7,
+    "read_cached_preview": 4,
+    "seek_original": 30,
+    "seek_pmc": 6
+  },
+  "records": {
+    "12175616": {
+      "action": "seek_original",
+      "searches": [
+        "J06A-1-follow"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12412820": {
+      "action": "check_access",
+      "searches": [
+        "N06B-2",
+        "s13-atomoxetine-cyp",
+        "s17-atomoxetine-brand",
+        "s21-atomoxetine",
+        "s35-atom-parox-recheck"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "paroxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "full-12412820.json",
+          "sha256": "e350758f94821ee488e47df2962f7c917fea10f885e7ec1cfa9d836ca9519e4e",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "1336972": {
+      "action": "seek_original",
+      "searches": [
+        "r10-epinephrine"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16082422": {
+      "action": "seek_original",
+      "searches": [
+        "s13-atomoxetine",
+        "s15-atomoxetine-hcl",
+        "s16-dutasteride",
+        "s20-atomoxetine",
+        "s38-pim-vacc",
+        "s42-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "paroxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16120067": {
+      "action": "check_access",
+      "searches": [
+        "pk-omeprazole",
+        "s19-cimetidine-arm"
+      ],
+      "leads": {
+        "ESCITALOPRAM (AS OXALATE)": [
+          "cimetidine",
+          "omeprazole"
+        ]
+      },
+      "pmc": [
+        "PMC1884771"
+      ],
+      "captures": [
+        {
+          "file": "full-16120067.json",
+          "sha256": "fa188f10c6a0245a0a664708960370c9c4a159d85133e3f39b0f9e27d5962318",
+          "state": "unavailable",
+          "pmc": "PMC1884771"
+        }
+      ]
+    },
+    "16913391": {
+      "action": "seek_original",
+      "searches": [
+        "N06B-2",
+        "s19-atomoxetine-arm"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "paroxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17201995": {
+      "action": "seek_original",
+      "searches": [
+        "s13-atomoxetine"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "paroxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17470523": {
+      "action": "seek_original",
+      "searches": [
+        "s19-atomoxetine-arm"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "cocaine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18389098": {
+      "action": "seek_original",
+      "searches": [
+        "s20-atomoxetine",
+        "s42-follow-atom"
+      ],
+      "leads": {
+        "ESCITALOPRAM (AS OXALATE)": [
+          "tramadol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20014909": {
+      "action": "read_cached_preview",
+      "searches": [
+        "N06B-2"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "dextroamphetamine"
+        ]
+      },
+      "pmc": [
+        "PMC2796580"
+      ],
+      "captures": [
+        {
+          "file": "s45-full-20014909.json",
+          "sha256": "5da91910130f1e29998770da69fca71ad97d90533be676a4ba3b3004bd9bbf2f",
+          "state": "preview",
+          "pmc": "PMC2796580"
+        }
+      ]
+    },
+    "20520602": {
+      "action": "seek_original",
+      "searches": [
+        "s19-atomoxetine-arm"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "bupropion"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20664824": {
+      "action": "seek_original",
+      "searches": [
+        "s16-dutasteride",
+        "s35-prandial-clean",
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "cocaine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20855046": {
+      "action": "seek_pmc",
+      "searches": [
+        "s36-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "yohimbine"
+        ]
+      },
+      "pmc": [
+        "PMC2999884"
+      ],
+      "captures": []
+    },
+    "21195469": {
+      "action": "seek_original",
+      "searches": [
+        "s26-silodosin"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "22311903": {
+      "action": "read_cached_preview",
+      "searches": [
+        "s36-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "yohimbine"
+        ]
+      },
+      "pmc": [
+        "PMC3312003"
+      ],
+      "captures": [
+        {
+          "file": "s45-full-22311903.json",
+          "sha256": "b3b5c4d669dfac9e19250ec72592c023899a2a1213fddbdba16303bbb4520ac0",
+          "state": "preview",
+          "pmc": "PMC3312003"
+        }
+      ]
+    },
+    "22987022": {
+      "action": "read_cached_preview",
+      "searches": [
+        "N06B-2"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "cocaine"
+        ]
+      },
+      "pmc": [
+        "PMC3492533"
+      ],
+      "captures": [
+        {
+          "file": "s45-full-22987022.json",
+          "sha256": "d865df40e7220b729c7b1c667fd0ad67b963e2c07a5e453915c07063264de9c5",
+          "state": "preview",
+          "pmc": "PMC3492533"
+        }
+      ]
+    },
+    "23621503": {
+      "action": "seek_original",
+      "searches": [
+        "s13-atomoxetine",
+        "s16-atomoxetine"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "dextroamphetamine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24004347": {
+      "action": "seek_original",
+      "searches": [
+        "s13-atomoxetine",
+        "s16-atomoxetine"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "dextroamphetamine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25646891": {
+      "action": "seek_original",
+      "searches": [
+        "q3-alprazolam",
+        "r1-alprazolam"
+      ],
+      "leads": {
+        "ESCITALOPRAM (AS OXALATE)": [
+          "omeprazole"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25757803": {
+      "action": "seek_pmc",
+      "searches": [
+        "s36-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "yohimbine"
+        ]
+      },
+      "pmc": [
+        "PMC4431657"
+      ],
+      "captures": []
+    },
+    "2588128": {
+      "action": "seek_original",
+      "searches": [
+        "s26-prazosin"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25913761": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27370818": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27518170": {
+      "action": "check_access",
+      "searches": [
+        "N06B-2",
+        "s13-atomoxetine-cyp",
+        "s17-atomoxetine-brand",
+        "s19-atomoxetine-arm"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "bupropion"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "full-27518170.json",
+          "sha256": "4fc0c0911678add9016c69fe70b0a0da30cd2d027afefec759e87e0b26cef8b0",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "27816979": {
+      "action": "seek_original",
+      "searches": [
+        "N06B-2"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "fluvoxamine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28073796": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-atomoxetine-arm"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "bupropion"
+        ]
+      },
+      "pmc": [
+        "PMC5253538"
+      ],
+      "captures": []
+    },
+    "2965770": {
+      "action": "seek_original",
+      "searches": [
+        "C02C-1"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30536198": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "bupropion"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30571543": {
+      "action": "read_cached_preview",
+      "searches": [
+        "N06B-2",
+        "s19-atomoxetine-arm",
+        "s22-atomoxetine",
+        "s31-pyridostigmine-combo",
+        "s31-pyridostigmine-kinetic",
+        "s36-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "pyridostigmine"
+        ]
+      },
+      "pmc": [
+        "PMC6309809"
+      ],
+      "captures": [
+        {
+          "file": "full-30571543.json",
+          "sha256": "4b60fd433796c9cb2a2859ed5ae52f27ff769a02fd95eacf988a44ca0bcbbbe9",
+          "state": "preview",
+          "pmc": "PMC6309809"
+        }
+      ]
+    },
+    "33245517": {
+      "action": "check_access",
+      "searches": [
+        "s13-atomoxetine-cyp",
+        "s17-atomoxetine-brand",
+        "s19-atomoxetine-arm",
+        "s21-atomoxetine",
+        "s35-atom-parox-recheck"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "paroxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "full-33245517.json",
+          "sha256": "8f0ed02b42878d52bb0c09bb1ca5687698f3a08c6abbdc0e2f3ab218e03e7fe1",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "34958348": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-atomoxetine-cyp",
+        "s21-atomoxetine",
+        "s36-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "paroxetine"
+        ]
+      },
+      "pmc": [
+        "PMC9017767"
+      ],
+      "captures": []
+    },
+    "37879849": {
+      "action": "seek_original",
+      "searches": [
+        "s19-atomoxetine-arm",
+        "s35-atom-parox-recheck"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "paroxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39172673": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-atom"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "bupropion"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3944386": {
+      "action": "seek_original",
+      "searches": [
+        "G02A-0-follow"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39815060": {
+      "action": "seek_original",
+      "searches": [
+        "s25-phenylephrine-tamsulosin",
+        "s25-phenylephrine-vaso"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39870079": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-atomoxetine-arm",
+        "s35-atom-parox-recheck"
+      ],
+      "leads": {
+        "ATOMOXETINE (HYDROCHLORIDE)": [
+          "bupropion",
+          "paroxetine"
+        ]
+      },
+      "pmc": [
+        "PMC11772017"
+      ],
+      "captures": []
+    },
+    "41154665": {
+      "action": "seek_pmc",
+      "searches": [
+        "s26-silodosin",
+        "s32-silodosin",
+        "s33-silodosin",
+        "s36-follow-silo",
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine"
+        ]
+      },
+      "pmc": [
+        "PMC12563263"
+      ],
+      "captures": []
+    },
+    "453775": {
+      "action": "seek_original",
+      "searches": [
+        "r10-methyldopa"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "4597121": {
+      "action": "check_access",
+      "searches": [
+        "C02C-1"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [
+        "PMC1610990"
+      ],
+      "captures": [
+        {
+          "file": "s45-full-4597121.json",
+          "sha256": "a3f0ddcf3b3f41a352a64fb7b6418c3a949cc09f2ab616f207a39d29c50dd5a2",
+          "state": "notice",
+          "pmc": "PMC1610990"
+        }
+      ]
+    },
+    "6102839": {
+      "action": "seek_original",
+      "searches": [
+        "C02A-0"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6104255": {
+      "action": "seek_original",
+      "searches": [
+        "C02C-1"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6114172": {
+      "action": "seek_original",
+      "searches": [
+        "G02A-0-follow"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6142645": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6276790": {
+      "action": "seek_original",
+      "searches": [
+        "N04A-0-follow"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine",
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7093116": {
+      "action": "check_access",
+      "searches": [
+        "C02C-1"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "alprenolol"
+        ]
+      },
+      "pmc": [
+        "PMC1402032"
+      ],
+      "captures": [
+        {
+          "file": "s45-full-7093116.json",
+          "sha256": "873fe2c46d81c5a32692cd1cb39f88f9b805b63d0d78c739f171c1587a313331",
+          "state": "unavailable",
+          "pmc": "PMC1402032"
+        }
+      ]
+    },
+    "7215067": {
+      "action": "seek_original",
+      "searches": [
+        "s13-minoxidil"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8864324": {
+      "action": "check_access",
+      "searches": [
+        "C02C-1"
+      ],
+      "leads": {
+        "PRAZOSIN (HCL)": [
+          "phenylephrine",
+          "tropicamide"
+        ]
+      },
+      "pmc": [
+        "PMC2042657"
+      ],
+      "captures": [
+        {
+          "file": "s45-full-8864324.json",
+          "sha256": "8e5f40d87fd88c25e063f47ae8dede1f0b4e4dd9336829dd86e2f392c574fa04",
+          "state": "unavailable",
+          "pmc": "PMC2042657"
+        }
+      ]
+    }
+  }
+}

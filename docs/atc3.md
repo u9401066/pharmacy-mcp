@@ -1598,3 +1598,23 @@ python scripts/ddi_update.py study-access "$c/review" "$d/s44-receipts.json" "$o
 用 `query_pharmacy` 查 `{"intent":"interaction","query":"acitretin","context":{"partner":"methotrexate"}}`。回傳 `partial`，優先查看 `label_stops` 的台灣藥證、原檔雜湊、節次與禁忌。換成 `tetracycline`、`vitamin a` 或 `retinoids` 只取得 `regulatory_only`，不會建立研究配對。範圍限[衛署藥輸字第022118號](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022118號)第 4、7 節。未核實核准版次，不自動展開類別，未命中仍須核查所屬類別。產品收件分母僅含已達三位夥伴的席次，此證號不併入該分母。
 
 [產品對照](architecture/atc3/product-114-s44b-review.json)收件 209 份，對照 261 項，排除 25 項來源差異後有 32 席至少三項。可用 `python scripts/atc3_product_evidence.py lookup AC46314321` 或 `python scripts/atc3_product_evidence.py study-delta --batch s44b`。本次沿用 [s44 收件](#s44-access)。[跨批](architecture/atc3/sweep-114-s44b.json)共 2,242 次檢索、18,670 個不同 PMID、225 個版本差異及 803 篇候選。[待讀差異](architecture/atc3/reading-changes-s44b.json)新增 33 組、移出 23 組、1,269 組未變。
+
+<a id="s45-methods"></a>
+
+## s45 按 PMID 核讀研究方法
+
+[檢索詞清單](architecture/atc3/methods-s45-plan.json)的鍵限凍結名稱，`search` 及 `partners` 為小寫字面詞。對照 [s44b 跨批收據](architecture/atc3/sweep-114-s44b.json)的原始搜尋頁與本機取文回應，依 PMID 合併重複命中。版本或識別碼衝突優先隔離。名稱只作閱讀提示，題名或摘要同時出現兩藥不代表同組投藥，也不保證為人體試驗。
+
+[本輪清單](architecture/atc3/methods-s45.json)將 86 筆命中整理為 47 篇，避免逐筆重讀 39 次。四篇已有預覽，七篇先查取文障礙，六篇有 PMC 編號待追，三十篇需另找原件。這是閱讀工作量，不能換算成研究涵蓋率或網路請求節省量。
+
+```sh
+d=docs/architecture/atc3
+out=$(mktemp -d)
+python scripts/atc3_methods.py "$d/sweep-114-s44b.json" "$d/methods-s45-plan.json" .cache/atc3 "$out/replay.json" --replay "$d/methods-s45.json"
+```
+
+移除 `--replay` 及其參數可在不同輸出路徑納入後續取得的回應。重播模式只讀當時的取文檔，驗證收據及雜湊，結果不符會停止。保留原始回應於本機。
+
+另有 [18 次檢索](architecture/atc3/s45-receipts.json)，211 筆命中，207 篇不同 PMID，[兩次零命中、七篇已入圖](architecture/atc3/s45-intake.json)。[四篇存取核對](architecture/atc3/s45-access.json)中兩篇有預覽，兩篇未取得內文。
+
+[身分與歧異](architecture/atc3/s45-identity.json)記錄七次 Europe PMC XML 回應 500，不能解讀為研究不存在。[PMID 20014909](https://pmc.ncbi.nlm.nih.gov/articles/PMC2796580/) 方法段 Drugs 明列 Eli Lilly 的 Strattera。依 Drugs@FDA 索引核對 [2009 年仿單](https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021411s029s030lbl.pdf)第 3、11 節，40 mg 以 atomoxetine 計，膠囊含鹽酸鹽。此資料無法確認實際批號。研究設計段列 dextroamphetamine 20 mg，摘要及 Drugs 列 20 mg/70 kg，不能推定每位參與者實際用量。另篇 PMID 22311903 只確認廠名，不能移用本篇商品名。查核階段不新增研究計數。

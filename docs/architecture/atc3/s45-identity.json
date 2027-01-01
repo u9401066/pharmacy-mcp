@@ -1,0 +1,108 @@
+{
+  "scope": "identity_review_only",
+  "clinical_transfer": false,
+  "pmid": "20014909",
+  "pmcid": "PMC2796580",
+  "doi": "10.3109/00952990903383961",
+  "preview_sha256": "5da91910130f1e29998770da69fca71ad97d90533be676a4ba3b3004bd9bbf2f",
+  "locator": "Drugs / Atomoxetine administration",
+  "brand": "STRATTERA",
+  "manufacturer": "Eli Lilly",
+  "dose_basis": "40 mg/day",
+  "prescription_lot": null,
+  "label": {
+    "agency": "US FDA",
+    "application": "NDA021411",
+    "index_sha256": "97772a1aab09972d64488f58117db7860f9a7fc8f6d1085f00f14333d15c6943",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021411s029s030lbl.pdf",
+    "sha256": "d30c08e661c0ba5394d538d38501dd330932f3b224b9a78c3045a0f8c375e433",
+    "observed": "2027-01-01T05:30:13+00:00",
+    "revised": "2009-06-03",
+    "pdf_pages": [
+      4,
+      15,
+      19
+    ],
+    "sections": [
+      "3",
+      "11"
+    ],
+    "composition": "atomoxetine HCl equivalent to 40 mg of atomoxetine"
+  },
+  "discrepancies": [
+    {
+      "source": "Design and Procedure",
+      "value": "20 mg"
+    },
+    {
+      "source": "Abstract and Drugs",
+      "value": "20 mg/70 kg"
+    }
+  ],
+  "next_step": "核對體重調整規則、發藥紀錄與台灣仿單版本。只核實該文的商品名稱及美國仿單成分，不建立通用鹽型別名。",
+  "xml_attempts": [
+    {
+      "pmid": "16120067",
+      "pmc": "PMC1884771",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1884771/fullTextXML",
+      "observed": "2027-01-01T05:28:33.501913+00:00",
+      "status": "500",
+      "exit_code": 0,
+      "sha256": "6f8047f747ca5be732f70a042f24cdfcc4e33b378fc7e73b34c077b091346a9a"
+    },
+    {
+      "pmid": "22987022",
+      "pmc": "PMC3492533",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3492533/fullTextXML",
+      "observed": "2027-01-01T05:28:35.098679+00:00",
+      "status": "500",
+      "exit_code": 0,
+      "sha256": "37f2e6ee3e335e09b41f11c320f9bdf7635832b0b0673ab72daee6cbdce6c23b"
+    },
+    {
+      "pmid": "20014909",
+      "pmc": "PMC2796580",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2796580/fullTextXML",
+      "observed": "2027-01-01T05:28:36.627301+00:00",
+      "status": "500",
+      "exit_code": 0,
+      "sha256": "93ce3baef846cb05e29c9ba5176e4bbdb86d30e7c77aa7e15c2b6a2502bd7beb"
+    },
+    {
+      "pmid": "30571543",
+      "pmc": "PMC6309809",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6309809/fullTextXML",
+      "observed": "2027-01-01T05:28:38.524615+00:00",
+      "status": "500",
+      "exit_code": 0,
+      "sha256": "77a53b03b5b89a749062c052b37255ce092028dbd838ba84811f2a79c66a5d5d"
+    },
+    {
+      "pmid": "7093116",
+      "pmc": "PMC1402032",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1402032/fullTextXML",
+      "observed": "2027-01-01T05:28:40.883298+00:00",
+      "status": "500",
+      "exit_code": 0,
+      "sha256": "327f0b7db702e421a037abe26b258fd75a988691d653d9892eec915ee5393892"
+    },
+    {
+      "pmid": "8864324",
+      "pmc": "PMC2042657",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2042657/fullTextXML",
+      "observed": "2027-01-01T05:28:42.602142+00:00",
+      "status": "500",
+      "exit_code": 0,
+      "sha256": "2d1b453dece4dcb1b1351fb6948ffcc1c7e71eccb2acdb2b49a149537b981e3a"
+    },
+    {
+      "pmid": "6994759",
+      "pmc": "PMC1430030",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1430030/fullTextXML",
+      "observed": "2027-01-01T05:28:44.690877+00:00",
+      "status": "500",
+      "exit_code": 0,
+      "sha256": "2cc4e6b18e0b0061889fbcbcae6368eb35353c6109f72f358c119c2f410fa51c"
+    }
+  ]
+}

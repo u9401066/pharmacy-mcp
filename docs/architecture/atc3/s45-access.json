@@ -1,0 +1,46 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "4eb6b78ae991cd3867b30360a75e9bf3803e6f5ec1ad5922febd65860dffb3d5",
+  "studies": {
+    "20014909": {
+      "searches": [
+        "s45-atom-stim"
+      ],
+      "basis": "PMC2796580 方法 Drugs 指名 Eli Lilly 的 Strattera，40 mg/day 四天。兩期交叉研究，10 人完成。預處理後 dextroamphetamine 引起的血壓和 cortisol 反應減弱。",
+      "next_step": "Design and Procedure 記 20 mg，Drugs 及摘要記 20 mg/70 kg。不可換算個人暴露。另核市售品及台灣文件，不能識別實際發藥批號。",
+      "response_sha256": "5da91910130f1e29998770da69fca71ad97d90533be676a4ba3b3004bd9bbf2f",
+      "observed": "2027-01-01T05:29:04.895600+00:00",
+      "access": "preview"
+    },
+    "22987022": {
+      "searches": [
+        "s45-atom-cocaine"
+      ],
+      "basis": "20 人可卡因研究。PMC3492533 預覽未能核實特定鹽型。",
+      "next_step": "追實際膠囊來源與規格，不能借用其他試驗的商品名。",
+      "response_sha256": "d865df40e7220b729c7b1c667fd0ad67b963e2c07a5e453915c07063264de9c5",
+      "observed": "2027-01-01T05:28:56.710248+00:00",
+      "access": "preview"
+    },
+    "7093116": {
+      "searches": [
+        "s45-prz-bp"
+      ],
+      "basis": "Prazosin 與 alprenolol 合用，首劑血壓效應較大。摘要稱未觀察到藥動交互作用。",
+      "next_step": "完整方法與鹽型待核，升降壓與藥動分列。",
+      "response_sha256": "873fe2c46d81c5a32692cd1cb39f88f9b805b63d0d78c739f171c1587a313331",
+      "observed": "2027-01-01T05:29:34.231348+00:00",
+      "access": "unavailable"
+    },
+    "8864324": {
+      "searches": [
+        "s45-prz-eye"
+      ],
+      "basis": "眼部局部 prazosin 拮抗 phenylephrine 的散瞳反應，未見相同的 tropicamide 變化。",
+      "next_step": "追鹽型及製劑，不轉用至口服降壓產品。",
+      "response_sha256": "8e5f40d87fd88c25e063f47ae8dede1f0b4e4dd9336829dd86e2f392c574fa04",
+      "observed": "2027-01-01T05:30:02.478128+00:00",
+      "access": "unavailable"
+    }
+  }
+}
