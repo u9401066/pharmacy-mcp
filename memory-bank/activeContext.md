@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t12
+
+[53 筆方向候選、41 篇增量](../docs/atc3.md#t12)。比較下一批時從 t12-screen 和 t11b 的 progress、triage、product、sweep、status、t11bresult、t11baudit 接續。下一批 t13a/b，證據 2027.1.1.61。306/459 距 414 差 108。保留 62 組訊號、九項終點、27 項仿單差異。閱讀可加 --split-aliases --flag-salt-overlap。切勿把母名研究直接記在鹽型。下一步先從既有 PMID 的登錄、完整方法段核對研究製劑，尤其是 neomycin sulfate 及 pilocarpine HCl。另查無夥伴的高資訊量品項，避免只重複同一組搜尋。
+
 ## 2027-01-01 t11b
 
 [五個鹽型待查](../docs/atc3.md#t11b)。下一批從 t11b 的 progress、triage、product、sweep、status、t11bresult 和 t11baudit 接續。證據下一版 2027.1.1.61，306/459 距 414 差 108。閱讀由 t10-screen 比較 t09b 與 t11b。先分出 cisatracurium besylate 和母名同現，勿當兩藥。

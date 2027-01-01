@@ -3227,3 +3227,24 @@ PYTHONPATH=src python scripts/atc3_registry_reports.py .cache/atc3 "$d/t09all-re
 [取文紀錄](architecture/atc3/t11-access.json)另列 25960848 使用 prednisolone 的回溯資料，與 6987521 的 prednisone 不可合併。[28 頁收件](architecture/atc3/t11all-receipts.json)1,079 筆，[預查](architecture/atc3/t11all-preflight.json)共 1,027 篇、559 篇重見，[另兩頁](architecture/atc3/t11-incomplete.json)分別有警示或收件不足。合併 3,338 頁、49,298 筆、32,353 篇，227 筆版本差異。[53 筆新候選](architecture/atc3/reading-changes-t11b.json)另查。
 
 [圖譜](architecture/audits/ddi-20270101-t11b.json)新增五對和五篇，共 1,308 對、1,228 篇，[出版狀態](architecture/atc3/t11b-status.json)均有收件且當次無直接警示。未解訊號由 61 增至 62，九組終點及 27 項仿單差異保留。[代表品項](architecture/atc3/progress-114-t11b.json)的 M03A-2、N07A-2 和 N06A-1 各維持一、二、二位夥伴。至少三位 306/459（66.67%），其中 195 席原欄位一致，距 414 尚差 108。[153 席待查](architecture/atc3/triage-114-t11b.json)，差一位及差兩位各 12 席，其餘 129 席尚無夥伴。
+
+## t12
+
+[新增 53 筆方向](architecture/atc3/t12-assays.json)依 PMID 合併為 41 篇。七筆同時列 cisatracurium besylate 和 cisatracurium，先核明成分名稱與鹽型，另外 46 筆續看比較組。原始 53 筆仍在 records，含原有方向及警示。相同成分名與特定鹽型不算兩個獨立夥伴。這項閱讀提示不更動別名表、查詢鍵或配對分數。
+
+[逐篇判讀](architecture/atc3/t12-notes.json)包括 336116 三種時程都有 prednisone，1102806 與 6897633 涉及酯劑，15652374 為製劑檢測，均不能取得獨立夥伴。[沿用紀錄](architecture/atc3/t12-carry.json)標出九筆可核對筆記。加上僅差一位的 12 個名稱，[追查 53 篇](architecture/atc3/t12-screen.json)共 48 篇有摘要判讀、15481 保持隔離，四篇缺摘要。達標維持 306/459。
+
+- [498163](https://doi.org/10.1016/s0305-7372%2879%2980024-9) 和 [498164](https://doi.org/10.1016/s0305-7372%2879%2980025-0) 取文只有存取提示。[6658243](https://pubmed.ncbi.nlm.nih.gov/6658243/) 未取得可核正文或 DOI。追原刊的各組處方與分母。
+- [30809820](https://pubmed.ncbi.nlm.nih.gov/30809820/) 為 noscapine 相關通信。兩次收件均為權限提示。PubMed Search SDK 的 NCBI PMC 回應也未提供可用正文。待核通信及所引病例的共同用藥、INR 和停藥經過。
+
+本機重播需具備相應 PubMed 收件。使用 `--flag-salt-overlap` 時須同時提供已核對的進度及別名分流。只比對明列的名稱形式。其他鹽、複方和類別名不由這項提示確認身分。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_reading_batch.py \
+  "$d/sweep-114-t09b.json" "$d/sweep-114-t11b.json" \
+  "$d/reading-changes-t11b.json" .cache/atc3 \
+  --assay-roles "$d/t12-plan-preflight.json" --viability-markers \
+  --split-aliases --flag-salt-overlap \
+  --progress "$d/progress-114-t09b.json" "$d/progress-114-t11b.json"
+```

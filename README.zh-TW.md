@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[先標示重疊藥名](docs/atc3.md#t12)。批次閱讀選用 `--flag-salt-overlap` 時，53 筆候選中七筆先核對鹽型與成分名稱，所有原始方向都保留。
+
 [從指定鹽型回查文獻](docs/atc3.md#t11b)。查 `cisatracurium besylate` 和 `dexamethasone` 仍為未知。可由 `formulation_lead` 追到 PMID 28367286，原文兩組人數有出入。
 
 [查同一試驗的多篇報告](docs/atc3.md#t11)。FIREFISH 前兩部分共 62 人，延伸期追蹤其中 55 人。合併判讀時要保留各時點分母。

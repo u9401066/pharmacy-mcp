@@ -1,0 +1,1136 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t11b",
+  "counts": {
+    "added_pairs": 53,
+    "papers": 53,
+    "one_short": 12,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 4,
+      "reviewed": 48
+    }
+  },
+  "records": {
+    "11023504": {
+      "abstract_sha256": "d2719de03db6512ff4ada3db30bf44f0d63491ca75646552b383f5eb6a91075b",
+      "basis": "Cladribine 加 prednisone 與 chlorambucil 加 prednisone 比較，不能由共同背景拆出 prednisone 的效果。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實研究重疊、交叉用藥和不同追蹤期，另尋單方對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1102806": {
+      "abstract_sha256": "42882532ebc05c1eac3271baf1b4594d3624b79443b6d81a8f4a47f87132ed40",
+      "basis": "報告評估 chlorambucil 與 prednisolone 的酯類化合物。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "分開酯劑、游離成分及兩藥共同給藥。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11378572": {
+      "abstract_sha256": "60d9ecc6772979e70c2a26d1ea74602a6152b8d4f000bf76e9597e4f6f1993c8",
+      "basis": "比較高劑量後續治療與歷史標準劑量組。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "分開療程、年代與後續治療差異，查同期對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "12466237": {
+      "abstract_sha256": "ce2327d4c0dcd3e5763a136cf403d7df3d222815b4fcc341d686f3fb2de55464",
+      "basis": "細胞研究，缺人體共同用藥對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "methotrexate",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追人體原始研究。",
+      "pages": {
+        "t11-clpk": "a09e5bb4f97173e13d85c74c40a546027177cf07654152f24581d9639701a778"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "14630681": {
+      "abstract_sha256": "cc1904f6c17c7cc0c917885f0922bdbb4ea6c1f2db78d482bd80a5cbd58baf7d",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15061201": {
+      "abstract_sha256": "9649322d45405be4c82b01a76f7627d2a7e4e38c6f7f2d363ce6ae4c4eb6b1a4",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef",
+        "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15652374": {
+      "abstract_sha256": "ab1c8a38b3d345362ca649f8f8cf2108adc81d04af35cb963c31c6d0ef644c9e",
+      "basis": "製劑或檢測方法研究，藥名共現未證明人體合用。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "codeine",
+          "read_title_pair"
+        ],
+        [
+          "NOSCAPINE",
+          "diphenhydramine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查臨床共同給藥和各藥暴露結果。",
+      "pages": {
+        "t11-no": "808d7bd07c4fb532473d7906ac6e6d3ca64bf2c717614cecd2e8fc5a11bef1ca"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15662110": {
+      "abstract_sha256": "16d58a19ab00d002ad16d5733d1797adbd715c1b0dcc28c066205f1501e48fca",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15996945": {
+      "abstract_sha256": "ba5be3c6fc240ea76debf2e18c0610a27f25bd531e6a1a1aab684d5e70c0087e",
+      "basis": "Cladribine 加 prednisone 與 chlorambucil 加 prednisone 比較，不能由共同背景拆出 prednisone 的效果。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實研究重疊、交叉用藥和不同追蹤期，另尋單方對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16192912": {
+      "abstract_sha256": "d3a94c37b2ebb4669bccce17eae3691f3fb4e71648124d0ad498cb39c361fdfd",
+      "basis": "Cladribine 加 prednisone 與 chlorambucil 加 prednisone 比較，不能由共同背景拆出 prednisone 的效果。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實研究重疊、交叉用藥和不同追蹤期，另尋單方對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16492821": {
+      "abstract_sha256": "2057be3fe9b93e13b265280e96b8daef64d4f129003f99cd2aad8b0b7df5305c",
+      "basis": "候選為 cisatracurium besylate 和 cisatracurium，不能當成兩位獨立藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "CISATRACURIUM BESYLATE",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際製劑及另有無獨立給藥的比較夥伴，不從母名反推鹽型。",
+      "pages": {
+        "t09-cis": "299b14463c4c7f29953887a38bc17d97ce9c390c2e2cf7125ea9742e57e696fa"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16878325": {
+      "abstract_sha256": "0293128ec0751a989e66d9f0c1e1b9963ad504220de1d322195b78f66149f589",
+      "basis": "不同化療處方或多藥方案比較，不能從跨組列名確認個別成分的共同作用。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "doxorubicin",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "按處方與日期重建各臂，核查是否有可分離的單方與合用效果。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17071931": {
+      "abstract_sha256": "3197bbc4005b7f44e46d704e7044c3ae7637a255b87f971c2f08455f55d34287",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17691589": {
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+      "pages": {
+        "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+      },
+      "state": "reviewed",
+      "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+        "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+        "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+        "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+        "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "19953990": {
+      "abstract_sha256": "74b14fab4c11159c418c47319d5ba62b95c17b613a193df32f087de99321dff6",
+      "basis": "CLL 免疫性血球低下治療，加入 chlorambucil 後平均緩解期差異不明顯，未核實 chlorambucil 單用臂。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追查各組基線、分派與療程，不能替換成 prednisone。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2016618": {
+      "abstract_sha256": "7e8897cc669ad4870a465b712edc7aa87dde8e06ceb483e9d4e8851b3a841870",
+      "basis": "不同化療處方或多藥方案比較，不能從跨組列名確認個別成分的共同作用。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "按處方與日期重建各臂，核查是否有可分離的單方與合用效果。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21918658": {
+      "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+      "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+      "captures": [
+        {
+          "file": "t02-full-21918658.json",
+          "pmc": "PMC3029458",
+          "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+      "pages": {
+        "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+      },
+      "state": "reviewed",
+      "target": "FUSIDIC ACID",
+      "holds": []
+    },
+    "2298419": {
+      "abstract_sha256": "c897624fadaf25521a49fc2f5be59219375dd60160433e1ce89dcf027eee2b58",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23659825": {
+      "abstract_sha256": "238b89a2e5065ee643e5287a06da76d4f90836b7bc13c37b4e87eb1da08f0e78",
+      "basis": "候選為 cisatracurium besylate 和 cisatracurium，不能當成兩位獨立藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "CISATRACURIUM BESYLATE",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際製劑及另有無獨立給藥的比較夥伴，不從母名反推鹽型。",
+      "pages": {
+        "t09-cis": "299b14463c4c7f29953887a38bc17d97ce9c390c2e2cf7125ea9742e57e696fa"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23698546": {
+      "abstract_sha256": "7b82ff3947d29eef72cd2f45c3c896ee658040490fa7d2626d2038811f9bc6ec",
+      "basis": "候選為 cisatracurium besylate 和 cisatracurium，不能當成兩位獨立藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "CISATRACURIUM BESYLATE",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際製劑及另有無獨立給藥的比較夥伴，不從母名反推鹽型。",
+      "pages": {
+        "t09-cis": "299b14463c4c7f29953887a38bc17d97ce9c390c2e2cf7125ea9742e57e696fa"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23739289": {
+      "abstract_sha256": "6a0747401b755d7f3448bf8c55e3e907df5510b9b3d88f8d9a81fcd5c7538a72",
+      "basis": "1545 人真性紅血球增多症預後研究，未核實同時投予所列藥品。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "busulfan",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "hydroxyurea",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查逐時段用藥及暴露重疊。",
+      "pages": {
+        "t11-clpk": "a09e5bb4f97173e13d85c74c40a546027177cf07654152f24581d9639701a778"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "24521394": {
+      "abstract_sha256": "a63f14c762c2d67e4e8590f53d60e5ad0c81fdd974279b1c0d31899dcc8efb8c",
+      "basis": "候選為 cisatracurium besylate 和 cisatracurium，不能當成兩位獨立藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "CISATRACURIUM BESYLATE",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際製劑及另有無獨立給藥的比較夥伴，不從母名反推鹽型。",
+      "pages": {
+        "t09-cis": "299b14463c4c7f29953887a38bc17d97ce9c390c2e2cf7125ea9742e57e696fa"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26439526": {
+      "abstract_sha256": "13836259d3921e6ac2d0fd769626282874caa34a3e90bd899d7388c1cfcc45c3",
+      "basis": "製劑或檢測方法研究，藥名共現未證明人體合用。",
+      "captures": [],
+      "leads": [
+        [
+          "LEVOCETIRIZINE DIHYDROCHLORIDE",
+          "ambroxol hydrochloride",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查臨床共同給藥和各藥暴露結果。",
+      "pages": {
+        "t11-levo": "8cfc6192772f00bf3b7514fb4a2942d92eed6c640715a8930403cf8eedad62e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26706627": {
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+      "captures": [
+        {
+          "file": "s90-full-26706627.json",
+          "pmc": null,
+          "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+      "pages": {
+        "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+      },
+      "state": "reviewed",
+      "target": "PILOCARPINE HCL",
+      "holds": []
+    },
+    "2917308": {
+      "abstract_sha256": "9d7a06a3b52c2377f67d27f2e015dfe78f32a089241dd685aef873905bc4af16",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3065738": {
+      "abstract_sha256": "8f5be7253119b7d28c6020ee51b0514ea94bad313ac03dd1f1f02048357d084e",
+      "basis": "不同化療處方或多藥方案比較，不能從跨組列名確認個別成分的共同作用。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "按處方與日期重建各臂，核查是否有可分離的單方與合用效果。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3065739": {
+      "abstract_sha256": "851ea5615c29c03610827576915ef30f69bbebe1b34dce4794424d1f361073e9",
+      "basis": "不同化療處方或多藥方案比較，不能從跨組列名確認個別成分的共同作用。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "按處方與日期重建各臂，核查是否有可分離的單方與合用效果。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。此次重取仍是權限通知，NCBI PMC 亦未取得可核正文。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        },
+        {
+          "file": "t12-full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "336116": {
+      "abstract_sha256": "fc5c316ba2d7eabbf57923b076323b3c09d37c9ccb9d4e92198992ab34c55f4e",
+      "basis": "96 人三種給藥時程都包含 prednisone。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查無 prednisone 的單方對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "34050969": {
+      "abstract_sha256": "427e04d93031ede4d7a65d39588aed271adafd11387aa64b0d818460ee0b3e08",
+      "basis": "候選為 cisatracurium besylate 和 cisatracurium，不能當成兩位獨立藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "CISATRACURIUM BESYLATE",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際製劑及另有無獨立給藥的比較夥伴，不從母名反推鹽型。",
+      "pages": {
+        "t09-cis": "299b14463c4c7f29953887a38bc17d97ce9c390c2e2cf7125ea9742e57e696fa"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "34904003": {
+      "abstract_sha256": "3636a6149dac4d206351022ad138f5a482bd0dfdc7b6d9049215c28efc000c90",
+      "basis": "製劑或檢測方法研究，藥名共現未證明人體合用。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "lorazepam",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查臨床共同給藥和各藥暴露結果。",
+      "pages": {
+        "t11-no": "808d7bd07c4fb532473d7906ac6e6d3ca64bf2c717614cecd2e8fc5a11bef1ca"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3527402": {
+      "abstract_sha256": "fca54e606488841b968dfc8a4d63a5785d9334349896e098d90d5ada08adc705",
+      "basis": "受試者先接受六個月共同用藥，有反應者才隨機。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實隨機階段的比較，不能回推誘導期各單藥。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "3596472": {
+      "abstract_sha256": "e85ecc93f5fb1db77ee0f8a9deb814aaaab3ba7119894bd79037dfcffde8ed24",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "37560461": {
+      "abstract_sha256": "2d5c7516f5c6b12a0daa83928c67133df91cbbd756909835d4749e47c92490a7",
+      "basis": "NCT04641195 結果已納入，計畫與登錄均標示葡萄糖酸鋅。",
+      "captures": [
+        {
+          "file": "t09-full-37560461.json",
+          "pmc": "PMC10407567",
+          "sha256": "58c4ab2ac35adb2739ef0e864732d6f86a7e2f35ee0f6055777078ca5f2fbee5",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "補交互項和元素鋅基準，續找第三個獨立夥伴。",
+      "pages": {
+        "t09-nct": "6a62f002014a9ccc66c48ae42c3053bfc9c38452c05694158c7850c955cb44e1"
+      },
+      "state": "reviewed",
+      "target": "ZINC GLUCONATE",
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "438282": {
+      "abstract_sha256": "dd899ab364361f591b237b358e07ddb5984775682be1df70a8e33db91a976c69",
+      "basis": "43 人接受間歇合用，另有 35 人可評估的分母。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核清各分析集及兩個單方對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "498163": {
+      "abstract_sha256": null,
+      "basis": "只有多藥方案題名，無可核摘要。取文只有存取提示。",
+      "captures": [
+        {
+          "file": "t12-full-498163.json",
+          "pmc": null,
+          "sha256": "6152920bf301656beea1c90654507a3c06f192ac35dce528c9dd6abbd95b3742",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "由 DOI 10.1016/s0305-7372(79)80024-9 查原刊，核各臂和人數。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "498164": {
+      "abstract_sha256": null,
+      "basis": "只有多藥方案題名，無可核摘要。取文只有存取提示。",
+      "captures": [
+        {
+          "file": "t12-full-498164.json",
+          "pmc": null,
+          "sha256": "02aef98ec150a1ee2c37aa6a3f55975b44bc0a2f9fe985572847e0fe8bfc9d81",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "fluorouracil",
+          "retrieve_abstract"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "methotrexate",
+          "retrieve_abstract"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "由 DOI 10.1016/s0305-7372(79)80025-0 查原刊，核各臂和人數。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "6658243": {
+      "abstract_sha256": null,
+      "basis": "只有多藥方案題名，無可核摘要。無可核全文，未取得 DOI。",
+      "captures": [
+        {
+          "file": "t12-full-6658243.json",
+          "pmc": null,
+          "sha256": "2bfef4ffaacbe889f4965c8a46b797eccf5066cb05f74d438cce1f9feba5ae26",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "aspirin",
+          "retrieve_abstract"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "dipyridamole",
+          "retrieve_abstract"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "追原文並核實每一臂用藥及分母。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "6897633": {
+      "abstract_sha256": "5d132c41e464b6e1b65790c04a9525605e68a1de7e63dff22b917edb9cf8187c",
+      "basis": "報告評估 chlorambucil 與 prednisolone 的酯類化合物。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "分開酯劑、游離成分及兩藥共同給藥。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7515649": {
+      "abstract_sha256": "79aa690a0f31777e0b0282eac07a4fd779684b4d572ef2b87c66a86f11d1d045",
+      "basis": "不同化療處方或多藥方案比較，不能從跨組列名確認個別成分的共同作用。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "按處方與日期重建各臂，核查是否有可分離的單方與合用效果。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7598277": {
+      "abstract_sha256": "74fdf1a8f7477da25c79508d33f3808e6971a94d7063ba0618332c8273aca841",
+      "basis": "候選為 cisatracurium besylate 和 cisatracurium，不能當成兩位獨立藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "CISATRACURIUM BESYLATE",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際製劑及另有無獨立給藥的比較夥伴，不從母名反推鹽型。",
+      "pages": {
+        "t09-cis": "299b14463c4c7f29953887a38bc17d97ce9c390c2e2cf7125ea9742e57e696fa"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7874005": {
+      "abstract_sha256": "3c8ea88a4a71bf081b00620049479aff485cde3b43dc369663f02d1884c79e54",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "8316324": {
+      "abstract_sha256": "4dcfbfdf626abc31692a14fc14d34338622cf4b1db41a8919586e753115819a7",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "911666": {
+      "abstract_sha256": "9689b2f3e751c63296746b9df85b61ba959e8f1e3c5e47ea9b464c2cdd420be0",
+      "basis": "同一療程包含多種化療成分，缺 chlorambucil 與所列類固醇各自對照。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實每位夥伴的共同使用期，查獨立對照。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9179056": {
+      "abstract_sha256": "9236c420e6f2973cff043dc6618e5027f52a0265b43d219c28463869f0a3b26f",
+      "basis": "不同化療處方或多藥方案比較，不能從跨組列名確認個別成分的共同作用。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "doxorubicin",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "按處方與日期重建各臂，核查是否有可分離的單方與合用效果。",
+      "pages": {
+        "t11-chl3": "1d3a4e23d4ca13efae29e3972611c7e411528b17876e4c63687286de0f971d15"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9585798": {
+      "abstract_sha256": "3630527d7dce766e4ab1c02ab98fcd6fa68c4d697a21cb859d3b24ec3157099d",
+      "basis": "候選為 cisatracurium besylate 和 cisatracurium，不能當成兩位獨立藥物。",
+      "captures": [],
+      "leads": [
+        [
+          "CISATRACURIUM BESYLATE",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際製劑及另有無獨立給藥的比較夥伴，不從母名反推鹽型。",
+      "pages": {
+        "t09-cis": "299b14463c4c7f29953887a38bc17d97ce9c390c2e2cf7125ea9742e57e696fa"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-t11b.json": "459e5ecb8f93bd29a39dd5d3472a762aa47a06bee5e3ca21ef31e095ef76723e",
+    "triage-114-t11b.json": "e0629b02f0d4abd25008d1d635fff82ee77f9ef8df6beeb229f01bbc40678c0f",
+    "t12-follow-preflight.json": "94357e0c606af1bd132030efa32b1edb0ea836cb7677b0b4cfa0c64eb4c7516e",
+    "t12-notes.json": "48d6bfa551b18ae9c8baf65968bea4a019012f802bd2f2e6cd7728808d96b1da"
+  }
+}

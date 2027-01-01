@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Separate overlapping names before reading](docs/atc3.md#t12). The opt-in `--flag-salt-overlap` marks seven cisatracurium leads for identity review and retains all 53 candidates.
+
 [Follow a study without assuming the salt](docs/atc3.md#t11b). Query `cisatracurium besylate` with `dexamethasone`. The pair stays unknown. The optional `formulation_lead` points to PMID 28367286 and flags conflicting arm counts.
 
 [Check for overlapping trial reports](docs/atc3.md#t11). FIREFISH enrolled 62 participants across both parts. The extension followed 55 of them. Counting the publications as separate cohorts would inflate the sample.

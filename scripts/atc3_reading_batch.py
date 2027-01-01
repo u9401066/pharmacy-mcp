@@ -162,9 +162,32 @@ def partner_vocabulary(sweep, patch_path, *, aliases=None):
     return M["vocabulary"](evidence)
 
 
-def partition_aliases(records, aliases):
+def salt_overlap(name, partner):
+    """Flag a literal candidate for reading only. Never make an identity mapping."""
+    first, second = sorted(
+        (name.casefold().strip(), partner.casefold().strip()), key=len
+    )
+    if not first or any(mark in first for mark in ("+", "/", "=", "(", ")")):
+        return False
+    return any(
+        second in {f"{first} {suffix}", f"{first} ({suffix})", f"{first} (as {suffix})"}
+        for suffix in (
+            "hcl",
+            "hydrochloride",
+            "besylate",
+            "besilate",
+            "mesylate",
+            "oxalate",
+            "sulfate",
+            "sulphate",
+        )
+    )
+
+
+def partition_aliases(records, aliases, *, flag_salt_overlap=False):
     """Partition reading directions, never discard the raw candidate or count a match."""
     same = []
+    possible_salts = []
     remaining = []
     for pid, record in sorted(records.items()):
         for pair in record["pairs"]:
@@ -178,12 +201,15 @@ def partition_aliases(records, aliases):
                         "holds": record["holds"],
                     }
                 )
+            elif flag_salt_overlap and salt_overlap(pair["name"], pair["partner"]):
+                possible_salts.append({"pmid": pid, **pair, "holds": record["holds"]})
             else:
                 remaining.append({"pmid": pid, **pair, "holds": record["holds"]})
     return {
         "credit": False,
         "clinical_transfer": False,
         "check_formulation": same,
+        **({"check_salt_overlap": possible_salts} if flag_salt_overlap else {}),
         "other_leads": remaining,
     }
 
@@ -244,7 +270,10 @@ def batch(
     progress=None,
     viability_markers=False,
     split_aliases=False,
+    flag_salt_overlap=False,
 ):
+    if flag_salt_overlap and not split_aliases:
+        raise ValueError("Salt hints require alias review")
     if split_aliases and not progress:
         raise ValueError("Alias review requires verified progress")
     if viability_markers and not assay_preflight:
@@ -303,7 +332,9 @@ def batch(
             prior, sweep, records, progress, aliases=aliases
         )
         if aliases is not None:
-            result["alias_review"] = partition_aliases(records, aliases)
+            result["alias_review"] = partition_aliases(
+                records, aliases, flag_salt_overlap=flag_salt_overlap
+            )
     return result
 
 
@@ -395,6 +426,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Use verified registry names from --progress to separate possible self-pairs",
     )
+    parser.add_argument(
+        "--flag-salt-overlap",
+        action="store_true",
+        help="With --split-aliases, flag exact salt and unsuffixed names for review only",
+    )
     args = parser.parse_args()
     if args.assay_roles and (args.review or args.crosscheck):
         parser.error("--assay-roles produces reading hints only")
@@ -409,6 +445,7 @@ if __name__ == "__main__":
         progress=args.progress,
         viability_markers=args.viability_markers,
         split_aliases=args.split_aliases,
+        flag_salt_overlap=args.flag_salt_overlap,
     )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)

@@ -769,6 +769,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t03b", "t05b", "t04", "t06", ["t05-war"], 15, 12, 22),
         ("t05b", "t07b", "t06", "t08", [], 3, 11, 14),
         ("t07b", "t09b", "t08", "t10", ["t09-nct"], 44, 12, 36),
+        ("t09b", "t11b", "t10", "t12", [], 53, 12, 53),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -818,6 +819,7 @@ def test_incremental_batch_and_follow_up(
                 progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
+                flag_salt_overlap=screen == "t12",
             )
             == batch
         )
@@ -827,3 +829,50 @@ def test_incremental_batch_and_follow_up(
             )
             == result
         )
+
+
+def test_possible_salt_overlap_is_not_a_verified_alias_or_a_second_drug():
+    flag = M["salt_overlap"]
+    assert flag("CISATRACURIUM BESYLATE", "cisatracurium")
+    assert flag("pilocarpine", "pilocarpine HCl")
+    assert flag("escitalopram (as oxalate)", "escitalopram")
+    assert not flag("pilocarpine hcl", "pilocarpine sulfate")
+    assert not flag("sodium chloride", "sodium")
+    assert not flag("cisatracurium besylate", "atracurium")
+    assert not flag("a/b", "a/b hcl")
+    with pytest.raises(ValueError, match="alias review"):
+        M["batch"](None, None, None, None, flag_salt_overlap=True)
+    batch = M["M"]["read"](DATA / "t12-assays.json")
+    review = batch["alias_review"]
+    assert not review["credit"] and not review["clinical_transfer"]
+    assert not review["check_formulation"]
+    leads = review["check_salt_overlap"]
+    assert len(leads) == 7 and len(review["other_leads"]) == 46
+    assert all(
+        p["name"] == "CISATRACURIUM BESYLATE" and p["partner"] == "cisatracurium"
+        for p in leads
+    )
+    assert sum(len(r["pairs"]) for r in batch["records"].values()) == 53
+    row = {"name": "pilocarpine", "partner": "pilocarpine HCl"}
+    records = {"1": {"pairs": [row], "holds": ["alert"]}}
+    assert M["partition_aliases"](records, {}, flag_salt_overlap=True)[
+        "check_salt_overlap"
+    ][0]["holds"] == ["alert"]
+
+
+def test_twelve_preserves_missing_abstracts_despite_full_text_requests():
+    doc = M["M"]["read"](DATA / "t12-screen.json")
+    missing = {
+        pid: item
+        for pid, item in doc["records"].items()
+        if item["state"] == "missing_abstract"
+    }
+    assert {
+        pid: [cap["state"] for cap in item["captures"]] for pid, item in missing.items()
+    } == {
+        "30809820": ["notice", "notice"],
+        "498163": ["notice"],
+        "498164": ["notice"],
+        "6658243": ["unavailable"],
+    }
+    assert all(item["abstract_sha256"] is None for item in missing.values())
