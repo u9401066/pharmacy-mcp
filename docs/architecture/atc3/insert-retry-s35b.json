@@ -1,0 +1,55 @@
+{
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "attempts": {
+    "N06B-3": {
+      "key": "N06B-3",
+      "code": "AC56738100",
+      "permit": "衛署藥製字第056738號",
+      "observed": "2027-01-01T03:16:11.110407+00:00",
+      "sources": [
+        "https://mcp.fda.gov.tw/insert/pdfcasefile/5880e772-9478-471c-befc-aa04c4579482?c=2",
+        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_74fed648-548b-4393-a4f5-6a4bf011fee4?c=2"
+      ],
+      "reason": "timeout_no_response",
+      "receipt_sha256": "4caa9dd924a56521062ed36c0368639ff705c4694dfc9d11fd51645aab9c3f1d",
+      "receipts": [
+        {
+          "key": "N06B-3",
+          "code": "AC56738100",
+          "permit": "衛署藥製字第056738號",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/5880e772-9478-471c-befc-aa04c4579482?c=2",
+          "observed": "2027-01-01T03:15:39.048530+00:00",
+          "exit_code": 28,
+          "bytes": 0,
+          "reason": "timeout_no_response",
+          "receipt_sha256": "553a2ed91d5a305e24db9024ad825038ef24787d948876e56cae4132c1d686b5"
+        },
+        {
+          "key": "N06B-3",
+          "code": "AC56738100",
+          "permit": "衛署藥製字第056738號",
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_74fed648-548b-4393-a4f5-6a4bf011fee4?c=2",
+          "observed": "2027-01-01T03:16:11.110407+00:00",
+          "exit_code": 28,
+          "bytes": 0,
+          "reason": "timeout_no_response",
+          "receipt_sha256": "992cf695f8a4ea5efa7b2c30b56ec6f7d627c01e54971d2c05d29f9f1c688c1b"
+        }
+      ]
+    },
+    "D07A-1": {
+      "key": "D07A-1",
+      "code": "AC29279329",
+      "permit": "衛署藥製字第029279號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029279號",
+      "observed": "2027-01-01T03:24:05.818409+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "a3decd888788b3f8d170fec76bd255f44e0f01f6e8991fbd3d1e7383bf6c07ae"
+    }
+  },
+  "candidates": [
+    "N06B-3"
+  ]
+}

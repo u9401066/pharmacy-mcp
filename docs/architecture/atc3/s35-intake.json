@@ -1,0 +1,496 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s35-prami-sele": "8448cdf194e12c000bcad4dc60abd6c41cfa6c5294ab899450bb9c93cf1e7df5",
+    "s35-atom-sal": "88ddbf5290cbb83937b81e64bdd43eb5eb1e7b8e45c22bca6d1872877d42788c",
+    "s35-atom-absorpt-recheck": "541ecdbabada47de27c0364826f0454933d1c1f1a32e3035e3f97a5d8736b8a0",
+    "s35-atom-parox-recheck": "3205ae816f09def6db7e8af5c20764c65241c7906d2ce8874458f6c3eeda1e73",
+    "s35-silo-keto-recheck": "1d1cf390452ced32b25a594d016f1728899aaa9970d5a347787c9eab09cf06e5",
+    "s35-clob-challenge": "b6b880e3f50ae0ddce1e23aef4588bebc229c64bc83c416fd9d42357419d7444",
+    "s35-clob-vascular": "234373caa525e983844ec2499aae54e84e05f1ec5f0e92d33cfd70ba12dfae58",
+    "s35-clob-dermal": "061c8123e4942854a969ce6d7dd7ca66b76e99885b3b1c648c02bddb2fa8284e",
+    "s35-tora-renal": "750fd4c79c073babeb09506eb69b7664a1f7b7a462f5c7f2baf20424b1be35f3",
+    "s35-thiazide-vascular": "0c024e9e46380c066a48fe5a53457266551f7c77f8444adb3b709793cecca49c",
+    "s35-trazo-hcl": "7f2aab3e608d310713b10b49680180c23d9cc5f8aa86a444982fb1cbe87a33bc",
+    "s35-prami-apom": "9b65dc24419835c3a5ce81cfdb779f78ca5575ebe86b6c7efd58d4db3af21339",
+    "s35-neomycin-salts": "d4473c7f020126cfe4aff36df2bb0dc4a661c224dbeeeb353e2a95459685231d",
+    "s35-griseo-oral": "63886f9e516161e0d700df00547038a7cafc0e14f82024f96e8cb44eb7161e88",
+    "s35-glargine-clamp": "11c1747f6d5d61105c1fd50585d277f807299b9223e3164d28a26107c6e169fe",
+    "s35-aspart-clamp": "7b1f0d83c750320fb10b9125e0de705256cb3d25090f5260fc930d744a030886",
+    "s35-clotr-transplant": "af7ba1c7e3946316b991cbf43e75bbf73088e6ea6014ad8a3df3f78ca69feec6",
+    "s35-silodosin-combo": "7ad9b46924287e656179e3941a86a0ff81e1c4e27a34c6bad81e703c28af01ba",
+    "s35-noscapine-provocation": "72e37be1b1bad42eeb15dc03b7197eb58c13c66a68f8e2a9eddee4fa9fd469a1",
+    "s35-risdi-pk": "21c6702b5479afb61f28399c5ab50ca6c26475101e22835a639213f4ac6912de",
+    "s35-estazolam-psych": "6221631e422ddfe736f2fde020b5ab60189258c19c181cba4367527788c76d68",
+    "s35-prandial-clean": "9fda6be55bcd750d26c0d65367e3ad538ba4e656dfb3f7939f3e5f4ff6943797"
+  },
+  "excluded": {
+    "s35-atom-absorpt": {
+      "id": "s35-atom-absorpt",
+      "q": "(atomoxetine[tiab] OR LY139603[tiab]) AND (antacid*[tiab] OR omeprazole[tiab] OR maalox[tiab] OR B4Z-LC-LYAM[all] OR absolute bioavailability[tiab])",
+      "limit": 35,
+      "reason": "query_warning",
+      "sha256": "de0eee4155de5a06b9d76861b1b534f01fc3e435a30d3ba164f82a7d68e3bf4d",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'B4Z-LC-LYAM'; that clause matched nothing."
+      ],
+      "returned": 5,
+      "total": 5,
+      "replacement": "s35-atom-absorpt-recheck"
+    },
+    "s35-atom-parox": {
+      "id": "s35-atom-parox",
+      "q": "(atomoxetine[tiab] OR LY139603[tiab]) AND (HFBL[all] OR B4Z-LC-HFBL[all] OR LYAY[all] OR LYAM[all])",
+      "limit": 35,
+      "reason": "missing_capture",
+      "replacement": "s35-atom-parox-recheck"
+    },
+    "s35-silo-keto": {
+      "id": "s35-silo-keto",
+      "q": "(silodosin[tiab] OR KMD-3213[tiab]) AND (ketoconazole[tiab] OR digoxin[tiab] OR KMD-306[all] OR inhibitor[tiab]) AND (AUC[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab] OR exposure[tiab])",
+      "limit": 35,
+      "reason": "query_warning",
+      "sha256": "89ce6e5ed185ab1cd5adab82dbe5bcef96649adc25bcdd03541f63764db674f3",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'KMD-306'; that clause matched nothing."
+      ],
+      "returned": 3,
+      "total": 3,
+      "replacement": "s35-silo-keto-recheck"
+    },
+    "s35-prandial": {
+      "id": "s35-prandial",
+      "q": "(insulin-aspart[tiab]) AND (pramlintide[tiab] OR prandial-amylin[tiab] OR octreotide[tiab] OR dapagliflozin[tiab] OR empagliflozin[tiab] OR acarbose[tiab] OR gastric-emptying[tiab] OR sitagliptin[tiab] OR exenatide[tiab] OR liraglutide[tiab] OR glucagon-like[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 45,
+      "reason": "query_warning",
+      "sha256": "8663d056285e043869e1f156410dd0b8e3d69a7179cfbc0d8eb296b3bb4549eb",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'prandial-amylin'; that clause matched nothing."
+      ],
+      "returned": 45,
+      "total": 65,
+      "replacement": "s35-prandial-clean"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s34b",
+    "snapshot": "2ddebc8236dbe88a4bc3f198f397d0425255fcebc0340bf75512091f4d46e9d3",
+    "matches": {
+      "11156588": {
+        "abstract_sha256": "57abaef1466136967810c4cf936321dba7066e56fd0f50d09cf68c70f1ae1516",
+        "arms": [
+          {
+            "pair": [
+              "clobetasol propionate",
+              "codeine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "weal and flare area after intradermal codeine on treated forearm",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "clobetasol propionate",
+              "histamine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "weal and flare after intradermal histamine on treated forearm",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-clob-challenge": {
+            "abstract_sha256": "57abaef1466136967810c4cf936321dba7066e56fd0f50d09cf68c70f1ae1516",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2703968": {
+        "abstract_sha256": "3546283b426c32e5fea2ffc5389069b743ecd5b91a6dbfc3f3b9e4fb2345ce1e",
+        "arms": [
+          {
+            "pair": [
+              "indomethacin",
+              "torsemide"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "different_regimen",
+                "endpoint": "torasemide natriuresis by dietary sodium",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-tora-renal": {
+            "abstract_sha256": "3546283b426c32e5fea2ffc5389069b743ecd5b91a6dbfc3f3b9e4fb2345ce1e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor and subjective responses after oral challenge",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-trazo-hcl": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "trazodone oral clearance and adverse symptoms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-trazo-hcl": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17578485": {
+        "abstract_sha256": "8076a1f9e34891c2848613e646ddd3ea54300faacd5f44f8c255c166d5ab5025",
+        "arms": [
+          {
+            "pair": [
+              "domperidone",
+              "pramipexole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pupillary effects and alertness",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-prami-apom": {
+            "abstract_sha256": "8076a1f9e34891c2848613e646ddd3ea54300faacd5f44f8c255c166d5ab5025",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7094972": {
+        "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+        "arms": [
+          {
+            "pair": [
+              "d-thyroxine",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "primary_source",
+                "endpoint": "cholesterol reduction after addition of d-thyroxine",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-neomycin-salts": {
+            "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "525647": {
+        "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+        "arms": [
+          {
+            "pair": [
+              "neomycin (sulfate)",
+              "spironolactone"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-neomycin-salts": {
+            "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "950089": {
+        "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "absorption and cumulative urinary digoxin",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-neomycin-salts": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20233179": {
+        "abstract_sha256": "c81779ece57948b36f5cc8b5fcceecaa6c242c9448f19f1ed0b34c3ffce10403",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "midazolam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "apparent oral clearance versus systemic clearance",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-clotr-transplant": {
+            "abstract_sha256": "c81779ece57948b36f5cc8b5fcceecaa6c242c9448f19f1ed0b34c3ffce10403",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-clotr-transplant": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16175131": {
+        "abstract_sha256": "45c78c7036f6924d4c1d2fa325a351f1b7f9e5d3fecf82df202b81cb73f79201",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "tacrolimus whole blood AUC over twelve hours",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-clotr-transplant": {
+            "abstract_sha256": "45c78c7036f6924d4c1d2fa325a351f1b7f9e5d3fecf82df202b81cb73f79201",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20080287": {
+        "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+        "arms": [
+          {
+            "pair": [
+              "sildenafil",
+              "silodosin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "silodosin",
+              "tadalafil"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-silodosin-combo": {
+            "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "34347881": {
+        "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+        "arms": [
+          {
+            "pair": [
+              "midazolam",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "observed adult midazolam AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-risdi-pk": {
+            "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "30302786": {
+        "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+        "arms": [
+          {
+            "pair": [
+              "itraconazole",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "risdiplam plasma kinetics during CYP3A inhibition",
+                "direction": "undetermined",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s35-risdi-pk": {
+            "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

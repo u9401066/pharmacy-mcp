@@ -4,7 +4,7 @@ Updated: 2027-01-01
 
 ## 2027-01-01 審評交班
 
-見 [FDA 補查](../docs/atc3.md#s35-fda)。文獻基線仍為 s34b。HFBL 已確定鹽型，未能把鹽型轉給 PMID 12412820。追加研究要先核對第 17 日及研究編號。N06B-3 AC56738100 的兩個仿單網址逾時，保留待取。下一批使用 intake 分開原收件和替代查詢，重播 study-delta。
+見 [FDA 補查](../docs/atc3.md#s35-fda)。此層不改文獻計數。HFBL 已確定鹽型，未能把鹽型轉給 PMID 12412820。追加研究要先核對第 17 日及研究編號。N06B-3 AC56738100 的兩個仿單網址逾時，保留待取。下一批使用 intake 分開原收件和替代查詢，重播 study-delta。
 
 ## 目前的主流用藥調查
 
@@ -16,7 +16,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20270101-s34b，證據 2027.1.1.12。由 .cache/atc3/s34bresult.json、s34baudit.json 與產品 s34b 接續。252/459，距 414 差 162 席。使用 intake --through 20270101-s34b --study-details 與 replay-intake。十三個名稱差一位，追 torsemide 與 butizid 截斷的原表，以及 trichlormethiazide 人群是否同劑量。50 席 55 個網址待重試。用 study-delta --batch s34b 追查全部受影響碼，包括不足三組的成分。詳見[交班與重播](../docs/atc3.md#s34b)。
+最新圖譜 20270101-s35b，證據 2027.1.1.14。由 .cache/atc3/s35bresult.json、s35baudit.json 與產品 s35b 接續。253/459，距 414 差 161 席。用 intake --through 20270101-s35b --study-details。新增一篇五對，獨立附上同批 conditions。見[十三項回查](../docs/architecture/atc3/last-partner-s35b.json)與[激發候選](../docs/atc3.md#s35b)。先排除分期用藥、體外研究和無法分組的同句提及。HFBL、KMD-307-UK、原始 imatinib AUC 差異未解。
+
+前期圖譜 20270101-s34b，證據 2027.1.1.12。由 .cache/atc3/s34bresult.json、s34baudit.json 與產品 s34b 接續。252/459，距 414 差 162 席。使用 intake --through 20270101-s34b --study-details 與 replay-intake。十三個名稱差一位，追 torsemide 與 butizid 截斷的原表，以及 trichlormethiazide 人群是否同劑量。50 席 55 個網址待重試。用 study-delta --batch s34b 追查全部受影響碼，包括不足三組的成分。詳見[交班與重播](../docs/atc3.md#s34b)。
 
 前期圖譜 20270101-s33b，證據 2027.1.1.11。由 .cache/atc3/s33bresult.json、s33baudit.json 與產品 s33b 接續。250/459，距 414 差 164 席。使用 intake --through 20270101-s33b --study-details 與 replay-intake。原十一個差一位的名稱中 cefixime 達標，新增 insulin aspart。追兩個劑量隊列的共同階段及 30972995 幫浦藥物。48 席 53 個網址待重試。詳見[交班與重播](../docs/atc3.md#s33b)。
 

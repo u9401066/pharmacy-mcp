@@ -1,0 +1,259 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s35b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s35-clob-vascular": {
+      "query": "(clobetasol-propionate[tiab]) AND (bradykinin[tiab] OR capsaicin[tiab] OR acetylcholine[tiab] OR methacholine[tiab] OR prostaglandin[tiab] OR leukotriene[tiab] OR adenosine[tiab] OR methyl-nicotinate[tiab] OR nicotinic-acid[tiab] OR nicotinate[tiab] OR serotonin[tiab] OR allergen*[tiab] OR tryptase[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "3288268",
+        "3032226",
+        "2364573",
+        "9340873",
+        "8565453",
+        "8329291",
+        "17908201",
+        "11821900",
+        "7774190"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2364573": {
+      "pmid": "2364573",
+      "title": "Objective assessment of topical corticosteroids and non-steroidal anti-inflammatory drugs in methyl-nicotinate-induced skin inflammation.",
+      "year": "1990",
+      "doi": "10.1111/j.1365-2230.1990.tb02071.x",
+      "abstract_sha256": "4e069589d3c144213b4fd2558010d59340da46d707972440e099ae1dcb6de2cc"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "clobetasol propionate",
+        "methyl nicotinate"
+      ],
+      "searches": [
+        "s35-clob-vascular"
+      ],
+      "findings": [
+        {
+          "pmid": "2364573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+          "direction": "mixed",
+          "observation": "16 位健康男性參與多種外用藥試驗，前臂封包 4 小時後移除。30 分鐘及 44 小時以 3 mM methyl nicotinate 激發 1 分鐘，各記錄 1 小時血流。clobetasol propionate 預處理對誘發血流增加的影響。移除藥物後 30 分鐘未見可測影響，44 小時顯著抑制。不能據此認定兩時點差異有顯著性。 同篇總人數，未列各組人數。不外推口服、全身暴露或治療成效。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 16.0,
+            "occlusion_h": 4.0,
+            "early_min": 30.0,
+            "late_h": 44.0,
+            "probe_mM": 3.0,
+            "challenge_min": 1.0,
+            "recording_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrocortisone",
+        "methyl nicotinate"
+      ],
+      "searches": [
+        "s35-clob-vascular"
+      ],
+      "findings": [
+        {
+          "pmid": "2364573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+          "direction": "mixed",
+          "observation": "16 位健康男性參與多種外用藥試驗，前臂封包 4 小時後移除。30 分鐘及 44 小時以 3 mM methyl nicotinate 激發 1 分鐘，各記錄 1 小時血流。hydrocortisone 預處理對誘發血流增加的影響。移除藥物後 30 分鐘中度抑制，44 小時與丁酸酯共同描述為微弱或無作用，不能指定個別幅度。 同篇總人數，未列各組人數。不外推口服、全身暴露或治療成效。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 16.0,
+            "occlusion_h": 4.0,
+            "early_min": 30.0,
+            "late_h": 44.0,
+            "probe_mM": 3.0,
+            "challenge_min": 1.0,
+            "recording_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrocortisone butyrate",
+        "methyl nicotinate"
+      ],
+      "searches": [
+        "s35-clob-vascular"
+      ],
+      "findings": [
+        {
+          "pmid": "2364573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+          "direction": "mixed",
+          "observation": "16 位健康男性參與多種外用藥試驗，前臂封包 4 小時後移除。30 分鐘及 44 小時以 3 mM methyl nicotinate 激發 1 分鐘，各記錄 1 小時血流。hydrocortisone butyrate 預處理對誘發血流增加的影響。移除藥物後 30 分鐘中度抑制，44 小時與 hydrocortisone 共同描述為微弱或無作用，不能指定個別幅度。 同篇總人數，未列各組人數。不外推口服、全身暴露或治療成效。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 16.0,
+            "occlusion_h": 4.0,
+            "early_min": 30.0,
+            "late_h": 44.0,
+            "probe_mM": 3.0,
+            "challenge_min": 1.0,
+            "recording_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diclofenac",
+        "methyl nicotinate"
+      ],
+      "searches": [
+        "s35-clob-vascular"
+      ],
+      "findings": [
+        {
+          "pmid": "2364573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+          "direction": "decreased",
+          "observation": "16 位健康男性參與多種外用藥試驗，前臂封包 4 小時後移除。30 分鐘及 44 小時以 3 mM methyl nicotinate 激發 1 分鐘，各記錄 1 小時血流。diclofenac 預處理對誘發血流增加的影響。作者稱抑制強且持久，未列分時效果量、鹽型及劑量。 同篇總人數，未列各組人數。不外推口服、全身暴露或治療成效。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 16.0,
+            "occlusion_h": 4.0,
+            "early_min": 30.0,
+            "late_h": 44.0,
+            "probe_mM": 3.0,
+            "challenge_min": 1.0,
+            "recording_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "methyl nicotinate"
+      ],
+      "searches": [
+        "s35-clob-vascular"
+      ],
+      "findings": [
+        {
+          "pmid": "2364573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+          "direction": "decreased",
+          "observation": "16 位健康男性參與多種外用藥試驗，前臂封包 4 小時後移除。30 分鐘及 44 小時以 3 mM methyl nicotinate 激發 1 分鐘，各記錄 1 小時血流。indomethacin 預處理對誘發血流增加的影響。作者稱抑制強且持久。研究用品非市售製劑，未列分時效果量及劑量。 同篇總人數，未列各組人數。不外推口服、全身暴露或治療成效。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 16.0,
+            "occlusion_h": 4.0,
+            "early_min": 30.0,
+            "late_h": 44.0,
+            "probe_mM": 3.0,
+            "challenge_min": 1.0,
+            "recording_min": 60.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "clobetasol propionate",
+        "methyl nicotinate"
+      ],
+      "pmid": "2364573",
+      "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+      "locator": "abstract",
+      "source_sha256": "4e069589d3c144213b4fd2558010d59340da46d707972440e099ae1dcb6de2cc",
+      "index_drug": "methyl nicotinate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，整篇試驗共 16 人，個別藥物組人數未列",
+      "limits": "僅限前臂局部激發後一小時血流，不推定全身交互作用。未提供單一時點組間效果量或時間交互作用檢定。"
+    },
+    {
+      "pair": [
+        "hydrocortisone",
+        "methyl nicotinate"
+      ],
+      "pmid": "2364573",
+      "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+      "locator": "abstract",
+      "source_sha256": "4e069589d3c144213b4fd2558010d59340da46d707972440e099ae1dcb6de2cc",
+      "index_drug": "methyl nicotinate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，整篇試驗共 16 人，個別藥物組人數未列",
+      "limits": "僅限前臂局部激發後一小時血流，不推定全身交互作用。未提供單一時點組間效果量或時間交互作用檢定。"
+    },
+    {
+      "pair": [
+        "hydrocortisone butyrate",
+        "methyl nicotinate"
+      ],
+      "pmid": "2364573",
+      "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+      "locator": "abstract",
+      "source_sha256": "4e069589d3c144213b4fd2558010d59340da46d707972440e099ae1dcb6de2cc",
+      "index_drug": "methyl nicotinate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，整篇試驗共 16 人，個別藥物組人數未列",
+      "limits": "僅限前臂局部激發後一小時血流，不推定全身交互作用。未提供單一時點組間效果量或時間交互作用檢定。"
+    },
+    {
+      "pair": [
+        "diclofenac",
+        "methyl nicotinate"
+      ],
+      "pmid": "2364573",
+      "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+      "locator": "abstract",
+      "source_sha256": "4e069589d3c144213b4fd2558010d59340da46d707972440e099ae1dcb6de2cc",
+      "index_drug": "methyl nicotinate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，整篇試驗共 16 人，個別藥物組人數未列",
+      "limits": "僅限前臂局部激發後一小時血流，不推定全身交互作用。未提供單一時點組間效果量或時間交互作用檢定。"
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "methyl nicotinate"
+      ],
+      "pmid": "2364573",
+      "endpoint": "forearm blood flow after topical methyl nicotinate challenge",
+      "locator": "abstract",
+      "source_sha256": "4e069589d3c144213b4fd2558010d59340da46d707972440e099ae1dcb6de2cc",
+      "index_drug": "methyl nicotinate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，整篇試驗共 16 人，個別藥物組人數未列",
+      "limits": "僅限前臂局部激發後一小時血流，不推定全身交互作用。未提供單一時點組間效果量或時間交互作用檢定。"
+    }
+  ]
+}

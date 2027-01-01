@@ -1,0 +1,144 @@
+{
+  "inputs": [
+    "84c7bd1c87aea77f6dc43fe8f3ac8be7f7d6b1d306f9adbb6800ce9fabe1cd88",
+    "96702034870d5ac90c037cc704451d656eb64d298fe2e4253689d5993733af5b",
+    "a4384888f89618113011cd95b9afe450f639dc7ccb02003dc0adca815075022b"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s35-atom-parox-recheck": [
+          "12412820"
+        ]
+      },
+      "reason": "HFBL 審評原表鹽型已確認，期刊摘要未見共同試驗編號，給藥末日差一天。",
+      "next_step": "核實試驗號、第 17 日用藥及採樣。",
+      "added": []
+    },
+    "CLOBETASOL PROPIONATE": {
+      "searches": {
+        "s35-clob-vascular": [
+          "2364573"
+        ]
+      },
+      "reason": "封包後 30 分鐘未見可測影響，44 小時抑制血流反應。",
+      "next_step": "追分組人數、效應量與仿單封包條件。",
+      "added": [
+        "methyl nicotinate"
+      ]
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s35-clotr-transplant": [
+          "20233179",
+          "31654150"
+        ]
+      },
+      "reason": "midazolam 及 tacrolimus 已收錄。",
+      "next_step": "追其他受質與免疫抑制劑的前後暴露。",
+      "added": []
+    },
+    "INSULIN ASPART": {
+      "searches": {
+        "s35-aspart-clamp": [
+          "35384402"
+        ]
+      },
+      "reason": "內源性胰島素分泌為生理條件，不能列為外加藥品。",
+      "next_step": "追同配方另加具名藥物的清除率。",
+      "added": []
+    },
+    "INSULIN GLARGINE": {
+      "searches": {
+        "s35-glargine-clamp": [
+          "31411498"
+        ]
+      },
+      "reason": "不同長效胰島素的比較，不能視為兩者合用。",
+      "next_step": "追同製劑單獨與併用夥伴的鉗夾試驗。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s35-neomycin-salts": [
+          "7094972",
+          "525647"
+        ]
+      },
+      "reason": "d-thyroxine 加藥後的脂質變化不足以分離交互作用。spironolactone 已收。",
+      "next_step": "追直接量測夥伴暴露的研究。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s35-noscapine-provocation": [
+          "16109080"
+        ]
+      },
+      "reason": "ACEI 咳嗽未核實個別成分的定量結果。",
+      "next_step": "追分藥資料與 CYP 探針完整試驗表。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s35-prami-apom": [
+          "17578485"
+        ]
+      },
+      "reason": "domperidone 已收。FDA 腎排泄資料為摘要，未見原表或試驗號。",
+      "next_step": "追 NDA020667 未遮蔽報告與出版來源。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s35-risdi-pk": [
+          "33626251"
+        ]
+      },
+      "reason": "脊髓性肌肉萎縮症研究沒有可歸屬的具名藥對比較。",
+      "next_step": "追轉運蛋白探針人體試驗。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s35-silodosin-combo": [
+          "20080287"
+        ]
+      },
+      "reason": "兩個 PDE5 抑制劑已收。FDA 額外審評不可當作已核實期刊。",
+      "next_step": "追 KMD-307-UK 的安慰劑人數及原報告。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s35-trazo-hcl": [
+          "35715325"
+        ]
+      },
+      "reason": "propofol 劑量試驗為犬。",
+      "next_step": "追其他同鹽型人體試驗。",
+      "added": []
+    },
+    "TORSEMIDE": {
+      "searches": {
+        "s35-tora-renal": [
+          "2703968"
+        ]
+      },
+      "reason": "原研究限鈉時排鈉減弱，正常鈉時未見相同結果。保留與另一試驗的差異。",
+      "next_step": "比對基線鈉平衡及腎血流，不解除既有暫停。",
+      "added": []
+    },
+    "TRICHLORMETHIAZIDE": {
+      "searches": {
+        "s35-thiazide-vascular": [
+          "3882380",
+          "18360019"
+        ]
+      },
+      "reason": "amiloride 固定合用與安慰劑期比較未分離藥效。另一研究混合兩種利尿劑的對照。",
+      "next_step": "追單藥、同用及分層結果。",
+      "added": []
+    }
+  }
+}

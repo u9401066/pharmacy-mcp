@@ -1320,3 +1320,27 @@ python scripts/atc3_product_evidence.py lookup-many BC27421100 NC06067238
 | [STRATTERA 第三冊](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-411_Strattera_biopharmr_P3.pdf) 18–19 | HFBL 目的 3 明載兩種鹽酸鹽。22 人參加，單用穩態 21 人，合用穩態 14 人。atomoxetine 的 AUC₀₋₁₂ 比 6.50，90% CI 5.57–7.58 | FDA 表列第 12–16 日合用，[PMID 12412820](https://pubmed.ncbi.nlm.nih.gov/12412820/) 摘要列第 12–17 日。追方法與試驗號，勿把近似結果當成同一試驗證明 |
 
 使用 [interaction 範例](architecture/ddi-evidence.md#trial-reviews) 逐頁查詢。[結構化紀錄](../src/pharmacy_mcp/data/ddi_regulatory_20270101.json) 保存申請、目錄與 PDF 的網址、觀測時間、位元組數及 SHA-256。設定 `PHARMACY_ATC3_CAPTURE_DIR` 時，暫存選測可比對本機 `agency35/{NDA號.json,六位號-toc.html,六位號-PDF原檔名}` 與 `hits/s35-atom-parox-recheck.json` 的來源鏈。未附原檔時僅可重播結構化紀錄。
+
+<a id="s35b"></a>
+
+## 2027-01-01 皮膚血流激發
+
+[固定席次](architecture/atc3/progress-114-s35b.json)從 252 增至 253/459（55.1%），距 414 差 161 席。231 增至 232/436 個名稱，另高風險 10/10。欄位相符且至少三個研究夥伴仍為 161 席。[十三項回查](architecture/atc3/last-partner-s35b.json)仍有十二個差一組。[未滿三組](architecture/atc3/triage-114-s35b.json)共 206 席、204 個名稱。
+
+[PMID 2364573](https://pubmed.ncbi.nlm.nih.gov/2364573/) 的 16 名健康男性參與同一項試驗。以 methyl nicotinate 激發前臂血流，封包預處理藥物不同。查 clobetasol propionate 可見 30 分鐘未見可測效果，44 小時顯著抑制。不能據此判定兩時點間差異顯著。hydrocortisone 與丁酸酯分列，44 小時的合併描述不能指定哪一種完全無效。另兩組為 diclofenac 與 indomethacin。未取只有組別名稱而無個別結果的同篇其他藥。[五對增量](architecture/audits/ddi-20270101-s35b.json)只使 D07A-1 跨過門檻。
+
+```json
+{"intent":"interaction","query":"clobetasol propionate","context":{"partner":"methyl nicotinate"}}
+```
+
+[產品途徑](architecture/atc3/product-114-s35b-review.json)另核對 M01A-1 的糖衣錠，皮膚觀察不可套用口服。D07A-1 仿單逾時，產品適用性未知。[逾時紀錄](architecture/atc3/insert-retry-s35b.json)另保留尚未達門檻的 N06B-3 兩個網址。已達門檻者共 201 份收件，51 席待重試，另有一席無連結。未移除 torsemide 與 indomethacin 的鈉攝取條件差異。
+
+[收件](architecture/atc3/s35-intake.json)隔離三項警告及一次缺收，四組均有替代查詢。[22 組有效檢索](architecture/atc3/s35-receipts.json)有 655 筆、646 個 PMID，14 個已讀。[跨批清單](architecture/atc3/sweep-114-s35b.json)比對 1,931 組檢索、15,201 個 PMID，隔離 225 個版本衝突。可在 `--split-reviewed` 之外加 `--challenges`，補看同一句出現兩種藥、激發與反應詞的摘要。本輪標出 8 篇共 15 個候選配對。例見 [18838500](https://pubmed.ncbi.nlm.nih.gov/18838500/) 的兩次測試相隔一週、[19288975](https://pubmed.ncbi.nlm.nih.gov/19288975/) 的前處理與後續試驗、[625583](https://pubmed.ncbi.nlm.nih.gov/625583/) 的血漿實驗，均不能直接當成人體合用。
+
+```bash
+a=docs/architecture/atc3
+python scripts/ddi_update.py replay-intake .cache/atc3/hits "$a/s35-intake.json" "$a/s35-receipts.json"
+python scripts/atc3_product_evidence.py study-delta --batch s35b
+python scripts/atc3_product_evidence.py lookup-many AC29279329 BC201571G0
+python scripts/atc3_triage.py "$a/progress-114-s35b.json" .cache/atc3 .cache/atc3/s35-sweep-replay.json --split-reviewed --challenges --sweep "$a"/{screen-114,follow-114}.json "$a"/{pk,q3,r*,s1*,s20,s21,s22,s23,s24,s25,s26,s27,s28,s29,s30,s31,s32,s33,s34,s35}-receipts.json
+```

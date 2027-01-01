@@ -180,6 +180,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if "2364573" in pmids:
+        warnings.append(
+            "同一篇 16 人研究的不同組別。限外用封包與局部血流激發，不能加總人數、套用口服製劑或推論時間交互作用。"
+        )
     if pmids & {"3849459", "20572"}:
         warnings.append(
             "空腸及十二指腸研究分開，不推論腸溶膠囊、其他制酸劑或不同酵素單位。"

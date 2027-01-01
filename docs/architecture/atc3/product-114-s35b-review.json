@@ -1,0 +1,52 @@
+{
+  "index_sha256": "173f0919c15910390f53d13d2a34248a8c4a32432ba3b81ce08a0b08711dd528",
+  "prior_sha256": "30712e5269ee52e759f0be46bc5d513cfce66af47cc591cf8d0ddded85bc42ac",
+  "seats": {
+    "D07A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核實外用劑型、強度及封包條件，不外推臨床用途。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "D07A-1": {
+      "code": "AC29279329",
+      "source_sha256s": [],
+      "studies": {
+        "11156588": {
+          "route": "cutaneous",
+          "basis": "前臂皮膚處理後另行皮內刺激。"
+        },
+        "2364573": {
+          "route": "cutaneous",
+          "basis": "前臂外用藥封包後移除，另用 methyl nicotinate 激發。"
+        }
+      },
+      "attempt_sha256": "a3decd888788b3f8d170fec76bd255f44e0f01f6e8991fbd3d1e7383bf6c07ae"
+    },
+    "M01A-1": {
+      "code": "BC201571G0",
+      "source_sha256s": [
+        "441306468f217544648ca0167a870c2cb2baaca0ff61a90c69a017c034f34524"
+      ],
+      "studies": {
+        "18034666": {
+          "route": "oral",
+          "basis": "單次口服 50 mg。"
+        },
+        "7273598": {
+          "route": "unknown",
+          "basis": "列限鈉飲食及 lithium 清除率，未列 diclofenac 途徑。"
+        },
+        "3549320": {
+          "route": "unknown",
+          "basis": "列每次 25 mg 與頻率，未列給藥途徑。"
+        },
+        "2364573": {
+          "route": "cutaneous",
+          "basis": "前臂局部封包，不套用糖衣錠。"
+        }
+      }
+    }
+  }
+}

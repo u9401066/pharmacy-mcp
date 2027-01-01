@@ -202,6 +202,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s32", ("s32", "s32b"), 40, 10),
         ("s33", ("s33", "s33b"), 45, 11),
         ("s34", ("s34", "s34b"), 78, 13),
+        ("s35", ("s35b",), 22, 1),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1455,3 +1456,29 @@ def test_s34_tracer_and_cellular_endpoints_do_not_imply_a_third_drug():
     assert "indomethacin" in patch["evidence"]["TORSEMIDE"]["held"]
     assert "butizid" not in patch["evidence"]["TORSEMIDE"]["after"]
     assert "amiloride" not in patch["evidence"]["TRICHLORMETHIAZIDE"]["after"]
+
+
+def test_s35_only_the_first_skin_probe_changes_the_threshold():
+    patch = READ(ROOT / "progress-114-s35b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 275, "at_least_3": 253}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 161
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 232
+    assert set(patch["evidence"]["CLOBETASOL PROPIONATE"]["after"]) == {
+        "histamine",
+        "codeine",
+        "methyl nicotinate",
+    }
+    assert "indomethacin" in patch["evidence"]["TORSEMIDE"]["held"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            Path(cache) / "hits",
+            READ(ROOT / "s35-intake.json"),
+            READ(ROOT / "s35-receipts.json"),
+        ) == {
+            "ready": 22,
+            "zero_hits": 0,
+            "excluded": 4,
+            "replaced": 4,
+            "prior_pmids": 14,
+        }

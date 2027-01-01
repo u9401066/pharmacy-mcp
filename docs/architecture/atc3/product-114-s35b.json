@@ -1,0 +1,62 @@
+{
+  "patch_sha256": "96702034870d5ac90c037cc704451d656eb64d298fe2e4253689d5993733af5b",
+  "snapshot": "ba7473907ccd82f0055a900ac5f7f90caac7fdabd714ddcd27367081f4fa3350",
+  "records": {
+    "D07A-1": {
+      "name": "CLOBETASOL PROPIONATE",
+      "code": "AC29279329",
+      "ingredient": "CLOBETASOL 17-PROPIONATE .5 MG/GM",
+      "form": "乳膏劑",
+      "identity": "review",
+      "permit": "衛署藥製字第029279號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "D07A-1",
+        "code": "AC29279329",
+        "permit": "衛署藥製字第029279號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029279號",
+        "observed": "2027-01-01T03:24:05.818409+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "a3decd888788b3f8d170fec76bd255f44e0f01f6e8991fbd3d1e7383bf6c07ae"
+      }
+    },
+    "M01A-1": {
+      "name": "DICLOFENAC",
+      "code": "BC201571G0",
+      "ingredient": "DICLOFENAC POTASSIUM 25 MG",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第020157號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第020157號",
+          "sha256": "441306468f217544648ca0167a870c2cb2baaca0ff61a90c69a017c034f34524",
+          "observed": "2026-12-31T15:39:52.908511+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC020157%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "lithium",
+              "voriconazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "706aa7ac7509cd26541cb4f82217eeecd27783a1fb74e71ef2ec499a3e3b6c4b",
+            "3": "6676f07654e8fbef3d8321af85ca8fc42019edf52dfa52f572147c432069d595",
+            "7": "2c8db4a03965c95356ee470015e189e5e8eff9473eadb50937ce5b52eb6b36cf",
+            "11": "4da00ddaca98677d9a08bfff28a9f2192f2ec901fa73bf0dfa660bf6982d77e2"
+          },
+          "hits": [
+            "lithium",
+            "voriconazole"
+          ]
+        }
+      ]
+    }
+  }
+}

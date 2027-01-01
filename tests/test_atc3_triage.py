@@ -716,3 +716,40 @@ def test_s34_rechecks_all_eleven_without_promoting_a_candidate():
         files = [ROOT / file for file in sweep["receipts"]]
         assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_challenge_leads_need_same_sentence_and_are_opt_in():
+    row = {"after": {}, "held": {}}
+    pattern = M["matcher"]({"histamine": row, "hydrocortisone": row})
+
+    def find(text, enabled=True):
+        article = {"abstract": text, "title": "Local activity"}
+        return M["leads"]("hydrocortisone", row, article, pattern, challenges=enabled)
+
+    text = "Hydrocortisone inhibited the response to histamine challenge."
+    assert find(text) == {"histamine": "read_challenge_pair"}
+    assert not find(text, False)
+    assert not find("Hydrocortisone inhibited the response. Histamine challenge.")
+    assert not find("Hydrocortisone and histamine challenge.")
+    assert not find(text + " In vitro experiments.")
+
+
+def test_s35_challenge_replay_preserves_unverified_pairs():
+    patch = ROOT / "progress-114-s35b.json"
+    notes = M["read"](ROOT / "last-partner-s35b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s34b.json", patch, ROOT / "s35-receipts.json", notes
+    )
+    assert len(remaining) == 12
+    assert notes["records"].keys() - remaining.keys() == {"CLOBETASOL PROPIONATE"}
+    queue = M["read"](ROOT / "triage-114-s35b.json")
+    assert (queue["seats"], queue["names"]) == (206, 204)
+    sweep = M["read"](ROOT / "sweep-114-s35b.json")
+    assert sweep["include_challenges"] and sweep["counts"]["candidate_pmids"] == 709
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == queue

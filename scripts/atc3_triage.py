@@ -25,6 +25,28 @@ ENDPOINT = re.compile(
 )
 
 
+CHALLENGE = re.compile(
+    r"\b(?:challenge[ds]?|provocation|pretreat(?:ment|ed)|induced|elicited)\b",
+    re.I,
+)
+RESPONSE = re.compile(
+    r"\b(?:attenuat\w*|inhibit\w*|potentiat\w*|suppress\w*|blunted|enhanced)\b",
+    re.I,
+)
+
+
+def challenge_pair(abstract, name, partner, pattern):
+    """Require local co-mention and both a challenge and response cue. Reading only."""
+    for sentence in re.split(r"(?<=[.!?])\s+", abstract):
+        if (
+            CHALLENGE.search(sentence)
+            and RESPONSE.search(sentence)
+            and {name, partner} <= set(pattern.findall(sentence))
+        ):
+            return True
+    return False
+
+
 def matcher(evidence):
     terms = {t.casefold() for t in evidence}
     for row in evidence.values():
@@ -43,7 +65,7 @@ def matcher(evidence):
     return re.compile(r"(?<![\w-])(?:" + pattern + r")(?![\w-])")
 
 
-def leads(name, row, article, pattern):
+def leads(name, row, article, pattern, *, challenges=False):
     """An explicit pair is a reading lead only. A snippet is never an abstract."""
     title = (article.get("title") or "").casefold()
     if EXCLUDE.search(str(article.get("publication_types"))) or EXPERIMENT.search(
@@ -79,6 +101,8 @@ def leads(name, row, article, pattern):
             kind = "read_title_pair"
         elif ENDPOINT.search(abstract):
             kind = "read_abstract_pair"
+        elif challenges and challenge_pair(abstract, name, partner, pattern):
+            kind = "read_challenge_pair"
         else:
             continue
         out[partner] = kind
@@ -273,7 +297,7 @@ def split_pairs(pairs, pid, article, indexed):
     return pending, reviewed
 
 
-def sweep(patch_path, cache, paths, *, split_reviewed=False):
+def sweep(patch_path, cache, paths, *, split_reviewed=False, challenges=False):
     """Look across searches for unreviewed pairs. A candidate never changes the denominator."""
     patch, evidence, names = verified_cohort(patch_path)
     files = {path.name: sha(path) for path in paths}
@@ -304,7 +328,9 @@ def sweep(patch_path, cache, paths, *, split_reviewed=False):
         for term in sorted(possible):
             name = pending[term]
             row = evidence[name]
-            for partner, kind in leads(term, row, article, pattern).items():
+            for partner, kind in leads(
+                term, row, article, pattern, challenges=challenges
+            ).items():
                 pairs.setdefault(name, {})[partner] = kind
         if pairs and split_reviewed:
             pairs, known = split_pairs(pairs, pid, article, indexed)
@@ -332,6 +358,7 @@ def sweep(patch_path, cache, paths, *, split_reviewed=False):
         "snapshot": patch["snapshot"],
         "patch_sha256": sha(patch_path),
         "receipts": dict(sorted(files.items())),
+        **({"include_challenges": True} if challenges else {}),
         "counts": {
             **counts,
             "candidate_pmids": len(candidates),
@@ -415,7 +442,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Separate already reviewed PMID/pair combinations in a sweep",
     )
+    parser.add_argument(
+        "--challenges",
+        action="store_true",
+        help="Include same-sentence provocation and response leads in a sweep",
+    )
     args = parser.parse_args()
+    if args.challenges and not args.sweep:
+        parser.error("--challenges requires --sweep")
     if args.split_reviewed and not args.sweep:
         parser.error("--split-reviewed requires --sweep")
     if args.last_partner:
@@ -427,7 +461,13 @@ if __name__ == "__main__":
             )
         )
     report = (
-        sweep(args.patch, args.cache, args.sweep, split_reviewed=args.split_reviewed)
+        sweep(
+            args.patch,
+            args.cache,
+            args.sweep,
+            split_reviewed=args.split_reviewed,
+            challenges=args.challenges,
+        )
         if args.sweep
         else queue(args.patch, args.cache)
     )

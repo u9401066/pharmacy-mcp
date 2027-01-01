@@ -2029,3 +2029,20 @@ def test_study_delta_retains_all_products_without_reusing_previous_validation(
     monkeypatch.setitem(M["study_delta"].__globals__, "read", stale)
     with pytest.raises(ValueError, match="Stale product"):
         M["study_delta"]("s34b")
+
+
+def test_s35_skin_blood_flow_is_not_an_oral_product_study():
+    _, index, review = M["locations"]("s35b")
+    ledger = M["read"](M["ROOT"] / "insert-retry-s35b.json")
+    assert ledger["candidates"] == ["N06B-3"]
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s35retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s35b") == ledger
+        assert M["capture"](Path(cache), "s35b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s35b")
+    assert len(notes["seats"]) == 253
+    assert sum(len(x["captures"]) for x in ix["records"].values()) == 201
+    for seat, status in (("D07A-1", "unknown"), ("M01A-1", "different_route")):
+        row = notes["seats"][seat]["route_screen"]["studies"]["2364573"]
+        assert row["route"] == "cutaneous" and row["status"] == status

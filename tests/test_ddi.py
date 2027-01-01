@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s34b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s35b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1046 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 1051 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2916,3 +2916,23 @@ def test_trial_source_chain():
         hashlib.sha256(article["abstract"].encode()).hexdigest()
         == check.abstract_sha256
     )
+
+
+@pytest.mark.asyncio
+async def test_s35_same_skin_probe_different_arms():
+    h = PharmacyHarness()
+    probe = "methyl nicotinate"
+    r = await h.query(probe, sources=["ddi-evidence"])
+    data = r.data["provider_results"]["ddi-evidence"]
+    assert any("封包" in w for w in r.warnings)
+    assert set(data["research"]) == {"2364573"}
+    assert len(data["claims"]) == 5
+    for claim in data["claims"]:
+        (study,) = claim["studies"]
+        assert study["study_condition"]["index_drug"] == probe
+        assert study["measurements"]["study_n"] == 16
+    s = lookup("clobetasol propionate", partner=probe)["claims"][0]["studies"][0]
+    assert s["direction"] == "mixed"
+    assert (s["measurements"]["early_min"], s["measurements"]["late_h"]) == (30, 44)
+    for name in ["clobetasol", "ibuprofen"]:
+        assert lookup(name, partner=probe)["resolution"] == "unknown"
