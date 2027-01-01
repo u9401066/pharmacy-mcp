@@ -1,0 +1,124 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t19b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t19-urek": {
+      "query": "(urea[ti] OR carbamide[ti]) AND (permeation[tiab] OR penetration[tiab] OR enhancement[tiab] OR percutaneous[tiab] OR bioavailability[tiab] OR absorption[tiab] OR uptake[tiab] OR blanching[tiab] OR vasoconstriction[tiab]) AND (topical[tiab] OR dermatolog*[tiab] OR cutaneous[tiab] OR skin[tiab] OR stratum[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "33249708",
+        "22418868",
+        "27195429",
+        "41231732",
+        "33249711",
+        "7488393",
+        "23467055",
+        "15186053",
+        "38965246",
+        "35034387",
+        "30696548",
+        "32308646",
+        "19460037",
+        "36721808",
+        "43227444",
+        "34765521",
+        "2264369",
+        "16422263",
+        "40396190",
+        "24900192",
+        "9323552",
+        "25115381",
+        "23958327",
+        "16532219",
+        "35437850",
+        "41187222",
+        "2395093",
+        "869889",
+        "18821196",
+        "15129994",
+        "2531288",
+        "38626661",
+        "35350646",
+        "41910629",
+        "2365109",
+        "6479414",
+        "6204485",
+        "2245997",
+        "35159763",
+        "3792595",
+        "6529997",
+        "24177650",
+        "6624181",
+        "7274495"
+      ],
+      "total": 44,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "41187222": {
+      "pmid": "41187222",
+      "title": "Can Urea 10% Promote Photosensitizer Uptake Before MAL-PDT for the Treatment of Facial Actinic Keratoses? Results of a Randomized Clinical Trial.",
+      "year": "2025",
+      "doi": "10.1111/phpp.70058",
+      "abstract_sha256": "c0268acce51175767462b423d16f559b48eb2753f95949c710e5d5f029fd92dc",
+      "pmcid": "PMC12585119",
+      "xml_sha256": "6efa5ac46ee91403e507ad8933df5a3b7416e9c6aeda7ed0ba7eed2a655bc518"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "摘要與正文不一致，且預處理有多種成分。",
+        "next_step": "核對頭皮試驗原表、配對檢定及更正。臉部 10% 製劑分開判讀。",
+        "scope": "signal"
+      },
+      "pair": [
+        "urea",
+        "methyl aminolevulinate"
+      ],
+      "searches": [
+        "t19-urek"
+      ],
+      "findings": [
+        {
+          "pmid": "41187222",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "facial PpIX fluorescence with compound cream pretreatment",
+          "direction": "increased",
+          "observation": "乳膏預處理 14 天側較未處理側螢光高，摘要中位數 7 與 5，P<0.0001。正文 Olsen I 級改善，P<0.0001，II 級未見同樣差異。疼痛中位數均為 7。",
+          "pathways": [],
+          "measurements": {
+            "patients": 36.0,
+            "lesions": 833.0,
+            "urea_pct": 10.0,
+            "treated_median": 7.0,
+            "control_median": 5.0,
+            "abstract_fluorescence_p_lt": 0.0001
+          },
+          "locator": "Results / Patients / p[1-5]"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "methyl aminolevulinate",
+        "urea"
+      ],
+      "pmid": "41187222",
+      "endpoint": "facial PpIX fluorescence with compound cream pretreatment",
+      "locator": "Results / Patients / p[1-5]",
+      "source_sha256": "6efa5ac46ee91403e507ad8933df5a3b7416e9c6aeda7ed0ba7eed2a655bc518",
+      "index_drug": "methyl aminolevulinate",
+      "measured_entity": "physiologic_response",
+      "population": "36 位臉部光化性角化病患者，833 處病灶，隨機分臉比較，兩側均做 MAL 光動力治療。",
+      "limits": "10% 尿素乳膏另含乳木果油、甘油及甘露糖，未匹配基劑。臉部結果不能解決頭皮試驗的 P 值歧異。"
+    }
+  ]
+}

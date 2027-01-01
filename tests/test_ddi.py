@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t17b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t19b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1329 and result["counts"] == {"endpoint": 9, "signal": 68}
+    assert result["pairs"] == 1336 and result["counts"] == {"endpoint": 9, "signal": 71}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 68,
+        "search_history": 71,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5076,3 +5076,63 @@ async def test_mitomycin_local_exposure_and_uncertain_context_are_bidirectional(
         lookup("riboflavin", partner="folic acid")["claims"][0]["studies"][0]["pmid"]
         == "16391577"
     )
+
+
+def test_add_on_comparison_requires_distinct_bound_studies_and_complete_signal():
+    packet = json.loads(read_batch("ddi_batches/20270101-t19a.json"))
+    decision = next(d for d in packet["decisions"] if "sorafenib" in d["pair"])
+    first, second, third = decision["findings"]
+    signal = decision["signal"]
+    for change in [
+        {"findings": [first, second, third, first]},
+        {"findings": [first, second, {**third, "design": "human_pd"}]},
+        {"signal": {**signal, "contexts": {first["pmid"]: "甲", second["pmid"]: "乙"}}},
+        {"signal": {**signal, "kind": "source_discrepancy"}},
+        {"follow_up": None},
+    ]:
+        with pytest.raises(ValueError, match="requires its own original study"):
+            EvidenceBatch.model_validate(
+                {**packet, "decisions": [{**decision, **change}]}
+            )
+    with pytest.raises(ValueError, match="requires its own original study"):
+        EvidenceBatch.model_validate(
+            {
+                **packet,
+                "conditions": [
+                    c for c in packet["conditions"] if c["pmid"] != third["pmid"]
+                ],
+            }
+        )
+
+
+@pytest.mark.asyncio
+async def test_reserpine_challenges_and_unresolved_add_on_contexts():
+    h = PharmacyHarness()
+    for left, right in [("reserpine", "propranolol"), ("propranolol", "reserpine")]:
+        reply = await h.query(left, intent="interaction", context={"partner": right})
+        (claim,) = reply.data["provider_results"]["ddi-evidence"]["claims"]
+        (study,) = claim["studies"]
+        assert study["pmid"] == "1264468" and not study["measurements"]
+        assert study["study_condition"]["index_drug"] == "reserpine"
+        assert not study["study_condition"]["clinical_transfer"]
+    challenge = lookup("metyrapone", partner="reserpine")["claims"][0]["studies"][0]
+    assert challenge["measurements"]["short_term_n"] == 36
+    assert challenge["measurements"]["after_mg_per_three_days_m2"] == 45.9
+    for drug, partner in [("urea", "sorafenib"), ("sorafenib", "urea")]:
+        result = lookup(drug, partner=partner)
+        assert result["uncertainty"] == "unresolved"
+        (claim,) = result["claims"]
+        assert {s["pmid"] for s in claim["studies"]} == {
+            "25667293",
+            "33039810",
+            "34910380",
+        }
+        assert claim["signals"][0]["kind"] == "context_difference"
+        assert all(s["design"] == "randomized_add_on" for s in claim["studies"])
+        assert "affected" not in claim
+    scalp = lookup("urea", partner="methyl aminolevulinate")
+    assert scalp["uncertainty"] == "unresolved"
+    assert len(scalp["claims"][0]["studies"]) == 2
+    assert lookup("urea", partner="capecitabine")["uncertainty"] == "unresolved"
+    pk = lookup("sunitinib", partner="urea")["claims"][0]["studies"][0]
+    assert pk["study_condition"]["metabolite"] == "N-desethyl sunitinib"

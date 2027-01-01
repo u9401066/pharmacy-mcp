@@ -3439,3 +3439,20 @@ python scripts/atc3_year_pages.py "$@" --cache "$c"
 ```
 
 [另兩頁缺筆](architecture/atc3/t19-partial.json)以相同的簡略清單流程[分開追查](architecture/atc3/t19s-short.json)，兩頁窄查均保留原詳細回應。30969664 符合書籍篩選，32491699 仍待核。此處不計入三夥伴門檻。
+
+## t19b
+
+[固定分母](architecture/atc3/progress-114-t19b.json)起始 10/459，上批 308/459，本批 **309/459（67.32%）**。至少一位研究夥伴 332 席，額外高風險 10/10 另計。三位夥伴且登錄欄位相符 197 席。[尚未達標](architecture/atc3/triage-114-t19b.json)的 150 席共 148 名稱，其中 11 席差一位、12 席差兩位、127 席差三位。達到 414 席至少還要讓 105 席達標。研究數、產品對照及可臨床適用性須分開解讀。
+
+- C02A-3 保留 [9040452](https://pubmed.ncbi.nlm.nih.gov/9040452/) 的 clopamid 對照。[7951520](https://pubmed.ncbi.nlm.nih.gov/7951520/) 短期組 36 人接受 reserpine 兩週後，metyrapone 引發的三日尿中 17-OHCS 增量由 58.4 降至 45.9 mg/m²。[1264468](https://pubmed.ncbi.nlm.nih.gov/1264468/) 報告 propranolol 預處理後的胃酸及胃液量下降，未給該組人數。[台灣品項](architecture/atc3/product-114-t19b-review.json) A012836100 已註銷，無仿單連結。反向查 AB091021G0 第 7 節可見心搏過緩及低血壓警示，胃分泌研究無法量化此風險。產品對照共 285 項，27 項未解來源差異，排除後 38 席達三項。
+- Sorafenib 合用外用尿素的三篇加用試驗一併保存。[25667293](https://pubmed.ncbi.nlm.nih.gov/25667293/) 相對不使用乳膏的支持照護，十二週任一級手足皮膚反應較少。[33039810](https://pubmed.ncbi.nlm.nih.gov/33039810/) 使用安慰乳膏對照，第二週重症比例較低，累積比較未達顯著。[34910380](https://pmc.ncbi.nlm.nih.gov/articles/PMC9327657/) 八週發生密度 HR 1.03（95% CI 0.55–1.95）。批次須逐篇綁定不同 PMID、終點、原文位置與研究條件，保留差異及追查步驟。不合併效果量或計為直接夥伴。
+- [頭皮光動力治療](https://pmc.ncbi.nlm.nih.gov/articles/PMC13211894/) 的摘要及正文對螢光、疼痛及皮膚反應的 P 值歸屬不同。[臉部試驗](https://pmc.ncbi.nlm.nih.gov/articles/PMC12585119/) 使用不同配方，不能代為裁決。[Capecitabine 研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/) 的摘要、正文與表二人數不合，保留三版本。另收 [sunitinib 14 人濃度比較](https://pubmed.ncbi.nlm.nih.gov/38626661/) 及 [epoetin beta 加用試驗](https://pubmed.ncbi.nlm.nih.gov/27229713/)，前者的皮膚反應 P 值不能指派給血漿濃度，後者未分離兩成分作用。
+
+[61 頁檢索](architecture/atc3/t19all-receipts.json)去重後共 1,997 篇，904 篇曾收件。[五頁不完整](architecture/atc3/t19-incomplete.json)另存。[19 次全文追查](architecture/atc3/t19-access.json)十篇不可得、五篇存取提示、四篇另核 XML。[跨批閱讀差異](architecture/atc3/reading-changes-t19b.json)新增 129、移出 70、未變 1,431 筆，30704023 出現版本差異。[出版狀態](architecture/atc3/t19b-status.json)涵蓋圖譜 1,258 篇，僅限收件當時。[待查](architecture/audits/ddi-20270101-actions-t19b.json)保留 71 組訊號及九項終點。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t17b.json" "$d/t17b-status.json" "$d/t19all-receipts.json" --case-trials --compare-cases
+python scripts/atc3_product_evidence.py lookup-many A012836100 AB091021G0
+python scripts/atc3_product_evidence.py study-delta --batch t19b
+```

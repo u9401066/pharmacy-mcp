@@ -626,6 +626,29 @@ class Decision(StrictRecord):
     lead_pmids: list[PMID] = Field(default_factory=list)
     new: bool = False
 
+    def is_add_on_comparison(self, conditions: list[StudyCondition]) -> bool:
+        """Keep differing add-on trials together without inferring DDI direction."""
+        if len(self.findings) < 2 or not self.signal or not self.follow_up:
+            return False
+        pmids = {f.pmid for f in self.findings}
+        bound = {
+            (c.pmid, c.endpoint, c.locator)
+            for c in conditions
+            if sorted(c.pair) == sorted(self.pair)
+            and c.measured_entity == "physiologic_response"
+        }
+        return (
+            self.signal.kind in {"context_difference", "discordant_results"}
+            and self.follow_up.scope == "signal"
+            and len(pmids) == len(self.findings)
+            and pmids == self.signal.contexts.keys()
+            and all(
+                f.design == "randomized_add_on"
+                and (f.pmid, f.endpoint, f.locator) in bound
+                for f in self.findings
+            )
+        )
+
     def is_trial_with_case(self) -> bool:
         """Keep a newly reviewed trial and its conflicting case in one atomic decision."""
         if len(self.findings) != 2 or not self.signal or not self.follow_up:
@@ -760,6 +783,7 @@ class EvidenceBatch(StrictRecord):
             if (
                 decision.new
                 and not decision.is_trial_with_case()
+                and not decision.is_add_on_comparison(self.conditions)
                 and (
                     len(decision.findings) != 1
                     or decision.findings[0].relation != "primary_source"

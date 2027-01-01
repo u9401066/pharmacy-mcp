@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t19b
+
+[309/459，還差 105 席](../docs/atc3.md#t19b)。下一輪讀 t19b 的 reading-changes、status、sweep、progress、triage、product、t19bresult 及 t19baudit，沿用 t18-screen 逐篇比對新線索及撤出項。先核十一席第三位夥伴。追查 30704023 的版本、頭皮螢光及手足症候群分母。下一證據版 2027.1.1.65。
+
 ## 2027-01-01 t19 years
 
 [五個時段已重播](../docs/atc3.md#t19-years)。t19all 收件可接 t17b，包含原來五筆窄查及五個年度查詢，勿再重複收錄。核查 reserpine 的 7951520、1264468，以及 PMC13211894 各終點的統計差異。

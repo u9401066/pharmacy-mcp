@@ -1,0 +1,55 @@
+{
+  "index_sha256": "27d521e8a2ee75424e8edbd2a56b336084dd0d6a8dc29840a68a30e4310ce0f3",
+  "prior_sha256": "825cf562bdc2389f56872ecca9010276fd8c402bbc90a5f076663d215a390512",
+  "seats": {
+    "C02A-3": {
+      "route": "unavailable",
+      "next_step": "代表品項已註銷，凍結登錄未列仿單。追查同證號歷史仿單及文獻中的製劑與給藥途徑。勿以其他許可證或同成分品項補缺。",
+      "pairs": {}
+    },
+    "C07A-2": {
+      "code": "AB091021G0",
+      "permit": "衛署藥製字第009102號",
+      "form": "錠劑",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+      "section_sha256": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+      "pairs": {
+        "reserpine": {
+          "pmid": "1264468",
+          "pmids": [
+            "1264468"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節第 8 款警示與 reserpine 合用可能加重 β 阻斷、心搏過緩及低血壓。人體研究觀察胃酸與胃液量，未驗證此錠劑的心血管風險。",
+          "locator": "7",
+          "section_sha256": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "C02A-3": {
+      "code": "A012836100",
+      "source_sha256s": [],
+      "studies": {
+        "9040452": {
+          "route": "unknown",
+          "basis": "clopamid 研究未核實此品項的給藥途徑。"
+        },
+        "7951520": {
+          "route": "unknown",
+          "basis": "短期每日 2 mg，摘要未列途徑。"
+        },
+        "1264468": {
+          "route": "unknown",
+          "basis": "胃分泌研究未列 reserpine 組的給藥途徑。"
+        }
+      },
+      "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+    }
+  }
+}

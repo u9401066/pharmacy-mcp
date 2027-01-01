@@ -1,0 +1,1414 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "dc2d56246cfa9d2beb1d72875221945916de3af56d5add55222c0bec128c406a",
+  "from": "20270101-t17b",
+  "through": "20270101-t19b",
+  "patch_sha256": "ec055016565274fdb12a3ca3299fa69fa9c12eff75b31ef2ab81379942463abf",
+  "sources_added": [
+    "t19all-receipts.json"
+  ],
+  "new_conflicts": [
+    "30704023"
+  ],
+  "counts": {
+    "added": 129,
+    "removed": 70,
+    "reclassified": 0,
+    "unchanged": 1431
+  },
+  "changes": [
+    {
+      "pmid": "10831173",
+      "name": "UREA",
+      "partner": "arginine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "10940120",
+      "name": "BIFONAZOLE",
+      "partner": "urea",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "10940120",
+      "name": "UREA",
+      "partner": "bifonazole",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "11059859",
+      "name": "UREA",
+      "partner": "budesonide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "11059859",
+      "name": "UREA",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "11096748",
+      "name": "RESERPINE",
+      "partner": "clonazepam",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "11096748",
+      "name": "RESERPINE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "11096748",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "11096748",
+      "name": "RESERPINE",
+      "partner": "vitamin e",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "1142626",
+      "name": "RESERPINE",
+      "partner": "propranolol",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "11561805",
+      "name": "TEICOPLANIN",
+      "partner": "levofloxacin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "11561805",
+      "name": "TEICOPLANIN",
+      "partner": "linezolid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "11561805",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1204823",
+      "name": "NICERGOLINE",
+      "partner": "insulin",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "12466693",
+      "name": "BROMELAIN",
+      "partner": "ibuprofen",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12831943",
+      "name": "UREA",
+      "partner": "epinephrine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12831943",
+      "name": "UREA",
+      "partner": "glucagon",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12831943",
+      "name": "UREA",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12831943",
+      "name": "UREA",
+      "partner": "norepinephrine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "13248943",
+      "name": "RESERPINE",
+      "partner": "hydralazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "13295957",
+      "name": "RESERPINE",
+      "partner": "hydralazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "13815400",
+      "name": "RESERPINE",
+      "partner": "chlorpromazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "13832091",
+      "name": "TETRABENAZINE",
+      "partner": "reserpine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "13952975",
+      "name": "RESERPINE",
+      "partner": "norepinephrine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "13989647",
+      "name": "RESERPINE",
+      "partner": "norepinephrine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "14048552",
+      "name": "RESERPINE",
+      "partner": "desipramine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "14048552",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "14050968",
+      "name": "RESERPINE",
+      "partner": "norepinephrine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "14081399",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "14345228",
+      "name": "RESERPINE",
+      "partner": "chlorpromazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "14473573",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "14693304",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "14693304",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15040644",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15040644",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1515758",
+      "name": "RESERPINE",
+      "partner": "captopril",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "1515758",
+      "name": "RESERPINE",
+      "partner": "urea",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "15322325",
+      "name": "RESERPINE",
+      "partner": "cyclophosphamide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "15322325",
+      "name": "RESERPINE",
+      "partner": "hydralazine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "15322325",
+      "name": "RESERPINE",
+      "partner": "prazosin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "15322325",
+      "name": "RESERPINE",
+      "partner": "prednisolone",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "15332224",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "enoxaparin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15332224",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15332224",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15332224",
+      "name": "EPOETIN ALFA",
+      "partner": "enoxaparin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15389185",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15541087",
+      "name": "PIMECROLIMUS",
+      "partner": "betamethasone 17-valerate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15561813",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15561813",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15757818",
+      "name": "PIMECROLIMUS",
+      "partner": "clobetasol propionate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16027716",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "16177289",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16177289",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16236682",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16236682",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16238908",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16238908",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16258825",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16381629",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16381629",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16406064",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16406064",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16706573",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16706573",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16710026",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16710026",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17250880",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17250880",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17381380",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17381380",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17538803",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18343258",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18343258",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1840471",
+      "name": "BIFONAZOLE",
+      "partner": "urea",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1840471",
+      "name": "UREA",
+      "partner": "bifonazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1843801",
+      "name": "DANTROLENE",
+      "partner": "bromocriptine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18677657",
+      "name": "PIMECROLIMUS",
+      "partner": "ketoconazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19137769",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19222927",
+      "name": "FUSIDIC ACID",
+      "partner": "mometasone furoate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19381278",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "19584392",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19584392",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19594764",
+      "name": "PIMECROLIMUS",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "20107727",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2107581",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2107581",
+      "name": "RESERPINE",
+      "partner": "methyldopa",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "21166722",
+      "name": "PIMECROLIMUS",
+      "partner": "triamcinolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "amantadine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "levetiracetam",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "quetiapine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21365202",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21794999",
+      "name": "NYSTATIN",
+      "partner": "hydrocortisone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "21794999",
+      "name": "NYSTATIN",
+      "partner": "lidocaine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23451852",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23554715",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23900000",
+      "name": "THYROID",
+      "partner": "sorafenib",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "24085050",
+      "name": "PIMECROLIMUS",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2444166",
+      "name": "LINDANE",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2444166",
+      "name": "PERMETHRIN",
+      "partner": "lindane",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24632163",
+      "name": "RESERPINE",
+      "partner": "quinidine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "24901926",
+      "name": "TEICOPLANIN",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25071417",
+      "name": "METHYLTESTOSTERONE",
+      "partner": "metyrapone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "2533683",
+      "name": "TEICOPLANIN",
+      "partner": "dextrose",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2536911",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2536911",
+      "name": "CHLORAMBUCIL",
+      "partner": "doxorubicin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2536911",
+      "name": "CHLORAMBUCIL",
+      "partner": "hydroxyurea",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2536911",
+      "name": "CHLORAMBUCIL",
+      "partner": "methotrexate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25851453",
+      "name": "UREA",
+      "partner": "arginine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25938083",
+      "name": "PIMECROLIMUS",
+      "partner": "triamcinolone acetonide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26839841",
+      "name": "RESERPINE",
+      "partner": "hydralazine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "26839841",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "27145421",
+      "name": "UREA",
+      "partner": "ibuprofen",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27463487",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27463488",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "28247221",
+      "name": "BROMELAIN",
+      "partner": "chymotrypsin",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "28247221",
+      "name": "CHYMOTRYPSIN",
+      "partner": "bromelain",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "2904118",
+      "name": "RESERPINE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "2904118",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "29269753",
+      "name": "RESERPINE",
+      "partner": "hydralazine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "29269753",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "29269753",
+      "name": "RESERPINE",
+      "partner": "insulin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "2975153",
+      "name": "BIFONAZOLE",
+      "partner": "urea",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "2975153",
+      "name": "UREA",
+      "partner": "bifonazole",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "31122404",
+      "name": "UREA",
+      "partner": "tetracycline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "32104022",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "32150649",
+      "name": "CHLORAMBUCIL",
+      "partner": "dexamethasone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "326494",
+      "name": "NYSTATIN",
+      "partner": "triamcinolone acetonide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33088816",
+      "name": "BIFONAZOLE",
+      "partner": "urea",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33088816",
+      "name": "UREA",
+      "partner": "bifonazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3400500",
+      "name": "RESERPINE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3400500",
+      "name": "RESERPINE",
+      "partner": "tetrabenazine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "343995",
+      "name": "UREA",
+      "partner": "betamethasone 17-valerate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "343995",
+      "name": "UREA",
+      "partner": "hydrocortisone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "34944532",
+      "name": "UREA",
+      "partner": "metformin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35068503",
+      "name": "PIMECROLIMUS",
+      "partner": "methotrexate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35068503",
+      "name": "PIMECROLIMUS",
+      "partner": "mycophenolate mofetil",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3527702",
+      "name": "FUSIDIC ACID",
+      "partner": "clindamycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3527702",
+      "name": "FUSIDIC ACID",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35496974",
+      "name": "DARBEPOETIN ALFA",
+      "partner": "epoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35496974",
+      "name": "EPOETIN ALFA",
+      "partner": "darbepoetin alfa",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3592858",
+      "name": "HUMAN ALBUMIN",
+      "partner": "warfarin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "364458",
+      "name": "FLUOCINONIDE",
+      "partner": "hydrocortisone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "364458",
+      "name": "FLUOCINONIDE",
+      "partner": "urea",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "364458",
+      "name": "UREA",
+      "partner": "fluocinonide",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "364458",
+      "name": "UREA",
+      "partner": "hydrocortisone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "36721808",
+      "name": "UREA",
+      "partner": "finasteride",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "3792595",
+      "name": "UREA",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "38918684",
+      "name": "UREA",
+      "partner": "capecitabine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "3892290",
+      "name": "NYSTATIN",
+      "partner": "clotrimazole",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "38931445",
+      "name": "BROMELAIN",
+      "partner": "escin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38931445",
+      "name": "ESCIN",
+      "partner": "bromelain",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39569246",
+      "name": "BROMELAIN",
+      "partner": "diclofenac",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39611895",
+      "name": "UREA",
+      "partner": "capecitabine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "39922223",
+      "name": "DENOSUMAB",
+      "partner": "sunitinib",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41491391",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "41755647",
+      "name": "BROMELAIN",
+      "partner": "urea",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "41755647",
+      "name": "UREA",
+      "partner": "bromelain",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "43088807",
+      "name": "NICERGOLINE",
+      "partner": "levodopa",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "4560178",
+      "name": "RESERPINE",
+      "partner": "methyldopa",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "4628678",
+      "name": "RESERPINE",
+      "partner": "hydralazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "4628678",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "5014738",
+      "name": "RESERPINE",
+      "partner": "hydralazine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "5014738",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "603983",
+      "name": "RESERPINE",
+      "partner": "propranolol",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "6302123",
+      "name": "RESERPINE",
+      "partner": "corticotropin-releasing factor",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "6374931",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "6493145",
+      "name": "RESERPINE",
+      "partner": "dihydroergotoxine",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "6493145",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "6764756",
+      "name": "UREA",
+      "partner": "hydrocortisone",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6826485",
+      "name": "FUSIDIC ACID",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "7034366",
+      "name": "CHLORAMBUCIL",
+      "partner": "azathioprine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "7034366",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "7929473",
+      "name": "RESERPINE",
+      "partner": "amantadine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7929473",
+      "name": "RESERPINE",
+      "partner": "desipramine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7929473",
+      "name": "RESERPINE",
+      "partner": "glucagon",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7929473",
+      "name": "RESERPINE",
+      "partner": "insulin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "799557",
+      "name": "RESERPINE",
+      "partner": "dopamine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "799557",
+      "name": "RESERPINE",
+      "partner": "methyldopa",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "822985",
+      "name": "RESERPINE",
+      "partner": "metolazone",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "8239620",
+      "name": "FUSIDIC ACID",
+      "partner": "azithromycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "8239620",
+      "name": "FUSIDIC ACID",
+      "partner": "clarithromycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "8239620",
+      "name": "FUSIDIC ACID",
+      "partner": "ofloxacin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "8998247",
+      "name": "RESERPINE",
+      "partner": "atenolol",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9040452",
+      "name": "RESERPINE",
+      "partner": "nitrendipine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "934535",
+      "name": "RESERPINE",
+      "partner": "epinephrine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "934535",
+      "name": "RESERPINE",
+      "partner": "norepinephrine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9420390",
+      "name": "CHLORAMBUCIL",
+      "partner": "methylprednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9420390",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9487003",
+      "name": "BIFONAZOLE",
+      "partner": "urea",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9487003",
+      "name": "UREA",
+      "partner": "bifonazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9631111",
+      "name": "RESERPINE",
+      "partner": "nifedipine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "976023",
+      "name": "RESERPINE",
+      "partner": "acetylcholine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "976023",
+      "name": "RESERPINE",
+      "partner": "histamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "976023",
+      "name": "RESERPINE",
+      "partner": "indomethacin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "976023",
+      "name": "RESERPINE",
+      "partner": "insulin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "976023",
+      "name": "RESERPINE",
+      "partner": "salicylate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "9894687",
+      "name": "PLASMA PROTEIN",
+      "partner": "urea",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9894687",
+      "name": "UREA",
+      "partner": "plasma protein",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}

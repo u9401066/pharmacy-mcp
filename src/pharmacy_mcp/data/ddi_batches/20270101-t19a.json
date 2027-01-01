@@ -1,0 +1,743 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t19a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t19-rpd": {
+      "query": "(reserpine[ti]) AND (influence[tiab] OR interaction*[tiab] OR depletion[tiab] OR acute[tiab] OR hypotensive[tiab] OR chronotropic[tiab] OR response[tiab] OR reactivity[tiab]) AND (man[tiab] OR healthy[tiab] OR human[tiab] OR person[tiab] OR patients[tiab] OR hypertensives[tiab] OR hypertensive[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "164252",
+        "3069498",
+        "6319160",
+        "776441",
+        "405872",
+        "28396635",
+        "33801475",
+        "574544",
+        "24383039",
+        "30046601",
+        "1264468",
+        "38376034",
+        "7951520",
+        "34673142",
+        "1515758",
+        "11198488",
+        "799557",
+        "23960729",
+        "501905",
+        "2510939",
+        "8263885",
+        "13379506",
+        "205862",
+        "36964823",
+        "1916396",
+        "7427134",
+        "35781030",
+        "2020254",
+        "13295957",
+        "7313742",
+        "43135792",
+        "181772",
+        "14156611",
+        "14412879",
+        "14462338",
+        "619795",
+        "8073428",
+        "6427823",
+        "2872238",
+        "4926779",
+        "3590719",
+        "17819596",
+        "42592231",
+        "13343213",
+        "6614959",
+        "1722376",
+        "13996721",
+        "13946487",
+        "14438520",
+        "4389742",
+        "12860512",
+        "5116036",
+        "5164638",
+        "13249027",
+        "1150361",
+        "5138314",
+        "1273622",
+        "5537829",
+        "4967152",
+        "4380954",
+        "1078802",
+        "3305592",
+        "13481840",
+        "135141",
+        "443466",
+        "6944708"
+      ],
+      "total": 66,
+      "warnings": []
+    },
+    "t19-hyp2-listed": {
+      "query": "((reserpine[ti]) AND (hydrochlorothiazide[tiab] OR dihydralazine[tiab] OR hydralazine[tiab] OR chlorthalidone[tiab] OR chlortalidone[tiab] OR propranolol[tiab] OR clonidine[tiab]) AND (humans[tiab] OR patients[tiab] OR volunteers[tiab] OR clinical[tiab] OR trial[tiab] OR study[tiab] OR prospective[tiab] OR randomized[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (32491699[pmid])",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "32179903",
+        "776441",
+        "6752448",
+        "26839841",
+        "14076165",
+        "7400374",
+        "21297934",
+        "6374931",
+        "1264468",
+        "32104022",
+        "8263885",
+        "11326984",
+        "2107581",
+        "6735626",
+        "8998247",
+        "2055542",
+        "14314485",
+        "6194272",
+        "13580371",
+        "13856546",
+        "7418711",
+        "14347377",
+        "20504418",
+        "13392090",
+        "6753709",
+        "9631111",
+        "14308979",
+        "4731486",
+        "6081721",
+        "14283793",
+        "4074038",
+        "13930775",
+        "603983",
+        "14225484",
+        "6886283",
+        "13959857",
+        "14115933",
+        "5329329",
+        "14189534",
+        "5323493"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "t19-urek": {
+      "query": "(urea[ti] OR carbamide[ti]) AND (permeation[tiab] OR penetration[tiab] OR enhancement[tiab] OR percutaneous[tiab] OR bioavailability[tiab] OR absorption[tiab] OR uptake[tiab] OR blanching[tiab] OR vasoconstriction[tiab]) AND (topical[tiab] OR dermatolog*[tiab] OR cutaneous[tiab] OR skin[tiab] OR stratum[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "33249708",
+        "22418868",
+        "27195429",
+        "41231732",
+        "33249711",
+        "7488393",
+        "23467055",
+        "15186053",
+        "38965246",
+        "35034387",
+        "30696548",
+        "32308646",
+        "19460037",
+        "36721808",
+        "43227444",
+        "34765521",
+        "2264369",
+        "16422263",
+        "40396190",
+        "24900192",
+        "9323552",
+        "25115381",
+        "23958327",
+        "16532219",
+        "35437850",
+        "41187222",
+        "2395093",
+        "869889",
+        "18821196",
+        "15129994",
+        "2531288",
+        "38626661",
+        "35350646",
+        "41910629",
+        "2365109",
+        "6479414",
+        "6204485",
+        "2245997",
+        "35159763",
+        "3792595",
+        "6529997",
+        "24177650",
+        "6624181",
+        "7274495"
+      ],
+      "total": 44,
+      "warnings": []
+    },
+    "t19-uret": {
+      "query": "(urea[ti]) AND (hand-foot[tiab] OR handfoot[tiab] OR palmar-plantar[tiab] OR skin-reaction[tiab] OR kinase-inhibitors[tiab]) AND (random*[tiab] OR sorafenib[tiab] OR capecitabine[tiab] OR chemotherapy[tiab] OR trial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "39962445",
+        "30883607",
+        "25667293",
+        "29866023",
+        "33039810",
+        "21060036",
+        "21721129",
+        "39368145",
+        "26124485",
+        "43210809",
+        "23618709",
+        "34910380",
+        "20222760",
+        "38626661",
+        "38918684",
+        "39611895",
+        "26628471",
+        "42671867",
+        "41755647",
+        "43158569",
+        "26215963"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "t19-epoy3": {
+      "query": "(((epoetin-beta[ti] OR epoetin-alfa[ti]) AND (intravenous-iron[tiab] OR iron-sucrose[tiab] OR transfusion[tiab] OR chemotherapy[tiab] OR levocarnitine[tiab] OR heparin[tiab] OR cyclosporine[tiab] OR ACE-inhibitors[tiab] OR angiotensin[tiab]) AND (response[tiab] OR interaction*[tiab] OR clearance[tiab] OR efficacy[tiab] OR compared[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (32119434[pmid])) AND (2011:2016[dp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "21959870",
+        "23860204",
+        "24039829",
+        "22936658",
+        "21401367",
+        "26149465",
+        "26858335",
+        "26846333",
+        "28203295",
+        "24970017",
+        "25129551",
+        "27229713",
+        "21450214"
+      ],
+      "total": 13,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7951520": {
+      "pmid": "7951520",
+      "title": "Effects of reserpine treatment on pituitary-adrenocortical axis in patients with Cushing's disease.",
+      "year": "1993",
+      "doi": "10.1507/endocrj.40.545",
+      "abstract_sha256": "594f0a4186f3d981ee775ca31b2a175840b2f7c2d58deb279a25b1ea7e93cfaa"
+    },
+    "1264468": {
+      "pmid": "1264468",
+      "title": "Beta-adrenergic receptors and the effect of beta-adrenergic blocking agent propranolol on histamine and reserpine stimulated gastric acid secretion in man: normals and duodenal ulcer cases.",
+      "year": "1976",
+      "doi": null,
+      "abstract_sha256": "aa1e9a54c1eebb9ef7c41f7ab8eface0eee9813818fecf30367b4746ef4a733a"
+    },
+    "41910629": {
+      "pmid": "41910629",
+      "title": "Evaluation of 30% Urea Pretreatment in Enhancing the Efficacy of Photodynamic Therapy for Actinic Keratoses of the Scalp.",
+      "year": "2026",
+      "doi": "10.5826/dpc.1602a6578",
+      "abstract_sha256": "d55427ba2d844dd849b40a74622708f2d148a22a716af9ace67d0fa58a208bf2",
+      "pmcid": "PMC13211894",
+      "xml_sha256": "17f5dd95fa72c0877c6baa8aa8d83b9a93ccf51ce72c92ea3438ed5b19ffce4d"
+    },
+    "25667293": {
+      "pmid": "25667293",
+      "title": "Randomized controlled trial of the prophylactic effect of urea-based cream on sorafenib-associated hand-foot skin reactions in patients with advanced hepatocellular carcinoma.",
+      "year": "2015",
+      "doi": "10.1200/JCO.2013.52.9651",
+      "abstract_sha256": "0467d0e0ca56ba47a9ddaf6270f920a6bb2fca9b6b39f5368741b9d9fad3b967"
+    },
+    "33039810": {
+      "pmid": "33039810",
+      "title": "Effect of urea cream on sorafenib-associated hand-foot skin reaction in patients with hepatocellular carcinoma: A multicenter, randomised, double-blind controlled study.",
+      "year": "2020",
+      "doi": "10.1016/j.ejca.2020.09.012",
+      "abstract_sha256": "898814169429022ecbab398e675cc16aeb54f2da0a7958519b4ba25513190042"
+    },
+    "34910380": {
+      "pmid": "34910380",
+      "title": "Validation of the prophylactic efficacy of urea-based creams on sorafenib-induced hand-foot skin reaction in patients with advanced hepatocellular carcinoma: A randomised experiment study.",
+      "year": "2022",
+      "doi": "10.1002/cnr2.1532",
+      "abstract_sha256": "003c96436f4126f8514c80543b4bf7087ac86009e1255d451bef71ace6dde8a0",
+      "pmcid": "PMC9327657",
+      "xml_sha256": "37ab8a0cbfe63922aa72c41e254489beb2922991db4385f5ed1f958770e464d2"
+    },
+    "39962445": {
+      "pmid": "39962445",
+      "title": "Randomized controlled trial on the efficacy of topical urea-based cream in preventing capecitabine-associated hand-foot syndrome.",
+      "year": "2025",
+      "doi": "10.1186/s12885-025-13684-1",
+      "abstract_sha256": "3069361bef00e1dec91c1c7e682b79a69a231b03042029c0c150c702a00e6b7f",
+      "pmcid": "PMC11831840",
+      "xml_sha256": "f182f4fe36bd7252d4b6ae18859a55bea05b0fa1c9ad27f6fb8d77cabf491920"
+    },
+    "38626661": {
+      "pmid": "38626661",
+      "title": "A Randomized, Double-Blind, Placebo-Controlled Trial Evaluating the Effect of Topical Urea for Secondary Prophylaxis of Hand Foot Skin Reaction in Renal Cell Cancer Patients on Sunitinib Therapy.",
+      "year": "2024",
+      "doi": "10.1016/j.clgc.2024.102073",
+      "abstract_sha256": "adce47ed579056c678fd66ec712b748f4ec7320d8a5af54dee72a7596289be47"
+    },
+    "27229713": {
+      "pmid": "27229713",
+      "title": "A randomized phase II trial of azacitidine +/- epoetin-β in lower-risk myelodysplastic syndromes resistant to erythropoietic stimulating agents.",
+      "year": "2016",
+      "doi": "10.3324/haematol.2015.140988",
+      "abstract_sha256": "6c62b229cdff13dd3da24ca57f45789f9de2bb9542f0f107020a332e0edb30b9",
+      "pmcid": "PMC4967570"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "reserpine",
+        "metyrapone"
+      ],
+      "searches": [
+        "t19-rpd"
+      ],
+      "findings": [
+        {
+          "pmid": "7951520",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "metyrapone-stimulated urinary 17-OHCS increment",
+          "direction": "decreased",
+          "observation": "短期 reserpine 每日 2 mg 兩週，metyrapone 刺激後三天尿中 17-OHCS 增量由 58.4 ± 41.4 降為 45.9 ± 29.8 mg/m²，P<0.05。另有基礎每日值 11.2 降至 9.6 mg/m²，P<0.01。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 37.0,
+            "short_term_n": 36.0,
+            "days": 14.0,
+            "mg_daily": 2.0,
+            "before_mg_per_three_days_m2": 58.4,
+            "after_mg_per_three_days_m2": 45.9,
+            "before_sd": 41.4,
+            "after_sd": 29.8,
+            "p_lt": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "reserpine"
+      ],
+      "searches": [
+        "t19-hyp2-listed"
+      ],
+      "findings": [
+        {
+          "pmid": "1264468",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "gastric acid secretion and volume after reserpine",
+          "direction": "decreased",
+          "observation": "正常人接受 reserpine 後胃酸分泌及胃液量上升，十二指腸潰瘍組未見同樣刺激。先用 propranolol 後兩組皆報告下降。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "摘要與正文不一致，且預處理有多種成分。",
+        "next_step": "核對頭皮試驗原表、配對檢定及更正。臉部 10% 製劑分開判讀。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "41910629": "摘要與正文將不同 P 值配給螢光、疼痛與皮膚反應。"
+        },
+        "variables": [
+          "endpoint",
+          "p_value",
+          "formulation",
+          "anatomical_site"
+        ],
+        "uncertainty": "無法由另一臉部試驗決定頭皮試驗各終點的正確檢定。"
+      },
+      "pair": [
+        "urea",
+        "methyl aminolevulinate"
+      ],
+      "searches": [
+        "t19-urek"
+      ],
+      "findings": [
+        {
+          "pmid": "41910629",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "scalp PpIX fluorescence with emollient pretreatment",
+          "direction": "increased",
+          "observation": "正文預處理側與對照側螢光中位數 8 與 5，P<0.0001。疼痛 VAS 均為 7，P=0.0128。第 3 天局部反應 5 與 4，P=0.029。摘要依序列 P=0.0128、P=0.029 及反應相近。",
+          "pathways": [],
+          "measurements": {
+            "men": 34.0,
+            "lesions": 798.0,
+            "urea_pct": 30.0,
+            "treated_median": 8.0,
+            "control_median": 5.0,
+            "body_fluorescence_p_lt": 0.0001,
+            "body_pain_p": 0.0128,
+            "body_reaction_p": 0.029,
+            "abstract_fluorescence_p": 0.0128,
+            "abstract_pain_p": 0.029
+          },
+          "locator": "Results / p[1-6]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "加用乳膏的結果依條件而異。",
+        "next_step": "取得同時點同分級的風險集與基劑配方，區分事件後處置。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "25667293": "未使用乳膏的對照，12 週累積發生較少。",
+          "33039810": "安慰乳膏對照，第 2 週與 12 週累積結果不同。",
+          "34910380": "八週三組試驗，發生密度差異未達顯著。"
+        },
+        "variables": [
+          "comparator",
+          "assessment_time",
+          "endpoint"
+        ],
+        "uncertainty": "對照基劑、評估時間及終點不同，各研究的顯著性不能直接比較。"
+      },
+      "pair": [
+        "urea",
+        "sorafenib"
+      ],
+      "searches": [
+        "t19-uret"
+      ],
+      "findings": [
+        {
+          "pmid": "25667293",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "any grade HFSR at 12 weeks versus supportive care",
+          "direction": "decreased",
+          "observation": "外用 10% 尿素乳膏與不使用乳膏的支持照護比較，12 週任一級手足皮膚反應 56.0% 與 73.6%，OR 0.457，95% CI 0.344–0.608，P<0.001。二級以上 20.7% 與 29.2%。",
+          "pathways": [],
+          "measurements": {
+            "urea_n": 439.0,
+            "control_n": 432.0,
+            "urea_pct": 56.0,
+            "control_pct": 73.6,
+            "odds_ratio": 0.457,
+            "ci_low": 0.344,
+            "ci_high": 0.608,
+            "p_lt": 0.001
+          }
+        },
+        {
+          "pmid": "33039810",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "cumulative versus week two HFSR with placebo cream control",
+          "direction": "mixed",
+          "observation": "12 週累積任一級及二級以上手足皮膚反應差異未達顯著，P=0.247 及 0.394。第 2 週二級以上尿素與安慰乳膏組各 13.8% 及 23.9%，P=0.042。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 288.0,
+            "analysis_n": 247.0,
+            "urea_n": 130.0,
+            "placebo_n": 117.0,
+            "cumulative_any_p": 0.247,
+            "cumulative_severe_p": 0.394,
+            "week_two_urea_pct": 13.8,
+            "week_two_placebo_pct": 23.9,
+            "week_two_p": 0.042
+          }
+        },
+        {
+          "pmid": "34910380",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "eight week HFSR incidence density versus control",
+          "direction": "no_significant_change",
+          "observation": "手足皮膚反應在對照組 20/42、保濕組 18/41、10% 尿素組 18/42。尿素相對對照 HR 1.03，95% CI 0.55–1.95，P=0.921。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 129.0,
+            "analysis_n": 125.0,
+            "hazard_ratio": 1.03,
+            "ci_low": 0.55,
+            "ci_high": 1.95,
+            "p": 0.921
+          },
+          "locator": "TABLE 3, incidence density and TABLE 2"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "任一級與重症都有差異。",
+        "next_step": "核實自評與醫師分級、療程窗口、退出及更正，保留各版本。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "39962445": "摘要、結果與表 2 事件數不同。表內 70/109 與 62.8% 亦不符。"
+        },
+        "variables": [
+          "denominator",
+          "assessor",
+          "grade",
+          "analysis_set"
+        ],
+        "uncertainty": "無法確定病例定義及分析集是否一致。"
+      },
+      "pair": [
+        "urea",
+        "capecitabine"
+      ],
+      "searches": [
+        "t19-uret"
+      ],
+      "findings": [
+        {
+          "pmid": "39962445",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "patient-reported worst hand-foot syndrome grade",
+          "direction": "no_significant_change",
+          "observation": "常規與加用組依序，摘要任一級 68 與 60 人，P=0.36，三級以上 52 與 44 人，P=0.34。表 2 患者回報任一級 70（62.8%）與 60（56.1%），P=0.36，三級以上 51 與 43 人，P=0.2。結果段任一級 66 與 58 人，P=0.34。",
+          "pathways": [],
+          "measurements": {
+            "control_n": 109.0,
+            "urea_n": 107.0,
+            "abstract_any_control": 68.0,
+            "abstract_any_urea": 60.0,
+            "table_any_control": 70.0,
+            "table_any_urea": 60.0,
+            "body_any_control": 66.0,
+            "body_any_urea": 58.0,
+            "abstract_severe_control": 52.0,
+            "abstract_severe_urea": 44.0,
+            "table_severe_control": 51.0,
+            "table_severe_urea": 43.0
+          },
+          "locator": "Table 2, worst HFS grade and Results / HFS occurrence and severity / p[1]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "urea",
+        "sunitinib"
+      ],
+      "searches": [
+        "t19-uret"
+      ],
+      "findings": [
+        {
+          "pmid": "38626661",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "mean plasma sunitinib and N-desethyl sunitinib with topical cream",
+          "direction": "no_significant_change",
+          "observation": "尿素乳膏與安慰乳膏組的 sunitinib 及 N-desethyl sunitinib 平均血漿濃度未見顯著差異。另評估新發手足皮膚反應，未顯示優於安慰劑，P=0.075。",
+          "pathways": [],
+          "measurements": {
+            "screened_n": 55.0,
+            "randomized_n": 14.0,
+            "weeks": 4.0,
+            "hfsr_p": 0.075
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "epoetin beta",
+        "azacitidine"
+      ],
+      "searches": [
+        "t19-epoy3"
+      ],
+      "findings": [
+        {
+          "pmid": "27229713",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "red cell transfusion independence after six cycles",
+          "direction": "no_significant_change",
+          "observation": "六週期後，azacitidine 單用及加 epoetin beta 組脫離紅血球輸血比例各 16.3% 及 14.3%，P=1.00。整體紅系反應 34.7% 及 24.5%，P=0.38。",
+          "pathways": [],
+          "measurements": {
+            "per_arm_n": 49.0,
+            "cycles": 6.0,
+            "alone_pct": 16.3,
+            "combination_pct": 14.3,
+            "transfusion_independence_p": 1.0,
+            "response_p": 0.38
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "metyrapone",
+        "reserpine"
+      ],
+      "pmid": "7951520",
+      "endpoint": "metyrapone-stimulated urinary 17-OHCS increment",
+      "locator": "abstract",
+      "source_sha256": "594f0a4186f3d981ee775ca31b2a175840b2f7c2d58deb279a25b1ea7e93cfaa",
+      "index_drug": "metyrapone",
+      "measured_entity": "physiologic_response",
+      "population": "37 名未治療的庫欣病患者中 36 人接受短期治療，未合用腦下垂體照射。",
+      "limits": "前後刺激試驗，不能分離基礎分泌改變、推定代謝途徑或沿用長期 dexamethasone 試驗的分母。"
+    },
+    {
+      "pair": [
+        "propranolol",
+        "reserpine"
+      ],
+      "pmid": "1264468",
+      "endpoint": "gastric acid secretion and volume after reserpine",
+      "locator": "abstract",
+      "source_sha256": "aa1e9a54c1eebb9ef7c41f7ab8eface0eee9813818fecf30367b4746ef4a733a",
+      "index_drug": "reserpine",
+      "measured_entity": "physiologic_response",
+      "population": "正常人及十二指腸潰瘍患者的胃分泌試驗。",
+      "limits": "摘要未列此臂人數、劑量、絕對值或顯著性。不能套用 histamine 或 nylidrin 組分母，亦未分離 propranolol 本身抑制作用。"
+    },
+    {
+      "pair": [
+        "methyl aminolevulinate",
+        "urea"
+      ],
+      "pmid": "41910629",
+      "endpoint": "scalp PpIX fluorescence with emollient pretreatment",
+      "locator": "Results / p[1-6]",
+      "source_sha256": "17f5dd95fa72c0877c6baa8aa8d83b9a93ccf51ce72c92ea3438ed5b19ffce4d",
+      "index_drug": "methyl aminolevulinate",
+      "measured_entity": "physiologic_response",
+      "population": "34 位男性頭皮光化性角化病，798 處病灶，同人雙側比較，不刮除，兩側均做 MAL 光動力治療。",
+      "limits": "使用含 30% 尿素的潤膚劑 14 天，未分離基劑效應。PpIX 螢光是代理指標，無法定量 MAL 暴露。"
+    },
+    {
+      "pair": [
+        "sorafenib",
+        "urea"
+      ],
+      "pmid": "25667293",
+      "endpoint": "any grade HFSR at 12 weeks versus supportive care",
+      "locator": "abstract",
+      "source_sha256": "0467d0e0ca56ba47a9ddaf6270f920a6bb2fca9b6b39f5368741b9d9fad3b967",
+      "index_drug": "sorafenib",
+      "measured_entity": "physiologic_response",
+      "population": "中國 871 位使用 sorafenib 的肝癌患者，開放隨機試驗。",
+      "limits": "發生反應後允許其他乳膏。無基劑對照，無法確認尿素單一成分效果或藥物交互作用。"
+    },
+    {
+      "pair": [
+        "sorafenib",
+        "urea"
+      ],
+      "pmid": "33039810",
+      "endpoint": "cumulative versus week two HFSR with placebo cream control",
+      "locator": "abstract",
+      "source_sha256": "898814169429022ecbab398e675cc16aeb54f2da0a7958519b4ba25513190042",
+      "index_drug": "sorafenib",
+      "measured_entity": "physiologic_response",
+      "population": "使用 sorafenib 的肝癌患者，乳膏對照，288 人中分析 247 人。",
+      "limits": "單一訪視時間的差異不能代表累積效果或證明交互作用。"
+    },
+    {
+      "pair": [
+        "sorafenib",
+        "urea"
+      ],
+      "pmid": "34910380",
+      "endpoint": "eight week HFSR incidence density versus control",
+      "locator": "TABLE 3, incidence density and TABLE 2",
+      "source_sha256": "37ab8a0cbfe63922aa72c41e254489beb2922991db4385f5ed1f958770e464d2",
+      "index_drug": "sorafenib",
+      "measured_entity": "physiologic_response",
+      "population": "129 名使用 sorafenib 的肝癌患者，隨機分三組各 43 名，表 2 分析 125 名。",
+      "limits": "八週追蹤。尿素乳膏對一般照護的發生密度，與保濕乳膏組及其他研究的累積發生率分開。"
+    },
+    {
+      "pair": [
+        "capecitabine",
+        "urea"
+      ],
+      "pmid": "39962445",
+      "endpoint": "patient-reported worst hand-foot syndrome grade",
+      "locator": "Table 2, worst HFS grade and Results / HFS occurrence and severity / p[1]",
+      "source_sha256": "f182f4fe36bd7252d4b6ae18859a55bea05b0fa1c9ad27f6fb8d77cabf491920",
+      "index_drug": "capecitabine",
+      "measured_entity": "physiologic_response",
+      "population": "216 名接受 capecitabine 的患者，常規照護 109 人，另加尿素乳膏 107 人。",
+      "limits": "患者回報、醫師分級及不同療程的事件分開。來源內人數及比例不合，不能自行更正或推定等效。"
+    },
+    {
+      "pair": [
+        "sunitinib",
+        "urea"
+      ],
+      "pmid": "38626661",
+      "endpoint": "mean plasma sunitinib and N-desethyl sunitinib with topical cream",
+      "locator": "abstract",
+      "source_sha256": "adce47ed579056c678fd66ec712b748f4ec7320d8a5af54dee72a7596289be47",
+      "index_drug": "sunitinib",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "N-desethyl sunitinib",
+      "population": "腎癌患者採 sunitinib 4:2 療程，篩選 55 人，14 人隨機分派外用乳膏四週，次級預防先導試驗。",
+      "limits": "未提供組別濃度、採血時點或區間，摘要重複比較組文字。皮膚反應 P 值不屬於濃度比較，不能推論等效或其他尿素途徑。"
+    },
+    {
+      "pair": [
+        "azacitidine",
+        "epoetin beta"
+      ],
+      "pmid": "27229713",
+      "endpoint": "red cell transfusion independence after six cycles",
+      "locator": "abstract",
+      "source_sha256": "6c62b229cdff13dd3da24ca57f45789f9de2bb9542f0f107020a332e0edb30b9",
+      "index_drug": "azacitidine",
+      "measured_entity": "physiologic_response",
+      "population": "98 名較低風險骨髓化生不良症候群、貧血且紅血球生成刺激劑治療失效或復發者，隨機分兩組。",
+      "limits": "無 epoetin beta 單用組。不得推論交互作用、等效或對應其他 epoetin 亞型。"
+    }
+  ]
+}
