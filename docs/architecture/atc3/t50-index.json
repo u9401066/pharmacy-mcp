@@ -1,0 +1,5515 @@
+{
+  "scope": "indexed_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "d67df2acc1cb591e8ebe20007895f99dab9e7e682438a5d97c8277424bfb6a7b",
+  "capture_sha256": "c33df1c869ad9a4007dafc024d526f60cb3e23a6221b687327d0cd0b56e64621",
+  "observed": "2027-01-01",
+  "total": 313,
+  "selected": 159,
+  "actions": {
+    "check_species": 27,
+    "read_kinetics": 6,
+    "read_other": 20,
+    "recheck_source": 7,
+    "seek_original": 99
+  },
+  "records": {
+    "10657263": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Calcium",
+        "Calcium-Binding Proteins",
+        "Culture Media, Serum-Free",
+        "DNA",
+        "Ethanol",
+        "Fibroblast Growth Factors",
+        "Insulin",
+        "Mitogen-Activated Protein Kinases",
+        "Neomycin",
+        "Phosphatidylinositol 3-Kinases",
+        "Phosphoinositide-3 Kinase Inhibitors",
+        "Platelet-Derived Growth Factor",
+        "Ribosomal Protein S6 Kinases",
+        "Zinc"
+      ],
+      "qualifiers": {
+        "Calcium": [
+          "agonists",
+          "antagonists & inhibitors",
+          "metabolism",
+          "pharmacology"
+        ],
+        "Calcium-Binding Proteins": [
+          "agonists",
+          "metabolism"
+        ],
+        "DNA": [
+          "biosynthesis"
+        ],
+        "Ethanol": [
+          "agonists",
+          "antagonists & inhibitors",
+          "pharmacology"
+        ],
+        "Fibroblast Growth Factors": [
+          "pharmacology"
+        ],
+        "Insulin": [
+          "agonists",
+          "pharmacology"
+        ],
+        "Mitogen-Activated Protein Kinases": [
+          "metabolism"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Phosphatidylinositol 3-Kinases": [
+          "metabolism"
+        ],
+        "Platelet-Derived Growth Factor": [
+          "pharmacology"
+        ],
+        "Ribosomal Protein S6 Kinases": [
+          "metabolism"
+        ],
+        "Zinc": [
+          "agonists",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "10858766": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Bacitracin",
+        "Collagen",
+        "Neomycin",
+        "Polyurethanes"
+      ],
+      "qualifiers": {
+        "Bacitracin": [
+          "pharmacology"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "10888220": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adenine Nucleotides",
+        "Cyclic AMP-Dependent Protein Kinases",
+        "GTP-Binding Proteins",
+        "Guanine Nucleotides",
+        "Neomycin",
+        "Phosphatidylcholines",
+        "Phosphatidylinositol 4,5-Diphosphate",
+        "Phospholipase D",
+        "Protein Kinase C"
+      ],
+      "qualifiers": {
+        "Adenine Nucleotides": [
+          "pharmacology"
+        ],
+        "Cyclic AMP-Dependent Protein Kinases": [
+          "pharmacology"
+        ],
+        "GTP-Binding Proteins": [
+          "metabolism"
+        ],
+        "Guanine Nucleotides": [
+          "pharmacology"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Phosphatidylcholines": [
+          "metabolism"
+        ],
+        "Phosphatidylinositol 4,5-Diphosphate": [
+          "pharmacology"
+        ],
+        "Phospholipase D": [
+          "metabolism"
+        ],
+        "Protein Kinase C": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11406545": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents, Alkylating",
+        "Chlorambucil",
+        "Glucose"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents, Alkylating": [
+          "chemistry",
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "chemistry",
+          "pharmacology"
+        ],
+        "Glucose": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1167765": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anesthetics",
+        "Anti-Bacterial Agents",
+        "Antihypertensive Agents",
+        "Narcotics",
+        "Neomycin",
+        "Sympathomimetics"
+      ],
+      "qualifiers": {
+        "Anesthetics": [
+          "adverse effects"
+        ],
+        "Anti-Bacterial Agents": [
+          "adverse effects"
+        ],
+        "Antihypertensive Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Narcotics": [
+          "adverse effects"
+        ],
+        "Neomycin": [
+          "adverse effects"
+        ],
+        "Sympathomimetics": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11758001": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antidepressive Agents",
+        "Fluoxetine",
+        "Selective Serotonin Reuptake Inhibitors",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Antidepressive Agents": [
+          "toxicity"
+        ],
+        "Fluoxetine": [
+          "toxicity"
+        ],
+        "Selective Serotonin Reuptake Inhibitors": [
+          "toxicity"
+        ],
+        "Trazodone": [
+          "toxicity"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "1324680": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetates",
+        "Acetic Acid",
+        "Calcium",
+        "GTP Phosphohydrolases",
+        "Molsidomine",
+        "N-Formylmethionine Leucyl-Phenylalanine",
+        "Nitric Oxide",
+        "Superoxides",
+        "linsidomine"
+      ],
+      "qualifiers": {
+        "Acetates": [
+          "pharmacology"
+        ],
+        "Calcium": [
+          "metabolism"
+        ],
+        "GTP Phosphohydrolases": [
+          "metabolism"
+        ],
+        "Molsidomine": [
+          "analogs & derivatives",
+          "metabolism",
+          "pharmacology"
+        ],
+        "N-Formylmethionine Leucyl-Phenylalanine": [
+          "antagonists & inhibitors",
+          "pharmacology"
+        ],
+        "Superoxides": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1357129": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "261344657dce11d7f3228a6a92be1eff86300891332b35644e7a513f2e132863",
+      "substances": [
+        "Adrenergic beta-Agonists",
+        "Albuterol",
+        "Butylamines",
+        "Clozapine",
+        "Contraceptives, Oral",
+        "Flecainide",
+        "Noscapine",
+        "Omeprazole",
+        "Parasympatholytics",
+        "Salmeterol Xinafoate",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Adrenergic beta-Agonists": [
+          "adverse effects"
+        ],
+        "Albuterol": [
+          "adverse effects",
+          "analogs & derivatives"
+        ],
+        "Butylamines": [
+          "adverse effects"
+        ],
+        "Clozapine": [
+          "adverse effects"
+        ],
+        "Contraceptives, Oral": [
+          "pharmacology"
+        ],
+        "Flecainide": [
+          "adverse effects"
+        ],
+        "Noscapine": [
+          "toxicity"
+        ],
+        "Omeprazole": [
+          "adverse effects"
+        ],
+        "Parasympatholytics": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14263095": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chlorambucil",
+        "Vinblastine"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14705499": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Altretamine",
+        "Antineoplastic Agents",
+        "Benzamides",
+        "Bexarotene",
+        "Busulfan",
+        "Capecitabine",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Dacarbazine",
+        "Deoxycytidine",
+        "Etoposide",
+        "Fluorouracil",
+        "Gefitinib",
+        "Hydroxyurea",
+        "Imatinib Mesylate",
+        "Lomustine",
+        "Melphalan",
+        "Methotrexate",
+        "Piperazines",
+        "Procarbazine",
+        "Pyrimidines",
+        "Quinazolines",
+        "Temozolomide",
+        "Tetrahydronaphthalenes",
+        "Thalidomide"
+      ],
+      "qualifiers": {
+        "Altretamine": [
+          "administration & dosage"
+        ],
+        "Antineoplastic Agents": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "Busulfan": [
+          "administration & dosage"
+        ],
+        "Chlorambucil": [
+          "administration & dosage"
+        ],
+        "Cyclophosphamide": [
+          "administration & dosage"
+        ],
+        "Dacarbazine": [
+          "administration & dosage",
+          "analogs & derivatives"
+        ],
+        "Deoxycytidine": [
+          "administration & dosage",
+          "analogs & derivatives"
+        ],
+        "Etoposide": [
+          "administration & dosage"
+        ],
+        "Fluorouracil": [
+          "analogs & derivatives"
+        ],
+        "Hydroxyurea": [
+          "administration & dosage"
+        ],
+        "Lomustine": [
+          "administration & dosage"
+        ],
+        "Melphalan": [
+          "administration & dosage"
+        ],
+        "Methotrexate": [
+          "administration & dosage"
+        ],
+        "Piperazines": [
+          "administration & dosage"
+        ],
+        "Procarbazine": [
+          "administration & dosage"
+        ],
+        "Pyrimidines": [
+          "administration & dosage"
+        ],
+        "Quinazolines": [
+          "administration & dosage"
+        ],
+        "Tetrahydronaphthalenes": [
+          "administration & dosage"
+        ],
+        "Thalidomide": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "15284": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Arecoline",
+        "Dopamine",
+        "Haloperidol",
+        "Methyltyrosines",
+        "Parasympathomimetics",
+        "Phencyclidine",
+        "Pimozide",
+        "Receptors, Dopamine",
+        "Trihexyphenidyl",
+        "Tyrosine 3-Monooxygenase"
+      ],
+      "qualifiers": {
+        "Arecoline": [
+          "pharmacology"
+        ],
+        "Dopamine": [
+          "physiology"
+        ],
+        "Haloperidol": [
+          "pharmacology"
+        ],
+        "Methyltyrosines": [
+          "pharmacology"
+        ],
+        "Parasympathomimetics": [
+          "pharmacology"
+        ],
+        "Phencyclidine": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Pimozide": [
+          "pharmacology"
+        ],
+        "Receptors, Dopamine": [
+          "drug effects"
+        ],
+        "Trihexyphenidyl": [
+          "pharmacology"
+        ],
+        "Tyrosine 3-Monooxygenase": [
+          "antagonists & inhibitors"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "156337": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Cyclophosphamide",
+        "Doxorubicin",
+        "Methyltestosterone",
+        "Vincristine"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Doxorubicin": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Methyltestosterone": [
+          "therapeutic use"
+        ],
+        "Vincristine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "15651923": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adenosine Triphosphate",
+        "Estradiol",
+        "Insecticides",
+        "Oxidoreductases",
+        "Permethrin",
+        "Pyrethrins",
+        "cypermethrin"
+      ],
+      "qualifiers": {
+        "Adenosine Triphosphate": [
+          "analysis"
+        ],
+        "Estradiol": [
+          "pharmacology"
+        ],
+        "Insecticides": [
+          "toxicity"
+        ],
+        "Oxidoreductases": [
+          "metabolism"
+        ],
+        "Permethrin": [
+          "administration & dosage",
+          "toxicity"
+        ],
+        "Pyrethrins": [
+          "administration & dosage",
+          "toxicity"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1589410": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fusidic Acid",
+        "Octreotide",
+        "tauro-24,25-dihydrofusidate"
+      ],
+      "qualifiers": {
+        "Fusidic Acid": [
+          "adverse effects",
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Octreotide": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "15959996": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "fc883ccb0777a21bc3f0da326af1f511d454361ed1106d17fa795edad3f21a84",
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Bacitracin",
+        "Dihydrostreptomycin Sulfate",
+        "Neomycin",
+        "Penicillin G Procaine",
+        "Polymyxin B"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "pharmacology"
+        ],
+        "Bacitracin": [
+          "pharmacology"
+        ],
+        "Dihydrostreptomycin Sulfate": [
+          "pharmacology"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Penicillin G Procaine": [
+          "pharmacology"
+        ],
+        "Polymyxin B": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "16241870": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Blood Glucose",
+        "Fusidic Acid",
+        "Glycocholic Acid",
+        "Insulin",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Blood Glucose": [
+          "analysis",
+          "drug effects"
+        ],
+        "Fusidic Acid": [
+          "pharmacology"
+        ],
+        "Glycocholic Acid": [
+          "pharmacology"
+        ],
+        "Insulin": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "16361952": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetylcholine",
+        "Aminoglycosides",
+        "Anti-Bacterial Agents",
+        "Bungarotoxins",
+        "Chrna7 protein, human",
+        "Iodine Isotopes",
+        "Neomycin",
+        "Receptors, Nicotinic",
+        "alpha7 Nicotinic Acetylcholine Receptor",
+        "nicotinic receptor alpha4beta2"
+      ],
+      "qualifiers": {
+        "Acetylcholine": [
+          "pharmacology"
+        ],
+        "Aminoglycosides": [
+          "pharmacology"
+        ],
+        "Anti-Bacterial Agents": [
+          "pharmacology"
+        ],
+        "Bungarotoxins": [
+          "pharmacokinetics"
+        ],
+        "Iodine Isotopes": [
+          "pharmacokinetics"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Receptors, Nicotinic": [
+          "drug effects",
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "16603236": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anabolic Agents",
+        "Androgens",
+        "Nandrolone",
+        "Receptors, Androgen",
+        "Stanozolol",
+        "Testosterone"
+      ],
+      "qualifiers": {
+        "Anabolic Agents": [
+          "administration & dosage",
+          "toxicity"
+        ],
+        "Androgens": [
+          "administration & dosage",
+          "toxicity"
+        ],
+        "Nandrolone": [
+          "administration & dosage",
+          "toxicity"
+        ],
+        "Receptors, Androgen": [
+          "drug effects",
+          "metabolism"
+        ],
+        "Stanozolol": [
+          "administration & dosage",
+          "toxicity"
+        ],
+        "Testosterone": [
+          "administration & dosage",
+          "toxicity"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17953333": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "c9d0aa45a2d34bceb81373b4cc46745b8b44d07df8e07c8b841b6ad2a236040e",
+      "substances": [
+        "Androstanols",
+        "Atracurium",
+        "Cholinesterase Inhibitors",
+        "Neostigmine",
+        "Neuromuscular Nondepolarizing Agents",
+        "Rocuronium",
+        "cisatracurium"
+      ],
+      "qualifiers": {
+        "Androstanols": [
+          "administration & dosage",
+          "antagonists & inhibitors",
+          "pharmacology"
+        ],
+        "Atracurium": [
+          "administration & dosage",
+          "analogs & derivatives",
+          "antagonists & inhibitors",
+          "pharmacology"
+        ],
+        "Cholinesterase Inhibitors": [
+          "pharmacology"
+        ],
+        "Neostigmine": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Neuromuscular Nondepolarizing Agents": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "18842832": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetylcholine",
+        "Androstanols",
+        "Atracurium",
+        "Neuromuscular Blocking Agents",
+        "Nicotinic Antagonists",
+        "Pancuronium",
+        "Receptors, Nicotinic",
+        "Rocuronium",
+        "Tubocurarine",
+        "Vecuronium Bromide",
+        "cisatracurium",
+        "metocurine"
+      ],
+      "qualifiers": {
+        "Acetylcholine": [
+          "pharmacology"
+        ],
+        "Androstanols": [
+          "pharmacology"
+        ],
+        "Atracurium": [
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Neuromuscular Blocking Agents": [
+          "pharmacology"
+        ],
+        "Nicotinic Antagonists": [
+          "pharmacology"
+        ],
+        "Pancuronium": [
+          "pharmacology"
+        ],
+        "Receptors, Nicotinic": [
+          "drug effects",
+          "metabolism"
+        ],
+        "Tubocurarine": [
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Vecuronium Bromide": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "204313": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Caffeine",
+        "Chlorambucil",
+        "Cyclic AMP",
+        "Cyclic GMP",
+        "Protein Kinases"
+      ],
+      "qualifiers": {
+        "Caffeine": [
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "pharmacology"
+        ],
+        "Cyclic AMP": [
+          "metabolism"
+        ],
+        "Cyclic GMP": [
+          "metabolism"
+        ],
+        "Protein Kinases": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2087328": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amitriptyline",
+        "Antidepressive Agents, Tricyclic",
+        "Clomipramine",
+        "Morphine",
+        "Nortriptyline",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Amitriptyline": [
+          "pharmacology"
+        ],
+        "Antidepressive Agents, Tricyclic": [
+          "pharmacology"
+        ],
+        "Clomipramine": [
+          "pharmacology"
+        ],
+        "Morphine": [
+          "blood"
+        ],
+        "Nortriptyline": [
+          "pharmacology"
+        ],
+        "Trazodone": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "20877368": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Fosfomycin",
+        "Fusidic Acid"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Fosfomycin": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Fusidic Acid": [
+          "administration & dosage",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "20925646": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antibodies, Monoclonal, Murine-Derived",
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Drug Combinations",
+        "Hydroxychloroquine",
+        "Rituximab"
+      ],
+      "qualifiers": {
+        "Antibodies, Monoclonal, Murine-Derived": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Antineoplastic Agents": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Hydroxychloroquine": [
+          "pharmacology",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "21281966": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents, Alkylating",
+        "Benzamides",
+        "Chlorambucil",
+        "DNA-Activated Protein Kinase",
+        "Imatinib Mesylate",
+        "Piperazines",
+        "Protein Kinase Inhibitors",
+        "Proto-Oncogene Proteins c-abl",
+        "Pyrimidines",
+        "nilotinib"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents, Alkylating": [
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "pharmacology"
+        ],
+        "DNA-Activated Protein Kinase": [
+          "antagonists & inhibitors",
+          "metabolism"
+        ],
+        "Piperazines": [
+          "pharmacology"
+        ],
+        "Protein Kinase Inhibitors": [
+          "pharmacology"
+        ],
+        "Proto-Oncogene Proteins c-abl": [
+          "metabolism"
+        ],
+        "Pyrimidines": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "21343445": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amikacin",
+        "Fusidic Acid",
+        "Tobramycin"
+      ],
+      "qualifiers": {
+        "Amikacin": [
+          "pharmacology"
+        ],
+        "Fusidic Acid": [
+          "pharmacology"
+        ],
+        "Tobramycin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "21454842": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antibodies, Monoclonal",
+        "Antibodies, Monoclonal, Humanized",
+        "Antineoplastic Agents",
+        "Bone Density Conservation Agents",
+        "Denosumab",
+        "Diphosphonates",
+        "Imidazoles",
+        "RANK Ligand",
+        "Zoledronic Acid"
+      ],
+      "qualifiers": {
+        "Antibodies, Monoclonal": [
+          "adverse effects"
+        ],
+        "Antineoplastic Agents": [
+          "adverse effects"
+        ],
+        "Bone Density Conservation Agents": [
+          "adverse effects"
+        ],
+        "Diphosphonates": [
+          "adverse effects"
+        ],
+        "Imidazoles": [
+          "adverse effects"
+        ],
+        "RANK Ligand": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "22102891": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Angiogenesis Inhibitors",
+        "Antimetabolites, Antineoplastic",
+        "Antitussive Agents",
+        "Caspase 3",
+        "Deoxycytidine",
+        "Gemcitabine",
+        "Noscapine",
+        "VEGFA protein, human",
+        "Vascular Endothelial Growth Factor A"
+      ],
+      "qualifiers": {
+        "Angiogenesis Inhibitors": [
+          "pharmacology"
+        ],
+        "Antimetabolites, Antineoplastic": [
+          "pharmacology"
+        ],
+        "Antitussive Agents": [
+          "pharmacology"
+        ],
+        "Caspase 3": [
+          "metabolism"
+        ],
+        "Deoxycytidine": [
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Noscapine": [
+          "pharmacology"
+        ],
+        "Vascular Endothelial Growth Factor A": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "22251024": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cyclohexanols",
+        "Cytochrome P-450 CYP2D6 Inhibitors",
+        "Fluoxetine",
+        "Paroxetine",
+        "Selective Serotonin Reuptake Inhibitors",
+        "Trazodone",
+        "Venlafaxine Hydrochloride"
+      ],
+      "qualifiers": {
+        "Cyclohexanols": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Fluoxetine": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Paroxetine": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Selective Serotonin Reuptake Inhibitors": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Trazodone": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "22777275": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Benzodiazepines",
+        "Histamine Antagonists",
+        "Indenes",
+        "Pyridines",
+        "Trazodone",
+        "Zolpidem",
+        "ramelteon"
+      ],
+      "qualifiers": {
+        "Benzodiazepines": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Histamine Antagonists": [
+          "therapeutic use"
+        ],
+        "Indenes": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Pyridines": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Trazodone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "234181": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amantadine",
+        "Aromatic Amino Acid Decarboxylase Inhibitors",
+        "Benserazide",
+        "Carbon Radioisotopes",
+        "Dopamine",
+        "Enzyme Inhibitors",
+        "Histamine H1 Antagonists",
+        "Levodopa",
+        "Parasympatholytics",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Amantadine": [
+          "pharmacology"
+        ],
+        "Benserazide": [
+          "therapeutic use"
+        ],
+        "Dopamine": [
+          "metabolism"
+        ],
+        "Enzyme Inhibitors": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Histamine H1 Antagonists": [
+          "therapeutic use"
+        ],
+        "Levodopa": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Parasympatholytics": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2386487": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "1,2-diacylglycerol",
+        "Alkaloids",
+        "Carbazoles",
+        "Diglycerides",
+        "Glycerides",
+        "Indole Alkaloids",
+        "Neomycin",
+        "Phosphatidic Acids",
+        "Phosphatidylcholines",
+        "Propranolol",
+        "Protein Kinase C",
+        "Sphingosine",
+        "Staurosporine",
+        "Tetradecanoylphorbol Acetate",
+        "Thrombin",
+        "staurosporine aglycone"
+      ],
+      "qualifiers": {
+        "Alkaloids": [
+          "pharmacology"
+        ],
+        "Carbazoles": [
+          "pharmacology"
+        ],
+        "Diglycerides": [
+          "blood"
+        ],
+        "Glycerides": [
+          "blood"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Phosphatidic Acids": [
+          "blood"
+        ],
+        "Phosphatidylcholines": [
+          "blood"
+        ],
+        "Propranolol": [
+          "pharmacology"
+        ],
+        "Protein Kinase C": [
+          "antagonists & inhibitors"
+        ],
+        "Sphingosine": [
+          "pharmacology"
+        ],
+        "Tetradecanoylphorbol Acetate": [
+          "pharmacology"
+        ],
+        "Thrombin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "24055771": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amyloid beta-Peptides",
+        "Cytochromes c",
+        "Dantrolene",
+        "Folic Acid",
+        "Hydrazones",
+        "Memantine",
+        "Neuroprotective Agents",
+        "Peptide Fragments",
+        "Reactive Oxygen Species",
+        "amyloid beta-protein (25-35)",
+        "carbonyl 3-chlorophenylhydrazone"
+      ],
+      "qualifiers": {
+        "Amyloid beta-Peptides": [
+          "adverse effects"
+        ],
+        "Cytochromes c": [
+          "metabolism"
+        ],
+        "Dantrolene": [
+          "pharmacology"
+        ],
+        "Folic Acid": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Hydrazones": [
+          "pharmacology"
+        ],
+        "Memantine": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Neuroprotective Agents": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Peptide Fragments": [
+          "adverse effects"
+        ],
+        "Reactive Oxygen Species": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "25108628": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Berberine",
+        "Fusidic Acid"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "pharmacology"
+        ],
+        "Berberine": [
+          "pharmacology"
+        ],
+        "Fusidic Acid": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2538463": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Calcium-Binding Proteins",
+        "Gelsolin",
+        "Magnesium",
+        "Membrane Lipids",
+        "Micelles",
+        "Microfilament Proteins",
+        "Neomycin",
+        "Octoxynol",
+        "Phosphatidylcholines",
+        "Phosphatidylinositols",
+        "Polyethylene Glycols",
+        "Suspensions"
+      ],
+      "qualifiers": {
+        "Calcium-Binding Proteins": [
+          "antagonists & inhibitors"
+        ],
+        "Membrane Lipids": [
+          "pharmacology"
+        ],
+        "Microfilament Proteins": [
+          "antagonists & inhibitors"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Phosphatidylcholines": [
+          "pharmacology"
+        ],
+        "Phosphatidylinositols": [
+          "metabolism",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "26924593": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Abiraterone Acetate",
+        "Androgen Antagonists",
+        "Antineoplastic Agents",
+        "Benzamides",
+        "Denosumab",
+        "Nitriles",
+        "Phenylthiohydantoin",
+        "Radioisotopes",
+        "Radium",
+        "enzalutamide",
+        "radium Ra 223 dichloride"
+      ],
+      "qualifiers": {
+        "Abiraterone Acetate": [
+          "adverse effects"
+        ],
+        "Androgen Antagonists": [
+          "adverse effects"
+        ],
+        "Antineoplastic Agents": [
+          "adverse effects"
+        ],
+        "Denosumab": [
+          "adverse effects"
+        ],
+        "Phenylthiohydantoin": [
+          "adverse effects",
+          "analogs & derivatives"
+        ],
+        "Radioisotopes": [
+          "adverse effects"
+        ],
+        "Radium": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2728713": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": "d2a5ed19f0becab53777ed82e585d07e06bb04e7d8c23515f1f9634a6981987d",
+      "substances": [
+        "Antidepressive Agents",
+        "Culture Media",
+        "Imipramine",
+        "Serotonin",
+        "Serotonin Antagonists",
+        "Trazodone",
+        "Tritium"
+      ],
+      "qualifiers": {
+        "Antidepressive Agents": [
+          "therapeutic use"
+        ],
+        "Imipramine": [
+          "pharmacology"
+        ],
+        "Serotonin": [
+          "blood"
+        ],
+        "Trazodone": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2743706": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cholestyramine Resin",
+        "Lorazepam",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Cholestyramine Resin": [
+          "pharmacology"
+        ],
+        "Lorazepam": [
+          "administration & dosage",
+          "blood",
+          "pharmacokinetics"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2885890": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amantadine",
+        "Antipsychotic Agents",
+        "Benztropine",
+        "Trihexyphenidyl",
+        "Tropanes"
+      ],
+      "qualifiers": {
+        "Amantadine": [
+          "pharmacology"
+        ],
+        "Antipsychotic Agents": [
+          "blood"
+        ],
+        "Benztropine": [
+          "pharmacology"
+        ],
+        "Trihexyphenidyl": [
+          "pharmacology"
+        ],
+        "Tropanes": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "29763981": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amoxicillin",
+        "Anti-Bacterial Agents",
+        "Drug Combinations",
+        "Neomycin",
+        "Oils, Volatile",
+        "Plant Oils"
+      ],
+      "qualifiers": {
+        "Amoxicillin": [
+          "pharmacology"
+        ],
+        "Anti-Bacterial Agents": [
+          "pharmacology"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Oils, Volatile": [
+          "pharmacology"
+        ],
+        "Plant Oils": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3130759": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Lithium",
+        "Lithium Carbonate",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Lithium": [
+          "adverse effects"
+        ],
+        "Trihexyphenidyl": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "31307981": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Aminoglycosides",
+        "Anti-Bacterial Agents",
+        "Colistin",
+        "Drug Combinations",
+        "Fluoroquinolones",
+        "Fusidic Acid",
+        "Glycopeptides",
+        "Lincosamides",
+        "Macrolides",
+        "beta-Lactamases",
+        "beta-Lactams",
+        "beta-lactamase NDM-1"
+      ],
+      "qualifiers": {
+        "Aminoglycosides": [
+          "pharmacology"
+        ],
+        "Anti-Bacterial Agents": [
+          "pharmacology"
+        ],
+        "Colistin": [
+          "pharmacology"
+        ],
+        "Fluoroquinolones": [
+          "pharmacology"
+        ],
+        "Fusidic Acid": [
+          "pharmacology"
+        ],
+        "Glycopeptides": [
+          "pharmacology"
+        ],
+        "Lincosamides": [
+          "pharmacology"
+        ],
+        "Macrolides": [
+          "pharmacology"
+        ],
+        "beta-Lactamases": [
+          "genetics",
+          "metabolism"
+        ],
+        "beta-Lactams": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3145473": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "386327cdf614662b55bb1fa855ee6a5cd9e964a17ecee3d316bd0d39fd1ea774",
+      "substances": [
+        "Anti-Anxiety Agents",
+        "Benzamides",
+        "Benzodiazepines",
+        "Buprenorphine",
+        "Clomipramine",
+        "Morphine",
+        "Naproxen",
+        "Nordazepam",
+        "Trazodone",
+        "chlordesmethyldiazepam",
+        "clebopride"
+      ],
+      "qualifiers": {
+        "Benzamides": [
+          "administration & dosage"
+        ],
+        "Buprenorphine": [
+          "administration & dosage"
+        ],
+        "Clomipramine": [
+          "administration & dosage"
+        ],
+        "Morphine": [
+          "administration & dosage"
+        ],
+        "Naproxen": [
+          "administration & dosage"
+        ],
+        "Nordazepam": [
+          "administration & dosage",
+          "analogs & derivatives"
+        ],
+        "Trazodone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "31808613": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antidepressive Agents, Second-Generation",
+        "Atomoxetine Hydrochloride",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Antidepressive Agents, Second-Generation": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ],
+        "Atomoxetine Hydrochloride": [
+          "pharmacology"
+        ],
+        "Trazodone": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3237526": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "f22d5bd653078c54a5f81e5e419894557c2c4a163f0e0c342b3d4c6697de2df4",
+      "substances": [
+        "Dyphylline",
+        "Erythromycin",
+        "Lincomycin",
+        "Rifampin",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Dyphylline": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ],
+        "Erythromycin": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ],
+        "Lincomycin": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ],
+        "Rifampin": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ],
+        "Theophylline": [
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "34858389": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Denosumab",
+        "Immune Checkpoint Inhibitors",
+        "Zoledronic Acid"
+      ],
+      "qualifiers": {
+        "Denosumab": [
+          "therapeutic use"
+        ],
+        "Immune Checkpoint Inhibitors": [
+          "therapeutic use"
+        ],
+        "Zoledronic Acid": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "36256989": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Escitalopram",
+        "Oxycodone"
+      ],
+      "qualifiers": {
+        "Oxycodone": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "371099": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "c252e7b7964aeceed832067bb43b0a06dd62871b5e75d3675e99aab7951a0793",
+      "substances": [
+        "Diazepam",
+        "Drug Combinations",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Diazepam": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "37115687": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "7fd258fd303d947cb8b648a9fa9b487cef738dc90d317ec0777007a038111343",
+      "substances": [
+        "Clozapine",
+        "Piperidines",
+        "Trazodone",
+        "Urea",
+        "pimavanserin"
+      ],
+      "qualifiers": {
+        "Clozapine": [
+          "therapeutic use"
+        ],
+        "Trazodone": [
+          "therapeutic use"
+        ],
+        "Urea": [
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "376211": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Imipramine",
+        "Norepinephrine",
+        "Piperazines",
+        "Placebos",
+        "Trazodone",
+        "Tyramine"
+      ],
+      "qualifiers": {
+        "Imipramine": [
+          "adverse effects",
+          "pharmacology"
+        ],
+        "Norepinephrine": [
+          "adverse effects",
+          "pharmacology"
+        ],
+        "Piperazines": [
+          "pharmacology"
+        ],
+        "Trazodone": [
+          "adverse effects",
+          "pharmacology"
+        ],
+        "Tyramine": [
+          "adverse effects",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "39633214": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Liposomes",
+        "Organoplatinum Compounds",
+        "Oxaliplatin",
+        "Polyethylene Glycols",
+        "Prodrugs"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Organoplatinum Compounds": [
+          "chemistry",
+          "pharmacology"
+        ],
+        "Oxaliplatin": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Polyethylene Glycols": [
+          "chemistry"
+        ],
+        "Prodrugs": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "40034012": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Nitroreductases",
+        "Photosensitizing Agents"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "chemistry",
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Nitroreductases": [
+          "metabolism"
+        ],
+        "Photosensitizing Agents": [
+          "chemistry",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "40069528": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Oxaliplatin",
+        "Prodrugs",
+        "Serum Albumin, Bovine"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "administration & dosage",
+          "chemistry"
+        ],
+        "Oxaliplatin": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Prodrugs": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Serum Albumin, Bovine": [
+          "administration & dosage",
+          "chemistry"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4022797": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "170b64c31b6a26de2fd1b8a9845f27679c0d721b6d5c8d76d05286d55b0211c6",
+      "substances": [
+        "Aminophylline",
+        "Dyphylline",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Aminophylline": [
+          "therapeutic use"
+        ],
+        "Dyphylline": [
+          "therapeutic use"
+        ],
+        "Theophylline": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "40931690": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Antineoplastic Agents, Alkylating",
+        "Chlorambucil",
+        "Nitric Oxide"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "chemistry",
+          "pharmacology"
+        ],
+        "Antineoplastic Agents, Alkylating": [
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "chemistry",
+          "pharmacology"
+        ],
+        "Nitric Oxide": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4098518": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "54541eccda154d550859481601d6b5e6c05024fa103baf22e3bb4994e5b8fa1b",
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Dactinomycin",
+        "Methotrexate"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Dactinomycin": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4138871": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Atropine",
+        "Betamethasone",
+        "Dexamethasone",
+        "Fusidic Acid",
+        "Gentamicins",
+        "Glucocorticoids",
+        "Methicillin",
+        "Prednisolone"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Atropine": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Betamethasone": [
+          "therapeutic use"
+        ],
+        "Dexamethasone": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Fusidic Acid": [
+          "therapeutic use"
+        ],
+        "Gentamicins": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Glucocorticoids": [
+          "therapeutic use"
+        ],
+        "Methicillin": [
+          "therapeutic use"
+        ],
+        "Prednisolone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "41498884": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Citalopram",
+        "Escitalopram",
+        "Flavonoids",
+        "Kaempferols",
+        "Quercetin",
+        "Selective Serotonin Reuptake Inhibitors",
+        "kaempferol"
+      ],
+      "qualifiers": {
+        "Citalopram": [
+          "metabolism",
+          "pharmacokinetics"
+        ],
+        "Escitalopram": [
+          "metabolism",
+          "pharmacokinetics"
+        ],
+        "Flavonoids": [
+          "pharmacology"
+        ],
+        "Kaempferols": [
+          "pharmacology"
+        ],
+        "Quercetin": [
+          "pharmacology"
+        ],
+        "Selective Serotonin Reuptake Inhibitors": [
+          "metabolism",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4166175": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "a575e37590fbfa5f8e2087c69b295d9666d0aa913bfdab3650800302c6644e17",
+      "substances": [
+        "Antibiotics, Antineoplastic",
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Dactinomycin",
+        "Melphalan",
+        "Methotrexate",
+        "Olivomycins"
+      ],
+      "qualifiers": {
+        "Antibiotics, Antineoplastic": [
+          "therapeutic use"
+        ],
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Dactinomycin": [
+          "therapeutic use"
+        ],
+        "Melphalan": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ],
+        "Olivomycins": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4167441": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "799a8f14bd855459cac487fc50694473bde56bb48092147aac779bee575bcadb",
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Bacitracin",
+        "Dihydrostreptomycin Sulfate",
+        "Kanamycin",
+        "Neomycin",
+        "Paromomycin",
+        "Penicillins",
+        "Polymyxins",
+        "Streptomycin",
+        "Tetracycline",
+        "Viomycin"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "pharmacology"
+        ],
+        "Bacitracin": [
+          "pharmacology"
+        ],
+        "Dihydrostreptomycin Sulfate": [
+          "pharmacology"
+        ],
+        "Kanamycin": [
+          "pharmacology"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Paromomycin": [
+          "pharmacology"
+        ],
+        "Penicillins": [
+          "pharmacology"
+        ],
+        "Polymyxins": [
+          "pharmacology"
+        ],
+        "Streptomycin": [
+          "pharmacology"
+        ],
+        "Tetracycline": [
+          "pharmacology"
+        ],
+        "Viomycin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4171820": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Neomycin",
+        "Streptomycin"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "adverse effects"
+        ],
+        "Streptomycin": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4184560": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Bacitracin",
+        "Emulsions",
+        "Neomycin",
+        "Ointments",
+        "Surface-Active Agents"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4192450": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "89f0d19c62a8f78f60d35693d667535635df5cf8d43741ea552700e1d398b06f",
+      "substances": [
+        "Aminosalicylic Acids",
+        "Anti-Bacterial Agents",
+        "Cephaloridine",
+        "Chloramphenicol",
+        "Chlortetracycline",
+        "Dihydrostreptomycin Sulfate",
+        "Erythromycin",
+        "Erythromycin Ethylsuccinate",
+        "Kanamycin",
+        "Neomycin",
+        "Oleandomycin",
+        "Oxytetracycline",
+        "Penicillins",
+        "Polymyxins",
+        "Streptomycin",
+        "Tetracycline"
+      ],
+      "qualifiers": {
+        "Aminosalicylic Acids": [
+          "pharmacology"
+        ],
+        "Anti-Bacterial Agents": [
+          "pharmacology"
+        ],
+        "Cephaloridine": [
+          "pharmacology"
+        ],
+        "Chloramphenicol": [
+          "pharmacology"
+        ],
+        "Chlortetracycline": [
+          "pharmacology"
+        ],
+        "Dihydrostreptomycin Sulfate": [
+          "pharmacology"
+        ],
+        "Erythromycin": [
+          "pharmacology"
+        ],
+        "Erythromycin Ethylsuccinate": [
+          "administration & dosage"
+        ],
+        "Kanamycin": [
+          "pharmacology"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Oleandomycin": [
+          "pharmacology"
+        ],
+        "Oxytetracycline": [
+          "pharmacology"
+        ],
+        "Penicillins": [
+          "pharmacology"
+        ],
+        "Polymyxins": [
+          "pharmacology"
+        ],
+        "Streptomycin": [
+          "pharmacology"
+        ],
+        "Tetracycline": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4240359": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Alkaline Phosphatase",
+        "Blood Proteins",
+        "Calcium",
+        "Diethylstilbestrol",
+        "Lactates",
+        "Methyltestosterone",
+        "Phosphorus",
+        "Urea",
+        "Vitamin D"
+      ],
+      "qualifiers": {
+        "Alkaline Phosphatase": [
+          "blood"
+        ],
+        "Blood Proteins": [
+          "analysis"
+        ],
+        "Calcium": [
+          "blood",
+          "therapeutic use",
+          "urine"
+        ],
+        "Diethylstilbestrol": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Lactates": [
+          "therapeutic use"
+        ],
+        "Methyltestosterone": [
+          "therapeutic use"
+        ],
+        "Phosphorus": [
+          "blood"
+        ],
+        "Urea": [
+          "blood"
+        ],
+        "Vitamin D": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4253629": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "9af80c241a818579a109f0635517b2f79ec327e991a5f3abfb551ba436115078",
+      "substances": [
+        "Anti-Infective Agents, Local",
+        "Anti-Inflammatory Agents",
+        "Antifungal Agents",
+        "Hydrocortisone",
+        "Natamycin",
+        "Neomycin",
+        "Ointments"
+      ],
+      "qualifiers": {
+        "Anti-Infective Agents, Local": [
+          "administration & dosage"
+        ],
+        "Anti-Inflammatory Agents": [
+          "administration & dosage"
+        ],
+        "Antifungal Agents": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4269262": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "18214442ad572d612d9b2b10c06486e2f8649d0283690c072d03ce21a135b5ca",
+      "substances": [
+        "Adrenal Cortex Hormones",
+        "Anti-Bacterial Agents",
+        "Antineoplastic Agents",
+        "Chloramphenicol",
+        "Contraceptives, Oral",
+        "Dermatologic Agents",
+        "Neomycin",
+        "Penicillins",
+        "Tetracycline"
+      ],
+      "qualifiers": {
+        "Adrenal Cortex Hormones": [
+          "pharmacology"
+        ],
+        "Anti-Bacterial Agents": [
+          "adverse effects"
+        ],
+        "Antineoplastic Agents": [
+          "pharmacology"
+        ],
+        "Chloramphenicol": [
+          "adverse effects"
+        ],
+        "Contraceptives, Oral": [
+          "adverse effects",
+          "pharmacology"
+        ],
+        "Neomycin": [
+          "adverse effects"
+        ],
+        "Penicillins": [
+          "metabolism",
+          "pharmacology"
+        ],
+        "Tetracycline": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4297613": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Infective Agents, Local",
+        "Bacitracin",
+        "Neomycin",
+        "Polymyxins"
+      ],
+      "qualifiers": {
+        "Anti-Infective Agents, Local": [
+          "therapeutic use"
+        ],
+        "Bacitracin": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "administration & dosage"
+        ],
+        "Polymyxins": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4298530": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "2b5507ea035cb0de6f3721ceb9db9a1538f684ecbc8a6f29f48e45dd340e92bc",
+      "substances": [
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Dactinomycin",
+        "Methotrexate"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Dactinomycin": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4300770": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Ampicillin",
+        "Anti-Bacterial Agents",
+        "Cephalosporins",
+        "Cloxacillin",
+        "Colistin",
+        "Lincomycin",
+        "Nafcillin",
+        "Neomycin",
+        "Oxacillin",
+        "Penicillins",
+        "Polymyxins",
+        "Sulfamethoxazole",
+        "Tetracycline"
+      ],
+      "qualifiers": {
+        "Ampicillin": [
+          "therapeutic use"
+        ],
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Cephalosporins": [
+          "therapeutic use"
+        ],
+        "Cloxacillin": [
+          "therapeutic use"
+        ],
+        "Colistin": [
+          "therapeutic use"
+        ],
+        "Lincomycin": [
+          "therapeutic use"
+        ],
+        "Nafcillin": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Oxacillin": [
+          "therapeutic use"
+        ],
+        "Penicillins": [
+          "therapeutic use"
+        ],
+        "Polymyxins": [
+          "therapeutic use"
+        ],
+        "Sulfamethoxazole": [
+          "therapeutic use"
+        ],
+        "Tetracycline": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4311884": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Chorionic Gonadotropin",
+        "Dactinomycin",
+        "Luteinizing Hormone",
+        "Methotrexate"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Chorionic Gonadotropin": [
+          "blood"
+        ],
+        "Dactinomycin": [
+          "therapeutic use"
+        ],
+        "Luteinizing Hormone": [
+          "blood"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4316174": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dexamethasone",
+        "Neomycin",
+        "Polymyxins"
+      ],
+      "qualifiers": {
+        "Dexamethasone": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Polymyxins": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4320034": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Antineoplastic Agents",
+        "Bacitracin",
+        "Gentamicins",
+        "Neomycin",
+        "Nystatin",
+        "Polymyxins"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Antineoplastic Agents": [
+          "adverse effects"
+        ],
+        "Bacitracin": [
+          "therapeutic use"
+        ],
+        "Gentamicins": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Nystatin": [
+          "therapeutic use"
+        ],
+        "Polymyxins": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4398304": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "39e9fb434afa9d31ee67737b19c53f48b1324a82918654eacef0f021be2d85b7",
+      "substances": [
+        "Betamethasone",
+        "Endotoxins",
+        "Glucocorticoids",
+        "Hydrocortisone",
+        "Neomycin",
+        "Penicillins",
+        "Placebos"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "therapeutic use"
+        ],
+        "Glucocorticoids": [
+          "therapeutic use"
+        ],
+        "Hydrocortisone": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Penicillins": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4403291": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "2b21cb66747615a8aa9f3b3a1d0f1a3e1e2e666d273846dd3e9d3534b01fb163",
+      "substances": [
+        "Antiparkinson Agents",
+        "Chlorpromazine",
+        "Fluphenazine",
+        "Haloperidol",
+        "Methotrimeprazine",
+        "Phenothiazines",
+        "Promazine",
+        "Reserpine",
+        "Tranquilizing Agents",
+        "Trifluoperazine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Antiparkinson Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Chlorpromazine": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Fluphenazine": [
+          "adverse effects"
+        ],
+        "Haloperidol": [
+          "adverse effects"
+        ],
+        "Methotrimeprazine": [
+          "therapeutic use"
+        ],
+        "Phenothiazines": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Promazine": [
+          "adverse effects"
+        ],
+        "Reserpine": [
+          "adverse effects"
+        ],
+        "Tranquilizing Agents": [
+          "adverse effects"
+        ],
+        "Trifluoperazine": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4464690": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "58822e65c78a5408c790c2458d61fcc225a3e1d3900a59e8c0ed82de2eee9682",
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Anticoagulants",
+        "Chloramphenicol",
+        "Griseofulvin",
+        "Neomycin",
+        "Sulfonamides",
+        "Tetracycline"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "adverse effects"
+        ],
+        "Chloramphenicol": [
+          "adverse effects"
+        ],
+        "Griseofulvin": [
+          "adverse effects"
+        ],
+        "Neomycin": [
+          "adverse effects"
+        ],
+        "Sulfonamides": [
+          "adverse effects"
+        ],
+        "Tetracycline": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4570387": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dihydroxyphenylalanine",
+        "Methyldopa",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Dihydroxyphenylalanine": [
+          "administration & dosage",
+          "cerebrospinal fluid",
+          "therapeutic use"
+        ],
+        "Methyldopa": [
+          "administration & dosage",
+          "cerebrospinal fluid",
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4647016": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "79be492121d524ebfd90f4d88f49e42e169fad79d4c54096c86f8c428a406250",
+      "substances": [
+        "Carmustine",
+        "Chlorambucil",
+        "Cyclohexanes",
+        "Nitrosourea Compounds",
+        "Prednisone",
+        "Procarbazine",
+        "Vinblastine",
+        "Vincristine"
+      ],
+      "qualifiers": {
+        "Carmustine": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclohexanes": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Nitrosourea Compounds": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Prednisone": [
+          "therapeutic use"
+        ],
+        "Procarbazine": [
+          "therapeutic use"
+        ],
+        "Vinblastine": [
+          "therapeutic use"
+        ],
+        "Vincristine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4649621": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "74de69ea26b49ea19715117e5e27ea5ecee8ae452a0afed95d9a17d4ccb04bd8",
+      "substances": [
+        "Anticoagulants",
+        "Chloramphenicol",
+        "Coumarins",
+        "Glucagon",
+        "Neomycin",
+        "Phenylbutazone",
+        "Quinidine",
+        "Vitamin K"
+      ],
+      "qualifiers": {
+        "Anticoagulants": [
+          "adverse effects",
+          "blood"
+        ],
+        "Chloramphenicol": [
+          "blood"
+        ],
+        "Coumarins": [
+          "blood"
+        ],
+        "Glucagon": [
+          "blood"
+        ],
+        "Neomycin": [
+          "blood"
+        ],
+        "Phenylbutazone": [
+          "blood"
+        ],
+        "Quinidine": [
+          "blood"
+        ],
+        "Vitamin K": [
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4672049": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "c2b00f4f145ace8167df41a749f7d725c6f4c1aa4a4547c8dd6eba3d37022bba",
+      "substances": [
+        "Amantadine",
+        "Antiparkinson Agents",
+        "Dihydroxyphenylalanine",
+        "Drug Combinations",
+        "Placebos",
+        "Thiothixene",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Amantadine": [
+          "therapeutic use"
+        ],
+        "Antiparkinson Agents": [
+          "therapeutic use"
+        ],
+        "Dihydroxyphenylalanine": [
+          "therapeutic use"
+        ],
+        "Thiothixene": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4727750": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amino Acids",
+        "Ammonia",
+        "Aspartate Aminotransferases",
+        "Bilirubin",
+        "Neomycin",
+        "Nitrogen",
+        "Serum Albumin",
+        "Urea"
+      ],
+      "qualifiers": {
+        "Amino Acids": [
+          "administration & dosage",
+          "blood"
+        ],
+        "Ammonia": [
+          "blood"
+        ],
+        "Aspartate Aminotransferases": [
+          "blood"
+        ],
+        "Bilirubin": [
+          "blood"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Nitrogen": [
+          "blood"
+        ],
+        "Serum Albumin": [
+          "metabolism"
+        ],
+        "Urea": [
+          "administration & dosage",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4736493": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Aromatic Amino Acid Decarboxylase Inhibitors",
+        "Benztropine",
+        "Carbidopa",
+        "Dihydroxyphenylalanine",
+        "Dopamine",
+        "Pyridoxine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Benztropine": [
+          "therapeutic use"
+        ],
+        "Carbidopa": [
+          "therapeutic use"
+        ],
+        "Dihydroxyphenylalanine": [
+          "cerebrospinal fluid",
+          "therapeutic use",
+          "urine"
+        ],
+        "Dopamine": [
+          "cerebrospinal fluid",
+          "urine"
+        ],
+        "Pyridoxine": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4769122": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "f34a6c1c8842572c1f29c6d12a8a8035a80099eb671a4d907ee73797c04e6f0f",
+      "substances": [
+        "Drug Combinations",
+        "Ephedrine",
+        "Parasympatholytics",
+        "Phenethylamines",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Ephedrine": [
+          "antagonists & inhibitors"
+        ],
+        "Parasympatholytics": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Phenethylamines": [
+          "pharmacology"
+        ],
+        "Trihexyphenidyl": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4772727": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dihydroxyphenylalanine",
+        "Parasympatholytics",
+        "Placebos",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Dihydroxyphenylalanine": [
+          "therapeutic use"
+        ],
+        "Parasympatholytics": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4894615": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anilides",
+        "Bacitracin",
+        "Neomycin",
+        "Nystatin",
+        "Sulfathiazoles"
+      ],
+      "qualifiers": {
+        "Anilides": [
+          "administration & dosage"
+        ],
+        "Bacitracin": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "administration & dosage"
+        ],
+        "Nystatin": [
+          "administration & dosage"
+        ],
+        "Sulfathiazoles": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4911777": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fusidic Acid",
+        "Methicillin"
+      ],
+      "qualifiers": {
+        "Fusidic Acid": [
+          "administration & dosage"
+        ],
+        "Methicillin": [
+          "administration & dosage",
+          "antagonists & inhibitors"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4968017": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "753219672dd28b75536b769ca4180930e06ac58133a5e987b60f0ca042d7e4a4",
+      "substances": [
+        "Antibiotics, Antineoplastic",
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Hydrazines",
+        "Mercaptopurine",
+        "Methotrexate",
+        "Thiotepa",
+        "Vinblastine"
+      ],
+      "qualifiers": {
+        "Antibiotics, Antineoplastic": [
+          "therapeutic use"
+        ],
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Hydrazines": [
+          "therapeutic use"
+        ],
+        "Mercaptopurine": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ],
+        "Thiotepa": [
+          "therapeutic use"
+        ],
+        "Vinblastine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4971154": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "5c918a3f9efde2b7a8c32669b063a38b1be77eeaf8e30ba6fd3940522f7b6e80",
+      "substances": [
+        "Neomycin",
+        "Solutions",
+        "Streptomycin",
+        "Turpentine"
+      ],
+      "qualifiers": {
+        "Neomycin": [
+          "toxicity"
+        ],
+        "Streptomycin": [
+          "administration & dosage",
+          "toxicity"
+        ],
+        "Turpentine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4983979": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Neomycin",
+        "Sulfathiazoles"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Sulfathiazoles": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4995299": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "25385cadd140ac0aa46b3a6b7d57e61a72f029e7a5cf4fcfe36ba60b7383621d",
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Dactinomycin",
+        "Fluorouracil",
+        "Methotrexate",
+        "Nitrogen Mustard Compounds",
+        "Thiotepa"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Dactinomycin": [
+          "therapeutic use"
+        ],
+        "Fluorouracil": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ],
+        "Nitrogen Mustard Compounds": [
+          "therapeutic use"
+        ],
+        "Thiotepa": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5041510": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amitriptyline",
+        "Barbiturates",
+        "Chlorpromazine",
+        "Monoamine Oxidase Inhibitors",
+        "Phenelzine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Amitriptyline": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Barbiturates": [
+          "adverse effects"
+        ],
+        "Chlorpromazine": [
+          "adverse effects"
+        ],
+        "Monoamine Oxidase Inhibitors": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Phenelzine": [
+          "adverse effects"
+        ],
+        "Trihexyphenidyl": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5041721": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "2fe01fa7eed8cab2d63d27e50abc11efbc59b9d6aed5cf53236bde15111e1b74",
+      "substances": [
+        "Adrenal Cortex Hormones",
+        "Azathioprine",
+        "Chlorambucil",
+        "Drug Combinations",
+        "Immunosuppressive Agents"
+      ],
+      "qualifiers": {
+        "Adrenal Cortex Hormones": [
+          "administration & dosage"
+        ],
+        "Azathioprine": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Immunosuppressive Agents": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5060309": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "6d93f503f740ee9df1f3b864c6d5a94475bf42cb3275b12e6ed335be241ae686",
+      "substances": [
+        "Neomycin",
+        "Sulfonamides"
+      ],
+      "qualifiers": {
+        "Neomycin": [
+          "administration & dosage"
+        ],
+        "Sulfonamides": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5066641": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fluorouracil",
+        "Methyltestosterone"
+      ],
+      "qualifiers": {
+        "Fluorouracil": [
+          "therapeutic use"
+        ],
+        "Methyltestosterone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5079227": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Desipramine",
+        "Procyclidine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Desipramine": [
+          "administration & dosage",
+          "blood"
+        ],
+        "Procyclidine": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5103322": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "2e174e7a7e0c2d4fce0e601245d9a02745859194ccddc4b33c60ba2b8bc27579",
+      "substances": [
+        "Methyltestosterone",
+        "Secologanin Tryptamine Alkaloids",
+        "Strychnine",
+        "Testosterone"
+      ],
+      "qualifiers": {
+        "Methyltestosterone": [
+          "administration & dosage"
+        ],
+        "Secologanin Tryptamine Alkaloids": [
+          "administration & dosage"
+        ],
+        "Strychnine": [
+          "administration & dosage"
+        ],
+        "Testosterone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5110789": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "c7b47a910da4453ed3990984d59fcf7a0aeddd7c362a78f42c959479d8f81d39",
+      "substances": [
+        "Dihydroxyphenylalanine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Dihydroxyphenylalanine": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5111103": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "22556da0782a2b8c436552c33d006b08175b1bfdbf5737c550e2fbb3978a4708",
+      "substances": [
+        "Chlortetracycline",
+        "Dietary Proteins",
+        "Fructose",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Chlortetracycline": [
+          "therapeutic use"
+        ],
+        "Fructose": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5126166": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "d0c18b4fe0ca90ca90a862c0dc90a5a5703b318d9920cf57f16658399ba14798",
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Fluorouracil",
+        "Hydrazines",
+        "Mechlorethamine",
+        "Methotrexate",
+        "Vinblastine"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "administration & dosage"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Fluorouracil": [
+          "therapeutic use"
+        ],
+        "Hydrazines": [
+          "therapeutic use"
+        ],
+        "Mechlorethamine": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ],
+        "Vinblastine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5126248": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Endotoxins",
+        "Gentamicins",
+        "Neomycin",
+        "Nystatin",
+        "Penicillins",
+        "Sulfadiazine"
+      ],
+      "qualifiers": {
+        "Endotoxins": [
+          "pharmacology"
+        ],
+        "Gentamicins": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Nystatin": [
+          "therapeutic use"
+        ],
+        "Penicillins": [
+          "therapeutic use"
+        ],
+        "Sulfadiazine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5149824": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "51f15a1e5a8b60a9de8c86ab3e47fde76de985063ce95fecd863ffedffa2acca",
+      "substances": [
+        "Chlorambucil",
+        "Dactinomycin",
+        "Melphalan",
+        "Methotrexate"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Dactinomycin": [
+          "therapeutic use"
+        ],
+        "Melphalan": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "520762": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fusidic Acid",
+        "Retinaldehyde",
+        "Vitamin A"
+      ],
+      "qualifiers": {
+        "Fusidic Acid": [
+          "pharmacology"
+        ],
+        "Retinaldehyde": [
+          "pharmacology"
+        ],
+        "Vitamin A": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5245866": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "6f883694980b5c42f58f0102df28b6b8de482240c7880fe7a129aec3e655f850",
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Bromelains",
+        "Muramidase",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Muramidase": [
+          "pharmacology",
+          "physiology",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5312284": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "94f8710f04d1fa891eb6a8703bdb0b9badf34ce3901642e52e32e2cf9d1fcb39",
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Antifungal Agents",
+        "Dimethyl Sulfoxide",
+        "Hydrocortisone",
+        "Natamycin",
+        "Neomycin",
+        "Ointments"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "therapeutic use"
+        ],
+        "Antifungal Agents": [
+          "therapeutic use"
+        ],
+        "Dimethyl Sulfoxide": [
+          "therapeutic use"
+        ],
+        "Natamycin": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5312332": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "6cd124065bef570de9fd4c6f03487cc79c75c4237f9b2b172d3a87dad8722456",
+      "substances": [
+        "Antifungal Agents",
+        "Hydrocortisone",
+        "Natamycin",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Antifungal Agents": [
+          "therapeutic use"
+        ],
+        "Hydrocortisone": [
+          "therapeutic use"
+        ],
+        "Natamycin": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5316197": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "5-Hydroxytryptophan",
+        "Aporphines",
+        "Dihydroxyphenylalanine",
+        "Diphenhydramine",
+        "Imipramine",
+        "Promethazine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "5-Hydroxytryptophan": [
+          "pharmacology"
+        ],
+        "Aporphines": [
+          "pharmacology"
+        ],
+        "Dihydroxyphenylalanine": [
+          "pharmacology"
+        ],
+        "Diphenhydramine": [
+          "pharmacology"
+        ],
+        "Imipramine": [
+          "pharmacology"
+        ],
+        "Promethazine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5364658": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "4375f7063ee7f8c5ccfd57c51fc96f47bd5620e48f10978f7900f03209d616af",
+      "substances": [
+        "Carboxy-Lyases",
+        "Desipramine",
+        "Dihydroxyphenylalanine",
+        "Parasympatholytics",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Carboxy-Lyases": [
+          "antagonists & inhibitors"
+        ],
+        "Desipramine": [
+          "therapeutic use"
+        ],
+        "Dihydroxyphenylalanine": [
+          "therapeutic use"
+        ],
+        "Parasympatholytics": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5376631": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "dd0b721347cabf579490761e072c4efd420774b6ba4684136f966af45ff3a451",
+      "substances": [
+        "Amitriptyline",
+        "Butyrophenones",
+        "Diazepam",
+        "Tranquilizing Agents",
+        "Trihexyphenidyl",
+        "Tropanes"
+      ],
+      "qualifiers": {
+        "Amitriptyline": [
+          "therapeutic use"
+        ],
+        "Butyrophenones": [
+          "therapeutic use"
+        ],
+        "Diazepam": [
+          "therapeutic use"
+        ],
+        "Tranquilizing Agents": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ],
+        "Tropanes": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5421766": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "9fe6e091987c2ba2b8633dc46326030df905c0bd762f9bee4624e29f1bdd270e",
+      "substances": [
+        "Methyltestosterone",
+        "Testosterone",
+        "Vitamin E"
+      ],
+      "qualifiers": {
+        "Methyltestosterone": [
+          "therapeutic use"
+        ],
+        "Testosterone": [
+          "therapeutic use"
+        ],
+        "Vitamin E": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5441734": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chlorpromazine",
+        "Fluphenazine",
+        "Parasympatholytics",
+        "Promazine",
+        "Trifluoperazine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Chlorpromazine": [
+          "adverse effects"
+        ],
+        "Fluphenazine": [
+          "adverse effects"
+        ],
+        "Parasympatholytics": [
+          "adverse effects"
+        ],
+        "Promazine": [
+          "adverse effects"
+        ],
+        "Trifluoperazine": [
+          "adverse effects"
+        ],
+        "Trihexyphenidyl": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5446818": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Ethacrynic Acid",
+        "Kanamycin",
+        "Mannitol",
+        "Neomycin",
+        "Streptomycin"
+      ],
+      "qualifiers": {
+        "Ethacrynic Acid": [
+          "adverse effects"
+        ],
+        "Kanamycin": [
+          "adverse effects"
+        ],
+        "Mannitol": [
+          "adverse effects"
+        ],
+        "Neomycin": [
+          "adverse effects"
+        ],
+        "Streptomycin": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5502396": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "01a95b34210270f176c7da7e7f643ce6be1e82e50ffa4b093d6ca9ef8e1d2a68",
+      "substances": [
+        "Aerosols",
+        "Dexamethasone",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Aerosols": [
+          "adverse effects"
+        ],
+        "Dexamethasone": [
+          "adverse effects"
+        ],
+        "Neomycin": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5579489": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dihydroxyphenylalanine",
+        "Orphenadrine",
+        "Parasympatholytics",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Dihydroxyphenylalanine": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Orphenadrine": [
+          "therapeutic use"
+        ],
+        "Parasympatholytics": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5585720": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "814aba6ed7c3dc34254fc3605b949a09c8d83dd837d19fd9d09ccf90e821e556",
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Erythromycin",
+        "Neomycin",
+        "Oleandomycin",
+        "Tetracycline"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Erythromycin": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Oleandomycin": [
+          "therapeutic use"
+        ],
+        "Tetracycline": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5612547": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "f52f8233d9c8bda78340f24f30636c55af360f811c4738b43dec5d3512ccd3a5",
+      "substances": [
+        "Bacitracin",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Bacitracin": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5618079": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "1084194ea64b45e17a3114ccb4ccb9ce45bdd62ba8b4ded18e7e85be3178cc48",
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Anti-Infective Agents, Local",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5632749": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "7acfed1dd3314291f0e4348b4c26179346198db8bc146171d3704c6ed34cdba8",
+      "substances": [
+        "Dexamethasone",
+        "Neomycin",
+        "Tetracaine"
+      ],
+      "qualifiers": {
+        "Dexamethasone": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Tetracaine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "563289": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chlorambucil",
+        "Clofibrate",
+        "Culture Media",
+        "Glycolates",
+        "Serum Albumin"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "blood",
+          "therapeutic use",
+          "toxicity"
+        ],
+        "Clofibrate": [
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Glycolates": [
+          "pharmacology"
+        ],
+        "Serum Albumin": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5632944": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "7f3f639e2f76718ade5b1adcd80d0b8a4677ef62b833f64f36577b04483f8d33",
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Methotrexate"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5652203": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "96b729bea06008692d4406a21e03912666f168e929010d19afc038bbdf083967",
+      "substances": [
+        "Antimetabolites",
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Fluorouracil",
+        "Hydrazines",
+        "Hydroxyprogesterones",
+        "Medroxyprogesterone",
+        "Methotrexate",
+        "Nitrogen Mustard Compounds",
+        "Progestins"
+      ],
+      "qualifiers": {
+        "Antimetabolites": [
+          "therapeutic use"
+        ],
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Fluorouracil": [
+          "therapeutic use"
+        ],
+        "Hydrazines": [
+          "therapeutic use"
+        ],
+        "Hydroxyprogesterones": [
+          "therapeutic use"
+        ],
+        "Medroxyprogesterone": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ],
+        "Nitrogen Mustard Compounds": [
+          "therapeutic use"
+        ],
+        "Progestins": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5687223": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "7842c57841ad2fc2982f349d0826aee74afff4e75a5a117a246c8c06a01909b7",
+      "substances": [
+        "Chlorambucil",
+        "Immunosuppressive Agents",
+        "Penicillamine"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Immunosuppressive Agents": [
+          "therapeutic use"
+        ],
+        "Penicillamine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5696170": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chloramphenicol",
+        "Furazolidone",
+        "Neomycin",
+        "Streptomycin",
+        "Sulfaguanidine",
+        "Sulfonamides",
+        "Tetracycline"
+      ],
+      "qualifiers": {
+        "Chloramphenicol": [
+          "therapeutic use"
+        ],
+        "Furazolidone": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Streptomycin": [
+          "therapeutic use"
+        ],
+        "Sulfaguanidine": [
+          "therapeutic use"
+        ],
+        "Sulfonamides": [
+          "therapeutic use"
+        ],
+        "Tetracycline": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5702630": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "c744b6bc7b7f908e738ed2ac3328cb924cfc37d6bdb4cded3cfd64112e6b7001",
+      "substances": [
+        "Flumethasone",
+        "Fluorine",
+        "Glucocorticoids",
+        "Neomycin",
+        "Ointments",
+        "Pregnanes"
+      ],
+      "qualifiers": {
+        "Flumethasone": [
+          "administration & dosage"
+        ],
+        "Fluorine": [
+          "administration & dosage"
+        ],
+        "Glucocorticoids": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "administration & dosage"
+        ],
+        "Pregnanes": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5713001": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "62a06b9a2ba5c514b0df77d9506d149b8d0af1120b06add4b192f21d0014f10e",
+      "substances": [
+        "Anti-Infective Agents",
+        "Bacitracin",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Anti-Infective Agents": [
+          "therapeutic use"
+        ],
+        "Bacitracin": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5719402": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "0fcc531d0cd8e55dd45b550d719cae9b683ac1f18ef8961b8a31e24973e9ae87",
+      "substances": [
+        "Betamethasone",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5734896": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "86ca5472f75aa55faf01a2ff97838239558905e56efd27e4ed76bd859d618a77",
+      "substances": [
+        "Antifungal Agents",
+        "Dexamethasone",
+        "Neomycin",
+        "Surface-Active Agents"
+      ],
+      "qualifiers": {
+        "Antifungal Agents": [
+          "therapeutic use"
+        ],
+        "Dexamethasone": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ],
+        "Surface-Active Agents": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5739885": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "b85a1b86d682458469d3638b165cbe1fd9cade1ab50ca7ac3d911bcc518d6a25",
+      "substances": [
+        "Chlorambucil",
+        "Prednisone"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "adverse effects"
+        ],
+        "Prednisone": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5739922": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "b8d3e0368f805c01c63f4552e7d7a6554ab14f6e137afe4e8be4453f29c92cac",
+      "substances": [
+        "Chlorambucil",
+        "Mechlorethamine"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Mechlorethamine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5774423": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "3d42d6d788be47ddfea97249f91b8b746ee1d86add8aa074add7bc329e0496b0",
+      "substances": [
+        "Anabolic Agents",
+        "Androstanes",
+        "Ketones",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Anabolic Agents": [
+          "therapeutic use"
+        ],
+        "Androstanes": [
+          "therapeutic use"
+        ],
+        "Ketones": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5775187": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Contraceptives, Oral",
+        "Estrogens",
+        "Ethinyl Estradiol",
+        "Methyltestosterone",
+        "Nandrolone",
+        "Progestins"
+      ],
+      "qualifiers": {
+        "Contraceptives, Oral": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Estrogens": [
+          "therapeutic use"
+        ],
+        "Ethinyl Estradiol": [
+          "therapeutic use"
+        ],
+        "Methyltestosterone": [
+          "therapeutic use"
+        ],
+        "Nandrolone": [
+          "therapeutic use"
+        ],
+        "Progestins": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "580751": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Analgesics",
+        "Anticonvulsants",
+        "Dextroamphetamine",
+        "Oxotremorine",
+        "Piperazines",
+        "Psychotropic Drugs",
+        "Reserpine",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Dextroamphetamine": [
+          "antagonists & inhibitors"
+        ],
+        "Oxotremorine": [
+          "antagonists & inhibitors"
+        ],
+        "Piperazines": [
+          "pharmacology"
+        ],
+        "Psychotropic Drugs": [
+          "pharmacology"
+        ],
+        "Reserpine": [
+          "pharmacology"
+        ],
+        "Trazodone": [
+          "analogs & derivatives",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5950906": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "3d02a10859bafc9a257e0dfd3120531b0e151ade71c3aea9d702b8ae966caaa7",
+      "substances": [
+        "Fusidic Acid"
+      ],
+      "qualifiers": {
+        "Fusidic Acid": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6036399": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Nitrogen Mustard Compounds",
+        "Prednisone",
+        "Vinblastine"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Cyclophosphamide": [
+          "therapeutic use"
+        ],
+        "Nitrogen Mustard Compounds": [
+          "therapeutic use"
+        ],
+        "Prednisone": [
+          "therapeutic use"
+        ],
+        "Vinblastine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6114718": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dopamine",
+        "Fluphenazine",
+        "Somatostatin",
+        "Trihexyphenidyl",
+        "Vasopressins"
+      ],
+      "qualifiers": {
+        "Dopamine": [
+          "physiology"
+        ],
+        "Fluphenazine": [
+          "pharmacology"
+        ],
+        "Somatostatin": [
+          "pharmacology"
+        ],
+        "Trihexyphenidyl": [
+          "pharmacology"
+        ],
+        "Vasopressins": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6270215": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Cefotaxime",
+        "Cefotiam",
+        "Clindamycin",
+        "Drug Combinations",
+        "Fusidic Acid",
+        "Methicillin",
+        "Minocycline",
+        "Rifampin"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "blood",
+          "pharmacology"
+        ],
+        "Cefotaxime": [
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Clindamycin": [
+          "pharmacology"
+        ],
+        "Fusidic Acid": [
+          "pharmacology"
+        ],
+        "Methicillin": [
+          "pharmacology"
+        ],
+        "Minocycline": [
+          "pharmacology"
+        ],
+        "Rifampin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6277411": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dexamethasone",
+        "Dimethyl Sulfoxide",
+        "Dimethylformamide",
+        "Indomethacin",
+        "Methionine",
+        "Methyltestosterone",
+        "N-Formylmethionine",
+        "N-Formylmethionine Leucyl-Phenylalanine",
+        "Oligopeptides",
+        "Progesterone",
+        "Receptors, Cell Surface",
+        "Receptors, Formyl Peptide",
+        "Receptors, Steroid",
+        "Tetradecanoylphorbol Acetate",
+        "Tretinoin",
+        "dexamethasone 21-phosphate"
+      ],
+      "qualifiers": {
+        "Dexamethasone": [
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Dimethyl Sulfoxide": [
+          "pharmacology"
+        ],
+        "Dimethylformamide": [
+          "pharmacology"
+        ],
+        "Indomethacin": [
+          "pharmacology"
+        ],
+        "Methionine": [
+          "analogs & derivatives"
+        ],
+        "Methyltestosterone": [
+          "pharmacology"
+        ],
+        "N-Formylmethionine": [
+          "analogs & derivatives",
+          "metabolism"
+        ],
+        "Oligopeptides": [
+          "metabolism"
+        ],
+        "Progesterone": [
+          "pharmacology"
+        ],
+        "Receptors, Cell Surface": [
+          "metabolism"
+        ],
+        "Receptors, Steroid": [
+          "metabolism"
+        ],
+        "Tetradecanoylphorbol Acetate": [
+          "pharmacology"
+        ],
+        "Tretinoin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6427838": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amoxapine",
+        "Antidepressive Agents",
+        "Bupropion",
+        "Hypnotics and Sedatives",
+        "Maprotiline",
+        "Parasympatholytics",
+        "Propiophenones",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Amoxapine": [
+          "adverse effects"
+        ],
+        "Antidepressive Agents": [
+          "adverse effects",
+          "poisoning"
+        ],
+        "Hypnotics and Sedatives": [
+          "adverse effects"
+        ],
+        "Maprotiline": [
+          "adverse effects"
+        ],
+        "Parasympatholytics": [
+          "adverse effects"
+        ],
+        "Propiophenones": [
+          "adverse effects"
+        ],
+        "Trazodone": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6434551": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amantadine",
+        "Anticoagulants",
+        "Bromocriptine",
+        "Carbidopa",
+        "Dexamethasone",
+        "Heparin",
+        "Levodopa",
+        "Parasympatholytics",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Amantadine": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Anticoagulants": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Bromocriptine": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Carbidopa": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Dexamethasone": [
+          "therapeutic use"
+        ],
+        "Heparin": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Levodopa": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Parasympatholytics": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "645973": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Caffeine",
+        "Coffee",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Caffeine": [
+          "pharmacology"
+        ],
+        "Trihexyphenidyl": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6567196": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "bae462125a8b34ff7edc5d930a26564f513b586245edf2c7be93809ca9723eb8",
+      "substances": [
+        "Carbenicillin",
+        "Gentamicins",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Carbenicillin": [
+          "administration & dosage"
+        ],
+        "Gentamicins": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "68204": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Immunoglobulins",
+        "Melphalan",
+        "Nitrogen Mustard Compounds",
+        "Vincristine"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "therapeutic use"
+        ],
+        "Immunoglobulins": [
+          "therapeutic use"
+        ],
+        "Melphalan": [
+          "therapeutic use"
+        ],
+        "Nitrogen Mustard Compounds": [
+          "therapeutic use"
+        ],
+        "Vincristine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6962824": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amantadine",
+        "Amitriptyline",
+        "Levodopa",
+        "Lithium",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Amantadine": [
+          "therapeutic use"
+        ],
+        "Amitriptyline": [
+          "therapeutic use"
+        ],
+        "Levodopa": [
+          "therapeutic use"
+        ],
+        "Lithium": [
+          "therapeutic use"
+        ],
+        "Trazodone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7181639": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "f511c1dafce47e56c4a95c288baa3ce0364bbcafbd35187f650641e5ec1665f0",
+      "substances": [
+        "Adjuvants, Anesthesia",
+        "Anesthetics",
+        "Diazepam",
+        "G 29505",
+        "Glycolates",
+        "Piperazines",
+        "Propanidid",
+        "Psychotropic Drugs",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Adjuvants, Anesthesia": [
+          "administration & dosage"
+        ],
+        "Anesthetics": [
+          "administration & dosage"
+        ],
+        "Diazepam": [
+          "administration & dosage"
+        ],
+        "Glycolates": [
+          "pharmacology"
+        ],
+        "Piperazines": [
+          "administration & dosage"
+        ],
+        "Propanidid": [
+          "administration & dosage"
+        ],
+        "Psychotropic Drugs": [
+          "administration & dosage"
+        ],
+        "Trazodone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7199735": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antidepressive Agents",
+        "Iprindole",
+        "Mianserin",
+        "Nomifensine",
+        "Trazodone",
+        "Viloxazine"
+      ],
+      "qualifiers": {
+        "Antidepressive Agents": [
+          "pharmacology"
+        ],
+        "Iprindole": [
+          "pharmacology"
+        ],
+        "Mianserin": [
+          "pharmacology"
+        ],
+        "Nomifensine": [
+          "pharmacology"
+        ],
+        "Trazodone": [
+          "pharmacology"
+        ],
+        "Viloxazine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7202117": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Caffeine",
+        "Chlorambucil",
+        "Cisplatin",
+        "Melphalan",
+        "Theobromine"
+      ],
+      "qualifiers": {
+        "Caffeine": [
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "pharmacology"
+        ],
+        "Cisplatin": [
+          "pharmacology"
+        ],
+        "Melphalan": [
+          "pharmacology"
+        ],
+        "Theobromine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7398470": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "1e65fd7b1f3274ed231533ab84596d897dd6673572e0284dce2adb0290f708e4",
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Bacitracin",
+        "Clindamycin",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Bacitracin": [
+          "administration & dosage"
+        ],
+        "Clindamycin": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7498088": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "DEET",
+        "Insect Repellents",
+        "Permethrin",
+        "Pyrethrins",
+        "Pyridostigmine Bromide"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "7515781": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Didanosine",
+        "Dideoxynucleosides",
+        "Foscarnet",
+        "Fusidic Acid",
+        "HIV Core Protein p24",
+        "Interferon-alpha",
+        "RNA-Directed DNA Polymerase",
+        "Zalcitabine",
+        "Zidovudine"
+      ],
+      "qualifiers": {
+        "Didanosine": [
+          "pharmacology"
+        ],
+        "Dideoxynucleosides": [
+          "pharmacology"
+        ],
+        "Foscarnet": [
+          "pharmacology"
+        ],
+        "Fusidic Acid": [
+          "pharmacology"
+        ],
+        "HIV Core Protein p24": [
+          "analysis"
+        ],
+        "Interferon-alpha": [
+          "pharmacology"
+        ],
+        "RNA-Directed DNA Polymerase": [
+          "analysis"
+        ],
+        "Zalcitabine": [
+          "pharmacology"
+        ],
+        "Zidovudine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7836548": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cholestyramine Resin",
+        "Glucuronates",
+        "Lorazepam",
+        "Neomycin"
+      ],
+      "qualifiers": {
+        "Cholestyramine Resin": [
+          "pharmacology"
+        ],
+        "Glucuronates": [
+          "metabolism"
+        ],
+        "Lorazepam": [
+          "administration & dosage",
+          "pharmacokinetics"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8205601": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Aerosols",
+        "Ointments",
+        "Permethrin",
+        "Pyrethrins"
+      ],
+      "qualifiers": {
+        "Pyrethrins": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8609738": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents, Alkylating",
+        "Chlorambucil",
+        "Cyclophosphamide",
+        "Pentoxifylline",
+        "Phosphodiesterase Inhibitors",
+        "Theophylline",
+        "Xanthines",
+        "methylxanthine"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents, Alkylating": [
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "administration & dosage"
+        ],
+        "Cyclophosphamide": [
+          "administration & dosage"
+        ],
+        "Pentoxifylline": [
+          "administration & dosage"
+        ],
+        "Phosphodiesterase Inhibitors": [
+          "therapeutic use"
+        ],
+        "Theophylline": [
+          "administration & dosage"
+        ],
+        "Xanthines": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8614791": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "DEET",
+        "Insect Repellents",
+        "Insecticides",
+        "Permethrin",
+        "Pyrethrins",
+        "Pyridostigmine Bromide"
+      ],
+      "qualifiers": {
+        "DEET": [
+          "toxicity"
+        ],
+        "Insect Repellents": [
+          "toxicity"
+        ],
+        "Insecticides": [
+          "toxicity"
+        ],
+        "Pyrethrins": [
+          "toxicity"
+        ],
+        "Pyridostigmine Bromide": [
+          "toxicity"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8904376": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Bacitracin",
+        "Fusidic Acid",
+        "Mupirocin",
+        "Polymyxin B"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "therapeutic use"
+        ],
+        "Bacitracin": [
+          "therapeutic use"
+        ],
+        "Fusidic Acid": [
+          "therapeutic use"
+        ],
+        "Polymyxin B": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "9029664": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acute-Phase Proteins",
+        "Adrenergic beta-Antagonists",
+        "Alpha-Globulins",
+        "Antidepressive Agents, Second-Generation",
+        "Beta-Globulins",
+        "Fluoxetine",
+        "Pindolol",
+        "Serum Albumin",
+        "Trazodone",
+        "gamma-Globulins"
+      ],
+      "qualifiers": {
+        "Acute-Phase Proteins": [
+          "metabolism"
+        ],
+        "Adrenergic beta-Antagonists": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "Alpha-Globulins": [
+          "metabolism"
+        ],
+        "Antidepressive Agents, Second-Generation": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "Beta-Globulins": [
+          "metabolism"
+        ],
+        "Fluoxetine": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "Pindolol": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "Serum Albumin": [
+          "metabolism"
+        ],
+        "Trazodone": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "gamma-Globulins": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9029745": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "1-(3-chlorophenyl)piperazine",
+        "Antidepressive Agents, Second-Generation",
+        "Antipsychotic Agents",
+        "Cytochrome P-450 CYP2D6 Inhibitors",
+        "Haloperidol",
+        "Piperazines",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Antidepressive Agents, Second-Generation": [
+          "blood",
+          "therapeutic use"
+        ],
+        "Antipsychotic Agents": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Haloperidol": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Piperazines": [
+          "blood"
+        ],
+        "Trazodone": [
+          "blood",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "943521": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Apomorphine",
+        "Benztropine",
+        "Clozapine",
+        "Dibenzazepines",
+        "Dopamine",
+        "Oxotremorine",
+        "Receptors, Drug",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Apomorphine": [
+          "pharmacology"
+        ],
+        "Benztropine": [
+          "pharmacology"
+        ],
+        "Clozapine": [
+          "pharmacology"
+        ],
+        "Dibenzazepines": [
+          "pharmacology"
+        ],
+        "Dopamine": [
+          "physiology"
+        ],
+        "Oxotremorine": [
+          "pharmacology"
+        ],
+        "Receptors, Drug": [
+          "drug effects"
+        ],
+        "Trihexyphenidyl": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "958277": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amantadine",
+        "Aromatic Amino Acid Decarboxylase Inhibitors",
+        "Dopa Decarboxylase",
+        "Levodopa",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Amantadine": [
+          "therapeutic use"
+        ],
+        "Dopa Decarboxylase": [
+          "metabolism"
+        ],
+        "Levodopa": [
+          "adverse effects",
+          "metabolism",
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9610729": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "ATP Binding Cassette Transporter, Subfamily B, Member 1",
+        "Antineoplastic Agents, Phytogenic",
+        "BSase protein, Bacillus subtilis",
+        "Bacterial Proteins",
+        "Chlorambucil",
+        "Cisplatin",
+        "Etoposide",
+        "Paclitaxel",
+        "RNA, Messenger",
+        "Serine Endopeptidases",
+        "Vinblastine"
+      ],
+      "qualifiers": {
+        "ATP Binding Cassette Transporter, Subfamily B, Member 1": [
+          "biosynthesis"
+        ],
+        "Antineoplastic Agents, Phytogenic": [
+          "pharmacology"
+        ],
+        "Chlorambucil": [
+          "pharmacology"
+        ],
+        "Cisplatin": [
+          "pharmacology"
+        ],
+        "Etoposide": [
+          "pharmacology"
+        ],
+        "Paclitaxel": [
+          "pharmacology"
+        ],
+        "RNA, Messenger": [
+          "metabolism"
+        ],
+        "Serine Endopeptidases": [
+          "biosynthesis"
+        ],
+        "Vinblastine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9620529": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anesthetics, Inhalation",
+        "Dantrolene",
+        "Desflurane",
+        "Halothane",
+        "Isoflurane",
+        "Muscle Relaxants, Central",
+        "Neuromuscular Depolarizing Agents",
+        "Succinylcholine"
+      ],
+      "qualifiers": {
+        "Anesthetics, Inhalation": [
+          "adverse effects"
+        ],
+        "Dantrolene": [
+          "therapeutic use"
+        ],
+        "Halothane": [
+          "adverse effects"
+        ],
+        "Isoflurane": [
+          "adverse effects",
+          "analogs & derivatives"
+        ],
+        "Muscle Relaxants, Central": [
+          "therapeutic use"
+        ],
+        "Neuromuscular Depolarizing Agents": [
+          "adverse effects"
+        ],
+        "Succinylcholine": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 2
+    },
+    "9690705": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antipsychotic Agents",
+        "Lithium Carbonate",
+        "Paroxetine",
+        "Perphenazine",
+        "Selective Serotonin Reuptake Inhibitors",
+        "Trazodone"
+      ],
+      "qualifiers": {
+        "Antipsychotic Agents": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Lithium Carbonate": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Paroxetine": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Perphenazine": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Selective Serotonin Reuptake Inhibitors": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Trazodone": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    }
+  }
+}

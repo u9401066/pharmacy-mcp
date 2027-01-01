@@ -1,0 +1,46 @@
+{
+  "t50-mh-ris": {
+    "id": "t50-mh-ris",
+    "q": "(\"Risdiplam\"[nm] OR \"Risdiplam\"[mh:noexp]) AND (drug interactions[mh] OR drug synergism[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] NOT (review[pt] OR case reports[pt])",
+    "limit": 100,
+    "name": "t50-mh-ris",
+    "engine": "sdk",
+    "issue": [
+      "PubMed did not find quoted phrase \"Risdiplam\"[mh:noexp]; that clause matched nothing."
+    ],
+    "follow_up": "t50-alt-ris"
+  },
+  "t50-mh-iron": {
+    "id": "t50-mh-iron",
+    "q": "(\"iron polymaltose\"[nm] OR \"iron polymaltose\"[mh:noexp]) AND (drug interactions[mh] OR drug synergism[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] NOT (review[pt] OR case reports[pt])",
+    "limit": 100,
+    "name": "t50-mh-iron",
+    "engine": "sdk",
+    "issue": [
+      "ValueError"
+    ],
+    "follow_up": "t50-alt-iron"
+  },
+  "t50-mh-lind": {
+    "id": "t50-mh-lind",
+    "q": "(\"Lindane\"[nm] OR \"Lindane\"[mh:noexp]) AND (drug interactions[mh] OR drug synergism[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] NOT (review[pt] OR case reports[pt])",
+    "limit": 100,
+    "name": "t50-mh-lind",
+    "engine": "sdk",
+    "issue": [
+      "ValueError"
+    ],
+    "follow_up": "t50-alt-lind"
+  },
+  "t50-mh-cis": {
+    "id": "t50-mh-cis",
+    "q": "(\"cisatracurium\"[nm] OR \"cisatracurium\"[mh:noexp]) AND (drug interactions[mh] OR drug synergism[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] NOT (review[pt] OR case reports[pt])",
+    "limit": 100,
+    "name": "t50-mh-cis",
+    "engine": "sdk",
+    "issue": [
+      "PubMed did not find quoted phrase \"cisatracurium\"[mh:noexp]; that clause matched nothing."
+    ],
+    "follow_up": "t50-alt-cis"
+  }
+}

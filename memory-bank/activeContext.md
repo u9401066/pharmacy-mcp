@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t50
+
+[新增物質索引](../docs/atc3.md#t50)。下一批加入 t50-receipts，核 9029745 原藥與 m-CPP 各自方向。回查 376211 的 tyramine、norepinephrine。不要把 1589410 的吸收促進劑或 2743706、7836548 的合併處置併入單方。
+
 ## 2027-01-01 t49b
 
 [目前基線](../docs/atc3.md#t49b)。從 t49b 的 progress、triage、sweep、product、status、t49baudit 接續。已含 t47-receipts。15481 的原始隔離與圖譜標記都要留，不能套用到其他文獻。重播需 t48-index。追九個只缺一位夥伴的名稱，依研究方法與原語核實成分、鹽型和比較臂。

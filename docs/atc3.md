@@ -3961,3 +3961,19 @@ python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t46b.json" "$d/t46b-s
 python scripts/atc3_product_evidence.py lookup BC15290100
 python scripts/atc3_product_evidence.py study-delta --batch t49b
 ```
+
+## t50
+
+[17 頁 PubMed 收件](architecture/atc3/t50-receipts.json)補查物質索引、交互作用及協同或拮抗。保留[四筆失敗或警告](architecture/atc3/t50-retries.json)，改查可用物質名稱或篇名摘要，範圍不同，不把失敗視為零篇。鐵複合物的縮限式為零。這輪沒有重查缺兩位夥伴的 polysaccharide iron complex。
+
+[313 篇預檢](architecture/atc3/t50-preflight.json)有 154 篇重複，其中 37042928 版本衝突保留。[159 篇新線索](architecture/atc3/t50-index.json)以 PubMed Search MCP 分 90 和 69 篇讀取 NLM 編目，保留版本、物質、限定詞和原文題名雜湊。99 篇需取原文，7 篇有關聯紀錄或摘要不能逐字對上，27 篇待辨識研究對象，20 篇另讀。這些分流不計分也不表示陰性。
+
+[逐篇核讀六篇](architecture/atc3/t50-notes.json)有至少兩個物質及血液或藥動學限定詞的優先線索。1589410 用的是衍生物，2386487 和 2728713 研究細胞反應或攝取。2743706 和 7836548 以兩藥共同阻斷腸肝循環。僅 9029745 能抽出具名兩藥與濃度比較。索引無法確定鹽型。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t49b.json" "$d/t49b-status.json" "$d/t50-receipts.json"
+python scripts/atc3_index_terms.py "$d/t50-preflight.json" .cache/atc3/t50-index.json
+```
+
+新查詢在 PubMed Search MCP 0.12.0 環境加 `--fetch` 並用新檔名。既有收件只在本機重播。缺頁、重複識別碼、預檢雜湊改變即停。
