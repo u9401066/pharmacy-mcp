@@ -1,0 +1,296 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s70-as-meal": "34b86ccaa5b95e5c684f8749eacbe10bb24eff130e54fcf8f1c69f8be4776697",
+    "s70-as-sstr": "8f69540d1f91f6f3d1dee6ff92ccf44afa1130ad12891f66fef41bf224855215",
+    "s70-as-fix": "30ee4af1f536f10428726c96522e3a1c03e5bbec8f033f5e9db66b7a333806f4",
+    "s70-as-faster": "6877c0c5b5d721660e4ec11a47a61e471b9f79ed929da60e6c81e4672c91be93",
+    "s70-cl-liver": "9f3203f39c8d8d010d637c1fe24eef5157afdaa037fb5f86b6791f3be1fcfa4f",
+    "s70-cl-derm": "1e7bd659616e3c49adb766b51d8f1d87f85e06147ab98ede4e1e629a3848c4a4",
+    "s70-gr-meds": "03c1b377bd8460bc694c51f9fcb7665c7be8117cf78bc68bd8303ad33dc51a65",
+    "s70-gr-fast": "e800453c31e587cb427d38eb99f127ec09b238c1aba89ba51203cf8236efed51",
+    "s70-neo-gut": "148d67b865ba8c7de70508e9609100e5fd8c83c82925fc34e8f9c8f59295e4a0",
+    "s70-neo-hep": "e969024a68bdd7c5ccd6de27033912ac669f6b87e3b2e8a0d56ded1ea0d32685",
+    "s70-neo-vit": "853e33d94386cfd45cf3c7f8374d7af37e9dd60077f061073406ce4e0a54e6b0",
+    "s70-nos-cocktail": "aea0bb748472244c80fe59620736c521fdadc6dbcd8a2c62c2142dbfa2532a28",
+    "s70-nos-cough": "a377c6ca8b0104e07c77c0c8187637cbf78e73da59d222f1e216185d6147e14f",
+    "s70-ris-names": "e4f72c1002902915592b47fce87489855706928b43141befc7e79db090d1af3d",
+    "s70-ris-sma": "f05bb09b08177a7f3053c6ab8aa1ce7a0de45eeb0fa1fb90404ab119394e7690",
+    "s70-tr-products": "2fe6d214d4ec4bfcb6a4a168a13bb81a78001cb62060211ee5823845d4be1cc6",
+    "s70-tr-pk": "518b2326774318144c19d305c5c6e7187498182ee2b58a7b9f61a3f01706390c",
+    "s70-neo-contact": "7b9d204ccbbb73bf6857d08b02605f8c3c3390ac5e04bd2066145e618ce6f991",
+    "s70-neo-lipids": "be6a36870035180a624b8b0b2c6d361bcd6f5c1ecc45b01fd62a7c15d11d9a4d",
+    "s70-tr-ssri": "4da15412b6aaeb3cca272fc4eaf00eb8d1ecf830269aa519048908ec158557fa",
+    "s70-tr-combo": "5cb9638af4e7e38cfe35a899098aea0c12efc69ca4131b18e28b02191a2007bb",
+    "s70-gr-met": "997c5f07e7be4fe90b47ed64c1ff51549cd63d4c5dac358c3ee9cd9b44715535",
+    "s70-as-pk": "9bf724e337e666bff182c7c31be964982b6534a71f64643b06ef3fda6d74121c",
+    "s70-ris-sub": "6810c63febfe439d0a35bd12fdb73282726519e741706344382e5f27af0635b1",
+    "s70-as-pram": "82a90688f312e857e9578f0a596a9165869dd089f86c13645805de4efffe84ba",
+    "s70-nos-pk": "a1f3513237e1c5a2d3c5175163871886855106d13a6a8d6b73b0473e1de08b81",
+    "s70-as-notice": "751c1ddac889256b2f551cf960052c136663b3f1167720b3431f03f2f8dbf129",
+    "s70-cl-vag-limited": "6267be6cf37684ee8b6a49513bff5d84d262f909a756745b3666da479499c200",
+    "s70-tr-pe": "73bdbdab5ce7fcc28853da0282cdaa993b6bb789847885906742431437c92aaa",
+    "s70-tr-hcl-zh": "1ef5eda09efea0ec30df71bdcd583b82dbc0c833ba6b5b01df88bacd38b8c0ea",
+    "s70-neo-bowel": "822d08714d465ae5124c5371f3afb4eb7ec30d5f9f10e4516098c235ed85ae21"
+  },
+  "excluded": {
+    "s70-cl-vag": {
+      "id": "s70-cl-vag",
+      "q": "(clotrimazole[tiab] OR canesten[tiab]) AND (progesterone[tiab] OR estradiol[tiab] OR contraceptive[tiab] OR hydrocortisone[tiab] OR metronidazole[tiab] OR tinidazole[tiab] OR fluconazole[tiab]) AND (pharmacokinetics[tiab] OR burning[tiab] OR tolerability[tiab] OR safety[tiab] OR irritation[tiab] OR adverse-effects[tiab] OR concentration[tiab] OR double-blind[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 42,
+      "reason": "incomplete_page",
+      "sha256": "4952231b376d1796c57dcc5b7d26faba71cf6b7f525ebb71e0ca74e7d8c00770",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 41,
+      "total": 126,
+      "replacement": "s70-cl-vag-limited"
+    },
+    "s70-cl-vag-arms": {
+      "id": "s70-cl-vag-arms",
+      "q": "(clotrimazole[tiab] OR canesten[tiab]) AND (hydrocortisone[tiab] OR metronidazole[tiab] OR tinidazole[tiab] OR progesterone[tiab] OR estradiol[tiab] OR contraceptive[tiab] OR fluconazole[tiab]) AND (coadministration[tiab] OR combined[tiab] OR combination[tiab] OR burning[tiab] OR tolerability[tiab] OR adverse-effects[tiab] OR concentration[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 38,
+      "reason": "incomplete_page",
+      "sha256": "84267abb980973ccd6fbbebd63464d058cd149c32c5744892c51a47ff4895c6d",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 37,
+      "total": 142,
+      "replacement": "s70-cl-vag-limited"
+    },
+    "s70-as-withdrawal": {
+      "id": "s70-as-withdrawal",
+      "q": "(\"Comparative Analysis of Clinical Effects of Insulin Aspart\"[ti] OR 10.1155/2022/3541931[doi])",
+      "limit": 10,
+      "reason": "query_warning",
+      "sha256": "9c02748db3b7d30c6ef9b40e3deabc80c5c9d31cd868b21e49f9d31ece2f50b4",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find quoted phrase \"Comparative Analysis of Clinical Effects of Insulin Aspart\"[ti]; that clause matched nothing."
+      ],
+      "returned": 1,
+      "total": 1,
+      "replacement": "s70-as-notice"
+    },
+    "s70-cl-vag-focus": {
+      "id": "s70-cl-vag-focus",
+      "q": "(clotrimazole[tiab]) AND (hydrocortisone[tiab] OR metronidazole[tiab] OR tinidazole[tiab] OR progesterone[tiab] OR estradiol[tiab] OR contraceptive[tiab] OR fluconazole[tiab]) AND (coadministration[tiab] OR combined[tiab] OR combination[tiab] OR burning[tiab] OR tolerability[tiab] OR adverse-effects[tiab] OR concentration[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 20,
+      "reason": "incomplete_page",
+      "sha256": "ebc776c3b552c160184ea7e12398c2a4a7d76c34f0229a13326f16031944b5ef",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 19,
+      "total": 142,
+      "replacement": "s70-cl-vag-limited"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s68b",
+    "snapshot": "366d09cf6b557f63494804e20062811782be810656b50a26c5c1bd8979eb6b5f",
+    "matches": {
+      "26426736": {
+        "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+        "arms": [
+          {
+            "pair": [
+              "griseofulvin",
+              "liraglutide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "griseofulvin peak concentration after steady-state liraglutide",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s70-gr-meds": {
+            "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+            "state": "same_abstract"
+          },
+          "s70-gr-fast": {
+            "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+            "state": "same_abstract"
+          },
+          "s70-gr-met": {
+            "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "9029748": {
+        "abstract_sha256": "2a62ac521fb92ebe509cf54975e99d758c8539b5bdcaf86baa201404c7c58192",
+        "arms": [
+          {
+            "pair": [
+              "griseofulvin",
+              "theophylline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "theophylline half life and total clearance",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s70-gr-meds": {
+            "abstract_sha256": "2a62ac521fb92ebe509cf54975e99d758c8539b5bdcaf86baa201404c7c58192",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7094972": {
+        "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+        "arms": [
+          {
+            "pair": [
+              "d-thyroxine",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "primary_source",
+                "endpoint": "cholesterol reduction after addition of d-thyroxine",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s70-neo-gut": {
+            "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+            "state": "same_abstract"
+          },
+          "s70-neo-lipids": {
+            "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20668444": {
+        "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+        "arms": [
+          {
+            "pair": [
+              "losartan",
+              "noscapine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary losartan / E3174 probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "noscapine",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "plasma omeprazole / 5-hydroxyomeprazole probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s70-nos-cocktail": {
+            "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+            "state": "same_abstract"
+          },
+          "s70-nos-pk": {
+            "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor and subjective responses after oral challenge",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s70-tr-pk": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "trazodone oral clearance and adverse symptoms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s70-tr-pk": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          },
+          "s70-tr-combo": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          },
+          "s70-tr-hcl-zh": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

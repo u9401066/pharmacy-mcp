@@ -1,0 +1,46 @@
+{
+  "scope": "publication_status_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "receipt_files": [
+    "68862c257cf98ff9e56c7f68be5f3619f6cfbea36c75f0e0952ce28a981fc121"
+  ],
+  "counts": {
+    "searches": 31,
+    "pmids": 354,
+    "flagged": 2
+  },
+  "pending": {
+    "35845580": {
+      "s70-as-fix": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1155/2022/3541931",
+        "title_sha256": "62f01239b393926bfc33ba7e68f2dc064354614ab36cf7a991b3083602483323",
+        "receipt_sha256": "30ee4af1f536f10428726c96522e3a1c03e5bbec8f033f5e9db66b7a333806f4",
+        "observed": "2027-01-01"
+      },
+      "s70-as-notice": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1155/2022/3541931",
+        "title_sha256": "62f01239b393926bfc33ba7e68f2dc064354614ab36cf7a991b3083602483323",
+        "receipt_sha256": "751c1ddac889256b2f551cf960052c136663b3f1167720b3431f03f2f8dbf129",
+        "observed": "2027-01-01"
+      }
+    },
+    "37387906": {
+      "s70-as-notice": {
+        "flags": [
+          "notice"
+        ],
+        "doi": "10.1155/2023/9805178",
+        "title_sha256": "a881a4c6e730a2fc6994b2a01a56825b75e0a4afa9ef44e4981e761e01f1fe4d",
+        "receipt_sha256": "751c1ddac889256b2f551cf960052c136663b3f1167720b3431f03f2f8dbf129",
+        "observed": "2027-01-01"
+      }
+    }
+  }
+}

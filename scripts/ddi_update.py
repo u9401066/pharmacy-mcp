@@ -11,6 +11,7 @@ import json
 import math
 import os
 import re
+import runpy
 import xml.etree.ElementTree as ET
 from collections import Counter
 from copy import deepcopy
@@ -1006,6 +1007,7 @@ def pack(
     output: Path,
     conditions: Path | None = None,
     warning_receipts: Path | None = None,
+    preflight: Path | None = None,
 ) -> None:
     from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
@@ -1015,6 +1017,17 @@ def pack(
     decisions = [
         json.loads(line) for line in review.read_text().splitlines() if line.strip()
     ]
+    if preflight is not None:
+        gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))
+        report = gate["replay"](cache.parent, preflight)
+        for decision in decisions:
+            gate["check_selection"](report, decision)
+        for code in {k for row in decisions for k in row["searches"]}:
+            if (
+                sha(search_file(cache, code).read_bytes())
+                != report["current_sha256"][code]
+            ):
+                raise ValueError("Changed selected capture")
     searches = {}
     papers = {}
     results = {}
@@ -1231,6 +1244,11 @@ def main() -> None:
         type=Path,
         help="Frozen TFDA section scan for manually reviewed warnings",
     )
+    b.add_argument(
+        "--preflight",
+        type=Path,
+        help="Replay overlapping PubMed captures and reject unverified or held PMIDs",
+    )
     b.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "review-queue":
@@ -1311,7 +1329,12 @@ def main() -> None:
         asyncio.run(collect(json.loads(args.plan.read_text()), args.cache))
     else:
         pack(
-            args.cache, args.review, args.output, args.conditions, args.warning_receipts
+            args.cache,
+            args.review,
+            args.output,
+            args.conditions,
+            args.warning_receipts,
+            args.preflight,
         )
 
 

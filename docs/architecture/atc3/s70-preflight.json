@@ -1,0 +1,4551 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s68b",
+  "inputs": {
+    "sweep-114-s68b.json": "5377a63fdec3314afef005f50a0ec96bb9ebf7e8f8306eaba13ddca2b19cd6bb",
+    "s68b-status.json": "d3642d22cd0be61696e5859912008d3761b0a00e88a08c9f492cc7e39d0c9d94",
+    "s70-receipts.json": "68862c257cf98ff9e56c7f68be5f3619f6cfbea36c75f0e0952ce28a981fc121"
+  },
+  "current_sha256": {
+    "s70-as-faster": "6877c0c5b5d721660e4ec11a47a61e471b9f79ed929da60e6c81e4672c91be93",
+    "s70-as-fix": "30ee4af1f536f10428726c96522e3a1c03e5bbec8f033f5e9db66b7a333806f4",
+    "s70-as-meal": "34b86ccaa5b95e5c684f8749eacbe10bb24eff130e54fcf8f1c69f8be4776697",
+    "s70-as-notice": "751c1ddac889256b2f551cf960052c136663b3f1167720b3431f03f2f8dbf129",
+    "s70-as-pk": "9bf724e337e666bff182c7c31be964982b6534a71f64643b06ef3fda6d74121c",
+    "s70-as-pram": "82a90688f312e857e9578f0a596a9165869dd089f86c13645805de4efffe84ba",
+    "s70-as-sstr": "8f69540d1f91f6f3d1dee6ff92ccf44afa1130ad12891f66fef41bf224855215",
+    "s70-cl-derm": "1e7bd659616e3c49adb766b51d8f1d87f85e06147ab98ede4e1e629a3848c4a4",
+    "s70-cl-liver": "9f3203f39c8d8d010d637c1fe24eef5157afdaa037fb5f86b6791f3be1fcfa4f",
+    "s70-cl-vag-limited": "6267be6cf37684ee8b6a49513bff5d84d262f909a756745b3666da479499c200",
+    "s70-gr-fast": "e800453c31e587cb427d38eb99f127ec09b238c1aba89ba51203cf8236efed51",
+    "s70-gr-meds": "03c1b377bd8460bc694c51f9fcb7665c7be8117cf78bc68bd8303ad33dc51a65",
+    "s70-gr-met": "997c5f07e7be4fe90b47ed64c1ff51549cd63d4c5dac358c3ee9cd9b44715535",
+    "s70-neo-bowel": "822d08714d465ae5124c5371f3afb4eb7ec30d5f9f10e4516098c235ed85ae21",
+    "s70-neo-contact": "7b9d204ccbbb73bf6857d08b02605f8c3c3390ac5e04bd2066145e618ce6f991",
+    "s70-neo-gut": "148d67b865ba8c7de70508e9609100e5fd8c83c82925fc34e8f9c8f59295e4a0",
+    "s70-neo-hep": "e969024a68bdd7c5ccd6de27033912ac669f6b87e3b2e8a0d56ded1ea0d32685",
+    "s70-neo-lipids": "be6a36870035180a624b8b0b2c6d361bcd6f5c1ecc45b01fd62a7c15d11d9a4d",
+    "s70-neo-vit": "853e33d94386cfd45cf3c7f8374d7af37e9dd60077f061073406ce4e0a54e6b0",
+    "s70-nos-cocktail": "aea0bb748472244c80fe59620736c521fdadc6dbcd8a2c62c2142dbfa2532a28",
+    "s70-nos-cough": "a377c6ca8b0104e07c77c0c8187637cbf78e73da59d222f1e216185d6147e14f",
+    "s70-nos-pk": "a1f3513237e1c5a2d3c5175163871886855106d13a6a8d6b73b0473e1de08b81",
+    "s70-ris-names": "e4f72c1002902915592b47fce87489855706928b43141befc7e79db090d1af3d",
+    "s70-ris-sma": "f05bb09b08177a7f3053c6ab8aa1ce7a0de45eeb0fa1fb90404ab119394e7690",
+    "s70-ris-sub": "6810c63febfe439d0a35bd12fdb73282726519e741706344382e5f27af0635b1",
+    "s70-tr-combo": "5cb9638af4e7e38cfe35a899098aea0c12efc69ca4131b18e28b02191a2007bb",
+    "s70-tr-hcl-zh": "1ef5eda09efea0ec30df71bdcd583b82dbc0c833ba6b5b01df88bacd38b8c0ea",
+    "s70-tr-pe": "73bdbdab5ce7fcc28853da0282cdaa993b6bb789847885906742431437c92aaa",
+    "s70-tr-pk": "518b2326774318144c19d305c5c6e7187498182ee2b58a7b9f61a3f01706390c",
+    "s70-tr-products": "2fe6d214d4ec4bfcb6a4a168a13bb81a78001cb62060211ee5823845d4be1cc6",
+    "s70-tr-ssri": "4da15412b6aaeb3cca272fc4eaf00eb8d1ecf830269aa519048908ec158557fa"
+  },
+  "counts": {
+    "new_searches": 31,
+    "historical_searches": 2771,
+    "historical_pages_read": 196,
+    "pmids": 354,
+    "repeated": 193
+  },
+  "actions": {
+    "check_species": 95,
+    "inspect_control_and_endpoint": 71,
+    "quarantine": 2,
+    "read_other": 169,
+    "retrieve_abstract": 17
+  },
+  "records": {
+    "10220488": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [
+        "s51-clot-pd",
+        "s51-clot-war",
+        "s53-ch-17"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "25371a32e0959ffa7bfb8cf3f6a2f11fe2f3167e4d30e0e19d7f0b339a0c1abf"
+    },
+    "10332444": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ee544c5ee8ff0946933eccc99b794498a0ba349e3b16bc76f2e55cce80f431fd"
+    },
+    "1060122": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "33d2c50b8c27df3a4038deef9fa7977ad9a3b7175dd9c547985703ad51005bf6"
+    },
+    "10612032": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "248979bf3427a4d1bcbb1b1dcb91b17872d766f9df7ad7f1c85fd8a8d56512d1"
+    },
+    "10644078": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e71018474cc74ed898cdfb83f46abeb6b30ed7d09d77fbbe6a0977d155c03b1b"
+    },
+    "10685763": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "78e452478de440891c1a4745c428a60de9669ab446f823da722bc4f6757ec3f2"
+    },
+    "10810658": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s51-neo-gi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f90534d4f23f193610f31d76c82afac50164f35768b5ad0e4be4652671c9e1f7"
+    },
+    "11079363": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d152dc3dbddab2db49d40b2a46d278c167c87e6d65e22f15b23d01f0bc7cdc3c"
+    },
+    "11264634": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [
+        "G01A-1",
+        "r10-clotrimazole",
+        "s13-clotrimazole-oral",
+        "s15-clotrimazole-focus",
+        "s20-clotrimazole",
+        "s35-clotr-transplant",
+        "s40-follow-clotr-redo",
+        "s57-clot-clean",
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e1ab91fdd0d4bdde7ff1f5cb4c262259736d3c3330de09dfcca5eb15ff25fb8"
+    },
+    "11432038": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b4cc35f0855e6fde3465e6b1faf4a4e686aaf5c9075809d4ff466d6c59987998"
+    },
+    "11489557": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5e6700ed376fde9d0cf548c37caee2ebd92bd1b08d4b9ed654238ae098228f9f"
+    },
+    "1151647": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s20-griseofulvin",
+        "s35-griseo-oral",
+        "s37-griseo-sol",
+        "s41-grise-exc",
+        "s42-follow-grise"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8a4d5b8a2cf312561ac51de9c59508653639e66c57a4145360e9013a03954f51"
+    },
+    "11589975": {
+      "current": [
+        "s70-neo-bowel"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d42b78ee5adb1b343338a457a8dc67ecab622b95a269e4944efc4b4026588530"
+    },
+    "1185560": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf3831d913882025ad943e6b26b7252f40d9899c29e1ee81ca92e4eb311f62dd"
+    },
+    "12341796": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s51-gris-dig",
+        "s51-gris-horm",
+        "s60-gras-oral",
+        "s60-griseo-abs"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "12345871": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s51-gris-barb",
+        "s52-gris-chal",
+        "s57-gris-oc",
+        "s60-gras-oral"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "12348223": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "12723462": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-hcl-zh",
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s12-trazodone",
+        "s14-trazodone-salt",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s20-trazodone",
+        "s23-trazodone",
+        "s24-trazodone",
+        "s30-trazodone",
+        "s31-trazodone",
+        "s33-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s40-follow-trazo-redo",
+        "s42-follow-trazo",
+        "s51-traz-ace"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce"
+    },
+    "12903913": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [
+        "s20-noscapine",
+        "s51-nos-ace",
+        "s51-nos-chal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e177dfc602d34f9d464f01f4a55419a15e6064adf5c01674c90a3756a35ece1d"
+    },
+    "13201493": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14353072": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1438031": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s14-trazodone-salt",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s31-trazodone",
+        "s42-follow-trazo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c7844b778d62c5caf757f73ad904d21ff717cb4abdbe0bd02750872624540f1a"
+    },
+    "14633813": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s32-aspart-clamp",
+        "s34-aspart",
+        "s35-aspart-clamp",
+        "s51-as-dia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "55421b658b07a96858554679e6f65e385a5d0fc7f82b41b52d3405ebf6e79c93"
+    },
+    "15078430": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2554d5a80918d2505f955629b52c0987f2353d80c169b57f404db6a3708ed21d"
+    },
+    "15200742": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "66bcf725c0cfbf3379b258a1dab22f3fc4f9461ea060d9b90705ba682134174b"
+    },
+    "15298338": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6575a27357b0a57c2283b2195d6ace2c81f8fe35a5a091cc43de30a6e36a34c2"
+    },
+    "15317436": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ce6c24638c179b9f2dbca55997d0ae31d7fedf3f4b4dcd0b4279d4fb8df6961"
+    },
+    "1532297": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a3e2b1aff01311fb8c09846f772a885ba00ae9eb80dbe50346c1bf99fe9f0797"
+    },
+    "15476908": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s51-neo-gi",
+        "s54-neo-com2"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "81d487612a9954d2fcf3ae03bade16532881e3b10940a9357b6ac891680deb75"
+    },
+    "15492187": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "65dbcb76b1e75ef2e18b6e77ddb5e9c9697b06e22d47a998a8990da09c879e4b"
+    },
+    "15677776": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce4ae6791fd48bc0e5c2ec854bb990fd7f2e1b0b1676ac23e933b6c968889024"
+    },
+    "15792590": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb86751909388e51537fe7dce850873845d13221691ea86d037693abf20f2acb"
+    },
+    "15863890": {
+      "current": [
+        "s70-tr-products"
+      ],
+      "previous": [
+        "V03A-1-follow",
+        "s20-trazodone",
+        "s51-traz-ace"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7e8f01428dbbb154aaebfff25ff5e8c33ff53f97d2394baa5a344b7d13480fe"
+    },
+    "16109080": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [
+        "s28-noscapine",
+        "s35-noscapine-provocation",
+        "s40-follow-nosca",
+        "s51-nos-ace",
+        "s51-nos-chal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3d1bf77a8a5b4dbe66ecc0ccf27b6f265333410b10209cf3acf2ed46a5553537"
+    },
+    "16112346": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7fb97caf39a0e7a8ecf1b68d435dae33806b3004df35c7a371b39e3695f33133"
+    },
+    "16149682": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s51-neo-gi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9c444a8d80f5f99a3c4be37db2227940db547f3b5e691af3239acfe112fa9496"
+    },
+    "16238809": {
+      "current": [
+        "s70-cl-derm"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8b5f66b82e660ac128070efa7a6b51a75ea01bfaa169948b0eab0ab84f4780e0"
+    },
+    "16346064": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c798ba091fbcde42f370ccb7087bc0a7e4987df539c8f751884e70a803c3f210"
+    },
+    "16390955": {
+      "current": [
+        "s70-cl-vag-limited",
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s51-clot-pd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9834f1691656ee966e4a1c75d5ab16c5d378ce37796024325fcbbad2fac9be8e"
+    },
+    "16647232": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s51-gris-food"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "491c69684b51c51a67bf8b3d14e55f8dd93302947eb28bab2c0ffd7231cd037d"
+    },
+    "167644": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db58e6ac7102577f38412f588c687740184a11a37a02022ed2bbf2143d14867a"
+    },
+    "1680173": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c06b6a46764fa7cc644a5b3848e3c7a9f9ff0388653b4398442a31f32f1629a6"
+    },
+    "1681649": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s35-griseo-oral",
+        "s42-follow-grise"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e1068b74f1d91239fbcd50194f88803e221ab73fdda531a46a89579b000dad8"
+    },
+    "16830695": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [
+        "s20-noscapine",
+        "s51-nos-ace",
+        "s51-nos-chal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a198ddd870317638bcc6860a732d83ec53fba3ea417c9b4602612d9f1dcad26"
+    },
+    "16946514": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s51-gris-food"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8ce6c18d4e5d9d607debbc0ecc7f9d4d76d336b9244db12634b7acceff22e17"
+    },
+    "169602": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "17178938": {
+      "current": [
+        "s70-neo-bowel"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23e6b9646b56646fb9220853d2c83baead28ebe412874f5e8569d51af671ca78"
+    },
+    "17184455": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d"
+    },
+    "17329087": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "018044b049e9c5ff0d741ccdf7e27092383420269bb35bec65916056a4a30a14"
+    },
+    "17438871": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s14-trazodone-salt",
+        "s18-trazodone",
+        "s33-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23da2b8f00d96f5b294ae2d3031ffe6ea5b8e6697641bacec44892bb70785070"
+    },
+    "17445933": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s15-human-insulin-joint",
+        "s15-insulin-aspart-joint",
+        "s32-aspart-adj",
+        "s34-aspart",
+        "s51-as-dia"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "40ea31d570b711cf981debc44bfe529eadc04d7ba2fc067e67f53e5560520b1d"
+    },
+    "17484772": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "35d023c6bc7a20fd8220f89881c97987335e57bdf09ff2ea91ef10e1e2e2bea5"
+    },
+    "17553593": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f4801ca6416a867ddaf9069165248af23f58947e404b0cd544eac69ac7374a1c"
+    },
+    "17890232": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-meal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "00717595e6e9510d58f7edc563d8fd9cab8bf597557c504da47c82d496d8a17b"
+    },
+    "17919762": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a870632325ab4c286a3c6997618af7eef644c84376ffd88672e4b7f8eb5cd712"
+    },
+    "17983735": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [
+        "s35-clotr-transplant",
+        "s35-griseo-oral",
+        "s41-grise-abs"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8f0e580903d59418b501d58d67b2292eae6c4a69e9cb2b40d8035238ebc90aa5"
+    },
+    "17998298": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b813bc89a2683fa4df3da75c454600acd903f58f6f32062dba02e6e50e5bf121"
+    },
+    "18041384": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s52-neom-inh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8ed51f5ab1f39440c1c6c908371fb964f625f96a77c103cb6dd4c89a851a983"
+    },
+    "18057745": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s51-gris-food",
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29ec09fa28436446e2e684c982e3bfd5bfccb1088c3f8a3ced53f82d46edc378"
+    },
+    "18087791": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [
+        "s23-aspart-pk",
+        "s41-aspart-gastric",
+        "s49-aspart-fiasp",
+        "s53-mix-praml",
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f4910ad87a7986b789f1b3cbae9146d13b014a266d516c9f80eed31d8c0b33a7"
+    },
+    "18158078": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s15-insulin-aspart-joint",
+        "s33-aspart-meal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5c80e9e700380e82338b91c7462f65f428bfb33ff1c10c731592d82b90c0781"
+    },
+    "18360572": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "43d7b47f9e2846d61c6ff4a180893a5881366c85d24b522ef3051bbb36d67bf1"
+    },
+    "184771": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s52-neom-inh",
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6b57b6ef3155e7b79f1ae8e1aeaa76793cfffa599ef6ab502cc3e5d746de4e80"
+    },
+    "18552998": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "06e183817a645b84ebb123fc894f4ca1956a57eeb3d714e0a8884899f0a3ea4c"
+    },
+    "1858027": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "419858477c9d8d4dca3b8ccccfaa32e3a9fba53549452742606eeb274d7f2775"
+    },
+    "18606053": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fc257f1d9dd64badbc197dafa8cd932b32596622d887fa98b4d6ea0926dfd3bf"
+    },
+    "1886418": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s41-grise-met",
+        "s49-gris-ddi",
+        "s51-gris-horm",
+        "s57-gris-oc",
+        "s60-gras-oral",
+        "s60-griseo-abs"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "18923979": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d8133e5421702fc053fde7505fe8ac7d332aee7e52614086083c687794f3103e"
+    },
+    "18959604": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "65ba5599c1b9370a89a032914202b890eb3f6316b0d548fddb92bd74f7e65eb8"
+    },
+    "19051591": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b04d6d2381d8957ce5d9e07b55ac92b649dd6019db8c7c5dc486e5c65b5cefa2"
+    },
+    "19072606": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-ssri"
+      ],
+      "previous": [
+        "s51-traz-ace"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23ba2caf33053ba665668fb0faf5bb7811543481beed495dc91f0dced373e173"
+    },
+    "19101201": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f82391ce2fba55c887fbb3a890e35c02cdd6e2e6b838ace67bec5a2be6e5823a"
+    },
+    "19267709": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "42b06d0ee05828e71c1440b3003ce60ae4c3505dadf3853c6e41500937320edf"
+    },
+    "19427051": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [
+        "A10A-1-follow"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "042f5ebca4fd4829fff425f3848192777a275bf8dbaed39dcb9929932d4e1f38"
+    },
+    "19821654": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9b2ea5c6c34ff1c0c51907fd5d919a319764d397c6c40445150e5893e6569a2d"
+    },
+    "19850703": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-meal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fa014826bf00b25b30238152d499a5c24712f7fc98bebc4c8fbfe5950996b74b"
+    },
+    "19885176": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [
+        "s51-as-basal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0528800467c1527d7a3560798ed7f8b9582d69b72110687c8eac3ada91e936f3"
+    },
+    "20173086": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s17-trazodone",
+        "s18-trazodone",
+        "s24-trazodone",
+        "s33-trazodone",
+        "s49-traz-mech"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5e3e8448112c2e256dd37577bfd861621713838c5134707b5086ad7affd626c5"
+    },
+    "20233183": {
+      "current": [
+        "s70-nos-cocktail"
+      ],
+      "previous": [
+        "R05D-1",
+        "r1-noscapine",
+        "r3-noscapine",
+        "r9-noscapine",
+        "s11-noscapine",
+        "s11-noscapine-pair",
+        "s15-noscapine",
+        "s17-noscapine-kinetics",
+        "s22-noscapine",
+        "s25-noscapine",
+        "s34-noscapine",
+        "s36-follow-nosca",
+        "s40-follow-nosca",
+        "s46-nosc-pheno",
+        "s49-nos-med",
+        "s51-nos-ant",
+        "s51-nos-gut"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0819c56d77b99d408a34b8d4c3d361a41a85c2ffccc3e46ab79ae8918d30aa75"
+    },
+    "2023353": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5a46b351538018ad4b91dd8429514f032da5326baec5aad7da9ee7bbb8bdbc1a"
+    },
+    "20463411": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [
+        "s33-aspart-meal",
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s46-glarg-hypo",
+        "s49-aspart-fiasp",
+        "s53-mix-praml",
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9c237ce3f23253104747ccb821c58b6631530362feb3dc00ddc063376522539"
+    },
+    "20581790": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s12-trazodone",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s20-trazodone",
+        "s23-trazodone",
+        "s24-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s37-follow-trazo",
+        "s42-follow-trazo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ac5fad03c5eb56ad5e9eea5644b74674b79f1f40baa9f6cfd38d09f501aa4803"
+    },
+    "20668444": {
+      "current": [
+        "s70-nos-cocktail",
+        "s70-nos-pk"
+      ],
+      "previous": [
+        "r3-noscapine",
+        "r9-noscapine",
+        "s19-noscapine",
+        "s22-noscapine",
+        "s23-noscapine",
+        "s25-noscapine",
+        "s26-noscapine",
+        "s34-noscapine",
+        "s36-follow-nosca",
+        "s42-follow-nosca",
+        "s46-nosc-pheno",
+        "s49-nos-med",
+        "s51-nos-ant"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c"
+    },
+    "20702373": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4b0dc94ab5a1f107bf295227766a7eb9b62063cfd73bfd6e2cb54185f06c3952"
+    },
+    "20929990": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0515663c067dcb928f6ec99345a480e6c33be236cb46dcd3c2c9bba5d7d810dc"
+    },
+    "21134344": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b5b8255b131f90af05f3c97ac06d1fa309410d327a90a3013188a7ceea64f096"
+    },
+    "21137633": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a6268bbf6efcf661f821b8646e63a029c6ed6544ed7f93759824754d76046e27"
+    },
+    "21285388": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s15-insulin-aspart-joint",
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s53-mix-praml"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9bfdd843748fb09497e8313ba92c077ec7d0a020eccd170e4ee3537339d6ce56"
+    },
+    "21285389": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s51-as-deglu",
+        "s51-glarg-txt"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "414abdcfed891e699fe6087306cee8f2ed1ce2404155e158913a49d9d6388a85"
+    },
+    "21332272": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s51-neo-gi",
+        "s54-neo-com2"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa74c331a451b0535dff4375fb5e06cad0ffcf5e59d45c0e398f019de46642dd"
+    },
+    "21362322": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s35-prandial-clean"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2dcc2d66b9458eced45da14bf4bcbfa288aaef5dd400c110d597d6c7224cc98f"
+    },
+    "2143563": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s17-metoclopramide-pk",
+        "s41-grise-met",
+        "s49-gris-ddi",
+        "s57-gris-oc",
+        "s60-gras-oral"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a09b5559f270d3ba33082c2c57258a46fc7883bfc6dab3e0e1958e1f8b82a94e"
+    },
+    "21565301": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1ec63f7f9a7796a7596911766a0c3914339b0090f0040eea6332a2e5e4cd6d0"
+    },
+    "2180400": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "be7280931c3d441376c01b5891b9e47fee0d38fdce10b3e4a54b26a4a193d3fd"
+    },
+    "21845055": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "113fde89fb98c70d4299d6b593d736e49de6e4d2dbb8e7ad2437e2def18c7dbc"
+    },
+    "22346401": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s51-gris-horm",
+        "s57-gris-oc",
+        "s60-gras-oral",
+        "s60-griseo-abs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b7647d597bba049e88914f7bfd6bd190b5746e81c37cff14d242162159a27c9f"
+    },
+    "22574377": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-hcl-zh",
+        "s70-tr-pe"
+      ],
+      "previous": [
+        "s12-trazodone",
+        "s24-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s51-traz-ace"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "445c66e31e63442618b5dba5c1ddb103e904def948307bccf285222ad7afb5dd"
+    },
+    "2286418": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s35-griseo-oral",
+        "s37-griseo-sol",
+        "s42-follow-grise"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "62b677f455753687820179a91186e43c11dac5d387c0f5d69aba2bbbe6a8351a"
+    },
+    "23235191": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-meal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c72322002dc51a618d9ee93bc3d17fb07eff9c6e9f3074ee81d808b3b2b6b5aa"
+    },
+    "23246422": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc3435bd4ac82475cae062b2af2990d681541658e004d5d0587b727721e2c455"
+    },
+    "23307542": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [
+        "s13-clotrimazole-oral",
+        "s20-clotrimazole",
+        "s34-nystatin-arms",
+        "s57-clot-clean"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0747b0fbcdcedf49b1170b0f5484d4a15db2f3779dd9319182b0fd52dee68ca0"
+    },
+    "2362914": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23642280aa5f0b110a15e23fe76a4b3857372a3eab356120109791b0108208cd"
+    },
+    "23629744": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s35-griseo-oral",
+        "s37-griseo-sol"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e9287a5861f5f47ddfc2f865ce67077e3d93cda6e2b0e2149c1fac6c9f5da62d"
+    },
+    "23639400": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "831092fc4af5132ea5347129d02b46653ece3d3ac9c99d504016bfb03b9e6cb6"
+    },
+    "2373664": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "18c89f7b91f79e18bcdf0fa90040ee4fdec4daa6be38dc516ce2fca43d240970"
+    },
+    "23997930": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [
+        "s51-as-basal",
+        "s53-ch-23",
+        "s68-gl-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6a80497828796ecc04af003eda3d82c9e92d0360adbf8224dd1e2b9f5c8d75d3"
+    },
+    "24004389": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4e76d9fa345701bb7bb69d306d3acbdf277916a83a287bd0fe9b6d22fc847706"
+    },
+    "24124961": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [
+        "s33-aspart-meal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "466368b5717c100d2f9a41ef809d96652a049108a5f3b2a373c195267f074f2f"
+    },
+    "24168312": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "95ca1be4c4400ade9635fb6cf75c518265ac079e2ad4c2b202217c3ca138fe9b"
+    },
+    "24291719": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s17-trazodone",
+        "s23-trazodone",
+        "s34-trazodone",
+        "s36-follow-trazo",
+        "s42-follow-trazo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b1712e671ad873760a43755f59b4e8137a9dadbcc73e1c2df7a31ad6fe6a3fe6"
+    },
+    "24762492": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c98ffb7c871c85dd1c4f8b82d05c182446fc616116cd7bf880f9eb308c1ff005"
+    },
+    "24918989": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1e4b0ae009b41657191457c5b7ca9c4758cbb51361e88e081435e4ad81d104b9"
+    },
+    "24950245": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s20-trazodone"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c3f0eb16d8e726d13f234f0c26d4ce8896398963b621e94a1d5270dd115e6664"
+    },
+    "25029308": {
+      "current": [
+        "s70-tr-combo"
+      ],
+      "previous": [
+        "s51-traz-ace"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "47f2dce0fd30b029a62fcb5c332df4aaadca1f3685d040303932b5dc8fb5de6a"
+    },
+    "25113735": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89c61875c07c931eb58a794e11366e9128761e9f4e87b24a57b6d450f92dcb6e"
+    },
+    "25209659": {
+      "current": [
+        "s70-gr-fast",
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fdcb1e2667558985d4196cafe13c966e59af2148de00123920e74eb128614973"
+    },
+    "25224009": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [
+        "s36-follow-clotr",
+        "s51-clot-pd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eaa26f11fa0b07059c30078349c5246365a77056c81412d362d8582c9fa32ff6"
+    },
+    "2528572": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s52-neom-inh"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dddc4e0fb98e27b27533a662c2fdbc31b1a77341c389d51407e5428ac6b9c3f4"
+    },
+    "25336326": {
+      "current": [
+        "s70-nos-cocktail"
+      ],
+      "previous": [
+        "s11-noscapine-metabolism",
+        "s21-noscapine",
+        "s36-follow-nosca",
+        "s51-nos-gut"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "39005aaa8ae927b92f2090e86b18bd998217f4f85e9cadd03915697a0fe2515c"
+    },
+    "25345953": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s15-insulin-aspart-joint",
+        "s35-prandial-clean"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad440eb5967d04b03e3240c4b7d2fc3c465e0ab4ae1bce54ee99529c350a1724"
+    },
+    "25387855": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "150e9bab9ba7eec35f65b35eb250ea15a15da1c06c0201af2b7b53d2252ecfc7"
+    },
+    "25423406": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f0599a5738775d3402154d66167b44197e3bc4193600f533b76d1ee3e883f98"
+    },
+    "25527252": {
+      "current": [
+        "s70-nos-cocktail"
+      ],
+      "previous": [
+        "s11-noscapine-metabolism",
+        "s17-noscapine-kinetics",
+        "s21-noscapine",
+        "s36-follow-nosca"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c9bd82d003fe1d7a7c3524da2755261609e6936f517e9ab4ecb04e3b70d898d"
+    },
+    "25535667": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85ca5a572cfa20bc68b34d7f8398e26ef3f4129dc646a17726b81f67bff4860e"
+    },
+    "25739586": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0bc130a74f62f9f96511e9f2ba2c10b411c9ba317f1aa55258216b5a462b358"
+    },
+    "25840297": {
+      "current": [
+        "s70-neo-bowel"
+      ],
+      "previous": [
+        "s51-neo-gi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0206b6b0e5f9f96654b2dc2847c8acab59e5e72b2f6e93fe0336039b2f21afc"
+    },
+    "25897332": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "34b82f167278536e493509ddd9f412aab2e8aa8188944afcc6001d977fdec8f4"
+    },
+    "26104878": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0377df51295ffacc5846c1dae44b6cfbe6c6762dc37bc56a1a85131df788787d"
+    },
+    "26151006": {
+      "current": [
+        "s70-tr-hcl-zh"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "932636dfad5b59640acf53a2cace60bb50a9b6c19d483f68ed3ded3cd420bec2"
+    },
+    "26179360": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s35-prandial-clean"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9063a8441de8b4acabfc23eb30f5773073c3c78d668beac58c592f1a49132041"
+    },
+    "2637700": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [
+        "s51-nos-chal",
+        "s51-nos-gut"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2fe7b70efca577e14085eafcc15df2b7414e53329eab783c39bab30c2cf82171"
+    },
+    "26400396": {
+      "current": [
+        "s70-nos-cocktail"
+      ],
+      "previous": [
+        "s20-noscapine",
+        "s34-noscapine",
+        "s36-follow-nosca",
+        "s49-nos-med"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df7f294931089ee063537a78aa9d4816d4ab01da6d65cce07f8eeae646fe039b"
+    },
+    "26426736": {
+      "current": [
+        "s70-gr-fast",
+        "s70-gr-meds",
+        "s70-gr-met"
+      ],
+      "previous": [
+        "s35-griseo-oral",
+        "s41-grise-abs",
+        "s41-grise-glp",
+        "s42-follow-grise",
+        "s46-gris-abs",
+        "s49-gris-gi",
+        "s60-gras-oral"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a"
+    },
+    "26483693": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d89b4371f48e262585dd852f5c76e762bd930ab0b64f7cb56a7c098c651b2de"
+    },
+    "2658918": {
+      "current": [
+        "s70-neo-bowel",
+        "s70-neo-hep"
+      ],
+      "previous": [
+        "s51-neo-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0abca1de629e27e45e8cc6f751389b39127fce34f15f98cfacf2c5f7743f51f7"
+    },
+    "26596945": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5154b1d501a23b9b47728bcd915ce5e06104074133cff4c5d2237fcced592cf"
+    },
+    "2668662": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e09b5c8f72f349d292bf0671a0ea157d92e7433a7e9108bf0441f8ca9dba326"
+    },
+    "26816605": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8b4dacbde4a40120419577974292ee4a13185df314362eb592198c043951a50e"
+    },
+    "26877191": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [
+        "G01A-1",
+        "r10-clotrimazole",
+        "s13-clotrimazole-oral",
+        "s15-clotrimazole-focus",
+        "s20-clotrimazole",
+        "s23-clotrimazole",
+        "s29-clotrimazole",
+        "s35-clotr-transplant",
+        "s40-follow-clotr-redo",
+        "s57-clot-clean"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6e915a163ab99ce6050a98a82afc5d0f4975e929d45c6af104b066710c179c7a"
+    },
+    "26916685": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9ab85cf6edc94774089f5c426297f0d01eeae3bae76cf2efd13ebefa188301e3"
+    },
+    "27059529": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s20-insulin-aspart"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4aec78d16934c9e768633ab31468ea08d0e838302f192d1c8f2fc5999b361bcc"
+    },
+    "27135011": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6e3136ccaf80334cb54a564cdae7e6831428154c9f456fc777e2bb9332c9844a"
+    },
+    "27161631": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [
+        "s36-follow-clotr",
+        "s51-clot-pd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0d6610efec91cdcf821dfa5415e72dc4c4b201326762343724c843b399298f8"
+    },
+    "27255431": {
+      "current": [
+        "s70-as-fix",
+        "s70-as-pk"
+      ],
+      "previous": [
+        "A10A-1-follow",
+        "A10A-2",
+        "s20-insulin-aspart",
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s45-ins-glarg",
+        "s46-asp-hypo",
+        "s46-glarg-sita",
+        "s49-aspart-ph",
+        "s51-as-basal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "117ee950cc41fee48469d14641c450e922396305f35032caae9563c14f5fec67"
+    },
+    "27278443": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f1157058edccf1801b7450159138aaf0ab40240db84d338aeca62158d9902f7"
+    },
+    "28013355": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e25e055421b16072c64e784debaf301437093b922c144642419c1a01d5a4f51c"
+    },
+    "28165304": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8624b6de1d39d1c3e09aff1e9a59f003e4aba2527af4e7675e60a779b2e6d5a9"
+    },
+    "28345792": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s20-insulin-aspart",
+        "s34-aspart",
+        "s51-aspart-prim"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "af682994ded598d7c482cf8bba591fc336ccad49cc82a9ac867d1723196c4cf1"
+    },
+    "28430857": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12d25e7d4fa52700d12f98ba7c7047379f5c331f7b23d753391ae7fc130c1e07"
+    },
+    "28483786": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s20-insulin-aspart",
+        "s33-aspart-meal",
+        "s34-aspart",
+        "s51-aspart-prim",
+        "s68-gl-acute"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "968584176171fada7ddf43ad60f924cbfbe9015f95613c1fd64d6e5ef33b44de"
+    },
+    "2860641": {
+      "current": [
+        "s70-tr-pk",
+        "s70-tr-products",
+        "s70-tr-ssri"
+      ],
+      "previous": [
+        "s58-traz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b7d43bace640adc2c10de390a0ed19d2280ab3fc1e4536c322162d05491bf30d"
+    },
+    "28912879": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s51-as-dia",
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ccce68ecb0327b52f9971d34b89b02be414214309c29aee3a85fddde8ca75f5"
+    },
+    "29049477": {
+      "current": [
+        "s70-neo-bowel",
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "96680abc1d18f89f1209f14094ae1be68a547d11dcf57ffeb6672bd9a3774ba0"
+    },
+    "29129018": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d8ce2cfaef104c8c7ce1c2340ef62ecafe1eee788c5b8b7728d40d6c7db72fcb"
+    },
+    "29202888": {
+      "current": [
+        "s70-as-sstr"
+      ],
+      "previous": [
+        "s14-octreotide",
+        "s34-dextrose-infusion",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s49-aspart-fiasp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dbb01a5c22a994a13aaa19cb532757fac67cd9ae834c5586decd00edd0dabe20"
+    },
+    "29215299": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-infusion"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "234ea1d53b72f64d01584c834c340bd189ed2f8c604f624e766cb31e22dd296e"
+    },
+    "29483185": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s20-insulin-aspart",
+        "s33-aspart-meal",
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s49-aspart-ph",
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ed54b142010887c09ac11d10292652c57ba360a6dd98b1adf586f4d7da58a86b"
+    },
+    "29530857": {
+      "current": [
+        "s70-cl-vag-limited",
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s51-clot-pd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85a4de24ded3294b336d5595d85c1586b703b2460e2d14fa86ac0a8908da73e4"
+    },
+    "2960577": {
+      "current": [
+        "s70-cl-derm"
+      ],
+      "previous": [
+        "s41-clot-inflammation",
+        "s46-clot-cs",
+        "s66-bd-antifungal",
+        "s66-bd-clot",
+        "s66-bd-irrit",
+        "s66-bd-other",
+        "s66-bd-other2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6bbea37c166b32ebc2fb8d285078dd83798f9af9bbcd799d69ca8317883026b4"
+    },
+    "29679671": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c68260512ab4fb70ae5da7b433f6cc22c6052bbf07eea4a9fddf026b7b75e5f"
+    },
+    "29780415": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0a890957ab67ab41b14d6ca1a29a6d95bed8ccbf83b695fd6598274aa60b118"
+    },
+    "29916737": {
+      "current": [
+        "s70-as-meal"
+      ],
+      "previous": [
+        "s51-as-pram"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "29924372": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5df1fd5f71a9c905db2561d4a1a2da00ef8c5737ed5fa70e88123dca3c57ba9"
+    },
+    "30058868": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [
+        "s51-as-deglu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2642ed20cd613adf144033aa89d62c6199e68bcebf29b00e2167a00a000d9f77"
+    },
+    "30285711": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cfdbd0e46501d1e05785f4f0f651f6218b53b93900348af532f968f28dc3b765"
+    },
+    "30422883": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "898f49e343609abceeac5cb9baf8f69b3761a4d86a48da56206ef84cd2549695"
+    },
+    "3046582": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9ab4e04c396c5e99e8219e3ba3611ebc48937f73a69a9eaf3c306416a4c590fc"
+    },
+    "30466191": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s20-insulin-aspart",
+        "s33-aspart-meal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8600ad5f966166eec4202f39f5d84b1ae3d402ff370ddcc62c0bcff732ccb62"
+    },
+    "30471635": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [
+        "s54-neo-gut"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f6d8b31fedbe4a381217c3a4330cd70475eae8f1b0558a6535114236499d9001"
+    },
+    "30550344": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-meal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b93f9b829640bc5116242b15525ab747b97f472314c75e8a516f8b4bc7a5efb7"
+    },
+    "30572448": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-doses",
+        "s35-prandial-clean"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "419a050192e28613e4ad400d452831aa6f227431b48c9c5c217e362b69753636"
+    },
+    "30606982": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "072daeee993286214b277f9dd56206a905b24bae0fcd551b094e0df5ec3c1cb5"
+    },
+    "30616164": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "032e8decc02dbe328fd61b63d4e9487c93fa4a2400619d9ebffc1dd60a27e3b8"
+    },
+    "30621663": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s68-as-add"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4b531756cf2bcca807216a28852e0eed5e7308581a24f1387dacb390088939bf"
+    },
+    "3074152": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "30812166": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a63a2f9429034f330c13c698271323a03d753dbde7e4ddf3dbbd600d35a6de0"
+    },
+    "30913239": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a45dacffbf83fa0f9511a67e141d001168a55f80831116ab8a5791b66b099742"
+    },
+    "30924578": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s51-aspart-prim"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bd4b0fe4a0cbfb6d2bb6d82037d6f2f3f39a25de80a9183f9bc17983f5f6295f"
+    },
+    "30972995": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-infusion",
+        "s33-aspart-meal",
+        "s35-prandial-clean",
+        "s46-asp-hypo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b692214226e5cab75034b82225b04ef2a03e02357fbf47c578685284b675bc8e"
+    },
+    "31146209": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fc35f4efc34d2c076041c74ef337fdd2d2b6f75e1d9f9a2879ffa3049864fca5"
+    },
+    "31181305": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cb9a33dd8662819a6ff42f37e2c864e83955d377adc43224a66ae6a91ea4209e"
+    },
+    "31260340": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fcb008eee9d2986693dc857e403f6c4a9f47ef740782ef834c8b6d9d6f0256ad"
+    },
+    "31262398": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "N06A-0",
+        "s12-trazodone",
+        "s14-trazodone-salt",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s20-trazodone",
+        "s23-trazodone",
+        "s24-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s40-follow-trazo-redo",
+        "s42-follow-trazo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "88e6b2c216d40ea0b7d6dc0a78ea52900e8a23e124070c1822ad2e434c371d99"
+    },
+    "31316480": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d96b295081876b534ceeb956fc11a6b23210f4302c0465e99480943c69c19fa1"
+    },
+    "31385425": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s35-prandial-clean",
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ecf60f0326ec8f7e8183e05624eef02d6acdc60bd26bdd47184fd12712c5ad0"
+    },
+    "31440045": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "97543276cd6a5992e3f8058256cc3b9bee8a29ac4d2d6c5c3baf7c759abec74d"
+    },
+    "31516852": {
+      "current": [
+        "s70-nos-cocktail"
+      ],
+      "previous": [
+        "s21-noscapine"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32443a7761274240e2937a64232fc468c7153311e5cd5ffbd398aeba0fc751b7"
+    },
+    "3155374": {
+      "current": [
+        "s70-gr-fast",
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s13-griseofulvin",
+        "s27-griseofulvin",
+        "s41-grise-abs",
+        "s41-grise-met",
+        "s46-gris-abs",
+        "s49-gris-ddi",
+        "s51-gris-dig",
+        "s51-gris-horm",
+        "s53-gris",
+        "s57-gris-oc",
+        "s57-gris-warf",
+        "s60-gras-oral"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "31575640": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [
+        "s37-follow-aspart"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b76778a114e70d0b154ca1dac92ecc983c4aeddea0b0e5feaffaff26edc5b64b"
+    },
+    "31654150": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [
+        "G01A-1",
+        "r10-clotrimazole",
+        "s13-clotrimazole-oral",
+        "s15-clotrimazole-focus",
+        "s20-clotrimazole",
+        "s23-clotrimazole",
+        "s26-clotrimazole",
+        "s35-clotr-transplant",
+        "s40-follow-clotr-redo",
+        "s57-clot-clean",
+        "s68-cl-oral"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c823dec7123303e6d40d6fd1dc90a938328472ebd323dbf720259ed00e14f9e6"
+    },
+    "31856636": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s35-prandial-clean",
+        "s46-asp-hypo",
+        "s49-aspart-ph",
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4affdeb71e1f10a075d518559f04ba03ef5d33a9299394e88f281f567df50075"
+    },
+    "31922583": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4687bda9e40b65ffc63c292c1f7304ef3e55b0dffd90cb5fb14552b91ec7a167"
+    },
+    "32056234": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [
+        "s13-risdiplam",
+        "s23-risdiplam",
+        "s36-follow-risdi",
+        "s37-follow-risdi",
+        "s40-follow-risdi",
+        "s42-follow-risdi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "abd6c9c5fc7acfc27984f86d64d0e6f343a1e3c8dd143e9eb8fb124bdf77d360"
+    },
+    "32130661": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1583a85f5833a3c4088f878c154f8a7bd256b72fcf85f7598e7006bc3fafecbb"
+    },
+    "3218381": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [
+        "s51-nos-chal"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b297e504e71b668212a9217c09119e678ad185b2b02c98ea84423417bcc2b53c"
+    },
+    "32194337": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d54b991a4c9dd6bb1962ad6d534f53628b91ac322a6a1a65183d2dda2ce87b3b"
+    },
+    "32209647": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-meal",
+        "s49-aspart-ph",
+        "s51-aspart-prim"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0815304de4e2b1aefad8c88eca8a1ded93d1ce906c22cc0725bbcc5ad562c939"
+    },
+    "32488427": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s17-trazodone",
+        "s18-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s42-follow-trazo"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1315598691e1e2b8121bff95789139f8542ae79e00a8860c9b8800d7c6def3df"
+    },
+    "32488885": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s12-trazodone",
+        "s14-trazodone-salt",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s23-trazodone",
+        "s26-trazodone",
+        "s30-trazodone",
+        "s31-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s40-follow-trazo-redo",
+        "s42-follow-trazo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7428ef317d5b6b11fbda38ded9ba5c3ef653de68b238a5e3891e36acaf0c05af"
+    },
+    "3254827": {
+      "current": [
+        "s70-cl-derm"
+      ],
+      "previous": [
+        "s40-follow-clotr-redo",
+        "s46-clot-cs",
+        "s68-cl-st"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da40f60c96acddcff77d433820a7425bf7281ebc37fed1a92aef035516f16c5e"
+    },
+    "32856226": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "698029b99d2024e46ba74ab7585c6a05008e795418fb99e4e9b97994dbcc0489"
+    },
+    "33012641": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f538d0121cf54961d6cfe6bbb7550d0c585d4b91b109245abca3b7cdd89cbbc4"
+    },
+    "3302841": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s23-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s37-follow-trazo",
+        "s49-traz-m",
+        "s57-traz-hcl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b04e1eadda21986098586fe2c797880446db8cf65f5cc0e7e2403b8ff61e98bb"
+    },
+    "33204736": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f897c4ae337b5f2907bde224a4558a4dd6a4522543b8e09448438dbb43f5e2f"
+    },
+    "33495732": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "09de4fb368dbc661ec37b8a8439c90e29cca7a84a52136a4dd705730fec78338"
+    },
+    "33540851": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s20-trazodone"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5aad471a0b1a37d052ef226657d7f280e5a58ea8e2fde0b0f4c6d77fcd00ea42"
+    },
+    "33602996": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ba8c134a96ee5aabb5a52af39dd6229734ade1a52912b1ed123f4837cb5608e1"
+    },
+    "33856613": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6428cd88f9d3932942f429dfd2232fa8f4323c2f9219acad622a82fec7ba2221"
+    },
+    "34047449": {
+      "current": [
+        "s70-as-meal",
+        "s70-as-pram"
+      ],
+      "previous": [
+        "s51-as-pram"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4cdcc38213ee3f622a7a49db6776a25d51667f9dcf94615090eca4a7be8ac8d1"
+    },
+    "34062583": {
+      "current": [
+        "s70-as-fix",
+        "s70-as-meal"
+      ],
+      "previous": [
+        "s35-prandial-clean",
+        "s37-follow-aspart",
+        "s41-aspart-hypo",
+        "s46-asp-hypo",
+        "s49-aspart-fiasp",
+        "s49-aspart-gcg",
+        "s53-ch-22",
+        "s53-glu-asp",
+        "s68-as-counter"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa632b2fc18f841d395eba3849c35a5664c075f0c552c85d00b728473421a65a"
+    },
+    "34104249": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f2ed505e997e94be07d9651ecd63950599111befee0e704c03aee26a428986c3"
+    },
+    "34160387": {
+      "current": [
+        "s70-tr-products"
+      ],
+      "previous": [
+        "s20-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s37-follow-trazo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "53111983c68a6cc4587c0947ad6b2d16628c45f40bab9239a4545b967952b13c"
+    },
+    "34287987": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [
+        "s36-follow-risdi",
+        "s49-ris-ss"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8f505ac4df789cd5c1d3dd68a638d0e3947c613929ef5202dea2a0d8ca3e282a"
+    },
+    "34427950": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [
+        "s16-noscapine",
+        "s26-noscapine",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca",
+        "s49-nos-med",
+        "s51-nos-chal",
+        "s51-nos-gut"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3d9ce3389bf9958d43fe0f0e52065bf08f529d47e8594a6037a2c40bb589019b"
+    },
+    "34524022": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [
+        "s37-follow-aspart"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6bfb2e49c66867fecb4fd096ffb669d39b3c0ed5dd0f4c922ee55f8df3704855"
+    },
+    "34580055": {
+      "current": [
+        "s70-as-meal",
+        "s70-as-pram"
+      ],
+      "previous": [
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s32-aspart-adj",
+        "s33-aspart-co",
+        "s33-aspart-infusion",
+        "s35-prandial-clean",
+        "s37-follow-aspart",
+        "s41-aspart-gastric",
+        "s49-aspart-pram",
+        "s51-as-pram",
+        "s51-aspart-prim",
+        "s53-mix-praml",
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "78f92bf28681a8d074d3ebf932185d402665dd6875e63d598f8137713e90f3dc"
+    },
+    "34605078": {
+      "current": [
+        "s70-neo-gut"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "be3a54467fd159f90ae47432982ad2cf6c7da143c0c8bd9107d8abdc2832f761"
+    },
+    "3461007": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s12-trazodone",
+        "s14-trazodone-salt",
+        "s20-trazodone",
+        "s37-follow-trazo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f9a3b5f7ead13693f0feae624ee182fe7c8c15ec278f5c07a94018c6812d826c"
+    },
+    "34745791": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7bfe6708827e1a6840bfedcd51370c66dd2a29976e5ab00ca161bf0f4dc863f7"
+    },
+    "34888619": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [
+        "s51-ris-add"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "77816227983079516e6d60df5d88cf8d68e6d2329305b836c45a11f8d823ec28"
+    },
+    "34923138": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bef931fcba7a6a351e278975e3f273618a2cd0aef84f1401196a80857224fe5e"
+    },
+    "35111536": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f34a9c4509158263346814c68961a732afb8519c4602fc8c010b577c192d30a"
+    },
+    "35151859": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6f16d167b1c71dd1b0280e990ccc6c188085d076aa9913ed98051bbc54ab2ee8"
+    },
+    "35494721": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b1eb596bb2af740ae6cff0954823168d7e42542b5e902d5b01a5cfa4f5679f1"
+    },
+    "35497594": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "daa64982a33645c87581e8332ae149693922b5d57627c4f61506127e09ee9875"
+    },
+    "35543869": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "25f533cfa971ce27fce2100a77f1e1e0f5712e2e620fb4a38a2017cfac514743"
+    },
+    "35577180": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s51-gris-food"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "24ab36e367d9a8d9b0667c64bc14a9cb3c123f1720bc7b63fd67d416a273da10"
+    },
+    "35605926": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e9dbb9762d9e8d79433e56fb0f5c219659d91cfc3b80062824157a824d9fa88e"
+    },
+    "35615252": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [
+        "s30-neomycin",
+        "s31-neomycin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e3edcecbf30780485303b2ccbc024c95bcaa6c173546bc0ad83e8e7f5da65a2"
+    },
+    "35658642": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s51-gris-barb",
+        "s52-gris-chal",
+        "s53-gris"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ec7da6385910320b037f5f023cc6e1cbfbef94508890a9a91553ca4ce16656b2"
+    },
+    "35698495": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "69e627e1bbe0f2d29872c5137b61df3944514fb3352abfe14aaa85377ec6da16"
+    },
+    "35724821": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f4224ad52688655796a8d21724680e2944e98724067dda1e08b73ce6e49e7a1"
+    },
+    "35845580": {
+      "current": [
+        "s70-as-fix",
+        "s70-as-notice"
+      ],
+      "previous": [],
+      "action": "quarantine",
+      "holds": [
+        "retracted",
+        "check_related_notice"
+      ],
+      "title_matches": [
+        "37387906"
+      ],
+      "abstract_sha256": null
+    },
+    "35944878": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s51-gris-food"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae1ae62cc9f4ce365b079817d0b80ecab15a26d9b72aa811f287d8f7476450ba"
+    },
+    "36141553": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s12-trazodone",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s20-trazodone",
+        "s23-trazodone",
+        "s24-trazodone",
+        "s26-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s37-follow-trazo",
+        "s51-traz-ace"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc0fda24a0c13ed852c57b6e7aec550bece738ded96e9080834ca76e4dd4f15e"
+    },
+    "36176818": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7c75c4768b89856594cf61e9e9ad29b2a7a39d39e570a1646aa376ff38fdff8c"
+    },
+    "36279508": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ab9d6d7a41130699006b33f5640ad1bf257532a3312edc6ba75c051fa5e4913d"
+    },
+    "36352762": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s33-aspart-meal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cbd6a20bce38272efab9daac570fc0755778600e5687815a80d6f359a1c05d6e"
+    },
+    "36404771": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s30-neomycin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff27e912c16d265d1f2d8189ab65767afc2fb19d31adc73134af2e70754ed6b0"
+    },
+    "36601499": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6cd606f95ba2852bbe6ed3fa41aa49437541d90846f86c447f6355e62c4c7991"
+    },
+    "36633505": {
+      "current": [
+        "s70-as-pram"
+      ],
+      "previous": [
+        "s15-joint-insulin",
+        "s20-insulin-aspart",
+        "s23-aspart-pk",
+        "s23-insulin-aspart",
+        "s24-insulin-aspart",
+        "s32-aspart",
+        "s32-aspart-clamp",
+        "s33-aspart-co",
+        "s34-aspart",
+        "s35-prandial-clean",
+        "s40-follow-aspart",
+        "s41-aspart-gastric",
+        "s42-follow-aspart",
+        "s45-ins-pram",
+        "s49-aspart-pram",
+        "s51-as-pram",
+        "s53-mix-praml",
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a878524a2fe5a21a4d4d8632602f90296002d6d369531eff855fb090988be226"
+    },
+    "3668298": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ea6ed24d6c56cf54b6fa8243843d4837ae2eab2a5ef660b0a50e6dfdf1682f5"
+    },
+    "36734462": {
+      "current": [
+        "s70-as-sstr"
+      ],
+      "previous": [
+        "s52-aspart-chal",
+        "s53-ch-22",
+        "s68-as-counter"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b436b31034f4c4fc31931adbf107a1c06f73a420544fe79c1932291a06ca9dbe"
+    },
+    "36892113": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s35-griseo-oral",
+        "s51-gris-food",
+        "s68-gr-abs"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "686e8f687ffc9edf05d15efd0db628664d3c8f764a29a5a7748f2ace3864c280"
+    },
+    "36934829": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s35-griseo-oral"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7fda765e22d9a0ca3cf9ba40ebcbad7edc588fdfff05a50b93d419a85f255843"
+    },
+    "37052005": {
+      "current": [
+        "s70-tr-hcl-zh"
+      ],
+      "previous": [
+        "s24-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s51-traz-ace"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "091e2eab54e73f075ecda94ad8d3a993ad86e848260f900e4877604837ef1318"
+    },
+    "37089558": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [
+        "s26-neomycin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9b4f70884a1aeee448f973506196a38c4bb33d038855ca27a628606c2c9c83da"
+    },
+    "37109701": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [
+        "s36-follow-clotr",
+        "s41-clot-vaginal"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "09bfad6cc10239297cbdf73f953131aaab1ef71ac4ea2a80bc9d158700f1a3e4"
+    },
+    "37192467": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "230bf27275258e4edf34e5b31a094417a506ecffc6eaca6e61fa1c8f99fb7885"
+    },
+    "37387906": {
+      "current": [
+        "s70-as-notice"
+      ],
+      "previous": [],
+      "action": "quarantine",
+      "holds": [
+        "notice",
+        "check_related_notice"
+      ],
+      "title_matches": [
+        "35845580"
+      ],
+      "abstract_sha256": null
+    },
+    "37404205": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0342a5bf3dbeb9fda993f7b378bd044d2791652a4fc9b463b2efa593021c2a14"
+    },
+    "37890541": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s13-griseofulvin",
+        "s35-griseo-oral"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2b4a4fe426c974dbfa054c9ecba8493b12e0a4e5fa1992212f53ebc75bc58c29"
+    },
+    "37898509": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "02055094e301e074e29262a1eb6da91f52a1506c52a4b202ba49c984023eef5c"
+    },
+    "3790438": {
+      "current": [
+        "s70-tr-products"
+      ],
+      "previous": [
+        "s35-trazo-hcl",
+        "s37-follow-trazo",
+        "s40-follow-trazo-redo",
+        "s49-traz-m",
+        "s49-traz-mech",
+        "s51-traz-ace"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d128ba9bc1c8e808bdcbf258f073e1de99ca6b1998000c7404c1a64d7a12e97c"
+    },
+    "37995087": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [
+        "s21-risdiplam",
+        "s37-follow-risdi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8bdceae3581aae1ce4b1650e98113b200a037447072b3f237f779bcaf1260d4a"
+    },
+    "38063234": {
+      "current": [
+        "s70-nos-cocktail"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e43e3d5214e95b01c5b63572afd2688f2dad88816e176cb75ad2de7431c1f077"
+    },
+    "38464910": {
+      "current": [
+        "s70-as-pk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5666ac0cdd263dbf25fffac3be4151b18dbb89ca8bf983fe20bbe3b800648b7"
+    },
+    "38510652": {
+      "current": [
+        "s70-as-sstr"
+      ],
+      "previous": [
+        "s52-aspart-chal",
+        "s53-ch-22"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f75c0dc806f57887f746f1d7ecc959f6ac3a1483edeaac2cba855158b2d0ba86"
+    },
+    "38543195": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2dde3e87955971a9e9ec6b871f24f8b462d3cd384ba3ab6b13ab6121be591227"
+    },
+    "38566870": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d57c470b7afe5d746cd8b32f540814f48661f22919ad821383cd4605deda0c34"
+    },
+    "38694966": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s51-gris-horm",
+        "s57-gris-warf",
+        "s68-gr-war"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a0cf317341656483b59e244f56b8fbce7519ad80b8d6c1df37a7175112bf9c3f"
+    },
+    "38705943": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4500511724a6832dc91f958e03050eac02e2909b2eb604ed5b161f14687b0e78"
+    },
+    "38809387": {
+      "current": [
+        "s70-nos-cocktail",
+        "s70-nos-pk"
+      ],
+      "previous": [
+        "s17-noscapine-kinetics",
+        "s19-noscapine",
+        "s26-noscapine",
+        "s30-noscapine",
+        "s34-noscapine",
+        "s40-follow-nosca",
+        "s42-follow-nosca",
+        "s46-nosc-pheno",
+        "s51-nos-chal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9fa811e00d8b3d3566042a0c4515b5c0c7a9f50e280c49e7ad9761dad74b7430"
+    },
+    "38817128": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19f770fb27fb136766b0c230b29111b69e1b63dfca1e207db731a5d2d54b1bc9"
+    },
+    "38853880": {
+      "current": [
+        "s70-tr-ssri"
+      ],
+      "previous": [
+        "s22-trazodone",
+        "s25-trazodone",
+        "s57-traz-hcl",
+        "s58-traz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4e5d16a1ec2ae32d35c28c1cda30fd1c00947a1d868ef632505bc290dd76c0ba"
+    },
+    "38906614": {
+      "current": [
+        "s70-as-meal",
+        "s70-as-pram"
+      ],
+      "previous": [
+        "s15-insulin-aspart-joint",
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s32-aspart-adj",
+        "s33-aspart-co",
+        "s34-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-gastric",
+        "s49-aspart-pram",
+        "s51-as-pram",
+        "s53-mix-praml",
+        "s68-as-add"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf482bcd241487d1f65b639eab2998cafea982cf003debffe9b30040aba4e48c"
+    },
+    "38922731": {
+      "current": [
+        "s70-as-fix"
+      ],
+      "previous": [
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s49-aspart-fiasp",
+        "s49-aspart-gcg",
+        "s49-aspart-ph",
+        "s53-ch-22",
+        "s68-as-counter"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3a842133aef36ed7d250a98761a30a541144eef3b1a1b490acdb26dc452a10c0"
+    },
+    "38980819": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s51-traz-ace",
+        "s51-traz-ser",
+        "s60-traz-vol"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6f6b308960f84a1be69b42342de64e8886482336725f0eb51205264c77fb0caa"
+    },
+    "3906675": {
+      "current": [
+        "s70-cl-derm"
+      ],
+      "previous": [
+        "s41-clot-inflammation",
+        "s46-clot-cs",
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "55d65456d2ec156b760f5ec0293ecc222418731b9a1ad2486016de7dd9191b42"
+    },
+    "39121923": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a4a4188f21ab85442054e9dc395272eed9846eebf41cc9840bdf77ecb38b69d3"
+    },
+    "39469002": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a19ceb8a7424ec343c2b3e75c714082e7e3137e23fd3b5c99b8d4c8f3d9f472"
+    },
+    "39486655": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "78f76fd45147570100fd2055aeec3f3682042750832f7eb82ac3e157c04098f9"
+    },
+    "39587861": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "N06A-0",
+        "s12-trazodone",
+        "s14-trazodone-salt",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s23-trazodone",
+        "s31-trazodone",
+        "s34-trazodone",
+        "s36-follow-trazo",
+        "s40-follow-trazo-redo",
+        "s42-follow-trazo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a1ee77fd91938b54bb5980d1ecb9cd2c6c177c7c4ea9e502913c7a5cf4a3ba5d"
+    },
+    "3958917": {
+      "current": [
+        "s70-gr-fast",
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s60-gras-oral"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bd1650b747913d35e7496ad1d5123165516e66bf2107f309665b571a4c7a4e2d"
+    },
+    "39729377": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e6d30ce3dcecb32a8e2fef06e1d27c615d92580f380045c65021ace95cbef6dc"
+    },
+    "4000983": {
+      "current": [
+        "s70-neo-bowel"
+      ],
+      "previous": [
+        "s24-neomycin",
+        "s34-neomycin",
+        "s51-neo-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6a0e7468d0bbd5a14e296208e081ba750510c8b63cd699da5a7028ab9bbfe0b"
+    },
+    "4015388": {
+      "current": [
+        "s70-neo-bowel"
+      ],
+      "previous": [
+        "s51-neo-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bfa0924a554f314fbac765fc1b803732d62f453580d6bf083444fdfab446db80"
+    },
+    "40233795": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4d44bec52fc049d6208643773798cb1d8cb458413f93724f280ee61204551b9c"
+    },
+    "40235914": {
+      "current": [
+        "s70-neo-gut"
+      ],
+      "previous": [
+        "s30-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e08b7cfffd98ed4eb9746d46e53593e70a75eb911e8351852049b4de1af30314"
+    },
+    "40300316": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s51-traz-ace"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bbba39910173d4cb725cb6228ad544f3a72cac69231a2951a637d9adf580ffaa"
+    },
+    "40371913": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s17-trazodone",
+        "s18-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s42-follow-trazo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e5558ad664c59e91c494bae7f2453959e9635ed4f2a7b3b408e1bb4d4a53be7"
+    },
+    "40485928": {
+      "current": [
+        "s70-tr-products",
+        "s70-tr-ssri"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1fcfc86d04368f00d90124ea4c5e15a49192cb352ed0e8bda5d367939d27b450"
+    },
+    "40497655": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s23-neomycin-sulphate",
+        "s37-follow-neomycin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3a889764d50ae61c47bfed583caf34a209f3b1b7a6d6f556d13130dc63aeeef2"
+    },
+    "4051524": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "D01B-1",
+        "s11-griseofulvin",
+        "s29-griseofulvin",
+        "s51-gris-horm"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4076331": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s35-griseo-oral",
+        "s37-griseo-sol",
+        "s42-follow-grise"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c5cc80b7dc2fb63257680ec2bd56ce176dacc9d304a78df94e75fa6e8e959136"
+    },
+    "40790485": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s49-gris-gi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd445603eb5078f8987aca16f04acafabbd0d40943446ee908923439c859e2a2"
+    },
+    "40818473": {
+      "current": [
+        "s70-ris-names",
+        "s70-ris-sma",
+        "s70-ris-sub"
+      ],
+      "previous": [
+        "s36-follow-risdi",
+        "s49-ris-ss"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10"
+    },
+    "40832058": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [
+        "s24-neomycin",
+        "s34-neomycin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a32ea735cd31f82eb41fa298523e47a3066956fd8c99f877b15bdef64f0915cf"
+    },
+    "40861616": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57b7a259de860a40c1c1c8ad8cfffcd9caa0ecb02199578a8281f1a02320d9f1"
+    },
+    "40870995": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a41df683134ba1548c3c86ba0e7db9020acc52dbf44d4317697ee50f4dd9c03a"
+    },
+    "41173288": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d023e977f1643de11e6d6c6e5dbe3c8947317bbef30b4f2c639a672a935c86e4"
+    },
+    "41338217": {
+      "current": [
+        "s70-tr-ssri"
+      ],
+      "previous": [
+        "s20-trazodone",
+        "s22-trazodone",
+        "s25-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s37-follow-trazo",
+        "s46-traz-ssri",
+        "s57-traz-hcl",
+        "s58-traz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70a884386b3cda7ca5413e3515a3d04ec4df4cfe73f925f0fd32ed77b06279b8"
+    },
+    "41366168": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cde8848f941ba52c78ca9226667fd49c8bf9d19c3da0252c769ecdc49a8468bb"
+    },
+    "41407148": {
+      "current": [
+        "s70-neo-bowel",
+        "s70-neo-gut",
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fa4eaebd28fb557cb321f677872c154017888156402195107f880ca67df6504a"
+    },
+    "41668474": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "efc7184429a086753c9ab0ed236cd1da73a4c1a93213e6d13c759678c1d11776"
+    },
+    "41727848": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "727fe7f72f7b303f0f52b99b06f19a94ae8e8fcffc1a2bdaad6304cf57819284"
+    },
+    "41795276": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [
+        "s36-follow-risdi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4547c3e4338303060dcb64d46ce99c7b326ca6f8493feb0e56d7ac2ecce1e567"
+    },
+    "41924822": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [
+        "s51-neo-pk"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "38e3d0441df0f12bd18b6f81b185fa1734802838b0534211760b98575df75318"
+    },
+    "41964328": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [
+        "s36-follow-risdi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f32ea7df4aa4ee29adab0c51f1b66349d961629ed116d4d9d26b0c1d80b10f6"
+    },
+    "42016922": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94693f28b290e160a03101ddcecc92d4b7479697a2ce7f3f62ec2b423538d45f"
+    },
+    "42023171": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "580bec4bb8826bdfd17292e54d29a4e7528ce863695c210d5be3adb3290a40f7"
+    },
+    "42104265": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s49-traz-mech",
+        "s51-traz-ace"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce3fe1ab9b4980ef6e4dfeaa2887a2121718b09d2eb48a645720efac1b64d98e"
+    },
+    "42362038": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a548eaea10fccc31af7619f55b1ab11daa93b0d442f62962b0aad8a3c622a73"
+    },
+    "42601027": {
+      "current": [
+        "s70-ris-names"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "44e9ee6826d3c17f0d2c17384003bbac9bffa75d44d5bf127215a7d9e28a7d5d"
+    },
+    "42637038": {
+      "current": [
+        "s70-as-faster"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "002f323e68f68b016c778e2f25e31b687ce1f5f36bde9fbd79d731cec6015db4"
+    },
+    "42693983": {
+      "current": [
+        "s70-cl-derm"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e1b07f202f7ae0b773d0c58ac0d09b784d0c210e18a207cd993b4460f30d1f42"
+    },
+    "42764376": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fdfa205aecda871a4994dee7ac4836d3ba647d8a8f75acf9b18a4b527e99c11a"
+    },
+    "42929233": {
+      "current": [
+        "s70-ris-sma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9f9d3d5ec2b1f64f32c1f0c8514438aa2348f3faaf2d0bb13186abfb73de1295"
+    },
+    "42950988": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s51-traz-ace"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "741cc563f5de531303bd8c32e3351a82fbaaa64e213776542f50cfc4f91996d1"
+    },
+    "43025471": {
+      "current": [
+        "s70-tr-combo",
+        "s70-tr-hcl-zh"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6d9898f6ab1dff443e31f633ad57a33e08610905e7885ff4cef55a3e4ba79d1"
+    },
+    "5526136": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "5694535": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [
+        "s23-neomycin-sulphate",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "577287": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d752a5a1b5e1674d751a7ce2c2a825a6203d209c33d23bb109917bc156a59f86"
+    },
+    "5791060": {
+      "current": [
+        "s70-nos-cough"
+      ],
+      "previous": [
+        "s35-noscapine-provocation",
+        "s36-follow-nosca"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "60025": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s20-griseofulvin",
+        "s35-griseo-oral",
+        "s42-follow-grise",
+        "s51-gris-food"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a91624b1fad8b25b6a90c52c5256546907f33d3edf9413e63ff309c8355c077"
+    },
+    "6093531": {
+      "current": [
+        "s70-cl-liver"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bcfa8c5cb2fdc5034258461beca9d662aebb1ddc64baf5e66b59a5e550377b35"
+    },
+    "6098489": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4588097e3fdcb0c3d3dc6d1fbe0ba1ddd08137f6b97e89f4935d15ffc5c872e6"
+    },
+    "6101150": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6f13e7b225c0312e50743ed37dd17c98a43a3cdc579bcc31fb36988c8272e7f6"
+    },
+    "6380447": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "N06A-0",
+        "s12-trazodone",
+        "s14-trazodone-salt",
+        "s17-trazodone",
+        "s18-trazodone",
+        "s20-trazodone",
+        "s23-trazodone",
+        "s24-trazodone",
+        "s29-trazodone",
+        "s33-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s37-follow-trazo",
+        "s40-follow-trazo-redo",
+        "s42-follow-trazo",
+        "s51-traz-ace"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465"
+    },
+    "6388585": {
+      "current": [
+        "s70-cl-derm"
+      ],
+      "previous": [
+        "s46-clot-cs",
+        "s68-cl-st"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3938b04558a8e14a394ccc8efdeca84519b7071052137e693c089645b5ed6000"
+    },
+    "6485022": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "feb3d56f1d10cfdcbac20bf0b5cc8e806ea2b4aacb3db2fe7b984658066d4724"
+    },
+    "657032": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64997b77e8392f9ffbb1912b171ddd827c95a7ec4912643badb085f90386104f"
+    },
+    "6688260": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "579a6af2e461b1b5f5f949d28fcf9b1f20212c65b39a6be8879be9ed80755ce4"
+    },
+    "6712398": {
+      "current": [
+        "s70-neo-hep",
+        "s70-neo-vit"
+      ],
+      "previous": [
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s31-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s51-neo-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "269c785edb1faa47bf17943705040164807b1e89a3935f8eeadbd99fee3f7120"
+    },
+    "6726615": {
+      "current": [
+        "s70-gr-meds",
+        "s70-gr-met"
+      ],
+      "previous": [
+        "s35-griseo-oral",
+        "s37-griseo-sol",
+        "s41-grise-abs",
+        "s46-gris-abs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7973abc7b60c6f868c350e69a86bc1cfeff680be0879161605d95c33bdf5a1f8"
+    },
+    "7094972": {
+      "current": [
+        "s70-neo-gut",
+        "s70-neo-lipids"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s25-neomycin",
+        "s27-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s36-follow-neo",
+        "s37-follow-neomycin",
+        "s42-follow-neomycin",
+        "s51-neo-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7"
+    },
+    "7153889": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4a0980bf7a71628ffe88b38ce9655a51e3abbc0be157031f150a258e5aa21664"
+    },
+    "718506": {
+      "current": [
+        "s70-neo-bowel"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "136fa3895c364a2f23c8046fd66a28bb8b935a743325145e739cafb9907b7db4"
+    },
+    "7198477": {
+      "current": [
+        "s70-neo-vit"
+      ],
+      "previous": [
+        "s19-neomycin",
+        "s23-neomycin-sulphate",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s51-neo-gi"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aed5ee0711abeb0273e3f4c4cd1a553e54ea5d3d12b55e5d0cd7fbeab54cc0c9"
+    },
+    "7262429": {
+      "current": [
+        "s70-neo-bowel"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8c59a8a607f65278384a27947107750e6df44e6eb97a4dd3ce8b0e012b9f68f8"
+    },
+    "7291727": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "521cc475457ec2585a6b6892e42d1f3fe6bffbe852908d5a52b2d7579ddd6dde"
+    },
+    "7410265": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "73daf47db73a9ec6c4ef1657142acb89c0e07db8b94f8ea4c48aeb1609c94168"
+    },
+    "7428317": {
+      "current": [
+        "s70-tr-pk"
+      ],
+      "previous": [
+        "s36-follow-trazo"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7482105": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ada47bf363e89f639f7683aa793beeeab07dd768050341ced75e6fca666f01e7"
+    },
+    "7606610": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41247bca664f8e4223ce0f09e124f2759afaff2e335c64f740c54ca92089ec1e"
+    },
+    "7726267": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [
+        "s15-clotrimazole-focus",
+        "s35-clotr-transplant",
+        "s40-follow-clotr-redo",
+        "s41-clot-vaginal"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eed6dd3b8f244444a63756976faf96aae3556441db9a783b5ef7d3f20b0e4287"
+    },
+    "7928043": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s51-neo-gi",
+        "s54-neo-com2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b45a7f6721cfec5132bc9de27badd5e3ed1575ac61e66d9ffc0f64665bcce474"
+    },
+    "8057411": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b8b66aaf6238dbc6506b42948401e5bb8dbca96c442ebf47311fc8dd6f76d74"
+    },
+    "8215814": {
+      "current": [
+        "s70-tr-products"
+      ],
+      "previous": [
+        "s22-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s37-follow-trazo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db35ee70ebdfe1290cc6f9fb528872bdde3f4ad41175035445496a4766c7817d"
+    },
+    "834115": {
+      "current": [
+        "s70-neo-gut"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2446bd24bc7eb37b0f162afc108b83cf5ee9f85ab10ab0fe1930aea84c0c8d98"
+    },
+    "8694403": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5f5a41c62e661150e03e01a1f5f9d250ce7ab632987eb0a21f283c501e6aea7"
+    },
+    "8708753": {
+      "current": [
+        "s70-cl-vag-limited"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9f0fc10d533ea28a3517591533a1c6f7c6e8b5fe472d7966cc0c157dd582624b"
+    },
+    "8750052": {
+      "current": [
+        "s70-tr-pe"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "79b006986689050d4ab3304a2a56668a1740b28541f820e7ee772fc118da4a2b"
+    },
+    "8997575": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s52-neom-inh",
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "883f98fefddf45e4dde2379051d4a4436c62fb8221354a7caf724b0f6f070e77"
+    },
+    "9006212": {
+      "current": [
+        "s70-gr-fast",
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "s41-grise-met",
+        "s49-gris-ddi",
+        "s51-gris-dig",
+        "s57-gris-oc",
+        "s60-gras-oral",
+        "s60-griseo-abs"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "9029748": {
+      "current": [
+        "s70-gr-meds"
+      ],
+      "previous": [
+        "D01B-1",
+        "s15-griseofulvin",
+        "s42-follow-grise"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a62ac521fb92ebe509cf54975e99d758c8539b5bdcaf86baa201404c7c58192"
+    },
+    "915727": {
+      "current": [
+        "s70-gr-fast"
+      ],
+      "previous": [
+        "s51-gris-dig",
+        "s68-gr-abs"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "9305262": {
+      "current": [
+        "s70-tr-products"
+      ],
+      "previous": [
+        "s57-traz-hcl",
+        "s58-traz-form",
+        "s60-traz-vol"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9300ddb9e719bbb99354d62a63b0967e05cafa256ca4b9c6f426c8f4620a24c"
+    },
+    "9631997": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "52e0e13ad65afbf7c53064a148a51df3734157972a4716625b4a9bb1e710fc25"
+    },
+    "965261": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4ce3728289351cff408a5fd88f6bfa45b8ecc9fafa1650735ade5fdb83650463"
+    },
+    "9667445": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s35-neomycin-salts"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fa9417f25cc016719f032f4a5788b27d7ea90a9c3a7afa9a57faed919e4aeb44"
+    },
+    "9738811": {
+      "current": [
+        "s70-neo-contact"
+      ],
+      "previous": [
+        "s51-neo-gi",
+        "s54-neo-com2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c9b03a9c3d3d204ae9fe381055a6df2456a596dadc84aa9e14e48473a3a0ce63"
+    },
+    "9766695": {
+      "current": [
+        "s70-tr-products"
+      ],
+      "previous": [
+        "s34-trazodone",
+        "s35-trazo-hcl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "243ae50831a6b133da55aaa5604a978a205659ff75b7fa88b1b1532039d4ba65"
+    },
+    "989871": {
+      "current": [
+        "s70-neo-hep"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "11b64ba78e91911060780309f550c1327112d77f688945ac00087615f91030f3"
+    }
+  }
+}

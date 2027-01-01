@@ -1,0 +1,255 @@
+{
+  "scope": "screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "s70-intake.json": "9d3e5d5a6095fba7a43e71b2cdefc825bb01da0526b4722ff7a964964f98ee47",
+    "s70-preflight.json": "d831440c0f2a1d0a55af015dfa21e419d74512558144fedc7414d868d15daea3",
+    "s70-status.json": "3a5daf7e9fc005e55e3f837b7c07d20755a09f23474df6060937461dd2390b53",
+    "s64-rechecks.json": "e2b4711a6e3f274f770fbb01872a867b7fe1d4fde813c942ed6c40a944177ae3",
+    "triage-114-s68b.json": "c37eca224f97176096162e755995dd70eae2d17f1628ea32cb666af14ec65876"
+  },
+  "records": {
+    "35845580": {
+      "seat": "A10A-2",
+      "abstract_sha256": null,
+      "basis": "90 人三組研究已有 Retracted Publication 標記。",
+      "next_step": "隔離原文，查閱 37387906。"
+    },
+    "37387906": {
+      "seat": "A10A-2",
+      "abstract_sha256": null,
+      "basis": "公告獨立 PMID、DOI，與原文題名相符。",
+      "next_step": "僅作撤稿來源，不作第二篇研究。"
+    },
+    "34047449": {
+      "seat": "A10A-2",
+      "abstract_sha256": "4cdcc38213ee3f622a7a49db6776a25d51667f9dcf94615090eca4a7be8ac8d1",
+      "basis": "簡化報餐先導分析 4 人，另有可行性分析 7 人。",
+      "next_step": "追各期泵入量與演算法。"
+    },
+    "38906614": {
+      "seat": "A10A-2",
+      "abstract_sha256": "bf482bcd241487d1f65b639eab2998cafea982cf003debffe9b30040aba4e48c",
+      "basis": "主要比較同時改變報餐方式。",
+      "next_step": "核對 s49 登錄的 36 人與論文 32、30 人，查同報餐組。"
+    },
+    "20929990": {
+      "seat": "A10A-2",
+      "abstract_sha256": "0515663c067dcb928f6ec99345a480e6c33be236cb46dcd3c2c9bba5d7d810dc",
+      "basis": "371 人八組。表 2 各組有調量後的劑量與低血糖人數。",
+      "next_step": "分離兩組單一加藥與同一對照，不沿用合併主效應。"
+    },
+    "23307542": {
+      "seat": "G01A-2",
+      "abstract_sha256": "0747b0fbcdcedf49b1170b0f5484d4a15db2f3779dd9319182b0fd52dee68ca0",
+      "basis": "兩種抗黴菌藥在不同組，tacrolimus 已計。",
+      "next_step": "找非 tacrolimus、midazolam 的同時暴露。"
+    },
+    "2960577": {
+      "seat": "G01A-2",
+      "abstract_sha256": "6bbea37c166b32ebc2fb8d285078dd83798f9af9bbcd799d69ca8317883026b4",
+      "basis": "合劑含三種藥且對照配方不同。",
+      "next_step": "不能拆成三個獨立藥對。"
+    },
+    "6388585": {
+      "seat": "G01A-2",
+      "abstract_sha256": "3938b04558a8e14a394ccc8efdeca84519b7071052137e693c089645b5ed6000",
+      "basis": "192 人，摘要療效未提供組別副作用數。",
+      "next_step": "保留 s68 全文缺口，追局部事件。"
+    },
+    "16946514": {
+      "seat": "D01B-2",
+      "abstract_sha256": "f8ce6c18d4e5d9d607debbc0ecc7f9d4d76d336b9244db12634b7acceff22e17",
+      "basis": "Chitosan 前處理後的大鼠口服研究。",
+      "next_step": "追有相同製劑對照的人體吸收試驗。"
+    },
+    "6726615": {
+      "seat": "D01B-2",
+      "abstract_sha256": "7973abc7b60c6f868c350e69a86bc1cfeff680be0879161605d95c33bdf5a1f8",
+      "basis": "小型豬比較四種錠劑與既往人體結果。",
+      "next_step": "非兩藥合用，追人體原始對照。"
+    },
+    "7198477": {
+      "seat": "J01G-3",
+      "abstract_sha256": "aed5ee0711abeb0273e3f4c4cd1a553e54ea5d3d12b55e5d0cd7fbeab54cc0c9",
+      "basis": "六名健康人交叉比較 neomycin sulfate 與 paromomycin sulfate，非同時給藥。",
+      "next_step": "不得將兩藥的 AUC 差異變成交互作用。"
+    },
+    "18606053": {
+      "seat": "J01G-3",
+      "abstract_sha256": "fc257f1d9dd64badbc197dafa8cd932b32596622d887fa98b4d6ea0926dfd3bf",
+      "basis": "338 人耳滴劑，兩組都有 neomycin sulfate 和 polymyxin，另加 dexamethasone phosphate。",
+      "next_step": "無法區分兩種抗生素的貢獻，查單藥背景。"
+    },
+    "7017122": {
+      "seat": "J01G-3",
+      "abstract_sha256": "d5d07cbd1ee5e3eca8872080f2e7e89625619b57d5fd25f35d7586b7cfdf2636",
+      "basis": "沿用 s64 原摘要，公開取文僅得限制通知。",
+      "next_step": "核對口服 neomycin 鹽型。"
+    },
+    "20668444": {
+      "seat": "R05D-2",
+      "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+      "basis": "12 人，摘要只有 losartan 與 omeprazole 探針讀值。glucosamine 不同期間。",
+      "next_step": "公開介面無正文，追其他探針及分期數據。"
+    },
+    "16109080": {
+      "seat": "R05D-2",
+      "abstract_sha256": "3d1bf77a8a5b4dbe66ecc0ccf27b6f265333410b10209cf3acf2ed46a5553537",
+      "basis": "21 名持續用 ACEI 者加 noscapine，19 名咳嗽緩解。",
+      "next_step": "追個別 ACEI 名稱與對照，不能以類別補夥伴。"
+    },
+    "40818473": {
+      "seat": "M09A-2",
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 合併 nusinersen 或 risdiplam 背景，主要年齡群 156 人，另 32 人探索。",
+      "next_step": "核對 risdiplam 專屬分層與治療交互項。"
+    },
+    "41795276": {
+      "seat": "M09A-2",
+      "abstract_sha256": "4547c3e4338303060dcb64d46ce99c7b326ca6f8493feb0e56d7ac2ecce1e567",
+      "basis": "單人序列治療含三藥及物理治療。",
+      "next_step": "追有獨立比較組的研究。"
+    },
+    "41964328": {
+      "seat": "M09A-2",
+      "abstract_sha256": "2f32ea7df4aa4ee29adab0c51f1b66349d961629ed116d4d9d26b0c1d80b10f6",
+      "basis": "五人回溯系列，先前治療後 5 至 48 個月才加藥。",
+      "next_step": "保留時序，不將疾病進程歸因藥對。"
+    },
+    "9766695": {
+      "seat": "N06A-1",
+      "abstract_sha256": "243ae50831a6b133da55aaa5604a978a205659ff75b7fa88b1b1532039d4ba65",
+      "basis": "八人睡眠檢查分述 trazodone hydrochloride 與 imipramine，未證實合用。",
+      "next_step": "取文僅得通知，追各期給藥表。"
+    },
+    "22574377": {
+      "seat": "N06A-1",
+      "abstract_sha256": "445c66e31e63442618b5dba5c1ddb103e904def948307bccf285222ad7afb5dd",
+      "basis": "68 人，比較 Yimusake 單用或另加鹽酸 trazodone，只有聯合療效。",
+      "next_step": "無法拆出單一成分，追配方及統計檢定。"
+    },
+    "17484772": {
+      "seat": "N06A-1",
+      "abstract_sha256": "35d023c6bc7a20fd8220f89881c97987335e57bdf09ff2ea91ef10e1e2e2bea5",
+      "basis": "18 名先前 sildenafil 反應不足者經 trazodone 前處理，缺鹽型與同期對照。",
+      "next_step": "追品牌、方法與劑量。"
+    },
+    "37052005": {
+      "seat": "N06A-1",
+      "abstract_sha256": "091e2eab54e73f075ecda94ad8d3a993ad86e848260f900e4877604837ef1318",
+      "basis": "104 人比較單用或合併撳針。",
+      "next_step": "介入非藥物，不計入。"
+    }
+  },
+  "access": {
+    "17484772": [
+      {
+        "file": "s70-full-17484772.json",
+        "sha256": "04d0e15e3f7ee2032de30e3f19642fb9956982f723f37a6b3115a152946ad36d",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "18606053": [
+      {
+        "file": "s70-full-18606053.json",
+        "sha256": "4bda3752fe92e2fc5a036a618dbb0a74d9603a635eb0fade0e96517f57bffab9",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "20668444": [
+      {
+        "file": "s70-full-20668444.json",
+        "sha256": "33521f90fc3a82cb00a2582dbbb67a7f2adb284f5bc3b77d872542803464fc53",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "20929990": [
+      {
+        "file": "s70-full-20929990.json",
+        "sha256": "8f73b0cb7b28f1f1cd79e547b4865db032f2384c6685fbcaa94f9e1e2b63c982",
+        "state": "preview",
+        "pmc": "PMC3005476"
+      }
+    ],
+    "22574377": [
+      {
+        "file": "s70-full-22574377.json",
+        "sha256": "f2260b8c7a0601fced110370d81bd159c3d0e33c8cdbf3f2a414dbbe724b2c05",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "40818473": [
+      {
+        "file": "s70-full-40818473.json",
+        "sha256": "51743561cf5ccc8b41e7d12d5d9dfa7bf622af9c8bcdb08191ad3f9ad39f08ef",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "41795276": [
+      {
+        "file": "s70-full-41795276.json",
+        "sha256": "f567364c07ebd620cc38c508b1905fe67ac4b07483023d03ea2c5789e0a4fcef",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "41964328": [
+      {
+        "file": "s70-full-41964328.json",
+        "sha256": "d628d589fc8f476f9219eb2dd638d3d57b997e900ce3389b0c13c5a326fd5393",
+        "state": "preview",
+        "pmc": "PMC13138358"
+      }
+    ],
+    "7017122": [
+      {
+        "file": "s70-full-7017122.json",
+        "sha256": "9b05e69349723164538a95642e8f66ced9ff38cbfdebc92dc67baa18dfc7f2f3",
+        "state": "notice",
+        "pmc": "PMC1437403"
+      }
+    ],
+    "9766695": [
+      {
+        "file": "s70-full-9766695.json",
+        "sha256": "d88dd1fe8298c56b5e0832c0b4ea7f41bd869f9faf4baa8a7f340c2ded83285f",
+        "state": "notice",
+        "pmc": null
+      }
+    ]
+  },
+  "trial": {
+    "observed": "2027-01-01T10:24:25.994807+00:00",
+    "request": "https://clinicaltrials.gov/api/v2/studies/NCT05156320",
+    "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT05156320 application/json",
+    "size": 21791,
+    "sha256": "a679a4d3966ba1d540c436a3145a487b0a7c9cfc6c6ed9681aed2aff53faca35",
+    "nct": "NCT05156320",
+    "last_update": {
+      "date": "2026-01-22",
+      "type": "ACTUAL"
+    },
+    "registered": {
+      "count": 188,
+      "type": "ACTUAL"
+    },
+    "posted": false,
+    "arms": [
+      "Main Efficacy Population (Apitegromab 10 mg/kg)",
+      "Main Efficacy Population (Apitegromab 20 mg/kg)",
+      "Main Efficacy Population (Placebo)",
+      "Exploratory Subpopulation (Apitegromab)",
+      "Exploratory Subpopulation (Placebo)"
+    ],
+    "pmid": "40818473",
+    "risdiplam_minimum_months": 6,
+    "subgroup_effect": null
+  }
+}

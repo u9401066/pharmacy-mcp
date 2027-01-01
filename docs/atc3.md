@@ -2341,3 +2341,31 @@ d=docs/architecture/atc3
 uv run python scripts/atc3_artifacts.py "$c" "$d/sweep-114-s68b.json" --preview s68-full-21994424.json --preview s69-full-42708226.json
 uv run python scripts/atc3_artifacts.py "$c" "$d/sweep-114-s68b.json" --existing "$d/s69-artifacts.json"
 ```
+
+## s70
+
+### 七個缺一位研究夥伴的成分
+
+[35 組查詢](architecture/atc3/s70-intake.json)有三組回傳頁不完整、一組片語警告。保留失敗頁與縮小範圍的後續查詢，不能將其視為完整替代。31 組可用，392 筆命中合併成 354 個 PMID，193 篇曾命中。[22 篇核對與十筆取文](architecture/atc3/s70-review.json)中，六筆僅有限制通知，兩筆無正文，兩筆有內容。289/459 不變。
+
+| 成分 | 核對與停止條件 |
+| --- | --- |
+| Insulin aspart | [35845580](https://pubmed.ncbi.nlm.nih.gov/35845580/) 已撤稿，[37387906](https://pubmed.ncbi.nlm.nih.gov/37387906/) 為獨立公告。兩者禁止收錄。另查丹麥試驗的調量背景。 |
+| Risdiplam | [40818473](https://pubmed.ncbi.nlm.nih.gov/40818473/) 與 [NCT05156320](https://clinicaltrials.gov/study/NCT05156320) 均為 188 人。允許 nusinersen 或 risdiplam，後者篩檢前至少六個月。未見依背景藥拆分的效果，不能將主要年齡群 156 人整組歸給 risdiplam。 |
+| Neomycin sulfate | 18606053 是在兩種抗生素背景加類固醇，7017122 仍缺鹽型。 |
+| Trazodone hydrochloride | 9766695 未證實與 imipramine 同時給藥。17484772 需核實鹽型。 |
+| Clotrimazole | 23307542 的 nystatin 是另一組，2960577 同時改變多藥。 |
+| Griseofulvin | 16946514 與 6726615 均不能證明人體合用效應。 |
+| Noscapine | 20668444 的 glucosamine 分期給藥，16109080 只有 ACEI 類別。 |
+
+### 包裝前重播
+
+[收件核對](architecture/atc3/s70-preflight.json)以 PMID 篩出 196/2771 份舊頁，檢查其雜湊、版本及[出版狀態](architecture/atc3/s70-status.json)。原文和公告各自有撤稿標記。同題名比對只提示人工核對。範圍限本批、相同 PMID 的舊頁與歷史警示，無法保證發現其他題名或未收錄的更正。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+uv run python scripts/atc3_preflight.py "$c" "$d/sweep-114-s68b.json" "$d/s68b-status.json" "$d/s70-receipts.json"
+```
+
+在 `scripts/ddi_update.py pack` 加上 `--preflight docs/architecture/atc3/s70-preflight.json` 會先重播對照。來源變更、缺摘要、查詢不符及隔離項目都停止產出。未隔離的項目仍需人工核對物種、比較組、終點及劑型。
