@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import re
+import runpy
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -37,6 +38,9 @@ def read(path):
 
 
 def capture(plan, cache):
+    excludes_humans = runpy.run_path(str(Path(__file__).with_name("ddi_update.py")))[
+        "excludes_human_index"
+    ]
     out = {}
     for row in plan:
         name = row["name"]
@@ -78,6 +82,7 @@ def capture(plan, cache):
             warnings
             or (q, n) != (row["q"], row["limit"])
             or not q.strip()
+            or excludes_humans(q)
             or not 1 <= n <= 100
             or total is None
             or len(ids) != min(n, total)

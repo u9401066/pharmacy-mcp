@@ -4012,3 +4012,18 @@ d=docs/architecture/atc3
 python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t51b.json" "$d/t51b-status.json" "$d/t52-receipts.json"
 python scripts/atc3_product_evidence.py study-delta --batch t52b
 ```
+
+## t53
+
+以 PubMed 物質名稱、交互作用、人體研究及藥動學或試驗條件檢索。原式要求 `humans[mh]`，末尾又排除 `animals[mh]`。MeSH 自動展開會連同下位的人類詞一起排除。[原始紀錄](architecture/atc3/t53-intake.json)有 44 次零篇，均無警告，另三次未取得有效頁。不能作為查無研究的證明。
+
+對 44 組只改用 `animals[mh:noexp]` 排除該節點，另三組同時換成題名摘要字段，未視為同範圍比較。[替代檢索](architecture/atc3/t53-receipts.json)有 38/47 組命中，391 筆、379 篇，leucovorin 僅收前 100/109。[預檢](architecture/atc3/t53-preflight.json)有 129 篇重複，21118175 版本衝突。[250 篇新增索引](architecture/atc3/t53-index.json)分三批核對，82 篇先讀藥動學、81 篇另讀、56 篇追原文、25 篇核對研究對象、6 篇重查來源。沒有增加臨床證據。
+
+新檢查只識別明確要求 Humans 且末端直接或用單層 OR 排除 Animals 的形式。保留 `NOT (animals[mh] NOT humans[mh])` 等不同策略。不自動改寫，不保證任意布林式或零命中正確。重播需本機原始收件。
+
+```sh
+d=docs/architecture/atc3
+python scripts/ddi_update.py replay-intake .cache/atc3/hits "$d/t53-intake.json" "$d/t53-receipts.json"
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t52b.json" "$d/t52b-status.json" "$d/t53-receipts.json"
+python scripts/atc3_index_terms.py "$d/t53-preflight.json" .cache/atc3/t53-index.json
+```

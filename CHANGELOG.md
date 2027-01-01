@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Detect a contradictory human MeSH filter](docs/atc3.md#t53) before PubMed collection, intake and packing. Preserve the original exclusions and all 47 replacement searches.
+
 - [Distinguish Wilson disease copper balance from excretion](docs/atc3.md#t52b) in evidence 2027.1.1.78. Return separate Taiwanese and EU label warnings for two hydrate queries.
 
 - [Add three study pairs](docs/atc3.md#t51b) in evidence 2027.1.1.77. Preserve two zinc reporting discrepancies and separate trazodone from its metabolite.

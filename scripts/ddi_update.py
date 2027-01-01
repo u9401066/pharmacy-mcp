@@ -341,12 +341,41 @@ def search_file(cache: Path, code: str) -> Path:
     return cache / (code + ".json")
 
 
+def excludes_human_index(query: str) -> bool:
+    """Catch a flat all-animal exclusion on a required Humans MeSH term.
+
+    PubMed expands Animals to descendants, including Humans. Only inspect
+    simple terminal exclusions. A nested animal-only filter is different.
+    """
+    text = " ".join(query.casefold().split())
+    field = r"\s*\[(?:mh|mesh|mesh terms)"
+    human = r'"?humans?"?' + field + r"(?::noexp)?\]"
+    animal = r'"?animals?"?' + field + r"\]"
+    required = re.search(r"(?:^| and )" + human + r"(?= and | not )", text)
+    if not required:
+        return False
+    negative = re.search(r" not (?:\(([^()]+)\)|(" + animal + r"))$", text)
+    if not negative or negative.start() < required.end():
+        return False
+    # Do not generalize to alternative branches or nested human subqueries.
+    prefix = text[: negative.start()]
+    flat = re.sub(r"\([^()]*\)", "()", prefix)
+    if " or " in flat or not re.search(r"(?:^| and )" + human + r"(?= and |$)", flat):
+        return False
+    return any(
+        re.fullmatch(animal, part)
+        for part in (negative.group(1) or negative.group(2)).split(" or ")
+    )
+
+
 def page_issue(page: dict) -> str | None:
     """Check the requested first page, not the total size of the literature."""
     limit = page["limit"]
     total = page["total"]
     if type(limit) is not int or not 1 <= limit <= 100 or not page["q"].strip():
         raise ValueError("Invalid search")
+    if excludes_human_index(page["q"]):
+        return "excludes_humans"
     if page["warnings"]:
         return "query_warning"
     if type(total) is not int or total < 0:
@@ -545,6 +574,8 @@ async def collect(rows: list[dict], cache: Path) -> None:
     # The SDK runs separately from pharmacy_mcp. Match Search.query before
     # spending requests on a plan whose original queries cannot be archived.
     for row in rows:
+        if excludes_human_index(row["q"]):
+            raise ValueError(f"Animals MeSH excludes Humans: {row['id']}")
         if not row["q"].strip() or len(row["q"]) > 2048 or not 1 <= row["limit"] <= 100:
             raise ValueError(f"Invalid search: {row['id']}")
     if version("pubmed-search-mcp") != "0.12.0":

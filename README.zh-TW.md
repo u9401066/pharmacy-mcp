@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[先排除檢索造成的零命中](docs/atc3.md#t53)。排除整個動物 MeSH 分支會連人類研究一起排掉，保留被擋的查詢和實際替代查詢。
+
 [查原始研究及產品仿單](docs/atc3.md#t52b)。分別查 `zinc` 和 `zinc acetate dihydrate` 搭配 `trientine`。摘要未指明鋅鹽，指定水合物只回傳仿單資料。
 
 [比較原藥與代謝物](docs/atc3.md#t51b)。查 `trazodone` 與 `haloperidol`。九名病人平均 m-CPP 濃度上升，原藥未顯著上升，摘要未明列鹽型。
