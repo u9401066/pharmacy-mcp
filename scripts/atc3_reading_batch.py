@@ -78,6 +78,14 @@ def mention_roles(article, pairs, *, flag_context=False):
         if term == "sulfadiazine":
             phrases["silver_salt"] = r"silver[ -]sulfadiazine|sulfadiazine[ -]silver"
         if flag_context:
+            name = re.escape(term)
+            phrases.update(
+                excluded_history=r"history of use of (?:[\w-]+/){0,6}"
+                + name
+                + r"(?:/[\w-]+){0,6} will be excluded",
+                common_background=r"all patients received " + name,
+                planned_rescue=r"predefined criteria for rescue therapy using " + name,
+            )
             if term == "human albumin":
                 phrases.update(
                     tracer=r"(?:technetium-99m|99mTc)[ -]labell?ed human albumin",
@@ -503,7 +511,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--flag-context",
         action="store_true",
-        help="With --flag-mentions, locate tracer, formulation exclusion, protein binding and anatomical terms for inspection",
+        help="With --flag-mentions, locate exclusion, common background, rescue, tracer, binding and anatomical terms for inspection",
     )
     args = parser.parse_args()
     if args.assay_roles and (args.review or args.crosscheck):

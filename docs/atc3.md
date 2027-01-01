@@ -3742,3 +3742,9 @@ python scripts/atc3_citation_queue.py "${refs[@]}" --pages "$d/t34-selection.jso
 | norepinephrine 和 selepressin | [28807037](https://pmc.ncbi.nlm.nih.gov/articles/PMC5557574/) | 2.5 ng/kg/min 組與安慰劑組七日校正平均累積量 249 和 761 µg/kg。用量依血壓調整，不能推定血中暴露或外推至單一鹽型。參見[登錄分母](#t31)。 |
 | norepinephrine (as bitartrate) 和 ephedrine | [41965525](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081447/) | `titrated_rescue` 保留預防性輸注策略下的救援量。登錄和論文低血壓定義不一致，分母待核。 |
 | escitalopram (as oxalate) 和 celecoxib | [43229610](https://pmc.ncbi.nlm.nih.gov/articles/PMC13916054/) | `observational_add_on` 保留回溯加藥結果和[表二差異](#t32)。兩個有衝突的配對均標示 `unresolved`，不指定因果方向。 |
+
+## t36
+
+以 t26b 至 t35b 的 [增刪](architecture/atc3/t36-changes.json)核對六篇新增，一篇已納入 t28b 的 PMID 26585988 移出。用 t27-screen 接續 11 席的[追查清單](architecture/atc3/t36-screen.json)，17 篇中 15 篇已查、一篇待判、一篇缺摘要。保留[逐篇原因與下一步](architecture/atc3/t36-notes.json)。
+
+重播時在 `scripts/atc3_reading_batch.py --assay-roles` 搭配 `--viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context`。以 [t36-plan-preflight](architecture/atc3/t36-plan-preflight.json) 核對摘要，依[位置](architecture/atc3/t36-assays.json)回讀 PMID 37873516 的 pioglitazone 既往用藥排除、38205220 的共同 vitamin D3、43106968 的計畫救援 zoledronic acid。僅憑這些提及無法確認可比較的實際併用暴露。保留原始候選，不自動加邊或排除。

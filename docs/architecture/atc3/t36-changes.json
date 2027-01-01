@@ -1,0 +1,70 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "fc067aa1ca255a9f142146c7c4fc6053c3cf1f4bee2b6324271428f8c573d81f",
+  "from": "20270101-t26b",
+  "through": "20270101-t35b",
+  "patch_sha256": "3e519448cf336e2e87661dc96d29665df23b89efd9f3dcc1a72f71782e4bf73a",
+  "sources_added": [
+    "t29-receipts.json",
+    "t33-receipts.json",
+    "t34-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 6,
+    "removed": 1,
+    "reclassified": 0,
+    "unchanged": 1509
+  },
+  "changes": [
+    {
+      "pmid": "15652374",
+      "name": "NOSCAPINE",
+      "partner": "ephedrine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26585988",
+      "name": "DENOSUMAB",
+      "partner": "methotrexate",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "32715031",
+      "name": "DENOSUMAB",
+      "partner": "risedronate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "37873516",
+      "name": "DENOSUMAB",
+      "partner": "pioglitazone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "38205220",
+      "name": "DENOSUMAB",
+      "partner": "vitamin d3",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39498489",
+      "name": "DENOSUMAB",
+      "partner": "zoledronic acid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "43106968",
+      "name": "DENOSUMAB",
+      "partner": "zoledronic acid",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

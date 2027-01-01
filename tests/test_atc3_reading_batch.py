@@ -776,6 +776,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t17b", "t19b", "t18", "t20", [], 129, 11, 92),
         ("t19b", "t22b", "t20", "t23", [], 45, 10, 38),
         ("t22b", "t26b", "t23", "t27", [], 58, 11, 48),
+        ("t26b", "t35b", "t27", "t36", [], 6, 11, 17),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -791,7 +792,7 @@ def test_incremental_batch_and_follow_up(
     current = DATA / f"sweep-114-{end}.json"
     changes = DATA / (
         f"{screen}-changes.json"
-        if screen in {"t23", "t27"}
+        if screen in {"t23", "t27", "t36"}
         else f"reading-changes-{end}.json"
     )
     triage = DATA / f"triage-114-{end}.json"
@@ -818,7 +819,7 @@ def test_incremental_batch_and_follow_up(
         result["counts"]["one_short"] == short and result["counts"]["papers"] == papers
     )
     assert result["records"]["15481"]["state"] == "hold"
-    if screen in {"t23", "t27"}:
+    if screen in {"t23", "t27", "t36"}:
         draft = follow["draft_notes"](
             read(previous), read(changes), read(triage), read(gate)
         )
@@ -840,8 +841,8 @@ def test_incremental_batch_and_follow_up(
             assert reviewed[pid]["state"] != "pending_review"
         assert result["counts"]["states"] == {
             "hold": 1,
-            "missing_abstract": 3 if screen == "t23" else 7,
-            "reviewed": 34 if screen == "t23" else 40,
+            "missing_abstract": {"t23": 3, "t27": 7, "t36": 1}[screen],
+            "reviewed": {"t23": 34, "t27": 40, "t36": 15}[screen],
         }
         assert not result["credit"] and not result["clinical_transfer"]
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
@@ -856,9 +857,10 @@ def test_incremental_batch_and_follow_up(
                 viability_markers=True,
                 split_aliases=True,
                 flag_salt_overlap=screen
-                in {"t12", "t14", "t16", "t18", "t20", "t23", "t27"},
-                flag_context=screen == "t27",
-                flag_mentions=screen in {"t14", "t16", "t18", "t20", "t23", "t27"},
+                in {"t12", "t14", "t16", "t18", "t20", "t23", "t27", "t36"},
+                flag_context=screen in {"t27", "t36"},
+                flag_mentions=screen
+                in {"t14", "t16", "t18", "t20", "t23", "t27", "t36"},
             )
             == batch
         )
@@ -1002,3 +1004,30 @@ def test_context_offsets_are_local_to_each_mention():
     )
     with pytest.raises(ValueError, match="require mention offsets"):
         M["batch"](None, None, None, None, flag_context=True)
+
+
+def test_protocol_mentions_do_not_prove_exposure():
+    frozen = M["M"]["read"](DATA / "t36-assays.json")
+    assert frozen["counts"]["reports"] == 6
+    assert {
+        k: r["mention_hints"][0]["role"]
+        for k, r in frozen["records"].items()
+        if r["mention_hints"]
+    } == {
+        "37873516": "excluded_history",
+        "38205220": "common_background",
+        "43106968": "planned_rescue",
+    }
+    terms = [{"name": "Medicine", "partner": "treatment"}]
+
+    def hints(s):
+        return M["mention_roles"]({"abstract": s}, terms, flag_context=True)
+
+    assert (
+        hints("History of use of alpha/treatment/beta will be excluded.")[0]["term"]
+        == "treatment"
+    )
+    assert not hints("History of use of alpha/pretreatment/beta will be excluded.")
+    assert not hints("History of use of treatment will be assessed.")
+    assert not hints("Patients received treatment.")
+    assert not hints("Predefined criteria for rescue therapy using treatments.")

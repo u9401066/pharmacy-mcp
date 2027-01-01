@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Flag three abstract contexts with offsets for review](docs/atc3.md#t36). Preserve the previous queue and six new leads.
+
 - [Add three study comparisons with dose and endpoint limits](docs/atc3.md#t35b). Keep two source discrepancies open and return partial results in either query direction. Evidence 2027.1.1.70 includes 1,278 publications.
 
 - [Trace 27 selected references from verified XML to PubMed](docs/atc3.md#t34). Keep missing IDs, published comparisons and laboratory evidence separate.

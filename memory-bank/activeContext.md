@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t36
+
+[審讀基準](../docs/atc3.md#t36)改用 t35b sweep、t36-screen，詞表從 t23-terms 起算。11 席各差一個直接夥伴。
+
 ## 2027-01-01 t35b
 
 [最新圖譜](../docs/atc3.md#t35b)含 t29、t33、t34 收件。以 t35b sweep、progress、triage、status、product、t35baudit 續接，跨批審讀從 t26b 及 t27-screen 起算。t33 尚有 405 篇待分流。

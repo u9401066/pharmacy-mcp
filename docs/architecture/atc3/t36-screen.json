@@ -1,0 +1,370 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t35b",
+  "counts": {
+    "added_pairs": 6,
+    "papers": 17,
+    "one_short": 11,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 1,
+      "reviewed": 15
+    }
+  },
+  "records": {
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef",
+        "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554",
+        "t19-nicp": "4ebb50a6573348ea2ed88ec833e66dc64f8846255a8422578b73c323f72ec47a"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15652374": {
+      "abstract_sha256": "ab1c8a38b3d345362ca649f8f8cf2108adc81d04af35cb963c31c6d0ef644c9e",
+      "basis": "止咳糖漿成分的毛細管電泳分析，未記錄人體暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "ephedrine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查個別配方、給藥與單成分對照。",
+      "pages": {
+        "t11-no": "808d7bd07c4fb532473d7906ac6e6d3ca64bf2c717614cecd2e8fc5a11bef1ca"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17691589": {
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+      "pages": {
+        "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+      },
+      "state": "reviewed",
+      "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+        "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+        "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+        "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+        "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5",
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "21918658": {
+      "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+      "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+      "captures": [
+        {
+          "file": "t02-full-21918658.json",
+          "pmc": "PMC3029458",
+          "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+      "pages": {
+        "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+      },
+      "state": "reviewed",
+      "target": "FUSIDIC ACID",
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。此次重取仍是權限通知，NCBI PMC 亦未取得可核正文。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        },
+        {
+          "file": "t12-full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03",
+        "t22-s21-noscapine": "76ee206565bf1456c557f83abc395f6bb316979a7b04c6440e11194ae604a433",
+        "t25-s13-noscapine-2": "c2dce5fc5b4039960d255748c6e04fa746534f760926019482bfa8d5ef65c10d"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "32715031": {
+      "abstract_sha256": "82756612a210b9bb0534ca51a6da33fb775781a251c514ffd4acc37ff4ea62e9",
+      "basis": "停用 denosumab 後接續 risedronate 的觀察。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "risedronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追停藥後時程、殘留作用與同期對照。",
+      "pages": {
+        "t29-new-2": "170a36b7afd8db543185277841532e957bcdae2098512125f3770847b991ed8f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3353875": {
+      "abstract_sha256": "95a00c69ac11b10ae590033430e3fe7557dcf5c018b263dcde6993eb93d1a533",
+      "basis": "八名支氣管擴張患者。氣霧化鍀標記人白蛋白微粒用於量測痰液清除。",
+      "captures": [],
+      "leads": [],
+      "next_step": "另尋靜脈白蛋白給藥的配對對照，勿轉用示蹤資料。",
+      "pages": {
+        "t24-dose": "a360b274e5ce63ebd42b34909dd3afee30f529c2d8e31c467b814a51b43ce006"
+      },
+      "state": "reviewed",
+      "target": "HUMAN ALBUMIN",
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4",
+        "t19-perm3": "0a640813e94cbe1972bd0b57002a686ef4216d02fddb0e445ff8b8a6e4b45113"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "37873516": {
+      "abstract_sha256": "03f82154c19e0d117b2ee8624f2d5df76b5b77afa298e12f963aa9c58a6d0186",
+      "basis": "計畫書將 pioglitazone 使用史列入排除條件。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "pioglitazone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查已完成試驗的實際用藥，不能從排除條件推定併用。",
+      "pages": {
+        "t29-new-3": "5553e65378b410ef278a432dda8f476fe46dd583dbbb8be611a139bdf41c890c"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "38205220": {
+      "abstract_sha256": "4e3f7ae02d73f100c348f410fdf9855ef82719d83f0ac2b06374fc08279ff99b",
+      "basis": "回溯資料全員補充維生素 D3 及鈣，觀察低血鈣。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "vitamin d3",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查基線腎功能、鈣與維生素 D 及不同補充方案，不將共同背景拆成藥效。",
+      "pages": {
+        "t33-new-12": "b2d8809fcb3ab5bc3446525b6bd0445fdeb17f5b3b419e7ced9283c7e109074d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39498489": {
+      "abstract_sha256": "a103a833e1bfaf1f35d970620a6f5840c2a41564418340c5c9f645c5a73c9531",
+      "basis": "低磷酸酶症與既往用過 zoledronic acid 或 denosumab 的骨鬆病人比較骨轉換指標。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "zoledronic acid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "區分兩種既往治療，另查同時暴露研究。",
+      "pages": {
+        "t33-new-14": "521b646d00c23838b1c3e1cac97e227bd5ba2d3926dacf66a9d66fe1d393e705"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "43106968": {
+      "abstract_sha256": "845884fb13dde924018aa9a8234031d30b6dcc309cce6d5580d973f69c894754",
+      "basis": "研究計畫提及停藥後依條件使用 zoledronic acid 救援。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "zoledronic acid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追實際救援人數、先後時序及追蹤結果。",
+      "pages": {
+        "t33-new-21": "9fae848832eecae1ee02bb07cf8e179b7f835333f7b79b5ae5e8f7d41566c14c"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576",
+        "t19-dant": "d0136ae575bbae31c886b227e59582058c93d006d9c176b7c77aaf52eaed3e2d",
+        "t25-t09-dant-1": "6f28186790dc1c937238bc87e6c5b74f8954ee0aa20ab422ab7ffc9c579f6d5b"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    }
+  },
+  "inputs": {
+    "t36-changes.json": "b2874c43a01b7ee1285482da4598270643cbccb88eac26d9b9fd86c582943bc3",
+    "triage-114-t35b.json": "64f0feac5ad01c8c8d8143b5dc5503e921105b82c86fdf771937b71f876ec65a",
+    "t36-follow-preflight.json": "98eeee53db6fc547f4fae54835d5245af8cf8fce97afeeb0fa61f289bc1e7157",
+    "t36-notes.json": "b445124b2273375f4b10732accaa810900c6ac6508e8a19733994c5e835e34b3"
+  }
+}

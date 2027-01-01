@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Screen incidental drug mentions](docs/atc3.md#t36). Check exclusions, shared background therapy and planned rescue use before counting a partner.
+
 [Query three study comparisons](docs/atc3.md#t35b). Distinguish titrated vasopressor use from blood levels and retain inconsistent depression scores.
 
 [Follow selected citations to their original studies](docs/atc3.md#t34). Verify explicit PubMed identifiers, check DOI agreement and keep the citing study separate.

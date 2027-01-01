@@ -1,0 +1,255 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t35b",
+  "sweep_sha256": "0cf51a75fd7a3bd0fc52b81e293bcc289ed44512a03c44da32a040b1263469d1",
+  "delta_sha256": "b2874c43a01b7ee1285482da4598270643cbccb88eac26d9b9fd86c582943bc3",
+  "counts": {
+    "reports": 6,
+    "pairs": 6,
+    "missing_abstract": 0,
+    "reports_with_mention_hints": 3,
+    "assay_reports": 0
+  },
+  "records": {
+    "15652374": {
+      "searches": [
+        "t11-no",
+        "t25-s13-noscapine-0",
+        "t25-s13-noscapine-1",
+        "t25-s51-nos-pd-1",
+        "t25-t11-no-1"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "ephedrine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cc92ad32b9e276e7010c81038300445eff7ac481ca439495c7e6cf15f88debf5",
+        "abstract_sha256": "ab1c8a38b3d345362ca649f8f8cf2108adc81d04af35cb963c31c6d0ef644c9e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "32715031": {
+      "searches": [
+        "t29-new-2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "risedronate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b91b181e041b8f03dd8ee706ee8217ca40d01b1a06afcd139fbba4f5bb9a83a5",
+        "abstract_sha256": "82756612a210b9bb0534ca51a6da33fb775781a251c514ffd4acc37ff4ea62e9"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "37873516": {
+      "searches": [
+        "t29-new-3"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "pioglitazone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0e4a19365f89d02c8cb70be377263c175527bc34964fcbfce0712c9957ee3fc1",
+        "abstract_sha256": "03f82154c19e0d117b2ee8624f2d5df76b5b77afa298e12f963aa9c58a6d0186"
+      },
+      "mention_hints": [
+        {
+          "term": "pioglitazone",
+          "role": "excluded_history",
+          "field": "abstract",
+          "start": 826,
+          "end": 913
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "38205220": {
+      "searches": [
+        "t33-new-12"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "vitamin d3",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6a617c0d18146ecafd5d010e1e35d69fdb3048e2a34c33880906221590fa92f2",
+        "abstract_sha256": "4e3f7ae02d73f100c348f410fdf9855ef82719d83f0ac2b06374fc08279ff99b"
+      },
+      "mention_hints": [
+        {
+          "term": "vitamin d3",
+          "role": "common_background",
+          "field": "abstract",
+          "start": 623,
+          "end": 655
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "39498489": {
+      "searches": [
+        "t33-new-14"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0fbf4852817fc7a30c9ab1a662a9161a326f0fccbff4cad0362cf4ea6fd7d4e8",
+        "abstract_sha256": "a103a833e1bfaf1f35d970620a6f5840c2a41564418340c5c9f645c5a73c9531"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "43106968": {
+      "searches": [
+        "t33-new-21"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b4a836600120a834ca8f58765f4c050c15006cd42cd85bde7fc739ecb33a486d",
+        "abstract_sha256": "845884fb13dde924018aa9a8234031d30b6dcc309cce6d5580d973f69c894754"
+      },
+      "mention_hints": [
+        {
+          "term": "zoledronic acid",
+          "role": "planned_rescue",
+          "field": "abstract",
+          "start": 1115,
+          "end": 1175
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "fef992add8b27bec17be4c36fa71feac54bc4cadf39809b41afe282a13c7d1c0",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "fc067aa1ca255a9f142146c7c4fc6053c3cf1f4bee2b6324271428f8c573d81f",
+    "progress_sha256": [
+      "557571d1fb9d11497f3f6cf3c0126aaacf2b90a068beb684b06634e3a073b234",
+      "3e519448cf336e2e87661dc96d29665df23b89efd9f3dcc1a72f71782e4bf73a"
+    ],
+    "new_terms": [
+      "ephedrine"
+    ],
+    "records": {
+      "15652374": {
+        "earlier_pages": [
+          "t11-no",
+          "t25-s13-noscapine-0",
+          "t25-s13-noscapine-1",
+          "t25-s51-nos-pd-1",
+          "t25-t11-no-1"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "NOSCAPINE",
+            "partner": "ephedrine",
+            "before": null,
+            "after": "read_title_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      }
+    }
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "15652374",
+        "name": "NOSCAPINE",
+        "partner": "ephedrine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "32715031",
+        "name": "DENOSUMAB",
+        "partner": "risedronate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37873516",
+        "name": "DENOSUMAB",
+        "partner": "pioglitazone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "38205220",
+        "name": "DENOSUMAB",
+        "partner": "vitamin d3",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39498489",
+        "name": "DENOSUMAB",
+        "partner": "zoledronic acid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "43106968",
+        "name": "DENOSUMAB",
+        "partner": "zoledronic acid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      }
+    ]
+  }
+}
