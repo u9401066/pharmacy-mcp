@@ -1,0 +1,9419 @@
+{
+  "scope": "reading_leads_only",
+  "clinical_transfer": false,
+  "through": "20270101-s45b",
+  "search_mentions": 1364,
+  "distinct_pmids": 595,
+  "sweep_sha256": "ce8371d84c16fd7d8591b32e8d46ff70a347ad9c3088b4f32c2c5f02d853da23",
+  "plan_sha256": "e899e478c4f0b72c46801a8d752e2ec29b7b002506b71dda48ceb931f36924ea",
+  "counts": {
+    "check_access": 14,
+    "read_cached_preview": 1,
+    "seek_original": 422,
+    "seek_pmc": 158
+  },
+  "overlap": {
+    "scope": "check_possible_shared_cohort",
+    "token_window": 5,
+    "min_windows": 50,
+    "min_jaccard": 0.8,
+    "compared_pmids": 582,
+    "excluded": {
+      "short_or_missing": 13
+    },
+    "flags": [
+      {
+        "pmids": [
+          "21109344",
+          "23342615"
+        ],
+        "intersection": 550,
+        "union": 629
+      },
+      {
+        "pmids": [
+          "3725002",
+          "6487494"
+        ],
+        "intersection": 177,
+        "union": 209
+      }
+    ]
+  },
+  "records": {
+    "10099077": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10219967": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "dexamethasone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10397380": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10416826": {
+      "action": "seek_original",
+      "searches": [
+        "s35-griseo-oral"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "alcohol",
+          "diazepam",
+          "phenobarbital"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10439886": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo",
+        "s34-trichlor-non"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amiloride"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10484078": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide-arm",
+        "s34-tor-inhibitors",
+        "s34-torsemide-arms",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "tolbutamide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10575598": {
+      "action": "seek_original",
+      "searches": [
+        "s24-neomycin",
+        "s34-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "paromomycin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10599028": {
+      "action": "seek_original",
+      "searches": [
+        "s20-griseofulvin"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10604827": {
+      "action": "seek_original",
+      "searches": [
+        "s23-neomycin-sulphate",
+        "s36-follow-neo"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "gentamicin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10745059": {
+      "action": "seek_original",
+      "searches": [
+        "s14-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "ketoconazole"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10757990": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10875679": {
+      "action": "seek_original",
+      "searches": [
+        "s22-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "dexamethasone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "10930495": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole",
+        "s27-clotrimazole",
+        "s30-clotrimazole",
+        "s35-clotr-transplant"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "cyclosporine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1100714": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-sulfa-t"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "streptomycin"
+        ]
+      },
+      "pmc": [
+        "PMC2130296"
+      ],
+      "captures": []
+    },
+    "11038160": {
+      "action": "seek_original",
+      "searches": [
+        "s35-griseo-oral"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "phenobarbital",
+          "rifampicin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11073301": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp",
+        "s34-tor-inhibitors",
+        "s34-tor-loop",
+        "s34-trichlor-combo",
+        "s36-follow-tora",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "probenecid"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1109175": {
+      "action": "seek_pmc",
+      "searches": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s21-neomycin",
+        "s22-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [
+        "PMC301712"
+      ],
+      "captures": []
+    },
+    "11136296": {
+      "action": "seek_pmc",
+      "searches": [
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "terfenadine",
+          "triazolam"
+        ]
+      },
+      "pmc": [
+        "PMC2015019"
+      ],
+      "captures": []
+    },
+    "11305520": {
+      "action": "seek_original",
+      "searches": [
+        "s22-torsemide",
+        "s32-torsemide",
+        "s34-tor-inhibitors",
+        "s35-tora-renal",
+        "s36-follow-tora",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11425865": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole",
+        "s17-clotrimazole-kinetics",
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11433538": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11452702": {
+      "action": "seek_original",
+      "searches": [
+        "N06A-0"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "nefazodone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11550816": {
+      "action": "seek_original",
+      "searches": [
+        "s35-noscapine-provocation",
+        "s42-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11625518": {
+      "action": "seek_original",
+      "searches": [
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11680666": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-acid",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s41-trich",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "losartan",
+          "potassium"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11768726": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo",
+        "s35-thiazide-vascular",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amlodipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11844684": {
+      "action": "seek_original",
+      "searches": [
+        "s17-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "paromomycin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "11900600": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12065438": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "dexamethasone",
+          "ritonavir"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12137001": {
+      "action": "seek_original",
+      "searches": [
+        "s35-noscapine-provocation",
+        "s36-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine",
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12538830": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-clotr"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "dexamethasone",
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12561247": {
+      "action": "seek_original",
+      "searches": [
+        "s30-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12673034": {
+      "action": "seek_original",
+      "searches": [
+        "s22-clotrimazole",
+        "s35-clotr-transplant"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "ciclosporin",
+          "prednisolone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12695351": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "dexamethasone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12846760": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide",
+        "s35-tora-renal",
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "12920414": {
+      "action": "seek_original",
+      "searches": [
+        "s14-trazodone",
+        "s21-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alcohol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1346997": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole",
+        "s35-clotr-transplant"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "cyclosporine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1371482": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole",
+        "s34-clotrimazole",
+        "s35-clotr-transplant"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "metronidazole"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "13947103": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-non",
+        "s35-thiazide-vascular"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC1921623"
+      ],
+      "captures": []
+    },
+    "14020544": {
+      "action": "seek_original",
+      "searches": [
+        "s12-neomycin",
+        "s18-neomycin",
+        "s21-neomycin-absorption"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "penicillin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "14320867": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine"
+        ]
+      },
+      "pmc": [
+        "PMC1704138"
+      ],
+      "captures": []
+    },
+    "14412744": {
+      "action": "seek_original",
+      "searches": [
+        "s17-neomycin",
+        "s21-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "kanamycin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "14531810": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "14671684": {
+      "action": "seek_original",
+      "searches": [
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1486900": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-loop"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1489126": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-tora",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "14977870": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "dexamethasone",
+          "ritonavir"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "14978241": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15025631": {
+      "action": "seek_original",
+      "searches": [
+        "D06A-2",
+        "J01G-2",
+        "s17-metoclopramide-pk",
+        "s18-neomycin",
+        "s21-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "erythromycin",
+          "penicillin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15071612": {
+      "action": "seek_original",
+      "searches": [
+        "s35-prandial-clean",
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "glargine",
+          "pramlintide"
+        ],
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "insulin aspart",
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15172408": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15180173": {
+      "action": "seek_original",
+      "searches": [
+        "N06A-0",
+        "s14-trazodone",
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "citalopram",
+          "fluoxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15297423": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15304522": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "amiodarone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15458721": {
+      "action": "seek_original",
+      "searches": [
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15544091": {
+      "action": "seek_original",
+      "searches": [
+        "D06A-2",
+        "J01G-2",
+        "s12-neomycin",
+        "s15-neomycin",
+        "s17-metoclopramide-pk",
+        "s18-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "bacitracin",
+          "erythromycin",
+          "penicillin",
+          "polymyxin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15554748": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline",
+          "citalopram",
+          "fluoxetine",
+          "lithium",
+          "nefazodone",
+          "paroxetine",
+          "sertraline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15601807": {
+      "action": "seek_original",
+      "searches": [
+        "s26-mometasone-pk"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine",
+          "ritonavir"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15605126": {
+      "action": "seek_original",
+      "searches": [
+        "s13-atomoxetine",
+        "s13-oxycodone",
+        "s15-atomoxetine-hcl",
+        "s20-atomoxetine",
+        "s27-atomoxetine",
+        "s38-pim-vacc",
+        "s42-follow-atom"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15672123": {
+      "action": "seek_original",
+      "searches": [
+        "s13-atomoxetine",
+        "s20-atomoxetine",
+        "s42-follow-atom"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15740912": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15742359": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "citalopram",
+          "fluoxetine",
+          "nefazodone",
+          "paroxetine",
+          "sertraline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15834452": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-atom"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15834459": {
+      "action": "seek_original",
+      "searches": [
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glulisine",
+          "prednisolone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15857618": {
+      "action": "seek_original",
+      "searches": [
+        "s16-torsemide",
+        "s29-torsemide",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "tolbutamide",
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15864135": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole",
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15899371": {
+      "action": "seek_original",
+      "searches": [
+        "s26-noscapine",
+        "s33-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "chlorpheniramine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "15914091": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16044110": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp",
+        "s34-tor-inhibitors",
+        "s34-tor-loop",
+        "s36-follow-tora",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "probenecid",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16060124": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16060703": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-exenatide"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16174808": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp",
+        "s34-tor-loop",
+        "s36-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "probenecid"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16230722": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-food",
+        "s33-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16367984": {
+      "action": "seek_original",
+      "searches": [
+        "s35-noscapine-provocation",
+        "s42-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16505207": {
+      "action": "seek_original",
+      "searches": [
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "valsartan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16518085": {
+      "action": "seek_original",
+      "searches": [
+        "s28-prazosin-block",
+        "s32-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16541195": {
+      "action": "seek_original",
+      "searches": [
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16596358": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-mix",
+        "s41-glarg-met",
+        "s42-follow-aspart",
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16634001": {
+      "action": "seek_original",
+      "searches": [
+        "s13-indapamide",
+        "s13-torsemide",
+        "s16-torsemide",
+        "s34-tor-cyp",
+        "s34-tor-loop",
+        "s34-trichlor-combo",
+        "s34-trichlor-inhibitor",
+        "s35-thiazide-vascular",
+        "s41-trich"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "spironolactone"
+        ],
+        "TRICHLORMETHIAZIDE": [
+          "amiloride",
+          "lithium",
+          "potassium",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16636723": {
+      "action": "seek_original",
+      "searches": [
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glulisine",
+          "hydrocortisone",
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16800759": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16830695": {
+      "action": "seek_original",
+      "searches": [
+        "s20-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16885724": {
+      "action": "seek_original",
+      "searches": [
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16915795": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-mix"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "16945121": {
+      "action": "seek_original",
+      "searches": [
+        "s24-silodosin",
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17027009": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amiloride"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17115351": {
+      "action": "seek_original",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s33-aspart-meal"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17136234": {
+      "action": "seek_original",
+      "searches": [
+        "s13-atomoxetine",
+        "s15-atomoxetine-hcl",
+        "s16-atomoxetine",
+        "s20-atomoxetine",
+        "s24-atomoxetine",
+        "s41-ent-index",
+        "s42-follow-atom"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "glulisine"
+        ],
+        "INSULIN GLARGINE": [
+          "glulisine",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17160407": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart",
+        "s33-aspart-meal"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17162094": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17226158": {
+      "action": "seek_original",
+      "searches": [
+        "s27-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17312449": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17345785": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1734849": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole",
+        "s35-clotr-transplant"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "cyclosporine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17429319": {
+      "action": "seek_original",
+      "searches": [
+        "s15-clotrimazole",
+        "s16-clotrimazole",
+        "s34-clotrimazole",
+        "s37-follow-clotr"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17536746": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine",
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17561434": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "diazepam"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17698615": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17705689": {
+      "action": "seek_original",
+      "searches": [
+        "s33-glargine-absorb"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17719472": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17960847": {
+      "action": "seek_original",
+      "searches": [
+        "s27-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "17983735": {
+      "action": "seek_original",
+      "searches": [
+        "s35-clotr-transplant",
+        "s35-griseo-oral",
+        "s41-grise-abs"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "progesterone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18031595": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18081357": {
+      "action": "seek_original",
+      "searches": [
+        "s34-torsemide-arms"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18087791": {
+      "action": "seek_original",
+      "searches": [
+        "s23-aspart-pk",
+        "s41-aspart-gastric"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18158075": {
+      "action": "seek_original",
+      "searches": [
+        "s22-insulin-glargine",
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18218179": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18321482": {
+      "action": "seek_pmc",
+      "searches": [
+        "s31-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "dexamethasone"
+        ]
+      },
+      "pmc": [
+        "PMC2376123"
+      ],
+      "captures": []
+    },
+    "18360019": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-combo",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "losartan",
+          "potassium",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18374345": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18399713": {
+      "action": "seek_original",
+      "searches": [
+        "r8-torsemide",
+        "s34-tor-cyp",
+        "s34-torsemide-arms"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "irbesartan",
+          "losartan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18405787": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18611975": {
+      "action": "seek_original",
+      "searches": [
+        "s41-glarg-met"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18616688": {
+      "action": "seek_pmc",
+      "searches": [
+        "s14-trazodone",
+        "s21-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alcohol"
+        ]
+      },
+      "pmc": [
+        "PMC2567128"
+      ],
+      "captures": []
+    },
+    "18724382": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-torsemide",
+        "s34-tor-cyp",
+        "s34-tor-loop",
+        "s35-tora-renal",
+        "s36-follow-tora",
+        "s37-follow-tora",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "probenecid"
+        ]
+      },
+      "pmc": [
+        "PMC2597258"
+      ],
+      "captures": []
+    },
+    "18806898": {
+      "action": "seek_original",
+      "searches": [
+        "r8-silodosin-pk",
+        "s16-silodosin",
+        "s35-silodosin-combo",
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "amlodipine",
+          "dutasteride",
+          "mirabegron",
+          "vardenafil"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "18997438": {
+      "action": "seek_original",
+      "searches": [
+        "s32-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19049375": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19075089": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19082874": {
+      "action": "seek_original",
+      "searches": [
+        "r1-celecoxib",
+        "s11-torsemide",
+        "s13-torsemide",
+        "s15-torsemide",
+        "s16-torsemide",
+        "s29-torsemide",
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "losartan",
+          "tolbutamide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19142162": {
+      "action": "seek_original",
+      "searches": [
+        "s16-torsemide",
+        "s34-tor-cyp",
+        "s34-tor-inhibitors",
+        "s34-tor-loop",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "digoxin",
+          "furosemide",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19174123": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart",
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19196887": {
+      "action": "seek_pmc",
+      "searches": [
+        "s22-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC2671094"
+      ],
+      "captures": []
+    },
+    "19202563": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "ritonavir"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19210140": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19297106": {
+      "action": "seek_original",
+      "searches": [
+        "s15-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19455266": {
+      "action": "seek_original",
+      "searches": [
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "glargine",
+          "liraglutide",
+          "pramlintide"
+        ],
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "insulin aspart",
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19487640": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-glargine-mix",
+        "s35-aspart-clamp",
+        "s35-glargine-clamp",
+        "s36-follow-glargine-clean",
+        "s42-follow-aspart",
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "glulisine"
+        ],
+        "INSULIN GLARGINE": [
+          "glulisine",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC2713630"
+      ],
+      "captures": []
+    },
+    "19505383": {
+      "action": "seek_original",
+      "searches": [
+        "D06A-2",
+        "J01G-2"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "polymyxin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19536362": {
+      "action": "seek_original",
+      "searches": [
+        "s16-dutasteride"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19614947": {
+      "action": "seek_original",
+      "searches": [
+        "s20-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19667674": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-glargine",
+        "s45-ins-glarg"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart",
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "1971657": {
+      "action": "seek_original",
+      "searches": [
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19779491": {
+      "action": "seek_original",
+      "searches": [
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "valsartan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19798455": {
+      "action": "seek_original",
+      "searches": [
+        "s20-atomoxetine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "liraglutide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19907722": {
+      "action": "seek_original",
+      "searches": [
+        "s16-dutasteride",
+        "s20-atomoxetine",
+        "s42-follow-atom"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19949775": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19967103": {
+      "action": "seek_original",
+      "searches": [
+        "s20-atomoxetine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "19996983": {
+      "action": "seek_original",
+      "searches": [
+        "s22-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "lactulose",
+          "rifaximin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20001457": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-combo",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s41-trich"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20109298": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [
+        "PMC3163103"
+      ],
+      "captures": []
+    },
+    "20357372": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-glargine-food"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [
+        "PMC2890351"
+      ],
+      "captures": []
+    },
+    "20363044": {
+      "action": "seek_original",
+      "searches": [
+        "s20-insulin-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20383346": {
+      "action": "seek_original",
+      "searches": [
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20429049": {
+      "action": "seek_original",
+      "searches": [
+        "s35-aspart-clamp",
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20429817": {
+      "action": "seek_original",
+      "searches": [
+        "s41-glarg-antibody",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2044647": {
+      "action": "seek_original",
+      "searches": [
+        "s15-neomycin-joint",
+        "s18-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol",
+          "cholestyramine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2045529": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-non",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20472263": {
+      "action": "seek_original",
+      "searches": [
+        "s24-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20494360": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2050329": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide",
+        "s34-tor-cyp",
+        "s36-follow-tora",
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20536185": {
+      "action": "seek_original",
+      "searches": [
+        "r3-noscapine",
+        "s20-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2060544": {
+      "action": "seek_original",
+      "searches": [
+        "s21-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20664824": {
+      "action": "seek_original",
+      "searches": [
+        "s16-dutasteride",
+        "s35-prandial-clean",
+        "s38-pim-vacc"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "glulisine",
+          "sitagliptin"
+        ],
+        "INSULIN GLARGINE": [
+          "glulisine",
+          "insulin aspart",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20668444": {
+      "action": "seek_original",
+      "searches": [
+        "r3-noscapine",
+        "r9-noscapine",
+        "s19-noscapine",
+        "s22-noscapine",
+        "s23-noscapine",
+        "s25-noscapine",
+        "s26-noscapine",
+        "s34-noscapine",
+        "s36-follow-nosca",
+        "s42-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20698569": {
+      "action": "seek_original",
+      "searches": [
+        "s29-danazol-pk"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "cyclosporine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2071559": {
+      "action": "seek_original",
+      "searches": [
+        "s14-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20735791": {
+      "action": "seek_original",
+      "searches": [
+        "s41-silod-bladder"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2076714": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-loop",
+        "s36-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20852754": {
+      "action": "seek_original",
+      "searches": [
+        "s16-dutasteride",
+        "s16-silodosin",
+        "s20-tamsulosin",
+        "s34-silodosin",
+        "s35-silodosin-combo",
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "sitagliptin"
+        ],
+        "SILODOSIN": [
+          "dutasteride",
+          "tamsulosin",
+          "vardenafil"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20873241": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "digoxin",
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20887633": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo",
+        "s41-silod-bladder"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "20920044": {
+      "action": "seek_original",
+      "searches": [
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s41-aspart-gastric"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21069103": {
+      "action": "seek_original",
+      "searches": [
+        "s16-dutasteride",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21109344": {
+      "action": "seek_original",
+      "searches": [
+        "s24-silodosin",
+        "s32-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21138825": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-exenatide"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21205739": {
+      "action": "seek_original",
+      "searches": [
+        "r8-silodosin-pk",
+        "s22-silodosin",
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21225019": {
+      "action": "seek_original",
+      "searches": [
+        "r8-silodosin-pk",
+        "s13-oxycodone"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "amlodipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21285388": {
+      "action": "seek_pmc",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s32-aspart",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC3041190"
+      ],
+      "captures": []
+    },
+    "21330961": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal",
+        "s41-torse-inh",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21383204": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlormethiazide-arms",
+        "s35-thiazide-vascular",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "valsartan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21437090": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC3047975"
+      ],
+      "captures": []
+    },
+    "21457066": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-aspart-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21481195": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart",
+        "s34-aspart",
+        "s41-aspart-gastric",
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21592295": {
+      "action": "seek_original",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21605415": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-non",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC3118327"
+      ],
+      "captures": []
+    },
+    "21672315": {
+      "action": "seek_original",
+      "searches": [
+        "s41-silod-bladder"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21810024": {
+      "action": "seek_original",
+      "searches": [
+        "s41-glarg-met"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21842337": {
+      "action": "seek_original",
+      "searches": [
+        "r1-spironolactone",
+        "s13-torasemide",
+        "s19-torasemide-arm",
+        "s32-torsemide",
+        "s34-tor-inhibitors",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "ibuprofen",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21868779": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-glargine",
+        "s35-glargine-clamp"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC3161303"
+      ],
+      "captures": []
+    },
+    "21925978": {
+      "action": "seek_original",
+      "searches": [
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21949209": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [
+        "PMC3252151"
+      ],
+      "captures": []
+    },
+    "21951784": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-mix"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "21999497": {
+      "action": "seek_original",
+      "searches": [
+        "s14-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alcohol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "22094953": {
+      "action": "seek_pmc",
+      "searches": [
+        "s18-clotrimazole-sirolimus",
+        "s22-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "sirolimus"
+        ]
+      },
+      "pmc": [
+        "PMC3237821"
+      ],
+      "captures": []
+    },
+    "22130790": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-griseo-sol",
+        "s41-grise-abs"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "ethanol"
+        ]
+      },
+      "pmc": [
+        "PMC3299441"
+      ],
+      "captures": []
+    },
+    "22165856": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine",
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "22305367": {
+      "action": "seek_original",
+      "searches": [
+        "s37-carn-pk"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "lactulose"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "22468207": {
+      "action": "seek_pmc",
+      "searches": [
+        "s22-silodosin",
+        "s28-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC3312060"
+      ],
+      "captures": []
+    },
+    "22660026": {
+      "action": "seek_pmc",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC3400040"
+      ],
+      "captures": []
+    },
+    "22826637": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC3402007"
+      ],
+      "captures": []
+    },
+    "22884767": {
+      "action": "seek_original",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "22921420": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "22933438": {
+      "action": "seek_pmc",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC3476910"
+      ],
+      "captures": []
+    },
+    "23018431": {
+      "action": "seek_original",
+      "searches": [
+        "s16-torsemide",
+        "s34-tor-loop",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23047542": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "glulisine"
+        ],
+        "INSULIN GLARGINE": [
+          "glulisine",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23047595": {
+      "action": "seek_original",
+      "searches": [
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amlodipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23089343": {
+      "action": "seek_original",
+      "searches": [
+        "s16-dutasteride",
+        "s16-silodosin",
+        "s34-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "dutasteride",
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23256473": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-mix",
+        "s33-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "glulisine"
+        ],
+        "INSULIN GLARGINE": [
+          "aspart",
+          "glulisine",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23274492": {
+      "action": "seek_original",
+      "searches": [
+        "s27-silodosin",
+        "s32-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23342615": {
+      "action": "seek_original",
+      "searches": [
+        "s24-silodosin",
+        "s32-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23373675": {
+      "action": "seek_pmc",
+      "searches": [
+        "s27-silodosin",
+        "s30-silodosin",
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC3632251"
+      ],
+      "captures": []
+    },
+    "23384009": {
+      "action": "seek_original",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2338686": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23392410": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alcohol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23522121": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [
+        "PMC3622579"
+      ],
+      "captures": []
+    },
+    "23535223": {
+      "action": "seek_original",
+      "searches": [
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amlodipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23749405": {
+      "action": "seek_original",
+      "searches": [
+        "s35-aspart-clamp",
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23758651": {
+      "action": "seek_pmc",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC3687682"
+      ],
+      "captures": []
+    },
+    "23781132": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC3675500"
+      ],
+      "captures": []
+    },
+    "23837587": {
+      "action": "seek_original",
+      "searches": [
+        "C03C-2",
+        "r8-torsemide",
+        "s11-torsemide",
+        "s11-torsemide-pair",
+        "s13-torsemide",
+        "s15-torsemide",
+        "s16-torsemide",
+        "s19-torsemide",
+        "s22-torsemide",
+        "s32-torsemide",
+        "s34-torsemide-arms"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2384857": {
+      "action": "seek_original",
+      "searches": [
+        "R03C-1-follow",
+        "s11-noscapine-metabolism"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "dextromethorphan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23872211": {
+      "action": "seek_original",
+      "searches": [
+        "s23-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "23911185": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glulisine"
+        ]
+      },
+      "pmc": [
+        "PMC3879768"
+      ],
+      "captures": []
+    },
+    "23911186": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glulisine"
+        ]
+      },
+      "pmc": [
+        "PMC3879769"
+      ],
+      "captures": []
+    },
+    "23970323": {
+      "action": "seek_original",
+      "searches": [
+        "s41-silod-bladder"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24040049": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [
+        "PMC3767808"
+      ],
+      "captures": []
+    },
+    "24046330": {
+      "action": "seek_pmc",
+      "searches": [
+        "R05D-1",
+        "r1-noscapine",
+        "r3-noscapine",
+        "r9-noscapine",
+        "s11-noscapine",
+        "s11-noscapine-pair",
+        "s15-noscapine",
+        "s22-noscapine",
+        "s23-noscapine",
+        "s25-noscapine",
+        "s30-noscapine",
+        "s33-noscapine",
+        "s34-noscapine",
+        "s36-follow-nosca",
+        "s40-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "warfarin"
+        ]
+      },
+      "pmc": [
+        "PMC3834133"
+      ],
+      "captures": []
+    },
+    "24124961": {
+      "action": "seek_pmc",
+      "searches": [
+        "s33-aspart-meal"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC3876378"
+      ],
+      "captures": []
+    },
+    "24200748": {
+      "action": "seek_original",
+      "searches": [
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "losartan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24351176": {
+      "action": "seek_pmc",
+      "searches": [
+        "s15-joint-insulin",
+        "s20-insulin-aspart",
+        "s23-insulin-aspart",
+        "s32-aspart-delivery",
+        "s34-aspart",
+        "s41-aspart-gastric",
+        "s45-ins-spread"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [
+        "PMC3876328"
+      ],
+      "captures": []
+    },
+    "24378299": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24423810": {
+      "action": "seek_original",
+      "searches": [
+        "s16-silodosin",
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "dutasteride",
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24443830": {
+      "action": "seek_original",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "liraglutide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24468363": {
+      "action": "seek_original",
+      "searches": [
+        "s16-noscapine",
+        "s20-noscapine",
+        "s25-noscapine",
+        "s27-noscapine",
+        "s35-noscapine-provocation",
+        "s40-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24621255": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-adj",
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24731672": {
+      "action": "seek_original",
+      "searches": [
+        "s23-insulin-glargine",
+        "s32-glargine-exenatide"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24812432": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24840317": {
+      "action": "seek_original",
+      "searches": [
+        "s20-glargine-mixing",
+        "s32-glargine-hyal"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "hyaluronidase"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "24888255": {
+      "action": "seek_pmc",
+      "searches": [
+        "s24-insulin-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC4065302"
+      ],
+      "captures": []
+    },
+    "24901495": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [
+        "PMC4297219"
+      ],
+      "captures": []
+    },
+    "24923102": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-glarg",
+        "s45-ins-spread"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25036266": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism",
+        "s16-noscapine",
+        "s32-noscapine",
+        "s36-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "dextromethorphan",
+          "quinine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25198942": {
+      "action": "seek_original",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25222231": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25231694": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-food"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25281069": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine",
+        "s16-noscapine",
+        "s23-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25414411": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide-arm",
+        "s34-tor-cyp"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "rifampin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25467077": {
+      "action": "seek_original",
+      "searches": [
+        "s14-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine",
+          "sertraline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25488587": {
+      "action": "seek_original",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s32-aspart",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25498130": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25524950": {
+      "action": "seek_original",
+      "searches": [
+        "s35-glargine-clamp",
+        "s45-ins-spread"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25530364": {
+      "action": "seek_original",
+      "searches": [
+        "s11-silodosin-pair",
+        "s34-silodosin",
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25538330": {
+      "action": "seek_pmc",
+      "searches": [
+        "s30-silodosin",
+        "s35-silodosin-combo",
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC4264074"
+      ],
+      "captures": []
+    },
+    "25616098": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-inhibitors",
+        "s37-follow-tora",
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25712312": {
+      "action": "seek_original",
+      "searches": [
+        "s24-silodosin",
+        "s35-silodosin-combo",
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25772444": {
+      "action": "seek_original",
+      "searches": [
+        "s24-insulin-aspart",
+        "s33-aspart-degludec",
+        "s35-aspart-clamp",
+        "s40-follow-aspart",
+        "s42-follow-aspart",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "25868557": {
+      "action": "seek_original",
+      "searches": [
+        "s31-clotrimazole",
+        "s40-follow-clotr-redo"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "metronidazole"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26079776": {
+      "action": "seek_original",
+      "searches": [
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26088815": {
+      "action": "seek_pmc",
+      "searches": [
+        "s33-aspart-degludec",
+        "s35-aspart-clamp",
+        "s40-follow-aspart",
+        "s42-follow-aspart",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC4516859"
+      ],
+      "captures": []
+    },
+    "2609140": {
+      "action": "check_access",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-combo",
+        "s34-trichlor-non",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amiloride"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "s40-full-2609140.json",
+          "sha256": "69176a9af64189c95ea2e8326f40343f291853cdf6b7559f8ba2258420ad388f",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "26179360": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "sitagliptin"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [
+        "PMC5034744"
+      ],
+      "captures": []
+    },
+    "26264399": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC4656068"
+      ],
+      "captures": []
+    },
+    "26273191": {
+      "action": "seek_pmc",
+      "searches": [
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC4532344"
+      ],
+      "captures": []
+    },
+    "26426736": {
+      "action": "check_access",
+      "searches": [
+        "s35-griseo-oral",
+        "s41-grise-abs",
+        "s41-grise-glp",
+        "s42-follow-grise"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "digoxin"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "s41-full-26426736.json",
+          "sha256": "174b0b512467f5d6001a3d6ae9e6e48c6ceb45cf08589db4116453940929d8a7",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "26427279": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide-arm",
+        "s34-torsemide-arms"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26454598": {
+      "action": "seek_original",
+      "searches": [
+        "s11-torsemide-pair",
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26502947": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-tamsulosin-arm",
+        "s34-silodosin",
+        "s35-silodosin-combo",
+        "s36-follow-silo",
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC4620650"
+      ],
+      "captures": []
+    },
+    "2654080": {
+      "action": "seek_original",
+      "searches": [
+        "s41-clot-inflammation"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "hydrocortisone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26592732": {
+      "action": "seek_pmc",
+      "searches": [
+        "s42-follow-aspart",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC5066701"
+      ],
+      "captures": []
+    },
+    "26612062": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26655382": {
+      "action": "seek_pmc",
+      "searches": [
+        "s16-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [
+        "PMC4750417"
+      ],
+      "captures": []
+    },
+    "26704029": {
+      "action": "seek_pmc",
+      "searches": [
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC4718787"
+      ],
+      "captures": []
+    },
+    "2673498": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "dextromethorphan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26773557": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC5248615"
+      ],
+      "captures": []
+    },
+    "26782928": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-aspart",
+        "s42-follow-aspart",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26789541": {
+      "action": "seek_original",
+      "searches": [
+        "s24-silodosin",
+        "s41-silod-bladder"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26832747": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-torsemide",
+        "s34-tor-inhibitors",
+        "s34-tor-loop",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [
+        "PMC4736646"
+      ],
+      "captures": []
+    },
+    "26844723": {
+      "action": "seek_original",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s35-aspart-clamp",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "26880388": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2692763": {
+      "action": "seek_original",
+      "searches": [
+        "s21-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2699556": {
+      "action": "seek_original",
+      "searches": [
+        "s14-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27009108": {
+      "action": "seek_pmc",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s32-aspart",
+        "s33-aspart-meal",
+        "s35-prandial-clean",
+        "s37-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC4806460"
+      ],
+      "captures": []
+    },
+    "2703968": {
+      "action": "seek_original",
+      "searches": [
+        "q3-furosemide",
+        "s13-torasemide",
+        "s32-torsemide",
+        "s35-tora-renal",
+        "s36-follow-tora",
+        "s41-torse-inh",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27059529": {
+      "action": "seek_original",
+      "searches": [
+        "s20-insulin-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27097157": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "buspirone",
+          "fluoxetine",
+          "nefazodone"
+        ]
+      },
+      "pmc": [
+        "PMC4868769"
+      ],
+      "captures": []
+    },
+    "27127315": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC4825428"
+      ],
+      "captures": []
+    },
+    "27181070": {
+      "action": "seek_pmc",
+      "searches": [
+        "s24-insulin-aspart",
+        "s33-aspart-degludec",
+        "s35-aspart-clamp",
+        "s40-follow-aspart",
+        "s42-follow-aspart",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC4931208"
+      ],
+      "captures": []
+    },
+    "27195288": {
+      "action": "seek_pmc",
+      "searches": [
+        "s16-silodosin",
+        "s41-silod-bladder"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "dutasteride"
+        ]
+      },
+      "pmc": [
+        "PMC4852328"
+      ],
+      "captures": []
+    },
+    "27255431": {
+      "action": "seek_original",
+      "searches": [
+        "A10A-1-follow",
+        "A10A-2",
+        "s20-insulin-aspart",
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s45-ins-glarg"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "sitagliptin"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27312593": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27429295": {
+      "action": "seek_original",
+      "searches": [
+        "s37-griseo-sol"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "ethanol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27466218": {
+      "action": "seek_original",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27565444": {
+      "action": "seek_original",
+      "searches": [
+        "s35-noscapine-provocation",
+        "s40-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2764615": {
+      "action": "seek_original",
+      "searches": [
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "gentamicin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27851687": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline",
+          "citalopram",
+          "fluoxetine",
+          "paroxetine",
+          "sertraline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "27995731": {
+      "action": "seek_original",
+      "searches": [
+        "s33-aspart-doses"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "prednisolone"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart",
+          "prednisolone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28029018": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC5328698"
+      ],
+      "captures": []
+    },
+    "28114980": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC5259911"
+      ],
+      "captures": []
+    },
+    "28294725": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28321001": {
+      "action": "seek_original",
+      "searches": [
+        "s35-thiazide-vascular",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amlodipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28345162": {
+      "action": "seek_pmc",
+      "searches": [
+        "s22-insulin-glargine",
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "sitagliptin"
+        ]
+      },
+      "pmc": [
+        "PMC5573929"
+      ],
+      "captures": []
+    },
+    "28363688": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide",
+        "s34-tor-inhibitors",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28371461": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-insulin-glargine",
+        "s41-glarg-met"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glulisine"
+        ]
+      },
+      "pmc": [
+        "PMC5754533"
+      ],
+      "captures": []
+    },
+    "2846030": {
+      "action": "seek_original",
+      "searches": [
+        "s41-grise-abs"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "phenobarbitone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28483786": {
+      "action": "seek_original",
+      "searches": [
+        "s20-insulin-aspart",
+        "s33-aspart-meal",
+        "s34-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "aspart",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28499730": {
+      "action": "seek_original",
+      "searches": [
+        "s16-silodosin",
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "dutasteride"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28523460": {
+      "action": "seek_original",
+      "searches": [
+        "C03C-2",
+        "r8-torsemide",
+        "s11-torsemide-pair",
+        "s16-torsemide",
+        "s22-torsemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28664677": {
+      "action": "seek_original",
+      "searches": [
+        "s11-torsemide-pair"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28669463": {
+      "action": "seek_original",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28689582": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine",
+        "s20-noscapine",
+        "s27-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "28714264": {
+      "action": "seek_original",
+      "searches": [
+        "s27-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29035197": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide",
+        "s34-tor-inhibitors",
+        "s35-tora-renal",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "ibuprofen"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29123512": {
+      "action": "seek_pmc",
+      "searches": [
+        "s30-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "bacitracin",
+          "erythromycin"
+        ]
+      },
+      "pmc": [
+        "PMC5662582"
+      ],
+      "captures": []
+    },
+    "29172732": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-non",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amlodipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29183844": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29301012": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism",
+        "s13-noscapine",
+        "s16-noscapine",
+        "s23-noscapine",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca",
+        "s42-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "dextromethorphan",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29395808": {
+      "action": "seek_original",
+      "searches": [
+        "s35-prandial-clean",
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29403968": {
+      "action": "seek_pmc",
+      "searches": [
+        "r8-torsemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "tolbutamide"
+        ]
+      },
+      "pmc": [
+        "PMC5762444"
+      ],
+      "captures": []
+    },
+    "29473704": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-glargine",
+        "s32-glargine-exenatide",
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC6032936"
+      ],
+      "captures": []
+    },
+    "29483185": {
+      "action": "seek_original",
+      "searches": [
+        "s20-insulin-aspart",
+        "s33-aspart-meal",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "2960577": {
+      "action": "seek_original",
+      "searches": [
+        "s41-clot-inflammation"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "betamethasone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29617082": {
+      "action": "seek_pmc",
+      "searches": [
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC5996798"
+      ],
+      "captures": []
+    },
+    "29633795": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29680480": {
+      "action": "seek_pmc",
+      "searches": [
+        "r8-silodosin-pk",
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron",
+          "solifenacin"
+        ]
+      },
+      "pmc": [
+        "PMC6005747"
+      ],
+      "captures": []
+    },
+    "29733797": {
+      "action": "check_access",
+      "searches": [
+        "s11-silodosin-pair"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "solifenacin"
+        ]
+      },
+      "pmc": [
+        "PMC5937643"
+      ],
+      "captures": [
+        {
+          "file": "s46-full-29733797.json",
+          "sha256": "4b91e0a1a3e5948307bfb0757bca7477ea22523d4a664f8ef2e0941c2a42b7c1",
+          "state": "notice",
+          "pmc": "PMC5937643"
+        }
+      ]
+    },
+    "29746136": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "irbesartan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "29862621": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-glargine-exenatide"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [
+        "PMC6175309"
+      ],
+      "captures": []
+    },
+    "29892490": {
+      "action": "seek_pmc",
+      "searches": [
+        "s11-silodosin-pair"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC5992261"
+      ],
+      "captures": []
+    },
+    "29974727": {
+      "action": "seek_original",
+      "searches": [
+        "s11-silodosin-pair",
+        "s34-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30014589": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30025399": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30066966": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30069897": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-torasemide",
+        "s19-torasemide-arm",
+        "s32-torsemide",
+        "s34-tor-cyp",
+        "s34-torsemide-arms",
+        "s35-tora-renal",
+        "s36-follow-tora",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "probenecid"
+        ]
+      },
+      "pmc": [
+        "PMC6177719"
+      ],
+      "captures": []
+    },
+    "30156385": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine",
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30298989": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "glulisine"
+        ],
+        "INSULIN GLARGINE": [
+          "aspart",
+          "glulisine",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30308134": {
+      "action": "seek_original",
+      "searches": [
+        "s35-prandial-clean",
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30448451": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30585484": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-inhibitors",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "ibuprofen",
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30607819": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC6380964"
+      ],
+      "captures": []
+    },
+    "30741178": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC8228236"
+      ],
+      "captures": []
+    },
+    "30741494": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-tor-inhibitors",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC6607492"
+      ],
+      "captures": []
+    },
+    "30779375": {
+      "action": "seek_original",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30809820": {
+      "action": "check_access",
+      "searches": [
+        "R05D-1",
+        "r3-noscapine",
+        "r9-noscapine",
+        "s11-noscapine",
+        "s11-noscapine-pair",
+        "s15-noscapine",
+        "s17-noscapine-kinetics",
+        "s22-noscapine",
+        "s25-noscapine",
+        "s27-noscapine",
+        "s34-noscapine",
+        "s36-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "acenocoumarol",
+          "phenprocoumon"
+        ]
+      },
+      "pmc": [
+        "PMC6475677"
+      ],
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice",
+          "pmc": "PMC6475677"
+        }
+      ]
+    },
+    "3083705": {
+      "action": "seek_original",
+      "searches": [
+        "s19-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "erythromycin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "30869183": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-insulin-aspart",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC6617768"
+      ],
+      "captures": []
+    },
+    "30972995": {
+      "action": "check_access",
+      "searches": [
+        "s33-aspart-infusion",
+        "s33-aspart-meal",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "full-30972995.json",
+          "sha256": "8b0c0f44813afdd9d9587be00ea827bda024c32ca29ba3d1d544f202e5e8d8a0",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "31011981": {
+      "action": "seek_pmc",
+      "searches": [
+        "s16-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [
+        "PMC6583685"
+      ],
+      "captures": []
+    },
+    "31124957": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-torasemide-arm",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC6571370"
+      ],
+      "captures": []
+    },
+    "31138146": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC6540376"
+      ],
+      "captures": []
+    },
+    "31184011": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31285236": {
+      "action": "seek_original",
+      "searches": [
+        "s19-tamsulosin-arm"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31385425": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC6899651"
+      ],
+      "captures": []
+    },
+    "31385938": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31411498": {
+      "action": "seek_original",
+      "searches": [
+        "s35-glargine-clamp",
+        "s36-follow-glargine-clean",
+        "s45-ins-spread"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31415908": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-adj",
+        "s37-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31464384": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31666620": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-torasemide",
+        "s19-torasemide-arm",
+        "s32-torsemide",
+        "s34-tor-cyp",
+        "s34-tor-inhibitors",
+        "s35-tora-renal",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [
+        "PMC6821771"
+      ],
+      "captures": []
+    },
+    "31705547": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC7003817"
+      ],
+      "captures": []
+    },
+    "31769496": {
+      "action": "seek_original",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31793165": {
+      "action": "seek_original",
+      "searches": [
+        "s22-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31804851": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "aspart",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC6987634"
+      ],
+      "captures": []
+    },
+    "31856636": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC10391176"
+      ],
+      "captures": []
+    },
+    "31873859": {
+      "action": "seek_original",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31907118": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31955180": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "clonidine",
+          "fluoxetine",
+          "paroxetine",
+          "sertraline",
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "31955491": {
+      "action": "seek_original",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "32017934": {
+      "action": "seek_original",
+      "searches": [
+        "s26-silodosin",
+        "s27-silodosin",
+        "s37-follow-silo",
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "32056234": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-risdiplam",
+        "s23-risdiplam",
+        "s36-follow-risdi",
+        "s37-follow-risdi",
+        "s40-follow-risdi",
+        "s42-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC10284344"
+      ],
+      "captures": []
+    },
+    "32068436": {
+      "action": "seek_pmc",
+      "searches": [
+        "s37-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "aspart",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC7336880"
+      ],
+      "captures": []
+    },
+    "32107930": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-insulin-aspart",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC8120051"
+      ],
+      "captures": []
+    },
+    "32209647": {
+      "action": "seek_pmc",
+      "searches": [
+        "s33-aspart-meal"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC7372057"
+      ],
+      "captures": []
+    },
+    "32522809": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-tor-cyp"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "fluconazole",
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC8640398"
+      ],
+      "captures": []
+    },
+    "3254827": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-clotr-redo"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "betamethasone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "32576561": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart",
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC7312325"
+      ],
+      "captures": []
+    },
+    "32625895": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [
+        "PMC7009406"
+      ],
+      "captures": []
+    },
+    "32677855": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "32795167": {
+      "action": "check_access",
+      "searches": [
+        "s33-aspart-meal"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "full-32795167.json",
+          "sha256": "ced22914760e4f4c8051eecf57b265f3966a4c2904c9bf15d19988b86efb0e26",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "32839127": {
+      "action": "seek_original",
+      "searches": [
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3285830": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3285835": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide",
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3285837": {
+      "action": "seek_original",
+      "searches": [
+        "s34-torsemide-arms",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "32902125": {
+      "action": "seek_original",
+      "searches": [
+        "s23-insulin-aspart",
+        "s32-aspart-delivery",
+        "s35-prandial-clean",
+        "s45-ins-spread"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "32966971": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC7677996"
+      ],
+      "captures": []
+    },
+    "33017092": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp",
+        "s34-tor-inhibitors",
+        "s34-tor-loop"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "amiodarone",
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3302841": {
+      "action": "seek_original",
+      "searches": [
+        "s23-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s36-follow-trazo",
+        "s37-follow-trazo"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "33099848": {
+      "action": "seek_original",
+      "searches": [
+        "s34-aspart",
+        "s40-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "liraglutide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "33195013": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [
+        "PMC7482649"
+      ],
+      "captures": []
+    },
+    "33377756": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "33410198": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "33444161": {
+      "action": "seek_original",
+      "searches": [
+        "s33-glargine",
+        "s36-follow-glargine-clean",
+        "s41-glarg-met",
+        "s45-ins-spread"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "33560496": {
+      "action": "seek_pmc",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC7932946"
+      ],
+      "captures": []
+    },
+    "3360055": {
+      "action": "seek_original",
+      "searches": [
+        "s21-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "33606908": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3370058": {
+      "action": "seek_original",
+      "searches": [
+        "r8-torsemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3370062": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide",
+        "s36-follow-tora",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3370064": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "33831552": {
+      "action": "seek_original",
+      "searches": [
+        "s15-human-insulin-joint"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart",
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34062583": {
+      "action": "seek_original",
+      "searches": [
+        "s35-prandial-clean",
+        "s37-follow-aspart",
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34086916": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alcohol"
+        ]
+      },
+      "pmc": [
+        "PMC8272528"
+      ],
+      "captures": []
+    },
+    "34156020": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34199738": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-torasemide-arm",
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC8226953"
+      ],
+      "captures": []
+    },
+    "34318377": {
+      "action": "seek_original",
+      "searches": [
+        "s33-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34319502": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34320713": {
+      "action": "seek_original",
+      "searches": [
+        "s11-silodosin-pair",
+        "s34-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34427950": {
+      "action": "seek_original",
+      "searches": [
+        "s16-noscapine",
+        "s26-noscapine",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "dextromethorphan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34428585": {
+      "action": "seek_original",
+      "searches": [
+        "s22-insulin-aspart",
+        "s34-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-gastric",
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "liraglutide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34580055": {
+      "action": "seek_original",
+      "searches": [
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s32-aspart-adj",
+        "s33-aspart-co",
+        "s33-aspart-infusion",
+        "s35-prandial-clean",
+        "s37-follow-aspart",
+        "s41-aspart-gastric"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34609669": {
+      "action": "seek_original",
+      "searches": [
+        "s34-silodosin",
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34610712": {
+      "action": "seek_pmc",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron",
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC8497732"
+      ],
+      "captures": []
+    },
+    "34625598": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [
+        "PMC8501012"
+      ],
+      "captures": []
+    },
+    "34674536": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-loop",
+        "s35-tora-renal",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34755955": {
+      "action": "seek_original",
+      "searches": [
+        "s17-clotrimazole-kinetics"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "betamethasone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "34798832": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine"
+        ]
+      },
+      "pmc": [
+        "PMC8603594"
+      ],
+      "captures": []
+    },
+    "34854111": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "35014145": {
+      "action": "seek_original",
+      "searches": [
+        "s33-glargine-absorb"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "35181553": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC9378754"
+      ],
+      "captures": []
+    },
+    "35212556": {
+      "action": "seek_original",
+      "searches": [
+        "s34-lev-par",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "35219273": {
+      "action": "seek_original",
+      "searches": [
+        "s13-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "dutasteride"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3524586": {
+      "action": "seek_original",
+      "searches": [
+        "D06A-2",
+        "J01G-2"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3536530": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide",
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "35403949": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-prandial-clean",
+        "s41-aspart-gastric"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "liraglutide"
+        ]
+      },
+      "pmc": [
+        "PMC9122848"
+      ],
+      "captures": []
+    },
+    "35546450": {
+      "action": "seek_pmc",
+      "searches": [
+        "s15-insulin-aspart-joint"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC9545869"
+      ],
+      "captures": []
+    },
+    "35642463": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-insulin-aspart",
+        "s32-aspart",
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC9543477"
+      ],
+      "captures": []
+    },
+    "35689488": {
+      "action": "seek_pmc",
+      "searches": [
+        "q3-title-tacrolimus",
+        "s13-clotrimazole-oral",
+        "s15-clotrimazole-focus",
+        "s16-clotrimazole",
+        "s18-clotrimazole",
+        "s20-clotrimazole",
+        "s22-clotrimazole",
+        "s23-clotrimazole",
+        "s24-clotrimazole",
+        "s26-clotrimazole",
+        "s27-clotrimazole",
+        "s30-clotrimazole",
+        "s34-clotrimazole",
+        "s35-clotr-transplant",
+        "s40-follow-clotr-redo",
+        "s42-follow-clotr-redo"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "cyclosporine"
+        ]
+      },
+      "pmc": [
+        "PMC9540224"
+      ],
+      "captures": []
+    },
+    "35752730": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-insulin-aspart",
+        "s23-insulin-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC9244059"
+      ],
+      "captures": []
+    },
+    "35778873": {
+      "action": "seek_original",
+      "searches": [
+        "r3-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "35854272": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-risdi-pk"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC9295446"
+      ],
+      "captures": []
+    },
+    "35906901": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-torasemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC9511087"
+      ],
+      "captures": []
+    },
+    "35989629": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-inhibitors",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3608350": {
+      "action": "seek_original",
+      "searches": [
+        "r8-torsemide",
+        "s13-torasemide",
+        "s19-torasemide-arm",
+        "s22-torsemide",
+        "s34-tor-cyp",
+        "s34-torsemide-arms",
+        "s36-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "probenecid"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "36145598": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "carbamazepine"
+        ]
+      },
+      "pmc": [
+        "PMC9506467"
+      ],
+      "captures": []
+    },
+    "36186471": {
+      "action": "seek_pmc",
+      "searches": [
+        "s13-noscapine",
+        "s20-noscapine",
+        "s27-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "diazepam"
+        ]
+      },
+      "pmc": [
+        "PMC9523487"
+      ],
+      "captures": []
+    },
+    "36285446": {
+      "action": "seek_pmc",
+      "searches": [
+        "s42-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC10280711"
+      ],
+      "captures": []
+    },
+    "36309941": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC10099981"
+      ],
+      "captures": []
+    },
+    "36352762": {
+      "action": "seek_original",
+      "searches": [
+        "s33-aspart-meal"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "36408582": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-risdi",
+        "s42-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "36424790": {
+      "action": "seek_original",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "36623517": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart-clamp"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3663101": {
+      "action": "seek_pmc",
+      "searches": [
+        "s21-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "streptomycin"
+        ]
+      },
+      "pmc": [
+        "PMC1147930"
+      ],
+      "captures": []
+    },
+    "36633505": {
+      "action": "seek_original",
+      "searches": [
+        "s15-joint-insulin",
+        "s20-insulin-aspart",
+        "s23-aspart-pk",
+        "s23-insulin-aspart",
+        "s24-insulin-aspart",
+        "s32-aspart",
+        "s32-aspart-clamp",
+        "s33-aspart-co",
+        "s34-aspart",
+        "s35-prandial-clean",
+        "s40-follow-aspart",
+        "s41-aspart-gastric",
+        "s42-follow-aspart",
+        "s45-ins-pram"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "36648467": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC9857435"
+      ],
+      "captures": []
+    },
+    "36806061": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "metronidazole"
+        ]
+      },
+      "pmc": [
+        "PMC9944639"
+      ],
+      "captures": []
+    },
+    "36854677": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-noscapine-provocation",
+        "s37-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [
+        "PMC9974928"
+      ],
+      "captures": []
+    },
+    "36924384": {
+      "action": "seek_original",
+      "searches": [
+        "s11-silodosin-pair",
+        "s34-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "36934829": {
+      "action": "seek_original",
+      "searches": [
+        "s35-griseo-oral"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "paracetamol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37011023": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "exenatide",
+          "glargine",
+          "glulisine",
+          "sitagliptin"
+        ],
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "glulisine",
+          "insulin aspart",
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37067186": {
+      "action": "seek_original",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3725002": {
+      "action": "check_access",
+      "searches": [
+        "N06A-0",
+        "s21-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline",
+          "ethanol"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "s46-full-3725002.json",
+          "sha256": "3edda13c3b44603798aa4efa86369cc0d177d15a5fca6a451d3e3cc45ee507ce",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "37252419": {
+      "action": "seek_pmc",
+      "searches": [
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC10213167"
+      ],
+      "captures": []
+    },
+    "37308751": {
+      "action": "seek_pmc",
+      "searches": [
+        "s45-ins-spread"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "glucagon"
+        ]
+      },
+      "pmc": [
+        "PMC10317887"
+      ],
+      "captures": []
+    },
+    "37735841": {
+      "action": "seek_original",
+      "searches": [
+        "s32-glargine-mix",
+        "s35-aspart-clamp",
+        "s42-follow-aspart",
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37747845": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC10540644"
+      ],
+      "captures": []
+    },
+    "37776033": {
+      "action": "seek_original",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37804789": {
+      "action": "seek_original",
+      "searches": [
+        "s23-noscapine",
+        "s27-noscapine",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine",
+          "codeine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3780836": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3780837": {
+      "action": "seek_original",
+      "searches": [
+        "s11-potassium-chloride",
+        "s15-calcium-gluconate",
+        "s17-potassium-chloride",
+        "s18-potassium-chloride",
+        "s19-torasemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3780838": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37880868": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37890541": {
+      "action": "seek_original",
+      "searches": [
+        "s13-griseofulvin",
+        "s35-griseo-oral"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "paracetamol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37910185": {
+      "action": "seek_original",
+      "searches": [
+        "s27-silodosin",
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37955908": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-torsemide",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC10644243"
+      ],
+      "captures": []
+    },
+    "37979536": {
+      "action": "seek_original",
+      "searches": [
+        "s13-silodosin",
+        "s27-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "solifenacin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "37995087": {
+      "action": "seek_original",
+      "searches": [
+        "s21-risdiplam",
+        "s37-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "38041752": {
+      "action": "read_cached_preview",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [
+        "PMC11001674"
+      ],
+      "captures": [
+        {
+          "file": "s46-full-38041752.json",
+          "sha256": "0b45acb599893e41afca18eaa586f9acff411d89bd34d09d35f2b88281cc6795",
+          "state": "preview",
+          "pmc": "PMC11001674"
+        }
+      ]
+    },
+    "38088483": {
+      "action": "seek_original",
+      "searches": [
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "38088959": {
+      "action": "seek_pmc",
+      "searches": [
+        "s30-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "bacitracin"
+        ]
+      },
+      "pmc": [
+        "PMC10711078"
+      ],
+      "captures": []
+    },
+    "38162454": {
+      "action": "seek_pmc",
+      "searches": [
+        "s29-risdiplam"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC10756901"
+      ],
+      "captures": []
+    },
+    "38163458": {
+      "action": "seek_original",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "38355194": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-tor-cyp"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "dapagliflozin",
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC10868297"
+      ],
+      "captures": []
+    },
+    "38379002": {
+      "action": "seek_original",
+      "searches": [
+        "s20-insulin-glargine",
+        "s32-glargine-mix",
+        "s35-aspart-clamp",
+        "s35-glargine-clamp",
+        "s42-follow-aspart",
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "38420944": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-glargine-mix",
+        "s42-follow-aspart",
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "aspart",
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC11571405"
+      ],
+      "captures": []
+    },
+    "38511103": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glucagon"
+        ]
+      },
+      "pmc": [
+        "PMC10951451"
+      ],
+      "captures": []
+    },
+    "38629538": {
+      "action": "seek_original",
+      "searches": [
+        "s13-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "38733387": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-risdi-pk"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC11319388"
+      ],
+      "captures": []
+    },
+    "387820": {
+      "action": "check_access",
+      "searches": [
+        "s15-neomycin-joint",
+        "s18-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol",
+          "cholestyramine"
+        ]
+      },
+      "pmc": [
+        "PMC371298"
+      ],
+      "captures": [
+        {
+          "file": "full-387820.json",
+          "sha256": "5a8e59f5340e1f044b0f911bd8169dcd79c8a683aaeec2c3a84398c576fb26b1",
+          "state": "notice",
+          "pmc": "PMC371298"
+        }
+      ]
+    },
+    "3882380": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-combo",
+        "s34-trichlor-non",
+        "s35-thiazide-vascular",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "amiloride",
+          "potassium"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "3885387": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine",
+        "s11-noscapine-metabolism",
+        "s15-noscapine",
+        "s16-noscapine",
+        "s26-noscapine",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca",
+        "s37-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "dextromethorphan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "38906614": {
+      "action": "seek_original",
+      "searches": [
+        "s15-insulin-aspart-joint",
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s32-aspart-adj",
+        "s33-aspart-co",
+        "s34-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-gastric"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "pramlintide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "38922731": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39030006": {
+      "action": "seek_original",
+      "searches": [
+        "s28-doxepin-alcohol"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alcohol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39039285": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC11374750"
+      ],
+      "captures": []
+    },
+    "3906675": {
+      "action": "seek_original",
+      "searches": [
+        "s41-clot-inflammation"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "hydrocortisone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39105968": {
+      "action": "check_access",
+      "searches": [
+        "s16-silodosin",
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "vardenafil"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "s46-full-39105968.json",
+          "sha256": "a5c6807a958bbf5a67970172524039fd3aba1813850f560194cc743bebef0b02",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "39154910": {
+      "action": "seek_original",
+      "searches": [
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "sitagliptin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39157869": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39239801": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-tora-renal",
+        "s36-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC11769653"
+      ],
+      "captures": []
+    },
+    "3929683": {
+      "action": "seek_pmc",
+      "searches": [
+        "J01G-1",
+        "s17-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "kanamycin",
+          "penicillin"
+        ]
+      },
+      "pmc": [
+        "PMC176314"
+      ],
+      "captures": []
+    },
+    "39345311": {
+      "action": "seek_pmc",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [
+        "PMC11428354"
+      ],
+      "captures": []
+    },
+    "39363809": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-torsemide",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC11859763"
+      ],
+      "captures": []
+    },
+    "39366035": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39370660": {
+      "action": "seek_pmc",
+      "searches": [
+        "s36-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC11560615"
+      ],
+      "captures": []
+    },
+    "39394512": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-non",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC11794140"
+      ],
+      "captures": []
+    },
+    "39432985": {
+      "action": "seek_original",
+      "searches": [
+        "s30-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "penicillin",
+          "polymyxin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39467240": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide-arm",
+        "s34-tor-inhibitors",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "losartan",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39623360": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC11613485"
+      ],
+      "captures": []
+    },
+    "39632598": {
+      "action": "seek_pmc",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "citalopram",
+          "fluoxetine",
+          "sertraline"
+        ]
+      },
+      "pmc": [
+        "PMC12116218"
+      ],
+      "captures": []
+    },
+    "39665530": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-glargine-mix",
+        "s33-glargine",
+        "s42-follow-aspart",
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC11871391"
+      ],
+      "captures": []
+    },
+    "39703112": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-insulin-aspart",
+        "s35-prandial-clean",
+        "s41-aspart-hypo",
+        "s45-ins-mix"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC11802397"
+      ],
+      "captures": []
+    },
+    "39792210": {
+      "action": "check_access",
+      "searches": [
+        "s11-silodosin-pair",
+        "s15-silodosin-focus",
+        "s30-silodosin",
+        "s34-silodosin",
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "s46-full-39792210.json",
+          "sha256": "c63682bb9471d11b90aa45a2284574f057f1960c38f832d673d29c1a61df483a",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "39918267": {
+      "action": "seek_original",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39923852": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glulisine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39930590": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-glargine-mix"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "aspart",
+          "glulisine"
+        ]
+      },
+      "pmc": [
+        "PMC11811267"
+      ],
+      "captures": []
+    },
+    "39930729": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-aspart",
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "39982761": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart-clamp",
+        "s32-glargine",
+        "s32-glargine-food",
+        "s32-glargine-mix",
+        "s42-follow-aspart",
+        "s42-follow-glargine",
+        "s45-ins-glarg"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "4000983": {
+      "action": "seek_original",
+      "searches": [
+        "s24-neomycin",
+        "s34-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "erythromycin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40025518": {
+      "action": "seek_pmc",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [
+        "PMC11874656"
+      ],
+      "captures": []
+    },
+    "40128898": {
+      "action": "seek_pmc",
+      "searches": [
+        "s14-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alcohol"
+        ]
+      },
+      "pmc": [
+        "PMC11934706"
+      ],
+      "captures": []
+    },
+    "40130803": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40189653": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC11972961"
+      ],
+      "captures": []
+    },
+    "40211481": {
+      "action": "seek_original",
+      "searches": [
+        "s32-aspart-clamp",
+        "s32-glargine",
+        "s32-glargine-mix",
+        "s33-glargine",
+        "s42-follow-aspart",
+        "s42-follow-glargine"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40236299": {
+      "action": "seek_pmc",
+      "searches": [
+        "s42-follow-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC11998985"
+      ],
+      "captures": []
+    },
+    "40269368": {
+      "action": "seek_original",
+      "searches": [
+        "s41-silod-bladder"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40473608": {
+      "action": "seek_pmc",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC12141490"
+      ],
+      "captures": []
+    },
+    "40625130": {
+      "action": "seek_pmc",
+      "searches": [
+        "s36-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC13142875"
+      ],
+      "captures": []
+    },
+    "4063572": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism",
+        "s13-noscapine",
+        "s16-noscapine",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine",
+          "codeine",
+          "morphine",
+          "quinine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40738618": {
+      "action": "seek_original",
+      "searches": [
+        "r1-aripiprazole"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "alprazolam",
+          "amitriptyline",
+          "citalopram",
+          "fluoxetine",
+          "morphine",
+          "paroxetine",
+          "sertraline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "4074409": {
+      "action": "seek_original",
+      "searches": [
+        "r8-torsemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "probenecid"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "4074410": {
+      "action": "seek_original",
+      "searches": [
+        "r8-torsemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "probenecid"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40803915": {
+      "action": "seek_original",
+      "searches": [
+        "s37-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40808225": {
+      "action": "seek_pmc",
+      "searches": [
+        "s23-aspart-pk",
+        "s32-aspart",
+        "s34-aspart",
+        "s41-aspart-gastric",
+        "s41-aspart-hypo"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC13175696"
+      ],
+      "captures": []
+    },
+    "40813404": {
+      "action": "seek_pmc",
+      "searches": [
+        "r8-silodosin-pk"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [
+        "PMC12354732"
+      ],
+      "captures": []
+    },
+    "40818473": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "40971937": {
+      "action": "seek_original",
+      "searches": [
+        "s16-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "dutasteride"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "41083751": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "41084959": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC12673463"
+      ],
+      "captures": []
+    },
+    "41111368": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "41154665": {
+      "action": "seek_pmc",
+      "searches": [
+        "s26-silodosin",
+        "s32-silodosin",
+        "s33-silodosin",
+        "s36-follow-silo",
+        "s37-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC12563263"
+      ],
+      "captures": []
+    },
+    "41203854": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC12823387"
+      ],
+      "captures": []
+    },
+    "41338217": {
+      "action": "seek_pmc",
+      "searches": [
+        "s20-trazodone",
+        "s22-trazodone",
+        "s25-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s37-follow-trazo"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine",
+          "paroxetine"
+        ]
+      },
+      "pmc": [
+        "PMC12824608"
+      ],
+      "captures": []
+    },
+    "41436637": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC12823434"
+      ],
+      "captures": []
+    },
+    "41524367": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "41604435": {
+      "action": "seek_pmc",
+      "searches": [
+        "s33-glargine"
+      ],
+      "leads": {
+        "INSULIN GLARGINE": [
+          "exenatide",
+          "glucagon"
+        ]
+      },
+      "pmc": [
+        "PMC13271809"
+      ],
+      "captures": []
+    },
+    "41717434": {
+      "action": "seek_pmc",
+      "searches": [
+        "s27-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [
+        "PMC12913861"
+      ],
+      "captures": []
+    },
+    "41841258": {
+      "action": "seek_pmc",
+      "searches": [
+        "s11-torsemide-pair",
+        "s16-torsemide",
+        "s32-torsemide",
+        "s34-tor-inhibitors",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [
+        "PMC13010024"
+      ],
+      "captures": []
+    },
+    "41864862": {
+      "action": "seek_pmc",
+      "searches": [
+        "r7-thiamine",
+        "r9-thiamine",
+        "s32-torsemide",
+        "s35-tora-renal",
+        "s37-follow-tora",
+        "s41-thia-drug"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [
+        "PMC13350284"
+      ],
+      "captures": []
+    },
+    "41876378": {
+      "action": "seek_original",
+      "searches": [
+        "s16-silodosin",
+        "s34-silodosin",
+        "s40-follow-silo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "dutasteride",
+          "tamsulosin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "42186210": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC13341321"
+      ],
+      "captures": []
+    },
+    "42292795": {
+      "action": "seek_pmc",
+      "searches": [
+        "A10A-1-follow"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec"
+        ]
+      },
+      "pmc": [
+        "PMC13253616"
+      ],
+      "captures": []
+    },
+    "42316368": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-trichlor-acid",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [
+        "PMC13279341"
+      ],
+      "captures": []
+    },
+    "42345134": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide",
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "42439957": {
+      "action": "seek_original",
+      "searches": [
+        "s35-prandial-clean"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "liraglutide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "42473266": {
+      "action": "seek_pmc",
+      "searches": [
+        "s32-aspart"
+      ],
+      "leads": {
+        "INSULIN ASPART": [
+          "degludec",
+          "glargine",
+          "lixisenatide"
+        ],
+        "INSULIN GLARGINE": [
+          "insulin aspart"
+        ]
+      },
+      "pmc": [
+        "PMC13538735"
+      ],
+      "captures": []
+    },
+    "42546309": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "dapagliflozin",
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "42563034": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-risdi-pk"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC13748153"
+      ],
+      "captures": []
+    },
+    "42989726": {
+      "action": "seek_pmc",
+      "searches": [
+        "s40-follow-risdi"
+      ],
+      "leads": {
+        "RISDIPLAM": [
+          "nusinersen"
+        ]
+      },
+      "pmc": [
+        "PMC13740479"
+      ],
+      "captures": []
+    },
+    "42991443": {
+      "action": "seek_pmc",
+      "searches": [
+        "s26-silodosin"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "mirabegron"
+        ]
+      },
+      "pmc": [
+        "PMC13735867"
+      ],
+      "captures": []
+    },
+    "43035721": {
+      "action": "seek_pmc",
+      "searches": [
+        "s35-silodosin-combo"
+      ],
+      "leads": {
+        "SILODOSIN": [
+          "tamsulosin"
+        ]
+      },
+      "pmc": [
+        "PMC13772358"
+      ],
+      "captures": []
+    },
+    "4637575": {
+      "action": "seek_original",
+      "searches": [
+        "D06A-2",
+        "J01G-2",
+        "s18-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "lactulose"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "4875006": {
+      "action": "seek_pmc",
+      "searches": [
+        "s15-neomycin-joint"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [
+        "PMC297340"
+      ],
+      "captures": []
+    },
+    "527635": {
+      "action": "seek_original",
+      "searches": [
+        "r1-noscapine",
+        "s11-noscapine-pair",
+        "s26-noscapine",
+        "s28-noscapine",
+        "s35-noscapine-provocation",
+        "s36-follow-nosca",
+        "s37-follow-nosca",
+        "s40-follow-nosca",
+        "s41-nosca-chall"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "dextromethorphan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "5540170": {
+      "action": "seek_pmc",
+      "searches": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [
+        "PMC291926"
+      ],
+      "captures": []
+    },
+    "6142645": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo",
+        "s40-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "propranolol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6336937": {
+      "action": "seek_original",
+      "searches": [
+        "s23-neomycin-sulfate"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "erythromycin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6371331": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-combo",
+        "s35-thiazide-vascular"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6424759": {
+      "action": "seek_pmc",
+      "searches": [
+        "D01B-1",
+        "s17-griseofulvin",
+        "s29-griseofulvin",
+        "s41-grise-met"
+      ],
+      "leads": {
+        "GRISEOFULVIN": [
+          "contraceptives"
+        ]
+      },
+      "pmc": [
+        "PMC1441383"
+      ],
+      "captures": []
+    },
+    "6487494": {
+      "action": "check_access",
+      "searches": [
+        "N06A-0",
+        "s21-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "amitriptyline",
+          "ethanol"
+        ]
+      },
+      "pmc": [
+        "PMC1463620"
+      ],
+      "captures": [
+        {
+          "file": "s46-full-6487494.json",
+          "sha256": "53c057118df2f15e84ecdaf2b2ff19e59803a91de6f4798ea93641be518dcffe",
+          "state": "notice",
+          "pmc": "PMC1463620"
+        }
+      ]
+    },
+    "6691845": {
+      "action": "seek_original",
+      "searches": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s21-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "6865909": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism",
+        "s20-noscapine"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "dextromethorphan"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "701061": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-combo",
+        "s35-thiazide-vascular"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "allopurinol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7054022": {
+      "action": "check_access",
+      "searches": [
+        "D02A-0",
+        "D06A-2",
+        "J01G-2",
+        "s21-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "lactulose"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "s46-full-7054022.json",
+          "sha256": "bbad6ed53d7b545ff7cc27228fe444f87bd7a171e593fe2b5fbac5d468769464",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "7094972": {
+      "action": "check_access",
+      "searches": [
+        "s15-neomycin-joint",
+        "s25-neomycin",
+        "s27-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s36-follow-neo",
+        "s37-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "full-7094972.json",
+          "sha256": "258c7ed96aa2dc8cc6449615a300c9809f08a5d6e613e88f092890ed61b88677",
+          "state": "notice",
+          "pmc": null
+        },
+        {
+          "file": "s42-full-7094972.json",
+          "sha256": "2d48639397261569f3c5390e51e4eb9895d880d72e1b3069ce97d42a724a9b8a",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "7107768": {
+      "action": "seek_original",
+      "searches": [
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7198477": {
+      "action": "check_access",
+      "searches": [
+        "s19-neomycin",
+        "s23-neomycin-sulphate",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "paromomycin"
+        ]
+      },
+      "pmc": [],
+      "captures": [
+        {
+          "file": "s40-full-7198477.json",
+          "sha256": "2e1d6eadabef3153b5429a5ab889b20ddb10fdb10aa9da288a9ddfaa55b91ab4",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "7320184": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine",
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7506333": {
+      "action": "seek_original",
+      "searches": [
+        "s36-follow-tora",
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7628296": {
+      "action": "seek_original",
+      "searches": [
+        "s19-clotrimazole-arm",
+        "s35-clotr-transplant"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "ethinylestradiol",
+          "nifedipine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7698081": {
+      "action": "seek_pmc",
+      "searches": [
+        "s17-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholestyramine"
+        ]
+      },
+      "pmc": [
+        "PMC1566787"
+      ],
+      "captures": []
+    },
+    "7781259": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torsemide",
+        "s32-torsemide",
+        "s35-tora-renal",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7809530": {
+      "action": "seek_original",
+      "searches": [
+        "s17-neomycin",
+        "s18-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "lactulose"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7855217": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine",
+          "nefazodone",
+          "sertraline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7859805": {
+      "action": "seek_original",
+      "searches": [
+        "s15-neomycin-joint",
+        "s18-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7891318": {
+      "action": "seek_original",
+      "searches": [
+        "r8-torsemide",
+        "s41-torse-inh"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "tolbutamide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "794504": {
+      "action": "seek_original",
+      "searches": [
+        "L01A-0"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "penicillin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7954535": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "digoxin",
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7954550": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torasemide",
+        "s19-torasemide-arm",
+        "s22-torsemide",
+        "s34-tor-inhibitors",
+        "s34-tor-loop",
+        "s34-torsemide-arms",
+        "s36-follow-tora",
+        "s37-follow-tora",
+        "s40-follow-tora",
+        "s41-torse-hf",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7969579": {
+      "action": "seek_original",
+      "searches": [
+        "s44-acit-contr",
+        "s44-acit-horm",
+        "s44-acit-pk"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "7986964": {
+      "action": "seek_original",
+      "searches": [
+        "s11-torsemide",
+        "s13-torsemide",
+        "s15-torsemide",
+        "s22-torsemide",
+        "s29-torsemide",
+        "s34-tor-inhibitors",
+        "s34-torsemide-arms",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8033492": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torsemide"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8033496": {
+      "action": "seek_original",
+      "searches": [
+        "s17-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8037103": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8068004": {
+      "action": "seek_pmc",
+      "searches": [
+        "s34-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "nifedipine"
+        ]
+      },
+      "pmc": [
+        "PMC1137208"
+      ],
+      "captures": []
+    },
+    "8111802": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8175088": {
+      "action": "seek_original",
+      "searches": [
+        "s11-noscapine-metabolism"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "caffeine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8215814": {
+      "action": "seek_original",
+      "searches": [
+        "s22-trazodone",
+        "s34-trazodone",
+        "s35-trazo-hcl",
+        "s37-follow-trazo"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "diazepam"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8315263": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8374255": {
+      "action": "seek_original",
+      "searches": [
+        "r8-torsemide",
+        "s13-torasemide",
+        "s22-torsemide",
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8435382": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp",
+        "s36-follow-tora",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "846062": {
+      "action": "seek_original",
+      "searches": [
+        "s21-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "kanamycin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8721280": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "carbamazepine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8726753": {
+      "action": "seek_original",
+      "searches": [
+        "s19-trazodone-arm"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine",
+          "lithium",
+          "paroxetine",
+          "sertraline"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8801876": {
+      "action": "seek_original",
+      "searches": [
+        "s17-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "883468": {
+      "action": "seek_original",
+      "searches": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s18-neomycin",
+        "s21-neomycin"
+      ],
+      "leads": {
+        "NEOMYCIN (SULFATE)": [
+          "cholesterol",
+          "cholestyramine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8857790": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-clotr-redo"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "metronidazole"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8912147": {
+      "action": "seek_original",
+      "searches": [
+        "s35-tora-renal",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "8988452": {
+      "action": "seek_original",
+      "searches": [
+        "s14-trazodone"
+      ],
+      "leads": {
+        "TRAZODONE HYDROCHLORIDE": [
+          "fluoxetine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9000887": {
+      "action": "seek_original",
+      "searches": [
+        "s16-noscapine",
+        "s35-noscapine-provocation"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9064726": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide",
+        "s34-tor-inhibitors",
+        "s34-tor-loop",
+        "s35-tora-renal",
+        "s37-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide",
+          "spironolactone"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9143352": {
+      "action": "seek_original",
+      "searches": [
+        "s16-clotrimazole"
+      ],
+      "leads": {
+        "CLOTRIMAZOLE": [
+          "ethinylestradiol",
+          "metronidazole",
+          "nifedipine",
+          "warfarin"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9148226": {
+      "action": "seek_original",
+      "searches": [
+        "s34-tor-cyp",
+        "s35-tora-renal",
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9486936": {
+      "action": "seek_original",
+      "searches": [
+        "s34-trichlor-acid",
+        "s34-trichlor-inhibitor",
+        "s35-thiazide-vascular",
+        "s36-follow-thiazide",
+        "s40-follow-thiazide",
+        "s42-follow-thiazide"
+      ],
+      "leads": {
+        "TRICHLORMETHIAZIDE": [
+          "potassium"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9674715": {
+      "action": "seek_original",
+      "searches": [
+        "s40-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9725546": {
+      "action": "seek_original",
+      "searches": [
+        "s19-torsemide",
+        "s42-follow-tora"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "furosemide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9840439": {
+      "action": "seek_original",
+      "searches": [
+        "s42-follow-nosca"
+      ],
+      "leads": {
+        "NOSCAPINE": [
+          "codeine",
+          "morphine"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    },
+    "9920790": {
+      "action": "seek_original",
+      "searches": [
+        "s32-torsemide",
+        "s34-tor-inhibitors"
+      ],
+      "leads": {
+        "TORSEMIDE": [
+          "losartan",
+          "tolbutamide"
+        ]
+      },
+      "pmc": [],
+      "captures": []
+    }
+  }
+}

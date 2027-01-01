@@ -1,0 +1,253 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s46-silod-mira": "5e3f3d4aeffdf6d51191cd26e7db7fc3e36e78a22ea98338c60a184cbe44b50b",
+    "s46-silod-soli": "b0e295a4c559f47d4721d5b7f5c04c285bede4ba998b3321fb95e9540ac470b5",
+    "s46-silod-bp": "b979926d52bbf37a2b14f6c02396b9a760a636e5f032570826762427f152934e",
+    "s46-silod-vard": "770e9f1fdedd22fa73227e73966b3c37a144442f56e70590e6011b58d929edd6",
+    "s46-glarg-hypo": "22f167cfad49c15ac6f19cc9b2eb7025386fc38357cd7d3b528d3bb8bf41a211",
+    "s46-glarg-sita": "e3a79bd90c04b565f560809c4ca4a374e0aeee41b2795ce1d6b4970906ce217b",
+    "s46-asp-hypo": "6534ff9533c1ffd19a2f3bfcab42e9381d7c60e32d8972235e093bb5598efc53",
+    "s46-asp-pump": "0681dac304f10dbb16f2d344cc50725d543ee9ca29eb1a5dbd5830849d8236cb",
+    "s46-traz-etoh": "2f20dbe0e03d703cfd3c43755a7b316d670eab202c042c2190e08190f08de026",
+    "s46-traz-ssri": "5f57384700720be91be0dd2e4ede758e06b0263781fe871ff81ab3c1f72b8986",
+    "s46-neo-urea": "053ec1c0b8ada9c8789b0ae293a97712bebe38bd25cbc87f0f9e15ea30b636b0",
+    "s46-neo-sulf": "bee75edaa666d84a12ac1b8380a0c3470615e834317465f79ed98bf6bc66f662",
+    "s46-clot-cs": "84ec70b2c3dc27043f02d75c618b062947d333f999f5c75b77fbd91efd882af6",
+    "s46-clot-sir": "d982532c9739b61f4d17b37e550d80a764f3abbbe45effaf3d0859b33d1c8e71",
+    "s46-trichl-k": "34b5657168abe5567afce86d3b50fce99c273ed07d6b770afca110c37bbb5a85",
+    "s46-tor-diur": "65c727e7753358a4bb3e8dd26f63eb773a169566bd7652b928bcb3ea16d05c68",
+    "s46-tor-kin": "eb268924520c99d379c7741066669bdcd42323f06511d9a59af4d3c0318aedb6",
+    "s46-gris-abs": "be4ed03ab1f4433268e82c88441f572867d572db4ff97993c2657ba646c01939",
+    "s46-risdi-human": "f4b5c906f4a3180470e9cae7fe85318d1c99493086bbc25f435e50989e798df5",
+    "s46-nosc-pheno": "e20649736a2054a495eaa73d14e128c0b670e54b60704f45fccbca4b496d7f2a"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270101-s45b",
+    "snapshot": "d8f42214022662eed5bd569ebeb1134c33f474e0cd6d399e6a30adfc0d82ef94",
+    "matches": {
+      "20080287": {
+        "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+        "arms": [
+          {
+            "pair": [
+              "sildenafil",
+              "silodosin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "silodosin",
+              "tadalafil"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s46-silod-vard": {
+            "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21138825": {
+        "abstract_sha256": "e54e4819d4aca51a82a79a435bd2ea90f50ae311090e76b291611d6f22513318",
+        "arms": [
+          {
+            "pair": [
+              "exenatide",
+              "insulin glargine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "HbA1c and insulin dose changes with twice daily exenatide on basal glargine versus placebo",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s46-glarg-hypo": {
+            "abstract_sha256": "e54e4819d4aca51a82a79a435bd2ea90f50ae311090e76b291611d6f22513318",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7054022": {
+        "abstract_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8",
+        "arms": [
+          {
+            "pair": [
+              "lactulose",
+              "neomycin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urea production and degradation during controlled nitrogen intake",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s46-neo-urea": {
+            "abstract_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s46-clot-sir": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "19017829": {
+        "abstract_sha256": "de4a6080c0ee137f6d5835f1d50af10f6e742c813e0df7a840197680e2269c32",
+        "arms": [
+          {
+            "pair": [
+              "torsemide",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "INR after starting torsemide",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s46-tor-kin": {
+            "abstract_sha256": "de4a6080c0ee137f6d5835f1d50af10f6e742c813e0df7a840197680e2269c32",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26426736": {
+        "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+        "arms": [
+          {
+            "pair": [
+              "griseofulvin",
+              "liraglutide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "griseofulvin peak concentration after steady-state liraglutide",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s46-gris-abs": {
+            "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20668444": {
+        "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+        "arms": [
+          {
+            "pair": [
+              "losartan",
+              "noscapine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary losartan / E3174 probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "noscapine",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "plasma omeprazole / 5-hydroxyomeprazole probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s46-nosc-pheno": {
+            "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

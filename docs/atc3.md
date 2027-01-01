@@ -1641,3 +1641,34 @@ print(result.warnings, [source.title for source in result.sources])
 ```
 
 正反向均列三份依據。查 atomoxetine 未指定鹽型或將夥伴改為 amphetamine 時維持未知。以 `python scripts/atc3_product_evidence.py study-delta --batch s45b` 重播單一增量，另用 `lookup AC56738100` 查兩項暫停。下一步見[未達標的 192 席](architecture/atc3/triage-114-s45b.json)。
+
+<a id="s46-overlap"></a>
+
+## s46 不同 PMID 的重複報告風險
+
+對[只差一位研究夥伴的 11 個成分](architecture/atc3/methods-s46-plan.json)重播 2,260 次舊檢索。1,364 筆命中依 PMID 整理為 [595 篇](architecture/atc3/methods-s46.json)，其中 582 篇有足夠摘要文字，13 篇缺摘要或過短。這些是候選清單，涵蓋率維持 267／459。
+
+```sh
+d=docs/architecture/atc3
+out=$(mktemp -d)
+python scripts/atc3_methods.py "$d/sweep-114-s45b.json" "$d/methods-s46-plan.json" .cache/atc3 "$out/replay.json" --replay "$d/methods-s46.json"
+```
+
+新收件移除 `--replay` 及其檔名，改用 `--overlap`。摘要統一大小寫，依連續五詞建立索引。略過編號衝突、摘要版本歧異及少於 50 個相異五詞片段的紀錄。兩篇片段集合的交集除以聯集達 0.8 時列出 PMID 和計數。這是人工複核用的起始門檻，未經敏感度驗證。共用文字可能來自相同試驗方法，改寫或翻譯則可能逃過檢查。保留每篇資料，須查試驗編號、招募日期、分組及分母再判斷是否為獨立受試者。
+
+| PMID | 相同片段／聯集 | 判讀 |
+| --- | --- | --- |
+| [21109344](https://pubmed.ncbi.nlm.nih.gov/21109344/) 與 [23342615](https://pubmed.ncbi.nlm.nih.gov/23342615/) | 550／629 | silodosin、tamsulosin 與安慰劑分組比較，不能視為同時給藥。 |
+| [3725002](https://pubmed.ncbi.nlm.nih.gov/3725002/) 與 [6487494](https://pubmed.ncbi.nlm.nih.gov/6487494/) | 177／209 | 六人交叉試驗，劑量及測試相近。尚未證明 trazodone 鹽型，也未證明為兩批獨立受試者。 |
+
+另有[20 次補查](architecture/atc3/s46-receipts.json)，182 筆命中共 169 篇，一次零命中，[七篇已有圖譜紀錄](architecture/atc3/s46-intake.json)。[六篇核讀](architecture/atc3/s46-access.json)取得一份預覽，三份權限提示，兩份無內文。PMID 38041752 報告無射精 17／23 與 21／25，須核對表 2 的比較組及討論段不同藥名。PMID 39792210 摘要前後互換兩組排石率，保留兩種記載。PMID 7054022 已以 neomycin 建檔，不能從其他資料套入硫酸鹽。
+
+### 出版社原表補查
+
+[Abdel-Kader 等人原文](https://doi.org/10.1007/s11255-023-03880-y)依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 摘錄部分數值並加註中文說明。[結構化原表對照](architecture/atc3/s46-table.json)記載圖 1 的隨機分組共 110 人，失訪 5 人。摘要及方法以 105 人敘述分組。表 1、2 分析每組 35 人。
+
+僅限男性的無射精紀錄為 silodosin 組 17／23、mirabegron 組 4／22、合用組 21／25。表 2 列合用與前兩組比較分別為 p＝0.435、0.001。姿勢性低血壓在 silodosin 與合用組皆為 11／35，兩者之間的 p 值留空。未重算統計量，不推定等效或安全。討論段一處寫 tamsulosin，與題名、方法及流程圖不同，保留待查。這一階段只更新原表核讀紀錄。
+
+### 台灣仿單預查
+
+[11 席的回應與查詢詞](architecture/atc3/s46-screening.json)獨立於已達標的產品清單。七份可擷取第 7 節，兩份顯示無資料，一份未辨識到交互作用標題，另一份 PDF 未取到文字。這些是文件讀取狀態，未增加產品對照數。clotrimazole 代表品為陰道錠，皮膚乳膏研究無法直接套用。torsemide 的藥名字面命中也不能解除 indomethacin 研究差異。

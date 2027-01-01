@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Flag [potential repeat reports](docs/atc3.md#s46-overlap) across different PMIDs using abstract overlap. Preserve each source and skip short or ambiguous records.
 - Trace the [atomoxetine and dextroamphetamine crossover study](docs/atc3.md#s45b) to its methods and US label. Preserve the inconsistent dose notation and withhold both Taiwan product comparisons.
 - Group [methods review candidates](docs/atc3.md#s45-methods) by PMID across archived searches, with separate actions for cached previews, unavailable text and conflicting identifiers.
 - Add [six studies of adapalene and acitretin](docs/atc3.md#s44b). Return Taiwan insert contraindications separately from research findings and distinguish morning/evening applications from five-minute pretreatment.

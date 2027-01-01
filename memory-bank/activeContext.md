@@ -16,6 +16,8 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
+[s46 閱讀清單](../docs/atc3.md#s46-overlap)已凍結，未計分。沿用 .cache/atc3/s46x-*、s46finalnotes.json、review/s46-full-* 和 pklabels 11 席收件，勿重寫。下一批 sweep 加入 s46-receipts.json。已核 PMID 38041752 的 Table 2，沿用 s46-table.json 及 review/s46-38041752.pdf。續核藥名與分母歧異，不能把對 mirabegron 的 p 值當成對 silodosin 的結果。再查 39792210 兩處組別互換。s46-neo-urea 的 7054022 已以 neomycin 入圖，無法轉到硫酸鹽。重播 --overlap 的兩組相似摘要。不得自動合併或補認成分。
+
 最新圖譜 20270101-s45b，證據 2027.1.1.23。接續 .cache/atc3/s45bresult.json、s45baudit.json、s45delta.json 與產品 s45b。267/459，距 414 差 147。先讀 [s45b](../docs/atc3.md#s45b)。保留 .cache/atc3/s45x-*、review/s45-full-*、review/s45-021411s029s030lbl.pdf、agency35/NDA021411.json、pklabels/N06B-3-{1,2}.*。兩份 PDF 可讀但成分欄、核准版本與研究編號待查。維持劑量歧異與產品停止條件。新收件用 intake --through 20270101-s45b --study-details --receipts、study-access、--split-reviewed --challenges 及 study-delta。以 methods 新計畫回查 11 個已有兩個夥伴的成分，優先看 insulin aspart 新增線索是否真有第三藥、trazodone 鹽型和 silodosin 試驗分組。
 
 前期圖譜 20270101-s44b，證據 2027.1.1.22。接續 .cache/atc3/s44bresult.json、s44baudit.json 與產品 s44b。266/459，距 414 差 148。用 intake --through 20270101-s44b --study-details --receipts 及 --split-reviewed --challenges，study-access 核對同篇多次命中。[待讀增量](../docs/architecture/atc3/reading-changes-s44b.json)新增 33 組。保留 s44x-*、review/s44-full-*、D10A-1、D10A-2、D05B-1、H01A-1 收件。禁忌以 D05B-1 第 4、7 節為準，病例系列不覆蓋警示。追查生長激素製劑與探針分組，勿拆開複方或套用不同時程。

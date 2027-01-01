@@ -1,0 +1,80 @@
+{
+  "scope": "table_review_only",
+  "clinical_transfer": false,
+  "source": {
+    "url": "https://link.springer.com/content/pdf/10.1007/s11255-023-03880-y.pdf",
+    "pmid": "38041752",
+    "doi": "10.1007/s11255-023-03880-y",
+    "observed": "2027-01-01T05:50:49.278312+00:00",
+    "status": "200",
+    "exit_code": 0,
+    "sha256": "62b98823f481dce026466a4df139dd777e22133aa72bfe33c463dabb07b0f457",
+    "pdf": true
+  },
+  "preview_sha256": "0b45acb599893e41afca18eaa586f9acff411d89bd34d09d35f2b88281cc6795",
+  "citation": "Abdel-Kader MS, Sayed AM, Sayed SM, AbdelRazek M. International Urology and Nephrology 56, 1605–1610 (2024).",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Extracted selected counts and comparisons. Added Chinese notes.",
+  "publication_online": "2023-12-02",
+  "population": "遠端輸尿管單顆結石 ≤10 mm，至排出或最多四週",
+  "locators": {
+    "flow": "p. 1606 Fig. 1",
+    "dose": "p. 1606 Patients and methods",
+    "male": "p. 1607 Table 1",
+    "events": "p. 1607 Table 2"
+  },
+  "arms": {
+    "A": {
+      "daily_mg": {
+        "silodosin": 8
+      },
+      "randomized_fig1": 37,
+      "lost": 2,
+      "analyzed": 35,
+      "male": 23,
+      "anejaculation_male": 17,
+      "orthostatic_hypotension_all": 11
+    },
+    "B": {
+      "daily_mg": {
+        "mirabegron": 50
+      },
+      "randomized_fig1": 36,
+      "lost": 1,
+      "analyzed": 35,
+      "male": 22,
+      "anejaculation_male": 4,
+      "orthostatic_hypotension_all": 0
+    },
+    "C": {
+      "daily_mg": {
+        "silodosin": 8,
+        "mirabegron": 50
+      },
+      "randomized_fig1": 37,
+      "lost": 2,
+      "analyzed": 35,
+      "male": 25,
+      "anejaculation_male": 21,
+      "orthostatic_hypotension_all": 11
+    }
+  },
+  "reported_p": {
+    "anejaculation_male": {
+      "A-B": 0.04,
+      "A-C": 0.435,
+      "B-C": 0.001
+    },
+    "orthostatic_hypotension_all": {
+      "A-B": 0.001,
+      "A-C": null,
+      "B-C": 0.001
+    }
+  },
+  "unresolved": [
+    "摘要及方法稱 105 人、每組 35 人。圖 1 記載 110 人隨機分組，5 人失訪後各組分析 35 人。",
+    "討論段有一處稱 tamsulosin，與題名、摘要、方法及圖 1 的 silodosin 不同。",
+    "無射精為男性次要安全性終點。表列 p 值按原始比較組保留，不視為已重算驗證。"
+  ],
+  "next_step": "追勘誤、試驗登錄、分析分母與統計方法，勿由未達顯著推定等效或安全。"
+}

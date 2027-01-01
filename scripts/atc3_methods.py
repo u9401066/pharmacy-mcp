@@ -68,7 +68,54 @@ def cached_responses(folder, files):
     return rows
 
 
-def select(plan, receipts, cache, conflicts, prior):
+def overlap_review(abstracts, entries):
+    """Flag high text overlap for manual cohort checks. Never merge PMIDs."""
+    # Index distinct token windows. Only candidate papers sharing a window
+    # need a comparison. Do not persist words or fingerprints of passages.
+    index = defaultdict(list)
+    sizes = {}
+    excluded = Counter()
+    flags = []
+    for pid, entry in sorted(entries.items()):
+        versions = abstracts.get(pid, set())
+        if (
+            entry["action"] in {"check_versions", "check_identifiers"}
+            or len(versions) > 1
+        ):
+            excluded["ambiguous"] += 1
+            continue
+        words = re.findall(r"\w+", next(iter(versions), "").casefold())
+        windows = set(
+            zip(words, words[1:], words[2:], words[3:], words[4:], strict=False)
+        )
+        n = len(windows)
+        if n < 50:
+            excluded["short_or_missing"] += 1
+            continue
+        sizes[pid] = n
+        common = Counter()
+        for window in windows:
+            peers = index[window]
+            common.update(peers)
+            peers.append(pid)
+        for other, count in sorted(common.items()):
+            union = n + sizes[other] - count
+            if 5 * count >= 4 * union:
+                flags.append(
+                    {"pmids": [other, pid], "intersection": count, "union": union}
+                )
+    return {
+        "scope": "check_possible_shared_cohort",
+        "token_window": 5,
+        "min_windows": 50,
+        "min_jaccard": 0.8,
+        "compared_pmids": len(sizes),
+        "excluded": dict(sorted(excluded.items())),
+        "flags": flags,
+    }
+
+
+def select(plan, receipts, cache, conflicts, prior, *, abstracts=None):
     """Only literal co-mentions, including unconfirmed parent names and strengths."""
     if (
         not isinstance(plan, dict)
@@ -119,6 +166,8 @@ def select(plan, receipts, cache, conflicts, prior):
                 row = hits.setdefault(
                     pid, {"searches": set(), "leads": defaultdict(set)}
                 )
+                if abstracts is not None:
+                    abstracts[pid].add((article.get("abstract") or "").strip())
                 row["searches"].add(code)
                 row["leads"][name].update(co)
     owners = defaultdict(set)
@@ -158,7 +207,7 @@ def select(plan, receipts, cache, conflicts, prior):
     return out
 
 
-def report(sweep, plan, cache, captures):
+def report(sweep, plan, cache, captures, *, overlap=False):
     guide = read(sweep)
     if guide["scope"] != "reading_leads_only" or not guide["receipts"]:
         raise ValueError("Needs a frozen sweep")
@@ -174,12 +223,14 @@ def report(sweep, plan, cache, captures):
         if path.name != name or sha(path) != digest:
             raise ValueError("Changed receipt set")
         rows.extend(read(path).values())
+    abstracts = defaultdict(set) if overlap else None
     entries = select(
         targets,
         rows,
         cache,
         guide["conflicts"],
         cached_responses(cache / "review", captures),
+        abstracts=abstracts,
     )
     return {
         "scope": "reading_leads_only",
@@ -192,6 +243,7 @@ def report(sweep, plan, cache, captures):
         "counts": dict(
             sorted(Counter(entry["action"] for entry in entries.values()).items())
         ),
+        **({"overlap": overlap_review(abstracts, entries)} if overlap else {}),
         "records": entries,
     }
 
@@ -205,6 +257,11 @@ def main():
         type=Path,
         help="Replay only the captures bound to this earlier result",
     )
+    p.add_argument(
+        "--overlap",
+        action="store_true",
+        help="Flag high abstract overlap between distinct PMIDs for human review",
+    )
     args = p.parse_args()
     if args.replay:
         frozen = read(args.replay)
@@ -217,7 +274,13 @@ def main():
             for f in (args.cache / "review").glob("*full-*.json")
             if CAPTURE.fullmatch(f.name)
         }
-    result = report(args.sweep, args.plan, args.cache, captures)
+    result = report(
+        args.sweep,
+        args.plan,
+        args.cache,
+        captures,
+        overlap=args.overlap or bool(args.replay and "overlap" in frozen),
+    )
     if args.replay and frozen != result:
         raise ValueError("Changed reading inputs")
     with args.output.open("x") as out:

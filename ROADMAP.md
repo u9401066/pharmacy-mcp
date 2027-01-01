@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[跨 PMID 重疊核對](docs/atc3.md#s46-overlap)標記兩組，待查受試者來源與試驗編號。已查一篇 silodosin 原表，另一篇仍待核分組與勘誤。
+
 [方法段追查](docs/atc3.md#s45-methods)先核對商品名、製劑和活性成分，再處理同篇劑量寫法差異。完整保存尚未取得的原始方法。
 
 [Atomoxetine 研究](docs/atc3.md#s45b)已核對美國商品與鹽型。續查台灣仿單所引 midazolam 試驗的原表及核准版次。

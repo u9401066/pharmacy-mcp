@@ -1,0 +1,584 @@
+{
+  "scope": "reading_leads_only",
+  "clinical_transfer": false,
+  "through": "20270101-s45b",
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "plan_sha256": "e899e478c4f0b72c46801a8d752e2ec29b7b002506b71dda48ceb931f36924ea",
+  "records": {
+    "A10A-2": {
+      "name": "INSULIN ASPART",
+      "code": "KC00823266",
+      "permit": "衛署菌疫輸字第000823號",
+      "form": "注射劑",
+      "flags": [],
+      "terms": [
+        "degludec",
+        "epinephrine",
+        "exenatide",
+        "glargine",
+        "glucagon",
+        "glulisine",
+        "hydrocortisone",
+        "insulin detemir",
+        "liraglutide",
+        "lixisenatide",
+        "pramlintide",
+        "prednisolone",
+        "prednisone",
+        "recombinant human hyaluronidase",
+        "sitagliptin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000823號",
+          "sha256": "5a60deebdf6928b91ff1e696daa19ad9cda3e83d11e1993691ca6d446d4f5586",
+          "observed": "2027-01-01T05:46:38.286454+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000823%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "7e0f4f4a92095bd20cd5c095622f9adcac1063be62d7b0799b52cd8268316b75",
+            "3": "561d4d57634109a7e98871756fe71beac3fc7a79b7fa3d9cfc30c38d666783ab",
+            "7": "424d9de8516a1b93d119883c7165433f46be2a8d4f2454bb53c399bd3851670b",
+            "11": "15a3bbf8897c79e1b3088eb018b5e416d6209564cbcbcfb6ceafc76194523412"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A10A-3": {
+      "name": "INSULIN GLARGINE",
+      "code": "KC01011272",
+      "permit": "衛部菌疫輸字第001011號",
+      "form": "注射劑",
+      "flags": [],
+      "terms": [
+        "aspart",
+        "exenatide",
+        "glucagon",
+        "glulisine",
+        "hyaluronidase",
+        "insulin aspart",
+        "insulin lispro",
+        "lixisenatide",
+        "pramlintide",
+        "prednisolone",
+        "sitagliptin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001011號",
+          "sha256": "5374968ac3880f7cbb0c37c305c7e2097e68bd1b47baa26c470fdd924304073e",
+          "observed": "2027-01-01T05:46:35.184189+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC001011%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "pramlintide"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6e06a362e3909662d2ccfc4edc41e73575f9dbe693b9b8fc682e321d3907f7b0",
+            "3": "a8ff2630e5e691f6841956b8e7daac587bcb9de708d9e19fefc6fd71a16a6c6f",
+            "7": "cdaebcc8054182a8267ccfd9e272c6963d0a1be620eedf0b6d8f0aad247a4362",
+            "11": "5b5d0304df59064fc876f184a9e0912bdfe400bb693ab12a266e1fe8ff068996"
+          },
+          "hits": [
+            "pramlintide"
+          ]
+        }
+      ]
+    },
+    "C03A-1": {
+      "name": "TRICHLORMETHIAZIDE",
+      "code": "AC460281G0",
+      "permit": "衛署藥製字第046028號",
+      "form": "錠劑",
+      "flags": [],
+      "terms": [
+        "allopurinol",
+        "amiloride",
+        "amlodipine",
+        "calcitriol",
+        "captopril",
+        "indomethacin",
+        "lithium",
+        "losartan",
+        "magnesium oxide",
+        "potassium",
+        "propranolol",
+        "spironolactone",
+        "valsartan"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046028號",
+          "sha256": "386eec43858f09b5c35c4534a18ff21186a4e0fc0700185dbc19f05319f76441",
+          "observed": "2027-01-01T05:46:45.280577+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC046028%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "indomethacin",
+              "lithium"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "58f97334ffaf3f8686600c15a13bd0d1d2b236676f00e556c00b6f6f1d04ad70",
+            "3": "c72972f6127bf60c39f460bac64980d6fc9856b6effc2baf8862b3c941b01817",
+            "7": "6b35724f4cec327dc1e32ff6a840f031782c87ef99f3e0cd05e899d11959be7c",
+            "11": "8e12a6cd4ec95c692c29ef544c7432c5a25c55c4967dff1690bcdfb353441452"
+          },
+          "hits": [
+            "indomethacin",
+            "lithium"
+          ]
+        }
+      ]
+    },
+    "C03C-3": {
+      "name": "TORSEMIDE",
+      "code": "AC49816100",
+      "permit": "衛署藥製字第049816號",
+      "form": "錠劑",
+      "flags": [],
+      "terms": [
+        "amiodarone",
+        "aspirin",
+        "clopidogrel",
+        "dapagliflozin",
+        "digoxin",
+        "empagliflozin",
+        "fluconazole",
+        "furosemide",
+        "hydrochlorothiazide",
+        "ibuprofen",
+        "indomethacin",
+        "irbesartan",
+        "losartan",
+        "omeprazole",
+        "probenecid",
+        "rifampin",
+        "spironolactone",
+        "tolbutamide",
+        "urapidil",
+        "warfarin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049816號",
+          "sha256": "6576ce37cc1d6bce58f5c94c399b02764b0d46ccce8b49b9e8906f9d4bd08ae7",
+          "observed": "2027-01-01T05:47:01.838349+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC049816%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "amiodarone",
+              "aspirin",
+              "digoxin",
+              "fluconazole",
+              "furosemide",
+              "ibuprofen",
+              "indomethacin",
+              "losartan",
+              "probenecid",
+              "spironolactone",
+              "tolbutamide",
+              "warfarin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "94ae13abd7c14f907cf3fe4905b57f70e810def41355a54f268f4b445bebb84f",
+            "3": "d7af666ee63f18a9679c2ea66d30a7867e8391e04c99112bac435e99178d2d75",
+            "7": "a0a5809cf213b8db7e49010c004991e2d85c122630087189c5abbe332e02c574",
+            "11": "f85747663e7b7a9da6038474c46daf3c286cfa0d219f6427af215fcfc9384485"
+          },
+          "hits": [
+            "amiodarone",
+            "aspirin",
+            "digoxin",
+            "fluconazole",
+            "furosemide",
+            "ibuprofen",
+            "indomethacin",
+            "losartan",
+            "probenecid",
+            "spironolactone",
+            "tolbutamide",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "D01B-2": {
+      "name": "GRISEOFULVIN",
+      "code": "AC28054100",
+      "permit": "衛署藥製字第028054號",
+      "form": "錠劑",
+      "flags": [],
+      "terms": [
+        "acetaminophen",
+        "alcohol",
+        "aspirin",
+        "atropine",
+        "cholestyramine",
+        "contraceptives",
+        "cyclosporine",
+        "diazepam",
+        "digoxin",
+        "ethanol",
+        "liraglutide",
+        "metoclopramide",
+        "paracetamol",
+        "phenobarbital",
+        "phenobarbitone",
+        "rifampicin",
+        "testosterone",
+        "tetracycline",
+        "theophylline",
+        "tolbutamide",
+        "warfarin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_32c2c846-e419-439e-9892-e7dd6833545f?c=2",
+          "sha256": "655d2d22465ab607ede313a1a9740ba02e2b41bf870877b2440397ddfc208820",
+          "observed": "2027-01-01T05:46:58.994698+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_32c2c846-e419-439e-9892-e7dd6833545f?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "G01A-2": {
+      "name": "CLOTRIMAZOLE",
+      "code": "AC26563500",
+      "permit": "衛署藥製字第026563號",
+      "form": "陰道錠",
+      "flags": [],
+      "terms": [
+        "betamethasone",
+        "ciclosporin",
+        "cyclosporine",
+        "dexamethasone",
+        "ethinylestradiol",
+        "everolimus",
+        "hydrocortisone",
+        "lidocaine",
+        "metronidazole",
+        "midazolam",
+        "nifedipine",
+        "prednisolone",
+        "progesterone",
+        "ritonavir",
+        "sirolimus",
+        "tacrolimus",
+        "terfenadine",
+        "triazolam",
+        "warfarin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第026563號",
+          "sha256": "bd6f00cd91618979e77bd187c079190dcbd421bdb976da194ff35fee7193437f",
+          "observed": "2027-01-01T05:46:47.811416+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC026563%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "6b048e68a73e06bb171dc477ceb2f5031a6db8a30d7a1e4dd0605ec6cd5c3c29",
+            "3": "b6f02724efb8378de770a593b34343296e612311f5d953166d15584a3ccfbee1",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G04C-2": {
+      "name": "SILODOSIN",
+      "code": "AC58393100",
+      "permit": "衛部藥製字第058393號",
+      "form": "膜衣錠",
+      "flags": [],
+      "terms": [
+        "amlodipine",
+        "clarithromycin",
+        "digoxin",
+        "diltiazem",
+        "dutasteride",
+        "itraconazole",
+        "ketoconazole",
+        "mirabegron",
+        "nifedipine",
+        "propiverine",
+        "sildenafil",
+        "solifenacin",
+        "tadalafil",
+        "tadalafil citrate",
+        "tamsulosin",
+        "vardenafil"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058393號",
+          "sha256": "5fab3b8e376c2ec00ee0afb7bf8ddd462f50dbb5a2053033843cf8702e698975",
+          "observed": "2027-01-01T05:46:28.814247+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC058393%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "clarithromycin",
+              "digoxin",
+              "diltiazem",
+              "itraconazole",
+              "ketoconazole",
+              "sildenafil",
+              "tadalafil"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "634b82a63dd74bf19088728913a003279510525efb4ea25860b2ed480f1d94de",
+            "3": "32527b21453c8280ce75f47c7ecfa76aeb0e522ca92eae1ad74ac79e972e2105",
+            "7": "8c3a739ff53abfca707c60e765ab48a3906936997f6564dfaf9b62ea9a0977b9",
+            "11": "632fa74f72635f6028d78baaefb94ede5ac89fc1423c94f6390a9f783caba23a"
+          },
+          "hits": [
+            "clarithromycin",
+            "digoxin",
+            "diltiazem",
+            "itraconazole",
+            "ketoconazole",
+            "sildenafil",
+            "tadalafil"
+          ]
+        }
+      ]
+    },
+    "J01G-3": {
+      "name": "NEOMYCIN (SULFATE)",
+      "code": "AC11518100",
+      "permit": "衛署藥製字第011518號",
+      "form": "膠囊劑",
+      "flags": [
+        "atc"
+      ],
+      "terms": [
+        "bacitracin",
+        "cholesterol",
+        "cholestyramine",
+        "colchicine",
+        "curare",
+        "digoxin",
+        "erythromycin",
+        "gentamicin",
+        "kanamycin",
+        "lactulose",
+        "levothyroxine",
+        "methotrexate",
+        "paromomycin",
+        "penicillin",
+        "polymyxin",
+        "rifaximin",
+        "spironolactone",
+        "streptomycin",
+        "vitamin b12",
+        "vitamin k",
+        "warfarin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011518號",
+          "sha256": "b31e879de34c8575dae1bdd62c66e26877c1141ed6d5cde58828b6224dd30aaf",
+          "observed": "2027-01-01T05:46:41.822421+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC011518%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "224c24026a95ccac62beba30391630734445b145f04dc9ce428bc0142f31f979",
+            "3": "4ded0c11e562ac1e7bb690ac60c72bfe615a6990605ac80fb2da98e2be0cfd9a",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "M09A-2": {
+      "name": "RISDIPLAM",
+      "code": "VC00075153",
+      "permit": "衛部罕藥輸字第000075號",
+      "form": "口服溶液用粉劑",
+      "flags": [],
+      "terms": [
+        "cimetidine",
+        "digoxin",
+        "famotidine",
+        "fluoxetine",
+        "itraconazole",
+        "metformin",
+        "metoprolol",
+        "midazolam",
+        "nusinersen",
+        "omeprazole",
+        "quinidine",
+        "ranitidine",
+        "rifampicin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部罕藥輸字第000075號",
+          "sha256": "0105cfcbf44b0d35a32ee7e9a4d4d065ea0cfb8560d0afe2793a64dbcec323b3",
+          "observed": "2027-01-01T05:46:54.353245+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E7%BD%95%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC000075%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "itraconazole",
+              "metformin",
+              "midazolam"
+            ],
+            "11": [
+              "itraconazole"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "94f2ff55eeaeb32e8cc9035c13efb8a6fd153d750d5de42a50fab8c05ff9e111",
+            "3": "9a2d205aa2934c74e945b43c34aebccdf6f03662de84d1db828e311bdda09f05",
+            "7": "71f0c898a8201ff8046a4e0825dc514d65a7ae7331aa77dceb55028f259c26cc",
+            "11": "7e88eefa1f0e9fa7dac3cb99468ae7a2523b2367f0ad7085a73ed305170ab2ad"
+          },
+          "hits": [
+            "itraconazole",
+            "metformin",
+            "midazolam"
+          ]
+        }
+      ]
+    },
+    "N06A-1": {
+      "name": "TRAZODONE HYDROCHLORIDE",
+      "code": "AC336641G0",
+      "permit": "衛署藥製字第033664號",
+      "form": "錠劑",
+      "flags": [],
+      "terms": [
+        "alcohol",
+        "alprazolam",
+        "amitriptyline",
+        "buspirone",
+        "carbamazepine",
+        "citalopram",
+        "clarithromycin",
+        "clonidine",
+        "cocaine hydrochloride",
+        "dextroamphetamine",
+        "diazepam",
+        "digoxin",
+        "ethanol",
+        "fenfluramine",
+        "fluoxetine",
+        "ketoconazole",
+        "lithium",
+        "methylphenidate",
+        "midazolam",
+        "morphine",
+        "nefazodone",
+        "paroxetine",
+        "phenytoin",
+        "rifampicin",
+        "ritonavir",
+        "sertraline",
+        "warfarin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033664號",
+          "sha256": "0a38b69168abedaae4bf33acd5ce87e4d63f94a8ea0dd9328a08fb63b1be8b64",
+          "observed": "2027-01-01T05:46:50.719046+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC033664%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "a81787562070cd61287eec725f096a37b8ac75f2bb0717f7a57c56062963db0f",
+            "3": "b04e1cb49e26dfcea15bbd9406f45e7af5d8a2c81a9df889736c68e909eedcdd",
+            "7": "8749c6b072de57f380551efc2f89f53b1a36bd554610d8ab1e406a4312929c55",
+            "11": "09640bdf744d633f6b48b29d9f7074926cab4ddba9670ba8ea6e522ff5181b56"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "R05D-2": {
+      "name": "NOSCAPINE",
+      "code": "AC46403100",
+      "permit": "衛署藥製字第046403號",
+      "form": "錠劑",
+      "flags": [],
+      "terms": [
+        "acenocoumarol",
+        "caffeine",
+        "chlorpheniramine",
+        "codeine",
+        "dextromethorphan",
+        "diazepam",
+        "losartan",
+        "midazolam",
+        "morphine",
+        "omeprazole",
+        "phenprocoumon",
+        "quinine",
+        "tolbutamide",
+        "warfarin"
+      ],
+      "sources": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046403號",
+          "sha256": "e3fa2d4ef5a9786ce988fab8030cf44f6f2496b829f1446b547e7f45e79a44f8",
+          "observed": "2027-01-01T05:47:04.085045+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC046403%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    }
+  }
+}
