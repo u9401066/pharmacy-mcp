@@ -1,0 +1,111 @@
+{
+  "scope": "reviewed_protocol_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "pmid": "16120067",
+  "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+  "authority": "JP PMDA",
+  "review_date": "2011-02-03",
+  "label_revision": "2025-04",
+  "review": {
+    "observed": "2027-01-01T23:41:38.999798+00:00",
+    "request": "https://www.pmda.go.jp/drugs/2011/P201100076/79000500_22300AMX00517_A100_1.pdf",
+    "response": "200 https://www.pmda.go.jp/drugs/2011/P201100076/79000500_22300AMX00517_A100_1.pdf application/pdf",
+    "size": 994457,
+    "sha256": "aa2f05b00888ceede72aadad6522b393ea8e4ffba66cf96d260ffc07366cc054"
+  },
+  "label": {
+    "observed": "2027-01-01T23:41:42.662282+00:00",
+    "request": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/790005_1179054F1022_1_21",
+    "response": "200 https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/790005_1179054F1022_1_21 application/pdf",
+    "size": 562762,
+    "sha256": "bace7f93cc421ed0503572c4d8490804a74c2b3b9807879755e3947cc398c988"
+  },
+  "overview_pages": [
+    4,
+    5
+  ],
+  "label_page": 5,
+  "label_section": "16.7.1",
+  "formulation": "歐洲上市 escitalopram 草酸鹽錠，單次口服 20 mg。",
+  "population": "每試驗 16 名健康成人，CYP2C19 EM。",
+  "trials": {
+    "omeprazole": {
+      "reference": "5.3.3.4-1",
+      "review_pdf_page": 45,
+      "partner_mg": 30,
+      "doses_per_day": 1,
+      "days": 6,
+      "index_day": 5,
+      "pmda_auc_ci90": [
+        1.51,
+        1.41,
+        1.62
+      ],
+      "pmda_cmax_ci90": [
+        1.09,
+        1.02,
+        1.16
+      ],
+      "article_auc_ci95": [
+        1.51,
+        1.39,
+        1.64
+      ],
+      "half_life_hours_alone_then_combined": [
+        26.5,
+        34.8
+      ]
+    },
+    "cimetidine": {
+      "reference": "5.3.3.4-5",
+      "review_pdf_page": 46,
+      "partner_mg": 400,
+      "doses_per_day": 2,
+      "days": 5,
+      "index_day": 4,
+      "pmda_auc_ci90": [
+        1.72,
+        1.41,
+        2.11
+      ],
+      "pmda_cmax_ci90": [
+        1.22,
+        1.03,
+        1.45
+      ],
+      "article_auc_ci95": [
+        1.72,
+        1.34,
+        2.21
+      ],
+      "half_life_hours_alone_then_combined": [
+        23.7,
+        29.0
+      ]
+    }
+  },
+  "uncertainty": "PMDA 審查與論文半衰期、劑量及 AUC 比相符。信賴水準不同。日本仿單稱峰值未受影響，保留與審查數值的措辭差異。台灣 10 mg 錠僅對照成分與濃度方向。",
+  "next_step": "追歐洲試驗批號、Cmax 判讀界值與個別代謝型。不可推定產品等效或把兩項試驗當作三藥合用。",
+  "access": {
+    "16120067": {
+      "pmc": "PMC1884771",
+      "sha256": "7f1cc5c70df2fbdbf53b3c404f934a334c186eb62ead7ce9e5a232b3aaa10c85",
+      "body": false
+    },
+    "16842390": {
+      "pmc": "PMC1885088",
+      "sha256": "bc1207e29dce3bf9145d7796de557855c7b9e19051cb4583d73f592840fffc88",
+      "body": false
+    },
+    "24281730": {
+      "pmc": "PMC3921455",
+      "sha256": "8408db7761029444df7844ebdce5970b1729ccaa62762fd159a56ff1fca3dcc3",
+      "body": true
+    }
+  },
+  "follow_up": {
+    "16842390": "NCBI PMC XML 無可讀正文，另追 5 mg 製劑鹽型與廠商。",
+    "24281730": "表二 A 組有兩單方與合用，配方鹽型未明。核實每期分母及單位，不能外推二鹽酸鹽。"
+  }
+}

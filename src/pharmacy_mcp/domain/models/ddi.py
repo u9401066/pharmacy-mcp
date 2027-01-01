@@ -168,6 +168,15 @@ CETUXIMAB_NAME = {
 
 # Pair-specific spelling bridge. Never infer a salt by stripping a suffix.
 PROTOCOL_NAMES = {
+    "escitalopram": {
+        "terms": ["escitalopram (as oxalate)", "escitalopram oxalate"],
+        "batch": "20270101-t88b",
+        "permit": "衛署藥製字第049629號",
+        "section_sha256": "046828726788096885377cd791ac7cb471272ee31ac7e163b07c522ade873c95",
+        "partners": ["cimetidine", "omeprazole"],
+        "pmid": "16120067",
+        "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+    },
     "bromocriptine (mesylate)": {
         "terms": ["bromocriptine", "bromocriptine mesylate"],
         "batch": "20270101-s62b",
@@ -847,7 +856,17 @@ class DDIGraph:
             for claim in self.claims.get(("drug", target), ()):
                 if other not in claim["pair"]:
                     continue
-                for study in claim.get("studies", ()):
+                studies = claim.get("studies", ())
+                # An additional study for the base could involve another salt.
+                if "partners" in record and (
+                    other not in record["partners"]
+                    or len(studies) != 1
+                    or studies[0]["pmid"] != record["pmid"]
+                    or studies[0].get("study_condition", {}).get("source_sha256")
+                    != record["abstract_sha256"]
+                ):
+                    return None
+                for study in studies:
                     condition = study.get("study_condition", {})
                     if condition.get("batch") != record.get("batch", "20270101-s57b"):
                         continue

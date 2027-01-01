@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270101-t85b"
+AFTER = "20270101-t88b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -264,33 +264,55 @@ def report(receipts, through, follow=None):
                 align_registration(latest, groups, ident, after, held, link, exemplars)
             )
     pair_matches = {}
-    if through >= "20270101-s62b":
-        # Parlodel reference 4 binds one existing arm. Other unqualified
-        # bromocriptine studies remain out of scope for this salt.
-        seat = groups["G02C"]["top"][2]
+    # Only these individually checked protocols can contribute to a salt.
+    # Keep historical snapshots stable, even when the same PMID covers two trials.
+    for start, group, rank, code, target, partners, pmid, digest in (
+        (
+            "20270101-s62b",
+            "G02C",
+            3,
+            "AC32942100",
+            "bromocriptine",
+            ("octreotide",),
+            "8045964",
+            "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da",
+        ),
+        (
+            "20270101-t88b",
+            "N06A",
+            2,
+            "AA49629100",
+            "escitalopram",
+            ("cimetidine", "omeprazole"),
+            "16120067",
+            "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+        ),
+    ):
+        if through < start:
+            continue
+        seat = groups[group]["top"][rank - 1]
         name = seat["name"]
-        partner = "octreotide"
-        link = latest.protocol_name(name.casefold(), partner)
-        if (
-            seat["example_code"] != "AC32942100"
-            or not link
-            or link["target"] != "bromocriptine"
-            or link["pmid"] != "8045964"
-            or link["permit"] != ident["exemplars"][seat["example_code"]]["permit"]
-            or link["abstract_sha256"]
-            != "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da"
-            or partner in after[name]
-            or partner in held[name]
-        ):
-            raise ValueError("Changed Parlodel study mapping")
-        root = link["target"].upper()
-        if link["pmid"] in after[root].get(partner, []):
-            after[name][partner] = [link["pmid"]]
-        elif link["pmid"] in held[root].get(partner, []):
-            held[name][partner] = held[root][partner]
-        else:
-            raise ValueError("Missing reviewed study")
-        pair_matches[name] = {partner: link}
+        for partner in partners:
+            link = latest.protocol_name(name.casefold(), partner)
+            if (
+                seat["example_code"] != code
+                or not link
+                or link["target"] != target
+                or link["pmid"] != pmid
+                or link["permit"] != ident["exemplars"][code]["permit"]
+                or link["abstract_sha256"] != digest
+                or partner in after[name]
+                or partner in held[name]
+            ):
+                raise ValueError(f"Changed study mapping for {code} and {partner}")
+            root = target.upper()
+            if pmid in after[root].get(partner, []):
+                after[name][partner] = [pmid]
+            elif pmid in held[root].get(partner, []):
+                held[name][partner] = held[root][partner]
+            else:
+                raise ValueError("Missing reviewed study")
+            pair_matches.setdefault(name, {})[partner] = link
     names = {x["name"] for v in groups.values() for x in v["top"]}
     supp = {}
     with (ROOT / "supplement-114.tsv").open(encoding="utf8", newline="") as f:

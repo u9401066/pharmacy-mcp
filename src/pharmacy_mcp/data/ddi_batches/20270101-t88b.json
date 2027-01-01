@@ -1,0 +1,197 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t88b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t15-lep2": {
+      "query": "(levocetirizine[tiab]) AND (pharmacokinetic*[tiab] OR efficacy[tiab] OR pharmacodynamic*[tiab] OR combination[tiab] OR alone[tiab] OR monotherapy[tiab] OR interaction*[tiab] OR oral[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (free full text[sb])",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "32419859",
+        "32196954",
+        "23282332",
+        "41209771",
+        "30658660",
+        "31490841",
+        "31439599",
+        "25785934",
+        "42182608",
+        "40601920",
+        "27298500",
+        "15963090",
+        "38276516",
+        "25729623",
+        "37628300",
+        "29507561",
+        "36947656",
+        "30745975",
+        "27779432",
+        "24307924",
+        "29723372",
+        "34195024",
+        "29532516",
+        "20606830",
+        "28752724",
+        "31342821",
+        "28656910",
+        "31360254",
+        "40961985",
+        "28511488",
+        "27536443",
+        "15606437",
+        "19761700",
+        "32502023",
+        "24427672",
+        "23282334",
+        "37928871",
+        "26379426",
+        "18360569",
+        "29945738",
+        "17614812",
+        "21346367",
+        "28066101",
+        "38482455",
+        "29395965",
+        "31695330",
+        "39569670",
+        "25126304",
+        "27536452",
+        "37942368",
+        "39622689",
+        "42436900",
+        "39119328",
+        "35221703",
+        "24281730",
+        "36212973",
+        "17365263",
+        "37067147",
+        "18973097",
+        "34942461",
+        "28979013",
+        "23441762",
+        "36452711",
+        "41724883",
+        "20066054",
+        "31183190",
+        "31763222",
+        "30376706",
+        "40486632",
+        "41909360",
+        "35283531",
+        "42457545",
+        "42495190",
+        "24472058",
+        "23001088",
+        "38572197",
+        "31806934",
+        "26120307"
+      ],
+      "total": 78,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "24281730": {
+      "pmid": "24281730",
+      "title": "Wheal and flare reactions in skin prick tests of patients treated with montelukast alone or in combination with antihistamines.",
+      "year": "2014",
+      "doi": "10.1007/s00011-013-0688-y",
+      "abstract_sha256": "fef4eb93b1e619aac095e373dbdc7786da7adb4b654e0cff93b0baae7a315aeb",
+      "pmcid": "PMC3921455",
+      "xml_sha256": "8408db7761029444df7844ebdce5970b1729ccaa62762fd159a56ff1fca3dcc3"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "levocetirizine",
+        "montelukast"
+      ],
+      "searches": [
+        "t15-lep2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "levocetirizine": "5 mg 單用，紅暈平均 2.05。",
+              "montelukast": "10 mg 單用，紅暈平均 8.95。"
+            },
+            "combination": "合用紅暈平均 2.75。表二星號比較對象不含 levocetirizine 單用。",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "24281730",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "skin prick flare with histamine after six weeks in crossover arm A",
+          "direction": "reported",
+          "observation": "表二 A 組組織胺點刺後紅暈平均值（SEM），安慰劑 11.30（1.66），levocetirizine 2.05（0.67），montelukast 8.95（1.65），合用 2.75（0.58）。作者報告合用相對抗組織胺單用差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "arm_a_randomized_n": 20.0,
+            "weeks": 6.0,
+            "placebo_mean": 11.3,
+            "levocetirizine_mean": 2.05,
+            "montelukast_mean": 8.95,
+            "combination_mean": 2.75,
+            "placebo_sem": 1.66,
+            "levocetirizine_sem": 0.67,
+            "montelukast_sem": 1.65,
+            "combination_sem": 0.58,
+            "histamine_mg_ml": 10.0
+          },
+          "locator": "Results / p[2-4]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "levocetirizine",
+        "montelukast"
+      ],
+      "pmid": "24281730",
+      "endpoint": "skin prick flare with histamine after six weeks in crossover arm A",
+      "locator": "Results / p[2-4]",
+      "source_sha256": "8408db7761029444df7844ebdce5970b1729ccaa62762fd159a56ff1fca3dcc3",
+      "index_drug": "levocetirizine",
+      "measured_entity": "physiologic_response",
+      "population": "持續性過敏性鼻炎。A 組晚間口服 levocetirizine 5 mg、montelukast 10 mg、合用與安慰劑交叉治療。組織胺 10 mg/mL 是試驗刺激。",
+      "limits": "表二為紅暈，非膨疹。未列單位。作者稱完成四期，另有兩人失訪，未逐期列有效分母。合用劑量及鹽型未獨立核實，不移至二鹽酸鹽，不推論相等或交互作用係數。"
+    },
+    {
+      "pair": [
+        "escitalopram",
+        "omeprazole"
+      ],
+      "pmid": "16120067",
+      "endpoint": "escitalopram AUC0-infinity",
+      "locator": "abstract",
+      "source_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+      "index_drug": "escitalopram",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "S-DCT",
+      "population": "PMDA P201100076 審查報告 PDF 第 4、5、45 頁，5.3.3.4-1。16 名健康成人，CYP2C19 EM。omeprazole 30 mg 每日一次共 6 天，第 5 天單次口服歐洲上市 escitalopram 草酸鹽錠 20 mg。",
+      "limits": "母藥半衰期 26.5 → 34.8 小時，PMDA AUC 比 1.51（90% CI 1.41–1.62），Cmax 比 1.09（1.02–1.16）（90% CI）。原論文 AUC 採 95% CI。日本第七版仿單稱峰值未受影響，保留措辭差異。台灣第 7 節只核對濃度方向。未核批號及台灣製劑等效性，不能外推至其他代謝型或消旋藥。"
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "escitalopram"
+      ],
+      "pmid": "16120067",
+      "endpoint": "escitalopram AUC0-infinity",
+      "locator": "abstract",
+      "source_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+      "index_drug": "escitalopram",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "S-DCT",
+      "population": "PMDA P201100076 審查報告 PDF 第 4、5、46 頁，5.3.3.4-5。16 名健康成人，CYP2C19 EM。cimetidine 400 mg 每日兩次共 5 天，第 4 天單次口服歐洲上市 escitalopram 草酸鹽錠 20 mg。",
+      "limits": "母藥半衰期 23.7 → 29.0 小時，PMDA AUC 比 1.72（90% CI 1.41–2.11），Cmax 比 1.22（1.03–1.45）（90% CI）。原論文 AUC 採 95% CI。日本第七版仿單稱峰值未受影響，保留措辭差異。台灣第 7 節只核對濃度方向。未核批號及台灣製劑等效性，不能外推至其他代謝型或消旋藥。"
+    }
+  ]
+}

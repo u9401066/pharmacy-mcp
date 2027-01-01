@@ -861,6 +861,16 @@ def taiwan_warning_sources(
 
 # Fixed receipt URLs and digests. Never attach a sibling arm by PMID alone.
 _PROTOCOL_SOURCES = {
+    "P201100076": (
+        "PMDA · P201100076 · PDF pp.4–5,45–46",
+        "https://www.pmda.go.jp/drugs/2011/P201100076/79000500_22300AMX00517_A100_1.pdf",
+        "aa2f05b00888ceede72aadad6522b393ea8e4ffba66cf96d260ffc07366cc054",
+    ),
+    "Lexapro JP": (
+        "PMDA · レクサプロ · 2025-04 · §16.7",
+        "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/790005_1179054F1022_1_21",
+        "bace7f93cc421ed0503572c4d8490804a74c2b3b9807879755e3947cc398c988",
+    ),
     "PARLODEL": (
         "FDA · Parlodel · 3067506 · pp.1–3,10",
         "https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/017962s065s068lbl.pdf",
@@ -907,7 +917,7 @@ _PROTOCOL_SOURCES = {
         "4b77c5bddf972994433fbdc37a44dfa20803d5c654726579e5f926b87930085d",
     ),
     "N06A-2": (
-        "TFDA · 衛署藥製字第049629號 · 第 1 節成分，未列此藥對",
+        "TFDA · 衛署藥製字第049629號 · 第 1、7 節",
         "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC049629%E8%99%9F?export=opendata",
         "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235",
     ),
@@ -993,6 +1003,12 @@ def protocol_sources(
                 warnings.append(
                     "本篇每組六人，未核實研究鹽型。另查 epirubicin hcl 與 paclitaxel 可見 PMID 10561171，兩篇的代謝物數值不可合併。"
                 )
+            if batch == "20270101-t88b" and study["pmid"] == "16120067":
+                keys.update(dict.fromkeys(("N06A-2", "P201100076", "Lexapro JP")))
+                note = "兩項獨立交叉試驗。PMDA 採 90% CI，論文採 95% CI。日本仿單稱峰值未受影響，審查報告另列 Cmax 比值。台灣第 7 節描述濃度方向，不能推論產品等效或三藥合用。"
+                if note not in warnings:
+                    warnings.append(note)
+                continue
             if batch not in {"20270101-s57b", "20270101-s60b", "20270101-s62b"}:
                 continue
             pair = set(claim["pair"])

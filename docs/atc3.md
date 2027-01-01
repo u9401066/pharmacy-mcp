@@ -4678,3 +4678,33 @@ python scripts/atc3_trial_priority.py "$c" "$d/sweep-114-t82b.json" "$d/t82b-sta
 | [透析患者](https://pmc.ncbi.nlm.nih.gov/articles/PMC13602310/) | 不同 ESA 均換成 Mircera 等效量，起用 GLP-1RA 者也不只一種藥。 | 不可用換算單位認定產品，亦不能用最常見的成分代表全組。 |
 
 重播時以 [t84b](#t84b) 的正文命令改用 `--source-notes "$d/t87-full.json"`，移除 `--reading-pages` 及其參數。再於 [t86](#t86) 的指令尾端加上 `--additional-notes "$d/t87-full.json" --abstract-notes "$d/t87-notes.json"`。核對完整來源雜湊和互斥分組。無相同快取時只可離線查檔，不宣稱重取相符。
+
+## t88b
+
+[固定分母](architecture/atc3/progress-114-t88b.json)三位夥伴 316 → 317/459（69.06%），至少一位維持 337。需再補 97 席。按名稱為 296/436。登記欄位完全符合且達三位者仍為 203 席。[142 席待查](architecture/atc3/triage-114-t88b.json)中 10 席差一位、10 席差兩位、122 席尚未計入夥伴。額外高風險名單 10/10。
+
+### 兩次交叉試驗共用一篇論文
+
+[PMID 16120067](https://pubmed.ncbi.nlm.nih.gov/16120067/) 的兩個研究各有 16 人。[PMDA 審查](https://www.pmda.go.jp/drugs/2011/P201100076/79000500_22300AMX00517_A100_1.pdf) PDF 第 4、5 頁核對草酸鹽及歐洲製劑，第 45、46 頁核對健康成人 CYP2C19 EM，皆為歐洲上市 20 mg 錠單次口服。依成分、時序、母藥暴露及半衰期逐一比對。只對應這兩組既有觀察，未直接取得批號或原論文全文。
+
+| 合用藥與時序 | 母藥 AUC 比與論文 95% CI | 審查 90% CI | 半衰期（小時） |
+|---|---|---|---|
+| omeprazole 30 mg 每日一次 6 天，第 5 天給研究藥 | 1.51（1.39–1.64） | 1.41–1.62 | 26.5 → 34.8 |
+| cimetidine 400 mg 每日兩次 5 天，第 4 天給研究藥 | 1.72（1.34–2.21） | 1.41–2.11 | 23.7 → 29.0 |
+
+[日本仿單](https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/790005_1179054F1022_1_21)第 16.7.1 節稱無峰值影響。審查報告的 Cmax 比及 90% CI 依序為 1.09（1.02–1.16）、1.22（1.03–1.45）。[保留兩份來源及判讀限制](architecture/atc3/t88-protocols.json)，待查判讀界值。不同信賴水準不合併。
+
+[台灣衛署藥製字第049629號](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049629號)為 10 mg 膜衣錠。[第 7 節](architecture/atc3/product-114-t88b-review.json)分別列約增加 50%、70% 的血中濃度，只對照方向。不能視為相同 AUC、等效產品或三藥試驗。N06A-2 另有 ritonavir，celecoxib 仍保留差異。仿單收件 258 份、比較 288 項，其中 27 項有來源差異。38 項命中仍暫停。
+
+使用 `{"intent":"interaction","query":"escitalopram oxalate","context":{"partner":"omeprazole"}}`。反查可交換兩個名稱。以 `cimetidine` 取代夥伴可核對另一臂。不可依字尾將其他試驗移至草酸鹽。離線可重播下列查詢。
+
+```sh
+PYTHONPATH=src python scripts/atc3_product_evidence.py lookup AA49629100
+PYTHONPATH=src python scripts/atc3_product_evidence.py study-delta --batch t88b
+```
+
+### 交叉試驗有比較組，鹽型仍缺證
+
+[PMID 24281730](https://pmc.ncbi.nlm.nih.gov/articles/PMC3921455/) 表二 A 組 20 人，四期交叉。六週後組織胺點刺紅暈平均值為安慰劑 11.30、levocetirizine 2.05、montelukast 8.95、合用 2.75。作者報告合用相對抗組織胺單用差異未達顯著。表二未指明單位，另有兩人失訪，待查逐期分母。查 `levocetirizine` 加 `montelukast` 回傳共同反應，改查 `levocetirizine dihydrochloride` 不應帶入此篇。組織胺為試驗刺激，未作第三項治療用藥。
+
+[圖譜差異](architecture/audits/ddi-20270101-t88b.json)新增一對一篇。[出版註記](architecture/atc3/t88b-status.json)覆核 1,333 篇，15481 題名警示仍保留。沿用既有收件，[檢索差異](architecture/atc3/reading-changes-t88b.json)與證據進度分開。

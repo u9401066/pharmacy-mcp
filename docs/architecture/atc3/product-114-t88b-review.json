@@ -1,0 +1,65 @@
+{
+  "index_sha256": "802cc0c685a3f8887491460e7a1ba8dcf59ee66c0f0d1c5f855322538331230a",
+  "prior_sha256": "ea4c9da8379f8fd9d1180beb3f594058d55fba0daf4df18c17387018c9809919",
+  "seats": {
+    "N06A-2": {
+      "code": "AA49629100",
+      "permit": "衛署藥製字第049629號",
+      "form": "膜衣錠",
+      "ingredient": "ESCITALOPRAM (AS OXALATE) 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235",
+      "section_sha256": "651c77d85975d6a59e6feee4a50872ced3bc312aa6c1140421e6f904446f5cf3",
+      "pairs": {
+        "cimetidine": {
+          "pmid": "16120067",
+          "pmids": [
+            "16120067"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節列血中濃度約增 70%，未指明 AUC。健康成人單次 20 mg 的 AUC 比 1.72，對照方向，不換算 10 mg 品項劑量。",
+          "locator": "7",
+          "section_sha256": "651c77d85975d6a59e6feee4a50872ced3bc312aa6c1140421e6f904446f5cf3"
+        },
+        "omeprazole": {
+          "pmid": "16120067",
+          "pmids": [
+            "16120067"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節列血中濃度約增 50%，未指明 AUC。健康成人單次 20 mg 的 AUC 比 1.51，對照方向，不換算 10 mg 品項劑量。",
+          "locator": "7",
+          "section_sha256": "651c77d85975d6a59e6feee4a50872ced3bc312aa6c1140421e6f904446f5cf3"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "ESCITALOPRAM OXALATE"
+        ],
+        "section_sha256": "046828726788096885377cd791ac7cb471272ee31ac7e163b07c522ade873c95",
+        "administration_sha256": "89ad189292dc28b9467c9a1c6b8ab13affd45995b8e5befcfd9a17c9f3790cb4",
+        "basis": "第 1 節草酸鹽膜衣錠，登記 ESCITALOPRAM OXALATE。申報名稱有含量基準，維持原始 review。"
+      }
+    }
+  },
+  "route_screens": {
+    "N06A-2": {
+      "code": "AA49629100",
+      "source_sha256s": [
+        "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235"
+      ],
+      "studies": {
+        "16120067": {
+          "route": "oral",
+          "basis": "PMDA P201100076 PDF 第 45、46 頁，兩項交叉試驗皆單次口服歐洲上市 20 mg 錠。"
+        },
+        "12809966": {
+          "route": "oral",
+          "basis": "FDA SCT PK 02 口服試驗。"
+        }
+      }
+    }
+  }
+}

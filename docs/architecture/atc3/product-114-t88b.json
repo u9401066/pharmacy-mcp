@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "62594dabcb593471a5272a38fd211e204dd1d4229ed0ee6e0fef5a4363515ffe",
+  "snapshot": "620b766626a2690bc9514266fada0ef0152e1e690e81bbbd390eef05071e2b5b",
+  "records": {
+    "N06A-2": {
+      "name": "ESCITALOPRAM (AS OXALATE)",
+      "code": "AA49629100",
+      "ingredient": "ESCITALOPRAM (AS OXALATE) 10 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第049629號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049629號",
+          "sha256": "1aa1ce860c2f8a919dcf43b9f8792b2a20828df2a7db0d813c3c49e297102235",
+          "observed": "2027-01-01T08:58:14.911232+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC049629%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "cimetidine",
+              "omeprazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "046828726788096885377cd791ac7cb471272ee31ac7e163b07c522ade873c95",
+            "3": "89ad189292dc28b9467c9a1c6b8ab13affd45995b8e5befcfd9a17c9f3790cb4",
+            "7": "651c77d85975d6a59e6feee4a50872ced3bc312aa6c1140421e6f904446f5cf3",
+            "11": "f822535a7813b542753be1070965252ca26a8a3e54d38272114ee9455ea382dd"
+          },
+          "hits": [
+            "cimetidine",
+            "omeprazole"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t85b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t88b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1411 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1412 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6342,3 +6342,89 @@ def test_t85_source_uses_exact_products_and_nested_locator(tmp_path):
         src.write_text(template.format(data))
         with pytest.raises(ValueError, match="ambiguous results"):
             check(src, "1", "RESULTS / Outcomes / VAT / p[1]")
+
+
+@pytest.mark.asyncio
+async def test_t88_two_separate_escitalopram_protocols_bind_only_the_reviewed_pairs():
+    data = SCRIPT.parents[1] / "docs/architecture/atc3"
+    notes = json.loads((data / "t88-protocols.json").read_bytes())
+    product = json.loads((data / "product-114-t88b.json").read_bytes())["records"][
+        "N06A-2"
+    ]
+    label = product["captures"][0]
+    assert label["section_hits"]["7"] == sorted(notes["trials"])
+    h = PharmacyHarness()
+    salt = "escitalopram (as oxalate)"
+    for other, trial in notes["trials"].items():
+        assert not load_graph("20270101-t85b").protocol_name(salt, other)
+        for q, p in [(salt, other), (other, "escitalopram oxalate")]:
+            result = await h.query(q, intent="interaction", context={"partner": p})
+            page = result.data["provider_results"]["ddi-evidence"]
+            match = page["name_match"]
+            assert match["target"] == "escitalopram" and not match["clinical_transfer"]
+            assert match["section_sha256"] == label["section_sha256"]["1"]
+            assert match["abstract_sha256"] == notes["abstract_sha256"]
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            assert claim["affected"] == "escitalopram" and study["pmid"] == "16120067"
+            condition = study["study_condition"]
+            assert trial["reference"] in condition["population"]
+            assert "90% CI" in condition["limits"] and "95% CI" in condition["limits"]
+            x = study["measurements"]
+            assert trial["article_auc_ci95"] == [
+                x["auc_ratio"],
+                x["auc_ratio_ci95_low"],
+                x["auc_ratio_ci95_high"],
+            ]
+            assert trial["pmda_auc_ci90"][0] == x["auc_ratio"]
+            assert trial["pmda_auc_ci90"] != trial["article_auc_ci95"]
+            assert any("三藥" in warning for warning in result.warnings)
+            for source in (notes["review"], notes["label"], label):
+                url = source.get("request") or source["url"]
+                assert any(
+                    s.version == source["sha256"] and str(s.uri) == url
+                    for s in result.sources
+                )
+    for other in ("celecoxib", "ritonavir", "esomeprazole", "metoprolol"):
+        assert "name_match" not in lookup(salt, partner=other)
+    assert "name_match" not in lookup("citalopram", partner="omeprazole")
+    assert "name_match" not in lookup("escitalopram oxalate", partner="celecoxib")
+
+
+def test_t88_challenge_is_not_a_new_salt_or_a_unique_combination_effect():
+    pair = lookup("levocetirizine", partner="montelukast")
+    (claim,) = pair["claims"]
+    assert claim["joint_response"] and "affected" not in claim
+    (study,) = claim["studies"]
+    assert (
+        study["pmid"] == "24281730"
+        and study["measurements"]["combination_mean"] == 2.75
+    )
+    assert study["component_controls"]["dose_basis"] == "not_verified"
+    assert (
+        "24281730"
+        not in lookup("levocetirizine dihydrochloride", partner="montelukast")[
+            "research"
+        ]
+    )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        notes = json.loads(
+            (
+                SCRIPT.parents[1] / "docs/architecture/atc3/t88-protocols.json"
+            ).read_bytes()
+        )
+        path = Path(base)
+        for tag, key in (("esR", "review"), ("esL", "label")):
+            assert (
+                hashlib.sha256((path / f"t88-{tag}.raw").read_bytes()).hexdigest()
+                == notes[key]["sha256"]
+            )
+        for receipt in notes["access"].values():
+            xml = path / "review" / (receipt["pmc"] + ".xml")
+            assert hashlib.sha256(xml.read_bytes()).hexdigest() == receipt["sha256"]
+        assert (
+            runpy.run_path(str(SCRIPT))["xml_hash"](
+                path / "review/PMC3921455.xml", "24281730", study["locator"]
+            )
+            == notes["access"]["24281730"]["sha256"]
+        )

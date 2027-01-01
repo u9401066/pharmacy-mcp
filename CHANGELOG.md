@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Verify two escitalopram oxalate protocols](docs/atc3.md#t88b) against PMDA and TFDA in evidence 2027.1.1.90. Keep levocetirizine with montelukast separate from an unverified salt.
+
 - [Reconcile 197 pending records](docs/atc3.md#t87) with seven source checks and 190 preliminary screens. Preserve mixed exposures and uncertain product names without adding graph edges.
 
 - [Extend abstract prioritization beyond trial tags](docs/atc3.md#t86). Check incremental screening against PMCID and abstract hashes. Retain missing tags and quarantine retractions.
