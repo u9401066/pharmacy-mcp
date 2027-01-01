@@ -4027,3 +4027,20 @@ python scripts/ddi_update.py replay-intake .cache/atc3/hits "$d/t53-intake.json"
 python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t52b.json" "$d/t52b-status.json" "$d/t53-receipts.json"
 python scripts/atc3_index_terms.py "$d/t53-preflight.json" .cache/atc3/t53-index.json
 ```
+
+## t54
+
+從原始 114 年申報量、23715 及四份 TFDA 資料重建 [145 席全部品項](architecture/atc3/t54-members.json)。先核對排名、各席成員雜湊、申報量與代表品項，再逐碼核對許可證、名稱、成分、劑型、ATC 和註銷欄。重建結果或檔案雜湊不同即停止。未改動原排名與歷史分母。
+
+- 共 1,346 碼。713 碼欄位相符、602 碼待查、15 碼缺可用定位、16 碼無法從定位取得唯一證號。另有 240 碼帶註銷標記，包含在待查項，不能加總兩次。
+- 9 席的代表品項有註銷標記，8 席全體品項均帶標記。核黃素 A11H-3 的 15 碼登記均寫 RIBOFLAVIN (VIT B2)，含量不同，均已標註銷。沒有以其他品項替換 N016796100，登記狀態不能解釋當年申報日期或證明停產。
+- 34 席含多種登記文字。R05D-2 的 37 碼有 NOSCAPINE 及 NOSCAPINE HCL，V03A-3 的 7 碼有四種成分文字。逐一核實鹽型、含量基準與方法段，不能以同席當成同一研究用藥。
+
+[八筆全文追查](architecture/atc3/t54-access.json)連回 t53 收件。六次雖標示成功卻只回存取提示，另兩筆無全文，逐篇保留摘要可核處、下一步及回應雜湊。模型斜率、不同給藥時序和共同背景需分開。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_members.py "$PHARMACY_ATC3_MASTER" "$PHARMACY_ATC3_CLAIMS" "$PHARMACY_ATC3_TFDA" "$d/triage-114-t52b.json" /tmp/t54-replay.json
+```
+
+三個環境變數依序指向原始健保主檔、申報量 CSV 及含 retrieval.json 的 TFDA 原始檔目錄。重播使用新的輸出檔。

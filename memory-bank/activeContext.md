@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t54
+
+[成員與藥證](../docs/atc3.md#t54)。t54-members 依 t52b 缺口產出，逐碼收錄原成分、證號與註銷狀態。原始檔用 .cache/p68/raw/nhi.csv、.cache/atc3/114.csv、.cache/p11/raw。t54-access 對應 t53 收件。八篇只有摘要可讀，未取得原表。下次 sweep 加 t53-receipts，勿加 t53-intake。
+
 ## 2027-01-01 t53
 
 [索引重跑](../docs/atc3.md#t53)。下一輪在 t52b 基線加 t53-receipts，勿併入 t53-idx。以 t53-preflight、t53-index 及 t53-index.json 本機收件重播。優先核讀 6499353 和 1611809 的量測與模型差異、2664169 的對映體、17075318 的劑量單位、10483607 的兩種劑量。21118175 保留版本衝突。

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Inspect all products behind a ranked ingredient](docs/atc3.md#t54). The 145 incomplete slots cover 1,346 NHI codes. Look up A11H-3 for cancelled registrations or R05D-2 for different salt descriptions.
+
 [Check empty PubMed results before reuse](docs/atc3.md#t53). A broad animal exclusion can remove human records through MeSH expansion. The intake keeps each rejected query and its replacement.
 
 [Separate product labeling from a study](docs/atc3.md#t52b). Query `zinc` with `trientine`, then use `zinc acetate dihydrate` with the same partner. The study does not specify the zinc salt. The product query returns labels only.

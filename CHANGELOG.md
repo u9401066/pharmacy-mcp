@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Recheck every product for 145 incomplete slots](docs/atc3.md#t54) against the original TFDA tables. Keep cancelled registrations, ambiguous links and the original highest-volume item.
+
 - [Detect a contradictory human MeSH filter](docs/atc3.md#t53) before PubMed collection, intake and packing. Preserve the original exclusions and all 47 replacement searches.
 
 - [Distinguish Wilson disease copper balance from excretion](docs/atc3.md#t52b) in evidence 2027.1.1.78. Return separate Taiwanese and EU label warnings for two hydrate queries.

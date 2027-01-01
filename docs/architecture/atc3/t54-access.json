@@ -1,0 +1,87 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "2106c1a0e4a0bb0e99fa9d988cbfd824e848ab3cc5cff8ec354fe5685378fac6",
+  "studies": {
+    "2664169": {
+      "searches": [
+        "t53-human-29"
+      ],
+      "basis": "類風濕性關節炎研究的平均血中 penicillamine 濃度，indomethacin 及 chloroquine 期間分別增加 26%、34%。",
+      "next_step": "追各時期人數、對照組、對映體及變異，未證實為 D 型。",
+      "response_sha256": "83d1766b5fa18c24aa9f9480930f37419b0975fc0064e08faf360fa01cf93aba",
+      "observed": "2027-01-01T20:37:32.896398+00:00",
+      "access": "unavailable"
+    },
+    "6499353": {
+      "searches": [
+        "t53-human-31"
+      ],
+      "basis": "八名正常血壓男性，口服 prazosin 1 mg 與 verapamil 160 mg。合用站姿收縮壓 89 mmHg，prazosin 單用最低 98。",
+      "next_step": "查兩藥鹽型、釋放特性、峰值與曲線下面積，勿假定為持續性藥效錠。",
+      "response_sha256": "cc210e43b3a5ffb02dfe09030ee5fd70716754dac4894dfe9ba0fd1dfcfb200c",
+      "observed": "2027-01-01T20:37:46.699946+00:00",
+      "access": "notice"
+    },
+    "1611809": {
+      "searches": [
+        "t53-human-31"
+      ],
+      "basis": "以濃度效應模型比較臥姿舒張壓的反應性，合用 3.3，兩種單藥劑量均為 2.4 mmHg/(ng/mL)。",
+      "next_step": "查原始量測與 6499353 受試者是否重疊，模型參數不可當成站姿收縮壓。",
+      "response_sha256": "d02fd4a80ec4af5adfea621b487cbb92a8395d6b8d1cd155745a029993bb4d83",
+      "observed": "2027-01-01T20:37:51.977365+00:00",
+      "access": "notice"
+    },
+    "9098843": {
+      "searches": [
+        "t53-human-32"
+      ],
+      "basis": "triethanolamine myristate 提前半小時或同時給予，搭配不同釋放的 riboflavin 錠，尿排泄未見顯著組間差異。",
+      "next_step": "查單用對照、受試者人數、時窗與製劑。A11H-3 代表藥證已註銷。",
+      "response_sha256": "4cae152dc02db57b6bd79c780cfdb2f54acf3b86e1ef9f8421952d5861f40eb6",
+      "observed": "2027-01-01T20:37:53.406046+00:00",
+      "access": "unavailable"
+    },
+    "17075318": {
+      "searches": [
+        "t53-human-18"
+      ],
+      "basis": "十名病人第一週期第一與第八天比較，合用 oxaliplatin 時 gemcitabine 峰值未見顯著改變。",
+      "next_step": "摘要兩個劑量均寫 mg/m，核實原單位、製劑與固定順序。",
+      "response_sha256": "2b5b56200e9cccec008ea6ad8620bd917c08d575c992f393b651b7e488251963",
+      "observed": "2027-01-01T20:37:58.238508+00:00",
+      "access": "notice"
+    },
+    "19383850": {
+      "searches": [
+        "t53-human-18"
+      ],
+      "basis": "加 bortezomib 後病人單核細胞中 gemcitabine 總磷酸化物 90 分鐘降 82.2%，背景 cisplatin。",
+      "next_step": "查組別人數、時序及鹽型，不能用離體代謝物或腫瘤細胞取代。",
+      "response_sha256": "3b79d827f8dcd12cdd5ab7f4b298760acdc6a3a9d86b046c4e54e690fec45fbf",
+      "observed": "2027-01-01T20:38:04.128509+00:00",
+      "access": "notice"
+    },
+    "12855261": {
+      "searches": [
+        "t53-human-18",
+        "t53-human-24"
+      ],
+      "basis": "相同 fluorouracil 加 folinic acid 療程下，另加 gemcitabine 的病人組全身暴露與毒性較高。",
+      "next_step": "查組別人數、癌別、劑量、鹽型與暴露增幅，保留共同背景。",
+      "response_sha256": "ad559b0790a8e39994ee17f1e9b3584624774921bb3de62464e244ffdbda8904",
+      "observed": "2027-01-01T20:38:15.461416+00:00",
+      "access": "notice"
+    },
+    "10483607": {
+      "searches": [
+        "t53-human-24"
+      ],
+      "basis": "16 人隨機兩劑量 calcium folinate，同時持續輸注 fluorouracil，未見 fluorouracil 藥動學受劑量影響。",
+      "next_step": "兩組都給 folinate，追無 folinate 對照與 6S 暴露。不可套用至台灣口服錠。",
+      "response_sha256": "d3014b9515f487e22296e11c3137e1b34f248639ba7c19de99ef23618b88cae3",
+      "observed": "2027-01-01T20:38:18.512264+00:00",
+      "access": "notice"
+    }
+  }
+}

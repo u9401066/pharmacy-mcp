@@ -92,6 +92,17 @@ def build(master, raw):
     }
     if len(targets) != sum(len(g["top"]) for g in volume["groups"].values()):
         raise ValueError("Repeated exemplar")
+    sources, results = resolve_codes(master, raw, targets)
+    return {
+        "volume_sha256": sha(path),
+        "sources": sources,
+        "counts": Counter(x["status"] for x in results.values()),
+        "exemplars": results,
+    }
+
+
+def resolve_codes(master, raw, targets):
+    """Apply the same locator, title and ingredient checks to all target codes."""
     nhi = defaultdict(set)
     ids = set()
     with master.open(encoding="utf-8-sig", newline="") as f:
@@ -179,12 +190,7 @@ def build(master, raw):
     results = {
         code: match(nhi[code], registry, info, titles) for code in sorted(targets)
     }
-    return {
-        "volume_sha256": sha(path),
-        "sources": sources,
-        "counts": Counter(x["status"] for x in results.values()),
-        "exemplars": results,
-    }
+    return sources, results
 
 
 def title_result(code, nhi, tfda):

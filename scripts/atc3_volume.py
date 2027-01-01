@@ -53,7 +53,7 @@ def read_amounts(rows, year):
     return amounts
 
 
-def rank(items, amounts, aliases, year, frame_date):
+def rank(items, amounts, aliases, year, frame_date, *, members=None):
     frame = defaultdict(set)
     lookup = defaultdict(set)
     for item in items:
@@ -109,6 +109,8 @@ def rank(items, amounts, aliases, year, frame_date):
         chosen = []
         for name, n in ordered[:3]:
             rows = refs[g, name]
+            if members is not None:
+                members[f"{g}-{len(chosen) + 1}"] = rows
             exemplar = max(rows, key=lambda x: Decimal(x[-1]))
             chosen.append(
                 {
@@ -138,11 +140,18 @@ def rank(items, amounts, aliases, year, frame_date):
     }
 
 
-def build(master, claims, year="114", frame_date=1151214):
+def build(master, claims, year="114", frame_date=1151214, *, members=None):
     with claims.open(encoding="utf-8-sig", newline="") as f:
         amounts = read_amounts(csv.DictReader(f), year)
     with master.open(encoding="utf-8-sig", newline="") as f:
-        report = rank(csv.DictReader(f), amounts, read_names(NAMES), year, frame_date)
+        report = rank(
+            csv.DictReader(f),
+            amounts,
+            read_names(NAMES),
+            year,
+            frame_date,
+            members=members,
+        )
     return dict(
         year=year,
         frame_date=frame_date,
