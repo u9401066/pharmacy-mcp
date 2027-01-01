@@ -840,11 +840,12 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
-                if f.pmid in {"41965525", "43229610"} and (
+                if f.pmid in {"41965525", "43229610", "33688374"} and (
                     f.comparison_basis
                     != {
                         "41965525": "titrated_rescue",
                         "43229610": "observational_add_on",
+                        "33688374": "observational_add_on",
                     }[f.pmid]
                     or not decision.signal
                     or decision.signal.kind != "source_discrepancy"

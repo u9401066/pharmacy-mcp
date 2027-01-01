@@ -3820,3 +3820,13 @@ PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t37b.json"
 ```
 
 [固定分母](architecture/atc3/progress-114-t40b.json)從 10/459 到 313/459（68.19%），本批未增加直接夥伴，距 414 差 101。高風險 10/10。[圖譜出版狀態](architecture/atc3/t40b-status.json)為 1,280/1,280 有收件，1,353 對，78 組訊號與九項終點未解。續查[未滿三位的 146 席](architecture/atc3/triage-114-t40b.json)及[跨批差異](architecture/atc3/reading-changes-t40b.json)。
+
+## t41b
+
+查 `hydroxychloroquine sulfate` 與 `azithromycin`。[PMID 33688374](https://pmc.ncbi.nlm.nih.gov/articles/PMC7924072/) 為住院回溯研究。方法段寫 141 人開始併用，結果與表二為 143。QTc 增加超過 60 ms 或治療後至少 500 ms 的比例為合併組 35/143、單藥組 3/29（P=0.094）。兩組各一例尖端扭轉型心室頻脈。另有 14 人因 QTc 延長未繼續用藥。基線 QTc ≥450 ms 的 P 值在正文為 0.43，表四未調整為 0.043，調整後為 0.208。這三個數字不得代替用藥組比較。保留分母與統計量差異，未證明因果或安全性。
+
+查 `dantrolene` 與 `succinylcholine`。[PMID 4051157](https://pubmed.ncbi.nlm.nih.gov/4051157/) 40 人隨機比較，術前四小時口服 dantrolene 的 20 人於 suxamethonium 後 20 分鐘平均肌紅蛋白升幅 10.6 µg/L，對照 54.8 µg/L。肌束顫動總分未顯著降低。[PMID 4073445](https://pubmed.ncbi.nlm.nih.gov/4073445/) 測量兒童 30 分鐘濃度。兩篇研究的夥伴相同，不能重計或合併終點。
+
+[重用五頁](architecture/atc3/t41-archive.json)經[收件核驗](architecture/atc3/t41-preflight.json)。t40b 命令最後一項改用 `--source-notes "$d/t41-notes.json"` 重播[三篇全文](architecture/atc3/t41-sources.json)。表格在正文外時以 `floats-group / Table 4` 指定位置，缺表或重名時停止。另查到 24400077 的鉗夾研究和 31696666 的五人依序加藥，均不據此確認獨立交互作用。
+
+[固定分母](architecture/atc3/progress-114-t41b.json)由 10 至 313/459，維持 68.19%，尚差 101。高風險 10/10。[收件](architecture/atc3/t41b-status.json)涵蓋 1,282/1,282，圖譜 1,354 對。[待查](architecture/audits/ddi-20270101-actions-t41b.json)保留 79 組訊號及九項終點。

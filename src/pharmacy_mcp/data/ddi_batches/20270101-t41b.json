@@ -1,0 +1,118 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t41b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t40-new-1": {
+      "query": "24400077[pmid] OR 25191114[pmid] OR 25369508[pmid] OR 28662033[pmid] OR 29669803[pmid] OR 31696666[pmid] OR 33643034[pmid] OR 33688374[pmid] OR 34230618[pmid] OR 34327732[pmid] OR 35708885[pmid] OR 36168493[pmid] OR 37858247[pmid] OR 39609328[pmid] OR 40182185[pmid] OR 40998730[pmid] OR 41180609[pmid] OR 41378207[pmid] OR 41668709[pmid] OR 42365388[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "31696666",
+        "34327732",
+        "40998730",
+        "41180609",
+        "29669803",
+        "34230618",
+        "41668709",
+        "24400077",
+        "25369508",
+        "41378207",
+        "28662033",
+        "35708885",
+        "39609328",
+        "33688374",
+        "33643034",
+        "25191114",
+        "36168493",
+        "40182185",
+        "37858247",
+        "42365388"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "33688374": {
+      "pmid": "33688374",
+      "title": "Effect of Hydroxychloroquine and Azithromycin on QT Interval Prolongation and Other Cardiac Arrhythmias in COVID-19 Confirmed Patients.",
+      "year": "2021",
+      "doi": "10.1155/2021/6683098",
+      "abstract_sha256": "47e3f669d04ae74b100bf707d2f9ca814d6caa02320d1aa8e9da5a53b0326569",
+      "pmcid": "PMC7924072",
+      "xml_sha256": "c109bd6d7b4599393dfef2fcf4d7f976fd148c7cdf9ce98c5e006b9dca64fce6"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "起始用藥與結果人數不合，基線因子的 P 值差十倍。",
+        "next_step": "追原始分組、停藥者歸屬、基線調整及更正。分開用藥組比較和風險因子分析。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "33688374": "方法稱 141 人開始 azithromycin，結果與表二合併組 143 人。基線 QTc ≥450 ms 的 P 值正文 0.43、表四未調整 0.043。正文同時稱 mean 及 median，表二標示 mean。"
+        },
+        "variables": [
+          "exposure_denominator",
+          "baseline_risk",
+          "summary_statistic"
+        ],
+        "uncertainty": "尚未釐清實際用藥人數與基線因子檢定。不能把表四的 P 值移到兩組結果。"
+      },
+      "pair": [
+        "azithromycin",
+        "hydroxychloroquine sulfate"
+      ],
+      "searches": [
+        "t40-new-1"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "observational_add_on",
+          "pmid": "33688374",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "posttreatment QTc prolongation by regimen in hospitalized patients",
+          "direction": "reported",
+          "observation": "172 人回溯比較。QTc 增加 >60 ms 或用藥後 ≥500 ms，合併組 35/143、單藥組 3/29，P=0.094。各有一例尖端扭轉型心室頻脈，14 人因 QTc 延長未繼續療程。",
+          "pathways": [],
+          "measurements": {
+            "n": 172.0,
+            "methods_azithromycin_n": 141.0,
+            "table_combination_n": 143.0,
+            "table_monotherapy_n": 29.0,
+            "combination_events": 35.0,
+            "monotherapy_events": 3.0,
+            "reported_p": 0.094,
+            "combination_tdp": 1.0,
+            "monotherapy_tdp": 1.0,
+            "discontinued": 14.0
+          },
+          "locator": "floats-group / Table 1, Table 2, Table 3, Table 4"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "azithromycin",
+        "hydroxychloroquine sulfate"
+      ],
+      "pmid": "33688374",
+      "endpoint": "posttreatment QTc prolongation by regimen in hospitalized patients",
+      "locator": "floats-group / Table 1, Table 2, Table 3, Table 4",
+      "source_sha256": "c109bd6d7b4599393dfef2fcf4d7f976fd148c7cdf9ce98c5e006b9dca64fce6",
+      "index_drug": "hydroxychloroquine sulfate",
+      "measured_entity": "physiologic_response",
+      "population": "2020 年 3–4 月伊朗住院患者。兩組口服 hydroxychloroquine sulfate，合併組加 azithromycin。",
+      "limits": "非隨機，Tisdale 基線不同。分母及統計描述不一致，不能推定因果、無風險或臨床效益。"
+    }
+  ]
+}

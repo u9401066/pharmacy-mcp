@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t40b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t41b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1353 and result["counts"] == {"endpoint": 9, "signal": 78}
+    assert result["pairs"] == 1354 and result["counts"] == {"endpoint": 9, "signal": 79}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 78,
+        "search_history": 79,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5322,10 +5322,10 @@ async def test_t35_titrated_doses_and_observational_scores_cannot_become_exposur
     assert not lookup("norepinephrine (as bitartrate)", partner="selepressin")["claims"]
 
 
-@pytest.mark.parametrize("suffix", ["ab", "b"])
-def test_t35_requires_limited_comparisons_and_keeps_distinct_endpoints(suffix):
+@pytest.mark.parametrize("batch", ["t35ab", "t35b", "t41b"])
+def test_requires_limited_comparisons_and_keeps_distinct_endpoints(batch):
     for change in ("direction", "design", "conditions", "comparison_basis", "signal"):
-        raw = json.loads(read_batch(f"ddi_batches/20270101-t35{suffix}.json"))
+        raw = json.loads(read_batch(f"ddi_batches/20270101-{batch}.json"))
         d = raw["decisions"][0]
         item = d["findings"][0]
         if change == "signal":
@@ -5391,3 +5391,38 @@ async def test_t40_terminal_dosimetry_keeps_age_discrepancy_and_repeated_treatme
         )
         assert m["whole_body_p"] == 0.014 and m["marrow_subgroup_p"] == 0.078
     assert not lookup("thyrotropin-releasing hormone", partner=b)["claims"]
+
+
+@pytest.mark.asyncio
+async def test_t41_different_denominators_cannot_be_merged():
+    harness = PharmacyHarness()
+    a, b = "hydroxychloroquine sulfate", "azithromycin"
+    for query, partner in [(a, b), (b, a)]:
+        result = await harness.query(
+            query, intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and page["uncertainty"] == "unresolved"
+        assert any("141" in w and "143" in w for w in result.warnings)
+        (claim,) = page["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        (study,) = claim["studies"]
+        m = study["measurements"]
+        assert (m["methods_azithromycin_n"], m["table_combination_n"]) == (141, 143)
+        assert (m["combination_events"], m["monotherapy_events"]) == (35, 3)
+    for query, partner in [
+        ("dantrolene", "succinylcholine"),
+        ("succinylcholine", "dantrolene"),
+    ]:
+        result = await harness.query(
+            query, intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"4073445", "4051157"}
+        assert any("20 分鐘" in w and "30 分鐘" in w for w in result.warnings)
+        assert "4051157" in {
+            s["pmid"]
+            for c in page["claims"]
+            for s in c["studies"]
+            if s["measurements"].get("minutes") == 20
+        }

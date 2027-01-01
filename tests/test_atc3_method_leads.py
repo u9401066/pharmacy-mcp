@@ -603,3 +603,32 @@ def test_t40_dosimetry_discrepancy_and_selected_page_replay():
             )
             == condition["source_sha256"]
         )
+
+
+def test_t41_floating_tables_and_abstracts_stay_bound_to_their_page():
+    read = M["read"]
+    gate = read(D / "t41-preflight.json")
+    sources = read(D / "t41-sources.json")
+    pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    for tag, pid in (("a", "4051157"), ("b", "33688374")):
+        packet = read(
+            ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-t41{tag}.json"
+        )
+        pre["check_selection"](gate, packet["decisions"][0])
+        assert (
+            packet["papers"][pid]["abstract_sha256"]
+            == gate["records"][pid]["abstract_sha256"]
+        )
+    assert (
+        packet["papers"]["33688374"]["xml_sha256"]
+        == sources["records"]["33688374"]["xml_sha256"]
+    )
+    assert "floats-group / Table 4[4]" in sources["records"]["33688374"]["text_sha256"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        selected = read(D / "t40-selected.json")
+        notes = read(D / "t41-notes.json")
+        assert M["trace_sources"](cache, selected, notes) == sources
+        notes["33688374"]["locations"] = {"Table 4": [4]}
+        with pytest.raises(ValueError, match="ambiguous table"):
+            M["trace_sources"](cache, selected, notes)

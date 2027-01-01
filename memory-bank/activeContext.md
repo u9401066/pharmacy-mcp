@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t41b
+
+[重播](../docs/atc3.md#t41b)用 t41b sweep、progress、triage、product、status、t41baudit 續接。t36-screen 對應 t35b。t40 的 33688374、24400077、31696666 補全文。已取回 36241872、30740336，待綁定原文位置。
+
 ## 2027-01-01 t40b
 
 [最新圖譜](../docs/atc3.md#t40b)用 t40b sweep、progress、triage、product、status、t40baudit 續接。t36-screen 仍對應 t35b。t40-methods 提供 1,092 篇候選，128 篇已有收件，首選 20 篇均已分流，其餘 944 篇仍需篩選。追 25191114、30740336 的時間窗，不能直接與 40182185 合併。

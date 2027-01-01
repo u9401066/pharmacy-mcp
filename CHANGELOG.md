@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile separately stored JATS tables and keep QTc discrepancies open](docs/atc3.md#t41b). Trace another dantrolene trial without double counting suxamethonium. Evidence 2027.1.1.73 includes 1,282 publications.
+
 - [Preserve conflicting age descriptions in a radioiodine cohort](docs/atc3.md#t40b). Separate whole-body and marrow estimates. Evidence 2027.1.1.72 includes 1,280 publications.
 
 - [Verify historical XML by receipt, article ID and abstract hash](docs/atc3.md#t39). Recover three timeouts and record seven source reviews.

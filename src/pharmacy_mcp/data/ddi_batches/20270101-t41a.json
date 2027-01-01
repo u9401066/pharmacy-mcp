@@ -1,0 +1,149 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t41a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t22-t11-dtr": {
+      "query": "dantrolene[ti] AND (anesthesia[mh] OR neuromuscular blocking agents[mh] OR potentiation[tiab] OR neuromuscular[tiab] OR block[tiab] OR relaxant*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "31901380",
+        "31469670",
+        "30550424",
+        "4051157",
+        "15105208",
+        "36982484",
+        "28660414",
+        "24714119",
+        "289734",
+        "6148831",
+        "37226965",
+        "18171728",
+        "2244439",
+        "6881602",
+        "40500833",
+        "7241161",
+        "31478931",
+        "3660410",
+        "24764253",
+        "35943752",
+        "3379189",
+        "1754251",
+        "3561441",
+        "6742390",
+        "509349",
+        "3402020",
+        "3954134",
+        "8669678",
+        "11278295",
+        "3207229",
+        "7446889",
+        "39708816",
+        "3578889",
+        "9212158",
+        "499321",
+        "8442973",
+        "3752576",
+        "6512969",
+        "2612062",
+        "1089167",
+        "38261112",
+        "40178125",
+        "2979114",
+        "40482975",
+        "8250193",
+        "29851691",
+        "7130316",
+        "2596684",
+        "6929328",
+        "4073445",
+        "7901438",
+        "6660445",
+        "3826797",
+        "4032707",
+        "25693350",
+        "31743207",
+        "14652121",
+        "33863374",
+        "6682201",
+        "3207236",
+        "2858994",
+        "1560588",
+        "3591254",
+        "6682197",
+        "3780690",
+        "7270864",
+        "6896607",
+        "7393124",
+        "38829149",
+        "6476437",
+        "23026083",
+        "1181641",
+        "6696240",
+        "3230633"
+      ],
+      "total": 74,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "4051157": {
+      "pmid": "4051157",
+      "title": "Oral dantrolene prevents rise of myoglobin due to suxamethonium.",
+      "year": "1985",
+      "doi": "10.1111/j.1365-2044.1985.tb11059.x",
+      "abstract_sha256": "4aa78d748cbd2e5254d08e751e588332c5bd128f33bc8313b6b2f69b2f3bb8df"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "dantrolene",
+        "succinylcholine"
+      ],
+      "searches": [
+        "t22-t11-dtr"
+      ],
+      "findings": [
+        {
+          "pmid": "4051157",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "serum myoglobin rise at 20 minutes following suxamethonium",
+          "direction": "decreased",
+          "observation": "40 人隨機試驗。20 人術前四小時口服 dantrolene 1.5 mg/kg，給 suxamethonium 1.2 mg/kg 後 20 分鐘平均肌紅蛋白升幅 10.6 對 54.8 µg/L（P<0.01）。肌束顫動總分未顯著降低，兩人術前噁心。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "pretreatment_n": 20.0,
+            "hours_before": 4.0,
+            "minutes": 20.0,
+            "dantrolene_mg_kg": 1.5,
+            "suxamethonium_mg_kg": 1.2,
+            "treated_rise_ug_l": 10.6,
+            "control_rise_ug_l": 54.8,
+            "nausea": 2.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "dantrolene",
+        "succinylcholine"
+      ],
+      "pmid": "4051157",
+      "endpoint": "serum myoglobin rise at 20 minutes following suxamethonium",
+      "locator": "abstract",
+      "source_sha256": "4aa78d748cbd2e5254d08e751e588332c5bd128f33bc8313b6b2f69b2f3bb8df",
+      "index_drug": "succinylcholine",
+      "measured_entity": "physiologic_response",
+      "population": "術前隨機比較，採血至手術前 20 分鐘。suxamethonium 為 succinylcholine 同義名。",
+      "limits": "本篇為升幅，不能與另一篇兒童 30 分鐘濃度合併。未見干擾肌鬆作用不代表安全或預防惡性高熱。"
+    }
+  ]
+}

@@ -294,6 +294,14 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         )
     if "4079381" in pmids:
         warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
+    if "33688374" in pmids:
+        warnings.append(
+            "併用 azithromycin 人數方法段 141、表二 143。風險因子檢定與組間 QTc 延長比較不同，兩組各有一例尖端扭轉型心室頻脈。未達顯著不代表安全。"
+        )
+    if "4051157" in pmids:
+        warnings.append(
+            "suxamethonium 即 succinylcholine。20 分鐘肌紅蛋白升幅與兒童 30 分鐘濃度不能合併，不能據此推論可預防惡性高熱。"
+        )
     if "40182185" in pmids:
         warnings.append(
             "51 人共 55 次療程。摘要稱 rhTSH 組較年輕，正文及表二中位數為 69 對 49.13 歲。24–48 小時全身終末有效半衰期不能套用至紅骨髓、血漿或治療活度。"

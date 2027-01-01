@@ -311,10 +311,14 @@ def trace_sources(cache, checked, notes):
             if label == "body":
                 nodes = root.findall("./body//p")
             else:
+                # In some JATS exports tables are siblings of the article body.
+                floating = label.startswith("floats-group / ")
+                path = "./floats-group/table-wrap" if floating else "./body//table-wrap"
+                name = label.removeprefix("floats-group / ")
                 tables = [
                     t
-                    for t in root.findall("./body//table-wrap")
-                    if t.findtext("label", "").strip() == label
+                    for t in root.findall(path)
+                    if name and t.findtext("label", "").strip() == name
                 ]
                 if len(tables) != 1:
                     raise ValueError("Missing or ambiguous table")
