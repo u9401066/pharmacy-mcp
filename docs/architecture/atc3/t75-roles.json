@@ -1,0 +1,38 @@
+{
+  "scope": "partner_role_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t74b",
+  "sweep_sha256": "4c756e69003364ef411189d4110f561189b0f3920b0ea6945e2418a51da8f177",
+  "inputs": {
+    "sweep-114-t71b.json": "7bba5cc47f4162e44d5aee0f9dc87b5d6a1af51d616c5e4f84fca1372c6f16a1",
+    "sweep-114-t74b.json": "4c756e69003364ef411189d4110f561189b0f3920b0ea6945e2418a51da8f177",
+    "t74b-status.json": "58c59c2fd8713c27db37b0080f864ceeda8dbdbab34bd7beeaefb237124df23a"
+  },
+  "partner": "calcium",
+  "directions": 1,
+  "role_counts": {
+    "fusion_protein": 1
+  },
+  "groups": {
+    "fusion_protein": {
+      "pmids": [
+        "19395457"
+      ],
+      "basis": "24 人隨機接受 atacicept 或安慰劑。calcium 在受體名稱中，human immunoglobulin 在融合蛋白成分說明中。",
+      "next_step": "僅在找到分別給藥的組別後重開。"
+    }
+  },
+  "records": {
+    "19395457": {
+      "names": [
+        "HUMAN IMMUNOGLOBULIN"
+      ],
+      "searches": [
+        "t73-trial-1"
+      ],
+      "material_sha256": "9919eb00d14da222262937946d6543743aa59b1e8ef1f567e9f1fc955c97d5df",
+      "role": "fusion_protein"
+    }
+  }
+}

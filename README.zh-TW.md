@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[從多批全文筆記續查](docs/atc3.md#t75)。將藥物暴露與心率曲線、模型分類效能分開。重複 PMID 會停止合併。
+
 [雙向查一篇有矛盾的三臂試驗](docs/atc3.md#t74b)。用 `python scripts/atc3_product_evidence.py lookup-many NC062711G0 AC36654477`，可從兩碼追到同一篇研究。漱口液結果不能推及點眼液。
 
 [按試驗類型批次收件](docs/atc3.md#t73)。六組方法段檢索共 1,739 篇，分開處理計畫書、獸醫研究與撤稿。

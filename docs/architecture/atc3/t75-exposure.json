@@ -1,0 +1,133 @@
+{
+  "scope": "exposure_cues_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "queue_sha256": "10b67e4d0620ac8ff17dc759d12a6cdfe33abca26a4c7b74add2991a4a002847",
+  "groups": {
+    "direct_pk": {
+      "pmids": [
+        "22251436"
+      ],
+      "basis": "maraviroc 加 methotrexate 的藥動部分 16 人，與 110 人療效部分分開。",
+      "next_step": "查藥動分析分母、兩種劑量及幾何平均比區間。"
+    },
+    "background": {
+      "pmids": [
+        "31621054"
+      ],
+      "basis": "vidofludimus 與安慰劑皆用背景 methotrexate。摘要提及測量 vidofludimus 濃度。",
+      "next_step": "查是否有不含 methotrexate 的獨立對照或背景藥暴露。"
+    },
+    "solute_clearance": {
+      "pmids": [
+        "27716403"
+      ],
+      "basis": "clearance 描述尿酸的腎清除。",
+      "next_step": "分離受測物與藥物清除。"
+    },
+    "viral_clearance": {
+      "pmids": [
+        "39259072"
+      ],
+      "basis": "clearance 指病毒清除。",
+      "next_step": "查是否另有藥物濃度，勿當作藥動學清除。"
+    },
+    "classifier_auc": {
+      "pmids": [
+        "40111362"
+      ],
+      "basis": "AUC 指預測分類表現。",
+      "next_step": "查是否有血藥曲線，勿以分類分數替代。"
+    },
+    "response_auc": {
+      "pmids": [
+        "41039299"
+      ],
+      "basis": "neostigmine 搭配兩種不同抗膽鹼藥。AUC 是前 15 分鐘的心率變化曲線面積。",
+      "next_step": "可另核生理終點，不能用作藥物濃度。"
+    },
+    "biosimilar": {
+      "pmids": [
+        "39785096"
+      ],
+      "basis": "比較 CT-P39 和對照 omalizumab 的藥動等結果。",
+      "next_step": "查實際同時使用的成分及有無給藥分組。"
+    },
+    "index_pk": {
+      "pmids": [
+        "22225620",
+        "28274253",
+        "33336508",
+        "35169036",
+        "36926529",
+        "39455575",
+        "41136221",
+        "41361324"
+      ],
+      "basis": "摘要藥動學線索指向在研藥物本身，單憑此詞不能建立兩藥關聯。",
+      "next_step": "核方法段分臂、合併藥物、受測物與組間估計。"
+    }
+  },
+  "records": {
+    "22251436": {
+      "role": "direct_pk",
+      "abstract_sha256": "73ac4ca0418293ba203b5ba3256200b359f526bcaf8710e94e42379749e881d6"
+    },
+    "31621054": {
+      "role": "background",
+      "abstract_sha256": "7858fae8f2c9669798dd8a9c6fff309d8b51aa2f1371c78901f3df81587359e5"
+    },
+    "27716403": {
+      "role": "solute_clearance",
+      "abstract_sha256": "6d2a5fdf9e6d447b1e2b62f1252414fa53ca61ba5548f9584378cfc219a79114"
+    },
+    "39259072": {
+      "role": "viral_clearance",
+      "abstract_sha256": "4cdc3f84aff76abb19a1d4dc3a5b1ed76af386439f744c91fd77b92d76fec7cb"
+    },
+    "40111362": {
+      "role": "classifier_auc",
+      "abstract_sha256": "7ae70d8e98609625132f0c19cd85de26b0bf7063ddda44b6e6f5d943b3e575fc"
+    },
+    "41039299": {
+      "role": "response_auc",
+      "abstract_sha256": "bcbc9f1e12d82067587e9c606643e39706d11d6f22d2525d352a4293b447c4c4"
+    },
+    "39785096": {
+      "role": "biosimilar",
+      "abstract_sha256": "8a91a7a8290108f45c084295fc3e88f74d6581e228fd797345bb9daec14771f9"
+    },
+    "22225620": {
+      "role": "index_pk",
+      "abstract_sha256": "a7822866062c8beb5904aaa6e0336d5aacb39b70139a1ac8552b9c4ed5da7078"
+    },
+    "28274253": {
+      "role": "index_pk",
+      "abstract_sha256": "d530b177c27e656165b06ae3fcb3a6bbbeb802542f1ac19e7e35f8d569cd8202"
+    },
+    "33336508": {
+      "role": "index_pk",
+      "abstract_sha256": "fbc342e5770c10116c298a9b6fd2d8cb3a817cb68b088aadef4acbb0f55a23c6"
+    },
+    "35169036": {
+      "role": "index_pk",
+      "abstract_sha256": "67f33b04b4dd65941f15e3d4f34c8b5807bd70b76bbfe39f9e320451fe103c91"
+    },
+    "36926529": {
+      "role": "index_pk",
+      "abstract_sha256": "653421f7571211331716f73d01eb09a95f5a21cb7385400136bd526e703890b7"
+    },
+    "39455575": {
+      "role": "index_pk",
+      "abstract_sha256": "ae3db20169b9f4ee69c73baf1c66ea41b7610ca1a3c933184e723bb9b508297e"
+    },
+    "41136221": {
+      "role": "index_pk",
+      "abstract_sha256": "0f6f074f70cab53f08e4ceb6010e53be7011a894e434cf8b9e4b98c62176a304"
+    },
+    "41361324": {
+      "role": "index_pk",
+      "abstract_sha256": "5f5e71a4a4980c839ed39d7b49189b42f87514a79912a25227c65126b23b9f14"
+    }
+  }
+}

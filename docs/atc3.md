@@ -4386,3 +4386,28 @@ set -- "$c" "$d/sweep-114-t71b.json" "$c"/t73epmc-*.json
 PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --selection "$d/t73-selection.json" --receipts "$d/t73-receipts.json" --preflight "$d/t73-preflight.json" --source-notes "$d/t74-notes.json" --reading-pages
 PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --archive-preflight "$d/t74-archive-preflight.json" --source-notes "$d/t74-old-notes.json"
 ```
+
+## t75
+
+[重播 302 篇的閱讀順序](architecture/atc3/t75-priority.json)時，先保留已核對的九篇及一篇撤稿。其餘 292 篇依書目類型、題名及摘要第一次命中的字元位置分流。14 篇查物種、27 篇查試驗計畫、12 篇查詞彙角色、9 篇查分組、15 篇查暴露，另 215 篇未命中特定詞，保留待讀。優先順序不等於研究排除或確認。重跑會核對原始頁、PMID、PMCID、摘要版本和已核對的 XML。
+
+[比較組別](architecture/atc3/t75-arms.json)九篇、[暴露線索](architecture/atc3/t75-exposure.json)十五篇均已核摘要。40111362 的 AUC 是分類效能，41039299 的 AUC 是心率變化，39259072 的 clearance 是病毒清除。[19395457 的成分共現](architecture/atc3/t75-roles.json)源於融合蛋白的描述，沒有證實鈣與免疫球蛋白分別給藥。
+
+[追加五篇筆記](architecture/atc3/t75-notes.json)與[段落及表列雜湊](architecture/atc3/t75-sources.json)都不計入圖譜。合併後全文 14 篇、隔離 1 篇、待全文 287 篇。上批另讀的歷史文獻 27536443 不在這 302 篇內。分數維持 315/459。
+
+| 研究 | 判讀 |
+| --- | --- |
+| [19549737](https://pubmed.ncbi.nlm.nih.gov/19549737/) | 摘要低鹽層句列 P=0.004，正文將此數字用於補鹽整體比較，與飲食交互作用 P=0.02，低鹽層另列 P=0.02。保留表三各療程資料，不把不同檢定互換。 |
+| [29985978](https://pubmed.ncbi.nlm.nih.gov/29985978/) | 群體給藥時，不能使用 ivermectin 者可改用外用 permethrin。無法分離此亞組的合用結果，仍缺第三位夥伴。 |
+| [38552276](https://pubmed.ncbi.nlm.nih.gov/38552276/) | 睪固酮與維生素 D3 兩因子試驗，37 人跌倒 72 次。合用對安慰劑的跌倒率比 1.01，95% CI 0.39–2.64。作者稱交互作用未達顯著，此比值不能用作交互作用係數。 |
+| [22251436](https://pubmed.ncbi.nlm.nih.gov/22251436/) | 16 人藥動部分，maraviroc 兩劑量下 methotrexate 的 AUC0–4 比為 0.96、1.18。110 人療效部分是另一批人。 |
+| [31621054](https://pubmed.ncbi.nlm.nih.gov/31621054/) | methotrexate 劑量較高時 vidofludimus 谷濃度較低，P=0.023。背景劑量依原療程分層，未隨機分派，BCRP 競爭仍是假說。 |
+
+以原始快取重播分流，再加入第二批筆記。新增筆記若有重複 PMID 或來源內容變動，先停止並查明版本。
+
+```sh
+d=docs/architecture/atc3
+set -- .cache/atc3 "$d/sweep-114-t71b.json" "$d/t71b-status.json" "$d/t73-receipts.json" "$d/t73-methods.json" "$d/t74-notes.json" --prefix t73-trial
+PYTHONPATH=src python scripts/atc3_trial_priority.py "$@"
+PYTHONPATH=src python scripts/atc3_trial_priority.py "$@" --additional-notes "$d/t75-notes.json"
+```

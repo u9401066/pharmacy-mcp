@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Resume trial screening from multiple review batches](docs/atc3.md#t75). Distinguish drug exposure from heart-rate curves and classifier performance. Repeated PMIDs stop the merge.
+
 [Inspect a disputed three-arm trial](docs/atc3.md#t74b) with `python scripts/atc3_product_evidence.py lookup-many NC062711G0 AC36654477`. Both codes retain the same study. A mouth rinse cannot establish effects of eye drops.
 
 [Batch trial records from methods searches](docs/atc3.md#t73). Six searches yielded 1,739 unique papers. The intake queue flags protocols and veterinary trials and keeps a retracted record out of review.

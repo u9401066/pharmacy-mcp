@@ -1,0 +1,109 @@
+{
+  "scope": "abstract_comparisons_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "queue_sha256": "10b67e4d0620ac8ff17dc759d12a6cdfe33abca26a4c7b74add2991a4a002847",
+  "groups": {
+    "salt_crossover": {
+      "pmids": [
+        "19549737"
+      ],
+      "basis": "32 人。NaCl 與安慰劑交叉，telmisartan 後固定再加 HCT。低鹽飲食者尿白蛋白排泄率降低幅度 42.3% 對 9.5%（摘要列 P=0.004，正文低鹽段列 P=0.02），高鹽飲食者 30.9% 對 28.1%（P=0.7）。",
+      "next_step": "核全文分層與交互作用檢定，分開飲食、膠囊與固定加藥次序。"
+    },
+    "community_add_on": {
+      "pmids": [
+        "29985978"
+      ],
+      "basis": "六個社區隨機比較以 ivermectin 為主的群體給藥有無另加 azithromycin。",
+      "next_step": "查替代用藥者分母與各自結果，不能據此當作 permethrin 個別合用比較。"
+    },
+    "escalation": {
+      "pmids": [
+        "30053896"
+      ],
+      "basis": "背景 methotrexate，比較 infliximab 製劑。with or without 指劑量調整。",
+      "next_step": "追未使用背景藥的對照或個別藥動估計。"
+    },
+    "biosimilar": {
+      "pmids": [
+        "32052313"
+      ],
+      "basis": "276 人三臂比較擬似生物相似藥及兩個地區來源的 rituximab。",
+      "next_step": "勿將三種製劑當三種藥物夥伴。"
+    },
+    "mixed_populations": {
+      "pmids": [
+        "35149591"
+      ],
+      "basis": "單用與合用比較位於前臨床敘述。摘要另有人體研究。",
+      "next_step": "只在人體有獨立對照並有分組結果時重開。"
+    },
+    "symptom_status": {
+      "pmids": [
+        "36163020"
+      ],
+      "basis": "with or without 指有無症狀。",
+      "next_step": "追藥物分派，勿當作加藥對照。"
+    },
+    "factorial": {
+      "pmids": [
+        "38552276"
+      ],
+      "basis": "睪固酮與維生素 D 的二乘二試驗。37 人跌倒共 72 次。摘要各因子未降低跌倒風險，未提供兩因子交互作用估計。",
+      "next_step": "追四臂分母、各組跌倒人數和次數、維生素 D 製劑及交互作用項。"
+    },
+    "laser": {
+      "pmids": [
+        "39910516"
+      ],
+      "basis": "單用與合用比較的是口內紅光與口外紅外光。",
+      "next_step": "不推定化療藥彼此有交互作用。"
+    },
+    "stimulation": {
+      "pmids": [
+        "42968065"
+      ],
+      "basis": "三臂比較不同經顱磁刺激及假刺激，背景為 SSRI。",
+      "next_step": "核各藥分母，勿將刺激方式當藥物。"
+    }
+  },
+  "records": {
+    "19549737": {
+      "role": "salt_crossover",
+      "abstract_sha256": "c912d3f158c97e0e26c414ab46ce0dd4a9462114f4f14da98581f9f37a49ab57"
+    },
+    "29985978": {
+      "role": "community_add_on",
+      "abstract_sha256": "0362df090ec12bd36fc731d1714710687f1a6e8e5303d50cbe1e09703ee9bfb9"
+    },
+    "30053896": {
+      "role": "escalation",
+      "abstract_sha256": "e40c266b86f983b076932438c03c13eb66a120735be63e6dda5aa21fee32e274"
+    },
+    "32052313": {
+      "role": "biosimilar",
+      "abstract_sha256": "e9bee6afda6b0b2ef7b9480bb0c81853b57747760311ca3eb5d9f5402d830057"
+    },
+    "35149591": {
+      "role": "mixed_populations",
+      "abstract_sha256": "99e154e03130b7b6e7be831841e671741b1e27ba7eea504c41776ebdbbe6dbdb"
+    },
+    "36163020": {
+      "role": "symptom_status",
+      "abstract_sha256": "f98bcabfbd180aa9106257fb3cf4eb0bfa3fa109727af9ff1379fad0a1f6653d"
+    },
+    "38552276": {
+      "role": "factorial",
+      "abstract_sha256": "8d7721fb117be75dc1274bf736824d2bc392b8fc9138975c6b7372770c76d010"
+    },
+    "39910516": {
+      "role": "laser",
+      "abstract_sha256": "56a06db9202527bdabe017eff8d23746492a20ca85012184ab6d7ccc60c8db99"
+    },
+    "42968065": {
+      "role": "stimulation",
+      "abstract_sha256": "aad417a863b4caffaf5e9002c0fb97ebadae0dceae0ea7c9b0771760f59b41de"
+    }
+  }
+}

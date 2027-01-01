@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Prioritize trial abstracts and replay additional full-text reviews](docs/atc3.md#t75) with source hashes, retained exclusions and checks against duplicate decisions.
+
 - [Link four pairs to three primary studies](docs/atc3.md#t74b) in evidence 2027.1.1.84. Keep a conflict on ulcer severity and separate pressure responses, loading heart rate and exposure ratios.
 
 - [Group unseen trial records into replayable PubMed pages](docs/atc3.md#t73), flag conflicting metadata and accept a single article in a PMC XML set after identifier checks.
