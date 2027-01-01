@@ -1,0 +1,140 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t07a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t07-cofac": {
+      "query": "(coenzyme-Q10[tiab] OR coq10[tiab] OR ubidecarenone[tiab] OR ubiquinone[tiab]) AND (selenium[tiab] OR vitamin-E[tiab] OR piperine[tiab] OR creatine[tiab] OR carnitine[tiab] OR vitamin-C[tiab] OR alpha-tocopherol[tiab] OR melatonin[tiab] OR magnesium[tiab] OR ubiquinol[tiab]) AND (versus[tiab] OR combined-effect[tiab] OR factorial[tiab] OR individually[tiab] OR separately[tiab] OR treatment-arms[tiab] OR independent-effects[tiab] OR four-groups[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "30153575",
+        "37270716",
+        "22626835",
+        "40298667",
+        "30664980",
+        "19232623",
+        "37686725",
+        "9636673",
+        "10416036",
+        "8619701",
+        "28854909",
+        "26910885",
+        "15730349",
+        "22953821",
+        "29498347",
+        "30157357",
+        "20118649",
+        "41509099",
+        "34819012",
+        "19041224",
+        "23627788",
+        "9774492",
+        "25222487",
+        "22710913",
+        "28451084",
+        "41149639",
+        "37375581",
+        "27128225",
+        "27761888",
+        "12075268",
+        "15745441",
+        "33498250",
+        "41592337",
+        "35892964",
+        "9409230",
+        "30558322",
+        "25349107",
+        "37480004",
+        "30170808",
+        "12452451",
+        "22682875",
+        "12373576",
+        "25423682",
+        "9012647",
+        "25262434",
+        "38947767",
+        "37711113",
+        "8233712",
+        "37321281",
+        "25197638",
+        "32064920",
+        "39030597",
+        "41888681",
+        "1777220",
+        "27938385"
+      ],
+      "total": 61,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "30157357": {
+      "pmid": "30157357",
+      "title": "[L-carnitine combined with coenzyme Q10 for idiopathic oligoasthenozoospermia: A double-blind randomized controlled trial].",
+      "year": "2018",
+      "doi": null,
+      "abstract_sha256": "36b6b903232a512f811a5f908b51b2ad8f8cc54f261419d6230dbcae6f99ca12"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "coenzyme q10",
+        "l-carnitine"
+      ],
+      "searches": [
+        "t07-cofac"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "coenzyme q10": "20 mg 每日三次",
+              "l-carnitine": "10 mL 每日兩次，濃度待核"
+            },
+            "combination": "沿用兩個單方組給藥量",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "30157357",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "motility and progressive motility versus each monotherapy at three months",
+          "direction": "increased",
+          "observation": "合用組活動力及前向運動比例高於各單用組與對照（P<.05）。臨床懷孕率 30.0% 與 6.8%（P<.008）僅比較合用與維生素 B1 組。流產及頂體反應率四組間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 262.0,
+            "coq10_n": 63.0,
+            "carnitine_n": 62.0,
+            "combination_n": 63.0,
+            "vitamin_b1_n": 74.0,
+            "coq10_tid_mg": 20.0,
+            "carnitine_bid_ml": 10.0,
+            "months": 3.0,
+            "pregnancy_combination_pct": 30.0,
+            "pregnancy_b1_pct": 6.8
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "coenzyme q10",
+        "l-carnitine"
+      ],
+      "pmid": "30157357",
+      "endpoint": "motility and progressive motility versus each monotherapy at three months",
+      "locator": "abstract",
+      "source_sha256": "36b6b903232a512f811a5f908b51b2ad8f8cc54f261419d6230dbcae6f99ca12",
+      "index_drug": "l-carnitine",
+      "measured_entity": "physiologic_response",
+      "population": "特發性少弱精症男性，隨機四組口服三個月，作者以維生素 B1 作對照。",
+      "limits": "分組數為分派人數，懷孕率分析分母待核。未提供 L-carnitine 濃度或正式交互項。不得換算成另一試驗劑量、推定協同或個人療效。"
+    }
+  ]
+}

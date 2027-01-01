@@ -1,0 +1,68 @@
+{
+  "index_sha256": "667515b0122d33713b8922cdc391cd007bd95feb17436be49d75db30aea8514c",
+  "prior_sha256": "6f596657be3386f4280ab0610dabbf62bc24d94817bf0a9602de08df928bdbe2",
+  "seats": {
+    "C01E-1": {
+      "route": "oral",
+      "next_step": "第 1 節每錠 ubidecarenone 10 mg。第 7 節無資訊，第 4 節列服用 warfarin 者不宜使用，另存 t07-warnings。核對現行版本及個別研究製劑，不能由三位夥伴推定適用。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C01E-1": {
+      "code": "AC40042100",
+      "source_sha256s": [
+        "36fe895e4ff9ffdb4fd83e20c9d3bb7b6ebd2e286b455ff14fdaef36288af3e5"
+      ],
+      "studies": {
+        "41261512": {
+          "route": "oral",
+          "basis": "PMC12638730 研究製劑為隨餐軟膠囊，與糖衣錠不同。"
+        },
+        "10220205": {
+          "route": "unknown",
+          "basis": "摘要僅列每日 100 mg，給藥途徑和劑型未核。"
+        },
+        "30157357": {
+          "route": "oral",
+          "basis": "摘要列口服 20 mg 每日三次，產品未核。"
+        },
+        "41509099": {
+          "route": "unknown",
+          "basis": "PMC12777869 列每日 200 mg，給藥途徑與劑型待核。"
+        }
+      }
+    },
+    "A16A-1": {
+      "code": "VC00006100",
+      "source_sha256s": [],
+      "studies": {
+        "9258962": {
+          "route": "unknown",
+          "basis": "列補充量及天數，摘要未載給藥途徑。"
+        },
+        "17047160": {
+          "route": "intravenous",
+          "basis": "五小時靜脈輸注，不能轉用咀嚼錠。"
+        },
+        "11502782": {
+          "route": "oral",
+          "basis": "每日口服 2 或 4 g，未列配方。"
+        },
+        "26248695": {
+          "route": "oral",
+          "basis": "Piracar 270/330 mg 複方錠，不能套用至台灣 1 g 咀嚼錠。"
+        },
+        "30157357": {
+          "route": "oral",
+          "basis": "口服 L-carnitine 10 mL 每日兩次，不換算咀嚼錠。"
+        },
+        "41509099": {
+          "route": "unknown",
+          "basis": "PMC12777869 列每日 1 g，給藥途徑及製劑待核。"
+        }
+      },
+      "attempt_sha256": "5d5dfcf4b07c64a6feeb4175329c68233ca6e3c7f9edaaf46d385e1c284bd42b"
+    }
+  }
+}

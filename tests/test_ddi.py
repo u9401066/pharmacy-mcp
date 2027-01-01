@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t05b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t07b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1300 and result["counts"] == {"endpoint": 9, "signal": 61}
+    assert result["pairs"] == 1301 and result["counts"] == {"endpoint": 9, "signal": 61}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4888,3 +4888,51 @@ async def test_t05_coq10_keeps_case_and_trial_context_separate_in_both_direction
     assert graph.reviewed_name("coq10")["target"] == "coenzyme q10"
     graph.reports["research"]["9621803"]["abstract_sha256"] = "0" * 64
     assert not graph.reviewed_name("coq10")
+
+
+@pytest.mark.asyncio
+async def test_t07_warfarin_stop_is_specific_to_one_taiwan_product():
+    harness = PharmacyHarness()
+    ledger = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/t07-warnings.json").read_bytes()
+    )
+    item = ledger["records"]["C01E-1"]
+    for drug, partner in [
+        ("ubidecarenone", "warfarin"),
+        ("warfarin", "coq10"),
+        ("coenzyme q10", "warfarin"),
+    ]:
+        reply = await harness.query(
+            drug, intent="interaction", context={"partner": partner}
+        )
+        page = reply.data["provider_results"]["ddi-evidence"]
+        assert reply.status == "partial" and page["uncertainty"] == "unresolved"
+        (stop,) = page["label_stops"]
+        assert stop["permit"] == item["permit"] and stop["code"] == "AC40042100"
+        assert stop["sections"] == ["4"] and not stop["clinical_transfer"]
+        assert stop["section_sha256"] == {
+            k: item["sections"][k]["sha256"] for k in ("4", "7")
+        }
+        assert (
+            stop["status"] == "contraindicated"
+            and stop["approved_label_version"] is None
+        )
+        assert any("第 4 節禁忌" in w and "不宜使用" in w for w in reply.warnings)
+        assert any(
+            s.version == item["source"]["sha256"] and "040042" in s.title
+            for s in reply.sources
+        )
+    assert "label_stops" not in load_graph("20270101-t05b").lookup(
+        "coq10", DDIFilters(partner="warfarin"), 10
+    )
+    assert "label_stops" not in lookup("warfarin", partner="nystatin")
+    assert "label_stops" not in lookup("coq10", partner="apixaban")
+    assert lookup("12772396", system="pmid")["label_stops"][0]["code"] == "AC40042100"
+    for name, other in [("ubidecarenone", "l-carnitine"), ("l-carnitine", "coq10")]:
+        result = lookup(name, partner=other)
+        assert "label_stops" not in result
+        (claim,) = result["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        studies = {s["pmid"]: s["measurements"] for s in claim["studies"]}
+        assert studies["30157357"]["randomized"] == 262
+        assert studies["41509099"]["completed"] == 174

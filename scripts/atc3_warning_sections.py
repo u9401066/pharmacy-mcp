@@ -17,14 +17,15 @@ HEADINGS = {
 }
 
 
-def sections(raw, permit, partners):
+def sections(raw, permit, partners, *, contraindications=False):
     page = PRODUCT["Page"]()
     page.feed(raw.decode("utf-8-sig"))
     page.close()
     if page.permits != [permit] or page.inner or page.heading:
         raise ValueError("Unverified permit or incomplete page")
     out = {}
-    for key, title in HEADINGS.items():
+    headings = {"4": "禁忌", **HEADINGS} if contraindications else HEADINGS
+    for key, title in headings.items():
         text = " ".join(page.content.get(key, []))
         if page.sections.get(key) != title or not text:
             raise ValueError(f"Missing or unexpected section {key}")
@@ -36,7 +37,7 @@ def sections(raw, permit, partners):
     return out
 
 
-def screen(folder, plan):
+def screen(folder, plan, *, contraindications=False):
     volume = ROOT / "volume-114.json"
     identity = ROOT / "identity-114.json"
     ids = PRODUCT["read"](identity)
@@ -70,9 +71,11 @@ def screen(folder, plan):
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != source["sha256"]:
             raise ValueError("Changed insert")
-        records = sections(raw, permit, partners)
+        records = sections(raw, permit, partners, contraindications=contraindications)
         core = set(records["7"]["mentions"] + records["11"]["mentions"])
         warnings = set(records["5"]["mentions"] + records["8"]["mentions"])
+        if contraindications:
+            warnings.update(records["4"]["mentions"])
         rows[seat] = {
             "name": item["name"],
             "code": code,
@@ -101,8 +104,17 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("plan", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--contraindications",
+        action="store_true",
+        help="Require and scan section 4 even if section 7 has no information",
+    )
     args = parser.parse_args()
-    report = screen(args.folder, json.loads(args.plan.read_bytes()))
+    report = screen(
+        args.folder,
+        json.loads(args.plan.read_bytes()),
+        contraindications=args.contraindications,
+    )
     with args.output.open("x", encoding="utf8") as f:
         print(json.dumps(report, indent=2, ensure_ascii=False), file=f)
 

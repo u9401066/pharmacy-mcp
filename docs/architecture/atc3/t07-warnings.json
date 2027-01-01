@@ -1,0 +1,64 @@
+{
+  "scope": "mentions_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "records": {
+    "C01E-1": {
+      "name": "UBIDECARENONE",
+      "code": "AC40042100",
+      "permit": "衛署藥製字第040042號",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "record_modified": [
+        "2026/02/12"
+      ],
+      "terms": [
+        "warfarin",
+        "fenofibrate",
+        "insulin",
+        "doxorubicin",
+        "l-carnitine"
+      ],
+      "source": {
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC040042%E8%99%9F?export=opendata",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040042號",
+        "sha256": "36fe895e4ff9ffdb4fd83e20c9d3bb7b6ebd2e286b455ff14fdaef36288af3e5",
+        "observed": "2027-01-01T15:33:13.811954+00:00",
+        "scope": "no_information"
+      },
+      "sections": {
+        "4": {
+          "heading": "禁忌",
+          "sha256": "5d3eacd1e858a603253ae3e20f4e774ffbd0e7b6dd4c9a038f7bfd58b88d70c5",
+          "mentions": [
+            "warfarin"
+          ]
+        },
+        "5": {
+          "heading": "警語及注意事項",
+          "sha256": "a07241d89835e23d5d6e608050c831887839162ccbfb96a5fc9f144d4ba50b95",
+          "mentions": []
+        },
+        "7": {
+          "heading": "交互作用",
+          "sha256": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+          "mentions": []
+        },
+        "8": {
+          "heading": "副作用/不良反應",
+          "sha256": "52d308f220c3f566117ccaa95aa69f5506664cba55d58d23a4338cdcace014bf",
+          "mentions": []
+        },
+        "11": {
+          "heading": "藥物動力學特性",
+          "sha256": "d95a099979b7a344966f21fe186573689f278b23217b5cbf0393898a5e57e62d",
+          "mentions": []
+        }
+      },
+      "additional_mentions": [
+        "warfarin"
+      ]
+    }
+  }
+}

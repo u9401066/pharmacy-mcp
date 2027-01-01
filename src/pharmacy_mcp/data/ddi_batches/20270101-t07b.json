@@ -1,0 +1,133 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t07b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t07-cofac": {
+      "query": "(coenzyme-Q10[tiab] OR coq10[tiab] OR ubidecarenone[tiab] OR ubiquinone[tiab]) AND (selenium[tiab] OR vitamin-E[tiab] OR piperine[tiab] OR creatine[tiab] OR carnitine[tiab] OR vitamin-C[tiab] OR alpha-tocopherol[tiab] OR melatonin[tiab] OR magnesium[tiab] OR ubiquinol[tiab]) AND (versus[tiab] OR combined-effect[tiab] OR factorial[tiab] OR individually[tiab] OR separately[tiab] OR treatment-arms[tiab] OR independent-effects[tiab] OR four-groups[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "30153575",
+        "37270716",
+        "22626835",
+        "40298667",
+        "30664980",
+        "19232623",
+        "37686725",
+        "9636673",
+        "10416036",
+        "8619701",
+        "28854909",
+        "26910885",
+        "15730349",
+        "22953821",
+        "29498347",
+        "30157357",
+        "20118649",
+        "41509099",
+        "34819012",
+        "19041224",
+        "23627788",
+        "9774492",
+        "25222487",
+        "22710913",
+        "28451084",
+        "41149639",
+        "37375581",
+        "27128225",
+        "27761888",
+        "12075268",
+        "15745441",
+        "33498250",
+        "41592337",
+        "35892964",
+        "9409230",
+        "30558322",
+        "25349107",
+        "37480004",
+        "30170808",
+        "12452451",
+        "22682875",
+        "12373576",
+        "25423682",
+        "9012647",
+        "25262434",
+        "38947767",
+        "37711113",
+        "8233712",
+        "37321281",
+        "25197638",
+        "32064920",
+        "39030597",
+        "41888681",
+        "1777220",
+        "27938385"
+      ],
+      "total": 61,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "41509099": {
+      "pmid": "41509099",
+      "title": "Evaluation of monotherapy of Coenzyme Q10, L-carnitine or combined therapy on semen parameters in idiopathic male infertility: A placebo-controlled double blind randomized clinical trial.",
+      "year": "2026",
+      "doi": "10.1080/20905998.2025.2509424",
+      "abstract_sha256": "6881da9f586087eb5e85eb692480aae743de4e975a9a9f35eee90de214d63192",
+      "pmcid": "PMC12777869"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "coenzyme q10",
+        "l-carnitine"
+      ],
+      "searches": [
+        "t07-cofac"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "coenzyme q10": "200 mg/day",
+              "l-carnitine": "1 g/day"
+            },
+            "combination": "200 mg/day 與 1 g/day",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "41509099",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "semen parameters after three months in completers of a four-arm study",
+          "direction": "reported",
+          "observation": "作者報告三個治療組多項檢測值較基線改善，合用組改善較大。200 人隨機分組，174 人完成。組內改變不能替代合用對單用的成對檢定。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 200.0,
+            "completed": 174.0,
+            "months": 3.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "coenzyme q10",
+        "l-carnitine"
+      ],
+      "pmid": "41509099",
+      "endpoint": "semen parameters after three months in completers of a four-arm study",
+      "locator": "abstract",
+      "source_sha256": "6881da9f586087eb5e85eb692480aae743de4e975a9a9f35eee90de214d63192",
+      "index_drug": "l-carnitine",
+      "measured_entity": "physiologic_response",
+      "population": "特發性少弱畸精症男性，等比分配至兩種單用、合用及安慰劑四組。PMC12777869 表一各組完成 43、42、44、45 人。",
+      "limits": "只核活動力等指標，不概括所有參數。表二精液量一列的組內 P 值均大於 .05。無法由整體檢定推定每組間差異、交互項或懷孕率。"
+    }
+  ]
+}

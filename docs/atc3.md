@@ -3116,3 +3116,24 @@ python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t03b.json" "$d/t03b-s
 d=docs/architecture/atc3
 python scripts/atc3_reading_batch.py "$d/sweep-114-t03b.json" "$d/sweep-114-t05b.json" "$d/reading-changes-t05b.json" .cache/atc3 --assay-roles "$d/t06-plan-preflight.json" --viability-markers --progress "$d/progress-114-t03b.json" "$d/progress-114-t05b.json" --split-aliases
 ```
+
+## t07b
+
+**台灣 AC40042100 的第 4 節禁忌列服用 warfarin 者不宜使用。** [衛署藥製字第040042號仿單](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040042號)第 1 節為 ubidecarenone 10 mg 糖衣錠，第 7 節無資訊。印載 NEQ-PI-J200708-v02，未確認核准版次。2027-01-01 取得的[第 4、5、7、8、11 節指紋](architecture/atc3/t07-warnings.json)與[品項](architecture/atc3/product-114-t07b.json)使用相同原件。文字命中先供核讀，經核對的產品限制另列在 `label_stops`。用 `query_pharmacy` 查 `{"intent":"interaction","query":"warfarin","context":{"partner":"coq10"}}` 或反查。原試驗與病例仍未解，不能解除產品限制，不能擴大至所有抗凝血藥。
+
+查 `{"intent":"interaction","query":"ubidecarenone","context":{"partner":"l-carnitine"}}` 得兩篇四組研究。分開兩種單用、合用與各自對照。這一對只計一次，未推定協同、臨床可替代性或台灣製劑等效。
+
+- [30157357](https://pubmed.ncbi.nlm.nih.gov/30157357/) 的 262 人分派至 CoQ10、L-carnitine、合用及維生素 B1 組，依序 63、62、63、74 人。合用後活動力及前向運動比例高於其餘各組。懷孕率 30.0% 和 6.8% 僅比較合用與 B1，未核分析分母。僅取得摘要。見[第一批](../src/pharmacy_mcp/data/ddi_batches/20270101-t07a.json)。
+- [41509099 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777869/)表一列 200 人分派、174 人完成。依上述順序，末組為安慰劑，分別完成 43、42、44、45 人。表二前向運動比例治療後均值為 34.91%、29.43%、38.52%、25.84%。不能從組內前後差異或整體檢定推定每個成對比較成立。精液量的組內 P 值均大於 .05。見[第二批](../src/pharmacy_mcp/data/ddi_batches/20270101-t07b.json)及[取文紀錄](architecture/atc3/t07-access.json)。
+- [兩席的研究途徑](architecture/atc3/product-114-t07b-review.json)分開核對。A16A-1 咀嚼錠原仿單逾時保留，不能從 10 mL 反推強度。另一篇雖列每日用量，未確認途徑。
+
+[17 次搜尋](architecture/atc3/t07all-receipts.json)中 12 頁通過[預查](architecture/atc3/t07all-preflight.json)，一頁有檢索詞警示，四頁回傳數不足。453 筆、403 個 PMID，151 篇重見，重讀 63 頁。[合併清單](architecture/atc3/sweep-114-t07b.json)共 3,283 頁、47,077 筆、31,406 篇，保留 227 篇版本差異。[線索](architecture/atc3/reading-changes-t07b.json)增三筆、移出八筆，移出不代表已解。[出版狀態](architecture/atc3/t07b-status.json)1,221 篇都有收件且當次未直接命中警示。[1,301 對](architecture/audits/ddi-20270101-actions-t07b.json)保留 61 組訊號及九組終點。
+
+[固定分母](architecture/atc3/progress-114-t07b.json)至少三位由 305 至 306/459（66.67%），其中原欄位相符由 194 至 195。至少一位維持 330 席。436 個名稱中 285 個達三位，另列高風險 10/10。距 414 席尚差 108。[153 席](architecture/atc3/triage-114-t07b.json)中 11 席差一位、13 席差兩位、129 席差三位。仿單收件 247 份，284 項比較保留 27 項差異。44 席有三項台灣核對，排除未決後 38 席。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_warning_sections.py .cache/atc3/pklabels "$d/t07-warning-plan.json" .cache/atc3/t07-replay.json --contraindications
+python scripts/atc3_product_evidence.py lookup AC40042100
+python scripts/atc3_product_evidence.py study-delta --batch t07b
+```

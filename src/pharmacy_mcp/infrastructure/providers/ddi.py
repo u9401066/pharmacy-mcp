@@ -36,6 +36,8 @@ LAYER_BATCH = "20261214-revisit"
 
 COQ_STUDIES = frozenset(
     {
+        "30157357",
+        "41509099",
         "9621803",
         "12772396",
         "12732401",
@@ -180,6 +182,7 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         else None,
         trial_reviews=trials,
         trial_sha256=trial_sha256,
+        include_ubidecarenone_stop=through is None or through >= "20270101-t07b",
     )
 
 
@@ -231,6 +234,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     ):
         warnings.append(
             "CoQ10 僅核對成分名稱，未逐篇確認氧化還原型態、強度或產品。不可將 ubiquinol 或內源性濃度視為相同用藥。"
+        )
+    if pmids & {"30157357", "41509099"}:
+        warnings.append(
+            "CoQ10 與 L-carnitine 的合用對照不等於協同作用。兩個研究的製劑、終點與分析人數不同，不能推算個人療效或換算劑量。"
         )
     if "18487480" in pmids:
         warnings.append(
@@ -928,12 +935,21 @@ def trial_sources(
     papers = set(data["research"])
     if stops := data.get("label_stops"):
         warnings[:0] = [item["reason"] for item in stops]
-        stop = stops[0]
-        yield (
-            "TFDA · " + stop["permit"] + " · 第 " + "、".join(stop["sections"]) + " 節",
-            "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
-            stop["source_sha256"],
-        )
+        emitted = set()
+        for stop in stops:
+            key = (stop["permit"], tuple(stop["sections"]), stop["source_sha256"])
+            if key in emitted:
+                continue
+            emitted.add(key)
+            yield (
+                "TFDA · "
+                + stop["permit"]
+                + " · 第 "
+                + "、".join(stop["sections"])
+                + " 節",
+                "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
+                stop["source_sha256"],
+            )
     if "23781325" in papers:
         warnings.append(
             "血糖條件未解。高胰島素不等同高血糖，不能把鉗夾輸注率換算為胰島素劑量。"
@@ -992,7 +1008,10 @@ def trial_sources(
         warnings.append(
             "酒精分組依問卷，測量的是 etretinate。觀察關聯不能提供安全飲酒量或推定妊娠安全。"
         )
-        if not data.get("label_stops"):
+        if not any(
+            stop["permit"] == "衛署藥輸字第022118號"
+            for stop in data.get("label_stops", [])
+        ):
             yield (
                 "TFDA · 衛署藥輸字第022118號 · 第 7 節",
                 "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022118號",

@@ -42,6 +42,29 @@ ACITRETIN_TW: Record = {
 }
 
 
+UBIDECARENONE_TW: Record = {
+    "status": "contraindicated",
+    "jurisdiction": "TW",
+    "code": "AC40042100",
+    "permit": "衛署藥製字第040042號",
+    "form": "糖衣錠",
+    "strength": "10 mg",
+    "sections": ["4"],
+    "section_sha256": {
+        "4": "5d3eacd1e858a603253ae3e20f4e774ffbd0e7b6dd4c9a038f7bfd58b88d70c5",
+        "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+    },
+    "observed": "2027-01-01T15:33:13.811954+00:00",
+    "source_sha256": "36fe895e4ff9ffdb4fd83e20c9d3bb7b6ebd2e286b455ff14fdaef36288af3e5",
+    "approved_label_version": None,
+    "printed_version": "NEQ-PI-J200708-v02",
+    "clinical_transfer": False,
+    "pair": ["coenzyme q10", "warfarin"],
+    "partner_scope": "ingredient",
+    "reason": "台灣 AC40042100（衛署藥製字第040042號）10 mg 糖衣錠仿單第 4 節禁忌列服用 warfarin 者不宜使用。第 7 節無資訊，不能據此或由調劑後的試驗解除禁忌。",
+}
+
+
 def acitretin_stops(
     query: str, partner: str, filters: DDIFilters, claims: list[Record], papers: Record
 ) -> list[Record]:
@@ -481,8 +504,10 @@ class DDIGraph:
         statin_table: StatinTable | None = None,
         trial_reviews: dict[tuple[str, ...], list[Record]] | None = None,
         trial_sha256: str | None = None,
+        include_ubidecarenone_stop: bool = False,
     ):
         self.snapshot = snapshot
+        self.include_ubidecarenone_stop = include_ubidecarenone_stop
         self.statin_table = statin_table
         self.trial_reviews = trial_reviews or {}
         self.trial_sha256 = trial_sha256
@@ -1039,6 +1064,14 @@ class DDIGraph:
         case_reports = []
         relevant = claims if partner and filters.system == "drug" else page["claims"]
         stops = acitretin_stops(q, partner, filters, relevant, self.reports["research"])
+        if self.include_ubidecarenone_stop:
+            pair = UBIDECARENONE_TW["pair"]
+            if filters.system == "drug" and not filters.role:
+                applies = q in pair and (not partner or partner in pair)
+            else:
+                applies = any(sorted(c["pair"]) == pair for c in relevant)
+            if applies:
+                stops.append(deepcopy(UBIDECARENONE_TW))
         for claim in relevant:
             for report in self.cases.get(claim["id"], []):
                 if filters.system != "doi" or report["doi"].casefold() == q:

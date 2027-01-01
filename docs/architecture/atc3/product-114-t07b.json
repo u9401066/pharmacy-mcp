@@ -1,0 +1,56 @@
+{
+  "patch_sha256": "cd32757afdc8607eee6320bb2e66d00b693724ba7bb2085ede50f4723f987098",
+  "snapshot": "90c31630050b6c444cf3be62866c4c9b22ca4e0e6a9f080de8cd092e90dcc9e7",
+  "records": {
+    "A16A-1": {
+      "name": "CARNITINE L-",
+      "code": "VC00006100",
+      "ingredient": "CARNITINE L- 1 GM",
+      "form": "咀嚼錠",
+      "identity": "review",
+      "permit": "衛署罕藥輸字第000006號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A16A-1",
+        "code": "VC00006100",
+        "permit": "衛署罕藥輸字第000006號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000006號",
+        "observed": "2027-01-01T03:46:28.056270+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "5d5dfcf4b07c64a6feeb4175329c68233ca6e3c7f9edaaf46d385e1c284bd42b"
+      }
+    },
+    "C01E-1": {
+      "name": "UBIDECARENONE",
+      "code": "AC40042100",
+      "ingredient": "UBIDECARENONE 10 MG",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第040042號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040042號",
+          "sha256": "36fe895e4ff9ffdb4fd83e20c9d3bb7b6ebd2e286b455ff14fdaef36288af3e5",
+          "observed": "2027-01-01T15:33:13.811954+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC040042%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "43e7a75e2ba8cc5a893c7be28aa2990d5ba5c8066ca005c9ef14de0cabb2c8da",
+            "3": "a9383cfc88e6a17e6e8cfaae577cf24d0a875e468d7d4094dbab5b844da06363",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "d95a099979b7a344966f21fe186573689f278b23217b5cbf0393898a5e57e62d"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}
