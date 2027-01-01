@@ -1,0 +1,307 @@
+{
+  "scope": "two_partner_follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "s82-preflight.json": "a0813568a5535a7fe93ec56a3252c620e2b928d3a02cfcf3b07810af258c7434",
+    "triage-114-s80b.json": "0215bea2603aeeac7eb0d961456d7bdc994b9525eb762f40fc6750e64e0581ca",
+    "triage-114-s82b.json": "1a4221fc7394671770d890251f769fec4c347d4c75fe4196002bca43a4022b98",
+    "s83-artifacts.json": "8b8e7a8eb624998fb3c6020fcd2b8e6ec5b41f1b9ccae5a5905c62009db191c2",
+    "s83-arms.json": "2da6b6a025f94af9ec205ee8e4ea6829308fef1eb49ecb56c1a8c8f7717788a6"
+  },
+  "records": {
+    "ACITRETIN": {
+      "seats": [
+        "D05B-1"
+      ],
+      "before": 2,
+      "after": 0,
+      "papers": {
+        "27455955": {
+          "searches": [
+            "s82-acit"
+          ],
+          "abstract_sha256": "0167301118b61f92677edc077018f4beb1a2910cf2f51da4a308904866173fd8",
+          "captures": [
+            {
+              "file": "s82-full-27455955.json",
+              "sha256": "96b819a858df4d70e5d4f5168b02c51a954930f341e5adb984c962ca65542b06",
+              "state": "preview",
+              "pmc": "PMC4960797"
+            }
+          ],
+          "artifact_recovered": false,
+          "arm_candidate": false
+        },
+        "41080965": {
+          "searches": [
+            "s82-acit"
+          ],
+          "abstract_sha256": "a746e332998af2c665ee9f7816aabfcdaeb2b2108b628161ea4346d14040c774",
+          "captures": [
+            {
+              "file": "s82-full-41080965.json",
+              "sha256": "fc7dc37e72c7790184c064a3c66773825a5f87e0b085641b8c2166df5c4c724c",
+              "state": "preview",
+              "pmc": "PMC12511042"
+            }
+          ],
+          "artifact_recovered": true,
+          "arm_candidate": false
+        },
+        "18410408": {
+          "searches": [
+            "s82-acit"
+          ],
+          "abstract_sha256": "ef5c5eaf037fbc4ab6aef1f809ca87b8fafc98619c874a169eb4f3a593565683",
+          "captures": [
+            {
+              "file": "s82-full-18410408.json",
+              "sha256": "1e2b705050da67a55e5f67cd4f468544393a439b90da533d1403b3b29711999c",
+              "state": "notice",
+              "pmc": null
+            }
+          ],
+          "artifact_recovered": false,
+          "arm_candidate": false
+        }
+      },
+      "basis": "韓國先導研究 60 人隨機，45 人完成。另一試驗 345 人隨機，305 人完成。另篇 18410408 報告 PASI 75 為 10/22、6/20 與 8/18，報兩 etanercept 組相較 acitretin 的 P=0.001。未取得可核對檢定的原文，這篇不計。",
+      "next_step": "查原表、分析集與 P 值適用範圍，區別兩項 etanercept 試驗。"
+    },
+    "BISACODYL": {
+      "seats": [
+        "A06A-3"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "39438126": {
+          "searches": [
+            "s82-bis2"
+          ],
+          "abstract_sha256": "f2f5be76c494144bd8910db572f817a1d6c317a922d1d24a2746f246146d7f4e",
+          "captures": [
+            {
+              "file": "s83-full-39438126.json",
+              "sha256": "9a801282a71c5ae33cced32d53451690618306d80f4567c3c83bab1ba3cc3205",
+              "state": "preview",
+              "pmc": "PMC11671975"
+            }
+          ],
+          "artifact_recovered": false,
+          "arm_candidate": false
+        }
+      },
+      "basis": "第二部分是 bisacodyl 與 hyoscine 的交叉比較，第一部分的 macrogol 為另一次激發。",
+      "next_step": "查同時使用與單用的腸道動力對照。"
+    },
+    "CISATRACURIUM BESYLATE": {
+      "seats": [
+        "M03A-2"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "10680107": {
+          "searches": [
+            "s82-cis"
+          ],
+          "abstract_sha256": "a3f602747786a29f49d84ffb35b664cac58c263224b6c5c8f4ff2be0deba8b9a",
+          "captures": [],
+          "artifact_recovered": false,
+          "arm_candidate": false
+        }
+      },
+      "basis": "兩種麻醉維持條件曾建檔。Succinylcholine 是共同前處理，未見可隔離作用的對照。",
+      "next_step": "追相同維持條件下有無前處理，並確認肌鬆劑鹽型。"
+    },
+    "DENOSUMAB": {
+      "seats": [
+        "M05B-1"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "32333877": {
+          "searches": [
+            "s82-den"
+          ],
+          "abstract_sha256": "7792ed894ae9bae9cce1a7c2dc31db7dd7a741c0f8912c00f0294dd7c4b9a5b5",
+          "captures": [
+            {
+              "file": "s83-full-32333877.json",
+              "sha256": "5ab99ef0ea80215c70c01a4d5b95d0986040c005726963316650ce5ebdb0abdf",
+              "state": "notice",
+              "pmc": null
+            }
+          ],
+          "artifact_recovered": false,
+          "arm_candidate": true
+        }
+      },
+      "basis": "DENOCINA 摘要方法合用組 14，結果分派 15 且退出 1。首要終點比較安慰劑，缺單用 cinacalcet 組，全文回應只有權限通知。",
+      "next_step": "按 NCT03027557 核實隨機與分析人數分母和合用對單用差值。"
+    },
+    "DYPHYLLINE": {
+      "seats": [
+        "R03D-3"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "14522037": {
+          "searches": [
+            "s82-dyp-ok"
+          ],
+          "abstract_sha256": "ae609c2bd1924c2f28820af546337a6d7501ce6014eced8ebf1519e1e64469dc",
+          "captures": [],
+          "artifact_recovered": false,
+          "arm_candidate": false
+        }
+      },
+      "basis": "與 theophylline 和 caffeine 同列色譜分析，不能確認人體聯用。首次檢索無法辨認 diprofillina，已另用兩種拼法。",
+      "next_step": "優先找人體交叉試驗與腎清除率。"
+    },
+    "ESCITALOPRAM (AS OXALATE)": {
+      "seats": [
+        "N06A-2"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "18458207": {
+          "searches": [
+            "s82-esc"
+          ],
+          "abstract_sha256": "aedf3f271609fde0c9351d08fc002b813d4bae7df3b2ece1a9d59aed3d17d7ae",
+          "captures": [],
+          "artifact_recovered": false,
+          "arm_candidate": true
+        }
+      },
+      "basis": "摘要研究目的列 oxalate，治療段另拼 oxolate。共同背景使用 escitalopram，再加 eszopiclone 或安慰劑。",
+      "next_step": "回查製劑與獨立 eszopiclone 組，不能以共同背景證成交互作用。"
+    },
+    "ESTAZOLAM": {
+      "seats": [
+        "N05C-2"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "39182049": {
+          "searches": [
+            "s82-est"
+          ],
+          "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1",
+          "captures": [
+            {
+              "file": "s83-full-39182049.json",
+              "sha256": "bc35ec545061c634f4a93b5eff6e69f0ca7524ac494a0ece2eb4cc86ebefd540",
+              "state": "preview",
+              "pmc": "PMC11344320"
+            }
+          ],
+          "artifact_recovered": true,
+          "arm_candidate": true
+        },
+        "39972371": {
+          "searches": [
+            "s82-est"
+          ],
+          "abstract_sha256": "64163a68e9a2704cccd0d71692ae20a66b5d7db27d111f9caf823477af890578",
+          "captures": [
+            {
+              "file": "s83-full-39972371.json",
+              "sha256": "91c50c8b0b32916276f09893cf6f771cea6762c3b8d98dbc3a794d530b81c636",
+              "state": "preview",
+              "pmc": "PMC11837291"
+            }
+          ],
+          "artifact_recovered": true,
+          "arm_candidate": true
+        },
+        "39912572": {
+          "searches": [
+            "s82-est"
+          ],
+          "abstract_sha256": "0828a5b1e46ba339e59c7beca807ab94840824926d429d95017005c4171ca17f",
+          "captures": [],
+          "artifact_recovered": false,
+          "arm_candidate": true
+        }
+      },
+      "basis": "三篇均涉 remimazolam。前兩份取得完整回應，胃腸腹腔鏡手術四組各 46 人，膽囊切除四組各 35 人。另有婦科試驗，分開終點和分母。39182049 摘要的靜注句同列兩藥，但 PMC11344320 方法段明載睡前口服 estazolam，保留給藥途徑差異。",
+      "next_step": "核實註冊與招募期是否重疊，分開術後疼痛、胃腸恢復及痛覺過敏，最多計同一位夥伴。"
+    },
+    "HUMAN ALBUMIN": {
+      "seats": [
+        "B05A-1"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "10347109": {
+          "searches": [
+            "s82-alb"
+          ],
+          "abstract_sha256": "bef689d490cdb450455b5b0e253e1f4a806763f292fbe6909f5494bdd32c4db6",
+          "captures": [
+            {
+              "file": "s83-full-10347109.json",
+              "sha256": "5e6cde3f5aa96bbaa94da89e8465719ba8bc26ebd76afdd7f3bd76a74b042b18",
+              "state": "unavailable",
+              "pmc": null
+            }
+          ],
+          "artifact_recovered": false,
+          "arm_candidate": false
+        }
+      },
+      "basis": "兩組皆補充相同量人血白蛋白，5 人和 8 人的其他藥物同時改變。",
+      "next_step": "找升壓藥固定、白蛋白有無不同的對照。"
+    },
+    "THIAMINE": {
+      "seats": [
+        "A11D-1"
+      ],
+      "before": 2,
+      "after": 2,
+      "papers": {
+        "35484175": {
+          "searches": [
+            "s82-thia"
+          ],
+          "abstract_sha256": "d7b7822cafa86b4b91825cc7633c278853ab68db8ff4bcb623425c4b318b5d1e",
+          "captures": [
+            {
+              "file": "s48-full-35484175.json",
+              "sha256": "7ef5527cf385670795e210ac21e3ab902646a75ffa78577f7ab7cc9c350af9f3",
+              "state": "preview",
+              "pmc": "PMC9051209"
+            }
+          ],
+          "artifact_recovered": false,
+          "arm_candidate": true
+        }
+      },
+      "basis": "摘要表面為 thiamine 與 magnesium sulfate 三組，PMC9051209 方法段為 Pabrinex 複合維生素。不能把乳酸或戒斷症狀變化歸於單一維生素。",
+      "next_step": "另尋單一 thiamine 製劑，保留鎂缺乏和其他維生素變因。"
+    }
+  },
+  "exception": {
+    "pmid": "42164973",
+    "abstract_sha256": "b37b48c57e48600b3f397489eff1d891f58505b14374eca5dd82b75cc38ac8ce",
+    "captures": [
+      {
+        "file": "s83-full-42164973.json",
+        "sha256": "40b57e15fc2a22f2463c315430be14de80ed20c1da29272f0b806140c8d0e760",
+        "state": "preview",
+        "pmc": "PMC13186279"
+      }
+    ],
+    "reason": "PubMed 同列病例與臨床試驗，摘要為雙盲隨機左右側研究。原文回應末端截斷。",
+    "next_step": "核對分類與原刊後再決定研究設計，程序疼痛不能當作交互作用。"
+  }
+}

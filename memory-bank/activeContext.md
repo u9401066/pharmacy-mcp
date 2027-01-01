@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s83
+
+[九席回查](../docs/atc3.md#s83)保留 39182049 途徑差異。沿用 s82b 的圖譜、進度及 sweep。優先核讀 s47-pred-acet 與 s48-chl-clinical 及 s82-est。11054327 摘要的分母問題未解，勿按加總替代來源。
+
 ## 2027-01-01 s82b
 
 [進度 297/459](../docs/atc3.md#s82b)，距 414 差 117。接續 s82b 的 sweep、status、triage、product 和本機 .cache/atc3/s82bresult.json、s82baudit.json。六個名稱差一位，九個差兩位。先追 39972371、39182049 分組與共用樣本，保留 42164973 分類衝突。

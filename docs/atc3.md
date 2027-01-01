@@ -2671,3 +2671,21 @@ python scripts/atc3_reading_review.py "$d/triage-114-s80b.json" --cache .cache/a
 - [12814339](https://pubmed.ncbi.nlm.nih.gov/12814339/) 只追加 calcipotriol。另兩組操作疼痛比較（17286630、18281786）同樣回傳 `add_on_only`。三者均不計分。42164973 的摘要稱隨機試驗，PubMed 另標病例報告，暫不收錄。
 
 用 `python scripts/atc3_product_evidence.py lookup-many BC22118100 AC19616321 AC49670343` 查[途徑對照](architecture/atc3/product-114-s82b-review.json)。膠囊第 1 節同列兩個含量，三篇摘要均未確認 acitretin 途徑。軟膏第 1 節列每克相當於 betamethasone 0.5 mg，第 7 節尚無資訊。Tazarotene 舊口服試驗仍標記途徑不符。用 `study-delta --batch s82b` 查五個代表品項。沒有新增核准版次或同條件驗算依據。
+
+## s83
+
+當夥伴名稱尚未進入詞表，仍能從摘要的聯用、分組或單方對照描述安排核讀。依 [s82b 跨批清單](architecture/atc3/sweep-114-s82b.json)先核對 2,855 次搜尋的檔案指紋、出版狀態與固定名單，略過版本衝突和待查出版警示。保留完整名稱及已列的鹽型拼法。每個 PMID 只列一次，各席分開保存命中詞和既有夥伴。只憑文字線索可能讀到共同背景治療、複方或不同試驗組。
+
+[192 篇候選](architecture/atc3/s83-arms.json)有 49 個成分名稱。按成分與 PMID 分，150 筆尚無同一組閱讀線索，45 筆已有線索，3 筆有已收錄夥伴。同篇可有其他對照，不能據此認定整篇已讀。候選均不加分。重播需要本機 PubMed Search MCP 收件，以下指令只讀取快取。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_control_arms.py "$d/progress-114-s82b.json" "$d/sweep-114-s82b.json" "$d/s82b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json"
+python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s82b.json" --existing "$d/s83-artifacts.json"
+```
+
+[九席回查](architecture/atc3/s83-nine.json)以 s80b 時差兩位的名單為準。Acitretin 達標已計入 s82b，另八席仍缺兩位。本輪增加 azelaic acid 到差兩位的清單。原始收件僅在本機，另有[三份截斷預覽的完整回應核對](architecture/atc3/s83-artifacts.json)。
+
+- [PMC9051209](https://pmc.ncbi.nlm.nih.gov/articles/PMC9051209/) 的實際介入為 Pabrinex 綜合維生素。不能將試驗結果歸給單方 thiamine。
+- [PMC11344320](https://pmc.ncbi.nlm.nih.gov/articles/PMC11344320/) 方法段的 estazolam 為睡前口服，摘要的靜注句同列兩藥。保留差異，勿套用於其他術式。[PMC11837291](https://pmc.ncbi.nlm.nih.gov/articles/PMC11837291/) 與 [39912572](https://pubmed.ncbi.nlm.nih.gov/39912572/) 另分膽囊切除和婦科手術。三篇最多同一位 remimazolam 夥伴。
+- [11054327](https://pubmed.ncbi.nlm.nih.gov/11054327/) 提到視力改善至少兩行的總數 16/26，但分組為 4/8、6/9 和 8/9。分子合計 18，保留原數字。待追原表、隨訪時間和另一項急慢性混合研究，不以加總覆蓋原文。

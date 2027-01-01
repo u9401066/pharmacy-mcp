@@ -124,7 +124,7 @@ def diff(previous, current):
     }
 
 
-def report(patch, sweep, status, cache, extra=()):
+def archive(patch, sweep, status, cache, extra=()):
     frozen, evidence, names = M["verified_cohort"](patch)
     queue = M["read"](sweep)
     scan = M["read"](status)
@@ -151,9 +151,22 @@ def report(patch, sweep, status, cache, extra=()):
         for r in queue["candidates"]
         for n, partners in r["pairs"].items()
     }
-    rows = screen(
-        evidence, names, articles, sources, set(conflicts) | set(scan["pending"]), prior
+    return (
+        frozen,
+        evidence,
+        names,
+        articles,
+        sources,
+        set(conflicts) | set(scan["pending"]),
+        prior,
     )
+
+
+def report(patch, sweep, status, cache, extra=()):
+    frozen, evidence, names, articles, sources, omit, prior = archive(
+        patch, sweep, status, cache, extra
+    )
+    rows = screen(evidence, names, articles, sources, omit, prior)
     seen = {n for _, n in prior}
     index = {}
     for pid, row in rows.items():

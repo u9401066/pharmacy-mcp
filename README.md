@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Find trial arms before identifying the partner](docs/atc3.md#s83). Review 192 candidate papers by PMID across 49 names. A three-arm trial can still involve a multivitamin or a shared background treatment.
+
 Compare `acitretin` and `etanercept` with [both monotherapies](docs/atc3.md#s82b). Check the different dosing schedules before interpreting week 24. Switch the partner to `calcipotriol` for an add-on trial excluded from coverage.
 
 [Replay follow-up](docs/atc3.md#s81) for 11 new leads and seven ingredients missing one partner. The two oxybutynin trials during intravesical BCG treatment used different symptom assessments. Keep the results separate.

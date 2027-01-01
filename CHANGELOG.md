@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Find multi-arm trials before the partner is known](docs/atc3.md#s83). Bind reading leads to abstract versions, recover three archived reports, and revisit the nine previous two-partner gaps without changing credit.
+
 - [Trace seven primary reports and distinguish changes in dose, strength and schedule](docs/atc3.md#s82b). Two more representatives reach three partners. Exclude three add-on comparisons from coverage. Evidence 2027.1.1.45.
 
 - [Replay changed leads and one-partner gaps](docs/atc3.md#s81) against PubMed receipts. Keep the two BCG symptom reports separate. Retain access notices and a numerical discrepancy without awarding credit.

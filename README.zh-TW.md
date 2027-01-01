@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[先從試驗分組找線索](docs/atc3.md#s83)，不知道夥伴名稱也可從 49 個名稱查 192 篇候選。需另核對複方與共同背景治療。
+
 查 `acitretin` 與 `etanercept` 的[兩個單方對照](docs/atc3.md#s82b)。先核對前 12 週的劑量差異，再判讀第 24 週反應。夥伴改為 `calcipotriol` 可見不計分的加藥研究。
 
 [重播 11 筆新增線索與 7 成分追查](docs/atc3.md#s81)。膀胱灌注 BCG 期間使用 oxybutynin 的兩篇試驗，評估時點和量表有別，保留差異。
