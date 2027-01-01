@@ -1,0 +1,322 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s78b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s78-ergot": {
+      "query": "(\"ergonovine maleate\"[tiab] OR \"ergometrine maleate\"[tiab] OR \"methylergometrine maleate\"[tiab] OR \"methylergonovine maleate\"[tiab]) AND (oxytocin[tiab] OR misoprostol[tiab] OR combination[tiab] OR interaction*[tiab] OR inhibit*[tiab] OR nitroglycerin[tiab] OR diltiazem[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "3626009",
+        "4539815",
+        "6805376",
+        "3342484",
+        "9027563",
+        "3126638",
+        "30197543",
+        "18333937",
+        "28858300",
+        "26449959",
+        "23990209",
+        "12738151",
+        "22368688",
+        "8626957",
+        "39326051",
+        "29609031",
+        "25166464",
+        "8294686",
+        "35332736",
+        "39057637",
+        "32904472",
+        "18441726",
+        "3575873",
+        "2824892",
+        "10998889",
+        "15072404",
+        "3817369",
+        "7395887",
+        "6401366",
+        "34574072",
+        "11531635",
+        "20124553",
+        "2486803",
+        "2499280",
+        "1888691",
+        "20847502",
+        "1033698",
+        "7540566",
+        "850135",
+        "644121",
+        "7282514",
+        "12317332",
+        "6810684",
+        "9074219",
+        "3944386",
+        "42597093",
+        "7161567",
+        "910712",
+        "23157090",
+        "7359366"
+      ],
+      "total": 84,
+      "warnings": []
+    },
+    "s78-oxy-pge": {
+      "query": "(dinoprostone[tiab] OR prostaglandin-E2[tiab] OR PGE2[tiab]) AND oxytocin[tiab] AND (simultaneous[tiab] OR concurrent[tiab] OR concomitant[tiab] OR potentiation[tiab] OR synergism[tiab] OR combined[ti]) AND (labor[tiab] OR labour[tiab] OR uterine[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "11810086",
+        "36244686",
+        "15229013",
+        "30747025",
+        "11349180",
+        "19384121",
+        "14749647",
+        "17506788",
+        "4805874",
+        "619633",
+        "6557966",
+        "26008661",
+        "3481642",
+        "9662319",
+        "24971103",
+        "21160192",
+        "557289",
+        "12814527",
+        "34027782",
+        "11004355",
+        "25082072",
+        "6660930",
+        "18504380",
+        "41827427",
+        "4781520",
+        "4805888",
+        "42406635",
+        "2509692",
+        "41268240",
+        "42183405",
+        "23065048",
+        "1366313",
+        "17239883",
+        "7405965",
+        "386426",
+        "687542"
+      ],
+      "total": 36,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "910712": {
+      "pmid": "910712",
+      "title": "Provocation of coronary spasm with ergonovine maleate. New test with results in 57 patients undergoing coronary arteriography.",
+      "year": "1977",
+      "doi": "10.1016/0002-9149(77)90060-1",
+      "abstract_sha256": "cbcaadb76e98c3ec4c0a5cbb6253db7f574a5fae5ff1308917c7d386735747b5"
+    },
+    "1033698": {
+      "pmid": "1033698",
+      "title": "Postpartum hypertension and convulsion after oxytocic drugs.",
+      "year": "1976",
+      "doi": "10.1213/00000539-197611000-00014",
+      "abstract_sha256": "4767e91087072de4d9d610494520d40e3b0edc600dc3e22e48d67bb80adb0f25"
+    },
+    "17506788": {
+      "pmid": "17506788",
+      "title": "Concurrent oxytocin with dinoprostone pessary versus dinoprostone pessary in labour induction of nulliparas with an unfavourable cervix: a randomised placebo-controlled trial.",
+      "year": "2007",
+      "doi": "10.1111/j.1471-0528.2007.01384.x",
+      "abstract_sha256": "523ee3aec0072f02dbf83fcbb9b302d7be1e45c511dda3a8ab7d1c7cb3e78eb7"
+    },
+    "11810086": {
+      "pmid": "11810086",
+      "title": "Randomized trial of concurrent oxytocin with a sustained-release dinoprostone vaginal insert for labor induction at term.",
+      "year": "2002",
+      "doi": "10.1067/mob.2002.118309",
+      "abstract_sha256": "7917dd7c92138f49866538cd9eb7a9b20f285d1c4e7b3364f0c90ed8b97de2fe"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ergonovine maleate",
+        "nitroglycerin"
+      ],
+      "searches": [
+        "s78-ergot"
+      ],
+      "findings": [
+        {
+          "pmid": "910712",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "sublingual reversal of provoked coronary spasm",
+          "direction": "reported",
+          "observation": "57 人接受誘發試驗，13 人出現攣縮，作者報告舌下 nitroglycerin 可逆轉。",
+          "pathways": [],
+          "measurements": {
+            "n": 57.0,
+            "provoked": 13.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "個案不能釐清 26449959 的出血方向。",
+        "next_step": "核對原表、組別與輸液輸血紀錄，另查個案給藥時序和其他原因。",
+        "scope": "signal"
+      },
+      "pair": [
+        "methylergonovine maleate",
+        "oxytocin"
+      ],
+      "searches": [
+        "s78-ergot"
+      ],
+      "findings": [
+        {
+          "pmid": "1033698",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "acute hypertension after intravenous bolus",
+          "direction": "reported",
+          "observation": "一名產婦合併靜脈推注後急性高血壓、腦水腫和抽搐。",
+          "pathways": [],
+          "measurements": {
+            "n": 1.0,
+            "age": 18.0,
+            "oxytocin_units": 10.0,
+            "methylergonovine_mg": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "製劑、胎膜狀態、對照與觀察窗不同。",
+        "next_step": "取得試驗製劑、輸注單位、移除時點及過度刺激定義，另核對台灣核准版本。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "11810086": "緩釋製劑改變給藥時點，平均至分娩時間較短。",
+          "17506788": "胎膜完整者加用 oxytocin，24 小時陰道分娩未達顯著，重複用藥減少。"
+        },
+        "variables": [
+          "formulation",
+          "membranes",
+          "comparator",
+          "timing",
+          "delivery_endpoint"
+        ],
+        "uncertainty": "另有 19384121 的胎膜早破族群。時序與加藥試驗不能互代。未釐清過度刺激和製劑差異，不推定合用安全。"
+      },
+      "pair": [
+        "dinoprostone",
+        "oxytocin"
+      ],
+      "searches": [
+        "s78-oxy-pge"
+      ],
+      "findings": [
+        {
+          "pmid": "17506788",
+          "design": "randomized_trial",
+          "relation": "different_regimen",
+          "endpoint": "vaginal delivery within 24 hours and repeat dinoprostone with intact membranes",
+          "direction": "mixed",
+          "observation": "兩組均用 3 mg 陰道製劑。合用 oxytocin 對照生理食鹽水，24 小時內陰道分娩 48.6% 對 35.9%（P=0.07），重複給 dinoprostone 37.1% 對 61.2%（P=0.001）。",
+          "pathways": [],
+          "measurements": {
+            "dinoprostone_mg": 3.0,
+            "combined_pct": 48.6,
+            "control_pct": 35.9,
+            "delivery_p": 0.07,
+            "repeat_p": 0.001
+          }
+        },
+        {
+          "pmid": "11810086",
+          "design": "randomized_trial",
+          "relation": "different_regimen",
+          "endpoint": "time from sustained-release insert placement to delivery by oxytocin timing",
+          "direction": "decreased",
+          "observation": "立即組與移除緩釋製劑後 30 分鐘才給組平均 972 和 1516 分鐘，差 544 分鐘（P=0.001）。24 小時內分娩 90% 對 53%。",
+          "pathways": [],
+          "measurements": {
+            "n": 71.0,
+            "immediate": 34.0,
+            "delayed": 37.0,
+            "immediate_min": 972.0,
+            "delayed_min": 1516.0,
+            "difference_min": 544.0,
+            "after_removal_min": 30.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ergonovine maleate",
+        "nitroglycerin"
+      ],
+      "pmid": "910712",
+      "endpoint": "sublingual reversal of provoked coronary spasm",
+      "locator": "abstract",
+      "source_sha256": "cbcaadb76e98c3ec4c0a5cbb6253db7f574a5fae5ff1308917c7d386735747b5",
+      "index_drug": "ergonovine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "靜息心絞痛等接受冠脈攝影者。",
+      "limits": "摘要未報告逆轉人數、劑量或時間，不能視為全部成功。"
+    },
+    {
+      "pair": [
+        "methylergonovine maleate",
+        "oxytocin"
+      ],
+      "pmid": "1033698",
+      "endpoint": "acute hypertension after intravenous bolus",
+      "locator": "abstract",
+      "source_sha256": "4767e91087072de4d9d610494520d40e3b0edc600dc3e22e48d67bb80adb0f25",
+      "index_drug": "methylergonovine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "18 歲初產婦，oxytocin 10 units 合併 methylergonovine maleate 0.2 mg。",
+      "limits": "個案無對照，不能判定歸因、發生率或用來解決另一篇的出血方向。"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "oxytocin"
+      ],
+      "pmid": "17506788",
+      "endpoint": "vaginal delivery within 24 hours and repeat dinoprostone with intact membranes",
+      "locator": "abstract",
+      "source_sha256": "523ee3aec0072f02dbf83fcbb9b302d7be1e45c511dda3a8ab7d1c7cb3e78eb7",
+      "index_drug": "dinoprostone",
+      "measured_entity": "physiologic_response",
+      "population": "足月胎膜完整初產婦，Bishop ≤6，雙盲隨機，六小時後停止輸注重新評估。",
+      "limits": "摘要速率單位不明，未換算。不能和胎膜早破試驗合併，不能推定安全。"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "oxytocin"
+      ],
+      "pmid": "11810086",
+      "endpoint": "time from sustained-release insert placement to delivery by oxytocin timing",
+      "locator": "abstract",
+      "source_sha256": "7917dd7c92138f49866538cd9eb7a9b20f285d1c4e7b3364f0c90ed8b97de2fe",
+      "index_drug": "dinoprostone",
+      "measured_entity": "physiologic_response",
+      "population": "單胎至少 36 週、胎膜完整、無既往子宮疤痕。隨機比較兩種時序。",
+      "limits": "兩組均有給藥。保留摘要對 544 分鐘的句法疑義，依兩均數記為差值。緩釋插入劑不能套用台灣陰道錠。"
+    }
+  ]
+}

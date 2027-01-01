@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace ten original reports](docs/atc3.md#s78b) on uterotonics and coronary challenge. Preserve two unresolved oxytocin comparisons and a Taiwan ingredient discrepancy. Evidence 2027.1.1.43.
+
 - [Recover 61 TFDA responses](docs/atc3.md#s77) for 56 products. Preserve timeouts and distinguish downloaded, quarantined and manually compared material in product lookups.
 
 - [Separate two unresolved growth hormone questions](docs/atc3.md#s76b) across six original reports. Link the Taiwan Actrapid insert to a class warning and preserve the glucose clamp discrepancy. Evidence 2027.1.1.42.

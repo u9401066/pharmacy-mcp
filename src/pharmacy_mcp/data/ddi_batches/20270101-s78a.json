@@ -1,0 +1,428 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s78a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s78-ergot": {
+      "query": "(\"ergonovine maleate\"[tiab] OR \"ergometrine maleate\"[tiab] OR \"methylergometrine maleate\"[tiab] OR \"methylergonovine maleate\"[tiab]) AND (oxytocin[tiab] OR misoprostol[tiab] OR combination[tiab] OR interaction*[tiab] OR inhibit*[tiab] OR nitroglycerin[tiab] OR diltiazem[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "3626009",
+        "4539815",
+        "6805376",
+        "3342484",
+        "9027563",
+        "3126638",
+        "30197543",
+        "18333937",
+        "28858300",
+        "26449959",
+        "23990209",
+        "12738151",
+        "22368688",
+        "8626957",
+        "39326051",
+        "29609031",
+        "25166464",
+        "8294686",
+        "35332736",
+        "39057637",
+        "32904472",
+        "18441726",
+        "3575873",
+        "2824892",
+        "10998889",
+        "15072404",
+        "3817369",
+        "7395887",
+        "6401366",
+        "34574072",
+        "11531635",
+        "20124553",
+        "2486803",
+        "2499280",
+        "1888691",
+        "20847502",
+        "1033698",
+        "7540566",
+        "850135",
+        "644121",
+        "7282514",
+        "12317332",
+        "6810684",
+        "9074219",
+        "3944386",
+        "42597093",
+        "7161567",
+        "910712",
+        "23157090",
+        "7359366"
+      ],
+      "total": 84,
+      "warnings": []
+    },
+    "s78-oxy-pge": {
+      "query": "(dinoprostone[tiab] OR prostaglandin-E2[tiab] OR PGE2[tiab]) AND oxytocin[tiab] AND (simultaneous[tiab] OR concurrent[tiab] OR concomitant[tiab] OR potentiation[tiab] OR synergism[tiab] OR combined[ti]) AND (labor[tiab] OR labour[tiab] OR uterine[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 50,
+      "pmids": [
+        "11810086",
+        "36244686",
+        "15229013",
+        "30747025",
+        "11349180",
+        "19384121",
+        "14749647",
+        "17506788",
+        "4805874",
+        "619633",
+        "6557966",
+        "26008661",
+        "3481642",
+        "9662319",
+        "24971103",
+        "21160192",
+        "557289",
+        "12814527",
+        "34027782",
+        "11004355",
+        "25082072",
+        "6660930",
+        "18504380",
+        "41827427",
+        "4781520",
+        "4805888",
+        "42406635",
+        "2509692",
+        "41268240",
+        "42183405",
+        "23065048",
+        "1366313",
+        "17239883",
+        "7405965",
+        "386426",
+        "687542"
+      ],
+      "total": 36,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3126638": {
+      "pmid": "3126638",
+      "title": "Nitroglycerin oral spray: evaluation of its coronary artery dilative action by quantitative angiography.",
+      "year": "1988",
+      "doi": "10.1016/0002-9149(88)90081-1",
+      "abstract_sha256": "5781af94e40303f30797010219275fb1a6f96d620735f2381a083af6b197899d"
+    },
+    "1888691": {
+      "pmid": "1888691",
+      "title": "Magnesium content of erythrocytes in patients with vasospastic angina.",
+      "year": "1991",
+      "doi": "10.1007/BF03029740",
+      "abstract_sha256": "2df73cdf5e9759aff3aaefefa7df4fd5f56956156be5ccf776e883f63deea441"
+    },
+    "3626009": {
+      "pmid": "3626009",
+      "title": "Thromboxane A2 as an enhancing factor of coronary vasospasticity in variant angina.",
+      "year": "1987",
+      "doi": "10.1253/jcj.51.495",
+      "abstract_sha256": "aaac4eee39a400759874b326e396519502d66d53e81627c3a12b19f717174d32"
+    },
+    "18333937": {
+      "pmid": "18333937",
+      "title": "Oxytocin-ergometrine co-administration does not reduce blood loss at caesarean delivery for labour arrest.",
+      "year": "2008",
+      "doi": "10.1111/j.1471-0528.2007.01658.x",
+      "abstract_sha256": "8fd6e0a1165ad865065eeacfac0ee0c428d8005e364d3b3c390109291434e03b"
+    },
+    "26449959": {
+      "pmid": "26449959",
+      "title": "The Effect of the Combined Use of Methylergonovine and Oxytocin during Caesarean Section in the Prevention of Post-partum Haemorrhage.",
+      "year": "2016",
+      "doi": "10.1111/bcpt.12500",
+      "abstract_sha256": "9e776b5b3239f7d5aba5f2a53d622ca0addf799f0d0b3a90f3e84ad30adba755"
+    },
+    "19384121": {
+      "pmid": "19384121",
+      "title": "Concurrent dinoprostone and oxytocin for labor induction in term premature rupture of membranes: a randomized controlled trial.",
+      "year": "2009",
+      "doi": "10.1097/AOG.0b013e3181a1f605",
+      "abstract_sha256": "ea4d2ae39216d2ea2d34a5beee7ece7ece310130e827ec6695c31ffa1cfb9602"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ergonovine maleate",
+        "nitroglycerin"
+      ],
+      "searches": [
+        "s78-ergot"
+      ],
+      "findings": [
+        {
+          "pmid": "3126638",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "epicardial diameter after ergonovine challenge and oral nitroglycerin spray",
+          "direction": "increased",
+          "observation": "20 人隨機雙盲攝影研究，B 組 10 人在誘發血管收縮後使用 0.8 mg 噴劑。水溶及脂溶配方使冠脈直徑分別高於靜息值 15.1% 及 15.5%，收縮緩解至少 30 分鐘。",
+          "pathways": [],
+          "measurements": {
+            "total": 20.0,
+            "challenge_n": 10.0,
+            "spray_mg": 0.8,
+            "hydrophilic_above_baseline_pct": 15.1,
+            "lipophilic_above_baseline_pct": 15.5,
+            "min_duration_min": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ergonovine maleate",
+        "magnesium sulfate"
+      ],
+      "searches": [
+        "s78-ergot"
+      ],
+      "findings": [
+        {
+          "pmid": "1888691",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "provoked coronary spasm during magnesium sulfate exposure",
+          "direction": "inhibited",
+          "observation": "7 人誘發冠脈攣縮，其中 6 人在給予硫酸鎂時完全抑制。另 1 人未有明顯 ST 變化或胸痛。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "complete_inhibition": 6.0,
+            "mg_sulfate_meq_hourly_low": 40.0,
+            "mg_sulfate_meq_hourly_high": 80.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ergonovine maleate",
+        "oky-1581"
+      ],
+      "searches": [
+        "s78-ergot"
+      ],
+      "findings": [
+        {
+          "pmid": "3626009",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "provoked coronary spasticity with thromboxane synthase inhibition",
+          "direction": "decreased",
+          "observation": "作者報告 8 人中 7 人給予 OKY-1581 後冠脈攣縮反應減弱，冠狀竇 TXB2 同降。",
+          "pathways": [],
+          "measurements": {
+            "stated_subset": 8.0,
+            "attenuated": 7.0,
+            "oky_iv_mg_kg": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ergometrine maleate",
+        "oxytocin"
+      ],
+      "searches": [
+        "s78-ergot"
+      ],
+      "findings": [
+        {
+          "pmid": "18333937",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "estimated blood loss and additional boluses after cesarean delivery",
+          "direction": "mixed",
+          "observation": "兩組均靜脈輸注 oxytocin 20 IU。加用 ergometrine maleate 0.25 mg 與單用相比，估計失血 1218 對 1299 mL（P=0.72），需再給試驗藥 21% 對 57%（P=0.01），噁心 42% 對 9%（P=0.01）。",
+          "pathways": [],
+          "measurements": {
+            "n": 48.0,
+            "ergometrine_mg": 0.25,
+            "oxytocin_iu": 20.0,
+            "combined_ml": 1218.0,
+            "alone_ml": 1299.0,
+            "blood_loss_p": 0.72,
+            "combined_bolus_pct": 21.0,
+            "alone_bolus_pct": 57.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "摘要結果與結論方向有疑義。",
+        "next_step": "核對原表、組別、輸液輸血和更正紀錄。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "26449959": "血紅素降幅較大和作者宣稱出血減少並列。"
+        },
+        "variables": [
+          "hemoglobin_change_sign",
+          "fluid_volume",
+          "transfusion",
+          "group_assignment"
+        ],
+        "uncertainty": "可能有組別、正負方向或失血指標差異，無法確定。"
+      },
+      "pair": [
+        "methylergonovine maleate",
+        "oxytocin"
+      ],
+      "searches": [
+        "s78-ergot"
+      ],
+      "findings": [
+        {
+          "pmid": "26449959",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "postoperative hemoglobin decrease and authors interpretation of bleeding",
+          "direction": "undetermined",
+          "observation": "摘要結果稱合用組術後血紅素降幅顯著較大，結論稱出血減少。未取得各組原始數值，方向待核。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "oxytocin"
+      ],
+      "searches": [
+        "s78-oxy-pge"
+      ],
+      "findings": [
+        {
+          "pmid": "19384121",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "vaginal delivery within 12 hours and uterine hyperstimulation in term PROM",
+          "direction": "no_significant_change",
+          "observation": "陰道 3 mg 或安慰劑均合併靜脈 oxytocin。12 小時內陰道分娩 25/57 對 27/57（RR 0.9，95% CI 0.6–1.4）。子宮過度刺激 14% 對 5.3%（P=0.20）。",
+          "pathways": [],
+          "measurements": {
+            "n": 114.0,
+            "dinoprostone_mg": 3.0,
+            "combined_events": 25.0,
+            "control_events": 27.0,
+            "per_arm": 57.0,
+            "rr": 0.9,
+            "ci_low": 0.6,
+            "ci_high": 1.4,
+            "hyperstimulation_p": 0.2
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ergonovine maleate",
+        "nitroglycerin"
+      ],
+      "pmid": "3126638",
+      "endpoint": "epicardial diameter after ergonovine challenge and oral nitroglycerin spray",
+      "locator": "abstract",
+      "source_sha256": "5781af94e40303f30797010219275fb1a6f96d620735f2381a083af6b197899d",
+      "index_drug": "ergonovine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "誘發後給藥。A 組為靜息狀態，未用來估算逆轉幅度。",
+      "limits": "靜息基準不是誘發後最低點。未核實誘發劑量、途徑及兩配方的等效界值。"
+    },
+    {
+      "pair": [
+        "ergonovine maleate",
+        "magnesium sulfate"
+      ],
+      "pmid": "1888691",
+      "endpoint": "provoked coronary spasm during magnesium sulfate exposure",
+      "locator": "abstract",
+      "source_sha256": "2df73cdf5e9759aff3aaefefa7df4fd5f56956156be5ccf776e883f63deea441",
+      "index_drug": "ergonovine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "變異型心絞痛研究中的七人給藥試驗，摘要記載 40–80 mEq hourly。",
+      "limits": "症狀和心電圖不等於造影結果。紅血球鎂濃度相關性另屬觀察，未核實途徑與時序。"
+    },
+    {
+      "pair": [
+        "ergonovine maleate",
+        "oky-1581"
+      ],
+      "pmid": "3626009",
+      "endpoint": "provoked coronary spasticity with thromboxane synthase inhibition",
+      "locator": "abstract",
+      "source_sha256": "aaac4eee39a400759874b326e396519502d66d53e81627c3a12b19f717174d32",
+      "index_drug": "ergonovine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "34 人變異型心絞痛與 11 人胸痛症候群研究內的給藥子組。研究用 TXA2 合成酶抑制劑靜注 8 mg/kg。",
+      "limits": "摘要未交代子組選取和誘發途徑。靜止期再挑戰另有自發變化，不能將 TXB2 相關性當作因果或推定研究藥可取得。"
+    },
+    {
+      "pair": [
+        "ergometrine maleate",
+        "oxytocin"
+      ],
+      "pmid": "18333937",
+      "endpoint": "estimated blood loss and additional boluses after cesarean delivery",
+      "locator": "abstract",
+      "source_sha256": "8fd6e0a1165ad865065eeacfac0ee0c428d8005e364d3b3c390109291434e03b",
+      "index_drug": "ergometrine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "因產程停滯剖腹產，雙盲隨機，娩出後立即給藥。依分娩前和 48 小時後血比容估算。",
+      "limits": "另有救援用藥。追加次數不能替代失血終點。保留研究名稱，不自動合併台灣成分或推及錠劑。"
+    },
+    {
+      "pair": [
+        "methylergonovine maleate",
+        "oxytocin"
+      ],
+      "pmid": "26449959",
+      "endpoint": "postoperative hemoglobin decrease and authors interpretation of bleeding",
+      "locator": "abstract",
+      "source_sha256": "9e776b5b3239f7d5aba5f2a53d622ca0addf799f0d0b3a90f3e84ad30adba755",
+      "index_drug": "methylergonovine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "剖腹產術中及術後，合用與 oxytocin 輸注組比較。",
+      "limits": "不能由結論改寫結果，未核實組別、劑量及 methylergonovine 途徑。"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "oxytocin"
+      ],
+      "pmid": "19384121",
+      "endpoint": "vaginal delivery within 12 hours and uterine hyperstimulation in term PROM",
+      "locator": "abstract",
+      "source_sha256": "ea4d2ae39216d2ea2d34a5beee7ece7ece310130e827ec6695c31ffa1cfb9602",
+      "index_drug": "dinoprostone",
+      "measured_entity": "physiologic_response",
+      "population": "足月胎膜早破初產婦，Bishop ≤6，雙盲隨機。兩組皆滴定 oxytocin。",
+      "limits": "未顯著不能排除風險。台灣 BC18215500 仿單第 7 節不建議同時使用，試驗不能覆蓋該警示。"
+    }
+  ]
+}

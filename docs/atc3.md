@@ -2591,3 +2591,15 @@ uv run python scripts/atc3_product_evidence.py lookup-many AC27940100 AC56316100
 # 需當次本機原件、收件及不完整下載紀錄
 uv run python scripts/atc3_recovery.py .cache/atc3/s76tw .cache/atc3/s77retry-fail.jsonl --batch s76b
 ```
+
+## s78b
+
+2027-01-01。四次 [PubMed Search MCP 檢索](architecture/atc3/s78-receipts.json)共 122 筆，120 個 PMID，7 個曾見。[預檢](architecture/atc3/s78-preflight.json)保留同文獻其他組別。原始研究均核對摘要。九次全文追查中 26449959、3626009、11810086、19384121 只得到存取提示，另五次未取得正文。不能把回傳狀態 complete 當成讀過全文。3817369 摘要遭截斷，未提供各鈣拮抗劑反應。Nicorandil 與 PDE5 抑制劑檢索未得到可用人體比較，11890904 是離體豬冠脈。
+
+[第一批](../src/pharmacy_mcp/data/ddi_batches/20270101-s78a.json)與[補充研究](../src/pharmacy_mcp/data/ddi_batches/20270101-s78b.json)增加六對十篇。[固定分母](architecture/atc3/progress-114-s78b.json)從 10 經 290 到 **291/459（63.40%）**，至少一個夥伴 307 席，欄位相符且有三個夥伴仍 188 席。另 10/10 高風險成分。距 414 差 123。[未足三位 168 席](architecture/atc3/triage-114-s78b.json)有 123 席需查名稱或其他夥伴、23 席可讀摘要、5 席待取摘要及 17 席另找來源。[跨批重播](architecture/atc3/sweep-114-s78b.json)有 2,818 次搜尋、23,899 個 PMID 和 226 項版本衝突。[研究變化](architecture/audits/ddi-20270101-s78b.json)與[閱讀清單差異](architecture/atc3/reading-changes-s78b.json)分開計算，後者只追尚待閱讀的候選。
+
+- G02A-1 的 ergonovine maleate 在冠脈誘發試驗有三個夥伴。Nitroglycerin 兩篇（3126638、910712）只算一次，另有 magnesium sulfate（1888691）及試驗用 TXA2 合成酶抑制劑 OKY-1581（3626009）。未確認誘發途徑，子組小，未推定研究藥可取得。用 `python scripts/atc3_product_evidence.py lookup AC29784100` 可見[成分差異](architecture/atc3/product-114-s78b-review.json)。健保寫 ERGONOVINE MALEATE，藥證欄寫 METHYLERGOMETRINE HYDROGEN MALEATE，同證仿單第 1 節寫 Ergometrine Maleate。甲基化差異未解，不指派至產品。保留 18333937 的原研究用語 ergometrine maleate，未重複給該席計分。
+- 用 `await harness.query("oxytocin", sources=["ddi-evidence"], context={"partner":"dinoprostone"})` 比較 11810086 的緩釋製劑時序、17506788 的胎膜完整與 19384121 的胎膜早破試驗。後兩者對照藥和終點也不同。台灣 [BC18215500 陰道錠仿單](architecture/atc3/s77-recovery.json)第 7 節不建議併用，試驗不足以推翻警示。
+- 換查 `methylergonovine maleate`。26449959 摘要術後血紅素降幅較大與出血減少結論有疑義。1033698 為給藥後高血壓個案，不能確定歸因。兩組爭議均不計分。查[未決問題](architecture/audits/ddi-20270101-actions-s78b.json)追輸液、組別及原始數值。沒有足夠同條件資料供四庫驗算。
+
+重跑可用上節的批次流程，輸入 s78-receipts、s76b 的 sweep 和 status，再以 `study-delta --batch s78b` 查藥證異動。保留 `--batch s76b` 重播原逾時清單。兩份麥角產品第 7 節皆有 CYP3A4 類別警語且提及直接研究不足，不能指定某個抑制劑為已證實夥伴。

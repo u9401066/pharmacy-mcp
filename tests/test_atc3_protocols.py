@@ -91,6 +91,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s73b", "s70b", 306, 289, 187, 1093),
         ("s75b", "s73b", 306, 290, 188, 1095),
         ("s76b", "s75b", 306, 290, 188, 1101),
+        ("s78b", "s76b", 307, 291, 188, 1111),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -448,3 +449,63 @@ def test_gh_conditions_and_labels_are_bound_to_their_own_sources():
         xml.findtext(".//ref[@id='bib20']/element-citation/pub-id[@pub-id-type='pmid']")
         == doc["signal"]["reference_20"]
     )
+
+
+def test_ergot_conflict_and_oxytocin_controls():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    load = product["read"]
+    data = M["DATA"]
+    patch, index, review = product["locations"]("s78b")
+    evidence = load(patch)["evidence"]
+    oxy = evidence["OXYTOCIN"]
+    assert oxy["held"]["dinoprostone"] == ["11810086", "17506788", "19384121"]
+    assert oxy["held"]["methylergonovine maleate"] == ["1033698", "26449959"]
+    assert oxy["after"]["ergometrine maleate"] == ["18333937"]
+    assert evidence["ERGONOVINE MALEATE"]["after"] == {
+        "magnesium sulfate": ["1888691"],
+        "nitroglycerin": ["3126638", "910712"],
+        "oky-1581": ["3626009"],
+    }
+    raw = load(data / "s78b-labels.json")
+    assert not raw["credit"] and not raw["clinical_transfer"]
+    assert raw["records"]["G02A-1"]["registered"] == [
+        "METHYLERGOMETRINE HYDROGEN MALEATE"
+    ]
+    assert (
+        raw["records"]["G02A-1"]["source"]["sha256"]
+        == load(index)["records"]["G02A-1"]["captures"][0]["sha256"]
+    )
+    result = product["lookup"]("AC29784100")
+    assert not result["pairs"] and not result["clinical_transfer"]
+    assert "甲基化差異" in result["next_step"]
+    assert {s["route"] for s in result["route_screen"]["studies"].values()} == {
+        "unknown"
+    }
+    for key in ("s78a", "s78b"):
+        batch = load(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{key}.json")
+        for decision in batch["decisions"]:
+            gate["check_selection"](load(data / "s78-preflight.json"), decision)
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(folder), "s78b") == load(index)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        for key, row in raw["records"].items():
+            assert (
+                product["extract"](
+                    Path(folder) / "s78tw" / f"{key}-1.raw",
+                    row["permit"],
+                    row["source"]["source"],
+                    ["oxytocin"],
+                    include_pk=True,
+                    record_stops=True,
+                )
+                == row["source"]
+            )
+        for pid, row in raw["fulltext"].items():
+            path = Path(folder) / "review" / f"s78-full-{pid}.json"
+            assert gate["sha"](path) == row["sha256"]
+            assert load(path).get("content") in (
+                "Not available for public API users.",
+                None,
+                "",
+            )

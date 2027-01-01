@@ -1,0 +1,86 @@
+{
+  "patch_sha256": "49794cfdec081a69ad679816090850043158f73667418856c1f572974e921cbc",
+  "snapshot": "e0b87367c91c8115360edd0bf2f67769a0e73c43152badb350ac23f6dda6ed53",
+  "records": {
+    "G02A-1": {
+      "name": "ERGONOVINE MALEATE",
+      "code": "AC29784100",
+      "ingredient": "ERGONOVINE MALEATE .2 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第029784號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029784號",
+          "sha256": "2f151fe5c31379fe8ac6e717856f194370866eb59b63898c198ae7056d6f4dd2",
+          "observed": "2027-01-01T11:42:16.792470+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC029784%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "e897c2c676868b5e86d620fd6799b2e9e3d581462b98a9940775ad3416c7919b",
+            "3": "f31f6f0ecbd52ac009c131e2e8cd8d8b7d81f980a775d07f57b67939d51b7386",
+            "7": "d1ca733420709f01194caf4d68fa4deeef82009fba4c8b31c24c5d1d7a478fbd",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G02A-3": {
+      "name": "DINOPROSTONE",
+      "code": "BC18215500",
+      "ingredient": "DINOPROSTONE 3 MG",
+      "form": "陰道錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第018215號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G02A-3",
+        "code": "BC18215500",
+        "permit": "衛署藥輸字第018215號",
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e21f42d7-156f-4dd2-93e1-34b991f93851?c=2",
+        "observed": "2027-01-01T04:13:07.884572+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "81295f182eb0a877e8d0044f7644e5f471bb147b610fac8c5d708fe4a48c1a3a"
+      }
+    },
+    "H01B-2": {
+      "name": "OXYTOCIN",
+      "code": "AC33873229",
+      "ingredient": "OXYTOCIN 10 IU/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第033873號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cab4fd5c-15d8-4c16-8a1c-0720fda28ab6?c=2",
+          "sha256": "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3",
+          "observed": "2026-12-31T19:52:49.164075+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cab4fd5c-15d8-4c16-8a1c-0720fda28ab6?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f35d00bc-1d49-44a6-83c5-a4619fa04810?c=2",
+          "sha256": "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e",
+          "observed": "2026-12-31T19:52:53.042703+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f35d00bc-1d49-44a6-83c5-a4619fa04810?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        }
+      ]
+    }
+  }
+}

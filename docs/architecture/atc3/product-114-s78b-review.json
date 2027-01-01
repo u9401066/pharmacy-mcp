@@ -1,0 +1,84 @@
+{
+  "index_sha256": "163a1863190f5c94ed2ece9b464448a346e8742a01c00d0993b7aeff2a7c1d89",
+  "prior_sha256": "de700d7031209ac5987d224d371a9de4ff347deae573389b269d66c11b9fd9b1",
+  "seats": {
+    "G02A-1": {
+      "route": "oral",
+      "next_step": "健保 ERGONOVINE MALEATE，藥證成分 METHYLERGOMETRINE HYDROGEN MALEATE，仿單第 1 節 Ergometrine Maleate 0.2 mg。甲基化差異未解，停止產品套用。查原核准處方和變更歷程，勿把冠脈誘發研究或 CYP3A4 類別警語套為直接證據。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "G02A-1": {
+      "code": "AC29784100",
+      "source_sha256s": [
+        "2f151fe5c31379fe8ac6e717856f194370866eb59b63898c198ae7056d6f4dd2"
+      ],
+      "studies": {
+        "1888691": {
+          "route": "unknown",
+          "basis": "未交代誘發途徑。"
+        },
+        "3626009": {
+          "route": "unknown",
+          "basis": "靜注屬 OKY-1581。"
+        },
+        "910712": {
+          "route": "unknown",
+          "basis": "舌下給藥屬 nitroglycerin。"
+        },
+        "3126638": {
+          "route": "unknown",
+          "basis": "口腔噴霧屬 nitroglycerin。"
+        }
+      }
+    },
+    "H01B-2": {
+      "code": "AC33873229",
+      "source_sha256s": [
+        "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3",
+        "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e"
+      ],
+      "studies": {
+        "35524415": {
+          "route": "intravenous",
+          "basis": "娩出後快速靜脈輸注。"
+        },
+        "19741494": {
+          "route": "unknown",
+          "basis": "20 人亞組未明示 oxytocin 給藥途徑。"
+        },
+        "25935422": {
+          "route": "intravenous",
+          "basis": "臍帶夾閉後立即靜脈給藥。"
+        },
+        "18333937": {
+          "route": "intravenous",
+          "basis": "剖腹產娩出後立即靜脈輸注。"
+        }
+      },
+      "visual_pages": [
+        {
+          "page": 1,
+          "locator": "用法用量 2、3 及注意事項 2",
+          "sha256": "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3"
+        },
+        {
+          "page": 1,
+          "locator": "用法用量 2、3 及注意事項 2",
+          "sha256": "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e"
+        }
+      ],
+      "indication_routes": {
+        "general_administration": [
+          "subcutaneous",
+          "intramuscular",
+          "intravenous"
+        ],
+        "labor_induction_or_augmentation": [
+          "intravenous"
+        ]
+      }
+    }
+  }
+}
