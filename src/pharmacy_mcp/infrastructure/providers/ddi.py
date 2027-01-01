@@ -1547,6 +1547,20 @@ class DDIEvidenceProvider:
             warnings.append(
                 "合用與兩項等量單藥對照只支持聯合反應，未確立交互作用、協同作用、因果方向或安全性。"
             )
+        limited_comparisons = {
+            study["comparison_basis"]
+            for claim in data["claims"]
+            for study in claim.get("studies", [])
+            if study.get("comparison_basis")
+        }
+        if "dose_normalized_formulations" in limited_comparisons:
+            warnings.append(
+                "比值經劑量校正，分母是單方製劑。不能當作原始暴露比、分離合用成分的作用或推定產品可替代。"
+            )
+        if "variable_dose_crossover" in limited_comparisons:
+            warnings.append(
+                "交叉試驗的各期劑量不同，未報直接組間差值。不能由未達顯著推定等效或安全。"
+            )
         component_controls = any(
             study.get("component_controls")
             for claim in data["claims"]
@@ -1599,6 +1613,7 @@ class DDIEvidenceProvider:
             or data["counts"].get("trial_reviews")
             or has_add_on
             or matched_controls
+            or limited_comparisons
             or component_controls
             or historical
             or data["open_questions"]

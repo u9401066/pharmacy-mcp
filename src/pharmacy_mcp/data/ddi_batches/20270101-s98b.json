@@ -1,0 +1,461 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s98b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s98-pir2": {
+      "query": "(piracetam[ti] OR nootropil[ti]) AND (choline[tiab] OR lecithin[tiab] OR phosphatidylcholine[tiab] OR dihydroergotoxine[tiab] OR hydergine[tiab] OR citicoline[tiab] OR nimodipine[tiab] OR vasopressin[tiab] OR vinpocetine[tiab] OR cinnarizine[tiab] OR pentoxifylline[tiab]) AND (random*[tiab] OR placebo[tiab] OR crossover[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR pharmacokinetic*[tiab] OR participants[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "33832882",
+        "35222659",
+        "3835497",
+        "3899033",
+        "11852295",
+        "8328997",
+        "3528889",
+        "6433396"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s98-pir1": {
+      "query": "(piracetam[ti] OR nootropil[ti]) AND (anticoagulants[tiab] OR acenocoumarol[tiab] OR warfarin[tiab] OR aspirin[tiab] OR thyroid[tiab] OR anticonvulsants[tiab] OR carbamazepine[tiab] OR phenobarbital[tiab] OR valproate[tiab] OR phenytoin[tiab] OR platelet[tiab] OR interaction*[tiab] OR bioavailability[tiab]) AND (random*[tiab] OR placebo[tiab] OR crossover[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR pharmacokinetic*[tiab] OR participants[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "8457235",
+        "8956920",
+        "9459351",
+        "11099714",
+        "2803050",
+        "7820328",
+        "8419809",
+        "26248695",
+        "3260597",
+        "3233590",
+        "8328997",
+        "25258569",
+        "73014",
+        "1725225",
+        "3730019",
+        "22740350",
+        "16026569",
+        "19764456",
+        "2127234",
+        "11165529"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s98-stano": {
+      "query": "(stanozolol[ti] OR winstrol[ti]) AND (lipoprotein*[tiab] OR hormonal[tiab] OR glucose*[tiab] OR testosterone*[tiab] OR cortisol*[tiab] OR coagulation*[tiab] OR insulin*[tiab] OR thrombo*[tiab]) AND (random*[tiab] OR placebo[tiab] OR crossover[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR pharmacokinetic*[tiab] OR participants[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "9284885",
+        "6430603",
+        "31242816",
+        "6468473",
+        "25652757",
+        "24639803",
+        "17765757",
+        "3873118",
+        "2723028",
+        "7717367",
+        "6740547",
+        "34124083",
+        "2410995",
+        "6482732",
+        "16726297",
+        "3590078",
+        "2915439",
+        "6790595",
+        "40936140",
+        "6891506",
+        "6539002",
+        "6743570",
+        "3911479",
+        "20218001",
+        "4139068",
+        "3983908",
+        "3730296"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s98-meth": {
+      "query": "(methyltestosterone[ti]) AND (interaction*[tiab] OR change*[tiab] OR anticoagulant*[tiab] OR warfarin[tiab] OR coumarin[tiab] OR glucose[tiab] OR insulin*[tiab] OR estradiol[tiab] OR estrogen[tiab] OR esterified-estrogen*[tiab]) AND (random*[tiab] OR placebo[tiab] OR crossover[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR pharmacokinetic*[tiab] OR participants[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "9385494",
+        "16037752",
+        "6771093",
+        "16382002",
+        "15953447",
+        "11571096",
+        "3157547",
+        "11449079",
+        "615837",
+        "39335273",
+        "18202961",
+        "12218381",
+        "8233265",
+        "12798881",
+        "20850731",
+        "16645534",
+        "11177119",
+        "23627199",
+        "16935599"
+      ],
+      "total": 19,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3899033": {
+      "pmid": "3899033",
+      "title": "Haemorheological pattern in initial mental deterioration: results of a long-term study using piracetam and pentoxifylline.",
+      "year": "1985",
+      "doi": "10.1016/0167-4943(85)90028-7",
+      "abstract_sha256": "90eeecf9e00a758f1bc7d5641a759ce38a8931522ed8cf679b8c1e92dea882e1"
+    },
+    "26248695": {
+      "pmid": "26248695",
+      "title": "Assessment of pharmacokinetic interaction between piracetam and l-carnitine in healthy subjects.",
+      "year": "2016",
+      "doi": "10.1002/bmc.3579",
+      "abstract_sha256": "0c04d1f986f60e2ec96b3b23d487a085a25632cfe888e100988c1b59e1bd48db"
+    },
+    "3528889": {
+      "pmid": "3528889",
+      "title": "Piracetam combined with lecithin in the treatment of Alzheimer's disease.",
+      "year": "1986",
+      "doi": "10.1016/0197-4580(86)90007-2",
+      "abstract_sha256": "38e9324d8e02879eb2f58053b9a0911d90cc4ab70244b0d9c332e66329b5f2a3"
+    },
+    "6468473": {
+      "pmid": "6468473",
+      "title": "Effect of stanozolol on delta-aminolaevulinic acid synthase and hepatic monooxygenase activity in man and rat.",
+      "year": "1984",
+      "doi": "10.1007/BF00543490",
+      "abstract_sha256": "14c3c8c630b65a63845fc03f0904357f3ef78dcff0d56c11625ffc0826bccce3"
+    },
+    "16382002": {
+      "pmid": "16382002",
+      "title": "Influence of methyltestosterone postmenopausal therapy on plasma lipids, inflammatory factors, glucose metabolism and visceral fat: a randomized study.",
+      "year": "2006",
+      "doi": "10.1530/eje.1.02065",
+      "abstract_sha256": "0117b2f07a16c8c90982d81284a0d8b29dc45bcec3f4ff6cf462705e2e363399"
+    },
+    "16645534": {
+      "pmid": "16645534",
+      "title": "Efficacy of hormone therapy with and without methyltestosterone augmentation of venlafaxine in the treatment of postmenopausal depression: a double-blind controlled pilot study.",
+      "year": "2006",
+      "doi": "10.1097/01.gme.0000198491.34371.9c",
+      "abstract_sha256": "339c864d3edf5fc412a99fad002058ff28dcc048a2708ddbfef048021db80ca0"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "pentoxifylline",
+        "piracetam"
+      ],
+      "searches": [
+        "s98-pir2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "pentoxifylline": "口服 400 mg 每日三次",
+              "piracetam": "口服 1600 mg 每日三次"
+            },
+            "combination": "兩藥口服，合用劑量待核",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "3899033",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "psycho-intellectual performance and whole blood filtration after 28 weeks",
+          "direction": "reported",
+          "observation": "合用組的認知表現改善最明顯，伴隨全血過濾值上升。摘要沒有組間差值、量表或檢定。",
+          "pathways": [],
+          "measurements": {
+            "n": 80.0,
+            "weeks": 28.0,
+            "piracetam_single_mg": 1600.0,
+            "pentoxifylline_single_mg": 400.0,
+            "monotherapy_times_daily": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "l-carnitine",
+        "piracetam"
+      ],
+      "searches": [
+        "s98-pir1"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "dose_normalized_formulations",
+          "ratio_intervals": {
+            "cmax": {
+              "level": 90,
+              "estimate": 0.8849,
+              "lower": 0.8119,
+              "upper": 0.9646,
+              "includes_unity": false,
+              "claimed_significant": false
+            },
+            "auc": {
+              "level": 90,
+              "estimate": 1.0255,
+              "lower": 1.0062,
+              "upper": 1.0451,
+              "includes_unity": false,
+              "claimed_significant": false
+            }
+          },
+          "pmid": "26248695",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dose-normalized piracetam plasma Cmax and AUCinf for combination versus single formulation",
+          "direction": "reported",
+          "observation": "Piracar 相對 Nootropil 的 piracetam 劑量校正峰值濃度幾何均值比 88.49%（90% CI 81.19–96.46%），劑量校正 AUC∞ 比 102.55%（100.62–104.51%）。",
+          "pathways": [],
+          "measurements": {
+            "combination_piracetam_mg_per_tablet": 270.0,
+            "combination_carnitine_mg_per_tablet": 330.0,
+            "reference_piracetam_mg_per_tablet": 800.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phosphatidylcholine",
+        "piracetam"
+      ],
+      "searches": [
+        "s98-pir2"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "variable_dose_crossover",
+          "pmid": "3528889",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cognition during piracetam alone and with phosphatidylcholine in crossover protocols",
+          "direction": "reported",
+          "observation": "作者未觀察到單用或合用時整體認知顯著改善。合用時血漿膽鹼顯著上升，腦脊髓液單胺代謝物未見變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "protocols": 3.0,
+            "piracetam_min_g_day": 2.4,
+            "piracetam_max_g_day": 9.9,
+            "phosphatidylcholine_g_day": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "stanozolol",
+        "antipyrine"
+      ],
+      "searches": [
+        "s98-stano"
+      ],
+      "findings": [
+        {
+          "pmid": "6468473",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "antipyrine kinetics during a 14-day course of stanozolol",
+          "direction": "reported",
+          "observation": "作者報告 antipyrine 動力學未見變化，尿中 6β-hydroxycortisol 排泄亦未變。未提供效應量或區間。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "stanozolol_mg_day": 10.0,
+            "days": 14.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estradiol",
+        "methyltestosterone"
+      ],
+      "searches": [
+        "s98-meth"
+      ],
+      "findings": [
+        {
+          "pmid": "16382002",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "visceral fat mass and HDL cholesterol with androgen supplementation",
+          "direction": "mixed",
+          "observation": "合用組相對另一組體重及內臟脂肪上升（P<0.05），HDL 膽固醇僅在合用組下降。摘要未列 HDL 組間檢定。",
+          "pathways": [],
+          "measurements": {
+            "n": 37.0,
+            "months": 12.0,
+            "estradiol_mg_day": 1.0,
+            "methyltestosterone_mg_day": 1.25
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "第 3 組 CGI 顯著性有疑義。",
+        "next_step": "核原表、顯著水準、各臂分析分母與勘誤。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "16645534": "第 3 組 CGI 改善的顯著性文字與 P=0.08 並列。"
+        },
+        "variables": [
+          "cgi_significance_threshold",
+          "dropout",
+          "analysis_population"
+        ],
+        "uncertainty": "未核顯著水準、退出者處理或原表，不能判定敘述與數值何者有誤。"
+      },
+      "pair": [
+        "venlafaxine",
+        "methyltestosterone"
+      ],
+      "searches": [
+        "s98-meth"
+      ],
+      "findings": [
+        {
+          "pmid": "16645534",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "MADRS and CGI in the methyltestosterone-only augmentation and no hormone arms",
+          "direction": "undetermined",
+          "observation": "在 venlafaxine 背景下第 3 組相較第 4 組 MADRS 第 20、24 週改善（P=0.048、0.030）。第 3 組 CGI 改善率列 44.45%，P=0.08，摘要卻稱顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 72.0,
+            "completed": 48.0,
+            "weeks": 24.0,
+            "group3_n": 16.0,
+            "group4_n": 16.0,
+            "methyltestosterone_mg": 2.5,
+            "group3_cgi_pct": 44.45,
+            "group3_cgi_p": 0.08
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "pentoxifylline",
+        "piracetam"
+      ],
+      "pmid": "3899033",
+      "endpoint": "psycho-intellectual performance and whole blood filtration after 28 weeks",
+      "locator": "abstract",
+      "source_sha256": "90eeecf9e00a758f1bc7d5641a759ce38a8931522ed8cf679b8c1e92dea882e1",
+      "index_drug": "piracetam",
+      "measured_entity": "physiologic_response",
+      "population": "近期出現輕至中度認知退化的長者，安慰劑、兩單方及合用，隨機分四組口服 28 週。",
+      "limits": "單方每次劑量和頻次明列，合用劑量未另列。不能由改善排序推論協同、作用機制或臨床效益。"
+    },
+    {
+      "pair": [
+        "l-carnitine",
+        "piracetam"
+      ],
+      "pmid": "26248695",
+      "endpoint": "dose-normalized piracetam plasma Cmax and AUCinf for combination versus single formulation",
+      "locator": "abstract",
+      "source_sha256": "0c04d1f986f60e2ec96b3b23d487a085a25632cfe888e100988c1b59e1bd48db",
+      "index_drug": "piracetam",
+      "measured_entity": "parent",
+      "population": "健康男女志願者，複方 Piracar 270/330 mg 錠和單方 Nootropil 800 mg 錠，血漿分析。",
+      "limits": "作者對兩製劑作出可用率相當的結論。未列受試人數、錠數及絕對暴露，無法分離製劑與 L-carnitine 的效應。不可外推至台灣 1200 mg 錠。Piracetam d-8 為分析內標。"
+    },
+    {
+      "pair": [
+        "phosphatidylcholine",
+        "piracetam"
+      ],
+      "pmid": "3528889",
+      "endpoint": "cognition during piracetam alone and with phosphatidylcholine in crossover protocols",
+      "locator": "abstract",
+      "source_sha256": "38e9324d8e02879eb2f58053b9a0911d90cc4ab70244b0d9c332e66329b5f2a3",
+      "index_drug": "piracetam",
+      "measured_entity": "physiologic_response",
+      "population": "18 名阿茲海默病患者，三種雙盲交叉方案及一次重複研究，piracetam 每日 2.4 至 9.9 g，分有無合用 phosphatidylcholine 每日 18 g。",
+      "limits": "各期劑量、樣本數、洗脫及直接組間差異未明。僅為交叉研究中的反應，不能推論合用無效或安全，不能把題名 lecithin 推及一般卵磷脂製品。"
+    },
+    {
+      "pair": [
+        "antipyrine",
+        "stanozolol"
+      ],
+      "pmid": "6468473",
+      "endpoint": "antipyrine kinetics during a 14-day course of stanozolol",
+      "locator": "abstract",
+      "source_sha256": "14c3c8c630b65a63845fc03f0904357f3ef78dcff0d56c11625ffc0826bccce3",
+      "index_drug": "antipyrine",
+      "measured_entity": "parent",
+      "population": "9 位健康男性使用 stanozolol 每日 10 mg 共 14 天，限人體部分。",
+      "limits": "Antipyrine 是探針，給藥時間、劑量及動力學參數待查。不與動物結果合併，不能推論其他受質或排除交互作用。"
+    },
+    {
+      "pair": [
+        "estradiol",
+        "methyltestosterone"
+      ],
+      "pmid": "16382002",
+      "endpoint": "visceral fat mass and HDL cholesterol with androgen supplementation",
+      "locator": "abstract",
+      "source_sha256": "0117b2f07a16c8c90982d81284a0d8b29dc45bcec3f4ff6cf462705e2e363399",
+      "index_drug": "methyltestosterone",
+      "measured_entity": "physiologic_response",
+      "population": "已切除子宮的停經女性，雙盲，經皮 estradiol 每日 1 mg，另服 methyltestosterone 每日 1.25 mg 或安慰劑。",
+      "limits": "缺單用 methyltestosterone 組，不由組內變化推定兩藥交互作用或心血管結局。"
+    },
+    {
+      "pair": [
+        "methyltestosterone",
+        "venlafaxine"
+      ],
+      "pmid": "16645534",
+      "endpoint": "MADRS and CGI in the methyltestosterone-only augmentation and no hormone arms",
+      "locator": "abstract",
+      "source_sha256": "339c864d3edf5fc412a99fad002058ff28dcc048a2708ddbfef048021db80ca0",
+      "index_drug": "methyltestosterone",
+      "measured_entity": "physiologic_response",
+      "population": "停經後憂鬱症四臂雙盲先導研究，只比較第 3 組加 methyltestosterone 與第 4 組未加荷爾蒙，兩組均用 venlafaxine。",
+      "limits": "第 3 組退出率最高。不能以 MADRS 分數改善替代緩解人數，CGI 顯著性待核，不推論療效或機制。"
+    }
+  ]
+}

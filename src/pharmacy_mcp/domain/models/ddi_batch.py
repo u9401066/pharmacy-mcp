@@ -258,6 +258,9 @@ class RatioInterval(StrictRecord):
 
 
 class Finding(StrictRecord):
+    comparison_basis: (
+        Literal["dose_normalized_formulations", "variable_dose_crossover"] | None
+    ) = None
     ratio_intervals: dict[Literal["auc", "cmax"], RatioInterval] | None = Field(
         default=None, min_length=1
     )
@@ -508,6 +511,26 @@ class Finding(StrictRecord):
                 or len({s.result for s in self.oral_auc_strata}) != 2
             ):
                 raise ValueError("Check dose-specific oral AUC observations")
+        if self.comparison_basis:
+            if (
+                self.direction != "reported"
+                or self.relation != "primary_source"
+                or self.pathways
+                or self.component_controls
+                or self.kinetic_arm
+                or self.matched_monotherapy_mg
+                or self.exposure
+                or self.formulation_arms
+            ):
+                raise ValueError("Limited comparison cannot establish a causal role")
+            if self.comparison_basis == "dose_normalized_formulations":
+                if self.design != "human_pk" or set(self.ratio_intervals or {}) != {
+                    "auc",
+                    "cmax",
+                }:
+                    raise ValueError("Require both dose-normalized PK intervals")
+            elif self.design != "human_pd" or self.ratio_intervals:
+                raise ValueError("Variable-dose response is not a PK contrast")
         if self.design == "randomized_add_on" and (
             self.pathways or self.relation != "primary_source"
         ):
@@ -753,6 +776,46 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.pmid == "26248695" and (
+                    decision.pair != ("l-carnitine", "piracetam")
+                    or f.comparison_basis != "dose_normalized_formulations"
+                    or {
+                        k: (
+                            v.level,
+                            v.estimate,
+                            v.lower,
+                            v.upper,
+                            v.claimed_significant,
+                        )
+                        for k, v in (f.ratio_intervals or {}).items()
+                    }
+                    != {
+                        "cmax": (90, 0.8849, 0.8119, 0.9646, False),
+                        "auc": (90, 1.0255, 1.0062, 1.0451, False),
+                    }
+                    or f.measurements
+                    != {
+                        "combination_piracetam_mg_per_tablet": 270,
+                        "combination_carnitine_mg_per_tablet": 330,
+                        "reference_piracetam_mg_per_tablet": 800,
+                    }
+                ):
+                    raise ValueError(
+                        "Check dose-normalized ratios and tablet strengths"
+                    )
+                if f.pmid == "3528889" and (
+                    decision.pair != ("phosphatidylcholine", "piracetam")
+                    or f.comparison_basis != "variable_dose_crossover"
+                    or f.measurements
+                    != {
+                        "n": 18,
+                        "protocols": 3,
+                        "piracetam_min_g_day": 2.4,
+                        "piracetam_max_g_day": 9.9,
+                        "phosphatidylcholine_g_day": 18,
+                    }
+                ):
+                    raise ValueError("Check crossover protocols and component identity")
                 if f.pmid == "29552066" and (
                     decision.pair != ("tinidazole", "norfloxacin")
                     or paper.abstract_sha256
@@ -923,6 +986,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             roles: Record = (
                 {"joint_response": True}
                 if study.matched_monotherapy_mg
+                or study.comparison_basis
                 or study.component_controls
                 or study.isobole
                 or study.silodosin_safety
@@ -942,6 +1006,10 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.isobole
                     else "Combination compared with both matched monotherapies. No interaction contrast, causal direction or synergy established."
                     if study.matched_monotherapy_mg
+                    else "Dose-normalized formulation comparison. Product and coingredient effects cannot be separated."
+                    if study.comparison_basis == "dose_normalized_formulations"
+                    else "Variable-dose crossover. No isolated treatment contrast established."
+                    if study.comparison_basis == "variable_dose_crossover"
                     else "Both monotherapy arms observed. Component doses may differ. No interaction coefficient, causal direction or synergy established."
                     if study.component_controls
                     else "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."

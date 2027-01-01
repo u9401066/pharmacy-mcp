@@ -1,0 +1,87 @@
+{
+  "patch_sha256": "1b027d8146e5379d877b30af25be792a3f7798d5e0c20187802febeb9fa6edc9",
+  "snapshot": "19ce7b0b6518ab8d4711a572dd036c8d440032e79d59698adbef053750219d32",
+  "records": {
+    "A16A-1": {
+      "name": "CARNITINE L-",
+      "code": "VC00006100",
+      "ingredient": "CARNITINE L- 1 GM",
+      "form": "咀嚼錠",
+      "identity": "review",
+      "permit": "衛署罕藥輸字第000006號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A16A-1",
+        "code": "VC00006100",
+        "permit": "衛署罕藥輸字第000006號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000006號",
+        "observed": "2027-01-01T03:46:28.056270+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "5d5dfcf4b07c64a6feeb4175329c68233ca6e3c7f9edaaf46d385e1c284bd42b"
+      }
+    },
+    "C04A-1": {
+      "name": "PENTOXIFYLLINE",
+      "code": "AC414881G0",
+      "ingredient": "PENTOXIFYLLINE 400 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第041488號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第041488號",
+          "sha256": "860ab4cf65dd5ff947e42ab2427a6aa16de268a1d0661acec4f0213978d5dc56",
+          "observed": "2026-12-31T18:07:33.398919+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC041488%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "c599892ecd01b33048791807321a210d491099fd03656a4863af75bfab00fc65",
+            "3": "835755dec1cdadef0e440208e850d281762117dc585d5df8a3c7024063331d98",
+            "7": "303c061346df33ca491a1f8c940aae4c73ed46cc5b55b84519c9c80d4502f063",
+            "11": "bbd102fed425f9e60b0cfe95d53a422eea74292c41e9150c78e0adca87e0b6d6"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "N06B-1": {
+      "name": "PIRACETAM",
+      "code": "AC466811G0",
+      "ingredient": "PIRACETAM 1200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第046681號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046681號",
+          "sha256": "cb4e62c9f79ee60cbf217090bec5a8dd4e620bde87419f92973806417a0cdd37",
+          "observed": "2027-01-01T09:07:26.857083+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC046681%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "4a8ce9c7e605ab0e013502f4d7a2ccf24ed1a368622cacf4f3bb48019ffb4a07",
+            "3": "16fd7cc13bd8aa6919da43bbf7eff7899a3995edcd3f7203f7a9d705d56f0a3f",
+            "7": "3c6605a6d37ba8551f3b2fe9b385a92d9c17f213e786a11c5d893cc22ea5dd55",
+            "11": "f09c8ac3e614b6de45ecd3ead8e6385265a877a531dd6cc5844930ffae6c9b2b"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

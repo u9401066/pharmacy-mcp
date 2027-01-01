@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s96b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s98b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1268 and result["counts"] == {"endpoint": 9, "signal": 57}
+    assert result["pairs"] == 1274 and result["counts"] == {"endpoint": 9, "signal": 58}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 57,
+        "search_history": 58,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4637,3 +4637,61 @@ async def test_s96_distinct_outcomes_share_a_trial_and_preserve_prior_coding():
     (finding,) = lookup("thiamine", partner="vitamin e")["claims"][0]["studies"]
     assert finding["pmid"] == "7318177" and finding["direction"] == "reported"
     assert finding["study_condition"]["index_drug"] == "vitamin e"
+
+
+@pytest.mark.asyncio
+async def test_s98_limits_and_component_arms_in_both_directions():
+    harness = PharmacyHarness()
+    for partner, pid, message in [
+        ("pentoxifylline", "3899033", "兩個單方"),
+        ("l-carnitine", "26248695", "劑量校正"),
+        ("phosphatidylcholine", "3528889", "交叉試驗"),
+    ]:
+        for left, right in (("piracetam", partner), (partner, "piracetam")):
+            reply = await harness.query(
+                left, intent="interaction", context={"partner": right}
+            )
+            result = reply.data["provider_results"]["ddi-evidence"]
+            assert reply.status == "partial" and any(
+                message in w for w in reply.warnings
+            )
+            (claim,) = result["claims"]
+            assert claim["joint_response"] and "affected" not in claim
+            (study,) = claim["studies"]
+            assert (
+                study["pmid"] == pid
+                and not study["study_condition"]["clinical_transfer"]
+            )
+            if pid == "26248695":
+                assert study["ratio_intervals"]["auc"]["estimate"] == 1.0255
+                assert study["ratio_intervals"]["cmax"]["estimate"] == 0.8849
+    assert (
+        lookup("methyltestosterone", partner="estradiol")["resolution"] == "add_on_only"
+    )
+    conflict = lookup("venlafaxine", partner="methyltestosterone")
+    assert conflict["uncertainty"] == "unresolved"
+    assert conflict["claims"][0]["signals"][0]["kind"] == "source_discrepancy"
+
+
+@pytest.mark.parametrize(
+    "change", ["strength", "percent", "causal", "remove", "switch", "identity"]
+)
+def test_s98_does_not_mix_dose_and_formulation(change):
+    packet = json.loads(read_batch("ddi_batches/20270101-s98b.json"))
+    decisions = {r["findings"][0]["pmid"]: r for r in packet["decisions"]}
+    pk = decisions["26248695"]["findings"][0]
+    pd = decisions["3528889"]["findings"][0]
+    if change == "strength":
+        pk["measurements"]["reference_piracetam_mg_per_tablet"] = 1200
+    elif change == "percent":
+        pk["ratio_intervals"]["auc"].update(estimate=102.55, lower=100.62, upper=104.51)
+    elif change == "causal":
+        pd["direction"] = "increased"
+    elif change == "remove":
+        pk.pop("comparison_basis")
+    elif change == "switch":
+        pd["comparison_basis"] = "dose_normalized_formulations"
+    else:
+        decisions["3528889"]["pair"][0] = "lecithin"
+    with pytest.raises(ValueError):
+        EvidenceBatch.model_validate(packet)

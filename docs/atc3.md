@@ -2950,3 +2950,19 @@ python scripts/atc3_reading_batch.py "$d/sweep-114-s94b.json" "$d/sweep-114-s96b
 python scripts/atc3_reading_review.py "$d/triage-114-s96b.json" --cache .cache/atc3 --changes "$d/reading-changes-s96b.json" --preflight "$d/s97-follow-preflight.json" --notes "$d/s97-notes.json"
 python scripts/atc3_control_arms.py "$d/progress-114-s96b.json" "$d/sweep-114-s96b.json" "$d/s96b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json" --previous "$d/s87-arms.json" --listed
 ```
+
+## s98b
+
+[固定名單](architecture/atc3/progress-114-s98b.json)由 302 升至 303/459（66.01%），距 414 尚差 111 席。至少一位夥伴由 322 升至 324，至少三位且代表品欄位一致由 193 升至 194。另列高風險 10/10。新研究計入成分層，未核准任何產品互換或安全結論。
+
+| Piracetam 夥伴 | 原始研究及可重播結果 | 查詢限制 |
+|---|---|---|
+| Pentoxifylline | [3899033](https://pubmed.ncbi.nlm.nih.gov/3899033/) 隨機四組，80 人，28 週，合用組認知改善最明顯，伴全血過濾值上升 | 未提供各組差值或合用劑量，不能推論協同 |
+| L-carnitine | [26248695](https://pubmed.ncbi.nlm.nih.gov/26248695/) 複方相對單方，劑量校正的 Cmax 比 0.8849（90% CI 0.8119–0.9646），AUC∞ 比 1.0255（1.0062–1.0451） | 每錠強度為 270/330 mg 與 800 mg，未列服用錠數，不能分離製劑和合用成分的效果 |
+| Phosphatidylcholine | [3528889](https://pubmed.ncbi.nlm.nih.gov/3528889/) 18 人，三種雙盲交叉方案及重複研究。單用和合用均未見認知顯著改善，合用時血漿膽鹼上升 | Piracetam 每日 2.4 至 9.9 g，未報直接差值，不推論等效或一般卵磷脂的作用 |
+
+以 `query_pharmacy` 查 `{"intent":"interaction","query":"piracetam","context":{"partner":"l-carnitine"}}`，對調兩個名稱亦回傳 `partial`。檢視 `comparison_basis` 和 `ratio_intervals`，比值不是百分數，分母是單方校正值。用 `python scripts/atc3_product_evidence.py lookup AC466811G0` 查[仿單與途徑](architecture/atc3/product-114-s98b-review.json)。台灣 1200 mg 膜衣錠第 7 節無上述三個夥伴的詞彙命中。台灣 L-carnitine 咀嚼錠的舊收件逾時仍保留。
+
+- [6468473](https://pubmed.ncbi.nlm.nih.gov/6468473/) 九位健康男性的 stanozolol 療程，作者報告 antipyrine 動力學未變，缺區間，限人體部分。[16382002](https://pubmed.ncbi.nlm.nih.gov/16382002/) 和 [16645534](https://pubmed.ncbi.nlm.nih.gov/16645534/) 為加藥研究，不計分。後者第 3 組 CGI 列 44.45% 及 P=0.08，但稱顯著，須追回原表、退出者與檢定門檻。[保留 58 組訊號及 9 組終點](architecture/audits/ddi-20270101-actions-s98b.json)。
+- [27 頁](architecture/atc3/s98-receipts.json)共 899 筆，[去重 891 篇，454 篇曾見](architecture/atc3/s98-preflight.json)。[1,192 篇圖譜文獻](architecture/atc3/s98b-status.json)在收件時無直接出版警示，不能排除另刊更正。[閱讀增量](architecture/atc3/reading-changes-s98b.json)新增 68 筆、移出 33 筆。新夥伴促使舊收件重新進入清單。
+- [原文回查](architecture/atc3/s98-access.json)只收到兩篇存取提示及三篇不完整回應，未將其當作原文。另見 [s97](#s97) 的 3899033。282/436 個名稱有至少三個夥伴。245 份仿單收件形成 284 項比較，27 項來源差異未解，仍僅 38 席在排除差異後有三項比較。

@@ -1,0 +1,70 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "c3d4d9c6684b6d742d8e4460b01e4dccaeff9031cbfa782f5dde7d515578c7fc",
+  "access": {
+    "26248695": [
+      {
+        "file": "s98-full-26248695.json",
+        "sha256": "272951ca15d361a4a5e74401cd7fdf54d82c3ddd13d76b19d272de7ec53ef9ca",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "3528889": [
+      {
+        "file": "s98-full-3528889.json",
+        "sha256": "863d49240399c8baf267f48b0d4005e682ffdbc075e83d94c2876749227b2f3b",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "3835497": [
+      {
+        "file": "s98-full-3835497.json",
+        "sha256": "81ee32234c909a46753044bdaba8ce6579240558785feb6e12995f16baa9aa51",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "6433396": [
+      {
+        "file": "s98-full-6433396.json",
+        "sha256": "9421c3f3eb8e6f36347c0e6dd5e6b5fac55dfe8489a6d65cfc99be64667676ea",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "7825420": [
+      {
+        "file": "s98-full-7825420.json",
+        "sha256": "8c693dcff3d84fad190208a49b293ebc43f2d45d58e2805ade2cf7581250ebf1",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ]
+  },
+  "records": {
+    "26248695": {
+      "basis": "校正後的製劑比較。",
+      "next_step": "追各期錠數、分母及實際劑量。"
+    },
+    "3528889": {
+      "basis": "三種交叉方案，未見直接比較量。",
+      "next_step": "查各期劑量及洗脫。"
+    },
+    "3835497": {
+      "basis": "EEG 與血漿濃度關係不清，未隔離 lecithin 影響。",
+      "next_step": "追各臂給藥成分和 EEG 差值。"
+    },
+    "6433396": {
+      "basis": "僅有題名，缺摘要。",
+      "next_step": "查原刊 lecithin 組成及比較結果。"
+    },
+    "7825420": {
+      "basis": "兩種相同配比的 timolol maleate 與 pilocarpine HCl 商品比較，缺單用組。",
+      "next_step": "追單藥對照和配方，勿轉用至口服錠。"
+    }
+  }
+}

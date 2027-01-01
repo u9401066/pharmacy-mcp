@@ -101,6 +101,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s92b", "s90b", 322, 300, 192, 1167),
         ("s94b", "s92b", 322, 300, 192, 1182),
         ("s96b", "s94b", 322, 302, 193, 1186),
+        ("s98b", "s96b", 324, 303, 194, 1192),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -968,3 +969,24 @@ def test_s96_bound_visual_review_preserves_text_failure_and_unknown_routes():
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         gate["replay"](Path(folder), preflight)
         p["extend_review"](review, Path(folder) / "pklabels", "s96b")
+
+
+def test_s98_partner_coverage_does_not_override_product_or_formulation():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    d = M["DATA"]
+    preflight = d / "s98-preflight.json"
+    read = gate["read"]
+    packet = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-s98b.json")
+    for decision in packet["decisions"]:
+        gate["check_selection"](read(preflight), decision)
+    _, index, review = map(read, p["locations"]("s98b"))
+    assert index["records"]["N06B-1"]["ingredient"] == "PIRACETAM 1200 MG"
+    assert not review["seats"]["N06B-1"]["pairs"]
+    studies = review["route_screens"]["N06B-1"]["studies"]
+    assert set(studies) == {"3899033", "26248695", "3528889"}
+    assert studies["3528889"]["route"] == "unknown"
+    assert not review["route_screens"]["A16A-1"]["source_sha256s"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), preflight)
+        p["extend_review"](review, Path(folder) / "pklabels", "s98b")

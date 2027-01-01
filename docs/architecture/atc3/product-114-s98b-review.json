@@ -1,0 +1,56 @@
+{
+  "index_sha256": "a525a8805798209576a5a627abc1a381a0d103cddf09e7e2589ce7491a06600c",
+  "prior_sha256": "b1011df3fddaf349bf0a21d821fa9d713f7c2fe974aad12f0a6ef55cf32ad11b",
+  "seats": {
+    "N06B-1": {
+      "route": "oral",
+      "next_step": "每錠 piracetam 1200 mg，第 7 節未命中三位研究夥伴。核試驗劑量、設計、劑型及各組分母，不能從未命中推論安全。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "N06B-1": {
+      "code": "AC466811G0",
+      "source_sha256s": [
+        "cb4e62c9f79ee60cbf217090bec5a8dd4e620bde87419f92973806417a0cdd37"
+      ],
+      "studies": {
+        "3899033": {
+          "route": "oral",
+          "basis": "28 週口服試驗，未明列合用組各成分強度。"
+        },
+        "26248695": {
+          "route": "oral",
+          "basis": "Piracar 270/330 mg 和 Nootropil 800 mg 錠的劑量校正結果，不是台灣 1200 mg 錠。"
+        },
+        "3528889": {
+          "route": "unknown",
+          "basis": "摘要列每日總量，未指明各期給藥途徑。"
+        }
+      }
+    },
+    "A16A-1": {
+      "code": "VC00006100",
+      "source_sha256s": [],
+      "studies": {
+        "9258962": {
+          "route": "unknown",
+          "basis": "列補充量及天數，摘要未載給藥途徑。"
+        },
+        "17047160": {
+          "route": "intravenous",
+          "basis": "五小時靜脈輸注，不能轉用咀嚼錠。"
+        },
+        "11502782": {
+          "route": "oral",
+          "basis": "每日口服 2 或 4 g，未列配方。"
+        },
+        "26248695": {
+          "route": "oral",
+          "basis": "Piracar 270/330 mg 複方錠，不能套用至台灣 1 g 咀嚼錠。"
+        }
+      },
+      "attempt_sha256": "5d5dfcf4b07c64a6feeb4175329c68233ca6e3c7f9edaaf46d385e1c284bd42b"
+    }
+  }
+}
