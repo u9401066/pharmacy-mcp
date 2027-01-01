@@ -113,8 +113,9 @@ PREVIOUS = {
     "t17b": "t15b",
     "t19b": "t17b",
     "t21b": "t19b",
+    "t22b": "t21b",
 }
-LATEST = "t21b"
+LATEST = "t22b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -180,6 +181,7 @@ CAPTURE_DATES = {
     "t17b": "20270101",
     "t19b": "20270101",
     "t21b": "20270101",
+    "t22b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1346,6 +1348,10 @@ OXYTOCIN_PAGES = (
 )
 
 
+UREA_CREAM = ("A020892343", "衛署藥製字第020892號", "乳膏劑")
+UREA_CREAM_HASH = "d132dd40e42f5a6b106c02f192fcb1ea56391378460ca5ebb19cd48971ad7d6c"
+
+
 def screen_routes(row, product_route, partners, screen):
     """Compare the representative's own route to each study, never the partner's."""
     forms = {
@@ -1437,10 +1443,12 @@ def screen_routes(row, product_route, partners, screen):
             raise ValueError("Unreviewed inhaler")
         from pharmacy_mcp.domain.models.ddi import FENOTEROL_DEVICES
 
+    site_limits = {}
     if product_route == "topical":
         # Only reviewed skin preparations. The form alone does not rule out mucosal use.
         reviewed = {
             ADAPALENE_GEL: ADAPALENE_GEL_HASH,
+            UREA_CREAM: UREA_CREAM_HASH,
             (
                 "AC44649321",
                 "衛署藥製字第044649號",
@@ -1470,6 +1478,15 @@ def screen_routes(row, product_route, partners, screen):
         digest = reviewed.get((row["code"], row["permit"], row["form"]))
         if not digest or hashes != [digest]:
             raise ValueError("Unreviewed skin preparation")
+        if digest == UREA_CREAM_HASH:
+            if row["ingredient"] != "UREA 100 MG/GM":
+                raise ValueError("Changed urea strength")
+            site_limits = {
+                "clinical_transfer": False,
+                "excluded_sites": ["eye", "periocular", "mucosa"],
+                "locator": "3.4.7–3.4.8",
+                "source_sha256": digest,
+            }
         allowed = {"cutaneous"}
         product_route = "cutaneous"
     by_use = None
@@ -1595,6 +1612,8 @@ def screen_routes(row, product_route, partners, screen):
     out = {}
     for pid, item in studies.items():
         route = item["route"]
+        if pid == "6689446" and route != "ophthalmic":
+            raise ValueError("Pupil response study requires ophthalmic exposure")
         if (
             set(item) != {"route", "basis"}
             or route
@@ -1663,6 +1682,7 @@ def screen_routes(row, product_route, partners, screen):
             if len(set(matches.values())) > 1:
                 out[pid]["status"] = "depends_on_indication"
     return {
+        **site_limits,
         **({"indication_routes": by_use, "clinical_transfer": False} if by_use else {}),
         **(
             {

@@ -1,0 +1,115 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t22a",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "A03A-1-follow": {
+      "query": "(\"otilonium bromide\"[tiab] OR \"otilonium\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "35729200",
+        "31569833",
+        "29196484"
+      ],
+      "total": 3,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "31569833": {
+      "pmid": "31569833",
+      "title": "Effect of Samryungbaekchul-san Combined with Otilonium Bromide on Diarrhea-Predominant Irritable Bowel Syndrome: A Pilot Randomized Controlled Trial.",
+      "year": "2019",
+      "doi": "10.3390/jcm8101558",
+      "abstract_sha256": "ef3f3c113181831a824a8b024b2e59506ffe934e5c8b36c79d929889475df0c7",
+      "pmcid": "PMC6832362",
+      "xml_sha256": "dfe93c7608cbe01df858ebeb3214845d9709a03f933481668e75ab667317e81b"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "試驗配方描述和分母有差異，保留原值。",
+        "next_step": "查訪視層級缺值、原始病例流向與批次處方規格，勿將計畫另算研究。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "31569833": "表四症狀緩解人數與百分比無法由欄頭樣本數直接重算。表二蓮子部位列 Seed，計畫 29196484 表一列 Fruit。"
+        },
+        "variables": [
+          "analysis_set",
+          "visit",
+          "missing_visits",
+          "plant_part"
+        ],
+        "uncertainty": "各訪視的有效分母與蓮子部位尚待核實。"
+      },
+      "pair": [
+        "samryungbaekchul-san",
+        "otilonium bromide"
+      ],
+      "searches": [
+        "A03A-1-follow"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "samryungbaekchul-san": "SRS + placebo-OB",
+              "otilonium bromide": "placebo-SRS + OB"
+            },
+            "combination": "SRS + OB",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "31569833",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "global D-IBS improvement with dual placebos at weeks 8 and 12",
+          "direction": "no_significant_change",
+          "observation": "表四按合用、方劑、otilonium bromide、雙安慰劑排序。第八週症狀改善分數為 1.67、1.53、1.76、1.56，整體 P=0.867，第十二週 P=0.265。第八週合用欄頭 20 人但緩解 8 人標成 44.44%。第十二週腹痛為次要終點，整體 P=0.030。表五合用對安慰劑 OR 4.84（95% CI 0.85–27.74），P=0.077。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 80.0,
+            "itt_n": 75.0,
+            "completed_n": 67.0,
+            "per_protocol_n": 65.0,
+            "combination_n": 20.0,
+            "formula_n": 19.0,
+            "otilonium_n": 19.0,
+            "double_placebo_n": 17.0,
+            "week_eight_primary_p": 0.867,
+            "week_twelve_primary_p": 0.265,
+            "week_eight_combination_relief_n": 8.0,
+            "week_eight_combination_relief_pct": 44.44,
+            "week_twelve_secondary_pain_p": 0.03,
+            "adjusted_odds_ratio": 4.84,
+            "ci_low": 0.85,
+            "ci_high": 27.74
+          },
+          "locator": "floats-group / Table 2, Table 4, Table 5"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "otilonium bromide",
+        "samryungbaekchul-san"
+      ],
+      "pmid": "31569833",
+      "endpoint": "global D-IBS improvement with dual placebos at weeks 8 and 12",
+      "locator": "floats-group / Table 2, Table 4, Table 5",
+      "source_sha256": "dfe93c7608cbe01df858ebeb3214845d9709a03f933481668e75ab667317e81b",
+      "index_drug": "otilonium bromide",
+      "measured_entity": "physiologic_response",
+      "population": "韓國腹瀉型腸躁症先導試驗 KCT0001621。80 人隨機，每臂 20 人，文中 ITT 排除未參加首次療效評估的五人，完試 67 人，依計畫分析 65 人。",
+      "limits": "雙盲雙模擬，十味方顆粒 5 g 及 otilonium bromide 40 mg 或各自安慰劑，每日三次八週。表四的緩解率分母未必等於欄頭。次要終點與校正迴歸不可取代整體主要比較或推定交互項與單味藥效。"
+    }
+  ]
+}

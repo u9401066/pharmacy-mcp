@@ -896,6 +896,25 @@ def xml_hash(path: Path, pmid: str, locator: str) -> str:
                 ):
                     return sha(raw)
             raise ValueError("Unknown or ambiguous results paragraph")
+        # JATS may move tables outside the body. Bind each requested label
+        # to a single populated table in this article's own floats group.
+        if locator.startswith("floats-group / "):
+            labels = locator.removeprefix("floats-group / ").split(", ")
+            tables = article.findall("./floats-group/table-wrap")
+            if len(set(labels)) != len(labels):
+                raise ValueError("Repeated floating table")
+            for name in labels:
+                matches = [table for table in tables if table.findtext("label") == name]
+                if (
+                    not re.fullmatch(r"Table [1-9][0-9]*", name)
+                    or len(matches) != 1
+                    or not any(
+                        "".join(cell.itertext()).strip()
+                        for cell in matches[0].findall("./table//td")
+                    )
+                ):
+                    raise ValueError("Unknown or ambiguous floating table")
+            return sha(raw)
         for table in article.findall("./body//table-wrap"):
             label = table.findtext("label", "").strip().rstrip(".")
             if label and re.match(re.escape(label) + r"\b", locator, re.I):

@@ -1,0 +1,260 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t21b",
+  "inputs": {
+    "sweep-114-t21b.json": "930156afaba2478f34831dceecb1ca969653f7e6425bb8d059806fd54022c9bb",
+    "t21b-status.json": "a31fe3056fdb8b18a04f56868eb2a3e84b81da78c0f49606e4feb7bd1d8e9bc9",
+    "t22-archive.json": "f8e9328780dc36c5edf14ef6b909768b1fb45c0cdc6ae0f6d9b1a475b730844c"
+  },
+  "current_sha256": {
+    "A03A-1-follow": "21c0b5db4c03dc72f9026f41be9389b83046ce0cd4fb9d8ca55277ed78598d62",
+    "s12-midodrine": "b4fd4e88ea6718842661d12fadc8b22263c92878e33de1e0b564df5709c877d0",
+    "s32-pimecrolimus": "89faa64e4fa69ec92e70c4d1f0fa992df64f08a399b6631d336c45b9e4b23bf8"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 3,
+    "historical_searches": 3500,
+    "historical_pages_read": 18,
+    "pmids": 17,
+    "repeated": 17
+  },
+  "actions": {
+    "check_species": 4,
+    "inspect_control_and_endpoint": 2,
+    "read_other": 11
+  },
+  "records": {
+    "10536458": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s49-mid-cu",
+        "s92-dhe-2",
+        "s94-mid2",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "667a49cd2c7ba88d4a00a33e573d7b36860862cca8ac9ce5280234db0f10e09e"
+    },
+    "11496246": {
+      "current": [
+        "s32-pimecrolimus"
+      ],
+      "previous": [
+        "t19-pimch"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a4ca6e4c0941e4425d5e54b557c460df1acfc6f8d658645e0118be5bb3200b42"
+    },
+    "1284487": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s49-mid-cu",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08c1da632b16d49fe1d257066b39265ef988cd5883c94d666a457385f256bfc7"
+    },
+    "16691030": {
+      "current": [
+        "s32-pimecrolimus"
+      ],
+      "previous": [
+        "t19-pimch"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca8205b649af2f220ae37304215c6b9695c7e0248b52e419f7e9633284ba6476"
+    },
+    "17303041": {
+      "current": [
+        "s32-pimecrolimus"
+      ],
+      "previous": [
+        "s32-clobetasol"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f7f4ad17b8eae8ed868d7b69a49fde49ea5be6aa1be69e42fe5f003446b1bc24"
+    },
+    "19317053": {
+      "current": [
+        "s32-pimecrolimus"
+      ],
+      "previous": [
+        "t19-pimch"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f5910a48ff95d74f57251a3fc7498c0748f0640075a276abf0551567dc0c58c5"
+    },
+    "20559008": {
+      "current": [
+        "s32-pimecrolimus"
+      ],
+      "previous": [
+        "t19-pimch"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8c1fbc969dcdc6161799875460cdc038eecb8a96aba67c4e16f18e68b203849e"
+    },
+    "26869679": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s49-mid-cu",
+        "s92-pra",
+        "s94-mid2",
+        "s96-mida",
+        "s98-mida",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a31e2c8543a07b04c5851bb1c39fcd616d5b9930ce3e370e24258ddbb97abdb2"
+    },
+    "29196484": {
+      "current": [
+        "A03A-1-follow"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c8d3e550715a4caed4a70c8e926c366009ef9caca8ad87b748b57d356d0b03b3"
+    },
+    "31569833": {
+      "current": [
+        "A03A-1-follow"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef3f3c113181831a824a8b024b2e59506ffe934e5c8b36c79d929889475df0c7"
+    },
+    "35729200": {
+      "current": [
+        "A03A-1-follow"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd8577ec2bc319c04c6127bba16d6fa29acc3e565611322e862cf61014a09d7d"
+    },
+    "39401808": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s26-midodrine",
+        "s31-midodrine",
+        "s49-mid-cu",
+        "s94-mid2",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8239a3d5e0cd518ab27a4740d5e52a457511f9858c9bc997d3c1f20e263bcd4a"
+    },
+    "39532439": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s49-mid-cu",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "33c2c7c0c3dfc431040493691914febc91e495081c99197bbaeb7dea6e8a925d"
+    },
+    "42711604": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "C01C-0",
+        "s98-mida"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b5bf503ee2aef642a829ddc2a72f1ed3e232433cfe0502d0a7ced820c97abf75"
+    },
+    "43251240": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s49-mid-cu",
+        "s86-mid",
+        "s94-mid2",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5e3704c85aad74b0bdc1bd5790493d24ba2629669172c6c950b5b001f1edde11"
+    },
+    "7506717": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s49-mid-cu",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2561b572125e446024730f798bd21d89c5904572092a09cc5e77022117d2ef1d"
+    },
+    "9091692": {
+      "current": [
+        "s12-midodrine"
+      ],
+      "previous": [
+        "s26-midodrine",
+        "s49-mid-press",
+        "s94-mid2",
+        "s94-mid3",
+        "s96-mida",
+        "s98-mida",
+        "t03-mid"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1386921bf50ce84ea2e266387232910814f2123a185529af8093d6763cec1b94"
+    }
+  }
+}

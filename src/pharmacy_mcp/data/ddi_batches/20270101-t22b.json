@@ -1,0 +1,289 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t22b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t22-t09-pil": {
+      "query": "(pilocarpine-hydrochloride[tiab] OR pilocarpine-HCl[tiab]) AND (coadministration[tiab] OR adjunct*[tiab] OR pupil*[tiab] OR antagonis*[tiab] OR interaction*[tiab] OR combined[tiab] OR combination*[tiab] OR alone[tiab] OR additi*[tiab] OR sequentially[tiab] OR instillation[tiab] OR timolol[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "25981119",
+        "31758508",
+        "10216053",
+        "36819394",
+        "22968653",
+        "8524578",
+        "8326972",
+        "15122121",
+        "17484144",
+        "20127386",
+        "15130639",
+        "38216351",
+        "35393764",
+        "28390828",
+        "36246939",
+        "30481535",
+        "38044272",
+        "754381",
+        "18265941",
+        "9519158",
+        "15516745",
+        "7825420",
+        "15939241",
+        "10509848",
+        "31908577",
+        "28825921",
+        "889511",
+        "8109215",
+        "31588378",
+        "1520115",
+        "19870438",
+        "35235173",
+        "7852133",
+        "9715688",
+        "21796939",
+        "11082837",
+        "1346539",
+        "2916980",
+        "30611598",
+        "367431",
+        "39606177",
+        "1342582",
+        "23937662",
+        "33567004",
+        "26905690",
+        "3242574",
+        "15118463",
+        "7710394",
+        "820317",
+        "11031034",
+        "2014108",
+        "24393115",
+        "3725852",
+        "7352857",
+        "40880740",
+        "34549376",
+        "9646502",
+        "43171433",
+        "11446170",
+        "29780020",
+        "3720382",
+        "6689446",
+        "7916025",
+        "646691",
+        "7189114",
+        "507163",
+        "35872622",
+        "19173163",
+        "19920527",
+        "39795",
+        "434053",
+        "2886200",
+        "3880084"
+      ],
+      "total": 73,
+      "warnings": []
+    },
+    "t22-s51-traz-ser": {
+      "query": "(trazodone[tiab]) AND (fenfluramine[tiab] OR tryptophan[tiab] OR apomorphine[tiab] OR m-chlorophenylpiperazine[tiab] OR buspirone[tiab] OR ipsapirone[tiab]) AND (healthy[tiab] OR volunteers[tiab] OR male[tiab] OR response*[tiab] OR human[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "9067003",
+        "30194544",
+        "32816639",
+        "29333613",
+        "27097157",
+        "29061081",
+        "29677541",
+        "18621591",
+        "15888508",
+        "16410371",
+        "18083778",
+        "10694704",
+        "11281966",
+        "7814826",
+        "20699324",
+        "38980819",
+        "2015332",
+        "18344530",
+        "18238857",
+        "7791034",
+        "35840540",
+        "2050281",
+        "37489582",
+        "9832363",
+        "7809568",
+        "8076890",
+        "34348038",
+        "12142643",
+        "11352540",
+        "7673654",
+        "10065919",
+        "2311675",
+        "6311738",
+        "10448960",
+        "21869688",
+        "34239404",
+        "35494721",
+        "9616194",
+        "10556137",
+        "6326178",
+        "37926586",
+        "41098834",
+        "1977931",
+        "11104741",
+        "3816971",
+        "6431467",
+        "12584149",
+        "3748326",
+        "2934542",
+        "3406237",
+        "482164",
+        "10511069",
+        "8732315",
+        "19024168"
+      ],
+      "total": 54,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6689446": {
+      "pmid": "6689446",
+      "title": "Effect of urea on the activity of certain ophthalmic drugs in man.",
+      "year": "1983",
+      "doi": null,
+      "abstract_sha256": "4afcd9c13740fa20794a9bdc64b330b020c91302a0cbfeb204a4fdc1ec78bb92"
+    },
+    "3406237": {
+      "pmid": "3406237",
+      "title": "Effects of trazodone treatment on serotonergic function in depressed patients.",
+      "year": "1988",
+      "doi": "10.1016/0165-1781(88)90059-5",
+      "abstract_sha256": "7e190e33d240389b22a31a557fab54a153537ce59c121234e99190329f42adb8"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "urea",
+        "pilocarpine hcl"
+      ],
+      "searches": [
+        "t22-t09-pil"
+      ],
+      "findings": [
+        {
+          "pmid": "6689446",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "miotic response to pilocarpine hydrochloride at different urea concentrations",
+          "direction": "reported",
+          "observation": "研究報告在不同尿素濃度下 pilocarpine hydrochloride 的縮瞳作用未受影響。沒有等效界值，不能據此認定等效。",
+          "pathways": [],
+          "measurements": {
+            "urea_min_pct": 2.0,
+            "urea_max_pct": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "urea",
+        "homatropine hydrobromide"
+      ],
+      "searches": [
+        "t22-t09-pil"
+      ],
+      "findings": [
+        {
+          "pmid": "6689446",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "mydriatic response to homatropine hydrobromide at different urea concentrations",
+          "direction": "decreased",
+          "observation": "尿素對 homatropine hydrobromide 的散瞳反應有負向影響。瞳孔直徑時間曲線下面積與最大瞳孔反應均與尿素濃度呈線性關係，後者較明顯。此處 AUC 指瞳孔反應。",
+          "pathways": [],
+          "measurements": {
+            "urea_min_pct": 2.0,
+            "urea_max_pct": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trazodone",
+        "l-tryptophan"
+      ],
+      "searches": [
+        "t22-s51-traz-ser"
+      ],
+      "findings": [
+        {
+          "pmid": "3406237",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin response to intravenous L-tryptophan before and during trazodone",
+          "direction": "reported",
+          "observation": "九名患者在 trazodone 治療前與治療期間接受靜脈 L-tryptophan。作者未觀察到泌乳激素反應增強，其他量測影響有限。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "pilocarpine hcl",
+        "urea"
+      ],
+      "pmid": "6689446",
+      "endpoint": "miotic response to pilocarpine hydrochloride at different urea concentrations",
+      "locator": "abstract",
+      "source_sha256": "4afcd9c13740fa20794a9bdc64b330b020c91302a0cbfeb204a4fdc1ec78bb92",
+      "index_drug": "pilocarpine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "同一人體眼部研究以不同濃度尿素溶液評估兩種眼藥，摘要未列各臂人數。",
+      "limits": "研究用尿素濃度 2–10%，未報逐組數值、檢定或製劑對照。兩個反應分開，不能套用皮膚乳膏或口服製劑。"
+    },
+    {
+      "pair": [
+        "homatropine hydrobromide",
+        "urea"
+      ],
+      "pmid": "6689446",
+      "endpoint": "mydriatic response to homatropine hydrobromide at different urea concentrations",
+      "locator": "abstract",
+      "source_sha256": "4afcd9c13740fa20794a9bdc64b330b020c91302a0cbfeb204a4fdc1ec78bb92",
+      "index_drug": "homatropine hydrobromide",
+      "measured_entity": "physiologic_response",
+      "population": "同一人體眼部研究以不同濃度尿素溶液評估兩種眼藥，摘要未列各臂人數。",
+      "limits": "研究用尿素濃度 2–10%，未報逐組數值、檢定或製劑對照。兩個反應分開，不能套用皮膚乳膏或口服製劑。"
+    },
+    {
+      "pair": [
+        "l-tryptophan",
+        "trazodone"
+      ],
+      "pmid": "3406237",
+      "endpoint": "prolactin response to intravenous L-tryptophan before and during trazodone",
+      "locator": "abstract",
+      "source_sha256": "7e190e33d240389b22a31a557fab54a153537ce59c121234e99190329f42adb8",
+      "index_drug": "l-tryptophan",
+      "measured_entity": "physiologic_response",
+      "population": "九名憂鬱症患者前後刺激試驗。",
+      "limits": "摘要未列 trazodone 鹽型或定量差值，不能移入 trazodone hydrochloride 或推定血清素相關風險。"
+    }
+  ]
+}

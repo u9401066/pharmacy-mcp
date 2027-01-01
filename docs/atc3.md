@@ -3510,3 +3510,27 @@ python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t21b
 ```
 
 原收件被更動或查詢式不符時停止。新頁有缺筆、警告、原文更版、同數換篇或總數改變時，分開保留該頁指紋及原因，其他完整頁可繼續。原查詢超過 100 篇則[分年重查](#t19-years)。
+
+## t22b
+
+[固定分母](architecture/atc3/progress-114-t22b.json)從起始 10/459、上批 310/459 增至 **312/459（67.97%）**。332 席至少有一位研究夥伴，200 席達三位且登錄欄位相符。額外高風險 10/10 另計。[未達三位](architecture/atc3/triage-114-t22b.json)的 147 席共 145 個名稱，差一位與兩位各十席，另 127 席仍缺三位。離 414 席尚差 102 席。
+
+[6689446](https://pubmed.ncbi.nlm.nih.gov/6689446/) 在人體眼部比較 2–10% 尿素溶液。兩個夥伴共用一篇原始研究。取得的摘要未報分母、逐臂數值及統計檢定，無法證明等效或安全。
+
+| 查詢 `urea` 搭配 | 摘要所述反應 | 對照台灣產品時的限制 |
+| --- | --- | --- |
+| `pilocarpine hcl` | 不同尿素濃度下未觀察到縮瞳作用改變 | BC23548100 是口服錠，不能套用眼部試驗 |
+| `homatropine hydrobromide` | 散瞳反應受負向影響，最大反應與尿素濃度的關係較明顯 | AUC 是瞳孔直徑隨時間的積分，並非血藥濃度 |
+
+**A020892343 為皮膚用乳膏，禁止用於眼內、眼周或黏膜。** [仿單第 3.4.7–3.4.8 節的核對](architecture/atc3/product-114-t22b-review.json)綁定品項、證號、劑型、含量和原件雜湊。兩對均停止外推。產品層仍為 285 項對照，排除 27 項來源差異後有 38 席達三項。
+
+[韓國四臂研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC6832362/)的十味方與 otilonium bromide 合用、兩單方和雙安慰劑各分派 20 人。表四分析 75 人，主要症狀分數第八週 P=0.867、第十二週 P=0.265。第十二週腹痛為次要終點。合用組欄頭 20 人但緩解 8 人標為 44.44%，不自行更正。[計畫表一](https://pmc.ncbi.nlm.nih.gov/articles/PMC5719308/)的蓮子部位為 Fruit，結果表二列 Seed。每日原料克數與每包萃取用量分開保留。查 `otilonium bromide` 與 `samryungbaekchul-san` 可見未解訊號，整對不計分，不將單味藥拆成夥伴。
+
+[13 篇追查](architecture/atc3/t22-review.json)逐篇保存回應指紋、取得狀態與後續工作。[3406237](https://pubmed.ncbi.nlm.nih.gov/3406237/) 的九名患者接受靜脈 L-tryptophan，trazodone 未見增強泌乳激素反應，鹽型不明，不能補入 N06A-1。[新舊閱讀方向](architecture/atc3/reading-changes-t22b.json)增加 45、移出 136、未變 1,413 筆。[1,263 篇出版標記回查](architecture/atc3/t22b-status.json)僅反映收件當時。[未解清單](architecture/audits/ddi-20270101-actions-t22b.json)含 72 組訊號及九項終點。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t21b.json" "$d/t21b-status.json" "$d/t22-archive.json"
+python scripts/atc3_product_evidence.py lookup-many A020892343 BC23548100
+python scripts/atc3_product_evidence.py study-delta --batch t22b
+```

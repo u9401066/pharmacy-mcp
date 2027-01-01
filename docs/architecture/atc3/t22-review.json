@@ -1,0 +1,350 @@
+{
+  "scope": "reading_only",
+  "through": "20270101-t21b",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t22-preflight.json": "aa0f31a4f16f60d1abf28019cb787072c45a5fdf4f605430d0d7379e32a333b5",
+    "t22-archive-preflight.json": "113d137da5ff5d6be47d91470cf56ab6cac845d6f7143cd4b66bb9c87ce50637"
+  },
+  "records": {
+    "6689446": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": "4afcd9c13740fa20794a9bdc64b330b020c91302a0cbfeb204a4fdc1ec78bb92",
+      "searches": [
+        "t22-t09-pil"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-6689446.json",
+          "sha256": "847a4f216335139d571bf958de96f89d6feb2c1f7fd67433a3a4fbfe4365a7d1",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "basis": "人體眼部 2–10% 尿素溶液對兩個瞳孔終點結果不同。摘要逐一列出兩種鹽型。",
+      "next_step": "原文未取得。查不同濃度的臂數、基劑、受試者分母及瞳孔反應原始值。禁用台灣皮膚乳膏與口服錠外推。"
+    },
+    "3406237": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": "7e190e33d240389b22a31a557fab54a153537ce59c121234e99190329f42adb8",
+      "searches": [
+        "t22-s51-traz-ser"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-3406237.json",
+          "sha256": "d8c2126c847deefe21c2f59462170f2e44c86b8cd05e93e3109caff753531f67",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "九名患者治療前與治療期間接受靜脈 L-tryptophan。未見泌乳激素反應增強。",
+      "next_step": "核實 trazodone 鹽型與採樣時點。名稱未確認不轉入 N06A-1。"
+    },
+    "2230063": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": "28c47b108ab9d054409a0fe55c6006e774fcf41bb4ff2b69ed26f75072b6a061",
+      "searches": [
+        "t22-s14-trazodone",
+        "t22-s19-trazodone-arm"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-2230063.json",
+          "sha256": "80eade422e5b88cd0043ca4f5a53d1fa273f331ce8a3d33eb687956d3e5550cc",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "低劑量 trazodone 治療 fluoxetine 相關失眠，摘要報告 16 人反應佳、五人過度鎮靜停藥，另描述三個案例。",
+      "next_step": "查分母重疊、時間序列、單藥對照及鹽型，勿直接計算發生率。"
+    },
+    "434053": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": "202ecf50afcc1ef03e7191f4813bd20ddb83adeee43df0e89f34ffb60a3790c1",
+      "searches": [
+        "t22-t09-pil"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-434053.json",
+          "sha256": "3e4a2fae09915b704a4f5610c2a567f94a5b90293ed8472048eb11b808ff308b",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "basis": "白內障手術前單用兩滴 2% pilocarpine HCl 後測房水濃度。",
+      "next_step": "查同時用藥，不把兩種測定方法當作藥品夥伴。"
+    },
+    "3720382": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": "f5a34c7613643b13fae6b771a9490970be2fa3f3fb62ac77e4fa7b08a8084959",
+      "searches": [
+        "t22-t09-pil"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-3720382.json",
+          "sha256": "d61d07527eee5ff3852cdafc38e529dd257ab85255476b05fcbf27ac40807a95",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "1% pilocarpine HCl 用於抗膽鹼藥引起瞳孔放大之診斷，另有門診觀察。",
+      "next_step": "查實際吸入藥名、試驗結果與病例分母。"
+    },
+    "3903644": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": "1bfd43330b86e8cd4881393bffc83059eec7011d5372cd6c03f43750ae70ab42",
+      "searches": [
+        "t22-t13-bth"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-3903644.json",
+          "sha256": "2597a4dd5e62ebccf8e9dbd09a859cb0d07e7fba9c1268bfd1f44c64c89a193a",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "10 名嬰兒雙盲比較靜注 metoclopramide、皮下注射 bethanechol 與安慰劑。",
+      "next_step": "核各日分派。不同試驗臂及葡萄糖試餐不能視為兩藥合用。"
+    },
+    "10664927": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": "a40dee1ffd600cc659c489565f4777191c326bb5671524e46d096f12c42a900f",
+      "searches": [
+        "t22-s19-trazodone-arm"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-10664927.json",
+          "sha256": "8b485cfe66e2f798bafce10d99cb340ee6c7ead47b3fb415b60aefef758ec315",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "同名受試者兩個受質清除率偏低，不足以證明同時給藥。",
+      "next_step": "查兩次單劑給藥日期與交叉洗脫期。"
+    },
+    "2589561": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": null,
+      "searches": [
+        "t22-s14-trazodone"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-2589561.json",
+          "sha256": "ace05a0cb05be4f2f5e380492368f267935bfa6a4cc0b23bb8f2875f95666bc4",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "basis": "強迫症合用 trazodone 和 fluoxetine 的題名，缺摘要。",
+      "next_step": "取原刊核對鹽型、分母與比較臂。"
+    },
+    "8704074": {
+      "gate": "t22-preflight.json",
+      "abstract_sha256": null,
+      "searches": [
+        "t22-s14-trazodone"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-8704074.json",
+          "sha256": "9f57b4900afb353901ad398a080748422ec614ddcb08e83d738eb664d3d47481",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "basis": "題名提及加用 trazodone 的血清素症候群疑慮，缺摘要。",
+      "next_step": "追個案合併用藥、時序、診斷及停藥經過。"
+    },
+    "16691030": {
+      "gate": "t22-archive-preflight.json",
+      "abstract_sha256": "ca8205b649af2f220ae37304215c6b9695c7e0248b52e419f7e9633284ba6476",
+      "searches": [
+        "s32-pimecrolimus"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-16691030.json",
+          "sha256": "7f9500cd586825e184317649b6ba79c3420b8a8fee88849c1f86d8d982ccc9a2",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "20 人 pimecrolimus 隨機雙盲研究。貼布反應只看 13 名讀值不同者 P<0.05，全部 20 人 P=0.0564。組織胺與過敏原點刺試驗中位降低 7.5–10%，P=0.086。",
+      "next_step": "取點刺反應分表，不將合併範圍單獨指派給 histamine 或套用貼布結果。"
+    },
+    "1284487": {
+      "gate": "t22-archive-preflight.json",
+      "abstract_sha256": "08c1da632b16d49fe1d257066b39265ef988cd5883c94d666a457385f256bfc7",
+      "searches": [
+        "s12-midodrine"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-1284487.json",
+          "sha256": "5b4fd439783e42ca1025555845170c6c643812cb4ee738dcf3dd5bf7c0ce1ffa",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "basis": "六名患者餐前合用 denopamine 10 mg 和 midodrine HCl 4 mg。",
+      "next_step": "確認兩單方及安慰劑結果，不能由合用血流反應分離各自效果。"
+    },
+    "29196484": {
+      "gate": "t22-archive-preflight.json",
+      "abstract_sha256": "c8d3e550715a4caed4a70c8e926c366009ef9caca8ad87b748b57d356d0b03b3",
+      "searches": [
+        "A03A-1-follow"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-29196484.json",
+          "sha256": "a68de683b97efa7593e08f985b7b377be17df61f3842729a092579038aed2d79",
+          "state": "preview",
+          "pmc": "PMC5719308"
+        }
+      ],
+      "basis": "韓國四臂研究計畫，表一列十味方每日原料，蓮子部位標作 Fruit。",
+      "next_step": "核對最終產品規格，計畫沒有觀察結果，不能作為獨立臨床研究。",
+      "formula": {
+        "pmc": "PMC5719308",
+        "xml_sha256": "38831f521c31910ebb4116b3bd7b86c7e502b0a5c6bcfaaf603eeb980cd0d175",
+        "locator": "Table 1",
+        "unit": "g/day",
+        "rows": [
+          [
+            "Atractylodes rhizoma Alba",
+            "Root",
+            "3.0"
+          ],
+          [
+            "Poria sclerotium",
+            "Dried core",
+            "4.0"
+          ],
+          [
+            "Dioscoreae rhizoma",
+            "Root",
+            "3.0"
+          ],
+          [
+            "Glycyrrhizae radix et rhizoma",
+            "Root",
+            "1.5"
+          ],
+          [
+            "Coicis semen",
+            "Seed",
+            "8.0"
+          ],
+          [
+            "Nelumbinis semen",
+            "Fruit",
+            "4.0"
+          ],
+          [
+            "Platycodonis radix",
+            "Root",
+            "2.5"
+          ],
+          [
+            "Dolichoris semen",
+            "Seed",
+            "4.0"
+          ],
+          [
+            "Amomi fructus",
+            "Fruit",
+            "2.0"
+          ],
+          [
+            "Ginseng radix",
+            "Root",
+            "3.0"
+          ]
+        ]
+      }
+    },
+    "31569833": {
+      "gate": "t22-archive-preflight.json",
+      "abstract_sha256": "ef3f3c113181831a824a8b024b2e59506ffe934e5c8b36c79d929889475df0c7",
+      "searches": [
+        "A03A-1-follow"
+      ],
+      "captures": [
+        {
+          "file": "t22-full-31569833.json",
+          "sha256": "37a38f7d60f85a56cd84ab6e05304f48aeffca35fda70daccb9450412bfacc65",
+          "state": "preview",
+          "pmc": "PMC6832362"
+        }
+      ],
+      "basis": "四臂研究表二、四、五。蓮子列 Seed，且表四的緩解百分比不能直接用各欄表頭分母重算。",
+      "next_step": "查原始配方和各次訪視有效分母。保留主要終點、次要終點及迴歸的差異。",
+      "formula": {
+        "pmc": "PMC6832362",
+        "xml_sha256": "dfe93c7608cbe01df858ebeb3214845d9709a03f933481668e75ab667317e81b",
+        "locator": "Table 2",
+        "unit": "g/pack",
+        "rows": [
+          [
+            "Atractylodis Rhizoma Alba",
+            "Root",
+            "1.00"
+          ],
+          [
+            "Poria Sclerotium",
+            "Dried core",
+            "1.33"
+          ],
+          [
+            "Dioscoreae Rhizoma",
+            "Root",
+            "1.00"
+          ],
+          [
+            "Glycyrrhizae Radix et Rhizoma",
+            "Root",
+            "0.50"
+          ],
+          [
+            "Coicis Semen",
+            "Seed",
+            "2.67"
+          ],
+          [
+            "Nelumbinis Semen",
+            "Seed",
+            "1.33"
+          ],
+          [
+            "Platycodonis Radix",
+            "Root",
+            "0.83"
+          ],
+          [
+            "Dolichoris Semen",
+            "Seed",
+            "1.33"
+          ],
+          [
+            "Amomi Fructus",
+            "Fruit",
+            "0.67"
+          ],
+          [
+            "Ginseng Radix",
+            "Root",
+            "1.00"
+          ]
+        ]
+      }
+    }
+  }
+}

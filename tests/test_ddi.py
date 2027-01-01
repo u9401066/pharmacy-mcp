@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t21b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t22b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1338 and result["counts"] == {"endpoint": 9, "signal": 71}
+    assert result["pairs"] == 1342 and result["counts"] == {"endpoint": 9, "signal": 72}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 71,
+        "search_history": 72,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5158,3 +5158,63 @@ async def test_bisacodyl_keeps_phase_controls_and_distinct_challenge_denominator
                 assert values["parallel_n"] == 30 and values["subset_n"] == 4
                 assert "灌腸" in study["observation"]
     assert not lookup("bisacodyl", partner="hyoscine")["claims"]
+
+
+def test_floating_tables_require_exact_unique_populated_labels(tmp_path):
+    xml_hash = runpy.run_path(str(SCRIPT))["xml_hash"]
+    source = tmp_path / "study.xml"
+    label = "floats-group / Table 4"
+    table = "<table-wrap><label>Table 4</label><table><tr><td>8</td></tr></table></table-wrap>"
+
+    def article(tables):
+        source.write_text(
+            "<article><front><article-meta><article-id pub-id-type='pmid'>12345</article-id></article-meta></front><floats-group>"
+            + tables
+            + "</floats-group></article>"
+        )
+
+    article(table)
+    assert (
+        xml_hash(source, "12345", label)
+        == hashlib.sha256(source.read_bytes()).hexdigest()
+    )
+    for pid, locator in [
+        ("12346", label),
+        ("12345", label + ", Table 4"),
+        ("12345", label + ", Table 5"),
+        ("12345", label + "0"),
+    ]:
+        with pytest.raises(ValueError):
+            xml_hash(source, pid, locator)
+    for tables in (table + table, table.replace(">8<", "> <")):
+        article(tables)
+        with pytest.raises(ValueError):
+            xml_hash(source, "12345", label)
+
+
+@pytest.mark.asyncio
+async def test_ophthalmic_study_and_four_arm_formula_keep_separate_endpoints():
+    h = PharmacyHarness()
+    for partner, direction in [
+        ("pilocarpine hcl", "reported"),
+        ("homatropine hydrobromide", "decreased"),
+    ]:
+        for left, right in (("urea", partner), (partner, "urea")):
+            reply = await h.query(
+                left, intent="interaction", context={"partner": right}
+            )
+            (claim,) = reply.data["provider_results"]["ddi-evidence"]["claims"]
+            (study,) = claim["studies"]
+            assert study["pmid"] == "6689446" and study["direction"] == direction
+            assert study["study_condition"]["index_drug"] == partner
+            assert not study["study_condition"]["clinical_transfer"]
+            assert "乳膏" in study["study_condition"]["limits"]
+    assert not lookup("trazodone hydrochloride", partner="l-tryptophan")["claims"]
+    data = lookup("otilonium bromide", partner="samryungbaekchul-san")
+    assert data["uncertainty"] == "unresolved"
+    (trial,) = data["claims"][0]["studies"]
+    assert trial["pmid"] == "31569833"
+    assert trial["measurements"]["itt_n"] == 75
+    assert trial["measurements"]["week_eight_primary_p"] == 0.867
+    assert trial["measurements"]["week_twelve_secondary_pain_p"] == 0.030
+    assert not lookup("otilonium bromide", partner="ginseng")["claims"]

@@ -199,3 +199,102 @@ def test_bisacodyl_rectal_challenge_does_not_transfer_to_enteric_tablet():
         files = [item["file"] for group in captures.values() for item in group]
         assert methods["cached_responses"](cache / "review", files) == captures
         product["extend_review"](review, cache / "pklabels", "t21b")
+
+
+def test_eye_study_cannot_override_taiwan_cream_exclusion_or_oral_route():
+    from copy import deepcopy
+
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    progress = read(D / "progress-114-t22b.json")
+    assert progress["counts"]["seats"]["after"]["at_least_3"] == 312
+    review = read(D / "product-114-t22b-review.json")
+    for key in ("D02A-1", "N07A-2"):
+        row = read(D / "product-114-t22b.json")["records"][key]
+        screen = deepcopy(review["route_screens"][key])
+        route = review["seats"][key]["route"]
+        partners = progress["evidence"][row["name"]]["after"]
+        assert len(partners) == 3
+        result = product["screen_routes"](row, route, partners, screen)
+        eye = result["studies"]["6689446"]
+        assert eye["status"] == "different_route"
+        if key == "D02A-1":
+            assert not result["clinical_transfer"]
+            assert result["excluded_sites"] == ["eye", "periocular", "mucosa"]
+            assert eye["partners"] == ["homatropine hydrobromide", "pilocarpine hcl"]
+            with pytest.raises(ValueError, match="strength"):
+                product["screen_routes"](
+                    {**row, "ingredient": "UREA 50 MG/GM"}, route, partners, screen
+                )
+        else:
+            assert result["studies"]["26706627"]["status"] == "unknown"
+        screen["studies"]["6689446"]["route"] = "cutaneous"
+        with pytest.raises(ValueError, match="ophthalmic"):
+            product["screen_routes"](row, route, partners, screen)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        product["extend_review"](review, Path(folder) / "pklabels", "t22b")
+
+
+def test_t22_studies_and_protocol_are_bound_to_separate_sources():
+    import xml.etree.ElementTree as ET
+
+    pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+    report = read(D / "t22-review.json")
+    assert not report["credit"] and not report["clinical_transfer"]
+    rows = report["records"]
+    assert len(rows) == 13
+    assert rows["31569833"]["formula"]["rows"][5][1] == "Seed"
+    assert rows["29196484"]["formula"]["rows"][5][1] == "Fruit"
+    for name, digest in report["inputs"].items():
+        assert M["sha"](D / name) == digest
+    for pid, note in rows.items():
+        entry = read(D / note["gate"])["records"][pid]
+        assert entry["abstract_sha256"] == note["abstract_sha256"]
+        assert entry["current"] == note["searches"]
+        assert note["basis"] and note["next_step"]
+    folder = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
+    for suffix, gate in [
+        ("a", "t22-archive-preflight.json"),
+        ("b", "t22-preflight.json"),
+    ]:
+        packet = read(
+            ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-t22{suffix}.json"
+        )
+        for decision in packet["decisions"]:
+            pre["check_selection"](read(D / gate), decision)
+        for item in packet["conditions"]:
+            note = rows[item["pmid"]]
+            assert note["gate"] == gate
+            if item["locator"] == "abstract":
+                assert item["source_sha256"] == note["abstract_sha256"]
+            elif folder:
+                path = Path(folder) / "review" / (note["formula"]["pmc"] + ".xml")
+                assert (
+                    update["xml_hash"](path, item["pmid"], item["locator"])
+                    == item["source_sha256"]
+                )
+    if folder:
+        cache = Path(folder)
+        pre["replay"](cache, D / "t22-archive-preflight.json")
+        for pid, note in rows.items():
+            for cap in note["captures"]:
+                assert M["sha"](cache / "review" / cap["file"]) == cap["sha256"]
+            if recipe := note.get("formula"):
+                path = cache / "review" / (recipe["pmc"] + ".xml")
+                assert M["sha"](path) == recipe["xml_sha256"]
+                root = ET.parse(path)
+                assert (
+                    root.findtext(
+                        "./front/article-meta/article-id[@pub-id-type='pmid']"
+                    )
+                    == pid
+                )
+                (table,) = [
+                    t
+                    for t in root.findall(".//table-wrap")
+                    if t.findtext("label") == recipe["locator"]
+                ]
+                assert recipe["rows"] == [
+                    ["".join(cell.itertext()).strip() for cell in row.findall("td")]
+                    for row in table.findall(".//tbody/tr")
+                ]

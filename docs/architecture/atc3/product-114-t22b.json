@@ -1,0 +1,57 @@
+{
+  "patch_sha256": "d35e99809534b7daf09d4f3e1d4cc37cf182b08ab0ee595f4b20c160c05bd014",
+  "snapshot": "b808d89ec73ae1b246174915a0e7eb43ab7759b8d7983d830500748465ecc899",
+  "records": {
+    "D02A-1": {
+      "name": "UREA",
+      "code": "A020892343",
+      "ingredient": "UREA 100 MG/GM",
+      "form": "乳膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第020892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第020892號",
+          "sha256": "d132dd40e42f5a6b106c02f192fcb1ea56391378460ca5ebb19cd48971ad7d6c",
+          "observed": "2027-01-01T09:04:39.573413+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC020892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    },
+    "N07A-2": {
+      "name": "PILOCARPINE HCL",
+      "code": "BC23548100",
+      "ingredient": "PILOCARPINE HCL 5 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023548號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023548號",
+          "sha256": "62a16bbb8f6a2363c9e361ce5af8db91411c31befd307fde2e8f2feb6bc724fa",
+          "observed": "2027-01-01T08:58:19.584499+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023548%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "93e3a3737234c3141bbbb08f7bef6cba7333df660f05f2f5223e9b6ce4e406a7",
+            "3": "b351698a5671a7131ceff6c0e4c3ae8adf66c5cf4a8394a5160c3e232c9051a9",
+            "7": "d51d8d280dcd99b4cbffe4ebe1003f15ad28e988f05ae5b6f5c66efb995c97fe",
+            "11": "1add14edbbc661936ca9eab25e6f036741a6bccc1ffcca01e74b5ec4eb5220f9"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

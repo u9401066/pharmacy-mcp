@@ -1,0 +1,54 @@
+{
+  "index_sha256": "3f628f74a3430fc65616b1fe95a3a67a3411d6dc9321f4bee8b73e3f7435ec9c",
+  "prior_sha256": "1a4875203d2e116eaa839bed3bbad1fe965c19713cd649716b0086122890a8ef",
+  "seats": {
+    "D02A-1": {
+      "route": "topical",
+      "next_step": "100 mg/g 皮膚乳膏，仿單第 3.4.7–3.4.8 節禁止內服、眼內、眼周或黏膜使用。未見交互作用標題。眼部尿素研究不能套用，sunitinib 研究亦未核實相同配方。查基劑及試驗製劑。",
+      "pairs": {}
+    },
+    "N07A-2": {
+      "route": "oral",
+      "next_step": "口服 5 mg Salagen。第 7 節列 β 阻斷劑、副交感及抗膽鹼藥的作用，未具名核實這三對。核對促唾液藥途徑。眼壓及瞳孔反應不可移用於口服製劑。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "D02A-1": {
+      "code": "A020892343",
+      "source_sha256s": [
+        "d132dd40e42f5a6b106c02f192fcb1ea56391378460ca5ebb19cd48971ad7d6c"
+      ],
+      "studies": {
+        "38626661": {
+          "route": "cutaneous",
+          "basis": "手足皮膚反應先導試驗以外用尿素乳膏對照安慰乳膏，未確認本品。"
+        },
+        "6689446": {
+          "route": "ophthalmic",
+          "basis": "人體眼部 2–10% 尿素溶液，各自評估縮瞳及散瞳。兩對共用同一研究，均不得外推至皮膚乳膏。"
+        }
+      }
+    },
+    "N07A-2": {
+      "code": "BC23548100",
+      "source_sha256s": [
+        "62a16bbb8f6a2363c9e361ce5af8db91411c31befd307fde2e8f2feb6bc724fa"
+      ],
+      "studies": {
+        "26706627": {
+          "route": "unknown",
+          "basis": "舌下為 fentanyl 的給藥途徑，摘要未列促唾液藥的途徑。"
+        },
+        "7916025": {
+          "route": "ophthalmic",
+          "basis": "局部眼用合併 metipranolol HCl，觀察眼壓反應。"
+        },
+        "6689446": {
+          "route": "ophthalmic",
+          "basis": "人體眼部研究，pilocarpine hydrochloride 的縮瞳反應。"
+        }
+      }
+    }
+  }
+}
