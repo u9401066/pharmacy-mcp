@@ -1,0 +1,1435 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t26b",
+  "sweep_sha256": "fc067aa1ca255a9f142146c7c4fc6053c3cf1f4bee2b6324271428f8c573d81f",
+  "delta_sha256": "58e611a62b4ba95b34ecd788461aa9cb12d955c64bc4837fdb00e49841c74f15",
+  "counts": {
+    "reports": 38,
+    "pairs": 58,
+    "missing_abstract": 6,
+    "reports_with_mention_hints": 5,
+    "assay_reports": 0
+  },
+  "records": {
+    "10451066": {
+      "searches": [
+        "t25-s48-chl-pk-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "azathioprine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1dcb265a775fbf0a049ae14463eadbbde82a5d156d8ea040b2eda887e732d840",
+        "abstract_sha256": "1438aab2cfd4b1c0eff44a244576cdb14991b11c9fbc6d3905c0dfdf264a2918"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "10606896": {
+      "searches": [
+        "t25-s48-chl-pk-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_challenge_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "957225bf160c3ff50cd7b08b8319296df8749e6237517509b35c6d99182aa4ba",
+        "abstract_sha256": "542756befb1c1e6094c32d98267fd7eba05cac1a368b4cbbed11407597d3f15a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "11911839": {
+      "searches": [
+        "t25-s49-dant-test-2"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "adenosine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b2b48246d31767f8119b953d896778b902ea171c9aa7e49d5d8024129fecb689",
+        "abstract_sha256": "1d4db6cf824a8d331e7f7bf6c1158dff5908bb9ea7984a8c6b07ea784f475e71"
+      },
+      "mention_hints": [
+        {
+          "term": "adenosine",
+          "role": "receptor",
+          "field": "abstract",
+          "start": 5,
+          "end": 23
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1194383": {
+      "searches": [
+        "t25-t09-dant-0"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "baclofen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f9a629de921640ce0f41ab387b187e6d04bfef1955ba21838104000e376cb940",
+        "abstract_sha256": "202dd2cf21925d820e76a5576795db3475f1048fd2de483c74b5557915bc9ae1"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1226625": {
+      "searches": [
+        "t25-t09-dant-0"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "diazepam",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "eccb8eabac883e6cff9041454501cc85b575fd154803c5d73abd5036c59e7d87",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13522409": {
+      "searches": [
+        "t25-t11-neo2-0"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "neomycin",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "6ae432fe4c583b9fd061b02bf83e7e4cd17128a07358485bfdab02b084853d05",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13545590": {
+      "searches": [
+        "t25-s13-noscapine-0",
+        "t25-s51-nos-pd-0",
+        "t25-t11-no-0"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "codeine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "4d0d2cc278714b7133f10b089fdcbb87f32a28a9f0e0c3cc558aa40ee5578d35",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "15810908": {
+      "searches": [
+        "t24-alb",
+        "t25-t24-alb-1"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "sodium chloride",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a52cf9d2e202e1397f7251577f2bac9901934212ec3f188c08240579a025f0ac",
+        "abstract_sha256": "6aa1365278e84e535f773a820226d710c1b0f3cea8b2ff6e2d659b416f0d5727"
+      },
+      "mention_hints": [
+        {
+          "term": "human albumin",
+          "role": "formulation_without",
+          "field": "abstract",
+          "start": 262,
+          "end": 294
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16570701": {
+      "searches": [
+        "t25-t07-fus-2"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "levofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9959d7ab1588ff3044ead377addcce6640f816627db48186ef3dacbea3d334fd",
+        "abstract_sha256": "56b98aef1152018142a68da3229736200a0d566f9fd8995082755be5d8593851"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16898486": {
+      "searches": [
+        "t25-s48-chl-pk-2"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methylprednisolone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "mycophenolate mofetil",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "556de9d8a7a75d42fdf80eb295c46c82686f497032c6661eab84552605b9aae0",
+        "abstract_sha256": "fb05ccbbdc97d3df769df3e26685ce72d1c895f1e891740a15b9152b0a44c8bb"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "17021843": {
+      "searches": [
+        "t25-s48-chl-pk-2"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "da91e7b3fb91a90707a16bf3cd0b5daea1edb709192d5d1df2045799cedb04bb",
+        "abstract_sha256": "d3e1708d00d62df0e21346f3b972bbefb5e43b2c9090c7142feb6e1f1c7ffdb4"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "17108137": {
+      "searches": [
+        "t25-s48-chl-pk-2"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "daa8751689deabece8b39158bfed9ca874ff55d8ddcdaa239a010f3f18896a87",
+        "abstract_sha256": "a269b94124d0299ce47364ed7121588220d0e1a04f5900365230f8b85c0d5493"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "17595541": {
+      "searches": [
+        "t25-t07-fus-2"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3142d9f127a4b8251cbd9978f2b30536bae2b195e916f4570219efdaeedf1790",
+        "abstract_sha256": "506c93788d8944f558f0d8b32b7136c5b14e2bc2659642e94eaa5d703b29d9af"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18371637": {
+      "searches": [
+        "t25-s51-nos-pd-1"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "morphine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8da2c88d7f672b4ac72edf55c854a252fff7d8ecccdf4415a6644ba4eb5d97dc",
+        "abstract_sha256": "79a95a1147d09572e606aef4c3e5c9af64652a28451caabb02b4380c848b4ce5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18970639": {
+      "searches": [
+        "t25-s51-nos-pd-1"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "morphine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "05e556ad2a60af7cdafcc7214f5e56df3176ecc8dbeb722dc214b27b041fd810",
+        "abstract_sha256": "1052d2aaabe0fd64d74569ad21e0a90b95aa9fd6b10e6cc0db03bf6468afd00b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19912801": {
+      "searches": [
+        "t25-t09-dant-1"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "nifedipine",
+          "before": null,
+          "after": "read_challenge_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "11075139b95bcbee06a49be1c72662b1fbff5c46b1542949e475990f7a075fcb",
+        "abstract_sha256": "ae4bc6ed5daed603692eb23276bd48a6c7adfd27790247222574743408fb7fe5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "21149626": {
+      "searches": [
+        "t25-t07-fus-2"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7d1972837488e8f59be25e0131e6f6dc2b8b8b549a332089b725ed2c31495f59",
+        "abstract_sha256": "e50b569c98ca780a56aa21d18145b53fc334c5b5f4bbbf0f42abca4067e613f5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "22079300": {
+      "searches": [
+        "t25-s51-nos-pd-2"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "morphine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e769bbc1789292336b02049e6502bc05653c163f2d3e0e105d6f454f84132bbd",
+        "abstract_sha256": "5ac791837d0847e3820a3394a5a82f98b6d8894b7c6d70a721a8dd8d70f6a6d9"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3245016": {
+      "searches": [
+        "t25-s90-chl-3-0"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methylprednisolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8baaae5d14831a4c9089ed89d3e95cddda9071ceb1d73074aad1ced45b2bb849",
+        "abstract_sha256": "221d6a42c3f3ca4da026967918320edde28cc6e6d52c71f7dde04507a83d2cf5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3353875": {
+      "searches": [
+        "t24-dose"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "terbutaline",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ffa9a47a4dda608e200848d82480a78a53a95c319d70e52b2268ab246abc6f67",
+        "abstract_sha256": "95a00c69ac11b10ae590033430e3fe7557dcf5c018b263dcde6993eb93d1a533"
+      },
+      "mention_hints": [
+        {
+          "term": "human albumin",
+          "role": "tracer",
+          "field": "abstract",
+          "start": 159,
+          "end": 196
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "34359458": {
+      "searches": [
+        "t25-s13-noscapine-2",
+        "t25-s51-nos-pd-3",
+        "t25-t11-no-2"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "codeine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NOSCAPINE",
+          "partner": "morphine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "57d38a4bd0ff4806e97b75421bbebfe321af1cec7d34684563b507f17890aa4a",
+        "abstract_sha256": "b2341fe5ebffe1fe016b93832c9f54fccd414c7dbaf4923f3dd00e6cb5bf4937"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "36087660": {
+      "searches": [
+        "t25-s48-chl-pk-2"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "flutamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "mycophenolate mofetil",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "tamoxifen",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "68cafcf0b095470fb35aeaa055ca893e32e694a70eaed6b487d184a9d56218fa",
+        "abstract_sha256": "83fce31aee798a4d3cb02f8239e619389ca866656104e5f625b0343161dbde95"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "39597850": {
+      "searches": [
+        "t24-alb",
+        "t25-t24-alb-1"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "rivaroxaban",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "14f80fdff974551239f93b37cd536adad8cd25b69f341b0634bbba012a13fc88",
+        "abstract_sha256": "2d56f9191b9a94579ab9482c9a45de971aeb4963525c84508ea4faed97df0a9c"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "39828116": {
+      "searches": [
+        "t24-dose"
+      ],
+      "pairs": [
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "cannabidiol",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "463a1299db4389f06594bc5599fc53473383d123843bea99e3129bceee6d9f58",
+        "abstract_sha256": "4bc331353f1dfd3809879f31035e5ace566d9ac670edf421dd234908d969078e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "41918525": {
+      "searches": [
+        "t25-t07-fus-3"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "amoxicillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "doxycycline",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "levofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "abb794592f5775e13e74c296c126bcb241d7bab661dd2962608fa87a0a8ad2a4",
+        "abstract_sha256": "8d374e8d002dcf83235f274818464a6cf5cd89e26f45a180262f751c399ff276"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "42948604": {
+      "searches": [
+        "t25-t07-fus-3"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "doxycycline",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "gentamicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "73e82aa6e61dd7622d1ddf7db35dcb81ee413bdc032a47bb8ac1d6813310a9a9",
+        "abstract_sha256": "db4dd7260a2157737178485af5954c7594690ff9d6d041b66a8b795f3a91d5fa"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "43253581": {
+      "searches": [
+        "t25-t11-cis-3"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "cisatracurium",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1475e5c92f4d6f594b5c69405f3f403b270ec6663926366bee9d157f0a8962f3",
+        "abstract_sha256": "3adbfb0c85c93eb917c1ffe416dde31a95c279ea6094d4195901558f615759fa"
+      },
+      "mention_hints": [
+        {
+          "term": "thyroid",
+          "role": "anatomy",
+          "field": "title",
+          "start": 113,
+          "end": 128
+        },
+        {
+          "term": "thyroid",
+          "role": "anatomy",
+          "field": "abstract",
+          "start": 41,
+          "end": 56
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "4616209": {
+      "searches": [
+        "t25-t09-dant-0"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "diazepam",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "45d83af51915cdaf8724bebcd97e43427b354b296116c3c34954903d097047c8",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "5601703": {
+      "searches": [
+        "t25-s51-nos-pd-0"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "morphine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "0c122465d11662c6a8211216b3519db6abd38d2159c0d355c377c6eb6e1731f8",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6399928": {
+      "searches": [
+        "t25-t09-dant-0"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "verapamil",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "74e2aaeeb38c6f9ee6d7b53022e0d9821ad2f245340714bad064c02df9e343d1",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7434066": {
+      "searches": [
+        "t25-s48-chl-pk-0"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c0451dbeae294cec4be20758e16bc2ede4bd6fae762d879da5ef196ebd022358",
+        "abstract_sha256": "a5888660b7ade53d80a7dae5acc902afb94418eec19ae764206b8627d797de24"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7903202": {
+      "searches": [
+        "t25-s48-chl-pk-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "84fbc48163383d87ea9d291bc2e45dfa5c601ec6c38a8f3f6982e98a503e8e3e",
+        "abstract_sha256": "b0d3ce96d599e9518a716d2a6b01980bfd1c71a12aa19abecb50678985787b68"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8089863": {
+      "searches": [
+        "t25-s48-chl-pk-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "31636d0fdeeafc8872297856a8a2a17f2123051a528065e0727beb72705c2926",
+        "abstract_sha256": "44eb380688f3d0da314f72e222a3997c5d572fc885cd03396bc991578fc43715"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8208913": {
+      "searches": [
+        "t25-s48-chl-pk-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3197bebaa9b8de1c179eea7fcde47cf748ec0bce285fe3d3c4b00d2a5df3a259",
+        "abstract_sha256": "c5ae247257632a96911e9c8a7143f3e8cf9d3c97fe0349e52200f4ab1ca17edb"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8462231": {
+      "searches": [
+        "t25-t24-alb-0"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "chloroquine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0f8f9ced75c67a9356c06eb982aed9300d0e36f924fcd44b1fbacfcd4bc4fe9a",
+        "abstract_sha256": "a333195171d354f772d35c522487cbdc561858d1e06b23415b789c422195ac0c"
+      },
+      "mention_hints": [
+        {
+          "term": "human albumin",
+          "role": "protein_binding",
+          "field": "abstract",
+          "start": 1005,
+          "end": 1029
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8663001": {
+      "searches": [
+        "t25-s48-chl-pk-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "83a0a3bb974bae443f3e194e33415e941abbf60d9ff5ac614e045bfdcd921002",
+        "abstract_sha256": "c5ebb865732229edb7b66eadcf2f6381ac606a243ad37de385ed947926d9a7a1"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8761185": {
+      "searches": [
+        "t25-s48-chl-pk-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "azathioprine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7bb81b1f6b7813558c17a8f2e08df3a174d914d8a98f87a2844757541b54d618",
+        "abstract_sha256": "37ebc9094df74546752788c274afc62fd22df967385a136122cd662ddc27d590"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "9073558": {
+      "searches": [
+        "t25-s49-dant-test-2",
+        "t25-t09-dant-1"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "nifedipine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c69dfa75b7f6b8a7af7da8293e08ca60e81b9d3dc1dabf5d48ba2e872e1752ed",
+        "abstract_sha256": "8788220fd747a5276fad85a6101899a5d0ba72e5bd1807a643689369e9ab75d1"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "6355e143195913e56ebdbe5a1fc9e45c6aa1ba35060773e20475e0c506a222e1",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "507a106b562724e518718ab8eae6d2a7658ad9b9d5e67dafe2dec0111bc54ce0",
+    "progress_sha256": [
+      "d35e99809534b7daf09d4f3e1d4cc37cf182b08ab0ee595f4b20c160c05bd014",
+      "557571d1fb9d11497f3f6cf3c0126aaacf2b90a068beb684b06634e3a073b234"
+    ],
+    "new_terms": [],
+    "records": {}
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "10451066",
+        "name": "CHLORAMBUCIL",
+        "partner": "azathioprine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "10451066",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "10451066",
+        "name": "CHLORAMBUCIL",
+        "partner": "methotrexate",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "10606896",
+        "name": "CHLORAMBUCIL",
+        "partner": "dexamethasone",
+        "before": null,
+        "after": "read_challenge_pair",
+        "holds": []
+      },
+      {
+        "pmid": "11911839",
+        "name": "DANTROLENE",
+        "partner": "adenosine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1194383",
+        "name": "DANTROLENE",
+        "partner": "baclofen",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1226625",
+        "name": "DANTROLENE",
+        "partner": "diazepam",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "13522409",
+        "name": "NYSTATIN",
+        "partner": "neomycin",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "13545590",
+        "name": "NOSCAPINE",
+        "partner": "codeine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "15810908",
+        "name": "HUMAN ALBUMIN",
+        "partner": "sodium chloride",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16570701",
+        "name": "FUSIDIC ACID",
+        "partner": "levofloxacin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16898486",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16898486",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclosporine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16898486",
+        "name": "CHLORAMBUCIL",
+        "partner": "methylprednisolone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16898486",
+        "name": "CHLORAMBUCIL",
+        "partner": "mycophenolate mofetil",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16898486",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17021843",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17021843",
+        "name": "CHLORAMBUCIL",
+        "partner": "gemcitabine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17021843",
+        "name": "CHLORAMBUCIL",
+        "partner": "methotrexate",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17108137",
+        "name": "CHLORAMBUCIL",
+        "partner": "cisplatin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17595541",
+        "name": "FUSIDIC ACID",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17595541",
+        "name": "FUSIDIC ACID",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18371637",
+        "name": "NOSCAPINE",
+        "partner": "morphine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18970639",
+        "name": "NOSCAPINE",
+        "partner": "morphine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19912801",
+        "name": "DANTROLENE",
+        "partner": "nifedipine",
+        "before": null,
+        "after": "read_challenge_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21149626",
+        "name": "FUSIDIC ACID",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "22079300",
+        "name": "NOSCAPINE",
+        "partner": "morphine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3245016",
+        "name": "CHLORAMBUCIL",
+        "partner": "methylprednisolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3353875",
+        "name": "HUMAN ALBUMIN",
+        "partner": "terbutaline",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34359458",
+        "name": "NOSCAPINE",
+        "partner": "codeine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34359458",
+        "name": "NOSCAPINE",
+        "partner": "morphine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "36087660",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "36087660",
+        "name": "CHLORAMBUCIL",
+        "partner": "flutamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "36087660",
+        "name": "CHLORAMBUCIL",
+        "partner": "mycophenolate mofetil",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "36087660",
+        "name": "CHLORAMBUCIL",
+        "partner": "tamoxifen",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39597850",
+        "name": "HUMAN ALBUMIN",
+        "partner": "rivaroxaban",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39828116",
+        "name": "PLASMA PROTEIN",
+        "partner": "cannabidiol",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39828116",
+        "name": "PLASMA PROTEIN",
+        "partner": "diclofenac",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41918525",
+        "name": "FUSIDIC ACID",
+        "partner": "amoxicillin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41918525",
+        "name": "FUSIDIC ACID",
+        "partner": "ciprofloxacin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41918525",
+        "name": "FUSIDIC ACID",
+        "partner": "doxycycline",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41918525",
+        "name": "FUSIDIC ACID",
+        "partner": "levofloxacin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42948604",
+        "name": "FUSIDIC ACID",
+        "partner": "doxycycline",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42948604",
+        "name": "FUSIDIC ACID",
+        "partner": "gentamicin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42948604",
+        "name": "FUSIDIC ACID",
+        "partner": "linezolid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "43253581",
+        "name": "THYROID",
+        "partner": "cisatracurium",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "4616209",
+        "name": "DANTROLENE",
+        "partner": "diazepam",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "5601703",
+        "name": "NOSCAPINE",
+        "partner": "morphine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "6399928",
+        "name": "DANTROLENE",
+        "partner": "verapamil",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "7434066",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7903202",
+        "name": "CHLORAMBUCIL",
+        "partner": "doxorubicin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8089863",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8208913",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8462231",
+        "name": "HUMAN ALBUMIN",
+        "partner": "chloroquine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8663001",
+        "name": "CHLORAMBUCIL",
+        "partner": "cisplatin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8761185",
+        "name": "CHLORAMBUCIL",
+        "partner": "azathioprine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8761185",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9073558",
+        "name": "DANTROLENE",
+        "partner": "nifedipine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      }
+    ]
+  }
+}

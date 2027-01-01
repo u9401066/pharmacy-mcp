@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t27
+
+[逐篇審讀](../docs/atc3.md#t27)已涵蓋 t22b 至 t26b。下輪以 t26b、t27-screen 起算，詞彙差異仍以 t23-terms 起算。先查 denosumab 新文與舊 CTX 差異，不能由骨密度解除。
+
 ## 2027-01-01 t26b
 
 [仍為 312/459](../docs/atc3.md#t26b)。下批以 t26b sweep、status、triage、progress、product、t26baudit 為基準，對 t23-screen 時從 t22b 跨批重算。先讀 53 個新增方向。不可合併 27682068 的預期值與 42708226 的首日參照。

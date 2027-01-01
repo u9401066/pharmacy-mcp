@@ -1,0 +1,1115 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t26b",
+  "counts": {
+    "added_pairs": 58,
+    "papers": 48,
+    "one_short": 11,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 7,
+      "reviewed": 40
+    }
+  },
+  "records": {
+    "10451066": {
+      "abstract_sha256": "1438aab2cfd4b1c0eff44a244576cdb14991b11c9fbc6d3905c0dfdf264a2918",
+      "basis": "風濕病免疫抑制治療與惡性腫瘤風險的追蹤，累積或分組暴露無法拆成單對。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "azathioprine",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "methotrexate",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查各藥併用期間與交互項分層。",
+      "pages": {
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "10606896": {
+      "abstract_sha256": "542756befb1c1e6094c32d98267fd7eba05cac1a368b4cbbed11407597d3f15a",
+      "basis": "細胞模型的凋亡、氧化還原或抗藥性研究，無病人合用比較。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "dexamethasone",
+          "read_challenge_pair"
+        ]
+      ],
+      "next_step": "另查人體給藥及藥物濃度或反應。",
+      "pages": {
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11911839": {
+      "abstract_sha256": "1d4db6cf824a8d331e7f7bf6c1158dff5908bb9ea7984a8c6b07ea784f475e71",
+      "basis": "白血病細胞的腺苷受體致效劑試驗，非人體 adenosine 給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "DANTROLENE",
+          "adenosine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核藥物身分及人體藥效比較。",
+      "pages": {
+        "t25-s49-dant-test-2": "0bd0e38e73041ecbf8ac107557ba85b592bd42e2ccad72a26ab82de72f65bd64"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1194383": {
+      "abstract_sha256": "202dd2cf21925d820e76a5576795db3475f1048fd2de483c74b5557915bc9ae1",
+      "basis": "文獻計量分析。",
+      "captures": [],
+      "leads": [
+        [
+          "DANTROLENE",
+          "baclofen",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "由引用回溯患者原始試驗。",
+      "pages": {
+        "t25-t09-dant-0": "b913b08d249fec6ca9e7572b5ccd8d111c3a06bd710a8dfd092279b86b86dcd0"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1226625": {
+      "abstract_sha256": null,
+      "basis": "題名為 dantrolene sodium 和 diazepam 比較，缺摘要，未取得可讀全文。",
+      "captures": [
+        {
+          "file": "t27-full-1226625.json",
+          "pmc": null,
+          "sha256": "8e42623692ce8a4fcaad414d01105a4383557bff71cb5ce8ea6cee876d6342c8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "DANTROLENE",
+          "diazepam",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "查是否另有併用組、單藥對照與痙攣量表。",
+      "pages": {
+        "t25-t09-dant-0": "b913b08d249fec6ca9e7572b5ccd8d111c3a06bd710a8dfd092279b86b86dcd0"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "13522409": {
+      "abstract_sha256": null,
+      "basis": "外耳感染複方題名，缺摘要及可讀全文。",
+      "captures": [
+        {
+          "file": "t27-full-13522409.json",
+          "pmc": null,
+          "sha256": "4ff2cc82284ffaffb0546488580c3795ca19edfd16ceed2735557abbd3000b01",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "NYSTATIN",
+          "neomycin",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "查製劑、各成分劑量與可分離對照。",
+      "pages": {
+        "t25-t11-neo2-0": "d33f617d29d27016bb13b06822c29293c1e899b74534f372e9f8c200125d2ca5"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "13545590": {
+      "abstract_sha256": null,
+      "basis": "題名含 noscapine、codeine 與二氧化碳呼吸反應。缺摘要，全文回傳權限提示。",
+      "captures": [
+        {
+          "file": "t27-full-13545590.json",
+          "pmc": null,
+          "sha256": "a0d16ec4bb43f428f543bc3b7f927b7501d6a92a545942baca1ef1762f0ea7fe",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "codeine",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "找原刊方法，區分平行比較與合用，索取呼吸反應曲線。",
+      "pages": {
+        "t25-s51-nos-pd-0": "b8a7fa3b8a1ab0d633c2c435805574bb3179fb656baa28f983f63b46ffac806d"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef",
+        "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554",
+        "t19-nicp": "4ebb50a6573348ea2ed88ec833e66dc64f8846255a8422578b73c323f72ec47a"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15810908": {
+      "abstract_sha256": "6aa1365278e84e535f773a820226d710c1b0f3cea8b2ff6e2d659b416f0d5727",
+      "basis": "第八因子交叉試驗明示一項配方不含人白蛋白。",
+      "captures": [],
+      "leads": [
+        [
+          "HUMAN ALBUMIN",
+          "sodium chloride",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核對各製劑賦形劑，另查白蛋白輸注對照。",
+      "pages": {
+        "t24-alb": "77e364ac287686c5a93145f2187a2df4f15ed91f6c709d41e2b1d3347a819eef"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16570701": {
+      "abstract_sha256": "56b98aef1152018142a68da3229736200a0d566f9fd8995082755be5d8593851",
+      "basis": "藥敏、耐藥性或病原體反應，未見人體成對給藥效應。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "levofloxacin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查病人共同暴露及單藥對照。",
+      "pages": {
+        "t25-t07-fus-2": "41467b41fc01fb85520a9155f300fd7204241b859cde970bef22ef7da7c7017a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16898486": {
+      "abstract_sha256": "fb05ccbbdc97d3df769df3e26685ce72d1c895f1e891740a15b9152b0a44c8bb",
+      "basis": "兒童腎病症候群 MMF 治療含多種免疫抑制治療史。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "cyclosporine",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "methylprednisolone",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "mycophenolate mofetil",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "區分先前用藥、併用及固定背景之增量效應。",
+      "pages": {
+        "t25-s48-chl-pk-2": "f14c233394e1862bd7120e2a5114bfa5ae6c502a205cf3f721f09e3caf0786f6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17021843": {
+      "abstract_sha256": "d3e1708d00d62df0e21346f3b972bbefb5e43b2c9090c7142feb6e1f1c7ffdb4",
+      "basis": "職業吸入及皮膚暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "gemcitabine",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "methotrexate",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查患者治療劑量及血中濃度。",
+      "pages": {
+        "t25-s48-chl-pk-2": "f14c233394e1862bd7120e2a5114bfa5ae6c502a205cf3f721f09e3caf0786f6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17108137": {
+      "abstract_sha256": "a269b94124d0299ce47364ed7121588220d0e1a04f5900365230f8b85c0d5493",
+      "basis": "細胞模型的凋亡、氧化還原或抗藥性研究，無病人合用比較。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cisplatin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查人體給藥及藥物濃度或反應。",
+      "pages": {
+        "t25-s48-chl-pk-2": "f14c233394e1862bd7120e2a5114bfa5ae6c502a205cf3f721f09e3caf0786f6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17595541": {
+      "abstract_sha256": "506c93788d8944f558f0d8b32b7136c5b14e2bc2659642e94eaa5d703b29d9af",
+      "basis": "藥敏、耐藥性或病原體反應，未見人體成對給藥效應。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "metronidazole",
+          "read_title_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "vancomycin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查病人共同暴露及單藥對照。",
+      "pages": {
+        "t25-t07-fus-2": "41467b41fc01fb85520a9155f300fd7204241b859cde970bef22ef7da7c7017a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17691589": {
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+      "pages": {
+        "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+      },
+      "state": "reviewed",
+      "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "holds": []
+    },
+    "18371637": {
+      "abstract_sha256": "79a95a1147d09572e606aef4c3e5c9af64652a28451caabb02b4380c848b4ce5",
+      "basis": "生物鹼分析或萃取方法，同時測定不能證實共同給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "morphine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查合用時的個體藥動資料。",
+      "pages": {
+        "t25-s51-nos-pd-1": "85cb9ac2616988c7509a8f4b932ae29d8d5e521fc703a01b82e9bbf474ec7994"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+        "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+        "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+        "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+        "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5",
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "18970639": {
+      "abstract_sha256": "1052d2aaabe0fd64d74569ad21e0a90b95aa9fd6b10e6cc0db03bf6468afd00b",
+      "basis": "生物鹼分析或萃取方法，同時測定不能證實共同給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "morphine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查合用時的個體藥動資料。",
+      "pages": {
+        "t25-s51-nos-pd-1": "85cb9ac2616988c7509a8f4b932ae29d8d5e521fc703a01b82e9bbf474ec7994"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "19912801": {
+      "abstract_sha256": "ae4bc6ed5daed603692eb23276bd48a6c7adfd27790247222574743408fb7fe5",
+      "basis": "細胞鈣通量與訊號調控，非臨床合用比較。",
+      "captures": [],
+      "leads": [
+        [
+          "DANTROLENE",
+          "nifedipine",
+          "read_challenge_pair"
+        ]
+      ],
+      "next_step": "查人體劑量、途徑及藥效終點。",
+      "pages": {
+        "t25-t09-dant-1": "6f28186790dc1c937238bc87e6c5b74f8954ee0aa20ab422ab7ffc9c579f6d5b"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21149626": {
+      "abstract_sha256": "e50b569c98ca780a56aa21d18145b53fc334c5b5f4bbbf0f42abca4067e613f5",
+      "basis": "藥敏、耐藥性或病原體反應，未見人體成對給藥效應。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "vancomycin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查病人共同暴露及單藥對照。",
+      "pages": {
+        "t25-t07-fus-2": "41467b41fc01fb85520a9155f300fd7204241b859cde970bef22ef7da7c7017a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21918658": {
+      "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+      "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+      "captures": [
+        {
+          "file": "t02-full-21918658.json",
+          "pmc": "PMC3029458",
+          "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+      "pages": {
+        "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+      },
+      "state": "reviewed",
+      "target": "FUSIDIC ACID",
+      "holds": []
+    },
+    "22079300": {
+      "abstract_sha256": "5ac791837d0847e3820a3394a5a82f98b6d8894b7c6d70a721a8dd8d70f6a6d9",
+      "basis": "生物鹼分析或萃取方法，同時測定不能證實共同給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "morphine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查合用時的個體藥動資料。",
+      "pages": {
+        "t25-s51-nos-pd-2": "ba422c0eda71f70eeb0cabed4ae289a5b79c4d37156e06ee0ed6a83cd1119639"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。此次重取仍是權限通知，NCBI PMC 亦未取得可核正文。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        },
+        {
+          "file": "t12-full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03",
+        "t22-s21-noscapine": "76ee206565bf1456c557f83abc395f6bb316979a7b04c6440e11194ae604a433",
+        "t25-s13-noscapine-2": "c2dce5fc5b4039960d255748c6e04fa746534f760926019482bfa8d5ef65c10d"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "3245016": {
+      "abstract_sha256": "221d6a42c3f3ca4da026967918320edde28cc6e6d52c71f7dde04507a83d2cf5",
+      "basis": "PEEC 多藥方案單用或與 CHOP 交替，無法由緩解率拆分單一配對。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "methylprednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查同步給藥時序與可隔離增量的比較組。",
+      "pages": {
+        "t25-s90-chl-3-0": "f4f0ddba24a649063304198cac62d5ea6a43769e2e99742efe50eff4ab25bb34"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3353875": {
+      "abstract_sha256": "95a00c69ac11b10ae590033430e3fe7557dcf5c018b263dcde6993eb93d1a533",
+      "basis": "八名支氣管擴張患者。氣霧化鍀標記人白蛋白微粒用於量測痰液清除。",
+      "captures": [],
+      "leads": [
+        [
+          "HUMAN ALBUMIN",
+          "terbutaline",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另尋靜脈白蛋白給藥的配對對照，勿轉用示蹤資料。",
+      "pages": {
+        "t24-dose": "a360b274e5ce63ebd42b34909dd3afee30f529c2d8e31c467b814a51b43ce006"
+      },
+      "state": "reviewed",
+      "target": "HUMAN ALBUMIN",
+      "holds": []
+    },
+    "34359458": {
+      "abstract_sha256": "b2341fe5ebffe1fe016b93832c9f54fccd414c7dbaf4923f3dd00e6cb5bf4937",
+      "basis": "生物鹼分析或萃取方法，同時測定不能證實共同給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "codeine",
+          "read_abstract_pair"
+        ],
+        [
+          "NOSCAPINE",
+          "morphine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查合用時的個體藥動資料。",
+      "pages": {
+        "t25-s13-noscapine-2": "c2dce5fc5b4039960d255748c6e04fa746534f760926019482bfa8d5ef65c10d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4",
+        "t19-perm3": "0a640813e94cbe1972bd0b57002a686ef4216d02fddb0e445ff8b8a6e4b45113"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "36087660": {
+      "abstract_sha256": "83fce31aee798a4d3cb02f8239e619389ca866656104e5f625b0343161dbde95",
+      "basis": "地表水中細胞毒性藥物環境風險。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "flutamide",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "mycophenolate mofetil",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "tamoxifen",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查人體合用藥動試驗。",
+      "pages": {
+        "t25-s48-chl-pk-2": "f14c233394e1862bd7120e2a5114bfa5ae6c502a205cf3f721f09e3caf0786f6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39597850": {
+      "abstract_sha256": "2d56f9191b9a94579ab9482c9a45de971aeb4963525c84508ea4faed97df0a9c",
+      "basis": "十名志願者血液離體加入 rivaroxaban，再以含人白蛋白等不同溶液稀釋並評估逆轉。",
+      "captures": [],
+      "leads": [
+        [
+          "HUMAN ALBUMIN",
+          "rivaroxaban",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際輸注、抗凝作用與逆轉劑的分組對照。",
+      "pages": {
+        "t24-alb": "77e364ac287686c5a93145f2187a2df4f15ed91f6c709d41e2b1d3347a819eef"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39828116": {
+      "abstract_sha256": "4bc331353f1dfd3809879f31035e5ace566d9ac670edf421dd234908d969078e",
+      "basis": "比較大麻素及 diclofenac 的血清白蛋白結合，未證實血漿蛋白製劑給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "PLASMA PROTEIN",
+          "cannabidiol",
+          "read_abstract_pair"
+        ],
+        [
+          "PLASMA PROTEIN",
+          "diclofenac",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "確認製劑及人體游離藥物暴露量。",
+      "pages": {
+        "t24-dose": "a360b274e5ce63ebd42b34909dd3afee30f529c2d8e31c467b814a51b43ce006"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "41918525": {
+      "abstract_sha256": "8d374e8d002dcf83235f274818464a6cf5cd89e26f45a180262f751c399ff276",
+      "basis": "藥敏、耐藥性或病原體反應，未見人體成對給藥效應。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "amoxicillin",
+          "read_abstract_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "ciprofloxacin",
+          "read_abstract_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "doxycycline",
+          "read_abstract_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "levofloxacin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查病人共同暴露及單藥對照。",
+      "pages": {
+        "t25-t07-fus-3": "c751eaef8cbaf5bb11755c2c03c3c5b176879fcc7a123d9b9c26e85b3544e853"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "42948604": {
+      "abstract_sha256": "db4dd7260a2157737178485af5954c7594690ff9d6d041b66a8b795f3a91d5fa",
+      "basis": "藥敏、耐藥性或病原體反應，未見人體成對給藥效應。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "doxycycline",
+          "read_abstract_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "gentamicin",
+          "read_abstract_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "linezolid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查病人共同暴露及單藥對照。",
+      "pages": {
+        "t25-t07-fus-3": "c751eaef8cbaf5bb11755c2c03c3c5b176879fcc7a123d9b9c26e85b3544e853"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "43253581": {
+      "abstract_sha256": "3adbfb0c85c93eb917c1ffe416dde31a95c279ea6094d4195901558f615759fa",
+      "basis": "甲狀腺手術後聲音預測模型，甲狀腺為解剖位置。",
+      "captures": [],
+      "leads": [
+        [
+          "THYROID",
+          "cisatracurium",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另核甲狀腺製劑實際施用。",
+      "pages": {
+        "t25-t11-cis-3": "3da2cea7749b478811dc499bb23d62773e83f1fe07caac926dc2c08ccc938e35"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "4616209": {
+      "abstract_sha256": null,
+      "basis": "題名為 dantrolene sodium 和 diazepam 比較，缺摘要，未取得可讀全文。",
+      "captures": [
+        {
+          "file": "t27-full-4616209.json",
+          "pmc": null,
+          "sha256": "86ea7ec11407cb8902ca9fd24ca03f2d43e6d54d9298d83eb88192bd6e4109e5",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "DANTROLENE",
+          "diazepam",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "查是否另有併用組、單藥對照與痙攣量表。",
+      "pages": {
+        "t25-t09-dant-0": "b913b08d249fec6ca9e7572b5ccd8d111c3a06bd710a8dfd092279b86b86dcd0"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "5601703": {
+      "abstract_sha256": null,
+      "basis": "生物鹼鑑定及純度試驗題名，缺摘要與全文。",
+      "captures": [
+        {
+          "file": "t27-full-5601703.json",
+          "pmc": null,
+          "sha256": "64356e150f34e658e28c6c2d653148aaab8d6b2070d5956fc73ea5c773c94f26",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "morphine",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "查原刊是否含人體暴露研究。",
+      "pages": {
+        "t25-s51-nos-pd-0": "b8a7fa3b8a1ab0d633c2c435805574bb3179fb656baa28f983f63b46ffac806d"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "6399928": {
+      "abstract_sha256": null,
+      "basis": "McArdle 病試驗題名提及兩藥，缺摘要及可讀全文。",
+      "captures": [
+        {
+          "file": "t27-full-6399928.json",
+          "pmc": null,
+          "sha256": "1faeafe4fc93253eeaa82bb3c8478327da93996115d1239408c730e0f392b58e",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "DANTROLENE",
+          "verapamil",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "取得分組與時序，辨別各自試用或合用。",
+      "pages": {
+        "t25-t09-dant-0": "b913b08d249fec6ca9e7572b5ccd8d111c3a06bd710a8dfd092279b86b86dcd0"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "7434066": {
+      "abstract_sha256": "a5888660b7ade53d80a7dae5acc902afb94418eec19ae764206b8627d797de24",
+      "basis": "孕期 chlorambucil 及 prednisone 暴露後雙胞胎之一單側腎缺如。作者未確立因果。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "保留病例訊號，核對其他暴露、分母與比較組。",
+      "pages": {
+        "t25-s48-chl-pk-0": "3f463ca4575cccc972d3dce73b43d1c8c1aa75a9d249c9593b4d2975a6089794"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576",
+        "t19-dant": "d0136ae575bbae31c886b227e59582058c93d006d9c176b7c77aaf52eaed3e2d",
+        "t25-t09-dant-1": "6f28186790dc1c937238bc87e6c5b74f8954ee0aa20ab422ab7ffc9c579f6d5b"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "7903202": {
+      "abstract_sha256": "b0d3ce96d599e9518a716d2a6b01980bfd1c71a12aa19abecb50678985787b68",
+      "basis": "細胞模型的凋亡、氧化還原或抗藥性研究，無病人合用比較。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "doxorubicin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查人體給藥及藥物濃度或反應。",
+      "pages": {
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8089863": {
+      "abstract_sha256": "44eb380688f3d0da314f72e222a3997c5d572fc885cd03396bc991578fc43715",
+      "basis": "淋巴瘤治療後白血病風險，同時評估多種累積劑量及放射線。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查同步暴露與放射劑量分層。",
+      "pages": {
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8208913": {
+      "abstract_sha256": "c5ae247257632a96911e9c8a7143f3e8cf9d3c97fe0349e52200f4ab1ca17edb",
+      "basis": "21 名腎病患者採月週期交替給藥，不能直接判為同時合用，未取得全文。",
+      "captures": [
+        {
+          "file": "t27-full-8208913.json",
+          "pmc": null,
+          "sha256": "769a79888e943a5fc46313027e2116d1ce456bc05533760474a4d56dc80e446f",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追各療程時間與可比較單藥組。",
+      "pages": {
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8462231": {
+      "abstract_sha256": "a333195171d354f772d35c522487cbdc561858d1e06b23415b789c422195ac0c",
+      "basis": "氯喹對映異構物分開給藥，白蛋白是蛋白結合分析對象。",
+      "captures": [],
+      "leads": [
+        [
+          "HUMAN ALBUMIN",
+          "chloroquine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另找輸注對游離濃度的影響。",
+      "pages": {
+        "t25-t24-alb-0": "bbcacc0fc4aa331b39cec402b4abc06d0265a9751a5441f6253d3dcb520a72cb"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8663001": {
+      "abstract_sha256": "c5ebb865732229edb7b66eadcf2f6381ac606a243ad37de385ed947926d9a7a1",
+      "basis": "細胞模型的凋亡、氧化還原或抗藥性研究，無病人合用比較。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cisplatin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查人體給藥及藥物濃度或反應。",
+      "pages": {
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8761185": {
+      "abstract_sha256": "37ebc9094df74546752788c274afc62fd22df967385a136122cd662ddc27d590",
+      "basis": "風濕病免疫抑制治療與惡性腫瘤風險的追蹤，累積或分組暴露無法拆成單對。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "azathioprine",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查各藥併用期間與交互項分層。",
+      "pages": {
+        "t25-s48-chl-pk-1": "415f3ea82aa8460e7af58ab58ae97ea05cdbdeaf0a6cdb78cadf20efd6dfb204"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9073558": {
+      "abstract_sha256": "8788220fd747a5276fad85a6101899a5d0ba72e5bd1807a643689369e9ab75d1",
+      "basis": "細胞鈣通量與訊號調控，非臨床合用比較。",
+      "captures": [],
+      "leads": [
+        [
+          "DANTROLENE",
+          "nifedipine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查人體劑量、途徑及藥效終點。",
+      "pages": {
+        "t25-s49-dant-test-2": "0bd0e38e73041ecbf8ac107557ba85b592bd42e2ccad72a26ab82de72f65bd64",
+        "t25-t09-dant-1": "6f28186790dc1c937238bc87e6c5b74f8954ee0aa20ab422ab7ffc9c579f6d5b"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    }
+  },
+  "inputs": {
+    "t27-changes.json": "58e611a62b4ba95b34ecd788461aa9cb12d955c64bc4837fdb00e49841c74f15",
+    "triage-114-t26b.json": "5e710e0cb685462d77111b7bcdae4c6d90839bd76736a9e6e6a0d10a50adb32b",
+    "t27-follow-preflight.json": "dc35a17e5f96fa65707a55e5f5f8574d236d33cc9900a909f8bd65e0b7b5b714",
+    "t27-notes.json": "7a7e5279fc8072730a50c32a64e8cac3111a591c41480e4c541be22836eeca18"
+  }
+}

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Group 58 new directions into 38 reports](docs/atc3.md#t27). Locate tracer, formulation, binding and anatomical mentions while retaining every lead.
+
 - [Check trial timing against archived articles and registry records](docs/atc3.md#t26b). Surface three unresolved comparisons in agent queries and retain four additional publications.
 
 - [Reconcile 15 oversized searches in 50 date windows](docs/atc3.md#t25). Keep 722 new PubMed records separate from confirmed interactions.

@@ -3613,3 +3613,17 @@ python scripts/atc3_registry_reports.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t26-rec
 python scripts/atc3_registry_reports.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t26-archive.json" "$d/t26-archive-preflight.json" "$d/t26-archive-timing-plan.json" --dates
 python scripts/atc3_product_evidence.py lookup KC00197248
 ```
+
+## t27
+
+[跨批差異](architecture/atc3/t27-changes.json)從 t22b 重算至 t26b。新增 58 個方向，按 PMID 讀 38 篇，少重讀 20 次。另帶入十筆舊線索，新增人白蛋白在本批選定示蹤研究作為反例。[48 筆審讀](architecture/atc3/t27-screen.json)含 11 個差一位的名稱。40 筆初篩、七筆缺摘要、一筆暫停。未增加直接夥伴，仍為 312/459。七份全文查詢中，[13545590](https://pubmed.ncbi.nlm.nih.gov/13545590/) 和 [4616209](https://pubmed.ncbi.nlm.nih.gov/4616209/) 回報完成卻只有權限提示，保留缺證。
+
+[逐字位置](architecture/atc3/t27-assays.json)從題名或摘要各自起算，零起點，終點不含。五篇有提示。每筆仍須審讀，其他段落可能同時有治療用途。調查 [3353875](https://pubmed.ncbi.nlm.nih.gov/3353875/) 的氣霧示蹤、[15810908](https://pubmed.ncbi.nlm.nih.gov/15810908/) 的無白蛋白配方、[8462231](https://pubmed.ncbi.nlm.nih.gov/8462231/) 的蛋白結合時，均不能推定靜脈白蛋白併用。[39597850](https://pubmed.ncbi.nlm.nih.gov/39597850/) 需另讀方法，人體來源血液的離體試驗不等於病人體內暴露。
+
+有凍結收件時可重播。保留前輪摘要版本及所有配對，未審草稿不能當作已核對資料。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-t22b.json" "$d/sweep-114-t26b.json" "$d/t27-changes.json" "$PHARMACY_ATC3_CAPTURE_DIR" --assay-roles "$d/t27-plan-preflight.json" --viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context --progress "$d/progress-114-t22b.json" "$d/progress-114-t26b.json"
+python scripts/atc3_reading_review.py "$d/triage-114-t26b.json" --cache "$PHARMACY_ATC3_CAPTURE_DIR" --changes "$d/t27-changes.json" --preflight "$d/t27-follow-preflight.json" --notes "$d/t27-notes.json"
+```

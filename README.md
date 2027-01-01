@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Inspect the source phrase](docs/atc3.md#t27). Distinguish a tracer, protein binding and a product formulated without human albumin before counting coadministration.
+
 [Check a trial against its registry](docs/atc3.md#t26b). Query `human albumin` with `phenylephrine` to inspect inconsistent infusion times and dose units. The trial remains unresolved.
 
 [Recover oversized searches by publication year](docs/atc3.md#t25). Reconcile each query against its original results before passing any of its pages to review.

@@ -775,6 +775,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t15b", "t17b", "t16", "t18", [], 38, 11, 37),
         ("t17b", "t19b", "t18", "t20", [], 129, 11, 92),
         ("t19b", "t22b", "t20", "t23", [], 45, 10, 38),
+        ("t22b", "t26b", "t23", "t27", [], 58, 11, 48),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -789,7 +790,9 @@ def test_incremental_batch_and_follow_up(
     prior = DATA / f"sweep-114-{start}.json"
     current = DATA / f"sweep-114-{end}.json"
     changes = DATA / (
-        "t23-changes.json" if screen == "t23" else f"reading-changes-{end}.json"
+        f"{screen}-changes.json"
+        if screen in {"t23", "t27"}
+        else f"reading-changes-{end}.json"
     )
     triage = DATA / f"triage-114-{end}.json"
     previous = DATA / f"{previous_screen}-screen.json"
@@ -815,11 +818,19 @@ def test_incremental_batch_and_follow_up(
         result["counts"]["one_short"] == short and result["counts"]["papers"] == papers
     )
     assert result["records"]["15481"]["state"] == "hold"
-    if screen == "t23":
+    if screen in {"t23", "t27"}:
         draft = follow["draft_notes"](
             read(previous), read(changes), read(triage), read(gate)
         )
-        reviewed = read(DATA / "t23-notes.json")
+        reviewed = read(DATA / f"{screen}-notes.json")
+        if screen == "t27":
+            # New one-short target. Reviewers explicitly select its source.
+            tracer = draft["3353875"]
+            assert tracer["target"] is None
+            assert tracer["leads"][0][:2] == ["HUMAN ALBUMIN", "terbutaline"]
+            tracer["target"] = "HUMAN ALBUMIN"
+            assert batch["counts"]["reports_with_mention_hints"] == 5
+            assert batch["records"]["3353875"]["mention_hints"][0]["role"] == "tracer"
         assert draft.keys() == reviewed.keys()
         for pid, row in draft.items():
             assert all(
@@ -829,8 +840,8 @@ def test_incremental_batch_and_follow_up(
             assert reviewed[pid]["state"] != "pending_review"
         assert result["counts"]["states"] == {
             "hold": 1,
-            "missing_abstract": 3,
-            "reviewed": 34,
+            "missing_abstract": 3 if screen == "t23" else 7,
+            "reviewed": 34 if screen == "t23" else 40,
         }
         assert not result["credit"] and not result["clinical_transfer"]
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
@@ -844,8 +855,10 @@ def test_incremental_batch_and_follow_up(
                 progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
-                flag_salt_overlap=screen in {"t12", "t14", "t16", "t18", "t20", "t23"},
-                flag_mentions=screen in {"t14", "t16", "t18", "t20", "t23"},
+                flag_salt_overlap=screen
+                in {"t12", "t14", "t16", "t18", "t20", "t23", "t27"},
+                flag_context=screen == "t27",
+                flag_mentions=screen in {"t14", "t16", "t18", "t20", "t23", "t27"},
             )
             == batch
         )
@@ -966,3 +979,26 @@ def test_draft_notes_bind_every_new_lead_but_cannot_count_as_review():
     gate["records"]["17184455"]["current"] = []
     with pytest.raises(ValueError, match="Missing search"):
         follow["draft_notes"](previous, changes, queue, gate)
+
+
+def test_context_offsets_are_local_to_each_mention():
+    pairs = [{"name": "HUMAN ALBUMIN", "partner": "thyroid"}]
+    article = {
+        "title": "Thyroid surgery",
+        "abstract": "Formulated without human albumin. Infuse human albumin. Binding to human albumin and 99mTc-labeled human albumin.",
+    }
+    assert not M["mention_roles"](article, pairs)
+    hints = M["mention_roles"](article, pairs, flag_context=True)
+    assert {h["role"]: article[h["field"]][h["start"] : h["end"]] for h in hints} == {
+        "anatomy": "Thyroid surgery",
+        "formulation_without": "Formulated without human albumin",
+        "protein_binding": "Binding to human albumin",
+        "tracer": "99mTc-labeled human albumin",
+    }
+    assert not M["mention_roles"](
+        {"title": "Thyroid tablets plus human albumin infusion"},
+        pairs,
+        flag_context=True,
+    )
+    with pytest.raises(ValueError, match="require mention offsets"):
+        M["batch"](None, None, None, None, flag_context=True)

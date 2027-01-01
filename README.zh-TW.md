@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[定位白蛋白在研究中的用途](docs/atc3.md#t27)。辨別氣霧示蹤、蛋白結合與無白蛋白配方，避免從摘要共現推定共同用藥。
+
 [核對論文與試驗登錄](docs/atc3.md#t26b)。查 `human albumin` 與 `phenylephrine` 可見輸注時間與計量單位差異。查 `fusidic acid` 與 `rifampin` 可比較模型估值及不同研究基準。
 
 [分年補查超過 100 筆的文獻檢索](docs/atc3.md#t25)。逐組重播原收件、比對跨年重複與摘要差異，保留未通過的整組頁面。

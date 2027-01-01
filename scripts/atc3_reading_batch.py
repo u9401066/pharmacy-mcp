@@ -65,7 +65,7 @@ def assay_roles(abstract, pairs, *, viability_markers=False):
 
 # Literal phrases identify where to inspect a mention, never whether the
 # underlying ingredient was also administered elsewhere in the same study.
-def mention_roles(article, pairs):
+def mention_roles(article, pairs, *, flag_context=False):
     """Return character offsets relative to the hashed title or abstract."""
     terms = {p[key].casefold() for p in pairs for key in ("name", "partner")}
     hints = []
@@ -77,6 +77,15 @@ def mention_roles(article, pairs):
             phrases["binding_assay"] = r"plasma protein[ -]binding"
         if term == "sulfadiazine":
             phrases["silver_salt"] = r"silver[ -]sulfadiazine|sulfadiazine[ -]silver"
+        if flag_context:
+            if term == "human albumin":
+                phrases.update(
+                    tracer=r"(?:technetium-99m|99mTc)[ -]labell?ed human albumin",
+                    formulation_without=r"formulated without human albumin",
+                    protein_binding=r"binding to human albumin",
+                )
+            if term == "thyroid":
+                phrases["anatomy"] = r"thyroid (?:surgery|gland|nodule)"
         for role, phrase in phrases.items():
             pattern = re.compile(r"(?<![\w-])(?:" + phrase + r")(?![\w-])", re.I)
             for field in ("title", "abstract"):
@@ -101,6 +110,7 @@ def bind(
     mark_assays=False,
     viability_markers=False,
     flag_mentions=False,
+    flag_context=False,
 ):
     """Load only captures behind the changed PMIDs. Preserve multiple sources."""
     pending = {}
@@ -133,7 +143,9 @@ def bind(
                 if row.setdefault("source", source) != source:
                     raise ValueError("Publication version changed")
                 if flag_mentions and "mention_hints" not in row:
-                    row["mention_hints"] = mention_roles(article, row["pairs"])
+                    row["mention_hints"] = mention_roles(
+                        article, row["pairs"], flag_context=flag_context
+                    )
                 if mark_assays and "assay_hints" not in row:
                     row["assay_hints"] = assay_roles(
                         abstract, row["pairs"], viability_markers=viability_markers
@@ -312,7 +324,10 @@ def batch(
     split_aliases=False,
     flag_salt_overlap=False,
     flag_mentions=False,
+    flag_context=False,
 ):
+    if flag_context and not flag_mentions:
+        raise ValueError("Context hints require mention offsets")
     if flag_mentions and not assay_preflight:
         raise ValueError("Mention hints require verified assay sources")
     if flag_salt_overlap and not split_aliases:
@@ -331,6 +346,7 @@ def batch(
         cache,
         mark_assays=assay_preflight is not None,
         flag_mentions=flag_mentions,
+        flag_context=flag_context,
         viability_markers=viability_markers,
     )
     review(records, notes)
@@ -484,6 +500,11 @@ if __name__ == "__main__":
         action="store_true",
         help="With --assay-roles, locate receptor, protein binding and silver salt phrases without excluding reports",
     )
+    parser.add_argument(
+        "--flag-context",
+        action="store_true",
+        help="With --flag-mentions, locate tracer, formulation exclusion, protein binding and anatomical terms for inspection",
+    )
     args = parser.parse_args()
     if args.assay_roles and (args.review or args.crosscheck):
         parser.error("--assay-roles produces reading hints only")
@@ -500,6 +521,7 @@ if __name__ == "__main__":
         split_aliases=args.split_aliases,
         flag_salt_overlap=args.flag_salt_overlap,
         flag_mentions=args.flag_mentions,
+        flag_context=args.flag_context,
     )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)
