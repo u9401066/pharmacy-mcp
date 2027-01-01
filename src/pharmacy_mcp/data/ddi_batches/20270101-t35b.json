@@ -1,0 +1,99 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t35b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t29-new-5": {
+      "query": "42473038[pmid] OR 42760087[pmid] OR 42835888[pmid] OR 43162550[pmid] OR 43229610[pmid]",
+      "observed": "2027-01-01",
+      "limit": 5,
+      "pmids": [
+        "42473038",
+        "42835888",
+        "43162550",
+        "43229610",
+        "42760087"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "43229610": {
+      "pmid": "43229610",
+      "title": "Effect of Celecoxib Combined With Escitalopram on Depressive Symptoms and Peripheral Inflammatory Markers in Patients With AIDS and Depression: A Retrospective Exploratory Study.",
+      "year": "2026",
+      "doi": "10.62641/aep.2386",
+      "abstract_sha256": "4bed76c89d240cb0625c08e8cbab104b8cf3cf60fd11a7e00db0880ea5699ead",
+      "pmcid": "PMC13916054",
+      "xml_sha256": "818a5739dd51fc02f957c7a27416e077997b4dfcb78ba0ba4faa43e45c82d6cd"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "不能用校正值取代未校正差。",
+        "next_step": "核對分析集、缺值處理、統計輸出和原刊勘誤。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "43229610": "表二相減為 −3.00，正文報告 −3.24，另有校正差 −3.02。"
+        },
+        "variables": [
+          "analysis_population",
+          "adjustment",
+          "baseline"
+        ],
+        "uncertainty": "未校正的組間差與原表不合。"
+      },
+      "pair": [
+        "celecoxib",
+        "escitalopram (as oxalate)"
+      ],
+      "searches": [
+        "t29-new-5"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "observational_add_on",
+          "pmid": "43229610",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "week eight HAMD score in retrospective add-on comparison",
+          "direction": "reported",
+          "observation": "病歷回溯兩組各 60 人。第八週加藥與對照 HAMD 均值 9.50 和 12.50，正文組間差 −3.24（95% CI −3.91 至 −2.57），ANCOVA 校正差 −3.02（−3.68 至 −2.36）。",
+          "pathways": [],
+          "measurements": {
+            "per_arm": 60.0,
+            "week": 8.0,
+            "add_on_mean": 9.5,
+            "control_mean": 12.5,
+            "reported_difference": -3.24,
+            "adjusted_difference": -3.02
+          },
+          "locator": "Results / Comparison of Depressive Severity Before and After Treatment / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "celecoxib",
+        "escitalopram (as oxalate)"
+      ],
+      "pmid": "43229610",
+      "endpoint": "week eight HAMD score in retrospective add-on comparison",
+      "locator": "Results / Comparison of Depressive Severity Before and After Treatment / p[1]",
+      "source_sha256": "818a5739dd51fc02f957c7a27416e077997b4dfcb78ba0ba4faa43e45c82d6cd",
+      "index_drug": "escitalopram (as oxalate)",
+      "measured_entity": "physiologic_response",
+      "population": "AIDS 合併憂鬱症，皆服 escitalopram oxalate，觀察組另服 celecoxib 200 mg 每日一次。",
+      "limits": "無 celecoxib 單藥組，選擇偏差與混雜待查。表列均值與正文差值無法直接調和。"
+    }
+  ]
+}

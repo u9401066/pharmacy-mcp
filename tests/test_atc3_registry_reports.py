@@ -615,3 +615,37 @@ def test_t31_replays_distinct_randomized_dosed_and_posted_denominators():
             )
             == frozen
         )
+
+
+def test_t35_fulltext_claims_remain_bound_to_reviewed_sources():
+    timing = read(D / "t31-timing.json")["records"]
+    gate = read(D / "t29-preflight.json")
+    pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    for suffix, pid in [("a", "28807037"), ("ab", "41965525"), ("b", "43229610")]:
+        packet = read(
+            ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-t35{suffix}.json"
+        )
+        (decision,) = packet["decisions"]
+        pre["check_selection"](gate, decision)
+        source = read(D / "t32-screen.json")["records"][pid]["review"]
+        assert packet["conditions"][0]["source_sha256"] == source["xml_sha256"]
+        if pid in timing:
+            assert timing[pid]["xml_sha256"] == source["xml_sha256"]
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+            assert (
+                update["xml_hash"](
+                    Path(folder) / "review" / (source["pmc"] + ".xml"),
+                    pid,
+                    packet["conditions"][0]["locator"],
+                )
+                == source["xml_sha256"]
+            )
+    progress = read(D / "progress-114-t35b.json")
+    assert progress["counts"]["seats"]["after"]["at_least_3"] == 312
+    assert progress["evidence"]["NOREPINEPHRINE (AS BITARTRATE)"]["held"][
+        "ephedrine"
+    ] == ["41965525"]
+    assert progress["evidence"]["ESCITALOPRAM (AS OXALATE)"]["held"]["celecoxib"] == [
+        "43229610"
+    ]

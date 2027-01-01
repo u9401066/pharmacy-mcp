@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t28b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t35b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1348 and result["counts"] == {"endpoint": 9, "signal": 75}
+    assert result["pairs"] == 1351 and result["counts"] == {"endpoint": 9, "signal": 77}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 75,
+        "search_history": 77,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5287,3 +5287,53 @@ def test_observational_controls_need_bound_conditions_and_no_dose_assumption():
             )
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(doc)
+
+
+@pytest.mark.asyncio
+async def test_t35_titrated_doses_and_observational_scores_cannot_become_exposure_ratios():
+    harness = PharmacyHarness()
+    for drug, partner, pmid, warning in [
+        ("norepinephrine", "selepressin", "28807037", "52 人給藥"),
+        ("norepinephrine (as bitartrate)", "ephedrine", "41965525", "65 mmHg"),
+        ("celecoxib", "escitalopram (as oxalate)", "43229610", "−3.24"),
+    ]:
+        for query, other in ((drug, partner), (partner, drug)):
+            result = await harness.query(
+                query, intent="interaction", context={"partner": other}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert result.status == "partial" and any(
+                warning in w for w in result.warnings
+            )
+            assert set(page["research"]) == {pmid}
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            assert study["study_condition"]["measured_entity"] == "physiologic_response"
+            if pmid == "28807037":
+                assert study["measurements"]["intermediate_adjusted_mcg_kg"] == 249
+                assert study["measurements"]["placebo_adjusted_mcg_kg"] == 761
+            else:
+                assert page["uncertainty"] == "unresolved"
+                assert claim["joint_response"] and "affected" not in claim
+                assert study["direction"] == "reported"
+    assert not lookup("norepinephrine (as bitartrate)", partner="selepressin")["claims"]
+
+
+@pytest.mark.parametrize("suffix", ["ab", "b"])
+def test_t35_requires_limited_comparisons_and_keeps_distinct_endpoints(suffix):
+    for change in ("direction", "design", "conditions", "comparison_basis", "signal"):
+        raw = json.loads(read_batch(f"ddi_batches/20270101-t35{suffix}.json"))
+        d = raw["decisions"][0]
+        item = d["findings"][0]
+        if change == "signal":
+            del d["signal"]
+        elif change == "conditions":
+            raw["conditions"] = []
+        elif change == "direction":
+            item["direction"] = "increased"
+        elif change == "design":
+            item["design"] = "human_pk"
+        else:
+            del item["comparison_basis"]
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(raw)

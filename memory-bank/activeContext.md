@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t35b
+
+[最新圖譜](../docs/atc3.md#t35b)含 t29、t33、t34 收件。以 t35b sweep、progress、triage、status、product、t35baudit 續接，跨批審讀從 t26b 及 t27-screen 起算。t33 尚有 405 篇待分流。
+
 ## 2027-01-01 t34
 
 [13 篇全文定位及 27 筆引用](../docs/atc3.md#t34)。t33 仍有 405 篇待正式分流。t34 新查 19 篇，18 篇身分相符，18974579 缺 DOI。圖譜仍以 t28b 起算，下一次 sweep 加 t29、t33、t34 收件。勿將 epoetin zeta 與 alfa 合併。

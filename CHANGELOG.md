@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add three study comparisons with dose and endpoint limits](docs/atc3.md#t35b). Keep two source discrepancies open and return partial results in either query direction. Evidence 2027.1.1.70 includes 1,278 publications.
+
 - [Trace 27 selected references from verified XML to PubMed](docs/atc3.md#t34). Keep missing IDs, published comparisons and laboratory evidence separate.
 
 - [Include verified supplemental receipts in candidate selection](docs/atc3.md#t33). Reconcile 418 new records after skipping eight recent matches.

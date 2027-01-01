@@ -263,6 +263,8 @@ class Finding(StrictRecord):
             "dose_normalized_formulations",
             "variable_dose_crossover",
             "limited_detectability",
+            "observational_add_on",
+            "titrated_rescue",
         ]
         | None
     ) = None
@@ -534,6 +536,14 @@ class Finding(StrictRecord):
                     "cmax",
                 }:
                     raise ValueError("Require both dose-normalized PK intervals")
+            elif self.comparison_basis in {"observational_add_on", "titrated_rescue"}:
+                expected = (
+                    "observational"
+                    if self.comparison_basis == "observational_add_on"
+                    else "randomized_trial"
+                )
+                if self.design != expected or self.ratio_intervals or self.isobole:
+                    raise ValueError("Wrong design for a limited response comparison")
             elif self.comparison_basis == "limited_detectability":
                 if self.design != "human_pk_pd" or self.ratio_intervals:
                     raise ValueError("Limited detection cannot support exposure ratios")
@@ -830,6 +840,33 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.pmid in {"41965525", "43229610"} and (
+                    f.comparison_basis
+                    != {
+                        "41965525": "titrated_rescue",
+                        "43229610": "observational_add_on",
+                    }[f.pmid]
+                    or not decision.signal
+                    or decision.signal.kind != "source_discrepancy"
+                    or f.pmid not in decision.signal.contexts
+                    or not decision.follow_up
+                    or decision.follow_up.scope != "signal"
+                ):
+                    raise ValueError(
+                        "Keep the unresolved comparison and source discrepancy"
+                    )
+                if f.comparison_basis in {
+                    "observational_add_on",
+                    "titrated_rescue",
+                } and not any(
+                    c.pmid == f.pmid
+                    and c.endpoint == f.endpoint
+                    and c.locator == f.locator
+                    and set(c.pair) == {a, b}
+                    and c.measured_entity == "physiologic_response"
+                    for c in self.conditions
+                ):
+                    raise ValueError("Missing response conditions")
                 if f.pmid == "26248695" and (
                     decision.pair != ("l-carnitine", "piracetam")
                     or f.comparison_basis != "dose_normalized_formulations"
@@ -1091,6 +1128,10 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.comparison_basis == "dose_normalized_formulations"
                     else "Variable-dose crossover. No isolated treatment contrast established."
                     if study.comparison_basis == "variable_dose_crossover"
+                    else "Observational add-on comparison. Baseline and treatment selection may affect the response."
+                    if study.comparison_basis == "observational_add_on"
+                    else "Protocol-titrated rescue use. No exposure ratio or isolated drug effect established."
+                    if study.comparison_basis == "titrated_rescue"
                     else "Blood levels mostly below detection. No exposure ratio or causal effect established."
                     if study.comparison_basis == "limited_detectability"
                     else "Both monotherapy arms observed. Component doses may differ. No interaction coefficient, causal direction or synergy established."

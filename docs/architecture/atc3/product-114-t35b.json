@@ -1,0 +1,49 @@
+{
+  "patch_sha256": "3e519448cf336e2e87661dc96d29665df23b89efd9f3dcc1a72f71782e4bf73a",
+  "snapshot": "0df63789a1aabd5dfc6e5e61e1f992140d3ec8470df77670a3229c5e7d290306",
+  "records": {
+    "M01A-3": {
+      "name": "CELECOXIB",
+      "code": "BC23177100",
+      "ingredient": "CELECOXIB 200 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023177號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023177號",
+          "sha256": "90305ac8cbae9dcf7afc73487cad9729403d85afd6fcb6efa0c766e4986bd0aa",
+          "observed": "2026-12-31T15:25:18.697370+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023177%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "aspirin",
+              "fluconazole",
+              "methotrexate",
+              "warfarin"
+            ],
+            "11": [
+              "aspirin",
+              "fluconazole"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "83b8b73d9e995ee6a615fefc8f45ce7900cfd28d31571267135348735786895a",
+            "3": "365f054442c1cd532056c9b300aba2d0478072a6835bac43d719ab37d1886a50",
+            "7": "7a834899d04cd01249226b57fddb7ba55bbb18962dccdba2d16bf35ad5c26b0d",
+            "11": "652a1a092928484a37670930382373f096db4eeafbe5126a8fca22ee64a847c4"
+          },
+          "hits": [
+            "aspirin",
+            "fluconazole",
+            "methotrexate",
+            "warfarin"
+          ]
+        }
+      ]
+    }
+  }
+}

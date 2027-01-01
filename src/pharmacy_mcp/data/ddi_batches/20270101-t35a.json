@@ -1,0 +1,97 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t35a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t29-new-1": {
+      "query": "19293925[pmid] OR 21943363[pmid] OR 22776534[pmid] OR 23008821[pmid] OR 24748824[pmid] OR 25159460[pmid] OR 28807037[pmid] OR 29564735[pmid] OR 29628561[pmid] OR 29892204[pmid] OR 30094458[pmid] OR 30558340[pmid] OR 31472671[pmid] OR 31860981[pmid] OR 31997600[pmid] OR 32015880[pmid] OR 32063851[pmid] OR 32215050[pmid] OR 32300690[pmid] OR 32492050[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "32300690",
+        "25159460",
+        "31472671",
+        "19293925",
+        "21943363",
+        "31997600",
+        "32063851",
+        "30094458",
+        "32015880",
+        "29892204",
+        "22776534",
+        "30558340",
+        "31860981",
+        "28807037",
+        "32492050",
+        "32215050",
+        "29628561",
+        "24748824",
+        "29564735",
+        "23008821"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "28807037": {
+      "pmid": "28807037",
+      "title": "Selepressin, a novel selective vasopressin V<sub>1A</sub> agonist, is an effective substitute for norepinephrine in a phase IIa randomized, placebo-controlled trial in septic shock patients.",
+      "year": "2017",
+      "doi": "10.1186/s13054-017-1798-7",
+      "abstract_sha256": "daf71d3b2684f9fd6afdce74795728e18e52bde9863561e9b7a145841bbb896d",
+      "pmcid": "PMC5557574",
+      "xml_sha256": "6c10d30e9175b3640d1454ce302ccbd1087b22d5211a6a579e3e89f4656a0848"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "selepressin",
+        "norepinephrine"
+      ],
+      "searches": [
+        "t29-new-1"
+      ],
+      "findings": [
+        {
+          "pmid": "28807037",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "baseline-adjusted cumulative open-label norepinephrine dose over seven days",
+          "direction": "decreased",
+          "observation": "敗血性休克。依平均動脈壓滴定 norepinephrine。七日基線校正平均累積量在安慰劑、selepressin 1.25 及 2.5 ng/kg/min 各為 761、659、249 µg/kg。2.5 組相對安慰劑 P<0.001。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 53.0,
+            "dosed": 52.0,
+            "high_dose_excluded": 2.0,
+            "days": 7.0,
+            "placebo_adjusted_mcg_kg": 761.0,
+            "low_adjusted_mcg_kg": 659.0,
+            "intermediate_adjusted_mcg_kg": 249.0
+          },
+          "locator": "Results / Effect of selepressin on norepinephrine requirement and duration of septic shock / p[2]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "norepinephrine",
+        "selepressin"
+      ],
+      "pmid": "28807037",
+      "endpoint": "baseline-adjusted cumulative open-label norepinephrine dose over seven days",
+      "locator": "Results / Effect of selepressin on norepinephrine requirement and duration of septic shock / p[2]",
+      "source_sha256": "6c10d30e9175b3640d1454ce302ccbd1087b22d5211a6a579e3e89f4656a0848",
+      "index_drug": "norepinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "NCT01000649。維持 MAP 至少 65 mmHg，美加標 bitartrate、歐洲標 tartrate，依文中 norepinephrine base 記錄。",
+      "limits": "最高劑量兩人皆早停。登錄七日平均以三組共 50 人為分母，不能替換模型校正值。用量不是濃度。不推定單一鹽型或個案療效。"
+    }
+  ]
+}

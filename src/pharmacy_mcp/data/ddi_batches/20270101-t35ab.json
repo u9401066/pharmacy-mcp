@@ -1,0 +1,114 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t35ab",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t29-new-4": {
+      "query": "40470387[pmid] OR 40550866[pmid] OR 40594305[pmid] OR 40951846[pmid] OR 41094655[pmid] OR 41528445[pmid] OR 41580807[pmid] OR 41619025[pmid] OR 41635538[pmid] OR 41752698[pmid] OR 41917956[pmid] OR 41965525[pmid] OR 41993988[pmid] OR 42026826[pmid] OR 42084700[pmid] OR 42116863[pmid] OR 42136379[pmid] OR 42181204[pmid] OR 42206234[pmid] OR 42430720[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "40594305",
+        "40951846",
+        "41619025",
+        "41965525",
+        "41752698",
+        "42136379",
+        "40470387",
+        "41580807",
+        "42026826",
+        "42206234",
+        "42084700",
+        "41917956",
+        "41094655",
+        "42181204",
+        "41635538",
+        "42116863",
+        "41993988",
+        "40550866",
+        "42430720",
+        "41528445"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "41965525": {
+      "pmid": "41965525",
+      "title": "Preemptive noradrenaline infusion: a game-changer against post-induction hypotension in surgical sepsis: a randomized double blind trial.",
+      "year": "2026",
+      "doi": "10.1186/s12871-026-03783-2",
+      "abstract_sha256": "197898f5c0c562a8fc80bd20b5ba2be9557da5153e9736a83bac5b8c48be1a68",
+      "pmcid": "PMC13081447",
+      "xml_sha256": "02697415fbc581e508fcf2ee896372ad10b8cefa9ac161d963bc5eda470408eb"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "登錄與論文門檻不一致。",
+        "next_step": "追原始計畫、修訂歷程、實際採用門檻及接受救援人數。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "41965525": "登錄與論文均為誘導後十分鐘。登錄為 MAP 低於 65 mmHg，正文為較基線下降至少 20%。"
+        },
+        "variables": [
+          "outcome_definition",
+          "rescue_population",
+          "treatment_strategy"
+        ],
+        "uncertainty": "低血壓判定與救援用量分析集尚未釐清。"
+      },
+      "pair": [
+        "norepinephrine (as bitartrate)",
+        "ephedrine"
+      ],
+      "searches": [
+        "t29-new-4"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "titrated_rescue",
+          "pmid": "41965525",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "peri-induction ephedrine requirement by preventive infusion strategy",
+          "direction": "reported",
+          "observation": "預防輸注組與對照各 40 人，低血壓 4 與 18 人，ephedrine 需求量列為 12（7.5–16.5）與 18（12–31.5）mg，調整後 P=0.01。",
+          "pathways": [],
+          "measurements": {
+            "per_arm": 40.0,
+            "hypotension_treatment_n": 4.0,
+            "hypotension_control_n": 18.0,
+            "ephedrine_treatment_mg": 12.0,
+            "ephedrine_control_mg": 18.0,
+            "adjusted_p": 0.01
+          },
+          "locator": "Results / p[7]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ephedrine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "pmid": "41965525",
+      "endpoint": "peri-induction ephedrine requirement by preventive infusion strategy",
+      "locator": "Results / p[7]",
+      "source_sha256": "02697415fbc581e508fcf2ee896372ad10b8cefa9ac161d963bc5eda470408eb",
+      "index_drug": "ephedrine",
+      "measured_entity": "physiologic_response",
+      "population": "NCT07022730，敗血症手術麻醉誘導前給藥。每 8 mg bitartrate 相當於 4 mg base。誘導用藥為多成分，依血壓調整救援。",
+      "limits": "表二劑量的統計分母待核。結論用兩種同義藥名描述組別。不能由預防策略推論固定劑量藥物作用。"
+    }
+  ]
+}

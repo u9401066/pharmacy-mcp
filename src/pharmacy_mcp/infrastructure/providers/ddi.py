@@ -294,6 +294,18 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         )
     if "4079381" in pmids:
         warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
+    if "28807037" in pmids:
+        warnings.append(
+            "53 人隨機、52 人給藥、七日登錄結果分母共 50 人。分開登錄平均與論文基線校正平均。美加與歐洲製劑分開核對，不能套用個別鹽型。"
+        )
+    if "41965525" in pmids:
+        warnings.append(
+            "登錄低血壓為 MAP 低於 65 mmHg，論文為相對基線下降至少 20%。兩定義及救援劑量分母待核。"
+        )
+    if "43229610" in pmids:
+        warnings.append(
+            "表二組間平均相減為 −3.00，正文列 −3.24，另有校正差 −3.02。不得以校正值消解原始差異。"
+        )
     if "41814182" in pmids:
         warnings.append(
             "5% 白蛋白研究的輸注時間及計量欄位與登錄不同。次要終點不能推定單藥效果、等效或 25% 製劑的反應。"
@@ -1695,6 +1707,14 @@ class DDIEvidenceProvider:
             warnings.append(
                 "多數血中濃度低於偵測限。未檢出不能當作零，不能估算暴露比、確認因果方向或外推其他給藥途徑。"
             )
+        if "observational_add_on" in limited_comparisons:
+            warnings.append(
+                "觀察性加藥比較缺單方對照，不能確認交互作用、協同或因果方向。"
+            )
+        if "titrated_rescue" in limited_comparisons:
+            warnings.append(
+                "救援用量受方案門檻、滴定與治療時間影響，不代表藥物濃度或劑量換算。"
+            )
         if "variable_dose_crossover" in limited_comparisons:
             warnings.append(
                 "交叉試驗的各期劑量不同，未報直接組間差值。不能由未達顯著推定等效或安全。"
@@ -1755,7 +1775,7 @@ class DDIEvidenceProvider:
             if data["truncated"]
             or phosphate
             or data.get("label_stops")
-            or "30571543" in data["research"]
+            or {"30571543", "28807037"} & data["research"].keys()
             or data["counts"].get("trial_reviews")
             or has_add_on
             or matched_controls

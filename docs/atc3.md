@@ -3730,3 +3730,15 @@ refs=("$c" "$d/sweep-114-t28b.json" "$d/t34-sources.json" "$d/t34-refs.json" "$d
 python scripts/atc3_citation_queue.py "${refs[@]}"
 python scripts/atc3_citation_queue.py "${refs[@]}" --pages "$d/t34-selection.json" --receipts "$d/t34-receipts.json" --preflight "$d/t34-preflight.json"
 ```
+
+## t35b
+
+[固定分母](architecture/atc3/progress-114-t35b.json)由基線 10 席至 312/459（67.97%），仍差 102 席到 414。332 席至少一位，200 席兼具三位與品項欄位一致。高風險另列 10/10。與 t28b 相同。[147 席待補](architecture/atc3/triage-114-t35b.json)含 11 席差一位、9 席差兩位、127 席差三位。按名稱 291/436 達標。圖譜[新增三對](architecture/audits/ddi-20270101-t35b.json)至 1,351 對。[出版紀錄](architecture/atc3/t35b-status.json)1,278/1,278，當次無警示。[77 組訊號及九項終點](architecture/audits/ddi-20270101-actions-t35b.json)保留原始資料、未解原因與下一步。
+
+用 `query_pharmacy` 查 `{"intent":"interaction","query":"norepinephrine","context":{"partner":"selepressin"}}`，也可交換兩個藥名。三例均回傳 `partial`。目前資料不提供任何個別劑量建議。
+
+| 查詢配對 | 原始研究 | 可解讀範圍 |
+| --- | --- | --- |
+| norepinephrine 和 selepressin | [28807037](https://pmc.ncbi.nlm.nih.gov/articles/PMC5557574/) | 2.5 ng/kg/min 組與安慰劑組七日校正平均累積量 249 和 761 µg/kg。用量依血壓調整，不能推定血中暴露或外推至單一鹽型。參見[登錄分母](#t31)。 |
+| norepinephrine (as bitartrate) 和 ephedrine | [41965525](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081447/) | `titrated_rescue` 保留預防性輸注策略下的救援量。登錄和論文低血壓定義不一致，分母待核。 |
+| escitalopram (as oxalate) 和 celecoxib | [43229610](https://pmc.ncbi.nlm.nih.gov/articles/PMC13916054/) | `observational_add_on` 保留回溯加藥結果和[表二差異](#t32)。兩個有衝突的配對均標示 `unresolved`，不指定因果方向。 |
