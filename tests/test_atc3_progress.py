@@ -219,6 +219,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s50", ("s50b",), 66, 2),
         ("s51", ("s51b",), 48, 2),
         ("s52", ("s52b",), 26, 7),
+        ("s53", ("s53b",), 60, 2),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1994,6 +1995,41 @@ def test_s52_direct_studies_do_not_release_disputes_or_count_each_arm():
             history(
                 Path(cache),
                 ROOT / "sweep-114-s52b.json",
+                [ROOT / "s50index-receipts.json"],
+            )
+            == status
+        )
+
+
+def test_s53_iv_chemotherapy_arms_share_a_report_but_not_analytes():
+    patch = READ(ROOT / "progress-114-s53b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 296, "at_least_3": 278}
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 257
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    assert patch["evidence"]["AFLIBERCEPT"]["after"] == {
+        "docetaxel": ["22790797"],
+        "irinotecan": ["30657223"],
+        "fluorouracil": ["30657223"],
+    }
+    data = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s53b.json")
+    access = READ(ROOT / "s53-access.json")["studies"]
+    for pid, row in data["papers"].items():
+        assert row["xml_sha256"] == access[pid]["xml_sha256"]
+    status = READ(ROOT / "s53b-status.json")
+    assert status["graph"] == {
+        "total": 1062,
+        "seen": 1062,
+        "missing": [],
+        "flagged": [],
+    }
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        history = runpy.run_path(str(REPO / "scripts/atc3_publication_status.py"))[
+            "history"
+        ]
+        assert (
+            history(
+                Path(cache),
+                ROOT / "sweep-114-s53b.json",
                 [ROOT / "s50index-receipts.json"],
             )
             == status

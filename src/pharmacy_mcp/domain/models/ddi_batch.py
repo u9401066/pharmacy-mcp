@@ -557,6 +557,15 @@ class Decision(StrictRecord):
     new: bool = False
 
 
+class HistoricalComparison(StrictRecord):
+    """Study-specific route and comparator references from the full text."""
+
+    drug: Text
+    route: Literal["intravenous", "oral", "intravitreal"]
+    references: list[Text] = Field(min_length=1)
+    concurrent_control: Literal[False]
+
+
 class StudyCondition(StrictRecord):
     """Bind additional interpretation to one existing observation and its source."""
 
@@ -570,6 +579,7 @@ class StudyCondition(StrictRecord):
         "parent", "metabolite", "parent_and_metabolite", "physiologic_response"
     ]
     metabolite: Text | None = None
+    historical_comparison: HistoricalComparison | None = None
     documented_background: list[Text] | None = Field(default=None, min_length=1)
     population: Text
     limits: Text
@@ -577,6 +587,13 @@ class StudyCondition(StrictRecord):
 
     @model_validator(mode="after")
     def check_scope(self) -> Self:
+        if self.historical_comparison and (
+            self.historical_comparison.drug not in self.pair
+            or self.locator == "abstract"
+        ):
+            raise ValueError(
+                "Historical comparison requires a full-text locator and a named study drug"
+            )
         names = [*self.pair, *(self.documented_background or [])]
         if (
             self.index_drug not in self.pair

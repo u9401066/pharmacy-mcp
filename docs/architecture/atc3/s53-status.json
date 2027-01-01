@@ -1,0 +1,37 @@
+{
+  "scope": "publication_status_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "receipt_files": [
+    "c6d743cde8d6988af6c954878c61e86ee66954318d3b8dc78e68750334bdf1af"
+  ],
+  "counts": {
+    "searches": 60,
+    "pmids": 744,
+    "flagged": 2
+  },
+  "pending": {
+    "32385711": {
+      "s53-ch-16": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1007/s00436-020-06694-4",
+        "title_sha256": "b1c054b2a8cc6cdf569e98e132895561b032b84cd159ba12b5190b198b6046fe",
+        "receipt_sha256": "182da185a50661481b7def92c7ad485cf09116440128e53864bcb5b309b9f124",
+        "observed": "2027-01-01"
+      }
+    },
+    "34888378": {
+      "s53-tini": {
+        "flags": [
+          "retracted"
+        ],
+        "doi": "10.1155/2021/4171019",
+        "title_sha256": "058d3974311badf2038a5dbeea5e3c93fb0808f45409b13ec91d049207578e6a",
+        "receipt_sha256": "7f627a5515e25f7c9f7ae23fd554fc8d02fa09d3929fd4e372f2013cfc594f48",
+        "observed": "2027-01-01"
+      }
+    }
+  }
+}

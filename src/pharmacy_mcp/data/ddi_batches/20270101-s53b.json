@@ -1,0 +1,262 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s53b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s53-afli-iri": {
+      "query": "(aflibercept[tiab]) AND (irinotecan[tiab] OR fluorouracil[tiab] OR SN-38[tiab] OR leucovorin[tiab] OR FOLFIRI[tiab]) AND (pharmacokinetics[tiab] OR pharmacokinetic[tiab] OR clearance[tiab] OR phase-I[tiab] OR exposure[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "22921183",
+        "32168980",
+        "30657223",
+        "28102464",
+        "23179335",
+        "26492090",
+        "30565582",
+        "33347731",
+        "23312881"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s53-afli-pk": {
+      "query": "(aflibercept[tiab] OR VEGF-trap[tiab]) AND (pharmacokinetics[tiab] OR pharmacokinetic[tiab] OR pharmacokinetic-interaction[tiab]) AND (chemotherapy[tiab] OR pharmacokinetic-interactions[tiab] OR phase-I[tiab] OR phase-1[tiab] OR exposure[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "28106709",
+        "30997397",
+        "25531046",
+        "22921183",
+        "20028764",
+        "28850637",
+        "29343970",
+        "42381356",
+        "28102464",
+        "22977191",
+        "42745920",
+        "33918777",
+        "22261804",
+        "25001321",
+        "19949018",
+        "23179335",
+        "22790797",
+        "26492090",
+        "31907738",
+        "16876249",
+        "21992853",
+        "21575034",
+        "22805331",
+        "25592118",
+        "25930164",
+        "40689796",
+        "22791883",
+        "22002018",
+        "23312881",
+        "38200320"
+      ],
+      "total": 32,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "30657223": {
+      "pmid": "30657223",
+      "title": "Phase II trial of aflibercept with FOLFIRI as a second-line treatment for Japanese patients with metastatic colorectal cancer.",
+      "year": "2019",
+      "doi": "10.1111/cas.13943",
+      "abstract_sha256": "bed40af0c528c965edbc0350052541f2c85bd4cf1a1a818059d5b328628b926a",
+      "pmcid": "PMC6398889",
+      "xml_sha256": "1fa7e99fb7a30a2e10887e691b9030f4163bcff4c08be0f2a6ad9e8eabc8a747"
+    },
+    "22790797": {
+      "pmid": "22790797",
+      "title": "Phase I dose-escalation study of aflibercept in combination with docetaxel and cisplatin in patients with advanced solid tumours.",
+      "year": "2012",
+      "doi": "10.1038/bjc.2012.304",
+      "abstract_sha256": "3c61f681d8f62a46df043a768cead0d9ce945ca0f687758e545d3b949717dbd0",
+      "pmcid": "PMC3419955",
+      "xml_sha256": "151eaf293f38d385342149279475f7382d2656cc091de936cbd16119c3df6c80"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "aflibercept",
+        "irinotecan"
+      ],
+      "searches": [
+        "s53-afli-iri"
+      ],
+      "findings": [
+        {
+          "pmid": "30657223",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "irinotecan clearance during the first FOLFIRI cycle",
+          "direction": "reported",
+          "observation": "日本轉移性大腸直腸癌第二線單臂試驗，靜脈 aflibercept 加 FOLFIRI。首 10 人 irinotecan 清除率 11.1±3.2 L/h/m²（CV 28%），與已發表歷史資料相近。原文指 AUC 與不同來源重疊或略高。無同期對照，不能主張等效或外推眼內注射。",
+          "pathways": [],
+          "measurements": {
+            "aflibercept_iv_mg_kg": 4.0,
+            "interval_weeks": 2.0,
+            "aflibercept_n": 62.0,
+            "irinotecan_n": 10.0,
+            "clearance_l_h_m2": 11.1,
+            "clearance_sd_l_h_m2": 3.2,
+            "clearance_cv_pct": 28.0
+          },
+          "locator": "Table 4, irinotecan clearance and footnote a"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aflibercept",
+        "fluorouracil"
+      ],
+      "searches": [
+        "s53-afli-iri"
+      ],
+      "findings": [
+        {
+          "pmid": "30657223",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state 5-fluorouracil clearance in the first FOLFIRI cycle",
+          "direction": "reported",
+          "observation": "靜脈 aflibercept 加 FOLFIRI。首 10 人 5-FU 穩態清除率 72.6±40.4 L/h/m²，CV 56%。作者與既有資料比較未報顯著影響，變異大且無同時期對照。不能推定無交互作用，也不適用於眼內注射。",
+          "pathways": [],
+          "measurements": {
+            "aflibercept_iv_mg_kg": 4.0,
+            "interval_weeks": 2.0,
+            "aflibercept_n": 62.0,
+            "fluorouracil_n": 10.0,
+            "steady_state_clearance_l_h_m2": 72.6,
+            "clearance_sd_l_h_m2": 40.4,
+            "clearance_cv_pct": 56.0
+          },
+          "locator": "Table 4, 5-FU CLss and footnote a"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aflibercept",
+        "docetaxel"
+      ],
+      "searches": [
+        "s53-afli-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "22790797",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "docetaxel clearance in the first cycle with cisplatin",
+          "direction": "reported",
+          "observation": "晚期實體腫瘤第一期靜脈試驗，另合用 cisplatin。Docetaxel 清除率 24.3±7.09 L/h/m²，作者報告與先前文獻相符。無同期單藥對照。劑量遞增期兩例發熱性嗜中性球低下，不能由歷史藥動比較推斷安全或外推眼內注射。",
+          "pathways": [],
+          "measurements": {
+            "docetaxel_mg_m2": 75.0,
+            "cisplatin_mg_m2": 75.0,
+            "interval_weeks": 3.0,
+            "clearance_l_h_m2": 24.3,
+            "clearance_sd_l_h_m2": 7.09,
+            "escalation_n": 16.0,
+            "escalation_febrile_neutropenia_dlt_n": 2.0
+          },
+          "locator": "Results / Pharmacokinetic evaluation / p[2]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "aflibercept",
+        "irinotecan"
+      ],
+      "pmid": "30657223",
+      "endpoint": "irinotecan clearance during the first FOLFIRI cycle",
+      "locator": "Table 4, irinotecan clearance and footnote a",
+      "source_sha256": "1fa7e99fb7a30a2e10887e691b9030f4163bcff4c08be0f2a6ad9e8eabc8a747",
+      "index_drug": "irinotecan",
+      "measured_entity": "parent",
+      "historical_comparison": {
+        "drug": "aflibercept",
+        "route": "intravenous",
+        "references": [
+          "Gupta et al. (19)",
+          "Satoh et al. (20)"
+        ],
+        "concurrent_control": false
+      },
+      "documented_background": [
+        "fluorouracil",
+        "levofolinate"
+      ],
+      "population": "日本轉移性大腸直腸癌第二線 FOLFIRI 單臂試驗，首十人非房室分析",
+      "limits": "NCT01882868，第 1 週期。文獻歷史比較，非隨機同期對照。不能以 aflibercept 的 62 人或療效分析 60 人當作化療藥動分母。只限靜脈研究，不能轉用眼內注射。 母藥清除率不能取代 SN-38 暴露。"
+    },
+    {
+      "pair": [
+        "aflibercept",
+        "fluorouracil"
+      ],
+      "pmid": "30657223",
+      "endpoint": "steady state 5-fluorouracil clearance in the first FOLFIRI cycle",
+      "locator": "Table 4, 5-FU CLss and footnote a",
+      "source_sha256": "1fa7e99fb7a30a2e10887e691b9030f4163bcff4c08be0f2a6ad9e8eabc8a747",
+      "index_drug": "fluorouracil",
+      "measured_entity": "parent",
+      "historical_comparison": {
+        "drug": "aflibercept",
+        "route": "intravenous",
+        "references": [
+          "Lee et al. (21)",
+          "Discussion, ref. 22"
+        ],
+        "concurrent_control": false
+      },
+      "documented_background": [
+        "irinotecan",
+        "levofolinate"
+      ],
+      "population": "日本轉移性大腸直腸癌第二線 FOLFIRI 單臂試驗，首十人非房室分析",
+      "limits": "NCT01882868，第 1 週期。文獻歷史比較，非隨機同期對照。不能以 aflibercept 的 62 人或療效分析 60 人當作化療藥動分母。只限靜脈研究，不能轉用眼內注射。 5-FU 為穩態清除率，未提供無 aflibercept 組間比值。"
+    },
+    {
+      "pair": [
+        "aflibercept",
+        "docetaxel"
+      ],
+      "pmid": "22790797",
+      "endpoint": "docetaxel clearance in the first cycle with cisplatin",
+      "locator": "Results / Pharmacokinetic evaluation / p[2]",
+      "source_sha256": "151eaf293f38d385342149279475f7382d2656cc091de936cbd16119c3df6c80",
+      "index_drug": "docetaxel",
+      "measured_entity": "parent",
+      "historical_comparison": {
+        "drug": "aflibercept",
+        "route": "intravenous",
+        "references": [
+          "Bruno et al. (1998)",
+          "Harvey et al. (2006)"
+        ],
+        "concurrent_control": false
+      },
+      "documented_background": [
+        "cisplatin"
+      ],
+      "population": "晚期實體腫瘤第一期序列世代研究，靜脈三藥療程",
+      "limits": "第 1 週期與 Bruno 及 Harvey 既有資料比較。藥動段未單列 docetaxel 分母，cisplatin 參照為廠商未公開資料。不能將發熱性嗜中性球低下歸因給特定兩藥，亦不可外推至玻璃體內注射。"
+    }
+  ]
+}

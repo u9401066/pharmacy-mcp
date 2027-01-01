@@ -78,8 +78,9 @@ PREVIOUS = {
     "s49b": "s48b",
     "s51b": "s49b",
     "s52b": "s51b",
+    "s53b": "s52b",
 }
-LATEST = "s52b"
+LATEST = "s53b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -110,6 +111,7 @@ CAPTURE_DATES = {
     "s49b": "20270101",
     "s51b": "20270101",
     "s52b": "20270101",
+    "s53b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1168,6 +1170,10 @@ RANIBIZUMAB_INSERT = (
 )
 REVIEWED_INJECTION_ROUTES = {
     RANIBIZUMAB_INSERT: ["intravitreal"],
+    (
+        "衛署菌疫輸字第000936號",
+        "86dfac627536e8e7aa8e3972702de480ca879e01863db81ed4928793e6a290b5",
+    ): ["intravitreal"],
     GLUCAGON_INSERT: ["subcutaneous", "intramuscular", "intravenous"],
     (
         "內衛藥製字第006513號",

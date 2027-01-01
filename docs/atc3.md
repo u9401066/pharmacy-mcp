@@ -1913,3 +1913,24 @@ python scripts/atc3_reading_batch.py "$d/sweep-114-s49b.json" "$d/sweep-114-s51b
 [七篇增量](architecture/audits/ddi-20270101-s52b.json)共 1,141 對、1,060 篇，[出版檢查](architecture/atc3/s52b-status.json)均有收件。[仿單與途徑](architecture/atc3/product-114-s52b-review.json)可用 `python scripts/atc3_product_evidence.py lookup AC47232100` 回看。第 7 節稱無已知之交互作用，與人體研究分列，不能保證安全。AC34727100 和 AB016731G0 入口無內容。BC23135100 的骨髓抑制警語未指明這三個配對。
 
 [閱讀差異](architecture/atc3/reading-changes-s52b.json)新增 3 筆、移出 123 筆、維持 1,458 筆。[182 席待查](architecture/atc3/triage-114-s52b.json)中 24 席須讀摘要、5 席須取摘要、136 席須核名與擴充夥伴、17 席須另查來源。
+
+## s53b
+
+2027-01-01。[固定 459 席](architecture/atc3/progress-114-s53b.json)至少一位從 295 到 296，至少三位從 277 到 278（60.57%），距 414 差 136。欄位一致且達三位為 181 席。436 個名稱中達三位由 256 至 257，另列高風險 10/10。新增一席僅滿足成分名稱層的研究門檻。
+
+### 查詢與停止條件
+
+把 `{"intent":"interaction","query":"aflibercept","context":{"partner":"irinotecan"}}` 傳入 `query_pharmacy`，也可將夥伴換為 fluorouracil 或 docetaxel。三組正反向均回傳 `partial`，以 `study_condition.historical_comparison` 核對藥名、途徑、引文及同期對照缺口。另查 warfarin 和 cisplatin 各回傳 `unknown`，不推定安全。下列研究使用靜脈注射，藥動比較均採歷史資料。不可將「與先前報告相近」解讀為等效、無風險或可換藥。
+
+| 研究 | 可核對的清除率 | 限制 |
+|---|---|---|
+| [30657223 表 4 及註 a](https://pmc.ncbi.nlm.nih.gov/articles/PMC6398889/#cas13943-tbl-0004) | Irinotecan 11.1±3.2，5-FU 穩態 72.6±40.4 L/h/m² | FOLFIRI 首十人共用同一批次，62 人是 aflibercept 分母。Irinotecan 暴露相較不同來源重疊或略高。5-FU 變異係數 56%。 |
+| [22790797 藥動結果第 2 段](https://pmc.ncbi.nlm.nih.gov/articles/PMC3419955/) | Docetaxel 24.3±7.09 L/h/m² | 另有 cisplatin，其參照為未展示的廠商資料，暫不計為夥伴。保留[另篇試驗](https://pmc.ncbi.nlm.nih.gov/articles/PMC9395466/)的劑量限制毒性。 |
+
+執行 `python scripts/atc3_product_evidence.py lookup KC00936248` 核對[代表品項](architecture/atc3/product-114-s53b-review.json)。衛署菌疫輸字第000936號第 3 節為玻璃體內注射，第 7 節稱不曾進行交互作用試驗。兩篇靜脈研究均標為 `different_route`。另有[眼內給藥後 INR 下降個案](https://pubmed.ncbi.nlm.nih.gov/25930164/)，未查明維生素 K 拮抗劑，不能指定 warfarin。
+
+### 重播範圍
+
+[檢索](architecture/atc3/s53-intake.json)62 組中 60 組有效，含四組零命中。保留不完整頁與錯詞，另存修正檢索。[744 篇出版狀態](architecture/atc3/s53-status.json)隔離撤稿 32385711、34888378。[核讀九篇](architecture/atc3/s53-access.json)，三篇取得 JATS 全文。合用速效類似物未列成分與多重背景調藥均未計分。
+
+[新增兩篇三對](architecture/audits/ddi-20270101-s53b.json)，累計 1,144 對，1,062 篇均有[出版收件](architecture/atc3/s53b-status.json)。[跨批閱讀差異](architecture/atc3/reading-changes-s53b.json)新增 61 筆，移出 13 筆，重分 0 筆，維持 1448 筆。[未滿三位的 181 席與下一步](architecture/atc3/triage-114-s53b.json)保留全部名稱。

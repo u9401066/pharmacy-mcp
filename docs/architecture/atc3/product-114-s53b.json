@@ -1,0 +1,114 @@
+{
+  "patch_sha256": "f3872f0f886d32077f806e88c69e24901b2db178dc6782381236a5ee5844ca59",
+  "snapshot": "8875b8c265b5393c7ec9cd51cde32d1d8376dc4fe1856dcd35b330155135ea61",
+  "records": {
+    "L01B-2": {
+      "name": "FLUOROURACIL",
+      "code": "AA58033238",
+      "ingredient": "FLUOROURACIL 50 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥製字第058033號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058033號",
+          "sha256": "0e2ba8733afd91486f4895e4e9f366e4e13fbd738156cc39a7898fda6d0c04d7",
+          "observed": "2026-12-31T17:43:55.122456+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC058033%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "leucovorin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "f2c171aec06ea916335106f3e355e504f795f5322084b61318ab650ceba67c90",
+            "3": "7c46b4cbfbf75b7b51a0bec6a8a2a4b9e815c11262f5269de90bccc35f6037f4",
+            "7": "77dd5ced4c38ec2d51af463c25ab1477ff1e55ff07c10fd9d69c8d5fd3d17cad",
+            "11": "ca59c7d34682d28e0bea77e617159d24dc0c70a0c84396b204fc95631acb5624"
+          },
+          "hits": [
+            "leucovorin"
+          ]
+        }
+      ]
+    },
+    "L01C-3": {
+      "name": "DOCETAXEL",
+      "code": "BC25289209",
+      "ingredient": "DOCETAXEL 20 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025289號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025289號",
+          "sha256": "de77e7a9712ee198435418f20ce1c490bac3e3cad62995d8fe4d7e38452bfca3",
+          "observed": "2026-12-31T16:34:44.169957+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025289%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "carboplatin",
+              "doxorubicin",
+              "ketoconazole",
+              "prednisone"
+            ],
+            "11": [
+              "carboplatin",
+              "doxorubicin",
+              "prednisone"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "46aa9137ccc7caee9dba85182ac47609cd9f762ea82379e633c8e8775ed23869",
+            "3": "cab2eb6d0c238ec10ebd0e81cc3e1f60048a5bf1409bdffa316ce575ccd78e9a",
+            "7": "45ed39913b934af0dbc06f2716dbe84db3e6833ffeb7736dc8800209bf1a04e5",
+            "11": "bb498dc7d0dd372db49c8ae9ef3eb08e3f96563a09247f0896af85d3b2f0dbb8"
+          },
+          "hits": [
+            "carboplatin",
+            "doxorubicin",
+            "ketoconazole",
+            "prednisone"
+          ]
+        }
+      ]
+    },
+    "S01L-1": {
+      "name": "AFLIBERCEPT",
+      "code": "KC00936248",
+      "ingredient": "AFLIBERCEPT 40 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000936號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000936號",
+          "sha256": "3eca3c1c99e02ff62314b540eebf881277fb9ac8a2135165073947d908ecead9",
+          "observed": "2027-01-01T07:37:50.686193+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000936%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "89d1458fee3f6cfa6d8c498ba1822871149d583ad212600091122b4e6e89c0ea",
+            "3": "86dfac627536e8e7aa8e3972702de480ca879e01863db81ed4928793e6a290b5",
+            "7": "dd91223da1a5b6d51c31da605e1326d4e51c134b71e017ca9c24b9b323c1a519",
+            "11": "7f7052834fef1469dc0c5a5490486b73a8494ef81643fb8384498b92abfd9083"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

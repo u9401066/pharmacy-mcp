@@ -168,41 +168,67 @@ def test_s52_links_only_versions_checked_in_both_batches():
         )
 
 
-def test_s52_intake_and_access():
-    def read52(suffix):
-        return json.loads((DATA / f"s52-{suffix}.json").read_bytes())
+@pytest.mark.parametrize("tag", ["s52", "s53"])
+def test_batch_intake_and_access(tag):
+    def read_batch(suffix):
+        return json.loads((DATA / f"{tag}-{suffix}.json").read_bytes())
 
-    ledger = read52("access")
-    assert len(ledger["studies"]) == 18
-    assert "序號" in ledger["studies"]["31420703"]["next_step"]
-    assert read52("status")["counts"] == {"searches": 26, "pmids": 326, "flagged": 1}
-    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
-        base = Path(cache)
-        receipts = DATA / "s52-receipts.json"
-        scanner = runpy.run_path(
-            str(
-                Path(__file__).resolve().parents[1]
-                / "scripts/atc3_publication_status.py"
-            )
-        )
-        assert scanner["scan"](base, [receipts]) == read52("status")
-        script = runpy.run_path(
-            str(Path(__file__).resolve().parents[1] / "scripts/ddi_update.py")
-        )
-        assert script["replay_intake"](
-            base / "hits", read52("intake"), read52("receipts")
-        ) == {
+    ledger = read_batch("access")
+    if tag == "s52":
+        assert len(ledger["studies"]) == 18
+        assert "序號" in ledger["studies"]["31420703"]["next_step"]
+        assert read_batch("status")["counts"] == {
+            "searches": 26,
+            "pmids": 326,
+            "flagged": 1,
+        }
+        expected = {
             "ready": 26,
             "excluded": 1,
             "replaced": 1,
             "prior_pmids": 2,
             "zero_hits": 1,
         }
+    else:
+        assert len(ledger["studies"]) == 9
+        assert "未公開" in ledger["studies"]["22790797"]["next_step"]
+        assert read_batch("status")["counts"] == {
+            "searches": 60,
+            "pmids": 744,
+            "flagged": 2,
+        }
+        assert set(read_batch("status")["pending"]) == {"32385711", "34888378"}
+        expected = {
+            "ready": 60,
+            "excluded": 2,
+            "replaced": 1,
+            "prior_pmids": 6,
+            "zero_hits": 4,
+        }
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        base = Path(cache)
+        receipts = DATA / f"{tag}-receipts.json"
+        scanner = runpy.run_path(
+            str(
+                Path(__file__).resolve().parents[1]
+                / "scripts/atc3_publication_status.py"
+            )
+        )
+        assert scanner["scan"](base, [receipts]) == read_batch("status")
+        script = runpy.run_path(
+            str(Path(__file__).resolve().parents[1] / "scripts/ddi_update.py")
+        )
+        assert (
+            script["replay_intake"](
+                base / "hits", read_batch("intake"), read_batch("receipts")
+            )
+            == expected
+        )
         notes = [
             {"pmid": pid, **{k: v[k] for k in ("basis", "next_step", "pmc") if k in v}}
             for pid, v in ledger["studies"].items()
         ]
-        replay = script["study_access"](base / "review", receipts, "s52", notes)
+        replay = script["study_access"](base / "review", receipts, tag, notes)
         for report in (ledger, replay):
             for entry in report["studies"].values():
                 entry.pop("observed")

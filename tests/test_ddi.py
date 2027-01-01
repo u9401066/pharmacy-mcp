@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s52b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s53b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1141 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1144 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3711,3 +3711,48 @@ async def test_s52_matched_controls_retain_study_roles_in_both_directions():
         finding[field] = value
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(raw)
+
+
+def test_s53_historical_clearances_keep_their_denominators_and_routes():
+    for partner, pid, measurement, value in [
+        ("irinotecan", "30657223", "clearance_l_h_m2", 11.1),
+        ("fluorouracil", "30657223", "steady_state_clearance_l_h_m2", 72.6),
+        ("docetaxel", "22790797", "clearance_l_h_m2", 24.3),
+    ]:
+        for a, b in (("aflibercept", partner), (partner, "aflibercept")):
+            page = lookup(a, partner=b)
+            assert set(page["research"]) == {pid}
+            (claim,) = page["claims"]
+            assert (
+                claim["affected"] == partner
+                and claim["coadministered"] == "aflibercept"
+            )
+            (study,) = claim["studies"]
+            assert study["direction"] == "reported" and "眼內" in study["observation"]
+            m = study["measurements"]
+            assert m[measurement] == value
+            if pid == "30657223":
+                assert m["aflibercept_n"] == 62 and m[partner + "_n"] == 10
+    for partner in ("cisplatin", "warfarin"):
+        assert lookup("aflibercept", partner=partner)["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_s53_agent_warns_on_nonconcurrent_iv_evidence_in_both_directions():
+    h = PharmacyHarness()
+    for a, b in [("aflibercept", "irinotecan"), ("docetaxel", "aflibercept")]:
+        r = await h.query(a, intent="interaction", context={"partner": b})
+        assert r.status == "partial"
+        assert any("玻璃體內" in w for w in r.warnings)
+        study = r.data["provider_results"]["ddi-evidence"]["claims"][0]["studies"][0]
+        c = study["study_condition"]["historical_comparison"]
+        assert not c["concurrent_control"] and c["route"] == "intravenous"
+    for field, value in [
+        ("drug", "cisplatin"),
+        ("concurrent_control", True),
+        ("references", []),
+    ]:
+        doc = json.loads(read_batch("ddi_batches/20270101-s53b.json"))
+        doc["conditions"][0]["historical_comparison"][field] = value
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(doc)

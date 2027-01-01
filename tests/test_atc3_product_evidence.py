@@ -2450,3 +2450,27 @@ def test_s52_dose_form_and_challenge_routes_stay_separate():
         "CINNARIZINE",
         "DOMPERIDONE",
     }
+
+
+def test_s53_intravitreal_product_cannot_inherit_iv_cancer_studies():
+    delta, index, review = M["locations"]("s53b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s53b") == M["read"](index)
+    data = M["lookup"]("KC00936248")
+    assert not data["pairs"] and not data["clinical_transfer"]
+    assert "25930164" in data["next_step"]
+    screen = data["route_screen"]
+    assert screen["product_route"] == "intravitreal"
+    assert screen["studies"]["30657223"]["partners"] == ["fluorouracil", "irinotecan"]
+    assert {item["status"] for item in screen["studies"].values()} == {
+        "different_route"
+    }
+    params = M["read"](review)["route_screens"]["S01L-1"]
+    product = M["read"](index)["records"]["S01L-1"]
+    partners = M["read"](delta)["evidence"]["AFLIBERCEPT"]["after"]
+    for change in (
+        {"injection_routes": ["intravenous"]},
+        {"administration_sha256": "a" * 64},
+    ):
+        with pytest.raises(ValueError):
+            M["screen_routes"](product, "injection", partners, params | change)

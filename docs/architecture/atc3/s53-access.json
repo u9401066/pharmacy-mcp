@@ -1,0 +1,108 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "c6d743cde8d6988af6c954878c61e86ee66954318d3b8dc78e68750334bdf1af",
+  "studies": {
+    "30657223": {
+      "searches": [
+        "s53-afli-iri"
+      ],
+      "basis": "單臂靜脈 aflibercept 加 FOLFIRI。表 4 註 a 分開 62 人 aflibercept 和首 10 人 irinotecan、SN-38、5-FU。討論段採歷史對照，irinotecan 與 5-FU 清除率分別 11.1 及 72.6 L/h/m²。",
+      "next_step": "回查文獻 19 至 22、5-FU 清除率變異及 SN-38 暴露差異，不能推論等效或外推至眼內給藥。",
+      "response_sha256": "8c594fb94d64337947b0dcf77eabc1e2daa816d68b1456ad1daf826e54b2f494",
+      "observed": "2027-01-01T07:37:22.502229+00:00",
+      "access": "preview",
+      "xml_sha256": "1fa7e99fb7a30a2e10887e691b9030f4163bcff4c08be0f2a6ad9e8eabc8a747",
+      "pmc": "PMC6398889",
+      "xml_observed": "2027-01-01T07:37:32.675806+00:00"
+    },
+    "22790797": {
+      "searches": [
+        "s53-afli-pk",
+        "s53-afli-plat",
+        "s53-afli-tax"
+      ],
+      "basis": "結果藥動段第二段列 docetaxel 清除率 24.3±7.09 L/h/m² 及 cisplatin AUC 42.1±8.8 h·µg/mL。前者對照已發表，後者對照為未展示的廠商內部資料。",
+      "next_step": "保留三藥背景及發熱性嗜中性球低下。先不計 cisplatin，追未公開比較資料與個別藥動學分母。",
+      "response_sha256": "557422dd128631fd437ef8737165d3d51d72e807888dc0cdf227d96e35c06d06",
+      "observed": "2027-01-01T07:37:28.475170+00:00",
+      "access": "preview",
+      "xml_sha256": "151eaf293f38d385342149279475f7382d2656cc091de936cbd16119c3df6c80",
+      "pmc": "PMC3419955",
+      "xml_observed": "2027-01-01T07:37:33.751483+00:00"
+    },
+    "35771301": {
+      "searches": [
+        "s53-afli-tax"
+      ],
+      "basis": "日本第一期試驗調降 docetaxel 劑量並允許治療性 G-CSF，低劑量仍有發熱性嗜中性球低下，未確認建議劑量。",
+      "next_step": "核對兩試驗排程、族群與預防性用藥。未見藥動差異不能排除毒性，也不能由毒性推定動力學。",
+      "response_sha256": "b93beab94b20cc27bec224a59ffed55718be7687e1af80d63dca783e58e71f1e",
+      "observed": "2027-01-01T07:37:32.272566+00:00",
+      "access": "preview",
+      "xml_sha256": "7ba2e61c41e614bf0d48d56973de3fa83d89402121b4b8c140be17d2e348795e",
+      "pmc": "PMC9395466",
+      "xml_observed": "2027-01-01T07:37:35.515365+00:00"
+    },
+    "25930164": {
+      "searches": [
+        "s53-afli-pk"
+      ],
+      "basis": "眼內注射 aflibercept 後 INR 下降及缺血性中風個案，作者述再挑戰陽性。",
+      "next_step": "核對維生素 K 拮抗劑成分、時序和用量。無法從類別指定 warfarin，亦不能排除直接效應。",
+      "response_sha256": "2f2e03c758545a704914ded908433aebf422997c6793a478603029055d2e7d47",
+      "observed": "2027-01-01T07:37:42.245676+00:00",
+      "access": "unavailable"
+    },
+    "18299307": {
+      "searches": [
+        "s53-mix-glarg"
+      ],
+      "basis": "新診斷第一型糖尿病兒童，混合 glargine 與速效類似物，另組以 NPH 為背景。",
+      "next_step": "核實速效成分及午間附加注射，無法由類別分配至 insulin aspart，不能作混合注射建議。",
+      "response_sha256": "01d800957d85c9f3d3de936f7ff5e928492a11bf4158110b64280fe0b6674325",
+      "observed": "2027-01-01T07:37:46.823726+00:00",
+      "access": "notice"
+    },
+    "20357372": {
+      "searches": [
+        "s53-gla-pep"
+      ],
+      "basis": "48 人在 glargine 加 metformin 背景，研究另加 exenatide 或 sitagliptin，所有組依演算法調整 glargine。",
+      "next_step": "核查逐組胰島素用量，早餐反應不能單獨歸因於一個藥對。",
+      "response_sha256": "cdf138c50c3168ce97ae8b2429e880f3c3793d9d7f7db477afd15cd5c6bba17c",
+      "observed": "2027-01-01T07:37:51.427470+00:00",
+      "access": "preview"
+    },
+    "25887358": {
+      "searches": [
+        "s53-glu-gla",
+        "s53-gla-pep"
+      ],
+      "basis": "142 人隨機三組皆使用 glargine，分組比較 lixisenatide 與兩個劑量的 liraglutide。",
+      "next_step": "缺相同條件 glargine 單用對照，保留 metformin 背景和胃排空變化。",
+      "response_sha256": "0a2201a62a359330bb94f4ff42c060f48b10da9f3a7b184d97eb460b8f53b457",
+      "observed": "2027-01-01T07:38:09.739102+00:00",
+      "access": "unavailable"
+    },
+    "7377748": {
+      "searches": [
+        "s53-ch-13"
+      ],
+      "basis": "八人合用 sulfadiazine 與 trimethoprim，尿液微生物試驗與人體血清半衰期分開記載。",
+      "next_step": "追各自單用的藥動對照，不由體外試驗判定人體協同。",
+      "response_sha256": "f819628d9d59fc691e3e309419894019171fd2e29359de4f59e36262d38b310c",
+      "observed": "2027-01-01T07:38:11.323279+00:00",
+      "access": "unavailable"
+    },
+    "8109215": {
+      "searches": [
+        "s53-ch-3"
+      ],
+      "basis": "正常眼壓青光眼分別測試三個眼藥單用效果，另有十一眼參與全部比較。",
+      "next_step": "參與全部試驗不等於同時合用。另找共同給藥的藥效對照。",
+      "response_sha256": "e2e483920b33ea296cbaa9f83f1d4417f0775d78ec4a4f19e3347fdda362b752",
+      "observed": "2027-01-01T07:38:14.097424+00:00",
+      "access": "notice"
+    }
+  }
+}

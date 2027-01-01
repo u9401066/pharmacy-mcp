@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate intravitreal use from IV cancer regimens](docs/atc3.md#s53b) for aflibercept. Report the three clearance observations with study-specific denominators and historical comparators.
 - [Bind seven studies](docs/atc3.md#s52b) to four newly covered slots. For three trials, show the matched doses and return a partial joint response in both directions.
 - [Match reading notes](docs/atc3.md#s52) to changed leads by publication and text version. Keep all pair directions for review.
 - [Add four study pairs](docs/atc3.md#s51b) and keep an unresolved urine study separate from serum potassium. The additional teicoplanin case lead is unconfirmed.

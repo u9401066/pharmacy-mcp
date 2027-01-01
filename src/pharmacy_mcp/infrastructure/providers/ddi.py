@@ -1178,6 +1178,27 @@ class DDIEvidenceProvider:
             for claim in data["claims"]
             for study in claim.get("studies", [])
         )
+        historical = [
+            comparison
+            for claim in data["claims"]
+            for study in claim.get("studies", [])
+            if (
+                comparison := study.get("study_condition", {}).get(
+                    "historical_comparison"
+                )
+            )
+        ]
+        if historical:
+            warnings.append(
+                "僅有歷史對照，缺同期比較。不可據此推論等效、無交互作用或安全性。"
+            )
+            if any(
+                x["drug"] == "aflibercept" and x["route"] == "intravenous"
+                for x in historical
+            ):
+                warnings.append(
+                    "Aflibercept 僅限靜脈腫瘤療程，不能外推至玻璃體內注射。"
+                )
         if matched_controls:
             warnings.append(
                 "合用與兩項等量單藥對照只支持聯合反應，未確立交互作用、協同作用、因果方向或安全性。"
@@ -1205,6 +1226,7 @@ class DDIEvidenceProvider:
             or data["counts"].get("trial_reviews")
             or has_add_on
             or matched_controls
+            or historical
             or data["open_questions"]
             or data["registry_signals"]
             or data["resolution"]

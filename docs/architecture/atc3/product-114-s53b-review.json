@@ -1,0 +1,33 @@
+{
+  "index_sha256": "95e39fe554528fb43976ddc16dc4885cef520ceb56a8f5f7ffd115a5aa347c02",
+  "prior_sha256": "d4ef659f13dbf54bb4cb3c78fef415aa84ea347050640720f3ebe660384effd5",
+  "seats": {
+    "S01L-1": {
+      "route": "injection",
+      "next_step": "第 3 節為玻璃體內注射，第 7 節稱不曾進行交互作用試驗。腫瘤靜脈試驗的三個夥伴不能外推。追查 PMID 25930164 眼內給藥個案的維生素 K 拮抗劑成分、劑量和時序，不能指定 warfarin 或認定因果。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "S01L-1": {
+      "code": "KC00936248",
+      "source_sha256s": [
+        "3eca3c1c99e02ff62314b540eebf881277fb9ac8a2135165073947d908ecead9"
+      ],
+      "studies": {
+        "30657223": {
+          "route": "intravenous",
+          "basis": "方法段為 4 mg/kg 靜脈輸注，FOLFIRI 中兩個清除率終點共用首十人。"
+        },
+        "22790797": {
+          "route": "intravenous",
+          "basis": "劑量遞增試驗第一天靜脈輸注，合用 docetaxel 與 cisplatin。"
+        }
+      },
+      "injection_routes": [
+        "intravitreal"
+      ],
+      "administration_sha256": "86dfac627536e8e7aa8e3972702de480ca879e01863db81ed4928793e6a290b5"
+    }
+  }
+}
