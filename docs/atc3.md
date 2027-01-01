@@ -2019,3 +2019,16 @@ N06B-2 methylphenidate HCl 原有 [guanfacine](https://pubmed.ncbi.nlm.nih.gov/2
 d=docs/architecture/atc3
 python scripts/atc3_variants.py "$d/progress-114-s54b.json" "$d/sweep-114-s54b.json" "$d/s54b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json"
 ```
+
+## s55
+
+2027-01-01。[14 組有效搜尋](architecture/atc3/s55-intake.json)中兩組命中超出取回上限，僅涵蓋實際收件。[129 個 PMID](architecture/atc3/s55-status.json)當次未直接命中出版警訊。[核讀 13 篇](architecture/atc3/s55-access.json)。PubMed Search MCP 取文結果中，七篇只回存取告示，五篇無內容，一篇可核實方法段。保留兩篇既有圖譜研究的關聯，不重複計分。
+
+[試驗核對表](architecture/atc3/s55-trials.json)按組名取回各期人數及區間。本機以 `python scripts/atc3_vaccine_trials.py .cache/atc3` 重播。舊版 [s38](architecture/atc3/s38-access.json)保留暫停原因。此表不直接變更圖譜。
+
+| 問題 | 可支持的比較 | 限制 |
+| --- | --- | --- |
+| [38478634](https://pubmed.ncbi.nlm.nih.gov/38478634/) 的 HRIG | 方法段明列各劑含不活化狂犬病病毒，PVRV-NG2 為 S4497 批。[NCT03965962](https://clinicaltrials.gov/study/NCT03965962) 第 1 組與第 4 組都是同款疫苗。兩組第 14、28、42 天中和抗體幾何平均效價依序為 2.40 對 5.41、6.49 對 12.4、13.6 對 19.8 IU/mL。 | 第 0 日另加人類狂犬病免疫球蛋白或單用疫苗。依各時點有檢體者為 213 對 69、239 對 77、226 對 76。限次要終點描述，主要不劣性比較沒有單用組。不能推定感染風險或據此省略免疫球蛋白。 |
+| [24873986](https://pubmed.ncbi.nlm.nih.gov/24873986/) 的 MenACWY-CRM | [NCT01466387](https://clinicaltrials.gov/study/NCT01466387) 固定日本腦炎及狂犬病疫苗。第 57 天加打對未加打的抗體濃度幾何平均比 0.91，95% CI 0.71 至 1.17，下限大於界值 0.5。 | 主要分析 97 對 96 人。達 0.5 IU/mL 比例皆為 100% 的次要分析則是 99 對 98 人。論文只述四組，登錄另有傷寒和黃熱病組。依 [CDC 對 PCECV 的說明](https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5703a1.htm)核對不活化類別，試驗批號未明。 |
+
+皮內疫苗加 chloroquine 的 [3510393](https://pubmed.ncbi.nlm.nih.gov/3510393/) 有獨立訊號。不能據此釐清 31743394。另篇兒童追蹤 [18048461](https://pubmed.ncbi.nlm.nih.gov/18048461/) 稱 72 人，兩組 30 與 32 人合計 62，待追原始分母。Rizatriptan 的 β 阻斷劑交叉研究可讀摘要，但須追實際服用的鹽型才能連到 benzoate 席次。

@@ -1,0 +1,300 @@
+{
+  "s55-riz-bb": {
+    "id": "s55-riz-bb",
+    "q": "(rizatriptan[tiab] OR Maxalt[tiab]) AND (nadolol[tiab] OR metoprolol[tiab] OR propranolol[tiab] OR beta-adrenoceptor[tiab]) AND (pharmacokinetics[tiab] OR pharmacokinetic[tiab] OR interaction[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-riz-bb",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "81534643d17610df390c41a201db886e8f25bce4fe62a5257553d8743ef6fa17",
+    "total": 1,
+    "pmids": [
+      "11453892"
+    ]
+  },
+  "s55-riz-other": {
+    "id": "s55-riz-other",
+    "q": "(rizatriptan[tiab] OR Maxalt[tiab]) AND (moclobemide[tiab] OR paroxetine[tiab] OR contraceptive[tiab] OR acetaminophen[tiab] OR naproxen[tiab]) AND (pharmacokinetics[tiab] OR interaction[tiab] OR pharmacokinetic[tiab] OR placebo[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-riz-other",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9c3192f5a24f8c018cd2def90bf80954d910c9626df78589811f3b268c7db8a0",
+    "total": 5,
+    "pmids": [
+      "18572432",
+      "10417495",
+      "22711898",
+      "10709161",
+      "11563413"
+    ]
+  },
+  "s55-riz-salt": {
+    "id": "s55-riz-salt",
+    "q": "(rizatriptan-benzoate[tiab] OR Maxalt[tiab]) AND (coadministration[tiab] OR co-administration[tiab] OR interaction[tiab] OR combination[tiab]) AND (plasma[tiab] OR concentrations[tiab] OR clearance[tiab] OR volunteers[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-riz-salt",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "40d83f656ee8ebc7967add931ada50747fd0cecb19281808d87c764177d21fe3",
+    "total": 3,
+    "pmids": [
+      "23121942",
+      "17331341",
+      "10709161"
+    ]
+  },
+  "s55-esc-cyp": {
+    "id": "s55-esc-cyp",
+    "q": "(escitalopram[tiab] OR Lexapro[tiab] OR Cipralex[tiab]) AND (omeprazole[tiab] OR ritonavir[tiab] OR cimetidine[tiab] OR fluconazole[tiab] OR ketoconazole[tiab]) AND (pharmacokinetics[tiab] OR crossover[tiab] OR cross-over[tiab] OR healthy[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-esc-cyp",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "230631bb27a80a59a0afc0c74e2e6a35f5e34f3607e2576fb5dd08a5652a2330",
+    "total": 6,
+    "pmids": [
+      "18654768",
+      "16120067",
+      "12809966",
+      "41560753",
+      "25646891",
+      "26459906"
+    ]
+  },
+  "s55-esc-salt": {
+    "id": "s55-esc-salt",
+    "q": "(escitalopram-oxalate[tiab] OR Lexapro[tiab] OR Cipralex[tiab]) AND (concomitant[tiab] OR interaction[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND (volunteers[tiab] OR concentration[tiab] OR pharmacokinetics[tiab] OR healthy[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-esc-salt",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "096658bf02fa4254ae6bf5a312e62efbd6b8c3bf2bde5134af9e6cdf268294fe",
+    "total": 2,
+    "pmids": [
+      "30616249",
+      "38471352"
+    ]
+  },
+  "s55-dul-1": {
+    "id": "s55-dul-1",
+    "q": "(duloxetine[tiab] OR Cymbalta[tiab]) AND (desipramine[tiab] OR paroxetine[tiab] OR metoprolol[tiab] OR fluvoxamine[tiab] OR midazolam[tiab] OR tolterodine[tiab]) AND (pharmacokinetics[tiab] OR exposure[tiab] OR concentrations[tiab] OR metabolism[tiab] OR volunteer[tiab] OR volunteers[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-dul-1",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "92d90288bf65724da7a843549ff3f285b3698377cc7793dbf41c503aee89e216",
+    "total": 67,
+    "pmids": [
+      "40172868",
+      "38061552",
+      "33002595",
+      "30395549",
+      "32342526",
+      "30474691",
+      "20825390",
+      "40639678",
+      "15290000",
+      "29956218",
+      "35602006",
+      "31054078",
+      "29332813",
+      "22077504",
+      "30695779",
+      "37219800",
+      "40474861",
+      "41083916",
+      "12621382",
+      "41924710",
+      "34080766",
+      "20121081",
+      "27771722",
+      "29367071",
+      "40738618",
+      "36831119",
+      "35046246",
+      "17224709",
+      "37574820",
+      "37035624"
+    ]
+  },
+  "s55-dul-2": {
+    "id": "s55-dul-2",
+    "q": "(duloxetine-hydrochloride[tiab] OR Cymbalta[tiab]) AND (coadministration[tiab] OR co-administration[tiab] OR interaction[tiab] OR concomitant[tiab]) AND (pharmacokinetics[tiab] OR exposure[tiab] OR clearance[tiab] OR concentration[tiab] OR peak[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-dul-2",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "219a6167e0eb26e2a15ef790732b92dbf6a8233bb0657cf9d501f5ae2c6a6ac3",
+    "total": 4,
+    "pmids": [
+      "24378318",
+      "24678103",
+      "23471302",
+      "36034951"
+    ]
+  },
+  "s55-pra-1": {
+    "id": "s55-pra-1",
+    "q": "(prazosin[tiab] OR Minipress[tiab]) AND (nifedipine[tiab] OR beta-blockers[tiab] OR metoprolol[tiab] OR propranolol[tiab] OR alprenolol[tiab]) AND (first-dose[tiab] OR hypotension[tiab] OR pharmacokinetic[tiab] OR interaction[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-pra-1",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f62eeff15a92d5a2aecc0cd7109fb8e9e1618ec4b93aae04a0cacbceb3154dc9",
+    "total": 222,
+    "pmids": [
+      "7093116",
+      "2805462",
+      "2872801",
+      "30760553",
+      "25594617",
+      "9073154",
+      "38639539",
+      "10678545",
+      "2572704",
+      "31896158",
+      "25895850",
+      "34223733",
+      "7108802",
+      "25298210",
+      "7677382",
+      "27975177",
+      "1697196",
+      "42995676",
+      "18793704",
+      "1681448",
+      "14994188",
+      "2643349",
+      "23302980",
+      "8843491",
+      "22197299",
+      "2475702",
+      "23735844",
+      "1705955",
+      "6102839",
+      "2438149"
+    ]
+  },
+  "s55-pra-2": {
+    "id": "s55-pra-2",
+    "q": "(prazosin-hydrochloride[tiab] OR Minipress[tiab]) AND (atenolol[tiab] OR propranolol[tiab] OR nifedipine[tiab] OR beta-blocker[tiab] OR diuretic[tiab]) AND (placebo[tiab] OR patients[tiab] OR crossover[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-pra-2",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "895a04d27d5147422a19f5ca3adc1bfde20d2d9d76432ca074ea025419da1877",
+    "total": 14,
+    "pmids": [
+      "2669473",
+      "10737282",
+      "2273080",
+      "11233386",
+      "7654109",
+      "2588128",
+      "11233385",
+      "2626354",
+      "2617659",
+      "6112725",
+      "6695763",
+      "6732410",
+      "577290",
+      "6391408"
+    ]
+  },
+  "s55-ivr-1": {
+    "id": "s55-ivr-1",
+    "q": "(ivabradine[tiab] OR Procoralan[tiab] OR Corlanor[tiab]) AND (diltiazem[tiab] OR verapamil[tiab] OR rifampicin[tiab] OR ketoconazole[tiab] OR carbamazepine[tiab]) AND (volunteers[tiab] OR exposure[tiab] OR pharmacokinetics[tiab] OR plasma[tiab] OR healthy[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-ivr-1",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "651e212b5286d46f25a07e3e801f9b813d284779bb1ee630be520f36722c6a7a",
+    "total": 5,
+    "pmids": [
+      "23647933",
+      "38415356",
+      "33033962",
+      "21366652",
+      "33283268"
+    ]
+  },
+  "s55-rop-1": {
+    "id": "s55-rop-1",
+    "q": "(ropinirole[tiab] OR Requip[tiab]) AND (ciprofloxacin[tiab] OR digoxin[tiab] OR theophylline[tiab] OR levodopa[tiab]) AND (pharmacokinetics[tiab] OR concomitant[tiab] OR disposition[tiab] OR concentration[tiab] OR interaction[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-rop-1",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "50d2bc98883e444650373fe9f645e94b96a87ce4c1e2daae09d777b23e27bb27",
+    "total": 14,
+    "pmids": [
+      "28131725",
+      "33497892",
+      "11675845",
+      "10424323",
+      "25941103",
+      "41974362",
+      "34575471",
+      "27212676",
+      "37123809",
+      "25455692",
+      "17055209",
+      "10190658",
+      "21687007",
+      "15992124"
+    ]
+  },
+  "s55-rab-1": {
+    "id": "s55-rab-1",
+    "q": "(inactivated-rabies-vaccine[tiab] OR purified-vero-cell-rabies-vaccine[tiab] OR Rabipur[tiab] OR PCECV[tiab] OR PVRV[tiab]) AND (co-administration[tiab] OR concomitant[tiab] OR simultaneous[tiab] OR concurrently[tiab] OR coadministration[tiab]) AND (encephalitis[tiab] OR influenza[tiab] OR meningococcal[tiab] OR hepatitis[tiab] OR yellow-fever[tiab] OR typhoid[tiab] OR vaccination[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-rab-1",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "9d532c1f831b406723fe0ecf20727abc8d637db8dcf493f109eed6a6dd3f65b3",
+    "total": 11,
+    "pmids": [
+      "24873986",
+      "33504524",
+      "18048461",
+      "38478634",
+      "26005163",
+      "18191971",
+      "8113740",
+      "37011066",
+      "38105138",
+      "31173772",
+      "7906747"
+    ]
+  },
+  "s55-rab-2": {
+    "id": "s55-rab-2",
+    "q": "(chromatographically-purified-vero-cell[tiab] OR CPRV[tiab] OR speeda[tiab]) AND (rabies[tiab]) AND (inactivated[tiab] OR inactivation[tiab] OR strain[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-rab-2",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f0a3c60779de7fec6b73561909f50cf927308ec221b37e9cef0b7350b72cf9c5",
+    "total": 1,
+    "pmids": [
+      "34547486"
+    ]
+  },
+  "s55-rab-3": {
+    "id": "s55-rab-3",
+    "q": "(rabies-vaccine[tiab] OR rabipur[tiab] OR rabavert[tiab]) AND (antimalarials[tiab] OR hydroxychloroquine[tiab] OR mefloquine[tiab] OR doxycycline[tiab] OR chloroquine[tiab]) AND (vaccination[tiab] OR immunogenicity[tiab] OR antibody[tiab] OR titers[tiab] OR titers[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+    "limit": 30,
+    "name": "s55-rab-3",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "f5cd199ae5c264f1e0512b06e50f8062ecd3db702598796a0f31b9ac1d0c412a",
+    "total": 4,
+    "pmids": [
+      "3510393",
+      "27978537",
+      "25947165",
+      "6145850"
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "scope": "study_readback_only",
+  "clinical_transfer": false,
+  "access_sha256": "4843f46d54a154269af41a6a3266f51d4cfd41f1ffdfec740baf7a0c2c5d87ae",
+  "prior_sha256": "759432ee5a027b291324f18687e78260ca78135fb4d9ee8238dee04c640bb0d2",
+  "sources": {
+    "s55-acip": {
+      "observed": "2027-01-01T08:15:20.899640+00:00",
+      "request": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5703a1.htm",
+      "response": "200 https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5703a1.htm text/html",
+      "size": 173728,
+      "sha256": "92c3ccbc321b1e6653f9109f8e10e2d71ab63abcd2749bd874b3ba372837d359"
+    },
+    "s38-hrig": {
+      "observed": "2027-01-01T04:06:15.558888+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies/NCT03965962",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT03965962 application/json",
+      "size": 93031,
+      "sha256": "685bc5e1c823e987d0ce786deec2e3fc545d33b68dc32ff49100db0c649397f7"
+    },
+    "s55-NCT01466387": {
+      "observed": "2027-01-01T08:12:44.036080+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies/NCT01466387",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT01466387 application/json",
+      "size": 68432,
+      "sha256": "6ca7165c495082978319a54cd4f6935b8314431f71b66d93df3f1730f140ec43"
+    }
+  },
+  "studies": {
+    "38478634": {
+      "trial": "NCT03965962",
+      "updated": {
+        "date": "2025-09-18",
+        "type": "ACTUAL"
+      },
+      "review": {
+        "Day 14": {
+          "percent_ge_0_5": {
+            "Group 1 VRVg-2+HRIG": {
+              "n": 213,
+              "value": "92.5",
+              "ci95": [
+                "88.1",
+                "95.6"
+              ]
+            },
+            "Group 4 VRVg-2": {
+              "n": 69,
+              "value": "97.1",
+              "ci95": [
+                "89.9",
+                "99.6"
+              ]
+            }
+          },
+          "gmt_iu_ml": {
+            "Group 1 VRVg-2+HRIG": {
+              "n": 213,
+              "value": "2.40",
+              "ci95": [
+                "2.09",
+                "2.76"
+              ]
+            },
+            "Group 4 VRVg-2": {
+              "n": 69,
+              "value": "5.41",
+              "ci95": [
+                "4.24",
+                "6.90"
+              ]
+            }
+          }
+        },
+        "Day 28": {
+          "percent_ge_0_5": {
+            "Group 1 VRVg-2+HRIG": {
+              "n": 239,
+              "value": "99.6",
+              "ci95": [
+                "97.7",
+                "100"
+              ]
+            },
+            "Group 4 VRVg-2": {
+              "n": 77,
+              "value": "100",
+              "ci95": [
+                "95.3",
+                "100"
+              ]
+            }
+          },
+          "gmt_iu_ml": {
+            "Group 1 VRVg-2+HRIG": {
+              "n": 239,
+              "value": "6.49",
+              "ci95": [
+                "5.75",
+                "7.34"
+              ]
+            },
+            "Group 4 VRVg-2": {
+              "n": 77,
+              "value": "12.4",
+              "ci95": [
+                "10.5",
+                "14.5"
+              ]
+            }
+          }
+        },
+        "Day 42": {
+          "percent_ge_0_5": {
+            "Group 1 VRVg-2+HRIG": {
+              "n": 226,
+              "value": "100",
+              "ci95": [
+                "98.4",
+                "100"
+              ]
+            },
+            "Group 4 VRVg-2": {
+              "n": 76,
+              "value": "100",
+              "ci95": [
+                "95.3",
+                "100"
+              ]
+            }
+          },
+          "gmt_iu_ml": {
+            "Group 1 VRVg-2+HRIG": {
+              "n": 226,
+              "value": "13.6",
+              "ci95": [
+                "12.3",
+                "15.0"
+              ]
+            },
+            "Group 4 VRVg-2": {
+              "n": 76,
+              "value": "19.8",
+              "ci95": [
+                "17.5",
+                "22.5"
+              ]
+            }
+          }
+        }
+      },
+      "limits": "PVRV-NG2 S4497，固定肌注五劑。第 0 日另加 HRIG 與否限次要描述，不能援用三組均有 HRIG 的主要不劣性。續查直接組間估計及感染結局。"
+    },
+    "24873986": {
+      "trial": "NCT01466387",
+      "updated": {
+        "date": "2014-03-11",
+        "type": "ESTIMATED"
+      },
+      "review": {
+        "pp_gmc_iu_ml": {
+          "JE+Rab+MenACWY-CRM197": {
+            "n": 97,
+            "value": "11",
+            "ci95": [
+              "8.84",
+              "13"
+            ]
+          },
+          "JE+Rabies": {
+            "n": 96,
+            "value": "12",
+            "ci95": [
+              "9.68",
+              "14"
+            ]
+          }
+        },
+        "mitt_percent_ge_0_5": {
+          "JE+Rabies+MenACWY-CRM197": {
+            "n": 99,
+            "value": "100",
+            "ci95": [
+              "96",
+              "100"
+            ]
+          },
+          "JE+Rabies": {
+            "n": 98,
+            "value": "100",
+            "ci95": [
+              "96",
+              "100"
+            ]
+          }
+        },
+        "gmc_ratio_plus_over_without": {
+          "statisticalMethod": "ANCOVA",
+          "paramValue": "0.91",
+          "ciLowerLimit": "0.71",
+          "ciUpperLimit": "1.17"
+        },
+        "lower_bound_must_exceed": "0.5"
+      },
+      "limits": "成人，兩組均有日本腦炎及狂犬病疫苗。限 PCECV 類別，另追品牌、批號及途徑。排除黃熱病及傷寒組。"
+    }
+  }
+}

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Recover a previously held vaccine comparison](docs/atc3.md#s55) by verifying the formulation, trial arms and visit-specific denominators.
 - [Screen alternate spellings](docs/atc3.md#s54-variants) across 22,173 archived abstracts and citations. Track changes by PMID, registered name and partner.
 - [Add two methylphenidate studies](docs/atc3.md#s54b). Stop product matching when the NHI code has no unique permit, even if all studies use the same route.
 - [Reconcile three trial registrations](docs/atc3.md#s54-trials) with publication records and two historical tablet labels. Preserve the unresolved study product.
