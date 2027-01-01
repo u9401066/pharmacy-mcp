@@ -1,0 +1,104 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t37b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t37-new-5": {
+      "query": "37391427[pmid] OR 37447420[pmid] OR 37765137[pmid] OR 38024860[pmid] OR 38047012[pmid] OR 38059246[pmid] OR 38069908[pmid] OR 38139787[pmid] OR 38183712[pmid] OR 38188263[pmid] OR 38238047[pmid] OR 38317178[pmid] OR 38326920[pmid] OR 38540182[pmid] OR 38544553[pmid] OR 38645364[pmid] OR 38726210[pmid] OR 38904096[pmid] OR 38998953[pmid] OR 39105259[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "38540182",
+        "37391427",
+        "38904096",
+        "38726210",
+        "39105259",
+        "38059246",
+        "38183712",
+        "38326920",
+        "38069908",
+        "38047012",
+        "38188263",
+        "38024860",
+        "38998953",
+        "38238047",
+        "38645364",
+        "38317178",
+        "38544553",
+        "37765137",
+        "38139787",
+        "37447420"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38069908": {
+      "pmid": "38069908",
+      "title": "Effect of albumin substitution on pharmacokinetics of piperacillin/tazobactam in patients with severe burn injury admitted to the ICU.",
+      "year": "2024",
+      "doi": "10.1093/jac/dkad368",
+      "abstract_sha256": "937808461f303ae4c548988461ee57460c9c50f00e830675e592fa67316acaf2",
+      "pmcid": "PMC10832600",
+      "xml_sha256": "bb4163fcf84d2f769691863e467bed4e4b6b098512007a993a1db0154affc69d"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "human albumin",
+        "piperacillin and tazobactam"
+      ],
+      "searches": [
+        "t37-new-5"
+      ],
+      "findings": [
+        {
+          "pmid": "38069908",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total and unbound piperacillin and tazobactam AUC0-8 after albumin infusion",
+          "direction": "no_significant_change",
+          "observation": "重度燒傷加護病房。第二天先靜脈輸注 20% 人白蛋白 200 mL 30 分鐘，再給穩態 piperacillin/tazobactam 4.5 g。兩藥總量及游離 AUC₀–₈ 平均值均數值上升，作者報告未達統計顯著，未列 P 值。",
+          "pathways": [],
+          "measurements": {
+            "day1_n": 7.0,
+            "day2_n": 4.0,
+            "albumin_percent": 20.0,
+            "albumin_ml": 200.0,
+            "total_pip_before_mg_h_l": 402.08,
+            "total_pip_after_mg_h_l": 521.8,
+            "total_taz_before_mg_h_l": 53.16,
+            "total_taz_after_mg_h_l": 59.7,
+            "free_pip_before_mg_h_l": 398.92,
+            "free_pip_after_mg_h_l": 456.35,
+            "free_taz_before_mg_h_l": 54.48,
+            "free_taz_after_mg_h_l": 64.49,
+            "free_pip_after_sd": 438.76,
+            "free_taz_after_sd": 82.18
+          },
+          "locator": "Results / Study population and study outcome / p[6]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "human albumin",
+        "piperacillin and tazobactam"
+      ],
+      "pmid": "38069908",
+      "endpoint": "total and unbound piperacillin and tazobactam AUC0-8 after albumin infusion",
+      "locator": "Results / Study population and study outcome / p[6]",
+      "source_sha256": "bb4163fcf84d2f769691863e467bed4e4b6b098512007a993a1db0154affc69d",
+      "index_drug": "piperacillin and tazobactam",
+      "measured_entity": "parent",
+      "population": "二至三度燒傷佔體表 20–60%。連續兩日比較血漿總量與血管內微透析游離濃度。",
+      "limits": "七人中六人有補充指徵，兩人微透析導管失效。兩日分析分母不同、變異大。無法確認蛋白結合機制、等效性、臨床效益或外推至 25% 製劑。"
+    }
+  ]
+}

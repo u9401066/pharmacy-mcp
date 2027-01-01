@@ -1,0 +1,47 @@
+{
+  "index_sha256": "3f3d9b87dffc518d56f3ad21895c1e8799d5d60e9ae28556d35ff7d86b7e7266",
+  "prior_sha256": "23e9e702be7cecf79add4f2a662d812d4695d04ad94f7ae98c6b3247c93f7ec0",
+  "seats": {
+    "B05A-1": {
+      "route": "injection",
+      "next_step": "台灣 Plasbumin-25 為 25% 人白蛋白靜脈輸注。第 7 節列配伍限制，未具名核實三對。追查 25% 製劑與輸注時序。不可從 20% 研究推論本品或混合相容性。另核 NCT06654687 的時序與單位。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "B05A-1": {
+      "code": "KC00197248",
+      "source_sha256s": [
+        "7c734f0f96940500d2e2e9924cd4eb6e3e0e51a6ef5d4d38ecb5bf1ecfd83489"
+      ],
+      "studies": {
+        "11511790": {
+          "route": "unknown",
+          "basis": "摘要描述預輸注 20% 人白蛋白，未核實本品。"
+        },
+        "9987087": {
+          "route": "intravenous",
+          "basis": "20% 人白蛋白與 furosemide 靜脈投予一小時。"
+        },
+        "19142668": {
+          "route": "unknown",
+          "basis": "摘要記載 20% 人白蛋白和 frusemide infusion，待查途徑。"
+        },
+        "42413681": {
+          "route": "intravenous",
+          "basis": "急性心衰研究兩臂均靜脈使用 furosemide，合併臂靜脈給白蛋白。"
+        },
+        "18089356": {
+          "route": "unknown",
+          "basis": "20% 人白蛋白，摘要未指明途徑。"
+        },
+        "38069908": {
+          "route": "intravenous",
+          "basis": "第二天靜脈輸注 20% 人白蛋白 200 mL 後再給 piperacillin/tazobactam，分析僅四人。"
+        }
+      },
+      "injection_route": "intravenous",
+      "administration_sha256": "f7b2c56773496486399edcb8bebecd38de07d9cee92f24de523f99ffcd794101"
+    }
+  }
+}

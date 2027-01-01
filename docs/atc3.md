@@ -3748,3 +3748,24 @@ python scripts/atc3_citation_queue.py "${refs[@]}" --pages "$d/t34-selection.jso
 以 t26b 至 t35b 的 [增刪](architecture/atc3/t36-changes.json)核對六篇新增，一篇已納入 t28b 的 PMID 26585988 移出。用 t27-screen 接續 11 席的[追查清單](architecture/atc3/t36-screen.json)，17 篇中 15 篇已查、一篇待判、一篇缺摘要。保留[逐篇原因與下一步](architecture/atc3/t36-notes.json)。
 
 重播時在 `scripts/atc3_reading_batch.py --assay-roles` 搭配 `--viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context`。以 [t36-plan-preflight](architecture/atc3/t36-plan-preflight.json) 核對摘要，依[位置](architecture/atc3/t36-assays.json)回讀 PMID 37873516 的 pioglitazone 既往用藥排除、38205220 的共同 vitamin D3、43106968 的計畫救援 zoledronic acid。僅憑這些提及無法確認可比較的實際併用暴露。保留原始候選，不自動加邊或排除。
+
+## t37b
+
+[固定分母進度](architecture/atc3/progress-114-t37b.json)從基線 10/459、上批 312/459 到本批 **313/459（68.19%）**。距 414 還差 101。332 席至少一位，201 席兼具三位與身分欄位吻合，292/436 個名稱至少三位，額外高風險清單維持 10/10。[未滿三位的 146 席](architecture/atc3/triage-114-t37b.json)中 10 席差一位、9 席差兩位、127 席差三位。直接研究夥伴可包含無顯著差異的比較，不能解讀成已證實有害或安全的交互作用。
+
+[PMID 38069908](https://pubmed.ncbi.nlm.nih.gov/38069908/) 的燒傷病人先輸注 20% 人白蛋白 200 mL，後給穩態 piperacillin/tazobactam 4.5 g。微透析導管失效及補充指徵使分析從七人降至四人。[全文第 12、27、40、47 段](architecture/atc3/t37-sources.json)保留時序、分母、暴露量和作者判讀。總量與游離 AUC₀–₈ 均值上升，作者報告未達顯著。不能由組平均當作個人配對比值，亦不能確認蛋白結合機制。僅依濃度分組的 PMID 30643812 未列直接夥伴，方法與結果有 g/L 和 g/dL 單位差異。
+
+以 `intent=interaction` 雙向查 `human albumin` 與 `piperacillin and tazobactam`，應回傳 partial 和單篇研究。拆查兩成分或查 esomeprazole 不應命中此研究。開發環境執行 `python scripts/atc3_product_evidence.py lookup KC00197248`，對照 [25% 台灣注射劑](architecture/atc3/product-114-t37b.json)及[研究途徑](architecture/atc3/product-114-t37b-review.json)。第 7 節為配伍限制，不能推論同袋混合、臨床效益或濃度可互換。terlipressin 事後分析及 phenylephrine 時序爭議仍列 context_only。全庫仿單具名對照維持 285 項，27 項來源差異未解，排除後有 38 席達三項。
+
+[七條方法與結果檢索](architecture/atc3/t37-methods.json)合併 190 個 PMID。31 筆重用，29258218 為體外結合研究，舊收件缺 PMCID，不自動合併。[八頁新增 158 篇](architecture/atc3/t37-selected.json)中隔離撤稿 34707666，[六篇逐段註記](architecture/atc3/t37-notes.json)，151 篇待判。31138247、40606931、35065599 的全文取得逾時，重試前核對收件和識別碼。圖譜共 1,352 對，[1,279 篇均有 PubMed 收件](architecture/atc3/t37b-status.json)，[未解清單](architecture/audits/ddi-20270101-actions-t37b.json)保留 77 組訊號和九項終點。出版狀態限當次觀測。
+
+保有原始收件時可用下列命令重播，對照 t37-sources，檢查 XML 內 PMID、PMCID 和段落雜湊。缺件先停，勿以同名摘要補代。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t35b.json" "$c"/t37epmc-*.json \
+  --selection "$d/t37-selection.json" --receipts "$d/t37-receipts.json" \
+  --preflight "$d/t37-preflight.json" --source-notes "$d/t37-notes.json"
+python scripts/atc3_product_evidence.py study-delta --batch t37b
+```

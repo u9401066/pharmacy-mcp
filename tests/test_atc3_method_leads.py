@@ -424,3 +424,31 @@ def test_t33_incremental_receipts_prevent_eight_repeated_lookups():
             )
             == fresh
         )
+
+
+def test_t37_replays_seven_searches_without_promoting_mentions():
+    read = M["read"]
+    merged = read(D / "t37-methods.json")
+    selected = read(D / "t37-selection.json")
+    assert len(merged["queries"]) == 7 and len(merged["records"]) == 190
+    assert M["novel_pages"](merged, "t37-new") == selected
+    fresh = read(D / "t37-selected.json")
+    assert len(selected) == 8 and len(fresh["records"]) == 158
+    assert not fresh["credit"] and not fresh["clinical_transfer"]
+    assert sum(r["action"] == "hold" for r in fresh["records"].values()) == 1
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        files = [cache / name for name in merged["queries"]]
+        assert M["join"](cache, D / "sweep-114-t35b.json", files) == merged
+        assert (
+            M["reconcile"](
+                cache,
+                merged,
+                selected,
+                read(D / "t37-receipts.json"),
+                read(D / "t37-preflight.json"),
+            )
+            == fresh
+        )
+        notes = read(D / "t37-notes.json")
+        assert M["trace_sources"](cache, fresh, notes) == read(D / "t37-sources.json")

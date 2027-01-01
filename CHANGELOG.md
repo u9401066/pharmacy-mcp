@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace a 20% albumin infusion study and five excluded comparisons](docs/atc3.md#t37b). Count the combination once. Preserve the 25% product limit and two context-only arms. Evidence 2027.1.1.71 includes 1,279 publications.
+
 - [Flag three abstract contexts with offsets for review](docs/atc3.md#t36). Preserve the previous queue and six new leads.
 
 - [Add three study comparisons with dose and endpoint limits](docs/atc3.md#t35b). Keep two source discrepancies open and return partial results in either query direction. Evidence 2027.1.1.70 includes 1,278 publications.

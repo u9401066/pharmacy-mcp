@@ -294,6 +294,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         )
     if "4079381" in pmids:
         warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
+    if "38069908" in pmids:
+        warnings.append(
+            "20% 人白蛋白輸注前後分別分析 7 人與 4 人。AUC 均值上升未達顯著，不能推論等效、安全、同袋配伍或台灣 25% 製劑的效果。"
+        )
     if "28807037" in pmids:
         warnings.append(
             "53 人隨機、52 人給藥、七日登錄結果分母共 50 人。分開登錄平均與論文基線校正平均。美加與歐洲製劑分開核對，不能套用個別鹽型。"
@@ -1775,7 +1779,7 @@ class DDIEvidenceProvider:
             if data["truncated"]
             or phosphate
             or data.get("label_stops")
-            or {"30571543", "28807037"} & data["research"].keys()
+            or {"30571543", "28807037", "38069908"} & data["research"].keys()
             or data["counts"].get("trial_reviews")
             or has_add_on
             or matched_controls

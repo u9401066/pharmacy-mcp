@@ -649,3 +649,42 @@ def test_t35_fulltext_claims_remain_bound_to_reviewed_sources():
     assert progress["evidence"]["ESCITALOPRAM (AS OXALATE)"]["held"]["celecoxib"] == [
         "43229610"
     ]
+
+
+def test_t37_albumin_enters_cohort_without_promoting_post_hoc_or_disputed_arms():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = read(D / "t37-preflight.json")
+    packet = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-t37b.json")
+    (decision,) = packet["decisions"]
+    runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["check_selection"](
+        gate, decision
+    )
+    progress = read(D / "progress-114-t37b.json")
+    assert progress["counts"]["seats"]["after"]["at_least_3"] == 313
+    assert progress["evidence"]["HUMAN ALBUMIN"]["after"][
+        "piperacillin and tazobactam"
+    ] == ["38069908"]
+    detail = product["lookup"]("KC00197248")
+    assert not detail["clinical_transfer"] and not detail["pairs"]
+    assert detail["context_only"] == {
+        "terlipressin": ["40609902"],
+        "phenylephrine": ["41814182"],
+    }
+    assert set(detail["context_routes"]) == {"40609902", "41814182"}
+    assert (
+        not detail["context_routes"].keys() & detail["route_screen"]["studies"].keys()
+    )
+    assert "20%" in detail["route_screen"]["studies"]["38069908"]["basis"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        (cond,) = packet["conditions"]
+        assert (
+            update["xml_hash"](
+                cache / "review/PMC10832600.xml", "38069908", cond["locator"]
+            )
+            == cond["source_sha256"]
+        )
+        product["extend_review"](
+            read(D / "product-114-t37b-review.json"), cache / "pklabels", "t37b"
+        )

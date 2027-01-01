@@ -118,8 +118,9 @@ PREVIOUS = {
     "t26b": "t24b",
     "t28b": "t26b",
     "t35b": "t28b",
+    "t37b": "t35b",
 }
-LATEST = "t35b"
+LATEST = "t37b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -190,6 +191,7 @@ CAPTURE_DATES = {
     "t26b": "20270101",
     "t28b": "20270101",
     "t35b": "20270101",
+    "t37b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -2558,7 +2560,7 @@ def lookup_many(codes):
 
 
 def albumin_route_review(exemplar, cache=None, *, batch="t24b"):
-    """Keep the post hoc arm visible outside the three-partner cohort."""
+    """Retain post hoc and disputed arms separately from direct evidence."""
     source = ROOT / "t24-albumin.json"
     if (
         SHA(source)
@@ -2567,10 +2569,10 @@ def albumin_route_review(exemplar, cache=None, *, batch="t24b"):
         raise ValueError("Changed supplemental route review")
     note = read(source)
     row = note["product"]
-    if batch not in {"t24b", "t26b"}:
+    if batch not in {"t24b", "t26b"} and batch not in BATCHES[BATCHES.index("t37b") :]:
         raise ValueError("Unreviewed supplemental snapshot")
     progress = read(ROOT / f"progress-114-{batch}.json")
-    if batch == "t26b":
+    if batch != "t24b":
         held = progress["evidence"][row["name"]]["held"]
         if held != {"phenylephrine": ["41814182"]}:
             raise ValueError("Changed albumin trial")
@@ -2582,6 +2584,11 @@ def albumin_route_review(exemplar, cache=None, *, batch="t24b"):
         note["review"]["next_step"] = (
             "依第 7 節核配伍限制。研究包含 5% 和 20% 製劑，未核台灣 25% 製劑的臨床效果。另追 NCT06654687 的時序與計量單位差異。"
         )
+    if batch not in {"t24b", "t26b"}:
+        review = read(locations("t37b")[2])
+        study = review["route_screens"][note["seat"]]["studies"]["38069908"]
+        note["screen"]["studies"]["38069908"] = study
+        note["review"]["next_step"] = review["seats"][note["seat"]]["next_step"]
     seat = progress["seats"][note["seat"]]
     if (seat["example_code"], seat["name"], exemplar["permit"], exemplar["form"]) != (
         row["code"],
@@ -2641,6 +2648,21 @@ def _product_result(code, matches, index, notes, exemplars, registry):
     k = matches[0]
     item = records[k]
     review = notes["seats"][k]
+    if code == "KC00197248":
+        detail = albumin_route_review(exemplars[code], batch=LATEST)
+        # Preserve the older context-only arms without mixing them into the direct screen.
+        if detail["snapshot"] != index["snapshot"]:
+            raise ValueError("Refresh albumin context for changed cohort")
+        review = {
+            **review,
+            "direct_partners": detail["direct_partners"],
+            "context_only": detail["context_only"],
+            "context_routes": {
+                pid: detail["route_screen"]["studies"][pid]
+                for ids in detail["context_only"].values()
+                for pid in ids
+            },
+        }
     return {
         "seat": k,
         "snapshot": index["snapshot"],

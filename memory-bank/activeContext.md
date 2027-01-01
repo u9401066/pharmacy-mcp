@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t37b
+
+[最新圖譜與重播](../docs/atc3.md#t37b)。用 t37b sweep、progress、triage、product、status、t37baudit 續接。t36-screen 對應 t35b，下一次審讀從 t35b 起算，移除已達標的 B05A-1。t37 新查 158，六篇全文已定位，一篇撤稿，另 151 篇待判。t33 另有 405 篇。先查僅差一組的十個成分，保留鹽型與產品限制。
+
 ## 2027-01-01 t36
 
 [審讀基準](../docs/atc3.md#t36)改用 t35b sweep、t36-screen，詞表從 t23-terms 起算。11 席各差一個直接夥伴。

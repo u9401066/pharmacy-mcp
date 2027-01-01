@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t35b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t37b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1351 and result["counts"] == {"endpoint": 9, "signal": 77}
+    assert result["pairs"] == 1352 and result["counts"] == {"endpoint": 9, "signal": 77}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5337,3 +5337,27 @@ def test_t35_requires_limited_comparisons_and_keeps_distinct_endpoints(suffix):
             del item["comparison_basis"]
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(raw)
+
+
+@pytest.mark.asyncio
+async def test_t37_albumin_infusion_is_one_combination_with_unequal_denominators():
+    harness = PharmacyHarness()
+    a, b = "human albumin", "piperacillin and tazobactam"
+    for drug, partner in [(a, b), (b, a)]:
+        result = await harness.query(
+            drug, intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and any(
+            "7 人與 4 人" in w and "25%" in w for w in result.warnings
+        )
+        assert set(page["research"]) == {"38069908"}
+        (claim,) = page["claims"]
+        (study,) = claim["studies"]
+        assert study["direction"] == "no_significant_change"
+        assert study["study_condition"]["index_drug"] == b
+        m = study["measurements"]
+        assert (m["day1_n"], m["day2_n"]) == (7, 4)
+        assert m["free_pip_before_mg_h_l"] < m["free_pip_after_mg_h_l"]
+    for split in ("piperacillin", "tazobactam", "esomeprazole"):
+        assert not lookup(a, partner=split)["claims"]
