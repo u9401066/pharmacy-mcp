@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Verify cohort denominators and arm order](docs/atc3.md#t81). Retain eight discrepancies and the limits of grouped comparators.
+
 - [Bind new papers to each affected NHI code](docs/atc3.md#t80). Reject duplicate, unsupported or incomplete decisions and distinguish missing abstracts from completed reading.
 
 - [Compare two verified conflict ledgers](docs/atc3.md#t79) and separate new receipts from changes to the article, the review or the list of holds.

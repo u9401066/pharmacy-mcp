@@ -4550,3 +4550,16 @@ d=docs/architecture/atc3
 PYTHONPATH=src python scripts/ddi_update.py replay-intake .cache/atc3/hits "$d/t80-intake.json" "$d/t80-receipts.json"
 PYTHONPATH=src python scripts/atc3_gap_recheck.py .cache/atc3 "$d/t80-one-short.json" "$d/t80-receipts.json" "$d/t80-preflight.json" "$d/t80-notes.json"
 ```
+
+## t81
+
+以 [t80 收件判讀](architecture/atc3/t81-notes.json) 的 PMID、原始 XML 雜湊及段落、表列重播[逐格核對](architecture/atc3/t81-sources.json)。本機須有同版全文快取。
+
+```sh
+PYTHONPATH=src python scripts/atc3_cohort_rows.py .cache/atc3 docs/architecture/atc3/t80-preflight.json docs/architecture/atc3/t81-notes.json
+```
+
+- [日本眼膏處方研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC5825390/)表一與本文的 12 個月接觸性皮膚炎診斷可追溯。兩個含 fradiomycin sulfate 複方的比較組用了其他抗生素或類固醇，無法分離複方中單一成分的影響。
+- [兒童疥瘡研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC12606935/)依支付能力等因素選擇療程。表五先列 permethrin 單用，再列加 ivermectin。全組分母 150、80，配對後各 70。用表頭人數計算粗比例並四捨五入至小數一位，第 2 至 4 週治癒率 12 格相符。全組單用復發 26/150 算得 17.3%，刊載 17.1%。復發與任一不良事件共八格均保留雙值，待查有效分母、失訪及加權。無法據此判定原文錯誤。表六先列合用組，18 與 4 是事件件數，不能換成人數。
+
+兩篇均不新增可計分夥伴。316/459，距 414 席仍差 98。
