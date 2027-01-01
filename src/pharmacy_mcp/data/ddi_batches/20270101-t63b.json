@@ -1,0 +1,320 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t63b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "C03X-0": {
+      "query": "\"tolvaptan\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "32272825",
+        "28839438",
+        "29760305",
+        "30370940",
+        "25997504",
+        "21853290",
+        "22585285",
+        "32241780",
+        "17703139",
+        "16211205",
+        "20679500",
+        "33742787",
+        "35604424",
+        "22120090",
+        "21988334"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "q3-levothyroxine": {
+      "query": "levothyroxine[tiab] AND (calcium[tiab] OR carbonate[tiab] OR acetate[tiab] OR ferrous[tiab] OR iron[tiab] OR sucralfate[tiab] OR ciprofloxacin[tiab] OR omeprazole[tiab]) AND (pharmacokinetics[ti] OR clearance[ti] OR absorption[ti] OR interaction[ti] OR bioavailability[ti] OR effect[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "16322336",
+        "38554774",
+        "11716045",
+        "9288700",
+        "39543530",
+        "25183496",
+        "21595516",
+        "10838651",
+        "17216296",
+        "23647409",
+        "29589994",
+        "10811290",
+        "18208953",
+        "19052491",
+        "20554088",
+        "9737361",
+        "19119983",
+        "39680076"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "t15-bone": {
+      "query": "(denosumab[tiab] OR radium-223[tiab]) AND (factorial[tiab] OR individually[tiab] OR separately[tiab] OR three-arms[tiab] OR monotherapies[tiab] OR three-groups[tiab] OR four-groups[tiab] OR concomitantly[tiab]) AND (random*[tiab] OR volunteers[tiab] OR placebo*[tiab] OR crossover[tiab] OR patients[tiab] OR clinical-trial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "31715340",
+        "41399766",
+        "24517156",
+        "26308229",
+        "31002319",
+        "30292818",
+        "28289268",
+        "40943851",
+        "41313045",
+        "27766589",
+        "40746103",
+        "30711330",
+        "34009703",
+        "42728370",
+        "38324176",
+        "26861701",
+        "41876722",
+        "38360579",
+        "41106713",
+        "36105807",
+        "38235310",
+        "24615021",
+        "27172934",
+        "41313969",
+        "31779595",
+        "34977081",
+        "27613490",
+        "36065588",
+        "36316649",
+        "35262727",
+        "22859921",
+        "31533771",
+        "37808402",
+        "37959369",
+        "42159645",
+        "35249242",
+        "20399288",
+        "39074987",
+        "25328865",
+        "42289221",
+        "32009426",
+        "30618176",
+        "39206788",
+        "34532612",
+        "32964674",
+        "31546017",
+        "29221983",
+        "35875967",
+        "34113694",
+        "28220258",
+        "42096654",
+        "29123990",
+        "27666299",
+        "31003599",
+        "26881176"
+      ],
+      "total": 88,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "33742787": {
+      "pmid": "33742787",
+      "title": "Regulatory guidelines do not accurately predict tolvaptan and metabolite interactions at BCRP, OATP1B1, and OAT3 transporters.",
+      "year": "2021",
+      "doi": "10.1111/cts.13017",
+      "abstract_sha256": "ad178723203e4df12eb40763a64b09a9297cdb586ede38ee9bb76b7a475a18eb",
+      "pmcid": "PMC8301576",
+      "xml_sha256": "b4454c4bd74e4dc776c419f8b2110c4dd975593203b3d8ed8be68fcf8a241e3d"
+    },
+    "11716045": {
+      "pmid": "11716045",
+      "title": "The acute effect of calcium carbonate on the intestinal absorption of levothyroxine.",
+      "year": "2001",
+      "doi": "10.1089/105072501753211046",
+      "abstract_sha256": "fec8f8089c02729bdb1c6ee21d33d2db7abc253fd4271b9bfea209b5edebde17"
+    },
+    "37959369": {
+      "pmid": "37959369",
+      "title": "Effect of Denosumab on Bone Density in Postmenopausal Osteoporosis: A Comparison with and without Calcium Supplementation in Patients on Standard Diets in Korea.",
+      "year": "2023",
+      "doi": "10.3390/jcm12216904",
+      "abstract_sha256": "6a30be86e5677afbce7e7277b93864d033c7df29ef379658d454928459db4cad",
+      "pmcid": "PMC10649665",
+      "xml_sha256": "1b4465fb23c4fe2cb5ed56238014935379780d603184a47497ca02c90ceff26b"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "分開看同步給藥的實測值與序貫測試。",
+        "next_step": "查分析標準品、試驗紀錄及勘誤，核對代謝物代號與採樣日。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "33742787": "同文摘要、討論有 DM-4013，方法與表四另寫 DM-4103。同步原藥與後續代謝物比較是不同時程。"
+        },
+        "variables": [
+          "metabolite_identity",
+          "sampling_time"
+        ],
+        "uncertainty": "代謝物代號不一致，不能將兩種代號視為已核實同物。"
+      },
+      "pair": [
+        "tolvaptan",
+        "rosuvastatin"
+      ],
+      "searches": [
+        "C03X-0"
+      ],
+      "findings": [
+        {
+          "pmid": "33742787",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin peak and AUC to last measurable sample with concurrent tolvaptan",
+          "direction": "increased",
+          "observation": "原藥同步給予時，rosuvastatin 峰值幾何平均比 1.538（90% CI 1.255–1.883），AUCt 比 1.691（1.335–2.141）。AUC∞ 比 1.281 僅六人。作者按引用的仿單門檻判讀為未達臨床顯著，與暴露增加分開記錄。",
+          "pathways": [
+            "BCRP"
+          ],
+          "measurements": {
+            "enrolled": 16.0,
+            "paired_n": 14.0,
+            "rosuvastatin_calcium_mg": 5.0,
+            "tolvaptan_mg": 90.0,
+            "cmax_ratio": 1.538,
+            "cmax_low90": 1.255,
+            "cmax_high90": 1.883,
+            "auc_t_ratio": 1.691,
+            "auc_t_low90": 1.335,
+            "auc_t_high90": 2.141,
+            "auc_inf_n": 6.0,
+            "auc_inf_ratio": 1.281,
+            "auc_inf_low90": 1.148,
+            "auc_inf_high90": 1.429
+          },
+          "locator": "TABLE 4"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium carbonate",
+        "levothyroxine"
+      ],
+      "searches": [
+        "q3-levothyroxine"
+      ],
+      "findings": [
+        {
+          "pmid": "11716045",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "estimated levothyroxine absorption after concurrent calcium as calcium carbonate",
+          "direction": "decreased",
+          "observation": "口服 levothyroxine 1,000 µg，最高平均估計吸收量由單用 120 分鐘的 837 µg（83.7%）降至同服 240 分鐘的 579 µg（57.9%）。六小時總吸收量較低（P=0.02）。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "visit_interval_weeks": 4.0,
+            "levothyroxine_ug": 1000.0,
+            "calcium_g": 2.0,
+            "alone_peak_min": 120.0,
+            "with_peak_min": 240.0,
+            "alone_estimated_ug": 837.0,
+            "with_estimated_ug": 579.0,
+            "alone_pct": 83.7,
+            "with_pct": 57.9,
+            "total_6h_p": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "calcium",
+        "denosumab"
+      ],
+      "searches": [
+        "t15-bone"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "observational_add_on",
+          "pmid": "37959369",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "lumbar bone density change by calcium supplementation with denosumab at twelve months",
+          "direction": "reported",
+          "observation": "三組各 63 人。十二個月腰椎骨密度平均增加 6.4%、7.0%、6.7%。三組各自相對基線均上升，組間未見顯著差異（P>0.05）。",
+          "pathways": [],
+          "measurements": {
+            "n": 189.0,
+            "per_group_n": 63.0,
+            "months": 12.0,
+            "group_a_vit_d_iu_week": 7000.0,
+            "group_bc_vit_d_iu_day": 1000.0,
+            "b_calcium_mg_day": 100.0,
+            "c_calcium_mg_day": 500.0,
+            "a_lumbar_change_pct": 6.4,
+            "b_lumbar_change_pct": 7.0,
+            "c_lumbar_change_pct": 6.7
+          },
+          "locator": "3. Results / 3.2. Changes in BMD during Denosumab Treatment / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "rosuvastatin",
+        "tolvaptan"
+      ],
+      "pmid": "33742787",
+      "endpoint": "rosuvastatin peak and AUC to last measurable sample with concurrent tolvaptan",
+      "locator": "TABLE 4",
+      "source_sha256": "b4454c4bd74e4dc776c419f8b2110c4dd975593203b3d8ed8be68fcf8a241e3d",
+      "index_drug": "rosuvastatin",
+      "measured_entity": "parent",
+      "population": "第一試驗健康受試者開放序貫比較，rosuvastatin calcium 5 mg 單用及同時給予 tolvaptan 90 mg，16 人納入、14 人完成。",
+      "limits": "同服試驗用來評估 BCRP 抑制，未證實唯一機制。不得套用至另行停用原藥後的代謝物比較或據此推定安全。"
+    },
+    {
+      "pair": [
+        "calcium carbonate",
+        "levothyroxine"
+      ],
+      "pmid": "11716045",
+      "endpoint": "estimated levothyroxine absorption after concurrent calcium as calcium carbonate",
+      "locator": "abstract",
+      "source_sha256": "fec8f8089c02729bdb1c6ee21d33d2db7abc253fd4271b9bfea209b5edebde17",
+      "index_drug": "levothyroxine",
+      "measured_entity": "parent",
+      "population": "七名無甲狀腺疾病志願者，兩次相隔四週，以碳酸鈣形式同服鈣 2 g 或單用 levothyroxine。",
+      "limits": "根據血清總 T4 增量與分布容積估算。2 g 為鈣量，非碳酸鈣總重。時間不同的最大值不能當作同一時間點，未測最佳間隔。"
+    },
+    {
+      "pair": [
+        "calcium",
+        "denosumab"
+      ],
+      "pmid": "37959369",
+      "endpoint": "lumbar bone density change by calcium supplementation with denosumab at twelve months",
+      "locator": "3. Results / 3.2. Changes in BMD during Denosumab Treatment / p[1]",
+      "source_sha256": "1b4465fb23c4fe2cb5ed56238014935379780d603184a47497ca02c90ceff26b",
+      "index_drug": "denosumab",
+      "measured_entity": "physiologic_response",
+      "population": "停經後骨質疏鬆患者回溯比較。A 組每週維生素 D 7,000 IU，B、C 組每日 1,000 IU 加元素鈣 100 或 500 mg。各組皆用 denosumab。",
+      "limits": "無腎功能障礙且一般飲食正常的病人。補充劑、飲食及維生素 D 時程可能混雜，不能推定等效、無交互作用或不需補鈣。"
+    }
+  ]
+}

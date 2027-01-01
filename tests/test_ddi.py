@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t60b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t63b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1380 and result["counts"] == {"endpoint": 9, "signal": 84}
+    assert result["pairs"] == 1382 and result["counts"] == {"endpoint": 9, "signal": 85}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 84,
+        "search_history": 85,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5779,3 +5779,61 @@ def test_t60_no_salt_or_endogenous_hormone_transfer():
         assert not {"659621", "3391341"}.intersection(
             lookup(term, partner="insulin")["research"]
         )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("left", "right", "pid", "cue"),
+    [
+        ("tolvaptan", "rosuvastatin", "33742787", "DM-4013"),
+        ("calcium carbonate", "levothyroxine", "11716045", "鈣量"),
+        ("calcium", "denosumab", "37959369", "維生素 D"),
+    ],
+)
+async def test_t63_verified_exposures_and_stopping_conditions(left, right, pid, cue):
+    harness = PharmacyHarness()
+    for a, b in ((left, right), (right, left)):
+        result = await harness.query(a, intent="interaction", context={"partner": b})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and any(cue in msg for msg in result.warnings)
+        claim, finding = next(
+            (c, f) for c in page["claims"] for f in c["studies"] if f["pmid"] == pid
+        )
+        m = finding["measurements"]
+        if pid == "33742787":
+            assert page["uncertainty"] == "unresolved"
+            assert claim["affected"] == "rosuvastatin"
+            assert m["auc_t_ratio"] == 1.691 and m["paired_n"] == 14
+            assert m["auc_inf_n"] == 6 and m["auc_inf_ratio"] == 1.281
+            assert "DM-4103" in claim["signals"][0]["contexts"][pid]
+        elif pid == "11716045":
+            assert finding["relation"] == "different_regimen"
+            assert m["with_peak_min"] == 240 and m["alone_peak_min"] == 120
+        else:
+            assert claim["joint_response"] and "affected" not in claim
+            assert m["per_group_n"] * 3 == m["n"] == 189
+            assert finding["design"] == "observational"
+
+
+def test_t63_salts_disease_terms_and_column_names_are_not_partners():
+    for a, b, pid in [
+        ("thyroid", "calcium", "11716045"),
+        ("plasma protein", "tolvaptan", "33742787"),
+        ("teicoplanin", "leucovorin calcium", "19269903"),
+    ]:
+        assert pid not in lookup(a, partner=b)["research"]
+
+
+def test_t63_taiwan_label_agreement_does_not_resolve_the_metabolite():
+    folder = SCRIPT.parents[1] / "docs/architecture/atc3"
+    review = json.loads((folder / "product-114-t63b-review.json").read_bytes())[
+        "seats"
+    ]["C03X-1"]
+    assert review["code"] == "BC27342100" and review["locator"] == "7"
+    held = review["withheld"]["rosuvastatin"]
+    assert held["status"] == "unresolved" and held["pmids"] == ["33742787"]
+    assert held["section_sha256"] == review["section_sha256"]
+    finding = lookup("tolvaptan", partner="rosuvastatin")["claims"][0]["studies"][0]
+    for key in ("cmax_ratio", "auc_t_ratio"):
+        ratio = finding["measurements"][key]
+        assert f"{round((ratio - 1) * 100)}%" in held["reason"]

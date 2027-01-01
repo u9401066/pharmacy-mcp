@@ -4155,3 +4155,34 @@ python scripts/atc3_challenges.py "$c" "$d/sweep-114-t55b.json" "$d/t55b-status.
 d=docs/architecture/atc3
 python scripts/atc3_partner_roles.py .cache/atc3 "$d/sweep-114-t55b.json" "$d/sweep-114-t60b.json" "$d/t60b-status.json" "$d/t62-roles.json"
 ```
+
+## t63b
+
+[原始研究資料包](../src/pharmacy_mcp/data/ddi_batches/20270101-t63b.json)與[固定分母](architecture/atc3/progress-114-t63b.json)按證據版本 2027.1.1.81 重播。可用以下查詢核對藥品身分、臨床試驗和台灣藥證。
+
+```json
+{"intent":"interaction","query":"tolvaptan","context":{"partner":"rosuvastatin"}}
+```
+
+[PMID 33742787 表四](https://pmc.ncbi.nlm.nih.gov/articles/PMC8301576/)第 1 試驗 16 人入組、14 人完成。rosuvastatin calcium 5 mg 與 tolvaptan 90 mg 同步給藥相對探針單用，BCRP 抑制是研究假說。下表保留不同的分析分母。
+
+| 終點 | 人數 | 幾何平均比 | 90% 信賴區間 | 台灣仿單第 7 節 |
+|---|---:|---:|---:|---|
+| 峰值 | 14 | 1.538 | 1.255–1.883 | 增加 54% |
+| 至末次可測值的 AUC | 14 | 1.691 | 1.335–2.141 | 增加 69% |
+| 外推至無限時間的 AUC | 6 | 1.281 | 1.148–1.429 | 不代入上述 69% |
+
+用 `python scripts/atc3_product_evidence.py lookup BC27342100` 回查[台灣收件](architecture/atc3/product-114-t63b.json)與[停止原因](architecture/atc3/product-114-t63b-review.json)。兩個百分比四捨五入相符。作者引用當時仿單門檻認為未達臨床顯著，台灣仿單保留監測警語。另段代謝物有 DM-4013 與 DM-4103 兩種編號，回傳 unresolved，查標準品與勘誤。未將序貫的 furosemide 結果當成同步用藥。
+
+- [11716045](https://pubmed.ncbi.nlm.nih.gov/11716045/) 七人單次比較，碳酸鈣形式的鈣 2 g。levothyroxine 最大平均估計吸收量單用為 837 µg，同服為 579 µg，分別出現在 120、240 分鐘。[21595516](https://pubmed.ncbi.nlm.nih.gov/21595516/) 的元素鈣為 500 mg，保留不同療程，未建立最佳給藥間隔。
+- [37959369](https://pmc.ncbi.nlm.nih.gov/articles/PMC10649665/) 三組 denosumab 治療者的腰椎骨密度平均變化分別為 6.4%、7.0%、6.7%。補鈣與維生素 D 時程可能混雜，保留觀察性共同反應，不計直接夥伴。
+
+[本批差異](architecture/audits/ddi-20270101-t63b.json)新增兩對與一個既有配對的另一療程，合計 1,382 對。[出版狀態](architecture/atc3/t63b-status.json)已見全部 1,309 篇，保留一項題名警示。[追查清單](architecture/audits/ddi-20270101-actions-t63b.json)共 85 組未解訊號、九組終點。[仿單判讀](architecture/atc3/product-114-t63b-review.json)累計 286 項對照及 38 項暫停。另見[檢索彙整](architecture/atc3/sweep-114-t63b.json)、[閱讀異動](architecture/atc3/reading-changes-t63b.json)和[145 席追查](architecture/atc3/triage-114-t63b.json)。
+
+| 健保固定分母 | 最早基線 | t55b | t63b |
+|---|---:|---:|---:|
+| 至少一位 | 34 | 332 | 333 |
+| 至少三位 | 10 | 314 | 314 |
+| 三位涵蓋率 | 2.18% | 68.41% | 68.41% |
+
+距 414 仍差 100 席。三個優先成分的計分夥伴維持 imatinib mesylate 3、tamsulosin HCl 3、oxytocin 4。不同鹽型、試驗衝突、已撤稿或單純合用皆不能消除未解清單。

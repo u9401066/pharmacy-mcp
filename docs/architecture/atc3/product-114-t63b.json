@@ -1,0 +1,100 @@
+{
+  "patch_sha256": "c7248460399fdea614a90073db852c988615c0745b8b04ffb148166ef5d0556f",
+  "snapshot": "24f3e57463c413bb29e5bad9c5862c5778b04b52ce4fa0b4eee45bea464726c2",
+  "records": {
+    "C03X-1": {
+      "name": "TOLVAPTAN",
+      "code": "BC27342100",
+      "ingredient": "TOLVAPTAN 30 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第027342號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027342號",
+          "sha256": "03707862a178569aed9b6addcdf7bac63d6be119a014a6007832b80febbe0033",
+          "observed": "2026-12-31T14:56:42.527989+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027342%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "furosemide",
+              "rosuvastatin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "05836bb63e790e58151d0243252cdfa5463e5fe294c2779a724390accfc44baf",
+            "3": "95045fb66083ee0c87687b4778c90942d38fa257d9b5a74f5174752c9c024258",
+            "7": "0876f9c796a1456161ca311e72fc1bf2a5bb1ea0eb95ccb3aa557e7cbbe9f74e",
+            "11": "5c8ae9829c99b44576e3b2c52b8a65e7986d8980fdac7f665c8b7108783ebf87"
+          },
+          "hits": [
+            "digoxin",
+            "furosemide",
+            "rosuvastatin"
+          ]
+        }
+      ]
+    },
+    "C10A-1": {
+      "name": "ROSUVASTATIN",
+      "code": "BC24131100",
+      "ingredient": "ROSUVASTATIN CALCIUM 10 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第024131號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024131號",
+          "sha256": "0427c47379e6cebdafdc4a71a0fee1697806f31aeaaad2ced3ed71dd26e8bfc5",
+          "observed": "2026-12-31T14:57:00.797625+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024131%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "cyclosporine",
+              "fostamatinib",
+              "gemfibrozil",
+              "ticagrelor",
+              "warfarin"
+            ],
+            "11": [
+              "cyclosporine",
+              "erythromycin",
+              "fluconazole",
+              "fostamatinib",
+              "gemfibrozil",
+              "itraconazole",
+              "silymarin",
+              "ticagrelor",
+              "warfarin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "2670ab9a9e538f1cf1127d6399534d6e57b47a00b0d2c7e10a57e65d7675fdbe",
+            "3": "00995a450895c9c1e6b5d26b39908a22a2ab973d2f69c79599c7aed92406ed07",
+            "7": "c9ee3075e3cf2bcb0eddaff035a6c1e7bd4a84ab9aec15684a5d26cfa8f91026",
+            "11": "7d620c0b4f010ff90d2b33604a44642818539504d828bd77ad62d9153c412f4b"
+          },
+          "hits": [
+            "cyclosporine",
+            "erythromycin",
+            "fluconazole",
+            "fostamatinib",
+            "gemfibrozil",
+            "itraconazole",
+            "silymarin",
+            "ticagrelor",
+            "warfarin"
+          ]
+        }
+      ]
+    }
+  }
+}

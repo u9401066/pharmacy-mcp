@@ -1,0 +1,30 @@
+{
+  "index_sha256": "52fde7b8849252a9e437226111ae90df0ec73e31a976b2570c08c0e5990b72b9",
+  "prior_sha256": "e28d8339814a175f6d3d905f0c98f3949bde5119e15b152dc45e7b7941e48ae8",
+  "seats": {
+    "C03X-1": {
+      "code": "BC27342100",
+      "permit": "衛部藥輸字第027342號",
+      "form": "錠劑",
+      "ingredient": "TOLVAPTAN 30 MG",
+      "route": "oral",
+      "next_step": "查原研究代謝物編號、試驗分析方法與仿單核准版次。",
+      "locator": "7",
+      "sha256": "03707862a178569aed9b6addcdf7bac63d6be119a014a6007832b80febbe0033",
+      "section_sha256": "0876f9c796a1456161ca311e72fc1bf2a5bb1ea0eb95ccb3aa557e7cbbe9f74e",
+      "pairs": {},
+      "withheld": {
+        "rosuvastatin": {
+          "status": "unresolved",
+          "pmids": [
+            "33742787"
+          ],
+          "reason": "第 7 節同時給予 90 mg tolvaptan 與 5 mg rosuvastatin，峰值與 AUCt 增 54%、69%，與原表四比值四捨五入相符。另列代謝物研究未見明顯改變。原文有 DM-4013 及 DM-4103 兩種編號。",
+          "next_step": "同步原藥與停藥後代謝物分開核實，勿由作者臨床判讀消除仿單監測警語。",
+          "section_sha256": "0876f9c796a1456161ca311e72fc1bf2a5bb1ea0eb95ccb3aa557e7cbbe9f74e"
+        }
+      }
+    }
+  },
+  "route_screens": {}
+}
