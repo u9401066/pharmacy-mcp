@@ -141,14 +141,48 @@ def bind_assay_source(row, source):
     row["holds"] = source["holds"]
 
 
-def partner_vocabulary(sweep, patch_path):
+def partner_vocabulary(sweep, patch_path, *, aliases=None):
     """Use the exact name pool behind the sweep, including disputed terms."""
     if M["sha"](patch_path) != sweep["patch_sha256"]:
         raise ValueError("Progress does not match the sweep")
     patch, evidence, _ = M["verified_cohort"](patch_path)
     if patch["through"] != sweep["through"] or patch["snapshot"] != sweep["snapshot"]:
         raise ValueError("Changed graph version")
+    if aliases is not None:
+        for name, row in evidence.items():
+            match = row.get("name_match") or {}
+            if (
+                match.get("basis") == "registry_spelling"
+                and match["term"].casefold() == name.casefold()
+            ):
+                aliases[name] = match
     return M["vocabulary"](evidence)
+
+
+def partition_aliases(records, aliases):
+    """Partition reading directions, never discard the raw candidate or count a match."""
+    same = []
+    remaining = []
+    for pid, record in sorted(records.items()):
+        for pair in record["pairs"]:
+            match = aliases.get(pair["name"])
+            if match and pair["partner"].casefold() == match["target"].casefold():
+                same.append(
+                    {
+                        "pmid": pid,
+                        **pair,
+                        "source_pmid": match["pmid"],
+                        "holds": record["holds"],
+                    }
+                )
+            else:
+                remaining.append({"pmid": pid, **pair, "holds": record["holds"]})
+    return {
+        "credit": False,
+        "clinical_transfer": False,
+        "check_formulation": same,
+        "other_leads": remaining,
+    }
 
 
 def rediscovered(records, new_terms, earlier_pages):
@@ -175,10 +209,12 @@ def rediscovered(records, new_terms, earlier_pages):
     return result
 
 
-def vocabulary_delta(prior, sweep, records, patches):
+def vocabulary_delta(prior, sweep, records, patches, *, aliases=None):
     old = M["read"](prior)
     before, after = patches
-    terms = partner_vocabulary(sweep, after) - partner_vocabulary(old, before)
+    terms = partner_vocabulary(sweep, after, aliases=aliases) - partner_vocabulary(
+        old, before
+    )
     pages = set()
     for filename, expected in old["receipts"].items():
         path = DATA / filename
@@ -204,7 +240,10 @@ def batch(
     assay_preflight=None,
     progress=None,
     viability_markers=False,
+    split_aliases=False,
 ):
+    if split_aliases and not progress:
+        raise ValueError("Alias review requires verified progress")
     if viability_markers and not assay_preflight:
         raise ValueError("Viability markers require verified assay sources")
     if progress and not assay_preflight:
@@ -256,7 +295,12 @@ def batch(
             bool(r["assay_hints"]) for r in records.values()
         )
     if progress:
-        result["vocabulary_delta"] = vocabulary_delta(prior, sweep, records, progress)
+        aliases = {} if split_aliases else None
+        result["vocabulary_delta"] = vocabulary_delta(
+            prior, sweep, records, progress, aliases=aliases
+        )
+        if aliases is not None:
+            result["alias_review"] = partition_aliases(records, aliases)
     return result
 
 
@@ -343,6 +387,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Also locate explicitly named placental viability markers with --assay-roles",
     )
+    parser.add_argument(
+        "--split-aliases",
+        action="store_true",
+        help="Use verified registry names from --progress to separate possible self-pairs",
+    )
     args = parser.parse_args()
     if args.assay_roles and (args.review or args.crosscheck):
         parser.error("--assay-roles produces reading hints only")
@@ -356,6 +405,7 @@ if __name__ == "__main__":
         assay_preflight=args.assay_roles,
         progress=args.progress,
         viability_markers=args.viability_markers,
+        split_aliases=args.split_aliases,
     )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)

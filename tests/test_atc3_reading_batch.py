@@ -718,3 +718,78 @@ def test_t02_explicit_viability_markers_never_discard_a_lead():
             )
             == expected
         )
+
+
+def test_t06_alias_review_preserves_other_arms_and_quarantine():
+    records = {
+        "1": {
+            "pairs": [{"name": "A", "partner": p} for p in ("B", "B HCl", "B2")],
+            "holds": ["prior_alert"],
+        }
+    }
+    review = M["partition_aliases"](records, {"A": {"target": "b", "pmid": "2"}})
+    assert [p["partner"] for p in review["check_formulation"]] == ["B"]
+    assert [p["partner"] for p in review["other_leads"]] == ["B HCl", "B2"]
+    assert review["check_formulation"][0]["holds"] == ["prior_alert"]
+    assert not review["clinical_transfer"] and not review["credit"]
+    assert len(records["1"]["pairs"]) == 3
+    with pytest.raises(ValueError, match="verified progress"):
+        M["batch"](None, None, None, None, split_aliases=True)
+
+
+def test_t06_replay_both_alias_rows_and_all_other_directions():
+    read = M["M"]["read"]
+    batch = read(DATA / "t06-assays.json")
+    review = batch["alias_review"]
+    assert len(review["other_leads"]) == 13
+    assert [p["pmid"] for p in review["check_formulation"]] == ["19281730", "42278649"]
+    assert {p["source_pmid"] for p in review["check_formulation"]} == {"9621803"}
+    assert batch["counts"]["pairs"] == 15
+    follow = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/atc3_reading_review.py")
+    )
+    prior = DATA / "sweep-114-t03b.json"
+    current = DATA / "sweep-114-t05b.json"
+    changes = DATA / "reading-changes-t05b.json"
+    triage = DATA / "triage-114-t05b.json"
+    previous = DATA / "t04-screen.json"
+    gate = DATA / "t06-follow-preflight.json"
+    assert follow["follow_pages"](
+        prior, read(current), read(previous), read(triage), extra_pages=["t05-war"]
+    ) == read(DATA / "t06-follow.json")
+    assert follow["changed_pages"](prior, read(current)) == read(DATA / "t06-plan.json")
+    carry = read(DATA / "t06-carry.json")
+    assert carry.pop("inputs") == {
+        p.name: follow["sha"](p) for p in (previous, changes, triage, gate)
+    }
+    assert (
+        follow["carry_candidates"](
+            read(previous), read(changes), read(triage), read(gate)
+        )
+        == carry
+    )
+    result = read(DATA / "t06-screen.json")
+    assert result["counts"]["one_short"] == 12 and result["counts"]["papers"] == 22
+    assert result["records"]["15481"]["state"] == "hold"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["batch"](
+                prior,
+                current,
+                changes,
+                Path(folder),
+                assay_preflight=DATA / "t06-plan-preflight.json",
+                progress=[
+                    DATA / f"progress-114-{tag}.json" for tag in ("t03b", "t05b")
+                ],
+                viability_markers=True,
+                split_aliases=True,
+            )
+            == batch
+        )
+        assert (
+            follow["replay_follow_up"](
+                Path(folder), changes, triage, gate, DATA / "t06-notes.json"
+            )
+            == result
+        )

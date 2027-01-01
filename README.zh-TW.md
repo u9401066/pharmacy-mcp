@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[分開同成分異名與合用候選](docs/atc3.md#t06)。兩種名稱可能只是在比較同一成分的不同製劑，原始線索仍可追查。
+
 查 `ubidecarenone` 與 `warfarin` 可同看[個案及依 INR 調量的交叉試驗](docs/atc3.md#t05b)。保留個案差異，不能推定固定劑量安全。
 
 用 `--compare-cases` [從病例找其他試驗](docs/atc3.md#t05)。先查有無真正合用，再看對照組。肌肉檢體測到 ubiquinone 不能證明服用 CoQ10。

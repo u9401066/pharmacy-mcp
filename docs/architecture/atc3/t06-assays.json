@@ -1,0 +1,418 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t05b",
+  "sweep_sha256": "2723aafe6b7a3700ddec5d30584d8cedf7002df41efe9551da6de01c682b0404",
+  "delta_sha256": "bab01deab53264e3b543ddd7139008a2a047eab87f6117ce1b5d7f41cf2b5e2f",
+  "counts": {
+    "reports": 10,
+    "pairs": 15,
+    "missing_abstract": 0,
+    "assay_reports": 0
+  },
+  "records": {
+    "15740824": {
+      "searches": [
+        "t05-mtha",
+        "t05-mthb"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "progesterone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1559c83c805c347463b330b2c4db100b803ed24c0725ae3469b8357cf65f852e",
+        "abstract_sha256": "e52995634aaaefe557fc4a46c2c43ea0257a1282ab771980c19884be2b87317e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "19281730": {
+      "searches": [
+        "s92-bio",
+        "t05-ubid"
+      ],
+      "pairs": [
+        {
+          "name": "UBIDECARENONE",
+          "partner": "coenzyme q10",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8992980b7982aa386d419130cffa1723d02edf09a189f690f15797d8135fca89",
+        "abstract_sha256": "b859f694e50b0ac6f841b62e47d8f397d12ba23e5bb6eafbcc61ded7df62049a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "26453437": {
+      "searches": [
+        "t05-calb"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "amlodipine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "olmesartan medoxomil",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1f5bff1016180ac603554caa26ab12fb9da86300b78903a6b255d26159d6334f",
+        "abstract_sha256": "396f752d68c2c6f5d96caa4fb268ff62e406a693976a78a2bff8145fc8afb751"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "37371797": {
+      "searches": [
+        "t05-bromb"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "escin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "ESCIN",
+          "partner": "bromelain",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0496b689f8254644850635d4e5b9daaf1c0708232085ba5d687ae12222a0a8a8",
+        "abstract_sha256": "a84786fb0fbc0e6c5d5a21081f9cd28bcc662bdbe7dfab44a97c60c3c14e654c"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "3761718": {
+      "searches": [
+        "t05-bromb"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "ampicillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "BROMELAIN",
+          "partner": "cephalexin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2db3e9d3e8cfb0acb4528bf2ca3b05de576d87d411d8ff1c07d95333492439ab",
+        "abstract_sha256": "32e78cfb80ef0aa65d24d9bed24e319d789cfa29f16b72a618a446cd7da0f938"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "40822896": {
+      "searches": [
+        "t05-vitab"
+      ],
+      "pairs": [
+        {
+          "name": "MECOBALAMIN",
+          "partner": "docetaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MECOBALAMIN",
+          "partner": "paclitaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a239cbd2b1aef595036cc74bed822703dce4641387fc96373a77365fbd9a7741",
+        "abstract_sha256": "8101a70f9fb881ce74220720bb7727dd6479af0508516a3a638bda3371d43777"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "40827177": {
+      "searches": [
+        "t05-broma"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d0b67bec02b530f2ac30da6d109beccadc03f34153077ffd22904a13033b30a6",
+        "abstract_sha256": "6edd440548405b272e68658f89bd30e2cc738972409492503cf0509689138462"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42278649": {
+      "searches": [
+        "s92-bio",
+        "t05-ubid"
+      ],
+      "pairs": [
+        {
+          "name": "UBIDECARENONE",
+          "partner": "coenzyme q10",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "42c688eff9084ddc73b9d856163c731045de9e12edf1091ca6be7fd088fb585f",
+        "abstract_sha256": "4c31722cbcc2ea5949261e115bc63d8597bf7a2ad37d8b49291a6898ef7ae96b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8197091": {
+      "searches": [
+        "t05-mthb"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "testosterone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "deb74f0d55d58a95722369fd460214cc1e9557145d45fe4623593d57bfd1fcf4",
+        "abstract_sha256": "cf2337753da3880da5fc5f2090b18cc3cbc2ac88eef46d52b6cce92e1c7477a7"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "9298178": {
+      "searches": [
+        "t05-bromb"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "chymotrypsin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHYMOTRYPSIN",
+          "partner": "bromelain",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "47aad7b94e3a0c10c99ea0734866014ab9c82d0613b675d383ac1a72cae6a690",
+        "abstract_sha256": "ace82dfdb11645ee8493c4da1582fb515181e7eb5bb2c1129bfc02a9f9490532"
+      },
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "d105b373438a6d99f909f157c995f938e3e32cc821584399d779d485d7ad7da9",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "2fd2e00372dbde2d611e47b265461d658e242a6e19017213e9346dde12f18808",
+    "progress_sha256": [
+      "462439e4322e859dce254847649779afe1b8da54184781f330bdf7ce35b9656b",
+      "d0bcb22e48a8303559d0c8ba69aad83da86c7f042a9ad480a8b1f766455fd923"
+    ],
+    "new_terms": [
+      "coenzyme q10"
+    ],
+    "records": {
+      "19281730": {
+        "earlier_pages": [
+          "s92-bio"
+        ],
+        "additional_pages": [
+          "t05-ubid"
+        ],
+        "pairs": [
+          {
+            "name": "UBIDECARENONE",
+            "partner": "coenzyme q10",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "42278649": {
+        "earlier_pages": [
+          "s92-bio"
+        ],
+        "additional_pages": [
+          "t05-ubid"
+        ],
+        "pairs": [
+          {
+            "name": "UBIDECARENONE",
+            "partner": "coenzyme q10",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      }
+    }
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [
+      {
+        "pmid": "19281730",
+        "name": "UBIDECARENONE",
+        "partner": "coenzyme q10",
+        "before": null,
+        "after": "read_abstract_pair",
+        "source_pmid": "9621803",
+        "holds": []
+      },
+      {
+        "pmid": "42278649",
+        "name": "UBIDECARENONE",
+        "partner": "coenzyme q10",
+        "before": null,
+        "after": "read_abstract_pair",
+        "source_pmid": "9621803",
+        "holds": []
+      }
+    ],
+    "other_leads": [
+      {
+        "pmid": "15740824",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "progesterone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "26453437",
+        "name": "UREA",
+        "partner": "amlodipine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "26453437",
+        "name": "UREA",
+        "partner": "olmesartan medoxomil",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37371797",
+        "name": "BROMELAIN",
+        "partner": "escin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37371797",
+        "name": "ESCIN",
+        "partner": "bromelain",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3761718",
+        "name": "BROMELAIN",
+        "partner": "ampicillin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3761718",
+        "name": "BROMELAIN",
+        "partner": "cephalexin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "40822896",
+        "name": "MECOBALAMIN",
+        "partner": "docetaxel",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "40822896",
+        "name": "MECOBALAMIN",
+        "partner": "paclitaxel",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "40827177",
+        "name": "BROMELAIN",
+        "partner": "diclofenac",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8197091",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "testosterone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9298178",
+        "name": "BROMELAIN",
+        "partner": "chymotrypsin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9298178",
+        "name": "CHYMOTRYPSIN",
+        "partner": "bromelain",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      }
+    ]
+  }
+}

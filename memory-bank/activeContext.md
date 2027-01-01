@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t06
+
+[305/459，差 109](../docs/atc3.md#t06)。沿用 t05b 證據與 t06-screen。核 t07-cofac 的 30157357、41509099，拆開分組、主要終點與退出人數。AC40042100 仿單第 7 節無資訊，第 4 節列 warfarin 不宜使用，優先接入產品停止條件。
+
 ## 2027-01-01 t05b
 
 [305/459，差 109](../docs/atc3.md#t05b)。接 t05b progress、triage、product、sweep、status、t05bresult、t05baudit。t06 以 t04-screen 比較 t03b 至 t05b，15 個新增線索包含兩個 CoQ10 自我配對。C01E-1 新增待查，用 t05-war 追病例，另核 t07-cofac 的 L-carnitine 分組。

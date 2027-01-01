@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Split potential self-pairs from other reading leads](docs/atc3.md#t06) using verified registry matches. Preserve all 15 directions and flag both formulation comparisons.
+
 - [Keep case signals with their randomized trial](docs/atc3.md#t05b) when both have distinct primary records and a documented unresolved difference. Evidence 2027.1.1.57 adds 11 studies and 11 pairs. Check the formulation before using CoQ10 results.
 
 - [Match case reports to separate trial records for review](docs/atc3.md#t05). Replay 43 searches and nine full text requests. Keep the abstract and results discrepancy in PMID 18487480 open.

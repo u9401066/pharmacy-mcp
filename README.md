@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Separate aliases during batch review](docs/atc3.md#t06). Two names can describe one ingredient in a formulation study. The original search hits remain available for inspection.
+
 Query `ubidecarenone` with `warfarin` to review [a case and a dose-adjusted trial together](docs/atc3.md#t05b). The case signals a possible difference. The trial cannot establish fixed-dose safety.
 
 [Find related trials for a case report](docs/atc3.md#t05) with `--compare-cases`. Inspect exposure and control arms before drawing conclusions. Ubiquinone in a muscle biopsy does not establish supplement use.

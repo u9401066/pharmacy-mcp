@@ -1,0 +1,478 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t05b",
+  "counts": {
+    "added_pairs": 15,
+    "papers": 22,
+    "one_short": 12,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 1,
+      "reviewed": 20
+    }
+  },
+  "records": {
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15740824": {
+      "abstract_sha256": "e52995634aaaefe557fc4a46c2c43ea0257a1282ab771980c19884be2b87317e",
+      "basis": "89 名停經後婦女比較不同雌激素製劑及其合用組，progesterone 與 methyltestosterone 出現在不同組。",
+      "captures": [],
+      "leads": [
+        [
+          "METHYLTESTOSTERONE",
+          "progesterone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核個別處方，避免跨組推定共同暴露。",
+      "pages": {
+        "t05-mthb": "04a883df35f97be4d78a059424bdabb694a028d6369a1431aa3109d9d69fd71a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17691589": {
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+      "pages": {
+        "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+      },
+      "state": "reviewed",
+      "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+        "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+        "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+        "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+        "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "19281730": {
+      "abstract_sha256": "b859f694e50b0ac6f841b62e47d8f397d12ba23e5bb6eafbcc61ded7df62049a",
+      "basis": "Ubidecarenone、coenzyme Q10 與 CoQ10 指向同一成分，兩種膠囊比較。",
+      "captures": [],
+      "leads": [
+        [
+          "UBIDECARENONE",
+          "coenzyme q10",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查產品生體可用率與製劑型態，勿列為兩個夥伴。",
+      "pages": {
+        "s92-bio": "dae7591f7d1cd5e0bc9e64924e5034cf966694dcaf5b6bf585eb7503206bb109"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "21918658": {
+      "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+      "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+      "captures": [
+        {
+          "file": "t02-full-21918658.json",
+          "pmc": "PMC3029458",
+          "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+      "pages": {
+        "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+      },
+      "state": "reviewed",
+      "target": "FUSIDIC ACID",
+      "holds": []
+    },
+    "26453437": {
+      "abstract_sha256": "396f752d68c2c6f5d96caa4fb268ff62e406a693976a78a2bff8145fc8afb751",
+      "basis": "兩種降壓複方的回溯比較，尿素是檢驗指標。",
+      "captures": [],
+      "leads": [
+        [
+          "UREA",
+          "amlodipine",
+          "read_abstract_pair"
+        ],
+        [
+          "UREA",
+          "olmesartan medoxomil",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追原檢驗項目及其他用藥，不推定病人服用尿素。",
+      "pages": {
+        "t05-calb": "ae7febf67b84758bd246d2c5e7e825401cc726baaee3ab76e972da3d013b587c"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26706627": {
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+      "captures": [
+        {
+          "file": "s90-full-26706627.json",
+          "pmc": null,
+          "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+      "pages": {
+        "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+      },
+      "state": "reviewed",
+      "target": "PILOCARPINE HCL",
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "37371797": {
+      "abstract_sha256": "a84786fb0fbc0e6c5d5a21081f9cd28bcc662bdbe7dfab44a97c60c3c14e654c",
+      "basis": "人類血管內皮細胞研究，並非受試者同時服用 bromelain 和 escin。",
+      "captures": [],
+      "leads": [
+        [
+          "BROMELAIN",
+          "escin",
+          "read_title_pair"
+        ],
+        [
+          "ESCIN",
+          "bromelain",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核人體用藥與對照，雙向均待查。",
+      "pages": {
+        "t05-bromb": "022b85f9a2dbfbcb6d31647726f1cea8ba6df780f1d078d9d461ca6a8b8a8445"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3761718": {
+      "abstract_sha256": "32e78cfb80ef0aa65d24d9bed24e319d789cfa29f16b72a618a446cd7da0f938",
+      "basis": "藥廠粉末職業暴露與過敏反應，未確認病人接受兩成分治療。",
+      "captures": [],
+      "leads": [
+        [
+          "BROMELAIN",
+          "ampicillin",
+          "read_abstract_pair"
+        ],
+        [
+          "BROMELAIN",
+          "cephalexin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查臨床共同用藥的對照，勿從致敏試驗推定交互作用。",
+      "pages": {
+        "t05-bromb": "022b85f9a2dbfbcb6d31647726f1cea8ba6df780f1d078d9d461ca6a8b8a8445"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "40822896": {
+      "abstract_sha256": "8101a70f9fb881ce74220720bb7727dd6479af0508516a3a638bda3371d43777",
+      "basis": "納入接受至少兩週期不同 taxane 治療後的神經毒性患者，比較後續處置。",
+      "captures": [],
+      "leads": [
+        [
+          "MECOBALAMIN",
+          "docetaxel",
+          "read_abstract_pair"
+        ],
+        [
+          "MECOBALAMIN",
+          "paclitaxel",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核各 taxane 分組和治療期間，未確認與 methylcobalamin 同時暴露。",
+      "pages": {
+        "t05-vitab": "70e07d72a672678d23f5144e94b89c2e20f633df67495f113a16e7eea2cbf05e"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40827177": {
+      "abstract_sha256": "6edd440548405b272e68658f89bd30e2cc738972409492503cf0509689138462",
+      "basis": "200 人四成分複方對單用 diclofenac，比較組同時增減 trypsin、bromelain 和 rutoside。",
+      "captures": [],
+      "leads": [
+        [
+          "BROMELAIN",
+          "diclofenac",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查獨立對照，不能單獨歸因於 bromelain。",
+      "pages": {
+        "t05-broma": "c16aa02aabe40cf10344ff1fa61726ac0911891f9581b42621003fdff28a5d4c"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "42278649": {
+      "abstract_sha256": "4c31722cbcc2ea5949261e115bc63d8597bf7a2ad37d8b49291a6898ef7ae96b",
+      "basis": "十人依序接受傳統 ubidecarenone 和含 CoQ10 的特殊醫療用途食品。",
+      "captures": [],
+      "leads": [
+        [
+          "UBIDECARENONE",
+          "coenzyme q10",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核配方與時序，不能以不同名稱或不同劑型建立自身配對。",
+      "pages": {
+        "s92-bio": "dae7591f7d1cd5e0bc9e64924e5034cf966694dcaf5b6bf585eb7503206bb109"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "8197091": {
+      "abstract_sha256": "cf2337753da3880da5fc5f2090b18cc3cbc2ac88eef46d52b6cce92e1c7477a7",
+      "basis": "女性周邊血淋巴細胞培養進行的雄激素製劑比較。",
+      "captures": [],
+      "leads": [
+        [
+          "METHYLTESTOSTERONE",
+          "testosterone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核人體共同給藥，勿外推離體試驗。",
+      "pages": {
+        "t05-mthb": "04a883df35f97be4d78a059424bdabb694a028d6369a1431aa3109d9d69fd71a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9298178": {
+      "abstract_sha256": "ace82dfdb11645ee8493c4da1582fb515181e7eb5bb2c1129bfc02a9f9490532",
+      "basis": "藥廠粉末職業暴露與過敏反應，未確認病人接受兩成分治療。",
+      "captures": [],
+      "leads": [
+        [
+          "BROMELAIN",
+          "chymotrypsin",
+          "read_abstract_pair"
+        ],
+        [
+          "CHYMOTRYPSIN",
+          "bromelain",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查臨床共同用藥的對照，勿從致敏試驗推定交互作用。",
+      "pages": {
+        "t05-bromb": "022b85f9a2dbfbcb6d31647726f1cea8ba6df780f1d078d9d461ca6a8b8a8445"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9621803": {
+      "abstract_sha256": "510d412753fc2f3ff7e974beda97125c6112e530d6379145495e56fa01adb498",
+      "basis": "與 12772396 調劑交叉試驗的差異保留，warfarin 不計入。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查 L-carnitine 或其他兩種單方和合用組均可核實的試驗。",
+      "pages": {
+        "s92-bio": "dae7591f7d1cd5e0bc9e64924e5034cf966694dcaf5b6bf585eb7503206bb109",
+        "t05-war": "e6631a44619983e08c8e1edb8975a3336ef2cbe1c69297a3edbf40e515479086"
+      },
+      "state": "reviewed",
+      "target": "UBIDECARENONE",
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-t05b.json": "bab01deab53264e3b543ddd7139008a2a047eab87f6117ce1b5d7f41cf2b5e2f",
+    "triage-114-t05b.json": "198eb4fb840673dbcc77895db40728736c8eab5ed4e273b89c1a59503b38304b",
+    "t06-follow-preflight.json": "29b5931e7a455cc995a8415a13ba042faf7a07e57e2552323b360082f2fd6286",
+    "t06-notes.json": "2e24a335802e85cbf244c2b429aff80a908c3eda8517ad247934f7fa6c87acd1"
+  }
+}

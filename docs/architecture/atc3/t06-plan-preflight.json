@@ -1,0 +1,2200 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t05b",
+  "inputs": {
+    "sweep-114-t05b.json": "2723aafe6b7a3700ddec5d30584d8cedf7002df41efe9551da6de01c682b0404",
+    "t05b-status.json": "e83f7d737089f24164d9c18c785777db3d3ba04da9b685321b4e77814ac14191",
+    "t06-plan.json": "ff4ccb63afaf01d50d30e448efc14c9f0f698127fee7eb0fbb8cf0e5433b7286"
+  },
+  "current_sha256": {
+    "s92-bio": "dae7591f7d1cd5e0bc9e64924e5034cf966694dcaf5b6bf585eb7503206bb109",
+    "t05-broma": "c16aa02aabe40cf10344ff1fa61726ac0911891f9581b42621003fdff28a5d4c",
+    "t05-bromb": "022b85f9a2dbfbcb6d31647726f1cea8ba6df780f1d078d9d461ca6a8b8a8445",
+    "t05-calb": "ae7febf67b84758bd246d2c5e7e825401cc726baaee3ab76e972da3d013b587c",
+    "t05-mthb": "04a883df35f97be4d78a059424bdabb694a028d6369a1431aa3109d9d69fd71a",
+    "t05-vitab": "70e07d72a672678d23f5144e94b89c2e20f633df67495f113a16e7eea2cbf05e"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 6,
+    "historical_searches": 3271,
+    "historical_pages_read": 32,
+    "pmids": 205,
+    "repeated": 205
+  },
+  "actions": {
+    "check_species": 27,
+    "inspect_control_and_endpoint": 16,
+    "read_other": 159,
+    "retrieve_abstract": 3
+  },
+  "records": {
+    "10215009": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08d0d5cd3078f863c0d2ae8127b415261435d0b117591408e30be1b36cf53b4e"
+    },
+    "10218125": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "36637a3e462cadfe1a81e5a9f271014d5b16238293c2e609cfe8c579f78816ad"
+    },
+    "10374221": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s39-andro-challenge-redo",
+        "s39-andro-oral",
+        "s53-ch-10",
+        "s53-ch-11",
+        "s92-meth",
+        "t05-mtha"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19acaefb1d5d716d5907ca3919998628f7b839422ea161daf11d888b9b74b4cc"
+    },
+    "10391419": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a3fa167bd37f579d179ffb557e986de8cc3a3159296d948b0c4384707bd5f143"
+    },
+    "10395233": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s42-hormone-e2",
+        "s53-ch-10"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "76b2cfe57e3026be22911b8271e0c89aad3cd425f4213a805bc9a1e9751c16d3"
+    },
+    "10411351": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f315a1fadd51785d5eda6727c2e34a2b198f989c7b1a8b67b1ff8d7d8be0b4c"
+    },
+    "10529586": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b16395ec07c8d9f245b31f908370534e12ef022382eb8ee53c7bcc68379c9af4"
+    },
+    "1053541": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a48f744fc588d0ed4bd9122e83b9080e0153beae9b45bffcdceb6eabc4059af5"
+    },
+    "10604689": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91819489aabdd00fb45c168a3826280b2688248d2781833d762b97e5086bcdc7"
+    },
+    "11058403": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "afcdf7c48a3120d4476d8f66b7ebd8273611c7525b99b1a4866df3235bf30d0f"
+    },
+    "11161627": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "42c400ae26733c3d3bc520cfa1d9659290b2f537f356174f5af3a2228235743d"
+    },
+    "11237984": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "feeb7e507964ca2e8e0a08439e27eaf48cc3f607a1d01c257162f38848f3ed0a"
+    },
+    "11385289": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b0369b85ab7cae85be90d87afcbec2e29f33fb11e5cb30e57cbe0f7e2ad9c824"
+    },
+    "11389183": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s53-ch-11",
+        "s53-me-estr"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7f8663c6d704f36c75627b13a197b5444e962306ed7ba0df2548c9ee0513b22d"
+    },
+    "11449079": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s53-ch-11",
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "53e5c3dfd29dc9a6dfadab51ad0db6c5b9fce220234d242b112d605872cfa94b"
+    },
+    "11561872": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "463342e8c890b075ddeae4f9f6ab90a93e6376daef0a8f5bcead1df1af833f7a"
+    },
+    "11979347": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5680343e08d6d98ebd689a85e3b652c712117fbd4adc7078046477003e979a88"
+    },
+    "12101054": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s92-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7731733071c3c52e22f1d1537ae279d88490c889a6b7585c56dc028d76b67f41"
+    },
+    "12107749": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89388f6bd5de5dfa445a52222a43fd3bb4f8f2267a56c5ec10d69a4d95917f2b"
+    },
+    "12220312": {
+      "current": [
+        "t05-broma",
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f3bb3686406e8b0acaa74d19fa5fc5570f720011034b088da89c3226683d4f3"
+    },
+    "12534548": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0a4bef87ff0127c6faba6dfed901bba3f7352abde0e751c3d5341c4100b7cf9"
+    },
+    "13902774": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14031329": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14299175": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1448813": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cee54a1f94da0c998d82ed892a3d1fb02e2ff2a09b89867291c6be93f2fa45b0"
+    },
+    "14519150": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9313d85bb025aa01f4d13bb050018ddfaf53f0d4aa97ab3d097f0a034b85d03d"
+    },
+    "14681312": {
+      "current": [
+        "s92-bio"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b97c1c7176b88519bf138ae3318da2623ab8e0c34bd54843652f6e152ad5e12"
+    },
+    "1497051": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s53-ch-11",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "627ea0486e7b4e4166aaf87d50640042a0fd49d54ad59e1358860dca341757ef"
+    },
+    "15126543": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "G03B-1",
+        "s30-methyltestosterone-pk",
+        "s53-ch-11",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c6dd08dcc188718f45a19b98a9afdbf544cc7c227582f020163b3e1fa8156b74"
+    },
+    "1516676": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ba6f6a759f65bd0aadfbffb71f777d9a30efeb3d1685f0763cf4afac77a8c7db"
+    },
+    "15225058": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "633ef47a1af0f45539bee46ffca57273e80f4fcce394161ab87f3edc2dc7f60e"
+    },
+    "15278753": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "45cac0cecf7770cf29a3a2b99cc6b540de8faf0b5f59b897bb24f5e3e629d2ab"
+    },
+    "15364120": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8ccd577fda694f4c6e3e865b6a50d247e4705b5efa4eea72e19bcb456858afec"
+    },
+    "15556549": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s92-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c2523bea7187062cb2cab84e75f0f298ea963135a4aa84e8473bcd256793b34"
+    },
+    "15585776": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d39911ba217392da7700b99bb9257979de9758647db506b5f1b5fe2bbe72105"
+    },
+    "15740824": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "t05-mtha"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e52995634aaaefe557fc4a46c2c43ea0257a1282ab771980c19884be2b87317e"
+    },
+    "15740932": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0c9e13f1d1b5bfea01eeed581a2fff8d98d3d06f83053d909b4f5b9daf386e9"
+    },
+    "16131473": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19fc6d5f2458f33a8e0f12ee95c16894a2dcda52ac477e0b6d3f6bd4e0795105"
+    },
+    "1616883": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d40cbcd073ae87eaf702376dd0958e8234e3a2272a3a2cbe3d02a1a6cb928fb"
+    },
+    "16285478": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0aaef945e2ba46585a83c8abd90b3f954738b6644e079bbb46e6859c59f4f07b"
+    },
+    "16726801": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1d33ea366a9c6ad8eb5ed990cee573c38e13dc0d1c9cea55a7268ac934527502"
+    },
+    "1683972": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9281cce4504a4fbace79f03832d4d53e20df29763f14ef8cf0934d1cf211060"
+    },
+    "16872244": {
+      "current": [
+        "s92-bio"
+      ],
+      "previous": [
+        "C01E-0-follow",
+        "s88-ubid",
+        "t05-coqa",
+        "t05-sim",
+        "t05-ubid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f61c74ebaaf4714eec478ff7cddece5f450ebe52ab651f4617b9bbfdefb467a"
+    },
+    "17109579": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [
+        "t05-vitaa"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cb3f7ca28fa1698b7650b368e880619d9dfde60b86edda4b918bd6b0131171de"
+    },
+    "1759094": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "50af7fe225acba4eee49f48bb1f25b79ac3a6ae911e9a647bbd04a6d589305a4"
+    },
+    "1782818": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s92-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad849d2cfdfe41fa681c40de3b2432917ffd0af4acb3c3e847a446c4e7898816"
+    },
+    "18042476": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [
+        "t05-vitaa"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7712736ba603e96db6bd3a71e009d1c679fe91fe45212054bbafde59da609b84"
+    },
+    "18472229": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d019cd964e7f5c545ec137d44bb03f3838b1515b285c961103179ccfd5f16e0"
+    },
+    "18555683": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s30-methyltestosterone-pk",
+        "s39-andro-challenge-redo",
+        "s39-andro-oral",
+        "s53-ch-11"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "909223ca5a1d76e34a409831a7d5757e84c5bbe6d3385fa5732a2df52eded182"
+    },
+    "19056591": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cf467370dd16ca50fc5a259dcdb430a25e163c05d239174438cd35ab74368d99"
+    },
+    "19127064": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "be3da0d9a6bdf2bc35be625a801c239ff49afc1a03b7fceba0a0d6b800a3d7f6"
+    },
+    "19172219": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9434cf53cecca3ba7d2e33aaa88197a4490c3b461e4b10869b145fc1925b275f"
+    },
+    "19198223": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0cc848201886c809b37b528687568c189c43deff1ab2a0bf57d3bbfc1bc676df"
+    },
+    "19281730": {
+      "current": [
+        "s92-bio"
+      ],
+      "previous": [
+        "t05-ubid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b859f694e50b0ac6f841b62e47d8f397d12ba23e5bb6eafbcc61ded7df62049a"
+    },
+    "19871467": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "88781a9cfd6daadbd677b410af43d2c9581bbb81636a8885838a43e7cbf53e32"
+    },
+    "20153705": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8c21afa23604f8cfb3011d49bf13b1d015bbb34d192616cfe867c31518a6ede"
+    },
+    "20210809": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa44f9bd633e63b25c6ebbb0e5412ce3af6079999b75848b576e1a04bb804f7a"
+    },
+    "2026703": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ccf84bf57577620675f338ed19edb727f082bf8a904cbd148e72f15126c2240f"
+    },
+    "20670988": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c54ece28b617fbda09f8ea0630672abdfc0c012d54fc5375057f2b2492a8e79"
+    },
+    "20924560": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fa14963fad215c3fc5fb237b171c69a7ba5e57646938a7ff83e02875d9c7a699"
+    },
+    "21134425": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d160916c6aa1407c1115b38b216a1a0337f23256e49c2cf8c1ae5d7ed4a154b1"
+    },
+    "21611915": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "362d3ef4dfb999ec653576096f44482525b0947bb8d7ff84b2ba7f8ed1c52172"
+    },
+    "21881000": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4003f8162591522174429c3532b246c8ea43fd6175275d1ddc97c8eb1675aa22"
+    },
+    "2224990": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "735d6efd1e0209b6a17a0da7a32f4af36db9662fd876fc924c57438d0228923b"
+    },
+    "23891647": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b4c6588e35fa1990523c8cf269e46b3f8eafee36b2785198bd22285dd1aa172"
+    },
+    "24366282": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [
+        "M09A-0"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c9ef910a9aa5152f0d3afed167ea408ebaba47c0c0bf2c1856fc4309a51854b"
+    },
+    "24372919": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca1868b58363dce77f0e5b2e7747fbeab29e4f0c30bc719e562b4e91640523a4"
+    },
+    "24525615": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "732ceb02315f60519111ce24b9f258077bcae2c6573bae931b113ab8d20d5388"
+    },
+    "24589242": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1a42a94ae6a002ab896d5465bb290e0dfb1b5b4444baae88973cafa9f159bec4"
+    },
+    "24840468": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e4aceccd2f9a6b4e385cdb7f2643b895850d01d562ee0c3c4e96f4aa3dd9f5ec"
+    },
+    "25071417": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s53-me-estr",
+        "s92-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6b07480d1aaa797343c841535b42a4fc5172ca579316921bc8b5692b6306b4aa"
+    },
+    "25604346": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a8992d520b4320864c3af2a04dabb9b2aa95ffee83ecc5c269f030fb0adec701"
+    },
+    "26017381": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s92-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "00969cd1b4f9da00409bb951b04162ba429bdfbe7b241e46f460f2eb66fc9681"
+    },
+    "2603777": {
+      "current": [
+        "s92-bio"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6bf808e59db14566e816f0ffad545173f7bc01762564458a246d88a495e3fed6"
+    },
+    "26270766": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c08aede097edc1e53d2e9493d9d03141583741209869f565c99bb779b522a76"
+    },
+    "26453437": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "396f752d68c2c6f5d96caa4fb268ff62e406a693976a78a2bff8145fc8afb751"
+    },
+    "26761870": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "755f1ce63f5f281f2d63343d398396226c9d5db321d43800efd57ef4318c0ba9"
+    },
+    "2717876": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "abcd93132f0d9e05916882027d0e2c875dfc716076826e5711adcdd3772ce639"
+    },
+    "27208818": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ee5a3916f2072dc4c880b11222e1c02fdd75d359f631124af04770d43c643d1"
+    },
+    "27344345": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "336ec53136f1bab887eedeb7c4199c9ecf138f8254462928a5138623b8378a32"
+    },
+    "27355231": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc356318a16531a6c75701a4d4305231c25358c720e69ae7b5b3a4a01b666dde"
+    },
+    "27470088": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "123d71f3d83ef4d947ad03ebe2589cd2af97d73733566805e4cb4b5f01ef01f4"
+    },
+    "27601419": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c45d7cb8ce7814ce6e3f8b184535f15225e69c95e3fdaf286de0528d5e92d63"
+    },
+    "27689109": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [
+        "t05-vitaa"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce2c4f5f558aac92223cfd7120c72a16939bd9552a2283ce4cfd6b6a030cd49a"
+    },
+    "27755433": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [
+        "s92-bro"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "096924784b83634c88a6835376438a4509d95854018aa424013cb9454095e33c"
+    },
+    "28099337": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c89795dd219a7a0cfddb8316dc0085a6ad261dd9a7d40f01e687aa7630aad121"
+    },
+    "28151917": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ace871a1b35db67b11992e9e0bf2fc472424d0c7fd488e48ebf7e515c47648c"
+    },
+    "28181300": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "412aada87f30dc4691b22da2d5c4173fa578c9c0013b709a512cbf3031214e8e"
+    },
+    "28304112": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "908b29e87293b3392ecd8177f97459b9155873e359ac7b628a52acdf4fd6060a"
+    },
+    "28764284": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [
+        "s88-brom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d859396fd90e22fbdb72d239ca3f7a66bfe823f1e6eb4571a992d5cb25a100f4"
+    },
+    "2896": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8fe7ae7e3b221cd2c78c03a105f05e36d88a652fb4d139195b42b4f2c887b72b"
+    },
+    "29143575": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7bf92064dc263716ba7eb11573cfbc444e5e2b6003e724dfe7d6f45b7c651ea"
+    },
+    "29359669": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f92df13ee397db39ab37ed7901ad0c2fe4eb13aa11852dffd3af2cbe48741385"
+    },
+    "29361736": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "02482986124a77ee12ca72db5f4c4cdc7c52768cd7aedfb7b4646727008570de"
+    },
+    "29408720": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "654e52ef6feaf5d51797f992f4f9e73aae32d7c7ef1959213230f386ec9b7e9a"
+    },
+    "29517825": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3d4f33056a50fa1212204fa79a7d7fd3f5c14413f8e7dcd8f8d5923cff3cbb94"
+    },
+    "29897542": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "836c6608a948904b7d133e3ad99c6c0740754cead0507592fafbe309303d32bc"
+    },
+    "29901807": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "404adc1bfe6e720913b6e2e0b8bd1a46a3dc37e9cca12b1d9d587053be4d1d91"
+    },
+    "29931179": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9bd411d77b0b2150014e192a54e3f145e7473acbe2772000454d7ff108859e3"
+    },
+    "30007250": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9991f4be848e69b8f100420f3288f379b0f42181a621bceb30430cccf5ec79f"
+    },
+    "30332945": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3d398a09f82139609944352636211bcbc632ffa5fa61cb77ba29cfe4f9f29291"
+    },
+    "30581344": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "475973cd0094ec3468545f311c5c6e396ad68aca185d920091f221379799dd37"
+    },
+    "30925371": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f732b5d14206cd6aea8599f190ba67dd500621c8666f255cbe538b7fbaa7e48"
+    },
+    "3107356": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "326dc76891a46ede63a2c54cc7f7f2e656e8cc996f4d2f62f50ea0840c446f48"
+    },
+    "31082549": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c4b93cc453240334d25664c88a58c3e93d66712657dcad26713bc5d2fc8e4c3d"
+    },
+    "31085783": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "548f70fd9e325faf97a361c1770221cb1fd9e440a8dec8e87a986f8a9f0b5aed"
+    },
+    "31574554": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e88dc42da7b2669f6d520cbd3dec229cecc68154a77754e094c9b447bc87fb1f"
+    },
+    "31763219": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1206efda91de9828b4e12d4332d35752a75e1b5436b571060aca9b21dec3678c"
+    },
+    "32332636": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [
+        "t05-vitaa"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "132f2cfca6cc47856e8b47ac9cb661ec9ff88063485c0ff512e5eaf82a374609"
+    },
+    "32570291": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4fd3a6ac4c64785ea042594e88e7726f6c8d3e37ae067c52ab0219c6ac847e54"
+    },
+    "32844171": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4217b765c9fcd9fabf022341bd73341cba4e5cfe890732cf9f3cb2a25d885c8d"
+    },
+    "32898145": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0d8a810c6650ad9660a94ccf5cdd993205859516e343a7a4cd2ca9d20df38f5d"
+    },
+    "33190793": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "58e8a7bd65dc9b5f5e296405c1b6742c20909e8f65d3ce6d9120be34200179a6"
+    },
+    "34094682": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "80826fa1c9d17429b8cc0f414acb7b1560d6e9acc8c92d47b4f18dfe25c6fbb0"
+    },
+    "34803451": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a3c1c02e5a608a68852622fcee63afebe6215041e4f95022710971c2f0a6d7e"
+    },
+    "35039481": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e3f8e0dc49941425919ade4cfe3005e56f444c81597f12c232e2b2338217e76"
+    },
+    "35272139": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2c162097072a5969f0d7bcb9c1bb585088baaece7e433671864bd7f71d3312ca"
+    },
+    "35337626": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "edf8500279ef92f58e3eaf69cca967dc10657a26f1cd609814f1b2e919c5b542"
+    },
+    "35386378": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [
+        "t05-coqb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "02c10315a1d3427657b54ccb0d59ea44c07fb0d5e520ccf212d70b88ec722b69"
+    },
+    "35702130": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c982a5c09655c4564d4a93db324d5f3027314609f87a90def1be0c87c587b52"
+    },
+    "3578745": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57b6d25d6a0a5811304062d9e364fbe2c113149f5f639555e139f0df8730b40b"
+    },
+    "36061169": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s53-me-estr",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7ef246476cf139e065761f9ecc1a11726d64201fc2cc40932bfc54bcf991fdf"
+    },
+    "36086783": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8bad2190069fb0d13a4ec47d0306f5c8311bf0f75220c984776977432a4da09"
+    },
+    "36234901": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2957a5581739ef5a18ba19b4ed007eb806185d20dd18d5007127b282ff8bff40"
+    },
+    "36544851": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [
+        "s88-brom",
+        "s88-escin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9fc0b71480384d6abfd424dcf75b7397eebb31ce60bd9918292d024471d6d2dd"
+    },
+    "36566096": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c6102dfdff9045998fb713c695f3756d5d7b0a96df126c13a8cdca9951220885"
+    },
+    "36618060": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e4663aeb4da44020376981dc61c94ec698d5797d87af969edcd91c43e2addd6"
+    },
+    "36636163": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5211674eecc6e9d7fff324c688caa64ef68eef7679ac25fe485d29219eea48c6"
+    },
+    "36793120": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1516e61dac547a30a6ab97d08115cbb8d144cc3614dc3d64b6f8359b2bd1473"
+    },
+    "36922988": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b2333669abb651d755b8a1c386e090b7c9681ba30a275251704c3baeda2c4d5f"
+    },
+    "37095452": {
+      "current": [
+        "s92-bio"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0608907e25ac04839f324016a654024d9aa438379e6255842cccbbc0db05fcef"
+    },
+    "37109533": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [
+        "s92-bro"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "436cd7ee8eb5812e06af4808575fbdceaef8f1056feb4c16d18e371d5f8e20cb"
+    },
+    "37179311": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1a9adb45e01b8f4247c4b07237a5c2c4dbb7168801789907ed28147d35891cb8"
+    },
+    "37299345": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f80ce8895ad1d222376cbb422f4ec2ee73e1b883903c9168f03684be83173cf"
+    },
+    "37371797": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a84786fb0fbc0e6c5d5a21081f9cd28bcc662bdbe7dfab44a97c60c3c14e654c"
+    },
+    "37529332": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "431a0039fdc341954333d0039ac383e2be6b2d8796bfe1745ee961e5a442d075"
+    },
+    "3761718": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32e78cfb80ef0aa65d24d9bed24e319d789cfa29f16b72a618a446cd7da0f938"
+    },
+    "38044024": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6d828c57ef68bb8963e6111b6bcf2c7b72fab8dc25d6e3427a76983b38880cbe"
+    },
+    "38090449": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b1f69f4d1e60340754bfc2011da77f77a015fe1f0b458a922b7304368a437062"
+    },
+    "3828532": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1520f4d029127deeb3a0dfd7b17f656f022c29f0e172793cd1a4cbaf8a7fd9e0"
+    },
+    "38562319": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31b5fc7696831be543eafa7ba9caa3da8ca92c2dbf6b6f4e4fc3fc8bc7a938d0"
+    },
+    "38710312": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c377484ec064c0f7285e6e0e18791348a4e3f08550fc48c188806455dce154ca"
+    },
+    "38875417": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff95310cd4e7cefe9e59154f09550bf54451d96a402243799f0d53ee2c3b32e9"
+    },
+    "3887552": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d24f2fae4a00a1aa39d583088740db7d4b711353692cc494184df2ea1ea56c57"
+    },
+    "39219832": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e42131fbbbf4effa2e8367c1f5535681ba9ddec6987d515ea1eb4f7cf017acba"
+    },
+    "39452251": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7d576003ddc572af5a3f800ce0790335b7731e396a94aab8cf253a1d7927c48d"
+    },
+    "39584127": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "14004ef63628928f31027826146d39da2016c5c88a4aa789a99a56a5fcd16f9e"
+    },
+    "3958925": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s92-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8bea04f04b9d1db2eef02c9ed2ec18fa41deae0914d180450151ad69d251a86a"
+    },
+    "39675711": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a79a071301550ffafa32983b99ef64cc62c10ed5be6fe4726a42c652db0ccc37"
+    },
+    "39687960": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "534971e7b5c9be8bef76ba8465730a37ab0427f1e6512ea884559e98c9fa01a8"
+    },
+    "40069969": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "240b30ab5566a876df87e2efc412883e14af6e0f7e6526e5fa88fbad33dd1472"
+    },
+    "40095533": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9cb26389f556d0094bdc1a4c289c80cc984a5b85208f1fc1e8f138b2af991cb7"
+    },
+    "40195407": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d146cabfdd91df6836a94ece5926eb403fede769167fb6d7ad7e790894fec472"
+    },
+    "40226462": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d848a1baaaafedb1a2169c04cbb73c41ba803c6f0dc44ab078fa783f7908194f"
+    },
+    "40260785": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [
+        "s88-brom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c4efa4b84d52d47ccf05472eb10e5958b048c65f440676a304eb593b0f4b7222"
+    },
+    "40429784": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "587ad330ce84ede76540e877e67f6f31add558fbcf43597fceac88551b85f01f"
+    },
+    "40522076": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "13ed6a7932357552ca910e39c01fec8eea094a092c98d04a9ade1586a7231038"
+    },
+    "40803821": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8fdaf6dec13b08efe7f6ae6fc4ebbc637da3803b3489f04b73dee76bde207569"
+    },
+    "40822896": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8101a70f9fb881ce74220720bb7727dd6479af0508516a3a638bda3371d43777"
+    },
+    "40827177": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6edd440548405b272e68658f89bd30e2cc738972409492503cf0509689138462"
+    },
+    "40863392": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e9c70cc2a3821c4e16a01a693fd2d091a8e96bedb263f45d8a26a3178301bc4c"
+    },
+    "41128440": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1cd0d9ae8cb97a7918bbfa4da452381b04bf5dfe5afaba8fcf8f790fe7ae0e89"
+    },
+    "41153985": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c5b91007aaff71f3c8b04004795e295f450ecd896cf15a7f3e4343b3e695c1c8"
+    },
+    "41220441": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "22a391b673cbe7679bd50ccb41fe65bf884004581fa60d68ebec574d4e8bffbe"
+    },
+    "41282619": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [
+        "s92-bro"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe13e2255f2858a89cdf347c52aced0a9cc29742152ebf935113d06a65d37097"
+    },
+    "41340299": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c99d5f907812fae7deacb4393bf64a4589076db12a1fccf14730f6583b7d7417"
+    },
+    "41543266": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [
+        "B03B-0-follow",
+        "S01X-2-follow"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "11a90cea4898ff812fc737c35b32dad428171478659ec3303bbf19b533c6f2f6"
+    },
+    "41565302": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6e80ed8f73a124c647f735e3e62aac1f2e3de5f2485dbb6619c4a5357fa8922f"
+    },
+    "41821536": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "293df08c0f3e448ee262823cfd0b6d3e9e908fb78913d59a0771b3b85a8eee60"
+    },
+    "418497": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3f723ad47af3328291022808784efe8cbdc0bdd419cd34cc87732c58ac0df209"
+    },
+    "41909184": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "928768ced9b2edc03899889a76df6a5b16677dfbc2594d68d129421c181168c6"
+    },
+    "41950862": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a68847b11345b397d7397c7d8cecc736a473bb384dfa727817318e7c89bbdd08"
+    },
+    "42278649": {
+      "current": [
+        "s92-bio"
+      ],
+      "previous": [
+        "t05-ubid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c31722cbcc2ea5949261e115bc63d8597bf7a2ad37d8b49291a6898ef7ae96b"
+    },
+    "42290252": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "72ed9e0bca13c0212f55569e4ae3f717e6f9818b523f8f8b7660fa3e622d2154"
+    },
+    "42473278": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [
+        "s88-brom"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5db1dede79ff4665907fd795f44d14834d4c1d1e0d7bca62c404efe3e733ed75"
+    },
+    "42662973": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e4ebbfd08d44e53df8fad4d18df596c4053abf3c00c6366f872250b2e2787ac"
+    },
+    "43119540": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad0dec7cc371ef3eb7839ff4181e8b2e6614b88d8da6a032002379e46a67ac50"
+    },
+    "43143719": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [
+        "s88-brom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a049b8a06a7b74ca525e4255ad4c849ad668a028e4a2b379ed26affcfe62350"
+    },
+    "43194729": {
+      "current": [
+        "t05-broma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "87047b1078700cca858e709ab133027b1f2ab9b2ead9e88791ba3fab52125773"
+    },
+    "4971054": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s92-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a7da7a3338a50ef7480a12f3f213a4956523eb192a4f6cda49361a3439327d7"
+    },
+    "498486": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d37f2fc1c5d57db47a6fe06bd62a2b9b2ad991c97faffc81f820218a3abdf7f4"
+    },
+    "6256612": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "54cd8f2b2c28b1bf08b436231af1a217d302db97d82ab26367857380521cbaf2"
+    },
+    "6511919": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "14656a486284c07c85d03adc9f5217b6c79c96760c2dacf9b5d72916bd0a40f1"
+    },
+    "7265335": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "beca054d56f26744152b7d8470e6d4778d06a000cefcc986a96cf5d76b621a79"
+    },
+    "7598305": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e3b36467fdeb5e33f8852dd0e48396643d22c32fe93d0a1a6468855c4bee17ac"
+    },
+    "7663574": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "786c31708e3b131df46f19ac4dffadf7f991cd2aa5e84fb48caf1c258fabea9a"
+    },
+    "7772517": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "69c322c07a1be91b3cd4d6bd031482708eab82caa87163bb18ad369bc8adc7e0"
+    },
+    "7820433": {
+      "current": [
+        "t05-calb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e5266b5fb7632294c04cdf6d7589e92dfc87f1b735254d47bb3aae62170809e"
+    },
+    "8027500": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5e21e50345753fb627ec8c103b8ad0a7b9cfcdb7e167bd80aaa65de66d105845"
+    },
+    "8125137": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ce9f371bb7558c4036313090903a6b17b40a07f2c156c7c7881cf6819289942"
+    },
+    "8197091": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cf2337753da3880da5fc5f2090b18cc3cbc2ac88eef46d52b6cce92e1c7477a7"
+    },
+    "8263793": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "737124475de56aacb8fb6b9a551ac71f9461a34d087ad9faa56a5c893fb62b1b"
+    },
+    "8391565": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d3ddc468fe9b92412e0047d98520cf37dfe1a1bcc0fc414c96e9977739eda93"
+    },
+    "8539789": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fca2df853721f1b72f2858e4145da193b657f3f68325722e6700c27661d2a340"
+    },
+    "8550780": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s30-methyltestosterone-pk",
+        "s39-andro-oral",
+        "s53-ch-10",
+        "s53-ch-11",
+        "s92-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2fe9552e73a6cd48f101b2a06b5af2ad44ead05152e40ed599553698df9b1157"
+    },
+    "8639473": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d6d0bd65db83c65448f35ed32e4aac5cc040471d70f985f4866a54f3581aa97d"
+    },
+    "8914118": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "602fdc3046e8ff3b8c15a5d2ef5d6a1ba19d2e872f7c6d162dbf357dac076606"
+    },
+    "9252520": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1935dcd37aef12ba3e3cea526b8df46dc2eaf8d0a749a6b4980355eead70c44a"
+    },
+    "9269639": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1770f620761f33e596a5af86d400ca29ac1541b12d3e7dd0466df1d05e02d2c5"
+    },
+    "9298178": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ace82dfdb11645ee8493c4da1582fb515181e7eb5bb2c1129bfc02a9f9490532"
+    },
+    "9385494": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s30-methyltestosterone-pk",
+        "s92-meth",
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e122de252a32e23895718e9a957a4cbe1161e8da2ab91b08e3db13427d739214"
+    },
+    "9418709": {
+      "current": [
+        "t05-mthb"
+      ],
+      "previous": [
+        "s39-andro-challenge-redo",
+        "s39-andro-oral",
+        "s92-meth"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "66a95e1353d96597fee6385e46b7f7ee216a6a0089906488c15c13932740d848"
+    },
+    "9621803": {
+      "current": [
+        "s92-bio"
+      ],
+      "previous": [
+        "s18-ubidecarenone",
+        "t05-coqa",
+        "t05-ubid",
+        "t05-war"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "510d412753fc2f3ff7e974beda97125c6112e530d6379145495e56fa01adb498"
+    },
+    "9685364": {
+      "current": [
+        "t05-vitab"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "128f3b7a069aea494068d5bc6791ee5e84a03a3c6ff37988835dddeedf681be9"
+    },
+    "9828002": {
+      "current": [
+        "t05-bromb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a52672719bd319aa0265c51b304518e46ff46a54179f1b434f420bcf00890b78"
+    }
+  }
+}

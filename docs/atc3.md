@@ -3105,3 +3105,14 @@ python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t03b.json" "$d/t03b-s
 [3899678](https://pubmed.ncbi.nlm.nih.gov/3899678/) 分開記錄 smectite 與 diazepam、phenylbutazone。前者峰值降至對照的 91%，達峰時間延長的百分比定義待查，未核礦物型態。[7066165](https://pubmed.ncbi.nlm.nih.gov/7066165/) 分開 activated dimethicone 與制酸複方。[34854403](https://pubmed.ncbi.nlm.nih.gov/34854403/) 的兩個加藥臂共用 methylcobalamin 組，不能將分母加總。
 
 [進度](architecture/atc3/progress-114-t05b.json)從 329 到 330 席有至少一位，至少三位維持 305/459（66.45%），其中 194 席原欄位相符，距 414 差 109。436 名稱中 309 有至少一位，284 有至少三位，另列高風險 10/10。[154 席待查](architecture/atc3/triage-114-t05b.json)中 12 席差一位、13 席差兩位、129 席差三位。[台灣品項](architecture/atc3/product-114-t05b-review.json)仍有 44 席三項核對，排除未決後 38 席。[跨批](architecture/atc3/sweep-114-t05b.json)3,271 頁共 46,624 筆，31,154 篇中 227 篇版本差異維持隔離。[新增 15 筆線索](architecture/atc3/reading-changes-t05b.json)待分流。[出版狀態](architecture/atc3/t05b-status.json)1,219 篇收件未直接命中警示，[1,300 對](architecture/audits/ddi-20270101-actions-t05b.json)中保留 61 組訊號及九組終點。用 `python scripts/atc3_product_evidence.py study-delta --batch t05b` 查差異。
+
+## t06
+
+[十篇、15 筆候選](architecture/atc3/t06-assays.json)用已核對的藥證名稱，比對本輪目標成分。僅將完整吻合的夥伴詞另列在 `alias_review.check_formulation`。不移除鹽型、數字或原候選。其餘 13 筆保留於 `other_leads`。兩組都保留隔離理由且不計分。
+
+[19281730](https://pubmed.ncbi.nlm.nih.gov/19281730/) 比較兩種膠囊，[42278649](https://pubmed.ncbi.nlm.nih.gov/42278649/) 依序比較傳統製劑與特殊醫療用途食品。Ubidecarenone 和 CoQ10 在這兩篇均不構成獨立用藥。[40827177](https://pubmed.ncbi.nlm.nih.gov/40827177/) 同時加入三個成分，不能將差異歸因到其中之一。[逐項核讀](architecture/atc3/t06-screen.json)含十二個差一位的名稱，22 篇中 20 篇有判讀，30809820 缺摘要，15481 仍隔離。[九個名稱可沿用舊筆記，三個須重查](architecture/atc3/t06-carry.json)。無新增計分。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-t03b.json" "$d/sweep-114-t05b.json" "$d/reading-changes-t05b.json" .cache/atc3 --assay-roles "$d/t06-plan-preflight.json" --viability-markers --progress "$d/progress-114-t03b.json" "$d/progress-114-t05b.json" --split-aliases
+```
