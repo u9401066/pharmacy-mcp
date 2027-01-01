@@ -1893,3 +1893,23 @@ python scripts/atc3_reading_batch.py "$d/sweep-114-s49b.json" "$d/sweep-114-s51b
 ```
 
 需有本機 PubMed Search MCP 收件。只用同批次的出版檢查與閱讀筆記。核讀時保留 [31420703](https://pubmed.ncbi.nlm.nih.gov/31420703/) 的單藥組序號矛盾、[7741369](https://pubmed.ncbi.nlm.nih.gov/7741369/) 的單位問題與 [16257818](https://pubmed.ncbi.nlm.nih.gov/16257818/) 的事後分析來源，不能從試驗准入條件、相同背景用藥或複用樣本增加夥伴。
+
+## s52b
+
+2027-01-01。[固定 459 席](architecture/atc3/progress-114-s52b.json)中，至少一位夥伴從 294 增至 295，至少三位從 273 增至 277（60.35%），距 414 差 137。欄位一致且有三位從 176 增至 180。436 個名稱中有三位從 252 增至 256，另列高風險仍為 10/10。此處計直接人體研究夥伴，包含未見顯著改變及有雙單藥對照的聯合反應，不能解讀為已確認的臨床交互作用數。
+
+| 藥對與原始研究 | 觀察與限制 |
+|---|---|
+| hydroxyurea、[arginine](https://pubmed.ncbi.nlm.nih.gov/12902916/) | 同一批穩定期患者合用兩小時內血清 NOx 均升，單用四升一降。無法據此指定 NOS 機制。與 didanosine 的五篇研究仍列未解。 |
+| cinnarizine、[betahistine](https://pubmed.ncbi.nlm.nih.gov/31420703/) | 每次各 25 與 8 mg，一週眩暈評分較低。摘要兩處單藥組序號矛盾，保留具名組間結果，待查原表。 |
+| cinnarizine、[domperidone](https://pubmed.ncbi.nlm.nih.gov/3495259/) | 各 40 和 30 mg，25 名志願者的眼震刺激試驗。不能外推暈車療效。 |
+| cinnarizine、[dimenhydrinate](https://pubmed.ncbi.nlm.nih.gov/21401214/) | 各 20 和 40 mg，四週平均眩暈分數變化 −1.44，單用分別 −1.04 和 −1.06。177 人可評估療效。 |
+| cinnarizine、[histamine](https://pubmed.ncbi.nlm.nih.gov/3236940/) | 單次口服 75 mg，皮內刺激風疹塊面積未見顯著減少。不能視為等效。 |
+| megestrol acetate、[tamoxifen](https://pubmed.ncbi.nlm.nih.gov/6434315/) | 六名先有反應者加藥後 TRH 刺激下泌乳激素過度反應消失。基礎值未變。 |
+| megestrol acetate、[thyrotropin-releasing hormone](https://pubmed.ncbi.nlm.nih.gov/6363095/) | 18 名停經後乳癌患者，基礎與刺激後泌乳激素均升，缺基礎校正差值。不能據此判斷腫瘤療效。 |
+
+以 `query_pharmacy` 傳入 `{"intent":"interaction","query":"cinnarizine","context":{"partner":"betahistine"}}`。七對雙向共 14 次查詢各回一篇。三個合用與兩個等量單藥比較的試驗回傳 `partial`、`joint_response`、每次劑量 `matched_monotherapy_mg`。不指派受影響成分，無法由組間差異推定協同。另查 hydroxyurea 配 didanosine 為 `unresolved`，betahistine 配 clozapine 為 `unknown`。
+
+[七篇增量](architecture/audits/ddi-20270101-s52b.json)共 1,141 對、1,060 篇，[出版檢查](architecture/atc3/s52b-status.json)均有收件。[仿單與途徑](architecture/atc3/product-114-s52b-review.json)可用 `python scripts/atc3_product_evidence.py lookup AC47232100` 回看。第 7 節稱無已知之交互作用，與人體研究分列，不能保證安全。AC34727100 和 AB016731G0 入口無內容。BC23135100 的骨髓抑制警語未指明這三個配對。
+
+[閱讀差異](architecture/atc3/reading-changes-s52b.json)新增 3 筆、移出 123 筆、維持 1,458 筆。[182 席待查](architecture/atc3/triage-114-s52b.json)中 24 席須讀摘要、5 席須取摘要、136 席須核名與擴充夥伴、17 席須另查來源。

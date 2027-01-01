@@ -216,7 +216,18 @@ class SilodosinSafety(StrictRecord):
         return self
 
 
+# Per administration in the combination and each component control.
+MATCHED_MONOTHERAPY_MG = {
+    "31420703": {"betahistine": 8, "cinnarizine": 25},
+    "3495259": {"cinnarizine": 40, "domperidone": 30},
+    "21401214": {"cinnarizine": 20, "dimenhydrinate": 40},
+}
+
+
 class Finding(StrictRecord):
+    matched_monotherapy_mg: (
+        dict[Text, Annotated[int, Field(strict=True, gt=0)]] | None
+    ) = None
     silodosin_safety: SilodosinSafety | None = None
     statin_time_course: StatinTimeCourse | None = None
     psychomotor_context: PsychomotorContext | None = None
@@ -687,6 +698,17 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                matched = MATCHED_MONOTHERAPY_MG.get(f.pmid)
+                if f.matched_monotherapy_mg != matched or (
+                    matched
+                    and (
+                        set(decision.pair) != set(matched)
+                        or f.design != "randomized_trial"
+                        or f.relation != "primary_source"
+                        or f.pathways
+                    )
+                ):
+                    raise ValueError("Unbound matched monotherapy controls")
                 if (f.silodosin_safety or f.pmid == "38041752") and (
                     not f.silodosin_safety
                     or f.pmid != "38041752"
@@ -778,7 +800,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             study = d.findings[0]
             roles: Record = (
                 {"joint_response": True}
-                if study.silodosin_safety
+                if study.matched_monotherapy_mg
+                or study.silodosin_safety
                 or study.psychomotor_context
                 or study.design == "randomized_add_on"
                 else {"coadministered": d.pair[0], "affected": d.pair[1]}
@@ -791,7 +814,9 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     "label": None,
                     "sections": [],
                     "type": study.design,
-                    "mechanism": "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
+                    "mechanism": "Combination compared with both matched monotherapies. No interaction contrast, causal direction or synergy established."
+                    if study.matched_monotherapy_mg
+                    else "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
                     if study.design == "randomized_add_on"
                     else "Secondary safety outcomes by study arm. No causal role, effect modification or equivalence established."
                     if study.silodosin_safety

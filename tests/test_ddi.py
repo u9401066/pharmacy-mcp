@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s51b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s52b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1134 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1141 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3670,3 +3670,44 @@ def test_s50_three_doses_do_not_triple_the_population_or_import_retraction():
             )
     assert lookup("betahistine", partner="clozapine")["resolution"] == "unknown"
     assert set(lookup("betahistine", partner="olanzapine")["research"]) == {"26839321"}
+
+
+@pytest.mark.asyncio
+async def test_s52_matched_controls_retain_study_roles_in_both_directions():
+    h = PharmacyHarness()
+    for pid, partner, dose, other in (
+        ("31420703", "betahistine", 25, 8),
+        ("3495259", "domperidone", 40, 30),
+        ("21401214", "dimenhydrinate", 20, 40),
+    ):
+        for a, b in (("cinnarizine", partner), (partner, "cinnarizine")):
+            r = await h.query(a, intent="interaction", context={"partner": b})
+            (claim,) = r.data["provider_results"]["ddi-evidence"]["claims"]
+            assert r.status == "partial" and any("等量單藥" in w for w in r.warnings)
+            assert (
+                claim["joint_response"]
+                and not {"affected", "coadministered"} & claim.keys()
+            )
+            (study,) = claim["studies"]
+            assert study["pmid"] == pid
+            assert study["matched_monotherapy_mg"] == {
+                "cinnarizine": dose,
+                partner: other,
+            }
+    for field, value in [
+        ("matched_monotherapy_mg", None),
+        ("matched_monotherapy_mg", {"betahistine": 8}),
+        ("matched_monotherapy_mg", {"betahistine": 8, "cinnarizine": 40}),
+        ("pathways", ["CYP3A4"]),
+        ("design", "human_pd"),
+    ]:
+        raw = json.loads(read_batch("ddi_batches/20270101-s52b.json"))
+        finding = next(
+            f
+            for d in raw["decisions"]
+            for f in d["findings"]
+            if f["pmid"] == "31420703"
+        )
+        finding[field] = value
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(raw)

@@ -1173,6 +1173,15 @@ class DDIEvidenceProvider:
             for claim in data["claims"]
             for study in claim.get("studies", [])
         )
+        matched_controls = any(
+            study.get("matched_monotherapy_mg")
+            for claim in data["claims"]
+            for study in claim.get("studies", [])
+        )
+        if matched_controls:
+            warnings.append(
+                "合用與兩項等量單藥對照只支持聯合反應，未確立交互作用、協同作用、因果方向或安全性。"
+            )
         if has_add_on:
             warnings.append(
                 "randomized_add_on 僅比較加藥後的聯合療效，不能據此判定藥物交互作用、協同作用、因果方向或安全性。"
@@ -1195,6 +1204,7 @@ class DDIEvidenceProvider:
             or "30571543" in data["research"]
             or data["counts"].get("trial_reviews")
             or has_add_on
+            or matched_controls
             or data["open_questions"]
             or data["registry_signals"]
             or data["resolution"]

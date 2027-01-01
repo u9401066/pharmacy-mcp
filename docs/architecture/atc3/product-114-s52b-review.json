@@ -1,0 +1,112 @@
+{
+  "index_sha256": "b48524ecb4d533cac360ca49627ffbe9de4c2cb46b255982df66d04be1634e09",
+  "prior_sha256": "359e57859a37b171a87c4704250ab49af356119bb9fc207435ea1d5cb4a3f7d8",
+  "seats": {
+    "L01X-1": {
+      "route": "oral",
+      "next_step": "第 7 節的骨髓抑制警語未指定這三個配對。另有 didanosine 未解訊號。追 HIV 研究的共同用藥、毒性分母和 arginine 研究給藥途徑。",
+      "pairs": {}
+    },
+    "N07C-1": {
+      "route": "oral",
+      "next_step": "第 7 節稱無已知之交互作用，未列研究藥對。保留與研究間的資訊差距，追仿單版次及眩暈試驗原表。不可將試驗 8 mg 當作本品 24 mg。",
+      "pairs": {}
+    },
+    "N07C-3": {
+      "route": "oral",
+      "next_step": "仿單入口未提供內容。依原證號另查版次和核准文件。合用劑量各異，無法推定產品適用性。",
+      "pairs": {}
+    },
+    "L02A-1": {
+      "route": "oral",
+      "next_step": "仿單入口未提供內容，追原證號核准文件。口服懸液不可直接移用到本錠劑。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "L01X-1": {
+      "code": "BC23135100",
+      "source_sha256s": [
+        "e0096c430cd3e876ec44d6672d5f5fcf2d03d044f90b89f85178e821d3bee496"
+      ],
+      "studies": {
+        "11707669": {
+          "route": "unknown",
+          "basis": "摘要未交代 hydroxyurea 途徑，歷史對照不可當成同時期比較。"
+        },
+        "11322264": {
+          "route": "unknown",
+          "basis": "五組研究未確認 hydroxyurea 途徑，骨髓毒性分母待查。"
+        },
+        "12902916": {
+          "route": "unknown",
+          "basis": "只有四小時追蹤及血清 NOx 結果，未確認 hydroxyurea 途徑。"
+        }
+      }
+    },
+    "N07C-1": {
+      "code": "AC47232100",
+      "source_sha256s": [
+        "9146f8daa4cde641f828f52ae5a3d84445f6dc8065a2cb710e3c8f28520f6703"
+      ],
+      "studies": {
+        "37920833": {
+          "route": "oral",
+          "basis": "健康志願者單次口服三個劑量，依原研究限用於暴露量比較。"
+        },
+        "26839321": {
+          "route": "unknown",
+          "basis": "健康女性增重試驗未核實 betahistine 途徑。"
+        },
+        "31420703": {
+          "route": "unknown",
+          "basis": "三盲試驗列 8 mg 錠劑，未獨立確認途徑或鹽型。"
+        }
+      }
+    },
+    "N07C-3": {
+      "code": "AB016731G0",
+      "source_sha256s": [
+        "fa837356fda2bcf9101bab86465a958c91d6e6a8d5381cad6ffb2335b56dd6cb"
+      ],
+      "studies": {
+        "3236940": {
+          "route": "oral",
+          "basis": "摘要列單次口服 75 mg，皮內施打的是 histamine。"
+        },
+        "3495259": {
+          "route": "unknown",
+          "basis": "旋轉與擺盪試驗列給藥後時間，未核實途徑。"
+        },
+        "21401214": {
+          "route": "unknown",
+          "basis": "固定複方與單用每天三次，未明列 cinnarizine 途徑。"
+        },
+        "31420703": {
+          "route": "unknown",
+          "basis": "三盲試驗列 25 mg 錠劑，未獨立確認途徑。"
+        }
+      }
+    },
+    "L02A-1": {
+      "code": "AC34727100",
+      "source_sha256s": [
+        "38f3e10d1fa7d64cca41259a56a8dacbc21bb193caca9691e34072cd5e374fb4"
+      ],
+      "studies": {
+        "9371353": {
+          "route": "oral",
+          "basis": "摘要列 megestrol acetate 40 mg/mL 水性懸液口服，劑型與本品不同。"
+        },
+        "6363095": {
+          "route": "oral",
+          "basis": "交叉試驗列每日口服三種劑量，未見 TRH 劑量。"
+        },
+        "6434315": {
+          "route": "unknown",
+          "basis": "依序給藥六週各一期，未明列 megestrol acetate 途徑。"
+        }
+      }
+    }
+  }
+}

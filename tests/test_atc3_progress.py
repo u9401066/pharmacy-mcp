@@ -218,6 +218,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s49", ("s49b",), 66, 3),
         ("s50", ("s50b",), 66, 2),
         ("s51", ("s51b",), 48, 2),
+        ("s52", ("s52b",), 26, 7),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1958,6 +1959,41 @@ def test_s51_multiple_reports_are_counted_independently_of_disputed_signals():
             history(
                 Path(cache),
                 ROOT / "sweep-114-s51b.json",
+                [ROOT / "s50index-receipts.json"],
+            )
+            == status
+        )
+
+
+def test_s52_direct_studies_do_not_release_disputes_or_count_each_arm():
+    patch = READ(ROOT / "progress-114-s52b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 295, "at_least_3": 277}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 180
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 256
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    hu = patch["evidence"]["HYDROXYUREA"]
+    assert "didanosine" in hu["held"] and "didanosine" not in hu["after"]
+    assert hu["after"]["arginine"] == ["12902916"]
+    assert patch["evidence"]["BETAHISTINE"]["after"]["cinnarizine"] == ["31420703"]
+    assert len(patch["evidence"]["CINNARIZINE"]["after"]) == 4
+    assert len(patch["evidence"]["MEGESTROL ACETATE"]["after"]) == 3
+    data = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s52b.json")
+    assert set(data["papers"]) <= READ(ROOT / "s52-access.json")["studies"].keys()
+    status = READ(ROOT / "s52b-status.json")
+    assert status["graph"] == {
+        "total": 1060,
+        "seen": 1060,
+        "missing": [],
+        "flagged": [],
+    }
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        history = runpy.run_path(str(REPO / "scripts/atc3_publication_status.py"))[
+            "history"
+        ]
+        assert (
+            history(
+                Path(cache),
+                ROOT / "sweep-114-s52b.json",
                 [ROOT / "s50index-receipts.json"],
             )
             == status

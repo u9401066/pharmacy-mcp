@@ -2433,3 +2433,20 @@ def test_s51_product_route_and_no_transfer_of_class_warning():
     assert {
         i["name"] for i in changes if i["after"] == "held" and i["pmid"] == "34480075"
     } == {"TRICHLORMETHIAZIDE", "TOLVAPTAN"}
+
+
+def test_s52_dose_form_and_challenge_routes_stay_separate():
+    _, index, _ = M["locations"]("s52b")
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(folder), "s52b") == M["read"](index)
+    data = M["lookup"]("AB016731G0")
+    assert not data["pairs"] and not data["clinical_transfer"]
+    studies = data["route_screen"]["studies"]
+    assert studies["3236940"]["status"] == "same_route"
+    assert studies["31420703"]["status"] == "unknown"
+    delta = M["study_delta"]("s52b")
+    assert len(delta["changes"]) == 10
+    assert {r["name"] for r in delta["changes"] if r["pmid"] == "3495259"} == {
+        "CINNARIZINE",
+        "DOMPERIDONE",
+    }

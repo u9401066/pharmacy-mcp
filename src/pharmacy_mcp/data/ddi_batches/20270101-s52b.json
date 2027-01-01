@@ -1,0 +1,524 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s52b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s52-hu-arg": {
+      "query": "(hydroxyurea[tiab] OR hydroxycarbamide[tiab]) AND (arginine[tiab]) AND (nitric-oxide[tiab] OR nitric-oxide-metabolites[tiab] OR nitrate[tiab] OR nitrite[tiab] OR sickle[tiab] OR NOx[tiab] OR NO-synthase[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "33476407",
+        "12902916",
+        "19657070",
+        "31717530",
+        "10600405",
+        "19215288",
+        "34009196",
+        "7945311",
+        "33624556",
+        "7508690",
+        "42549972",
+        "39615166",
+        "34440315",
+        "9870795",
+        "30232144",
+        "14764535",
+        "32401830",
+        "29548623",
+        "20089363",
+        "15006555",
+        "17178670",
+        "24677033",
+        "23102772",
+        "20937216",
+        "11168991",
+        "37066337",
+        "37439373",
+        "39650271",
+        "15279758",
+        "30853991"
+      ],
+      "total": 38,
+      "warnings": []
+    },
+    "s52-cin-bet": {
+      "query": "(cinnarizine[tiab]) AND (betahistine[tiab]) AND (monotherapies[tiab] OR monotherapy[tiab] OR placebo[tiab] OR combination[tiab] OR double-blind[tiab] OR triple-blind[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "19300572",
+        "17235475",
+        "31420703",
+        "18616089",
+        "12708605",
+        "31932873",
+        "31932872",
+        "3780284",
+        "18211117",
+        "14763223",
+        "18616088",
+        "31571128",
+        "17532678",
+        "22506537"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s52-cin-ant": {
+      "query": "(cinnarizine[tiab]) AND (ethanol[tiab] OR alcohol[tiab] OR caffeine[tiab] OR ketoconazole[tiab] OR metoclopramide[tiab] OR domperidone[tiab]) AND (combined[tiab] OR interaction*[tiab] OR oral[tiab] OR absorption[tiab] OR psychomotor[tiab] OR blood[tiab] OR plasma[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "40957616",
+        "30121247",
+        "41218730",
+        "27040196",
+        "25070886",
+        "26832133",
+        "30241425",
+        "27341490",
+        "17899334",
+        "33230602",
+        "36758882",
+        "25905624",
+        "25444841",
+        "7597368",
+        "28478159",
+        "7976817",
+        "2554117",
+        "3495259",
+        "9026194",
+        "25786363",
+        "7142341",
+        "41546579",
+        "1958394",
+        "39021780"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s52-cin-dim": {
+      "query": "(cinnarizine[tiab]) AND (dimenhydrinate[tiab]) AND (monotherapy[tiab] OR monotherapies[tiab] OR single-agents[tiab] OR alone[tiab] OR active-controls[tiab] OR placebo-controlled[tiab] OR dose-response[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "11565623",
+        "21307816",
+        "34025547",
+        "21401214",
+        "24346808",
+        "10753423",
+        "17379049",
+        "15262457",
+        "24919385"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s52-cin-all": {
+      "query": "(cinnarizine[tiab]) AND (histamine-induced[tiab] OR wheal[tiab] OR flare[tiab] OR histamine-challenge[tiab] OR histamine[tiab] OR skin-test[tiab]) AND (volunteers[tiab] OR patients[tiab] OR trial[tiab] OR subjects[tiab] OR oral[tiab] OR placebo[tiab] OR human[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "31571128",
+        "19300572",
+        "7976817",
+        "24905294",
+        "6480953",
+        "23409520",
+        "810675",
+        "934545",
+        "3236940",
+        "242287",
+        "3577293"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s52-ma-tam": {
+      "query": "(megestrol-acetate[tiab]) AND (tamoxifen[tiab]) AND (prolactin[tiab] OR combined[tiab] OR combination[tiab] OR cross-over[tiab] OR hormonal-response[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "23569364",
+        "3935869",
+        "28118722",
+        "3665114",
+        "2065267",
+        "9741783",
+        "26390319",
+        "9376181",
+        "24456823",
+        "9215817",
+        "3026052",
+        "8831729",
+        "19500671",
+        "7749154",
+        "8943670",
+        "6434315",
+        "3311923",
+        "8683230",
+        "8280654",
+        "2259927",
+        "3432093",
+        "9740079",
+        "3119199",
+        "10362335",
+        "6443575",
+        "38090495",
+        "40723204",
+        "7970503",
+        "9308787"
+      ],
+      "total": 29,
+      "warnings": []
+    },
+    "s52-ma-trh": {
+      "query": "(megestrol-acetate[tiab]) AND (TRH[tiab] OR prolactin[tiab] OR thyrotropin-releasing[tiab] OR thyrotrophin-releasing[tiab]) AND (breast-cancer[tiab] OR postmenopausal[tiab] OR patients[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "62759",
+        "16257818",
+        "2987601",
+        "6363095",
+        "41113060",
+        "6434315",
+        "3432093"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "12902916": {
+      "pmid": "12902916",
+      "title": "Hydroxyurea and arginine therapy: impact on nitric oxide production in sickle cell disease.",
+      "year": "2003",
+      "doi": "10.1097/00043426-200308000-00008",
+      "abstract_sha256": "b806203708b5b191cb4ba63ff1bb37fda5e230fcb9366d978a65760703e602f6"
+    },
+    "31420703": {
+      "pmid": "31420703",
+      "title": "Cinnarizine/betahistine combination vs. the respective monotherapies in acute peripheral vertigo: a randomized triple-blind placebo-controlled trial.",
+      "year": "2019",
+      "doi": "10.1007/s00228-019-02741-x",
+      "abstract_sha256": "30dc948c4d0f05760ae8ea38b715676cf6d944ff7c97a92f38a7fc00d0c46784"
+    },
+    "3495259": {
+      "pmid": "3495259",
+      "title": "The combined effect of cinnarizine and domperidone on vestibular susceptibility.",
+      "year": "1987",
+      "doi": null,
+      "abstract_sha256": "a954980c1f542348baaf2aa656248b85c96feac6640bee80a51cdec2ea0b1b6b"
+    },
+    "21401214": {
+      "pmid": "21401214",
+      "title": "Comparison of cinnarizine/dimenhydrinate fixed combination with the respective monotherapies for vertigo of various origins: a randomized, double-blind, active-controlled, multicentre study.",
+      "year": "2011",
+      "doi": "10.2165/11588920-000000000-00000",
+      "abstract_sha256": "b84dfbb9f2154e3cafdb6337e3ade7eef576ed8119efd8f6e3675b89ff896de0"
+    },
+    "3236940": {
+      "pmid": "3236940",
+      "title": "Lack of antihistamine properties of single dose cinnarizine in man.",
+      "year": "1988",
+      "doi": null,
+      "abstract_sha256": "440f8f49b9005015c83ddbc0bc57fbcf00dc43d514506366dba3375e9fc273db"
+    },
+    "6434315": {
+      "pmid": "6434315",
+      "title": "Endocrine effects of the combination of megestrol acetate and tamoxifen in the treatment of metastatic breast cancer.",
+      "year": "1984",
+      "doi": "10.1016/0277-5379(84)90121-4",
+      "abstract_sha256": "f71af17a181a35c8a74cfa108525664b585471ee6fec7ff9e5dd72383632284c"
+    },
+    "6363095": {
+      "pmid": "6363095",
+      "title": "Treatment of metastatic breast cancer patients with different dosages of megestrol acetate; dose relations, metabolic and endocrine effects.",
+      "year": "1984",
+      "doi": "10.1016/0277-5379(84)90031-2",
+      "abstract_sha256": "101b877200062a7a3430c4062a380d52825eb1573c45e68ed7d75243a673599b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "arginine",
+        "hydroxyurea"
+      ],
+      "searches": [
+        "s52-hu-arg"
+      ],
+      "findings": [
+        {
+          "pmid": "12902916",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum NOx response to hydroxyurea with and without arginine",
+          "direction": "reported",
+          "observation": "穩定期鐮刀型紅血球疾病，同一組患者接受 hydroxyurea 單用與合用 arginine，追蹤四小時。合用後兩小時內每人血清 NOx 皆顯著上升。單用時四人升、一人降，後者變化 −23.3 µmol/L。未報組間差值，不代表已證實 NOS 機制。",
+          "pathways": [],
+          "measurements": {
+            "follow_up_h": 4.0,
+            "combined_rise_within_h": 2.0,
+            "alone_rise_n": 4.0,
+            "alone_fall_n": 1.0,
+            "alone_fall_change_umol_l": -23.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "betahistine",
+        "cinnarizine"
+      ],
+      "searches": [
+        "s52-cin-bet"
+      ],
+      "findings": [
+        {
+          "matched_monotherapy_mg": {
+            "betahistine": 8,
+            "cinnarizine": 25
+          },
+          "pmid": "31420703",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "week one VAS, MVS and MCSS in acute peripheral vertigo",
+          "direction": "decreased",
+          "observation": "急性周邊眩暈隨機三盲試驗，162 人均分三組，每日三次一週。合用組三項評分均低於各自等量單用加安慰劑組。組間 VAS P＝0.001、MVS 與 MCSS 各 P＝0.0001。摘要前後單藥組序號相反，僅按成分辨認，待核 IRCT20130710013947N9，勿據此推論協同或安全。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 162.0,
+            "arm_n": 54.0,
+            "doses_daily": 3.0,
+            "weeks": 1.0,
+            "vas_between_groups_p": 0.001,
+            "mvs_between_groups_p": 0.0001,
+            "mcss_between_groups_p": 0.0001
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cinnarizine",
+        "domperidone"
+      ],
+      "searches": [
+        "s52-cin-ant"
+      ],
+      "findings": [
+        {
+          "matched_monotherapy_mg": {
+            "cinnarizine": 40,
+            "domperidone": 30
+          },
+          "pmid": "3495259",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "labyrinth suppression during rotation chair and parallel swing stimulation",
+          "direction": "increased",
+          "observation": "25 名志願者隨機接受四方案，間隔一週。旋轉椅及擺盪刺激下記錄眼震持續時間與幅度。合用組較安慰劑與兩個各自等量單用組抑制較強、較快且較久。未分列每一時點效應，不推定暈車療效。",
+          "pathways": [],
+          "measurements": {
+            "volunteers": 25.0,
+            "regimens": 4.0,
+            "interval_weeks": 1.0,
+            "first_sample_min": 15.0,
+            "last_sample_h": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cinnarizine",
+        "dimenhydrinate"
+      ],
+      "searches": [
+        "s52-cin-dim"
+      ],
+      "findings": [
+        {
+          "matched_monotherapy_mg": {
+            "cinnarizine": 20,
+            "dimenhydrinate": 40
+          },
+          "pmid": "21401214",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "four week change in mean vertigo score",
+          "direction": "decreased",
+          "observation": "多中心隨機雙盲試驗，182 人中 177 人可評估療效。每日三次四週，眩暈平均分數變化為固定合用 −1.44±0.56、等量單用 cinnarizine −1.04±0.53 或 dimenhydrinate −1.06±0.56。合用對兩單用比較各 P＝0.0001。9 人有 15 件不良事件，不代表安全等同。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 182.0,
+            "evaluable_n": 177.0,
+            "weeks": 4.0,
+            "doses_daily": 3.0,
+            "combined_change": -1.44,
+            "combined_sd": 0.56,
+            "cinnarizine_change": -1.04,
+            "cinnarizine_sd": 0.53,
+            "dimenhydrinate_change": -1.06,
+            "dimenhydrinate_sd": 0.56,
+            "each_comparison_p": 0.0001,
+            "ae_n": 15.0,
+            "participants_with_ae": 9.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cinnarizine",
+        "histamine"
+      ],
+      "searches": [
+        "s52-cin-all"
+      ],
+      "findings": [
+        {
+          "pmid": "3236940",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "intradermal histamine wheal area",
+          "direction": "no_significant_change",
+          "observation": "健康人兩組各五名，盲法隨機給藥或安慰劑。單次口服 cinnarizine 75 mg，給藥前後以前臂皮內 histamine 5 µg 誘發風疹塊，各時點面積未見顯著減少。另一組 diphenhydramine 的抑制不可移用。",
+          "pathways": [],
+          "measurements": {
+            "groups": 2.0,
+            "group_n": 5.0,
+            "cinnarizine_oral_mg": 75.0,
+            "histamine_intradermal_ug": 5.0,
+            "saline_ml": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tamoxifen",
+        "megestrol acetate"
+      ],
+      "searches": [
+        "s52-ma-tam"
+      ],
+      "findings": [
+        {
+          "pmid": "6434315",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "exaggerated TRH-stimulated prolactin response during megestrol acetate treatment",
+          "direction": "decreased",
+          "observation": "六名停經後轉移性乳癌患者使用 megestrol acetate 六週有反應，再加 tamoxifen 六週。TRH 刺激下的泌乳激素過度反應消失，基礎值未受影響。固定順序且只納入先前有反應者，無法證明抗腫瘤獲益。",
+          "pathways": [],
+          "measurements": {
+            "responders": 6.0,
+            "initial_weeks": 6.0,
+            "combined_weeks": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "megestrol acetate",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s52-ma-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "6363095",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "TRH-stimulated plasma prolactin concentration",
+          "direction": "increased",
+          "observation": "18 名停經後乳癌患者隨機六組交叉，三期各六週，每日口服 megestrol acetate 90、180 或 270 mg。TRH 刺激後及基礎泌乳激素皆顯著上升。摘要未列基礎校正後增幅，不能推定 TRH 敏感性或腫瘤反應。",
+          "pathways": [],
+          "measurements": {
+            "patients": 18.0,
+            "groups": 6.0,
+            "periods": 3.0,
+            "period_weeks": 6.0,
+            "daily_low_mg": 90.0,
+            "daily_middle_mg": 180.0,
+            "daily_high_mg": 270.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "arginine",
+        "hydroxyurea"
+      ],
+      "pmid": "12902916",
+      "endpoint": "serum NOx response to hydroxyurea with and without arginine",
+      "locator": "abstract",
+      "source_sha256": "b806203708b5b191cb4ba63ff1bb37fda5e230fcb9366d978a65760703e602f6",
+      "index_drug": "hydroxyurea",
+      "measured_entity": "physiologic_response",
+      "population": "穩定期鐮刀型紅血球疾病患者，同一組人分別接受單用與合用",
+      "limits": "血清 NOx 反應不等於呼出 NO 或臨床療效。未核劑量、序列、給藥途徑和洗除期。"
+    },
+    {
+      "pair": [
+        "cinnarizine",
+        "histamine"
+      ],
+      "pmid": "3236940",
+      "endpoint": "intradermal histamine wheal area",
+      "locator": "abstract",
+      "source_sha256": "440f8f49b9005015c83ddbc0bc57fbcf00dc43d514506366dba3375e9fc273db",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "健康志願者，皮內組織胺刺激試驗",
+      "limits": "未取得各時點絕對差和區間。不能外推過敏病人或判定無作用。"
+    },
+    {
+      "pair": [
+        "megestrol acetate",
+        "tamoxifen"
+      ],
+      "pmid": "6434315",
+      "endpoint": "exaggerated TRH-stimulated prolactin response during megestrol acetate treatment",
+      "locator": "abstract",
+      "source_sha256": "f71af17a181a35c8a74cfa108525664b585471ee6fec7ff9e5dd72383632284c",
+      "index_drug": "megestrol acetate",
+      "measured_entity": "physiologic_response",
+      "population": "先對 megestrol acetate 有反應的停經後轉移性乳癌患者",
+      "limits": "未核實刺激藥劑量、基礎值與峰值差、期間效應，不能推論腫瘤療效。"
+    },
+    {
+      "pair": [
+        "megestrol acetate",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "6363095",
+      "endpoint": "TRH-stimulated plasma prolactin concentration",
+      "locator": "abstract",
+      "source_sha256": "101b877200062a7a3430c4062a380d52825eb1573c45e68ed7d75243a673599b",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "停經後乳癌患者，口服 megestrol acetate 的三期交叉研究",
+      "limits": "未見 TRH 劑量與基礎校正後反應。不同期血藥濃度逐漸上升，不能確立劑量反應。"
+    }
+  ]
+}

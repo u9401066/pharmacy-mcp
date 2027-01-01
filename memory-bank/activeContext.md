@@ -2,9 +2,9 @@
 
 Updated: 2027-01-01
 
-## 2027-01-01 s52 核讀交班
+## 2027-01-01 s52 核讀紀錄
 
-[閱讀索引](../docs/atc3.md#s52)先查 12902916、31420703、3495259、21401214、3236940、6363095、6434315。三個合用試驗核對每個單藥劑量。保留 31420703 的組序疑義及 7741369 的單位差異。
+[閱讀索引](../docs/atc3.md#s52)已查 12902916、31420703、3495259、21401214、3236940、6363095、6434315。三個合用試驗核對每個單藥劑量。保留 31420703 的組序疑義及 7741369 的單位差異。
 
 ## 2027-01-01 審評交班
 
@@ -22,7 +22,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 
 [s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713、29106076 與 11882828 已於 s49b 核對。
 
-最新圖譜 20270101-s51b，證據 2027.1.1.28。接續 .cache/atc3/s51bresult.json、s51baudit.json、s51delta.json。[本批](../docs/atc3.md#s51b) 273/459，距 414 差 141。s50b、s51b 兩個研究檔共用一份產品與差異盤點。新增待讀 226 組，先按篇分組。兩位夥伴的成分為 betahistine、clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride。追 9407741 來函、34480075 勘誤及四例 34047449 的自動輸注量。勿以動物資料或 ACE 抑制劑類別補 noscapine 特定夥伴。出版狀態補查 s50index-receipts.json 與閱讀清單檢索分開。保留 29532287 撤稿。
+最新圖譜 20270101-s52b，證據 2027.1.1.29。接續 .cache/atc3/s52bresult.json、s52baudit.json、s52delta.json。[本批](../docs/atc3.md#s52b) 277/459，距 414 差 137。八個僅差一位的名稱為 clotrimazole、griseofulvin、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride。先讀 s52-gris-chal、s52-neom-inh 及 s52-aspart-chal 收件。新摘要須核人類直接比較、給藥型態和出版狀態。保留 31420703 組序疑義與 7741369 單位疑義。
+
+前期圖譜 20270101-s51b，證據 2027.1.1.28。接續 .cache/atc3/s51bresult.json、s51baudit.json、s51delta.json。[本批](../docs/atc3.md#s51b) 273/459，距 414 差 141。s50b、s51b 兩個研究檔共用一份產品與差異盤點。新增待讀 226 組，先按篇分組。兩位夥伴的成分為 betahistine、clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride。追 9407741 來函、34480075 勘誤及四例 34047449 的自動輸注量。勿以動物資料或 ACE 抑制劑類別補 noscapine 特定夥伴。出版狀態補查 s50index-receipts.json 與閱讀清單檢索分開。保留 29532287 撤稿。
 
 前期圖譜 20270101-s49b，證據 2027.1.1.27。本機 .cache/atc3/s49bresult.json、s49baudit.json、s49delta.json 接續。[本批](../docs/atc3.md#s49b)達 272/459，差 142。十個兩位夥伴的成分為 clotrimazole、griseofulvin、hydroxyurea、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride、trichlormethiazide。已按 PMID 核對[新增 41 組](../docs/atc3.md#s49-reading)。接續追只有一位及尚無夥伴的成分。C03C-3 仿單第 7.10 節僅列可能性，第 7.4 節爭議未解。B02A-1 仍缺口服原始研究。
 
