@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile every article in the 85-report batch](docs/atc3.md#t32). Reject duplicate and missing dispositions and retain discrepant escitalopram estimates.
+
 - [Require a reciprocal result link for discordant trial identifiers](docs/atc3.md#t31). Match posted dose summaries by study arm, time, unit and population.
 
 - [Bind review notes to original full-text paragraphs and table rows](docs/atc3.md#t30). Keep all four norepinephrine leads outside direct coverage.

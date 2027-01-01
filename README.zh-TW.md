@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播 85 篇文獻初篩](docs/atc3.md#t32)。依 PMID 檢視停查原因、原文位置及後續動作。
+
 [分辨論文登錄與後續試驗](docs/atc3.md#t31)。分開隨機人數、實際給藥人數及七日結果分母，並比較登錄和論文的低血壓定義。
 
 [核對四篇 norepinephrine 研究](docs/atc3.md#t30)。依原文段落和表格列檢查鹽基、給藥途徑及救援用藥分母。

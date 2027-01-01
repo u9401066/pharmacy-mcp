@@ -1,0 +1,839 @@
+{
+  "scope": "methods_screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "counts": {
+    "abstract_screen": 77,
+    "fulltext_review": 8
+  },
+  "categories": {
+    "secondary": {
+      "basis": "綜述、證據整合或多研究比較。",
+      "next_step": "逐篇追溯原始合用臂及各自單方對照，合併估計不能直接建邊。",
+      "count": 32
+    },
+    "preclinical": {
+      "basis": "動物或前臨床研究。",
+      "next_step": "另查人體共同暴露，避免跨物種推定。",
+      "count": 11
+    },
+    "binding": {
+      "basis": "受體結合分析。",
+      "next_step": "查人體劑量與藥效終點。",
+      "count": 2
+    },
+    "protocol": {
+      "basis": "研究設計、計畫或預定評估。",
+      "next_step": "依登錄及作者追後續完整結果，勿把計畫當療效。",
+      "count": 7
+    },
+    "comparator": {
+      "basis": "不同治療組間比較，摘要未提供可單獨解讀的併用效應。",
+      "next_step": "追共同暴露、救援規則與組內分母。",
+      "count": 8
+    },
+    "sequence": {
+      "basis": "停藥後或先後治療。",
+      "next_step": "確認藥效殘留時窗和同期比較。",
+      "count": 4
+    },
+    "device": {
+      "basis": "給藥裝置偏好或可用性。",
+      "next_step": "查實際合併給藥研究。",
+      "count": 2
+    },
+    "formulation": {
+      "basis": "劑型、釋放或生體相等性分析。",
+      "next_step": "核對化合物、配方及人體單成分比較。",
+      "count": 3
+    },
+    "cohort": {
+      "basis": "骨鬆用藥與臨床結果的組別或時間比較。",
+      "next_step": "追各藥同時使用及基線校正，排除療程選擇的影響。",
+      "count": 3
+    },
+    "analysis": {
+      "basis": "缺失值方法或替代終點驗證。",
+      "next_step": "追原始病人分組與給藥時序。",
+      "count": 2
+    },
+    "non_drug": {
+      "basis": "磁刺激、運動或心理介入研究。",
+      "next_step": "另找兩個藥物共同給藥的比較。",
+      "count": 3
+    }
+  },
+  "records": {
+    "32300690": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC7155348",
+      "abstract_sha256": "29bb0f42580388c1847e59eee75c09a0080e8cc40506a282f2c2d327c14f2d51",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "25159460": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC4149207",
+      "abstract_sha256": "28ff8f987e02787142169e3f86dc3c498c54bc4970ea2dc56e3ec9d1165bdf5f",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "31472671": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC6717630",
+      "abstract_sha256": "bca1e3f34cb3f823a14a5db663e08500ad95458956cf1166de8b2fa0bb050eb6",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "19293925": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC2653635",
+      "abstract_sha256": "720d55bd1c2e27df224f10f2de0e2b221e3404b3416bc640b8590311f44f57a7",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "21943363": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC3196921",
+      "abstract_sha256": "b6fb0ff8de007b24178e46fdc3fd5772655d3af6935a66d3b981a928790e3507",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "31997600": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC6992445",
+      "abstract_sha256": "c19b4ded3e8ac6d0bcba1392be74fb25eb171142b163fae0801779edb9c5d073",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "32063851": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC7000428",
+      "abstract_sha256": "3e83c33af619554f69d1cdb25d7b24b629c77c65d73216df255f1f322b989b33",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "30094458": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC6208968",
+      "abstract_sha256": "b15a922d5d2d942e78e9dc1ae190a20cd4e737bb835b23d266ab853e2e611de1",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "32015880": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC6986163",
+      "abstract_sha256": "3761de2907111bcc4ed78cb12a4b4fc7ddba330de415571be5deaecc3a0ef3a2",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "29892204": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC5993167",
+      "abstract_sha256": "a5a6d8623094e15785c8767a834ffee517549d7cd70a5f62242656b28c866691",
+      "state": "abstract_screen",
+      "group": "analysis"
+    },
+    "22776534": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC3539869",
+      "abstract_sha256": "a9aff64b0316db7e88c01107f923e1192e85ff453072f77f97658602fbf461e1",
+      "state": "abstract_screen",
+      "group": "protocol"
+    },
+    "30558340": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC6321019",
+      "abstract_sha256": "a1d7bea5dbc9aacad933ba8a21c841ff47743c01382f180856f9bb7aad37e5d7",
+      "state": "abstract_screen",
+      "group": "binding"
+    },
+    "31860981": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC6940128",
+      "abstract_sha256": "30ce3038ea8ff61d038af0bb0217de02ee555202ec429f066943232d03294a74",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "28807037": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC5557574",
+      "abstract_sha256": "daf71d3b2684f9fd6afdce74795728e18e52bde9863561e9b7a145841bbb896d",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "6c10d30e9175b3640d1454ce302ccbd1087b22d5211a6a579e3e89f4656a0848",
+        "locations": {
+          "body": [
+            4,
+            8,
+            9,
+            22
+          ]
+        },
+        "basis": "Selepressin 2.5 ng/kg/min 與安慰劑的七日基線校正平均 norepinephrine 累積量為 249 與 761 µg/kg，P<0.001。",
+        "limit": "美加標 bitartrate，歐洲標 tartrate。依血壓調整的用量並非血中暴露量。",
+        "next_step": "核各地製劑與鹽基換算、停藥及死亡後累積量處理，再評估共同終點。",
+        "pmc": "PMC5557574",
+        "receipt": "t29-new-1",
+        "text_sha256": {
+          "body[4]": "b998c3a22f457a79352ae79403879729c9e45c11a13e38f57b3d159f8ad006db",
+          "body[8]": "452d1971c17d8baf6572db36330df2d90d8cff31d425fac524f096572e88fa8a",
+          "body[9]": "ab13b03c68a2905e878ef7db788fc978a6b21b19f054783b6b14310ea9a5bc81",
+          "body[22]": "1b9ddc9e49c76394531236e1ef5540938b8a62462255520daea6c551843cb6eb"
+        }
+      }
+    },
+    "32492050": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC7269244",
+      "abstract_sha256": "0bbc38013ca7c3593dec55eec8b77831849a20b959d6546692d13b44f8caff07",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "32215050": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC7085380",
+      "abstract_sha256": "5a7a90477136005406d5c027c04821d568eca10d6576be79d38769a972c573da",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "29628561": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC5872901",
+      "abstract_sha256": "737ca53e91b7849dde951e7854ff7e0b74af305034e8505d13dcc94b2dc93e13",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "24748824": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC3990392",
+      "abstract_sha256": "d0a959b129b551ac67f5f586f13676884b12c7d36e6fc9046e092111955fd64c",
+      "state": "abstract_screen",
+      "group": "device"
+    },
+    "29564735": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC5862911",
+      "abstract_sha256": "560d3a8b189c14e6ffb7dd76706181087e5af17f4164ff64a06856edd183c84f",
+      "state": "abstract_screen",
+      "group": "cohort"
+    },
+    "23008821": {
+      "receipt": "t29-new-1",
+      "pmc": "PMC3447615",
+      "abstract_sha256": "e9475d589de8a1b58f99050d150dea7c6633a3f5e52d5e12baaa68429524028c",
+      "state": "abstract_screen",
+      "group": "formulation"
+    },
+    "32870946": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC7462270",
+      "abstract_sha256": "2d43ab79d60ab72a0dae0478afe0e2ad85d379221af510b96c2db9216ae7bdaa",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "35222037": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8873386",
+      "abstract_sha256": "316d50d008806ca63154bc1555e33f2999211d8ff6b97baa5261ff2c4884f334",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "34524681": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8519894",
+      "abstract_sha256": "3feedfe4b38eb3c2cae8fa0e4c585766f095f170a947520ee568c365f7cba033",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "35685637": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC9170942",
+      "abstract_sha256": "b537e499ce9e567ec246b489324bfe3ec60d98ce0b2c44e43a8b29c7d5159b76",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "34228806": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8453278",
+      "abstract_sha256": "a9e491f0da3765a253773cc719d8dceed58fd21e3aef29486b3040ee5a067a0c",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "34941929": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8699636",
+      "abstract_sha256": "67436df19c54e63dd2a9148d20b76bb5aaa75e9de3172d6b0c60de101f40ac5d",
+      "state": "abstract_screen",
+      "group": "protocol"
+    },
+    "34998371": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8742356",
+      "abstract_sha256": "a35f51bd8fe0edf0c5a46b443c8219ecac551c26683623613d565f65795bdec1",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "34761149": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8567484",
+      "abstract_sha256": "c8e0da03b077b3d0fa25e8398c6fdef6733c8c89f01026feb99f3beff27d4c92",
+      "state": "abstract_screen",
+      "group": "sequence"
+    },
+    "34208460": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8234593",
+      "abstract_sha256": "5fce88aae51ca93a6e95a05750b4a04cf36ffa134fa5d7c1b62f49ecd19b8f79",
+      "state": "abstract_screen",
+      "group": "formulation"
+    },
+    "34490915": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC9291617",
+      "abstract_sha256": "26566632ec06a0b2d094de2432922b936ea7cf000af368fc7bad5d25ed5a3f8d",
+      "state": "abstract_screen",
+      "group": "analysis"
+    },
+    "34234657": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8256852",
+      "abstract_sha256": "4f3eee6694acecfa108a47af769239877a932f4e6e9144ab1997752898db38bb",
+      "state": "abstract_screen",
+      "group": "non_drug"
+    },
+    "34632114": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8486617",
+      "abstract_sha256": "2c190024cca2d5f006d91d880609da41487a8c134d3039bc046c3e8b5996d0f5",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "33121228": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8342837",
+      "abstract_sha256": "f452ff1a15a4559cb95adb2f55bdf9606b62ec86d7cadc159d6ea90e5657159f",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "34398437": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8599398",
+      "abstract_sha256": "6685b307573bcd843f46a29b2a48c8e21b4f71ff6410631bbe4599ca7760e2a2",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "36415239": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC9676592",
+      "abstract_sha256": "b5eedd023fbf1b7ff5855cf601a4b608cb9a1cab3796447dbaededae9459c202",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "f5f96f186c120b4e22945567f386c8aa068a836c99bc82444faf2f4e87d22cf0",
+        "locations": {
+          "body": [
+            14
+          ],
+          "Table-I": [
+            1,
+            2,
+            3
+          ]
+        },
+        "basis": "新生兒兩組各 34 人，合併治療組與背景治療組止血時間 15.34±4.58 與 23.14±5.92 小時。",
+        "limit": "Noradrenaline bitartrate 注射製劑經鼻胃管使用，另給 cimetidine。無兩個成分各自的獨立對照。",
+        "next_step": "確認給藥途徑及單方對照。不得轉為靜脈輸注證據或安全結論。",
+        "pmc": "PMC9676592",
+        "receipt": "t29-new-2",
+        "text_sha256": {
+          "body[14]": "7bf190d485b48937dbfa111656aa7729b9d443ad88e8110c854a5173dc94c5e2",
+          "Table-I[1]": "7630759bd7a6d933b5d0edfd6c49cf171e982c4ed274dc6e3bc3e707766a118e",
+          "Table-I[2]": "cc168f752234b64a98e2f1c4e82df890fa0ad85cd530bdb5cdaf76fa390ea5fc",
+          "Table-I[3]": "ffa0d2941395645c4a788ec5f40f53bd951467517e40190589f4c14a1306c144"
+        }
+      }
+    },
+    "34678863": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8542130",
+      "abstract_sha256": "265886907c06b5c1515184de0786d1a1b252cb347093dd722df6e1771bc7127c",
+      "state": "abstract_screen",
+      "group": "protocol"
+    },
+    "32715031": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC7371752",
+      "abstract_sha256": "82756612a210b9bb0534ca51a6da33fb775781a251c514ffd4acc37ff4ea62e9",
+      "state": "abstract_screen",
+      "group": "sequence"
+    },
+    "34258507": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8260819",
+      "abstract_sha256": "20d6e34e56e743b1835afe1e6569e8966ff30405cc5fa384df35c26edd0a8d0c",
+      "state": "abstract_screen",
+      "group": "sequence"
+    },
+    "35784611": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC9243369",
+      "abstract_sha256": "f6ebf38d64e83fbb85e7188933e94afd8542506eda57427e3e1d757bc60678b9",
+      "state": "abstract_screen",
+      "group": "cohort"
+    },
+    "34925013": {
+      "receipt": "t29-new-2",
+      "pmc": "PMC8675330",
+      "abstract_sha256": "cf57c0b3c45dfed2f25d1a3c53a603a14d16b914d64cd591b358fc55a5e5742b",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "37130601": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC10152340",
+      "abstract_sha256": "84ae686dc3809b185571ce3bdb2c310a9d456673d7e33e2b62708bb5dcbd74b6",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "40047881": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC12122650",
+      "abstract_sha256": "ed626de3c51e86edca347ca2885e2cb518a48ecd419efa88bc823ebf4fa085ad",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "40469971": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC12133936",
+      "abstract_sha256": "ed251e263ffae3f466192c18fe3bd1ba3cbae509c46faecc42e21de187866155",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "39312040": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11420281",
+      "abstract_sha256": "d84c3b82846986bf8ee09a27ba60e48d159c1d9c1b3b9f000ba8953ee7f01473",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "39723903": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11726634",
+      "abstract_sha256": "1f1693af6fc56afe770d80df21c19f481c8d4672efea9dcf0da4da13b96f3a28",
+      "state": "abstract_screen",
+      "group": "binding"
+    },
+    "40144813": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11938432",
+      "abstract_sha256": "dbceb9cdde30ef6e8f2f42ef0461e6cf1d00b4a0c4f317bfeca3a3f491719d4f",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "37349750": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC10286508",
+      "abstract_sha256": "46efb8f0d1312d6ecb98244c869479da5260f4e138904fa84a2c3e34f17c3707",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "37789969": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC10544162",
+      "abstract_sha256": "0094aed7eee4aa7842ef55f5f0fbefe8712596e27a801fa337c6c4e009ba25e0",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "f0d0fecec7728f69a0ddedfc9aba83dc38e870ca69409c7485bd487777a08373",
+        "locations": {
+          "body": [
+            5
+          ]
+        },
+        "basis": "Escitalopram oxalate、Lexapro 等出現在族群藥動模型的文獻搜尋詞。",
+        "limit": "不能將查詢詞或模型參數當成實際製劑或合用觀測。",
+        "next_step": "追每個模型納入的原始試驗與成分。",
+        "pmc": "PMC10544162",
+        "receipt": "t29-new-3",
+        "text_sha256": {
+          "body[5]": "709ef7abdac542010a4df9debd0bebec05dfd5f2347b8fcb57ae220485a52424"
+        }
+      }
+    },
+    "39735688": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11672528",
+      "abstract_sha256": "4aedc16eda7c8dfcbd440906f5b9b00984e6dcab41aa0f4c7fd85a56adbd4d53",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "39024364": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11257256",
+      "abstract_sha256": "95b40a89a700b4ddb536b84983e8fc9842a6189bce0f8856902013992bc5fbd4",
+      "state": "abstract_screen",
+      "group": "protocol"
+    },
+    "40296897": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC12035412",
+      "abstract_sha256": "92a8da62d1c484da086802c49ff32e63dde49c7db581a264d3dfa952c62d43f2",
+      "state": "abstract_screen",
+      "group": "device"
+    },
+    "37873516": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC10590540",
+      "abstract_sha256": "03f82154c19e0d117b2ee8624f2d5df76b5b77afa298e12f963aa9c58a6d0186",
+      "state": "abstract_screen",
+      "group": "protocol"
+    },
+    "36600991": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC9806336",
+      "abstract_sha256": "9dbb4dcfeb9b38d3b6f886341b6e5d66205dcb43bf731bf82354ddfeaaaa44a4",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "38313307": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC10834754",
+      "abstract_sha256": "5e19661cc1206d37f1cfadc7c0dce8988c7126e1c8a424cd4a311545aa59cddf",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "40364891": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC12072871",
+      "abstract_sha256": "7f9344317bd2654d3fe8a98a5ce92ab4aaff7ccfcd944795c356dae96424ddf4",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "38313404": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC10834978",
+      "abstract_sha256": "1b9f68a68dfcf69c4040e83a4dc1ce0ca746240a8e58642d0ff9f24aebea29b4",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "39391505": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11466613",
+      "abstract_sha256": "947eea8451241a8a74ce6349674e01572689e66a65410b8ec7079f4e648e5958",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "ac9d79706111844437b7f06b033fd38deb1d2d24f26544d942d3bda5e77ebbbb",
+        "locations": {
+          "body": [
+            13
+          ],
+          "Table 4": [
+            14,
+            15
+          ]
+        },
+        "basis": "Remimazolam 組與 propofol 組的 norepinephrine 用量為 0.59±1.37 與 2.34±2.56 µg/kg，表列輸注 11 與 32。",
+        "limit": "方法寫 bitartrate tartrate，另有其他升壓劑先行。未能分離單一用藥效應。",
+        "next_step": "查重複鹽名、救援門檻、輸注人次與劑量分母，勿將兩策略拆成兩個直接夥伴。",
+        "pmc": "PMC11466613",
+        "receipt": "t29-new-3",
+        "text_sha256": {
+          "body[13]": "5e39e9349e6069a8f938c2ec05b259ff0125ec600080e8c764fbb5eed771a38f",
+          "Table 4[14]": "09c4511664ee74d6e582746d05834042dac9e8df1982098d8b1e4ccd2bf4e53a",
+          "Table 4[15]": "dbc356f0fa44037a2171939ff762e355f8c4a1474b29ac3de4fdca6ddb141ec9"
+        }
+      }
+    },
+    "38728460": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11081619",
+      "abstract_sha256": "b41c471b13c541bde03f03f22a1bfd4fe10d24d7bf6294d16c4bfac558dd7456",
+      "state": "abstract_screen",
+      "group": "non_drug"
+    },
+    "40001018": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11863421",
+      "abstract_sha256": "98d3c3344c10dd2ad8c2571f7e25e5b9c337d2d4dfd7eee4be587f9b6528e317",
+      "state": "abstract_screen",
+      "group": "non_drug"
+    },
+    "38969919": {
+      "receipt": "t29-new-3",
+      "pmc": "PMC11271340",
+      "abstract_sha256": "3b8d1bf26e6dace003eb867f1452edc803b54c50289984c152533192ccdb3724",
+      "state": "abstract_screen",
+      "group": "formulation"
+    },
+    "40594305": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12214567",
+      "abstract_sha256": "6c2529ba1b7dedf6978e16b5af521dffe0c875aa65d70ee71a9aa355a2807e26",
+      "state": "abstract_screen",
+      "group": "comparator"
+    },
+    "40951846": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12431701",
+      "abstract_sha256": "62e260096e87c71d77ec2765791e41aaa6c76064c4e79712b74a5e7a769797b9",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "41619025": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13246890",
+      "abstract_sha256": "a9bd23263bdd5feb7ae7305eed611786fcfe2b7b100ea2d2954916ade83fa850",
+      "state": "abstract_screen",
+      "group": "sequence"
+    },
+    "41965525": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13081447",
+      "abstract_sha256": "197898f5c0c562a8fc80bd20b5ba2be9557da5153e9736a83bac5b8c48be1a68",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "02697415fbc581e508fcf2ee896372ad10b8cefa9ac161d963bc5eda470408eb",
+        "locations": {
+          "body": [
+            7,
+            10,
+            11,
+            12,
+            43
+          ],
+          "Table 2": [
+            2,
+            9
+          ]
+        },
+        "basis": "預防性 noradrenaline 與對照各 40 人，低血壓 4 與 18 人。表列 ephedrine 需求 12 與 18 mg，調整後 P=0.01。",
+        "limit": "8 mg bitartrate 對應 4 mg base。結論把兩比較組寫成 noradrenaline 與 norepinephrine，與表二組名不一致。救援量分母待核。",
+        "next_step": "核對 NCT07022730、原始分組、劑量統計是否限接受救援者及誘導後十分鐘時窗。",
+        "pmc": "PMC13081447",
+        "receipt": "t29-new-4",
+        "text_sha256": {
+          "body[7]": "499ea7385589ad0c42eaae0221b9e80bb54c4a87729795d59d57293fc8030d68",
+          "body[10]": "ca68653e03d02a903100306cf3b9815207016d67dff82c4a15fcd011db58dfa5",
+          "body[11]": "0517d005203c2c566b68d99e5ad183ee0b72b3f0e63407837c538b887e5596ee",
+          "body[12]": "189c7fb8399b408ae7e984385564042595faac6274e95ef34615eba25d7d4577",
+          "body[43]": "c3af044cce2d652feecc8afee342207f2ab31cce5fea97e2695a40c2df7ed1b4",
+          "Table 2[2]": "bb1a7db9fadcfba074e9bfa8d2db90ae20af7c6fe3fdc971e5a3865a9e36b850",
+          "Table 2[9]": "8be24508e11b64a257ca04d69e10446d554f6ef40727597d420039075fa2ae48"
+        }
+      }
+    },
+    "41752698": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12942458",
+      "abstract_sha256": "be3a92aab7871b5e47945ac542dacea8d6c33989bc485477ed82d23ca3386e86",
+      "state": "abstract_screen",
+      "group": "cohort"
+    },
+    "42136379": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13341180",
+      "abstract_sha256": "0a9e25a937a617717ceb1622e04121d8532c9c8bd899d2b8ec4d8710d3f837f6",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "40470387": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12133038",
+      "abstract_sha256": "8b7e9798d56fc61a4a392eb36d66e73362b142f4ebe8d106e5102ac61e0ab56b",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "41580807": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12918194",
+      "abstract_sha256": "372193d6ee8c5f819f31c70c8545565cfba4a098ddcddab2e48411b4071d672e",
+      "state": "abstract_screen",
+      "group": "protocol"
+    },
+    "42026826": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13547661",
+      "abstract_sha256": "df0081e7094d0793575a4604f3027a4ac8abd3e6f584cd780ea0839b8c981890",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "42206234": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13207853",
+      "abstract_sha256": "54037ede7c005a94a4e6b4bc6c99601c34c9e7b1f4bc4e8f947b54e07bd8b272",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "5537ef49430e40703e2647459876f2fafa6e1c01208b9df9dcb18bfac1c5a057",
+        "locations": {
+          "body": [
+            10,
+            12,
+            18
+          ]
+        },
+        "basis": "Ciprofol 與 propofol 兩組均用 cisatracurium besylate 和 fentanyl，80 人隨機、79 人依計畫分析。",
+        "limit": "插管條件是整套誘導策略的終點，不能分離肌鬆劑效應。",
+        "next_step": "查肌鬆監測及有無併用的獨立比較。",
+        "pmc": "PMC13207853",
+        "receipt": "t29-new-4",
+        "text_sha256": {
+          "body[10]": "f7bcc1a08fcd62c4eb24082dce458e8539830a33d1b9b1e33eb0b85f6ec49836",
+          "body[12]": "51ab0af2cef66b80fca1d32fa5193c8f34e0d7b1e79ea0e102cd30a33cf940b7",
+          "body[18]": "dc7118eaf3118b1052946abcb3effb60008fc16fb55719bf692907a082de861b"
+        }
+      }
+    },
+    "42084700": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13144194",
+      "abstract_sha256": "9dab16c61d707e7740cf029c450b22ddd07186354fc0062d60a1e22cb806e561",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "41917956": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13162419",
+      "abstract_sha256": "f5b8cc5bc69230bfd3b1aa8bdb34655d0fa0d3a6e1a761030e58c9ea5fc466dc",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "41094655": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12522893",
+      "abstract_sha256": "ac30b1b1d0f54cb7affa234bff3595a228dcc6af017e1d7391c5cbe35f4ca429",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "c722dd30bb8a8ec669e45adc353fd1528cf2c5f73c2fb9cc39bc1c3906373f9b",
+        "locations": {
+          "body": [
+            11,
+            12
+          ]
+        },
+        "basis": "100 人分組。雙歧桿菌與高頻 rTMS 為實驗策略，escitalopram oxalate 為對照組。",
+        "limit": "兩策略沒有共同給藥對照。",
+        "next_step": "另查實際共同暴露的藥動資料。",
+        "pmc": "PMC12522893",
+        "receipt": "t29-new-4",
+        "text_sha256": {
+          "body[11]": "a064fb02e0f037844ead27b30a519dc9cacab595730718b79b4df0ed09241596",
+          "body[12]": "317b787023165f7360d5f5b9d838fc3935b4628c27e7f0861cd89a3f8a76732a"
+        }
+      }
+    },
+    "42181204": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13193890",
+      "abstract_sha256": "e2d8a3961371da6e17b9208d935f3b287ed2d4922d70f130da8af4f003bfb13b",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "41635538": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12861885",
+      "abstract_sha256": "4f055683ae37b61df61ccd1140a5f436e169c59ed903664019dc42ae4a23416c",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "42116863": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13157702",
+      "abstract_sha256": "e5dc50917ddb79e107c71435d2315a1f50a2ae68565399b1311778a79dc743d2",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "41993988": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13079047",
+      "abstract_sha256": "0073df60903728befeab09d7df6d2d233d10e47c61df3caa1b47e4b9c3865099",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "40550866": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC12675599",
+      "abstract_sha256": "5b6443990e22814467f4279ddb085215ec2ca52a5c407180d0a070fd70d9b988",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "42430720": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13354119",
+      "abstract_sha256": "e67aa6cda8df1c8e795a7c91de8dfb81cc5237fbecd436d95d985e30e46e10dc",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "41528445": {
+      "receipt": "t29-new-4",
+      "pmc": "PMC13083475",
+      "abstract_sha256": "d197b1ef5ce0d165a2e60c41b67023e7849c1a22f0e6b78ff1e440e3957d7ca2",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "42473038": {
+      "receipt": "t29-new-5",
+      "pmc": "PMC13693634",
+      "abstract_sha256": "4a803fb26053de6e0c33e286086da49c15cb28c86a6cb9c2e8ffc7296433dd56",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "42835888": {
+      "receipt": "t29-new-5",
+      "pmc": "PMC13635978",
+      "abstract_sha256": "7b57ea83e739a0b46b9af0b9dd1bc3150c438214f2ba4861283135001c1e9a11",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "43162550": {
+      "receipt": "t29-new-5",
+      "pmc": "PMC13847843",
+      "abstract_sha256": "85d893fb4b95215f7caa8cf149c3bb3e977b1d7fa2c662b865b78069a8c44ac0",
+      "state": "abstract_screen",
+      "group": "secondary"
+    },
+    "43229610": {
+      "receipt": "t29-new-5",
+      "pmc": "PMC13916054",
+      "abstract_sha256": "4bed76c89d240cb0625c08e8cbab104b8cf3cf60fd11a7e00db0880ea5699ead",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "818a5739dd51fc02f957c7a27416e077997b4dfcb78ba0ba4faa43e45c82d6cd",
+        "locations": {
+          "body": [
+            11,
+            12,
+            19,
+            22
+          ],
+          "Table 2.": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "basis": "回溯兩組各 60 人，escitalopram oxalate 有無加 celecoxib。表二第八週 HAMD 平均 9.50 與 12.50，相減為 −3.00。正文報告差 −3.24，另列 ANCOVA 校正差 −3.02。",
+        "limit": "表列平均與正文組間差不合。校正值不可替換未校正值，無 celecoxib 單藥組。",
+        "next_step": "核分析集、基線校正及作者勘誤，保留全部數值。",
+        "pmc": "PMC13916054",
+        "receipt": "t29-new-5",
+        "text_sha256": {
+          "body[11]": "3357a527b1a41d383060d215c82819765d59f663d28b8f38fdaa564861ac37fc",
+          "body[12]": "524ec5ce093e5b8f8a6a8f086565c446f3a362f080bed7d819c1696a90250fb6",
+          "body[19]": "51fda21b30eace7622b2cb924077d3d9272d3eeadb01618b56ad91a6b3026372",
+          "body[22]": "cfb10bff0b15fb533e27ec12ed0d0765d671c478f93e61b93bd05d909ba0a640",
+          "Table 2.[1]": "f3fc289644463324e146cb5b4e69c6f821b6d03fcce626d95f557c75bb1ff7ca",
+          "Table 2.[2]": "2db817d3ba4993bc0277fff8a5e4b89ebc015bf4004ec1cb889c8162efb209c4",
+          "Table 2.[3]": "143ed2241cf723eeb61bf8c59a86b900469ae8f314ffd642c29ce945caa17096",
+          "Table 2.[4]": "f6aa9e10586fd458b3f115e3b563c164ba15a7f221a88b612f27634e500dc7c7"
+        }
+      }
+    },
+    "42760087": {
+      "receipt": "t29-new-5",
+      "pmc": "PMC13599865",
+      "abstract_sha256": "cd91400ab9f79a1e5bbf5e1c9fc80ba839044e5090e096684a5cfe19cdb041c2",
+      "state": "abstract_screen",
+      "group": "protocol"
+    }
+  }
+}

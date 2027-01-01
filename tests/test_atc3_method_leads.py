@@ -296,3 +296,67 @@ def test_t30_review_only_checks_article_version_and_table_rows(tmp_path):
             )
             == frozen
         )
+
+
+def test_method_dispositions_are_complete_distinct_and_cannot_override_holds():
+    fn = M["screen_sources"]
+    ids = {"1": ["changed"], "2": [], "3": []}
+    checked = {
+        "scope": "selected_methods_only",
+        "records": {
+            pid: {"receipt": "r", "holds": flags, "pmc": "PMC" + pid}
+            for pid, flags in ids.items()
+        },
+    }
+    gate = {
+        "records": {
+            pid: {
+                "current": ["r"],
+                "holds": flags,
+                "abstract_sha256": None if pid == "2" else "x",
+            }
+            for pid, flags in ids.items()
+        }
+    }
+
+    def run(ids):
+        return fn(
+            None,
+            checked,
+            gate,
+            {
+                "notes": {},
+                "groups": {"review": {"pmids": ids, "basis": "x", "next_step": "y"}},
+            },
+        )
+
+    assert run(["3"])["counts"] == {
+        "hold": 1,
+        "missing_abstract": 1,
+        "abstract_screen": 1,
+    }
+    for invalid in ([], ["1"], ["2"], ["3", "3"], ["4"]):
+        with pytest.raises(ValueError):
+            run(invalid)
+    with pytest.raises(ValueError, match="Missing disposition"):
+        fn(None, checked, gate, {"notes": {}, "groups": {}})
+
+
+def test_t32_all_articles_bound_to_their_verified_sources():
+    read = M["read"]
+    frozen = read(D / "t32-screen.json")
+    plan = read(D / "t32-plan.json")
+    checked = read(D / "t29-selected.json")
+    assert not frozen["credit"] and not frozen["clinical_transfer"]
+    assert frozen["counts"] == {"abstract_screen": 77, "fulltext_review": 8}
+    assert frozen["records"].keys() == checked["records"].keys()
+    for pid, note in read(D / "t30-sources.json")["records"].items():
+        assert frozen["records"][pid]["review"] == note
+    assert "Table 2.[3]" in frozen["records"]["43229610"]["review"]["text_sha256"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["screen_sources"](
+                Path(cache), checked, read(D / "t29-preflight.json"), plan
+            )
+            == frozen
+        )

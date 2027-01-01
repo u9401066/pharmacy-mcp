@@ -3685,3 +3685,16 @@ python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$d/t29-sele
 d=docs/architecture/atc3
 python scripts/atc3_registry_reports.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t29-receipts.json" "$d/t29-preflight.json" "$d/t31-timing-plan.json" --dates
 ```
+
+## t32
+
+[全批分流](architecture/atc3/t32-screen.json)納入 t29 的 85 篇，八篇核對全文段落或表列，另 77 篇依題名及摘要初篩。每個 PMID 只歸入一個分流結果。缺漏、重複、來源不符或覆寫待查狀態時停止。每類保留下一步，初篩本身不增加直接夥伴。
+
+- [43229610 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC13916054/) 為回溯研究，兩組均使用 escitalopram oxalate，各 60 人。加 celecoxib 組及對照組第八週 HAMD 平均為 9.50、12.50。表面差為 −3.00，正文組間差為 −3.24，ANCOVA 校正後為 −3.02。保留三值，追分析集與勘誤，不推定交互作用。
+- [41094655](https://pmc.ncbi.nlm.nih.gov/articles/PMC12522893/) 的 escitalopram oxalate 是另一組的對照。[42206234](https://pmc.ncbi.nlm.nih.gov/articles/PMC13207853/) 兩組均用 cisatracurium besylate 和 fentanyl，無法分離肌鬆劑效應。[37789969](https://pmc.ncbi.nlm.nih.gov/articles/PMC10544162/) 在模型文獻檢索詞提及鹽名，不能用來核對製劑。
+
+沿用 [t29](#t29) 的 Bash 變數，以凍結收件重播人工判讀。程式只核來源和清單完整性。
+
+```bash
+python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$d/t29-selection.json" --receipts "$d/t29-receipts.json" --preflight "$d/t29-preflight.json" --screen-plan "$d/t32-plan.json"
+```

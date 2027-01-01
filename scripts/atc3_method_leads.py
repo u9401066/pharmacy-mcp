@@ -6,7 +6,7 @@ import json
 import re
 import runpy
 import xml.etree.ElementTree as ET
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 T = runpy.run_path(str(Path(__file__).with_name("atc3_triage.py")))
@@ -245,7 +245,7 @@ def trace_sources(cache, checked, notes):
                 tables = [
                     t
                     for t in root.findall("./body//table-wrap")
-                    if t.findtext("label") == label
+                    if t.findtext("label", "").strip() == label
                 ]
                 if len(tables) != 1:
                     raise ValueError("Missing or ambiguous table")
@@ -273,6 +273,61 @@ def trace_sources(cache, checked, notes):
     }
 
 
+def screen_sources(cache, checked, preflight, plan):
+    """Require a disposition for every reconciled article, including holds."""
+    if checked.get("scope") != "selected_methods_only" or not checked["records"]:
+        raise ValueError("Expected reconciled publications")
+    traces = (
+        trace_sources(cache, checked, plan["notes"])
+        if plan["notes"]
+        else {"records": {}}
+    )
+    rows = {}
+    for pid, row in checked["records"].items():
+        source = preflight["records"][pid]
+        if row["receipt"] not in source["current"] or row["holds"] != source["holds"]:
+            raise ValueError("Changed selection")
+        rows[pid] = {
+            "receipt": row["receipt"],
+            "pmc": row["pmc"],
+            "abstract_sha256": source["abstract_sha256"],
+        }
+        if row["holds"]:
+            rows[pid].update(state="hold", holds=row["holds"])
+        elif pid in traces["records"]:
+            rows[pid].update(state="fulltext_review", review=traces["records"][pid])
+        elif not source["abstract_sha256"]:
+            rows[pid].update(state="missing_abstract")
+    categories = {}
+    for group, review in plan["groups"].items():
+        if (
+            not group.strip()
+            or not review["pmids"]
+            or not review["basis"].strip()
+            or not review["next_step"].strip()
+        ):
+            raise ValueError("Incomplete disposition")
+        for pid in review["pmids"]:
+            if pid not in rows or "state" in rows[pid]:
+                raise ValueError("Unknown or previously assigned report")
+            rows[pid].update(state="abstract_screen", group=group)
+        categories[group] = {
+            "basis": review["basis"],
+            "next_step": review["next_step"],
+            "count": len(review["pmids"]),
+        }
+    if not all("state" in row for row in rows.values()):
+        raise ValueError("Missing disposition")
+    return {
+        "scope": "methods_screen_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "counts": dict(Counter(r["state"] for r in rows.values())),
+        "categories": categories,
+        "records": rows,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
@@ -296,7 +351,18 @@ if __name__ == "__main__":
         type=Path,
         help="Bind reviewed locations in the reconciled XML articles",
     )
+    parser.add_argument(
+        "--screen-plan",
+        type=Path,
+        help="Reconcile full text and abstract dispositions against the complete selected batch",
+    )
     args = parser.parse_args()
+    if args.screen_plan and (
+        args.source_notes or not (args.selection and args.receipts and args.preflight)
+    ):
+        parser.error(
+            "Screen plan requires reconciliation without a separate notes file"
+        )
     if args.source_notes and not (args.selection and args.receipts and args.preflight):
         parser.error("Source notes require reconciliation")
     if args.capture_plan and (not args.selection or args.receipts or args.preflight):
@@ -312,6 +378,10 @@ if __name__ == "__main__":
             read(args.receipts),
             read(args.preflight),
         )
+        if args.screen_plan:
+            result = screen_sources(
+                args.cache, result, read(args.preflight), read(args.screen_plan)
+            )
         if args.source_notes:
             result = trace_sources(args.cache, result, read(args.source_notes))
     elif args.novel_prefix is not None:
