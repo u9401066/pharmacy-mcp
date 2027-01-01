@@ -4363,3 +4363,26 @@ set -- "$c" "$d/sweep-114-t71b.json" "$c"/t73epmc-*.json
 PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --trial-prefix t73-trial
 PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --selection "$d/t73-selection.json" --receipts "$d/t73-receipts.json" --preflight "$d/t73-preflight.json"
 ```
+
+## t74b
+
+[原始研究](../src/pharmacy_mcp/data/ddi_batches/20270101-t74b.json)與[本批差異](architecture/audits/ddi-20270101-t74b.json)新增四組配對，合計 1,400 對。[出版狀態](architecture/atc3/t74b-status.json)收件 1,322/1,322 篇，15481 仍有標記。[固定分母](architecture/atc3/progress-114-t74b.json)至少一位 335/459、三位 315/459（68.63%）、欄位相符且有三位 203 席，均不變。距離 414 尚差 99。[未解清單](architecture/audits/ddi-20270101-t74b-queue.json)由 85 增至 86 組訊號，另九組終點。
+
+| 研究 | 原文與限制 |
+| --- | --- |
+| [37789351](https://pubmed.ncbi.nlm.nih.gov/37789351/) | 106 人隨機，86 人完成。表二中漱口液、colchicine、合用組十二個月的平均潰瘍嚴重度分數為 15.7、17.7、19.2。正文另列 74 人。低於 20 分者共 54 人，54/86 約 63%，54/74 約 73%。摘要稱無顯著差異卻列 p<0.05。表二標記是對基線或前次的比較。單用漱口液組在間歇期仍漱口，合用組只在發作時漱口。待核組間檢定與分母。 |
+| [26764413](https://pubmed.ncbi.nlm.nih.gov/26764413/) | 同 21 人完成兩次交叉訪視。表一中 phenylephrine 負荷時心率 47.3 對 52.7 次/分，P<0.002。對 phenylephrine 及 sodium nitroprusside 的收縮壓敏感度 P 分別為 0.073、0.158。勿把心率差異套給血壓或另一刺激藥，未明列 ivabradine 鹽型。 |
+| [34240455](https://pubmed.ncbi.nlm.nih.gov/34240455/) | 表四的 donepezil AUCτ 第 21 日對第 −1 日幾何均值比分別為 1.155、1.055、1.106。TAK-071 各隊列在方法列活性藥六人、安慰劑兩人，表列各八人。保留 90% 區間，待核分析集。hypromellose 為賦形劑。 |
+
+[按碼核對](architecture/atc3/product-114-t74b.json)時，colchicine 錠 NC062711G0 從 `ranked_holds`、點眼液 AC36654477 從 `ranked_gap` 都可找到未計分的 37789351。[藥證資料](architecture/atc3/identity-114.json)標示點眼液，試驗用的是溶錠漱口後吐掉。產品層仍有 286 項對照、27 項來源差異、38 項暫停。
+
+[全文定位](architecture/atc3/t74-sources.json)九篇與[歷史收件](architecture/atc3/t74-archive-sources.json)一篇分開，對應[審讀筆記](architecture/atc3/t74-notes.json)和[舊頁筆記](architecture/atc3/t74-old-notes.json)。37789351 經 Europe PMC 逾時，改由 PubMed Search MCP 取得 PMC 單篇集合，雜湊涵蓋原始 XML。[閱讀工作表](architecture/atc3/t74-reading.json)保留 292 篇待讀與一篇撤稿。[合併收件](architecture/atc3/sweep-114-t74b.json)共 39,977 個 PMID、228 項版本衝突。[新增共現線索](architecture/atc3/reading-changes-t74b.json)僅一筆，[19395457](https://pubmed.ncbi.nlm.nih.gov/19395457/) 的 calcium 出現在受體名稱、human immunoglobulin 是融合蛋白的一部分。研究比較 atacicept 與安慰劑，未建立這兩項的共同給藥。
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many NC062711G0 AC36654477
+d=docs/architecture/atc3
+c=.cache/atc3
+set -- "$c" "$d/sweep-114-t71b.json" "$c"/t73epmc-*.json
+PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --selection "$d/t73-selection.json" --receipts "$d/t73-receipts.json" --preflight "$d/t73-preflight.json" --source-notes "$d/t74-notes.json" --reading-pages
+PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --archive-preflight "$d/t74-archive-preflight.json" --source-notes "$d/t74-old-notes.json"
+```

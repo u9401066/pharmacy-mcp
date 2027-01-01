@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t71b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t74b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1396 and result["counts"] == {"endpoint": 9, "signal": 85}
+    assert result["pairs"] == 1400 and result["counts"] == {"endpoint": 9, "signal": 86}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 85,
+        "search_history": 86,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5971,5 +5971,56 @@ def test_t71_do_not_transfer_active_control_salt_or_formulation():
         ("human albumin", "naproxen", "19878101"),
         ("methyltestosterone", "conjugated estrogens", "1497051"),
         ("methyltestosterone", "esterified estrogens", "11449079"),
+    ]:
+        assert pid not in lookup(a, partner=b)["research"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "a,b,pid,cue",
+    [
+        ("ivabradine", "phenylephrine", "26764413", "負荷時心率"),
+        ("ivabradine", "sodium nitroprusside", "26764413", "負荷時心率"),
+        ("betamethasone sodium phosphate", "colchicine", "37789351", "正文分母"),
+        ("tak-071", "donepezil", "34240455", "八人"),
+    ],
+)
+async def test_t74_endpoints_and_withheld_denominators(a, b, pid, cue):
+    harness = PharmacyHarness()
+    for left, right in ((a, b), (b, a)):
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(cue in msg for msg in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        claim, finding = next(
+            (c, f) for c in page["claims"] for f in c["studies"] if f["pmid"] == pid
+        )
+        m = finding["measurements"]
+        if pid == "37789351":
+            assert page["uncertainty"] == "unresolved"
+            assert "74" in claim["signals"][0]["contexts"][pid]
+            assert (
+                m["completed"] == m["rinse_n"] + m["colchicine_n"] + m["both_n"] == 86
+            )
+            assert "p" not in m
+        elif pid == "34240455":
+            assert m["cohort_3mg_auc_tau_upper90"] == 1.260
+            assert (
+                m["table_n_per_cohort"]
+                == m["active_per_cohort"] + m["placebo_per_cohort"]
+            )
+        elif b == "phenylephrine":
+            assert m["hr_p_lt"] == 0.002 and m["sbp_p"] == 0.073
+        else:
+            assert m["sbp_p"] == 0.158 and "hr_bpm" not in m
+
+
+def test_t74_unverified_salt_and_excipient_are_not_study_partners():
+    for a, b, pid in [
+        ("ivabradine hydrochloride", "phenylephrine", "26764413"),
+        ("betamethasone dipropionate", "colchicine", "37789351"),
+        ("donepezil hcl", "tak-071", "34240455"),
+        ("hypromellose", "donepezil", "34240455"),
     ]:
         assert pid not in lookup(a, partner=b)["research"]

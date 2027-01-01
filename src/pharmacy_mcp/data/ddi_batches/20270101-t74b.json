@@ -1,0 +1,350 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t74b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t73-trial-11": {
+      "query": "36324139[pmid] OR 36369291[pmid] OR 36627711[pmid] OR 36683090[pmid] OR 36707886[pmid] OR 36793155[pmid] OR 36811819[pmid] OR 36926529[pmid] OR 37142763[pmid] OR 37263267[pmid] OR 37264814[pmid] OR 37315225[pmid] OR 37355662[pmid] OR 37400831[pmid] OR 37419638[pmid] OR 37445931[pmid] OR 37499086[pmid] OR 37549918[pmid] OR 37768659[pmid] OR 37789351[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "37263267",
+        "37142763",
+        "37315225",
+        "37355662",
+        "36369291",
+        "37264814",
+        "36324139",
+        "37789351",
+        "36683090",
+        "36707886",
+        "36926529",
+        "37419638",
+        "37549918",
+        "37400831",
+        "37445931",
+        "36627711",
+        "36811819",
+        "36793155",
+        "37768659",
+        "37499086"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "t73-trial-4": {
+      "query": "26758744[pmid] OR 26764413[pmid] OR 26842107[pmid] OR 27011177[pmid] OR 27034624[pmid] OR 27456339[pmid] OR 27598855[pmid] OR 27626182[pmid] OR 27670203[pmid] OR 27716403[pmid] OR 27768515[pmid] OR 27860410[pmid] OR 28004215[pmid] OR 28241830[pmid] OR 28245243[pmid] OR 28274253[pmid] OR 28328159[pmid] OR 28473423[pmid] OR 28480661[pmid] OR 28530238[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "27598855",
+        "27768515",
+        "27860410",
+        "28473423",
+        "26764413",
+        "28530238",
+        "26758744",
+        "26842107",
+        "27034624",
+        "27716403",
+        "28004215",
+        "28274253",
+        "27011177",
+        "28328159",
+        "27456339",
+        "27670203",
+        "28241830",
+        "28245243",
+        "28480661",
+        "27626182"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "t73-trial-9": {
+      "query": "33619917[pmid] OR 33657090[pmid] OR 33710288[pmid] OR 33864917[pmid] OR 33904667[pmid] OR 33952552[pmid] OR 33982890[pmid] OR 34116715[pmid] OR 34235612[pmid] OR 34240455[pmid] OR 34324636[pmid] OR 34344706[pmid] OR 34412668[pmid] OR 34429604[pmid] OR 34454572[pmid] OR 34526482[pmid] OR 34545997[pmid] OR 34666302[pmid] OR 34689056[pmid] OR 34696742[pmid]",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "34344706",
+        "34235612",
+        "33904667",
+        "33619917",
+        "34324636",
+        "34240455",
+        "33710288",
+        "34116715",
+        "34689056",
+        "33982890",
+        "34696742",
+        "34526482",
+        "33952552",
+        "33657090",
+        "34545997",
+        "34666302",
+        "34429604",
+        "33864917",
+        "34412668",
+        "34454572"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "37789351": {
+      "pmid": "37789351",
+      "title": "Topical betamethasone and systemic colchicine for treatment of recurrent aphthous stomatitis: a randomised clinical trial.",
+      "year": "2023",
+      "doi": "10.1186/s12903-023-03335-x",
+      "abstract_sha256": "342d9d510136d2a297b8a7723b452b9169f3517fc31211ea650dd9688f7b337b",
+      "pmcid": "PMC10548625",
+      "xml_sha256": "eaf1239b5d6814b009ea69f72227e8a5337a65606f8854b2e06560251b8d2bdd"
+    },
+    "26764413": {
+      "pmid": "26764413",
+      "title": "Preserved Autonomic Cardiovascular Regulation With Cardiac Pacemaker Inhibition: A Crossover Trial Using High-Fidelity Cardiovascular Phenotyping.",
+      "year": "2016",
+      "doi": "10.1161/JAHA.115.002674",
+      "abstract_sha256": "6d27571d2edb322270af7fe73fe136681166eb84d1f49d334b010fcabf68de29",
+      "pmcid": "PMC4859385",
+      "xml_sha256": "d96b9522e96791f03a4f5513b38aaa2ae9968fff792f95274d29dad8e7f76b23"
+    },
+    "34240455": {
+      "pmid": "34240455",
+      "title": "Safety, pharmacokinetics and quantitative EEG modulation of TAK-071, a novel muscarinic M1 receptor positive allosteric modulator, in healthy subjects.",
+      "year": "2022",
+      "doi": "10.1111/bcp.14975",
+      "abstract_sha256": "81c1276fdb4229d73c5123f6286fa0098dad3b5295337f6813e720804a9dfdd8",
+      "pmcid": "PMC9291057",
+      "xml_sha256": "e8d6a6822ed8be2c37e30dd8dffe0520f6761f1950004618254a98ec6a68c82e"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "三臂結果與組內改善分開，摘要顯著性及正文人數待核。",
+        "next_step": "查勘誤、隨機與完成者分析、各臂漱口暴露及組間效應區間。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "37789351": "摘要稱三組差異不顯著卻列 p<0.05。正文在 86 人完成後又提 74 人，54 人低於 20 分所列 63% 對應 86 人。"
+        },
+        "variables": [
+          "analysis_population",
+          "comparator",
+          "administration_frequency"
+        ],
+        "uncertainty": "未釐清組間檢定與完成者分母，不能推定藥效交互作用。"
+      },
+      "pair": [
+        "betamethasone sodium phosphate",
+        "colchicine"
+      ],
+      "searches": [
+        "t73-trial-11"
+      ],
+      "findings": [
+        {
+          "pmid": "37789351",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "ulcer severity score under two monotherapies and a combination at 12 months",
+          "direction": "reported",
+          "observation": "單用漱口液、單用 colchicine、合用三組完成者的十二月潰瘍嚴重度分數（均值±SE）分別為 15.7±1.7、17.7±1.9、19.2±1.4。分數低於 20 者各 22/29、13/26、19/31。摘要的組間檢定敘述矛盾。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 106.0,
+            "completed": 86.0,
+            "rinse_n": 29.0,
+            "colchicine_n": 26.0,
+            "both_n": 31.0,
+            "rinse_uss": 15.7,
+            "colchicine_uss": 17.7,
+            "both_uss": 19.2,
+            "rinse_se": 1.7,
+            "colchicine_se": 1.9,
+            "both_se": 1.4,
+            "rinse_below20": 22.0,
+            "colchicine_below20": 13.0,
+            "both_below20": 19.0
+          },
+          "locator": "Table 2 / tr[2-5]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ivabradine",
+        "phenylephrine"
+      ],
+      "searches": [
+        "t73-trial-4"
+      ],
+      "findings": [
+        {
+          "pmid": "26764413",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "heart rate during matched phenylephrine baroreflex loading and systolic pressure sensitivity",
+          "direction": "mixed",
+          "observation": "各人兩次均達到的最大 phenylephrine 劑量下，心率 47.3±5.5 對安慰劑 52.7±7.4 次/分（P<0.002）。收縮壓敏感度 18.0±6.3 對 20.5±8.0（P=0.073）。",
+          "pathways": [],
+          "measurements": {
+            "completed": 21.0,
+            "hr_bpm": 47.3,
+            "hr_sd": 5.5,
+            "placebo_hr_bpm": 52.7,
+            "placebo_hr_sd": 7.4,
+            "hr_p_lt": 0.002,
+            "sbp_sensitivity": 18.0,
+            "sbp_sd": 6.3,
+            "placebo_sbp_sensitivity": 20.5,
+            "placebo_sbp_sd": 8.0,
+            "sbp_p": 0.073
+          },
+          "locator": "Table 1 / tr[4,23]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ivabradine",
+        "sodium nitroprusside"
+      ],
+      "searches": [
+        "t73-trial-4"
+      ],
+      "findings": [
+        {
+          "pmid": "26764413",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "systolic pressure sensitivity to sodium nitroprusside during baroreflex testing",
+          "direction": "no_significant_change",
+          "observation": "試驗報告收縮壓對 sodium nitroprusside 的敏感度 −6.2±4.6 對安慰劑 −7.9±6.4（P=0.158）。",
+          "pathways": [],
+          "measurements": {
+            "completed": 21.0,
+            "sbp_sensitivity": -6.2,
+            "sbp_sd": 4.6,
+            "placebo_sbp_sensitivity": -7.9,
+            "placebo_sbp_sd": 6.4,
+            "sbp_p": 0.158
+          },
+          "locator": "Table 1 / tr[22]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tak-071",
+        "donepezil"
+      ],
+      "searches": [
+        "t73-trial-9"
+      ],
+      "findings": [
+        {
+          "pmid": "34240455",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state donepezil Cmax and dosing interval AUC by TAK-071 cohort on day 21 versus day minus one",
+          "direction": "reported",
+          "observation": "TAK-071 3、9、15 mg 隊列的 donepezil 第 21 日對第 −1 日幾何均值比，峰濃度 1.160、0.969、1.121，AUCτ 1.155、1.055、1.106。作者描述影響小。",
+          "pathways": [],
+          "measurements": {
+            "table_n_per_cohort": 8.0,
+            "active_per_cohort": 6.0,
+            "placebo_per_cohort": 2.0,
+            "donepezil_mg": 5.0,
+            "cohort_3mg_cmax": 1.16,
+            "cohort_3mg_cmax_lower90": 1.072,
+            "cohort_3mg_cmax_upper90": 1.256,
+            "cohort_3mg_auc_tau": 1.155,
+            "cohort_3mg_auc_tau_lower90": 1.059,
+            "cohort_3mg_auc_tau_upper90": 1.26,
+            "cohort_9mg_cmax": 0.969,
+            "cohort_9mg_cmax_lower90": 0.914,
+            "cohort_9mg_cmax_upper90": 1.028,
+            "cohort_9mg_auc_tau": 1.055,
+            "cohort_9mg_auc_tau_lower90": 0.989,
+            "cohort_9mg_auc_tau_upper90": 1.126,
+            "cohort_15mg_cmax": 1.121,
+            "cohort_15mg_cmax_lower90": 1.027,
+            "cohort_15mg_cmax_upper90": 1.224,
+            "cohort_15mg_auc_tau": 1.106,
+            "cohort_15mg_auc_tau_lower90": 1.014,
+            "cohort_15mg_auc_tau_upper90": 1.207
+          },
+          "locator": "TABLE 4 / tr[3-8]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "betamethasone sodium phosphate",
+        "colchicine"
+      ],
+      "pmid": "37789351",
+      "endpoint": "ulcer severity score under two monotherapies and a combination at 12 months",
+      "locator": "Table 2 / tr[2-5]",
+      "source_sha256": "eaf1239b5d6814b009ea69f72227e8a5337a65606f8854b2e06560251b8d2bdd",
+      "index_drug": "colchicine",
+      "measured_entity": "physiologic_response",
+      "population": "復發性口瘡。分派 35、35、36 人。betamethasone sodium phosphate 500 μg 溶於 10 mL 水漱口後吐掉。colchicine 每日 500 μg。單用漱口液組在潰瘍間期仍使用，合用組只在發作時漱口。",
+      "limits": "20 人未完成。表二標記為對前次或基線的比較。兩組漱口頻率不同，總分改善不能當作加成、拮抗或等效。勿外推眼用製劑。"
+    },
+    {
+      "pair": [
+        "ivabradine",
+        "phenylephrine"
+      ],
+      "pmid": "26764413",
+      "endpoint": "heart rate during matched phenylephrine baroreflex loading and systolic pressure sensitivity",
+      "locator": "Table 1 / tr[4,23]",
+      "source_sha256": "d96b9522e96791f03a4f5513b38aaa2ae9968fff792f95274d29dad8e7f76b23",
+      "index_drug": "phenylephrine",
+      "measured_entity": "physiologic_response",
+      "population": "21 名健康男性完成隨機交叉，試驗前 13 與 1 小時各口服 ivabradine 7.5 mg 或安慰劑，相隔至少三週。分階段輸注血管活性藥，每階段六分鐘。",
+      "limits": "未列 ivabradine 鹽型。壓力反射試驗的血壓反應與心率分開，僅 18 人兩日均取得神經記錄。未顯著不能解讀為等效。不能由負荷期心率推定升壓作用增強。"
+    },
+    {
+      "pair": [
+        "ivabradine",
+        "sodium nitroprusside"
+      ],
+      "pmid": "26764413",
+      "endpoint": "systolic pressure sensitivity to sodium nitroprusside during baroreflex testing",
+      "locator": "Table 1 / tr[22]",
+      "source_sha256": "d96b9522e96791f03a4f5513b38aaa2ae9968fff792f95274d29dad8e7f76b23",
+      "index_drug": "sodium nitroprusside",
+      "measured_entity": "physiologic_response",
+      "population": "21 名健康男性完成隨機交叉，試驗前 13 與 1 小時各口服 ivabradine 7.5 mg 或安慰劑，相隔至少三週。分階段輸注血管活性藥，每階段六分鐘。",
+      "limits": "未列 ivabradine 鹽型。壓力反射試驗的血壓反應與心率分開，僅 18 人兩日均取得神經記錄。未顯著不能解讀為等效。"
+    },
+    {
+      "pair": [
+        "donepezil",
+        "tak-071"
+      ],
+      "pmid": "34240455",
+      "endpoint": "steady-state donepezil Cmax and dosing interval AUC by TAK-071 cohort on day 21 versus day minus one",
+      "locator": "TABLE 4 / tr[3-8]",
+      "source_sha256": "e8d6a6822ed8be2c37e30dd8dffe0520f6761f1950004618254a98ec6a68c82e",
+      "index_drug": "donepezil",
+      "measured_entity": "parent",
+      "population": "非日本健康受試者先用 donepezil 每日 5 mg 共 21 天，再合用 TAK-071 或安慰劑。表四各隊列兩日各列 8 人，方法每隊列 6 人活性藥、2 人安慰劑。",
+      "limits": "保留隊列人數和比例，不將 8 人全當活性藥。需核分析集。勿和單次給藥、腦電圖結果混用，未確認 donepezil 鹽型，不能推定生體相等。"
+    }
+  ]
+}

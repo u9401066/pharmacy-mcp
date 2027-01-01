@@ -935,3 +935,39 @@ def test_t73_trial_pages_and_retraction_replay():
             )
             == checked
         )
+
+
+def test_t74_xml_review_and_unread_records_replay():
+    read = M["read"]
+    report = read(D / "t73-methods.json")
+    checked = read(D / "t73-checked.json")
+    pages = read(D / "t74-reading.json")
+    new = read(D / "t74-sources.json")
+    old = read(D / "t74-archive-sources.json")
+    assert pages["counts"] == {"fulltext_review": 9, "read_abstract": 292, "hold": 1}
+    assert pages["records"]["34545997"]["action"] == "hold"
+    assert "Table 2[5]" in new["records"]["37789351"]["text_sha256"]
+    assert "Table 1[22]" in new["records"]["26764413"]["text_sha256"]
+    assert "TABLE 4[8]" in new["records"]["34240455"]["text_sha256"]
+    assert set(old["records"]) == {"27536443"}
+    assert "27536443" not in checked["records"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        notes = read(D / "t74-notes.json")
+        assert M["trace_sources"](c, checked, notes) == new
+        assert (
+            M["reading_pages"](
+                c, report, checked, read(D / "t73-preflight.json"), notes, {}
+            )
+            == pages
+        )
+        assert (
+            M["trace_archive"](
+                c,
+                D / "sweep-114-t71b.json",
+                report,
+                read(D / "t74-archive-preflight.json"),
+                read(D / "t74-old-notes.json"),
+            )
+            == old
+        )
