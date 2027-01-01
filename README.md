@@ -26,6 +26,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 [Review candidate methods once per PMID](docs/atc3.md#s45-methods). Use [abstract overlap checks](docs/atc3.md#s46-overlap) to flag possible repeat reports across different PMIDs before counting independent studies. The offline queue checks cached responses and flags conflicting identifiers. Drug names in a search plan do not establish ingredient identity.
 
+[Reconcile trial records](docs/atc3.md#s54-trials) before counting participants. In the cannabidiol crossover, 24 observations came from 12 people. The brand remains uncertain.
+
 [Check the administered formulation](docs/atc3.md#s54) before linking a trial. A salt in an assay reference standard does not identify the tablet.
 
 [Group studies by remaining partner count](docs/atc3.md#s53-focus). Eight names still need one partner each. A drug used as an assay standard can produce a misleading search hit.

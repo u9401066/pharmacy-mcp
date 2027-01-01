@@ -1983,3 +1983,11 @@ python scripts/atc3_reading_focus.py "$d/progress-114-s53b.json" "$d/sweep-114-s
 - [17353373](https://pubmed.ncbi.nlm.nih.gov/17353373/) 明列 methylphenidate hydrochloride 與 levodopa。12 人完成交叉試驗，主要敲擊終點 P＝0.09。先查 NCT00359723 的調藥期和其他治療背景。另篇 [36467779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9710314/) 列錠劑來源與分析標準品，只有後者明載 HCl。不能代填實際藥錠鹽型。
 - [34547486](https://pubmed.ncbi.nlm.nih.gov/34547486/) 的 A、C 組可核對相同時程下有無合用流感疫苗，B 組時程不同。尚待確認製劑和分組分母。另有研究依暴露分類給免疫球蛋白，不能視為同條件隨機比較。
 - Neomycin (sulfate) 的 [吸收、合劑與阻斷檢索](architecture/atc3/s54-receipts.json)仍未核實可計分的第三組。續追明列鹽型的給藥紀錄與單一變因對照。未命中不能推定安全。
+
+## s54-trials
+
+2027-01-01。以 [s54 文獻收件](architecture/atc3/s54-access.json)核對[三份美國試驗登錄與藥品標示](architecture/atc3/s54-trials.json)。本表不直接計分。若有當時的 PubMed Search MCP 收件、全文及公開來源快取，用 `python scripts/atc3_trial_check.py .cache/atc3` 輸出後和凍結表比較。公開收件為 `s55-<來源鍵>.raw` 和同名 `.log`，後者記請求、狀態、時間、大小與雜湊。來源改版另存，不覆蓋。
+
+- [NCT00359723](https://clinicaltrials.gov/study/NCT00359723) 登錄 13 人，論文排除一位未達敲擊反應門檻者。登錄列四種盲化角色，摘要稱雙盲。可核對主要終點，沒有登錄結果可作第二組估計。
+- [NCT04603391](https://clinicaltrials.gov/study/NCT04603391) 登錄 14 人，首期兩組分別從 8、6 人開始，6、6 人完成兩期。兩個主要終點的分母欄標 24 人，但分析說明明載每人兩期。兩個比值及其 90% 區間與摘要相符。論文列 American Health Packaging 的單批 10 mg 錠，研究期間前後適用的 DailyMed 第 6、7 版列 68084-823，登錄別名 Ritalin 對照 FDA NDA 010187 品項 006。兩條線索支持相同鹽型。沒有發藥記錄，研究品號、品牌及批號不能確定。美國標示不能確認台灣產品。
+- [NCT01465685](https://clinicaltrials.gov/study/NCT01465685) 列單組、Ritalin 和 Concerta 別名。未釐清釋放型式、研究分期與終點前，MDMA 不計分。

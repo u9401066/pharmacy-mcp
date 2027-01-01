@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[三筆試驗登錄](docs/atc3.md#s54-trials)已核對，接續按成分審查 levodopa 及 cannabidiol。保留調藥背景、品牌疑義及 MDMA 製劑待核。
+
 [三個無候選名稱的補查](docs/atc3.md#s54)已核 12 篇。追 17353373 的試驗分組、34547486 的製劑與時程、36467779 的當期錠劑標示。
 
 [集中核讀](docs/atc3.md#s53-focus)保留零候選的 neomycin (sulfate)。追 5 篇缺摘要與 2 篇分析方法，並核實 12 篇有對照詞的實際分組。

@@ -1,0 +1,152 @@
+{
+  "scope": "review_only",
+  "access_sha256": "bdfb38e0c3a3809696259cf3aa06d65c0e3c193f7b992f030d41c17de3afadfc",
+  "sources": {
+    "NCT00359723": {
+      "observed": "2027-01-01T08:01:16.519705+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies/NCT00359723",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT00359723 application/json",
+      "size": 6862,
+      "sha256": "1dac29ef2543b7e6657d09c4d38b956f376fbbdb6d4030f802e8589723ff3d05"
+    },
+    "NCT01465685": {
+      "observed": "2027-01-01T08:01:16.900763+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies/NCT01465685",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT01465685 application/json",
+      "size": 9328,
+      "sha256": "e5fc9bfc0ae2699d223e8e4de12e13689790ffa5cf5d8b86857c24346e8864d9"
+    },
+    "NCT04603391": {
+      "observed": "2027-01-01T08:01:51.965347+00:00",
+      "request": "https://clinicaltrials.gov/api/v2/studies/NCT04603391",
+      "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT04603391 application/json",
+      "size": 41415,
+      "sha256": "5e7b8dddee5a67184fbcea0d24f541b6ace5612f1413a3663a2517bc0faf31bb"
+    },
+    "ahp6": {
+      "observed": "2027-01-01T08:02:36.910269+00:00",
+      "request": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=eb9b7377-d918-43fb-8e82-d14c85ed64a8&type=zip&version=6",
+      "response": "200 https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=eb9b7377-d918-43fb-8e82-d14c85ed64a8&type=zip&version=6 application/zip",
+      "size": 604629,
+      "sha256": "05d49d4c8beb12530043ccdf5219b64d4f3fa3eeea7a2f5da10def3ebed8bb60"
+    },
+    "ahp7": {
+      "observed": "2027-01-01T08:02:37.685302+00:00",
+      "request": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=eb9b7377-d918-43fb-8e82-d14c85ed64a8&type=zip&version=7",
+      "response": "200 https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=eb9b7377-d918-43fb-8e82-d14c85ed64a8&type=zip&version=7 application/zip",
+      "size": 646621,
+      "sha256": "5b04e2a9ca476c23395f210e2552ca493c2ce42f35b4d5854c40b5c5ce167af2"
+    },
+    "nda": {
+      "observed": "2027-01-01T08:04:50.927839+00:00",
+      "request": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA010187",
+      "response": "200 https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA010187 application/json; charset=utf-8",
+      "size": 21533,
+      "sha256": "fd663c7faceb0cd50e6f367eac5f344ba849444e1172a0ef46369bf4a1055a11"
+    }
+  },
+  "studies": {
+    "17353373": {
+      "nct": "NCT00359723",
+      "search": "s54-mph-ld",
+      "updated": {
+        "date": "2018-11-29",
+        "type": "ACTUAL"
+      },
+      "enrolled": 13,
+      "posted_results": false,
+      "masking": "QUADRUPLE",
+      "model": "CROSSOVER",
+      "completed": 12,
+      "decision": "primary_endpoint_only",
+      "difference": "登錄列四種盲化角色，摘要稱雙盲。13 人收案，1 人未達 levodopa 敲擊反應門檻。",
+      "next_step": "查盲化角色及調藥後的背景治療。顫抖另列。"
+    },
+    "24103254": {
+      "nct": "NCT01465685",
+      "search": "s54-mph-mdma3",
+      "updated": {
+        "date": "2016-01-21",
+        "type": "ESTIMATED"
+      },
+      "enrolled": 16,
+      "posted_results": false,
+      "masking": "QUADRUPLE",
+      "model": "SINGLE_GROUP",
+      "decision": "hold",
+      "difference": "登錄列單組及 Ritalin、Concerta 別名。合用 MDMA 的主觀與心血管終點不能互代。",
+      "next_step": "核實服用的製劑、釋放型式與交叉順序。"
+    },
+    "36467779": {
+      "nct": "NCT04603391",
+      "search": "s54-mph-cbd",
+      "updated": {
+        "date": "2024-07-18",
+        "type": "ACTUAL"
+      },
+      "enrolled": 14,
+      "posted_results": true,
+      "masking": "SINGLE",
+      "model": "CROSSOVER",
+      "started": [
+        8,
+        6
+      ],
+      "completed": [
+        6,
+        6
+      ],
+      "cmax": {
+        "gmr": "1.08",
+        "ci90": [
+          "0.85",
+          "1.37"
+        ],
+        "reported_participants": 24,
+        "subjects": 12,
+        "periods": 2
+      },
+      "auc_inf": {
+        "gmr": "1.09",
+        "ci90": [
+          "0.89",
+          "1.32"
+        ],
+        "reported_participants": 24,
+        "subjects": 12,
+        "periods": 2
+      },
+      "decision": "ingredient_only",
+      "study_product_ndc": null,
+      "comparison": {
+        "ahp": [
+          {
+            "set_id": "eb9b7377-d918-43fb-8e82-d14c85ed64a8",
+            "version": 6,
+            "effective": "20201006",
+            "ndc": "68084-823",
+            "ingredient": "METHYLPHENIDATE HYDROCHLORIDE",
+            "mg": 10
+          },
+          {
+            "set_id": "eb9b7377-d918-43fb-8e82-d14c85ed64a8",
+            "version": 7,
+            "effective": "20210816",
+            "ndc": "68084-823",
+            "ingredient": "METHYLPHENIDATE HYDROCHLORIDE",
+            "mg": 10
+          }
+        ],
+        "ritalin": {
+          "nda": "010187",
+          "product": "006",
+          "as_of": "2026-12-29",
+          "ingredient": "METHYLPHENIDATE HYDROCHLORIDE",
+          "mg": 10
+        }
+      },
+      "difference": "登錄別名 Ritalin，論文錠劑來源 American Health Packaging。兩者支持相同鹽型，未核實實際品號。24 為 12 人各兩期。",
+      "next_step": "索取發藥或批號記錄。兩個區間均越過等效上界，不能推定等效。"
+    }
+  }
+}
