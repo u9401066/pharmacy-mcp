@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t11
+
+[核對九個登錄號與 20 篇報告](../docs/atc3.md#t11)，保留 FIREFISH 延伸分母、ELEVATE-TN 比較組與 CLEAN 登錄類型不明。圖譜尚在 t09b，閱讀 t10-screen。接著查 t11 原始研究。
+
 ## 2027-01-01 t10
 
 [最新閱讀清單](../docs/atc3.md#t10) t10-screen。接 t09b 的 progress、triage、product、sweep、status、t09bresult 和 t09baudit。下一批 t11a/b，下一版 2027.1.1.60，306/459 距 414 差 108。12 個名稱差一位。可從 t09-links 繼續核對同一試驗報告，留意 NCT02913482 可能追蹤相同病人。另查 6987521 是否有相應的 chlorambucil、prednisone 兩個單方及合用比較。PMID 28343659 使用氧化鋅，不能轉給葡萄糖酸鋅。

@@ -3194,3 +3194,20 @@ PYTHONPATH=src python scripts/atc3_registration_links.py .cache/atc3 "$d/t09all-
 - [28343659](https://pubmed.ncbi.nlm.nih.gov/28343659/) 的 NCT02346188 為氧化鋅及富馬酸亞鐵四組試驗。即使有兩個單方和合用組，鹽型不同，不能補 A12C-1。
 
 使用 `scripts/atc3_reading_batch.py` 的 `--assay-roles` 加上 [t10-plan-preflight](architecture/atc3/t10-plan-preflight.json)、`--viability-markers --split-aliases` 和 t07b、t09b 兩份進度。以 `t08-screen.json` 生成後續追查時附 `--extra-page t09-nct`，用於追蹤已核對的葡萄糖酸鋅試驗。
+
+## t11
+
+[九組登錄與 20 篇報告](architecture/atc3/t11-registry.json)都能在登錄關聯文獻找到。這些連結標示 DERIVED，只作報告定位。四組有公布結果，第一期間起始人數加總均與實收總數相符。五組沒有公布結果，其中 NCT01629550 列 2400 人卻未填收案類型。[逐篇判讀](architecture/atc3/t11-registry-plan.json)另記下一步。各組均不另計夥伴或累加人數。
+
+| 試驗 | 研究報告核對 | 停止條件 |
+| --- | --- | --- |
+| [FIREFISH](https://clinicaltrials.gov/study/NCT02913482) | [第一部分](https://pubmed.ncbi.nlm.nih.gov/33626251/) 4 與 17 人，[第二部分](https://pubmed.ncbi.nlm.nih.gov/36244364/) 41 人。[五年報告](https://pubmed.ncbi.nlm.nih.gov/42385757/) 回顧 62 人，55 人進入延伸期，52 人完成。 | 樞紐劑量分析 58 人。無從推定 risdiplam 與另一藥合用效果。 |
+| [ELEVATE-TN](https://clinicaltrials.gov/study/NCT02475681) | [28.3 個月](https://pubmed.ncbi.nlm.nih.gov/32305093/)和[74.5 個月](https://pubmed.ncbi.nlm.nih.gov/40198878/)兩次追蹤均列 535 人。177 人接受 chlorambucil 加 obinutuzumab，另兩組各 179 人。 | 其餘為 acalabrutinib 單用或加 obinutuzumab。不能從三組數目推斷有 chlorambucil 和 obinutuzumab 各自的單用組。 |
+| [CLEAN](https://clinicaltrials.gov/study/NCT01629550) | [計畫](https://pubmed.ncbi.nlm.nih.gov/23782845/) 2400 人、4800 支導管。[分派](https://pubmed.ncbi.nlm.nih.gov/26388532/) 1181 與 1168 人，導管 2547 與 2612 支。 | 人數、器材數和預定人數各有不同意義。 |
+
+有本機登錄與 PubMed 收件時可重播。登錄號、來源雜湊、文獻清單或起始組別不符須重核，不能把缺報當零人。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_registry_reports.py .cache/atc3 "$d/t09all-receipts.json" "$d/t09all-preflight.json" "$d/t11-registry-plan.json"
+```

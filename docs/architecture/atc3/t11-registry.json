@@ -1,0 +1,363 @@
+{
+  "scope": "report_overlap_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t07b",
+  "inputs": {
+    "t09all-receipts.json": "43663d4369cdcbf3063bc87dc6dbd2eb9f2301d0456f3e23fa61cddd8adbfba4",
+    "t09all-preflight.json": "2d0768d07ad343f83df6dc024ca517bebe9f86234b462097e8144f6a8d218ea1",
+    "t11-registry-plan.json": "7ef5c60bc660a5fe1c9d2f0ada9da2a5cd77f92fa96387245b93ade50410df59"
+  },
+  "records": {
+    "NCT00345176": {
+      "tag": "t11",
+      "registry_sha256": "ed8170a316e253a82b7fcf8b18fb594d05858a2576ef15cd52c7adad31fff748",
+      "articles": {
+        "23644932": "主報告納入 4203 人。",
+        "24310343": "同一試驗的次分析，亦列 4203 人。"
+      },
+      "next_step": "區別眼數和人數，查背景配方，勿將營養素組合拆為單一藥對。",
+      "registered": {
+        "count": 4203,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2015-05-05",
+        "type": "ESTIMATED"
+      },
+      "references": {
+        "23644932": [
+          "DERIVED"
+        ],
+        "24310343": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "same_total_only",
+        "period": "Overall Study",
+        "groups": {
+          "FG000": {
+            "title": "Placebo/Control",
+            "participants": 1012
+          },
+          "FG001": {
+            "title": "Lutein/Zeaxanthin",
+            "participants": 1044
+          },
+          "FG002": {
+            "title": "DHA/EPA",
+            "participants": 1068
+          },
+          "FG003": {
+            "title": "Lutein/Zeaxanthin + DHA/EPA",
+            "participants": 1079
+          }
+        },
+        "first_period_total": 4203
+      },
+      "observed": "2027-01-01T16:02:09.175565+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00345176"
+    },
+    "NCT00358215": {
+      "tag": "t11",
+      "registry_sha256": "35ff4e4bd7db21432ac07d44c68bab56999d0577c730319e733cd7e6c90d5cc7",
+      "articles": {
+        "29367268": "Darbepoetin alfa 反應分析 1008 人。",
+        "30051179": "生物標記分析 1541 人。"
+      },
+      "next_step": "兩篇均為母試驗子集，未核個體重疊及合併用藥。",
+      "registered": {
+        "count": 2278,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2022-11-08",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "29367268": [
+          "DERIVED"
+        ],
+        "30051179": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "same_total_only",
+        "period": "Overall Study",
+        "groups": {
+          "FG000": {
+            "title": "Placebo",
+            "participants": 1142
+          },
+          "FG001": {
+            "title": "Darbepoetin Alfa",
+            "participants": 1136
+          }
+        },
+        "first_period_total": 2278
+      },
+      "observed": "2027-01-01T16:02:09.408935+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00358215"
+    },
+    "NCT01629550": {
+      "tag": "t11",
+      "registry_sha256": "02fc16a68e6b3e51b64f629bc85e9b67cba6303d5ccb9aaac0dd34c93e15b680",
+      "articles": {
+        "23782845": "計畫 2400 人及 4800 支導管。",
+        "26388532": "隨機分派 1181 和 1168 人，對應 2547 和 2612 支導管。"
+      },
+      "next_step": "登錄人數缺類型，不能直接當實收。查分派與計畫差額，消毒劑為不同組。",
+      "registered": {
+        "count": 2400
+      },
+      "last_update": {
+        "date": "2016-10-11",
+        "type": "ESTIMATED"
+      },
+      "references": {
+        "23782845": [
+          "DERIVED"
+        ],
+        "26388532": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "observed": "2027-01-01T16:02:09.600923+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01629550"
+    },
+    "NCT02276755": {
+      "tag": "t11",
+      "registry_sha256": "dc8551405a689219badcc312a8c2a3ff7b5cfd35c4c7cca63327254059f4c724",
+      "articles": {
+        "36441522": "生長及發育分析，列 8851 人。",
+        "38048799": "骨折分析 8348 人。",
+        "39345833": "運動能力指標之一只在 632 人子集測量。"
+      },
+      "next_step": "查終點可評估分母，沒有核實共同投予另一種藥。",
+      "registered": {
+        "count": 8851,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2020-07-16",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "36441522": [
+          "DERIVED"
+        ],
+        "38048799": [
+          "DERIVED"
+        ],
+        "39345833": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "observed": "2027-01-01T16:02:09.808484+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02276755"
+    },
+    "NCT02475681": {
+      "tag": "t11",
+      "registry_sha256": "b4b196a835604abb0918c0b7d1a7c6a931ce6b5b6b003f24de2fdd66cb652a01",
+      "articles": {
+        "32305093": "隨機 535 人，追蹤中位數 28.3 個月。",
+        "40198878": "同一分派 535 人，追蹤中位數 74.5 個月。"
+      },
+      "next_step": "沒有 chlorambucil 或 obinutuzumab 各自單用組，不能拆出雙藥交互作用。查交叉治療和分析時點。",
+      "registered": {
+        "count": 535,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2026-11-16",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "32305093": [
+          "DERIVED"
+        ],
+        "40198878": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "same_total_only",
+        "period": "Overall Study",
+        "groups": {
+          "FG000": {
+            "title": "Arm A: Obinutuzumab in Combination With Chlorambucil",
+            "participants": 177
+          },
+          "FG001": {
+            "title": "Arm B: Acalabrutinib in Combination With Obinutuzumab",
+            "participants": 179
+          },
+          "FG002": {
+            "title": "Arm C: Acalabrutinib Monotherapy",
+            "participants": 179
+          }
+        },
+        "first_period_total": 535
+      },
+      "observed": "2027-01-01T16:02:08.981098+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02475681"
+    },
+    "NCT02913482": {
+      "tag": "t11",
+      "registry_sha256": "77a554203e9ec2dddd4e11f2537c546965697e1f9561b37ee994726c50d0a52f",
+      "articles": {
+        "33626251": "第一部分 21 人，分為 4 及 17 人。",
+        "36244364": "第二部分 41 人，24 個月仍在研究中 38 人。",
+        "42385757": "延伸研究回顧兩部分共 62 人，55 人進入延伸期，52 人完成五年。樞紐劑量分析 58 人。"
+      },
+      "next_step": "區分第一部分、第二部分、延伸期及不同分析集。需有獨立夥伴和對照，不能將長期追蹤當另一組合用。",
+      "registered": {
+        "count": 62,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2024-08-07",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "33626251": [
+          "DERIVED"
+        ],
+        "36244364": [
+          "DERIVED"
+        ],
+        "42385757": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "same_total_only",
+        "period": "Overall Study",
+        "groups": {
+          "FG000": {
+            "title": "Exploratory Part 1 - Cohort 1",
+            "participants": 4
+          },
+          "FG001": {
+            "title": "Exploratory Part 1 - Cohort 2",
+            "participants": 17
+          },
+          "FG002": {
+            "title": "Confirmatory Part 2 - Risdiplam",
+            "participants": 41
+          }
+        },
+        "first_period_total": 62
+      },
+      "observed": "2027-01-01T16:02:08.672408+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02913482"
+    },
+    "NCT03700749": {
+      "tag": "t11",
+      "registry_sha256": "d1949389f7bd3cde12c199a49b0df5944bbc6173446b0d0106cc3cbff503911b",
+      "articles": {
+        "34710362": "主報告 5788 人。",
+        "39245053": "死亡分析納入 5558 人。"
+      },
+      "next_step": "核實分析排除條件。消毒劑和縫線策略有別。",
+      "registered": {
+        "count": 5788,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2026-11-16",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "34710362": [
+          "DERIVED"
+        ],
+        "39245053": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "observed": "2027-01-01T16:02:10.011646+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT03700749"
+    },
+    "NCT03757143": {
+      "tag": "t11",
+      "registry_sha256": "707c91b4a5b9ca2f1c9a19d913fd12716d1981439a7be80058501e0ab2b26ae2",
+      "articles": {
+        "30944142": "試驗計畫，按消毒劑及導管分組。",
+        "33539734": "結果報告招募 1000 人。"
+      },
+      "next_step": "查裝置與消毒劑各別效應，不由兩組分配推定同時投予兩種消毒劑。",
+      "registered": {
+        "count": 1000,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2019-10-31",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "30944142": [
+          "DERIVED"
+        ],
+        "33539734": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "observed": "2027-01-01T16:02:10.185709+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT03757143"
+    },
+    "NCT04641195": {
+      "tag": "t09",
+      "registry_sha256": "2e2b67444baf9ee443c0a8196fa06dc030ffe56740a966a8b254316c06a63ef3",
+      "articles": {
+        "36038172": "研究計畫，核 zinc gluconate。",
+        "37560461": "隨機 181 人，主要分析 132 人，已列入 t09a。"
+      },
+      "next_step": "保留 t09 的補充表與元素量疑問，避免重收。",
+      "registered": {
+        "count": 181,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2022-09-19",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "36038172": [
+          "DERIVED"
+        ],
+        "37560461": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "observed": "2027-01-01T15:49:58.056967+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT04641195"
+    }
+  }
+}

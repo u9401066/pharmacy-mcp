@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check for overlapping trial reports](docs/atc3.md#t11). FIREFISH enrolled 62 participants across both parts. The extension followed 55 of them. Counting the publications as separate cohorts would inflate the sample.
+
 [Check why a drug appears in a paper](docs/atc3.md#t10). In PMID 39582498, tinidazole is an internal standard. The reader now recognizes a concentration after the name and preserves the paper for review.
 
 Query `zinc gluconate` with `vitamin d3` to [separate main effects from the interaction test](docs/atc3.md#t09b). With `ferrous sulfate` the study only tested adding zinc. This distinction leaves zinc gluconate one partner short.

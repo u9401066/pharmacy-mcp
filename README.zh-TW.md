@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[查同一試驗的多篇報告](docs/atc3.md#t11)。FIREFISH 前兩部分共 62 人，延伸期追蹤其中 55 人。合併判讀時要保留各時點分母。
+
 [核對藥名出現的原因](docs/atc3.md#t10)。PMID 39582498 的 tinidazole 是內標。批次工具也能辨識名稱後附濃度的寫法，保留原文位置供複核。
 
 查 `zinc gluconate` 和 `vitamin d3` 可[區分主效應與交互項](docs/atc3.md#t09b)。改查 `ferrous sulfate` 則只見加用鋅的結果。葡萄糖酸鋅距門檻差一位夥伴。
