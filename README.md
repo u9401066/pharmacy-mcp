@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay a capped epoetin search](docs/atc3.md#t19-years). Five date windows yielded 170 hits and 168 unique PMIDs. Check the overlapping records before counting reports.
+
 [Explain short PubMed pages](docs/atc3.md#t19-short). Compare summary IDs with detailed results before retrying. Five follow-up pages retained every earlier article and exposed three summary-only IDs.
 
 [Select archived pages for a new reading batch](docs/atc3.md#t18). The latest term search returned 181 papers. The 21 newly identified reports were on three archived pages. The other 160 had unchanged sources and candidate pairs.

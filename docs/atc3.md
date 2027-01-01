@@ -3423,3 +3423,19 @@ python scripts/atc3_short_page.py plan "$source_file" "$c" t19 > "$c/t19-replay-
 python scripts/ddi_update.py collect "$c/t19-replay-plan.json" "$c/hits"
 python scripts/atc3_short_page.py report "$source_file" "$c" t19
 ```
+
+## t19-years
+
+[原查詢](architecture/atc3/t19-short.json)的 epoetin 窄查回傳 80/168。用相同查詢加上發表日期條件，分成五頁，各取得 23、66、56、13 和 12 筆。[重播紀錄](architecture/atc3/t19-years.json)共 170 筆，21450214 與 28203295 各出現兩次。按 PMID 合併並逐一核對重複篇目的題名及摘要雜湊後，保留原頁 80 篇及另外 88 篇。總數相符只代表本次查詢對帳結果，仍須核對各研究的實際給藥、研究設計和獨立性。
+
+年份參數依序為每個時段首年及最後一個時段的結束界線，結束界線當年不包含在內。任一子頁達不到總數時再細分。如已經是單年，須按研究條件另立查詢。若原頁篇目消失、重複文獻版本不一致或去重筆數與原總數不符就停止。不覆寫前批收件。從根目錄用包含 PubMed Search MCP 0.12.0 的 Python 收件，離線時只需最後一行。
+
+```sh
+c="$PHARMACY_ATC3_CAPTURE_DIR"
+set -- docs/architecture/atc3/t19-short.json t19-epo-listed t19-epoy 1900 2000 2006 2011 2017 2028
+python scripts/atc3_year_pages.py "$@" > "$c/epo-year-plan.json"
+python scripts/ddi_update.py collect "$c/epo-year-plan.json" "$c/hits"
+python scripts/atc3_year_pages.py "$@" --cache "$c"
+```
+
+[另兩頁缺筆](architecture/atc3/t19-partial.json)以相同的簡略清單流程[分開追查](architecture/atc3/t19s-short.json)，兩頁窄查均保留原詳細回應。30969664 符合書籍篩選，32491699 仍待核。此處不計入三夥伴門檻。

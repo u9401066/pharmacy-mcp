@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[按年份重播 epoetin 查詢](docs/atc3.md#t19-years)。五個時段共 170 筆命中，去除兩筆跨期重複後為 168 篇。
+
 [追查 PubMed 頁面缺筆](docs/atc3.md#t19-short)。先對照簡略清單與詳細資料的 PMID，五個後續查詢都保留了原頁文章，另列三個僅有簡略資料的 PMID。
 
 [自動選取增量文獻的檢索頁](docs/atc3.md#t18)。這次回查有 181 篇，其中 160 篇的來源及候選配對未變，三頁舊檢索已涵蓋新增 21 篇。

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "t19-rht",
+    "name": "t19-rht",
+    "q": "(reserpine[ti]) AND (hydrochlorothiazide[tiab] OR chlorthalidone[tiab] OR chlorothiazide[tiab] OR hydralazine[tiab] OR propranolol[tiab] OR dihydralazine[tiab] OR thiazide[tiab] OR guanethidine[tiab] OR additive[tiab]) AND (double-blind[tiab] OR parallel[tiab] OR placebo[tiab] OR crossover[tiab] OR single[tiab] OR combined[tiab] OR singly[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 100,
+    "returned": 29,
+    "total": 30,
+    "sha256": "9f70a02e8beffac58cd45d3db36bd5cdc59d41fc8f362efb9cc32dbfd804c072",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "比對摘要索引，核實原始書目類型，未取得全文者隔離。"
+  },
+  {
+    "id": "t19-cil",
+    "name": "t19-cil",
+    "q": "(cisatracurium[ti]) AND (Nimbex[tiab] OR besylate[tiab] OR besilate[tiab]) AND (potentiation[tiab] OR potentiated[tiab] OR influence[tiab] OR effect[tiab] OR neuromuscular[tiab] OR block[tiab] OR pretreatment[tiab] OR interaction[tiab] OR onset[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 100,
+    "returned": 33,
+    "total": 34,
+    "sha256": "06c26045ca51c981edbdff061fdf13d1ad20dbd8099c425ec58e29a8efed7af0",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "比對摘要索引，核實原始書目類型，未取得全文者隔離。"
+  }
+]

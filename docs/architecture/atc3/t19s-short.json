@@ -1,0 +1,127 @@
+{
+  "scope": "short_page_follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "input_sha256": "ce48dbaa11ce293c7472f5bfe21f35c9483859232d277e355ec7c9000e8dfde7",
+  "parents": {
+    "t19-rht": {
+      "summary_sha256": "f3de7fd6f1dd83c385ec37e1f2446f186fc69be88d380ae8c5ea44c2fc312275",
+      "observed": "2027-01-01T17:20:40.882064+00:00",
+      "summary_only": [
+        "32491699"
+      ],
+      "retained": 29,
+      "new_pmids": [],
+      "follow_up": "t19s-rht-listed"
+    },
+    "t19-cil": {
+      "summary_sha256": "915453fb2fc140e251e06e7b5b369923e098ce7d98d963f482ec012677694805",
+      "observed": "2027-01-01T17:20:42.702690+00:00",
+      "summary_only": [
+        "30969664"
+      ],
+      "retained": 33,
+      "new_pmids": [],
+      "follow_up": "t19s-cil-listed"
+    }
+  },
+  "receipts": {
+    "t19s-rht-listed": {
+      "id": "t19s-rht-listed",
+      "name": "t19s-rht-listed",
+      "engine": "sdk",
+      "q": "((reserpine[ti]) AND (hydrochlorothiazide[tiab] OR chlorthalidone[tiab] OR chlorothiazide[tiab] OR hydralazine[tiab] OR propranolol[tiab] OR dihydralazine[tiab] OR thiazide[tiab] OR guanethidine[tiab] OR additive[tiab]) AND (double-blind[tiab] OR parallel[tiab] OR placebo[tiab] OR crossover[tiab] OR single[tiab] OR combined[tiab] OR singly[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (32491699[pmid])",
+      "limit": 100,
+      "observed": "2027-01-01",
+      "sha256": "0db13ba1ef8708287b5484e1160c7983ce3505b0a8f89f1c3fc3364f4c208ec3",
+      "total": 29,
+      "pmids": [
+        "26839841",
+        "2107581",
+        "7400374",
+        "9360001",
+        "6752448",
+        "13562955",
+        "14076165",
+        "2520406",
+        "2269803",
+        "13616941",
+        "9040452",
+        "9631111",
+        "8998247",
+        "776441",
+        "13856546",
+        "13580371",
+        "13585927",
+        "5014738",
+        "2727027",
+        "13929541",
+        "6753709",
+        "14202100",
+        "6863363",
+        "13435530",
+        "13562452",
+        "13477723",
+        "14452107",
+        "13875430",
+        "13849879"
+      ]
+    },
+    "t19s-cil-listed": {
+      "id": "t19s-cil-listed",
+      "name": "t19s-cil-listed",
+      "engine": "sdk",
+      "q": "((cisatracurium[ti]) AND (Nimbex[tiab] OR besylate[tiab] OR besilate[tiab]) AND (potentiation[tiab] OR potentiated[tiab] OR influence[tiab] OR effect[tiab] OR neuromuscular[tiab] OR block[tiab] OR pretreatment[tiab] OR interaction[tiab] OR onset[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (30969664[pmid])",
+      "limit": 100,
+      "observed": "2027-01-01",
+      "sha256": "fdd3e3914ea24ba59224523d7f057e5c8129844915ffffbe1431f3e3f954b84e",
+      "total": 33,
+      "pmids": [
+        "33738034",
+        "34337032",
+        "34845969",
+        "10680107",
+        "10584360",
+        "21205623",
+        "35899229",
+        "32311965",
+        "17227819",
+        "36611778",
+        "35644957",
+        "9297379",
+        "9603588",
+        "16492821",
+        "11388529",
+        "23698546",
+        "7598277",
+        "12780965",
+        "7486039",
+        "9349062",
+        "35638041",
+        "9793671",
+        "25872750",
+        "19266825",
+        "34050969",
+        "38725766",
+        "38093897",
+        "14971538",
+        "25534104",
+        "24521394",
+        "38550067",
+        "27698008",
+        "33847670"
+      ]
+    }
+  },
+  "book_filter": {
+    "sha256": "3469c28367731715a797dcf157fc18971821ea18d1658ceb7dca378d91e2840f",
+    "observed": "2027-01-01T17:20:44.422613+00:00",
+    "query": "(30969664[pmid] OR 32491699[pmid]) AND booksdocs[filter]",
+    "matched": [
+      "30969664"
+    ],
+    "unresolved": [
+      "32491699"
+    ]
+  }
+}
