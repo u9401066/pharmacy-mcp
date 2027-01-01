@@ -1,0 +1,469 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s41-ent-pk": "2beceab7590d30af042fbdf4e252d1a113b74f03728a5e6d7fc28560f1bc0551",
+    "s41-ent-new": "a9d5c141612670b432c5c82481884ac19b8f5abc0b4480478bb8ba3fd4a5d922",
+    "s41-clot-inflammation": "5a55417c5d0151aaea5002a1eefc1bc1079eadcd99a0af3989340d84fe092b1d",
+    "s41-clot-vaginal": "79fd78431cfee9c16fd63146e4d69ba25fd7433522f2e7041a87d6f684d3acd6",
+    "s41-aspart-gastric": "9c68cb9338439a529861e89583707d65062db9575f0c2d359b055d3187872b03",
+    "s41-aspart-hypo": "9d94e73a7a6a5ca4a1ff75719d3cfa5939f2772ab3f1d468ecc104ab80eb580f",
+    "s41-glarg-met": "c632666ea7f278faa84060a50a274123bb921dcd0ce29e9b3165a15fe23eb8c1",
+    "s41-glarg-antibody": "427157ea27fa4cd10fa932d515a2ed7edc9dd9247ccc2563c496cf6de4ade561",
+    "s41-torse-hf": "b638774a32460d1875955e92ec6de133b2ffd857ae2cdd0d627d40bdc0a63b7c",
+    "s41-torse-inh": "6be6aefed0bc4ce906a80c021001f5c0d1c12d5bc6f8fabb64ba1ecf61949150",
+    "s41-trich": "bfb85d32dadd1608cf69846b50debc9808ae5ec209960451dd0fdbe28ed79f81",
+    "s41-silod-bladder": "d3b0cb4fa4a49ff64fda148f89f3a11b4d52e1668a5be9d5811c6284262aa88c",
+    "s41-nosca-chall": "2e9a668aaebe59ef34fcba35f20ff921e2874712869a4ff5704fe89fdfb95259",
+    "s41-grise-abs": "4b33501c7676633a4eebeec50d490ccb1c3d9deae9f93130916e8f75a646758f",
+    "s41-grise-met": "055b4985ac54a18b58f2b94a63d6ac4d779c7e69e27cb163b622e257a6e4a6e0",
+    "s41-megest-endocrine": "9bb405242dc70796f42c4af69160df0a50a47cc55f240e51c809e456408f5e34",
+    "s41-megest-met": "206528449c3848240ef4ba23716938b1d45a1c4aeb0ab61f5698b3f6b884489e",
+    "s41-estaz-trial": "b0b6fb81d599778182e8c921711b471acc9143a410cfe20b77814a96770535a6",
+    "s41-thia-renal": "aa9682843ff97b1d1f2bfe3d3a54ecd22c785825356c6c99365c8d1931266c0b",
+    "s41-dyphylline": "225aa722c771c0791f64bf3af3b312d1dd961a71efed6f79c3ba3c24a2a85b23",
+    "s41-ent-capsid": "029a13bb9daaf5c6d50751359745d5a35e3359726ddef49339b310c77af33f72",
+    "s41-ent-index": "9f4ab50ec3f90d1fd9bd4bd6c793fe8bb58b0513197aa74c98ee3f324ba63aa6",
+    "s41-grise-glp": "c471d1e2d1a328bb50b6bd3eeca44fa6fd6fa9e1bd2fa6e23f40cd3d12267839",
+    "s41-grise-exc": "7f42d5f6cc84a11cc3a922d2ab12430e06d3029296fcb6463e60b4eda368946a",
+    "s41-thia-gluc": "3e660e561b9367b002a5337db6aa34dcb8691adec4641f42174dff2acdd6ac9d",
+    "s41-thia-stim": "0d9d421b2c7ac2cac76b2f97198a3039233c9832f32e786a3076bd437aac698f",
+    "s41-thia-drug": "9404aaf857ff176bd281b4e796b85d2d54ca036974b535020ff197e7d883f395",
+    "s41-megest-cyp": "ab7784bd3643aa145e35cd6cbd5c97f56a14c5e8cddbe161587ecc7d62f0d074",
+    "s41-megest-test": "bfc0601b9506783845b029f3048ab8bbee1bf73da5b52042d549cc007e1203e4",
+    "s41-albumin-vaso": "e0d554b6f5225a2cd126c41c6ac0459dca1992983258952b74b622d7379aadbf",
+    "s41-albumin-pk": "e87a6e705b2a229c3b76df9ebe80d2e68a74d9832b582f388575e9f219de50a7",
+    "s41-ent-combo-redo": "3c0371efe59e1c8bf58a6ad01f89c50f4fb27a75c19aadbf6c43b77ea3ee6660",
+    "s41-megest-pit-redo": "ad8283983cead6a76260847b6b0bb0ade771f765560b942b714710683b2efcbf"
+  },
+  "excluded": {
+    "s41-ent-combo": {
+      "id": "s41-ent-combo",
+      "q": "(entecavir[tiab] OR ETV[tiab]) AND (monotherapy[tiab] OR alone[tiab] OR without[tiab] OR with-or-without[tiab] OR coadministered[tiab] OR coadministration[tiab] OR concomitant[tiab] OR combined[tiab]) AND (AUC[tiab] OR Cmax[tiab] OR drug-interaction*[tiab] OR drug-drug[tiab] OR pharmacokinetic*[tiab] OR plasma-concentration*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 48,
+      "reason": "query_warning",
+      "sha256": "94ed0cd7e195a0235b2e20c7bca274387ee8e0e73fe25640140c70d1d6283ff9",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'without'; that clause matched nothing."
+      ],
+      "returned": 24,
+      "total": 24,
+      "replacement": "s41-ent-combo-redo"
+    },
+    "s41-megest-pit": {
+      "id": "s41-megest-pit",
+      "q": "(megestrol-acetate[tiab]) AND (response-to-TRH[tiab] OR response-to-LHRH[tiab] OR response-to-CRH[tiab] OR stimulation-test[tiab] OR releasing-hormone[tiab] OR thyrotropin-releasing-hormone[tiab] OR luteinizing-hormone-releasing-hormone[tiab] OR pituitary-reserve[tiab]) AND (pituitary[tiab] OR gonadotropin[tiab] OR release[tiab] OR response[tiab] OR stimulation[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 24,
+      "reason": "query_warning",
+      "sha256": "0fba967f9bbe73a41edc3f1c2ba97cff1f5e71e1f9c2cf2bfb2d7aca6925ac46",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'response-to-TRH'; that clause matched nothing.",
+        "PubMed did not find term 'response-to-LHRH'; that clause matched nothing.",
+        "PubMed did not find term 'response-to-CRH'; that clause matched nothing."
+      ],
+      "returned": 18,
+      "total": 18,
+      "replacement": "s41-megest-pit-redo"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s39b",
+    "snapshot": "a8af5bf86850e75aa99ca5b748b7ddf0e2f0c64047bf5912d880aba1a2cf9273",
+    "matches": {
+      "17675455": {
+        "abstract_sha256": "ef204f5bcc07e10d3dd775b794420dc39241193f0c453fca474b1ca2f23ec5dd",
+        "arms": [
+          {
+            "pair": [
+              "adefovir",
+              "entecavir"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "reciprocal steady state pharmacokinetics",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-ent-pk": {
+            "abstract_sha256": "ef204f5bcc07e10d3dd775b794420dc39241193f0c453fca474b1ca2f23ec5dd",
+            "state": "same_abstract"
+          },
+          "s41-ent-combo-redo": {
+            "abstract_sha256": "ef204f5bcc07e10d3dd775b794420dc39241193f0c453fca474b1ca2f23ec5dd",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "31050109": {
+        "abstract_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+        "arms": [
+          {
+            "pair": [
+              "insulin glargine",
+              "lixisenatide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "two-hour postprandial glucose AUC for fixed combination versus same glargine dose",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-glarg-met": {
+            "abstract_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22564116": {
+        "abstract_sha256": "e72cdc269b44853aaf31c05c0a659467769a9f4e33f0a512799ecff22b073236",
+        "arms": [
+          {
+            "pair": [
+              "insulin glargine",
+              "insulin lispro"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "serum lispro peak with mixed versus separate subcutaneous injections",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-glarg-antibody": {
+            "abstract_sha256": "e72cdc269b44853aaf31c05c0a659467769a9f4e33f0a512799ecff22b073236",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "19229529": {
+        "abstract_sha256": "c8184d5d93a9aea4ff244aebaf7833c4273310cafbff714c4056d1f43a021ee8",
+        "arms": [
+          {
+            "pair": [
+              "hydrochlorothiazide",
+              "torsemide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "fractional potassium excretion and natriuresis after single and combined diuretics",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-torse-hf": {
+            "abstract_sha256": "c8184d5d93a9aea4ff244aebaf7833c4273310cafbff714c4056d1f43a021ee8",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2703968": {
+        "abstract_sha256": "3546283b426c32e5fea2ffc5389069b743ecd5b91a6dbfc3f3b9e4fb2345ce1e",
+        "arms": [
+          {
+            "pair": [
+              "indomethacin",
+              "torsemide"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "different_regimen",
+                "endpoint": "torasemide natriuresis by dietary sodium",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-torse-inh": {
+            "abstract_sha256": "3546283b426c32e5fea2ffc5389069b743ecd5b91a6dbfc3f3b9e4fb2345ce1e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "25636696": {
+        "abstract_sha256": "40b438cb0e051d4d28b15840907427fa4b0cb4b40151c8d5daa6a8e9d7098353",
+        "arms": [
+          {
+            "pair": [
+              "empagliflozin",
+              "hydrochlorothiazide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "steady state diuretic AUC during a dosing interval and peak",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "empagliflozin",
+              "torsemide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "steady state diuretic AUC during a dosing interval and peak",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-torse-inh": {
+            "abstract_sha256": "40b438cb0e051d4d28b15840907427fa4b0cb4b40151c8d5daa6a8e9d7098353",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "19017829": {
+        "abstract_sha256": "de4a6080c0ee137f6d5835f1d50af10f6e742c813e0df7a840197680e2269c32",
+        "arms": [
+          {
+            "pair": [
+              "torsemide",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "INR after starting torsemide",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-torse-inh": {
+            "abstract_sha256": "de4a6080c0ee137f6d5835f1d50af10f6e742c813e0df7a840197680e2269c32",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8338977": {
+        "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+        "arms": [
+          {
+            "pair": [
+              "calcitriol",
+              "trichlormethiazide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary calcium and fractional intestinal calcium absorption on active vitamin D",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-trich": {
+            "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20080287": {
+        "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+        "arms": [
+          {
+            "pair": [
+              "sildenafil",
+              "silodosin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "silodosin",
+              "tadalafil"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "blood pressure and orthostatic response",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-silod-bladder": {
+            "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "9371353": {
+        "abstract_sha256": "9f21b8c6e9de6e5412925ebd472f1253b8479b45f8675c23d5f3734d4dccc220",
+        "arms": [
+          {
+            "pair": [
+              "megestrol acetate",
+              "zidovudine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "steady-state zidovudine exposure and glucuronide",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-megest-met": {
+            "abstract_sha256": "9f21b8c6e9de6e5412925ebd472f1253b8479b45f8675c23d5f3734d4dccc220",
+            "state": "same_abstract"
+          },
+          "s41-megest-cyp": {
+            "abstract_sha256": "9f21b8c6e9de6e5412925ebd472f1253b8479b45f8675c23d5f3734d4dccc220",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12021628": {
+        "abstract_sha256": "32bc1b3e933881f34849b184b6e9e76d68102e3090f8628ce764ff36d3bec540",
+        "arms": [
+          {
+            "pair": [
+              "estazolam",
+              "itraconazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "single oral estazolam kinetics and psychomotor testing",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-estaz-trial": {
+            "abstract_sha256": "32bc1b3e933881f34849b184b6e9e76d68102e3090f8628ce764ff36d3bec540",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "37151050": {
+        "abstract_sha256": "57339bed550707fe919643d2e19aebe9c9b80c0a53a23b477b6afc0841377816",
+        "arms": [
+          {
+            "pair": [
+              "thiamine",
+              "trimethoprim"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "thiamine plasma AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-thia-renal": {
+            "abstract_sha256": "57339bed550707fe919643d2e19aebe9c9b80c0a53a23b477b6afc0841377816",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11511790": {
+        "abstract_sha256": "37e475c9a012fbb5d4b5895c069827f20d0b168e98b7bf4bb2f4990401acfe34",
+        "arms": [
+          {
+            "pair": [
+              "furosemide",
+              "human albumin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "diuresis, natriuresis and kinetics following albumin preinfusion",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s41-albumin-pk": {
+            "abstract_sha256": "37e475c9a012fbb5d4b5895c069827f20d0b168e98b7bf4bb2f4990401acfe34",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

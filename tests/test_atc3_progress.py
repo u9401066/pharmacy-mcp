@@ -207,6 +207,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s37", ("s37", "s37b"), 30, 4),
         ("s38", ("s38", "s38b"), 25, 11),
         ("s39", ("s39", "s39b"), 40, 18),
+        ("s41", ("s41b",), 33, 4),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1688,3 +1689,40 @@ def test_s39_does_not_score_historical_controls_or_disputed_comparisons():
                 M["sha"](cache / "review" / f"{batch}-full-{request['pmid']}.json")
                 == request["sha256"]
             )
+
+
+def test_s41_only_direct_entecavir_endpoints_score():
+    patch = READ(ROOT / "progress-114-s41b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 282, "at_least_3": 260}
+    assert patch["evidence"]["ENTECAVIR"]["after"].keys() == {
+        "adefovir",
+        "vebicorvir",
+        "hydronidone",
+    }
+    assert len(patch["evidence"]["GRISEOFULVIN"]["after"]) == 2
+    access = READ(ROOT / "s41-access.json")
+    receipts = READ(ROOT / "s41-receipts.json")
+    assert M["sha"](ROOT / "s41-receipts.json") == access["receipts_sha256"]
+    assert M["sha"](ROOT / "s41-visits.json") == access["registry"]["visits_sha256"]
+    for pid, r in access["studies"].items():
+        assert r["next_step"] and all(
+            pid in receipts[key]["pmids"] for key in r["searches"]
+        )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            cache / "hits", READ(ROOT / "s41-intake.json"), receipts
+        ) == {
+            "ready": 33,
+            "excluded": 2,
+            "replaced": 2,
+            "zero_hits": 0,
+            "prior_pmids": 13,
+        }
+        for pid, r in access["studies"].items():
+            if "response_sha256" in r:
+                assert (
+                    M["sha"](cache / "review" / f"s41-full-{pid}.json")
+                    == r["response_sha256"]
+                )

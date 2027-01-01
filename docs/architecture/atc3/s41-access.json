@@ -1,0 +1,140 @@
+{
+  "scope": "source_review_only",
+  "receipts_sha256": "b0aeb781ed6cc5358b0f683fbaf12e38b900944281f329fbfb197957d83ebbdb",
+  "registry": {
+    "observed": "2027-01-01T04:36:29.052884+00:00",
+    "pmid": "35697332",
+    "capture_sha256": "8f2cdc3c2743d7042cc8e9eade3c04eb6a0f4a6d20b3ed1d2c6d72429f7123ef",
+    "visits_sha256": "f8fc048d4f5171340171dd8c89ecbfbfad98d9c953d62b9f2ab951a7a9b7b07c"
+  },
+  "studies": {
+    "39950613": {
+      "searches": [
+        "s41-ent-pk"
+      ],
+      "assessment": "historical_only",
+      "basis": "CS3 表二合併 ETV 或 TFV，第一天 5 人，第二十二天 4 人，未拆藥。B-Clear 表三 ETV 單獨分組使用文獻對照，AUC 0–24 24.4±6.8 ng·h/mL（12 人）、Cmax 6.5±2.3 ng/mL（16 人）、谷值 0.5±0.1 ng/mL（12 人）。",
+      "next_step": "核對 CS3 個別分組前不可視為直接合用證據。",
+      "response_sha256": "468b46d305a1753cdf7b5a857a085389930e45f69cf6f3336fa33842912479ff",
+      "access": "preview",
+      "pmc": "PMC11975176",
+      "xml_sha256": "8566f791859f6558ecf78702862ded82b47d9909804d621bcb54a86e6c84c0ed",
+      "tables": [
+        "cpdd1518-tbl-0002",
+        "cpdd1518-tbl-0003"
+      ],
+      "observed": "2027-01-01T04:32:29.951526+00:00"
+    },
+    "36477590": {
+      "searches": [
+        "s41-ent-pk",
+        "s41-ent-new"
+      ],
+      "assessment": "primary_with_caveat",
+      "basis": "健康男性 12 人三期自身對照。與 hydronidone 合用，entecavir AUC 0-t GMR 103.85%，90% CI 100.94 至 106.83。摘要稱無交互作用同時提醒暴露上升，無窮大外推區間上限 126.33%。",
+      "next_step": "核對 ChiCTR2200059683、給藥日及分析集，保留結論限制。",
+      "response_sha256": "60b4dfd01ad2cc96b8587a524ba42e59e24486e13b08b4074c5fd3b0a5cc732d",
+      "access": "unavailable",
+      "observed": "2027-01-01T04:32:45.711441+00:00"
+    },
+    "36838982": {
+      "searches": [
+        "s41-ent-pk",
+        "s41-ent-new"
+      ],
+      "assessment": "nonhuman",
+      "basis": "OAT3 細胞及大鼠資料。",
+      "next_step": "查直接人體對照。"
+    },
+    "2948732": {
+      "searches": [
+        "s41-megest-met"
+      ],
+      "assessment": "pooled",
+      "basis": "合列 medroxyprogesterone 和 megestrol acetate，warfarin 半衰期變化不能單獨歸因。",
+      "next_step": "取得各 progestin 分組。",
+      "response_sha256": "6cd1771e872579274165ddb56ae1841747d212790759053584b751660f1aa447",
+      "access": "notice",
+      "observed": "2027-01-01T04:32:49.617738+00:00"
+    },
+    "10491532": {
+      "searches": [
+        "s41-megest-endocrine"
+      ],
+      "assessment": "no_untreated_arm",
+      "basis": "使用 megestrol acetate 十人，Synacthen 反應不佳 9/10，CRH 異常 8/9。",
+      "next_step": "追治療前基準及 CRH 製劑。",
+      "response_sha256": "1d40fc0ffda8d3471174574ed44e19cc6de59a3920e7f17880a1ebb73ec269aa",
+      "access": "unavailable",
+      "observed": "2027-01-01T04:32:50.505487+00:00"
+    },
+    "7741369": {
+      "searches": [
+        "s41-megest-endocrine"
+      ],
+      "assessment": "unit_review",
+      "basis": "分開停藥個案及四人前瞻研究。刺激後 cortisol 單位 pg/mL 與基準微克/dL 不同。",
+      "next_step": "查原表，禁自行改單位。",
+      "response_sha256": "5f0b35e75b864335489bfd45947c791bdbe71fe97405d29c25192a3628fec8e9",
+      "access": "unavailable",
+      "observed": "2027-01-01T04:33:03.261329+00:00"
+    },
+    "12110495": {
+      "searches": [
+        "s41-megest-endocrine"
+      ],
+      "assessment": "challenge",
+      "basis": "癌症 30 人 16 人低劑量 ACTH 反應差，其中 5 人標準劑量正常。",
+      "next_step": "須釐清缺乏未治療對照，不重複計 cosyntropin。"
+    },
+    "11680666": {
+      "searches": [
+        "s41-trich"
+      ],
+      "assessment": "pooled",
+      "basis": "利尿劑混用 furosemide 或 trichlormethiazide。",
+      "next_step": "取分層結果。"
+    },
+    "2913343": {
+      "searches": [
+        "s41-trich"
+      ],
+      "assessment": "separate_arms",
+      "basis": "交叉試驗比較兩種治療，未併用。",
+      "next_step": "不列新夥伴。"
+    },
+    "35697332": {
+      "searches": [
+        "s41-ent-combo-redo"
+      ],
+      "assessment": "trial_registry",
+      "basis": "合用與安慰劑兩組的 ETV 谷濃度依週別核實。峰值不足，未計算谷峰比。",
+      "next_step": "索取峰濃度及個別藥動分析，勿套用病毒量 p 值。",
+      "response_sha256": "9ed50d4997fd13683f3519005dfd716c6be81cfc4e47b3133fe0f221d79ca2c7",
+      "observed": "2027-01-01T04:36:27.331423+00:00",
+      "access": "notice"
+    },
+    "26426736": {
+      "searches": [
+        "s41-grise-abs"
+      ],
+      "assessment": "primary_pk",
+      "basis": "griseofulvin 峰濃度增加 37%，其他三個受試藥峰值降低。",
+      "next_step": "追查母群、原表與不同製劑。",
+      "response_sha256": "174b0b512467f5d6001a3d6ae9e6e48c6ceb45cf08589db4116453940929d8a7",
+      "observed": "2027-01-01T04:36:35.186494+00:00",
+      "access": "notice"
+    },
+    "16741654": {
+      "searches": [
+        "s41-thia-gluc"
+      ],
+      "assessment": "challenge_only",
+      "basis": "口服葡萄糖負荷與束帶反應受血糖時點影響。未確證特定合用藥。",
+      "next_step": "保留試驗背景，另尋藥物特異直接比較。",
+      "response_sha256": "0ed30dff4155da65723477cac857651af3a56fe39d2a253b771a25a24c4ae17c",
+      "observed": "2027-01-01T04:36:40.756877+00:00",
+      "access": "notice"
+    }
+  }
+}

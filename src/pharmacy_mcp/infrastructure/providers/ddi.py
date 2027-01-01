@@ -620,6 +620,36 @@ def trial_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
     papers = set(data["research"])
+    if "35697332" in papers:
+        warnings.append(
+            "NCT03577171 第 24 週 entecavir 谷濃度平均 0.411 與 0.408 ng/mL（13 與 12 人），第 12 週為 12 與 11 人。峰值樣本不足，未計算谷峰比。病毒量下降不能證明藥動等效。"
+        )
+        yield (
+            "ClinicalTrials.gov · NCT03577171 · 2021-01-28 · ETV 谷濃度及未計算的谷峰比",
+            "https://clinicaltrials.gov/api/v2/studies/NCT03577171",
+            "8f2cdc3c2743d7042cc8e9eade3c04eb6a0f4a6d20b3ed1d2c6d72429f7123ef",
+        )
+    if "39950613" in papers:
+        warnings.append(
+            "表二合併 ETV 與 TFV。表三採歷史對照，ETV 的 AUC、峰濃度、谷濃度各有 12、16、12 人，不能視為同期單用比較。"
+        )
+    if "36477590" in papers:
+        warnings.append(
+            "作者稱無交互作用，也提醒 entecavir 暴露可能上升。AUC 0-t 與外推 AUC 0-∞ 分列，不推定等效。"
+        )
+    if "17675455" in papers:
+        warnings.append(
+            "BA24469100 台灣仿單列 adefovir dipivoxil，研究摘要未核實前驅藥製劑。"
+        )
+        yield (
+            "TFDA · 衛署藥輸字第024469號 · 第 1、3、7、11 節",
+            "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024469號",
+            "7b4001fedafc308fa24694beea2e1c96b895d88b941e62e992c0fd9d25a7523c",
+        )
+    if "26426736" in papers:
+        warnings.append(
+            "Griseofulvin 峰濃度增加 37%，總暴露變化小。不可套用同篇其他受試藥的峰濃度下降幅度。"
+        )
     if "26239766" in papers:
         warnings.append(
             "僅十人完成。心率、收縮壓及舒張壓交互項未顯著，事後舒張壓差異不能證明協同。台灣仿單 5.2 為動物資料，不推論同一製劑或安全。"

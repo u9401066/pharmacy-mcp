@@ -67,8 +67,9 @@ PREVIOUS = {
     "s37b": "s36b",
     "s38b": "s37b",
     "s39b": "s38b",
+    "s41b": "s39b",
 }
-LATEST = "s39b"
+LATEST = "s41b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -88,6 +89,7 @@ CAPTURE_DATES = {
     "s37b": "20270101",
     "s38b": "20270101",
     "s39b": "20270101",
+    "s41b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1086,6 +1088,10 @@ def verify_current_links(review, evidence):
         if link["pmid"] not in evidence["after"].get(partner, []):
             raise ValueError("Prior product link needs renewed review")
     for partner, stop in review["withheld"].items():
+        if stop["status"] == "prodrug_unverified" and stop["pmids"] != evidence[
+            "after"
+        ].get(partner):
+            raise ValueError("Prodrug identity needs renewed review")
         if stop["status"] == "background_regimen" and stop["pmids"] != evidence[
             "after"
         ].get(partner):
@@ -1558,6 +1564,30 @@ def _extend_review(document, cache, batch, replay):
                         or stop["pmids"] != evidence["after"].get(p)
                     ):
                         raise ValueError("Unbound PDF stop")
+                elif stop["status"] == "prodrug_unverified":
+                    # The word boundary in “adefovir dipivoxil” is not proof
+                    # of the formulation administered in the study.
+                    sections = stop.get("section_sha256", {})
+                    if (
+                        row["permit"] != "衛署藥輸字第024469號"
+                        or row["form"] != "膜衣錠"
+                        or case["route"] != "oral"
+                        or identities[row["code"]]["ingredients"]
+                        != ["ENTECAVIR MONOHYDRATE"]
+                        or len(captures) != 1
+                        or captures[0]["sha256"]
+                        != "7b4001fedafc308fa24694beea2e1c96b895d88b941e62e992c0fd9d25a7523c"
+                        or sections != captures[0].get("section_sha256")
+                        or sections.keys() != {"1", "3", "7", "11"}
+                        or p != "adefovir"
+                        or stop.get("label_term") != "adefovir dipivoxil"
+                        or any(
+                            p not in captures[0]["section_hits"].get(loc, [])
+                            for loc in ("7", "11")
+                        )
+                        or stop["pmids"] != evidence["after"].get(p)
+                    ):
+                        raise ValueError("Unbound prodrug review")
                 elif stop["status"] == "product_unverified":
                     if (
                         row["identity"] != "review"

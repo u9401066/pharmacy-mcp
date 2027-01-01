@@ -1,0 +1,50 @@
+{
+  "index_sha256": "a8c3dff4e5a659c4ee4ac88122a472a85e9d71cdd3d9cf9cd23c712c6988b2c6",
+  "prior_sha256": "3cd5187868fddebc6a4d99091b68d29841bd275748a62f51e7e79c3152771fff",
+  "seats": {
+    "J05A-2": {
+      "route": "oral",
+      "next_step": "第 1 節記載 entecavir 一水合物，第 3 節為口服。追查原試驗製劑與仿單核准原件。",
+      "pairs": {},
+      "withheld": {
+        "adefovir": {
+          "status": "prodrug_unverified",
+          "pmids": [
+            "17675455"
+          ],
+          "reason": "第 7 及 11 節為 adefovir dipivoxil，PMID 17675455 摘要僅稱 adefovir。",
+          "next_step": "核實前驅藥、劑型與計量基準，不能由劑量推定。",
+          "label_term": "adefovir dipivoxil",
+          "section_sha256": {
+            "1": "6578f7c49248770f19f652f3e0a8bdbeab3610f280692c4df8f8577bad9dea4e",
+            "3": "82cc18783a49dbc43c3fcccc252c8f29d451094334284d75aaba0bc5793d5db8",
+            "7": "1b7b256b3b165811c08e1174efaf2373f792d7de191245e8f4802894164a38d0",
+            "11": "74de2871f4860b95d3c7537aab0d45730f07de322b7a6aa069b8fa7991fe50ef"
+          }
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "J05A-2": {
+      "code": "BA24469100",
+      "source_sha256s": [
+        "7b4001fedafc308fa24694beea2e1c96b895d88b941e62e992c0fd9d25a7523c"
+      ],
+      "studies": {
+        "17675455": {
+          "route": "unknown",
+          "basis": "摘要列固定順序，未述途徑及前驅藥。"
+        },
+        "36477590": {
+          "route": "unknown",
+          "basis": "摘要未確認途徑與一水合物製劑。"
+        },
+        "35697332": {
+          "route": "oral",
+          "basis": "NCT03577171 介入 SOC ETV 說明為口服，未核實台灣品項。"
+        }
+      }
+    }
+  }
+}

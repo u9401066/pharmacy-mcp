@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "58c57f9f543f473d99b1cd37716b3cafbf529f240f2bddaac81815292b782c57",
+  "snapshot": "2329c678707ca8b3e604b0bc7ad3c34fd4fbe163850ad4ccf962822def46e122",
+  "records": {
+    "J05A-2": {
+      "name": "ENTECAVIR",
+      "code": "BA24469100",
+      "ingredient": "ENTECAVIR .5 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥輸字第024469號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024469號",
+          "sha256": "7b4001fedafc308fa24694beea2e1c96b895d88b941e62e992c0fd9d25a7523c",
+          "observed": "2027-01-01T04:39:39.885597+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024469%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "adefovir"
+            ],
+            "11": [
+              "adefovir"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6578f7c49248770f19f652f3e0a8bdbeab3610f280692c4df8f8577bad9dea4e",
+            "3": "82cc18783a49dbc43c3fcccc252c8f29d451094334284d75aaba0bc5793d5db8",
+            "7": "1b7b256b3b165811c08e1174efaf2373f792d7de191245e8f4802894164a38d0",
+            "11": "74de2871f4860b95d3c7537aab0d45730f07de322b7a6aa069b8fa7991fe50ef"
+          },
+          "hits": [
+            "adefovir"
+          ]
+        }
+      ]
+    }
+  }
+}

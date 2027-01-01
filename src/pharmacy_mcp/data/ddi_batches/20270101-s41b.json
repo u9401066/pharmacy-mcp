@@ -1,0 +1,311 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s41b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s41-ent-combo-redo": {
+      "query": "(entecavir[tiab] OR ETV[tiab]) AND (monotherapy[tiab] OR alone[tiab] OR coadministered[tiab] OR coadministration[tiab] OR concomitant[tiab] OR combined[tiab]) AND (AUC[tiab] OR Cmax[tiab] OR drug-interaction*[tiab] OR drug-drug[tiab] OR pharmacokinetic*[tiab] OR plasma-concentration*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 48,
+      "pmids": [
+        "32868329",
+        "31799942",
+        "29555628",
+        "33420293",
+        "24073917",
+        "27858892",
+        "36948848",
+        "35697332",
+        "31740393",
+        "34919970",
+        "30464407",
+        "36477590",
+        "38773810",
+        "39950613",
+        "40325459",
+        "36838982",
+        "34865347",
+        "17675455",
+        "37137825",
+        "23313623",
+        "20686242",
+        "23111422",
+        "42693772"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "s41-ent-pk": {
+      "query": "(entecavir[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab]) AND (combined[tiab] OR coadminist*[tiab] OR concomitant[tiab] OR interaction*[tiab] OR alone[tiab] OR hydronidone[tiab] OR bentysrepinine[tiab] OR ritonavir[tiab] OR tacrolimus[tiab] OR healthy-subjects[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "40469009",
+        "32868329",
+        "29555628",
+        "23322999",
+        "37452503",
+        "32649736",
+        "27348302",
+        "32393653",
+        "33420293",
+        "31097238",
+        "28165543",
+        "28738449",
+        "41875300",
+        "31446638",
+        "17050790",
+        "33128206",
+        "34865347",
+        "36477590",
+        "24073917",
+        "35964909",
+        "30464407",
+        "37137825",
+        "30860474",
+        "31740393",
+        "28750917",
+        "38773810",
+        "21325995",
+        "26387494",
+        "40325459",
+        "17675455",
+        "28627473",
+        "23313623",
+        "39673713",
+        "27788718",
+        "23174103",
+        "33019490",
+        "29082651",
+        "36838982",
+        "40172187",
+        "39920583",
+        "39950613",
+        "42693772",
+        "40575888"
+      ],
+      "total": 43,
+      "warnings": []
+    },
+    "s41-grise-abs": {
+      "query": "(griseofulvin[tiab]) AND (absorption[tiab] OR bioavailability[tiab] OR plasma[tiab] OR serum[tiab]) AND (antacid*[tiab] OR phenobarbital[tiab] OR phenobarbitone[tiab] OR cholestyramine[tiab] OR barbiturate*[tiab] OR cimetidine[tiab] OR metoclopramide[tiab] OR propantheline[tiab] OR atropine[tiab] OR domperidone[tiab] OR polyethylene-glycol[tiab] OR gastric-emptying[tiab] OR bile-salts[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "3792429",
+        "26426736",
+        "17983735",
+        "6726615",
+        "22130790",
+        "3155374",
+        "843096",
+        "2846030"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "35697332": {
+      "pmid": "35697332",
+      "title": "Safety and efficacy of vebicorvir administered with entecavir in treatment-naïve patients with chronic hepatitis B virus infection.",
+      "year": "2022",
+      "doi": "10.1016/j.jhep.2022.05.027",
+      "abstract_sha256": "b5afae47934ae208cc4e09988e542d5ec230bf08318c6f68e2854723d3963487"
+    },
+    "36477590": {
+      "pmid": "36477590",
+      "title": "A Pharmacokinetic Drug-Drug Interactions Study between Entecavir and Hydronidone, a Potential Novel Antifibrotic Small Molecule, in Healthy Male Volunteers.",
+      "year": "2023",
+      "doi": "10.1007/s12325-022-02377-x",
+      "abstract_sha256": "d8ca47ee33b477877eba8806106fb724fc17615197e245e9fe66e0c08e3f05ec"
+    },
+    "39950613": {
+      "pmid": "39950613",
+      "title": "Lack of Pharmacokinetic Drug-Drug Interactions Between Bepirovirsen and Nucleos(t)ide Analogs.",
+      "year": "2025",
+      "doi": "10.1002/cpdd.1518",
+      "abstract_sha256": "e6c4a6789de614f5f425b59a862be406bd92314d58eda4c8267a9509e0351ad3",
+      "pmcid": "PMC11975176",
+      "xml_sha256": "8566f791859f6558ecf78702862ded82b47d9909804d621bcb54a86e6c84c0ed"
+    },
+    "26426736": {
+      "pmid": "26426736",
+      "title": "Effect on the Gastrointestinal Absorption of Drugs from Different Classes in the Biopharmaceutics Classification System, When Treating with Liraglutide.",
+      "year": "2015",
+      "doi": "10.1021/acs.molpharmaceut.5b00278",
+      "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "entecavir",
+        "vebicorvir"
+      ],
+      "searches": [
+        "s41-ent-combo-redo"
+      ],
+      "findings": [
+        {
+          "pmid": "35697332",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "reported interaction in a placebo-controlled add-on study with an entecavir background",
+          "direction": "reported",
+          "observation": "第 II 期隨機雙盲試驗納入未治療 HBeAg 陽性無肝硬化患者，兩組均有 entecavir。作者未觀察到藥物交互作用。第 12 及 24 週 HBV DNA 下降不同是加藥療效終點。未提供兩藥單用與合用的完整比較。",
+          "pathways": [],
+          "measurements": {
+            "vebicorvir_group_n": 13.0,
+            "placebo_group_n": 12.0,
+            "followup_weeks": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "entecavir",
+        "hydronidone"
+      ],
+      "searches": [
+        "s41-ent-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "36477590",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "entecavir steady state AUC to last sample and extrapolated AUC with hydronidone",
+          "direction": "increased",
+          "observation": "12 位健康男性三期多劑量自身對照。entecavir 穩態 AUC 0-t 由 15.56 增至 16.17 ng·h/mL。幾何平均比 103.85%（90% CI 100.94 至 106.83），外推 AUC 0-∞ 比值 110.81%（97.19 至 126.33）。作者稱無交互作用，也提醒可能增加暴露，不能推定等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "auc_t_gmr_pct": 103.85,
+            "auc_t_ci90_low_pct": 100.94,
+            "auc_t_ci90_high_pct": 106.83,
+            "auc_inf_gmr_pct": 110.81,
+            "auc_inf_ci90_low_pct": 97.19,
+            "auc_inf_ci90_high_pct": 126.33
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "entecavir",
+        "bepirovirsen"
+      ],
+      "searches": [
+        "s41-ent-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "39950613",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "ETV plasma PK with bepirovirsen compared with published reference concentrations",
+          "direction": "reported",
+          "observation": "B-Clear 的 entecavir 測量與既往文獻對照。表三 AUC 0-24 為 24.4±6.8 ng·h/mL，Cmax 6.5±2.3 ng/mL，谷值 0.5±0.1 ng/mL，各有不同分母。未設同期單用對照。表二反方向採 ETV 或 TFV 合併分組。",
+          "pathways": [],
+          "measurements": {
+            "auc_n": 12.0,
+            "cmax_n": 16.0,
+            "trough_n": 12.0,
+            "auc_mean_ng_h_ml": 24.4,
+            "cmax_mean_ng_ml": 6.5,
+            "trough_mean_ng_ml": 0.5
+          },
+          "locator": "Table 3, ETV, B-Clear study"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "griseofulvin",
+        "liraglutide"
+      ],
+      "searches": [
+        "s41-grise-abs"
+      ],
+      "findings": [
+        {
+          "pmid": "26426736",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "griseofulvin peak concentration after steady-state liraglutide",
+          "direction": "increased",
+          "observation": "健康受試者兩期交叉，穩態 liraglutide 相對安慰劑。griseofulvin 峰濃度增加 37%，達峰時間相近，總暴露變化小。其他受試藥峰值降低，不可合併估計。",
+          "pathways": [],
+          "measurements": {
+            "griseofulvin_cmax_increase_pct": 37.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "entecavir",
+        "vebicorvir"
+      ],
+      "pmid": "35697332",
+      "endpoint": "reported interaction in a placebo-controlled add-on study with an entecavir background",
+      "locator": "abstract",
+      "source_sha256": "b5afae47934ae208cc4e09988e542d5ec230bf08318c6f68e2854723d3963487",
+      "index_drug": "entecavir",
+      "measured_entity": "parent",
+      "population": "25 名初治、無肝硬化、HBeAg 陽性的慢性 B 肝患者",
+      "limits": "僅對照 NCT03577171 谷濃度及論文定性結論。高峰樣本不足，未算谷峰比。組別人數依訪視改變。"
+    },
+    {
+      "pair": [
+        "entecavir",
+        "hydronidone"
+      ],
+      "pmid": "36477590",
+      "endpoint": "entecavir steady state AUC to last sample and extrapolated AUC with hydronidone",
+      "locator": "abstract",
+      "source_sha256": "d8ca47ee33b477877eba8806106fb724fc17615197e245e9fe66e0c08e3f05ec",
+      "index_drug": "entecavir",
+      "measured_entity": "parent",
+      "population": "12 位健康男性",
+      "limits": "固定順序、回溯登錄，AUC 0-t 與 0-∞ 不可混用。作者仍提醒暴露增加。"
+    },
+    {
+      "pair": [
+        "bepirovirsen",
+        "entecavir"
+      ],
+      "pmid": "39950613",
+      "endpoint": "ETV plasma PK with bepirovirsen compared with published reference concentrations",
+      "locator": "Table 3, ETV, B-Clear study",
+      "source_sha256": "8566f791859f6558ecf78702862ded82b47d9909804d621bcb54a86e6c84c0ed",
+      "index_drug": "entecavir",
+      "measured_entity": "parent",
+      "population": "B-Clear 中 16 人有 ETV 測值",
+      "limits": "為歷史參照，表二另為合併 ETV 或 TFV 分組，不計入直接夥伴。"
+    },
+    {
+      "pair": [
+        "griseofulvin",
+        "liraglutide"
+      ],
+      "pmid": "26426736",
+      "endpoint": "griseofulvin peak concentration after steady-state liraglutide",
+      "locator": "abstract",
+      "source_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+      "index_drug": "griseofulvin",
+      "measured_entity": "parent",
+      "population": "健康受試者，兩期交叉試驗",
+      "limits": "僅報告 griseofulvin 之 Cmax 相對差異。不可轉用其他受試藥的達峰時間或臨床重要性。"
+    }
+  ]
+}

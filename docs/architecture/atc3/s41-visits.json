@@ -1,0 +1,97 @@
+{
+  "scope": "registry_descriptive_only",
+  "nct": "NCT03577171",
+  "url": "https://clinicaltrials.gov/api/v2/studies/NCT03577171",
+  "sha256": "8f2cdc3c2743d7042cc8e9eade3c04eb6a0f4a6d20b3ed1d2c6d72429f7123ef",
+  "posted": "2021-01-28",
+  "outcomes": {
+    "Trough Levels of ETV on ABI-H0731 + ETV Therapy as Compared With Placebo + ETV Therapy": {
+      "groups": {
+        "OG000": "ABI-H0731 + SOC ETV",
+        "OG001": "Placebo + SOC ETV"
+      },
+      "participants": {
+        "OG000": 13,
+        "OG001": 12
+      },
+      "time_frame": "Before dosing at Baseline (Day 1), Weeks 2, 4, 12, and 24",
+      "status": "descriptive",
+      "unit": "ng/mL",
+      "visits": {
+        "Baseline (Day 1)": {
+          "OG000": {
+            "n": 12,
+            "mean": 0.00325,
+            "sd": 0.0113
+          },
+          "OG001": {
+            "n": 12,
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "Week 2": {
+          "OG000": {
+            "n": 13,
+            "mean": 0.432,
+            "sd": 0.126
+          },
+          "OG001": {
+            "n": 12,
+            "mean": 0.497,
+            "sd": 0.473
+          }
+        },
+        "Week 4": {
+          "OG000": {
+            "n": 13,
+            "mean": 0.419,
+            "sd": 0.119
+          },
+          "OG001": {
+            "n": 11,
+            "mean": 0.618,
+            "sd": 0.736
+          }
+        },
+        "Week 12": {
+          "OG000": {
+            "n": 12,
+            "mean": 0.378,
+            "sd": 0.149
+          },
+          "OG001": {
+            "n": 11,
+            "mean": 0.666,
+            "sd": 0.766
+          }
+        },
+        "Week 24": {
+          "OG000": {
+            "n": 13,
+            "mean": 0.411,
+            "sd": 0.143
+          },
+          "OG001": {
+            "n": 12,
+            "mean": 0.408,
+            "sd": 0.131
+          }
+        }
+      }
+    },
+    "Trough to Peak Ratios of ETV on ABI-H0731 + ETV Therapy as Compared With Placebo + ETV Therapy": {
+      "groups": {
+        "OG000": "ABI-H0731 + SOC ETV",
+        "OG001": "Placebo + SOC ETV"
+      },
+      "participants": {
+        "OG000": 0,
+        "OG001": 0
+      },
+      "time_frame": "Baseline, Weeks 2, 4, 12, 24, and 28",
+      "status": "not_calculated",
+      "reason": "Trough to peak ratios were not calculated due to an insufficient number of optional peak exposure samples."
+    }
+  }
+}

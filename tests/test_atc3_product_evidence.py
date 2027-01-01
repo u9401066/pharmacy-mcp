@@ -2180,3 +2180,20 @@ def test_s39_skin_and_airway_data_do_not_transfer_to_registered_products():
         notes["seats"]["J07A-1"]["route_screen"]["studies"]["24341659"]["route"]
         == "intramuscular"
     )
+
+
+def test_s41_prodrug_hit_requires_product_and_trial_formulation():
+    _, index, review = M["locations"]("s41b")
+    doc = M["read"](review)
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s41b") == M["read"](index)
+    _, notes = M["extend_review"](doc, batch="s41b")
+    seat = notes["seats"]["J05A-2"]
+    assert not seat["pairs"]
+    assert seat["withheld"]["adefovir"]["status"] == "prodrug_unverified"
+    assert seat["route_screen"]["studies"]["35697332"]["status"] == "same_route"
+    assert seat["route_screen"]["studies"]["17675455"]["route"] == "unknown"
+    bad = deepcopy(doc)
+    bad["seats"]["J05A-2"]["withheld"]["adefovir"]["label_term"] = "adefovir"
+    with pytest.raises(ValueError, match="Unbound prodrug"):
+        M["extend_review"](bad, batch="s41b")

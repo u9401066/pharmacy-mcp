@@ -896,3 +896,20 @@ def test_s39_previous_sweep_and_delta_replay():
             == sweep
         )
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s41_replay_reading_delta_with_replaced_queries():
+    patch = ROOT / "progress-114-s41b.json"
+    sweep = M["read"](ROOT / "sweep-114-s41b.json")
+    changes = M["read"](ROOT / "reading-changes-s41b.json")
+    assert M["reading_changes"](ROOT / "sweep-114-s39b.json", sweep) == changes
+    assert changes["sources_added"] == ["s41-receipts.json"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == M["read"](
+            ROOT / "triage-114-s41b.json"
+        )

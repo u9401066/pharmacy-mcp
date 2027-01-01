@@ -8,6 +8,7 @@ import hashlib
 import html
 import importlib
 import json
+import math
 import os
 import re
 import xml.etree.ElementTree as ET
@@ -586,6 +587,103 @@ def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def trial_visits(raw: bytes, nct: str, titles: list[str]) -> dict:
+    """Keep visit-specific means or explicit missing endpoints. Never infer a comparison."""
+    record = json.loads(raw)
+    protocol = record["protocolSection"]
+    if (
+        not re.fullmatch(r"NCT[0-9]{8}", nct)
+        or protocol["identificationModule"]["nctId"] != nct
+        or record.get("hasResults") is not True
+        or not titles
+        or len(set(titles)) != len(titles)
+    ):
+        raise ValueError("Unbound registry request")
+    posted = protocol["statusModule"]["lastUpdatePostDateStruct"]
+    if posted["type"] != "ACTUAL":
+        raise ValueError("Unverified registry date")
+    rows = record["resultsSection"]["outcomeMeasuresModule"]["outcomeMeasures"]
+    outcomes = {}
+    for title in titles:
+        (result,) = [x for x in rows if x["title"] == title]
+        groups = {g["id"]: g["title"] for g in result["groups"]}
+        if (
+            result["reportingStatus"] != "POSTED"
+            or len(groups) < 2
+            or len(set(groups.values())) != len(result["groups"])
+            or len(groups) != len(result["groups"])
+            or not all(groups)
+            or not all(groups.values())
+        ):
+            raise ValueError("Ambiguous trial arms")
+        overall = participant_counts(result, groups)
+        item = {
+            "groups": groups,
+            "participants": overall,
+            "time_frame": result["timeFrame"],
+        }
+        outcomes[title] = item
+        if not result.get("classes"):
+            if (
+                any(overall.values())
+                or not result.get("populationDescription", "").strip()
+            ):
+                raise ValueError("Missing results without an explicit empty population")
+            item.update(status="not_calculated", reason=result["populationDescription"])
+            continue
+        if (
+            result.get("paramType") != "MEAN"
+            or result.get("dispersionType") != "Standard Deviation"
+            or not result.get("unitOfMeasure")
+        ):
+            raise ValueError("Expected means with standard deviations and units")
+        visits = {}
+        for visit in result["classes"]:
+            label = visit["title"]
+            counts = participant_counts(visit, groups)
+            (category,) = visit["categories"]
+            if not label.strip() or label in visits or category.get("title"):
+                raise ValueError("Ambiguous visit")
+            values = {}
+            for cell in category["measurements"]:
+                arm = cell["groupId"]
+                if (
+                    arm not in groups
+                    or arm in values
+                    or not 0 < counts[arm] <= overall[arm]
+                ):
+                    raise ValueError("Unbound trial denominator")
+                mean, sd = float(cell["value"]), float(cell["spread"])
+                if not math.isfinite(mean) or not math.isfinite(sd) or sd < 0:
+                    raise ValueError("Invalid trial measurement")
+                values[arm] = {"n": counts[arm], "mean": mean, "sd": sd}
+            if values.keys() != groups.keys():
+                raise ValueError("Missing trial arm")
+            visits[label] = values
+        item.update(status="descriptive", unit=result["unitOfMeasure"], visits=visits)
+    return {
+        "scope": "registry_descriptive_only",
+        "nct": nct,
+        "url": f"https://clinicaltrials.gov/api/v2/studies/{nct}",
+        "sha256": sha(raw),
+        "posted": date.fromisoformat(posted["date"]).isoformat(),
+        "outcomes": outcomes,
+    }
+
+
+def participant_counts(obj, groups):
+    (denominator,) = obj.get("denoms", [])
+    cells = denominator["counts"]
+    if denominator["units"] != "Participants" or any(
+        not re.fullmatch(r"[0-9]+", x["value"]) for x in cells
+    ):
+        raise ValueError("Expected participant denominators")
+    counts = {x["groupId"]: int(x["value"]) for x in cells}
+    if len(counts) != len(cells) or counts.keys() != groups.keys():
+        raise ValueError("Ambiguous participant denominators")
+    return counts
+
+
 def midazolam_table(raw: bytes) -> list[dict]:
     """Check PMC6783597 table 4 independently of the rounded abstract."""
     page = raw.decode()
@@ -897,6 +995,14 @@ def main() -> None:
     )
     p.add_argument("--since", type=date.fromisoformat)
     p.add_argument("--limit", type=int, default=20)
+    visits = sub.add_parser(
+        "trial-visits",
+        help="Extract descriptive means by arm and visit from a ClinicalTrials.gov v2 capture",
+    )
+    visits.add_argument("capture", type=Path)
+    visits.add_argument("nct")
+    visits.add_argument("output", type=Path)
+    visits.add_argument("--title", action="append", required=True)
     c = sub.add_parser("collect")
     c.add_argument("plan", type=Path)
     c.add_argument("cache", type=Path)
@@ -996,6 +1102,10 @@ def main() -> None:
             json.loads(args.receipts.read_bytes()),
         )
         print(json.dumps(summary))
+    elif args.command == "trial-visits":
+        write(
+            args.output, trial_visits(args.capture.read_bytes(), args.nct, args.title)
+        )
     elif args.command == "collect":
         asyncio.run(collect(json.loads(args.plan.read_text()), args.cache))
     else:

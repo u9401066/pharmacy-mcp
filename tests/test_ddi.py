@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s39b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s41b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1087 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1091 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3169,3 +3169,103 @@ async def test_s39_levamisole_preserves_antigens_arms_and_contrasts():
     page = lookup("levamisole", partner="hepatitis b vaccine")
     assert page["uncertainty"] == "unresolved"
     assert set(page["research"]) == {"28732435", "21876312", "12072104", "18518938"}
+
+
+def test_trial_visits_use_arm_ids_and_reject_ambiguous_denominators():
+    extract = runpy.run_path(str(SCRIPT))["trial_visits"]
+    groups = [{"id": g, "title": g.upper()} for g in "ab"]
+
+    def denom(a, b):
+        return [
+            {
+                "units": "Participants",
+                "counts": [
+                    {"groupId": g, "value": str(n)}
+                    for g, n in zip("ab", (a, b), strict=True)
+                ],
+            }
+        ]
+
+    values = [{"groupId": g, "value": "1.0", "spread": "0.2"} for g in "ba"]
+    visit = {
+        "title": "Week 2",
+        "denoms": denom(2, 3),
+        "categories": [{"measurements": values}],
+    }
+    outcome = {
+        "title": "Trough",
+        "groups": groups,
+        "reportingStatus": "POSTED",
+        "denoms": denom(5, 5),
+        "classes": [visit],
+        "timeFrame": "2 weeks",
+        "paramType": "MEAN",
+        "dispersionType": "Standard Deviation",
+        "unitOfMeasure": "ng/mL",
+    }
+
+    def run(row):
+        trial = {
+            "hasResults": True,
+            "protocolSection": {
+                "identificationModule": {"nctId": "NCT12345678"},
+                "statusModule": {
+                    "lastUpdatePostDateStruct": {"type": "ACTUAL", "date": "2025-01-01"}
+                },
+            },
+            "resultsSection": {"outcomeMeasuresModule": {"outcomeMeasures": [row]}},
+        }
+        return extract(json.dumps(trial).encode(), "NCT12345678", ["Trough"])[
+            "outcomes"
+        ]["Trough"]
+
+    result = run(outcome)["visits"]["Week 2"]
+    assert result["a"]["n"] == 2 and result["b"]["n"] == 3
+    for change in (
+        {"classes": [visit, visit]},
+        {"classes": []},
+        {"paramType": "MEDIAN"},
+        {"groups": groups * 2},
+        {"denoms": denom(1, 5)},
+        {"classes": [dict(visit, denoms=[])]},
+        {"classes": [dict(visit, categories=[{"measurements": values[1:]}])]},
+    ):
+        with pytest.raises(ValueError):
+            run(outcome | change)
+
+
+@pytest.mark.asyncio
+async def test_s41_trial_arms_prodrug_and_historical_comparison():
+    root = SCRIPT.parents[1] / "docs/architecture/atc3"
+    visits = json.loads((root / "s41-visits.json").read_bytes())
+    levels, ratio = visits["outcomes"].values()
+    assert [levels["visits"]["Week 12"][k]["n"] for k in ("OG000", "OG001")] == [12, 11]
+    assert levels["visits"]["Week 24"]["OG000"] == {"mean": 0.411, "sd": 0.143, "n": 13}
+    assert ratio["status"] == "not_calculated" and not any(
+        ratio["participants"].values()
+    )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        raw = (Path(base) / "s41-NCT03577171.json").read_bytes()
+        assert (
+            runpy.run_path(str(SCRIPT))["trial_visits"](
+                raw, visits["nct"], list(visits["outcomes"])
+            )
+            == visits
+        )
+    h = PharmacyHarness()
+    for drug, partner, pid, warning in [
+        ("vebicorvir", "entecavir", "35697332", "未計算谷峰比"),
+        ("entecavir", "hydronidone", "36477590", "外推"),
+        ("entecavir", "bepirovirsen", "39950613", "歷史對照"),
+        ("entecavir", "adefovir", "17675455", "前驅藥"),
+        ("griseofulvin", "liraglutide", "26426736", "37%"),
+    ]:
+        r = await h.query(drug, intent="interaction", context={"partner": partner})
+        assert set(r.data["provider_results"]["ddi-evidence"]["research"]) == {pid}
+        assert any(warning in w for w in r.warnings)
+        if pid == "35697332":
+            assert (visits["url"], visits["sha256"]) in {
+                (str(s.uri), s.version) for s in r.sources
+            }
+    assert not lookup("entecavir", partner="adefovir dipivoxil")["research"]
+    assert not lookup("griseofulvin", partner="semaglutide")["research"]

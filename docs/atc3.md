@@ -1458,3 +1458,39 @@ python scripts/atc3_triage.py "$a/progress-114-s39b.json" "$c" "$c/replay39.json
 python scripts/atc3_product_evidence.py study-delta --batch s39b
 python scripts/atc3_product_evidence.py lookup BC25258100
 ```
+
+<a id="s41b"></a>
+
+## s41b 用登錄結果核對谷濃度與分母
+
+[固定分母](architecture/atc3/progress-114-s41b.json)從 259 增至 **260/459（56.6%）**，距 414 差 154。至少一位研究夥伴維持 282 席，至少三位由 238 增至 239/436 個名稱，登記欄位一致且滿三位仍為 165 席。額外高風險成分 10/10。[新增四對四篇](architecture/audits/ddi-20270101-s41b.json)後共 1,091 對、1,008 篇。[待追清單](architecture/audits/ddi-20270101-actions-s41b.json)保留 8 組終點缺證與 45 組未解差異。
+
+以 `intent="interaction"` 查 entecavir，逐一更換 `context={"partner":"vebicorvir"}` 的夥伴。[研究追溯](architecture/atc3/s41-access.json)列出原文取得狀況、排除原因及下一步。
+
+|夥伴|研究與判讀|
+|---|---|
+|vebicorvir|[PMID 35697332](https://pubmed.ncbi.nlm.nih.gov/35697332/) 為隨機雙盲試驗，兩組均有 entecavir。作者未觀察到藥物交互作用。病毒量下降的 p 值不能用來判定藥動等效。|
+|hydronidone|[PMID 36477590](https://pubmed.ncbi.nlm.nih.gov/36477590/) 12 位健康男性固定順序自身對照。穩態 AUC 0–t 幾何平均比 103.85%（90% CI 100.94–106.83%），外推至無窮大為 110.81%（97.19–126.33%）。保留作者「無交互作用」與仍可能提高暴露的提醒。|
+|adefovir|[PMID 17675455](https://pubmed.ncbi.nlm.nih.gov/17675455/) 健康受試者固定順序交叉研究，研究藥動指標落在預設區間內。台灣產品仍待核。|
+|bepirovirsen|[PMC11975176](https://pmc.ncbi.nlm.nih.gov/articles/PMC11975176/) 表二合併 ETV 或 TFV，表三的 ETV 使用歷史對照。AUC、峰值及谷值各有 12、16、12 人，不計直接夥伴。|
+
+[NCT03577171](https://clinicaltrials.gov/study/NCT03577171) 於 2021-01-28 更新。[逐週資料](architecture/atc3/s41-visits.json)以組別 ID 對應人數。合用與安慰劑兩組的 entecavir 平均谷濃度在第 12 週為 0.378、0.666 ng/mL（12、11 人），第 24 週為 0.411、0.408 ng/mL（13、12 人）。因選擇性採集的峰值樣本不足，兩組均未計算谷峰比。零位可分析者不能填成比值為零。
+
+[BA24469100](architecture/atc3/product-114-s41b-review.json) 對照[衛署藥輸字第024469號](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024469號)（版次 USPI Nov 2019，CCDS 18-OCT-2019）。第 1、3 節支持一水合物與口服途徑。第 7、11 節的 adefovir dipivoxil 與摘要的 adefovir 仍需用研究製劑確認。保留前驅藥停止條件。203 份仿單收件、259 項對照，排除 25 項來源差異後仍為 32 席至少三項。另 56 席共 61 個網址逾時，一席無連結。
+
+Griseofulvin 與 liraglutide 的[兩期交叉試驗](https://pubmed.ncbi.nlm.nih.gov/26426736/)觀察到峰濃度增加 37%，達峰時間相近，總暴露變化小。同篇其他受試藥的峰值下降不能套用。這個成分與上批十一項各差一位研究夥伴。
+
+本輪 33 組檢索、399 個不同 PMID，另隔離並替換兩組警告。[跨批](architecture/atc3/sweep-114-s41b.json)共 2,100 次檢索、17,418 個 PMID、225 個版本衝突與 757 篇待讀。[待讀差異](architecture/atc3/reading-changes-s41b.json)新增 52 組、移出 13 組、1,171 組未變動。候選與登錄摘要都不自動計分。
+
+開發環境使用本機原件及未使用的輸出路徑。工具只擷取指定完整標題下逐週平均值與標準差，或有明確原因的零人結果。組別不明、分母缺失或重複時停止。
+
+```bash
+c=.cache/atc3
+a=docs/architecture/atc3
+python scripts/ddi_update.py replay-intake "$c/hits" "$a/s41-intake.json" "$a/s41-receipts.json"
+python scripts/ddi_update.py trial-visits "$c/s41-NCT03577171.json" NCT03577171 "$c/visits41.json" \
+  --title "Trough Levels of ETV on ABI-H0731 + ETV Therapy as Compared With Placebo + ETV Therapy" \
+  --title "Trough to Peak Ratios of ETV on ABI-H0731 + ETV Therapy as Compared With Placebo + ETV Therapy"
+python scripts/atc3_product_evidence.py lookup BA24469100
+python scripts/atc3_product_evidence.py study-delta --batch s41b
+```
