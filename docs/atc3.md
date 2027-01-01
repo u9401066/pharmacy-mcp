@@ -1880,3 +1880,16 @@ diff docs/architecture/atc3/s51-tables.json jats-replay.json
 `python scripts/atc3_product_evidence.py lookup AC460281G0` 可看[三項途徑與台灣仿單](architecture/atc3/product-114-s51b-review.json)。只有 magnesium oxide 試驗明列口服。第 7 節的 ACE 抑制劑類別提醒不能直接核實 lisinopril 的血鉀變化。另列特定 desmopressin 製劑及用途，不適用於判定 tolvaptan。
 
 [閱讀差異](architecture/atc3/reading-changes-s51b.json)新增 226 筆，移出 14 筆，保留 1,355 筆。[尚未達標 186 席](architecture/atc3/triage-114-s51b.json)中有 26 席須讀摘要、5 席須尋摘要、138 席須擴充名稱與夥伴、17 席須另查來源。
+
+## s52
+
+2027-01-01。[27 組查詢](architecture/atc3/s52-intake.json)中一組含未識別字詞，以新檢索替換後有 [26 組有效收件](architecture/atc3/s52-receipts.json)，含一組零命中。326 篇中，[29532287 已撤稿](architecture/atc3/s52-status.json)，不沿用其結論。[核讀 18 篇](architecture/atc3/s52-access.json)，取得一份可讀片段，八份回傳存取告示，九份無可讀內容。其餘依原研究摘要記錄，不能稱已讀全文。
+
+[跨批結果](architecture/atc3/s52-crosscheck.json)將上批新增的 226 筆藥對方向按 PMID 整理為 104 篇，四篇缺摘要。本批五篇筆記可供六筆線索核讀。須同時核對兩批標題與摘要雜湊。缺摘要、文字異動與出版警訊各自停止沿用。相同論文的不同藥對仍要逐一判讀，不會自動加分。
+
+```bash
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-s49b.json" "$d/sweep-114-s51b.json" "$d/reading-changes-s51b.json" .cache/atc3 --crosscheck "$d/s52-receipts.json" "$d/s52-access.json" "$d/s52-status.json"
+```
+
+需有本機 PubMed Search MCP 收件。只用同批次的出版檢查與閱讀筆記。核讀時保留 [31420703](https://pubmed.ncbi.nlm.nih.gov/31420703/) 的單藥組序號矛盾、[7741369](https://pubmed.ncbi.nlm.nih.gov/7741369/) 的單位問題與 [16257818](https://pubmed.ncbi.nlm.nih.gov/16257818/) 的事後分析來源，不能從試驗准入條件、相同背景用藥或複用樣本增加夥伴。

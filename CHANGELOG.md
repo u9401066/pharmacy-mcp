@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Match reading notes](docs/atc3.md#s52) to changed leads by publication and text version. Keep all pair directions for review.
 - [Add four study pairs](docs/atc3.md#s51b) and keep an unresolved urine study separate from serum potassium. The additional teicoplanin case lead is unconfirmed.
 - [Replay named JATS table rows](docs/atc3.md#s51-tables) and surface differences between an abstract, the results and the source table.
 - [Scan publication status](docs/atc3.md#s50-status) across frozen searches and request only missing graph PMIDs. Preserve notices, corrections and discrepancies.

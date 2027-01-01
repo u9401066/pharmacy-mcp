@@ -1,0 +1,107 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s52-hu-arg": "8f997e2f7c64010de81e10756d2c2b334638587ae21bd2add8e56f40dcb569ff",
+    "s52-hu-pd": "c27c1b234ea9803a9a16d5ddf08af8f2b157b0e2cfeb44b6518b0c0e92f17129",
+    "s52-cin-bet": "36f24918ed476a8536da31f4c551360ba974c09ba8ce07024ac7c7984f3e13c0",
+    "s52-cin-dim": "9fb54f5f7abb0c88b98d5252e4a96745356c5e070702ac5523d8cd547afdad8e",
+    "s52-cin-pir": "dbdc9ca2425fcf1b23bd55acc87659a716df7825a35f244283c0377dc998c832",
+    "s52-cin-oth": "57ba3b0458400403a9bd43009dc9d3d1e8209806bf4fac0b742c7abe0d6d2edb",
+    "s52-cin-all": "01e8c918b29e49845731cdbd77e12ab32215dd6bfe877bb291befd344c54bf52",
+    "s52-cin-vest": "1b5279fac5a974dcf6761e0c425093fed3de76be54520bb69267850d8b88f0aa",
+    "s52-cin-vas": "f69bfb79a9602ac377e705ab97623c930f5827668d508ff96f231ec4163bc32f",
+    "s52-cin-ant": "143ed4ad4e6a3e754003ecd7409277c9b8694358ed5f0af78e88dc7593727b18",
+    "s52-ma-test": "51f61931cffa155299d0a40620d8c116be45555a280c63347b6d8349c6b67554",
+    "s52-ma-stero": "a515b26b2e95f4dd556e8c885707f33577bbdaa316b2d697916c75adf7df3f57",
+    "s52-ma-drugs": "57607c92a4b330d8cafa8791cbc19b7083ff12be60c73f55e14e756ae502237c",
+    "s52-ma-chal": "aa25b0649d259ad683700f1d1f96d45dd50ee1819b4b6f9993fd71719afdf6d7",
+    "s52-bet-psy": "86b66c33b55820d435a92df09b84cd5cedcc923c1136e2b0275a6ff4260cc279",
+    "s52-mege-met": "995391fcbb2451243992ddd0c459ed97e0acee7f3e049af4800732f12a3cfe79",
+    "s52-aspart-chal": "3fb43bec8bb0790113320fdc026da59044c973c820b89141c9f07693e843a2ca",
+    "s52-glarg-phys": "eb50adcb77586abf0bb3a960cb2914018469871d54faa662281cc6ab6a18d2a4",
+    "s52-neom-inh": "e40fc27757b6216f4f65cfd141b9c6792cad7acbfb9ce09a44a5f0e439944c6f",
+    "s52-gris-chal": "6d92fb177c6d77fdf822d435ee9bb25099178abe0299065f6d34b06ab789cd4d",
+    "s52-ma-trh": "42ed2e66f2a9822ee464b0410efa77a83fc7c5bb01fefc525909d0ddb806d463",
+    "s52-ma-tam": "182959e33c5f5e6a5faadea82cdc3fe28324417a3e5705fcd9840c6225452d17",
+    "s52-bet-ser2": "d688ffae88d13d1b02adf169252284b99f8a4cadc502642f57f39e41e4ae45dc",
+    "s52-bet-clo": "f425c00545f60cff2c6fdade997f2f06479176c6587c63238aade736895f3213",
+    "s52-cin-oral": "295d8ce76045853428c6a0f88996e3e35da1aae14c30fd853c0e9bce28e1455b",
+    "s52-ma-acth": "199da27b3e6f66419c030ad1d9fec56e2e29b35d582c9df368ec40fe80b5db0c"
+  },
+  "excluded": {
+    "s52-bet-ser": {
+      "id": "s52-bet-ser",
+      "q": "(betahistine[tiab]) AND (clinic*[tiab] OR treatment*[tiab]) AND (combination-vs[tiab] OR monotherapies[tiab] OR triple-blind[tiab] OR monotherapy[tiab] OR active-control[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "query_warning",
+      "sha256": "7c2d5019776dda4667e5599902fb8e11ff5f44ca82b676ba4a8de8a0655815a5",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'combination-vs'; that clause matched nothing."
+      ],
+      "returned": 10,
+      "total": 10,
+      "replacement": "s52-bet-ser2"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s51b",
+    "snapshot": "de8402cace2c02219a170e81c0700e467c5a30f152c0613bf87baa40f0a56423",
+    "matches": {
+      "9371353": {
+        "abstract_sha256": "9f21b8c6e9de6e5412925ebd472f1253b8479b45f8675c23d5f3734d4dccc220",
+        "arms": [
+          {
+            "pair": [
+              "megestrol acetate",
+              "zidovudine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "steady-state zidovudine exposure and glucuronide",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s52-ma-drugs": {
+            "abstract_sha256": "9f21b8c6e9de6e5412925ebd472f1253b8479b45f8675c23d5f3734d4dccc220",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26839321": {
+        "abstract_sha256": "07df3351a2e2a2981baf8260118087fa0daa6d5871c4549afd5eb2eedc479c12",
+        "arms": [
+          {
+            "pair": [
+              "betahistine",
+              "olanzapine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "olanzapine-induced weight gain and daytime sleepiness in healthy women",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s52-bet-psy": {
+            "abstract_sha256": "07df3351a2e2a2981baf8260118087fa0daa6d5871c4549afd5eb2eedc479c12",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

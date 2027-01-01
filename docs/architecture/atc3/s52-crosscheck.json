@@ -1,0 +1,137 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s51b",
+  "sweep_sha256": "5dea75dd23ba4bf134b9591e1d61e7987ac85e449718c374c961d0563dba6e62",
+  "delta_sha256": "32dc878ffc99c67d211bacb1bcdf4dd45d0fd6a7467ae8f21031e8ffd2fc618b",
+  "access_sha256": "44745c5af7ce236b8a1581840ede4f5d7eb455da6655e7a8d7b07fb0d7f9d5b3",
+  "status_sha256": "9c4fe83417a7bee677ac69b3c70858b9dee9b41fb1171dfefdb749f83665460e",
+  "counts": {
+    "reports": 104,
+    "pairs": 226,
+    "missing_abstract": 4,
+    "linked": 5,
+    "directions": 6
+  },
+  "linked": {
+    "12586855": {
+      "searches": [
+        "s52-ma-test"
+      ],
+      "source": {
+        "title_sha256": "2ad845dc7381c4cceaec34672c7846466b6071117f1bd8a1529e66c5deab6505",
+        "abstract_sha256": "e4909204584d9f5b54762689d5ad9c887b18d91a4e4667c867b36e28430b9a23"
+      },
+      "pairs": [
+        {
+          "name": "MEGESTROL ACETATE",
+          "partner": "testosterone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "previous_source": {
+        "title_sha256": "2ad845dc7381c4cceaec34672c7846466b6071117f1bd8a1529e66c5deab6505",
+        "abstract_sha256": "e4909204584d9f5b54762689d5ad9c887b18d91a4e4667c867b36e28430b9a23"
+      },
+      "action": "read_existing_note"
+    },
+    "12902916": {
+      "searches": [
+        "s52-hu-arg",
+        "s52-hu-pd"
+      ],
+      "source": {
+        "title_sha256": "ebc9d2094feb2902c4803734ddc232ad286082919559b8cd03b33782324e5e7b",
+        "abstract_sha256": "b806203708b5b191cb4ba63ff1bb37fda5e230fcb9366d978a65760703e602f6"
+      },
+      "pairs": [
+        {
+          "name": "HYDROXYUREA",
+          "partner": "arginine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "previous_source": {
+        "title_sha256": "ebc9d2094feb2902c4803734ddc232ad286082919559b8cd03b33782324e5e7b",
+        "abstract_sha256": "b806203708b5b191cb4ba63ff1bb37fda5e230fcb9366d978a65760703e602f6"
+      },
+      "action": "read_existing_note"
+    },
+    "30542300": {
+      "searches": [
+        "s52-bet-clo"
+      ],
+      "source": {
+        "title_sha256": "c30d248c46e2861917910b0725ceb81357b7aa55b52a41420d20b223bfb963bf",
+        "abstract_sha256": "32c1ab90e727c548d77bf3b3234a0996fe4761a0716160db49f8b1a15cf5892b"
+      },
+      "pairs": [
+        {
+          "name": "BETAHISTINE",
+          "partner": "metformin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "previous_source": {
+        "title_sha256": "c30d248c46e2861917910b0725ceb81357b7aa55b52a41420d20b223bfb963bf",
+        "abstract_sha256": "32c1ab90e727c548d77bf3b3234a0996fe4761a0716160db49f8b1a15cf5892b"
+      },
+      "action": "read_existing_note"
+    },
+    "31420703": {
+      "searches": [
+        "s52-cin-bet",
+        "s52-bet-ser2"
+      ],
+      "source": {
+        "title_sha256": "150c17068c79e21c3e2276fb84d42756b31281a9a77db9f89eec03ad7e8efd9b",
+        "abstract_sha256": "30dc948c4d0f05760ae8ea38b715676cf6d944ff7c97a92f38a7fc00d0c46784"
+      },
+      "pairs": [
+        {
+          "name": "BETAHISTINE",
+          "partner": "cinnarizine",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CINNARIZINE",
+          "partner": "betahistine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "previous_source": {
+        "title_sha256": "150c17068c79e21c3e2276fb84d42756b31281a9a77db9f89eec03ad7e8efd9b",
+        "abstract_sha256": "30dc948c4d0f05760ae8ea38b715676cf6d944ff7c97a92f38a7fc00d0c46784"
+      },
+      "action": "read_existing_note"
+    },
+    "40624881": {
+      "searches": [
+        "s52-bet-psy"
+      ],
+      "source": {
+        "title_sha256": "5f36c0ab08b9b212550d553a4b201910c7a2a9e36810feffc6420c7cded73a6c",
+        "abstract_sha256": "cdd29d8908fb8f5d71bf2b4f6e26a148281bbe890cc42df42c1a06a1cf6ec6c4"
+      },
+      "pairs": [
+        {
+          "name": "BETAHISTINE",
+          "partner": "risperidone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "previous_source": {
+        "title_sha256": "5f36c0ab08b9b212550d553a4b201910c7a2a9e36810feffc6420c7cded73a6c",
+        "abstract_sha256": "cdd29d8908fb8f5d71bf2b4f6e26a148281bbe890cc42df42c1a06a1cf6ec6c4"
+      },
+      "action": "read_existing_note"
+    }
+  }
+}

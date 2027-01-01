@@ -78,3 +78,133 @@ def test_absent_receipt_or_removed_lead_cannot_enter_review(tmp_path):
         M["group"](prior, json.loads(current.read_bytes()), delta)
     with pytest.raises(ValueError):
         M["bind"]({"123": {"searches": ["unknown"]}}, {}, tmp_path)
+
+
+def test_mismatched_version_and_publication_hold_never_reuse_the_note(monkeypatch):
+    work = {
+        "through": "example",
+        "sweep_sha256": "a",
+        "delta_sha256": "b",
+        "counts": {},
+        "records": {
+            p: {
+                "source": {"abstract_sha256": "abc" if p != "4" else None},
+                "pairs": [{}],
+            }
+            for p in ("1", "2", "3", "4")
+        },
+    }
+
+    def bind(records, _receipts, _cache):
+        for pid, r in records.items():
+            r["source"] = (
+                {"abstract_sha256": "other"}
+                if pid == "2"
+                else work["records"][pid]["source"]
+            )
+
+    monkeypatch.setitem(M["crosscheck"].__globals__, "bind", bind)
+    scan = {
+        "receipt_files": ["id"],
+        "scope": "publication_status_review_only",
+        "pending": {"3": {}},
+    }
+    ledger = {
+        "scope": "review_only",
+        "receipts_sha256": "id",
+        "studies": {pid: {"searches": ["capture"]} for pid in work["records"]},
+    }
+    monkeypatch.setitem(M["M"], "read", {"access": ledger, "status": scan}.__getitem__)
+    monkeypatch.setitem(M["M"], "sha", lambda _: "id")
+    args = (work, Path("receipts"), "access", "status", None)
+    assert [r["action"] for r in M["crosscheck"](*args)["linked"].values()] == [
+        "read_existing_note",
+        "recheck_version",
+        "publication_hold",
+        "retrieve_abstract",
+    ]
+    scan["receipt_files"] = []
+    with pytest.raises(ValueError):
+        M["crosscheck"](*args)
+
+
+def test_s52_links_only_versions_checked_in_both_batches():
+    def read52(suffix):
+        return json.loads((DATA / f"s52-{suffix}.json").read_bytes())
+
+    cross = read52("crosscheck")
+    assert cross["counts"] == {
+        "reports": 104,
+        "pairs": 226,
+        "missing_abstract": 4,
+        "linked": 5,
+        "directions": 6,
+    }
+    assert not cross["credit"] and not cross["clinical_transfer"]
+    assert set(cross["linked"]) == {
+        "12586855",
+        "12902916",
+        "30542300",
+        "31420703",
+        "40624881",
+    }
+    for r in cross["linked"].values():
+        assert r["source"] == r["previous_source"]
+        assert r["action"] == "read_existing_note"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        work = M["batch"](
+            PATHS[1],
+            DATA / "sweep-114-s51b.json",
+            DATA / "reading-changes-s51b.json",
+            Path(folder),
+        )
+        assert (
+            M["crosscheck"](
+                work,
+                *(DATA / f"s52-{k}.json" for k in ("receipts", "access", "status")),
+                Path(folder),
+            )
+            == cross
+        )
+
+
+def test_s52_intake_and_access():
+    def read52(suffix):
+        return json.loads((DATA / f"s52-{suffix}.json").read_bytes())
+
+    ledger = read52("access")
+    assert len(ledger["studies"]) == 18
+    assert "序號" in ledger["studies"]["31420703"]["next_step"]
+    assert read52("status")["counts"] == {"searches": 26, "pmids": 326, "flagged": 1}
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        base = Path(cache)
+        receipts = DATA / "s52-receipts.json"
+        scanner = runpy.run_path(
+            str(
+                Path(__file__).resolve().parents[1]
+                / "scripts/atc3_publication_status.py"
+            )
+        )
+        assert scanner["scan"](base, [receipts]) == read52("status")
+        script = runpy.run_path(
+            str(Path(__file__).resolve().parents[1] / "scripts/ddi_update.py")
+        )
+        assert script["replay_intake"](
+            base / "hits", read52("intake"), read52("receipts")
+        ) == {
+            "ready": 26,
+            "excluded": 1,
+            "replaced": 1,
+            "prior_pmids": 2,
+            "zero_hits": 1,
+        }
+        notes = [
+            {"pmid": pid, **{k: v[k] for k in ("basis", "next_step", "pmc") if k in v}}
+            for pid, v in ledger["studies"].items()
+        ]
+        replay = script["study_access"](base / "review", receipts, "s52", notes)
+        for report in (ledger, replay):
+            for entry in report["studies"].values():
+                entry.pop("observed")
+                entry.pop("xml_observed", None)
+        assert replay == ledger

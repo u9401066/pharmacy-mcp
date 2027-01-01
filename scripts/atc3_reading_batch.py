@@ -110,6 +110,55 @@ def batch(prior, current, changes, cache, notes=None):
     }
 
 
+def crosscheck(work, receipts, access, status, cache):
+    """Reuse the review location only. Never inherit an adjudication."""
+    ledger = M["read"](access)
+    scan = M["read"](status)
+    sha = M["sha"](receipts)
+    if (
+        ledger["receipts_sha256"] != sha
+        or scan["receipt_files"] != [sha]
+        or ledger["scope"] != "review_only"
+        or scan["scope"] != "publication_status_review_only"
+    ):
+        raise ValueError("Unbound review or publication check")
+    selected = work["records"].keys() & ledger["studies"].keys()
+    linked = {
+        pid: {"searches": ledger["studies"][pid]["searches"]}
+        for pid in sorted(selected)
+    }
+    bind(linked, {receipts.name: sha}, cache)
+    for pid, item in linked.items():
+        row = work["records"][pid]
+        item["pairs"] = row["pairs"]
+        item["previous_source"] = row["source"]
+        item["action"] = (
+            "publication_hold"
+            if pid in scan["pending"]
+            else "recheck_version"
+            if item["source"] != row["source"]
+            else "retrieve_abstract"
+            if not item["source"]["abstract_sha256"]
+            else "read_existing_note"
+        )
+    return {
+        "scope": "reading_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": work["through"],
+        "sweep_sha256": work["sweep_sha256"],
+        "delta_sha256": work["delta_sha256"],
+        "access_sha256": M["sha"](access),
+        "status_sha256": M["sha"](status),
+        "counts": {
+            **work["counts"],
+            "linked": len(linked),
+            "directions": sum(len(r["pairs"]) for r in linked.values()),
+        },
+        "linked": linked,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("prior", "current", "changes", "cache"):
@@ -119,11 +168,21 @@ if __name__ == "__main__":
         type=Path,
         help="Completed reading batch with stop and next_step for each report",
     )
+    parser.add_argument(
+        "--crosscheck",
+        type=Path,
+        nargs=3,
+        metavar=("RECEIPTS", "ACCESS", "STATUS"),
+        help="Match fresh review notes against the changed reading list by PMID and text digests",
+    )
     args = parser.parse_args()
     notes = M["read"](args.review)["records"] if args.review else None
+    work = batch(args.prior, args.current, args.changes, args.cache, notes)
+    if args.crosscheck:
+        work = crosscheck(work, *args.crosscheck, args.cache)
     print(
         json.dumps(
-            batch(args.prior, args.current, args.changes, args.cache, notes),
+            work,
             indent=2,
             ensure_ascii=False,
         )

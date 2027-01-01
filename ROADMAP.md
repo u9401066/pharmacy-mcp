@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[跨批核讀](docs/atc3.md#s52)將 226 筆線索合併為 104 篇，追查等量單藥對照與內分泌刺激試驗。
+
 [最新增量](docs/atc3.md#s51b)將 trichlormethiazide 的尿液滲透濃度差異列為未解，另追 teicoplanin 合用 warfarin 的個案來函原文。
 
 [原表核對](docs/atc3.md#s51-tables)已綁定兩份開放全文。追查滲透濃度的標準差及降壓藥調整。
