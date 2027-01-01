@@ -1,0 +1,653 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s21",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s21-temozolomide": {
+      "query": "temozolomide[ti] AND (clearance[tiab] OR pharmacokinetic*[tiab]) AND (cisplatin[ti] OR valproate[ti] OR antiepileptic*[ti] OR anticonvulsant*[ti] OR irinotecan[ti] OR topiramate[ti]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "10430061",
+        "20443129",
+        "14871959",
+        "36151773",
+        "21734411",
+        "18056194",
+        "26884555",
+        "32795876",
+        "22160854",
+        "20821342",
+        "16639492",
+        "39487711"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s20-temozolomide": {
+      "query": "temozolomide[ti] AND (phenytoin[tiab] OR anticonvulsant[tiab] OR antiepileptic[tiab] OR valproate[tiab] OR dexamethasone[tiab] OR carbamazepine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR plasma[tiab] OR crossover[tiab] OR cross-over[tiab]) AND (patients[tiab] OR volunteers[tiab] OR subjects[tiab] OR clinical trial[pt]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "18612799",
+        "16443950",
+        "17694310",
+        "42097495",
+        "18359865",
+        "18056194",
+        "16639492",
+        "22160854",
+        "20821342",
+        "21880994",
+        "22037799"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s21-estradiol": {
+      "query": "estradiol[ti] AND (challenge[tiab] OR blockade[tiab] OR coadministration[tiab]) AND (scopolamine[tiab] OR mecamylamine[tiab] OR pregnanolone[tiab] OR cholinergic[tiab] OR ketamine[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "22266175",
+        "35212023",
+        "39184322",
+        "17964576"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s21-progesterone": {
+      "query": "progesterone[ti] AND (triazolam[tiab] OR alprazolam[tiab] OR diazepam[tiab] OR pregnanolone[tiab] OR sedative[tiab] OR ketamine[tiab]) AND (women[tiab] OR volunteer*[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "37423029",
+        "7714225",
+        "9170120",
+        "29727810",
+        "25961223",
+        "42454969",
+        "17034954",
+        "14644065",
+        "6226540",
+        "9089849",
+        "10350029",
+        "21289261",
+        "16406399",
+        "15358441",
+        "17579609",
+        "34279681",
+        "11500251",
+        "15976527",
+        "16724185"
+      ],
+      "total": 33,
+      "warnings": []
+    },
+    "s21-neomycin": {
+      "query": "neomycin[ti] AND (absorption[ti] OR excretion[ti] OR influence[ti] OR hydrolysis[ti] OR pharmacokinetic*[ti] OR metabolism[ti]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "5540170",
+        "1109175",
+        "950089",
+        "3034251",
+        "25896697",
+        "7054022",
+        "846062",
+        "577287",
+        "6691845",
+        "7151637",
+        "14414396",
+        "115830",
+        "15214379",
+        "5020271",
+        "883468",
+        "13848368",
+        "15025631",
+        "3663101",
+        "14412744"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "s21-progesterone-add": {
+      "query": "progesterone[ti] AND (cocaine[ti] OR amphetamine[ti] OR nicotine[ti] OR triazolam[ti] OR alprazolam[ti]) AND (administration[tiab] OR oral[tiab] OR exogenous[tiab]) AND (women[tiab] OR adults[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "36095308",
+        "20399212",
+        "25328863",
+        "31464476",
+        "29126857",
+        "23374328",
+        "9089849",
+        "21192940",
+        "16160708",
+        "21350928",
+        "26716877",
+        "21808190",
+        "25363303",
+        "7714225",
+        "10880704",
+        "10350029"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "s21-minocycline-psych": {
+      "query": "minocycline[ti] AND (response[tiab] OR interaction[tiab] OR subjective[tiab] OR attenuated[tiab]) AND (opioid*[tiab] OR morphine[tiab] OR oxycodone[tiab] OR methamphetamine[tiab] OR stimulant[tiab] OR amphetamine[tiab] OR ketamine[tiab]) AND humans[mh] NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30564869",
+        "34298029",
+        "34241980",
+        "20838775"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s21-calcium-gluconate": {
+      "query": "\"calcium gluconate\"[tiab] AND (attenuation[tiab] OR reversal[tiab] OR reverses[tiab] OR counteract*[tiab] OR potentiation[tiab] OR hypotension[tiab]) AND (randomized[tiab] OR randomized controlled trial[pt]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "25509696",
+        "33781234",
+        "39358092",
+        "35945859",
+        "39536834"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s21-mosapride": {
+      "query": "mosapride[ti] AND (crossover[tiab] OR cross-over[tiab]) AND (gastric[tiab] OR pH[tiab] OR pharmacokinetic*[tiab]) AND (PPI[tiab] OR rabeprazole[tiab] OR lansoprazole[tiab] OR omeprazole[tiab] OR esomeprazole[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "28655978",
+        "22448810"
+      ],
+      "total": 2,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10430061": {
+      "pmid": "10430061",
+      "title": "A Phase I and pharmacokinetic study of temozolomide and cisplatin in patients with advanced solid malignancies.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "7e479c80e78df98a81795aa98a3b6410709dc77ed39b2236cbf9946ead5a86b0"
+    },
+    "18612799": {
+      "pmid": "18612799",
+      "title": "Temozolomide treatment does not affect topiramate and oxcarbazepine plasma concentrations in chronically treated patients with brain tumor-related epilepsy.",
+      "year": "2008",
+      "doi": "10.1007/s11060-008-9651-0",
+      "abstract_sha256": "bb27884a07369290f783b4131c061aeef23a65e06fb3d739b86908696e9c803b"
+    },
+    "22266175": {
+      "pmid": "22266175",
+      "title": "Estradiol treatment altered anticholinergic-related brain activation during working memory in postmenopausal women.",
+      "year": "2012",
+      "doi": "10.1016/j.neuroimage.2012.01.043",
+      "abstract_sha256": "054b78a5e4c3767e86f6579f4fc3eb579b20d103a5a8de22927c07af694a2266",
+      "pmcid": "PMC3303937"
+    },
+    "39184322": {
+      "pmid": "39184322",
+      "title": "Effect of estradiol with or without micronized progesterone on cholinergic-related cognitive performance in postmenopausal women.",
+      "year": "2024",
+      "doi": "10.3389/fnins.2024.1428675",
+      "abstract_sha256": "8a9463c7e618663a5982f9cfca5bd7b8970b1ac432f83f9c8694cab4071d41f0",
+      "pmcid": "PMC11342399"
+    },
+    "15358441": {
+      "pmid": "15358441",
+      "title": "Estradiol and the addition of progesterone increase the sensitivity to a neurosteroid in postmenopausal women.",
+      "year": "2005",
+      "doi": "10.1016/j.psyneuen.2004.05.005",
+      "abstract_sha256": "f8fd86ba2eaed1fa993b921fc9d8d4cd38134f5f12f1b73dc1fed73e166fea83"
+    },
+    "7714225": {
+      "pmid": "7714225",
+      "title": "Orally administered progesterone enhances sensitivity to triazolam in postmenopausal women.",
+      "year": "1995",
+      "doi": "10.1097/00004714-199502000-00002",
+      "abstract_sha256": "7281485ad4f122bd9d0527aa03821a7bee6ca7dde830459fc5ac794d9eb6d5f2"
+    },
+    "7054022": {
+      "pmid": "7054022",
+      "title": "Effects of lactulose and neomycin on urea metabolism in cirrhotic subjects.",
+      "year": "1982",
+      "doi": null,
+      "abstract_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8"
+    },
+    "31464476": {
+      "pmid": "31464476",
+      "title": "Response to nicotine following overnight smoking abstinence during short-term progesterone treatment in women.",
+      "year": "2020",
+      "doi": "10.1037/pha0000312",
+      "abstract_sha256": "3c89937c7b5c28d28e7f5687517743df4f2f4e6c273e2a016ef54fa31fd07e78",
+      "pmcid": "PMC7048655"
+    },
+    "34298029": {
+      "pmid": "34298029",
+      "title": "Minocycline attenuates oxycodone-induced positive subjective responses in non-dependent, recreational opioid users.",
+      "year": "2021",
+      "doi": "10.1016/j.pbb.2021.173241",
+      "abstract_sha256": "2542e630fbc28fa25c24c0a59a6c2739090a5e062bbf0cc7a5aac80cdb1705ae",
+      "pmcid": "PMC8429209"
+    },
+    "20838775": {
+      "pmid": "20838775",
+      "title": "Minocycline attenuates subjective rewarding effects of dextroamphetamine in humans.",
+      "year": "2011",
+      "doi": "10.1007/s00213-010-2014-5",
+      "abstract_sha256": "e9a3972d8d5c13495e8e6f6d235e0270fac412ee404378a8e92491e5e3aa2b3b",
+      "pmcid": "PMC3014439"
+    },
+    "33781234": {
+      "pmid": "33781234",
+      "title": "Comparison of neuromuscular blockade recovery co-administered with neostigmine and different doses of calcium gluconate: a randomized control trial.",
+      "year": "2021",
+      "doi": "10.1186/s12871-021-01316-7",
+      "abstract_sha256": "f226aa4d7b7e037082cc2156e647347246a27c94490a7361f7aac5b45ea44e46",
+      "pmcid": "PMC8006387"
+    },
+    "28655978": {
+      "pmid": "28655978",
+      "title": "Early effect on intragastric pH of oral administration of rabeprazole with mosapride compared with rabeprazole alone.",
+      "year": "2017",
+      "doi": "10.20524/aog.2017.0161",
+      "abstract_sha256": "427cb81f6d8c21e90196f33c532833bd0a77b8af1267c80dbfbfc1469d132283",
+      "pmcid": "PMC5479994"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "cisplatin",
+        "temozolomide"
+      ],
+      "searches": [
+        "s21-temozolomide"
+      ],
+      "findings": [
+        {
+          "pmid": "10430061",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "day one versus day two temozolomide exposure around cisplatin",
+          "direction": "reported",
+          "observation": "15 名晚期實體腫瘤患者共 44 療程。連續五日口服 temozolomide，第一天給藥四小時後加入 cisplatin。原文比較第一、二日，峰值及外推 AUC 相似，半衰期平均各 1.74、2.35 小時，表觀清除率平均 115、141 mL/min/m²。非同期隨機對照，不能把 44 療程當成獨立病人，亦未排除毒性。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 15.0,
+            "cycles": 44.0,
+            "delay_h": 4.0,
+            "half_life_day1_h": 1.74,
+            "half_life_day2_h": 2.35,
+            "clearance_day1": 115.0,
+            "clearance_day2": 141.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "temozolomide",
+        "topiramate"
+      ],
+      "searches": [
+        "s20-temozolomide"
+      ],
+      "findings": [
+        {
+          "pmid": "18612799",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "topiramate concentrations over repeated chemotherapy cycles",
+          "direction": "no_significant_change",
+          "observation": "腦腫瘤相關癲癇單一抗癲癇藥治療，共 15 人納入、10 人完成分析。加入 temozolomide 前後比較 topiramate，T0 至 T7 平均 5.4 至 5.5 μg/mL，T0 至 T14–28 為 5.4 至 5.6 μg/mL，各 14 筆配對，未達顯著。一人多療程，不能當作 14 人或證實等效。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 15.0,
+            "analyzed_total": 10.0,
+            "comparisons_t7": 14.0,
+            "comparisons_late": 14.0,
+            "t0_mean": 5.4,
+            "t7_mean": 5.5,
+            "late_mean": 5.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "temozolomide",
+        "oxcarbazepine"
+      ],
+      "searches": [
+        "s20-temozolomide"
+      ],
+      "findings": [
+        {
+          "pmid": "18612799",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oxcarbazepine active metabolite MHD over repeated chemotherapy cycles",
+          "direction": "no_significant_change",
+          "observation": "同一研究 15 人納入、10 人可分析，oxcarbazepine 組只測活性代謝物 MHD。T0 至 T7 的五筆比較中，摘要將起始值寫作 16.4 μg，末值為 18.5 μg/mL，保留單位疑義。另八筆 T0 至 T14–28 的平均值為 16.8 至 18.0 μg/mL。未達顯著，小樣本且重複療程，不得推論母藥。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 15.0,
+            "analyzed_total": 10.0,
+            "comparisons_t7": 5.0,
+            "comparisons_late": 8.0,
+            "baseline_late_mean": 16.8,
+            "late_mean": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estradiol",
+        "scopolamine"
+      ],
+      "searches": [
+        "s21-estradiol"
+      ],
+      "findings": [
+        {
+          "pmid": "22266175",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "task-related fMRI activation during scopolamine challenge",
+          "direction": "decreased",
+          "observation": "24 名停經後女性盲性隨機分組，口服 17β-estradiol 1 mg 或安慰劑三個月，再分次接受兩種抗膽鹼藥或安慰劑。與未補充組比較，scopolamine 挑戰下 N-back 作業的左側內側額回 BA10活化降低。限影像訊號，摘要未報幅度，無法據此判定認知獲益。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "months": 3.0,
+            "estradiol_mg": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estradiol",
+        "mecamylamine"
+      ],
+      "searches": [
+        "s21-estradiol"
+      ],
+      "findings": [
+        {
+          "pmid": "22266175",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "task-related fMRI activation during mecamylamine challenge",
+          "direction": "increased",
+          "observation": "24 名停經後女性盲性隨機分組，口服 17β-estradiol 1 mg 或安慰劑三個月，再分次接受兩種抗膽鹼藥或安慰劑。與未補充組比較，mecamylamine 挑戰下 N-back 作業的楔前葉 BA31活化增加。限影像訊號，摘要未報幅度，無法據此判定認知獲益。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "months": 3.0,
+            "estradiol_mg": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "progesterone",
+        "estradiol"
+      ],
+      "searches": [
+        "s21-estradiol"
+      ],
+      "findings": [
+        {
+          "pmid": "39184322",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cognitive tasks under anticholinergic challenge on estradiol with or without micronized progesterone",
+          "direction": "mixed",
+          "observation": "20 人完成交叉試驗，口服 estradiol 合併微粒化 progesterone 或安慰劑，各階段均有五次抗膽鹼藥或安慰劑挑戰。較難任務及較高挑戰劑量下，合用組臨界閃爍融合與 Stroop 表現較差，其他任務未見差異。未分列各挑戰藥物的效果量，不拆成獨立藥對，不外推日常認知。",
+          "pathways": [],
+          "measurements": {
+            "completers": 20.0,
+            "challenge_days_per_period": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estradiol",
+        "pregnanolone"
+      ],
+      "searches": [
+        "s21-progesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "15358441",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "sedation and saccade response to intravenous pregnanolone relative to pretreatment",
+          "direction": "increased",
+          "observation": "26 名停經後女性交叉研究，連續口服 estradiol 2 mg，兩個 28 天週期後半各配陰道 progesterone 或安慰劑。單用 estradiol 期間相對治療前，靜脈 pregnanolone 引發的眼跳與自評鎮靜反應增強。合用期亦見增強，未列兩期直接差異，不單獨歸因 progesterone。",
+          "pathways": [],
+          "measurements": {
+            "n": 26.0,
+            "cycles": 2.0,
+            "days_per_cycle": 28.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "progesterone",
+        "triazolam"
+      ],
+      "searches": [
+        "s21-progesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "7714225",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "psychomotor effect relative to triazolam exposure with response-limited infusion",
+          "direction": "mixed",
+          "observation": "16 名停經後女性，每組八名，隨機口服 progesterone 或安慰劑，靜脈 triazolam 達預設反應或劑量即停。前組 7 人、後組 5 人未達上限，前組 AUC 較低但精神動作測驗效應與暴露之比更大，EC50 較低。不能據此推定清除率上升，摘要截斷。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "per_arm": 8.0,
+            "below_limit_combined": 7.0,
+            "below_limit_control": 5.0,
+            "auc_p": 0.0275
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "neomycin",
+        "lactulose"
+      ],
+      "searches": [
+        "s21-neomycin"
+      ],
+      "findings": [
+        {
+          "pmid": "7054022",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "urea production and degradation during controlled nitrogen intake",
+          "direction": "decreased",
+          "observation": "六名穩定肝硬化患者固定氮攝取量，比較 lactulose 單用及加入 neomycin。尿素生成率降低 17%，分解率降低 70%。糞便維持酸性，糞氮仍高。限腸道尿素代謝，不代表對肝性腦病療效或局部軟膏的影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "production_drop_pct": 17.0,
+            "degradation_drop_pct": 70.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "progesterone",
+        "nicotine"
+      ],
+      "searches": [
+        "s21-progesterone-add"
+      ],
+      "findings": [
+        {
+          "pmid": "31464476",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cognitive and motor responses after overnight abstinence",
+          "direction": "mixed",
+          "observation": "47 名女性吸菸者雙盲隨機交叉，口服 progesterone 或安慰劑後，在隔夜停止吸菸的狀態接受尼古丁鼻噴劑。立即記憶、延遲記憶和單字回憶的反應幅度無組間差異。安慰劑期的手指敲擊反應較弱，與荷爾蒙濃度的關聯不能代替組間結果。",
+          "pathways": [],
+          "measurements": {
+            "n": 47.0,
+            "period_days": 9.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "minocycline",
+        "oxycodone"
+      ],
+      "searches": [
+        "s21-minocycline-psych"
+      ],
+      "findings": [
+        {
+          "pmid": "34298029",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute subjective, physiological and analgesic responses",
+          "direction": "mixed",
+          "observation": "12 名無依賴的受試者，五次隨機雙盲個體內試驗。合用較高試驗劑量的 minocycline 後部分主觀反應下降，鎮痛及生理反應未見相同改變。不外推長期療效、依賴或安全性。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "sessions": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "minocycline",
+        "dextroamphetamine"
+      ],
+      "searches": [
+        "s21-minocycline-psych"
+      ],
+      "findings": [
+        {
+          "pmid": "20838775",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "subjective response and actual choice in crossover challenge",
+          "direction": "mixed",
+          "observation": "十名健康受試者雙盲安慰劑交叉，兩期各五天。使用 minocycline 後主觀獎賞反應降低，藥物選擇行為未見改變。主觀量表、實際選擇及反應時間不可互換，不推定治療價值。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "period_days": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium gluconate",
+        "neostigmine"
+      ],
+      "searches": [
+        "s21-calcium-gluconate"
+      ],
+      "findings": [
+        {
+          "pmid": "33781234",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "time to neuromuscular recovery after neostigmine with concomitant antimuscarinics",
+          "direction": "decreased",
+          "observation": "KCT0004182 隨機三組，neostigmine 合併 glycopyrrolate 和 atropine 固定背景。未加 calcium gluconate、加入 5 或 10 mg/kg 後達 TOF 比值至少 0.9 的時間分別為 5.3、3.9、4.1 分鐘，整體 P=0.004。五分鐘殘餘阻斷各 12、4、4 例，未載各組分母，不能算比例或判定兩兩差異。",
+          "pathways": [],
+          "measurements": {
+            "control_min": 5.3,
+            "low_min": 3.9,
+            "high_min": 4.1,
+            "overall_p": 0.004
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mosapride",
+        "rabeprazole"
+      ],
+      "searches": [
+        "s21-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "28655978",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "six-hour gastric pH with simultaneous versus staggered treatment",
+          "direction": "mixed",
+          "observation": "12 名幽門螺旋桿菌陰性男性口服三期隨機交叉，洗脫七天。先用 mosapride 一小時後給 rabeprazole，六小時胃內 pH 報告值 4.41 對單藥 3.45，P=0.0376。同時給藥為 3.81 對 3.45，P=0.0927。摘要同時寫 median 與 mean±SD，保留統計量疑義。不由顯著性差別推論兩併用組直接差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "alone": 3.45,
+            "sequential": 4.41,
+            "simultaneous": 3.81,
+            "sequential_p": 0.0376,
+            "simultaneous_p": 0.0927
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

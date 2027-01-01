@@ -1,0 +1,325 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s21b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s21-progesterone-psych": {
+      "query": "progesterone[ti] AND (psychomotor[tiab] OR subjective[tiab] OR hemodynamic[tiab]) AND (benzodiazepine[tiab] OR zolpidem[tiab] OR lorazepam[tiab] OR alprazolam[tiab] OR triazolam[tiab] OR amphetamine[tiab] OR ethanol[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "29649764",
+        "9089849",
+        "20399212",
+        "21808190",
+        "21350928",
+        "7714225",
+        "10350029"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s21-acetylcysteine": {
+      "query": "(acetylcysteine[ti] OR N-acetylcysteine[ti]) AND (nitroglycerin[tiab] OR nitrate[tiab] OR nitroprusside[tiab] OR nitrosorbide[tiab] OR isosorbide[tiab]) AND (double-blind[tiab] OR crossover[tiab] OR volunteers[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2026-12-31",
+      "limit": 19,
+      "pmids": [
+        "8205670",
+        "16109326",
+        "2511910",
+        "3127076",
+        "2127226",
+        "1714011",
+        "9120179",
+        "1728443",
+        "28634219",
+        "1505148",
+        "1282593",
+        "8277075",
+        "8389858"
+      ],
+      "total": 13,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21350928": {
+      "pmid": "21350928",
+      "title": "Physiological doses of progesterone potentiate the effects of triazolam in healthy, premenopausal women.",
+      "year": "2011",
+      "doi": "10.1007/s00213-011-2206-7",
+      "abstract_sha256": "ccadfdc0ed0ca762c1c3eebe47ebb9923c94ef393d21774c665410f2f793d8e7",
+      "pmcid": "PMC3137367"
+    },
+    "3127076": {
+      "pmid": "3127076",
+      "title": "Combined use of nitroglycerin and N-acetylcysteine in the management of unstable angina pectoris.",
+      "year": "1988",
+      "doi": "10.1161/01.cir.77.4.787",
+      "abstract_sha256": "604017bef3201d081631cac15757e53ba2207b0742935485a706680c3c6036e7"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "progesterone",
+        "triazolam"
+      ],
+      "searches": [
+        "s21-progesterone-psych"
+      ],
+      "findings": [
+        {
+          "pmid": "21350928",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "behavioral responses with micronized oral progesterone",
+          "direction": "increased",
+          "observation": "11 名低循環性激素狀態的女性。合用口服微粒化 progesterone 後，triazolam 行為效應增加且延長，峰值出現時間延遲。progesterone 單用亦有部分鎮靜效應，不能直接推算藥動參數或算出協同倍數。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "新增心絞痛事件與低血壓，但無法釐清既有研究的血管床和耐受性差異。",
+        "next_step": "查同一途徑、療程與血管床的直接比較，區分症狀、運動及局部血流終點。",
+        "scope": "signal"
+      },
+      "pair": [
+        "acetylcysteine",
+        "nitroglycerin"
+      ],
+      "searches": [
+        "s21-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "3127076",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "symptomatic hypotension and acute infarction in the blinded trial",
+          "direction": "mixed",
+          "observation": "46 名嚴重不穩定心絞痛患者雙盲比較，靜脈 nitroglycerin 加靜脈 N-acetylcysteine 或安慰劑。症狀性低血壓 7/24 對 0/22，P=0.006，急性心肌梗塞 3/24 對 10/22，P=0.013。後續連續輸注 20 人屬另一組，未合併。不能用事件推論硝酸鹽耐受性，摘要截斷。",
+          "pathways": [],
+          "measurements": {
+            "n": 46.0,
+            "combined_n": 24.0,
+            "control_n": 22.0,
+            "hypotension_combined": 7.0,
+            "hypotension_control": 0.0,
+            "mi_combined": 3.0,
+            "mi_control": 10.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cisplatin",
+        "temozolomide"
+      ],
+      "pmid": "10430061",
+      "endpoint": "day one versus day two temozolomide exposure around cisplatin",
+      "locator": "abstract",
+      "source_sha256": "7e479c80e78df98a81795aa98a3b6410709dc77ed39b2236cbf9946ead5a86b0",
+      "index_drug": "temozolomide",
+      "measured_entity": "parent",
+      "population": "15 名晚期實體腫瘤患者",
+      "limits": "第一天先給 temozolomide，四小時後給 cisplatin。兩天的比較不能當同期對照。"
+    },
+    {
+      "pair": [
+        "temozolomide",
+        "topiramate"
+      ],
+      "pmid": "18612799",
+      "endpoint": "topiramate concentrations over repeated chemotherapy cycles",
+      "locator": "abstract",
+      "source_sha256": "bb27884a07369290f783b4131c061aeef23a65e06fb3d739b86908696e9c803b",
+      "index_drug": "topiramate",
+      "measured_entity": "parent",
+      "population": "腦腫瘤相關癲癇。兩種單藥治療合計 15 人納入，10 人可分析。",
+      "limits": "14 筆比較來自重複療程，不是 14 名受試者。"
+    },
+    {
+      "pair": [
+        "oxcarbazepine",
+        "temozolomide"
+      ],
+      "pmid": "18612799",
+      "endpoint": "oxcarbazepine active metabolite MHD over repeated chemotherapy cycles",
+      "locator": "abstract",
+      "source_sha256": "bb27884a07369290f783b4131c061aeef23a65e06fb3d739b86908696e9c803b",
+      "index_drug": "oxcarbazepine",
+      "measured_entity": "metabolite",
+      "metabolite": "oxcarbazepine monohydroxy derivative (MHD)",
+      "population": "腦腫瘤相關癲癇。兩種單藥治療合計 15 人納入，10 人可分析。",
+      "limits": "T7 與後續時間的比較分母為 5 和 8，T7 配對基準值單位待查，不合併。"
+    },
+    {
+      "pair": [
+        "estradiol",
+        "scopolamine"
+      ],
+      "pmid": "22266175",
+      "endpoint": "task-related fMRI activation during scopolamine challenge",
+      "locator": "abstract",
+      "source_sha256": "054b78a5e4c3767e86f6579f4fc3eb579b20d103a5a8de22927c07af694a2266",
+      "index_drug": "estradiol",
+      "measured_entity": "physiologic_response",
+      "population": "24 名停經後女性",
+      "limits": "同一研究的不同受體挑戰，各自保留腦區與方向，不推定認知獲益。"
+    },
+    {
+      "pair": [
+        "estradiol",
+        "mecamylamine"
+      ],
+      "pmid": "22266175",
+      "endpoint": "task-related fMRI activation during mecamylamine challenge",
+      "locator": "abstract",
+      "source_sha256": "054b78a5e4c3767e86f6579f4fc3eb579b20d103a5a8de22927c07af694a2266",
+      "index_drug": "estradiol",
+      "measured_entity": "physiologic_response",
+      "population": "24 名停經後女性",
+      "limits": "同一研究的不同受體挑戰，各自保留腦區與方向，不推定認知獲益。"
+    },
+    {
+      "pair": [
+        "estradiol",
+        "progesterone"
+      ],
+      "pmid": "39184322",
+      "endpoint": "cognitive tasks under anticholinergic challenge on estradiol with or without micronized progesterone",
+      "locator": "abstract",
+      "source_sha256": "8a9463c7e618663a5982f9cfca5bd7b8970b1ac432f83f9c8694cab4071d41f0",
+      "index_drug": "estradiol",
+      "measured_entity": "physiologic_response",
+      "population": "20 人完成交叉試驗",
+      "limits": "五次挑戰含不同藥物及安慰劑，不能推論一般日常表現。"
+    },
+    {
+      "pair": [
+        "estradiol",
+        "pregnanolone"
+      ],
+      "pmid": "15358441",
+      "endpoint": "sedation and saccade response to intravenous pregnanolone relative to pretreatment",
+      "locator": "abstract",
+      "source_sha256": "f8fd86ba2eaed1fa993b921fc9d8d4cd38134f5f12f1b73dc1fed73e166fea83",
+      "index_drug": "estradiol",
+      "measured_entity": "physiologic_response",
+      "population": "26 名停經後女性",
+      "limits": "僅比較 estradiol 單用期與治療前的反應，不將合併期結果歸因單一藥物。"
+    },
+    {
+      "pair": [
+        "progesterone",
+        "triazolam"
+      ],
+      "pmid": "7714225",
+      "endpoint": "psychomotor effect relative to triazolam exposure with response-limited infusion",
+      "locator": "abstract",
+      "source_sha256": "7281485ad4f122bd9d0527aa03821a7bee6ca7dde830459fc5ac794d9eb6d5f2",
+      "index_drug": "progesterone",
+      "measured_entity": "physiologic_response",
+      "population": "16 名停經後女性",
+      "limits": "依反應停止輸注，暴露和藥效須分開。"
+    },
+    {
+      "pair": [
+        "nicotine",
+        "progesterone"
+      ],
+      "pmid": "31464476",
+      "endpoint": "cognitive and motor responses after overnight abstinence",
+      "locator": "abstract",
+      "source_sha256": "3c89937c7b5c28d28e7f5687517743df4f2f4e6c273e2a016ef54fa31fd07e78",
+      "index_drug": "progesterone",
+      "measured_entity": "physiologic_response",
+      "population": "47 名女性吸菸者",
+      "limits": "隔夜停止吸菸的實驗室挑戰，不能外推戒菸成效。"
+    },
+    {
+      "pair": [
+        "minocycline",
+        "oxycodone"
+      ],
+      "pmid": "34298029",
+      "endpoint": "acute subjective, physiological and analgesic responses",
+      "locator": "abstract",
+      "source_sha256": "2542e630fbc28fa25c24c0a59a6c2739090a5e062bbf0cc7a5aac80cdb1705ae",
+      "index_drug": "minocycline",
+      "measured_entity": "physiologic_response",
+      "population": "12 名非依賴性受試者",
+      "limits": "主觀反應、鎮痛與生理反應分開。"
+    },
+    {
+      "pair": [
+        "dextroamphetamine",
+        "minocycline"
+      ],
+      "pmid": "20838775",
+      "endpoint": "subjective response and actual choice in crossover challenge",
+      "locator": "abstract",
+      "source_sha256": "e9a3972d8d5c13495e8e6f6d235e0270fac412ee404378a8e92491e5e3aa2b3b",
+      "index_drug": "minocycline",
+      "measured_entity": "physiologic_response",
+      "population": "十名健康受試者",
+      "limits": "主觀量表和實際選擇行為的結果不同。"
+    },
+    {
+      "pair": [
+        "calcium gluconate",
+        "neostigmine"
+      ],
+      "pmid": "33781234",
+      "endpoint": "time to neuromuscular recovery after neostigmine with concomitant antimuscarinics",
+      "locator": "abstract",
+      "source_sha256": "f226aa4d7b7e037082cc2156e647347246a27c94490a7361f7aac5b45ea44e46",
+      "index_drug": "neostigmine",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "glycopyrrolate",
+        "atropine"
+      ],
+      "population": "神經肌肉阻斷恢復試驗 KCT0004182",
+      "limits": "固定抗膽鹼背景，整體檢定不能代替個別組間比較。"
+    },
+    {
+      "pair": [
+        "lactulose",
+        "neomycin"
+      ],
+      "pmid": "7054022",
+      "endpoint": "urea production and degradation during controlled nitrogen intake",
+      "locator": "abstract",
+      "source_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8",
+      "index_drug": "neomycin",
+      "measured_entity": "physiologic_response",
+      "population": "六名穩定肝硬化患者",
+      "limits": "固定氮攝取的尿素代謝研究。"
+    },
+    {
+      "pair": [
+        "mosapride",
+        "rabeprazole"
+      ],
+      "pmid": "28655978",
+      "endpoint": "six-hour gastric pH with simultaneous versus staggered treatment",
+      "locator": "abstract",
+      "source_sha256": "427cb81f6d8c21e90196f33c532833bd0a77b8af1267c80dbfbfc1469d132283",
+      "index_drug": "mosapride",
+      "measured_entity": "physiologic_response",
+      "population": "12 名幽門螺旋桿菌陰性男性",
+      "limits": "同時與提前給藥各自對照單用，統計量標記待查。"
+    }
+  ]
+}

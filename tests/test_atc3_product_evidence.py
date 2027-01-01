@@ -1513,3 +1513,35 @@ def test_s20_separate_visual_inspection_from_approved_label_and_product_claims()
         screen[field].pop()
         with pytest.raises(ValueError):
             M["screen_routes"](row, "injection", partners, screen)
+
+
+def test_s21_failed_download_is_bound_to_one_attempt_and_cannot_match_route():
+    _, path, review = M["locations"]("s21b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s21b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, batch="s21b")
+    assert len(notes["seats"]) == 202
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 257
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 199
+    queue = M["retry_plan"]("s21b")
+    assert queue.keys() == {"G03D-2", "J01A-2", "L01A-3"}
+    for key, row in queue.items():
+        view = notes["seats"][key]
+        assert not view["pairs"] and row["next_step"]
+        assert view["route_screen"]["scope"] == "retrieval_pending"
+        assert {s["status"] for s in view["route_screen"]["studies"].values()} == {
+            "unknown"
+        }
+    info = M["lookup"]("AC56316100")
+    assert info["sources"] == [] and not info["clinical_transfer"]
+    assert info["retrieval_pending"]["exit_code"] == 28
+    assert not notes["seats"]["G03C-1"]["pairs"]
+    bad = deepcopy(doc)
+    bad["route_screens"]["J01A-2"]["attempt_sha256"] = queue["L01A-3"]["receipt_sha256"]
+    with pytest.raises(ValueError, match="pending route"):
+        M["extend_review"](bad, batch="s21b")
+    bad = deepcopy(doc)
+    bad["seats"]["G03D-2"]["route"] = "oral"
+    with pytest.raises(ValueError, match="pending insert"):
+        M["extend_review"](bad, batch="s21b")

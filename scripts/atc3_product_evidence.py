@@ -6,6 +6,7 @@ import json
 import re
 import runpy
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -47,8 +48,9 @@ PREVIOUS = {
     "s18b": "s17b",
     "s19b": "s18b",
     "s20b": "s19b",
+    "s21b": "s20b",
 }
-LATEST = "s20b"
+LATEST = "s21b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -262,6 +264,58 @@ def changed_products(seats, studies, batch):
     }
 
 
+# A timeout is an observation about transport only. Replay the original
+# attempt even if a later batch has retrieved the same permit successfully.
+RETRY_LOGS = {
+    "s21b": "bda14d6936f591b5259d6e21fa498f41f1c9f60f6f0847b76e3d463de0c5be9c",
+}
+
+
+def pending_inserts(batch, seats, cache=None):
+    if batch not in RETRY_LOGS:
+        return {}
+    path = ROOT / f"insert-retry-{batch}.json"
+    identity = ROOT / "identity-114.json"
+    doc = read(path)
+    if SHA(path) != RETRY_LOGS[batch] or doc["identity_sha256"] != SHA(identity):
+        raise ValueError("Changed insert retry ledger")
+    products = read(identity)["exemplars"]
+    attempts = doc["attempts"]
+    for key, attempt in attempts.items():
+        code = seats[key]["example_code"]
+        product = products[code]
+        if (
+            attempt["code"] != code
+            or attempt["permit"] != product["permit"]
+            or list(ATC["links"](product["inserts"])) != [attempt["source"]]
+            or datetime.fromisoformat(attempt["observed"]).tzinfo is None
+            or attempt["exit_code"] != 28
+            or attempt["bytes"] != 0
+            or attempt["reason"] != "timeout_no_response"
+        ):
+            raise ValueError("Unbound insert timeout")
+    if cache:
+        raw = cache.parent / f"{batch[:-1]}retry-fail.jsonl"
+        if raw.exists():
+            observed = {}
+            for line in raw.read_bytes().splitlines():
+                row = json.loads(line)
+                key = row.pop("key")
+                if key in observed or not row.pop("error").startswith(
+                    "curl: (28) Operation timed out"
+                ):
+                    raise ValueError("Invalid timeout receipt")
+                observed[key] = {
+                    "key": key,
+                    **row,
+                    "reason": "timeout_no_response",
+                    "receipt_sha256": hashlib.sha256(line).hexdigest(),
+                }
+            if observed != attempts:
+                raise ValueError("Changed timeout receipts")
+    return attempts
+
+
 def capture(cache, batch="pk2"):
     seats, studies, snapshot = cohort(batch)
     selected = (
@@ -271,6 +325,9 @@ def capture(cache, batch="pk2"):
     )
     volume = read(ROOT / "volume-114.json")["groups"]
     ids = read(ROOT / "identity-114.json")["exemplars"]
+    pending = pending_inserts(batch, seats, cache)
+    if not pending.keys() <= selected:
+        raise ValueError("Unexpected insertion delay")
     records = {}
     for key, seat in seats.items():
         if key not in selected:
@@ -290,18 +347,22 @@ def capture(cache, batch="pk2"):
             probes.update(studies[seat["name"]]["held"])
             if seat["name"] == "GABAPENTIN":
                 probes.update(("probenecid", "cimetidine"))
-        captures = [
-            extract(
-                cache / f"{key}-{n}",
-                product["permit"],
-                url,
-                probes,
-                legacy_scope=batch == "pk2",
-                include_pk=batch == "r2" or batch in PREVIOUS,
-                record_stops=batch in PREVIOUS,
-            )
-            for n, url in enumerate(ATC["links"](product.get("inserts", [])), 1)
-        ]
+        captures = (
+            []
+            if key in pending
+            else [
+                extract(
+                    cache / f"{key}-{n}",
+                    product["permit"],
+                    url,
+                    probes,
+                    legacy_scope=batch == "pk2",
+                    include_pk=batch == "r2" or batch in PREVIOUS,
+                    record_stops=batch in PREVIOUS,
+                )
+                for n, url in enumerate(ATC["links"](product.get("inserts", [])), 1)
+            ]
+        )
         records[key] = {
             "name": seat["name"],
             "code": code,
@@ -310,6 +371,7 @@ def capture(cache, batch="pk2"):
             "identity": seat["identity"],
             "permit": product.get("permit"),
             "captures": captures,
+            **({"retrieval_pending": pending[key]} if key in pending else {}),
         }
     return {
         "patch_sha256": SHA(locations(batch)[0]),
@@ -782,10 +844,17 @@ def screen_routes(row, product_route, partners, screen):
     hashes = [c["sha256"] for c in captures]
     # Earlier screens bound a single insert. Bind every version for multi-file products.
     bound = screen.get("source_sha256s", [screen.get("source_sha256")])
+    pending = row.get("retrieval_pending")
+    if pending and (
+        captures
+        or product_route != "pending"
+        or set(screen) != {"code", "source_sha256s", "attempt_sha256", "studies"}
+        or screen["attempt_sha256"] != pending["receipt_sha256"]
+    ):
+        raise ValueError("Invalid pending route screen")
     if (
         not row.get("permit")
-        or forms.get(row["form"]) != product_route
-        or not captures
+        or (not pending and (forms.get(row["form"]) != product_route or not captures))
         or screen.get("code") != row["code"]
         or hashes != bound
         or ("source_sha256" in screen and "source_sha256s" in screen)
@@ -880,7 +949,7 @@ def screen_routes(row, product_route, partners, screen):
             **item,
             "partners": sorted(k for k, ids in partners.items() if pid in ids),
             "status": "unknown"
-            if route == "unknown"
+            if pending or route == "unknown"
             else "mixed_routes"
             if route == "oral_and_intravenous"
             and allowed.intersection({"oral", "intravenous"})
@@ -914,7 +983,7 @@ def screen_routes(row, product_route, partners, screen):
         ),
         "product_route": product_route,
         "studies": out,
-        "scope": "route_only",
+        "scope": "retrieval_pending" if pending else "route_only",
         **({"product_routes": sorted(allowed)} if len(allowed) > 1 else {}),
     }
 
@@ -924,6 +993,12 @@ def extend_review(document, cache=None, batch="r2"):
     patch, path, _ = locations(batch)
     seats, studies, snapshot = cohort(batch)
     index = read(path)
+    pending = pending_inserts(batch, seats, cache)
+    delta = index["records"]
+    if {
+        k: r["retrieval_pending"] for k, r in delta.items() if "retrieval_pending" in r
+    } != pending:
+        raise ValueError("Unbound pending insert")
     if batch == "r2":
         prior_path = ADJUDICATION
         previous, notes = adjudicate(read(prior_path), cache)
@@ -956,6 +1031,16 @@ def extend_review(document, cache=None, batch="r2"):
         captures = row["captures"]
         if row["code"] != seats[k]["example_code"] or row["name"] != seats[k]["name"]:
             raise ValueError("Changed representative")
+        if k in pending:
+            attempt = pending[k]
+            if (
+                prior
+                or captures
+                or row["permit"] != attempt["permit"]
+                or row["form"] != identities[row["code"]]["form"]
+                or additions.get(k, {}).get("route") != "pending"
+            ):
+                raise ValueError("Changed pending insert")
         if prior and (
             any(row[field] != prior[field] for field in prior if field != "captures")
             or [c["sha256"] for c in captures]
@@ -1421,6 +1506,15 @@ def name_audit():
     }
 
 
+def retry_plan(batch=LATEST):
+    index, notes = extend_review(read(locations(batch)[2]), batch=batch)
+    return {
+        key: {**row["retrieval_pending"], "next_step": notes["seats"][key]["next_step"]}
+        for key, row in index["records"].items()
+        if "retrieval_pending" in row
+    }
+
+
 def lookup(code):
     index, notes = extend_review(read(locations(LATEST)[2]), batch=LATEST)
     records = index["records"]
@@ -1482,6 +1576,11 @@ def lookup(code):
             for c in item["captures"]
         ],
         **review,
+        **(
+            {"retrieval_pending": item["retrieval_pending"]}
+            if "retrieval_pending" in item
+            else {}
+        ),
         **({"registry_follow_up": registry} if registry else {}),
     }
 
@@ -1496,9 +1595,14 @@ if __name__ == "__main__":
     query = sub.add_parser("lookup")
     query.add_argument("code")
     sub.add_parser("names")
+    sub.add_parser("retry-plan").add_argument(
+        "--batch", choices=BATCHES, default=LATEST
+    )
     args = parser.parse_args()
     if args.mode == "names":
         print(json.dumps(name_audit(), ensure_ascii=False, indent=2))
+    elif args.mode == "retry-plan":
+        print(json.dumps(retry_plan(args.batch), ensure_ascii=False, indent=2))
     elif args.mode == "lookup":
         try:
             print(json.dumps(lookup(args.code), ensure_ascii=False))

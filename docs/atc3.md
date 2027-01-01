@@ -927,3 +927,27 @@ python scripts/atc3_triage.py "$a/progress-114-s20b.json" .cache/atc3 .cache/atc
 [跨批清單](architecture/atc3/sweep-114-s20b.json)重用 29 份清單的 1,337 次檢索，14,142 筆命中對應 11,359 個 PMID。先核對檔案雜湊及 PMID 順序。相同 PMID 若標題、摘要、文章類型或 MeSH 不一致，另列收件差異（223 個），不直接判為臨床矛盾。其餘以未滿三組的代表名稱交叉搜尋，排除已有或暫停的夥伴。709 篇候選涉及 98 個名稱，優先核讀僅差一位夥伴的 43 篇。相互比較、安慰劑及背景用藥也可能同時出現。只有核對實際併用、終點及人體證據後才可收錄。
 
 [逐一追查](architecture/atc3/last-partner-s20b.json)十個原本只有兩位夥伴的名稱後，八個仍未補足。其餘工作依[逐席清單](architecture/atc3/triage-114-s20b.json)持續。
+
+<a id="s21b"></a>
+
+## s21b 研究條件與仿單重試
+
+2027-01-01 核對前一日的[查詢收據](architecture/atc3/s21-receipts.json)。29 次新檢索加上一次 temozolomide 舊檢索，共 336 筆命中、321 個 PMID。依原始研究摘要新增 14 對，另兩篇補充既有配對。累計 897 對、798 篇。[凍結差異](architecture/audits/ddi-20261231-s21b.json)保留原有 883 對，原先 876 對有研究連結的仍可追溯。[未解](architecture/audits/ddi-20261231-actions-s21b.json)維持 8 項終點缺口與 34 項訊號。
+
+[固定分母](architecture/atc3/progress-114-s21b.json)達三位研究夥伴者由 198 增至 202/459（44.0%），名稱由 183 增至 187/436，原登記欄位一致由 131 增至 134 席。高風險補充清單仍為 10/10。離 414 席還差 212 席。分開檢查四個新增名稱。
+
+- Temozolomide 與 oxcarbazepine、topiramate 同出 [PMID 18612799](https://pubmed.ncbi.nlm.nih.gov/18612799/)。15 人納入，10 人可分析。前者測 MHD，兩段分別 5、8 筆比較，早期基準單位待核。後者各 14 筆，多療程不能重計人數。未達顯著不能證實等效。
+- Estradiol 與 progesterone 的[挑戰研究](https://pubmed.ncbi.nlm.nih.gov/39184322/)限認知作業條件。另篇 [PMID 22266175](https://pubmed.ncbi.nlm.nih.gov/22266175/) 的兩種挑戰共用 24 人，腦區活化不能推論長期療效。AC39822100 第 1 節為 estradiol valerate 2 mg，口服途徑相同仍須核對酯型。
+- Minocycline 與 [oxycodone](https://pubmed.ncbi.nlm.nih.gov/34298029/) 或 [dextroamphetamine](https://pubmed.ncbi.nlm.nih.gov/20838775/) 的主觀反應，分別與止痛及實際選擇行為分開。補充的 [progesterone 試驗](https://pubmed.ncbi.nlm.nih.gov/21350928/) 不重計 triazolam。[心絞痛試驗](https://pubmed.ncbi.nlm.nih.gov/3127076/) 未解決 acetylcysteine 與 nitroglycerin 的耐受性差異。
+
+[產品增量](architecture/atc3/product-114-s21b-review.json)共 199 份收件，257 項對照，含 25 項來源差異。排除這些差異後有 31 席達三項。另有 33 項暫停。三席 TFDA 逾時為零位元組，僅存[取得失敗紀錄](architecture/atc3/insert-retry-s21b.json)，未確認核准版本、途徑或適用性。下一批對原網址重取，新增獨立收件與途徑核對，不回填舊批。
+
+```bash
+a=docs/architecture/atc3
+python scripts/atc3_product_evidence.py retry-plan --batch s21b
+python scripts/atc3_product_evidence.py lookup AC56316100
+python scripts/atc3_triage.py "$a/progress-114-s21b.json" .cache/atc3 .cache/atc3/s21-replay.json --sweep \
+  "$a"/{screen-114,follow-114}.json "$a"/{pk,q3,r*,s1*,s20,s21}-receipts.json
+```
+
+末行需本機原始檢索快取與未占用的輸出檔。[跨批清單](architecture/atc3/sweep-114-s21b.json)去重至 1,366 次檢索、14,467 筆命中、11,548 個 PMID。隔離 223 個收件差異，582 篇為待讀候選。[八個原先差一位的名稱](architecture/atc3/last-partner-s21b.json)仍缺直接研究。[剩餘 257 席](architecture/atc3/triage-114-s21b.json)中另有 calcium gluconate、mosapride、neomycin 現在差一組。先逐一核對同時給藥、劑型與獨立終點。

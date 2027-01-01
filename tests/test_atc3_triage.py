@@ -420,3 +420,22 @@ def test_sweep_quarantines_changed_pmid_and_rejects_changed_search(tmp_path):
     source.write_text("{}")
     with pytest.raises(ValueError, match="Changed PubMed capture"):
         M["pooled_articles"]([first], tmp_path)
+
+
+def test_s21_reused_receipt_does_not_double_count_searches():
+    patch = ROOT / "progress-114-s21b.json"
+    sweep = M["read"](ROOT / "sweep-114-s21b.json")
+    paths = [ROOT / file for file in sweep["receipts"]]
+    assert sweep["counts"]["searches"] == 1366
+    assert sweep["counts"]["version_conflicts"] == 223
+    assert len(sweep["candidates"]) == 582
+    queue = M["read"](ROOT / "triage-114-s21b.json")
+    assert (queue["seats"], queue["names"]) == (257, 249)
+    notes = M["read"](ROOT / "last-partner-s21b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s20b.json", patch, ROOT / "s21-receipts.json", notes
+    )
+    assert remaining.keys() == notes["records"].keys() and len(remaining) == 8
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["sweep"](patch, Path(cache), paths) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

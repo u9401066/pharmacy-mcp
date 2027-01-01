@@ -160,6 +160,14 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     )
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
+    if any(s.get("pmid") == "18612799" for s in findings):
+        warnings.append(
+            "10 人可分析，同一人有多個療程。比較筆數不能當成人數。oxcarbazepine 只測 MHD，早期基準值單位待查。未達顯著不能證明等效。"
+        )
+    if any(s.get("pmid") in {"39184322", "22266175"} for s in findings):
+        warnings.append(
+            "只限停經後女性的抗膽鹼挑戰研究。腦區活化和認知作業分開解讀，不推論長期保護效果或其他雌激素製劑。"
+        )
     if any(s.get("pmid") in {"36328482", "20393696", "20350051"} for s in findings):
         warnings.append(
             "低甘草酸萃取物與 glycyrrhizin 分開查核。四種探針出自同一組 14 人。不可將研究用製劑套用於只登記甘草萃取物的產品，亦不能從萃取物重量換算甘草酸暴露。"

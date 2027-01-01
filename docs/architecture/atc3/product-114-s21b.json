@@ -1,0 +1,139 @@
+{
+  "patch_sha256": "4a925e3a2559a816da0fbcd1ebe55d462ed9e1ea1bd9a3c6eca45d7e970fbf22",
+  "snapshot": "4f1239ae174627772123c05b758e57d64a524223bd20c0dd966962cba6a5e104",
+  "records": {
+    "G03C-1": {
+      "name": "ESTRADIOL",
+      "code": "AC39822100",
+      "ingredient": "ESTRADIOL VALERATE 2 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第039822號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039822號",
+          "sha256": "c652ce53ca6f3f586615497e66116653d79d6806f9a8481fd5af90cebc178f79",
+          "observed": "2026-12-31T19:39:23.869979+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC039822%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "70f384b16c38b68010b324b1363e67eeaa560bbafb86a1311a73c5d0cc3ce5a7",
+            "3": "da954f5a79b3fe4397b559b30ba5ba26b8ebbbb895f0321a41bef7dd27e72acf",
+            "7": "40e20218d6c106430492f290fccad063966b713923a180f0f688a1bef3eadb87",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G03D-2": {
+      "name": "PROGESTERONE",
+      "code": "BC25923100",
+      "ingredient": "PROGESTERONE 100 MG",
+      "form": "軟膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第025923號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03D-2",
+        "code": "BC25923100",
+        "permit": "衛署藥輸字第025923號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025923號",
+        "observed": "2027-01-01T00:02:45.314933+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "0d3cccf11972925c072704ae0a6fa9a6de4ed9a80123540e1954bdb7ecdf5a7a"
+      }
+    },
+    "J01A-2": {
+      "name": "MINOCYCLINE",
+      "code": "AC36815100",
+      "ingredient": "MINOCYCLINE (HCL) 100 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036815號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "J01A-2",
+        "code": "AC36815100",
+        "permit": "衛署藥製字第036815號",
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7c379220-81bb-4ac8-9537-02a0d15f8806?c=2",
+        "observed": "2027-01-01T00:02:13.276347+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "63760637babfd4c86c37e3963d16be52fef259ea166a5be597bbf6bf5f802a42"
+      }
+    },
+    "L01A-3": {
+      "name": "TEMOZOLOMIDE",
+      "code": "AC56316100",
+      "ingredient": "TEMOZOLOMIDE 100 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第056316號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "L01A-3",
+        "code": "AC56316100",
+        "permit": "衛署藥製字第056316號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第056316號",
+        "observed": "2027-01-01T00:01:41.158344+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "ce8760c12deaffabdb50dd4106afa45816ab758260a3603cf08fc41f8a1858b7"
+      }
+    },
+    "N03A-3": {
+      "name": "TOPIRAMATE",
+      "code": "BC22509100",
+      "ingredient": "TOPIRAMATE 25 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022509號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022509號",
+          "sha256": "1924aa6ccc2514a4dd8d654c9e0740bdb80c1137e7513f4e4383dcd10c08749c",
+          "observed": "2026-12-31T15:59:12.448418+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022509%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "carbamazepine",
+              "metformin",
+              "phenytoin",
+              "pioglitazone"
+            ],
+            "11": [
+              "carbamazepine",
+              "phenytoin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5184a9b081a4c38e127be5c158755c79ad35626bee658584f6e8aa5f7ef0aaae",
+            "3": "00bf466d9d5ee6438a2f3ddb2c101c646d72834c1770a26c3bbcb78159062684",
+            "7": "86cc84ee17414f9e2e17734c007663006402043882ec07bbefe4aa612b13f9b2",
+            "11": "888a4d162547a68437bd1a3fa958af48851a632c2308c5baf078efbcd7ffb7f2"
+          },
+          "hits": [
+            "carbamazepine",
+            "metformin",
+            "phenytoin",
+            "pioglitazone"
+          ]
+        }
+      ]
+    }
+  }
+}

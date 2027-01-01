@@ -188,6 +188,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s18", ("s18", "s18b"), 51, 14),
         ("s19", ("s19", "s19b"), 61, 12),
         ("s20", ("s20", "s20b"), 50, 6),
+        ("s21", ("s21", "s21b"), 30, 14),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -938,3 +939,22 @@ def test_s20_hold_simvastatin_and_replay_two_original_tables():
                 "auc_inf_alone_ng_h_ml",
             ]:
                 assert str(values[key]) + "±" in "".join(table.itertext())
+
+
+def test_s21_replay_ingredient_delta_and_separate_registration_matches():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s21b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    counts = current["counts"]
+    assert counts["seats"]["after"] == {"at_least_1": 232, "at_least_3": 202}
+    assert counts["seats"]["field_match_and_3"] == 134
+    assert counts["names"]["after"]["at_least_3"] == 187
+    assert counts["supplement"]["after"]["at_least_3"] == 10
+    assert current["evidence"]["PROGESTERONE"]["after"]["triazolam"] == ["7714225"]

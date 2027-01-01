@@ -1,4 +1,8 @@
-# Progress (Updated: 2026-12-31)
+# Progress (Updated: 2027-01-01)
+
+## 2027-01-01 s21b 重複療程與仿單重試
+
+29 次新查詢，重用 1 次，新增 14 對與 14 篇。198 增至 202 席。已查詢 temozolomide、progesterone、minocycline 及未解硝酸鹽訊號。保留 MHD 單位疑義。199 份收件，三席下載逾時，產品對照仍為 257 項。重播及交班見 [s21b](../docs/atc3.md#s21b)。
 
 ## 2026-12-31 s20b 三種優先藥物與跨批檢索
 

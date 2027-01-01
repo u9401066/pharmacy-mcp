@@ -1,6 +1,6 @@
 # Active Context
 
-Updated: 2026-12-31
+Updated: 2027-01-01
 
 ## 目前的主流用藥調查
 
@@ -12,7 +12,7 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-s20b，證據 2026.12.31.27。下輪使用 .cache/atc3/s20bresult.json 和 s20baudit.json，產品前版 s20b。198/459 席達三位夥伴，距目標差 216 席。從 last-partner-s20b.json 與 triage-114-s20b.json 續查。先核 44 席欄位一致但名稱異文，尤其 testosterone cypionate、estradiol valerate。29 席已做逐篇途徑核對，新增研究需更新 route_screens。併查 BC09147100 第 7 節 febuxostat 人體藥動引文及複方血液異常，BC27134100 的版本差異。摘要用 atc3_progress.py abstract，勿刪除不等號之間數據。19 席證號缺口已回查，另存 registry-114-s13b 與 review。PHARMACY_ATC3_REGISTRY_LABELS 指向 .cache/atc3/authority。BR00091223 以 52R00091 唯一通關對應。BC26421100 的兩個候選夥伴仍不晉升。下一步查 5 筆 X 碼的核准專案及 13 筆正式關聯。AC46989100 的兩項來源差異仍未解，PMC1873808 全文重試失敗。回查 AC414881G0 仿單 warfarin 引文和 last-partner-s20b.json 八項停止原因。依 [s20b](../docs/atc3.md#s20b) 重播 sweep，優先審讀差一組的 43 篇候選。查 PMC3162654 與 PMC3040540 XML，另查 PMID 14612892 摘要與表 2 的統計彙總方法。續查 s19-access 中 11 篇未取得的 XML，montelukast 兩篇缺鹽型。另追 sulfamethoxazole 單方證據，勿套用固定複方。追 PMC5111629 補表三與正文平均值差異、銀杏製劑和出血終點。名稱對照限已核實的 KC00877238、AB43929100、BC24962112、NC06513212，證號及原文雜湊綁定。新增對照須分批啟用，保留舊版重播。追 eplerenone 臨床試驗和未取得 XML 的 PMC9269569。
+最新圖譜 20261231-s21b，證據 2026.12.31.28。下輪使用 .cache/atc3/s21bresult.json 和 s21baudit.json，產品前版 s21b。202/459 席達三位夥伴，距目標差 212 席。從 last-partner-s21b.json 與 triage-114-s21b.json 續查。先核 44 席欄位一致但名稱異文，尤其 testosterone cypionate、estradiol valerate。新增四席研究途徑，其中三席 TFDA 逾時待重試，先跑 atc3_product_evidence.py retry-plan，補件另開增量並重核證號、雜湊與給藥途徑，原失敗紀錄凍結，新增研究需更新 route_screens。併查 BC09147100 第 7 節 febuxostat 人體藥動引文及複方血液異常，BC27134100 的版本差異。摘要用 atc3_progress.py abstract，勿刪除不等號之間數據。19 席證號缺口已回查，另存 registry-114-s13b 與 review。PHARMACY_ATC3_REGISTRY_LABELS 指向 .cache/atc3/authority。BR00091223 以 52R00091 唯一通關對應。BC26421100 的兩個候選夥伴仍不晉升。下一步查 5 筆 X 碼的核准專案及 13 筆正式關聯。AC46989100 的兩項來源差異仍未解，PMC1873808 全文重試失敗。回查 AC414881G0 仿單 warfarin 引文和 last-partner-s21b.json 八項停止原因。依 [s21b](../docs/atc3.md#s21b) 重播 sweep，優先審讀差一組的 70 篇候選。先追 calcium gluconate、mosapride 和 neomycin。下批檢索依實際日期更新批次與 cohort 日期驗證。查 PMC3162654 與 PMC3040540 XML，另查 PMID 14612892 摘要與表 2 的統計彙總方法。續查 s19-access 中 11 篇未取得的 XML，montelukast 兩篇缺鹽型。另追 sulfamethoxazole 單方證據，勿套用固定複方。追 PMC5111629 補表三與正文平均值差異、銀杏製劑和出血終點。名稱對照限已核實的 KC00877238、AB43929100、BC24962112、NC06513212，證號及原文雜湊綁定。新增對照須分批啟用，保留舊版重播。追 eplerenone 臨床試驗和未取得 XML 的 PMC9269569。
 
 前期圖譜 20261231-s12，證據 2026.12.31.19。下輪使用 .cache/atc3/s12result.json 與 s12audit.json，產品前版 s12。先追 AC46989100 的 ketoconazole 研究、AC57366100 的 prednisone 引文與 D3 身分，再查兩組夥伴者。追查 PMID 12796075 的同鹽型對照研究。尚缺 253 席至門檻，模型、單例及未核鹽型不計入。
 

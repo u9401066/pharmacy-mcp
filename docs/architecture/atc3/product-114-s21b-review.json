@@ -1,0 +1,109 @@
+{
+  "index_sha256": "e0b537a858450e500285d260267f6791b54755504687d1caedb4d765b011b107",
+  "prior_sha256": "e11cfb27d671a185768ea675518bd22a0d0a693f9d432aa2c282faf7ab59ab25",
+  "seats": {
+    "G03C-1": {
+      "route": "oral",
+      "next_step": "第 1 節明載每錠 estradiol valerate 2 mg，研究未核實同一酯型。查各試驗實際製劑，勿直接套用母藥結果。",
+      "pairs": {}
+    },
+    "G03D-2": {
+      "route": "pending",
+      "next_step": "仿單下載逾時，重試原證號，核對成分欄差異、膠囊給藥途徑與研究製劑。",
+      "pairs": {}
+    },
+    "J01A-2": {
+      "route": "pending",
+      "next_step": "仿單下載逾時，重試原附件並核對鹽型、途徑及鐵劑間隔。",
+      "pairs": {}
+    },
+    "L01A-3": {
+      "route": "pending",
+      "next_step": "仿單下載逾時，重試原證號並核對途徑、劑型及各療程條件。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "G03C-1": {
+      "code": "AC39822100",
+      "source_sha256s": [
+        "c652ce53ca6f3f586615497e66116653d79d6806f9a8481fd5af90cebc178f79"
+      ],
+      "studies": {
+        "10585174": {
+          "route": "oral",
+          "basis": "單次口服 E2 1 mg 與 NETA 0.5 mg。"
+        },
+        "22266175": {
+          "route": "oral",
+          "basis": "口服 17β-estradiol 後分別挑戰兩種藥。"
+        },
+        "15358441": {
+          "route": "oral",
+          "basis": "連續口服 E2 2 mg，陰道給藥為另一成分。"
+        },
+        "39184322": {
+          "route": "oral",
+          "basis": "口服 E2 後在抗膽鹼挑戰下比較。"
+        }
+      }
+    },
+    "G03D-2": {
+      "code": "BC25923100",
+      "source_sha256s": [],
+      "studies": {
+        "7714225": {
+          "route": "oral",
+          "basis": "試驗為口服 progesterone 配合 triazolam 輸注。"
+        },
+        "31464476": {
+          "route": "oral",
+          "basis": "口服 progesterone 後評估尼古丁反應。"
+        },
+        "39184322": {
+          "route": "unknown",
+          "basis": "口服 E2 的記載不足以單獨確認微粒化 progesterone 途徑。"
+        }
+      },
+      "attempt_sha256": "0d3cccf11972925c072704ae0a6fa9a6de4ed9a80123540e1954bdb7ecdf5a7a"
+    },
+    "J01A-2": {
+      "code": "AC36815100",
+      "source_sha256s": [],
+      "studies": {
+        "20838775": {
+          "route": "unknown",
+          "basis": "摘要未明示 minocycline 途徑。"
+        },
+        "34298029": {
+          "route": "unknown",
+          "basis": "急性挑戰試驗未明示 minocycline 途徑。"
+        },
+        "3838321": {
+          "route": "unknown",
+          "basis": "雖描述與水、食物、牛奶或鐵劑合併，仍待查方法原文。"
+        }
+      },
+      "attempt_sha256": "63760637babfd4c86c37e3963d16be52fef259ea166a5be597bbf6bf5f802a42"
+    },
+    "L01A-3": {
+      "code": "AC56316100",
+      "source_sha256s": [],
+      "studies": {
+        "10430061": {
+          "route": "oral",
+          "basis": "口服 temozolomide 後給予 cisplatin。"
+        },
+        "10501912": {
+          "route": "oral",
+          "basis": "研究口服生體可用率與胃內 pH。"
+        },
+        "18612799": {
+          "route": "unknown",
+          "basis": "多療程研究未見 temozolomide 途徑。"
+        }
+      },
+      "attempt_sha256": "ce8760c12deaffabdb50dd4106afa45816ab758260a3603cf08fc41f8a1858b7"
+    }
+  }
+}

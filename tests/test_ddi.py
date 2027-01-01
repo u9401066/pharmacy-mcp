@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s20b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s21b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 883 and result["counts"] == {"endpoint": 8, "signal": 34}
+    assert result["pairs"] == 897 and result["counts"] == {"endpoint": 8, "signal": 34}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2183,3 +2183,22 @@ def test_s20_reciprocal_study_and_withheld_article_are_not_merged():
     )
     assert "膠囊" in kinetic_warnings(t)[0]
     assert "引產" in kinetic_warnings(lookup("oxytocin", partner="calcium chloride"))[0]
+
+
+def test_s21_cycles_and_challenge_endpoints_cannot_establish_safety():
+    from pharmacy_mcp.infrastructure.providers.ddi import kinetic_warnings
+
+    for a, b in [("temozolomide", "oxcarbazepine"), ("oxcarbazepine", "temozolomide")]:
+        page = lookup(a, partner=b)
+        study = page["claims"][0]["studies"][0]
+        assert study["study_condition"]["measured_entity"] == "metabolite"
+        assert "MHD" in kinetic_warnings(page)[0]
+        assert study["measurements"]["comparisons_t7"] == 5
+    assert "抗膽鹼" in kinetic_warnings(lookup("progesterone", partner="estradiol"))[0]
+    page = lookup("acetylcysteine", partner="nitroglycerin")
+    assert page["uncertainty"] == "unresolved"
+    assert any(
+        s["pmid"] == "3127076" and s["relation"] == "different_endpoint"
+        for c in page["claims"]
+        for s in c["studies"]
+    )
