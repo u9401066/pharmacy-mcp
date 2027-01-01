@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import runpy
 from collections import Counter
 from pathlib import Path
@@ -363,6 +364,48 @@ def replay_follow_up(cache, changes, queue, preflight, notes):
     return result
 
 
+def missing_requests(screen):
+    """One PubMed Search MCP request per unscreened full text. No network I/O."""
+    if (
+        screen["scope"] != "follow_up_only"
+        or screen["credit"]
+        or screen["clinical_transfer"]
+    ):
+        raise ValueError("Expected an uncredited follow-up")
+    requests = {}
+    reuse = {}
+    for pid, row in sorted(screen["records"].items()):
+        if row["state"] != "missing_abstract":
+            continue
+        if (
+            row["holds"]
+            or row["abstract_sha256"] is not None
+            or not re.fullmatch(r"[1-9][0-9]{0,11}", pid)
+        ):
+            raise ValueError("Invalid missing abstract")
+        if row["captures"]:
+            reuse[pid] = [item["sha256"] for item in row["captures"]]
+            continue
+        requests[pid] = {
+            "tool": "get_fulltext",
+            "arguments": {
+                "source": {"kind": "pmid", "value": pid},
+                "output_format": "json",
+                "include_pdf_links": True,
+                "allow_browser_session": False,
+            },
+        }
+    return {
+        "scope": "access_plan_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": screen["through"],
+        "inputs": screen["inputs"],
+        "requests": requests,
+        "prior_attempts": reuse,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("queue", type=Path)
@@ -401,7 +444,16 @@ if __name__ == "__main__":
         metavar="SEARCH",
         help="Also replay a frozen page for a newly one-short target",
     )
+    parser.add_argument(
+        "--missing-requests",
+        action="store_true",
+        help="Plan get_fulltext calls after verified follow-up, excluding holds and prior attempts",
+    )
     args = parser.parse_args()
+    if args.missing_requests and (
+        not args.notes or args.changes_from or args.carry_from or args.previous
+    ):
+        parser.error("--missing-requests requires a follow-up with --notes")
     if args.extra_page and not args.follow_pages:
         parser.error("--extra-page requires --follow-pages")
     if (args.delta_only or args.follow_pages) and not args.changes_from:
@@ -447,6 +499,8 @@ if __name__ == "__main__":
         result = replay_follow_up(
             args.cache, args.changes, args.queue, args.preflight, args.notes
         )
+        if args.missing_requests:
+            result = missing_requests(result)
     elif args.previous:
         if not args.cache or not args.preflight:
             parser.error("comparison requires --cache and --preflight")

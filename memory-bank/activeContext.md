@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t14 access
+
+[11 篇補取結果](../docs/atc3.md#t14-access)。t14-screen 維持凍結，取文結果在 t14-recovery，遇相同 PMID 先核對既有收件。35381679 排除兩種雄性素合用。14048552、4595634 只有存取提示。交互作用基線仍為 t13b。
+
 ## 2027-01-01 t14
 
 [閱讀提示與增量審查](../docs/atc3.md#t14)。下一批 t15a/b 從 t13b 的 progress、triage、product、sweep、status、t13bresult、t13baudit 和 t14-screen 接續，證據 2027.1.1.62。307/459 距 414 差 107。延用 --assay-roles 加 --flag-mentions。缺一位的 11 個名稱保留九份可核紀錄、15481 警示及 30809820 缺摘要。先核對 14048552 和 4595634 的研究分組、查受體挑戰研究實際用藥。

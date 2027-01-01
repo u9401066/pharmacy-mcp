@@ -1,0 +1,152 @@
+{
+  "scope": "access_plan_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t13b",
+  "inputs": {
+    "reading-changes-t13b.json": "5e1505e3066c3b1cb55a2b7628e32bd3174bc5f2eed998b1c9418c7bd6725500",
+    "triage-114-t13b.json": "49d07cbac643088628ecfb74bf9b00c6b9209c17b696f3070d88819418544444",
+    "t14-follow-preflight.json": "238e6449130920267cbd88afb4a79a63252238cfe3d7f8c0b563021dd62bfefc",
+    "t14-notes.json": "db136124429a3fae9f5bf087e86f746b70550ec419308eb973382c6df5b019b3"
+  },
+  "requests": {
+    "13281389": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "13281389"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "13427154": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "13427154"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "13952975": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "13952975"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "14048552": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "14048552"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "14081399": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "14081399"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "14345228": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "14345228"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "35381679": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "35381679"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "374799": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "374799"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "396316": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "396316"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "4595634": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "4595634"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    },
+    "7073120": {
+      "tool": "get_fulltext",
+      "arguments": {
+        "source": {
+          "kind": "pmid",
+          "value": "7073120"
+        },
+        "output_format": "json",
+        "include_pdf_links": true,
+        "allow_browser_session": false
+      }
+    }
+  },
+  "prior_attempts": {
+    "30809820": [
+      "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+      "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b"
+    ]
+  }
+}

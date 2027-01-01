@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Plan missing full-text requests](docs/atc3.md#t14-access) with `--missing-requests`. Replaying the verified screen produces 11 PubMed Search MCP requests. One recovered article separates two androgens into different study arms.
+
 [Check what the drug name refers to](docs/atc3.md#t14). Batch readers can add `--flag-mentions` to `--assay-roles` to locate receptor names, plasma protein binding and silver sulfadiazine. All 31 leads remain available.
 
 [Compare two calcium salts](docs/atc3.md#t13b). Query `zinc gluconate` with `calcium acetate` and `calcium carbonate` separately. The same study found a smaller two-hour serum zinc increment AUC with acetate and no significant difference with carbonate. The Taiwan insert for AC22960100 gives no interaction information.

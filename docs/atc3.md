@@ -3284,3 +3284,16 @@ python scripts/atc3_reading_batch.py "$d/sweep-114-t11b.json" "$d/sweep-114-t13b
 ```
 
 三篇出現提示。1871327 的 dopamine 在受體名稱內，實際給藥為 apomorphine。1425889 的 plasma protein 屬結合試驗，兩個藥名都保留，但未證明輸入血漿蛋白。11302598 的銀鹽乳膏不能直接掛到 sulfadiazine 單方。14048552 尚無摘要，四筆方向線索共用同一篇，先查 desipramine 各搭配哪一種藥和對照組。4595634 須核實不同劑量下的單方與合用資料。
+
+## t14-access
+
+[取文清單](architecture/atc3/t14-requests.json)根據已驗證的 t14-screen 產生。12 篇缺摘要中，30809820 已有兩次權限提示，另 11 篇各取一次。15481 有警示，暫停處理。清單本身不連網，供 PubMed Search MCP 的 `get_fulltext` 使用。初次追查後要先比對[補取紀錄](architecture/atc3/t14-recovery.json)，避免重送同一份歷史清單。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_review.py "$d/triage-114-t13b.json" \
+  --cache "$PHARMACY_ATC3_CAPTURE_DIR" --changes "$d/reading-changes-t13b.json" \
+  --preflight "$d/t14-follow-preflight.json" --notes "$d/t14-notes.json" --missing-requests
+```
+
+七篇未取得正文。14048552、14345228、4595634 回傳存取提示，不能用成功狀態當全文。[35381679 的全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC8980652/)可從病例與方法第 2 項及結果第 1 項核對。74 人回溯研究中，20 人單用 cyclosporine A，40 人加 stanozolol，14 人加 danazol。兩種雄性素分屬不同組，不能列為彼此的併用夥伴。保留首次缺摘要狀態和後續 XML 雜湊。其餘 11 篇仍待原刊，未增加涵蓋率。

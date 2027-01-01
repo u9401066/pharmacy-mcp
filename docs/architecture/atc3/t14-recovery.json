@@ -1,0 +1,121 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "4ff756f49ee11ea351ec1ada811e669d6b8bb4707f7b3daf10ea59485f5d714e",
+  "studies": {
+    "13281389": {
+      "searches": [
+        "t13-methyl"
+      ],
+      "basis": "題名涉及抑制泌乳時兩藥合用，無摘要。",
+      "next_step": "取原刊核實給藥方法、單藥臂與母嬰結局。",
+      "response_sha256": "4f339d25699531772733f352184387b235944746d143831b59b4a5ac87efe26f",
+      "observed": "2027-01-01T16:31:27.034999+00:00",
+      "access": "unavailable"
+    },
+    "13427154": {
+      "searches": [
+        "t13-dual"
+      ],
+      "basis": "題名比較兩種抗瘧藥，無摘要。",
+      "next_step": "查是否合用，核實 chloroquine phosphate 身分。",
+      "response_sha256": "403c00e272cf892d0fd59b3c1566727d261f23ff808309294caecba9be5b5819",
+      "observed": "2027-01-01T16:31:47.362539+00:00",
+      "access": "unavailable"
+    },
+    "13952975": {
+      "searches": [
+        "t13-ald"
+      ],
+      "basis": "題名研究 norepinephrine 釋放與耗竭，無摘要。",
+      "next_step": "核對物種和是否外加 norepinephrine，不能把內生物質當夥伴。",
+      "response_sha256": "538f41241cd4c7a8d8a842a4a6c1666ada4a988f4ebd208fd76343bc6d199c92",
+      "observed": "2027-01-01T16:32:05.746654+00:00",
+      "access": "unavailable"
+    },
+    "14048552": {
+      "searches": [
+        "t13-tetr"
+      ],
+      "basis": "題名提及 desipramine 合用 reserpine 或 tetrabenazine，無摘要。兩個選項不表示三者併用。",
+      "next_step": "取原刊拆分組別、對照及變化量，雙向線索共用一篇。",
+      "response_sha256": "076c9eb0b60b0b700f968a127af7be876dddf5040dc1159d85ba85fd4e78eba0",
+      "observed": "2027-01-01T16:31:15.417350+00:00",
+      "access": "notice"
+    },
+    "14081399": {
+      "searches": [
+        "t13-ald",
+        "t13-tetr"
+      ],
+      "basis": "題名含 tetrabenazine 及中樞機制討論，無摘要。",
+      "next_step": "核實 reserpine 是否只是機制比較，雙向線索不代表兩篇。",
+      "response_sha256": "803667561aecc34504647172d4c60b932fc34f0f9098142abdec86e29bd70be9",
+      "observed": "2027-01-01T16:32:07.115482+00:00",
+      "access": "unavailable"
+    },
+    "14345228": {
+      "searches": [
+        "t13-ald"
+      ],
+      "basis": "題名列多種中樞藥物對單胺的作用，無摘要。",
+      "next_step": "取原刊查物種、是否共同給藥和獨立對照。",
+      "response_sha256": "8666adb1c4928a2ba6a90c4275720944085379c7a639d5d59f066d6631884038",
+      "observed": "2027-01-01T16:32:35.512535+00:00",
+      "access": "notice"
+    },
+    "35381679": {
+      "searches": [
+        "t13-stz",
+        "t13-stza"
+      ],
+      "basis": "PMC8980652 病例與方法第 2 項、結果第 1 項。74 人回溯研究，cyclosporine A 單用 20 人、加 stanozolol 40 人、加 danazol 14 人。兩個雄性素在不同組。",
+      "next_step": "另查各雄性素單用與加藥對照，不可作為兩個雄性素併用證據。",
+      "response_sha256": "667ac77bb23996b949fe20483d614886bc15c14f778f41c85d879648dcfe029d",
+      "observed": "2027-01-01T16:31:35.394909+00:00",
+      "access": "preview",
+      "xml_sha256": "72e75b223b0438120cc2f23362ed907f334cab059faa559b3eec621ca0c9276a",
+      "pmc": "PMC8980652",
+      "xml_observed": "2027-01-01T16:32:47.886712+00:00"
+    },
+    "374799": {
+      "searches": [
+        "t13-flu"
+      ],
+      "basis": "外用類固醇比較報告，無摘要。",
+      "next_step": "核實是否同一研究的不同報告，查是否合用。",
+      "response_sha256": "4ed5013ecb3ccac4fd15c29f02ee5af921a408141436db4b11e79fa90afe88fe",
+      "observed": "2027-01-01T16:32:36.719050+00:00",
+      "access": "unavailable"
+    },
+    "396316": {
+      "searches": [
+        "t13-flu"
+      ],
+      "basis": "外用類固醇比較報告，無摘要。",
+      "next_step": "核實是否同一研究的不同報告，查是否合用。",
+      "response_sha256": "c738dea53d6d73a515a1a85b2b0a8edbc920974eff21bf80bb6b207175bcc723",
+      "observed": "2027-01-01T16:33:08.658320+00:00",
+      "access": "unavailable"
+    },
+    "4595634": {
+      "searches": [
+        "t13-sulfa"
+      ],
+      "basis": "健康人不同劑量 PK 研究無摘要。",
+      "next_step": "取原文追兩藥各自單用與共同使用結果。",
+      "response_sha256": "b383514be8924513122a6bfcb406a0603f3068547d168e4e51c90ac2ed52e2ff",
+      "observed": "2027-01-01T16:31:20.757087+00:00",
+      "access": "notice"
+    },
+    "7073120": {
+      "searches": [
+        "t13-dyp"
+      ],
+      "basis": "題名描述 dyphylline 治療後 theophylline 毒性，無摘要。",
+      "next_step": "先核驗藥品、先後次序與測定干擾，個案不能計直接夥伴。",
+      "response_sha256": "c730a339ec9ac3547602730195b2c0449a95f81a751c9eaf3a5a8756cf305f1f",
+      "observed": "2027-01-01T16:33:50.464262+00:00",
+      "access": "unavailable"
+    }
+  }
+}

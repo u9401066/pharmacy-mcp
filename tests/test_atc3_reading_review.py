@@ -691,3 +691,40 @@ def test_t04_include_new_one_short_target_from_locked_history():
         )
         == result
     )
+
+
+def test_missing_requests_deduplicate_directions_and_preserve_prior_attempts():
+    screen = read(D / "t14-screen.json")
+    plan = M["missing_requests"](screen)
+    assert plan == read(D / "t14-requests.json")
+    assert len(plan["requests"]) == 11
+    assert len(plan["prior_attempts"]["30809820"]) == 2
+    assert "30809820" not in plan["requests"] and "15481" not in plan["requests"]
+    assert len(screen["records"]["14048552"]["leads"]) == 4
+    access = read(D / "t14-recovery.json")
+    assert access["receipts_sha256"] == M["sha"](D / "t13all-receipts.json")
+    assert access["studies"].keys() == plan["requests"].keys()
+    assert access["studies"]["14048552"]["access"] == "notice"
+    assert access["studies"]["35381679"]["pmc"] == "PMC8980652"
+    for pid, job in plan["requests"].items():
+        assert job["arguments"]["source"] == {"kind": "pmid", "value": pid}
+        assert job["arguments"]["allow_browser_session"] is False
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder) / "review"
+        update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        notes = [
+            {
+                "pmid": pid,
+                **{k: v for k, v in r.items() if k in {"basis", "next_step", "pmc"}},
+            }
+            for pid, r in access["studies"].items()
+        ]
+        replay = update["study_access"](cache, D / "t13all-receipts.json", "t13", notes)
+        for record in (access, replay):
+            for study in record["studies"].values():
+                study.pop("observed")
+                study.pop("xml_observed", None)
+        assert replay == access
+    screen["records"]["14048552"]["holds"] = ["check_version"]
+    with pytest.raises(ValueError, match="Invalid missing"):
+        M["missing_requests"](screen)
