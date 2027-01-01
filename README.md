@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Prioritize unseen studies by title](docs/atc3.md#t45). A match routes a paper to review. For example, nicergoline shares a 21-person subgroup with two other drugs.
+
 [Distinguish switches from concurrent use](docs/atc3.md#t44). Trace the two search directions to one report on 11 people switching from nusinersen to risdiplam.
 
 [Recheck published response counts](docs/atc3.md#t43). Keep the paper’s claim alongside a separate two-sided Fisher test. Stop on damaged denominators.

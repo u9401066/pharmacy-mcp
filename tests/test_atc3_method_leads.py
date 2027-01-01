@@ -671,3 +671,85 @@ def test_t42_recovered_endpoints_are_bound_to_distinct_xml_locations():
         assert M["trace_sources"](
             cache, read(D / "t33-selected.json"), read(D / "t42-t33-notes.json")
         ) == read(D / "t42-t33-sources.json")
+
+
+def test_title_priority_deduplicates_without_discarding_ambiguous_hits(tmp_path):
+    import json
+
+    files = []
+    for i, title in enumerate(["drug with or without therapy", "other version"]):
+        path = tmp_path / f"{i}.json"
+        hits = [
+            {"pmid": str(n), "pmc_id": f"PMC{n}", "_source": "europe_pmc", "title": t}
+            for n, t in enumerate(
+                [title, "Drug combined with therapy", "Drugged", "Drug in rats", ""], 1
+            )
+        ]
+        path.write_text(
+            json.dumps(
+                {
+                    "q": 'METHODS:"drug"',
+                    "oa": True,
+                    "limit": 5,
+                    "r": {"results": hits, "hit_count": len(hits)},
+                }
+            )
+        )
+        files.append(path)
+    sweep = tmp_path / "sweep.json"
+    sweep.write_text('{"through":"version","receipts":{}}')
+    report = M["join"](tmp_path, sweep, files)
+    queue = M["title_queue"](report, files, "page")
+    assert not queue["credit"] and not queue["clinical_transfer"]
+    assert queue["term_offsets"] == {"2": [[0, 4]], "4": [[0, 4]]}
+    assert queue["pages"] == {
+        "page-1": ["2"],
+        "page-2": ["3"],
+        "page-3": ["4"],
+        "page-4": ["1", "5"],
+    }
+    assert queue["bands"]["page-4"] == "check_title"
+    assert M["title_queue"](report, files[::-1], "page") == queue
+    report["records"]["2"]["action"] = "hold_identity"
+    assert "2" not in M["title_queue"](report, files, "page")["term_offsets"]
+    report["records"]["2"]["receipts"] = {"page-2": None}
+    with pytest.raises(ValueError, match="already used"):
+        M["title_queue"](report, files, "page")
+    files[0].write_text("{}")
+    with pytest.raises(ValueError, match="Changed query"):
+        M["title_queue"](report, files, "new")
+
+
+def test_t45_unseen_title_pages_and_receipts():
+    read = M["read"]
+    report = read(D / "t45-methods.json")
+    queue = read(D / "t45-queue.json")
+    ids = [pid for group in queue["pages"].values() for pid in group]
+    assert len(ids) == len(set(ids)) == 1047
+    assert set(ids) == {
+        k for k, v in report["records"].items() if v["action"] == "collect_pubmed"
+    }
+    assert len(report["records"]) == 1243
+    assert len(M["capture_plan"](report, queue["pages"])) == len(queue["pages"])
+    picked = read(D / "t45-selection.json")
+    selected = read(D / "t45-selected.json")
+    assert set(queue["pages"]["t45-new-1"]) <= set(selected["records"]) <= set(ids)
+    assert len(selected["records"]) == 20
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        files = [cache / n for n in report["queries"]]
+        assert M["join"](cache, D / "sweep-114-t42b.json", files) == report
+        assert M["title_queue"](report, files, "t45-new") == queue
+        assert (
+            M["reconcile"](
+                cache,
+                report,
+                picked,
+                read(D / "t45-receipts.json"),
+                read(D / "t45-preflight.json"),
+            )
+            == selected
+        )
+        assert M["screen_sources"](
+            cache, selected, read(D / "t45-preflight.json"), read(D / "t45-plan.json")
+        ) == read(D / "t45-screen.json")

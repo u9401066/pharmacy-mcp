@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Group 1,047 unseen publications by title](docs/atc3.md#t45). Replay four new searches, six full texts and fourteen abstract screens. Preserve mixed exposures and missing comparators.
+
 - [Replay the ten targets one partner short](docs/atc3.md#t44). Flag switch direction and thyroid disease in context. Retain missing abstracts and publication warnings.
 
 - [Audit four independent-arm reports](docs/atc3.md#t43). Flag the trazodone response discrepancy, retain the original claim and block malformed counts.

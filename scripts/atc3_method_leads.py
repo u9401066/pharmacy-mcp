@@ -143,6 +143,111 @@ def novel_pages(report, prefix):
     return pages
 
 
+def title_queue(report, files, prefix):
+    """Order unseen records without using a search hit as exposure evidence."""
+    novel_pages(report, prefix)
+    inputs = {p.name: p for p in files}
+    if len(inputs) != len(files) or inputs.keys() != report["queries"].keys():
+        raise ValueError("Query file set changed")
+    titles = defaultdict(set)
+    terms = defaultdict(set)
+    for name, query in sorted(report["queries"].items()):
+        path = inputs[name]
+        if sha(path) != query["sha256"]:
+            raise ValueError("Changed query file")
+        raw = read(path)
+        if raw["q"] != query["query"] or candidates(raw, excluded={}) != query["pmids"]:
+            raise ValueError("Changed search")
+        labels = re.findall(r'METHODS:(?:"([^"]+)"|([\w-]+))', raw["q"])
+        for hit in raw["r"]["results"]:
+            pid = hit["pmid"]
+            if not pid or report["records"][pid]["action"] != "collect_pubmed":
+                continue
+            titles[pid].add(hit.get("title") or "")
+            terms[pid].update(a or b for a, b in labels)
+    expected = {
+        pid
+        for pid, row in report["records"].items()
+        if row["action"] == "collect_pubmed"
+    }
+    if titles.keys() != expected:
+        raise ValueError("Missing title source")
+    groups = defaultdict(list)
+    marks = {}
+    for pid in sorted(titles, key=int):
+        values = titles[pid]
+        if len(values) != 1 or not next(iter(values)).strip():
+            groups["check_title"].append(pid)
+            continue
+        title = next(iter(values))
+        matches = [
+            (m.start(), m.end())
+            for label in sorted(terms[pid])
+            for m in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", title, re.I)
+        ]
+        cue = re.search(
+            r"\b(?:with(?: or| and)? without|plus|co[- ]?administ\w*|concomitant\w*|interactions?|combined|combination|pretreatment|add[- ]on|added to|adjunct\w*|potentiat\w*|influence|supplementation)\b",
+            title,
+            re.I,
+        )
+        caution = (
+            T["EXPERIMENT"].search(title)
+            or T["EXCLUDE"].search(title)
+            or re.search(
+                r"\b(?:cats?|veterinary|insecticid\w*|fipronil|canine|rhipicephalus|protocol|databases?)\b",
+                title,
+                re.I,
+            )
+        )
+        bucket = (
+            "check_design"
+            if caution
+            else "term_and_cue"
+            if matches and cue
+            else "term"
+            if matches
+            else "cue"
+            if cue
+            else "other"
+        )
+        groups[bucket].append(pid)
+        if matches:
+            marks[pid] = sorted([list(m) for m in set(matches)])
+    pages = {}
+    bands = {}
+    for bucket in (
+        "term_and_cue",
+        "term",
+        "cue",
+        "other",
+        "check_design",
+        "check_title",
+    ):
+        ids = groups[bucket]
+        for i in range(0, len(ids), 20):
+            page = f"{prefix}-{len(pages) + 1}"
+            bands[page] = bucket
+            pages[page] = ids[i : i + 20]
+    if pages:
+        plan(report, pages)
+    if any(
+        set(pages).intersection(row["receipts"]) for row in report["records"].values()
+    ):
+        raise ValueError("Page name already used")
+    return {
+        "scope": "title_priority_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": report["through"],
+        "sweep_sha256": report["sweep_sha256"],
+        "sources": {k: v["sha256"] for k, v in sorted(report["queries"].items())},
+        "counts": {k: len(v) for k, v in sorted(groups.items())},
+        "term_offsets": marks,
+        "bands": bands,
+        "pages": pages,
+    }
+
+
 def capture_plan(report, selection):
     """Use a single plan with both ddi_update collect and atc3_progress capture."""
     return [dict(row, name=row["id"], engine="sdk") for row in plan(report, selection)]
@@ -514,6 +619,10 @@ if __name__ == "__main__":
         type=Path,
         help="Verify source notes directly against reused PubMed pages in the frozen sweep",
     )
+    source.add_argument(
+        "--title-prefix",
+        help="Group unseen titles by literal methods terms and screening cues, without credit",
+    )
     args = parser.parse_args()
     if args.archive_preflight and (
         not args.source_notes
@@ -579,6 +688,8 @@ if __name__ == "__main__":
             )
         elif args.source_notes:
             result = trace_sources(args.cache, result, read(args.source_notes))
+    elif args.title_prefix is not None:
+        result = title_queue(result, args.files, args.title_prefix)
     elif args.novel_prefix is not None:
         result = novel_pages(result, args.novel_prefix)
     elif args.selection:

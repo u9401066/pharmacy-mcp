@@ -1,0 +1,366 @@
+{
+  "scope": "methods_screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "counts": {
+    "abstract_screen": 14,
+    "fulltext_review": 6
+  },
+  "categories": {
+    "migraine": {
+      "basis": "單中心回溯加用三種 CGRP 抗體之一與彙整研究。",
+      "next_step": "核對重複人群、各抗體與停藥母數，不重計二次研究。",
+      "count": 2
+    },
+    "non_drug": {
+      "basis": "膝部冷卻射頻消融及眼周微針射頻治療與肉毒桿菌毒素的回溯比較。",
+      "next_step": "兩種處置均非藥品夥伴。另尋具名藥品比較組。",
+      "count": 2
+    },
+    "other_design": {
+      "basis": "膀胱過動症費用與治療模式，以及 27 人鞘內 baclofen 之前的口服治療史。",
+      "next_step": "查實際暴露重疊與具名對照，先前治療不能代表併用。",
+      "count": 2
+    },
+    "growth": {
+      "basis": "24 人標準治療加生長激素試驗、睪固酮與 DHEA 及 GH 三者共同加入的回溯療程。",
+      "next_step": "核共同用藥、製劑、各成分與時序，分開人數和週期。",
+      "count": 2
+    },
+    "trace_review": {
+      "basis": "17 篇彙整，penicillamine 加硫酸鋅相對其他組合有較高死亡率訊號。",
+      "next_step": "追原始研究、基線肝病程度、適應症與給藥間隔。不可直接作為配對試驗。",
+      "count": 1
+    },
+    "diet": {
+      "basis": "交叉餵食比較鉀來源及鈣排泄，不代表額外併用鈣製劑。",
+      "next_step": "查背景飲食及各期補充劑。",
+      "count": 1
+    },
+    "preclinical": {
+      "basis": "兩篇非人體抗微生物研究、抗腫瘤前臨床研究及大鼠疼痛模型。",
+      "next_step": "僅保留來源分類。尋獨立人體資料，不推論人體合用效果。",
+      "count": 4
+    }
+  },
+  "records": {
+    "36006191": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC9413678",
+      "abstract_sha256": "b58d6f4d94d89eb67602f8eecff9b826b77239f693ce0fd05b1b942e6f7213a6",
+      "state": "abstract_screen",
+      "group": "migraine"
+    },
+    "32923151": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC7458592",
+      "abstract_sha256": "46dbb1a93ff5ecd264ef627f467f5cefe8cfd131892ed917ceada6f4248fc176",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "34018029": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC8195966",
+      "abstract_sha256": "50c23df2ca7129fc137a4048275ac0602a1825291b65361f406f2311ae5dc502",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "44d6883bb99df73c7ddd3d4082253c140a2c1c0bcab2776fdf04fe8ccc55ef30",
+        "locations": {
+          "body": [
+            5,
+            6,
+            7,
+            13,
+            14
+          ]
+        },
+        "basis": "首劑 obinutuzumab 前 30–120 分鐘給 ibrutinib 或 chlorambucil。細胞激素亞組各 95/113 與 88/115 人，首日輸注反應各 15/95 與 45/88。",
+        "limit": "均有標準預防藥。無未預處理組，無法分離 chlorambucil 的效應。",
+        "next_step": "核亞組缺失與全體首日反應，不和 CLL11 混算。",
+        "pmc": "PMC8195966",
+        "receipt": "t45-focus-1",
+        "text_sha256": {
+          "body[5]": "bec731c5ad811bf5dbddef1dde7ccd5df4b1da043a14ac17963c0907b703cbe5",
+          "body[6]": "8a58816cb141dcf706d85d472eceded0ba806e3c51d3d12527cf8af3abf4132d",
+          "body[7]": "35291f1cb0a27cd2af32d29eb1092c229f4049824932da1da2ae18600bb36e64",
+          "body[13]": "7d835706cbfbf9564c726bd87c8f6c21e8736d4499c67ef478a1911fda406262",
+          "body[14]": "f2a830c6e3b55ba54695a4bd571c529b956d10d869fdc0b27cb7624c5d8c0790"
+        }
+      }
+    },
+    "32827230": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC7693053",
+      "abstract_sha256": "1718b5bfca58b8e0c6fdbf1d987caf1cb88a1c9a8dab1d2b1ed68c0bc4d738c9",
+      "state": "abstract_screen",
+      "group": "other_design"
+    },
+    "31921035": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC6930176",
+      "abstract_sha256": "861df25b0f9876efde05c850fcff02ce67d1d16b5b351e28ad65652484e3da38",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "33042202": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC7537098",
+      "abstract_sha256": "d79b243b9e7a009e699ebd4981a6789e860f5fd877edf92335f6c0615a100177",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "e9d93a9f1aab0319f9438b330e8627ffa14657bdec14fc990448bdc5e17a1968",
+        "locations": {
+          "body": [
+            6,
+            7,
+            10,
+            107,
+            109,
+            110
+          ]
+        },
+        "basis": "142 名男童在 GH 期間加用芳香化酶抑制劑，生長激素缺乏 115 人、特發性矮小 27 人。",
+        "limit": "討論所引其他研究的 anastrozole 和 letrozole 不能當作本組分層暴露。",
+        "next_step": "追第 13 篇原文及製劑、成分分組和對照。",
+        "pmc": "PMC7537098",
+        "receipt": "t45-focus-1",
+        "text_sha256": {
+          "body[6]": "66bf1d0cf59abf575f58da2bd0745eac24819fcb793684c1ec99b9d90f01d25b",
+          "body[7]": "e0b3ab3906a4147d1006d525c87573ec7a8c411637aced6ab26b6abde01646c6",
+          "body[10]": "d897fe5a104f8f80527b6d3a2eb11d203ecb3d2235ce2d560642ed41f0048988",
+          "body[107]": "912ab8b846a310f0b93adabe0003db6f129eb9e5398406171a67ba75fa9cbb72",
+          "body[109]": "9a3b6c2e5f0fb9e0aa9cca8628e3281e74f27ffdb090adcdbdc76f7b1b8d5f45",
+          "body[110]": "564d949f7924ebded02c87cadabf50aa707ad31992af77f0b3f25abd012cdb34"
+        }
+      }
+    },
+    "29535527": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC5840187",
+      "abstract_sha256": "343806a17a2d561e2478f342a57970f354d68f053703e11e3c02a1edd2e00d29",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "30156e42a8d092e62ef456858c60e9fabc8d7af7e0e38d52e7f7b02fa89e48f5",
+        "locations": {
+          "body": [
+            8,
+            20,
+            26,
+            27,
+            28
+          ],
+          "Table 1": [
+            1,
+            30
+          ]
+        },
+        "basis": "回溯比較 denosumab 合併 TNF 抑制劑、tocilizumab 或 abatacept 各 44、8、14 人。髖部十二個月以 tocilizumab 組增幅較大，腰椎組間差異未顯著。",
+        "limit": "無 denosumab 單用，不能分派 TNF 類別至個別成分。",
+        "next_step": "追基線、既往藥及共同用藥分層。",
+        "pmc": "PMC5840187",
+        "receipt": "t45-focus-1",
+        "text_sha256": {
+          "body[8]": "3d8e1c092ed8a6ac4d2729be61992b78eb4fff4d4347c84906658a736a97ca2c",
+          "body[20]": "ea3e8dfb3e2220209a8dd617562ed68dafa98e06e917a27223d630e5ba999b80",
+          "body[26]": "b69ec2f20bdb2a0ab95b440d37dec81107157952b64cd74311b9fab7044ed146",
+          "body[27]": "217144deeee85d5aa79d35fcae018d68a14ecb17cf451b91642ff82566717dd5",
+          "body[28]": "d6ae481d69729839cad2803799bfbe1bf60aaff586fec4db10829260024ec201",
+          "Table 1[1]": "717f24961e8df449c3f7f763e766dd9f0104b372c7f432b5fea3919535b66687",
+          "Table 1[30]": "baf7ebbfa42d7b14b02e5c0e562ce10d81763fee1c717931ba6cb4dd89aed93e"
+        }
+      }
+    },
+    "26692828": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC4666238",
+      "abstract_sha256": "ac6b4bafadd2f84b8a8adc5c47abaa9b2cd654b0f15ea959d996815e3575be12",
+      "state": "abstract_screen",
+      "group": "trace_review"
+    },
+    "28913044": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC5558377",
+      "abstract_sha256": "719b61fd341c9357d064706b13732081ba7dbcf35e828290a20d4e696d49adf9",
+      "state": "abstract_screen",
+      "group": "growth"
+    },
+    "36012898": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC9409895",
+      "abstract_sha256": "a6a9467a8f6a910d66d23d32f2477bf6044ea5ac7070895e37bc7c822c351bbd",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "16c2ec940e5651738090560dca717993d13f33f41a77c6c19401a60121e4b5e2",
+        "locations": {
+          "body": [
+            4,
+            6,
+            10,
+            13
+          ]
+        },
+        "basis": "膽鹼酯酶抑制劑單用與加益智劑整體 MMSE 變化差異未顯著。阿茲海默症亞組將 nicergoline 與另兩種益智劑合列 21 人。",
+        "limit": "不能把該亞組人數或語言分量表結果歸給 nicergoline。",
+        "next_step": "追具名藥對與個別分母。",
+        "pmc": "PMC9409895",
+        "receipt": "t45-focus-1",
+        "text_sha256": {
+          "body[4]": "e156b9c79ce33a02ff4b2557c896051da8581386209ee1ca5ad56ced7b3815c6",
+          "body[6]": "72dd5b71e507705f8934324cf27e0916af2f4a5fdf5bed9c9f7f3254fe857350",
+          "body[10]": "a0df6531aa82df832efa0db97570350e0e31b5375e96055ce84fa66696746816",
+          "body[13]": "1905ad7053cad768ba3c1600a5c7bc15185289c47c6da3563989796e78a9df87"
+        }
+      }
+    },
+    "18053120": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC2212629",
+      "abstract_sha256": "a661bd04294178d4018281f45b156dc2e6d705fd199d009896afea86ab7b23a6",
+      "state": "abstract_screen",
+      "group": "growth"
+    },
+    "42827935": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC13632624",
+      "abstract_sha256": "22a30da417f125965d1f5a2ed51fc51099f9c3fbb3451394611f9db6e81fda7e",
+      "state": "abstract_screen",
+      "group": "non_drug"
+    },
+    "35069416": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC8770868",
+      "abstract_sha256": "c204cec0b43884eb987528a1f4bbafefa7c0538a46afb472eece53bca8f59c0e",
+      "state": "abstract_screen",
+      "group": "migraine"
+    },
+    "34959951": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC8707887",
+      "abstract_sha256": "b91bf1d633d5576c90ea8444cce3af0c3fc8056f17c18723f713df11c18a0dae",
+      "state": "abstract_screen",
+      "group": "diet"
+    },
+    "36183860": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC10240218",
+      "abstract_sha256": "4d0b55cf9711edfa2a3deca09c05519a2c2b350d72cc01d40bfd9a479d8d57a1",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "39e476829c82b732d0020ac0e707250ca1ee541f5973b12ff686d8ab9f3b7374",
+        "locations": {
+          "body": [
+            8,
+            9,
+            14,
+            21
+          ],
+          "Table 2": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "basis": "64 人隨機，合用組四人未服而排除。Ramsay ≥3，midazolam 單用 5/32，加口服 S(+)-ketamine 14/28，RR 3.2。",
+        "limit": "選擇性排除，缺 S(+) 單用。表格簡稱 ketamine，不能直接外推消旋體。",
+        "next_step": "核意向治療敏感性及不良事件追蹤。",
+        "pmc": "PMC10240218",
+        "receipt": "t45-focus-1",
+        "text_sha256": {
+          "body[8]": "0e6472d26e3574508dd5e5dccefac2e851f6aef2ab90a1b96cf2390b6a3ed6da",
+          "body[9]": "691a0a082360f7602ad5473903464dc954672fb58f5422bc2bf19559971cee7b",
+          "body[14]": "a0f326911a67aced1863224bad42cd9655be8a67f3dc259d49d72c1fd7bd91cf",
+          "body[21]": "6ee0ecfbe14e6d456f52cee2419b6e69fd0bd1fbaadbcfff33a57e15ef1ffdc2",
+          "Table 2[1]": "218ff09ea8c458c1dbae8dc6c51f890e81b30ceeb81e8a263305ce5f3b624b87",
+          "Table 2[2]": "5366264121d7f0306311192ca5fb124b322c7dbf3d7094012b0ef067318a20c0",
+          "Table 2[3]": "b0370193d29be594f16622a8da4362f9896b9a2cc11a82c7756e725c4674d5ed",
+          "Table 2[4]": "2c641ae4ddcd8eaa9f5f12d6b3a3228d9dade2b2db1c72b8e767e9de87dad673",
+          "Table 2[5]": "8e44eaf5c97bebf4dcf7f62f7c13e5db84058670e7d71ae56c4452665886fedc",
+          "Table 2[6]": "c58e7b00d31a84df361349bde0ab8c9412b8a94c4ae9f69177b32994d45f64da",
+          "Table 2[7]": "3050905943dc249021c06510563c9d3ed1ced506637fd24faa0c7d85398bb58c"
+        }
+      }
+    },
+    "29867841": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC5958212",
+      "abstract_sha256": "f775a18e75ff344b6ca723fc4fd1e89d2dfadecd06a3528a3e414ccc18f11c3f",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "40620467": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC12226995",
+      "abstract_sha256": "f7b9dbdb8e60b08afe5362725d070e846a88e35885b02e026a33db2cd31578b9",
+      "state": "fulltext_review",
+      "review": {
+        "xml_sha256": "7f28713b046edab7bd8d5390a5e1939aba9714b7c47eb2057c489917d98c903d",
+        "locations": {
+          "body": [
+            10,
+            12,
+            13,
+            23,
+            24,
+            28,
+            30,
+            31,
+            36
+          ],
+          "Table 2": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "basis": "兩組皆用 mesalamine。六個月後安慰劑與加 nifuroxazide 組 PMS 中位數 2、1，組間 P=0.005。反應 14/25、19/25，緩解 6/25、14/25。",
+        "limit": "PMS 與 IBDQ-32 用意向治療，其他依方案分析。表二反應率卡方 P=0.037 需複算，不能移用連續分數檢定。",
+        "next_step": "查個案遺失處理、表二列聯表及校正方法，缺 nifuroxazide 單用。",
+        "pmc": "PMC12226995",
+        "receipt": "t45-focus-1",
+        "text_sha256": {
+          "body[10]": "81cce40c38497653b0b89dda42db1dac8f36b4ee01570f993aa3409d3476ec38",
+          "body[12]": "5f5fcb2cb9af638a365a790d7bbe2602c0f84021531a325263d5e034c552cd2b",
+          "body[13]": "f75f35458e5e157b8f70e2eafae1b720a1b124710b5e454b45b894d75bc7a987",
+          "body[23]": "0cacd3c5ccfc2533c1fe5c6fa0c7e56ab00985bffb0820ce77832ed8e566fc99",
+          "body[24]": "4355b5041857fd0eee414d47091c1bf3d6b50f618ac46ba6e5ba0395dced7a16",
+          "body[28]": "d23961c640b4b328c584042c5ba42d72ba2b9e46e29b98ef4342f1d5cc8a11b3",
+          "body[30]": "1fe203bbbe2ec7c5b1ee6c0962eeae2947b726f0f1417194c80e10a80a5cd286",
+          "body[31]": "a6a9b318005e48fd384593b01701ef8e74c0d2c0c504ee48048a1111580a5349",
+          "body[36]": "b0d3474224e3c0127c273f2d7a5d8117b563682654f032c956666e9d4e00e997",
+          "Table 2[1]": "1f03255b9975fbd55e361735faaa59561124adb08978f95ed6077679e1a1585e",
+          "Table 2[2]": "4390ac958fdd674eacd0e90e9cf9ad53e8aa7a21dd268cdb1a2cdb56d68d8345",
+          "Table 2[3]": "52fb15334c65f77df030e7c117892ae8abc9469bd2c59bb3ee98f40f6eef7132",
+          "Table 2[4]": "774007399fb7840ffcf28b3fcbfcf7f20b638449e82ad3b46dcd6ad589216cfa",
+          "Table 2[5]": "bdccf87f59c55ce577e99562c2d26588c382e427ddf248ebae415d4408195ad7"
+        }
+      }
+    },
+    "40689139": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC12272870",
+      "abstract_sha256": "877d997f8fe7570b7ba9de4c3a7c07d4defe610bbfb253de17c05b02b40f4a61",
+      "state": "abstract_screen",
+      "group": "other_design"
+    },
+    "33200944": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC7786391",
+      "abstract_sha256": "65d8ac38e6bb6cb9bc3d3713c8b9f2b34837070ff1ab0ad470e970c5028d73a5",
+      "state": "abstract_screen",
+      "group": "preclinical"
+    },
+    "42750249": {
+      "receipt": "t45-focus-1",
+      "pmc": "PMC13596015",
+      "abstract_sha256": "109113ca680e8a36f3aa926c1bb1057805c885fa4b4131da57cff3359d7bd276",
+      "state": "abstract_screen",
+      "group": "non_drug"
+    }
+  }
+}

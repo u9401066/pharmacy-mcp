@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[依題名安排查讀順序](docs/atc3.md#t45)。例如 nicergoline 與另兩種藥合列 21 人，不能將整組藥效歸給單一成分。
+
 [區分換藥與併用](docs/atc3.md#t44)。兩個檢索方向指向同一份 11 人由 nusinersen 轉用 risdiplam 的報告，暴露重疊未明。
 
 [核對摘要的反應人數](docs/atc3.md#t43)。並列作者敘述與獨立雙側 Fisher 檢定，分母損壞時停止。

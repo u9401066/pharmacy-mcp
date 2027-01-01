@@ -3874,3 +3874,23 @@ PYTHONPATH=src python scripts/atc3_reading_batch.py \
   --flag-salt-overlap --flag-mentions --flag-context \
   --progress "$d/progress-114-t35b.json" "$d/progress-114-t42b.json"
 ```
+
+## t45
+
+[四組新增方法檢索](architecture/atc3/t45-methods.json)分別取得 58、52、60、19 筆。連同 t40 的九組，去重後 1,243 篇，196 篇有 t42b 或更早收件。[分頁](architecture/atc3/t45-queue.json)覆蓋其餘 1,047 篇。先檢查題名是否缺失或版本不一，再標示需辨研究設計者 186 篇，其餘按題名出現的 METHODS 詞及併用提示分成兩者皆有 8、只有藥名線索 50、只有併用提示 56、其他 747。位置以該次原始題名的 Unicode 字元計，從零起算，終點不含。題名不能確認物種、劑型或共同暴露，沒有命中也不刪除。
+
+[選讀](architecture/atc3/t45-selection.json)含第一組八篇與人工另選十二篇。逐一比對 [PubMed 收件](architecture/atc3/t45-receipts.json)、PMCID 與出版警示後，[六篇原表或正文、十四篇摘要](architecture/atc3/t45-screen.json)各有來源雜湊、處置與後續查證方向。仍有 1,027 篇未選。收件不直接改變 313/459。
+
+- [36012898](https://pmc.ncbi.nlm.nih.gov/articles/PMC9409895/) 合列三種益智劑，不能把 21 人視為全部使用 nicergoline。[34018029](https://pmc.ncbi.nlm.nih.gov/articles/PMC8195966/) 的兩臂都有 obinutuzumab 和預防性用藥，細胞激素分析為 95/113 與 88/115 人，不能分離 chlorambucil 效果。
+- [29535527](https://pmc.ncbi.nlm.nih.gov/articles/PMC5840187/) 回溯髖部與腰椎結果不同，沒有 denosumab 單用組。[33042202](https://pmc.ncbi.nlm.nih.gov/articles/PMC7537098/) 中兩種芳香化酶抑制劑出現在對其他研究的討論，不能分配至本組 142 名男童。
+- [36183860](https://pmc.ncbi.nlm.nih.gov/articles/PMC10240218/) 和 [40620467](https://pmc.ncbi.nlm.nih.gov/articles/PMC12226995/) 分別核對排除後分母及意向治療母數。後續須查加藥設計、失訪和表二。
+
+用原始收件重播。要接續下輪，使用已含 t45 收件的新 sweep，或於下列原基線命令附加 `--additional-receipt "$d/t45-receipts.json"` 並換新頁名前綴，避免重複收件。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t42b.json" \
+  "$c"/t40epmc-{one,two,three,thy,soma,teicofull,salt,neuro,epo}.json \
+  "$c"/t45epmc-{close,other,pk,gh}.json --title-prefix t45-new
+```
