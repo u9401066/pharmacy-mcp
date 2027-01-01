@@ -1,0 +1,101 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s66-bd-sal": "003810bce57f4f42861f0141767de209bc3e186576a4d74461d88a01952a890a",
+    "s66-bd-clot": "d5510e8e98bf38af9be302054cb61039d8775ad5978d85f684b1da5ee757ce2b",
+    "s66-bd-taz": "a5abafa1a4355e9012e979b60469b2603c735c56a1c819ad96383cc0a7823cba",
+    "s66-bd-other": "a1d785d93462b9641f02f7a0907b1493dcd5203e70e3a7f56526535fe43ab484",
+    "s66-cl-bpo": "b44d84c571eaf93f27373f6faeb2fe7289ad0cd312ee9506cc3c06f266daeec6",
+    "s66-cl-tr": "2c05e57ed9ee55a231f1f51c511ff69c377b6a3874025807aeb6e5191c0f72ee",
+    "s66-cl-bp": "43385a6af8cfb7fadf8e7dd0a556f0204c3e82beaed3aa2d47dbe2a7c2a30871",
+    "s66-cl-monox": "07545f40de831ffbdb934382c571079ce54a5fadbe828325a3d101c418c9cc7e",
+    "s66-bd-antifungal": "40140d25242cae7d74649d1305cd5c72df81a7432ad7c0f4e42684f0fa18c428",
+    "s66-bd-enhance": "ddd6b49857b31b3ed7596622efb7dc3d0044e6dfb788248d1c3f2ae624aea4cf",
+    "s66-bd-cal": "f7413f63404059ad810d1e326483ff7536777b9f6b1a0489da42584c4d4abadd",
+    "s66-bd-other2": "4fc03a78ca947efacc0a8f17fdd3727294a8c4981198a2061b3ebee236cbf790",
+    "s66-cl-ctrl": "924c6eb679e7caa39a1535ea85939a4a1312cfa38ca56b81528a2eeaf09b85db",
+    "s66-cl-matched": "7d7a83b32c1272dd6d1bd0ddbedc028c86f7a991fc47068cfeb60436c5aed99d",
+    "s66-bd-irrit": "3ff0320169e2462d4f1b7f99853f959e56d1cd14bb41408a66b54a7ae0684e8c",
+    "s66-bd-skin": "beeb6cfc49ba1dd9bb9b8fa82321bbf0a78e9c8b10cc0829d674533c1241cbe3"
+  },
+  "excluded": {
+    "s66-cl-mono": {
+      "id": "s66-cl-mono",
+      "q": "(clindamycin-phosphate[tiab]) AND (zinc-acetate[tiab] OR zinc-tartrate[tiab] OR salicylic-acid[tiab] OR nicotinamide[tiab] OR tazarotene[tiab]) AND (penetration[tiab] OR pharmacokinetic[tiab] OR absorption[tiab] OR excretion[tiab] OR exposure[tiab] OR tolerability[tiab] OR concentrations[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "query_warning",
+      "sha256": "f93ec7864c635c6907f05b88bced0075c17c419355b057b53d6d646eb16ef25e",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'zinc-tartrate'; that clause matched nothing."
+      ],
+      "returned": 12,
+      "total": 12,
+      "replacement": "s66-cl-monox"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s62b",
+    "snapshot": "4771c3684ee04b0ebe662a9eb57d94809824f3ebe460dee6420eebf7fbd81ffb",
+    "matches": {
+      "17921613": {
+        "abstract_sha256": "f600d1fb1b85a8bd73832ff67e29162215d68cc1b2334de4f2523e7e76e08b1d",
+        "arms": [
+          {
+            "pair": [
+              "adapalene",
+              "clindamycin phosphate"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "human skin clindamycin phosphate after five-minute adapalene pretreatment",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s66-cl-bp": {
+            "abstract_sha256": "f600d1fb1b85a8bd73832ff67e29162215d68cc1b2334de4f2523e7e76e08b1d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27306589": {
+        "abstract_sha256": "8e1f0152619b4e0ba21aef5a0ce36569988f4a21ceb309991e152b003f78d951",
+        "arms": [
+          {
+            "pair": [
+              "betamethasone dipropionate",
+              "calcipotriol"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "visual skin blanching AUC with combination foam versus steroid foam",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s66-bd-enhance": {
+            "abstract_sha256": "8e1f0152619b4e0ba21aef5a0ce36569988f4a21ceb309991e152b003f78d951",
+            "state": "same_abstract"
+          },
+          "s66-bd-cal": {
+            "abstract_sha256": "8e1f0152619b4e0ba21aef5a0ce36569988f4a21ceb309991e152b003f78d951",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

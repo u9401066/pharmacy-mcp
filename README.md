@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Screen 83 topical studies](docs/atc3.md#s66) by trial arm. A repeat search reproduced 56 titles and abstracts, including four with endpoints to review.
+
 [Reuse PubMed search terms](docs/atc3.md#s65) to recover leads for 22 of 88 slots. The Taiwan records for AC37622323 disagree on phosphate strength. Keep base equivalents separate and withhold conversion.
 
 [Plan searches by missing partners](docs/atc3.md#s64). Even if every candidate term including unverified variants were usable, 58 more slots would still need fresh leads to reach 414. Repeated articles on one pair count once.

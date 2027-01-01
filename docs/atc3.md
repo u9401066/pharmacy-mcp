@@ -2240,3 +2240,19 @@ uv run python scripts/atc3_term_recovery.py "$d/progress-114-s62b.json" "$d/swee
   "$d/s62b-status.json" "$d/s64-focus.json" "$d/s64-variants.json" "$d/s64-gaps.json" \
   .cache/atc3 --extra "$d/s50index-receipts.json"
 ```
+
+## s66
+
+2027-01-01。依 [s65 的 83 篇](#s65)逐篇初篩，記錄[各組的 PMID、判斷理由和下一步](architecture/atc3/s66-arms.json)。57 篇分開保留，含合劑次群分析、共同第三藥與不同劑型。22 篇追查方法，4 篇進入終點核對。篩選本身不增加涵蓋率。
+
+[補查收件](architecture/atc3/s66-receipts.json)共 16 組、255 篇，部分僅擷取首頁。[另一次查詢](architecture/atc3/s66-intake.json)有未辨認詞，保留原警示和改查紀錄。[出版狀態](architecture/atc3/s66-status.json)未見警示。[全文請求](architecture/atc3/s66-access.json)有六份存取提示和兩份空回應，均未取得正文。以原始收件重播以下比對。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_arm_review.py "$d/s65-terms.json" "$d/s66-arms.json" \
+  "$d/s66-receipts.json" "$d/s66-status.json" .cache/atc3
+```
+
+[重播結果](architecture/atc3/s66-replay.json)有 56 篇重現相同題名及摘要，包含全部四篇終點候選。另 27 篇未在這批結果中，仍保留原紀錄。遇到版本變更重新審查，出版警示或同批版本衝突先隔離。不得單憑 PMID 沿用判讀。
+
+[21284283](https://pubmed.ncbi.nlm.nih.gov/21284283/) 題名與方法段的 clindamycin phosphate 濃度為 1.2% 與 7.2%，另有 tretinoin 背景。[19706084](https://pubmed.ncbi.nlm.nih.gov/19706084/) 的 tretinoin 題名 0.25% 與內文 0.025% 也須核對。這兩項差異與台灣電子仿單的含量衝突各自追查，不用其中一方訂正另一方。

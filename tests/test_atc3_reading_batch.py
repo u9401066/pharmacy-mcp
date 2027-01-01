@@ -169,7 +169,7 @@ def test_s52_links_only_versions_checked_in_both_batches():
 
 
 @pytest.mark.parametrize(
-    "tag", ["s52", "s53", "s54", "s55", "s57", "s58", "s60", "s62"]
+    "tag", ["s52", "s53", "s54", "s55", "s57", "s58", "s60", "s62", "s66"]
 )
 def test_batch_intake_and_access(tag):
     def read_batch(suffix):
@@ -206,6 +206,21 @@ def test_batch_intake_and_access(tag):
             "replaced": 1,
             "prior_pmids": 6,
             "zero_hits": 4,
+        }
+    elif tag == "s66":
+        assert len(ledger["studies"]) == 8
+        assert read_batch("status")["counts"] == {
+            "searches": 16,
+            "pmids": 255,
+            "flagged": 0,
+        }
+        assert "7.2%" in ledger["studies"]["21284283"]["basis"]
+        expected = {
+            "ready": 16,
+            "excluded": 1,
+            "replaced": 1,
+            "prior_pmids": 2,
+            "zero_hits": 0,
         }
     elif tag == "s62":
         assert len(ledger["studies"]) == 5
