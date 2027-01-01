@@ -135,11 +135,16 @@ def test_one_short_rechecks_and_dose_discrepancy():
 
 
 @pytest.mark.parametrize(
-    ("tag", "base_tag", "remaining", "papers"),
-    [("t16", "t15b", 152, 160), ("t18", "t17b", 151, 181), ("t20", "t19b", 150, 182)],
+    ("tag", "base_tag", "remaining", "papers", "literal"),
+    [
+        ("t16", "t15b", 152, 160, 55),
+        ("t18", "t17b", 151, 181, 55),
+        ("t20", "t19b", 150, 182, 55),
+        ("t23", "t22b", 147, 190, 54),
+    ],
 )
 def test_slot_shortfall_uses_distinct_terms_without_granting_evidence(
-    tag, base_tag, remaining, papers
+    tag, base_tag, remaining, papers, literal
 ):
     paths = [
         D / name
@@ -155,7 +160,7 @@ def test_slot_shortfall_uses_distinct_terms_without_granting_evidence(
     gaps = G["report"](*paths)
     assert gaps == read(snapshot)
     assert (gaps["threshold"], gaps["remaining"]) == (414, remaining)
-    assert gaps["literal_only"]["slots_requiring_new_terms_for_target"] == 55
+    assert gaps["literal_only"]["slots_requiring_new_terms_for_target"] == literal
     scenario = gaps["including_unverified_names"]
     assert scenario["slots_requiring_new_terms_for_target"] == 36
     assert scenario["additional_slot_partner_terms_for_target"] == 81

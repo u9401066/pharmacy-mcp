@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播增量審讀](docs/atc3.md#t23)。從 cefadroxil 與 dicloxacillin 聯用研究看作者報告協同後，仍須查哪些對照與製劑資料。
+
 [同一篇研究的兩種瞳孔反應](docs/atc3.md#t22b)。查 `urea` 與 `pilocarpine hcl` 或 `homatropine hydrobromide`。台灣 A020892343 皮膚乳膏明列不得用於眼內及眼周，兩項研究結果皆不能移用。
 
 [補回被截斷的搜尋頁](docs/atc3.md#t22)。39 頁擴查新增 641 個先前未收的 PMID。通過版本核對後仍須閱讀原始研究，才能計入夥伴。

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay the review queue](docs/atc3.md#t23). Check why a combination study can remain unresolved even when its authors report synergy.
+
 [Check two pupil responses from one report](docs/atc3.md#t22b). Query `urea` with `pilocarpine hcl` or `homatropine hydrobromide`. The Taiwanese skin cream A020892343 explicitly excludes ocular use. Neither study arm applies to that cream.
 
 [Recover capped PubMed pages](docs/atc3.md#t22). Extending 39 searches recovered 641 previously unseen PMIDs. Review the original studies before counting partners.

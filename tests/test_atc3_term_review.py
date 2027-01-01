@@ -93,7 +93,7 @@ def test_select_pages_keeps_overlap_deterministic_and_does_not_grant_credit():
 
 @pytest.mark.parametrize(
     ("prior", "current", "unchanged", "added", "attempts"),
-    [("t16", "t18", 160, 21, 2), ("t18", "t20", 181, 1, 0)],
+    [("t16", "t18", 160, 21, 2), ("t18", "t20", 181, 1, 0), ("t20", "t23", 182, 8, 0)],
 )
 def test_archived_triage_reopens_only_new_papers(
     prior, current, unchanged, added, attempts
@@ -115,8 +115,11 @@ def test_archived_triage_reopens_only_new_papers(
     if current == "t18":
         assert notes["25944557"]["action"] == "separate"
         assert notes["12881464"]["action"] == "retrieve"
-    else:
+    elif current == "t20":
         assert notes["26900268"]["action"] == "separate"
+    else:
+        assert notes["7470183"]["action"] == "evaluate"
+        assert notes["23200389"]["action"] == "methods"
     assert M["bind"](changes, M["read"](gate), notes) == frozen["records"]
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["review"](delta, gate, notes, Path(folder), files) == frozen

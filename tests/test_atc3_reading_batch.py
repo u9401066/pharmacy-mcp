@@ -774,6 +774,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t13b", "t15b", "t14", "t16", [], 32, 11, 35),
         ("t15b", "t17b", "t16", "t18", [], 38, 11, 37),
         ("t17b", "t19b", "t18", "t20", [], 129, 11, 92),
+        ("t19b", "t22b", "t20", "t23", [], 45, 10, 38),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -787,7 +788,9 @@ def test_incremental_batch_and_follow_up(
     )
     prior = DATA / f"sweep-114-{start}.json"
     current = DATA / f"sweep-114-{end}.json"
-    changes = DATA / f"reading-changes-{end}.json"
+    changes = DATA / (
+        "t23-changes.json" if screen == "t23" else f"reading-changes-{end}.json"
+    )
     triage = DATA / f"triage-114-{end}.json"
     previous = DATA / f"{previous_screen}-screen.json"
     gate = DATA / f"{screen}-follow-preflight.json"
@@ -812,6 +815,24 @@ def test_incremental_batch_and_follow_up(
         result["counts"]["one_short"] == short and result["counts"]["papers"] == papers
     )
     assert result["records"]["15481"]["state"] == "hold"
+    if screen == "t23":
+        draft = follow["draft_notes"](
+            read(previous), read(changes), read(triage), read(gate)
+        )
+        reviewed = read(DATA / "t23-notes.json")
+        assert draft.keys() == reviewed.keys()
+        for pid, row in draft.items():
+            assert all(
+                row[k] == reviewed[pid][k]
+                for k in ("target", "leads", "pages", "abstract_sha256")
+            )
+            assert reviewed[pid]["state"] != "pending_review"
+        assert result["counts"]["states"] == {
+            "hold": 1,
+            "missing_abstract": 3,
+            "reviewed": 34,
+        }
+        assert not result["credit"] and not result["clinical_transfer"]
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert (
             M["batch"](
@@ -823,8 +844,8 @@ def test_incremental_batch_and_follow_up(
                 progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
-                flag_salt_overlap=screen in {"t12", "t14", "t16", "t18", "t20"},
-                flag_mentions=screen in {"t14", "t16", "t18", "t20"},
+                flag_salt_overlap=screen in {"t12", "t14", "t16", "t18", "t20", "t23"},
+                flag_mentions=screen in {"t14", "t16", "t18", "t20", "t23"},
             )
             == batch
         )

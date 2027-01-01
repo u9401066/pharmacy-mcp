@@ -1,0 +1,182 @@
+{
+  "prior_sha256": "191d288bc90b9cd853d521e1a7a32adf43d809c82820af7c49d4a412c26c13aa",
+  "current_sha256": "dd1c3c73d570c8f56bf9b1a216e9d4be0f4fd9bf145f395c11384ed098c8c8e6",
+  "scope": "term_reading_delta_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "from": "20270101-t19b",
+  "through": "20270101-t22b",
+  "counts": {
+    "unchanged": 182,
+    "removed": 0,
+    "new_to_recovery": 8
+  },
+  "removed": [],
+  "records": {
+    "23200389": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "dfdc67881f991e9fc0670642b9ecf24438455d0ab19cfb85b7c4a915ce3dac16",
+        "abstract_sha256": "3f9f0d493291457823b3deeda645ae2ac06ec059def18c425a963e2f06ccee4d"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "amoxicillin": "read_abstract_pair",
+            "ampicillin": "read_abstract_pair",
+            "cefepime": "read_abstract_pair",
+            "ceftazidime": "read_abstract_pair",
+            "linezolid": "read_abstract_pair",
+            "piperacillin": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "363481": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "adf53e58e59a4555821eeb4bd1c081f6514b38d0782f51c3d4649cafde3edf96",
+        "abstract_sha256": "33647acfd306df2cd114f7f42a86d3fb2d40a8cc10e9701ba1f261fd82336d86"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "cephalexin": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "4005394": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "a02641f8beb03bd19cb0af3e02f3a3035ef7c084d17b0660f85afc1bbbcdc8f5",
+        "abstract_sha256": "d5d7d437c64cadfb282d42bd28b6ab968c2c07da4312bd019e48f64bebbe95d2"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "cephalexin": "read_title_pair"
+          }
+        }
+      }
+    },
+    "475366": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "7146f0661cff7a912ed1559b56bae5f329e1cd2bfe13bd8ba56063f50ac7e26f",
+        "abstract_sha256": "7436c07fa45682045b38e34cb152b7aa6f27a9ea2920c929f7c2df33849fe5ae"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "cephalexin": "read_title_pair"
+          }
+        }
+      }
+    },
+    "7073267": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "83ce95a3740743f702830bff3fa24ac7e7517c127649dce87321c528959b36ad",
+        "abstract_sha256": "a7021493d3b704c607cc24c15a8abd0787035aaae906fef200b8b566369db04d"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "cephalexin": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "7387765": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "d33b7a1ed7463677a51ae137c16b72a380c5d98c71329ec7cd796253eb2d4d8c",
+        "abstract_sha256": "78a260ed3f98a19e6c93cc380dd99781946670c4875905c408e8a8ff5452b07f"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "cephalexin": "read_title_pair"
+          }
+        }
+      }
+    },
+    "7470183": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "cd8d541a23b2db756354a6f6f4725586b9eb06589da0e0443b086dcb0e9b6943",
+        "abstract_sha256": "8a2ee5efa11a81648b86c2aba02990b197377e7a87cac3f367362dec5e76e378"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "dicloxacillin": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "883822": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "f7849e0e8f4b29c24309525b89f8c25dd90cefe2f54bbecdfc4f122ea63b7433",
+        "abstract_sha256": "542506a7a8af927bf86beb171b427807e06577545f49612d78016b28b64a660c"
+      },
+      "searches": [
+        "t22-s92-cef"
+      ],
+      "before": {},
+      "after": {
+        "CEFADROXIL (MONOHYDRATE)": {
+          "matched": "cefadroxil",
+          "ambiguous": false,
+          "partners": {
+            "cephalexin": "read_title_pair"
+          }
+        }
+      }
+    }
+  }
+}

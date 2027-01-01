@@ -3534,3 +3534,17 @@ python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t21b
 python scripts/atc3_product_evidence.py lookup-many A020892343 BC23548100
 python scripts/atc3_product_evidence.py study-delta --batch t22b
 ```
+
+## t23
+
+[增量審讀](architecture/atc3/t23-screen.json)比較上一次逐篇閱讀的 t19b 和 t22b。45 筆新增方向按 PMID 合成 28 份來源，保留舊頁、摘要雜湊及每個方向。再帶回十筆差一位夥伴的個案。[審讀註記](architecture/atc3/t23-notes.json)共 38 篇，其中三篇缺摘要，15481 仍須查原刊。七次新取文回應無可判讀正文，權限訊息不作證據。肝移植後補充人白蛋白對 tacrolimus 的[隨機研究](https://pubmed.ncbi.nlm.nih.gov/18089356/)須再核對劑量與濃度，未見顯著差異不能判定等效。
+
+[詞彙追查](architecture/atc3/t23-review.json)比對 190 篇，182 篇不變，只重讀八篇新線索。[7470183](https://pubmed.ncbi.nlm.nih.gov/7470183/) 報告 20 人合用 cefadroxil 和 dicloxacillin。摘要稱有協同，未提供單藥組與水合型，須取原文。[缺口估計](architecture/atc3/t23-gaps.json)維持 312/459，尚缺 102 席。即使現有字面候選全部成立，仍至少有 54 席須找新詞。納入未確認名稱的樂觀假設下仍缺至少 36 席、81 個席次與夥伴的組合。詞彙數無法預測實際通過數。
+
+以下用相同收件快取重建待審稿。只有通過來源核對的審讀紀錄才能用於後續建檔。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_review.py "$d/triage-114-t22b.json" --cache "$PHARMACY_ATC3_CAPTURE_DIR" --changes "$d/t23-changes.json" --preflight "$d/t23-follow-preflight.json" --carry-from "$d/t20-screen.json" --draft-notes
+python scripts/atc3_term_delta.py "$d/t20-terms.json" "$d/t23-terms.json"
+```

@@ -1,0 +1,75 @@
+{
+  "scope": "term_review_only",
+  "through": "20270101-t22b",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t23-term-delta.json": "334389b4b3d66f8b4f37570e417bf676d36459846d0021c796185c8369fe1fe9",
+    "t23-archive-preflight.json": "e6088ebf12b13893ad72e6f6b3e1925da00ee7c9caab44f8c2a4fd1bdcc2ca13"
+  },
+  "counts": {
+    "methods": 1,
+    "context": 2,
+    "separate": 4,
+    "evaluate": 1
+  },
+  "access": {},
+  "records": {
+    "23200389": {
+      "action": "methods",
+      "reason": "血漿多藥定量方法，未見雙藥作用估計。",
+      "next_step": "分辨待測物和病人實際治療組合。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "3f9f0d493291457823b3deeda645ae2ac06ec059def18c425a963e2f06ccee4d"
+    },
+    "363481": {
+      "action": "context",
+      "reason": "臨床試驗彙整及療效比例。",
+      "next_step": "回溯個別試驗製劑、給藥及對照。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "33647acfd306df2cd114f7f42a86d3fb2d40a8cc10e9701ba1f261fd82336d86"
+    },
+    "4005394": {
+      "action": "separate",
+      "reason": "多種口服頭孢菌素的藥動或作用比較，未確認同時暴露。",
+      "next_step": "核對分期、製劑及合併給藥臂。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "d5d7d437c64cadfb282d42bd28b6ab968c2c07da4312bd019e48f64bebbe95d2"
+    },
+    "475366": {
+      "action": "separate",
+      "reason": "多種口服頭孢菌素的藥動或作用比較，未確認同時暴露。",
+      "next_step": "核對分期、製劑及合併給藥臂。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "7436c07fa45682045b38e34cb152b7aa6f27a9ea2920c929f7c2df33849fe5ae"
+    },
+    "7073267": {
+      "action": "context",
+      "reason": "三組各十人比較 cefadroxil 劑量和清除率，其他藥品見於先前研究。",
+      "next_step": "追同時暴露與水合物製劑身分。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "a7021493d3b704c607cc24c15a8abd0787035aaae906fef200b8b566369db04d"
+    },
+    "7387765": {
+      "action": "separate",
+      "reason": "多種口服頭孢菌素的藥動或作用比較，未確認同時暴露。",
+      "next_step": "核對分期、製劑及合併給藥臂。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "78a260ed3f98a19e6c93cc380dd99781946670c4875905c408e8a8ff5452b07f"
+    },
+    "7470183": {
+      "action": "evaluate",
+      "reason": "20 人同服 cefadroxil 500 mg 及 dicloxacillin 250 mg，每日四次共八天。作者稱有協同，摘要無單藥對照，未指明水合物。",
+      "next_step": "索取原文核對單藥臂、血漿及尿中濃度、製劑，保留協同主張待查。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "8a2ee5efa11a81648b86c2aba02990b197377e7a87cac3f367362dec5e76e378"
+    },
+    "883822": {
+      "action": "separate",
+      "reason": "多種口服頭孢菌素的藥動或作用比較，未確認同時暴露。",
+      "next_step": "核對分期、製劑及合併給藥臂。",
+      "search": "t22-s92-cef",
+      "abstract_sha256": "542506a7a8af927bf86beb171b427807e06577545f49612d78016b28b64a660c"
+    }
+  }
+}

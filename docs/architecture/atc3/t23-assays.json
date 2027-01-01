@@ -1,0 +1,1067 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t22b",
+  "sweep_sha256": "507a106b562724e518718ab8eae6d2a7658ad9b9d5e67dafe2dec0111bc54ce0",
+  "delta_sha256": "cc4891fc1b3120fcb7836ea0a62f7679e6b1161945b7f3852915af40f4a69217",
+  "counts": {
+    "reports": 28,
+    "pairs": 45,
+    "missing_abstract": 2,
+    "reports_with_mention_hints": 0,
+    "assay_reports": 0
+  },
+  "records": {
+    "11595984": {
+      "searches": [
+        "t22-s50-teic-int"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8e2d387616d063e520ece17e37893316f2e24d75346fdc224f77e308cfc7d5f8",
+        "abstract_sha256": "7cee9c5b6c32bd87db3e144a3a91e7b29b7c23f860c8443f012dcb7fd29f8502"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1520797": {
+      "searches": [
+        "t22-s90-teico-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "ampicillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "490e3c751a1a2e279a0f819ceca6566b25050d85ee2b6b871c68d4d52e81fddd",
+        "abstract_sha256": "663f3a38f7bad8ad3d927d18eabff5238fd580e56d24132d2e3fb4f76e4f9d9f"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18089356": {
+      "searches": [
+        "t22-s37-albumin-drug"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "baa4fc201f3081190f735bd5102a547d779377724a8745f038efe8c203d45793",
+        "abstract_sha256": "833cc433979f2f08949e54c3f275d25413c8ad666d65deeb221e17125074b293"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18728718": {
+      "searches": [
+        "t22-s90-teico-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b8c8b90a595c1389eaf232688ec3ba962bce8de4524bce1ddf3b67bdf4df23de",
+        "abstract_sha256": "2329ba20794bf02a398362f52c3932b3937027385d5a314e89f353997da5a422"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18982500": {
+      "searches": [
+        "t22-s21-noscapine"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fee06f9c7d8097521b9e8419b0fcc8deb27f0da71bb1822ace5f9524bf759be2",
+        "abstract_sha256": "67dcc7ee9e84ecc6a58019c5a2abce90b04e23bfe7d3decb5982cb4ab1ee2d05"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1943084": {
+      "searches": [
+        "t22-s50-dant",
+        "t22-s50-dant-int"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "nifedipine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DANTROLENE",
+          "partner": "verapamil",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "26ed0b6ad81659777f84b874cef523c4e8b617970e977eda9000203899e6d6d3",
+        "abstract_sha256": "48d72b62de7317cd7150246c0f2cc39f3bc4ee11ee37861383f598d110b6cf48"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19803704": {
+      "searches": [
+        "t22-s90-teico-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d5a55cc4c5bd1106e7fd0272b873acd14fe1a9896f0d5b5fb32654ad35588ed8",
+        "abstract_sha256": "2c8d2680ee098f6e199e44502f830b22ed9484b0e4a0a3598599c3f2943fadcc"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19930800": {
+      "searches": [
+        "t22-t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "fluconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "480acf65dc08b8d9c3a9da6106261e36f4cb00d17f2527dcefdd61ef6a8a7249",
+        "abstract_sha256": "2e4e79f3c84b11d8fc9f6605d82244808e6739358d8b2280470d8500e079689b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "21869688": {
+      "searches": [
+        "t22-s14-trazodone",
+        "t22-s51-traz-ser"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "paroxetine",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "risperidone",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "valproate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ced86a9892a5ff306386586ce79fcbf75fdec83fd4eca5d410c79a24c09936d8",
+        "abstract_sha256": "1ee3d04de4a9b95635be6eb29548f5d6994a37092c910620b0b9ed477f1c5082"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "22715750": {
+      "searches": [
+        "t22-t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ccd1a5d838f439e9d4a139edbfb6e825ed623c7880e562cf5371b689883f7636",
+        "abstract_sha256": "1697bf1555ceedc715eb3f434593f25b1447bbadfb799f2f5bffa994916f6261"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "22766860": {
+      "searches": [
+        "t22-t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d2b4742ce8f738dd8dfe3e39e2dde80a46c00444b0257be76f896ffc193a0cd5",
+        "abstract_sha256": "c1f2126b57add33859a2733ce6e9ff7a0ab7e8d88e6f42df05246cbe3fec23cd"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "26861425": {
+      "searches": [
+        "t22-s90-perc-2"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "78ee4b3ff73ee37c0646da326641821a8e04ffe37639dbe45dc3d53ac7bebb43",
+        "abstract_sha256": "fb8fdac2357317612a29837c1390c0e7ccbd7b6ee783c7904e2b71b422230eaf"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2945811": {
+      "searches": [
+        "t22-s50-teic-int"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "933141899c5bd3a7d1726c88627adf55793067a4967a12897d0c838eb16c640e",
+        "abstract_sha256": "30e7183378891627f9383a9c3e2879ceb629035a8ca361c886bdf9aa3514f092"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "34918094": {
+      "searches": [
+        "t22-s48-tin-clinical",
+        "t22-s48-tin-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "amoxicillin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "naproxen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "33edf44257b3604693e451fd2789bb8d3d86f83b00f9cfc13bc3fb9e4b59c408",
+        "abstract_sha256": "dc867459f3647d97a015ad18f3a49244105022d2437d26a751d305fd5f530de1"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "35268736": {
+      "searches": [
+        "t22-s37-albumin-drug"
+      ],
+      "pairs": [
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "ibuprofen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "09dd1f764f717eada9d9bb3d0278925a03817ca9c6f0b126202a2f8935478f66",
+        "abstract_sha256": "e09f6c6280e395e806d3596bc36c9d666089da28efe35093f21c31524c8f217e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "37402061": {
+      "searches": [
+        "t22-s47-deno-kin"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cf5f9f0e2d61e1dcf29fa74eb0f526ad1a6ad6d9790282341bac24bf2e31beb8",
+        "abstract_sha256": "858a80d28ca8c473d1e8efaa612a8dd4ff928432850fc2f0576a9e0262339955"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "37655689": {
+      "searches": [
+        "t22-s50-dant-int"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "progesterone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "382019c92520f7d7906811c21c8eb656a5cf4dbb5a9b61278e90a2e5abf422e7",
+        "abstract_sha256": "4fb1baf5e3f91b84017766f5eac92de0a1ea550de952a3fc7d2f0a245aaee418"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "38917389": {
+      "searches": [
+        "t22-s90-teico-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "ketoconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "253abb3164ae129136690a4a912677b31268559792a8c69dfb1e70b65bb04396",
+        "abstract_sha256": "2a37b2de9d4a28b56672b2c1e5b7ca932bbc148cadaa1bf85a7a4aa0c96cfe1a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "42437415": {
+      "searches": [
+        "t22-s50-teic-int"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "76b1a9b40a8b2fad8825a0a369d0f49413f5a5230b4cc5205026f4d3bbee5b1a",
+        "abstract_sha256": "805b321d106370657dba0dd9a3479b337ccae92af982c8c6165a0bba5a785af9"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "43016433": {
+      "searches": [
+        "t22-s90-teico-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "quetiapine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "593bbdf2937ea33d80856081de2f7177a11520eec87b1956e128d6e5ded27e2b",
+        "abstract_sha256": "1849690c5f966c474842e6d91a726a227d55eb3b3ecca9b11ccbd7198c1dfb57"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "4479011": {
+      "searches": [
+        "t22-s21-neomycin",
+        "t22-t13-neom"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "neomycin",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "a0ea9e6dbc5bd4e1f91ae9c97d4824a84df51e96b38d7968dfcde0fbfe166a92",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "4723051": {
+      "searches": [
+        "t22-s11-noscapine-metabolism"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "codeine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "NOSCAPINE",
+          "partner": "diphenhydramine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "NOSCAPINE",
+          "partner": "phenobarbital",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "NOSCAPINE",
+          "partner": "phenylephrine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "NOSCAPINE",
+          "partner": "thiamine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "e8cd1b83638d0e09f5467a702d62e92009abd9ddf8130e175cf8f95682568167",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6707160": {
+      "searches": [
+        "t22-s48-tin-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "637c2609a66fa472f4c90949f763d1724ca83e08baf0a25eb378a719c3b4517a",
+        "abstract_sha256": "a95f624059af7df03d80e26e9df386a96910b18f6e40742cc46dc78f0852880e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6821552": {
+      "searches": [
+        "t22-t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "clotrimazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "77f1864398bdc053bacde8b10ecc634573e5754c7978745720d8925b44610f16",
+        "abstract_sha256": "881462eb86f71211f1c785bcaab8ea5fe1b1cf0b0f2f0172de6080c61354cbee"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6972572": {
+      "searches": [
+        "t22-t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5e13b18355d80ea82368ed967c53f4066c473e25537937da428eedfae864a3ad",
+        "abstract_sha256": "f4299d76a12822324d44b285a392d00bb94d015a9fc59eb6a6662d58c6ddf29a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7486929": {
+      "searches": [
+        "t22-s50-teic-int"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8ae132f6d0fbe6ca4d73c5f2913102fb2ec53f1014e68148f62f4ca3c4b076a2",
+        "abstract_sha256": "fdb7157c598ca9f718da7914b9a0c4f573541e5b341b3fc5f0d8686f1ae366d8"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8971304": {
+      "searches": [
+        "t22-s48-tin-clinical"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "clarithromycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "omeprazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1b6dc408ccbc2435eaf7f87c85e2f8ebf96747b290b3f9c87383ef8bf06d934b",
+        "abstract_sha256": "7a1ee2877492d55c4700872e81f961139e0f4d28f4875a7820fe92d637bd1149"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "9840021": {
+      "searches": [
+        "t22-s48-tin-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "clarithromycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "omeprazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "51bf6eaac1b7e1f8f2c7c33b74b8eed29e911fedf974e98bd76a057ec80a835e",
+        "abstract_sha256": "a0ac0dd835fa804a502fc79b20f1504fac3e07806294fa497f276bf71356eb8e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "dd4a4e45efed6161ca11bb5f32b0231ad8f4b5df96ff9ba71c3ddb376c1f0079",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "df82ba481fbce1816a3c168919e08c3af082476bfe19be3ffe4ca399d49a5166",
+    "progress_sha256": [
+      "ec055016565274fdb12a3ca3299fa69fa9c12eff75b31ef2ab81379942463abf",
+      "d35e99809534b7daf09d4f3e1d4cc37cf182b08ab0ee595f4b20c160c05bd014"
+    ],
+    "new_terms": [
+      "homatropine hydrobromide",
+      "misoprostol",
+      "samryungbaekchul-san"
+    ],
+    "records": {}
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "11595984",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1520797",
+        "name": "TEICOPLANIN",
+        "partner": "ampicillin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1520797",
+        "name": "TEICOPLANIN",
+        "partner": "ciprofloxacin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18089356",
+        "name": "HUMAN ALBUMIN",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18728718",
+        "name": "TEICOPLANIN",
+        "partner": "linezolid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18728718",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18982500",
+        "name": "NOSCAPINE",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1943084",
+        "name": "DANTROLENE",
+        "partner": "nifedipine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1943084",
+        "name": "DANTROLENE",
+        "partner": "verapamil",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19803704",
+        "name": "TEICOPLANIN",
+        "partner": "linezolid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19803704",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19930800",
+        "name": "TINIDAZOLE",
+        "partner": "fluconazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21869688",
+        "name": "THYROID",
+        "partner": "paroxetine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21869688",
+        "name": "THYROID",
+        "partner": "risperidone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21869688",
+        "name": "THYROID",
+        "partner": "valproate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "22715750",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "22766860",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "26861425",
+        "name": "LINDANE",
+        "partner": "permethrin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "26861425",
+        "name": "PERMETHRIN",
+        "partner": "lindane",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2945811",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34918094",
+        "name": "TINIDAZOLE",
+        "partner": "amoxicillin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34918094",
+        "name": "TINIDAZOLE",
+        "partner": "naproxen",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35268736",
+        "name": "PLASMA PROTEIN",
+        "partner": "gemcitabine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35268736",
+        "name": "PLASMA PROTEIN",
+        "partner": "ibuprofen",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37402061",
+        "name": "DENOSUMAB",
+        "partner": "zoledronic acid",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37655689",
+        "name": "DANTROLENE",
+        "partner": "progesterone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "38917389",
+        "name": "TEICOPLANIN",
+        "partner": "ketoconazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42437415",
+        "name": "TEICOPLANIN",
+        "partner": "linezolid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42437415",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "43016433",
+        "name": "TEICOPLANIN",
+        "partner": "quetiapine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "4479011",
+        "name": "THYROID",
+        "partner": "neomycin",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "4723051",
+        "name": "NOSCAPINE",
+        "partner": "codeine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "4723051",
+        "name": "NOSCAPINE",
+        "partner": "diphenhydramine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "4723051",
+        "name": "NOSCAPINE",
+        "partner": "phenobarbital",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "4723051",
+        "name": "NOSCAPINE",
+        "partner": "phenylephrine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "4723051",
+        "name": "NOSCAPINE",
+        "partner": "thiamine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "6707160",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6821552",
+        "name": "TINIDAZOLE",
+        "partner": "clotrimazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6821552",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6972572",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7486929",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8971304",
+        "name": "TINIDAZOLE",
+        "partner": "clarithromycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8971304",
+        "name": "TINIDAZOLE",
+        "partner": "omeprazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9840021",
+        "name": "TINIDAZOLE",
+        "partner": "clarithromycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9840021",
+        "name": "TINIDAZOLE",
+        "partner": "omeprazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

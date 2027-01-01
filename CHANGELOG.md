@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile 45 new directions across 28 reports and retain eight newly matched cefadroxil leads](docs/atc3.md#t23).
+
 - [Separate ocular challenge results from the Taiwanese skin cream and oral tablet](docs/atc3.md#t22b). Evidence 2027.1.1.66 covers 312/459 slots. Retain both source tables for a disputed four-arm study and require exact populated JATS table labels.
 
 - [Reconcile larger PubMed result pages](docs/atc3.md#t22) against the frozen archive. Isolate incomplete pages, changed reports and equal-count replacements. Separate 641 new PMIDs from 1,141 additions to individual searches.
