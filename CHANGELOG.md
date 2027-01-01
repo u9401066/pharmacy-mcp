@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Bind review notes to original full-text paragraphs and table rows](docs/atc3.md#t30). Keep all four norepinephrine leads outside direct coverage.
+
 - [Generate bounded SDK pages from unseen method hits](docs/atc3.md#t29). Replay 85 article identities against five receipts.
 
 - [Link three original denosumab studies and preserve both unresolved questions](docs/atc3.md#t28b). Report observational arms without assigning a causal direction. Evidence 2027.1.1.69 includes 1,275 publications.

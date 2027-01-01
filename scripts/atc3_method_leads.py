@@ -1,9 +1,11 @@
 """Join cached Europe PMC methods hits to PubMed receipts for review only."""
 
 import argparse
+import hashlib
 import json
 import re
 import runpy
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
@@ -208,6 +210,69 @@ def reconcile(cache, report, selection, receipts, preflight):
     }
 
 
+def trace_sources(cache, checked, notes):
+    """Bind non-credit review notes to exact XML paragraphs and numbered rows."""
+    if checked.get("scope") != "selected_methods_only" or not notes:
+        raise ValueError("Expected reconciled publications and notes")
+    records = {}
+    for pid, note in sorted(notes.items()):
+        row = checked["records"].get(pid)
+        if not row or row["holds"] or row["action"] != "inspect_source":
+            raise ValueError("Unverified study")
+        pmc = row["pmc"]
+        if not re.fullmatch(r"PMC[1-9][0-9]*", pmc):
+            raise ValueError("Invalid PMCID")
+        raw = (cache / "review" / (pmc + ".xml")).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != note["xml_sha256"]:
+            raise ValueError("Changed full text")
+        root = ET.fromstring(raw)
+        for kind, value in (("pmid", pid), ("pmcid", pmc)):
+            nodes = root.findall(
+                f"./front/article-meta/article-id[@pub-id-type='{kind}']"
+            )
+            if len(nodes) != 1 or nodes[0].text != value:
+                raise ValueError("Wrong article")
+        if (
+            not all(note[k].strip() for k in ("basis", "limit", "next_step"))
+            or not note["locations"]
+        ):
+            raise ValueError("Incomplete review")
+        locations = {}
+        for label, indexes in note["locations"].items():
+            if label == "body":
+                nodes = root.findall("./body//p")
+            else:
+                tables = [
+                    t
+                    for t in root.findall("./body//table-wrap")
+                    if t.findtext("label") == label
+                ]
+                if len(tables) != 1:
+                    raise ValueError("Missing or ambiguous table")
+                nodes = tables[0].findall(".//tr")
+            if not indexes or len(set(indexes)) != len(indexes):
+                raise ValueError("Empty or repeated location")
+            for i in indexes:
+                if type(i) is not int or not 1 <= i <= len(nodes):
+                    raise ValueError("Invalid location")
+                text = " ".join(" ".join(nodes[i - 1].itertext()).split())
+                if not text:
+                    raise ValueError("Empty text")
+                locations[f"{label}[{i}]"] = hashlib.sha256(text.encode()).hexdigest()
+        records[pid] = {
+            **note,
+            "pmc": pmc,
+            "receipt": row["receipt"],
+            "text_sha256": locations,
+        }
+    return {
+        "scope": "fulltext_review_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "records": records,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
@@ -226,7 +291,14 @@ if __name__ == "__main__":
     )
     parser.add_argument("--receipts", type=Path)
     parser.add_argument("--preflight", type=Path)
+    parser.add_argument(
+        "--source-notes",
+        type=Path,
+        help="Bind reviewed locations in the reconciled XML articles",
+    )
     args = parser.parse_args()
+    if args.source_notes and not (args.selection and args.receipts and args.preflight):
+        parser.error("Source notes require reconciliation")
     if args.capture_plan and (not args.selection or args.receipts or args.preflight):
         parser.error("--capture-plan needs a selection without reconciliation options")
     result = join(args.cache, args.sweep, args.files)
@@ -240,6 +312,8 @@ if __name__ == "__main__":
             read(args.receipts),
             read(args.preflight),
         )
+        if args.source_notes:
+            result = trace_sources(args.cache, result, read(args.source_notes))
     elif args.novel_prefix is not None:
         result = novel_pages(result, args.novel_prefix)
     elif args.selection:

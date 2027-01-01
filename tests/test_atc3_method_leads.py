@@ -248,3 +248,51 @@ def test_t29_batch_pages_bind_all_novel_articles_to_sdk_receipts():
         first["pmids"][0] = first["pmids"][1]
         with pytest.raises(ValueError, match="Unexpected PubMed response"):
             M["reconcile"](cache, report, selection, receipts, gate)
+
+
+def test_t30_review_only_checks_article_version_and_table_rows(tmp_path):
+    import hashlib
+
+    article = b"""<article><front><article-meta><article-id pub-id-type="pmid">1</article-id>
+    <article-id pub-id-type="pmcid">PMC2</article-id></article-meta></front>
+    <body><p>study</p><table-wrap><label>T</label><table><tr><td>quantity</td></tr></table></table-wrap></body></article>"""
+    folder = tmp_path / "review"
+    folder.mkdir()
+    (folder / "PMC2.xml").write_bytes(article)
+    row = {"pmc": "PMC2", "receipt": "a", "action": "inspect_source", "holds": []}
+    source = {"scope": "selected_methods_only", "records": {"1": row}}
+    note = {
+        "locations": {"body": [1], "T": [1]},
+        "basis": "test",
+        "limit": "test",
+        "next_step": "test",
+        "xml_sha256": hashlib.sha256(article).hexdigest(),
+    }
+    trace = M["trace_sources"]
+    assert not trace(tmp_path, source, {"1": note})["credit"]
+    for change in (
+        {"locations": {"T": [2]}},
+        {"locations": {"body": [0]}},
+        {"locations": {"T": [1, 1]}},
+        {"locations": {"missing": [1]}},
+        {"xml_sha256": "changed"},
+        {"limit": ""},
+    ):
+        with pytest.raises(ValueError):
+            trace(tmp_path, source, {"1": note | change})
+    with pytest.raises(ValueError, match="Wrong article"):
+        trace(tmp_path, source | {"records": {"3": row}}, {"3": note})
+    row["holds"].append("conflict")
+    with pytest.raises(ValueError, match="Unverified"):
+        trace(tmp_path, source, {"1": note})
+    read = M["read"]
+    frozen = read(D / "t30-sources.json")
+    assert not frozen["credit"] and not frozen["clinical_transfer"]
+    assert set(frozen["records"]) == {"28807037", "36415239", "39391505", "41965525"}
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            trace(
+                Path(cache), read(D / "t29-selected.json"), read(D / "t30-notes.json")
+            )
+            == frozen
+        )

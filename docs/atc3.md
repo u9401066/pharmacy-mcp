@@ -3658,3 +3658,18 @@ python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$work/selec
 python scripts/atc3_progress.py capture "$work/plan.json" "$work/receipts.json" --cache "$c"
 python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$work/selection.json" --receipts "$work/receipts.json" --preflight "$d/t29-preflight.json"
 ```
+
+## t30
+
+[四篇全文](architecture/atc3/t30-sources.json)由 t29 的 85 個新候選選出。每筆均有[原文定位、限制與下一步](architecture/atc3/t30-notes.json)。仍有 81 篇待分流。四篇均不計入 312/459 的直接涵蓋率。
+
+- [28807037](https://pmc.ncbi.nlm.nih.gov/articles/PMC5557574/) 的七日累積量依血壓調整，須釐清不同地區的鹽基換算、停藥及死亡後分母。
+- [39391505 表四](https://pmc.ncbi.nlm.nih.gov/articles/PMC11466613/) 比較兩套麻醉策略，先有其他救援藥物。原文重複鹽名，不能據以拆為兩個直接夥伴。
+- [41965525 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081447/) 預防輸注與對照組低血壓各 4/40、18/40。結論卻以 noradrenaline 及 norepinephrine 區分兩組。追查登錄及 ephedrine 需求量的分母。
+- [36415239 表一](https://pmc.ncbi.nlm.nih.gov/articles/PMC9676592/) 以鼻胃管給藥，另加 cimetidine，無法分離成分效應或轉用於靜脈給藥。
+
+沿用 [t29](#t29) 的 Bash 變數重播。先核全文雜湊和 PMID、PMCID。body 是正文所有後代 p 節點，表格取指定標籤下的 tr，均由一開始並包含表頭。文字雜湊僅供定位。文獻有警示、表格不唯一或定位失效時停止。
+
+```bash
+python scripts/atc3_method_leads.py "${source_args[@]}" --selection "$d/t29-selection.json" --receipts "$d/t29-receipts.json" --preflight "$d/t29-preflight.json" --source-notes "$d/t30-notes.json"
+```

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recheck four norepinephrine reports](docs/atc3.md#t30). Bind each note to its original article, methods paragraph and outcome location before interpreting route or rescue use.
+
 [Replay five collection pages](docs/atc3.md#t29). The same plan collects and verifies 85 previously unseen publication IDs.
 
 [Compare three denosumab studies](docs/atc3.md#t28b). Inspect treatment history, the add-on comparison and unresolved allocation timing. A difference in spine density cannot settle a bone turnover question.
