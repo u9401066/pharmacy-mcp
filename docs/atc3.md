@@ -4275,3 +4275,19 @@ PYTHONPATH=src python scripts/atc3_challenges.py .cache/atc3 "$d/sweep-114-t66b.
 ```
 
 證據版維持 2027.1.1.82。335/459 席至少一位夥伴，314/459 席至少三位，距 414 席差 100 席。若 11 席差一位和 10 席差兩位均能補完，仍須至少 79 席從零補到三位，合計至少補 268 個席次與夥伴的關係。這是席次需求下限，不能直接換算所需篇數。
+
+## t69
+
+[差一位的 11 席](architecture/atc3/t67-one-short.json)逐碼綁定[檢索範圍與閱讀理由](architecture/atc3/t69-notes.json)。[四頁警示](architecture/atc3/t69all-intake.json)未納入，[16 頁有效收件](architecture/atc3/t69all-receipts.json)有 445 筆，[核對歷史](architecture/atc3/t69all-preflight.json)後為 338 篇，294 篇重見、44 篇新見。重見者仍可因新增比較問題重開。
+
+[逐席差異](architecture/atc3/t69-recheck.json)保留每席新見的 PMID 和實際核讀的摘要指紋。同一頁可有多種成分，不能由某頁命中數推算該成分可用篇數。原 dantrolene 查詢只取得 100/117，改按 1800–1999 與 2000–2027 切分，取回 43 與 74 篇。兩組不交疊，聯集包含原頁全部，補 17 篇。例如 [3574693](https://pubmed.ncbi.nlm.nih.gov/3574693/) 是單一病例，[4051157](https://pubmed.ncbi.nlm.nih.gov/4051157/) 已收於 succinylcholine。都未補足第三位。
+
+- [1497051](https://pubmed.ncbi.nlm.nih.gov/1497051/) 另查等量酯化雌激素與加藥組的分時血漿濃度。與 [11449079](https://pubmed.ncbi.nlm.nih.gov/11449079/) 合劑對安慰劑比較分開。前者未能取回全文，後者回傳存取通知。
+- [6413814](https://pubmed.ncbi.nlm.nih.gov/6413814/) 留下 postheparin 肝脂酶活性，須查 heparin 的施用與採樣。不能當作抗凝交互作用。[31189356](https://pubmed.ncbi.nlm.nih.gov/31189356/) 鐵劑分屬兩個治療組，不能視為併用。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_gap_recheck.py .cache/atc3 "$d/t67-one-short.json" "$d/t69all-receipts.json" "$d/t69all-preflight.json" "$d/t69-notes.json"
+```
+
+整批只記錄檢索與待查理由。頁面遺漏、研究換置、查詢重疊導致重計、收件雜湊改變或複核未覆蓋 11 席時停止。

@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重查差一位夥伴的 11 席](docs/atc3.md#t69)。Dantrolene 首頁漏掉 17 篇，分年代收件後已比對 PMID。
+
 [重播八篇混合摘要](docs/atc3.md#t68)。預檢與分流共用已驗證的文獻，逐篇區分人體給藥、內源性指標及共同處置。
 
 [批次查 459 個凍結健保代表碼](docs/atc3.md#t67)。未達標的 145 席可查 `ranked_gap`，分開顯示直接夥伴與未解差異。用 `python scripts/atc3_product_evidence.py ranked-gaps --batch t66b --needed 1` 匯出差一位的 11 席。

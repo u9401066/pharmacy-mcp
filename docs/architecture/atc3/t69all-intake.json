@@ -1,0 +1,78 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "t69-hep": "58d11db42db6a54a86c60a290ff2f70715c64813c7e58866db411fa00f391ed4",
+    "t69-st": "cd82d9ea225673d9327664f1dfb8508ee7220bcb7e9a4f3371c2cefd36e8ef3e",
+    "t69-cl": "5e9810ad7dba5182de3be56af4644283cf97f7c1605e9cf731f972e5878b09bd",
+    "t69-pol": "f005c734e2f7aa8f2507372003c6fa2430f95f56dbc7c0281e006ff989f74279",
+    "t69-rsp": "6bfe72e861034780f09951f31b7ae44c5fb2ce648ce28cca88c170e1b61f408d",
+    "t69-nos": "3befe353682f5fdad1071e5b2f0896ec2014e15f3267b822c5176d23c7953685",
+    "t69-tz": "5128d4c854f6beb93a5182bcb694a62341a3feeb5ecf30af56dafea4747b85fb",
+    "t69-neo": "6b3e976cf67d8951c1041eace203c9ac1c52fcd2386023d11b365fc76dadaef1",
+    "t69-dan": "622f2d1b46403bb85cf73accbb09d7c069b9645c705600c52c37965de986c7d4",
+    "t69x-mt": "c40f7f9740627f41cb996326e02108cc062bc41aa55992d70074615c2703e533",
+    "t69x-cl2": "d6b949b83550d8ee04f5cd07f91c5825cbd449a3ce441de7da7adaa068420f37",
+    "t69x-fus": "e876d1e550b44d43ae3ff45a95c5167792b9d1e804d1a8547f6ebe80167f7b69",
+    "t69x-perm": "d4b816f2002850205eee4114eb8da6625c9ac4be50e5e2b3975f006426479320",
+    "t69x-dan": "7c872099be8a21dcca09062d99587ce2cd439b35b0982be69749a4dd6de204ae",
+    "t69z-early": "03d312abeb5c46692faed26d87586414533275c964bf5088bbc5f856e6988ab1",
+    "t69z-later": "a6d8032bbab036ead0599b537024b6c872c2f16ec72723b1c6ab417c3ceec0eb"
+  },
+  "excluded": {
+    "t69-mt": {
+      "id": "t69-mt",
+      "q": "(methyltestosterone[tiab] OR methyl-testosterone[tiab] OR testred[tiab] OR metandren[tiab] OR estratest[tiab]) AND (androgen alone[tiab] OR testosterone alone[tiab] OR methyltestosterone alone[tiab] OR factorial[tiab] OR combined therapy[tiab] OR synergy[tiab] OR synergistic[tiab] OR androgen-only[tiab] OR free estradiol[tiab] OR estrogen levels[tiab] OR estradiol levels[tiab] OR estradiol concentrations[tiab] OR estrone concentrations[tiab] OR oestradiol concentrations[tiab] OR hormone replacement[tiab] OR endogenous androgen[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "10989866fe010820ffe8cd0fc0638ffc7c47059005197bbb72876db2f8a904fb",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'metandren'; that clause matched nothing."
+      ],
+      "returned": 36,
+      "total": 36
+    },
+    "t69-cl2": {
+      "id": "t69-cl2",
+      "q": "(chlorambucil[tiab] OR leukeran[tiab]) AND (factorial[tiab] OR monotherapy arms[tiab] OR synergistic effect[tiab] OR in combination and alone[tiab] OR alone and in combination[tiab] OR treatment interaction[tiab] OR synergism[tiab] OR synergy[tiab] OR dose modifying[tiab] OR plasma levels[tiab] OR excretion[tiab] OR nephrotic syndrome[tiab] OR pharmacodynamic interaction[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "23ff40d2bb9a1023254829e799d6fc87958afc604d8d7c463e8b3565ec5128f6",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed ignored 'in' (stopword).",
+        "PubMed ignored 'and' (stopword)."
+      ],
+      "returned": 100,
+      "total": 359
+    },
+    "t69-fus": {
+      "id": "t69-fus",
+      "q": "(fusidic acid[tiab] OR fucidin[tiab]) AND (factorial[tiab] OR monotherapy arms[tiab] OR monotherapies[tiab] OR synergy in vivo[tiab] OR combination group[tiab] OR alone or in combination[tiab] OR alone and in combination[tiab] OR alone and combined[tiab] OR alone or combined[tiab] OR compared with both[tiab] OR either drug alone[tiab] OR both monotherapies[tiab] OR synergistic effect[tiab] OR additive effect[tiab] OR protein binding[tiab] OR albumin binding[tiab] OR displacement[tiab] OR serum levels[tiab] OR peak plasma[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "39f58c923c57b3993c93da862cbbc84a5f68f423791a94b7348f24433566d148",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed ignored 'either' (stopword).",
+        "PubMed ignored 'both' (stopword)."
+      ],
+      "returned": 100,
+      "total": 147
+    },
+    "t69-perm": {
+      "id": "t69-perm",
+      "q": "(permethrin[tiab]) AND (factorial[tiab] OR monotherapy arms[tiab] OR monotherapies[tiab] OR combination group[tiab] OR alone or in combination[tiab] OR alone and in combination[tiab] OR alone and combined[tiab] OR alone or combined[tiab] OR compared with both[tiab] OR either drug alone[tiab] OR both monotherapies[tiab] OR adjunctive therapy[tiab] OR plus oral[tiab] OR oral and topical[tiab] OR combination with oral[tiab] OR adjunct treatment[tiab] OR concurrent treatment[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "e3f02faf5905dded29e3b91b0991d138043f26fd9e3b81dba4242b068b5c82fb",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed ignored 'either' (stopword).",
+        "PubMed ignored 'both' (stopword)."
+      ],
+      "returned": 100,
+      "total": 129
+    }
+  }
+}

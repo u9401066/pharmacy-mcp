@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recheck the 11 closest NHI slots](docs/atc3.md#t69). Two publication windows recovered 17 records missing from the first dantrolene page. Duplicate and held records remain identifiable.
+
 [Replay eight mixed abstracts](docs/atc3.md#t68) from archived pages without a second read of the selected studies. The records identify which arms still need formulation checks.
 
 [Look up all 459 frozen NHI representatives](docs/atc3.md#t67). For incomplete research, `ranked_gap` separates counted and disputed partners. Export the 11 closest slots with `python scripts/atc3_product_evidence.py ranked-gaps --batch t66b --needed 1`.

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Verify date splits and recheck every one-partner gap](docs/atc3.md#t69) against the frozen search history, with per-code reading notes and rejected query diagnostics.
+
 - [Screen verified archived articles in the same pass as new receipts](docs/atc3.md#t68). Preserve publication holds, unresolved formulations and access notices.
 
 - [Return ranked evidence gaps for valid NHI codes below the product review threshold](docs/atc3.md#t67). Batch export checks the frozen cohort, snapshot and missing partner counts.
