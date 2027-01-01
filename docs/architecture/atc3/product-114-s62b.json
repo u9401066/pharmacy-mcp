@@ -1,0 +1,402 @@
+{
+  "patch_sha256": "b336ef2638edfbcb350804918267498a4d68dd6670966bd45dad7fe153e8af70",
+  "snapshot": "4771c3684ee04b0ebe662a9eb57d94809824f3ebe460dee6420eebf7fbd81ffb",
+  "records": {
+    "A02B-2": {
+      "name": "CIMETIDINE",
+      "code": "AC36892100",
+      "ingredient": "CIMETIDINE 200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036892號",
+          "sha256": "3bdf077e49f2a4257fbd4bf36a029fe6cef6375c8ff6b62189e773c598f86338",
+          "observed": "2026-12-31T14:56:15.711383+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "propranolol",
+              "theophylline"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5f9ea12e0fd7169ab5b47a09e3ed74b02fbaa418146678212b3c7fc7655106e4",
+            "3": "75b555b0a4fda0db848277ad59e32bcb21fc4a58d64d0b9622035973104569c7",
+            "7": "1945b73c2e1fffd77f1602d912f7297e8d3ade4aefe7c2d42f5c3a85393db000",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "propranolol",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "A03F-3": {
+      "name": "METOCLOPRAMIDE",
+      "code": "AB033181G0",
+      "ingredient": "METOCLOPRAMIDE (2HCL MONOHYDRATE) 3.84 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第003318號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第003318號",
+          "sha256": "a8c4450ba8dc6ab0df5b4821f9554ae9e3062a722f834f952ba2a4f8c12f2074",
+          "observed": "2026-12-31T15:39:31.014930+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC003318%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "614d6ad5a9ca26d409c45e7a20552480ba97a5c70348da4dc1882b44acfbabc6",
+            "3": "daf313e7e61a940fdb3b1316943894ab6ca15ce636f2ab5ea5184e3c7fd038af",
+            "7": "5810072840ede068faa91129de58a8cfeccebcad1ba64fbf32299cc71057a25f",
+            "11": "3f116114c7696b82255c32a79aea2aa5737861cad7c883aace24a25264d18fa0"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A10B-1": {
+      "name": "METFORMIN",
+      "code": "AC470861G0",
+      "ingredient": "METFORMIN HCL 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第047086號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047086號",
+          "sha256": "f9a7259dbec418d532f0f552c93fbcbea5f118feff72a081a2ae6c25b0cb41ef",
+          "observed": "2026-12-31T14:56:22.575686+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047086%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d00c5246d25c5bd8a7cb55e0b3ca96a03b1902f62fddc440a0cfaaa02d36e47b",
+            "3": "9f0868e3bafce1ce4680038dcf5ecdb208340d45c50ed5772b47b85cf820aade",
+            "7": "db16a9bf203d1cbaed5d9e69aa7059a1b99efb1c1c57fddf304383aed153a383",
+            "11": "ef046c27d1b445343ce880a606371d18fd00834c79d77ea63430ca5d1daba7ca"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "C08D-2": {
+      "name": "VERAPAMIL",
+      "code": "BC19953100",
+      "ingredient": "VERAPAMIL HCL 240 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第019953號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019953號",
+          "sha256": "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+          "observed": "2026-12-31T14:56:53.619001+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019953%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "colchicine",
+              "digoxin",
+              "doxorubicin",
+              "metformin",
+              "midazolam",
+              "propranolol"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "e0524021922afb42cd26c799b99f3a3c41b45e7a271d122208f368efc0443ad2",
+            "3": "eee8011897786fd9fad8f9a844b8a0b7581e1a9c0e91e856b786f1ff54fdf152",
+            "7": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b",
+            "11": "51709c4189e53293a26b49e4d134d3196070290318f99efbf24fe6f01b3d0894"
+          },
+          "hits": [
+            "colchicine",
+            "digoxin",
+            "doxorubicin",
+            "metformin",
+            "midazolam",
+            "propranolol"
+          ]
+        }
+      ]
+    },
+    "G02C-3": {
+      "name": "BROMOCRIPTINE (MESYLATE)",
+      "code": "AC32942100",
+      "ingredient": "BROMOCRIPTINE (MESYLATE) 2.5 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第032942號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032942號",
+          "sha256": "ea98a5bd10e6514987d71dc2550b0939d897c4826cdfabafbabedc8918dbc214",
+          "observed": "2027-01-01T09:05:29.627020+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC032942%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "section_hits": {
+            "7": [
+              "erythromycin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "410b44026aa4176c4b0fce9ec1f0918b323321fb4b68b087d6b51073dd5a56d0",
+            "3": "88de18db2e1b9337ba4a31380d337dac8da9a4977d1cbd99a0b8d5bc92978001",
+            "7": "e16fe4d728bf5c6ba882fa101739f90fa9d43552b733cf23493cc184fa70cab6",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "erythromycin"
+          ]
+        }
+      ]
+    },
+    "H01C-3": {
+      "name": "PASIREOTIDE DIASPARTATE",
+      "code": "BC26095208",
+      "ingredient": "PASIREOTIDE DIASPARTATE .9 MG",
+      "form": "注射液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第026095號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第026095號",
+          "sha256": "c1eae294d90190660bf64067087f6f3e196050212e06a7e77781c1ca9d70ebf3",
+          "observed": "2027-01-01T09:05:58.189223+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026095%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "section_hits": {
+            "7": [
+              "verapamil"
+            ],
+            "11": [
+              "liraglutide",
+              "metformin",
+              "nateglinide"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "a679146dfbab53de18e7f850b8a07d33ec93ae77303757271b4be9863782f818",
+            "3": "bb4efad1476e48760d35db2aa9cd926e614d068fea82967aacdaa9bb30ba5d31",
+            "7": "c23cc194215c52f024de71a5da6fb8ced798938c2c0454d1ca0e7921a62a78f6",
+            "11": "85d7fa834669145beb3f59de4c22a23a86deed759a25e269340418b245dc1010"
+          },
+          "hits": [
+            "liraglutide",
+            "metformin",
+            "nateglinide",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "J01F-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC24789100",
+      "ingredient": "ERYTHROMYCIN (ESTOLATE) 250 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第024789號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024789號",
+          "sha256": "cabc45626d6a4303238d4f202dd90e9348ec5c9ef63d9d0399b3af0af7f9fea0",
+          "observed": "2026-12-31T14:57:24.189677+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC024789%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b4324b536eff6ae39f4cd0c1c9e70d86bda43d219fb2e98e0aaee429e4eafb1f",
+            "3": "907c1ad5072855ff2802e95d8810b77dc706fbe47dc04b8d08b447c64c517133",
+            "7": "354396e8bd5cfe14cf6579fe7d7f9b089ef069f35e484f2a2a4bc9dd9093ebd0",
+            "11": "698cf52f6ee9c4e969be65b167f6b230d833bef497df2c91d87f81df9e8ca930"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "L01C-2": {
+      "name": "PACLITAXEL",
+      "code": "AB44466221",
+      "ingredient": "PACLITAXEL 6 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第044466號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044466號",
+          "sha256": "a52823b8c11727acd270203b6329e92b2c70d7a2d8e18406521edce7b37ba1fa",
+          "observed": "2026-12-31T17:29:18.475594+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044466%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "doxorubicin",
+              "epirubicin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "bf3d7f6e4e5ceb08f575c97cde4b4f4e2c6dd2ed7f45522c3a4b4d8002df9fb0",
+            "3": "618a644649c2aef5ef6d187b176ade943114486042ab71d9224fb7010b6e7d83",
+            "7": "7579aaa4dd66e44ef0ead4d20620dc00ebc260f04d36ec628cc32d402cf04e60",
+            "11": "10a54734c40a8df58528901c7a72394cbee0cf850b8fe548ed290a015a92c2b7"
+          },
+          "hits": [
+            "doxorubicin",
+            "epirubicin"
+          ]
+        }
+      ]
+    },
+    "L01C-3": {
+      "name": "DOCETAXEL",
+      "code": "BC25289209",
+      "ingredient": "DOCETAXEL 20 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025289號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025289號",
+          "sha256": "de77e7a9712ee198435418f20ce1c490bac3e3cad62995d8fe4d7e38452bfca3",
+          "observed": "2026-12-31T16:34:44.169957+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025289%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "carboplatin",
+              "doxorubicin",
+              "ketoconazole",
+              "prednisone"
+            ],
+            "11": [
+              "carboplatin",
+              "doxorubicin",
+              "prednisone"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "46aa9137ccc7caee9dba85182ac47609cd9f762ea82379e633c8e8775ed23869",
+            "3": "cab2eb6d0c238ec10ebd0e81cc3e1f60048a5bf1409bdffa316ce575ccd78e9a",
+            "7": "45ed39913b934af0dbc06f2716dbe84db3e6833ffeb7736dc8800209bf1a04e5",
+            "11": "bb498dc7d0dd372db49c8ae9ef3eb08e3f96563a09247f0896af85d3b2f0dbb8"
+          },
+          "hits": [
+            "carboplatin",
+            "doxorubicin",
+            "ketoconazole",
+            "prednisone"
+          ]
+        }
+      ]
+    },
+    "L01D-2": {
+      "name": "EPIRUBICIN HCL",
+      "code": "AB47003221",
+      "ingredient": "EPIRUBICIN HCL 2 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047003號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047003號",
+          "sha256": "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a",
+          "observed": "2027-01-01T09:06:42.882347+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047003%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "section_hits": {
+            "7": [
+              "cimetidine",
+              "docetaxel",
+              "paclitaxel"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "65d489a42d3d927e38ee1be60f3875ecc1b69d025ffd30cba797a014e7ca1ae8",
+            "3": "eba202370ff255396b60b513b2a71ea6abd41cf6e52f1d26bed04ff0c210d257",
+            "7": "99975794c64615b46acf75f8662eb7c168abc67fd1b7e0b350a220628a60cc62",
+            "11": "9e17a0ee172faee28e2b37f580b5ad0775cd7ce17f14141507fe6c79abe06be0"
+          },
+          "hits": [
+            "cimetidine",
+            "docetaxel",
+            "paclitaxel"
+          ]
+        }
+      ]
+    },
+    "S01A-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC47370417",
+      "ingredient": "ERYTHROMYCIN BASE 5 MG/GM",
+      "form": "眼用軟膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047370號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047370號",
+          "sha256": "889c7c4d9fd564ba8ef2b92976f36e4a71f815a792ff13efb906f89ae175db13",
+          "observed": "2026-12-31T14:57:49.551654+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047370%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "aa11bc408b7f78676a8507bd57bcce45dcdbb5357c0d7772ddab4de4e6c3749f",
+            "3": "1e76b0dbdd68363213a07a8d0c1d151aac0959105cc82582d9981baee46d4095",
+            "7": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e",
+            "11": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

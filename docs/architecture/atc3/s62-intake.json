@@ -1,0 +1,145 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s62-br-oct": "9d3ae705c1dbc8ec158cb2fe9dea613450caf8a724504c30cc73fdc5bf96a626",
+    "s62-br-met": "eddd4788c28712829940b08519b657b44e018172f0c842d8b6bad78dfaf1d086",
+    "s62-br-caf": "1930bd54690122d198af57cf42434910878578b93e20005d3706cadc107c68d2",
+    "s62-br-prod": "592df32f0b62351a689f3066524474ba52a38c2c48adbab99a98dc237d01cd1e",
+    "s62-ep-cim": "f543be7218da0e7c8e3cbdc62c1bf49f33f3125b46669fd28b429ad31203558c",
+    "s62-ep-tax": "4edfa018ce3e89d00195440036c9162b85a0e3fa6cebfae504f66a10bef63c31",
+    "s62-ep-ellence": "de7f86209638603ab61095acde5c1634ce3ea82c8f2777cbf1e69e42e08410f9",
+    "s62-pa-oral": "ab71f2f6ed1559106a11714711dfbe15bdc9e05e4fc7b60346df5178242d8c18",
+    "s62-br-ld": "3d7b36395539568bac1ab7315ca635b2d6609ddc06f4d74dceb5f1379c750b84",
+    "s62-pa-inhibx": "76d668385e940aba7e13832eac32a611ebfba3fdd00a7e07c3f503fb5fe1633c",
+    "s62-pa-fx": "9745191992b60fb50bc887308578a18883df5059eb6263d4104312effcda2f7a",
+    "s62-br-food": "0ac3c4139e4b9e329556f92d4ce3033e1d20359cce843ae50c57751c37da218a",
+    "s62-ep-biotrans": "9e1a13cdd989aafa7d637598518e595824369d871c02c40800c5b907ce7ced77",
+    "s62-br-flog": "6cdf906a5baa962feaa1488ca4eb77804b24a923fad751706dc50414122dd49d",
+    "s62-pa-mixed": "5559799bcf119d0bd5dea44a1402bb9cae8d613629a648f0bbbcbbfc496a2b24"
+  },
+  "excluded": {
+    "s62-pa-inhib": {
+      "id": "s62-pa-inhib",
+      "q": "(pasireotide[tiab] OR SOM230[tiab] OR pasireotide-diaspartate[tiab]) AND (verapamil[tiab] OR cyclosporine[tiab] OR bromocriptine[tiab] OR ketoconazole[tiab]) AND (interaction[tiab] OR CYP3A4[tiab] OR pharmacokinetics[tiab] OR AUC[tiab] OR exposure[tiab] OR clearance[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "query_warning",
+      "sha256": "dca062fc8d89c432d54f38dc8d4abe131113a1ef42d47e9d1480e855c581c4c4",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'pasireotide-diaspartate'; that clause matched nothing."
+      ],
+      "returned": 3,
+      "total": 3,
+      "replacement": "s62-pa-inhibx"
+    },
+    "s62-pa-f": {
+      "id": "s62-pa-f",
+      "q": "(pasireotide-diaspartate[tiab] OR signIfOR[tiab] OR SOM230[tiab]) AND (cabergoline[tiab] OR octreotide[tiab] OR pegvisomant[tiab] OR ketoconazole[tiab] OR bromocriptine[tiab] OR drug-interaction[tiab]) AND (pharmacokinetics[tiab] OR combination[tiab] OR coadministration[tiab] OR response[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "query_warning",
+      "sha256": "8ee028bb8300f8f02f2586924b0a16e72e65f6f5503615a0432b077b73c66b21",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'pasireotide-diaspartate'; that clause matched nothing."
+      ],
+      "returned": 18,
+      "total": 18,
+      "replacement": "s62-pa-fx"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s60b",
+    "snapshot": "be4d717ea023b2ccb099a1abeba463231a4459cf8dd9ac5754fe68b85efec82c",
+    "matches": {
+      "8045964": {
+        "abstract_sha256": "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da",
+        "arms": [
+          {
+            "pair": [
+              "bromocriptine",
+              "octreotide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "oral bromocriptine bioavailability",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s62-br-oct": {
+            "abstract_sha256": "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da",
+            "state": "same_abstract"
+          },
+          "s62-br-flog": {
+            "abstract_sha256": "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12123338": {
+        "abstract_sha256": "b6f26739d2b8c40448e5a64c5d22bdd19a6b430006c95083056ef7b958ccad58",
+        "arms": [
+          {
+            "pair": [
+              "epirubicin",
+              "paclitaxel"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "epirubicinol AUC and renal clearance",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s62-ep-tax": {
+            "abstract_sha256": "b6f26739d2b8c40448e5a64c5d22bdd19a6b430006c95083056ef7b958ccad58",
+            "state": "same_abstract"
+          },
+          "s62-ep-biotrans": {
+            "abstract_sha256": "b6f26739d2b8c40448e5a64c5d22bdd19a6b430006c95083056ef7b958ccad58",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2375243": {
+        "abstract_sha256": "f2c208572a66775085d5649f50873bcf03af9954193534e0921be4a19adb62be",
+        "arms": [
+          {
+            "pair": [
+              "biperiden",
+              "bromocriptine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "bromocriptine plasma profile over four hours in the biperiden arm",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s62-br-ld": {
+            "abstract_sha256": "f2c208572a66775085d5649f50873bcf03af9954193534e0921be4a19adb62be",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

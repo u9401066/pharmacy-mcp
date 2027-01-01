@@ -1,0 +1,208 @@
+{
+  "index_sha256": "7b162eeec3a82e29989c00f770d09109d3905fd5d3e3a24900591eda0b9089da",
+  "prior_sha256": "3076ad817be0db9f1cd85fcfe0ef774e7fd50751361259ef206b8c1c4f79c4e2",
+  "seats": {
+    "G02C-3": {
+      "code": "AC32942100",
+      "permit": "衛署藥製字第032942號",
+      "form": "錠劑",
+      "ingredient": "BROMOCRIPTINE (MESYLATE) 2.5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "ea98a5bd10e6514987d71dc2550b0939d897c4826cdfabafbabedc8918dbc214",
+      "section_sha256": "e16fe4d728bf5c6ba882fa101739f90fa9d43552b733cf23493cc184fa70cab6",
+      "pairs": {
+        "erythromycin": {
+          "pmid": "2357864",
+          "pmids": [
+            "2357864"
+          ],
+          "status": "direction_only",
+          "limits": "仿單引 Nelson 1990，頁碼 697–7 與 FDA 694–697 不符。峰值比 4.6，體重標準化 AUC 增幅 268%，對照標示的 3.7 倍。Caffeine 出現在引文題名。",
+          "locator": "7",
+          "section_sha256": "e16fe4d728bf5c6ba882fa101739f90fa9d43552b733cf23493cc184fa70cab6"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "BROMOCRIPTINE (MESILATE)"
+        ],
+        "section_sha256": "410b44026aa4176c4b0fce9ec1f0918b323321fb4b68b087d6b51073dd5a56d0",
+        "administration_sha256": "88de18db2e1b9337ba4a31380d337dac8da9a4977d1cbd99a0b8d5bc92978001",
+        "basis": "第 1 節每錠 2.5 mg，as mesylate 與藥證 mesilate 為拼寫差異。保留原登錄字串，批號未核。"
+      }
+    },
+    "H01C-3": {
+      "code": "BC26095208",
+      "permit": "衛署藥輸字第026095號",
+      "form": "注射液劑",
+      "ingredient": "PASIREOTIDE DIASPARTATE .9 MG",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "c1eae294d90190660bf64067087f6f3e196050212e06a7e77781c1ca9d70ebf3",
+      "section_sha256": "c23cc194215c52f024de71a5da6fb8ced798938c2c0454d1ca0e7921a62a78f6",
+      "pairs": {
+        "verapamil": {
+          "pmid": "24788408",
+          "pmids": [
+            "24788408"
+          ],
+          "status": "direction_only",
+          "limits": "第 7.1 節與摘要皆未見皮下注射 pasireotide 吸收或暴露改變。反向 verapamil 濃度下降為探索分析。",
+          "locator": "7",
+          "section_sha256": "c23cc194215c52f024de71a5da6fb8ced798938c2c0454d1ca0e7921a62a78f6"
+        },
+        "liraglutide": {
+          "pmid": "24461109",
+          "pmids": [
+            "24461109"
+          ],
+          "status": "different_conditions",
+          "limits": "第 11 節概述藥動未見顯著交互作用。B2124 另有第七天 OGTT 血糖終點，不能混用。試驗 600 微克，該品項 0.9 mg。",
+          "locator": "11",
+          "section_sha256": "85d7fa834669145beb3f59de4c22a23a86deed759a25e269340418b245dc1010"
+        },
+        "metformin": {
+          "pmid": "24461109",
+          "pmids": [
+            "24461109"
+          ],
+          "status": "different_conditions",
+          "limits": "第 11 節概述藥動未見顯著交互作用。B2124 另有第七天 OGTT 血糖終點，不能混用。試驗 600 微克，該品項 0.9 mg。",
+          "locator": "11",
+          "section_sha256": "85d7fa834669145beb3f59de4c22a23a86deed759a25e269340418b245dc1010"
+        },
+        "nateglinide": {
+          "pmid": "24461109",
+          "pmids": [
+            "24461109"
+          ],
+          "status": "different_conditions",
+          "limits": "第 11 節概述藥動未見顯著交互作用。B2124 另有第七天 OGTT 血糖終點，不能混用。試驗 600 微克，該品項 0.9 mg。",
+          "locator": "11",
+          "section_sha256": "85d7fa834669145beb3f59de4c22a23a86deed759a25e269340418b245dc1010"
+        }
+      },
+      "administration_sha256": "bb4efad1476e48760d35db2aa9cd926e614d068fea82967aacdaa9bb30ba5d31",
+      "composition_sha256": "a679146dfbab53de18e7f850b8a07d33ec93ae77303757271b4be9863782f818"
+    },
+    "L01D-2": {
+      "code": "AB47003221",
+      "permit": "衛署藥製字第047003號",
+      "form": "注射劑",
+      "ingredient": "EPIRUBICIN HCL 2 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a",
+      "section_sha256": "99975794c64615b46acf75f8662eb7c168abc67fd1b7e0b350a220628a60cc62",
+      "pairs": {
+        "cimetidine": {
+          "pmid": "9543613",
+          "pmids": [
+            "9543613"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節 AUC 增 50%。摘要為原藥中位數，95% 信賴區間跨零，不能將代謝物顯著性移至原藥。",
+          "locator": "7",
+          "section_sha256": "99975794c64615b46acf75f8662eb7c168abc67fd1b7e0b350a220628a60cc62"
+        },
+        "paclitaxel": {
+          "pmid": "10561171",
+          "pmids": [
+            "10561171"
+          ],
+          "status": "different_conditions",
+          "limits": "限先給 epirubicin 再給 taxane。仿單原藥藥動概述不涵蓋研究的代謝物變化，不能推及相反次序或膀胱內灌注。",
+          "locator": "7",
+          "section_sha256": "99975794c64615b46acf75f8662eb7c168abc67fd1b7e0b350a220628a60cc62"
+        },
+        "docetaxel": {
+          "pmid": "10561171",
+          "pmids": [
+            "10561171"
+          ],
+          "status": "different_conditions",
+          "limits": "限先給 epirubicin 再給 taxane。仿單原藥藥動概述不涵蓋研究的代謝物變化，不能推及相反次序或膀胱內灌注。",
+          "locator": "7",
+          "section_sha256": "99975794c64615b46acf75f8662eb7c168abc67fd1b7e0b350a220628a60cc62"
+        }
+      },
+      "administration_sha256": "eba202370ff255396b60b513b2a71ea6abd41cf6e52f1d26bed04ff0c210d257",
+      "composition_sha256": "65d489a42d3d927e38ee1be60f3875ecc1b69d025ffd30cba797a014e7ca1ae8"
+    }
+  },
+  "route_screens": {
+    "G02C-3": {
+      "code": "AC32942100",
+      "source_sha256s": [
+        "ea98a5bd10e6514987d71dc2550b0939d897c4826cdfabafbabedc8918dbc214"
+      ],
+      "studies": {
+        "2357864": {
+          "route": "oral",
+          "basis": "FDA 3067506 引文 1，單次兩顆 2.5 mg 錠。"
+        },
+        "1814735": {
+          "route": "oral",
+          "basis": "摘要明列口服 7.5 mg，未確認顆數。"
+        },
+        "8045964": {
+          "route": "oral",
+          "basis": "摘要明列口服 5 mg 每日兩次。"
+        }
+      }
+    },
+    "H01C-3": {
+      "code": "BC26095208",
+      "source_sha256s": [
+        "c1eae294d90190660bf64067087f6f3e196050212e06a7e77781c1ca9d70ebf3"
+      ],
+      "studies": {
+        "24788408": {
+          "route": "subcutaneous",
+          "basis": "第 7.1 節與原摘要皆為皮下注射，非長效製劑。"
+        },
+        "24461109": {
+          "route": "subcutaneous",
+          "basis": "第 10 節及 FDA B2124 圖 11 皮下注射 600 微克每日兩次，四組共用對照。"
+        }
+      },
+      "injection_routes": [
+        "subcutaneous"
+      ],
+      "administration_sha256": "bb4efad1476e48760d35db2aa9cd926e614d068fea82967aacdaa9bb30ba5d31"
+    },
+    "L01D-2": {
+      "code": "AB47003221",
+      "source_sha256s": [
+        "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a"
+      ],
+      "studies": {
+        "9543613": {
+          "route": "intravenous",
+          "basis": "摘要明列每三週靜注 100 mg/m²。"
+        },
+        "10561171": {
+          "route": "intravenous",
+          "basis": "摘要先靜注 90 mg/m²，再分組輸注兩種 taxane。"
+        }
+      },
+      "injection_routes": [
+        "intravenous",
+        "intravesical"
+      ],
+      "administration_sha256": "eba202370ff255396b60b513b2a71ea6abd41cf6e52f1d26bed04ff0c210d257",
+      "indication_routes": {
+        "systemic_chemotherapy": [
+          "intravenous"
+        ],
+        "bladder_instillation": [
+          "intravesical"
+        ]
+      }
+    }
+  }
+}

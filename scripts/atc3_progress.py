@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270101-s60b"
+AFTER = "20270101-s62b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -258,6 +258,34 @@ def report(receipts, through, follow=None):
             aliases.update(
                 align_registration(latest, groups, ident, after, held, link, exemplars)
             )
+    pair_matches = {}
+    if through >= "20270101-s62b":
+        # Parlodel reference 4 binds one existing arm. Other unqualified
+        # bromocriptine studies remain out of scope for this salt.
+        seat = groups["G02C"]["top"][2]
+        name = seat["name"]
+        partner = "octreotide"
+        link = latest.protocol_name(name.casefold(), partner)
+        if (
+            seat["example_code"] != "AC32942100"
+            or not link
+            or link["target"] != "bromocriptine"
+            or link["pmid"] != "8045964"
+            or link["permit"] != ident["exemplars"][seat["example_code"]]["permit"]
+            or link["abstract_sha256"]
+            != "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da"
+            or partner in after[name]
+            or partner in held[name]
+        ):
+            raise ValueError("Changed Parlodel study mapping")
+        root = link["target"].upper()
+        if link["pmid"] in after[root].get(partner, []):
+            after[name][partner] = [link["pmid"]]
+        elif link["pmid"] in held[root].get(partner, []):
+            held[name][partner] = held[root][partner]
+        else:
+            raise ValueError("Missing reviewed study")
+        pair_matches[name] = {partner: link}
     names = {x["name"] for v in groups.values() for x in v["top"]}
     supp = {}
     with (ROOT / "supplement-114.tsv").open(encoding="utf8", newline="") as f:
@@ -344,6 +372,7 @@ def report(receipts, through, follow=None):
             todo.append("screen_title_hits")
         ranked[name] = {
             **({"name_match": aliases[name]} if name in aliases else {}),
+            **({"pair_matches": pair_matches[name]} if name in pair_matches else {}),
             "before": before[name],
             "after": after[name],
             "held": held[name],

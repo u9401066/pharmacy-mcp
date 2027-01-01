@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s60b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s62b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1161 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1172 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3961,3 +3961,77 @@ async def test_requip_and_ritonavir_aliases_preserve_observed_endpoints():
         assert not lookup("ropinirole", partner=other)["claims"]
     assert "name_match" not in lookup("escitalopram", partner="cimetidine")
     assert "name_match" not in lookup("citalopram", partner="ritonavir")
+
+
+@pytest.mark.asyncio
+async def test_s62_pairs_never_transfer_unqualified_studies():
+    root = SCRIPT.parents[1] / "docs/architecture/atc3"
+    protocols = json.loads((root / "s62-protocols.json").read_bytes())
+    labels = json.loads((root / "product-114-s62b.json").read_bytes())["records"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        for name, meta in protocols["sources"].items():
+            path = Path(base) / name
+            raw = path.with_suffix(".raw").read_bytes()
+            assert json.loads(path.with_suffix(".log").read_bytes()) == meta
+            assert hashlib.sha256(raw).hexdigest() == meta["sha256"] and raw.startswith(
+                b"%PDF"
+            )
+    h = PharmacyHarness()
+    arms = protocols["papers"]["24461109"]["arms"]
+    for name, partner, pid, seat in [
+        ("bromocriptine", "erythromycin", "2357864", "G02C-3"),
+        ("bromocriptine", "caffeine", "2357864", "G02C-3"),
+        ("bromocriptine mesylate", "metoclopramide", "1814735", "G02C-3"),
+        ("bromocriptine (mesylate)", "octreotide", "8045964", "G02C-3"),
+        ("epirubicin hydrochloride", "paclitaxel", "10561171", "L01D-2"),
+        ("epirubicin", "docetaxel", "10561171", "L01D-2"),
+        ("epirubicin", "cimetidine", "9543613", "L01D-2"),
+        ("pasireotide", "verapamil", "24788408", "H01C-3"),
+        *(("pasireotide", a, "24461109", "H01C-3") for a in arms),
+    ]:
+        for q, other in ((name, partner), (partner, name)):
+            result = await h.query(q, intent="interaction", context={"partner": other})
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == {pid}
+            assert page["name_match"]["clinical_transfer"] is False
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            condition = study["study_condition"]
+            assert condition["index_drug"] == claim["affected"]
+            assert not condition["clinical_transfer"]
+            digests = {s.version for s in result.sources}
+            assert labels[seat]["captures"][0]["sha256"] in digests
+            if pid != "24788408":
+                assert (
+                    protocols["sources"][protocols["papers"][pid]["source"]]["sha256"]
+                    in digests
+                )
+            if pid == "24461109":
+                assert (
+                    study["measurements"]["glucose_effect_attenuation_pct"]
+                    == arms[partner]["abstract_attenuation_pct"]
+                )
+                assert (
+                    f"{arms[partner]['glucose_ratio_ci90'][0]:.2f}"
+                    in condition["limits"]
+                )
+                assert any("共用" in w for w in result.warnings)
+    for partner in ("biperiden", "domperidone"):
+        assert "name_match" not in lookup("bromocriptine (mesylate)", partner=partner)
+    assert not lookup("pasireotide", partner="cyclosporine")["claims"]
+
+    for q, partner in (("epirubicin", "paclitaxel"), ("paclitaxel", "epirubicin")):
+        result = await h.query(q, intent="interaction", context={"partner": partner})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"12123338"} and "name_match" not in page
+        assert any(
+            "10561171" in warning and "epirubicin hcl" in warning
+            for warning in result.warnings
+        )
+        assert page["claims"][0]["studies"][0]["measurements"]["n_per_arm"] == 6
+    assert (
+        lookup("epirubicin hcl", partner="paclitaxel")["claims"][0]["studies"][0][
+            "measurements"
+        ]["shared_control_n"]
+        == 4
+    )

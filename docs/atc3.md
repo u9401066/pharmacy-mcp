@@ -2152,3 +2152,19 @@ python scripts/atc3_label_queue.py "$d/s59-labels.json" "$d/s60-labels.json" \
   "$d/progress-114-s60b.json" "$d/sweep-114-s60b.json" "$d/s60b-status.json" \
   "$c" --extra "$d/s50index-receipts.json"
 ```
+
+## s62b
+
+[固定 459 席](architecture/atc3/progress-114-s62b.json)三夥伴涵蓋從 284 增至 287（62.53%），至少一位從 301 增至 304。436 個名稱有 266 個達三位，另列高風險 10/10。品項欄位匹配且有三位的 186 席，另按台灣仿單比對的 284 項中，排除 27 項來源差異後有 38 席達三項。剩餘 172 席與達標還差的 127 席須分開理解。
+
+[15 組有效檢索](architecture/atc3/s62-intake.json)含 259 個 PMID。兩次檢索的鹽型詞出現警告，隔離原收件後另查。[五次取文](architecture/atc3/s62-access.json)三份權限提示、兩份無內容。原始研究依摘要及[監管文件](architecture/atc3/s62-protocols.json)逐臂核對。新入六篇、十一對，達 1,172 對。[圖譜 1,081 個 PMID](architecture/atc3/s62b-status.json)收件時未命中出版警訊。
+
+用 `python scripts/atc3_product_evidence.py lookup-many AC32942100 BC26095208 AB47003221` 查[仿單對照](architecture/atc3/product-114-s62b-review.json)。結果均禁止推定臨床適用。
+
+- **Bromocriptine mesylate** 的 erythromycin 組 AUC 增 268%，同篇 PMID 2357864 的 caffeine 組檢力不足，依凍結規則不計分。Metoclopramide 組 1814735 的 7.5 mg 單次量與 FDA 2.5 mg 錠另核。Octreotide 組 8045964 已見於 s11，僅依 Parlodel 引文 4 將該研究對應至鹽型，未複製藥對。保留生體可用率約增 40% 與 AUC 約增 38%。
+- **Epirubicin HCl** 的 cimetidine 組 9543613 原藥 AUC 中位增幅 50%，95% CI 為 −18% 至 193%。FDA 報平均值。10561171 的 paclitaxel 和 docetaxel 兩組共用四人對照。先給 epirubicin 後給 taxane，代謝物改變但原藥未見顯著交互作用。FDA 另彙整雙向時序，保留原藥差異。限靜脈化療，膀胱內灌注另列。
+- **Pasireotide diaspartate** 的 24461109 共 90 名健康男性。Metformin、nateglinide、vildagliptin、liraglutide 四組共用一組對照。摘要報告血糖升高效應減弱 13%、29%、45%、72%。FDA B2124 表 21 第七日 AUC 組間比依序為 0.98、0.90、0.85、0.71。保留不同估計方式，勿當作藥物濃度變化。台灣第 10 節有拼法及腸泌素敘述待核，未擴張第 11 節的三個命中。24788408 另測 verapamil，反向結果只供探索。
+
+[待查 170 個名稱](architecture/atc3/triage-114-s62b.json)按席分為 23 席讀摘要、5 席取摘要、127 席查名稱和其他夥伴、17 席尋其他來源。跨批 23,081 個 PMID，保留 226 個版本衝突。[閱讀差異](architecture/atc3/reading-changes-s62b.json)新增 11 項。
+
+與 `paclitaxel` 配對時，`epirubicin` 保留原來的 PMID 12123338（每組六人），`epirubicin hcl` 取得 PMID 10561171（共用四人對照）。查詢會提示另一個入口，兩篇數值分開。

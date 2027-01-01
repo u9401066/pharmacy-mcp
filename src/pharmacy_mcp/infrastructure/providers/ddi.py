@@ -653,6 +653,36 @@ def taiwan_warning_sources(
 
 # Fixed receipt URLs and digests. Never attach a sibling arm by PMID alone.
 _PROTOCOL_SOURCES = {
+    "PARLODEL": (
+        "FDA · Parlodel · 3067506 · pp.1–3,10",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/017962s065s068lbl.pdf",
+        "831683154dad659e9c736cbdf29f41d0dc77086606e6b330664c51a385db311f",
+    ),
+    "ELLENCE": (
+        "FDA · Ellence · 3672817 · pp.12,14",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/050778s021lbl.pdf",
+        "5a86689eef04f63c529e386e18a9cb0c63a82bddbd669fec7d0335238c2cb5c9",
+    ),
+    "B2124": (
+        "FDA · 3208636 · B2124 · Tables 20–22",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/200677Orig1s000ClinPharmR.pdf",
+        "123a9a253058cd1fa6e45ef5a89087f3cdd92284078f6ba4049157b838382b08",
+    ),
+    "G02C-3": (
+        "TFDA · 衛署藥製字第032942號 · 第 1、3、7 節",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC032942%E8%99%9F?export=opendata",
+        "ea98a5bd10e6514987d71dc2550b0939d897c4826cdfabafbabedc8918dbc214",
+    ),
+    "L01D-2": (
+        "TFDA · 衛署藥製字第047003號 · 第 1、3、7 節",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047003%E8%99%9F?export=opendata",
+        "f441b07984490de9822f7c8579f7dda3c9f68f7f437f2067e8196a2fbfac087a",
+    ),
+    "H01C-3": (
+        "TFDA · 衛署藥輸字第026095號 · 第 1、3、7 節",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026095%E8%99%9F?export=opendata",
+        "c1eae294d90190660bf64067087f6f3e196050212e06a7e77781c1ca9d70ebf3",
+    ),
     "REQUIP": (
         "FDA · REQUIP · 4824770 · pp.19,22",
         "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/020658s038lbl.pdf",
@@ -748,10 +778,44 @@ def protocol_sources(
     for claim in data["claims"]:
         for study in claim.get("studies", []):
             batch = (study.get("study_condition") or {}).get("batch")
-            if batch not in {"20270101-s57b", "20270101-s60b"}:
+            if study["pmid"] == "12123338" and set(claim["pair"]) == {
+                "epirubicin",
+                "paclitaxel",
+            }:
+                warnings.append(
+                    "本篇每組六人，未核實研究鹽型。另查 epirubicin hcl 與 paclitaxel 可見 PMID 10561171，兩篇的代謝物數值不可合併。"
+                )
+            if batch not in {"20270101-s57b", "20270101-s60b", "20270101-s62b"}:
                 continue
             pair = set(claim["pair"])
-            if "ropinirole hydrochloride" in pair:
+            if batch == "20270101-s62b":
+                pid = study["pmid"]
+                if "pasireotide diaspartate" in pair:
+                    keys["H01C-3"] = None
+                    if pid == "24461109":
+                        keys["B2124"] = None
+                        note = "B2124 四組共用同一對照。摘要為血糖升高效應減弱百分比，FDA 表 21 為第七日組間比值，不能當成藥物濃度。"
+                    else:
+                        note = "僅限皮下注射液。反向 verapamil 濃度降低為探索分析。"
+                elif "epirubicin hcl" in pair:
+                    keys.update(dict.fromkeys(("L01D-2", "ELLENCE")))
+                    if "paclitaxel" in pair:
+                        warnings.append(
+                            "另查 epirubicin 與 paclitaxel 可見未核鹽型的 PMID 12123338。FDA 彙整雙向時序的原藥結果與本摘要有差異。"
+                        )
+                    note = (
+                        "原藥 AUC 中位增幅區間跨零。FDA 採平均值，代謝物顯著性不能移給原藥。"
+                        if pid == "9543613"
+                        else "先給 epirubicin，兩組共用四人對照。原藥與代謝物分開判讀，不可對調輸注順序。"
+                    )
+                else:
+                    keys.update(dict.fromkeys(("G02C-3", "PARLODEL")))
+                    note = {
+                        "8045964": "沿用既有試驗，摘要生體可用率約增 40%，FDA 報 AUC 約增 38%。",
+                        "1814735": "摘要單次總量 7.5 mg 與仿單 2.5 mg 錠須分開，未排除受體拮抗。",
+                        "2357864": "同篇兩組，caffeine 檢力不足，台灣第 7 節只在引文題名提到 caffeine。",
+                    }[pid]
+            elif "ropinirole hydrochloride" in pair:
                 keys.update(dict.fromkeys(("N04B-3", "REQUIP")))
                 note = {
                     "10190658": "FDA 概述穩態藥動未改變，研究報 digoxin 峰值降低 25%，谷值比為 0.99。不能以單項取代其他終點。",

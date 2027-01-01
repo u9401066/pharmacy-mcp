@@ -100,6 +100,30 @@ CETUXIMAB_NAME = {
 
 # Pair-specific spelling bridge. Never infer a salt by stripping a suffix.
 PROTOCOL_NAMES = {
+    "bromocriptine (mesylate)": {
+        "terms": ["bromocriptine", "bromocriptine mesylate"],
+        "batch": "20270101-s62b",
+        "permit": "衛署藥製字第032942號",
+        "section_sha256": "410b44026aa4176c4b0fce9ec1f0918b323321fb4b68b087d6b51073dd5a56d0",
+    },
+    "bromocriptine": {
+        "terms": ["bromocriptine (mesylate)", "bromocriptine mesylate"],
+        "batch": "20270101-s62b",
+        "permit": "衛署藥製字第032942號",
+        "section_sha256": "410b44026aa4176c4b0fce9ec1f0918b323321fb4b68b087d6b51073dd5a56d0",
+    },
+    "epirubicin hcl": {
+        "terms": ["epirubicin", "epirubicin hydrochloride"],
+        "batch": "20270101-s62b",
+        "permit": "衛署藥製字第047003號",
+        "section_sha256": "65d489a42d3d927e38ee1be60f3875ecc1b69d025ffd30cba797a014e7ca1ae8",
+    },
+    "pasireotide diaspartate": {
+        "terms": ["pasireotide"],
+        "batch": "20270101-s62b",
+        "permit": "衛署藥輸字第026095號",
+        "section_sha256": "a679146dfbab53de18e7f850b8a07d33ec93ae77303757271b4be9863782f818",
+    },
     "ropinirole hydrochloride": {
         "terms": ["ropinirole", "ropinirole hcl"],
         "batch": "20270101-s60b",

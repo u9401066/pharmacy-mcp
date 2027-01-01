@@ -1,0 +1,681 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s62b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s62-br-caf": {
+      "query": "(bromocriptine[tiab] OR Parlodel[tiab]) AND (caffeine[tiab] OR erythromycin[tiab]) AND (plasma[tiab] OR absorption[tiab] OR pharmacokinetic[tiab] OR interactions[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "9868741",
+        "2357864",
+        "8866917",
+        "21207936",
+        "1981707"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s62-br-food": {
+      "query": "(bromocriptine[tiab]) AND (metoclopramide[tiab]) AND (food[tiab] OR bioavailability[tiab] OR metabolism[tiab] OR pharmacokinetics[tiab] OR pharmacokinetic[tiab] OR absorption[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "2516707",
+        "41903547",
+        "9353371",
+        "2576433",
+        "41895714",
+        "3103160",
+        "3935892",
+        "1814735",
+        "6203986",
+        "9055350",
+        "6559080"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s62-ep-cim": {
+      "query": "(epirubicin[tiab] OR Ellence[tiab] OR farmorubicin[tiab]) AND (cimetidine[tiab] OR ranitidine[tiab] OR propranolol[tiab]) AND (treatment[tiab] OR clearance[tiab] OR pharmacokinetics[tiab] OR AUC[tiab] OR exposure[tiab] OR concentrations[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "9543613",
+        "14997752",
+        "12557713"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s62-ep-biotrans": {
+      "query": "(epirubicin[tiab]) AND (docetaxel[tiab] OR paclitaxel[tiab]) AND (biotransformation[tiab] OR epirubicinol[tiab] OR 7-deoxydoxorubicinone[tiab] OR sequence[tiab] OR aglycone[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "28499583",
+        "27776843",
+        "12123338",
+        "35961599",
+        "11994057",
+        "25115342",
+        "22781292",
+        "9516603",
+        "20042972",
+        "21496284",
+        "33340887",
+        "31069589",
+        "34176940",
+        "10811677",
+        "22009030",
+        "37957750",
+        "10561171",
+        "18940745",
+        "17135345",
+        "15865068",
+        "34268925",
+        "11304775",
+        "11240731",
+        "33762716",
+        "17047001",
+        "10555125",
+        "9215819",
+        "21679005",
+        "9645453",
+        "31821506"
+      ],
+      "total": 38,
+      "warnings": []
+    },
+    "s62-pa-mixed": {
+      "query": "(pasireotide[tiab]) AND (nateglinide[tiab] OR metformin[tiab] OR vildagliptin[tiab] OR liraglutide[tiab]) AND (healthy[tiab] OR pharmacodynamics[tiab] OR mechanism[tiab] OR glucose-tolerance[tiab] OR volunteers[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "33434154",
+        "38577574",
+        "24461109"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s62-pa-inhibx": {
+      "query": "(pasireotide[tiab] OR SOM230[tiab]) AND (verapamil[tiab] OR cyclosporine[tiab] OR bromocriptine[tiab] OR ketoconazole[tiab]) AND (interaction[tiab] OR CYP3A4[tiab] OR pharmacokinetics[tiab] OR AUC[tiab] OR exposure[tiab] OR clearance[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "24165019",
+        "24788408",
+        "40692146"
+      ],
+      "total": 3,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2357864": {
+      "pmid": "2357864",
+      "title": "Pharmacokinetic evaluation of erythromycin and caffeine administered with bromocriptine.",
+      "year": "1990",
+      "doi": "10.1038/clpt.1990.95",
+      "abstract_sha256": "7a330c37b1d915dd548bc22115aa6d13ef0469b12e39485f9f95d2f9c529b5fc"
+    },
+    "1814735": {
+      "pmid": "1814735",
+      "title": "The effect of food and metoclopramide on the pharmacokinetics and side effects of bromocriptine.",
+      "year": "1991",
+      "doi": "10.1007/BF03189956",
+      "abstract_sha256": "93cf53e41da58e20b12dd164e98ce88ef18adfd0f3d99fe007e52178179c533f"
+    },
+    "9543613": {
+      "pmid": "9543613",
+      "title": "The effect of cimetidine on the pharmacokinetics of epirubicin in patients with advanced breast cancer: preliminary evidence of a potentially common drug interaction.",
+      "year": "1998",
+      "doi": "10.1016/s0936-6555(98)80109-x",
+      "abstract_sha256": "61865d3d25bfefaf52915d8709184d88f08752bf6a578ba70fa681affd3cffaa"
+    },
+    "10561171": {
+      "pmid": "10561171",
+      "title": "Comparative effects of paclitaxel and docetaxel on the metabolism and pharmacokinetics of epirubicin in breast cancer patients.",
+      "year": "1999",
+      "doi": "10.1200/JCO.1999.17.4.1132",
+      "abstract_sha256": "b45bea9272f976682bc5f499d97a9740f7be4ab1140d393c31ab15a41df482ae"
+    },
+    "24461109": {
+      "pmid": "24461109",
+      "title": "Management of hyperglycemia associated with pasireotide (SOM230): healthy volunteer study.",
+      "year": "2014",
+      "doi": "10.1016/j.diabres.2013.12.011",
+      "abstract_sha256": "51959f57ea46601cb9564c47ad8ac689188c6f5dfb042d85a1cdc709c0550820"
+    },
+    "24788408": {
+      "pmid": "24788408",
+      "title": "Effect of verapamil on the pharmacokinetics of pasireotide in healthy volunteers.",
+      "year": "2014",
+      "doi": "10.1002/jcph.325",
+      "abstract_sha256": "4d023c2a0ff8ec0d940f373f3e39dc59e9495fda1dd53b966cf97ce42581c4df"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "erythromycin",
+        "bromocriptine (mesylate)"
+      ],
+      "searches": [
+        "s62-br-caf"
+      ],
+      "findings": [
+        {
+          "pmid": "2357864",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "weight-normalized bromocriptine exposure and peak",
+          "direction": "increased",
+          "observation": "5 名男性，單次口服 5 mg，另在 erythromycin estolate 250 mg 每日四次持續四天後給藥。12 小時採樣，體重標準化 AUC 顯著增加 268%，峰值達原來的 4.6 倍，達峰時間不變。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 5.0,
+            "days": 4.0,
+            "bromocriptine_mg": 5.0,
+            "erythromycin_estolate_qid_mg": 250.0,
+            "normalized_auc_increase_pct": 268.0,
+            "cmax_fold": 4.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "caffeine",
+        "bromocriptine (mesylate)"
+      ],
+      "searches": [
+        "s62-br-caf"
+      ],
+      "findings": [
+        {
+          "pmid": "2357864",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "bromocriptine disposition after caffeine pretreatment",
+          "direction": "no_significant_change",
+          "observation": "同一研究另以 caffeine 200 mg 每日四次預處理四天，口服 bromocriptine 5 mg 後各藥動參數未見顯著差異。原文指統計檢力很低。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "days": 4.0,
+            "bromocriptine_mg": 5.0,
+            "caffeine_qid_mg": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metoclopramide",
+        "bromocriptine (mesylate)"
+      ],
+      "searches": [
+        "s62-br-food"
+      ],
+      "findings": [
+        {
+          "pmid": "1814735",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "bioavailability and reported adverse effects after metoclopramide pretreatment",
+          "direction": "mixed",
+          "observation": "7 名健康受試者單次口服 bromocriptine 7.5 mg。以 metoclopramide 0.5 mg/kg 預處理後，生體可用率未顯著下降，作者依表 II 估計副作用減少約 83%。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "bromocriptine_mg": 7.5,
+            "metoclopramide_mg_per_kg": 0.5,
+            "approx_side_effect_reduction_pct": 83.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "epirubicin hcl"
+      ],
+      "searches": [
+        "s62-ep-cim"
+      ],
+      "findings": [
+        {
+          "pmid": "9543613",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "epirubicin and epirubicinol exposure across chemotherapy cycles",
+          "direction": "increased",
+          "observation": "8 人每三週靜注 epirubicin 100 mg/m²，第一或第二療程從化療前五日開始口服 cimetidine 400 mg 每日兩次共七日。原藥 AUC 增幅中位數 50%（95% CI −18 至 193），epirubicinol 41%（1 至 92，P＜0.05）。未證實由 P450 活性或肝血流下降所致。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "cimetidine_bid_mg": 400.0,
+            "days": 7.0,
+            "epirubicin_mg_m2": 100.0,
+            "parent_auc_increase_pct": 50.0,
+            "parent_low95": -18.0,
+            "parent_high95": 193.0,
+            "epirubicinol_auc_increase_pct": 41.0,
+            "epirubicinol_low95": 1.0,
+            "epirubicinol_high95": 92.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paclitaxel",
+        "epirubicin hcl"
+      ],
+      "searches": [
+        "s62-ep-biotrans"
+      ],
+      "findings": [
+        {
+          "pmid": "10561171",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "epirubicin parent and metabolite AUC with subsequent paclitaxel",
+          "direction": "mixed",
+          "observation": "20 名乳癌患者共 27 個療程。先靜注 epirubicin 90 mg/m²，8 人隨即輸注 paclitaxel 175 mg/m² 共 3 小時，單藥對照 4 人。未見原藥藥動交互作用，7-deoxydoxorubicinone AUC 為單藥的 1.7 倍（P＜0.05），epirubicinol AUC 為 1521 對 692 ng·h/mL。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 20.0,
+            "cycles": 27.0,
+            "exposed_n": 8.0,
+            "shared_control_n": 4.0,
+            "epirubicin_mg_m2": 90.0,
+            "taxane_mg_m2": 175.0,
+            "infusion_h": 3.0,
+            "aglycone_auc_fold": 1.7,
+            "epirubicinol_auc_with": 1521.0,
+            "epirubicinol_auc_control": 692.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "docetaxel",
+        "epirubicin hcl"
+      ],
+      "searches": [
+        "s62-ep-biotrans"
+      ],
+      "findings": [
+        {
+          "pmid": "10561171",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "epirubicin parent and metabolite AUC with subsequent docetaxel",
+          "direction": "mixed",
+          "observation": "20 名乳癌患者共 27 個療程。先靜注 epirubicin 90 mg/m²，8 人隨即輸注 docetaxel 70 mg/m² 共 1 小時，單藥對照 4 人。未見原藥藥動交互作用，7-deoxydoxorubicinone AUC 為單藥的 1.9 倍（P＜0.05），epirubicinol AUC 為 848 對 692 ng·h/mL。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 20.0,
+            "cycles": 27.0,
+            "exposed_n": 8.0,
+            "shared_control_n": 4.0,
+            "epirubicin_mg_m2": 90.0,
+            "taxane_mg_m2": 70.0,
+            "infusion_h": 1.0,
+            "aglycone_auc_fold": 1.9,
+            "epirubicinol_auc_with": 848.0,
+            "epirubicinol_auc_control": 692.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metformin",
+        "pasireotide diaspartate"
+      ],
+      "searches": [
+        "s62-pa-mixed"
+      ],
+      "findings": [
+        {
+          "pmid": "24461109",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of glucose excursion after oral glucose challenge with metformin",
+          "direction": "decreased",
+          "observation": "開放隨機試驗共 90 名健康男性，五組各 18 人。Pasireotide 600 μg 皮下每日兩次，第七天單用組 OGTT 後血糖 AUC 上升 69%。與 metformin 500 mg 口服每日兩次合用，摘要報告升高效應減弱 13%，血清胰島素較單用組高 6%。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 90.0,
+            "arm_n": 18.0,
+            "shared_control_n": 18.0,
+            "pasireotide_bid_ug": 600.0,
+            "partner_mg": 500.0,
+            "day": 7.0,
+            "monotherapy_glucose_auc_rise_pct": 69.0,
+            "glucose_effect_attenuation_pct": 13.0,
+            "insulin_higher_pct": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nateglinide",
+        "pasireotide diaspartate"
+      ],
+      "searches": [
+        "s62-pa-mixed"
+      ],
+      "findings": [
+        {
+          "pmid": "24461109",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of glucose excursion after oral glucose challenge with nateglinide",
+          "direction": "decreased",
+          "observation": "開放隨機試驗共 90 名健康男性，五組各 18 人。Pasireotide 600 μg 皮下每日兩次，第七天單用組 OGTT 後血糖 AUC 上升 69%。與 nateglinide 60 mg 口服每日三次合用，摘要報告升高效應減弱 29%，血清胰島素較單用組高 3%。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 90.0,
+            "arm_n": 18.0,
+            "shared_control_n": 18.0,
+            "pasireotide_bid_ug": 600.0,
+            "partner_mg": 60.0,
+            "day": 7.0,
+            "monotherapy_glucose_auc_rise_pct": 69.0,
+            "glucose_effect_attenuation_pct": 29.0,
+            "insulin_higher_pct": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "vildagliptin",
+        "pasireotide diaspartate"
+      ],
+      "searches": [
+        "s62-pa-mixed"
+      ],
+      "findings": [
+        {
+          "pmid": "24461109",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of glucose excursion after oral glucose challenge with vildagliptin",
+          "direction": "decreased",
+          "observation": "開放隨機試驗共 90 名健康男性，五組各 18 人。Pasireotide 600 μg 皮下每日兩次，第七天單用組 OGTT 後血糖 AUC 上升 69%。與 vildagliptin 50 mg 口服每日兩次合用，摘要報告升高效應減弱 45%，血清胰島素較單用組高 71%。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 90.0,
+            "arm_n": 18.0,
+            "shared_control_n": 18.0,
+            "pasireotide_bid_ug": 600.0,
+            "partner_mg": 50.0,
+            "day": 7.0,
+            "monotherapy_glucose_auc_rise_pct": 69.0,
+            "glucose_effect_attenuation_pct": 45.0,
+            "insulin_higher_pct": 71.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "liraglutide",
+        "pasireotide diaspartate"
+      ],
+      "searches": [
+        "s62-pa-mixed"
+      ],
+      "findings": [
+        {
+          "pmid": "24461109",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of glucose excursion after oral glucose challenge with liraglutide",
+          "direction": "decreased",
+          "observation": "開放隨機試驗共 90 名健康男性，五組各 18 人。Pasireotide 600 μg 皮下每日兩次，第七天單用組 OGTT 後血糖 AUC 上升 69%。與 liraglutide 0.6 mg 皮下每日一次合用，摘要報告升高效應減弱 72%，血清胰島素較單用組高 34%。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 90.0,
+            "arm_n": 18.0,
+            "shared_control_n": 18.0,
+            "pasireotide_bid_ug": 600.0,
+            "partner_mg": 0.6,
+            "day": 7.0,
+            "monotherapy_glucose_auc_rise_pct": 69.0,
+            "glucose_effect_attenuation_pct": 72.0,
+            "insulin_higher_pct": 34.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "pasireotide diaspartate"
+      ],
+      "searches": [
+        "s62-pa-inhibx"
+      ],
+      "findings": [
+        {
+          "pmid": "24788408",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pasireotide absorption and exposure with sustained-release verapamil",
+          "direction": "no_significant_change",
+          "observation": "健康志願者第 1 及 18 日皮下注射 pasireotide 600 μg，第 15 至 24 日口服 verapamil 240 mg/日。Pasireotide 峰值比 0.98（90% CI 0.91–1.06），AUC∞ 比 0.98（0.92–1.05）。反向探索分析見 verapamil 谷值下降 17%，給藥後八小時峰值下降 31%。",
+          "pathways": [],
+          "measurements": {
+            "pasireotide_ug": 600.0,
+            "verapamil_daily_mg": 240.0,
+            "cmax_ratio": 0.98,
+            "cmax_low90": 0.91,
+            "cmax_high90": 1.06,
+            "auc_inf_ratio": 0.98,
+            "auc_inf_low90": 0.92,
+            "auc_inf_high90": 1.05,
+            "verapamil_trough_change_pct": -17.0,
+            "verapamil_peak_change_pct": -31.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "bromocriptine (mesylate)",
+        "erythromycin"
+      ],
+      "pmid": "2357864",
+      "endpoint": "weight-normalized bromocriptine exposure and peak",
+      "locator": "abstract",
+      "source_sha256": "7a330c37b1d915dd548bc22115aa6d13ef0469b12e39485f9f95d2f9c529b5fc",
+      "index_drug": "bromocriptine (mesylate)",
+      "measured_entity": "parent",
+      "population": "健康男性 5 人。FDA 3067506 第 1–3 頁明列 Parlodel 兩顆 2.5 mg 錠與 Nelson 引文 1。",
+      "limits": "FDA 第 10 頁以 3.7 倍與 4.6 倍描述暴露及峰值。CYP3A4 為可能機制，未直接測得酵素活性。"
+    },
+    {
+      "pair": [
+        "bromocriptine (mesylate)",
+        "caffeine"
+      ],
+      "pmid": "2357864",
+      "endpoint": "bromocriptine disposition after caffeine pretreatment",
+      "locator": "abstract",
+      "source_sha256": "7a330c37b1d915dd548bc22115aa6d13ef0469b12e39485f9f95d2f9c529b5fc",
+      "index_drug": "bromocriptine (mesylate)",
+      "measured_entity": "parent",
+      "population": "健康男性 5 人。FDA 3067506 第 1–3 頁明列 Parlodel 兩顆 2.5 mg 錠與 Nelson 引文 1。",
+      "limits": "陰性結果檢力不足。台灣仿單的 caffeine 為引文題名，排除計分。"
+    },
+    {
+      "pair": [
+        "bromocriptine (mesylate)",
+        "metoclopramide"
+      ],
+      "pmid": "1814735",
+      "endpoint": "bioavailability and reported adverse effects after metoclopramide pretreatment",
+      "locator": "abstract",
+      "source_sha256": "93cf53e41da58e20b12dd164e98ce88ef18adfd0f3d99fe007e52178179c533f",
+      "index_drug": "bromocriptine (mesylate)",
+      "measured_entity": "parent",
+      "population": "健康受試者。FDA 3067506 第 3 頁 Parlodel 錠引文 3 對應 Kopitar 食物及預處理試驗。",
+      "limits": "摘要單次總劑量 7.5 mg，FDA 食物段落列 2.5 mg，顆數待核。表 II 副作用估計不能解作療效，不能排除多巴胺受體拮抗。"
+    },
+    {
+      "pair": [
+        "epirubicin hcl",
+        "paclitaxel"
+      ],
+      "pmid": "10561171",
+      "endpoint": "epirubicin parent and metabolite AUC with subsequent paclitaxel",
+      "locator": "abstract",
+      "source_sha256": "b45bea9272f976682bc5f499d97a9740f7be4ab1140d393c31ab15a41df482ae",
+      "index_drug": "epirubicin hcl",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "epirubicinol / 7-deoxydoxorubicinone",
+      "population": "乳癌患者。FDA 3672817 第 12、14 頁鹽酸鹽注射劑，按劑量、輸注時間及兩種代謝物結果對照，未確認廠牌。",
+      "limits": "共用 4 人對照，限先給 epirubicin。FDA 彙整兩種順序，另報原藥平均 AUC 增 5% 至 109%。摘要未見原藥交互作用。保留差異。"
+    },
+    {
+      "pair": [
+        "docetaxel",
+        "epirubicin hcl"
+      ],
+      "pmid": "10561171",
+      "endpoint": "epirubicin parent and metabolite AUC with subsequent docetaxel",
+      "locator": "abstract",
+      "source_sha256": "b45bea9272f976682bc5f499d97a9740f7be4ab1140d393c31ab15a41df482ae",
+      "index_drug": "epirubicin hcl",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "epirubicinol / 7-deoxydoxorubicinone",
+      "population": "乳癌患者。FDA 3672817 第 12、14 頁鹽酸鹽注射劑，按劑量、輸注時間及兩種代謝物結果對照，未確認廠牌。",
+      "limits": "共用 4 人對照，限先給 epirubicin。未見原藥改變，FDA 報 epirubicinol AUC 增 22.5%，不能推論所有終點不變。"
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "epirubicin hcl"
+      ],
+      "pmid": "9543613",
+      "endpoint": "epirubicin and epirubicinol exposure across chemotherapy cycles",
+      "locator": "abstract",
+      "source_sha256": "61865d3d25bfefaf52915d8709184d88f08752bf6a578ba70fa681affd3cffaa",
+      "index_drug": "epirubicin hcl",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "epirubicinol",
+      "population": "化療患者。FDA 3672817 第 12、14 頁鹽酸鹽注射劑，按劑量及前五日起始的七日療程對照，未核實廠牌。",
+      "limits": "FDA 指平均 AUC 增 50%、清除率降 30%，論文摘要為中位增幅，原藥區間跨零。不可將代謝物顯著性移至原藥。"
+    },
+    {
+      "pair": [
+        "metformin",
+        "pasireotide diaspartate"
+      ],
+      "pmid": "24461109",
+      "endpoint": "attenuation of glucose excursion after oral glucose challenge with metformin",
+      "locator": "abstract",
+      "source_sha256": "51959f57ea46601cb9564c47ad8ac689188c6f5dfb042d85a1cdc709c0550820",
+      "index_drug": "pasireotide diaspartate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性共 90 人。FDA 3208636 第 6、23–25 頁 B2124，皮下注射液五組共用單藥對照。",
+      "limits": "表 21 第七日血糖 AUC0–4h 調整後幾何平均比 0.98（90% CI 0.91–1.05），與摘要的上升效應減弱百分比不同。胰島素與腸泌素為機制線索。勿推及長效劑型或視作藥物暴露降低。"
+    },
+    {
+      "pair": [
+        "nateglinide",
+        "pasireotide diaspartate"
+      ],
+      "pmid": "24461109",
+      "endpoint": "attenuation of glucose excursion after oral glucose challenge with nateglinide",
+      "locator": "abstract",
+      "source_sha256": "51959f57ea46601cb9564c47ad8ac689188c6f5dfb042d85a1cdc709c0550820",
+      "index_drug": "pasireotide diaspartate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性共 90 人。FDA 3208636 第 6、23–25 頁 B2124，皮下注射液五組共用單藥對照。",
+      "limits": "表 21 第七日血糖 AUC0–4h 調整後幾何平均比 0.90（90% CI 0.83–0.96），與摘要的上升效應減弱百分比不同。胰島素與腸泌素為機制線索。勿推及長效劑型或視作藥物暴露降低。"
+    },
+    {
+      "pair": [
+        "pasireotide diaspartate",
+        "vildagliptin"
+      ],
+      "pmid": "24461109",
+      "endpoint": "attenuation of glucose excursion after oral glucose challenge with vildagliptin",
+      "locator": "abstract",
+      "source_sha256": "51959f57ea46601cb9564c47ad8ac689188c6f5dfb042d85a1cdc709c0550820",
+      "index_drug": "pasireotide diaspartate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性共 90 人。FDA 3208636 第 6、23–25 頁 B2124，皮下注射液五組共用單藥對照。",
+      "limits": "表 21 第七日血糖 AUC0–4h 調整後幾何平均比 0.85（90% CI 0.79–0.91），與摘要的上升效應減弱百分比不同。胰島素與腸泌素為機制線索。勿推及長效劑型或視作藥物暴露降低。"
+    },
+    {
+      "pair": [
+        "liraglutide",
+        "pasireotide diaspartate"
+      ],
+      "pmid": "24461109",
+      "endpoint": "attenuation of glucose excursion after oral glucose challenge with liraglutide",
+      "locator": "abstract",
+      "source_sha256": "51959f57ea46601cb9564c47ad8ac689188c6f5dfb042d85a1cdc709c0550820",
+      "index_drug": "pasireotide diaspartate",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性共 90 人。FDA 3208636 第 6、23–25 頁 B2124，皮下注射液五組共用單藥對照。",
+      "limits": "表 21 第七日血糖 AUC0–4h 調整後幾何平均比 0.71（90% CI 0.66–0.76），與摘要的上升效應減弱百分比不同。胰島素與腸泌素為機制線索。勿推及長效劑型或視作藥物暴露降低。"
+    },
+    {
+      "pair": [
+        "pasireotide diaspartate",
+        "verapamil"
+      ],
+      "pmid": "24788408",
+      "endpoint": "pasireotide absorption and exposure with sustained-release verapamil",
+      "locator": "abstract",
+      "source_sha256": "4d023c2a0ff8ec0d940f373f3e39dc59e9495fda1dd53b966cf97ce42581c4df",
+      "index_drug": "pasireotide diaspartate",
+      "measured_entity": "parent",
+      "population": "健康志願者。台灣衛部藥輸字第026095號第 1、7.1 節的皮下注射液，按 verapamil 併用及吸收結果對照，未核實廠牌。",
+      "limits": "P-gp 抑制為試驗假說。未見 pasireotide 暴露改變，反向 verapamil 濃度為探索分析。非 B2124 或長效針劑。"
+    },
+    {
+      "pair": [
+        "bromocriptine",
+        "octreotide"
+      ],
+      "pmid": "8045964",
+      "endpoint": "oral bromocriptine bioavailability",
+      "locator": "abstract",
+      "source_sha256": "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da",
+      "index_drug": "bromocriptine",
+      "measured_entity": "parent",
+      "population": "12 名活動性肢端肥大症患者。FDA 3067506 第 3、10 頁 Parlodel 引文 4 對應 Flogstad 兩藥合用試驗。",
+      "limits": "原摘要生體可用率約增 40%，仿單 AUC 約增 38%，不合併估計。限該研究的 mesylate，不移用其他未註鹽型配對。"
+    }
+  ]
+}

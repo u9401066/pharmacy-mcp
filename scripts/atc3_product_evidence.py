@@ -83,8 +83,9 @@ PREVIOUS = {
     "s55b": "s54b",
     "s57b": "s55b",
     "s60b": "s57b",
+    "s62b": "s60b",
 }
-LATEST = "s60b"
+LATEST = "s62b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -120,6 +121,7 @@ CAPTURE_DATES = {
     "s55b": "20270101",
     "s57b": "20270101",
     "s60b": "20270101",
+    "s62b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -977,7 +979,14 @@ def validate_case(key, row, case, identity, cache):
         "軟膠囊劑",
         "顆粒劑",
     }
-    injection = case["route"] == "injection" and row["form"] in {"注射劑", "凍晶注射劑"}
+    injection = case["route"] == "injection" and (
+        row["form"] in {"注射劑", "凍晶注射劑"}
+        or (
+            row["form"] == "注射液劑"
+            and row["code"] == "BC26095208"
+            and (row["permit"], case.get("administration_sha256")) == PASIREOTIDE_INSERT
+        )
+    )
     skin_gel = (
         case["route"] == "topical"
         and (row["code"], row["permit"], row["form"]) == ADAPALENE_GEL
@@ -1172,7 +1181,19 @@ GLUCAGON_INSERT = (
     "58da3e84bf8bc12f36f7059baff7b8a7b77bcca3a53a6ec7c291966d10b6d62f",
 )
 # Section 3 mentions IV glucose after nonresponse, not IV glucagon for rescue.
+EPIRUBICIN_INSERT = (
+    "衛署藥製字第047003號",
+    "eba202370ff255396b60b513b2a71ea6abd41cf6e52f1d26bed04ff0c210d257",
+)
+PASIREOTIDE_INSERT = (
+    "衛署藥輸字第026095號",
+    "bb4efad1476e48760d35db2aa9cd926e614d068fea82967aacdaa9bb30ba5d31",
+)
 REVIEWED_INDICATION_ROUTES = {
+    EPIRUBICIN_INSERT: {
+        "systemic_chemotherapy": ["intravenous"],
+        "bladder_instillation": ["intravesical"],
+    },
     GLUCAGON_INSERT: {
         "severe_hypoglycemia": ["subcutaneous", "intramuscular"],
         "diagnostic_gastrointestinal_motility": ["intravenous", "intramuscular"],
@@ -1183,6 +1204,8 @@ RANIBIZUMAB_INSERT = (
     "f1e6306052d7f6d492d111d5436fa81e580a2bbb5bab9806f7474ca9fa66ce92",
 )
 REVIEWED_INJECTION_ROUTES = {
+    EPIRUBICIN_INSERT: ["intravenous", "intravesical"],
+    PASIREOTIDE_INSERT: ["subcutaneous"],
     RANIBIZUMAB_INSERT: ["intravitreal"],
     (
         "衛部菌疫輸字第000969號",
@@ -1343,7 +1366,10 @@ def screen_routes(row, product_route, partners, screen):
             or REVIEWED_INJECTION_ROUTES.get(key) != ["intramuscular", "intradermal"]
         ):
             raise ValueError("Unbound vaccine routes")
-        if row["form"] == "注射液劑" and key != RANIBIZUMAB_INSERT:
+        if row["form"] == "注射液劑" and key not in (
+            RANIBIZUMAB_INSERT,
+            PASIREOTIDE_INSERT,
+        ):
             raise ValueError("Unreviewed liquid injection route")
         routes = REVIEWED_INJECTION_ROUTES.get(key)
         by_use = REVIEWED_INDICATION_ROUTES.get(key)
@@ -1392,6 +1418,7 @@ def screen_routes(row, product_route, partners, screen):
                 "oral_and_intravenous",
                 "intravenous",
                 "intravitreal",
+                "intravesical",
                 "intracoronary",
                 "intragastric",
                 "intraarterial",

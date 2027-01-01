@@ -1,0 +1,202 @@
+{
+  "scope": "protocol_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "sources": {
+    "s61-parlodel-pdf": {
+      "observed": "2027-01-01T09:17:19.463602+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/017962s065s068lbl.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/017962s065s068lbl.pdf application/pdf",
+      "size": 271049,
+      "sha256": "831683154dad659e9c736cbdf29f41d0dc77086606e6b330664c51a385db311f"
+    },
+    "s61-ellence-pdf": {
+      "observed": "2027-01-01T09:17:20.542717+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/050778s021lbl.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/050778s021lbl.pdf application/pdf",
+      "size": 813812,
+      "sha256": "5a86689eef04f63c529e386e18a9cb0c63a82bddbd669fec7d0335238c2cb5c9"
+    },
+    "s61-signifor-pk": {
+      "observed": "2027-01-01T09:17:18.272221+00:00",
+      "request": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/200677Orig1s000ClinPharmR.pdf",
+      "response": "200 https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/200677Orig1s000ClinPharmR.pdf application/pdf",
+      "size": 3024471,
+      "sha256": "123a9a253058cd1fa6e45ef5a89087f3cdd92284078f6ba4049157b838382b08"
+    }
+  },
+  "papers": {
+    "2357864": {
+      "source": "s61-parlodel-pdf",
+      "pages": [
+        1,
+        2,
+        3,
+        10
+      ],
+      "basis": "引文 1，Nelson，1990，5 名男性，兩顆 2.5 mg 錠。",
+      "next_step": "台灣引文印 697–7，FDA 為 694–7。核版次及體重標準化。Caffeine 不入分母。",
+      "n": 5,
+      "erythromycin": {
+        "auc_increase_pct": 268,
+        "label_auc_fold": 3.7,
+        "cmax_fold": 4.6
+      },
+      "caffeine": "low_power"
+    },
+    "8045964": {
+      "source": "s61-parlodel-pdf",
+      "pages": [
+        1,
+        3,
+        10
+      ],
+      "basis": "引文 4，Flogstad，1994。僅對照既有 s11 藥對，未增加 PMID。",
+      "next_step": "區分生體可用率及 AUC，核原表與期間。",
+      "n": 12,
+      "approx_bioavailability_increase_pct": 40,
+      "label_approx_auc_increase_pct": 38
+    },
+    "1814735": {
+      "source": "s61-parlodel-pdf",
+      "pages": [
+        1,
+        3,
+        10
+      ],
+      "basis": "引文 3，Kopitar，1991。餐食及 metoclopramide。",
+      "next_step": "追錠數、表 II 與多巴胺拮抗，不能以 PK 無顯著變化排除 PD。",
+      "n": 7,
+      "label_tablet_mg": 2.5,
+      "abstract_dose_mg": 7.5
+    },
+    "9543613": {
+      "source": "s61-ellence-pdf",
+      "pages": [
+        12,
+        14
+      ],
+      "basis": "劑量、前五天開始七日、增幅相符，鹽型依 FDA 標示對照，未確認廠牌。",
+      "next_step": "確認平均與中位數及清除率計算，原藥增幅區間跨零。",
+      "n": 8,
+      "median_pct_ci95": [
+        50,
+        -18,
+        193
+      ],
+      "label_mean_pct": 50
+    },
+    "10561171": {
+      "source": "s61-ellence-pdf",
+      "pages": [
+        12,
+        14
+      ],
+      "basis": "原藥 90 mg/m²，兩組給藥順序、輸注劑量、時間與代謝物結果交叉對照。",
+      "next_step": "FDA 彙整不同時序的原藥增幅與摘要有異。另核逆序試驗 10811677，保留差異。",
+      "total": 20,
+      "control": 4,
+      "paclitaxel": {
+        "n": 8,
+        "mg_m2": 175,
+        "h": 3,
+        "label_epirubicinol_pct": 120,
+        "label_aglycone_pct": 70
+      },
+      "docetaxel": {
+        "n": 8,
+        "mg_m2": 70,
+        "h": 1,
+        "label_epirubicinol_pct": 22.5,
+        "label_aglycone_pct": 95
+      }
+    },
+    "24461109": {
+      "source": "s61-signifor-pk",
+      "pages": [
+        7,
+        9,
+        24,
+        25,
+        26
+      ],
+      "basis": "B2124 圖 11，表 20–22。第七日 OGTT 後四小時調整幾何平均比及 90% CI，分母為第 5 組。",
+      "next_step": "釐清血糖上升減弱比例與調整後比值，另查台灣第 10 節 liralgutide 拼法及腸泌素方向。",
+      "pd_arm_n": 18,
+      "pk_n": [
+        17,
+        18,
+        18,
+        16,
+        17
+      ],
+      "total": 90,
+      "arms": {
+        "metformin": {
+          "group": 1,
+          "glucose_ratio_ci90": [
+            0.98,
+            0.91,
+            1.05
+          ],
+          "insulin_ratio_ci90": [
+            1.06,
+            0.82,
+            1.36
+          ],
+          "abstract_attenuation_pct": 13
+        },
+        "nateglinide": {
+          "group": 2,
+          "glucose_ratio_ci90": [
+            0.9,
+            0.83,
+            0.96
+          ],
+          "insulin_ratio_ci90": [
+            1.03,
+            0.8,
+            1.32
+          ],
+          "abstract_attenuation_pct": 29
+        },
+        "vildagliptin": {
+          "group": 3,
+          "glucose_ratio_ci90": [
+            0.85,
+            0.79,
+            0.91
+          ],
+          "insulin_ratio_ci90": [
+            1.71,
+            1.33,
+            2.19
+          ],
+          "abstract_attenuation_pct": 45
+        },
+        "liraglutide": {
+          "group": 4,
+          "glucose_ratio_ci90": [
+            0.71,
+            0.66,
+            0.76
+          ],
+          "insulin_ratio_ci90": [
+            1.34,
+            1.03,
+            1.73
+          ],
+          "abstract_attenuation_pct": 72
+        }
+      }
+    },
+    "24788408": {
+      "source": "H01C-3",
+      "pages": [],
+      "basis": "台灣 SIGNIFOR 第 1、7.1 節按皮下給藥、健康受試者、verapamil 及吸收結果連結。",
+      "next_step": "反向濃度為探索性分析。勿套用長效劑型，另核試驗批號。",
+      "section7": "c23cc194215c52f024de71a5da6fb8ced798938c2c0454d1ca0e7921a62a78f6"
+    }
+  },
+  "tfda_section10_sha256": "cc35527f36f26e2c138343bc77c83a6ce7e89cd16f4f2cf1a98461569c3791ad"
+}

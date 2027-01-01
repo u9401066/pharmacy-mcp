@@ -81,7 +81,11 @@ def test_refuse_wrong_trial_comparison(field):
 
 @pytest.mark.parametrize(
     "tag,prev,one,three,matched,papers",
-    [("s57b", "s55b", 299, 283, 183, 1071), ("s60b", "s57b", 301, 284, 184, 1075)],
+    [
+        ("s57b", "s55b", 299, 283, 183, 1071),
+        ("s60b", "s57b", 301, 284, 184, 1075),
+        ("s62b", "s60b", 304, 287, 186, 1081),
+    ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
     DATA = M["DATA"]
@@ -164,3 +168,44 @@ def test_requip_chinese_mention_needs_exact_section_and_permit():
     pairs = notes["seats"]["N04B-3"]["pairs"]
     assert set(pairs) == {"levodopa", "digoxin", "theophylline"}
     assert "16%" in pairs["levodopa"]["limits"]
+
+
+def test_epirubicin_routes_and_shared_pasireotide_control():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    patch, index, review = product["locations"]("s62b")
+    current = json.loads(patch.read_bytes())
+    arm = current["evidence"]["BROMOCRIPTINE (MESYLATE)"]
+    assert arm["pair_matches"]["octreotide"]["pmid"] == "8045964"
+    assert set(arm["after"]) == {"metoclopramide", "octreotide", "erythromycin"}
+    doc = json.loads(index.read_bytes())
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        import hashlib
+
+        assert product["capture"](Path(cache), "s62b") == doc
+        page = product["Page"]()
+        page.feed((Path(cache) / "H01C-3-1.raw").read_text())
+        page.close()
+        assert (
+            hashlib.sha256(" ".join(page.content["10"]).encode()).hexdigest()
+            == json.loads((M["DATA"] / "s62-protocols.json").read_bytes())[
+                "tfda_section10_sha256"
+            ]
+        )
+    review_doc = json.loads(review.read_bytes())
+    _, notes = product["extend_review"](review_doc, batch="s62b")
+    labels = notes["seats"]
+    for study in labels["L01D-2"]["route_screen"]["studies"].values():
+        assert study["status"] == "depends_on_indication"
+        assert study["route_status_by_indication"] == {
+            "systemic_chemotherapy": "same_route",
+            "bladder_instillation": "different_route",
+        }
+    screen = labels["H01C-3"]["route_screen"]
+    assert screen["product_route"] == "subcutaneous"
+    assert len(screen["studies"]["24461109"]["partners"]) == 4
+    wrong = {
+        **review_doc["route_screens"]["H01C-3"],
+        "injection_routes": ["intravenous"],
+    }
+    with pytest.raises(ValueError, match="injection route"):
+        product["screen_routes"](doc["records"]["H01C-3"], "injection", {}, wrong)
