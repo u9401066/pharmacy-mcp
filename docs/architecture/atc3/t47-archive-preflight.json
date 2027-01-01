@@ -1,0 +1,1282 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t46b",
+  "inputs": {
+    "sweep-114-t46b.json": "b0fb61e83026279195f36b1fa85d29f5c8139620428c146f8f840d8c73397138",
+    "t46b-status.json": "fd6fc9a6a5d98d4d7d10e7a96dc71a378760efeae84db04de146f9027d81cb26",
+    "t47-archive.json": "33e8b2177d7aece9e42f9cce7387699fdba479beb2cda8e902d9d37932d21640"
+  },
+  "current_sha256": {
+    "t09-zinc2": "ba94108926c3aecb72b32469c7da8919c43a54c4289b3021521812f5da8b7dad",
+    "t19-nicp": "4ebb50a6573348ea2ed88ec833e66dc64f8846255a8422578b73c323f72ec47a"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 2,
+    "historical_searches": 3636,
+    "historical_pages_read": 46,
+    "pmids": 89,
+    "repeated": 89
+  },
+  "actions": {
+    "check_species": 5,
+    "inspect_control_and_endpoint": 6,
+    "quarantine": 2,
+    "read_other": 70,
+    "retrieve_abstract": 6
+  },
+  "records": {
+    "10099942": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s48-zio-clinical",
+        "s88-zinc",
+        "t09-zreg",
+        "t11-zn2",
+        "t11-znpk",
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "13e9254094a2c4b5bd8b2609278369dd1f05a76f3c376784c2adb79f2b4da12e"
+    },
+    "10210912": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2",
+        "s98-nic",
+        "t01-nic-brand-r"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "de45d6385a358800617bc3fb01e328a22f00a95b962e7afe26f70895f0bce68a"
+    },
+    "1485425": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2",
+        "t11-nico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2956c31566490eea2d4713b224d662c6270335dbc9f046e49ca55806f7bf2300"
+    },
+    "15207410": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer",
+        "s94-nic2",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t11-nic",
+        "t11-nico",
+        "t19-nicc"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "05ba123ee8f2261eb0afe427eb801daaf86bce6b7358fcad5b13b681c3eaf70f"
+    },
+    "15367699": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s27-zinc-pk2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64319a74a01d9db594e16c0d1c434210a4bfbf17a7f0a69a652bf5010c731213"
+    },
+    "15481": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "C04A-2",
+        "s80-nicer",
+        "s94-nic2",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nico"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "15957842": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zinc",
+        "s88-zn-3",
+        "t11-zn",
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "30c1e3590162b33ed3e556f9a64beb932b16cdf3135d4819d5305ce2588526dd"
+    },
+    "15988362": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b1df1f8368d9dde815197a17c1be84b62f959484965fed0bf36edc8e136ea5d"
+    },
+    "16549451": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s13-zinc-gluconate",
+        "s39-zinc-iron",
+        "s48-glu-iron",
+        "s48-zio-pk",
+        "s90-zinc",
+        "s90-zn-3",
+        "t01-zinc",
+        "t03-zi",
+        "t09-zform",
+        "t09-zinc",
+        "t09-zreg",
+        "t11-zn",
+        "t11-zn2",
+        "t11-znpk",
+        "t13-zin",
+        "t13-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8a5af07c4a573cbe5ffcbf8e9cca77416c772f770b0bbe5ddbe87fbf4be953c7"
+    },
+    "16732449": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc53d31bc61a3c07d7b006eb60790a3433370d20c8421a3d65ffd23480cc7cdc"
+    },
+    "17185927": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-zin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5138a7ae4659d26bd6b013fdff598ac64118ef2ae258d69c51704c91beb4a7ad"
+    },
+    "17615904": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s90-zinc",
+        "t09-zreg",
+        "t11-zn2",
+        "t11-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cf7ae3613a1b3411119a1d69c28ba4ec312a7b3f27bab3feaf43c44c9c15c97b"
+    },
+    "1786832": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aeabba09f4ded1f1c54547293a5a3f69cfef7d1b8dfe9350ca9794071b21ddbd"
+    },
+    "19902797": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s48-zio-clinical",
+        "s90-zinc",
+        "t09-zform",
+        "t09-zinc",
+        "t09-zreg",
+        "t11-zn",
+        "t13-zin",
+        "t13-znabs",
+        "t13-znfe"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ffb5fd14b6b8d02a8992f17abc4912de5e083b18ab15341d80fc225e4e88a5f8"
+    },
+    "21157395": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d4b4b13d0561f150a46718409bf5a900851e8b4ea2ad8c9ccaeaf5d728f074a9"
+    },
+    "2122905": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer-3",
+        "s94-nic2",
+        "s98-nic",
+        "t09-nic",
+        "t19-nicst"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9d674fa4543f28f93b1074609f7b9d8e6b7d6b89d392a8bafd77cf3220ca2531"
+    },
+    "21762153": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t11-zn"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "75637e74d8604dde2abda1b5c915d7290842db5b58214d21e2e8febec82883fd"
+    },
+    "22532945": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t11-znother"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "de860477df3cccd6e01a9f854b3b82ac8cf02880f855395c8767ffba5fef8794"
+    },
+    "2339544": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d944a6b2ee2a1bce48ea34e950dc1f388b4bd8ed2a023bbdbeb7285d0a16ed63"
+    },
+    "23661841": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s34-zinc-inhibition",
+        "s48-glu-iron",
+        "s48-zio-clinical",
+        "s48-zio-pk",
+        "s90-zinc",
+        "s90-zn-3",
+        "t01-zinc",
+        "t03-zi",
+        "t09-zform",
+        "t09-zreg",
+        "t11-zn2",
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7c94105d59aeb7ae312038736d6dbb3502870eff1079c547f0eb9b1b50a4b48d"
+    },
+    "24259556": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s48-glu-iron",
+        "s90-zinc",
+        "s90-zn-3",
+        "t03-zi",
+        "t09-zinc",
+        "t11-zn2",
+        "t13-zin",
+        "t13-znabs",
+        "t13-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d85e84da18d58b9d3ef5f7b3109a6fa981c477d618e44358bc48bbf7ede7d70"
+    },
+    "2439835": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2",
+        "s98-nic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26f97cc6adc1370154f24db8274b6d84c9280b9e4467b6176018e9f62a54c3d8"
+    },
+    "24475083": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s48-zio-clinical",
+        "s90-zn-3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7c543ec504cc6d5efb7ca4f92852988214363817789164da54e395f395b1d3b"
+    },
+    "25246239": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s90-zinc",
+        "t09-zform",
+        "t09-zreg",
+        "t11-zn2",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df7f84eea300e12a007c72767c831f4acccd8cee3934e267ef0df1bcd405235f"
+    },
+    "25754430": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b38ecfafe91de60ea89dae54d287a726540fee5e83c6221aa4edcf5e3c79d8bb"
+    },
+    "25758370": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zinc",
+        "s90-zinc",
+        "t09-zform",
+        "t09-zreg",
+        "t11-zn2",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5ed6d9495464688aa6db7448f637c1fdd568ab00f494aa813375b18832cd4187"
+    },
+    "26869586": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d6d5f8e5f622d8878be6201085e7a807af678ced38270c57dcaab2110cae686"
+    },
+    "27366238": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t05-znp",
+        "t11-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b7a27e200b6e629e820d6bb4351abddb30b74dcb00f8113fcdb6a6177bd5a02c"
+    },
+    "27519492": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s98-nic"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e218fa15719859a675a005429429ea0c3b1a34f4ad3fb269d416618da4d4e93e"
+    },
+    "27554338": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-zin",
+        "t13-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "59ad749c644177d64375882307b2ba45255bddf59a38f4d34f923bdb15ace641"
+    },
+    "2820298": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f479b6d4595d23cc6e18d1f0d736b170f2a10df57c6b00f4d77082d7b6cde52"
+    },
+    "29245301": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s34-zinc-inhibition",
+        "s36-penicillamine",
+        "s48-pe-clinical",
+        "s48-zio-clinical",
+        "s90-zn-3",
+        "t05-znp",
+        "t11-zn",
+        "t11-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f733ec13e5c9c80a2af4a2f5aaefd19ead73f2aa8fed351ce00667755ab566dd"
+    },
+    "29804469": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t11-zn2",
+        "t13-znabs"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "retracted",
+        "prior_alert"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "29915504": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0ea9f21a4c8471dc49d6d11580492dbb0afdf662264daf98861f606d91c49345"
+    },
+    "3020942": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s80-nicer",
+        "s90-nicer",
+        "s90-nicer-3",
+        "s94-nic2",
+        "s96-nic",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nic",
+        "t19-nicc",
+        "t19-nicst"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fdbf3f68a0a712a1aebb0d61bcc006561ebe7159c6090fc35542353d87b5d791"
+    },
+    "30906380": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer-3",
+        "s94-nic2",
+        "s98-nic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4227e36dc11a1e13c133f6cb61fbbb020cbbb110bd06341a68e61f8fc3921618"
+    },
+    "31178967": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s90-zinc",
+        "t09-zform",
+        "t09-zreg"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "48ec6628fa163d40d0e2d9a8beb3ed6cff1b374f8db037503db14acb26ddd5af"
+    },
+    "31431403": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s98-nic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9d521f1460966617d2424c634eed8c34605a59cf294d550189361525d349db2d"
+    },
+    "31837640": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zinc",
+        "s88-zn-3",
+        "t09-vitd",
+        "t09-vitd3",
+        "t09-zform",
+        "t09-zreg",
+        "t11-zn",
+        "t11-zn2",
+        "t11-znother",
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5cdb5898099cb6e2015dbe8079cda5ace7a53cda09eaf9f0281a0b9118e4acf9"
+    },
+    "32173636": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nic",
+        "t19-nicc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f4c6638d9f93266eb9dd3e5d6342f6b271f5490ad8a76effaa5ff0df312e15c9"
+    },
+    "32744704": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s34-zinc-inhibition",
+        "s48-zio-clinical",
+        "t09-zform",
+        "t09-zreg",
+        "t11-zn2",
+        "t13-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5765389a8f955acdae6d2b28677238764ca87acfe07672acf0c8ae2ab85d3e2d"
+    },
+    "3298301": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fadfc39e407291853ccbd9c20c7b48e05a5d7612209e92c60583773ef05ef731"
+    },
+    "33222961": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t05-znp",
+        "t11-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c37a7fb2b09e2f05231cbda62d9e481a26f52401f2f2e0e5cbc712897ebe884"
+    },
+    "33576820": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zinc",
+        "s88-zn-3",
+        "s90-zinc",
+        "t11-zn",
+        "t11-znother",
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "252edf73352dbe1a5c5f4f01150b5dfd0249af22ad8de2304d6668b5d86efc2c"
+    },
+    "33934472": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5e4618b8395f00481938e38e021cbefbd9eabf198b5f8bcef9910a6dca7db7d8"
+    },
+    "33934478": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f3c6c7f456afa1bb92a6f3e2cb0c6b8e8e97c39ca74b934434d02876985b37f8"
+    },
+    "33987139": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6e8dbf1a76ffd817222ae83fc52e3b57549199a2a7db175d42b92960dd72484"
+    },
+    "3408037": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer-3",
+        "s94-nic2",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t11-nic",
+        "t11-nico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea90b06f5a1c8c137ecfbf539cb15177867c98fdade4f3894e2b299b9b08de2c"
+    },
+    "35451678": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c923858bfc51c28fccbf916cb7434f28699d6181e5872aacfb213b2670ced5d"
+    },
+    "35631257": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s13-zinc-gluconate",
+        "s39-zinc-iron",
+        "s48-glu-iron",
+        "s48-zio-clinical",
+        "s48-zio-pk",
+        "s90-zinc",
+        "s90-zn-3",
+        "t01-zinc",
+        "t03-zi",
+        "t09-zform",
+        "t09-zinc",
+        "t09-zreg",
+        "t11-zn2",
+        "t13-zin",
+        "t13-znabs",
+        "t13-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb12aab4ded8e8122f61d527ae4605cdeded80e0cf360202dcf07702a547390d"
+    },
+    "36038172": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zn-3",
+        "t09-nct",
+        "t09-vitd",
+        "t09-zform",
+        "t09-zreg",
+        "t11-zn",
+        "t11-zn2",
+        "t11-znother",
+        "t13-zin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26125a5b318a977ef2379e12e51aa54b321c3206c59e76bda1b42d98cc53a57a"
+    },
+    "36038585": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s90-zn-3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "18063d6ef446031a718f93bfcf94b59813cd28543ca11dd6ee523a9d65731850"
+    },
+    "3630857": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s34-zinc-inhibition",
+        "s48-glu-iron",
+        "s88-zn-3",
+        "s90-zn-3",
+        "t03-zi",
+        "t09-zinc",
+        "t11-zn",
+        "t11-zn2",
+        "t13-zin",
+        "t13-znabs",
+        "t13-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1008ce87fb2cc09782d64d13f427841f160a7ef59a1ea24ad9ba22b3ce6c756d"
+    },
+    "36987822": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-znabs",
+        "t13-znpk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a8e7d4305543aadc74f4307f1c7688491a1c98f289b30b811122d143e04db44"
+    },
+    "3725889": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer-3",
+        "s94-nic2",
+        "s96-nic",
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nico",
+        "t19-nicst"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8622464a2b8b17ef1a6e8fcd3e1cfc30da4241b7bb2a1a2143fbafddd039f75"
+    },
+    "37513551": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zn-3",
+        "s90-zinc",
+        "t09-zform",
+        "t09-zinc",
+        "t09-zreg",
+        "t11-zn",
+        "t11-zn2",
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f23cea6eae6e681390f4ad8b0b23b76b7743c826f989a0b2c7ef04d91bd440cb"
+    },
+    "395956": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s98-nic",
+        "t11-nico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9ba456622362a7d55e96a53d4ee226f2a5a2698fc97a32a33cb447132255797d"
+    },
+    "39781581": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-zin",
+        "t13-znabs"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ba32ad15a749a1e9a10daf06f2da2b820846626f862923819c744a15734bbd1d"
+    },
+    "39916615": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3405126c453275a464c79f7be1b150eba4688a88b331cb0dc4554d8f935aaa2d"
+    },
+    "40206275": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t11-znpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f7b2cbccb1b246055117a08cf081371a49475568cc0e0ed68191517471500025"
+    },
+    "40385774": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "20d95ef82beee154824ed589c43660f46140b32cde003ad21367496758511e64"
+    },
+    "4092160": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer-3",
+        "s94-nic2",
+        "t01-nic-brand-r"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f9c4e5e4d3e25260daa068ca470acec012a0588bfa1b68858ce0b6771debc03"
+    },
+    "41286897": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b792b3a039b9759e7e49e8f1cb158d0bc61e1a5850ccf7c56d02463881905f35"
+    },
+    "4152517": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "42162021": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zinc",
+        "s88-zn-3",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "69c05d188d982ca410f2042e9e2dc93b027d017082117a81ed508ea12a2f46b1"
+    },
+    "42842008": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s88-zinc",
+        "s88-zn-3",
+        "t13-znabs"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8fdc3f68d8d2b0bb513c2538331819d1711358d7c7eb7c0227109b4d2666445a"
+    },
+    "42923576": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer",
+        "s98-nic",
+        "t11-nic",
+        "t19-nicc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85c44a74464ab2b7e3a8476e14ce640f933e3ff50929fba0f19ccd5613bec6e7"
+    },
+    "43005414": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "s48-zio-clinical",
+        "s90-zn-3",
+        "t03-zi",
+        "t11-znpk",
+        "t13-pen2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "977855b64aeb286e848acc49f05ee1cdf8259a69ca934ac9475118f796543cfb"
+    },
+    "43088807": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c346849444138bb8b6218a99fe522715b4b53b2e8c9923d1525e21827727fcc7"
+    },
+    "5081153": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "540070": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "t19-nicst"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b2ba44cc7f27c815cce84209f04d925630dcb239d845593052bfef6ebbd9713c"
+    },
+    "540071": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t11-nico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c7dff2622542bde1a485aeaac2a22b34d913232406d28ff675580d7654d2ac85"
+    },
+    "540075": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "332332718cf5398dc341e71959a103d193fef1db9cf6a2ad2cbc257d0337fd88"
+    },
+    "551338": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6096843": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "t09-nic"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6132024": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2",
+        "t01-nic-brand-r",
+        "t09-nic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b03e6f8192d6b2d03815e6a336eabc2603a79c1576894adbf3d60b921356625"
+    },
+    "6151755": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s90-nicer-3",
+        "s94-nic2",
+        "s96-nic",
+        "t01-nic-brand-r",
+        "t09-nic",
+        "t19-nicst"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61dfd3dcabd2916fe07f8dc89dceb3b8bfdf9a0a421795accc3a95f2ec0603ee"
+    },
+    "7005872": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2",
+        "s98-nic",
+        "t01-nic-brand-r"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4978e26b1bcede7188c24226c98c90a07178b034928f4d78e45eafc34d8de247"
+    },
+    "7114512": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2",
+        "s98-nic",
+        "t11-nico",
+        "t19-nicc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1d552fef18a93044d319f1b1b32d7ae78689104c87009c769ee4d47c255b406e"
+    },
+    "7170383": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s94-nic2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "87ba57e5c4feb9bce6ab0c3846543473e9194b5fd7cf84d2c6adf12d73df0511"
+    },
+    "7232904": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7604138": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "s98-nic",
+        "t01-nic-brand-r",
+        "t11-nic",
+        "t11-nico",
+        "t19-nicst"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f1083f235f77b7d9a20151ae01d30cecda56701f7aca176eb5e0484dfce352f4"
+    },
+    "7912024": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [
+        "t01-nic-brand-r"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f4d0ce925ef3bcbb30ff28969f7fed1d0f856c3dfeb97b07f70368df845f2151"
+    },
+    "8205041": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6cdeb7eb811de7dc92432b1703f814476b9720f6a371f7501b410f7d1dae41e"
+    },
+    "8951265": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "490d85c8dc3143497ea2c8c1627e322afc80fe9a092d751d49e1328706309e39"
+    },
+    "925694": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "828cfb5909792ed3f4303cc13a00cd72d3a045c85313f1f20f091d8954e77ad9"
+    },
+    "9401251": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d3a2d9fbf223c6b7b34b5559e9dc2f1747b5610404ceaee899b125f1e76af68e"
+    },
+    "9643859": {
+      "current": [
+        "t09-zinc2"
+      ],
+      "previous": [
+        "t13-znabs"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4d0769c05443881be41164bb7b85c17d4d28dd8611ebfe850b5a7c935b863184"
+    },
+    "9972343": {
+      "current": [
+        "t19-nicp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    }
+  }
+}

@@ -199,6 +199,104 @@ def reconcile(cache, report, selection, receipts, gate):
     }
 
 
+def screen(cache, report, checked, gate, archive, notes):
+    """Bind selected citation dispositions to archived and newly collected papers."""
+    if not notes or notes.keys() != report["records"].keys():
+        raise ValueError("Incomplete citation review")
+    if gate["through"] != archive["through"] or not any(
+        name.startswith("sweep-114-")
+        and gate["inputs"].get(name) == digest == archive["inputs"].get(name)
+        for name, digest in report["inputs"].items()
+    ):
+        raise ValueError("Different citation baseline")
+    rows = {}
+    for pid, entry in sorted(notes.items()):
+        ref = report["records"][pid]
+        key = entry["receipt"]
+        if ref["action"] == "run_preflight" and key in ref["receipts"]:
+            source = archive
+        elif (
+            ref["action"] == "collect_pubmed"
+            and checked["records"][pid]["action"] == "inspect_source"
+            and checked["records"][pid]["page"] == key
+        ):
+            source = gate
+        else:
+            raise ValueError("Held or unverified citation")
+        row = source["records"][pid]
+        if (
+            row["holds"]
+            or not row["abstract_sha256"]
+            or key not in row["current"]
+            or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", key)
+        ):
+            raise ValueError("Missing or held abstract")
+        path = cache / "hits" / (key + ".json")
+        if sha(path) != source["current_sha256"][key]:
+            raise ValueError("Changed citation receipt")
+        (paper,) = [p for p in read(path)["items"] if p["pmid"] == pid]
+        if (
+            compare_doi(ref["dois"], paper.get("doi")) != "same"
+            or hashlib.sha256(paper["abstract"].encode()).hexdigest()
+            != row["abstract_sha256"]
+        ):
+            raise ValueError("Changed citation identity")
+        if not all(entry[field].strip() for field in ("basis", "limit", "next_step")):
+            raise ValueError("Missing citation decision")
+        result = dict(
+            entry,
+            abstract_sha256=row["abstract_sha256"],
+            pmc=paper.get("pmc_id") or None,
+            references=ref["references"],
+        )
+        if entry["state"] == "fulltext_review":
+            selection = {
+                "scope": "selected_methods_only",
+                "records": {
+                    pid: {
+                        "holds": [],
+                        "action": "inspect_source",
+                        "pmc": result["pmc"],
+                        "receipt": key,
+                    }
+                },
+            }
+            result.update(
+                M["trace_sources"](cache, selection, {pid: entry})["records"][pid]
+            )
+        elif (
+            entry["state"] not in ("abstract_screen", "retry_fulltext")
+            or "locations" in entry
+            or "xml_sha256" in entry
+        ):
+            raise ValueError("Unexpected full-text claim")
+        if entry["state"] == "retry_fulltext":
+            name = entry["failure_file"]
+            failure = cache / "review" / name
+            if (
+                not re.fullmatch(r"[A-Za-z0-9_-]+-" + pid + r"\.json", name)
+                or sha(failure) != entry["failure_sha256"]
+            ):
+                raise ValueError("Changed retrieval record")
+            response = read(failure)
+            ids = response["identifiers"]
+            if (
+                ids["pmid"] != pid
+                or ids["pmcid"] != result["pmc"]
+                or response["fulltext_available"] is not False
+                or response["content"]
+            ):
+                raise ValueError("Wrong retrieval or text now available")
+        rows[pid] = result
+    return {
+        "scope": "citation_screen_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": gate["through"],
+        "records": rows,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("cache", "sweep", "review", "selection"):
@@ -208,7 +306,17 @@ if __name__ == "__main__":
     parser.add_argument("--pages", type=Path)
     parser.add_argument("--receipts", type=Path)
     parser.add_argument("--preflight", type=Path)
+    parser.add_argument("--review-plan", type=Path)
+    parser.add_argument("--archive-preflight", type=Path)
     args = parser.parse_args()
+    if (args.review_plan or args.archive_preflight) and not (
+        args.review_plan
+        and args.archive_preflight
+        and args.preflight
+        and args.receipts
+        and args.pages
+    ):
+        parser.error("Citation review requires both preflights and reconciled pages")
     result = queue(args.cache, args.sweep, args.review, args.selection, args.additional)
     if args.prefix:
         if args.pages or args.receipts or args.preflight:
@@ -217,9 +325,22 @@ if __name__ == "__main__":
     elif args.receipts or args.preflight:
         if not (args.pages and args.receipts and args.preflight):
             parser.error("Expected pages, receipts and preflight")
+        report = result
         result = reconcile(
             args.cache, result, read(args.pages), args.receipts, read(args.preflight)
         )
+        if args.review_plan:
+            replay = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))[
+                "replay"
+            ]
+            result = screen(
+                args.cache,
+                report,
+                result,
+                replay(args.cache, args.preflight),
+                replay(args.cache, args.archive_preflight),
+                read(args.review_plan),
+            )
     elif args.pages:
         result = M["capture_plan"](result, read(args.pages))
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[從引文追到原表](docs/atc3.md#t47)。每日一次的醋酸鋅組，摘要和表二的示蹤測量不同，兩者並列待核。
+
 [查核原表的反應率](docs/atc3.md#t46b)。查 `nifuroxazide` 與 `mesalamine`，可見反應率 P 值待核，另列緩解率與量表分數。
 
 [依題名安排查讀順序](docs/atc3.md#t45)。例如 nicergoline 與另兩種藥合列 21 人，不能將整組藥效歸給單一成分。

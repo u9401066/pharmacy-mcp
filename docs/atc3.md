@@ -3915,3 +3915,21 @@ PYTHONPATH=src python scripts/atc3_response_audit.py .cache/atc3 "$d/t45-preflig
 ```
 
 [固定分母](architecture/atc3/progress-114-t46b.json)的至少一個夥伴從 34 至 332 席，至少三個從 10 至 313 席（68.19%），與 t42b 相同。成分名 292/436、另核產品欄位一致 201 席、高風險補充 10/10。距 414 席差 101 席。[146 席待辦](architecture/atc3/triage-114-t46b.json)含十席差一、九席差二及 127 席差三。下一輪用 [t46b 收件](architecture/atc3/sweep-114-t46b.json)接續。[兩個新增閱讀方向](architecture/atc3/reading-changes-t46b.json)均已於 t45 查讀 29535527。
+
+## t47
+
+[三篇文獻的四筆引文](architecture/atc3/t47-citations.json)各有明確 PMID 和 DOI。兩篇重用先前收件，兩篇新增，[四筆處置](architecture/atc3/t47-screen.json)各自核對摘要、版本與來源。下批收件須加入 [t47-receipts](architecture/atc3/t47-receipts.json)。本批為查讀，保留 t46b 圖譜和 313/459。
+
+- [36038585，表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC9424214/) 40 人隨機，38 人完成，37 人分析。四週後口服銅-64，13 小時肝內活度占給入量，醋酸鋅 150 mg 每日一次組在摘要為 17.4 ± 7.5%，表二為 17.8 ± 10.3%。前者亦為葡萄糖酸鋅 50 mg 每日三次組的數字，待確認是否誤植。不能把百分比和標準攝取值混用，亦不外推到台灣特定水合物。
+- [27710241](https://pubmed.ncbi.nlm.nih.gov/27710241/) 三臂試驗 76 人，24 個月身高增加依芳香化酶抑制劑、GH、合用分別為 14.0、17.1、18.9 cm。接近終身高時的標準差分數另有 71 人，P＝0.06。XML 回傳 500，備援僅取得書目。摘要未按抑制劑拆分身高變化，不分配給兩個藥對。
+- [29568940](https://pubmed.ncbi.nlm.nih.gov/29568940/) 是小鼠研究。[27519492](https://pubmed.ncbi.nlm.nih.gov/27519492/) 比較 nicergoline 與安慰劑，各 54 人。兩者均不能補出特定膽鹼酯酶抑制劑的合用效果。
+
+以原收件重播。檢索頁、DOI、出版警示、全文指紋或失敗收件不符即停。後續若取得原文，另建新收件，保留首次失敗紀錄。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_citation_queue.py .cache/atc3 "$d/sweep-114-t46b.json" \
+  "$d/t47-sources.json" "$d/t47-refs.json" --pages "$d/t47-selection.json" \
+  --receipts "$d/t47-receipts.json" --preflight "$d/t47-receipts-preflight.json" \
+  --archive-preflight "$d/t47-archive-preflight.json" --review-plan "$d/t47-notes.json"
+```

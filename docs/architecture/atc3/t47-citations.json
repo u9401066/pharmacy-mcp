@@ -1,0 +1,96 @@
+{
+  "scope": "citation_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "sweep-114-t46b.json": "b0fb61e83026279195f36b1fa85d29f5c8139620428c146f8f840d8c73397138",
+    "t47-sources.json": "1593d3ae3c172d3f94aad4e9d0395c6d6d742fb0e51c1ea56ef0fa8823021aaf",
+    "t47-refs.json": "c48f11169ff53a4fd364d2ee68899dcf3f6d18854fb9cf4c28ef0e0c6dbed5e7"
+  },
+  "references": {
+    "33042202/13": {
+      "pmids": [
+        "27710241"
+      ],
+      "dois": [
+        "10.1210/jc.2016-2891"
+      ],
+      "state": "check_receipts"
+    },
+    "38088886/15": {
+      "pmids": [
+        "36038585"
+      ],
+      "dois": [
+        "10.1038/s41598-022-18872-8"
+      ],
+      "state": "check_receipts"
+    },
+    "36012898/13": {
+      "pmids": [
+        "29568940"
+      ],
+      "dois": [
+        "10.3892/mmr.2018.8786"
+      ],
+      "state": "check_receipts"
+    },
+    "36012898/14": {
+      "pmids": [
+        "27519492"
+      ],
+      "dois": [
+        "10.2165/00044011-199713060-00003"
+      ],
+      "state": "check_receipts"
+    }
+  },
+  "records": {
+    "27519492": {
+      "references": [
+        "36012898/14"
+      ],
+      "dois": [
+        "10.2165/00044011-199713060-00003"
+      ],
+      "receipts": {
+        "s98-nic": "10.2165/00044011-199713060-00003",
+        "t19-nicp": "10.2165/00044011-199713060-00003"
+      },
+      "action": "run_preflight"
+    },
+    "27710241": {
+      "references": [
+        "33042202/13"
+      ],
+      "dois": [
+        "10.1210/jc.2016-2891"
+      ],
+      "receipts": {},
+      "action": "collect_pubmed"
+    },
+    "29568940": {
+      "references": [
+        "36012898/13"
+      ],
+      "dois": [
+        "10.3892/mmr.2018.8786"
+      ],
+      "receipts": {},
+      "action": "collect_pubmed"
+    },
+    "36038585": {
+      "references": [
+        "38088886/15"
+      ],
+      "dois": [
+        "10.1038/s41598-022-18872-8"
+      ],
+      "receipts": {
+        "s90-zn-3": "10.1038/s41598-022-18872-8",
+        "t09-zinc2": "10.1038/s41598-022-18872-8"
+      },
+      "action": "run_preflight"
+    }
+  }
+}

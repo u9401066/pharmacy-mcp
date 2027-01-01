@@ -1,0 +1,47 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t46b",
+  "inputs": {
+    "sweep-114-t46b.json": "b0fb61e83026279195f36b1fa85d29f5c8139620428c146f8f840d8c73397138",
+    "t46b-status.json": "fd6fc9a6a5d98d4d7d10e7a96dc71a378760efeae84db04de146f9027d81cb26",
+    "t47-receipts.json": "49f12d889d27d99b33dd5db5697d3ace25ef5483c9155310b8ae317e0296537b"
+  },
+  "current_sha256": {
+    "t47-ref-1": "d5efab3daa8f2dbc8e228a6a3f8eacfc0cea4e75f96815b5abe5546427ce595c"
+  },
+  "counts": {
+    "new_searches": 1,
+    "historical_searches": 3636,
+    "historical_pages_read": 0,
+    "pmids": 2,
+    "repeated": 0
+  },
+  "actions": {
+    "check_species": 1,
+    "inspect_control_and_endpoint": 1
+  },
+  "records": {
+    "27710241": {
+      "current": [
+        "t47-ref-1"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e6839dbf07bd4f5652b9123bc3a855b229edb38785243c1d7518d212c6ae9b43"
+    },
+    "29568940": {
+      "current": [
+        "t47-ref-1"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0ec491b12f10f3d58ffe29101e478a485d0f42751870857abe00b410c364ae8"
+    }
+  }
+}

@@ -97,3 +97,63 @@ def test_t34_replay_distinct_sources_bibliography_and_pubmed_results():
         gate["current_sha256"]["t34-ref-1"] = "changed"
         with pytest.raises(ValueError, match="Unexpected"):
             M["reconcile"](cache, report, selection, receipts, gate)
+
+
+def test_t47_citation_review_binds_both_generations_and_preserves_disagreement():
+    report = read(D / "t47-citations.json")
+    derived = read(D / "t47-sources.json")
+    origins = {
+        pid: row["review"]
+        for pid, row in read(D / "t45-screen.json")["records"].items()
+        if "review" in row
+    }
+    assert (
+        derived["records"] == origins | read(D / "t46-archive-sources.json")["records"]
+    )
+    for name, digest in report["inputs"].items():
+        assert M["sha"](D / name) == digest
+    checked = read(D / "t47-checked.json")
+    gate = read(D / "t47-receipts-preflight.json")
+    archive = read(D / "t47-archive-preflight.json")
+    notes = read(D / "t47-notes.json")
+    screen = read(D / "t47-screen.json")
+    assert set(screen["records"]) == set(report["records"]) == set(notes)
+    assert not screen["credit"] and not screen["clinical_transfer"]
+    assert screen["records"]["27710241"]["state"] == "retry_fulltext"
+    zinc = screen["records"]["36038585"]
+    assert zinc["discrepancy"]["state"] == "unresolved"
+    assert zinc["discrepancy"]["abstract"]["mean"] == 17.4
+    assert zinc["discrepancy"]["Table 2[6]"]["mean"] == 17.8
+    assert "Table 2[6]" in zinc["text_sha256"]
+    for bad, reason in [
+        ({}, "Incomplete"),
+        (notes | {"27519492": notes["29568940"]}, "unverified"),
+    ]:
+        with pytest.raises(ValueError, match=reason):
+            M["screen"](Path("."), report, checked, gate, archive, bad)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["queue"](
+                cache,
+                D / "sweep-114-t46b.json",
+                D / "t47-sources.json",
+                D / "t47-refs.json",
+                [],
+            )
+            == report
+        )
+        assert (
+            M["reconcile"](
+                cache,
+                report,
+                read(D / "t47-selection.json"),
+                D / "t47-receipts.json",
+                gate,
+            )
+            == checked
+        )
+        assert M["screen"](cache, report, checked, gate, archive, notes) == screen
+        notes["27710241"]["failure_sha256"] = "0" * 64
+        with pytest.raises(ValueError, match="retrieval record"):
+            M["screen"](cache, report, checked, gate, archive, notes)

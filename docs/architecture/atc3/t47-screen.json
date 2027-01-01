@@ -1,0 +1,108 @@
+{
+  "scope": "citation_screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t46b",
+  "records": {
+    "27519492": {
+      "receipt": "t19-nicp",
+      "state": "abstract_screen",
+      "basis": "108 人隨機，nicergoline 及安慰劑各 54 人，十二個月。",
+      "limit": "未提供具名膽鹼酯酶抑制劑合用比較。",
+      "next_step": "查既有用藥與分層，不能替代 36012898 的混合組。",
+      "abstract_sha256": "e218fa15719859a675a005429429ea0c3b1a34f4ad3fb269d416618da4d4e93e",
+      "pmc": null,
+      "references": [
+        "36012898/14"
+      ]
+    },
+    "27710241": {
+      "receipt": "t47-ref-1",
+      "state": "retry_fulltext",
+      "failure_file": "t47-full-27710241.json",
+      "failure_sha256": "06c2f897b6d774b85915958d2d42a38287bd51f54464736390d6b8c895fc0baf",
+      "basis": "76 人三臂試驗，24 個月身高增加依芳香化酶抑制劑、GH、合用順序為 14.0、17.1、18.9 cm。近終身高標準差分數分析 71 人，P=0.06。",
+      "limit": "摘要身高按類別彙總。XML 服務回傳 500，get_fulltext 回傳 partial，無內文。",
+      "next_step": "核原表或補充資料中 anastrozole 與 letrozole 各自的 GH 分層、製劑和追蹤。不能把類別身高變化分給兩種藥。",
+      "abstract_sha256": "e6839dbf07bd4f5652b9123bc3a855b229edb38785243c1d7518d212c6ae9b43",
+      "pmc": "PMC5155684",
+      "references": [
+        "33042202/13"
+      ]
+    },
+    "29568940": {
+      "receipt": "t47-ref-1",
+      "state": "abstract_screen",
+      "basis": "Nicergoline 小鼠認知模型。",
+      "limit": "非人體藥對。",
+      "next_step": "查同等比較的人體研究，不以動物機制計入。",
+      "abstract_sha256": "d0ec491b12f10f3d58ffe29101e478a485d0f42751870857abe00b410c364ae8",
+      "pmc": null,
+      "references": [
+        "36012898/13"
+      ]
+    },
+    "36038585": {
+      "receipt": "t09-zinc2",
+      "state": "fulltext_review",
+      "xml_sha256": "415c8a3a68fcff88800c66dcdea527590074b6e71ebeaa98a428821de7aa5ac7",
+      "locations": {
+        "body": [
+          7,
+          21,
+          22,
+          24,
+          26,
+          46,
+          56,
+          67
+        ],
+        "Table 2": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "basis": "40 人隨機，38 人完成，37 人分析。四週後口服氯化銅-64，以 13 小時肝影像比較。醋酸鋅 50 mg 每日三次組肝內示蹤活度占給入量由 26.9% 至 13.3%。",
+      "limit": "醋酸鋅 150 mg 每日一次組的治療後百分比在摘要與表二有差異。摘要數字與葡萄糖酸鋅 50 mg 每日三次組相同。口服示蹤結果不能代替治療成效。",
+      "next_step": "核對更正、依從性、各組人數及原始數據。勿自動指定台灣二水合物。",
+      "discrepancy": {
+        "arm": "zinc acetate 150 mg once daily",
+        "endpoint": "post-treatment hepatic percent of administered copper-64",
+        "abstract": {
+          "mean": 17.4,
+          "sd": 7.5
+        },
+        "Table 2[6]": {
+          "mean": 17.8,
+          "sd": 10.3
+        },
+        "state": "unresolved"
+      },
+      "abstract_sha256": "18063d6ef446031a718f93bfcf94b59813cd28543ca11dd6ee523a9d65731850",
+      "pmc": "PMC9424214",
+      "references": [
+        "38088886/15"
+      ],
+      "text_sha256": {
+        "body[7]": "5a0ca2a41dc21172b27f4eddb1cc1dabefc331f559dcd619de697a2db7b815cd",
+        "body[21]": "2ef7031722752b04c3cfdde6518b50cec5f118a2a5e04c2b084b1e29dd40de03",
+        "body[22]": "e638d4833d827959ad111ff9a57e409230342f692fbe948b2da254535425d0c5",
+        "body[24]": "b036e8a9e75017372c884cab36095615316546c3f953c8017c71ed3a9f932b94",
+        "body[26]": "e0d33de48ef9d0108e69f90ab1bd2fbd09c81bba0752ff5eea8ce4b7c046b1fa",
+        "body[46]": "beb9f26cff468699897ce3352e53c58f27a55b3fbbf2346c2922ed217ac87953",
+        "body[56]": "a6a636f089f14edb1366154e35943b9b1db8cc3182fcbb093727eb7a306e81b9",
+        "body[67]": "bdcd19ececfaef8f0d58c5af377c4330b3889b0c809e135ad444418cbfae68bb",
+        "Table 2[1]": "e9d559e27a6912d6ffe75df717db1447461351bedbd1b134ee418ab624fc4aa9",
+        "Table 2[2]": "12e782f8c2774ca2b4169be72116177177db4ce0260d101424e3cd9d8235f7f8",
+        "Table 2[3]": "43431d8ab0816789a9839495447c90811be38bf7ef79e108c8433f00ac612bc9",
+        "Table 2[4]": "1e0e41473520b75cc99ed749d63b4eb9f1eaae7b76df8486c9a49743853a15d8",
+        "Table 2[5]": "02cd7c671f63f24f689813e785b6a40a5c291e15fb2faa8c4dbfba0982d6f31b",
+        "Table 2[6]": "e77159a38b0f5e7f823c6a86a963a4d1a87a61db9b7479fde0192736253be38c"
+      }
+    }
+  }
+}
