@@ -1,0 +1,636 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s39b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s39-pge-beta": {
+      "query": "(prostaglandin-E2[tiab] OR PGE2[tiab]) AND (bronchoconstriction[tiab] OR bronchodilation[tiab] OR bronchodilatation[tiab] OR airway-calibre[tiab] OR airway-conductance[tiab]) AND (salbutamol[tiab] OR propranolol[tiab] OR metoprolol[tiab] OR terbutaline[tiab] OR formoterol[tiab] OR albuterol[tiab] OR atropine[tiab] OR ipratropium[tiab] OR indomethacin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "31207273",
+        "32233794",
+        "26405144",
+        "22244823",
+        "7551365",
+        "8019768",
+        "8564099",
+        "7332739",
+        "7135277",
+        "7921430",
+        "24862376",
+        "20805374",
+        "1546834",
+        "22561952",
+        "124195",
+        "1126133",
+        "1091185",
+        "6952281",
+        "31747297",
+        "3415708",
+        "793362",
+        "3088677",
+        "6221430"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "s39-pge-skin": {
+      "query": "(prostaglandin-E2[tiab] OR prostaglandin-E-2[tiab] OR dinoprostone[tiab]) AND (intradermal[tiab] OR iontophoresis[tiab] OR intradermally[tiab]) AND (pretreatment[tiab] OR histamine[tiab] OR bradykinin[tiab] OR capsaicin[tiab] OR hyperalgesia[tiab] OR itch[tiab] OR pain[tiab] OR threshold[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "37118005",
+        "3165599",
+        "12077577",
+        "11121135",
+        "12611975",
+        "32247859",
+        "23909846",
+        "17337250",
+        "1753283",
+        "15195118",
+        "925375",
+        "8509657",
+        "2449904",
+        "17970723",
+        "29031391",
+        "3907363",
+        "6296236",
+        "24201043",
+        "1707048",
+        "2471719",
+        "1141712",
+        "1252671",
+        "3228178",
+        "74166"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "s39-pge-inhaled": {
+      "query": "(prostaglandin-E2[tiab] OR prostaglandin-E-2[tiab] OR dinoprostone[tiab]) AND (methacholine[tiab] OR histamine[tiab] OR adenosine-monophosphate[tiab] OR metabisulphite[tiab] OR metabisulfite[tiab] OR bradykinin[tiab] OR propranolol[tiab] OR allergen-induced[tiab] OR mannitol[tiab] OR aspirin[tiab]) AND (inhaled[tiab] OR inhalation[tiab] OR inhaling[tiab] OR bronchoconstriction[tiab] OR bronchial-challenge[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 35,
+      "pmids": [
+        "30446997",
+        "24085850",
+        "25962903",
+        "23978642",
+        "4686554",
+        "1481179",
+        "8564100",
+        "9872814",
+        "1948791",
+        "25123806",
+        "3036460",
+        "7332739",
+        "7135277",
+        "25329458",
+        "32199913",
+        "31207273",
+        "6753224",
+        "24461582",
+        "32938990",
+        "27657515",
+        "15496426",
+        "40100736",
+        "18569228",
+        "2751160",
+        "1126133",
+        "22418066",
+        "8019768",
+        "37236766",
+        "2643903",
+        "22561952",
+        "12428688",
+        "8317820",
+        "27197430",
+        "16113047",
+        "15947280"
+      ],
+      "total": 44,
+      "warnings": []
+    },
+    "s39-pge-lys": {
+      "query": "(prostaglandin-E2[tiab] OR PGE2[tiab]) AND (lysine-acetylsalicylate[tiab] OR lysine-aspirin[tiab]) AND (pretreatment[tiab] OR inhaled[tiab] OR challenge[tiab] OR bronchoconstriction[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "26342029",
+        "8970343",
+        "8564100",
+        "8564099",
+        "24085850",
+        "9466979",
+        "23889565",
+        "10232440",
+        "8143059"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s39-leva-hyp": {
+      "query": "(levamisole[tiab]) AND (delayed-hypersensitivity[tiab] OR skin-test[tiab] OR skin-reactivity[tiab] OR cutaneous-response[tiab] OR tuberculin[tiab] OR dinitrochlorobenzene[tiab]) AND (placebo[tiab] OR double-blind[tiab] OR controlled[tiab] OR randomized[tiab] OR response-rate[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 36,
+      "pmids": [
+        "7046908",
+        "12072104",
+        "6961952",
+        "365325",
+        "6423870",
+        "364409",
+        "18518938",
+        "12704877",
+        "7051958",
+        "6256510",
+        "347106",
+        "73313",
+        "379936",
+        "6350136",
+        "356739",
+        "7026018",
+        "380804",
+        "6985836",
+        "114127"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s39-leva-antigen": {
+      "query": "(levamisole[tiab]) AND (antibody-response[tiab] OR antibody-titer*[tiab] OR antibody-titre*[tiab] OR seroconversion[tiab] OR immunization[tiab]) AND (influenza[tiab] OR tetanus[tiab] OR vaccine[tiab] OR vaccination[tiab] OR antigen[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "12072104",
+        "24341659",
+        "3525317",
+        "9722198",
+        "21876312",
+        "7728305",
+        "28732435",
+        "212971",
+        "41348128",
+        "16708498",
+        "7173500",
+        "863523",
+        "215531"
+      ],
+      "total": 13,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7135277": {
+      "pmid": "7135277",
+      "title": "Interactions between response to inhaled prostaglandin E2 and chronic beta-adrenergic agonist treatment.",
+      "year": "1982",
+      "doi": "10.1136/thx.37.6.430",
+      "abstract_sha256": "d4b45b6e82303e9afe7bc2091b3756570be5aa6a516d2a364c0b38aec4c3d8cf",
+      "pmcid": "PMC459336"
+    },
+    "925375": {
+      "pmid": "925375",
+      "title": "Potentiation of itch and flare responses in human skin by prostaglandins E2 and H2 and a prostaglandin endoperoxide analog.",
+      "year": "1977",
+      "doi": "10.1111/1523-1747.ep12687966",
+      "abstract_sha256": "1c15f7688a49c6ac9207ef22073d9196e9296618b463519a655cfdda6386230c"
+    },
+    "6753224": {
+      "pmid": "6753224",
+      "title": "Time-dependent effect of prostaglandin E2 inhalation on airway responses to bronchoconstrictor agents in normal subjects.",
+      "year": "1982",
+      "doi": "10.1136/thx.37.6.438",
+      "abstract_sha256": "8d55a56a2135e32d457a3d080d933d4c900c7ecf594d239420364450957e71c1",
+      "pmcid": "PMC459337"
+    },
+    "9872814": {
+      "pmid": "9872814",
+      "title": "Protective effects of inhaled PGE2 on allergen-induced airway responses and airway inflammation.",
+      "year": "1999",
+      "doi": "10.1164/ajrccm.159.1.9804030",
+      "abstract_sha256": "3421dc8e7b915eb3ceb60b1e58f2fcb1e4508c9176169cd8f7e3cb5357de40e4"
+    },
+    "8564099": {
+      "pmid": "8564099",
+      "title": "Protective and bronchodilator effects of prostaglandin E and salbutamol in aspirin-induced asthma.",
+      "year": "1996",
+      "doi": "10.1164/ajrccm.153.2.8564099",
+      "abstract_sha256": "b61913c986508171c37724ba72387d6b9bfa6423b3430d595558575ec7a19bed"
+    },
+    "7051958": {
+      "pmid": "7051958",
+      "title": "Levamisole: a double blind immunological study.",
+      "year": "1982",
+      "doi": null,
+      "abstract_sha256": "7e5b58a1807b3076b128da4c7025408ddb1d32aa611a40d5463527572c665450"
+    },
+    "28732435": {
+      "pmid": "28732435",
+      "title": "The Effect of Oral Levamisole Co-administration on the Level of Immune Response to Hepatitis B Vaccine in Healthy Individuals: A Randomized Clinical Trial.",
+      "year": "2017",
+      "doi": null,
+      "abstract_sha256": "08d9b2e4b1e656b959d950b0554210463df4f326eeb78ff78939432b0a8cd8a8"
+    },
+    "21876312": {
+      "pmid": "21876312",
+      "title": "Effect of adding levamisole on seroconversion response to hepatitis B virus vaccination in hemodialysis patients: a single-center experience.",
+      "year": "2011",
+      "doi": null,
+      "abstract_sha256": "485ba62e7b9d6f7085f863c5e4b7ecd8063dc26e0a2e45e099c6706e898245e4"
+    },
+    "12072104": {
+      "pmid": "12072104",
+      "title": "Levamisole treatment enhances protective antibody response to hepatitis B vaccination in hemodialysis patients.",
+      "year": "2002",
+      "doi": "10.1046/j.1525-1594.2002.06928.x",
+      "abstract_sha256": "9a57c10e269083cce9667310dab98ee65f7d2ca8c75eb69d00654198f5df94ba"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "dinoprostone",
+        "propranolol"
+      ],
+      "searches": [
+        "s39-pge-beta"
+      ],
+      "findings": [
+        {
+          "pmid": "7135277",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "acute propranolol before inhaled PGE2",
+          "direction": "reported",
+          "observation": "同篇另一項比較中，口服 propranolol 80 mg 後 1.5 小時對 PGE2 引起的支氣管擴張未觀察到影響。未解答長期使用或其他 β 阻斷劑。",
+          "pathways": [],
+          "measurements": {
+            "propranolol_mg": 80.0,
+            "interval_h": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "histamine"
+      ],
+      "searches": [
+        "s39-pge-skin"
+      ],
+      "findings": [
+        {
+          "pmid": "925375",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "intradermal histamine itch duration and flare area with PGE2",
+          "direction": "increased",
+          "observation": "志願者皮內比較，作者報告 PGE2 與 histamine 合用的搔癢時長與紅暈面積超出單純相加的預期。未列該組人數及效應量。皮膚與支氣管終點分開。",
+          "pathways": []
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "不同時點及背景反應不一致。",
+        "next_step": "追各組基線與逐時 PD20，分開過敏原激發與單獨刺激。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "6753224": "健康者在擴張期後反應增強。",
+          "9872814": "氣喘患者過敏原激發後 24 小時的反應受抑。"
+        },
+        "variables": [
+          "population",
+          "challenge_timing",
+          "allergen_background"
+        ],
+        "uncertainty": "PMID 1948791 立即比較未顯著。激發順序不同，不能推論單向拮抗。"
+      },
+      "pair": [
+        "dinoprostone",
+        "methacholine"
+      ],
+      "searches": [
+        "s39-pge-inhaled"
+      ],
+      "findings": [
+        {
+          "pmid": "6753224",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "methacholine responsiveness after the PGE2 bronchodilator phase",
+          "direction": "increased",
+          "observation": "健康者在吸入 PGE2 的支氣管擴張期結束後不久接受 methacholine 激發，收縮反應增強。不能與氣喘患者立即激發的 PD20 合併。",
+          "pathways": []
+        },
+        {
+          "pmid": "9872814",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "allergen-induced methacholine hyperresponsiveness at 24 hours",
+          "direction": "decreased",
+          "observation": "8 位輕度氣喘雙盲隨機交叉研究，吸入 PGE2 或安慰劑後進行過敏原激發。24 小時後評估 methacholine，過敏原引起的反應性增強減弱（P=0.03）。未分離過敏原背景。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "hours": 24.0,
+            "p": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "敘述與閾值方向待查。",
+        "next_step": "取得第一階段原表、劑量定義及變化計算基準。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "8564099": "摘要的反應減弱與 PD20 降低難以相互解釋。"
+        },
+        "variables": [
+          "endpoint_direction",
+          "threshold_dose"
+        ],
+        "uncertainty": "另篇 PMID 8564100 觀察 FEV1 與尿 LTE4，不能校正此篇數值。"
+      },
+      "pair": [
+        "dinoprostone",
+        "lysine acetylsalicylate"
+      ],
+      "searches": [
+        "s39-pge-lys"
+      ],
+      "findings": [
+        {
+          "pmid": "8564099",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "direction of lysine aspirin PD20 after PGE2 pretreatment",
+          "direction": "undetermined",
+          "observation": "11 位 aspirin 誘發氣喘患者，作者報告其中 10 位反應減弱，卻描述 PGE2 後引起 FEV1 下降 20% 的平均激發劑量降低（P=0.04）。未取得原表，不自行反轉方向。salbutamol 是另一前處理臂。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "attenuated": 10.0,
+            "p": 0.04
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "dinitrochlorobenzene",
+        "levamisole"
+      ],
+      "searches": [
+        "s39-leva-hyp"
+      ],
+      "findings": [
+        {
+          "pmid": "7051958",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "DNCB skin response during six months of follow-up",
+          "direction": "reported",
+          "observation": "癌症患者隨機雙盲試驗，四週治療後追蹤六個月。包含 DNCB 的免疫指標未見變化。安慰劑皮膚測試亦有變動，未列 DNCB 單獨效應量。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 4.0,
+            "months": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "抗體濃度與達標比例不能直接合併。",
+        "next_step": "取各組分母、分析時間及抗體濃度表，區分既往未反應者與初次接種。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "28732435": "健康家屬一個月後抗體濃度較高。",
+          "21876312": "透析患者立即結果與兩月、四月不同。",
+          "12072104": "常規接種與再次接種母群不同。"
+        },
+        "variables": [
+          "population",
+          "prior_response",
+          "titer_threshold",
+          "analysis_time"
+        ],
+        "uncertainty": "另篇 PMID 18518938 透析研究一月反應率未見顯著差異。"
+      },
+      "pair": [
+        "hepatitis b vaccine",
+        "levamisole"
+      ],
+      "searches": [
+        "s39-leva-antigen"
+      ],
+      "findings": [
+        {
+          "pmid": "28732435",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "anti-HBs concentration one month after vaccination in healthy contacts",
+          "direction": "increased",
+          "observation": "慢性 B 型肝炎患者的健康家屬參加隨機試驗，最後一劑後一個月，levamisole 組 98 人 anti-HBs 濃度高於安慰劑組 119 人（P < 0.001）。抗體濃度不同於按閾值計算的反應率。",
+          "pathways": [],
+          "measurements": {
+            "treated": 98.0,
+            "control": 119.0,
+            "months": 1.0
+          }
+        },
+        {
+          "pmid": "21876312",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "anti-HBV antibody level immediately and at months 2 and 4 in hemodialysis",
+          "direction": "mixed",
+          "observation": "36 位血液透析患者，最後一劑後立即評估時作者稱抗體較低（P=0.04），兩月及四月未見顯著差異。摘要在抗體濃度與反應百分比間切換，不能用百分比還原濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 36.0,
+            "immediate_p": 0.04,
+            "m2_p": 0.12,
+            "m4_p": 0.08
+          }
+        },
+        {
+          "pmid": "12072104",
+          "design": "observational",
+          "relation": "different_regimen",
+          "endpoint": "anti-HBs responders in dialysis by prior vaccination status",
+          "direction": "increased",
+          "observation": "透析患者初次接種組，合用 levamisole 完成者 14/17，常規對照 55/96。既往未反應者另列 14/18 與 3/20。組別選入及失訪不同，不假設隨機平衡。",
+          "pathways": [],
+          "measurements": {
+            "first_response": 14.0,
+            "first_n": 17.0,
+            "control_response": 55.0,
+            "control_n": 96.0,
+            "repeat_response": 14.0,
+            "repeat_n": 18.0,
+            "repeat_control_response": 3.0,
+            "repeat_control_n": 20.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "dinoprostone",
+        "propranolol"
+      ],
+      "pmid": "7332739",
+      "endpoint": "specific airway conductance response to inhaled PGE2",
+      "locator": "abstract",
+      "source_sha256": "819f9f42e60a1456454776fc40cb71c7f830008605da5b25bf676a7c37da40e2",
+      "index_drug": "dinoprostone",
+      "measured_entity": "physiologic_response",
+      "population": "8 位健康受試者",
+      "limits": "限口服 propranolol 後吸入 PGE2。53% 是 PGE2 反應，不能當作組間效應。"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "salbutamol"
+      ],
+      "pmid": "7135277",
+      "endpoint": "airway response to PGE2 after repeated inhaled salbutamol",
+      "locator": "abstract",
+      "source_sha256": "d4b45b6e82303e9afe7bc2091b3756570be5aa6a516d2a364c0b38aec4c3d8cf",
+      "index_drug": "dinoprostone",
+      "measured_entity": "physiologic_response",
+      "population": "健康者與輕度穩定氣喘患者",
+      "limits": "支氣管擴張依初始傳導度變化，未研究陰道錠。"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "histamine"
+      ],
+      "pmid": "6753224",
+      "endpoint": "histamine challenge during and after PGE2 bronchodilatation",
+      "locator": "abstract",
+      "source_sha256": "8d55a56a2135e32d457a3d080d933d4c900c7ecf594d239420364450957e71c1",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "健康者",
+      "limits": "依支氣管擴張時相有相反反應，不可合併皮膚研究。"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "methacholine"
+      ],
+      "pmid": "1948791",
+      "endpoint": "immediate methacholine PD20 after inhaled PGE2",
+      "locator": "abstract",
+      "source_sha256": "c9b8fd12b20aca3bc85cb858501f2625829473d7833c8e8f363a50dea4846019",
+      "index_drug": "methacholine",
+      "measured_entity": "physiologic_response",
+      "population": "9 位氣喘患者",
+      "limits": "限吸入後立即激發，不能轉用其他時點。"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "lysine acetylsalicylate"
+      ],
+      "pmid": "8564100",
+      "endpoint": "FEV1 and urinary LTE4 after lysine acetylsalicylate challenge",
+      "locator": "abstract",
+      "source_sha256": "cb56ae0a5bafff5247cb167f9470957cb94305483170846671f84b7de34c5210",
+      "index_drug": "lysine acetylsalicylate",
+      "measured_entity": "physiologic_response",
+      "population": "7 位 aspirin 敏感氣喘患者",
+      "limits": "限吸入激發試驗。尿 LTE4 未證實端點間因果。"
+    },
+    {
+      "pair": [
+        "levamisole",
+        "tetanus toxoid"
+      ],
+      "pmid": "24341659",
+      "endpoint": "tetanus antibody response to Td among hemodialysis patients",
+      "locator": "abstract",
+      "source_sha256": "c015fe689f7db1c8dd4d38aa9ec88c97de937194b2ffb86798d115ad040dec3e",
+      "index_drug": "tetanus toxoid",
+      "measured_entity": "physiologic_response",
+      "population": "40 位血液透析患者",
+      "limits": "限 Td 破傷風抗體，隨訪分析人數因組別及時點而異。"
+    },
+    {
+      "pair": [
+        "diphtheria toxoid",
+        "levamisole"
+      ],
+      "pmid": "863523",
+      "endpoint": "diphtheria-specific IgE and IgG after diphtheria-tetanus vaccine",
+      "locator": "abstract",
+      "source_sha256": "d76ed0fab5228ebb0b26add8598334b05c919dd8741ad42014642c335d998b6b",
+      "index_drug": "diphtheria toxoid",
+      "measured_entity": "physiologic_response",
+      "population": "70 歲以上健康者 15 人、匹配對照 15 人",
+      "limits": "限白喉破傷風疫苗的白喉抗原反應，不證明特定製劑。"
+    },
+    {
+      "pair": [
+        "dinitrochlorobenzene",
+        "levamisole"
+      ],
+      "pmid": "6985836",
+      "endpoint": "delayed cutaneous challenge conversion in previously nonreactive patients",
+      "locator": "abstract",
+      "source_sha256": "c1998839787d55986712a4ff450aa0dbf41bf24db65bf8722a80aa97272578bc",
+      "index_drug": "dinitrochlorobenzene",
+      "measured_entity": "physiologic_response",
+      "population": "100 位原未反應的癌症患者",
+      "limits": "DNCB 為研究用皮膚激發物，不推論臨床療效。"
+    },
+    {
+      "pair": [
+        "hepatitis b vaccine",
+        "levamisole"
+      ],
+      "pmid": "18518938",
+      "endpoint": "anti-HBs responder rate one month after third vaccination during hemodialysis",
+      "locator": "abstract",
+      "source_sha256": "3664f81d3dadeb00fdbd124e0499f3b4176fc6123727ac5f3b32f92acd116b2d",
+      "index_drug": "hepatitis b vaccine",
+      "measured_entity": "physiologic_response",
+      "population": "70 位血液透析患者",
+      "limits": "限第三次接種後一個月的反應率，不能推定健康受試者反應。"
+    },
+    {
+      "pair": [
+        "cocaine hydrochloride",
+        "pramipexole"
+      ],
+      "pmid": "26239766",
+      "endpoint": "subjective and cardiovascular responses in a parallel placebo-controlled trial",
+      "locator": "abstract",
+      "source_sha256": "c40c8b57fa396cd0282b9547a7f40128e35d7eb62e81e47989615694adbcf12f",
+      "index_drug": "cocaine hydrochloride",
+      "measured_entity": "physiologic_response",
+      "population": "有 cocaine 使用障礙者，隨機雙盲平行對照",
+      "limits": "研究用緩釋製劑不能與台灣持續性藥效錠視為同品項。正文交互項與事後比較分開。"
+    }
+  ]
+}

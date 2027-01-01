@@ -118,9 +118,10 @@ def verified_articles(receipt, cache):
     ):
         raise ValueError("Unknown receipt")
     path = cache / ("hits" if sdk else "pub") / (code + ".json")
-    if sha(path) != receipt["sha256"]:
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != receipt["sha256"]:
         raise ValueError("Changed PubMed capture")
-    items = read(path)["items" if sdk else "articles"]
+    items = json.loads(raw)["items" if sdk else "articles"]
     if [a["pmid"] for a in items] != receipt["pmids"]:
         raise ValueError("Changed PMID order")
     return items
@@ -374,6 +375,69 @@ def sweep(patch_path, cache, paths, *, split_reviewed=False, challenges=False):
     }
 
 
+def reading_changes(prior_path, current):
+    """Compare queue entries, never infer that a disappeared lead was resolved."""
+    raw = prior_path.read_bytes()
+    prior = json.loads(raw)
+    if (
+        prior.get("scope") != "reading_leads_only"
+        or current.get("scope") != "reading_leads_only"
+        or not prior.get("receipts")
+        or not prior["receipts"].items() <= current["receipts"].items()
+        or prior.get("include_challenges", False)
+        != current.get("include_challenges", False)
+        or ("previously_reviewed" in prior) != ("previously_reviewed" in current)
+        or prior["through"] == current["through"]
+    ):
+        raise ValueError("Incompatible reading queues or changed baseline receipt")
+
+    def flatten(queue):
+        arms = {}
+        seen = set()
+        for row in queue["candidates"]:
+            pid = row["pmid"]
+            if pid in seen or pid in queue["conflicts"] or not row["pairs"]:
+                raise ValueError("Ambiguous or quarantined reading candidate")
+            seen.add(pid)
+            for name, partners in row["pairs"].items():
+                for partner, kind in partners.items():
+                    arms[pid, name, partner] = kind
+        if len(seen) != queue["counts"]["candidate_pmids"]:
+            raise ValueError("Incomplete reading queue")
+        return arms
+
+    before, after = flatten(prior), flatten(current)
+    rows = []
+    for key in sorted(before.keys() | after.keys()):
+        old, new = before.get(key), after.get(key)
+        if old == new:
+            continue
+        pid, name, partner = key
+        rows.append(
+            {"pmid": pid, "name": name, "partner": partner, "before": old, "after": new}
+        )
+    return {
+        "scope": "reading_changes_only",
+        "prior_sha256": hashlib.sha256(raw).hexdigest(),
+        "from": prior["through"],
+        "through": current["through"],
+        "patch_sha256": current["patch_sha256"],
+        "sources_added": sorted(current["receipts"].keys() - prior["receipts"].keys()),
+        "new_conflicts": sorted(
+            current["conflicts"].keys() - prior["conflicts"].keys()
+        ),
+        "counts": {
+            "added": len(after.keys() - before.keys()),
+            "removed": len(before.keys() - after.keys()),
+            "reclassified": sum(
+                before[k] != after[k] for k in before.keys() & after.keys()
+            ),
+            "unchanged": len(before.keys() | after.keys()) - len(rows),
+        },
+        "changes": rows,
+    }
+
+
 def last_partner(prior_path, current_path, receipt_path, notes):
     """Trace every name one partner short at baseline, without scoring leads."""
     base = ROOT / "progress-114.json"
@@ -447,7 +511,25 @@ if __name__ == "__main__":
         action="store_true",
         help="Include same-sentence provocation and response leads in a sweep",
     )
+    parser.add_argument(
+        "--changes-from",
+        nargs=2,
+        type=Path,
+        metavar=("PRIOR_SWEEP", "CHANGES"),
+        help="Also emit a reading-only PMID, name and partner delta from a compatible sweep",
+    )
     args = parser.parse_args()
+    if args.changes_from:
+        previous, changes = args.changes_from
+        if (
+            not args.sweep
+            or changes.resolve() == args.output.resolve()
+            or changes.exists()
+            or args.output.exists()
+        ):
+            parser.error(
+                "--changes-from needs --sweep and separate unused output paths"
+            )
     if args.challenges and not args.sweep:
         parser.error("--challenges requires --sweep")
     if args.split_reviewed and not args.sweep:
@@ -471,6 +553,10 @@ if __name__ == "__main__":
         if args.sweep
         else queue(args.patch, args.cache)
     )
+    delta = reading_changes(previous, report) if args.changes_from else None
     with args.output.open("x", encoding="utf8") as stream:
         print(json.dumps(report, ensure_ascii=False, indent=2), file=stream)
+    if delta is not None:
+        with changes.open("x", encoding="utf8") as stream:
+            print(json.dumps(delta, ensure_ascii=False, indent=2), file=stream)
     print(report["counts"] if args.sweep else report["seats_by_action"])

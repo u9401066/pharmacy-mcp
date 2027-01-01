@@ -811,3 +811,88 @@ def test_s38_replay_keeps_candidates_separate_from_coverage():
             == sweep
         )
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_reading_changes_compare_arms_and_reject_drift(tmp_path):
+    previous = tmp_path / "earlier.json"
+    first = {
+        "scope": "reading_leads_only",
+        "through": "first",
+        "receipts": {"one": "digest"},
+        "conflicts": {},
+        "counts": {"candidate_pmids": 1},
+        "candidates": [
+            {
+                "pmid": "7",
+                "pairs": {
+                    "A": {
+                        "b": "read_title_pair",
+                        "c": "read_abstract_pair",
+                        "d": "read_title_pair",
+                    }
+                },
+            }
+        ],
+    }
+    previous.write_text(json.dumps(first))
+    now = first | {
+        "through": "next",
+        "patch_sha256": "nextsha",
+        "receipts": {"one": "digest", "two": "digest2"},
+        "candidates": [
+            {
+                "pmid": "7",
+                "pairs": {
+                    "A": {
+                        "b": "read_title_pair",
+                        "c": "read_title_pair",
+                        "e": "read_challenge_pair",
+                    }
+                },
+            }
+        ],
+    }
+    delta = M["reading_changes"](previous, now)
+    assert delta["counts"] == {
+        "added": 1,
+        "removed": 1,
+        "reclassified": 1,
+        "unchanged": 1,
+    }
+    assert [r["partner"] for r in delta["changes"]] == ["c", "d", "e"]
+    assert delta["scope"] == "reading_changes_only" and delta["sources_added"] == [
+        "two"
+    ]
+    for bad in [
+        {"receipts": {"one": "other"}},
+        {"conflicts": {"7": {}}},
+        {"include_challenges": True},
+        {"candidates": []},
+        {"previously_reviewed": []},
+        {"candidates": now["candidates"] * 2},
+    ]:
+        with pytest.raises(ValueError):
+            M["reading_changes"](previous, now | bad)
+
+
+def test_s39_previous_sweep_and_delta_replay():
+    patch = ROOT / "progress-114-s39b.json"
+    queue = M["read"](ROOT / "triage-114-s39b.json")
+    sweep = M["read"](ROOT / "sweep-114-s39b.json")
+    changes = M["read"](ROOT / "reading-changes-s39b.json")
+    assert M["reading_changes"](ROOT / "sweep-114-s38b.json", sweep) == changes
+    assert changes["sources_added"] == ["s39-receipts.json"]
+    pending = M["last_partner"](
+        ROOT / "progress-114-s38b.json",
+        patch,
+        ROOT / "s39-receipts.json",
+        M["read"](ROOT / "last-partner-s39b.json"),
+    )
+    assert len(pending) == 11 and "PRAMIPEXOLE" not in pending
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == queue

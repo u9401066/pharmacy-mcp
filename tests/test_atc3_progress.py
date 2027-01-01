@@ -206,6 +206,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s36", ("s36", "s36b"), 41, 15),
         ("s37", ("s37", "s37b"), 30, 4),
         ("s38", ("s38", "s38b"), 25, 11),
+        ("s39", ("s39", "s39b"), 40, 18),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1644,3 +1645,46 @@ def test_s38_specific_antigen_endpoints_and_trial_provenance():
                     for v in raw["classes"][0]["categories"][0]["measurements"]
                 ]
                 assert obs["n"] == [int(v["value"]) for v in raw["denoms"][0]["counts"]]
+
+
+def test_s39_does_not_score_historical_controls_or_disputed_comparisons():
+    patch = READ(ROOT / "progress-114-s39b.json")
+    pge = patch["evidence"]["DINOPROSTONE"]
+    assert pge["after"].keys() == {"histamine", "propranolol", "salbutamol"}
+    assert pge["held"].keys() == {"methacholine", "lysine acetylsalicylate"}
+    leva = patch["evidence"]["LEVAMISOLE"]
+    assert leva["after"].keys() == {
+        "diphtheria toxoid",
+        "tetanus toxoid",
+        "dinitrochlorobenzene",
+    }
+    assert leva["held"].keys() == {"hepatitis b vaccine"}
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 282, "at_least_3": 259}
+    source = READ(ROOT / "s39-access.json")
+    assert not source["clinical_transfer"] and source["label"]["scope"] == "name_only"
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            cache / "hits",
+            READ(ROOT / "s39-intake.json"),
+            READ(ROOT / "s39-receipts.json"),
+        ) == {
+            "ready": 40,
+            "excluded": 7,
+            "replaced": 7,
+            "zero_hits": 1,
+            "prior_pmids": 13,
+        }
+        label = source["label"]
+        assert M["sha"](cache / f"s39-{label['set_id']}.raw") == label["sha256"]
+        for request in [*source["requests"], source["pramipexole"]]:
+            batch = (
+                "s40"
+                if request["pmid"] in ("7198477", "2609140", "26239766")
+                else "s39"
+            )
+            assert (
+                M["sha"](cache / "review" / f"{batch}-full-{request['pmid']}.json")
+                == request["sha256"]
+            )

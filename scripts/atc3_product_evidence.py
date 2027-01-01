@@ -66,8 +66,9 @@ PREVIOUS = {
     "s36b": "s35b",
     "s37b": "s36b",
     "s38b": "s37b",
+    "s39b": "s38b",
 }
-LATEST = "s38b"
+LATEST = "s39b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -86,6 +87,7 @@ CAPTURE_DATES = {
     "s36b": "20270101",
     "s37b": "20270101",
     "s38b": "20270101",
+    "s39b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -123,7 +125,17 @@ def terms(text, partners):
 
 
 def reviewed_terms(permit, text, partners):
-    if (permit, hashlib.sha256(text.encode()).hexdigest()) != (
+    digest = hashlib.sha256(text.encode()).hexdigest()
+    if (permit, digest) == (
+        "衛署藥輸字第025258號",
+        "2ff0fecde774a0ef6a311bc9361272693160ed35f4651d716956d65970c80be9",
+    ):
+        return (
+            {"levodopa": ["左多巴"]}
+            if "levodopa" in partners and "左多巴" in text
+            else {}
+        )
+    if (permit, digest) != (
         "衛部藥輸字第026414號",
         "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf",
     ):
@@ -378,6 +390,7 @@ def changed_products(seats, studies, batch, replay):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s39b": "e4838700d12f50d9327d9258bbd92fbb7aa3bb2b696fff088cffbc5e191eb5f4",
     "s38b": "bc1236e5e9cf20f7d0ea69ea743f127cae88d6683d81f04dfeb789c3c04519c1",
     "s37b": "99e1959b5dd36727162e7a475419f4777f74af7ac269a0c4e73fd781dd7d2f3b",
     "s34b": "872501fcf40a29709d309dd74bcf3c6ec9f2c85c520af1a49675685ef2e6b64f",
@@ -1118,6 +1131,7 @@ def screen_routes(row, product_route, partners, screen):
         "膜衣錠": "oral",
         "糖衣錠": "oral",
         "持續性藥效膜衣錠": "oral",
+        "持續性藥效錠": "oral",
         "膠囊劑": "oral",
         "注射劑": "injection",
         "乾粉注射劑": "injection",

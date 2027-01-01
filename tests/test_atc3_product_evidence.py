@@ -2153,3 +2153,30 @@ def test_s38_antigen_route_is_not_the_immunomodulator_route():
     seat = notes["seats"]["J07A-1"]
     assert not seat["pairs"] and seat["route"] == "pending"
     assert seat["route_screen"]["studies"]["24448345"]["route"] == "unknown"
+
+
+def test_s39_skin_and_airway_data_do_not_transfer_to_registered_products():
+    _, index, review = M["locations"]("s39b")
+    ledger = M["read"](M["ROOT"] / "insert-retry-s39b.json")
+    assert ledger["attempts"].keys() == {"G02A-3", "P02C-2"}
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s39retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s39b") == ledger
+        assert M["capture"](Path(cache), "s39b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s39b")
+    case = ix["records"]["N04B-1"]
+    assert case["captures"][0]["reviewed_chinese"] == {"levodopa": ["左多巴"]}
+    assert not M["reviewed_terms"](case["permit"], "左多巴", ["levodopa"])
+    assert notes["seats"]["N04B-1"]["pairs"]["levodopa"]["status"] == "direction_only"
+    for key in ("G02A-3", "P02C-2"):
+        assert not ix["records"][key]["captures"]
+        assert notes["seats"][key]["route"] == "pending"
+    assert (
+        notes["seats"]["G02A-3"]["route_screen"]["studies"]["6753224"]["route"]
+        == "inhaled"
+    )
+    assert (
+        notes["seats"]["J07A-1"]["route_screen"]["studies"]["24341659"]["route"]
+        == "intramuscular"
+    )

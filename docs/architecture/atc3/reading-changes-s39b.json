@@ -1,0 +1,544 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "81abbcd99962f0f66d370130171fa96a99878eca8eea0f9d3eddc8d7deaddc43",
+  "from": "20270101-s38b",
+  "through": "20270101-s39b",
+  "patch_sha256": "fad2060b2ed4f88aae4e0924c4c1caaf1b90f2168eff75a76d873aa95cd9d12d",
+  "sources_added": [
+    "s39-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 11,
+    "removed": 64,
+    "reclassified": 0,
+    "unchanged": 1173
+  },
+  "changes": [
+    {
+      "pmid": "10983877",
+      "name": "LEVAMISOLE",
+      "partner": "finasteride",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "10983877",
+      "name": "LEVAMISOLE",
+      "partner": "progesterone",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "11009049",
+      "name": "INSULIN ASPART",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11009049",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "11261748",
+      "name": "PRAMIPEXOLE",
+      "partner": "cabergoline",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "12011296",
+      "name": "PRAMIPEXOLE",
+      "partner": "carbidopa",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "12415196",
+      "name": "LEVAMISOLE",
+      "partner": "leucovorin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "1350237",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "15015015",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "15324466",
+      "name": "LEVAMISOLE",
+      "partner": "albendazole",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "15324466",
+      "name": "LEVAMISOLE",
+      "partner": "ivermectin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "15375524",
+      "name": "LEVAMISOLE",
+      "partner": "fluorouracil",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "15375524",
+      "name": "LEVAMISOLE",
+      "partner": "leucovorin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16308837",
+      "name": "INSULIN ASPART",
+      "partner": "human insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16308837",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "18814193",
+      "name": "PRAMIPEXOLE",
+      "partner": "memantine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "18838500",
+      "name": "PRAMIPEXOLE",
+      "partner": "sulpiride",
+      "before": "read_challenge_pair",
+      "after": null
+    },
+    {
+      "pmid": "19220275",
+      "name": "PRAMIPEXOLE",
+      "partner": "bromocriptine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "20065126",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20110012",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20669320",
+      "name": "PRAMIPEXOLE",
+      "partner": "bromocriptine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "20669320",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21655992",
+      "name": "PRAMIPEXOLE",
+      "partner": "alprazolam",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21655992",
+      "name": "PRAMIPEXOLE",
+      "partner": "bromocriptine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21655992",
+      "name": "PRAMIPEXOLE",
+      "partner": "efavirenz",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21655992",
+      "name": "PRAMIPEXOLE",
+      "partner": "isotretinoin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21655992",
+      "name": "PRAMIPEXOLE",
+      "partner": "topiramate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "21966817",
+      "name": "DINOPROSTONE",
+      "partner": "isosorbide dinitrate",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "22001994",
+      "name": "PRAMIPEXOLE",
+      "partner": "carbidopa",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22001994",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22824349",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_challenge_pair",
+      "after": null
+    },
+    {
+      "pmid": "2300087",
+      "name": "LEVAMISOLE",
+      "partner": "fluorouracil",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "23611687",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "26325169",
+      "name": "TETRABENAZINE",
+      "partner": "dextromethorphan",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "26325169",
+      "name": "TETRABENAZINE",
+      "partner": "paroxetine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "26704029",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26782928",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27303087",
+      "name": "PRAMIPEXOLE",
+      "partner": "escitalopram",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "27408789",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "27796464",
+      "name": "PRAMIPEXOLE",
+      "partner": "cabergoline",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "27796464",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "30981954",
+      "name": "LEVAMISOLE",
+      "partner": "albendazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "30981954",
+      "name": "LEVAMISOLE",
+      "partner": "mebendazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "32040562",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "34314511",
+      "name": "UBIDECARENONE",
+      "partner": "diphtheria toxoid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "35538302",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "35538302",
+      "name": "PRAMIPEXOLE",
+      "partner": "insulin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "36350455",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "37600497",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "39930729",
+      "name": "INSULIN ASPART",
+      "partner": "insulin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "40659070",
+      "name": "PRAMIPEXOLE",
+      "partner": "amantadine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "41346381",
+      "name": "PRAMIPEXOLE",
+      "partner": "carbidopa",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "41401910",
+      "name": "PRAMIPEXOLE",
+      "partner": "carbidopa",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42336230",
+      "name": "PRAMIPEXOLE",
+      "partner": "bromocriptine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42336230",
+      "name": "PRAMIPEXOLE",
+      "partner": "cabergoline",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42336230",
+      "name": "PRAMIPEXOLE",
+      "partner": "carbidopa",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42336230",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42336230",
+      "name": "PRAMIPEXOLE",
+      "partner": "gabapentin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42336230",
+      "name": "PRAMIPEXOLE",
+      "partner": "pantoprazole",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "42693661",
+      "name": "PRAMIPEXOLE",
+      "partner": "amantadine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "625583",
+      "name": "LEVAMISOLE",
+      "partner": "epinephrine",
+      "before": "read_challenge_pair",
+      "after": null
+    },
+    {
+      "pmid": "721416",
+      "name": "LEVAMISOLE",
+      "partner": "warfarin",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "7707428",
+      "name": "LEVAMISOLE",
+      "partner": "fluorouracil",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "7743487",
+      "name": "LEVAMISOLE",
+      "partner": "leucovorin",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "7847642",
+      "name": "LEVAMISOLE",
+      "partner": "fluorouracil",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "7922973",
+      "name": "LEVAMISOLE",
+      "partner": "fluorouracil",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "7922973",
+      "name": "LEVAMISOLE",
+      "partner": "leucovorin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "8246027",
+      "name": "LEVAMISOLE",
+      "partner": "fluorouracil",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "8665547",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "9208359",
+      "name": "PRAMIPEXOLE",
+      "partner": "dopamine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "9454357",
+      "name": "LEVAMISOLE",
+      "partner": "leucovorin",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "9579845",
+      "name": "LEVAMISOLE",
+      "partner": "fluorouracil",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9579845",
+      "name": "LEVAMISOLE",
+      "partner": "leucovorin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9674715",
+      "name": "TORSEMIDE",
+      "partner": "furosemide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9816087",
+      "name": "LEVAMISOLE",
+      "partner": "sulindac",
+      "before": "read_title_pair",
+      "after": null
+    }
+  ]
+}

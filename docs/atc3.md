@@ -1429,3 +1429,32 @@ python scripts/atc3_product_evidence.py study-delta --batch s38b
 ```
 
 [跨批清單](architecture/atc3/sweep-114-s38b.json)共 2,027 次檢索、16,915 個 PMID。隔離 225 個版本差異，771 個候選待讀。[203 席待查](architecture/atc3/triage-114-s38b.json)，上批十二個只差一位的名稱仍未解。
+
+<a id="s39b"></a>
+
+## s39b 如何區分人體激發反應、臨床風險和待讀線索
+
+[固定分母](architecture/atc3/progress-114-s39b.json)從 256 增至 **259/459（56.4%）**，距 414 差 155。至少一位研究夥伴從 280 增至 282 席，至少三位由 235 增至 238/436 個名稱。登記欄位一致且滿三位有 165 席，高風險 10/10 另列。研究夥伴包含直接測試的激發物、抗原與未觀察到差異的比較，不能解讀成三項臨床交互作用警示。
+
+[圖譜增量](architecture/audits/ddi-20270101-s39b.json)新增 12 對與 18 篇，共 1,087 對、1,004 篇。[追查清單](architecture/audits/ddi-20270101-actions-s39b.json)保留 8 組終點缺證、45 組未解差異。[來源紀錄](architecture/atc3/s39-access.json)區分成分定義、MCP 正文預覽及未取得原表的原因。
+
+- [Pramipexole](https://pmc.ncbi.nlm.nih.gov/articles/PMC4584195/) 與 cocaine hydrochloride 的人體試驗有 10 人完成。第 2.1、2.2 節可核對製劑，第 3.2、3.3 節心率、收縮壓與舒張壓交互項 p 值為 0.375、0.781、0.415。舒張壓事後比較 p = 0.018 不能取代交互項。原表與各分析分母仍待查。另有 levodopa（PMID 12011296）、domperidone（17578485）。
+- [DailyMed CERVIDIL 第 10 版第 11 節](https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f3bc9031-0620-4a50-b440-f661cadfeb1d.xml)僅核對 dinoprostone 和 PGE2 名稱。吸入研究含 propranolol（7332739、7135277）、salbutamol（7135277）。查 histamine 需區分氣道時相（6753224）及皮膚反應（925375）。methacholine（1948791、6753224、9872814）及 lysine acetylsalicylate（8564100、8564099）均暫停計入，需核對激發時相與 PD20 原表。勿轉用台灣陰道錠。
+- Levamisole 分別對照兩篇 Td 試驗的破傷風抗原（24341659）和白喉抗原（863523），不得把聯合疫苗算成兩份獨立單方試驗。DNCB（6985836、7051958）是皮膚激發物。B 肝疫苗（18518938、28732435、21876312、12072104）結果不同，依透析族群與時點追查。ivermectin、albendazole（15324466）僅有歷史單用對照，不計分。
+
+[產品對照](architecture/atc3/product-114-s39b-review.json)有 202 份收件、259 項對照。排除 25 項來源差異後，32 席至少三項對照。BC25258100 持續性藥效錠[衛署藥輸字第025258號](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025258號)僅以第 7 節雜湊綁定「左多巴」。總吸收或清除與研究生體可用率結果方向相符，藥效加成另論。第 5.2 節為動物資料。[本批兩席逾時](architecture/atc3/insert-retry-s39b.json)，合計 56 席 61 個網址待重試，另有一席缺連結。
+
+[十二個只差一位的成分](architecture/atc3/last-partner-s39b.json)均回查，pramipexole 補足。共 40 組檢索通過，7 組隔離並附替代查詢。[跨批清單](architecture/atc3/sweep-114-s39b.json)涵蓋 2,067 次檢索、17,197 個 PMID，隔離 225 個版本差異。733 篇候選待讀。[差異](architecture/atc3/reading-changes-s39b.json)按 PMID、成分及夥伴比較，新增 11 組、移出 64 組、1,173 組未變。已達門檻的成分也會移出，不能當成已逐篇核讀。
+
+在有本機收件的開發環境使用空白輸出路徑。舊檢索收據雜湊變動或閱讀規則不同即停止。下一輪增加新收據，將基準清單指向 s39b。
+
+```bash
+a=docs/architecture/atc3
+c=.cache/atc3
+python scripts/ddi_update.py replay-intake "$c/hits" "$a/s39-intake.json" "$a/s39-receipts.json"
+python scripts/atc3_triage.py "$a/progress-114-s39b.json" "$c" "$c/replay39.json" \
+  --changes-from "$a/sweep-114-s38b.json" "$c/changes39.json" --split-reviewed --challenges \
+  --sweep "$a"/{screen-114,follow-114}.json "$a"/{pk,q3,r*,s1*,s2[0-9],s3[0-9]}-receipts.json
+python scripts/atc3_product_evidence.py study-delta --batch s39b
+python scripts/atc3_product_evidence.py lookup BC25258100
+```

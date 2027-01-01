@@ -1,0 +1,169 @@
+{
+  "patch_sha256": "fad2060b2ed4f88aae4e0924c4c1caaf1b90f2168eff75a76d873aa95cd9d12d",
+  "snapshot": "a8af5bf86850e75aa99ca5b748b7ddf0e2f0c64047bf5912d880aba1a2cf9273",
+  "records": {
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "code": "AB091021G0",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009102號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009102號",
+          "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+          "observed": "2026-12-31T15:58:31.615397+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009102%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "epinephrine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "da871c217bdb52f3156eb93a916451640087907bc754d6134d7c25bc9d772a05",
+            "3": "2c0c688cf5501a698a3defe2049f0f2eeddba43bd59ab5329761fb285f3970c5",
+            "7": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+            "11": "6460dbb0357e210130795c8e8408e7a786593c4208ad9fbf490e6aab2b2b155a"
+          },
+          "hits": [
+            "epinephrine"
+          ]
+        }
+      ]
+    },
+    "G02A-3": {
+      "name": "DINOPROSTONE",
+      "code": "BC18215500",
+      "ingredient": "DINOPROSTONE 3 MG",
+      "form": "陰道錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第018215號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G02A-3",
+        "code": "BC18215500",
+        "permit": "衛署藥輸字第018215號",
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e21f42d7-156f-4dd2-93e1-34b991f93851?c=2",
+        "observed": "2027-01-01T04:13:07.884572+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "81295f182eb0a877e8d0044f7644e5f471bb147b610fac8c5d708fe4a48c1a3a"
+      }
+    },
+    "J07A-1": {
+      "name": "TETANUS TOXOID",
+      "code": "KC01218206",
+      "ingredient": "TETANUS TOXOID 5 LF(UNITS)/",
+      "form": "滅菌懸液注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛部菌疫輸字第001218號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "J07A-1",
+        "code": "KC01218206",
+        "permit": "衛部菌疫輸字第001218號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001218號",
+        "observed": "2027-01-01T03:59:09.476220+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "4bf7cb9315ef3f5e29c5ccfc710e3752b4eb16bb1bc28b9596ff4d22cb401ebf"
+      }
+    },
+    "N04B-1": {
+      "name": "PRAMIPEXOLE",
+      "code": "BC25258100",
+      "ingredient": "PRAMIPEXOLE ( PRAMIPEXOLE DIHYDROCHLORIDE MONOHYDRATE) .38 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025258號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025258號",
+          "sha256": "70e26484e23b00b3e766e48effb01edb9be846d2e4da8b7695bb06236073adeb",
+          "observed": "2027-01-01T04:22:03.912788+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025258%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "reviewed_chinese": {
+            "levodopa": [
+              "左多巴"
+            ]
+          },
+          "section_hits": {
+            "7": [
+              "levodopa"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b7238bfb1fe7a70680b9ec7585f0d983747f85424b8964c3feca151c0351569d",
+            "3": "56efe9c9bf095600e98b0b1432b8e6fab8c66da05ec6373cc0b4bb19fe845148",
+            "7": "2ff0fecde774a0ef6a311bc9361272693160ed35f4651d716956d65970c80be9",
+            "11": "b9ef0f01f19cb8de5d13eaa293584c39020bb01d45766fd46dea07fde25871f1"
+          },
+          "hits": [
+            "levodopa"
+          ]
+        }
+      ]
+    },
+    "P02C-2": {
+      "name": "LEVAMISOLE",
+      "code": "AC25466100",
+      "ingredient": "LEVAMISOLE (HCL) 40 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第025466號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "P02C-2",
+        "code": "AC25466100",
+        "permit": "衛署藥製字第025466號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第025466號",
+        "observed": "2027-01-01T04:13:39.907494+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "d59fd05645030768cd892fc161ce55c80344b65d21b17574ed404c78c4a208b7"
+      }
+    },
+    "R03A-2": {
+      "name": "SALBUTAMOL",
+      "code": "AC43572414",
+      "ingredient": "SALBUTAMOL (SULFATE) 2 MG/ML",
+      "form": "吸入用液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第043572號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043572號",
+          "sha256": "b87b9d6b8b5b8d8ebde81a8bcd53be4bfec92fab008893ca033a89dcf32db88f",
+          "observed": "2026-12-31T17:29:45.019784+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043572%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "edc6362d50fd0b835d18eedb640a97d2256971101c17ed3b2a293c5615798cb4",
+            "3": "9d47f819bb5b68d0dff2be6d6a9361c13d5711cc41641bb3c41db5d30d1fecba",
+            "7": "fc8f7b83f3530d576714787ba878a3324522f07d56a720b370496c9a7875e6cc",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s38b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s39b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1075 and result["counts"] == {"endpoint": 8, "signal": 42}
+    assert result["pairs"] == 1087 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 41,
+        "search_history": 44,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -3112,3 +3112,60 @@ async def test_antigen_reports_hold_conflicts_and_do_not_split_combinations():
             == "add_on_only"
         )
     assert not lookup("epoetin alfa", partner="zinc gluconate")["research"]
+
+
+@pytest.mark.asyncio
+async def test_s39_pge2_name_evidence_is_scoped_and_route_limited():
+    h = PharmacyHarness()
+    source = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s39-access.json").read_text()
+    )["label"]
+    for drug, partner, pmids, held in [
+        ("PGE2", "salbutamol", {"7135277"}, False),
+        ("propranolol", "prostaglandin E2", {"7135277", "7332739"}, False),
+        ("dinoprostone", "methacholine", {"1948791", "6753224", "9872814"}, True),
+        ("histamine", "PGE2", {"6753224", "925375"}, False),
+        ("prostaglandin E2", "lysine acetylsalicylate", {"8564100", "8564099"}, True),
+    ]:
+        result = await h.query(drug, intent="interaction", context={"partner": partner})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert (page["uncertainty"] == "unresolved") == held
+        assert any("陰道錠" in w for w in result.warnings)
+        assert (source["url"], source["sha256"]) in {
+            (str(s.uri), s.version) for s in result.sources
+        }
+    preview = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s39-access.json").read_text()
+    )["pramipexole"]
+    result = await h.query(
+        "pramipexole",
+        intent="interaction",
+        context={"partner": "cocaine hydrochloride"},
+    )
+    assert any("事後" in w and "動物" in w for w in result.warnings)
+    assert (preview["url"], preview["sha256"]) in {
+        (str(s.uri), s.version) for s in result.sources
+    }
+    assert not lookup("PGE2", partner="aspirin")["research"]
+    assert not lookup("prostaglandin E1", partner="salbutamol")["research"]
+
+
+@pytest.mark.asyncio
+async def test_s39_levamisole_preserves_antigens_arms_and_contrasts():
+    h = PharmacyHarness()
+    for partner, pmids, warn in [
+        ("tetanus toxoid", {"24341659"}, "月別分母"),
+        ("diphtheria toxoid", {"863523"}, "白喉抗原"),
+        ("dinitrochlorobenzene", {"6985836", "7051958"}, "皮膚激發物"),
+        ("albendazole", {"15324466"}, "歷史單用"),
+        ("ivermectin", {"15324466"}, "歷史單用"),
+    ]:
+        r = await h.query(
+            "levamisole", intent="interaction", context={"partner": partner}
+        )
+        assert set(r.data["provider_results"]["ddi-evidence"]["research"]) == pmids
+        assert any(warn in w for w in r.warnings)
+    page = lookup("levamisole", partner="hepatitis b vaccine")
+    assert page["uncertainty"] == "unresolved"
+    assert set(page["research"]) == {"28732435", "21876312", "12072104", "18518938"}

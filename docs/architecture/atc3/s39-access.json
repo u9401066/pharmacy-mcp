@@ -1,0 +1,131 @@
+{
+  "scope": "name_and_access_only",
+  "clinical_transfer": false,
+  "label": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f3bc9031-0620-4a50-b440-f661cadfeb1d.xml",
+    "observed": "2027-01-01T04:11:49.151802+00:00",
+    "sha256": "57731e3691f1dfa304182ab29726cbd30b54b139e52ca8129b4b3df1cafda086",
+    "set_id": "f3bc9031-0620-4a50-b440-f661cadfeb1d",
+    "product": "CERVIDIL",
+    "version": 10,
+    "effective": "2023-06-02",
+    "jurisdiction": "US",
+    "locator": "11 DESCRIPTION",
+    "name": "dinoprostone",
+    "study_terms": [
+      "prostaglandin E2",
+      "PGE2"
+    ],
+    "scope": "name_only",
+    "stop": "成分名稱限定，不轉用美國陰道給藥製劑、台灣陰道錠或推論相同給藥途徑。"
+  },
+  "requests": [
+    {
+      "sha256": "d58270fe2f83e932a22bda8103d69d12820ee926ce1b52e06f447222b04d06c4",
+      "response": "unavailable",
+      "pmid": "8564099",
+      "observed": "2027-01-01T04:14:40.429713+00:00",
+      "doi": "10.1164/ajrccm.153.2.8564099",
+      "provider_status": "partial",
+      "provider_fulltext_flag": false,
+      "next_step": "取得第一階段 PD20 原表，核定摘要中閾值變化與保護方向。"
+    },
+    {
+      "sha256": "175f800c93a21c980091fb7ec831ca36419c6863f8a43530589778017f34c451",
+      "response": "access_notice",
+      "pmid": "15324466",
+      "observed": "2027-01-01T04:14:45.504032+00:00",
+      "doi": "10.1179/000349804225021370",
+      "provider_status": "complete",
+      "provider_fulltext_flag": true,
+      "next_step": "追兩個單用歷史對照的母群及效應量，不作同期對照計分。"
+    },
+    {
+      "sha256": "df1b292ebe081dace94a1a1737b3ef6f7eba4068e8832a39548b57216af57831",
+      "response": "access_notice",
+      "pmid": "863523",
+      "observed": "2027-01-01T04:14:52.769461+00:00",
+      "doi": "10.1159/000231818",
+      "provider_status": "complete",
+      "provider_fulltext_flag": true,
+      "next_step": "核實白喉抗原試劑、疫苗製劑和血清測值。"
+    },
+    {
+      "sha256": "4e9f742d63fc81f3e7df9401097c62a174f4c372311547cfe4f9a1fb49ab6680",
+      "response": "unavailable",
+      "pmid": "6208690",
+      "observed": "2027-01-01T04:14:55.060012+00:00",
+      "doi": null,
+      "provider_status": "partial",
+      "provider_fulltext_flag": false,
+      "next_step": "年齡組與疫苗類型同時不同，摘要未列對照與分母，暫不建邊。"
+    },
+    {
+      "sha256": "85f662ca55c12d5da9c59324f2c8649e96c6d5a8aad6a5cc63bb8402b9ccc04c",
+      "response": "unavailable",
+      "pmid": "24341659",
+      "observed": "2027-01-01T04:15:29.393437+00:00",
+      "doi": "10.1111/nep.12158",
+      "provider_status": "partial",
+      "provider_fulltext_flag": false,
+      "next_step": "核對失訪人數、抗體測量及各時點分母。"
+    },
+    {
+      "sha256": "bb0ea7eccdc98078866d298c37fd78cdf7299af2a0d1f3666e7d235caf49ad88",
+      "response": "unavailable",
+      "pmid": "21876312",
+      "observed": "2027-01-01T04:14:54.180423+00:00",
+      "doi": null,
+      "provider_status": "partial",
+      "provider_fulltext_flag": false,
+      "next_step": "釐清抗體濃度或反應比例、檢定方法及時點。"
+    },
+    {
+      "pmid": "7198477",
+      "sha256": "2e1d6eadabef3153b5429a5ab889b20ddb10fdb10aa9da288a9ddfaa55b91ab4",
+      "doi": null,
+      "provider_status": "partial",
+      "provider_fulltext_flag": false,
+      "observed": "2027-01-01T04:22:05.302056+00:00",
+      "response": "unavailable",
+      "next_step": "追相同背景、同劑量下的合用比較。"
+    },
+    {
+      "pmid": "2609140",
+      "sha256": "69176a9af64189c95ea2e8326f40343f291853cdf6b7559f8ba2258420ad388f",
+      "doi": null,
+      "provider_status": "partial",
+      "provider_fulltext_flag": false,
+      "observed": "2027-01-01T04:21:59.195036+00:00",
+      "response": "unavailable",
+      "next_step": "追相同背景、同劑量下的合用比較。"
+    }
+  ],
+  "pramipexole": {
+    "pmid": "26239766",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4584195/",
+    "observed": "2027-01-01T04:21:53.061319+00:00",
+    "sha256": "da48753fe80d14b5a2d859d200c79d61ee74e9f2ef7172b836c51856ecf8977c",
+    "scope": "mcp_text_preview",
+    "sections": [
+      "2.1",
+      "2.2",
+      "3.2",
+      "3.3"
+    ],
+    "completed": 10,
+    "forms": [
+      "pramipexole ER",
+      "cocaine HCl"
+    ],
+    "interaction_p": {
+      "peak_hr": 0.375,
+      "peak_sbp": 0.781,
+      "dbp": 0.415,
+      "high": 0.078
+    },
+    "dbp_post_hoc_p": 0.018,
+    "stop": "事後差異不能取代交互項檢定。未核實台灣品項等效。",
+    "next_step": "Europe PMC XML 回應 500，追分組流程圖和原表的分析樣本。"
+  }
+}

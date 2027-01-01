@@ -47,6 +47,20 @@ CETUXIMAB_NAME = {
 # Never remove salts or punctuation from an arbitrary query.
 STUDY_SPELLINGS = [
     {
+        "term": "pge2",
+        "target": "dinoprostone",
+        "basis": "study_spelling",
+        "pmid": "8564100",
+        "abstract_sha256": "cb56ae0a5bafff5247cb167f9470957cb94305483170846671f84b7de34c5210",
+    },
+    {
+        "term": "prostaglandin e2",
+        "target": "dinoprostone",
+        "basis": "study_spelling",
+        "pmid": "7332739",
+        "abstract_sha256": "819f9f42e60a1456454776fc40cb71c7f830008605da5b25bf676a7c37da40e2",
+    },
+    {
         "term": "doxepin hydrochloride",
         "target": "doxepin (hcl)",
         "basis": "study_spelling",

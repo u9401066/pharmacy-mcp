@@ -620,6 +620,62 @@ def trial_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
     papers = set(data["research"])
+    if "26239766" in papers:
+        warnings.append(
+            "僅十人完成。心率、收縮壓及舒張壓交互項未顯著，事後舒張壓差異不能證明協同。台灣仿單 5.2 為動物資料，不推論同一製劑或安全。"
+        )
+        yield (
+            "PubMed Search MCP · PMC4584195 · §§2.1–2.2, 3.2–3.3 預覽",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC4584195/",
+            "da48753fe80d14b5a2d859d200c79d61ee74e9f2ef7172b836c51856ecf8977c",
+        )
+    if papers & {
+        "7332739",
+        "7135277",
+        "6753224",
+        "1948791",
+        "8564100",
+        "925375",
+        "9872814",
+        "8564099",
+    } or any(
+        (data.get(field) or {}).get("target") == "dinoprostone"
+        for field in ("name_match", "partner_name_match")
+    ):
+        warnings.append(
+            "PGE2 與 prostaglandin E2 僅對照 dinoprostone 成分。吸入或皮內研究不能轉用陰道錠。"
+        )
+        yield (
+            "DailyMed · CERVIDIL · v10 · §11",
+            "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f3bc9031-0620-4a50-b440-f661cadfeb1d.xml",
+            "57731e3691f1dfa304182ab29726cbd30b54b139e52ca8129b4b3df1cafda086",
+        )
+    if "6753224" in papers:
+        warnings.append("氣道反應依激發時相而異，不能把擴張期和擴張後結果合併。")
+    if "8564099" in papers:
+        warnings.append(
+            "摘要的 PD20 降低與反應減弱方向待核，不自行反轉數值或轉用口服 aspirin。"
+        )
+    if papers & {
+        "24341659",
+        "863523",
+        "6985836",
+        "7051958",
+        "18518938",
+        "21876312",
+        "12072104",
+        "28732435",
+        "15324466",
+    }:
+        warnings.append("未核實研究用 levamisole 鹽型與台灣錠劑，不能推論臨床替代性。")
+    if "24341659" in papers:
+        warnings.append("Td 的月別分母不同，不以隨機人數代替實際追蹤人數。")
+    if "863523" in papers:
+        warnings.append("限疫苗中的白喉抗原特異反應，不推論破傷風抗體。")
+    if papers & {"6985836", "7051958"}:
+        warnings.append("DNCB 是研究用的皮膚激發物，沒有腫瘤療效或安全性的證明。")
+    if "15324466" in papers:
+        warnings.append("藥動比較使用歷史單用對照。另一項 66 人試驗不納入藥動分母。")
     if papers & {
         "25636714",
         "32727835",

@@ -1,0 +1,126 @@
+{
+  "index_sha256": "ab17a732e1a161f56a2185b30f18883bc9410a0960b7fe8de00ed47d96549cfa",
+  "prior_sha256": "4a40bfa383d9d2243544f3fc34e5af2933b4ddca26da164909d774c9a56aa0e8",
+  "seats": {
+    "G02A-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。僅作 PGE2 研究名稱查詢，不能將吸入或皮膚反應轉用陰道錠。",
+      "pairs": {}
+    },
+    "P02C-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。登記為 LEVAMISOLE (HCL)，原研究未證明使用相同鹽型或錠劑。",
+      "pairs": {}
+    },
+    "N04B-1": {
+      "code": "BC25258100",
+      "permit": "衛署藥輸字第025258號",
+      "form": "持續性藥效錠",
+      "ingredient": "PRAMIPEXOLE ( PRAMIPEXOLE DIHYDROCHLORIDE MONOHYDRATE) .38 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "70e26484e23b00b3e766e48effb01edb9be846d2e4da8b7695bb06236073adeb",
+      "section_sha256": "2ff0fecde774a0ef6a311bc9361272693160ed35f4651d716956d65970c80be9",
+      "pairs": {
+        "levodopa": {
+          "pmid": "12011296",
+          "pmids": [
+            "12011296"
+          ],
+          "status": "direction_only",
+          "limits": "仿單 7 左多巴總吸收或清除未變與研究生體可用率結果方向相符。研究有 carbidopa 背景，未核實相同製劑。仍須區分藥效加成，不能推定調量或安全。",
+          "locator": "7",
+          "section_sha256": "2ff0fecde774a0ef6a311bc9361272693160ed35f4651d716956d65970c80be9"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "G02A-3": {
+      "code": "BC18215500",
+      "source_sha256s": [],
+      "studies": {
+        "7332739": {
+          "route": "inhaled",
+          "basis": "吸入 PGE2 前使用口服 propranolol。"
+        },
+        "7135277": {
+          "route": "inhaled",
+          "basis": "吸入 PGE2 劑量與反應研究。"
+        },
+        "6753224": {
+          "route": "inhaled",
+          "basis": "吸入 PGE2 後依擴張時相區分激發反應。"
+        }
+      },
+      "attempt_sha256": "81295f182eb0a877e8d0044f7644e5f471bb147b610fac8c5d708fe4a48c1a3a"
+    },
+    "P02C-2": {
+      "code": "AC25466100",
+      "source_sha256s": [],
+      "studies": {
+        "24341659": {
+          "route": "unknown",
+          "basis": "肌注為 Td，未明載 levamisole 途徑。"
+        },
+        "863523": {
+          "route": "unknown",
+          "basis": "接種途徑不能套用至 levamisole。"
+        },
+        "6985836": {
+          "route": "unknown",
+          "basis": "DNCB 皮膚激發，未明載 levamisole 給藥途徑。"
+        }
+      },
+      "attempt_sha256": "d59fd05645030768cd892fc161ce55c80344b65d21b17574ed404c78c4a208b7"
+    },
+    "J07A-1": {
+      "code": "KC01218206",
+      "source_sha256s": [],
+      "studies": {
+        "25636714": {
+          "route": "unknown",
+          "basis": "摘要載追加接種時點，未列途徑。"
+        },
+        "32727835": {
+          "route": "unknown",
+          "basis": "摘要列含破傷風類毒素疫苗，未列該疫苗途徑。"
+        },
+        "30092324": {
+          "route": "unknown",
+          "basis": "摘要列 Tdap，未列接種途徑。"
+        },
+        "24448345": {
+          "route": "unknown",
+          "basis": "摘要列靜脈途徑屬 tocilizumab，不能轉用類毒素。"
+        },
+        "24341659": {
+          "route": "intramuscular",
+          "basis": "Td 肌注，未證實與代表品項相同。"
+        }
+      },
+      "attempt_sha256": "4bf7cb9315ef3f5e29c5ccfc710e3752b4eb16bb1bc28b9596ff4d22cb401ebf"
+    },
+    "N04B-1": {
+      "code": "BC25258100",
+      "source_sha256s": [
+        "70e26484e23b00b3e766e48effb01edb9be846d2e4da8b7695bb06236073adeb"
+      ],
+      "studies": {
+        "12011296": {
+          "route": "unknown",
+          "basis": "摘要未核實 pramipexole 途徑及製劑。"
+        },
+        "17578485": {
+          "route": "unknown",
+          "basis": "摘要未明載受試藥途徑。"
+        },
+        "26239766": {
+          "route": "unknown",
+          "basis": "正文預覽僅確認 ER，不能用夥伴的靜脈途徑。仿單 5.2 為動物資料。"
+        }
+      }
+    }
+  }
+}

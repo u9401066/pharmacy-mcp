@@ -16,7 +16,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20270101-s38b，證據 2027.1.1.17。接續 .cache/atc3/s38bresult.json、s38baudit.json 和產品 s38b。256/459，距 414 差 158。新批次用 intake --through 20270101-s38b --study-details --receipts，保留 --split-reviewed --challenges。先追[兩處衝突](../docs/atc3.md#s38b)及[十二個差一位的成分](../docs/architecture/atc3/last-partner-s37b.json)。s38-NCT02564471.json、s38-*.raw、review/s38-full-*、review/PMC4446779.xml 和 s38retry-fail.jsonl 保留在本機。未取到試驗表、台灣仿單或確切品項前停止臨床外推。四庫驗算無法補出原始分母。
+最新圖譜 20270101-s39b，證據 2027.1.1.18。接續 .cache/atc3/s39bresult.json、s39baudit.json 與產品 s39b。259/459，距 414 差 155。先查[仍缺一位的十一項](../docs/architecture/atc3/last-partner-s39b.json)與[新增候選](../docs/architecture/atc3/reading-changes-s39b.json)。用 intake --through 20270101-s39b --study-details --receipts，重播[跨批差異](../docs/atc3.md#s39b)。s40-follow-*、review/s40-full-* 已用於 s39b，下一輪換前綴。保留 s39*.json、s39*.raw、review/s39-full-*、pklabels、s39retry-fail.jsonl。補 PMID 26239766 原表、8564099 的 PD20 與 15324466 對照條件。不得將激發結果轉用台灣品項，四庫計算無法補缺失分母與原表。
+
+前期圖譜 20270101-s38b，證據 2027.1.1.17。接續 .cache/atc3/s38bresult.json、s38baudit.json 和產品 s38b。256/459，距 414 差 158。新批次用 intake --through 20270101-s38b --study-details --receipts，保留 --split-reviewed --challenges。先追[兩處衝突](../docs/atc3.md#s38b)及[十二個差一位的成分](../docs/architecture/atc3/last-partner-s37b.json)。s38-NCT02564471.json、s38-*.raw、review/s38-full-*、review/PMC4446779.xml 和 s38retry-fail.jsonl 保留在本機。未取到試驗表、台灣仿單或確切品項前停止臨床外推。四庫驗算無法補出原始分母。
 
 前期圖譜 20270101-s37b，證據 2027.1.1.16。接續 .cache/atc3/s37bresult.json、s37baudit.json、產品 s37b。255/459，距 414 差 159。用 intake --through 20270101-s37b --study-details，沿用 --split-reviewed --challenges。先查[十二項清單](../docs/architecture/atc3/last-partner-s37b.json)中的新夥伴，重用已有 PMID。[全文收據](../docs/architecture/atc3/s37-access.json)兩篇均未讀到原表。保留 review/s37-*、s37retry-fail.jsonl。VC00006100 逾時，M01C-1 未見仿單連結，PMID 6831825 仍缺 D 型及制酸劑成分確認。未以模型補缺。
 
