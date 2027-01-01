@@ -2218,3 +2218,25 @@ uv run python scripts/atc3_partner_gap.py "$d/progress-114-s62b.json" "$d/sweep-
 [八席 18 篇重查](architecture/atc3/s64-rechecks.json)逐篇保留搜尋、摘要雜湊與下一步。以 [25345953](https://pubmed.ncbi.nlm.nih.gov/25345953/) 為例，insulin aspart 兩組分別加 vildagliptin 或 acarbose，未辨明調量前不能拆成兩個獨立交互作用。[7017122](https://pubmed.ncbi.nlm.nih.gov/7017122/) 有口服合用對照，但未核實 neomycin 鹽型。兩者皆不加分。
 
 [8721280](https://pubmed.ncbi.nlm.nih.gov/8721280/) 六名患者合用 carbamazepine 四週後 trazodone 及 m-CPP 濃度餘 24% 和 40%，與美國兩份標示的減幅相符。論文下限 150 mg/day，標示為 100 mg/day。台灣代表仿單第七節未見該藥對，日本兩版仿單可支持機制線索，未指認試驗用藥。兩份訪談資料回傳 503，兩次全文查詢（8721280 與 25345953）均未取得內容。保留劑量差異，待查研究製劑，不以計算補證。
+
+## s65
+
+2027-01-01。對 s64 中連待核別名都沒有夥伴詞的 88 席，取原先兩輪 PubMed 收件的題名或摘要檢索詞，另查單一括號限定詞與 D-penicillamine 的詞序。排除不具辨識力的大類詞、同根名稱互配、摘要版本衝突及出版警示。45 席可再查，[22 席找回 208 個 PMID](architecture/atc3/s65-terms.json)，66 席仍無候選。全程重用原收件，維持 287/459。
+
+按席次和 PMID 分派閱讀工作。83 筆有摘要且檢索詞符合單一登記成分的文字（只處理單字括號及 as），優先檢查研究組別。140 筆先核名稱，12 筆追摘要。跨席重疊，三項不能相加當作論文數。即使詞形一致，仍可能只出現在對照組。[19439881](https://pubmed.ncbi.nlm.nih.gov/19439881/) 的兩種合劑使用頻率不同，[22395582](https://pubmed.ncbi.nlm.nih.gov/22395582/) 的題名簡稱仍需核對摘要中的製劑。單看加藥後療效不能推論協同作用。
+
+[兩席優先核對](architecture/atc3/s65-strength.json)引用[健保主檔](architecture/atc3/volume-114.json)、[TFDA 成分表 43](architecture/atc3/identity-114.json)及[仿單第 1 節](architecture/atc3/s62-labels.json)。不自動換算當量或套用到個別產品。
+
+| 代表藥品 | 查核結果 | 停止與下一步 |
+| --- | --- | --- |
+| [AC37622323](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037622號) 外用凝膠 | 每克 clindamycin phosphate 在成分表列 12 mg，電子仿單 1.1 列 120 mg，另列相當於 clindamycin base 10 mg。健保成分欄列 10 mg/g。 | 磷酸酯數值互異。核對同證號原核准版、外盒與更正公告，未確認前不改小數點。 |
+| [AC19616321](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019616號) 軟膏 | 四筆處方標示各列 0.5 mg/g。仿單按 betamethasone 當量標示。 | 不加總各列或當作 dipropionate 質量。續核試驗基劑、部位、給藥期間。 |
+
+以原始收件重播。缺檔或版本改變時停止，不更新凍結基線。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_term_recovery.py "$d/progress-114-s62b.json" "$d/sweep-114-s62b.json" \
+  "$d/s62b-status.json" "$d/s64-focus.json" "$d/s64-variants.json" "$d/s64-gaps.json" \
+  .cache/atc3 --extra "$d/s50index-receipts.json"
+```

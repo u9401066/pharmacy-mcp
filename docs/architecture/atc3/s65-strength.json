@@ -1,0 +1,100 @@
+{
+  "scope": "strength_review_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "inputs": {
+    "volume-114.json": "3aca7241dc7457a76b40e1b1423db2402981b27104ef368d0771a8352f6ab88f",
+    "identity-114.json": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+    "s62-labels.json": "3072bcc8d0a58ef19a1c3a374df246259964f4a9e27b136dab2d4d47f0853056",
+    "s65-terms.json": "5db1e867d56c12fe5575c62b1f9f60b5e4d48aba1189f621ad21c6e3aa44e48d"
+  },
+  "frame_date": 1151214,
+  "records": {
+    "D07A-2": {
+      "code": "AC19616321",
+      "permit": "衛署藥製字第019616號",
+      "form": "軟膏劑",
+      "tfda43": [
+        {
+          "處方標示": "EACH GRAM CONTAINS:(原味)",
+          "成分名稱": "BETAMETHASONE (AS DIPROPIONATE)",
+          "成分代碼": "6804009220",
+          "含量": "0.500000",
+          "含量單位": "MG"
+        },
+        {
+          "處方標示": "EACH GRAM CONTAINS:(清涼)",
+          "成分名稱": "BETAMETHASONE (AS DIPROPIONATE)",
+          "成分代碼": "6804009220",
+          "含量": "0.500000",
+          "含量單位": "MG"
+        },
+        {
+          "處方標示": "EACH GRAM CONTAINS:(花香味)",
+          "成分名稱": "BETAMETHASONE (AS DIPROPIONATE)",
+          "成分代碼": "6804009220",
+          "含量": "0.500000",
+          "含量單位": "MG"
+        },
+        {
+          "處方標示": "EACH GRAM CONTAINS:",
+          "成分名稱": "BETAMETHASONE (AS DIPROPIONATE)",
+          "成分代碼": "6804009220",
+          "含量": "0.500000",
+          "含量單位": "MG"
+        }
+      ],
+      "insert": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019616號",
+        "observed": "2027-01-01T09:04:56.650454+00:00",
+        "sha256": "048b17f03ee4887b0f04ced150864012b386737cb2b2f21e85ec7fdb6b42a3ec",
+        "section": "1.1",
+        "section_1_sha256": "82662c0187818b51357c08c1e19485eaa64ebdd24139164c52cd4b1f757850de",
+        "mg_per_g": {
+          "betamethasone_equivalent": "0.5"
+        }
+      },
+      "allow_conversion": false,
+      "nhi": {
+        "成分": "BETAMETHASONE (DIPROPIONATE) .5 MG/GM",
+        "有效起日": "1130401",
+        "有效迄日": "9991231"
+      },
+      "status": "equivalent_basis_only",
+      "next_step": "四列為不同處方標示，不能相加。仿單按 betamethasone 當量記載，核對試驗基劑與給藥部位。"
+    },
+    "D10A-1": {
+      "code": "AC37622323",
+      "permit": "衛署藥製字第037622號",
+      "form": "外用凝膠劑",
+      "tfda43": [
+        {
+          "處方標示": "EACH GM CONTAINS:",
+          "成分名稱": "CLINDAMYCIN PHOSPHATE",
+          "成分代碼": "0812000230",
+          "含量": "12.000000",
+          "含量單位": "MG"
+        }
+      ],
+      "insert": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037622號",
+        "observed": "2027-01-01T05:13:52.980314+00:00",
+        "sha256": "12b539630c918407dc621ba7af455d29459e50af27349499d7692209100796e8",
+        "section": "1.1",
+        "section_1_sha256": "8c397249c7f7886ddf9c4d8174090c965c0c4676ace3a98f9776bb2c983fef86",
+        "mg_per_g": {
+          "clindamycin_phosphate": "120",
+          "clindamycin_base_equivalent": "10"
+        }
+      },
+      "allow_conversion": false,
+      "nhi": {
+        "成分": "CLINDAMYCIN (PHOSPHATE) 10 MG/GM",
+        "有效起日": "1110101",
+        "有效迄日": "9991231"
+      },
+      "status": "source_difference",
+      "next_step": "保留成分表與仿單的磷酸酯含量差異。核對同證號核定原版、外盒、版次及更正公告。不得逕改小數點或將健保規格視為磷酸酯質量。"
+    }
+  }
+}
