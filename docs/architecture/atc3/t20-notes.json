@@ -1,0 +1,2057 @@
+{
+  "10831173": {
+    "abstract_sha256": "fb5f0b8314d53456abb61006952b2948628829946fa1ec6856c7c10dba697e20",
+    "basis": "尿素循環、合成或代謝是觀察項目，未核實給藥用尿素。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "arginine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核實外源尿素暴露與可分組的人體結果。",
+    "pages": {
+      "t19-uremal": "b616f11f2c4dc00d711b78ca1061cfbe40f0b4c8ded435cb1cf47dd02b89d087"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "10940120": {
+    "abstract_sha256": null,
+    "basis": "題名出現外用尿素和 bifonazole，缺摘要。",
+    "captures": [
+      {
+        "file": "t20-full-10940120.json",
+        "pmc": null,
+        "sha256": "4214e8ef5e236d13f71591a613944bdb077e67111bdea61db460aad562e9f9b2",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "BIFONAZOLE",
+        "urea",
+        "retrieve_abstract"
+      ],
+      [
+        "UREA",
+        "bifonazole",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "找原刊核實病灶分母及是否有匹配單方。",
+    "pages": {
+      "t19-urene": "57c4a9aff05b7a7e18624fb4dc29033e719e113372f102cd55864c7ba9bc71dd"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "11059859": {
+    "abstract_sha256": "2154b1ea9b11469e41098834248be809220f6157cb892f4ce8657bb4201342fa",
+    "basis": "尿素循環、合成或代謝是觀察項目，未核實給藥用尿素。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "budesonide",
+        "read_title_pair"
+      ],
+      [
+        "UREA",
+        "prednisolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實外源尿素暴露與可分組的人體結果。",
+    "pages": {
+      "t19-urevas": "b08f1975f1bd6eece5176443824732b7758a0dd339f6ab9e9d4571c8522d4cf4"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "11561805": {
+    "abstract_sha256": "26479d9ad15e995b4ba6c88b39ad820565171d8e7bbc6d0ecac04263fde04ea1",
+    "basis": "菌株敏感性或實驗室組合研究，未核實臨床合用結果。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "levofloxacin",
+        "read_title_pair"
+      ],
+      [
+        "TEICOPLANIN",
+        "linezolid",
+        "read_title_pair"
+      ],
+      [
+        "TEICOPLANIN",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清檢測藥及實際人體給藥，追查分組試驗。",
+    "pages": {
+      "t19-teip": "eafa1416607353a6f20f2da64903d600fcf58787173f75880e203d90de2783d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1204823": {
+    "abstract_sha256": null,
+    "basis": "題名為 nicergoline 對人體胰島素分泌的影響，缺摘要。",
+    "captures": [
+      {
+        "file": "t20-full-1204823.json",
+        "pmc": null,
+        "sha256": "5e9a21ff90509698aa1e16b46bba19c88f226582d11ab520fba3f13fa94ad871",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "NICERGOLINE",
+        "insulin",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "核實是否有外源性胰島素給藥，不能用內源分泌替代。",
+    "pages": {
+      "t19-nicst": "85cf822e97c04ed1269545c8ec9393c7b04b39bced1c988584e8f2b53b4dfd43"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "12466693": {
+    "abstract_sha256": "85a0c0a4838ee217466b5fb4802c08209a2c4d2072bf9c120004bf23dcdb668d",
+    "basis": "疼痛治療比較 bromelain 與另一止痛療法，未見共同暴露的獨立比較。",
+    "captures": [],
+    "leads": [
+      [
+        "BROMELAIN",
+        "ibuprofen",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對救援藥、試驗臂及共同給藥時間。",
+    "pages": {
+      "t19-bromc": "2b7e317faea1b1075f7958aab6db712db1fa0b4e3b64eed8f7a8936aa898808c"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12831943": {
+    "abstract_sha256": "7e5671490c5b49ffac703094442638f8c86f66e7387af0fe0ee5df7f8960d1e8",
+    "basis": "尿素循環、合成或代謝是觀察項目，未核實給藥用尿素。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "epinephrine",
+        "read_abstract_pair"
+      ],
+      [
+        "UREA",
+        "glucagon",
+        "read_abstract_pair"
+      ],
+      [
+        "UREA",
+        "insulin",
+        "read_abstract_pair"
+      ],
+      [
+        "UREA",
+        "norepinephrine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核實外源尿素暴露與可分組的人體結果。",
+    "pages": {
+      "t19-urea1": "29ac898ac95f332728f961ddd6b79dcf073db48b3467f6d6708f6a544b8d614b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "13832091": {
+    "abstract_sha256": null,
+    "basis": "題名比較 tetrabenazine、reserpine 及安慰劑，缺摘要。",
+    "captures": [
+      {
+        "file": "t20-full-13832091.json",
+        "pmc": null,
+        "sha256": "481ae0ef5ae5fbdbfc3b2577e9e1f671b07c6fd822bed3108a4faaa610d7d115",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "TETRABENAZINE",
+        "reserpine",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "取試驗臂原表，避免把替代藥當共同暴露。",
+    "pages": {
+      "t19-tyra": "fd822049ec8f2ade9a30a08a5b89023feda5df3d32d52b856c465591e6eafdd7"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "14693304": {
+    "abstract_sha256": "3b7beca2761dba00185fddbfe999390a67624f5e6c0dc6cd016bd8b60c29398c",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15040644": {
+    "abstract_sha256": "bbdda2f7b3d5561e0623406488a4c98d7602217daf6144add4688d8a7acd885a",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15332224": {
+    "abstract_sha256": "2052d07c3af051080387e03d6a68fcee5342249989f18e9f36541ed4a9966dff",
+    "basis": "七種透析膜序列。六人接受 epoetin alfa、enoxaparin 和 iron sucrose，另一組六人為 darbepoetin alfa。",
+    "captures": [
+      {
+        "file": "t20-full-15332224.json",
+        "pmc": null,
+        "sha256": "59308905540012ff6331c3b81c982571724356e6449a35cfc105e0ce22487a6e",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "enoxaparin",
+        "read_title_pair"
+      ],
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "enoxaparin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "取各採血時間的單用對照。不能把膜效應視為兩藥相互影響或跨組合併。",
+    "pages": {
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15389185": {
+    "abstract_sha256": "e02a9f2ce3c9f72768533a3637ccab2e0f3481808da6f06988251a08fa1696e9",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimch": "a0f056d3c2b9b43d637c4eaa1e3fb3906378565ec2a2307bd3fb97d07e24216f",
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15481": {
+    "abstract_sha256": null,
+    "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+    "captures": [
+      {
+        "file": "s81-full-15481.json",
+        "pmc": null,
+        "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+    "pages": {
+      "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+      "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef",
+      "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554",
+      "t19-nicp": "4ebb50a6573348ea2ed88ec833e66dc64f8846255a8422578b73c323f72ec47a"
+    },
+    "state": "hold",
+    "target": "NICERGOLINE"
+  },
+  "15541087": {
+    "abstract_sha256": "f2a09abf0ab1e69acd73f6ab4c19afd325defb2e44126c0b918710e42bcdaec2",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "betamethasone 17-valerate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395",
+      "t19-pims": "5088049e9781839bc85395cd09bc75bca318318667591c32067124eecc2c84a8"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15561813": {
+    "abstract_sha256": "36282d1eb72600cdbbf831ba385a99d4808cfbe4cdc81c8184bc3c060095ac40",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15757818": {
+    "abstract_sha256": "e9d2f76b649fd49ca065e1363a1677f3a4dfa615b0f0e40d52d12e3a1a158b6f",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "clobetasol propionate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16027716": {
+    "abstract_sha256": null,
+    "basis": "題名列統合分析，不能取代原始試驗。",
+    "captures": [
+      {
+        "file": "t20-full-16027716.json",
+        "pmc": null,
+        "sha256": "fc2e0cf77113b5b7588d4b507d74a9dc55ec8d8865eac2c5fa835a0f9b96e3e6",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "回溯個別試驗，比對納入人數與劑型。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "16177289": {
+    "abstract_sha256": "5bfe10b081496605481f14f5c472dba51bf58097c1b1e38a34e740a29ff17695",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16236682": {
+    "abstract_sha256": "7b08c822ea146f81809c41faa10012a4646d56650970a989528b2a0692d893e9",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16238908": {
+    "abstract_sha256": "02a6449c0373aead82bc30d52f681c812377b5bfb1611944d3181a4743729ced",
+    "basis": "成本比較或經濟分析。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "回查臨床試驗及完整用藥臂。",
+    "pages": {
+      "t19-epo-listed": "322c5c0dc7d03c23f9af67e637b9e6e6d0ae9bd91b2adaa2c50d3005fe0d3b16",
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16258825": {
+    "abstract_sha256": "5cb442458c9c6e5195c077b96d0a74f3a49e0a141532ca33871beceac50a894b",
+    "basis": "菌株敏感性或實驗室組合研究，未核實臨床合用結果。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清檢測藥及實際人體給藥，追查分組試驗。",
+    "pages": {
+      "t19-teip": "eafa1416607353a6f20f2da64903d600fcf58787173f75880e203d90de2783d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16381629": {
+    "abstract_sha256": "cd7afcca4f4461a0a626d387fec70eacd05385bf41997c4d9262e0e2374c19d5",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy1": "11347f0866c17dff36546afb5220ced85d6fc5969e5f1e075595795e2e5e8e3b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16406064": {
+    "abstract_sha256": "988dd978d9c4ef9ed57a1d96b33224b5ea26dd777933a0762dc00fe86da802dd",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epo-listed": "322c5c0dc7d03c23f9af67e637b9e6e6d0ae9bd91b2adaa2c50d3005fe0d3b16",
+      "t19-epoy2": "10772a00cbe4d2a189a789cb7f216e9ab6de4e99e4d3c5b2157780385fe9f9f0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16706573": {
+    "abstract_sha256": "1a29cbdca6c285a965664b94f204cd7474c19c6bf0ed023a08d7d65010bc8ae3",
+    "basis": "成本比較或經濟分析。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "回查臨床試驗及完整用藥臂。",
+    "pages": {
+      "t19-epo-listed": "322c5c0dc7d03c23f9af67e637b9e6e6d0ae9bd91b2adaa2c50d3005fe0d3b16",
+      "t19-epoy2": "10772a00cbe4d2a189a789cb7f216e9ab6de4e99e4d3c5b2157780385fe9f9f0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16710026": {
+    "abstract_sha256": "b6a1260b7bae465e369151ac924ffd838e9108dca2adfd227e85b99779d98c1c",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy2": "10772a00cbe4d2a189a789cb7f216e9ab6de4e99e4d3c5b2157780385fe9f9f0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "17184455": {
+    "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+    "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+    "captures": [
+      {
+        "file": "s81-full-17184455.json",
+        "pmc": null,
+        "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+    "pages": {
+      "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+    },
+    "state": "reviewed",
+    "target": "NEOMYCIN (SULFATE)"
+  },
+  "17250880": {
+    "abstract_sha256": "604732425232415a8232a2a6aca9e7a170d1b9c6141b625f4a274da5c383db52",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epoy2": "10772a00cbe4d2a189a789cb7f216e9ab6de4e99e4d3c5b2157780385fe9f9f0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "17381380": {
+    "abstract_sha256": "3d71c8ea5ed8f2e8430c7b3a4e45bbe7b359045bca7c865ac633c914d5f489f2",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epo-listed": "322c5c0dc7d03c23f9af67e637b9e6e6d0ae9bd91b2adaa2c50d3005fe0d3b16",
+      "t19-epoy2": "10772a00cbe4d2a189a789cb7f216e9ab6de4e99e4d3c5b2157780385fe9f9f0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "17538803": {
+    "abstract_sha256": "f60a23d85c6216cb52de199598509ec1e18a5a1e0112743078e590aa82c2162e",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "17691589": {
+    "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+    "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+    "captures": [],
+    "leads": [],
+    "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+    "pages": {
+      "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+    },
+    "state": "reviewed",
+    "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)"
+  },
+  "18343258": {
+    "abstract_sha256": "5006beeeaa3a9976289f8e19eda50be607e383fec26c7471e92137aa69dc70d3",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epo-listed": "322c5c0dc7d03c23f9af67e637b9e6e6d0ae9bd91b2adaa2c50d3005fe0d3b16",
+      "t19-epoy2": "10772a00cbe4d2a189a789cb7f216e9ab6de4e99e4d3c5b2157780385fe9f9f0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1840471": {
+    "abstract_sha256": "ce08ef2eb974ce967d1a9f595d8d4163f71cfc60d4ca0da6ebe788e4fec1edde",
+    "basis": "甲癬使用含 40% 尿素及 bifonazole 的製劑，療程或頻率不能分離兩成分。",
+    "captures": [],
+    "leads": [
+      [
+        "BIFONAZOLE",
+        "urea",
+        "read_title_pair"
+      ],
+      [
+        "UREA",
+        "bifonazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實有無兩個匹配單方及給藥時序。分開指甲數與人數。",
+    "pages": {
+      "t19-urene": "57c4a9aff05b7a7e18624fb4dc29033e719e113372f102cd55864c7ba9bc71dd"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1843801": {
+    "abstract_sha256": "eca22fa12d49d927987085c9d2b87ceef0697ea50578f2e0bf87ce1d70a36c6a",
+    "basis": "20 人前瞻性研究，dantrolene 單用 2 人、bromocriptine 單用 2 人及合用 4 人。摘要彙報相對支持照護的病程與後遺症趨勢。",
+    "captures": [
+      {
+        "file": "t20-full-1843801.json",
+        "pmc": null,
+        "sha256": "68c05946a0dd2dd1e545ef6b5ee15d4d011a1d7a1bb224508c53f3aca8fd0702",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "DANTROLENE",
+        "bromocriptine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追各臂事件及起始嚴重度。不能把合併敘述當成合用組效應。",
+    "pages": {
+      "t19-dant": "d0136ae575bbae31c886b227e59582058c93d006d9c176b7c77aaf52eaed3e2d"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1855277": {
+    "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+    "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+    "captures": [
+      {
+        "file": "s89-full-1855277.json",
+        "pmc": null,
+        "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+    "pages": {
+      "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+      "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+      "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+      "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+      "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+    },
+    "state": "reviewed",
+    "target": "CHLORAMBUCIL"
+  },
+  "18677657": {
+    "abstract_sha256": "99e8e1db890ce7728c4497aa93c1e3ee7f6e447525218342881f81791835c597",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "ketoconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pims": "5088049e9781839bc85395cd09bc75bca318318667591c32067124eecc2c84a8"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19137769": {
+    "abstract_sha256": "e0c1ceaf6d96ff9123bb382b177c1a166b4fa12be9712dbe458aceca3870c1c2",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19222927": {
+    "abstract_sha256": "84fb47e95fb7000b1a6076edb22b64b89461f06a6ad6f2b5c5cf1c34fe118292",
+    "basis": "藥物同時測定、分析干擾或材料製備，未核實共同用藥。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "mometasone furoate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "先區分試劑、分析物及實際給藥，追人體結果。",
+    "pages": {
+      "t19-fuc2": "1fe3fd8eb5346f8f19e845ba21350ddf4174079485979ee0329591264b1aa31a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19584392": {
+    "abstract_sha256": "eee7c93b3828a02bba0492999e20a6bbba5402546b0b650ccf42725f5c6023e7",
+    "basis": "成本比較或經濟分析。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "回查臨床試驗及完整用藥臂。",
+    "pages": {
+      "t19-epoy2": "10772a00cbe4d2a189a789cb7f216e9ab6de4e99e4d3c5b2157780385fe9f9f0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19594764": {
+    "abstract_sha256": "fe39ba87ce4a1bddd5a1def9b30ec43695be2b4ee073e8967b4a53cf18721824",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "metronidazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pims": "5088049e9781839bc85395cd09bc75bca318318667591c32067124eecc2c84a8"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1977931": {
+    "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+    "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+    "captures": [
+      {
+        "file": "s81-full-1977931.json",
+        "pmc": null,
+        "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+    "pages": {
+      "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+    },
+    "state": "reviewed",
+    "target": "TRAZODONE HYDROCHLORIDE"
+  },
+  "20107727": {
+    "abstract_sha256": "feb376714ec107a1f9c23ab05e83e69c197d2fabd802e7836a68ac2c0083ca43",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "21166722": {
+    "abstract_sha256": "1432ad093c177127d11369c3f43bfb821717b4c8a7263f70cbd6bbc6b528c078",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "triamcinolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimch": "a0f056d3c2b9b43d637c4eaa1e3fb3906378565ec2a2307bd3fb97d07e24216f"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "21794999": {
+    "abstract_sha256": "101afe7774ac781ada67173dca9df706893fd0c5439cef92031fe40ee7c57719",
+    "basis": "藥物同時測定、分析干擾或材料製備，未核實共同用藥。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "hydrocortisone",
+        "read_title_pair"
+      ],
+      [
+        "NYSTATIN",
+        "lidocaine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "先區分試劑、分析物及實際給藥，追人體結果。",
+    "pages": {
+      "t19-nyst": "268e87ac6023da60b7217ccd121c4c8ac52ef5cf1de88602890aaa5e85dbc933"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "21918658": {
+    "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+    "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+    "captures": [
+      {
+        "file": "t02-full-21918658.json",
+        "pmc": "PMC3029458",
+        "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+    "pages": {
+      "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+    },
+    "state": "reviewed",
+    "target": "FUSIDIC ACID"
+  },
+  "23451852": {
+    "abstract_sha256": "0105ea45ab384bf72489912e2740d48618965d579ea2c6de95d7d9767f0bf6b1",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "23554715": {
+    "abstract_sha256": "2ae8e215fca5167592e765a98fc91c9684ce916770db2cea69dccf93cf263496",
+    "basis": "題名列統合分析，不能取代原始試驗。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "回溯個別試驗，比對納入人數與劑型。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "23900000": {
+    "abstract_sha256": "c8137bad8b4df6be12af5517c63582f1a54ab71a8a3939f45374fdfd7867340b",
+    "basis": "甲狀腺癌為疾病背景，未證明服用甲狀腺製劑。",
+    "captures": [],
+    "leads": [
+      [
+        "THYROID",
+        "sorafenib",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核對甲狀腺補充藥名及療程。",
+    "pages": {
+      "s51-hy-ery": "a292204ae3ba7c78d3c5ab543569d294db2f2af887787579365014c6f06b6d90"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "24085050": {
+    "abstract_sha256": "cd4c76089e7261a586e9e9222d51aa015d523686c410109c769a00cb8ffc8919",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "tacrolimus",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "2444166": {
+    "abstract_sha256": "4e0ac80b441985839553856e7c2685157b5f311ed7f1f51a1c22891ffbc775d4",
+    "basis": "陰蝨研究比較 lindane 與 permethrin。",
+    "captures": [],
+    "leads": [
+      [
+        "LINDANE",
+        "permethrin",
+        "read_title_pair"
+      ],
+      [
+        "PERMETHRIN",
+        "lindane",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實是否另有合用試驗臂及分開的耐受性數據。",
+    "pages": {
+      "t19-perm3": "0a640813e94cbe1972bd0b57002a686ef4216d02fddb0e445ff8b8a6e4b45113"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "24901926": {
+    "abstract_sha256": "e0ab6120ca248bdb80289768274a7c353d2f15bba6aad2bdabaa82d827b1b346",
+    "basis": "骨水泥物性或溶液加合物資料。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "ciprofloxacin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "取人體暴露與結局，配伍資料另列。",
+    "pages": {
+      "t19-teip": "eafa1416607353a6f20f2da64903d600fcf58787173f75880e203d90de2783d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "25071417": {
+    "abstract_sha256": "6b07480d1aaa797343c841535b42a4fc5172ca579316921bc8b5692b6306b4aa",
+    "basis": "藥物同時測定、分析干擾或材料製備，未核實共同用藥。",
+    "captures": [],
+    "leads": [
+      [
+        "METHYLTESTOSTERONE",
+        "metyrapone",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "先區分試劑、分析物及實際給藥，追人體結果。",
+    "pages": {
+      "s53-me-estr": "f15d0e596946813a648ada1b00690c0dbc6269fd36852d67c91e14fc5fd3c7f4"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "2533683": {
+    "abstract_sha256": "4c2819548ede4fa1d7a55d98a758a30e96826218017b96d0bd5075e32d3917ee",
+    "basis": "骨水泥物性或溶液加合物資料。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "dextrose",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "取人體暴露與結局，配伍資料另列。",
+    "pages": {
+      "t19-teip": "eafa1416607353a6f20f2da64903d600fcf58787173f75880e203d90de2783d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "2536911": {
+    "abstract_sha256": "f6dc8bd80c9280c4e792079134d833ea180dbffa6372dcd9b379e4961fc1554a",
+    "basis": "不同多藥化療方案，未分離 chlorambucil 與具名夥伴的效應。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "cyclophosphamide",
+        "read_title_pair"
+      ],
+      [
+        "CHLORAMBUCIL",
+        "doxorubicin",
+        "read_title_pair"
+      ],
+      [
+        "CHLORAMBUCIL",
+        "hydroxyurea",
+        "read_title_pair"
+      ],
+      [
+        "CHLORAMBUCIL",
+        "methotrexate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實每臂藥物、換組時點及單藥對照。分清 prednisone 與 prednisolone。",
+    "pages": {
+      "t19-chlr": "ba3f2e93911430d8870707e86f9037cf538d2a6b07a1a1b1ae81016c340ba30a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "25851453": {
+    "abstract_sha256": "6b211c45856c8a95ce85b43299892544e42d7c248c13aa5e5c19eea157961516",
+    "basis": "糖尿病足乾燥試驗比較尿素、精胺酸及肌肽複方和甘油基劑。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "arginine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追匹配基劑與個別成分對照。",
+    "pages": {
+      "t19-urea1": "29ac898ac95f332728f961ddd6b79dcf073db48b3467f6d6708f6a544b8d614b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "25938083": {
+    "abstract_sha256": "7f877dac98a25e27a3e5e6fb8e62359f7934025fcacdcc6a82af0ccf1d544304",
+    "basis": "Pimecrolimus 與其他局部治療作對照，未核實同部位合用的獨立效應。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "triamcinolone acetonide",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清左右側、試驗臂及救援療法，核對有無局部合用比較。",
+    "pages": {
+      "t19-pimcomb": "25ad4ebfe0548876f23a9967bf14b0acb82ac7480d690f2ce594db22dd367395"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "26706627": {
+    "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+    "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+    "captures": [
+      {
+        "file": "s90-full-26706627.json",
+        "pmc": null,
+        "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+    "pages": {
+      "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+    },
+    "state": "reviewed",
+    "target": "PILOCARPINE HCL"
+  },
+  "27145421": {
+    "abstract_sha256": "f1d5a43bd0917cdeab1f517083aa54cc13f0e66fc46ff51bd2009ce8bcca739b",
+    "basis": "藥物同時測定、分析干擾或材料製備，未核實共同用藥。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "ibuprofen",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "先區分試劑、分析物及實際給藥，追人體結果。",
+    "pages": {
+      "t19-ureh": "69d30145f27edfe8f440aa8faf66c8ed057ae121343e14180d9469dbb090332c"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "27463487": {
+    "abstract_sha256": "3709e432747c81a69199e26a60702dc33c62d18848c8c952f4da6b4c3c5d146a",
+    "basis": "不同多藥化療方案，未分離 chlorambucil 與具名夥伴的效應。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "prednisone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實每臂藥物、換組時點及單藥對照。分清 prednisone 與 prednisolone。",
+    "pages": {
+      "t19-chlc": "fed92175d9cc62758844b7bc616b516b270c3712d5d2525bee0aaf91f0b65629"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "27463488": {
+    "abstract_sha256": "03fb3b565152235b5f7160da8b11a608244fda2c9ab967057f29eb86b71eb185",
+    "basis": "不同多藥化療方案，未分離 chlorambucil 與具名夥伴的效應。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "prednisolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實每臂藥物、換組時點及單藥對照。分清 prednisone 與 prednisolone。",
+    "pages": {
+      "t19-chlc": "fed92175d9cc62758844b7bc616b516b270c3712d5d2525bee0aaf91f0b65629"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "28247221": {
+    "abstract_sha256": null,
+    "basis": "勘誤通知，與原始試驗分開隔離。",
+    "captures": [
+      {
+        "file": "t20-full-28247221.json",
+        "pmc": null,
+        "sha256": "b24183068fea70c82d344f24f95759cd1578e87cca453f4c54cdb464e7ff7b2c",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "BROMELAIN",
+        "chymotrypsin",
+        "retrieve_abstract"
+      ],
+      [
+        "CHYMOTRYPSIN",
+        "bromelain",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "核對修正欄位及原刊受影響的終點。",
+    "pages": {
+      "t19-bromc": "2b7e317faea1b1075f7958aab6db712db1fa0b4e3b64eed8f7a8936aa898808c"
+    },
+    "state": "hold",
+    "target": null
+  },
+  "2975153": {
+    "abstract_sha256": null,
+    "basis": "題名出現外用尿素和 bifonazole，缺摘要。",
+    "captures": [
+      {
+        "file": "t20-full-2975153.json",
+        "pmc": null,
+        "sha256": "d2134a985df9dab1a14c4f39897dc6771a52b6cfe56e3ab8fc62d772ee7f016d",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "BIFONAZOLE",
+        "urea",
+        "retrieve_abstract"
+      ],
+      [
+        "UREA",
+        "bifonazole",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "找原刊核實病灶分母及是否有匹配單方。",
+    "pages": {
+      "t19-urene": "57c4a9aff05b7a7e18624fb4dc29033e719e113372f102cd55864c7ba9bc71dd"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "30809820": {
+    "abstract_sha256": null,
+    "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。此次重取仍是權限通知，NCBI PMC 亦未取得可核正文。",
+    "captures": [
+      {
+        "file": "full-30809820.json",
+        "pmc": "PMC6475677",
+        "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+        "state": "notice"
+      },
+      {
+        "file": "t12-full-30809820.json",
+        "pmc": "PMC6475677",
+        "sha256": "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+    "pages": {
+      "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+    },
+    "state": "missing_abstract",
+    "target": "NOSCAPINE"
+  },
+  "31122404": {
+    "abstract_sha256": "50fd7a8c418190f9698148787882aa9b14fde6ce00b5c9c1321bd839ad9b657f",
+    "basis": "藥物同時測定、分析干擾或材料製備，未核實共同用藥。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "tetracycline",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "先區分試劑、分析物及實際給藥，追人體結果。",
+    "pages": {
+      "t19-urea1": "29ac898ac95f332728f961ddd6b79dcf073db48b3467f6d6708f6a544b8d614b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "32150649": {
+    "abstract_sha256": "89dd894dee9f47a554e2eb75aa43d106fc9964ee266124a236e5f41b72c80723",
+    "basis": "不同多藥化療方案，未分離 chlorambucil 與具名夥伴的效應。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "dexamethasone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實每臂藥物、換組時點及單藥對照。分清 prednisone 與 prednisolone。",
+    "pages": {
+      "t19-chlc": "fed92175d9cc62758844b7bc616b516b270c3712d5d2525bee0aaf91f0b65629"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "326494": {
+    "abstract_sha256": "fbb6323a451d5216d73b46462113c0745eea63bf281c70e258418ce95e9b2994",
+    "basis": "31 位雙側念珠菌病灶患者，各側使用 nystatin 或另加 triamcinolone acetonide 共十四天。真菌學及臨床改善相似，合用側偏好趨勢。",
+    "captures": [
+      {
+        "file": "t20-full-326494.json",
+        "pmc": null,
+        "sha256": "8a99bb79782db7839374865e099adff2d3c663bbf75c12e2a1069af6742fef29",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "NYSTATIN",
+        "triamcinolone acetonide",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查左右側隨機分派與檢定，缺類固醇單用組。",
+    "pages": {
+      "t19-nyst": "268e87ac6023da60b7217ccd121c4c8ac52ef5cf1de88602890aaa5e85dbc933"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "33088816": {
+    "abstract_sha256": "e84ecb07ff07fa9fd0132e5c95abdab088ae5881a9676d04019650d2e08fb214",
+    "basis": "甲癬使用含 40% 尿素及 bifonazole 的製劑，療程或頻率不能分離兩成分。",
+    "captures": [],
+    "leads": [
+      [
+        "BIFONAZOLE",
+        "urea",
+        "read_title_pair"
+      ],
+      [
+        "UREA",
+        "bifonazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實有無兩個匹配單方及給藥時序。分開指甲數與人數。",
+    "pages": {
+      "t19-urene": "57c4a9aff05b7a7e18624fb4dc29033e719e113372f102cd55864c7ba9bc71dd"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "343995": {
+    "abstract_sha256": "790d7ec007228f121739036dfafc4414a969e0f57a9781a3e6607062f529f634",
+    "basis": "含尿素與 hydrocortisone 的配方對照其他類固醇，缺同成分同劑量的獨立對照資料。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "betamethasone 17-valerate",
+        "read_title_pair"
+      ],
+      [
+        "UREA",
+        "hydrocortisone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查患部、劑型及各臂原方，區分不同酯及效價。",
+    "pages": {
+      "t19-ureh": "69d30145f27edfe8f440aa8faf66c8ed057ae121343e14180d9469dbb090332c",
+      "t19-urene": "57c4a9aff05b7a7e18624fb4dc29033e719e113372f102cd55864c7ba9bc71dd",
+      "t19-urevas": "b08f1975f1bd6eece5176443824732b7758a0dd339f6ab9e9d4571c8522d4cf4"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "34944532": {
+    "abstract_sha256": "c9aacf90c6d33f40a953e0ea6260d9c6fd02dd5de187b5f9e1b61bcfa1ac73bf",
+    "basis": "尿素循環、合成或代謝是觀察項目，未核實給藥用尿素。",
+    "captures": [],
+    "leads": [
+      [
+        "UREA",
+        "metformin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實外源尿素暴露與可分組的人體結果。",
+    "pages": {
+      "t19-urea1": "29ac898ac95f332728f961ddd6b79dcf073db48b3467f6d6708f6a544b8d614b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35068503": {
+    "abstract_sha256": "c9db1addb2de4b325ec573232081bddf2a983f25d8183b48206650449c9fe3a5",
+    "basis": "60 人三組，比較 pimecrolimus、mycophenolate mofetil 或 methotrexate。",
+    "captures": [],
+    "leads": [
+      [
+        "PIMECROLIMUS",
+        "methotrexate",
+        "read_title_pair"
+      ],
+      [
+        "PIMECROLIMUS",
+        "mycophenolate mofetil",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "回查補充藥及各組處方，不能將各臂試驗藥並列為合用。",
+    "pages": {
+      "t19-pims": "5088049e9781839bc85395cd09bc75bca318318667591c32067124eecc2c84a8"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "3527702": {
+    "abstract_sha256": "3bd3492fa2def0a34e0e06900839c9ea46346f7118b2f0361408b8266d8646d5",
+    "basis": "菌株敏感性或實驗室組合研究，未核實臨床合用結果。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "clindamycin",
+        "read_title_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "metronidazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清檢測藥及實際人體給藥，追查分組試驗。",
+    "pages": {
+      "t19-fuc1": "453c58c0cc3abb1030300f1b2d26ab8671b7c18d1a02ad3b8d9deeb5824d7172"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35496974": {
+    "abstract_sha256": "727bc27e5ceb36cf0b751c139e01199217a4aa6154cbddad3869f0f460a9938b",
+    "basis": "比較或轉換不同紅血球生成刺激劑，未證明 epoetin alfa 與 darbepoetin alfa 同時給藥。",
+    "captures": [],
+    "leads": [
+      [
+        "DARBEPOETIN ALFA",
+        "epoetin alfa",
+        "read_title_pair"
+      ],
+      [
+        "EPOETIN ALFA",
+        "darbepoetin alfa",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "按製劑、間隔及背景化療分組，逐一核實合用資料與隊列重疊。",
+    "pages": {
+      "t19-epo-listed": "322c5c0dc7d03c23f9af67e637b9e6e6d0ae9bd91b2adaa2c50d3005fe0d3b16"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35797300": {
+    "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+    "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+    "captures": [
+      {
+        "file": "s90-full-35797300.json",
+        "pmc": null,
+        "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+    "pages": {
+      "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+      "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4",
+      "t19-perm3": "0a640813e94cbe1972bd0b57002a686ef4216d02fddb0e445ff8b8a6e4b45113"
+    },
+    "state": "reviewed",
+    "target": "PERMETHRIN"
+  },
+  "3592858": {
+    "abstract_sha256": "375e0ab4376cc937ea2419beb6ead7c4032856b8ad07de9870821c7320d16a16",
+    "basis": "人白蛋白 fraction V 的 warfarin 結合研究。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "warfarin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實是否有人體輸注及游離濃度比較。",
+    "pages": {
+      "t19-albp2": "09871f83fdd38b7fde2602249d0771799b6333f1cae5542839f7d2933aeaa659"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "364458": {
+    "abstract_sha256": null,
+    "basis": "含尿素與 hydrocortisone 的配方對照其他類固醇，缺同成分同劑量的獨立對照資料。",
+    "captures": [
+      {
+        "file": "t20-full-364458.json",
+        "pmc": null,
+        "sha256": "0be3d572cfdf8e9941c85d791397b19da2711f89ff9e7235e721f0cc84702d87",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "FLUOCINONIDE",
+        "hydrocortisone",
+        "retrieve_abstract"
+      ],
+      [
+        "FLUOCINONIDE",
+        "urea",
+        "retrieve_abstract"
+      ],
+      [
+        "UREA",
+        "fluocinonide",
+        "retrieve_abstract"
+      ],
+      [
+        "UREA",
+        "hydrocortisone",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "查患部、劑型及各臂原方，區分不同酯及效價。",
+    "pages": {
+      "t19-ureh": "69d30145f27edfe8f440aa8faf66c8ed057ae121343e14180d9469dbb090332c"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "36721808": {
+    "abstract_sha256": "ba36fdc54717b64a8baf11acdc10ab8f99d00de1a9699e41de7be6cc105f7b7b",
+    "basis": "原文 Animal experiments 為雄性大鼠皮膚，測 finasteride 通透性。",
+    "captures": [
+      {
+        "file": "t20-full-36721808.json",
+        "pmc": "PMC9871283",
+        "sha256": "6a82326b833516410fef79269c915ac7303acb4eae499550565214b0079f1f7d",
+        "state": "preview"
+      }
+    ],
+    "leads": [
+      [
+        "UREA",
+        "finasteride",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "另追人體同配方對照，不能推定患者暴露。",
+    "pages": {
+      "t19-urek": "643bdfcd16a8efc140cc946db99cdaf88ad17e614672f4d8b2f3e9d19a9eeebe"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "3792595": {
+    "abstract_sha256": null,
+    "basis": "題名涉及 prednisolone 皮膚穿透及尿素，缺摘要。",
+    "captures": [
+      {
+        "file": "t20-full-3792595.json",
+        "pmc": null,
+        "sha256": "77ec773f37f14a3ed21b547c06abf984ac83c38d24ae53bddf6f0c06b41437cb",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "UREA",
+        "prednisolone",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "取原文確認人體活體、基劑及採樣位置。",
+    "pages": {
+      "t19-urek": "643bdfcd16a8efc140cc946db99cdaf88ad17e614672f4d8b2f3e9d19a9eeebe"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "3892290": {
+    "abstract_sha256": null,
+    "basis": "抗黴菌組合之濃度及接觸時間題名，缺摘要。",
+    "captures": [
+      {
+        "file": "t20-full-3892290.json",
+        "pmc": null,
+        "sha256": "7b2e0904a03c7ee9b121c05749d5b369ace9a3379d933871583ca899808af982",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "NYSTATIN",
+        "clotrimazole",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "判斷是否為人體試驗，追實際給藥及臨床終點。",
+    "pages": {
+      "t19-nyst": "268e87ac6023da60b7217ccd121c4c8ac52ef5cf1de88602890aaa5e85dbc933"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "38931445": {
+    "abstract_sha256": "367abd1239669284019605048f6778578d6d13174aeee1694b92df4b557f3078",
+    "basis": "回溯 62 人，30 人使用含 baicalin、bromelain 與 escin 的補充品。",
+    "captures": [],
+    "leads": [
+      [
+        "BROMELAIN",
+        "escin",
+        "read_title_pair"
+      ],
+      [
+        "ESCIN",
+        "bromelain",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對壓迫治療、配方及單成分對照。",
+    "pages": {
+      "t19-bromp": "8797c838d8a7658e948fd0485e031a3aafb03afeb35555a124364f83b4f18016"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "39569246": {
+    "abstract_sha256": "7b718599bfd89fe023bee7549bc5aad737b6c2b9b31ba5d2a01f894a209a8ba8",
+    "basis": "疼痛治療比較 bromelain 與另一止痛療法，未見共同暴露的獨立比較。",
+    "captures": [],
+    "leads": [
+      [
+        "BROMELAIN",
+        "diclofenac",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對救援藥、試驗臂及共同給藥時間。",
+    "pages": {
+      "t19-bromc": "2b7e317faea1b1075f7958aab6db712db1fa0b4e3b64eed8f7a8936aa898808c"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "39922223": {
+    "abstract_sha256": "51a120953977246cddc5cc2362ecbf7fb79512d70edf6744d524892100b2bda6",
+    "basis": "顎骨壞死自發通報分析，未核實同人組合暴露。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "sunitinib",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查用藥時序、去重與事件確認。",
+    "pages": {
+      "s92-deno2": "d982b8bef65f471a91ffe957b43d11594c6b9d33000942e67d5125647a539372"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "40818473": {
+    "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+    "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+    "captures": [
+      {
+        "file": "s81-full-40818473.json",
+        "pmc": null,
+        "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查依背景治療分層的運動功能變化與交互項。",
+    "pages": {
+      "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+      "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+    },
+    "state": "reviewed",
+    "target": "RISDIPLAM"
+  },
+  "41491391": {
+    "abstract_sha256": "14238434aa5e37c0527823cbc363a3b5292b8a6f8ecbf5c1b83b4c0f15b9c98f",
+    "basis": "移植後發熱性嗜中性球低下，比較 vancomycin 與 teicoplanin。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "確認換藥前後是否重疊及獨立比較。",
+    "pages": {
+      "t19-teip": "eafa1416607353a6f20f2da64903d600fcf58787173f75880e203d90de2783d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "41755647": {
+    "abstract_sha256": "da4d40726bcc6351f77bb3d5517ded23e69f5a37e1e0411c5a5c5470ad4113f2",
+    "basis": "12 人開放先導，使用含多成分的外用凝膠。",
+    "captures": [
+      {
+        "file": "t20-full-41755647.json",
+        "pmc": null,
+        "sha256": "4cb37247c55dffe065f4114919528891bfd901385778af685355b3c99021b104",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "BROMELAIN",
+        "urea",
+        "read_title_pair"
+      ],
+      [
+        "UREA",
+        "bromelain",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "逐項拆解抗癌療程與基劑，不能歸因於單一成分。",
+    "pages": {
+      "t19-uret": "326057265bdfbb5cbff1843e873eced837ff548cb58322bf10eadea8944bb005"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "43088807": {
+    "abstract_sha256": "c346849444138bb8b6218a99fe522715b4b53b2e8c9923d1525e21827727fcc7",
+    "basis": "30 名帕金森病患者，18 名加用 nicergoline、12 名對照，非隨機。正文記載無法查明依從性及合併藥物變化。",
+    "captures": [
+      {
+        "file": "t20-full-43088807.json",
+        "pmc": "PMC13802119",
+        "sha256": "cf7f7417c933b0721d99eaa1e1c080a79cdabb30a8f46ee763beab1a6715da30",
+        "state": "preview"
+      }
+    ],
+    "leads": [
+      [
+        "NICERGOLINE",
+        "levodopa",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查 levodopa 實際分組和劑量，探索性影像變化不可當作特定兩藥交互作用。",
+    "pages": {
+      "t19-nicp": "4ebb50a6573348ea2ed88ec833e66dc64f8846255a8422578b73c323f72ec47a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "6764756": {
+    "abstract_sha256": null,
+    "basis": "含尿素與 hydrocortisone 的配方對照其他類固醇，缺同成分同劑量的獨立對照資料。",
+    "captures": [
+      {
+        "file": "t20-full-6764756.json",
+        "pmc": null,
+        "sha256": "0557381189d7a3c6dd5c480881b987282cacfe308b9c5e11909bb4a10bd280ae",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "UREA",
+        "hydrocortisone",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "查患部、劑型及各臂原方，區分不同酯及效價。",
+    "pages": {
+      "t19-ureh": "69d30145f27edfe8f440aa8faf66c8ed057ae121343e14180d9469dbb090332c"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "6826485": {
+    "abstract_sha256": "73f17e41d83819663eb11cdc3ffec3a38c2dc2b39f1c4cf885e97852f653fcba",
+    "basis": "菌株敏感性或實驗室組合研究，未核實臨床合用結果。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清檢測藥及實際人體給藥，追查分組試驗。",
+    "pages": {
+      "t19-fuc1": "453c58c0cc3abb1030300f1b2d26ab8671b7c18d1a02ad3b8d9deeb5824d7172"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7034366": {
+    "abstract_sha256": null,
+    "basis": "腎炎三種免疫抑制藥的雙盲研究題名，缺摘要。",
+    "captures": [
+      {
+        "file": "t20-full-7034366.json",
+        "pmc": null,
+        "sha256": "a1744898b58a39d6cffc233f5684862820c95e32dcfce693eddae015abafe27b",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "azathioprine",
+        "retrieve_abstract"
+      ],
+      [
+        "CHLORAMBUCIL",
+        "cyclophosphamide",
+        "retrieve_abstract"
+      ]
+    ],
+    "next_step": "追原文分組，核實是否有同臂合用。",
+    "pages": {
+      "t19-chlr": "ba3f2e93911430d8870707e86f9037cf538d2a6b07a1a1b1ae81016c340ba30a"
+    },
+    "state": "missing_abstract",
+    "target": null
+  },
+  "7901438": {
+    "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+    "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+    "captures": [
+      {
+        "file": "s49-full-7901438.json",
+        "pmc": null,
+        "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+    "pages": {
+      "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+      "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576",
+      "t19-dant": "d0136ae575bbae31c886b227e59582058c93d006d9c176b7c77aaf52eaed3e2d"
+    },
+    "state": "reviewed",
+    "target": "DANTROLENE"
+  },
+  "8239620": {
+    "abstract_sha256": "aa62da9c25d38b3dac082c503400f776cfe92bfc10aececae2632bb2d3163937",
+    "basis": "菌株敏感性或實驗室組合研究，未核實臨床合用結果。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "azithromycin",
+        "read_title_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "clarithromycin",
+        "read_title_pair"
+      ],
+      [
+        "FUSIDIC ACID",
+        "ofloxacin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分清檢測藥及實際人體給藥，追查分組試驗。",
+    "pages": {
+      "t19-fuc1": "453c58c0cc3abb1030300f1b2d26ab8671b7c18d1a02ad3b8d9deeb5824d7172"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9420390": {
+    "abstract_sha256": "88dd1bc02628a6eb926a74c18be749d431294e0fb817311766065bb54ae243b3",
+    "basis": "30 人隨機，對症治療對類固醇與 chlorambucil 交替療程。",
+    "captures": [
+      {
+        "file": "t20-full-9420390.json",
+        "pmc": null,
+        "sha256": "fe99fab5fcf2f918d990be8c661d9eec8cc1aa6fde228f0d2a0b02f34850a8b7",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "methylprednisolone",
+        "read_title_pair"
+      ],
+      [
+        "CHLORAMBUCIL",
+        "prednisolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查每月用藥及洗脫時間，不推定同日用藥。",
+    "pages": {
+      "t19-chlc": "fed92175d9cc62758844b7bc616b516b270c3712d5d2525bee0aaf91f0b65629"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9487003": {
+    "abstract_sha256": "bded423aa5a937e4473fe263efeca4aa5cc19992b86e4734ad8fab8db5be3a75",
+    "basis": "甲癬使用含 40% 尿素及 bifonazole 的製劑，療程或頻率不能分離兩成分。",
+    "captures": [],
+    "leads": [
+      [
+        "BIFONAZOLE",
+        "urea",
+        "read_title_pair"
+      ],
+      [
+        "UREA",
+        "bifonazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核實有無兩個匹配單方及給藥時序。分開指甲數與人數。",
+    "pages": {
+      "t19-urene": "57c4a9aff05b7a7e18624fb4dc29033e719e113372f102cd55864c7ba9bc71dd"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9894687": {
+    "abstract_sha256": "7a97433bc36d704e383f2e1de69738651d364341114f5b459961f4f5d473da19",
+    "basis": "穩定同位素尿素氮示蹤，血漿蛋白為分析終點。",
+    "captures": [],
+    "leads": [
+      [
+        "PLASMA PROTEIN",
+        "urea",
+        "read_title_pair"
+      ],
+      [
+        "UREA",
+        "plasma protein",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追有實際給藥的血漿蛋白對照。",
+    "pages": {
+      "t19-urea1": "29ac898ac95f332728f961ddd6b79dcf073db48b3467f6d6708f6a544b8d614b",
+      "t19-uremal": "b616f11f2c4dc00d711b78ca1061cfbe40f0b4c8ded435cb1cf47dd02b89d087"
+    },
+    "state": "reviewed",
+    "target": null
+  }
+}

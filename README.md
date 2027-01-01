@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Prepare a reading batch](docs/atc3.md#t20) with `--draft-notes`. This groups 129 new leads into 81 papers and attaches the prior records for eleven ingredients still one partner short. Each decision requires a source review.
+
 [Compare the reserpine studies](docs/atc3.md#t19b). Query `propranolol` with `reserpine` for a gastric secretion study. The Taiwan insert for AB091021G0 describes a separate cardiovascular warning. Query `sorafenib` with `urea` for three trials with different controls and follow-up windows.
 
 [Replay a capped epoetin search](docs/atc3.md#t19-years). Five date windows yielded 170 hits and 168 unique PMIDs. Check the overlapping records before counting reports.

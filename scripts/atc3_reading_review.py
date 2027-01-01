@@ -214,7 +214,7 @@ def follow_pages(previous, current, screen, queue, *, extra_pages=()):
     return {"reuse_searches": sorted(pages)}
 
 
-def follow_up(changes, queue, preflight, notes, captures):
+def review_scope(changes, queue, preflight):
     """Cover all new pair leads and revisit each ingredient needing one partner."""
     if (
         changes["scope"] != "reading_changes_only"
@@ -236,10 +236,47 @@ def follow_up(changes, queue, preflight, notes, captures):
             )
     if (
         sum(map(len, leads.values())) != changes["counts"]["added"]
-        or leads.keys() - notes.keys()
+        or leads.keys() - preflight["records"].keys()
     ):
         raise ValueError("Missing new pair")
     targets = {n for n, row in queue["records"].items() if row["needed"] == 1}
+    return leads, targets
+
+
+def draft_notes(previous, changes, queue, preflight):
+    """Collect current source bindings once. Leave every interpretation blank."""
+    carry_candidates(previous, changes, queue, preflight)
+    leads, targets = review_scope(changes, queue, preflight)
+    prior = {pid: r for pid, r in previous["records"].items() if r["target"] in targets}
+    draft = {}
+    for pid in sorted(leads.keys() | prior.keys()):
+        src = preflight["records"].get(pid)
+        if not src or not src["current"]:
+            raise ValueError("Missing search")
+        old = prior.get(pid)
+        draft[pid] = {
+            "target": old["target"] if old else None,
+            "state": "hold"
+            if src["holds"]
+            else "missing_abstract"
+            if not src["abstract_sha256"]
+            else "pending_review",
+            "basis": "",
+            "next_step": "",
+            "abstract_sha256": src["abstract_sha256"],
+            "leads": sorted(leads.get(pid, [])),
+            "pages": {k: preflight["current_sha256"][k] for k in src["current"]},
+            "captures": old["captures"]
+            if old and old["abstract_sha256"] == src["abstract_sha256"]
+            else [],
+        }
+    return draft
+
+
+def follow_up(changes, queue, preflight, notes, captures):
+    leads, targets = review_scope(changes, queue, preflight)
+    if leads.keys() - notes.keys():
+        raise ValueError("Missing new pair")
     if {row["target"] for row in notes.values() if row["target"]} != targets:
         raise ValueError("Missing or extra one-partner target")
     output = {}
@@ -424,6 +461,11 @@ if __name__ == "__main__":
         type=Path,
         help="Select archived search pages from two sweep files",
     )
+    parser.add_argument(
+        "--draft-notes",
+        action="store_true",
+        help="Pre-fill one review form per changed PMID or prior one-short target",
+    )
     output = parser.add_mutually_exclusive_group()
     output.add_argument(
         "--delta-only",
@@ -458,6 +500,8 @@ if __name__ == "__main__":
         parser.error("--extra-page requires --follow-pages")
     if (args.delta_only or args.follow_pages) and not args.changes_from:
         parser.error("Sweep output options require --changes-from")
+    if args.draft_notes and not args.carry_from:
+        parser.error("--draft-notes requires --carry-from")
     q = read(args.queue)
     if args.carry_from and args.changes_from:
         parser.error("Carry verification and source selection are separate")
@@ -469,16 +513,16 @@ if __name__ == "__main__":
             or not all((args.changes, args.cache, args.preflight))
         ):
             parser.error("--carry-from requires --changes --cache --preflight")
-        result = carry_candidates(
-            read(args.carry_from),
-            read(args.changes),
-            q,
-            P["replay"](args.cache, args.preflight),
-        )
-        result["inputs"] = {
-            p.name: sha(p)
-            for p in (args.carry_from, args.changes, args.queue, args.preflight)
-        }
+        previous, changes = read(args.carry_from), read(args.changes)
+        gate = P["replay"](args.cache, args.preflight)
+        if args.draft_notes:
+            result = draft_notes(previous, changes, q, gate)
+        else:
+            result = carry_candidates(previous, changes, q, gate)
+            result["inputs"] = {
+                p.name: sha(p)
+                for p in (args.carry_from, args.changes, args.queue, args.preflight)
+            }
     elif args.changes_from:
         if any((args.previous, args.changes, args.notes, args.preflight, args.cache)):
             parser.error("--changes-from expects just the current and previous sweeps")

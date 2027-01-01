@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Prepare source-bound reading forms](docs/atc3.md#t20) by PMID. Reconcile 92 reports, keep two on hold and retain access attempts for all eleven missing abstracts. Separate trial arms in the only new term match.
+
 - [Add ten human studies across seven pairs](docs/atc3.md#t19b). Evidence 2027.1.1.64 covers 309/459 slots. Group add-on trials only with distinct reports, study conditions and an unresolved comparison. Retain two within-paper discrepancies.
 
 - [Reconcile publication-year windows](docs/atc3.md#t19-years) against capped results. Stop on version drift, missing original records or an incomplete window.

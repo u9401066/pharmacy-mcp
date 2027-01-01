@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[預填批次閱讀表](docs/atc3.md#t20)。用 `--draft-notes` 將新增 129 筆藥對線索合併成 81 篇，再附上十一個仍差一位夥伴的成分紀錄。判讀及下一步需逐篇填寫。
+
 [比較 reserpine 研究](docs/atc3.md#t19b)。查 `propranolol` 與 `reserpine` 可見胃分泌研究，台灣 AB091021G0 仿單另列心血管警示。查 `sorafenib` 與 `urea` 可比較三篇加用試驗的對照組與追蹤時間。
 
 [按年份重播 epoetin 查詢](docs/atc3.md#t19-years)。五個時段共 170 筆命中，去除兩筆跨期重複後為 168 篇。

@@ -1,0 +1,3058 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t19b",
+  "sweep_sha256": "df82ba481fbce1816a3c168919e08c3af082476bfe19be3ffe4ca399d49a5166",
+  "delta_sha256": "acaf57a45b83c9c6a622e02e134171e1c71a44f6c0822cd8329f75927180b611",
+  "counts": {
+    "reports": 81,
+    "pairs": 129,
+    "missing_abstract": 11,
+    "reports_with_mention_hints": 0,
+    "publication_holds": 1,
+    "assay_reports": 0
+  },
+  "records": {
+    "10831173": {
+      "searches": [
+        "t19-uremal"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "arginine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b70f7350710837e895316d9b2f60a19093658890f1b2a0ddaca720f7e4a2e265",
+        "abstract_sha256": "fb5f0b8314d53456abb61006952b2948628829946fa1ec6856c7c10dba697e20"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "10940120": {
+      "searches": [
+        "t19-urene"
+      ],
+      "pairs": [
+        {
+          "name": "BIFONAZOLE",
+          "partner": "urea",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "UREA",
+          "partner": "bifonazole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "434fe27a137b357c4790912af54ef115d0d7da52b4aa1c1e60668c79fdd711a1",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "11059859": {
+      "searches": [
+        "t19-urevas"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "budesonide",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a28817b0630c5cf8b040b1520a792e7927a36b3f298cc2e24c6a71da8fe0e775",
+        "abstract_sha256": "2154b1ea9b11469e41098834248be809220f6157cb892f4ce8657bb4201342fa"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "11561805": {
+      "searches": [
+        "t19-teip"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "levofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9ee6fe149b8ab66692a1749874b0688c9189f97746a7cf52c93ce212b2441a7e",
+        "abstract_sha256": "26479d9ad15e995b4ba6c88b39ad820565171d8e7bbc6d0ecac04263fde04ea1"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1204823": {
+      "searches": [
+        "t19-nicst"
+      ],
+      "pairs": [
+        {
+          "name": "NICERGOLINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "721131e3db97f2546ad901c37136d43d484dd3de36fc1e9ab339c135a79e83e9",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "12466693": {
+      "searches": [
+        "t19-bromc"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "ibuprofen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "384bb94d2aba7f850da39481757c9fc0ce18dae7cb7bbc90b34614898c663a60",
+        "abstract_sha256": "85a0c0a4838ee217466b5fb4802c08209a2c4d2072bf9c120004bf23dcdb668d"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "12831943": {
+      "searches": [
+        "t19-urea1"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "epinephrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "glucagon",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "99c8d78d92f5783ad42c087ae1445f01eed55605cd525fa31582127362cf77b0",
+        "abstract_sha256": "7e5671490c5b49ffac703094442638f8c86f66e7387af0fe0ee5df7f8960d1e8"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13832091": {
+      "searches": [
+        "t19-tyra"
+      ],
+      "pairs": [
+        {
+          "name": "TETRABENAZINE",
+          "partner": "reserpine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "fa6d92b516161d24455b4f5403396dee4aba0f18f3c986f30f0cc93bbd8bce4d",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "14693304": {
+      "searches": [
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "02ad786aa9d740ff9f799f981cd2f4907f8d7923b9423aa10ed63da75cf47dbe",
+        "abstract_sha256": "3b7beca2761dba00185fddbfe999390a67624f5e6c0dc6cd016bd8b60c29398c"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "15040644": {
+      "searches": [
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2756593d78298d910a9fe6f3eed2793a15aea81fef65c8955864f71e749500af",
+        "abstract_sha256": "bbdda2f7b3d5561e0623406488a4c98d7602217daf6144add4688d8a7acd885a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "15332224": {
+      "searches": [
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "enoxaparin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "enoxaparin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cfbec89d2c54d9ff6ddea57ed3f8c4589f787d7e6e3113b298144b90516bcacc",
+        "abstract_sha256": "2052d07c3af051080387e03d6a68fcee5342249989f18e9f36541ed4a9966dff"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "15389185": {
+      "searches": [
+        "t19-pimch",
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9ff83f618cda8f16d5f8b0dc0b73e712f1e83935769708f73de44c358df420cd",
+        "abstract_sha256": "e02a9f2ce3c9f72768533a3637ccab2e0f3481808da6f06988251a08fa1696e9"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "15541087": {
+      "searches": [
+        "t19-pimcomb",
+        "t19-pims"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "betamethasone 17-valerate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3ed570cf59db8fb3c017159e83c5aae946d107b378300bfd9f26c365512c859d",
+        "abstract_sha256": "f2a09abf0ab1e69acd73f6ab4c19afd325defb2e44126c0b918710e42bcdaec2"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "15561813": {
+      "searches": [
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "98c17413164f371c3f74ab5bf8efeb6e999c24b3d6f916b2b95bd2928197d85d",
+        "abstract_sha256": "36282d1eb72600cdbbf831ba385a99d4808cfbe4cdc81c8184bc3c060095ac40"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "15757818": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "clobetasol propionate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "18b252f2f42eb409b7435be4ef5cfe513bb202bd46ff286c08262a4ffaa7b9de",
+        "abstract_sha256": "e9d2f76b649fd49ca065e1363a1677f3a4dfa615b0f0e40d52d12e3a1a158b6f"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16027716": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "3177f927908f6910add7d88d72e1804ce2d46d40d21b5eba0b35423c62592747",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16177289": {
+      "searches": [
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f1a859605d554c78b4c36ed06d6a1f273110a252c6af582ca440e381f2b1b652",
+        "abstract_sha256": "5bfe10b081496605481f14f5c472dba51bf58097c1b1e38a34e740a29ff17695"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16236682": {
+      "searches": [
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b86ecd9db94b5b8a790a2db0c7001c00ab4b24e1766dea0a5c4ca80d0adf178d",
+        "abstract_sha256": "7b08c822ea146f81809c41faa10012a4646d56650970a989528b2a0692d893e9"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16238908": {
+      "searches": [
+        "t19-epo-listed",
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "37f400347937144b76f725aaf569208d49da5a8fc2c78c80e23735237157146e",
+        "abstract_sha256": "02a6449c0373aead82bc30d52f681c812377b5bfb1611944d3181a4743729ced"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16258825": {
+      "searches": [
+        "t19-teip"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0b09bdf328afc726f6d05fb0e7e6287471baa408d856c4f2e38bc1fd62f2ec8e",
+        "abstract_sha256": "5cb442458c9c6e5195c077b96d0a74f3a49e0a141532ca33871beceac50a894b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16381629": {
+      "searches": [
+        "t19-epoy1"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c8e133ca58085f189953bfc0122887148964536e80a729fc5f0d726e47bcfabf",
+        "abstract_sha256": "cd7afcca4f4461a0a626d387fec70eacd05385bf41997c4d9262e0e2374c19d5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16406064": {
+      "searches": [
+        "t19-epo-listed",
+        "t19-epoy2"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "250faae72402c55c1dbccdec88bf43c70db78ee55a9f3e860acedc6e1a29434f",
+        "abstract_sha256": "988dd978d9c4ef9ed57a1d96b33224b5ea26dd777933a0762dc00fe86da802dd"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16706573": {
+      "searches": [
+        "t19-epo-listed",
+        "t19-epoy2"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "36d101a4356723356039f6097a6627a0e9d8d49ba40dd71079ae2cfe309370ef",
+        "abstract_sha256": "1a29cbdca6c285a965664b94f204cd7474c19c6bf0ed023a08d7d65010bc8ae3"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16710026": {
+      "searches": [
+        "t19-epoy2"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "aae52e01698168e0e1daac9fd9551bffb26cbff1fa35c3f9c67fd7d66cf6b355",
+        "abstract_sha256": "b6a1260b7bae465e369151ac924ffd838e9108dca2adfd227e85b99779d98c1c"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "17250880": {
+      "searches": [
+        "t19-epoy2"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5042913283a1423bad0184a33c84b6dc68c1aae13efb8d4f42022fe590d342e0",
+        "abstract_sha256": "604732425232415a8232a2a6aca9e7a170d1b9c6141b625f4a274da5c383db52"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "17381380": {
+      "searches": [
+        "t19-epo-listed",
+        "t19-epoy2"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cde41fb0907755de060cb245228fa302ab889070b8360d06f5be1192e9c93f2a",
+        "abstract_sha256": "3d71c8ea5ed8f2e8430c7b3a4e45bbe7b359045bca7c865ac633c914d5f489f2"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "17538803": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4f69d25a6f0cc6e1428bdfc2770fc442b96726f483de3cbfa31e2fae65fa7e2b",
+        "abstract_sha256": "f60a23d85c6216cb52de199598509ec1e18a5a1e0112743078e590aa82c2162e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18343258": {
+      "searches": [
+        "t19-epo-listed",
+        "t19-epoy2"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3706f711c3d9c6376b9873301296be9896820e35b768d36ae0600833c43bf932",
+        "abstract_sha256": "5006beeeaa3a9976289f8e19eda50be607e383fec26c7471e92137aa69dc70d3"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1840471": {
+      "searches": [
+        "t19-urec",
+        "t19-urene"
+      ],
+      "pairs": [
+        {
+          "name": "BIFONAZOLE",
+          "partner": "urea",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "bifonazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b50d495df325193c801fe6e89f4fcd2ec790156c90f1421b643599ce2229f72b",
+        "abstract_sha256": "ce08ef2eb974ce967d1a9f595d8d4163f71cfc60d4ca0da6ebe788e4fec1edde"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1843801": {
+      "searches": [
+        "t19-dant"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "bromocriptine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "34f5494dc472c7c97032e63eadb4b04b48d43a5d8f24f322756fd8e7d5d1cec7",
+        "abstract_sha256": "eca22fa12d49d927987085c9d2b87ceef0697ea50578f2e0bf87ce1d70a36c6a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18677657": {
+      "searches": [
+        "t19-pims"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "ketoconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "13f8ea05e255636677fc2a8647555d10cbd28c0aff4a963792685de8a81386a1",
+        "abstract_sha256": "99e8e1db890ce7728c4497aa93c1e3ee7f6e447525218342881f81791835c597"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19137769": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3585eb88ef3056d6ce18ad87ddf26273e3a3a4e04e86712a233462ee639df023",
+        "abstract_sha256": "e0c1ceaf6d96ff9123bb382b177c1a166b4fa12be9712dbe458aceca3870c1c2"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19222927": {
+      "searches": [
+        "t19-fuc2"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "mometasone furoate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1731db30c2bc59f88da4e65728d54db604140972bc1c63c88d1eac2338827952",
+        "abstract_sha256": "84fb47e95fb7000b1a6076edb22b64b89461f06a6ad6f2b5c5cf1c34fe118292"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19584392": {
+      "searches": [
+        "t19-epoy2"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0ad6d6a21394d296174f5da007880844b478561e9ecdae706694bd66e1fdd229",
+        "abstract_sha256": "eee7c93b3828a02bba0492999e20a6bbba5402546b0b650ccf42725f5c6023e7"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "19594764": {
+      "searches": [
+        "t19-pims"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ba4ee289781cebc11811f9cb18c5da0132786437f074cf41eff7ddfc6d428c68",
+        "abstract_sha256": "fe39ba87ce4a1bddd5a1def9b30ec43695be2b4ee073e8967b4a53cf18721824"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "20107727": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d52d36a1f98fc5daa02bf3048e712fb0b80c7e01982b48c02452d3263c15af9d",
+        "abstract_sha256": "feb376714ec107a1f9c23ab05e83e69c197d2fabd802e7836a68ac2c0083ca43"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "21166722": {
+      "searches": [
+        "t19-pimch"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "triamcinolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a4df7f8399c8c82c1f87949d8a5795bca82ec4949d76055764d4f9e74a64948d",
+        "abstract_sha256": "1432ad093c177127d11369c3f43bfb821717b4c8a7263f70cbd6bbc6b528c078"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "21794999": {
+      "searches": [
+        "t19-nyst"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "hydrocortisone",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "NYSTATIN",
+          "partner": "lidocaine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b3ff621678610f607171ab51f6ba7ceb65fd9f37171848a3c67a80223b9e3e7b",
+        "abstract_sha256": "101afe7774ac781ada67173dca9df706893fd0c5439cef92031fe40ee7c57719"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "23451852": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7de7ab87735fea9aeb860b94cfbde22e4ca5feec2e80f2345db40d73e7980f9d",
+        "abstract_sha256": "0105ea45ab384bf72489912e2740d48618965d579ea2c6de95d7d9767f0bf6b1"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "23554715": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1a5b94485e7d8a66d61c26ac72055ab8e3426c98594de9488887985b97497003",
+        "abstract_sha256": "2ae8e215fca5167592e765a98fc91c9684ce916770db2cea69dccf93cf263496"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "23900000": {
+      "searches": [
+        "s51-hy-ery"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "sorafenib",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3b287061bbdd1847e6e0252ace5ec30394de0cbe3cc32f68c5bfa1a80372a259",
+        "abstract_sha256": "c8137bad8b4df6be12af5517c63582f1a54ab71a8a3939f45374fdfd7867340b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "24085050": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f69dc671f662c6641e1d042da71df5b3c51cb4e053761964fc246d14df3c4a3d",
+        "abstract_sha256": "cd4c76089e7261a586e9e9222d51aa015d523686c410109c769a00cb8ffc8919"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2444166": {
+      "searches": [
+        "t19-perm3"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "190a0fc2d41acb9f31e7e215cdeb36723e33ec8c5989731888b285a29858b80e",
+        "abstract_sha256": "4e0ac80b441985839553856e7c2685157b5f311ed7f1f51a1c22891ffbc775d4"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "24901926": {
+      "searches": [
+        "t19-teip"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "978340f3114cfd88f5fecc3e5f75b471bd1c593a0516cae1a614849c6162255c",
+        "abstract_sha256": "e0ab6120ca248bdb80289768274a7c353d2f15bba6aad2bdabaa82d827b1b346"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "25071417": {
+      "searches": [
+        "s53-me-estr",
+        "s92-meth",
+        "t05-mtha",
+        "t05-mthb"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "metyrapone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1d288617ecc8254bd8701dc55b7d7a5f0d85268f4e0d8f1496b2d0fd67846fc6",
+        "abstract_sha256": "6b07480d1aaa797343c841535b42a4fc5172ca579316921bc8b5692b6306b4aa"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2533683": {
+      "searches": [
+        "t19-teip"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "dextrose",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f470cf021928f834abee509e8e682f257e1e4e6e7eefd151c3a82ff325b9436a",
+        "abstract_sha256": "4c2819548ede4fa1d7a55d98a758a30e96826218017b96d0bd5075e32d3917ee"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2536911": {
+      "searches": [
+        "t19-chlr"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "hydroxyurea",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6ea4d141b79d5466c24f74ae3cc9531a37f1cacc031b91e29625c4cab566ad32",
+        "abstract_sha256": "f6dc8bd80c9280c4e792079134d833ea180dbffa6372dcd9b379e4961fc1554a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "25851453": {
+      "searches": [
+        "t19-urea1"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "arginine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a14aa9fb87421533d56e5a3046de39550cee56c73eda363dc11b82140e30f146",
+        "abstract_sha256": "6b211c45856c8a95ce85b43299892544e42d7c248c13aa5e5c19eea157961516"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "25938083": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "triamcinolone acetonide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5c2d5c8c46e13110bf3029feee06503387880dcaa63bea24cb5d651bf670ba6f",
+        "abstract_sha256": "7f877dac98a25e27a3e5e6fb8e62359f7934025fcacdcc6a82af0ccf1d544304"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "27145421": {
+      "searches": [
+        "t19-ureh"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "ibuprofen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6d29d4c6c4c3df953caecb49d249339e891faf0b8d9783fd56bf08a9425f6b15",
+        "abstract_sha256": "f1d5a43bd0917cdeab1f517083aa54cc13f0e66fc46ff51bd2009ce8bcca739b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "27463487": {
+      "searches": [
+        "t19-chlc"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "553b64e1f9410906a6853bca06167850a29d5a43e159d11ab2287434a0cf618d",
+        "abstract_sha256": "3709e432747c81a69199e26a60702dc33c62d18848c8c952f4da6b4c3c5d146a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "27463488": {
+      "searches": [
+        "t19-chlc"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a37a9cee38d49e004a746aa6f57c3fda3cbfd7390a423063e33ff70aa14f1c9f",
+        "abstract_sha256": "03fb3b565152235b5f7160da8b11a608244fda2c9ab967057f29eb86b71eb185"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "28247221": {
+      "searches": [
+        "t19-bromc"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "chymotrypsin",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "CHYMOTRYPSIN",
+          "partner": "bromelain",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "6f3c54bdd11889b6b10f298007085fc9a94ac421ca5d3b0a735b4b483a9b43ad",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": [
+        "correction",
+        "prior_alert"
+      ]
+    },
+    "2975153": {
+      "searches": [
+        "t19-urene"
+      ],
+      "pairs": [
+        {
+          "name": "BIFONAZOLE",
+          "partner": "urea",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "UREA",
+          "partner": "bifonazole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "2acb1c902e3d5c3bd0a71fa6b39b16dcad47c2b0fa4e7cbe6cfc295341241f0b",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "31122404": {
+      "searches": [
+        "t19-urea1"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "tetracycline",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "046306c6fc2efbc9027abc0becc7e4211412b945d58156263fed99dc2539fbe2",
+        "abstract_sha256": "50fd7a8c418190f9698148787882aa9b14fde6ce00b5c9c1321bd839ad9b657f"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "32150649": {
+      "searches": [
+        "t19-chlc"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "25f680c509a3da82c9b8a378b8defedecd3dbbb328c9ca27eb57be2bd99afe5f",
+        "abstract_sha256": "89dd894dee9f47a554e2eb75aa43d106fc9964ee266124a236e5f41b72c80723"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "326494": {
+      "searches": [
+        "t19-nyst"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "triamcinolone acetonide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e08c3bce942868add7feabeaeef5ddd7f07531be44083b2b94e89855744b9b4b",
+        "abstract_sha256": "fbb6323a451d5216d73b46462113c0745eea63bf281c70e258418ce95e9b2994"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "33088816": {
+      "searches": [
+        "t19-urec",
+        "t19-urene"
+      ],
+      "pairs": [
+        {
+          "name": "BIFONAZOLE",
+          "partner": "urea",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "bifonazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "25681bca4799852585f09d4f570a97567ae8148b844c85eb073412f8516012ef",
+        "abstract_sha256": "e84ecb07ff07fa9fd0132e5c95abdab088ae5881a9676d04019650d2e08fb214"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "343995": {
+      "searches": [
+        "t19-ureh",
+        "t19-urene",
+        "t19-urevas"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "betamethasone 17-valerate",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "hydrocortisone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d1ee70b84d587a6894ef94e6f98b49307dc523cb853e12f7f13087fb9ab7a859",
+        "abstract_sha256": "790d7ec007228f121739036dfafc4414a969e0f57a9781a3e6607062f529f634"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "34944532": {
+      "searches": [
+        "t19-urea1"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "metformin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "85501791693d8b2fb4b1af8b3f70136fbb24a5600c8f41a2e0e0fe3a9c46dbfd",
+        "abstract_sha256": "c9aacf90c6d33f40a953e0ea6260d9c6fd02dd5de187b5f9e1b61bcfa1ac73bf"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "35068503": {
+      "searches": [
+        "t19-pims"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "mycophenolate mofetil",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a012402adb8f011d1769d6c13ee81700c4055dc57a2d827d820d81ea1f3077ae",
+        "abstract_sha256": "c9db1addb2de4b325ec573232081bddf2a983f25d8183b48206650449c9fe3a5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3527702": {
+      "searches": [
+        "t19-fuc1"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "clindamycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "efef97c0e08dc32e1953558daa27c60c502a393fc8e90e05f912e73791d2582a",
+        "abstract_sha256": "3bd3492fa2def0a34e0e06900839c9ea46346f7118b2f0361408b8266d8646d5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "35496974": {
+      "searches": [
+        "t19-epo-listed",
+        "t19-epoy4"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2a615151192f4ff10c25b1a40d382cbad2e60b4db669852075f0c228a9dff2c8",
+        "abstract_sha256": "727bc27e5ceb36cf0b751c139e01199217a4aa6154cbddad3869f0f460a9938b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3592858": {
+      "searches": [
+        "t19-albp2"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "warfarin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1b89b38cf99fb6b07580c42fb9426e21f69bf72f257e5c05bd6c6bd380c08be0",
+        "abstract_sha256": "375e0ab4376cc937ea2419beb6ead7c4032856b8ad07de9870821c7320d16a16"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "364458": {
+      "searches": [
+        "t19-ureh"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOCINONIDE",
+          "partner": "hydrocortisone",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "FLUOCINONIDE",
+          "partner": "urea",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "UREA",
+          "partner": "fluocinonide",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "UREA",
+          "partner": "hydrocortisone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "c8e89275cffbcf55a61c49ec4a30820d9872ea12279f035021855fc42270c3d0",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "36721808": {
+      "searches": [
+        "t19-urek"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "finasteride",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "167740ad272193cefda6457dfaf499e189274a5be34f8fcecac62e76c0faa76b",
+        "abstract_sha256": "ba36fdc54717b64a8baf11acdc10ab8f99d00de1a9699e41de7be6cc105f7b7b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3792595": {
+      "searches": [
+        "t19-urek"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "ee709a1d7d2329fa9c87d3bb062c35ef6c4f9ed24711ffdac5457e8d3b40b55b",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3892290": {
+      "searches": [
+        "t19-nyst"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "clotrimazole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "8e396ad10d41ef33ab9cebb8500718dfb1786a7ee4c8964229fb71ce34c7585b",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "38931445": {
+      "searches": [
+        "t19-bromp"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "escin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "ESCIN",
+          "partner": "bromelain",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ebbeb8358298a7957146afe485ca6d3206d778b011ed983bd74987b2b5408a39",
+        "abstract_sha256": "367abd1239669284019605048f6778578d6d13174aeee1694b92df4b557f3078"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "39569246": {
+      "searches": [
+        "t19-bromc"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7851bea2a436dc45f255fd56f90273858a92282f8d7317692df2bcce95645465",
+        "abstract_sha256": "7b718599bfd89fe023bee7549bc5aad737b6c2b9b31ba5d2a01f894a209a8ba8"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "39922223": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "sunitinib",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b7a72ad61e13912684b84b2a91aaf299543a2a1ac17c6d41f3f0105116fc3806",
+        "abstract_sha256": "51a120953977246cddc5cc2362ecbf7fb79512d70edf6744d524892100b2bda6"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "41491391": {
+      "searches": [
+        "t19-teip"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "671bd173e1f0b6a4a0831df6b8fcc561f1570313e5a962f0b238e8c58508ea30",
+        "abstract_sha256": "14238434aa5e37c0527823cbc363a3b5292b8a6f8ecbf5c1b83b4c0f15b9c98f"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "41755647": {
+      "searches": [
+        "t19-uret"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "urea",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "bromelain",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e0afa0b9ecd15a48d9583af8991d62e6180d831402be8e1bde12961ffc0e886a",
+        "abstract_sha256": "da4d40726bcc6351f77bb3d5517ded23e69f5a37e1e0411c5a5c5470ad4113f2"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "43088807": {
+      "searches": [
+        "t19-nicp"
+      ],
+      "pairs": [
+        {
+          "name": "NICERGOLINE",
+          "partner": "levodopa",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b66057520664204fca1b12f964694cb533692fcce2f72ac3773066fc91fd45d0",
+        "abstract_sha256": "c346849444138bb8b6218a99fe522715b4b53b2e8c9923d1525e21827727fcc7"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6764756": {
+      "searches": [
+        "t19-ureh"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "hydrocortisone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "be5c401dbb24e047b95fdeddabc13b71c9ee108f05442b04931524671c2502cb",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6826485": {
+      "searches": [
+        "t19-fuc1"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0a30c36371ec298921ade63e2d644f2620e4914cc1311edca78e8fc65e91b51f",
+        "abstract_sha256": "73f17e41d83819663eb11cdc3ffec3a38c2dc2b39f1c4cf885e97852f653fcba"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7034366": {
+      "searches": [
+        "t19-chlr"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "azathioprine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "0148dc449395e3ebdc4d94800ff173fe60b01fbf62f36f0106ae6e6969b46361",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8239620": {
+      "searches": [
+        "t19-fuc1"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "azithromycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "clarithromycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "ofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "afd168f3f840d5aed67855779020eb69e6b2ab5d9342aa48b71d2e3dd6ad86a1",
+        "abstract_sha256": "aa62da9c25d38b3dac082c503400f776cfe92bfc10aececae2632bb2d3163937"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "9420390": {
+      "searches": [
+        "t19-chlc"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methylprednisolone",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "51f4998eaafcd6a63dfb6a40ed049effcc09e09bb63ff5412b15eba6af418630",
+        "abstract_sha256": "88dd1bc02628a6eb926a74c18be749d431294e0fb817311766065bb54ae243b3"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "9487003": {
+      "searches": [
+        "t19-urec",
+        "t19-urene"
+      ],
+      "pairs": [
+        {
+          "name": "BIFONAZOLE",
+          "partner": "urea",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "bifonazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "62093242dce73f28b92d51f2b3237d5525fb233e33c0be54eadc0f6672ba7ef3",
+        "abstract_sha256": "bded423aa5a937e4473fe263efeca4aa5cc19992b86e4734ad8fab8db5be3a75"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "9894687": {
+      "searches": [
+        "t19-urea1",
+        "t19-uremal"
+      ],
+      "pairs": [
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "urea",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "plasma protein",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "60e9f64005da892a90a3f45276d510f1371d299617f79b8bb39bfd6373564e88",
+        "abstract_sha256": "7a97433bc36d704e383f2e1de69738651d364341114f5b459961f4f5d473da19"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "4a21198f676067a3a1fec22c12ce51a788bea31ebd8da9681f3df79478f4039b",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "dc2d56246cfa9d2beb1d72875221945916de3af56d5add55222c0bec128c406a",
+    "progress_sha256": [
+      "ff91e962312f2a7c8aa129f58d1116f58a3f7f4d7a93d34ef90c607b49aecacc",
+      "ec055016565274fdb12a3ca3299fa69fa9c12eff75b31ef2ab81379942463abf"
+    ],
+    "new_terms": [
+      "methyl aminolevulinate",
+      "metyrapone",
+      "sorafenib",
+      "sunitinib"
+    ],
+    "records": {
+      "23900000": {
+        "earlier_pages": [
+          "s51-hy-ery"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "THYROID",
+            "partner": "sorafenib",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "25071417": {
+        "earlier_pages": [
+          "s53-me-estr",
+          "s92-meth",
+          "t05-mtha",
+          "t05-mthb"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "METHYLTESTOSTERONE",
+            "partner": "metyrapone",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "39922223": {
+        "earlier_pages": [
+          "s92-deno2"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "DENOSUMAB",
+            "partner": "sunitinib",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      }
+    }
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "10831173",
+        "name": "UREA",
+        "partner": "arginine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "10940120",
+        "name": "BIFONAZOLE",
+        "partner": "urea",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "10940120",
+        "name": "UREA",
+        "partner": "bifonazole",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "11059859",
+        "name": "UREA",
+        "partner": "budesonide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "11059859",
+        "name": "UREA",
+        "partner": "prednisolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "11561805",
+        "name": "TEICOPLANIN",
+        "partner": "levofloxacin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "11561805",
+        "name": "TEICOPLANIN",
+        "partner": "linezolid",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "11561805",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1204823",
+        "name": "NICERGOLINE",
+        "partner": "insulin",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "12466693",
+        "name": "BROMELAIN",
+        "partner": "ibuprofen",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "12831943",
+        "name": "UREA",
+        "partner": "epinephrine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "12831943",
+        "name": "UREA",
+        "partner": "glucagon",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "12831943",
+        "name": "UREA",
+        "partner": "insulin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "12831943",
+        "name": "UREA",
+        "partner": "norepinephrine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "13832091",
+        "name": "TETRABENAZINE",
+        "partner": "reserpine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14693304",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "14693304",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15040644",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15040644",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15332224",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "enoxaparin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15332224",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15332224",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15332224",
+        "name": "EPOETIN ALFA",
+        "partner": "enoxaparin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15389185",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15541087",
+        "name": "PIMECROLIMUS",
+        "partner": "betamethasone 17-valerate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15561813",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15561813",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "15757818",
+        "name": "PIMECROLIMUS",
+        "partner": "clobetasol propionate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16027716",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "16177289",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16177289",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16236682",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16236682",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16238908",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16238908",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16258825",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16381629",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16381629",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16406064",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16406064",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16706573",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16706573",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16710026",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16710026",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17250880",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17250880",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17381380",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17381380",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "17538803",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18343258",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18343258",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1840471",
+        "name": "BIFONAZOLE",
+        "partner": "urea",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1840471",
+        "name": "UREA",
+        "partner": "bifonazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1843801",
+        "name": "DANTROLENE",
+        "partner": "bromocriptine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18677657",
+        "name": "PIMECROLIMUS",
+        "partner": "ketoconazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19137769",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19222927",
+        "name": "FUSIDIC ACID",
+        "partner": "mometasone furoate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19584392",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19584392",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "19594764",
+        "name": "PIMECROLIMUS",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "20107727",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21166722",
+        "name": "PIMECROLIMUS",
+        "partner": "triamcinolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21794999",
+        "name": "NYSTATIN",
+        "partner": "hydrocortisone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "21794999",
+        "name": "NYSTATIN",
+        "partner": "lidocaine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "23451852",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "23554715",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "23900000",
+        "name": "THYROID",
+        "partner": "sorafenib",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "24085050",
+        "name": "PIMECROLIMUS",
+        "partner": "tacrolimus",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2444166",
+        "name": "LINDANE",
+        "partner": "permethrin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2444166",
+        "name": "PERMETHRIN",
+        "partner": "lindane",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "24901926",
+        "name": "TEICOPLANIN",
+        "partner": "ciprofloxacin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "25071417",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "metyrapone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2533683",
+        "name": "TEICOPLANIN",
+        "partner": "dextrose",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2536911",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2536911",
+        "name": "CHLORAMBUCIL",
+        "partner": "doxorubicin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2536911",
+        "name": "CHLORAMBUCIL",
+        "partner": "hydroxyurea",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2536911",
+        "name": "CHLORAMBUCIL",
+        "partner": "methotrexate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "25851453",
+        "name": "UREA",
+        "partner": "arginine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "25938083",
+        "name": "PIMECROLIMUS",
+        "partner": "triamcinolone acetonide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27145421",
+        "name": "UREA",
+        "partner": "ibuprofen",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27463487",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27463488",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "28247221",
+        "name": "BROMELAIN",
+        "partner": "chymotrypsin",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": [
+          "correction",
+          "prior_alert"
+        ]
+      },
+      {
+        "pmid": "28247221",
+        "name": "CHYMOTRYPSIN",
+        "partner": "bromelain",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": [
+          "correction",
+          "prior_alert"
+        ]
+      },
+      {
+        "pmid": "2975153",
+        "name": "BIFONAZOLE",
+        "partner": "urea",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "2975153",
+        "name": "UREA",
+        "partner": "bifonazole",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "31122404",
+        "name": "UREA",
+        "partner": "tetracycline",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "32150649",
+        "name": "CHLORAMBUCIL",
+        "partner": "dexamethasone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "326494",
+        "name": "NYSTATIN",
+        "partner": "triamcinolone acetonide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "33088816",
+        "name": "BIFONAZOLE",
+        "partner": "urea",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "33088816",
+        "name": "UREA",
+        "partner": "bifonazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "343995",
+        "name": "UREA",
+        "partner": "betamethasone 17-valerate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "343995",
+        "name": "UREA",
+        "partner": "hydrocortisone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34944532",
+        "name": "UREA",
+        "partner": "metformin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35068503",
+        "name": "PIMECROLIMUS",
+        "partner": "methotrexate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35068503",
+        "name": "PIMECROLIMUS",
+        "partner": "mycophenolate mofetil",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3527702",
+        "name": "FUSIDIC ACID",
+        "partner": "clindamycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3527702",
+        "name": "FUSIDIC ACID",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35496974",
+        "name": "DARBEPOETIN ALFA",
+        "partner": "epoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35496974",
+        "name": "EPOETIN ALFA",
+        "partner": "darbepoetin alfa",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3592858",
+        "name": "HUMAN ALBUMIN",
+        "partner": "warfarin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "364458",
+        "name": "FLUOCINONIDE",
+        "partner": "hydrocortisone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "364458",
+        "name": "FLUOCINONIDE",
+        "partner": "urea",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "364458",
+        "name": "UREA",
+        "partner": "fluocinonide",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "364458",
+        "name": "UREA",
+        "partner": "hydrocortisone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "36721808",
+        "name": "UREA",
+        "partner": "finasteride",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3792595",
+        "name": "UREA",
+        "partner": "prednisolone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "3892290",
+        "name": "NYSTATIN",
+        "partner": "clotrimazole",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "38931445",
+        "name": "BROMELAIN",
+        "partner": "escin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "38931445",
+        "name": "ESCIN",
+        "partner": "bromelain",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39569246",
+        "name": "BROMELAIN",
+        "partner": "diclofenac",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39922223",
+        "name": "DENOSUMAB",
+        "partner": "sunitinib",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41491391",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41755647",
+        "name": "BROMELAIN",
+        "partner": "urea",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41755647",
+        "name": "UREA",
+        "partner": "bromelain",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "43088807",
+        "name": "NICERGOLINE",
+        "partner": "levodopa",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6764756",
+        "name": "UREA",
+        "partner": "hydrocortisone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "6826485",
+        "name": "FUSIDIC ACID",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7034366",
+        "name": "CHLORAMBUCIL",
+        "partner": "azathioprine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "7034366",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "8239620",
+        "name": "FUSIDIC ACID",
+        "partner": "azithromycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8239620",
+        "name": "FUSIDIC ACID",
+        "partner": "clarithromycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8239620",
+        "name": "FUSIDIC ACID",
+        "partner": "ofloxacin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9420390",
+        "name": "CHLORAMBUCIL",
+        "partner": "methylprednisolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9420390",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9487003",
+        "name": "BIFONAZOLE",
+        "partner": "urea",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9487003",
+        "name": "UREA",
+        "partner": "bifonazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9894687",
+        "name": "PLASMA PROTEIN",
+        "partner": "urea",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9894687",
+        "name": "UREA",
+        "partner": "plasma protein",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

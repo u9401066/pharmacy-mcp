@@ -136,7 +136,7 @@ def test_one_short_rechecks_and_dose_discrepancy():
 
 @pytest.mark.parametrize(
     ("tag", "base_tag", "remaining", "papers"),
-    [("t16", "t15b", 152, 160), ("t18", "t17b", 151, 181)],
+    [("t16", "t15b", 152, 160), ("t18", "t17b", 151, 181), ("t20", "t19b", 150, 182)],
 )
 def test_slot_shortfall_uses_distinct_terms_without_granting_evidence(
     tag, base_tag, remaining, papers

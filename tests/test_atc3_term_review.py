@@ -91,19 +91,32 @@ def test_select_pages_keeps_overlap_deterministic_and_does_not_grant_credit():
         choose(sample)
 
 
-def test_t18_archived_triage_reopens_only_new_papers():
+@pytest.mark.parametrize(
+    ("prior", "current", "unchanged", "added", "attempts"),
+    [("t16", "t18", 160, 21, 2), ("t18", "t20", 181, 1, 0)],
+)
+def test_archived_triage_reopens_only_new_papers(
+    prior, current, unchanged, added, attempts
+):
     tool = runpy.run_path(str(ROOT / "scripts/atc3_term_delta.py"))
-    delta = D / "t18-term-delta.json"
-    gate = D / "t18-archive-preflight.json"
-    frozen = M["read"](D / "t18-review.json")
+    delta = D / f"{current}-term-delta.json"
+    gate = D / f"{current}-archive-preflight.json"
+    frozen = M["read"](D / f"{current}-review.json")
     notes, files = M["decisions"](frozen)
-    changes = tool["report"](D / "t16-terms.json", D / "t18-terms.json")
+    changes = tool["report"](D / f"{prior}-terms.json", D / f"{current}-terms.json")
     assert changes == M["read"](delta)
-    assert changes["counts"] == {"unchanged": 160, "new_to_recovery": 21, "removed": 0}
-    assert tool["select_pages"](changes) == M["read"](D / "t18-archive.json")
-    assert len(notes) == 21 and len(files) == 2
-    assert notes["25944557"]["action"] == "separate"
-    assert notes["12881464"]["action"] == "retrieve"
+    assert changes["counts"] == {
+        "unchanged": unchanged,
+        "new_to_recovery": added,
+        "removed": 0,
+    }
+    assert tool["select_pages"](changes) == M["read"](D / f"{current}-archive.json")
+    assert len(notes) == added and len(files) == attempts
+    if current == "t18":
+        assert notes["25944557"]["action"] == "separate"
+        assert notes["12881464"]["action"] == "retrieve"
+    else:
+        assert notes["26900268"]["action"] == "separate"
     assert M["bind"](changes, M["read"](gate), notes) == frozen["records"]
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["review"](delta, gate, notes, Path(folder), files) == frozen

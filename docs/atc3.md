@@ -3456,3 +3456,21 @@ python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t17b
 python scripts/atc3_product_evidence.py lookup-many A012836100 AB091021G0
 python scripts/atc3_product_evidence.py study-delta --batch t19b
 ```
+
+## t20
+
+[新線索](architecture/atc3/t20-assays.json)包含 129 個藥對方向、81 個 PMID。另回查十一個只差一位夥伴的成分。[92 篇的閱讀紀錄](architecture/atc3/t20-screen.json)中 79 篇有初篩判讀、11 篇缺摘要、兩篇暫停。18 次新取文有十次不可得、六次存取提示、兩次預覽。缺摘要的十一篇均保留取得結果及追查方式。此次沒有新增計分，仍為 309/459。
+
+用 `--draft-notes` 一次帶入各 PMID 的全部新增方向、摘要雜湊、各來源頁指紋，附上次仍差一位夥伴的研究。舊摘要指紋變更時清除舊的全文取得紀錄連結，舊檔保留。新研究若要代替舊案，須逐項對照當批 preflight 收件與成分。未填的判讀及下一步會阻止驗收。閱讀後才將 `pending_review` 改為 `reviewed`。有警示及缺摘要者分別維持 `hold` 或 `missing_abstract`。任何狀態都不直接建立交互作用。
+
+```sh
+d=docs/architecture/atc3
+set -- "$d/triage-114-t19b.json" --cache "$PHARMACY_ATC3_CAPTURE_DIR" \
+  --changes "$d/reading-changes-t19b.json" --preflight "$d/t20-follow-preflight.json"
+python scripts/atc3_reading_review.py "$@" --carry-from "$d/t18-screen.json" --draft-notes
+python scripts/atc3_reading_review.py "$@" --notes "$d/t20-notes.json"
+python scripts/atc3_reading_review.py "$@" --notes "$d/t20-notes.json" --missing-requests
+```
+
+- [1843801](https://pubmed.ncbi.nlm.nih.gov/1843801/) 的 20 人中 dantrolene 與 bromocriptine 各單用兩人、合用四人。摘要未列各組獨立結果，須核對起始嚴重度及事件原表。[36721808](https://pubmed.ncbi.nlm.nih.gov/36721808/) 的皮膚穿透試驗使用大鼠。[43088807](https://pubmed.ncbi.nlm.nih.gov/43088807/) 對照帕金森病背景治療，無法確認合併藥物隨時間變化及依從性。
+- [缺口重算](architecture/atc3/t20-gaps.json)顯示，即使採用所有未核實的名稱，也至少還要為 36 席找出 81 個新的席次與夥伴組合，才能到 414。這是樂觀下界。對缺三個新名稱的 63 席另行[查找名稱](architecture/atc3/t20-terms.json)，23 席查到線索。182 篇中 181 篇的來源及候選配對不變。[唯一新增的 26900268](architecture/atc3/t20-review.json) 將 terlipressin 和 dopamine 加 furosemide 分置兩臂，albumin 兩臂均用，不能將不同臂藥物配對。

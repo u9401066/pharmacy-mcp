@@ -1,0 +1,23 @@
+{
+  "scope": "term_review_only",
+  "through": "20270101-t19b",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t20-term-delta.json": "fe1066426a11cc375c337c09e35b2625c0b8582e98a3dc7fd47fe82180493e56",
+    "t20-archive-preflight.json": "882bacb992002dfa92986433d435deb8d89df70bc8f28dd5d7e02e850c78e0ed"
+  },
+  "counts": {
+    "separate": 1
+  },
+  "access": {},
+  "records": {
+    "26900268": {
+      "action": "separate",
+      "reason": "肝腎症候群隨機研究中兩臂每天均用 albumin 20 g，一臂用 terlipressin，另一臂並用 dopamine 及 furosemide。",
+      "next_step": "核對 CTRI/2011/07/001860 與分型人數，勿將兩臂用藥合併。",
+      "search": "t19-albp3",
+      "abstract_sha256": "d8c4739797160794ca881123fda4657c3c385a5a5d879d4606547ecefcf731fe"
+    }
+  }
+}

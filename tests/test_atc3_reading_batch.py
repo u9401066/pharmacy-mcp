@@ -773,6 +773,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t11b", "t13b", "t12", "t14", [], 31, 11, 36),
         ("t13b", "t15b", "t14", "t16", [], 32, 11, 35),
         ("t15b", "t17b", "t16", "t18", [], 38, 11, 37),
+        ("t17b", "t19b", "t18", "t20", [], 129, 11, 92),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -822,8 +823,8 @@ def test_incremental_batch_and_follow_up(
                 progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
-                flag_salt_overlap=screen in {"t12", "t14", "t16", "t18"},
-                flag_mentions=screen in {"t14", "t16", "t18"},
+                flag_salt_overlap=screen in {"t12", "t14", "t16", "t18", "t20"},
+                flag_mentions=screen in {"t14", "t16", "t18", "t20"},
             )
             == batch
         )
@@ -915,3 +916,32 @@ def test_prior_missing_source_attempts_are_not_resubmitted():
     assert set(plan["prior_attempts"]) == {"13666023", "14351853", "30809820"}
     assert screen["records"]["13666023"]["captures"][0]["state"] == "notice"
     assert screen["records"]["14351853"]["captures"][0]["state"] == "unavailable"
+
+
+def test_draft_notes_bind_every_new_lead_but_cannot_count_as_review():
+    follow = runpy.run_path(str(DATA.parents[2] / "scripts/atc3_reading_review.py"))
+    read = follow["read"]
+    previous = read(DATA / "t18-screen.json")
+    changes = read(DATA / "reading-changes-t19b.json")
+    queue = read(DATA / "triage-114-t19b.json")
+    gate = read(DATA / "t20-follow-preflight.json")
+    draft = follow["draft_notes"](previous, changes, queue, gate)
+    actual = read(DATA / "t20-notes.json")
+    assert draft.keys() == actual.keys()
+    for pid, row in draft.items():
+        for key in ("target", "leads", "abstract_sha256", "pages"):
+            assert row[key] == actual[pid][key]
+        assert not row["basis"] and not row["next_step"]
+        assert row["state"] != "reviewed"
+    assert draft["28247221"]["state"] == "hold"
+    assert draft["3792595"]["state"] == "missing_abstract"
+    assert draft["17184455"]["captures"]
+    with pytest.raises(ValueError, match="Stale follow-up"):
+        follow["follow_up"](changes, queue, gate, draft, {})
+    gate["records"]["17184455"]["abstract_sha256"] = "a" * 64
+    assert not follow["draft_notes"](previous, changes, queue, gate)["17184455"][
+        "captures"
+    ]
+    gate["records"]["17184455"]["current"] = []
+    with pytest.raises(ValueError, match="Missing search"):
+        follow["draft_notes"](previous, changes, queue, gate)

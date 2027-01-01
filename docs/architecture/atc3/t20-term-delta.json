@@ -1,0 +1,38 @@
+{
+  "prior_sha256": "16b00066cdbd0d260de8ac7c99df51258cba6a9279cc9f911d87b4c42de509d9",
+  "current_sha256": "191d288bc90b9cd853d521e1a7a32adf43d809c82820af7c49d4a412c26c13aa",
+  "scope": "term_reading_delta_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "from": "20270101-t17b",
+  "through": "20270101-t19b",
+  "counts": {
+    "unchanged": 181,
+    "removed": 0,
+    "new_to_recovery": 1
+  },
+  "removed": [],
+  "records": {
+    "26900268": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "495c1ea7a05f5f00d8ff61adccca0d1074d1959e5571398fc3d1257c42d047f1",
+        "abstract_sha256": "d8c4739797160794ca881123fda4657c3c385a5a5d879d4606547ecefcf731fe"
+      },
+      "searches": [
+        "t19-albp3"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "dopamine": "read_title_pair",
+            "furosemide": "read_title_pair"
+          }
+        }
+      }
+    }
+  }
+}

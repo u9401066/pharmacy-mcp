@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t20
+
+[閱讀表與增量核對](../docs/atc3.md#t20)。下一批套用 t19b 的 sweep、status、triage、progress、product、t19baudit 與 t19bresult，沿用 t20-screen、t20-terms 和 t20-gaps。先追 1843801 合用四人的原表與 3792595 活體條件，另擴充缺新名稱的 63 席。新增搜尋須換批號，勿重取全批。保留 30704023 的版本問題與 71 組未解訊號。證據下一版 2027.1.1.65。
+
 ## 2027-01-01 t19b
 
 [309/459，還差 105 席](../docs/atc3.md#t19b)。下一輪讀 t19b 的 reading-changes、status、sweep、progress、triage、product、t19bresult 及 t19baudit，沿用 t18-screen 逐篇比對新線索及撤出項。先核十一席第三位夥伴。追查 30704023 的版本、頭皮螢光及手足症候群分母。下一證據版 2027.1.1.65。
