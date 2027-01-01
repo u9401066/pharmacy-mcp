@@ -1,0 +1,189 @@
+{
+  "inputs": {
+    "sweep-114-t76b.json": "8e3e3a7e6705fcb5cc240d5e76a96a7ab462d9ab4212fba55fdd433cbf40b90d",
+    "t76b-status.json": "7e56a7f3a0f1991a2b81e83df70676c0bdf20854506177ee240d3b575565803d",
+    "t77-receipts.json": "1be4cbc20a1894e5d987c233ac1cbcff2f9085a6c9f5c6dd39c3a06551a4f7c1",
+    "t77-methods.json": "def3560cf49f521928fdce47c8807d26389bc451fc9922855d5f395cd7c231d5",
+    "t77-notes.json": "9c29a720b9aee32ed6811dc2b306b993bb350e40ce77b575558c3e7f712f7820"
+  },
+  "through": "20270101-t76b",
+  "prefix": "t77-trial",
+  "scope": "abstract_reading_priority_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "counts": {
+    "fulltext_review": 10
+  },
+  "groups": {
+    "fulltext_review": [
+      "29326296",
+      "30354975",
+      "31078139",
+      "32085529",
+      "35133630",
+      "38950995",
+      "40056908",
+      "40344664",
+      "40371642",
+      "42327813"
+    ]
+  },
+  "first_mentions": {},
+  "registrations": {
+    "scope": "nct_mentions_only",
+    "credit": false,
+    "clinical_transfer": false,
+    "shared_for_review": {
+      "NCT01032239": [
+        "29326296",
+        "30354975"
+      ]
+    },
+    "records": {
+      "29326296": {
+        "pmc": "PMC6031277",
+        "xml_sha256": "bcbe61738c476b8c932380532e53a939aad810ae4fd9fd6cc63580d8c303f929",
+        "mentions": {
+          "pubmed": [
+            "NCT01032239"
+          ],
+          "jats_abstract": [
+            "NCT01032239"
+          ],
+          "jats_body": [
+            "NCT01032239"
+          ]
+        },
+        "action": "check_single"
+      },
+      "30354975": {
+        "pmc": "PMC6116794",
+        "xml_sha256": "e8f147229a76f00ce408ae31bc3ed81c950df22af6ccd4b925ba98c978732f22",
+        "mentions": {
+          "pubmed": [
+            "NCT01032239"
+          ],
+          "jats_abstract": [
+            "NCT01032239"
+          ],
+          "jats_body": []
+        },
+        "action": "check_single"
+      },
+      "31078139": {
+        "pmc": "PMC6511142",
+        "xml_sha256": "78e27dc4c603a386b1ba49e2338ddb8bbd07d661ea84a0f7199161c41fabb17b",
+        "mentions": {
+          "pubmed": [],
+          "jats_abstract": [],
+          "jats_body": []
+        },
+        "action": "no_literal_nct"
+      },
+      "32085529": {
+        "pmc": "PMC7077183",
+        "xml_sha256": "4d13bb65f7d9eda0442b138e94430441aa9767dc73b485329be980086c020e76",
+        "mentions": {
+          "pubmed": [
+            "NCT03261167"
+          ],
+          "jats_abstract": [
+            "NCT03261167"
+          ],
+          "jats_body": [
+            "NCT03261167"
+          ]
+        },
+        "action": "check_single"
+      },
+      "35133630": {
+        "pmc": "PMC8989828",
+        "xml_sha256": "8acdac72db32bb63af651eca6f78bf0afd5a11457d56b3bf48fc745cf9bfd5b4",
+        "mentions": {
+          "pubmed": [],
+          "jats_abstract": [],
+          "jats_body": []
+        },
+        "action": "no_literal_nct"
+      },
+      "38950995": {
+        "pmc": "PMC11340275",
+        "xml_sha256": "7c38cd3af6b8e5e28895f0c53c0e4bf7eef6203ae6cee85e3800c5f1a47e046e",
+        "mentions": {
+          "pubmed": [
+            "NCT05379413"
+          ],
+          "jats_abstract": [
+            "NCT05379413"
+          ],
+          "jats_body": [
+            "NCT05379413"
+          ]
+        },
+        "action": "check_single"
+      },
+      "40056908": {
+        "pmc": "PMC11970396",
+        "xml_sha256": "14b4c82539cd38bc12906d3799fc3b565e1d5320ea9f1701c05035a703dab92c",
+        "mentions": {
+          "pubmed": [
+            "NCT04827446"
+          ],
+          "jats_abstract": [
+            "NCT04827446"
+          ],
+          "jats_body": [
+            "NCT04827446"
+          ]
+        },
+        "action": "check_single"
+      },
+      "40344664": {
+        "pmc": "PMC12102626",
+        "xml_sha256": "1c9ceff5f5397948c62befbcf3b9289e08e5375ec0b1506e34f5af8683510ee5",
+        "mentions": {
+          "pubmed": [
+            "NCT02462317"
+          ],
+          "jats_abstract": [
+            "NCT02462317"
+          ],
+          "jats_body": [
+            "NCT02462317"
+          ]
+        },
+        "action": "check_single"
+      },
+      "40371642": {
+        "pmc": "PMC12077908",
+        "xml_sha256": "796eba93ae8654eaab5ae1cbc20692c46bfa87557dca920031666f5b85de8155",
+        "mentions": {
+          "pubmed": [
+            "NCT03109288"
+          ],
+          "jats_abstract": [
+            "NCT03109288"
+          ],
+          "jats_body": [
+            "NCT00794352",
+            "NCT00950248",
+            "NCT01212094",
+            "NCT02040298",
+            "NCT03109288"
+          ]
+        },
+        "action": "check_multiple"
+      },
+      "42327813": {
+        "pmc": "PMC13275248",
+        "xml_sha256": "75f4c6d9b184114225514fe8bd05119dcf081fa127dfddb676a5a020dbbc8c85",
+        "mentions": {
+          "pubmed": [],
+          "jats_abstract": [],
+          "jats_body": []
+        },
+        "action": "no_literal_nct"
+      }
+    }
+  }
+}

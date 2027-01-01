@@ -4443,3 +4443,26 @@ python scripts/atc3_product_evidence.py pending-routes
 | product_comparison_pending | 131 | 研究途徑已記錄，續核台灣品項身分與仿單 |
 
 同篇可含多種藥物或方向，不能整篇一併放行。已知途徑不同的紀錄仍在 `route_screen`，不重列為缺失。待辦為空不代表產品相符或可安全併用。這份工作表不更動三夥伴計分。
+
+## t77
+
+[五組方法段查詢](architecture/atc3/t77-methods.json)針對 stanozolol、neomycin sulfate、trazodone hydrochloride、noscapine 與 dantrolene。291 筆命中合併為 290 個 PMID，81 個已有收件。209 個新線索中有十個符合試驗類型篩選，合成[一頁 PubMed 收件](architecture/atc3/t77-receipts.json)。[十篇全文定位](architecture/atc3/t77-sources.json)及[完成狀態](architecture/atc3/t77-reading.json)只涵蓋這一頁。其他 199 個新線索未做逐篇判定。t76b 計分仍為 315/459。
+
+| PMID | 為何不能新增夥伴 |
+|---|---|
+| [29326296](https://pubmed.ncbi.nlm.nih.gov/29326296/)、[30354975](https://pubmed.ncbi.nlm.nih.gov/30354975/) | 同屬 SISTERS（NCT01032239），常規治療組可選 dantrolene，未分離合用效果。另保留次要終點。 |
+| 31078139、32085529、40344664、42327813 | 排除正在或近期服藥者，或研究期間禁用。 |
+| 35133630、40056908 | trazodone 是篩選或問卷選項，無法核實共同用藥時序。 |
+| 38950995、40371642 | 前者計畫收集背景用藥。後者將六種療法合為比較組，42 人有 63 個療程斜率，不能當作 63 人或六藥合用。 |
+
+重播[本批](architecture/atc3/t77-priority.json)和[前兩批](architecture/atc3/t77-prior.json)時，使用原始收件與經雜湊核對的 XML。只搜尋完整 NCT 八位編號，分開列 PubMed 摘要、JATS 各段摘要與正文，不掃文末參考書目。正文可能引述他人研究。僅有同一個編號的文章先共讀，沒有編號也保留。40371642、31621054、32222912 摘要各出現一個，正文各出現五、五、兩個，須核對試驗用途。不得據此相加人數、合併結果、認定試驗衝突或提高分數。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_trial_priority.py .cache/atc3 "$d/sweep-114-t76b.json" "$d/t76b-status.json" "$d/t77-receipts.json" "$d/t77-methods.json" "$d/t77-notes.json" --prefix t77-trial --check-registrations
+PYTHONPATH=src python scripts/atc3_trial_priority.py .cache/atc3 "$d/sweep-114-t71b.json" "$d/t71b-status.json" "$d/t73-receipts.json" "$d/t73-methods.json" "$d/t74-notes.json" --prefix t73-trial --additional-notes "$d/t75-notes.json" --check-registrations
+```
+
+### 優先品項來源追查
+
+2027-01-01 以 PubMed Search MCP 查 [PMC3040540](https://pmc.ncbi.nlm.nih.gov/articles/PMC3040540/)。Europe PMC 重試後仍失敗，NCBI PMC 回傳前置資料與出版方限制下載 XML 正文的提示（SHA-256 `5e56328896877c602f16e7263e27c629c16f7be6da2f213068f1aebc4eee2216`）。待以獲授權的原文核對 imatinib 途徑，以及[仿單與摘要](architecture/atc3/product-114-s20b-review.json)連續八天和第 2 至 8 天的差異。另重讀 [19741494](https://doi.org/10.1097/ALN.0b013e3181b437e0) 的 s17-oxytocin-anaesthesia 收件，無 PMCID，產後亞組仍待方法全文。不得由 phenylephrine 的給藥方式代填。

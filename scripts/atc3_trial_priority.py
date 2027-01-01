@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import runpy
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
@@ -92,8 +93,79 @@ def merge_reviews(paths):
     return reviews
 
 
+def registration_check(cache, reading, articles):
+    """Find shared NCT mentions in verified reviews, never pool outcomes."""
+    groups = defaultdict(list)
+    rows = {}
+    for pid, row in sorted(reading["records"].items()):
+        if row["action"] != "fulltext_review":
+            continue
+        pmc = row["pmc"]
+        if row["holds"] or not re.fullmatch("PMC[1-9][0-9]*", pmc):
+            raise ValueError("Invalid reviewed article")
+        raw = (cache / "review" / (pmc + ".xml")).read_bytes()
+        # reading_pages already verified XML identity and the reviewed passages.
+        if hashlib.sha256(raw).hexdigest() != row["xml_sha256"]:
+            raise ValueError("Changed reviewed article")
+        root = ET.fromstring(raw)
+        if root.tag == "pmc-articleset":
+            (root,) = root.findall("article")
+        abstract = articles[pid].get("abstract") or ""
+        if (hashlib.sha256(abstract.encode()).hexdigest() if abstract else None) != row[
+            "abstract_sha256"
+        ]:
+            raise ValueError("Changed registration abstract")
+        texts = {
+            "pubmed": [abstract],
+            "jats_abstract": [
+                " ".join(n.itertext())
+                for n in root.findall("./front/article-meta/abstract")
+            ],
+            "jats_body": [" ".join(n.itertext()) for n in root.findall("./body")],
+        }
+        ids = {
+            section: sorted(
+                {
+                    m.upper()
+                    for text in chunks
+                    for m in re.findall(r"\bNCT[0-9]{8}\b", text, re.I)
+                }
+            )
+            for section, chunks in texts.items()
+        }
+        numbers = set().union(*ids.values())
+        if len(numbers) == 1:
+            groups[next(iter(numbers))].append(pid)
+        rows[pid] = {
+            "pmc": pmc,
+            "xml_sha256": row["xml_sha256"],
+            "mentions": ids,
+            "action": "check_multiple"
+            if len(numbers) > 1
+            else "check_single"
+            if numbers
+            else "no_literal_nct",
+        }
+    return {
+        "scope": "nct_mentions_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "shared_for_review": {k: v for k, v in sorted(groups.items()) if len(v) > 1},
+        "records": rows,
+    }
+
+
 def report(
-    cache, sweep, status, receipts, methods, prefix, notes, *, additional_notes=()
+    cache,
+    sweep,
+    status,
+    receipts,
+    methods,
+    prefix,
+    notes,
+    *,
+    additional_notes=(),
+    check_registrations=False,
 ):
     inputs = (sweep, status, receipts, methods, notes, *additional_notes)
     if len({path.name for path in inputs}) != len(inputs):
@@ -112,6 +184,11 @@ def report(
         "through": source["through"],
         "prefix": prefix,
         **partition(articles, trials, reading),
+        **(
+            {"registrations": registration_check(cache, reading, articles)}
+            if check_registrations
+            else {}
+        ),
     }
 
 
@@ -120,6 +197,11 @@ if __name__ == "__main__":
     for name in ("cache", "sweep", "status", "receipts", "methods", "notes"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--prefix", required=True)
+    parser.add_argument(
+        "--check-registrations",
+        action="store_true",
+        help="Compare NCT mentions across PubMed and reviewed JATS abstracts and body text",
+    )
     parser.add_argument(
         "--additional-notes",
         type=Path,

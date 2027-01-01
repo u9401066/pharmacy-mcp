@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Compare trial identifiers in abstracts and full texts](docs/atc3.md#t77). Use `--check-registrations` to flag reports for joint reading. A shared identifier never combines outcomes or patient counts.
+
 [Trace counted partners by NHI code](docs/atc3.md#t77a). Use `lookup-many BC24027100 BC25413100 AC33873229` for the three priority drugs. Group outstanding route checks by PMID with `pending-routes`.
 
 [Compare methotrexate evidence](docs/atc3.md#t76b). Stable-dose exposure measurements and nonrandom dose strata answer different questions. Check the formulation before using a study for a Taiwan product.

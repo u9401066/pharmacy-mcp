@@ -1,0 +1,1756 @@
+{
+  "scope": "methods_search_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t76b",
+  "sweep_sha256": "8e3e3a7e6705fcb5cc240d5e76a96a7ab462d9ab4212fba55fdd433cbf40b90d",
+  "queries": {
+    "t77epmc-dan.json": {
+      "sha256": "6d3dc8e61b26684239c7b6245a062863ded93d5fbcd0d316a6e295e069cc450a",
+      "query": "(METHODS:\"dantrolene\" OR METHODS:\"dantrium\") AND ((TITLE_ABS:\"neuromuscular blockade\" OR TITLE_ABS:\"anesthesia\" OR TITLE_ABS:\"sevoflurane\" OR TITLE_ABS:\"caffeine\" OR TITLE_ABS:\"contraction\" OR TITLE_ABS:\"twitch\" OR TITLE_ABS:\"drug response\" OR TITLE_ABS:\"pretreatment\" OR TITLE_ABS:\"infusion\" OR TITLE_ABS:\"spasticity\" OR TITLE_ABS:\"paracetamol\" OR TITLE_ABS:\"acetaminophen\") OR (RESULTS:\"neuromuscular blockade\" OR RESULTS:\"anesthesia\" OR RESULTS:\"sevoflurane\" OR RESULTS:\"caffeine\" OR RESULTS:\"contraction\" OR RESULTS:\"twitch\" OR RESULTS:\"drug response\" OR RESULTS:\"pretreatment\" OR RESULTS:\"infusion\" OR RESULTS:\"spasticity\" OR RESULTS:\"paracetamol\" OR RESULTS:\"acetaminophen\")) AND (TITLE_ABS:\"patients\" OR TITLE_ABS:\"subjects\" OR TITLE_ABS:\"participants\" OR TITLE_ABS:\"healthy\" OR TITLE_ABS:\"volunteers\" OR TITLE_ABS:\"placebo\" OR TITLE_ABS:\"men\" OR TITLE_ABS:\"women\" OR TITLE_ABS:\"randomized\" OR TITLE_ABS:\"clinical trial\" OR TITLE_ABS:\"human\" OR TITLE_ABS:\"children\" OR TITLE_ABS:\"adults\") AND SRC:MED",
+      "open_access": true,
+      "limit": 650,
+      "pmids": {
+        "41247167": "PMC12834311",
+        "42118224": "PMC13168463",
+        "42650172": "PMC13512084",
+        "40811656": "PMC12352588",
+        "42327813": "PMC13275248",
+        "38445365": "PMC10990017",
+        "39896285": "PMC11783003",
+        "40231088": "PMC11993780",
+        "40689139": "PMC12272870",
+        "43151380": "PMC13842282",
+        "41863662": "PMC13005834",
+        "41366975": "PMC12688843",
+        "40344664": "PMC12102626",
+        "42316038": "PMC13523428",
+        "41913278": "PMC13159318",
+        "38502553": "PMC11255878",
+        "43236275": "PMC13896507",
+        "41617600": "PMC12976535",
+        "41514332": "PMC12911050",
+        "41420174": "PMC12717691",
+        "37744935": "PMC10513921",
+        "40098901": "PMC11911230",
+        "36601426": "PMC9807132",
+        "42281391": "PMC13261090",
+        "38334656": "PMC10854970",
+        "42585259": "PMC13465807",
+        "36836610": "PMC9958750",
+        "38390802": "PMC10944023",
+        "37499086": "PMC10374184",
+        "36991352": "PMC10052832",
+        "34113894": "PMC8183876",
+        "40371642": "PMC12077908",
+        "37499087": "PMC10374189",
+        "36897682": "PMC9997818",
+        "37577943": "PMC10499024",
+        "39838040": "PMC11750880",
+        "34185708": "PMC8410026",
+        "34876109": "PMC8653610",
+        "38907364": "PMC11193925",
+        "36360420": "PMC9717737",
+        "32085529": "PMC7077183",
+        "35216090": "PMC8880705",
+        "38950995": "PMC11340275",
+        "35149889": "PMC8885481",
+        "35104283": "PMC8806057",
+        "37508398": "PMC10376320",
+        "36649401": "PMC9942912",
+        "37404822": "PMC10315577",
+        "35172958": "PMC8984829",
+        "30354975": "PMC6116794",
+        "31053363": "PMC9391910",
+        "36891355": "PMC9988422",
+        "36874927": "PMC9977521",
+        "36442130": "PMC9894236",
+        "39527371": "PMC11876246",
+        "37730817": "PMC10511715",
+        "34483938": "PMC8415554",
+        "33660938": "PMC7931226",
+        "35841058": "PMC9288001",
+        "35673830": "PMC9273136",
+        "33566847": "PMC7875397",
+        "35937075": "PMC9355643",
+        "34734066": "PMC8546828",
+        "29907654": "PMC6220544",
+        "33033798": "PMC7531180",
+        "39083898": "PMC11342202",
+        "31078139": "PMC6511142",
+        "24053352": "PMC3848727",
+        "25955245": "PMC4425399",
+        "35698232": "PMC9195201",
+        "33473247": "PMC7812141",
+        "32615954": "PMC7330971",
+        "24433488": "PMC3896768",
+        "40717265": "PMC12301617",
+        "25783410": "PMC4460294",
+        "32206590": "PMC7082248",
+        "29236581": "PMC5831898",
+        "29326296": "PMC6031277",
+        "35163724": "PMC8837022",
+        "25148524": "PMC4141859",
+        "32033164": "PMC7037274",
+        "24019568": "PMC3757858",
+        "31559383": "PMC6755695",
+        "28717166": "PMC5514111",
+        "24868161": "PMC4027921",
+        "23516125": "PMC3601044",
+        "28808649": "PMC5539667",
+        "27508916": "PMC4990043",
+        "29772645": "PMC5983297",
+        "32503666": "PMC7275431",
+        "15795312": "PMC2217508",
+        "31928528": "PMC6956553",
+        "33891607": "PMC8064521",
+        "28272341": "PMC5372590",
+        "26445705": "PMC4589813",
+        "19554099": "PMC2698284",
+        "24860447": "PMC4026713",
+        "28527222": "PMC5467713",
+        "29719463": "PMC5926506",
+        "26161798": "PMC4498924",
+        "32161563": "PMC7052349",
+        "25878510": "PMC4386804",
+        "23284867": "PMC3528716",
+        "33157003": "PMC7837115",
+        "23342679": "PMC3528253",
+        "22174035": "PMC3376852",
+        "23400635": "PMC3663203",
+        "27857962": "PMC4964997",
+        "25609087": "PMC4357506",
+        "24443946": "PMC4324130",
+        "25734483": "PMC4348493",
+        "19009018": "PMC2579580"
+      }
+    },
+    "t77epmc-neo.json": {
+      "sha256": "62cb3e3ffc507d8b669950759271105ab1430dd04586f7b0314808899639150e",
+      "query": "(METHODS:\"neomycin sulfate\" OR METHODS:\"neomycin sulphate\" OR METHODS:\"fradiomycin\" OR METHODS:\"neomycin sulphate tablets\" OR METHODS:\"mycifradin\") AND ((TITLE_ABS:\"cobalamin\" OR TITLE_ABS:\"B12\" OR TITLE_ABS:\"vitamin B 12\" OR TITLE_ABS:\"absorption\" OR TITLE_ABS:\"cholesterol\" OR TITLE_ABS:\"bioavailability\" OR TITLE_ABS:\"excretion\" OR TITLE_ABS:\"lactulose\" OR TITLE_ABS:\"rifaximin\") OR (RESULTS:\"cobalamin\" OR RESULTS:\"B12\" OR RESULTS:\"vitamin B 12\" OR RESULTS:\"absorption\" OR RESULTS:\"cholesterol\" OR RESULTS:\"bioavailability\" OR RESULTS:\"excretion\" OR RESULTS:\"lactulose\" OR RESULTS:\"rifaximin\")) AND (TITLE_ABS:\"patients\" OR TITLE_ABS:\"subjects\" OR TITLE_ABS:\"participants\" OR TITLE_ABS:\"healthy\" OR TITLE_ABS:\"volunteers\" OR TITLE_ABS:\"placebo\" OR TITLE_ABS:\"men\" OR TITLE_ABS:\"women\" OR TITLE_ABS:\"randomized\" OR TITLE_ABS:\"clinical trial\" OR TITLE_ABS:\"human\" OR TITLE_ABS:\"children\" OR TITLE_ABS:\"adults\") AND SRC:MED",
+      "open_access": true,
+      "limit": 650,
+      "pmids": {
+        "42821516": "PMC13630236",
+        "40919785": "PMC12502533",
+        "42068031": "PMC13138079",
+        "41890160": "PMC13014749",
+        "39611479": "PMC11632295",
+        "42794308": "PMC13606413",
+        "41840607": "PMC13104213",
+        "40890831": "PMC12400554",
+        "41736110": "PMC13040825",
+        "42685222": "PMC13537245",
+        "41490838": "PMC13539155",
+        "40413726": "PMC12118425",
+        "40280130": "PMC12147844",
+        "33050187": "PMC7600008",
+        "33478021": "PMC7835758",
+        "40027485": "PMC11865347",
+        "40846979": "PMC12372200",
+        "39205654": "PMC11364073",
+        "43021348": "PMC13760777",
+        "43142311": "PMC13847418",
+        "41541710": "PMC12802074",
+        "43058919": "PMC13786733",
+        "43194780": "PMC13875156",
+        "41241180": "PMC12804385",
+        "40165249": "PMC11956431",
+        "43114426": "PMC13821985",
+        "42491661": "PMC13377796",
+        "42022531": "PMC13095641",
+        "40772426": "PMC12520484",
+        "41274019": "PMC12681522",
+        "41828959": "PMC12984485",
+        "41400824": "PMC12758264",
+        "39840614": "PMC11924036",
+        "41309616": "PMC12660754",
+        "40730543": "PMC12307916",
+        "39887665": "PMC12021065",
+        "42262096": "PMC13386993",
+        "43145109": "PMC13841877",
+        "42301903": "PMC13471275",
+        "31771278": "PMC6952958",
+        "41717712": "PMC13116111",
+        "41918843": "PMC13033834",
+        "42167887": "PMC13202092",
+        "42245515": "PMC13229887",
+        "40097405": "PMC11914097",
+        "36369291": "PMC9651870",
+        "41076121": "PMC13227243",
+        "41112053": "PMC12527991",
+        "35017486": "PMC8752841",
+        "39105259": "PMC11305030",
+        "39506660": "PMC11539558",
+        "42349430": "PMC13479879",
+        "36894566": "PMC9998625",
+        "30235895": "PMC6163934",
+        "40809043": "PMC12343498",
+        "38402460": "PMC11427068",
+        "38999161": "PMC11243544",
+        "39703374": "PMC11655470",
+        "37102896": "PMC10137662",
+        "39096912": "PMC11384965",
+        "38581039": "PMC10998415",
+        "42020416": "PMC13314964",
+        "39837844": "PMC11750987",
+        "35258452": "PMC8903831",
+        "34646375": "PMC8490524",
+        "37892965": "PMC10604526",
+        "41447757": "PMC12799784",
+        "37704832": "PMC10539444",
+        "38855764": "PMC11157515",
+        "36878203": "PMC10158088",
+        "40670786": "PMC12408353",
+        "36584600": "PMC9830314",
+        "39305468": "PMC11418218",
+        "39076393": "PMC11270126",
+        "36692015": "PMC9977316",
+        "33863898": "PMC8052457",
+        "40348778": "PMC12065874",
+        "33938391": "PMC8096338",
+        "32621741": "PMC7781454",
+        "37973927": "PMC10654754",
+        "40041923": "PMC11873608",
+        "39741391": "PMC11848638",
+        "35185934": "PMC8852624",
+        "35606800": "PMC9128135",
+        "37528534": "PMC10848080",
+        "36289225": "PMC9606127",
+        "33957990": "PMC8103748",
+        "37055591": "PMC10156687",
+        "38904096": "PMC11195493",
+        "33732312": "PMC7903445",
+        "39012957": "PMC11253885",
+        "34182544": "PMC8266337",
+        "23563705": "PMC3650111",
+        "36501055": "PMC9738998",
+        "29240800": "PMC5730175",
+        "33363046": "PMC7759485",
+        "31308634": "PMC6617567",
+        "28348415": "PMC5428802",
+        "31094067": "PMC6813488",
+        "30619136": "PMC6296290",
+        "34612696": "PMC8510264",
+        "37391427": "PMC10313692",
+        "28469156": "PMC5431124",
+        "26961573": "PMC4785334",
+        "31467084": "PMC6879331",
+        "26511795": "PMC4819612",
+        "31636903": "PMC6796504",
+        "33757506": "PMC7986493",
+        "30424806": "PMC6234624",
+        "27002851": "PMC4803332",
+        "16505137": "PMC2118253",
+        "26687459": "PMC4685643",
+        "22222209": "PMC7111931",
+        "21196457": "PMC3020675",
+        "17565378": "PMC1888727"
+      }
+    },
+    "t77epmc-nos.json": {
+      "sha256": "c7d486dafd6526d5e43bfff84214553d19be4f4f6860ab3c4561ac053c361a7a",
+      "query": "(METHODS:\"noscapine\" OR METHODS:\"narcotine\" OR METHODS:\"narkotin\") AND ((TITLE_ABS:\"warfarin\" OR TITLE_ABS:\"losartan\" OR TITLE_ABS:\"dextromethorphan\" OR TITLE_ABS:\"caffeine\" OR TITLE_ABS:\"probe\" OR TITLE_ABS:\"interaction\" OR TITLE_ABS:\"CYP\" OR TITLE_ABS:\"enalapril\" OR TITLE_ABS:\"captopril\" OR TITLE_ABS:\"angiotensin\" OR TITLE_ABS:\"challenge\" OR TITLE_ABS:\"capsaicin\" OR TITLE_ABS:\"codeine\" OR TITLE_ABS:\"inhibition\" OR TITLE_ABS:\"inhibitor\") OR (RESULTS:\"warfarin\" OR RESULTS:\"losartan\" OR RESULTS:\"dextromethorphan\" OR RESULTS:\"caffeine\" OR RESULTS:\"probe\" OR RESULTS:\"interaction\" OR RESULTS:\"CYP\" OR RESULTS:\"enalapril\" OR RESULTS:\"captopril\" OR RESULTS:\"angiotensin\" OR RESULTS:\"challenge\" OR RESULTS:\"capsaicin\" OR RESULTS:\"codeine\" OR RESULTS:\"inhibition\" OR RESULTS:\"inhibitor\")) AND (TITLE_ABS:\"patients\" OR TITLE_ABS:\"subjects\" OR TITLE_ABS:\"participants\" OR TITLE_ABS:\"healthy\" OR TITLE_ABS:\"volunteers\" OR TITLE_ABS:\"placebo\" OR TITLE_ABS:\"men\" OR TITLE_ABS:\"women\" OR TITLE_ABS:\"randomized\" OR TITLE_ABS:\"clinical trial\" OR TITLE_ABS:\"human\" OR TITLE_ABS:\"children\" OR TITLE_ABS:\"adults\") AND SRC:MED",
+      "open_access": true,
+      "limit": 650,
+      "pmids": {
+        "41741526": "PMC13044282",
+        "38809387": "PMC11315837",
+        "37907889": "PMC10619292",
+        "42415924": "PMC13338924",
+        "37647066": "PMC10469283",
+        "42009775": "PMC13095663",
+        "39152150": "PMC11329793",
+        "31711209": "PMC7299524",
+        "39435057": "PMC11491906",
+        "34359458": "PMC8307897",
+        "36401236": "PMC9675275",
+        "35035538": "PMC8756816",
+        "35646536": "PMC9136614",
+        "35089406": "PMC8795307",
+        "35399266": "PMC8985831",
+        "31862933": "PMC6925231",
+        "30108421": "PMC6077819",
+        "31531066": "PMC6706753",
+        "29445727": "PMC5797744",
+        "37363478": "PMC10289732",
+        "32457567": "PMC7221066",
+        "31480508": "PMC6783983",
+        "33742057": "PMC7979751",
+        "29246518": "PMC5828656",
+        "36389208": "PMC9646979",
+        "27909727": "PMC5355719",
+        "22621400": "PMC3536633",
+        "36721812": "PMC9871280",
+        "26465006": "PMC4596025",
+        "30212533": "PMC6136712",
+        "27382603": "PMC4916947",
+        "22848370": "PMC3406069",
+        "28597805": "PMC5933649",
+        "27857152": "PMC5114683",
+        "20957217": "PMC2948945",
+        "20161797": "PMC2820095",
+        "17989990": "PMC2755729"
+      }
+    },
+    "t77epmc-st.json": {
+      "sha256": "07796e9a9fa6993c87f8972417a49dcc97f532607a1277862cf62cdaaaa8a6ce",
+      "query": "(METHODS:\"stanozolol\" OR METHODS:\"winstrol\") AND ((TITLE_ABS:\"heparin\" OR TITLE_ABS:\"postheparin\" OR TITLE_ABS:\"post-heparin\" OR TITLE_ABS:\"stimulated\" OR TITLE_ABS:\"insulin injection\" OR TITLE_ABS:\"dexamethasone\" OR TITLE_ABS:\"challenge\") OR (RESULTS:\"heparin\" OR RESULTS:\"postheparin\" OR RESULTS:\"post-heparin\" OR RESULTS:\"stimulated\" OR RESULTS:\"insulin injection\" OR RESULTS:\"dexamethasone\" OR RESULTS:\"challenge\")) AND (TITLE_ABS:\"patients\" OR TITLE_ABS:\"subjects\" OR TITLE_ABS:\"participants\" OR TITLE_ABS:\"healthy\" OR TITLE_ABS:\"volunteers\" OR TITLE_ABS:\"placebo\" OR TITLE_ABS:\"men\" OR TITLE_ABS:\"women\" OR TITLE_ABS:\"randomized\" OR TITLE_ABS:\"clinical trial\" OR TITLE_ABS:\"human\" OR TITLE_ABS:\"children\" OR TITLE_ABS:\"adults\") AND SRC:MED",
+      "open_access": true,
+      "limit": 650,
+      "pmids": {
+        "40616139": "PMC12231991",
+        "41143179": "PMC12546148",
+        "41204776": "PMC13272838",
+        "34124083": "PMC8193361",
+        "38283030": "PMC10810369",
+        "34177807": "PMC8221533",
+        "29278385": "PMC5800137",
+        "21999747": "PMC3206829",
+        "25228822": "PMC4164109"
+      }
+    },
+    "t77epmc-tr.json": {
+      "sha256": "91388fbe036d0e851e80b3891613cffc5b5e7dae72e4e35df7246afa446863ac",
+      "query": "(METHODS:\"trazodone hydrochloride\" OR METHODS:\"trazodone HCl\" OR METHODS:\"desyrel\" OR METHODS:\"trittico\") AND ((TITLE_ABS:\"citalopram\" OR TITLE_ABS:\"escitalopram\" OR TITLE_ABS:\"fluoxetine\" OR TITLE_ABS:\"sertraline\" OR TITLE_ABS:\"paroxetine\" OR TITLE_ABS:\"carbamazepine\" OR TITLE_ABS:\"imipramine\" OR TITLE_ABS:\"amitriptyline\" OR TITLE_ABS:\"duloxetine\" OR TITLE_ABS:\"clonidine\" OR TITLE_ABS:\"midazolam\" OR TITLE_ABS:\"alcohol\" OR TITLE_ABS:\"inhibitor\" OR TITLE_ABS:\"inducer\") OR (RESULTS:\"citalopram\" OR RESULTS:\"escitalopram\" OR RESULTS:\"fluoxetine\" OR RESULTS:\"sertraline\" OR RESULTS:\"paroxetine\" OR RESULTS:\"carbamazepine\" OR RESULTS:\"imipramine\" OR RESULTS:\"amitriptyline\" OR RESULTS:\"duloxetine\" OR RESULTS:\"clonidine\" OR RESULTS:\"midazolam\" OR RESULTS:\"alcohol\" OR RESULTS:\"inhibitor\" OR RESULTS:\"inducer\")) AND (TITLE_ABS:\"patients\" OR TITLE_ABS:\"subjects\" OR TITLE_ABS:\"participants\" OR TITLE_ABS:\"healthy\" OR TITLE_ABS:\"volunteers\" OR TITLE_ABS:\"placebo\" OR TITLE_ABS:\"men\" OR TITLE_ABS:\"women\" OR TITLE_ABS:\"randomized\" OR TITLE_ABS:\"clinical trial\" OR TITLE_ABS:\"human\" OR TITLE_ABS:\"children\" OR TITLE_ABS:\"adults\") AND SRC:MED",
+      "open_access": true,
+      "limit": 650,
+      "pmids": {
+        "41867299": "PMC13003354",
+        "40566093": "PMC12194003",
+        "40229541": "PMC12170893",
+        "41098834": "PMC12518996",
+        "37807949": "PMC10658541",
+        "29480436": "PMC5920087",
+        "40056908": "PMC11970396",
+        "36978032": "PMC10044393",
+        "28013355": "PMC5346141",
+        "41413654": "PMC12807877",
+        "33441086": "PMC7807418",
+        "22899942": "PMC3413981",
+        "35647647": "PMC9211397",
+        "35133630": "PMC8989828",
+        "29223141": "PMC6029686",
+        "25744501": "PMC4470971",
+        "28430857": "PMC5445255",
+        "26465006": "PMC4596025"
+      }
+    }
+  },
+  "records": {
+    "15795312": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "16505137": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "17565378": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "17989990": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "19009018": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "19554099": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "20161797": {
+      "action": "run_preflight",
+      "receipts": {
+        "s40-follow-nosca": "PMC2820095",
+        "s96-nos": "PMC2820095"
+      }
+    },
+    "20957217": {
+      "action": "run_preflight",
+      "receipts": {
+        "s40-follow-nosca": "PMC2948945",
+        "s51-nos-chal": "PMC2948945",
+        "s80-nosc": "PMC2948945",
+        "s96-nos": "PMC2948945",
+        "t22-s21-noscapine": "PMC2948945"
+      }
+    },
+    "21196457": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-1": "PMC3020675"
+      }
+    },
+    "21999747": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "22174035": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-dant": "PMC3376852",
+        "s98-dan": "PMC3376852",
+        "t19-dant": "PMC3376852",
+        "t22-s96-dant": "PMC3376852"
+      }
+    },
+    "22222209": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "22621400": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "22848370": {
+      "action": "run_preflight",
+      "receipts": {
+        "t01-nosc-brand-r": "PMC3406069",
+        "t58-response-1": "PMC3406069"
+      }
+    },
+    "22899942": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "23284867": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "23342679": {
+      "action": "run_preflight",
+      "receipts": {
+        "s88-btx": "PMC3528253"
+      }
+    },
+    "23400635": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "23516125": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "23563705": {
+      "action": "run_preflight",
+      "receipts": {
+        "s36-levocarnitine-interaction": "PMC3650111"
+      }
+    },
+    "24019568": {
+      "action": "run_preflight",
+      "receipts": {
+        "s90-dant-3": "PMC3757858",
+        "t01-dant-r": "PMC3757858",
+        "t22-t01-dant-r": "PMC3757858",
+        "t69-dan": "PMC3757858",
+        "t69x-dan": "PMC3757858",
+        "t69z-later": "PMC3757858"
+      }
+    },
+    "24053352": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "24433488": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "24443946": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "24860447": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "24868161": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "25148524": {
+      "action": "run_preflight",
+      "receipts": {
+        "s49-dant-test": "PMC4141859",
+        "s50-dant": "PMC4141859",
+        "t03-dant2": "PMC4141859",
+        "t22-s50-dant": "PMC4141859",
+        "t25-s49-dant-test-3": "PMC4141859"
+      }
+    },
+    "25228822": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "25609087": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "25734483": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "25744501": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "25783410": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "25878510": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "25955245": {
+      "action": "run_preflight",
+      "receipts": {
+        "s76-forms": "PMC4425399",
+        "s96-dant": "PMC4425399",
+        "s98-dan": "PMC4425399",
+        "t19-danmus": "PMC4425399",
+        "t19-dant": "PMC4425399",
+        "t22-s96-dant": "PMC4425399"
+      }
+    },
+    "26161798": {
+      "action": "run_preflight",
+      "receipts": {
+        "t05-dant": "PMC4498924",
+        "t09-dant": "PMC4498924",
+        "t22-s50-dant": "PMC4498924",
+        "t25-t09-dant-2": "PMC4498924",
+        "t61-dant-c": "PMC4498924"
+      }
+    },
+    "26445705": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "26465006": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "26511795": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "26687459": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "26961573": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "27002851": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "27382603": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "27508916": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "27857152": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "27857962": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "27909727": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28013355": {
+      "action": "run_preflight",
+      "receipts": {
+        "s70-tr-pe": "PMC5346141",
+        "t22-s51-traz-rx": "PMC5346141"
+      }
+    },
+    "28272341": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28348415": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28430857": {
+      "action": "run_preflight",
+      "receipts": {
+        "s70-tr-pk": "PMC5445255",
+        "t69-tz": "PMC5445255"
+      }
+    },
+    "28469156": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28527222": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28597805": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28717166": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28808649": {
+      "action": "run_preflight",
+      "receipts": {
+        "s76-forms": "PMC5539667",
+        "s90-dant": "PMC5539667",
+        "s96-dan2": "PMC5539667",
+        "t19-danmus": "PMC5539667",
+        "t19-dant": "PMC5539667"
+      }
+    },
+    "29223141": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29236581": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29240800": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29246518": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29278385": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29326296": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29445727": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29480436": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29719463": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "29772645": {
+      "action": "run_preflight",
+      "receipts": {
+        "t25-s49-dant-test-3": "PMC5983297"
+      }
+    },
+    "29907654": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "30108421": {
+      "action": "run_preflight",
+      "receipts": {
+        "s21-noscapine": "PMC6077819",
+        "s96-nos": "PMC6077819",
+        "t22-s21-noscapine": "PMC6077819"
+      }
+    },
+    "30212533": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "30235895": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "30354975": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "30424806": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "30619136": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31053363": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31078139": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31094067": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31308634": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31467084": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31480508": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31531066": {
+      "action": "run_preflight",
+      "receipts": {
+        "t19-nosc": "PMC6706753"
+      }
+    },
+    "31559383": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31636903": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31711209": {
+      "action": "run_preflight",
+      "receipts": {
+        "s90-nosc-3": "PMC7299524",
+        "t11-no": "PMC7299524",
+        "t25-s13-noscapine-2": "PMC7299524",
+        "t25-t11-no-2": "PMC7299524",
+        "t25-s51-nos-pd-3": "PMC7299524",
+        "t69-nos": "PMC7299524"
+      }
+    },
+    "31771278": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31862933": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31928528": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32033164": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32085529": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32161563": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32206590": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32457567": {
+      "action": "run_preflight",
+      "receipts": {
+        "s90-nosc": "PMC7221066",
+        "t01-nosc-brand-r": "PMC7221066"
+      }
+    },
+    "32503666": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32615954": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32621741": {
+      "action": "run_preflight",
+      "receipts": {
+        "t73-trial-7": "PMC7781454"
+      }
+    },
+    "33033798": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33050187": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33157003": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33363046": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33441086": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33473247": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33478021": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33566847": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33660938": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33732312": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33742057": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33757506": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33863898": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-7": "PMC8052457"
+      }
+    },
+    "33891607": {
+      "action": "run_preflight",
+      "receipts": {
+        "t03-dant2": "PMC8064521"
+      }
+    },
+    "33938391": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "33957990": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-3": "PMC8103748"
+      }
+    },
+    "34113894": {
+      "action": "run_preflight",
+      "receipts": {
+        "s90-dant": "PMC8183876"
+      }
+    },
+    "34124083": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-stano": "PMC8193361",
+        "s98-stano": "PMC8193361",
+        "t17-stz": "PMC8193361",
+        "t19-stzh": "PMC8193361"
+      }
+    },
+    "34177807": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-stano": "PMC8221533",
+        "t13-stza": "PMC8221533",
+        "t17-stz": "PMC8221533",
+        "t19-stzh": "PMC8221533"
+      }
+    },
+    "34182544": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "34185708": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-dant": "PMC8410026",
+        "t03-dant2": "PMC8410026",
+        "t22-s96-dant": "PMC8410026"
+      }
+    },
+    "34359458": {
+      "action": "run_preflight",
+      "receipts": {
+        "t25-s13-noscapine-2": "PMC8307897",
+        "t25-t11-no-2": "PMC8307897",
+        "t25-s51-nos-pd-3": "PMC8307897"
+      }
+    },
+    "34483938": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-dant": "PMC8415554",
+        "s96-dan2": "PMC8415554",
+        "s98-dan": "PMC8415554",
+        "t03-dant2": "PMC8415554",
+        "t19-dant": "PMC8415554",
+        "t22-s96-dant": "PMC8415554"
+      }
+    },
+    "34612696": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "34646375": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "34734066": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "34876109": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35017486": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-3": "PMC8752841"
+      }
+    },
+    "35035538": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-nos": "PMC8756816",
+        "t22-s21-noscapine": "PMC8756816"
+      }
+    },
+    "35089406": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35104283": {
+      "action": "run_preflight",
+      "receipts": {
+        "t05-dant": "PMC8806057",
+        "t25-s49-dant-test-3": "PMC8806057",
+        "t58-response-3": "PMC8806057"
+      }
+    },
+    "35133630": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35149889": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35163724": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35172958": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35185934": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35216090": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35258452": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-9": "PMC8903831"
+      }
+    },
+    "35399266": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35606800": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35646536": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35647647": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35673830": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35698232": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35841058": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35937075": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36289225": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36360420": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36369291": {
+      "action": "run_preflight",
+      "receipts": {
+        "t73-trial-11": "PMC9651870"
+      }
+    },
+    "36389208": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36401236": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36442130": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36501055": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-4": "PMC9738998"
+      }
+    },
+    "36584600": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36601426": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36649401": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36692015": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36721812": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36836610": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36874927": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-dant": "PMC9977521",
+        "t22-s96-dant": "PMC9977521"
+      }
+    },
+    "36878203": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36891355": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36894566": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36897682": {
+      "action": "run_preflight",
+      "receipts": {
+        "s49-dant-vol": "PMC9997818",
+        "t05-dant": "PMC9997818",
+        "t61-dant-c": "PMC9997818"
+      }
+    },
+    "36978032": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36991352": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37055591": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37102896": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-4": "PMC10137662"
+      }
+    },
+    "37363478": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37391427": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-5": "PMC10313692"
+      }
+    },
+    "37404822": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37499086": {
+      "action": "run_preflight",
+      "receipts": {
+        "t73-trial-11": "PMC10374184"
+      }
+    },
+    "37499087": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37508398": {
+      "action": "run_preflight",
+      "receipts": {
+        "t05-dant": "PMC10376320",
+        "t09-dant": "PMC10376320",
+        "t25-t09-dant-2": "PMC10376320"
+      }
+    },
+    "37528534": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-11": "PMC10848080"
+      }
+    },
+    "37577943": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37647066": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37704832": {
+      "action": "run_preflight",
+      "receipts": {
+        "s76-forms": "PMC10539444"
+      }
+    },
+    "37730817": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37744935": {
+      "action": "run_preflight",
+      "receipts": {
+        "s86-dant": "PMC10513921",
+        "s98-dan": "PMC10513921"
+      }
+    },
+    "37807949": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-12": "PMC10658541"
+      }
+    },
+    "37892965": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-12": "PMC10604526"
+      }
+    },
+    "37907889": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37973927": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38283030": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38334656": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38390802": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38402460": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38445365": {
+      "action": "run_preflight",
+      "receipts": {
+        "t19-dant": "PMC10990017",
+        "t22-s96-dant": "PMC10990017"
+      }
+    },
+    "38502553": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38581039": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38809387": {
+      "action": "run_preflight",
+      "receipts": {
+        "s17-noscapine-kinetics": "PMC11315837",
+        "s19-noscapine": "PMC11315837",
+        "s26-noscapine": "PMC11315837",
+        "s30-noscapine": "PMC11315837",
+        "s34-noscapine": "PMC11315837",
+        "s40-follow-nosca": "PMC11315837",
+        "s42-follow-nosca": "PMC11315837",
+        "s46-nosc-pheno": "PMC11315837",
+        "s51-nos-chal": "PMC11315837",
+        "s70-nos-cocktail": "PMC11315837",
+        "s70-nos-pk": "PMC11315837",
+        "s80-nosc": "PMC11315837",
+        "s90-nosc-3": "PMC11315837",
+        "s96-nos": "PMC11315837",
+        "s98-nos": "PMC11315837",
+        "t09-nose": "PMC11315837",
+        "t11-no": "PMC11315837",
+        "t17-nos": "PMC11315837",
+        "t19-nosc": "PMC11315837",
+        "t22-s20-noscapine": "PMC11315837",
+        "t22-s21-noscapine": "PMC11315837",
+        "t24-nos": "PMC11315837",
+        "t25-t11-no-2": "PMC11315837"
+      }
+    },
+    "38855764": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38904096": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-5": "PMC11195493"
+      }
+    },
+    "38907364": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38950995": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38999161": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39012957": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-13": "PMC11253885"
+      }
+    },
+    "39076393": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39083898": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39096912": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39105259": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-5": "PMC11305030"
+      }
+    },
+    "39152150": {
+      "action": "run_preflight",
+      "receipts": {
+        "s35-noscapine-provocation": "PMC11329793"
+      }
+    },
+    "39205654": {
+      "action": "run_preflight",
+      "receipts": {
+        "t73-trial-12": "PMC11364073"
+      }
+    },
+    "39305468": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39435057": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39506660": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39527371": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39611479": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39703374": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39741391": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39837844": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39838040": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39840614": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39887665": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-6": "PMC12021065"
+      }
+    },
+    "39896285": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40027485": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40041923": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-6": "PMC11873608"
+      }
+    },
+    "40056908": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40097405": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40098901": {
+      "action": "run_preflight",
+      "receipts": {
+        "t73-trial-13": "PMC11911230"
+      }
+    },
+    "40165249": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40229541": {
+      "action": "run_preflight",
+      "receipts": {
+        "s76-forms": "PMC12170893"
+      }
+    },
+    "40231088": {
+      "action": "run_preflight",
+      "receipts": {
+        "s90-dant": "PMC11993780",
+        "s98-dan": "PMC11993780",
+        "t19-danc": "PMC11993780"
+      }
+    },
+    "40280130": {
+      "action": "run_preflight",
+      "receipts": {
+        "t73-trial-13": "PMC12147844"
+      }
+    },
+    "40344664": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40348778": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40371642": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40413726": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-15": "PMC12118425"
+      }
+    },
+    "40566093": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40616139": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40670786": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40689139": {
+      "action": "run_preflight",
+      "receipts": {
+        "t45-focus-1": "PMC12272870"
+      }
+    },
+    "40717265": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40730543": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-15": "PMC12307916"
+      }
+    },
+    "40772426": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-7": "PMC12520484"
+      }
+    },
+    "40809043": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40811656": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40846979": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40890831": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-16": "PMC12400554"
+      }
+    },
+    "40919785": {
+      "action": "run_preflight",
+      "receipts": {
+        "t73-trial-14": "PMC12502533"
+      }
+    },
+    "41076121": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41098834": {
+      "action": "run_preflight",
+      "receipts": {
+        "t22-s51-traz-ser": "PMC12518996"
+      }
+    },
+    "41112053": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-7": "PMC12527991"
+      }
+    },
+    "41143179": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41204776": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41241180": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41247167": {
+      "action": "run_preflight",
+      "receipts": {
+        "s96-dant": "PMC12834311",
+        "t22-s96-dant": "PMC12834311",
+        "t61-dant-c": "PMC12834311"
+      }
+    },
+    "41274019": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41309616": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41366975": {
+      "action": "run_preflight",
+      "receipts": {
+        "t61-dant-c": "PMC12688843"
+      }
+    },
+    "41400824": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41413654": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41420174": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41447757": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41490838": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-7": "PMC13539155"
+      }
+    },
+    "41514332": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41541710": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-7": "PMC12802074"
+      }
+    },
+    "41617600": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41717712": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41736110": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-18": "PMC13040825"
+      }
+    },
+    "41741526": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41828959": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41840607": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-18": "PMC13104213"
+      }
+    },
+    "41863662": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41867299": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41890160": {
+      "action": "run_preflight",
+      "receipts": {
+        "t19-neo2-listed": "PMC13014749"
+      }
+    },
+    "41913278": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41918843": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-18": "PMC13033834"
+      }
+    },
+    "42009775": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42020416": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42022531": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42068031": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42118224": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42167887": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42245515": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42262096": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-8": "PMC13386993"
+      }
+    },
+    "42281391": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42301903": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42316038": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42327813": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42349430": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42415924": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42491661": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42585259": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42650172": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42685222": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-8": "PMC13537245"
+      }
+    },
+    "42794308": {
+      "action": "run_preflight",
+      "receipts": {
+        "t25-s94-neot-2": "PMC13606413"
+      }
+    },
+    "42821516": {
+      "action": "run_preflight",
+      "receipts": {
+        "t33-new-20": "PMC13630236"
+      }
+    },
+    "43021348": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "43058919": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-8": "PMC13786733"
+      }
+    },
+    "43114426": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "43142311": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "43145109": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "43151380": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "43194780": {
+      "action": "run_preflight",
+      "receipts": {
+        "t37-new-8": "PMC13875156"
+      }
+    },
+    "43236275": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    }
+  }
+}

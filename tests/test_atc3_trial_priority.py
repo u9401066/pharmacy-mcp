@@ -172,3 +172,87 @@ def test_repeated_review_cannot_overwrite_a_prior_decision():
         assert result["counts"]["compare_arms"] == 6
         assert result["counts"]["check_exposure"] == 13
         assert "22251436" not in result["first_mentions"]
+
+
+def test_fulltext_nct_mentions_exclude_bibliography_and_reject_changed_sources(
+    tmp_path,
+):
+    article = tmp_path / "review" / "PMC1.xml"
+    article.parent.mkdir()
+    article.write_text(
+        "<article><body><p>NCT01234567 NCT012345678</p></body><back>NCT11111111</back></article>"
+    )
+    row = {
+        "pmc": "PMC1",
+        "action": "fulltext_review",
+        "holds": [],
+        "xml_sha256": M["sha"](article),
+        "abstract_sha256": None,
+    }
+
+    def check(abstract=None):
+        return M["registration_check"](
+            tmp_path,
+            {"records": {"1": row, "2": {"action": "hold"}}},
+            {"1": {"abstract": abstract}},
+        )
+
+    result = check()
+    assert set(result["records"]) == {"1"}
+    assert result["records"]["1"]["mentions"]["jats_body"] == ["NCT01234567"]
+    assert not result["shared_for_review"]
+    with pytest.raises(ValueError, match="Changed registration abstract"):
+        check("NCT01234567")
+    article.write_text("<article/>")
+    with pytest.raises(ValueError, match="Changed reviewed article"):
+        check()
+
+
+def test_t77_sisters_is_one_reading_lead_while_trap_ms_needs_a_review():
+    result = read(D / "t77-priority.json")
+    registration = result["registrations"]
+    assert result["counts"] == {"fulltext_review": 10}
+    assert registration["credit"] is registration["clinical_transfer"] is False
+    assert registration["shared_for_review"] == {
+        "NCT01032239": ["29326296", "30354975"]
+    }
+    trap = registration["records"]["40371642"]
+    assert trap["mentions"]["pubmed"] == ["NCT03109288"]
+    assert len(trap["mentions"]["jats_body"]) == 5
+    assert trap["action"] == "check_multiple"
+    assert registration["records"]["31078139"]["action"] == "no_literal_nct"
+    notes = read(D / "t77-notes.json")
+    assert "排除" in notes["42327813"]["basis"]
+    assert "可" in notes["29326296"]["basis"]
+    prior = read(D / "t77-prior.json")
+    assert prior["registrations"]["records"]["31621054"]["action"] == "check_multiple"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        gates = read(D / "t77-checked.json")
+        assert M["M"]["trace_sources"](c, gates, notes) == read(D / "t77-sources.json")
+        assert M["M"]["reading_pages"](
+            c,
+            read(D / "t77-methods.json"),
+            gates,
+            read(D / "t77-preflight.json"),
+            notes,
+            {},
+        ) == read(D / "t77-reading.json")
+        for base, trial, note, extra, frozen in [
+            ("t76b", "t77", "t77", [], result),
+            ("t71b", "t73", "t74", [D / "t75-notes.json"], prior),
+        ]:
+            assert (
+                M["report"](
+                    c,
+                    D / f"sweep-114-{base}.json",
+                    D / f"{base}-status.json",
+                    D / f"{trial}-receipts.json",
+                    D / f"{trial}-methods.json",
+                    f"{trial}-trial",
+                    D / f"{note}-notes.json",
+                    additional_notes=extra,
+                    check_registrations=True,
+                )
+                == frozen
+            )
