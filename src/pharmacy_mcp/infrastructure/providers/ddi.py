@@ -180,6 +180,12 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    for field in ("name_match", "partner_name_match"):
+        match = page.get(field) or {}
+        if match.get("basis") == "reviewed_pair":
+            warnings.append(
+                f"僅此研究配對將 {match['term']} 對照至 {match['target']}。未確認使用者產品、強度或途徑，不可按鹽型換算劑量。"
+            )
     if pmids & {
         "10600792",
         "10611182",
@@ -1161,7 +1167,7 @@ class DDIEvidenceProvider:
                         version=match["identity_sha256"],
                     )
                 )
-            elif match.get("basis") != "study_spelling":
+            elif match.get("basis") not in {"study_spelling", "reviewed_pair"}:
                 sources.append(
                     SourceReference(
                         provider=self.descriptor.id,

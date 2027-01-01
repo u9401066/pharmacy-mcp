@@ -2091,3 +2091,15 @@ python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s55b.json" --e
 `python scripts/atc3_product_evidence.py lookup-many BC27028100 AC52537100 AA56776100` 一次重播[仿單](architecture/atc3/product-114-s57b.json)及[逐項審查](architecture/atc3/product-114-s57b-review.json)。三份均核證號及第 1、3、7 節，登錄與健保欄位有差異的兩席維持人工判讀。區分原藥等量與鹽重量，保留共同仿單多規格限制。收件雜湊僅識別當次內容。非同批次證明，亦不推定可替代性或安全。
 
 [尚餘 176 席](architecture/atc3/triage-114-s57b.json)，24 席待讀摘要、5 席待取摘要、130 席擴查、17 席追其他來源。Alectinib 與 midazolam、rizatriptan 與 moclobemide 或 paroxetine、duloxetine 與 warfarin 或 theophylline 暫不入圖。[原名清單](architecture/atc3/reading-changes-s57b.json)維持 1,514 條，20642546 在 A02B-2 未附摘要、s57-esc-np 有摘要，須比對原件。[鹽型擴查](architecture/atc3/s57-variant-changes.json)相對 s54 新增 93、移出 48、維持 702。移出可能源於席次達標，不表示研究失效。
+
+## s57-names
+
+2027-01-01。在 `interaction` 指定 [s57b](#s57b) 的夥伴時，以下寫法可雙向查研究。未指定夥伴、角色或比較查詢、已有直接記錄、對應不唯一、摘要雜湊或版本不合時，不走這條路徑。未新增研究或變動分母。
+
+| 輸入 | 核對後的研究索引 |
+| --- | --- |
+| `alectinib`、`alectinib hydrochloride` | `alectinib hcl` |
+| `rizatriptan`、`rizatriptan benzoate` | `rizatriptan (benzoate)` |
+| `duloxetine`、`duloxetine hcl`、`duloxetine hydrochloride`、`duloxetine (hydrochloride)` | `duloxetine( hydrochloride)` |
+
+`name_match` 記錄輸入欄位、對應研究、台灣藥證、第 1 節雜湊及 `clinical_transfer=false`。例如 `duloxetine` 加 `desipramine` 查後者暴露，加 `paroxetine` 查前者暴露，原先的 CYP 路徑保留。加 `warfarin` 時不套用此規則。不得據此確認使用者的產品、規格或將鹽型換算成劑量。

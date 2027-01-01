@@ -98,6 +98,31 @@ CETUXIMAB_NAME = {
 }
 
 
+# Pair-specific spelling bridge. Never infer a salt by stripping a suffix.
+PROTOCOL_NAMES = {
+    "alectinib hcl": {
+        "terms": ["alectinib", "alectinib hydrochloride"],
+        "permit": "衛部藥輸字第027028號",
+        "section_sha256": "193edb9bdabca62768637f06622433f3b0cb2327f7b005d462a026b531b29afa",
+    },
+    "rizatriptan (benzoate)": {
+        "terms": ["rizatriptan", "rizatriptan benzoate"],
+        "permit": "衛署藥製字第052537號",
+        "section_sha256": "c0e8d7699b7dbe7d9ed9f9f5a67af327eed46b7cb1fa56a195accbdeda1eb557",
+    },
+    "duloxetine( hydrochloride)": {
+        "terms": [
+            "duloxetine",
+            "duloxetine hcl",
+            "duloxetine hydrochloride",
+            "duloxetine (hydrochloride)",
+        ],
+        "permit": "衛署藥製字第056776號",
+        "section_sha256": "276181304eb2e8bbf53b42c885ffa8ee20a3943d6a48c84b610476b8a5c1003a",
+    },
+}
+
+
 # These exact study spellings are backed by the publication alone.
 # Never remove salts or punctuation from an arbitrary query.
 STUDY_SPELLINGS = [
@@ -575,6 +600,49 @@ class DDIGraph:
             return None
         return {**match, "term": term}
 
+    def protocol_name(self, term: str, other: str) -> Record | None:
+        """Resolve only an unambiguous, reviewed pair in the active graph."""
+        if not term or not other or term == other:
+            return None
+        if (
+            any(
+                other in row["pair"]
+                for index in (self.claims, self.registry)
+                for row in index.get(("drug", term), ())
+            )
+            or tuple(sorted((term, other))) in self.trial_reviews
+        ):
+            return None
+        candidates = []
+        for target, record in PROTOCOL_NAMES.items():
+            if term not in record["terms"] or target == other:
+                continue
+            for claim in self.claims.get(("drug", target), ()):
+                if other not in claim["pair"]:
+                    continue
+                for study in claim.get("studies", ()):
+                    condition = study.get("study_condition", {})
+                    if condition.get("batch") != "20270101-s57b":
+                        continue
+                    pid = study["pmid"]
+                    paper = self.reports["research"].get(pid, {})
+                    if condition.get("source_sha256") != paper.get(
+                        "abstract_sha256"
+                    ) or not condition.get("source_sha256"):
+                        return None
+                    candidates.append(
+                        {
+                            "basis": "reviewed_pair",
+                            "term": term,
+                            "target": target,
+                            "permit": record["permit"],
+                            "section_sha256": record["section_sha256"],
+                            "pmid": pid,
+                            "abstract_sha256": condition["source_sha256"],
+                        }
+                    )
+        return candidates[0] if len(candidates) == 1 else None
+
     def lookup(self, text: str, filters: DDIFilters, limit: int) -> Record:
         q = key(text)
         partner = key(filters.partner or "")
@@ -590,6 +658,25 @@ class DDIGraph:
                         q = target
                     else:
                         partner = target
+        # A generic name can already have CYP roles. Preserve those paths and
+        # change only the pair lookup, never comparisons or role-only queries.
+        path_terms = (q, partner)
+        if filters.system == "drug" and partner and not filters.role and not matches:
+            options = [
+                (field, link)
+                for field, term, other in (
+                    ("query", q, partner),
+                    ("partner", partner, q),
+                )
+                if (link := self.protocol_name(term, other))
+            ]
+            if len(options) == 1:
+                field, link = options[0]
+                matches.append({**link, "fields": [field], "clinical_transfer": False})
+                if field == "query":
+                    q = link["target"]
+                else:
+                    partner = link["target"]
         if not q or (
             "partner" in filters.model_fields_set
             and (
@@ -630,6 +717,7 @@ class DDIGraph:
                     *([self.statin_table.sha256] if self.statin_table else []),
                     self.scope.sha256 if self.scope else None,
                     q,
+                    *([path_terms] if path_terms != (q, partner) else []),
                     filters.model_dump(exclude={"cursor"}),
                 ]
             ).encode()
@@ -656,7 +744,7 @@ class DDIGraph:
             for r in self.roles.get(index, [])
             if not partner and (not filters.role or filters.role == r["role"])
         ]
-        paths = self._paths(q, partner) if partner and filters.system == "drug" else []
+        paths = self._paths(*path_terms) if partner and filters.system == "drug" else []
         comparisons = (
             self._compare(q, partner, filters.axis)
             if filters.system == "compare"

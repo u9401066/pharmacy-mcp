@@ -3840,3 +3840,65 @@ async def test_s57_protocols_are_directional_even_on_reverse_lookup():
     ]:
         page = lookup(drug, partner=partner)
         assert not page["claims"]
+
+
+@pytest.mark.asyncio
+async def test_reviewed_protocol_spellings_require_the_exact_pair_and_snapshot():
+    from pharmacy_mcp.domain.models.ddi import PROTOCOL_NAMES
+
+    records = json.loads(
+        (
+            SCRIPT.parents[1] / "docs/architecture/atc3/product-114-s57b.json"
+        ).read_bytes()
+    )["records"]
+    h = PharmacyHarness()
+    for seat, drug, partner in [
+        ("L01E-2", "alectinib hcl", "rifampin"),
+        ("N02C-2", "rizatriptan (benzoate)", "nadolol"),
+        ("N06A-3", "duloxetine( hydrochloride)", "desipramine"),
+    ]:
+        record = records[seat]
+        section = record["captures"][0]["section_sha256"]["1"]
+        expected = lookup(drug, partner=partner)
+        for alias in PROTOCOL_NAMES[drug]["terms"]:
+            for q, other, field in [
+                (alias, partner, "query"),
+                (partner, alias, "partner"),
+            ]:
+                result = await h.query(
+                    q, intent="interaction", context={"partner": other}
+                )
+                page = result.data["provider_results"]["ddi-evidence"]
+                link = page["name_match"]
+                assert link["fields"] == [field] and link["term"] == alias
+                assert (
+                    link["basis"] == "reviewed_pair"
+                    and link["clinical_transfer"] is False
+                )
+                assert link["target"] == drug and link["permit"] == record["permit"]
+                assert link["section_sha256"] == section
+                assert link["pmid"] in page["research"]
+                assert page["claims"] == expected["claims"]
+                assert any("僅此研究配對" in w for w in result.warnings)
+                assert any(
+                    s.version == record["captures"][0]["sha256"] for s in result.sources
+                )
+    for q, partner in [
+        ("alectinib", "midazolam"),
+        ("rizatriptan", "paroxetine"),
+        ("duloxetine", "warfarin"),
+        ("duloxetine sulfate", "desipramine"),
+        ("duloxetin", "paroxetine"),
+        ("rizatriptan 5 mg", "nadolol"),
+    ]:
+        assert "name_match" not in lookup(q, partner=partner)
+    assert "name_match" not in lookup(
+        "duloxetine", system="compare", partner="paroxetine"
+    )
+    assert lookup("duloxetine")["roles"] and "name_match" not in lookup("duloxetine")
+    prior = load_graph("20270101-s55b")
+    for partner in ("desipramine", "paroxetine", "fluvoxamine"):
+        old = prior.lookup("duloxetine", DDIFilters(partner=partner), 10)
+        assert "name_match" not in old
+        new = lookup("duloxetine", partner=partner)
+        assert new["paths"] == old["paths"] and new["claims"]
