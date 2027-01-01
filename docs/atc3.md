@@ -3857,3 +3857,20 @@ python scripts/atc3_response_audit.py .cache/atc3 "$d/t43-preflight.json" "$d/t4
 ```
 
 只支援兩組明列反應人數與百分比的特定摘要格式。交叉、配對、僅百分比或無法定位時停止。臨床與產品結論維持待查。與 t42b 的 79 組圖譜訊號分開追蹤。
+
+## t44
+
+從 t35b 到 t42b，[閱讀差異](architecture/atc3/t44-changes.json)保留 1,478 個方向，新增 4 個。HUMAN ALBUMIN 已達三夥伴，37 個方向退出待查佇列，歷史收件仍保留。[十個尚差一位夥伴的成分](architecture/atc3/t44-carry.json)有七份舊筆記可供核對。另查 PMID 15481 的法文原文與出版類型、30809820 的通訊及 40818473 的背景治療分層。缺摘要及警示均不解除。
+
+[十三篇逐筆判讀與下一步](architecture/atc3/t44-screen.json)中，新增 PMID 41668709 的兩個方向共用一份摘要。十一人從 nusinersen 轉為 risdiplam，須查末次給藥及暴露重疊。28662033 的 thyroid cancer 是疾病，先前碘掃描無法確認同期給藥。38069908 的 plasma protein binding 是測量項目，研究中的人類白蛋白與抗生素組合已計入。標記只供閱讀排序，不能據此排除交互作用。維持 313/459。
+
+以既有收件目錄及已鎖定的環境重播[語境位置](architecture/atc3/t44-assays.json)。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_reading_batch.py \
+  "$d/sweep-114-t35b.json" "$d/sweep-114-t42b.json" "$d/t44-changes.json" .cache/atc3 \
+  --assay-roles "$d/t44-plan-preflight.json" --viability-markers --split-aliases \
+  --flag-salt-overlap --flag-mentions --flag-context \
+  --progress "$d/progress-114-t35b.json" "$d/progress-114-t42b.json"
+```

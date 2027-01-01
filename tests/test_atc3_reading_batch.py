@@ -777,6 +777,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t19b", "t22b", "t20", "t23", [], 45, 10, 38),
         ("t22b", "t26b", "t23", "t27", [], 58, 11, 48),
         ("t26b", "t35b", "t27", "t36", [], 6, 11, 17),
+        ("t35b", "t42b", "t36", "t44", [], 4, 10, 13),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -792,7 +793,7 @@ def test_incremental_batch_and_follow_up(
     current = DATA / f"sweep-114-{end}.json"
     changes = DATA / (
         f"{screen}-changes.json"
-        if screen in {"t23", "t27", "t36"}
+        if screen in {"t23", "t27", "t36", "t44"}
         else f"reading-changes-{end}.json"
     )
     triage = DATA / f"triage-114-{end}.json"
@@ -819,7 +820,7 @@ def test_incremental_batch_and_follow_up(
         result["counts"]["one_short"] == short and result["counts"]["papers"] == papers
     )
     assert result["records"]["15481"]["state"] == "hold"
-    if screen in {"t23", "t27", "t36"}:
+    if screen in {"t23", "t27", "t36", "t44"}:
         draft = follow["draft_notes"](
             read(previous), read(changes), read(triage), read(gate)
         )
@@ -841,8 +842,8 @@ def test_incremental_batch_and_follow_up(
             assert reviewed[pid]["state"] != "pending_review"
         assert result["counts"]["states"] == {
             "hold": 1,
-            "missing_abstract": {"t23": 3, "t27": 7, "t36": 1}[screen],
-            "reviewed": {"t23": 34, "t27": 40, "t36": 15}[screen],
+            "missing_abstract": {"t23": 3, "t27": 7, "t36": 1, "t44": 1}[screen],
+            "reviewed": {"t23": 34, "t27": 40, "t36": 15, "t44": 11}[screen],
         }
         assert not result["credit"] and not result["clinical_transfer"]
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
@@ -857,10 +858,10 @@ def test_incremental_batch_and_follow_up(
                 viability_markers=True,
                 split_aliases=True,
                 flag_salt_overlap=screen
-                in {"t12", "t14", "t16", "t18", "t20", "t23", "t27", "t36"},
-                flag_context=screen in {"t27", "t36"},
+                in {"t12", "t14", "t16", "t18", "t20", "t23", "t27", "t36", "t44"},
+                flag_context=screen in {"t27", "t36", "t44"},
                 flag_mentions=screen
-                in {"t14", "t16", "t18", "t20", "t23", "t27", "t36"},
+                in {"t14", "t16", "t18", "t20", "t23", "t27", "t36", "t44"},
             )
             == batch
         )
@@ -1031,3 +1032,35 @@ def test_protocol_mentions_do_not_prove_exposure():
     assert not hints("History of use of treatment will be assessed.")
     assert not hints("Patients received treatment.")
     assert not hints("Predefined criteria for rescue therapy using treatments.")
+
+
+def test_t44_switches_keep_both_names_but_do_not_assume_overlap():
+    pairs = [
+        {"name": "A", "partner": "B"},
+        {"name": "B", "partner": "A"},
+        {"name": "C", "partner": "D"},
+    ]
+
+    def hints(text):
+        return M["mention_roles"]({"title": text}, pairs, flag_context=True)
+
+    text = "Switched from A to B, followed by treatment."
+    rows = hints(text)
+    assert [(r["term"], r["role"]) for r in rows] == [
+        ("a", "switch_from"),
+        ("b", "switch_to"),
+    ]
+    assert all(
+        text[row["start"] : row["end"]] == "Switched from A to B" for row in rows
+    )
+    assert not hints("Switched from A to C")
+    assert not hints("Switched from A to B-complex")
+    assert not hints("A and B were given together")
+    assert not M["mention_roles"]({"title": text}, pairs)
+    rows = M["M"]["read"](DATA / "t44-assays.json")["records"]
+    assert {h["role"] for h in rows["41668709"]["mention_hints"]} == {
+        "switch_from",
+        "switch_to",
+    }
+    assert rows["28662033"]["mention_hints"][0]["role"] == "disease"
+    assert rows["38069908"]["mention_hints"][0]["role"] == "binding_assay"

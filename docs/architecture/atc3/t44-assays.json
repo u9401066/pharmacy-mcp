@@ -1,0 +1,203 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t42b",
+  "sweep_sha256": "e2ea9363bc14a5bc80d67e2330989267e9eb50210e73aef61c1ee473e8f6dd10",
+  "delta_sha256": "b628df37bee5333b79eda92825dbf0baa55c164d7e1472eca89349e5caa5f02c",
+  "counts": {
+    "reports": 3,
+    "pairs": 4,
+    "missing_abstract": 0,
+    "reports_with_mention_hints": 3,
+    "assay_reports": 0
+  },
+  "records": {
+    "28662033": {
+      "searches": [
+        "t40-new-1"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "pazopanib",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b1aa30e6c5cabd74f6340407c3204d4cbe7d98521ba34cd300e9e557bebe9b2c",
+        "abstract_sha256": "9f5e301f4c74e4d4ba2437e3b4e17d7fea0b47c94c8842d9291e17bcd905d18d"
+      },
+      "mention_hints": [
+        {
+          "term": "thyroid",
+          "role": "disease",
+          "field": "title",
+          "start": 111,
+          "end": 128
+        },
+        {
+          "term": "thyroid",
+          "role": "disease",
+          "field": "abstract",
+          "start": 244,
+          "end": 258
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "38069908": {
+      "searches": [
+        "t37-new-5"
+      ],
+      "pairs": [
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "piperacillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "92dde9f72b456a2fca823181a13414c12c64c1a6122abb35999e687669666996",
+        "abstract_sha256": "937808461f303ae4c548988461ee57460c9c50f00e830675e592fa67316acaf2"
+      },
+      "mention_hints": [
+        {
+          "term": "plasma protein",
+          "role": "binding_assay",
+          "field": "abstract",
+          "start": 1695,
+          "end": 1717
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "41668709": {
+      "searches": [
+        "t40-new-1"
+      ],
+      "pairs": [
+        {
+          "name": "NUSINERSEN",
+          "partner": "risdiplam",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "RISDIPLAM",
+          "partner": "nusinersen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7aac518f66e4b8335b1f48318e6618cde77d032a9b3a8e326083a6cba3c9713d",
+        "abstract_sha256": "e5ede2915f2f39d256d7ea3a2b1414bd1ed1450f70663a5e38b0fe8ad08d8b21"
+      },
+      "mention_hints": [
+        {
+          "term": "nusinersen",
+          "role": "switch_from",
+          "field": "abstract",
+          "start": 52,
+          "end": 91
+        },
+        {
+          "term": "nusinersen",
+          "role": "switch_from",
+          "field": "abstract",
+          "start": 391,
+          "end": 428
+        },
+        {
+          "term": "nusinersen",
+          "role": "switch_from",
+          "field": "abstract",
+          "start": 1057,
+          "end": 1095
+        },
+        {
+          "term": "risdiplam",
+          "role": "switch_to",
+          "field": "abstract",
+          "start": 52,
+          "end": 91
+        },
+        {
+          "term": "risdiplam",
+          "role": "switch_to",
+          "field": "abstract",
+          "start": 391,
+          "end": 428
+        },
+        {
+          "term": "risdiplam",
+          "role": "switch_to",
+          "field": "abstract",
+          "start": 1057,
+          "end": 1095
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "17869aa3414e9be5c3a85eabed64a215df0684779c91d7c2b3bc90763278dce9",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "0cf51a75fd7a3bd0fc52b81e293bcc289ed44512a03c44da32a040b1263469d1",
+    "progress_sha256": [
+      "3e519448cf336e2e87661dc96d29665df23b89efd9f3dcc1a72f71782e4bf73a",
+      "de78f67cc86e0c6bb61b7a41dd296d679c7c0484ad2abb69ba1fa7b89ee82ac9"
+    ],
+    "new_terms": [
+      "piperacillin and tazobactam"
+    ],
+    "records": {}
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "28662033",
+        "name": "THYROID",
+        "partner": "pazopanib",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "38069908",
+        "name": "PLASMA PROTEIN",
+        "partner": "piperacillin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41668709",
+        "name": "NUSINERSEN",
+        "partner": "risdiplam",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41668709",
+        "name": "RISDIPLAM",
+        "partner": "nusinersen",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

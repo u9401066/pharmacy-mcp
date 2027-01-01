@@ -67,9 +67,16 @@ def assay_roles(abstract, pairs, *, viability_markers=False):
 # underlying ingredient was also administered elsewhere in the same study.
 def mention_roles(article, pairs, *, flag_context=False):
     """Return character offsets relative to the hashed title or abstract."""
-    terms = {p[key].casefold() for p in pairs for key in ("name", "partner")}
+    neighbors = {}
+    for pair in pairs:
+        left, right = pair["name"].casefold(), pair["partner"].casefold()
+        neighbors.setdefault(left, set())
+        neighbors.setdefault(right, set())
+        if left and right and left != right:
+            neighbors[left].add(right)
+            neighbors[right].add(left)
     hints = []
-    for term in sorted(terms):
+    for term in sorted(neighbors):
         if not term:
             continue
         phrases = {"receptor": re.escape(term) + r"[ -]receptors?"}
@@ -94,6 +101,15 @@ def mention_roles(article, pairs, *, flag_context=False):
                 )
             if term == "thyroid":
                 phrases["anatomy"] = r"thyroid (?:surgery|gland|nodule)"
+                phrases["disease"] = r"thyroid (?:cancer|carcinoma)"
+            # Only orient explicit switches between the two candidate names.
+            # A switch does not settle whether the exposures overlapped.
+            partners = neighbors[term]
+            if partners:
+                other = "(?:" + "|".join(re.escape(v) for v in sorted(partners)) + ")"
+                switch = r"(?:switch(?:ed|ing)?|transition(?:ed|ing)?) from "
+                phrases["switch_from"] = switch + name + " to " + other
+                phrases["switch_to"] = switch + other + " to " + name
         for role, phrase in phrases.items():
             pattern = re.compile(r"(?<![\w-])(?:" + phrase + r")(?![\w-])", re.I)
             for field in ("title", "abstract"):
