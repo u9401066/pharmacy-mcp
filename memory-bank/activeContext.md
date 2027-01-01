@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s77
+
+[仿單重取](../docs/atc3.md#s77)已收 56 席的 61 份回應，另有同檔兩個連結。保留 .cache/atc3/s76tw 和 s77retry-fail.jsonl，禁止覆寫早期逾時或將重取檔混入 pklabels。先查 S01F-3 混合回應與 S01X-3 紙本證號，再核實五組藥對、用途與版本。s77 無新增 PubMed 收件。圖譜沿用 s76b，距 414 差 124。
+
 ## 2027-01-01 s76b
 
 [圖譜 20270101-s76b](../docs/atc3.md#s76b)，證據 2027.1.1.42。290/459，差 124。續用 .cache/atc3/s76bresult.json、s76baudit.json、s76b 的 sweep 和 status。重取仿單另存 s76tw，接續 s77pending.json、s77retry.log 和 s77retry-fail.jsonl。s76b-labels 兩份已核第 1、3、7 節，舊產品索引先保留逾時。不得將 growth hormone 直接換為 somatropin。

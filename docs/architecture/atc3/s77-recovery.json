@@ -1,0 +1,2271 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "batch": "s76b",
+  "review_sha256": "de700d7031209ac5987d224d371a9de4ff347deae573389b269d66c11b9fd9b1",
+  "failed_log_sha256": "b4b77f629f555f27bfcbb8d409f980ba70e89fbb43f700c5fdf147f11ef70cd6",
+  "counts": {
+    "no_information": 14,
+    "pdf_text": 5,
+    "pdf_permit_unverified": 3,
+    "html_section_7": 30,
+    "pdf_no_text": 5,
+    "no_interaction_heading": 2,
+    "pdf_trailing_content": 1,
+    "attachment_index": 1
+  },
+  "records": {
+    "A01A-1": {
+      "code": "AC21981423",
+      "permit": "衛署藥製字第021981號",
+      "prior_receipt_sha256": "6e3dc71b05bf1962a9ad8bdf5c3355b6d6dafa606e44fb97bfc727838c524d6f",
+      "multiple_links": false,
+      "partners_screened": [
+        "cosyntropin",
+        "doxepin (hcl)",
+        "methacholine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第021981號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第021981號",
+            "sha256": "f48f705c43da64cf5ad2e21a2695177397522a52931181ef623ccb7c71220f91",
+            "observed": "2027-01-01T11:26:09.012866+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC021981%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "496a5b8219653046f061d8b3751c138f96ea12f1a1fc209f255e49d805065a2a",
+              "3": "951421180870004fac34b043ba9a20706a4171d9462b3235590248e82ad1c118",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "A03B-2": {
+      "code": "BC257091G0",
+      "permit": "衛署藥輸字第025709號",
+      "prior_receipt_sha256": "bba36210da88a12003bf414296fd5f6c94c91d5c3d12c47758c63f48556f1161",
+      "multiple_links": true,
+      "partners_screened": [
+        "cholecystokinin",
+        "esmolol",
+        "glucagon",
+        "propofol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_050d60b6-9b11-4707-ae77-23ff9ae8a77b?c=2",
+          "failed": [],
+          "scope": "pdf_text",
+          "action": "inspect_printed_section",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_050d60b6-9b11-4707-ae77-23ff9ae8a77b?c=2",
+            "sha256": "3e3154eed1c80fc673546f97f61a0e155c4d37d566ee5325dcecd9889095afdd",
+            "observed": "2027-01-01T11:26:13.954661+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_050d60b6-9b11-4707-ae77-23ff9ae8a77b?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_text",
+            "hits": []
+          },
+          "text_sha256": "ca01cf0c3750bdc3a415de146d6ad848d096b3876e6e5a2665fa4f3877069f16"
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_93bcfcfa-de02-46ce-8f75-d2a372577da4?c=2",
+          "failed": [
+            {
+              "observed": "2027-01-01T11:26:45.342533+00:00",
+              "received_bytes": 4158134,
+              "reason": "transfer_timeout",
+              "line_sha256": "1bec9133ee8d1229dee3c24e09605159da2ca740711d64ee62cac834540d750b"
+            }
+          ],
+          "scope": "pdf_permit_unverified",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_93bcfcfa-de02-46ce-8f75-d2a372577da4?c=2",
+            "sha256": "cbfb4cce4109b62b6f03fa3e9211053be3b8f18e47f1e15bdb417d0cc44be2e8",
+            "observed": "2027-01-01T11:29:02.681597+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_93bcfcfa-de02-46ce-8f75-d2a372577da4?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_permit_unverified",
+            "hits": []
+          },
+          "text_sha256": "bb72433daffb378c20550713e1480d7993483d3757377705402625d596d74a36"
+        }
+      ]
+    },
+    "A03F-1": {
+      "code": "AC476561G0",
+      "permit": "衛署藥製字第047656號",
+      "prior_receipt_sha256": "3eb8434e7e6fcfb541b50096be3a6af81c7808e8661d4119ee3a807b4e29c78e",
+      "multiple_links": false,
+      "partners_screened": [
+        "erythromycin",
+        "morphine",
+        "rabeprazole"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047656號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047656號",
+            "sha256": "adcb99b5989dca0ebe71ad6d1132752433e55bc101fef63568feb637fae8e67f",
+            "observed": "2027-01-01T11:26:51.746628+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047656%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": [
+                "erythromycin"
+              ]
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "6cf52977fef49c61f2c060c3e543bb545d48e9ab09365b7cbe87937f3a58d212",
+              "3": "07c5ae7b924f3107d085c35138eb1ceb45bead8222c9ff94df5991535a7a0b02",
+              "7": "84e5ba7cf61e1fd0c9aaabadd0ee7f0ecc1b2b1e2f6344cc8586798208794e25",
+              "11": "4d4022e074142067c5d84ce3a086f77ab5ce5c82fe594a08bd37f5579c5147f6"
+            },
+            "hits": [
+              "erythromycin"
+            ]
+          }
+        }
+      ]
+    },
+    "A04A-2": {
+      "code": "BC24785221",
+      "permit": "衛署藥輸字第024785號",
+      "prior_receipt_sha256": "99e9321a6280e12c150da566d816ffb04d0500b9b58cc446868d61b7ef027c98",
+      "multiple_links": false,
+      "partners_screened": [
+        "hydroxyzine",
+        "netupitant",
+        "rocuronium"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024785號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024785號",
+            "sha256": "18d0484678bd041745a4107ce6e28d38b06fe3cb0bac2826e84f4004ab7c006a",
+            "observed": "2027-01-01T11:26:55.917946+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024785%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "2e4af6bb7e052100b2aba5123ac6d8e591f0899f7a8d00032fb14fe6057de1b3",
+              "3": "6bb6df8b0777959b06d8439ec513470be7a9ee82c892bd48e912dad1469ee29e",
+              "7": "760e991febf1daec29089661099228fefa851c4ebf608700f7d90126ceb7d819",
+              "11": "3e7d62f5e286cd7bd06270443fd19ba7a0fdd21b3063686b71b6124c129f3e9a"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "A09A-1": {
+      "code": "BC27421100",
+      "permit": "衛部藥輸字第027421號",
+      "prior_receipt_sha256": "aa0783c8c18cbeeb1e2ce1e31a44d7d3036a01474ae771c42bd5db48595563af",
+      "multiple_links": false,
+      "partners_screened": [
+        "cimetidine",
+        "ferrous iron",
+        "omeprazole"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027421號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027421號",
+            "sha256": "a893d67f97961aa96b0de8b5cbdc29c9a5ccf64c86362a16da98f7045c0f7fbf",
+            "observed": "2027-01-01T11:27:00.647128+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027421%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "dc35dd0da916af584d1a90abeee130b62de56f8a5536e3cc9a025a9a6cafa4b2",
+              "3": "6ca9a348fe91e48da7fc8889ad86dcb5a51a9926f03d7a25c5b2cb4158641e4d",
+              "7": "c8e9322b79a7463b023b879f56ded3353e3dfbe2ac3dddaff7116c5783ae741f",
+              "11": "87a881e6141f67d9a0648bf8ebb42abbf1932e6228674fe3ab26cf8fa092b4cf"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "A10A-1": {
+      "code": "K000739299",
+      "permit": "衛署菌疫輸字第000739號",
+      "prior_receipt_sha256": "d628fe89e39e63dd5db24e9459e122a3e6b9ca2ce35ea7dbef0a7ade86c52462",
+      "multiple_links": false,
+      "partners_screened": [
+        "aprotinin",
+        "pramlintide",
+        "recombinant human hyaluronidase"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000739號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000739號",
+            "sha256": "391d7b89c414a3f1fec37a200198af0306b2f435755f421cf3b4d0ba3a7f78d7",
+            "observed": "2027-01-01T11:25:27.627581+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000739%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "d8a7259e9240afbb576eb06de6aba97840c7265920a3b4807dd6a83c5c155548",
+              "3": "c998ab53269004f2e60a0c1094cb07bbe1b10ea684fd55a6f0d0fa4c85a2d946",
+              "7": "a6778c6968b0f930c6acc0e82097bae9b7ffeef2303421aa743fb560f74a6f8a",
+              "11": "134a87e671bb11b20b525db0c1fa81ae531b885251492797515a5d520d7214d0"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "A11C-1": {
+      "code": "AC40864100",
+      "permit": "衛署藥製字第040864號",
+      "prior_receipt_sha256": "dca807963814c133a82aab7d84989f989c395819c56268e964bb6fb7b2511a03",
+      "multiple_links": false,
+      "partners_screened": [
+        "calcitonin salmon",
+        "lanthanum carbonate",
+        "sevelamer carbonate",
+        "thyrotropin-releasing hormone",
+        "trichlormethiazide"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040864號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040864號",
+            "sha256": "d9488d54a1e540ef53e0b37ab96f2995158da2f640ded55528f0fac3f09f591b",
+            "observed": "2027-01-01T11:27:05.934212+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC040864%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "eb37ad71c42b70812fe132d6d578da81cda1a9b8364efeef75a1bd9dc2fbed1c",
+              "3": "7ba01ede60070b8584629a67530d8827c3573ce2c820f479eda7c7fd74fb56d6",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "A11H-1": {
+      "code": "AC27940100",
+      "permit": "衛署藥製字第027940號",
+      "prior_receipt_sha256": "0a7100b39d9143f5ab0db75a389316f1296e2cba7889ecbf69e209c967d319e2",
+      "multiple_links": false,
+      "partners_screened": [
+        "chlorpromazine",
+        "levodopa",
+        "thyrotropin-releasing hormone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027940號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027940號",
+            "sha256": "a28ba92f9d52af0f98d075712104ed3b45f310573e896eef141802df47a7315d",
+            "observed": "2027-01-01T11:27:10.621543+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC027940%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [
+                "levodopa"
+              ],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "51b9324ef5bb5011a492b5882d81d2a8e48557fabf65b9c7e589047447b78e00",
+              "3": "afeac3d096ff688856c9102c9a0e1051ac6fbdeb07a29d9482ed610a19b9cd0d",
+              "7": "f9d95314e44fcb06f98432fdf46050ed5c2fc6828b0b6f589c543b7cad63f44b",
+              "11": "aa9d799056ca9e9de9b2dab1e1195cbb3610166f0a76212beb139350fb569190"
+            },
+            "hits": [
+              "levodopa"
+            ]
+          }
+        }
+      ]
+    },
+    "A12A-3": {
+      "code": "AC58006229",
+      "permit": "衛署藥製字第058006號",
+      "prior_receipt_sha256": "d1b4c1b212856f77a2fc895fefd2f68c44c5e8f224af44881a3b0dcbde51fc19",
+      "multiple_links": false,
+      "partners_screened": [
+        "magnesium sulfate",
+        "neostigmine",
+        "succinylcholine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第058006號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第058006號",
+            "sha256": "a8282d48c8d4d34b00f411f4afcf5435b47c410296c259311749eacde48d305e",
+            "observed": "2027-01-01T11:27:15.188331+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC058006%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "fb0bfa5cb5a240d859d048102860852e71c58ea1a18a871bb1f54512a57aeb56",
+              "3": "8366410e45cd3ce352a72d268ad17b1e5fd78845d7456b2610d59d14fb66e615",
+              "7": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82",
+              "11": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "A12B-1": {
+      "code": "AC60560100",
+      "permit": "衛部藥製字第060560號",
+      "prior_receipt_sha256": "f8373c8db9759f23c69f15c686679ad9e3eab18cef4225f39268b017b3ade834",
+      "multiple_links": false,
+      "partners_screened": [
+        "enalapril",
+        "epinephrine",
+        "indomethacin",
+        "propranolol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第060560號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第060560號",
+            "sha256": "317cdff627956d896c20cd8251ebaafb0acf92d04d66c69aae4e4cefbf2a6e6b",
+            "observed": "2027-01-01T11:27:20.859881+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC060560%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "96e11d84a22d7c3c45ce023ccb30b3c1d70957b821813487da9978ad7fe708bd",
+              "3": "0b7727e7ba826a0c8cd879023970cfa4113812f6406ca8f6eb5e612e16694886",
+              "7": "a33a02e846dc1cdfa1462e8e1075ead1341a219b55a643d9af60085da2acaa6e",
+              "11": "699ece8a444eb01dd225d1fc70b853cdeecfa4f3605a48bb15bcb84f1b5cb897"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "A16A-1": {
+      "code": "VC00006100",
+      "permit": "衛署罕藥輸字第000006號",
+      "prior_receipt_sha256": "5d5dfcf4b07c64a6feeb4175329c68233ca6e3c7f9edaaf46d385e1c284bd42b",
+      "multiple_links": false,
+      "partners_screened": [
+        "insulin",
+        "levothyroxine",
+        "valproate"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000006號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000006號",
+            "sha256": "8b7c41627458d52a68f76ad660deaa27ed3ba4c8d8e11427e3d1a2d58793e762",
+            "observed": "2027-01-01T11:27:25.154190+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E7%BD%95%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC000006%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "0121dbaac7465070de18e6c50f296803f0be27bffe48a99c7f4435200b42518c",
+              "3": "d2fe6d0e141cb1079648ab8550e69166ff3c1e442cf3d837691dbbb880bdab61",
+              "7": "ec781cf8f423feb926bf84e33ca2f59fc5447bd21ed5655457f83d2126b85655",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "B05B-1": {
+      "code": "NC06067238",
+      "permit": "內衛藥製字第006067號",
+      "prior_receipt_sha256": "7884e1e48d6331013ec7cec5af78df39855b0103b078824f0c95976adfc5a0b3",
+      "multiple_links": false,
+      "partners_screened": [
+        "2-chloroprocaine",
+        "lidocaine",
+        "ropivacaine",
+        "tetracaine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第006067號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第006067號",
+            "sha256": "40959e6163e7eaa440f3ae94382a19a41f86fac6959bd3dd8630fdc2c5963beb",
+            "observed": "2027-01-01T11:27:29.557354+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC006067%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "a0b70bdb9dae6221c40ecaee84d434681fa3e9413098a33db10d6e59078f0793",
+              "3": "8738c04a76abc87e460bb540512d6e62f4504f215012a861f50fea1624f30310",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "B05B-2": {
+      "code": "NA15737209",
+      "permit": "內衛藥製字第015737號",
+      "prior_receipt_sha256": "65e25dde4a9172454abd9b98ccd61f23479eed80726eaa125710d29c487e5dc4",
+      "multiple_links": false,
+      "partners_screened": [
+        "furosemide",
+        "nedocromil sodium",
+        "salbutamol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第015737號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第015737號",
+            "sha256": "1305e1cfc4310b11ef3af0fccece28832f5a2c23b9dfa19bc43643e6c7f6c881",
+            "observed": "2027-01-01T11:27:33.461115+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC015737%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "b27be44088847fbf1fb273d2e79a9455f94d92a847c493915aa70685cb8653b4",
+              "3": "44877cf004b3243a996e4a02fb462c6c8c2860c34f4c85aa0957e4a0040a6c13",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "B05B-3": {
+      "code": "AC09633255",
+      "permit": "衛署藥製字第009633號",
+      "prior_receipt_sha256": "934ffb7bdaccf65739926ba54530e4cd75ed8933d4e202a4d0b8d22801ab268a",
+      "multiple_links": false,
+      "partners_screened": [
+        "fexofenadine hydrochloride",
+        "furosemide",
+        "montelukast (sodium)",
+        "nedocromil sodium",
+        "sodium cromoglycate"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009633號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009633號",
+            "sha256": "1bfa6ac848168175ca4b4a5705423fbc29443a31b80ed09bd6dfaf0a7917b08c",
+            "observed": "2027-01-01T11:27:37.286105+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009633%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "a9e622de4ac918e555fdec8f33b8c21ebc6dc5b9189e3bf8327f6226a884e3b4",
+              "3": "bcede155d2afded29a7d54ea59417a34f66782883b211a6f418a18ae9c8e8a60",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "B05C-1": {
+      "code": "AC35639312",
+      "permit": "衛署藥製字第035639號",
+      "prior_receipt_sha256": "41d0535d3c57d1c3b1e3cf9de381868a9837c1f9a845a221279837297e45e518",
+      "multiple_links": false,
+      "partners_screened": [
+        "furosemide",
+        "nedocromil sodium",
+        "salbutamol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035639號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035639號",
+            "sha256": "28cd5572bfd245deadd0a70f29c2aa80b6f90499868a3fecaf0e8f2eb50d762a",
+            "observed": "2027-01-01T11:27:41.592591+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC035639%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "0c189589ef3e92a86a2bc775f24add5b23b074b56131fb3adf71f3b93cbb004e",
+              "3": "aca72ef334214cef5b40803bed034788f95bb408ec9b1364f1f17f335b7b78c7",
+              "7": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82",
+              "11": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "B05X-1": {
+      "code": "AA10654277",
+      "permit": "衛署藥製字第010654號",
+      "prior_receipt_sha256": "ac0db5e6ec436e1a51351f20efe790792bc241c48674ce161ca8fc7c401036e6",
+      "multiple_links": true,
+      "partners_screened": [
+        "furosemide",
+        "nedocromil sodium",
+        "salbutamol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_09d83278-7ae3-4985-86ea-0c3a0051994d?c=2",
+          "failed": [],
+          "scope": "pdf_text",
+          "action": "inspect_printed_section",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_09d83278-7ae3-4985-86ea-0c3a0051994d?c=2",
+            "sha256": "118418537c0c0545416c83e5c7da511d5bb25194678a0b20a56eb0193a2e8b1c",
+            "observed": "2027-01-01T11:27:45.596404+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_09d83278-7ae3-4985-86ea-0c3a0051994d?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_text",
+            "hits": []
+          },
+          "text_sha256": "8b3a4a3b35400c54764aca60cc65f30daa5c087490057ab0e89732b1a4bd1aac"
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_3372ffc7-3897-4aa1-9fc4-9de28f6b1e25?c=2",
+          "failed": [],
+          "scope": "pdf_no_text",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_3372ffc7-3897-4aa1-9fc4-9de28f6b1e25?c=2",
+            "sha256": "667040a2050f26a872708f2ceb43814dfa4e30bb4e20a39e6af890dc166b6486",
+            "observed": "2027-01-01T11:27:48.523080+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_3372ffc7-3897-4aa1-9fc4-9de28f6b1e25?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_no_text",
+            "hits": []
+          },
+          "text_sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_484dd710-2ba0-469e-b575-9e7fa35b378b?c=2",
+          "failed": [],
+          "scope": "pdf_permit_unverified",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_484dd710-2ba0-469e-b575-9e7fa35b378b?c=2",
+            "sha256": "8e35afc569156fd37997c86d23d97b8d8d5591434fc33ba4fb89a2e8720ec54f",
+            "observed": "2027-01-01T11:27:51.263527+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_484dd710-2ba0-469e-b575-9e7fa35b378b?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_permit_unverified",
+            "hits": []
+          },
+          "text_sha256": "bf63923f5d0f0015343aadc1ced2059636383ef69b879b669e3f118a1280e841"
+        }
+      ]
+    },
+    "B05X-3": {
+      "code": "AC24751221",
+      "permit": "衛署藥製字第024751號",
+      "prior_receipt_sha256": "1bbeca13fc22a7791219391b5de8305143493613dadeb2b4b978db7bbe8c4e84",
+      "multiple_links": false,
+      "partners_screened": [
+        "enalapril",
+        "epinephrine",
+        "indomethacin",
+        "propranolol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024751號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024751號",
+            "sha256": "a5e22128e91790270213fdda47d6eba5135da97deeab71ea75572f93cde121a2",
+            "observed": "2027-01-01T11:27:54.892142+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC024751%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "4857343dd547596f8e50410ad91229d33db01b0b63d5372a4f3fcd251f04c76a",
+              "3": "4b6267299aa761c5e673fd15772939773d1c24dbcf23e3f061c4e40991687a55",
+              "7": "fe573b2d80c30a5bf3b09d5c1361d526146cbb875184484d7485ac9c3c3248ac",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "C01D-1": {
+      "code": "BC20991100",
+      "permit": "衛署藥輸字第020991號",
+      "prior_receipt_sha256": "d918ba4986d38bb75ef61ca3abbcfc4ecc6cd752f64c40f029f69398e6e25a61",
+      "multiple_links": false,
+      "partners_screened": [
+        "acetylcysteine",
+        "glyburide",
+        "indomethacin",
+        "miconazole"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f9bd5520-f1ed-412f-be17-54880158417b?c=2",
+          "failed": [],
+          "scope": "pdf_permit_unverified",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f9bd5520-f1ed-412f-be17-54880158417b?c=2",
+            "sha256": "0d8f18c1bab170584693f6ad8e63729e43b971c0c429d43764feb0357f017260",
+            "observed": "2027-01-01T11:27:58.482641+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f9bd5520-f1ed-412f-be17-54880158417b?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_permit_unverified",
+            "hits": []
+          },
+          "text_sha256": "a69cff140764fc9108d1522df9c25758761b88f10321b4565bdea5f8e751b8d8"
+        }
+      ]
+    },
+    "C01E-3": {
+      "code": "BC18720238",
+      "permit": "衛署藥輸字第018720號",
+      "prior_receipt_sha256": "2b14b6aec17f138a41abd3689f66aa68d3314d3e4e944aebfea61cf20aa08b7d",
+      "multiple_links": false,
+      "partners_screened": [
+        "lidocaine",
+        "prazosin",
+        "procaine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第018720號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第018720號",
+            "sha256": "30cc7b3c612a610fda85ba87047f7ed91fbf1403de0accdacce4e491ec4227c3",
+            "observed": "2027-01-01T11:28:03.101507+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC018720%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "679f00f4692c99d73814c834b911b261c498ed441e2095b6d52fafeb9f24609d",
+              "3": "ee17cb694a43fcc0ea715c3da404f23ca1aa881ec9ed03ba79980760d9b81ffa",
+              "7": "78670c6d1d17d125106237b46146b32cdb4fd23d39d8d49a0ca14dbed9d6a004",
+              "11": "86b0a9c825d6f76ff836d38d6427d9c0445cde8b6ed2fc663bb0c10a9e609cea"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "C02A-1": {
+      "code": "BC25391100",
+      "permit": "衛署藥輸字第025391號",
+      "prior_receipt_sha256": "88f7bcd3d5c8df7af102ca81d97df647a6993ae0d4d7a7a0c508a16927cbe347",
+      "multiple_links": false,
+      "partners_screened": [
+        "carbachol",
+        "estrogen conjugated",
+        "yohimbine hydrochloride"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025391號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025391號",
+            "sha256": "e465629abc1712fc365a56d662409f1831a01ac1ca6c0b3040cb1b59f4d24fb5",
+            "observed": "2027-01-01T11:28:07.334830+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025391%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "37d1cb8de75573a2b10b754b1bd761cdb08da0691a09831a0612de6740a97a71",
+              "3": "5026d004471a7f7e49be16995765172772647725de665303f72de0c24a53ff71",
+              "7": "5885fe5f7eab3a30847cae22caca8501a5ac6debf3db0e0bddcfc0f949834d2f",
+              "11": "afe1bb6cf5e334cbfe89a7ab007f2d3014a3373cc431d55402782d613be4e782"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "C03B-1": {
+      "code": "BC223871G0",
+      "permit": "衛署藥輸字第022387號",
+      "prior_receipt_sha256": "9311563740f67b7d4f100e96d0ccead43e93d9cc6da881cc92c5996a7a434ee2",
+      "multiple_links": false,
+      "partners_screened": [
+        "angiotensin ii",
+        "norepinephrine",
+        "phenylephrine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022387號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022387號",
+            "sha256": "b6bf87ed2dcd2dad516c275a90c25b7aa22e88c7cafaa3b157b5fb856f22777f",
+            "observed": "2027-01-01T11:28:11.908154+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022387%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "3c5c312272a05cc25bb16acc27008e0c6d1c32337d3061d1f5749bb5e68b12d5",
+              "3": "90a2859a52e6e2b1a553e173f6ce312db481b94a4d629d71b738068c4227c142",
+              "7": "7890c313bc82abffc54c8e9567b9a760b1fbbcee27e7b27f2c872804d1416b77",
+              "11": "09d0b1251fa4a0ca1c3d7fd63c29bea533d9de74b6bf758cbd790111088947e0"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "D04A-1": {
+      "code": "AC42214335",
+      "permit": "衛署藥製字第042214號",
+      "prior_receipt_sha256": "27efd87164840cf17778be4b1523c183d776f36c7b18e14752da38bd0960ff52",
+      "multiple_links": true,
+      "partners_screened": [
+        "capsaicin",
+        "histamine phosphate",
+        "triamcinolone acetonide"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/56501c3e-97d9-4b1c-b0b5-23668cf35d9c?c=2",
+          "failed": [],
+          "scope": "pdf_no_text",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/56501c3e-97d9-4b1c-b0b5-23668cf35d9c?c=2",
+            "sha256": "6cfb66814a40c719ae3648c3d18d57428bd08af0ac9d9a9d2a93865dd880c40a",
+            "observed": "2027-01-01T11:28:22.373479+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/56501c3e-97d9-4b1c-b0b5-23668cf35d9c?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_no_text",
+            "hits": []
+          },
+          "text_sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4108c82f-dbc8-4e71-8e7b-92524e792568?c=2",
+          "failed": [],
+          "scope": "pdf_no_text",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4108c82f-dbc8-4e71-8e7b-92524e792568?c=2",
+            "sha256": "584ef3647aa25714311a199e9f1e380a7208eb7f250a41a6503f8c727ee0c9e2",
+            "observed": "2027-01-01T11:28:26.265427+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4108c82f-dbc8-4e71-8e7b-92524e792568?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_no_text",
+            "hits": []
+          },
+          "text_sha256": "ef6cbd2161eaea7943ce8693b9824d23d1793ffb1c0fca05b600d3899b44c977"
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_80aacdff-8608-40c3-b8b0-2663ce91d601?c=2",
+          "failed": [],
+          "scope": "pdf_text",
+          "action": "inspect_printed_section",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_80aacdff-8608-40c3-b8b0-2663ce91d601?c=2",
+            "sha256": "36885d9d35a8098a94732f17680f9acfba1975b3648524de97678f05f3a97465",
+            "observed": "2027-01-01T11:28:29.482345+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_80aacdff-8608-40c3-b8b0-2663ce91d601?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_text",
+            "hits": []
+          },
+          "text_sha256": "a1d32f2d9b9db7b1f49dd9ab2eaacc146a65170ad9e2c35597410f60f6193a1d"
+        }
+      ]
+    },
+    "D05A-2": {
+      "code": "BC23403343",
+      "permit": "衛署藥輸字第023403號",
+      "prior_receipt_sha256": "865b0fc0b11a6b7e356176f0071a97c4fed50ac357c28584d5932b51b3667716",
+      "multiple_links": false,
+      "partners_screened": [
+        "calcitonin salmon",
+        "lanthanum carbonate",
+        "sevelamer carbonate",
+        "thyrotropin-releasing hormone",
+        "trichlormethiazide"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_063d5ea1-2973-4c9d-8f5b-40159d8452d1?c=2",
+          "failed": [],
+          "scope": "pdf_no_text",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_063d5ea1-2973-4c9d-8f5b-40159d8452d1?c=2",
+            "sha256": "84bf0417c886da7b2970c8618f1241979caa69f9fdd6de4c18d32d9258978702",
+            "observed": "2027-01-01T11:28:32.001290+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_063d5ea1-2973-4c9d-8f5b-40159d8452d1?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_no_text",
+            "hits": []
+          },
+          "text_sha256": "9478ac3ef61ae9df286d951edbfce4c24049f65e860f053ed9eb2c3fbd78d051"
+        }
+      ]
+    },
+    "D06A-3": {
+      "code": "N011122342",
+      "permit": "內衛藥製字第011122號",
+      "prior_receipt_sha256": "3525338036a73f893959caf0699775178ad34ce4884139cf54396e5fb4f2a233",
+      "multiple_links": false,
+      "partners_screened": [
+        "cholestyramine",
+        "lactulose",
+        "metronidazole"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第011122號",
+          "failed": [],
+          "scope": "no_interaction_heading",
+          "action": "locate_other_format",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第011122號",
+            "sha256": "185f65380d6a40726708ac9e5dcbe630f138b14c2f478a6ad44521b515235d98",
+            "observed": "2027-01-01T11:28:35.342828+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC011122%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "scope": "no_interaction_heading",
+            "hits": []
+          }
+        }
+      ]
+    },
+    "D07A-1": {
+      "code": "AC29279329",
+      "permit": "衛署藥製字第029279號",
+      "prior_receipt_sha256": "a3decd888788b3f8d170fec76bd255f44e0f01f6e8991fbd3d1e7383bf6c07ae",
+      "multiple_links": false,
+      "partners_screened": [
+        "codeine",
+        "histamine",
+        "methyl nicotinate"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029279號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029279號",
+            "sha256": "f760621d94aa38ca1d8c5a79a4713fca20410a1b57b3dfc90b93a94f53b60151",
+            "observed": "2027-01-01T11:28:40.725217+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC029279%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "e15aa5acfebed49f1bed8a5dc2abe9cf7eda7824c09835155b09a7a5a710ce13",
+              "3": "c5eed537bc6536ce38c0135f5e61bf2b40c38448dcf29a6227c465fd27157961",
+              "7": "052eebe219b7f00d734aaa259fa968ba695dd95f9120905b74bf9fad34e10b19",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "D07X-1": {
+      "code": "AC48391321",
+      "permit": "衛署藥製字第048391號",
+      "prior_receipt_sha256": "6ba64beb8ea7d49877a2c547e00718a2664428fce19a356b7831c8ab7bf7e6db",
+      "multiple_links": false,
+      "partners_screened": [
+        "adenosine monophosphate",
+        "formoterol fumarate",
+        "indacaterol acetate"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048391號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048391號",
+            "sha256": "b4af3e0faa511a1e247f14cfe4affe473a9f82a0c02aa5b06a894937f9b6187c",
+            "observed": "2027-01-01T11:28:45.163416+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC048391%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "8cd35086a284ca6859357f6ff406378ea2a3ac202dcada126b3e202ca55f3aea",
+              "3": "fd757c9e2b7f2bc15e7297c492d46aea6e4e2897ee1393ff69319f7de575cd1c",
+              "7": "5334c9654bfec774ed515510ffb278cbb3629aefffba624750c43893038ce1ab",
+              "11": "0fe9a1ac70c08fdc32ff4cc131356f3a38869f957ce7f7dad903b5ea41dfdd41"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "G02A-3": {
+      "code": "BC18215500",
+      "permit": "衛署藥輸字第018215號",
+      "prior_receipt_sha256": "81295f182eb0a877e8d0044f7644e5f471bb147b610fac8c5d708fe4a48c1a3a",
+      "multiple_links": false,
+      "partners_screened": [
+        "histamine",
+        "propranolol",
+        "salbutamol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e21f42d7-156f-4dd2-93e1-34b991f93851?c=2",
+          "failed": [],
+          "scope": "pdf_text",
+          "action": "inspect_printed_section",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e21f42d7-156f-4dd2-93e1-34b991f93851?c=2",
+            "sha256": "898e71e9b8a744fc4af34b2d0ec4c4522ffddc7f67d927b56553c7656372aed5",
+            "observed": "2027-01-01T11:28:48.441472+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e21f42d7-156f-4dd2-93e1-34b991f93851?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_text",
+            "hits": []
+          },
+          "text_sha256": "d3678ce9272b9e3740277cee928b0dc9c9351efdffe51c13f0f29fd9c1f79cd6"
+        }
+      ]
+    },
+    "G03C-2": {
+      "code": "AC39304100",
+      "permit": "衛署藥製字第039304號",
+      "prior_receipt_sha256": "9bf630212ec39f08ae335cffbac76e5dd8d0007064ed9c2358d46050b8df60b4",
+      "multiple_links": false,
+      "partners_screened": [
+        "acetylcholine",
+        "adenosine",
+        "clomiphene citrate",
+        "clonidine hcl"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039304號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039304號",
+            "sha256": "1f0e39b2b243988779f808a77e645f5ed2b790d82dfa432ed57aa23436d77bbc",
+            "observed": "2027-01-01T11:28:52.523358+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC039304%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "3fac7cd0ae066824e8f14fe59fae567633fbd7e3ba55f521d94e3832934266e1",
+              "3": "0c33d1269d04878dfc2aeb90661abe3f198397cf9b2a97a3af9bd2f104c9c4be",
+              "7": "c0ef3430bf53606848371c5ae26dba13b1e1adfc0c63fc701b2c198bca4400f0",
+              "11": "1ceb092050c851022d1625c70dbaf2bfbf62166808790a1ec7ba931f69bb07bb"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "G03C-3": {
+      "code": "AC59868500",
+      "permit": "衛部藥製字第059868號",
+      "prior_receipt_sha256": "1577f99eaa2728afd0aa0fa0d10b219a2a3f9f88f72d9e321ff9845209433557",
+      "multiple_links": false,
+      "partners_screened": [
+        "ethinylestradiol",
+        "leuprorelin acetate",
+        "phenylpropanolamine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第059868號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第059868號",
+            "sha256": "d3ea11288748c3f2fe66bfd09a4f48669394b1e1c3d65723d976df83c40437d7",
+            "observed": "2027-01-01T11:28:56.301129+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC059868%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "cf570dab589c538773dc13f5d0a3697e2865232e6669260bbf638f2ae6e912a8",
+              "3": "a503d94fe15637a6a19498553abee0d33cccc1e1056605af2ae8e21f62f3f454",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "G03D-2": {
+      "code": "BC25923100",
+      "permit": "衛署藥輸字第025923號",
+      "prior_receipt_sha256": "601ed26d2628188977a473cb58be967a1c79c05490f189d57e84e467bc852cef",
+      "multiple_links": false,
+      "partners_screened": [
+        "estradiol",
+        "nicotine",
+        "triazolam"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025923號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025923號",
+            "sha256": "9b25d4c8f0f89cf291eb091f659cc40cab79df84ef8ab41293f39c5ac3b52724",
+            "observed": "2027-01-01T11:28:59.816435+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025923%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "8d377f6849441747a7324c1ffe817a8e48fba2f0baf610f3c46c4d7eed60be48",
+              "3": "6a6997e6fc4d94027b3e4c3d8f9c589bd5d87d9dccb21fe313e6209ba6a5b3f0",
+              "7": "7dc25513fa16bca4e48269f3aa66c09b5f6daebd3250a444bc0f36952009ac23",
+              "11": "e4580e568e780f22cbad30c5e9fb83ea8d4af4c17510a1fbb35d9f9905fa2bf6"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "G03G-1": {
+      "code": "AC27338100",
+      "permit": "衛署藥製字第027338號",
+      "prior_receipt_sha256": "973cfc0aaff52e4cb6a2a30234eb1f34138a45d2eadefcdc45b1c18941d2b231",
+      "multiple_links": false,
+      "partners_screened": [
+        "estradiol",
+        "estrogen conjugated",
+        "ethinyl estradiol",
+        "gonadotropin chorionic"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027338號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027338號",
+            "sha256": "3a15afd06c40b602a75e01c3b1d8d47eaf14c9d1ee0139370a6e72a57443c7a2",
+            "observed": "2027-01-01T11:29:03.807317+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC027338%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "6f22f43d4dcf37266f741d985921929c6ec9ce7417c88d1698db88aaa207eff3",
+              "3": "08357717bcf1804f93e272ca940599a942bd32455325f35fd7daac2969509150",
+              "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93",
+              "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "G03G-2": {
+      "code": "B015458221",
+      "permit": "衛署藥輸字第015458號",
+      "prior_receipt_sha256": "ae7a20079d38ac2388221d2faad32114a60fa5884f172a0a0e7cb298d26e3505",
+      "multiple_links": false,
+      "partners_screened": [
+        "aspirin",
+        "clomiphene citrate",
+        "metformin",
+        "tamoxifen"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9bec2325-556f-489d-886e-bb6b0fa030d1?c=2",
+          "failed": [],
+          "scope": "pdf_text",
+          "action": "inspect_printed_section",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9bec2325-556f-489d-886e-bb6b0fa030d1?c=2",
+            "sha256": "31f11b278421b357319b674c139226b43d696b70166889c39807e19458d10e85",
+            "observed": "2027-01-01T11:29:07.117007+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9bec2325-556f-489d-886e-bb6b0fa030d1?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_text",
+            "hits": []
+          },
+          "text_sha256": "d2bac96d81cc9725b4670ceff3e38ecc40c652d5057c5fd338a4a495b8fd9c26"
+        }
+      ]
+    },
+    "G03H-1": {
+      "code": "BC12554100",
+      "permit": "衛署藥輸字第012554號",
+      "prior_receipt_sha256": "33eb9e78c8d2050e76c7a05852b4e9c90b97c3b9b6260d1f3a8a09bad4968d70",
+      "multiple_links": false,
+      "partners_screened": [
+        "dexamethasone",
+        "insulin",
+        "thyrotropin-releasing hormone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第012554號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第012554號",
+            "sha256": "3e99462c9ef9bda0ce674b8f4e681b8526b4352a3ad23c16cef8f187eadcd130",
+            "observed": "2027-01-01T11:29:10.981851+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC012554%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "8a4594c9c992c908c6b66e716bec42bca0be42ba9e044bd8da329fe03a1e3c4e",
+              "3": "4dc29df2dd7bd87dc4394335629fd2b9d21090db695bdf48c9df2976dda84172",
+              "7": "37033e77a06901febccaa41a3fd22084e66bdc09cccc9595bc717aed68dd3955",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "G03X-1": {
+      "code": "BB24023100",
+      "permit": "衛署藥輸字第024023號",
+      "prior_receipt_sha256": "313fd990c8d384357025ac31318cf8edf306e48a3a9c6fa9dc4fe31c98318dd7",
+      "multiple_links": false,
+      "partners_screened": [
+        "corticotropin-releasing factor",
+        "dexamethasone",
+        "thyrotropin-releasing hormone",
+        "warfarin"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024023號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024023號",
+            "sha256": "311d20d436ac2dc4df2e20bf41d4d49f74da1516382119e0d881fbb7f2d86a34",
+            "observed": "2027-01-01T11:29:15.008021+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024023%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [
+                "warfarin"
+              ],
+              "11": [
+                "warfarin"
+              ]
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "df89d6eff953465bef2e6699fa2f420d276f6cdfd3dbad57bdff80ae3f783c8a",
+              "3": "838edae0441115036af3a4a9aed8043fa5a41b1c37c1439d756310f4a50dc664",
+              "7": "4d131deed9744e3b56a22e2218dd1830d0bc164f20f084ebb0b047c612dd4aed",
+              "11": "8aa13480dba5522cccda48029cc0959aeb7c48d2cd4a7128e11d12e4ccb1d9fd"
+            },
+            "hits": [
+              "warfarin"
+            ]
+          }
+        }
+      ]
+    },
+    "G03X-2": {
+      "code": "AC31280100",
+      "permit": "衛署藥製字第031280號",
+      "prior_receipt_sha256": "32144d7e049ba377f122dbe22ca947b4e3dfb4f6e17878fae346a742666ac147",
+      "multiple_links": false,
+      "partners_screened": [
+        "carbamazepine",
+        "insulin",
+        "thyrotropin-releasing hormone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031280號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031280號",
+            "sha256": "c2cec62a69e018cc8e95484a92a0c1d6d1f4281a994b3ead4990a8b00eca048a",
+            "observed": "2027-01-01T11:29:18.933355+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC031280%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "f32c1c470f120ad568f72945bc2ab4bf220b485d3c28614a6bb591257ba67edf",
+              "3": "db47594fdbf85ebcac4e5184fd07fa11044b37839e69e01fb4a461ff2e8b6e1d",
+              "7": "49d7528e11018caf5a9783da4a231a4e84ce769cb2c3e4dd6bef2b869ca34891",
+              "11": "49d7528e11018caf5a9783da4a231a4e84ce769cb2c3e4dd6bef2b869ca34891"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "H03B-1": {
+      "code": "AC042211G0",
+      "permit": "衛署藥製字第004221號",
+      "prior_receipt_sha256": "8e32b0dba5fb7507c092d0f3e422ba52b3da5528f58b5bb87fd67d48ebfd77be",
+      "multiple_links": false,
+      "partners_screened": [
+        "digoxin",
+        "potassium iodide",
+        "radioiodine i-131",
+        "sodium ipodate"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第004221號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第004221號",
+            "sha256": "7d532ba9469921d065b044c42bcf14abeccddc5409b7ba9e9bf2950418a4b5d5",
+            "observed": "2027-01-01T11:29:22.631456+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC004221%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "854c560a0a912931446e0b0ba3f9b7e6ea0d88c0947833e827b00ed67867c821",
+              "3": "c0edcaf21233fa8005ae68b7c8a02e4bd75338ea300d84f9e1161816f6aba893",
+              "7": "2e1f5b5b708ab20ee655a9661c8cd608d77199d1c88c1eba2d5c0d43a0b78c1d",
+              "11": "976ccbdac771b67677715b990f81ae01e09119400013075e56bff2aa3099e7e0"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "H03B-2": {
+      "code": "AC433351G0",
+      "permit": "衛署藥製字第043335號",
+      "prior_receipt_sha256": "b3950bd606d21ee03876e1e595d240efb95b812931dab98d83d228d459a99332",
+      "multiple_links": false,
+      "partners_screened": [
+        "amiodarone",
+        "levothyroxine",
+        "radioiodine i-131"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043335號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043335號",
+            "sha256": "c0fe48b1bb589387e8e7b91a03c441413054d093d3bada52e051aa26007afb51",
+            "observed": "2027-01-01T11:29:26.409743+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043335%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "65e60e1f4d7f24e247ddb63904ff1cb8581356268496e47ef1c5876132e9dc34",
+              "3": "330aeb5d351d0baf55af4cb10bc8c709b07a55a11b3e6006b3bea916fcaa2cd3",
+              "7": "f8e288f3830dc39eda191ccbacf01fa3def2310d437e282132c4dbd146c8a9e4",
+              "11": "99b14f5035838c81b2cdd3ee631245b62c870466df3b4bfb922d29311f18d152"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "H03B-3": {
+      "code": "AC33933100",
+      "permit": "衛署藥製字第033933號",
+      "prior_receipt_sha256": "050940683d677342998b0ac8c447747cbef102e375897faf713a3223fc6bbdc7",
+      "multiple_links": false,
+      "partners_screened": [
+        "human corticotropin-releasing hormone",
+        "theophylline",
+        "thyrotropin-releasing hormone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033933號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033933號",
+            "sha256": "179625f6fa986624f686dfb78c511d622a1b9427e13ecd8777b2f6c9e746c91b",
+            "observed": "2027-01-01T11:29:29.761122+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC033933%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "a561552881f6b161e63f17e4bc1531a834ad1100bfabef5efa245288645ab304",
+              "3": "1cc23d0cf20ece1ac2eac62f9c95c87a56bf3f8ea5dbabd9750d77ec7f8d6ef7",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "H05B-1": {
+      "code": "BC16704248",
+      "permit": "衛署藥輸字第016704號",
+      "prior_receipt_sha256": "9250b60557848a117b9b272add7ca2d17b2b73d1881cd410afb3cd84b8c63799",
+      "multiple_links": false,
+      "partners_screened": [
+        "arginine",
+        "calcitriol",
+        "pentagastrin",
+        "thyrotropin-releasing hormone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第016704號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第016704號",
+            "sha256": "e2a67838512560eb6f2237f8970820ba6353a8403c988c01c97b28b50a861e44",
+            "observed": "2027-01-01T11:29:32.961543+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC016704%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "d1b9168ac8494b2ee0610e6cd4b0016576e65e84fc73a4075c03d054f3e872f0",
+              "3": "84df6042985a80bb6ad9ff33b26fd7ad42058132fc13b4a583169b3e2caa7fa7",
+              "7": "f4fc86001063ac96d3783e46f82c08fdccf97f6be4932b805ff8b3e38bc2f3cd",
+              "11": "7d2c8678440131efad5036a9e441b4efa7241b61cb77890cae6a02b2f0bf820b"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "J01A-2": {
+      "code": "AC36815100",
+      "permit": "衛署藥製字第036815號",
+      "prior_receipt_sha256": "ab7aba141b758f0607a7aa44a548ac22630b89aa581ab912c021455777cea5be",
+      "multiple_links": false,
+      "partners_screened": [
+        "dextroamphetamine",
+        "ferrous sulfate",
+        "oxycodone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7c379220-81bb-4ac8-9537-02a0d15f8806?c=2",
+          "failed": [],
+          "scope": "pdf_no_text",
+          "action": "verify_original",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7c379220-81bb-4ac8-9537-02a0d15f8806?c=2",
+            "sha256": "cc5fd8b6aecd0c49c28d5bc80c6d3c27a3fdabec1f89fb246367ed018b31b48c",
+            "observed": "2027-01-01T11:29:37.842414+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7c379220-81bb-4ac8-9537-02a0d15f8806?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_no_text",
+            "hits": []
+          },
+          "text_sha256": "7060584c3e59f0b2f12f34aa0b40faadf4aa5790a0459f3319852bcd63262cbb"
+        }
+      ]
+    },
+    "J07A-1": {
+      "code": "KC01218206",
+      "permit": "衛部菌疫輸字第001218號",
+      "prior_receipt_sha256": "4bf7cb9315ef3f5e29c5ccfc710e3752b4eb16bb1bc28b9596ff4d22cb401ebf",
+      "multiple_links": false,
+      "partners_screened": [
+        "dupilumab",
+        "fingolimod",
+        "levamisole",
+        "ocrelizumab",
+        "tocilizumab"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001218號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001218號",
+            "sha256": "0a6394d93def5c3ccb6d733f151371d64e21582eeed2cee29b05452033b3f794",
+            "observed": "2027-01-01T11:29:43.516274+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC001218%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "8b051bcfbcc159cd33ef1d410abf2d7e8567b91e67eb74ba0dd29da22a33d0ad",
+              "3": "332068f64a2a47893ae4fa11892f76c98f98fb35724534630e9bbbf0a4123f67",
+              "7": "37e7ee3e4cd0eaf03277e2b3ea5ebbb31412588883e8156be17a5677df3a0f1f",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "L01A-3": {
+      "code": "AC56316100",
+      "permit": "衛署藥製字第056316號",
+      "prior_receipt_sha256": "5cc9fae5d0cf3b0a0c8b51241a183809afe667a3bb549fe826916a37e35e4531",
+      "multiple_links": false,
+      "partners_screened": [
+        "cisplatin",
+        "oxcarbazepine",
+        "ranitidine",
+        "topiramate"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第056316號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第056316號",
+            "sha256": "bcb35ca676cc110698d2a9ea7197110a31c1f458f7d454e39057c06f1d74209f",
+            "observed": "2027-01-01T11:29:47.893927+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC056316%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [
+                "ranitidine"
+              ],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "506d429011bcae61ee6eda4a770e00a131448a3153c16c1cf9d8336ced756584",
+              "3": "407307a51659d6bd44b77000456a5c6cc00b08be15015c7d26cab18a3ceba0ba",
+              "7": "018ff1a176a3cc8056383618d5d7c71a64ca0b7a61d69e99d9d02646842805c5",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": [
+              "ranitidine"
+            ]
+          }
+        }
+      ]
+    },
+    "L02A-3": {
+      "code": "BC259342AA",
+      "permit": "衛署藥輸字第025934號",
+      "prior_receipt_sha256": "c109a61ac6dec2e3e0413ac8dde0cf82ff794bb3f388f3cdd8da808b30a19990",
+      "multiple_links": false,
+      "partners_screened": [
+        "chlormadinone acetate",
+        "diethylstilbestrol diphosphate",
+        "estriol",
+        "flutamide",
+        "tibolone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025934號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025934號",
+            "sha256": "8c036a23feb9fa03007886557abd3161ca4f4771a7743982a8bf3c70d049c84f",
+            "observed": "2027-01-01T11:29:51.735359+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025934%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [
+                "estriol"
+              ],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "cef9d02340e21720d1c8e7e151a2b1ec68a6718bb103100104069d31e559c0c2",
+              "3": "ffb118c84486d21dfe20b4ff10606be4468e6371ab04aa5b362bc8cde913a43b",
+              "7": "c17e3a620c581bfa197e82adb3676fcd1d4e2f9650d39e25bba42036e22bc243",
+              "11": "4c888d7f603c90aabc9dce67729693b3baabf52db9766ad213f63c52b496e990"
+            },
+            "hits": [
+              "estriol"
+            ]
+          }
+        }
+      ]
+    },
+    "N04A-2": {
+      "code": "AC470441G0",
+      "permit": "衛署藥製字第047044號",
+      "prior_receipt_sha256": "5b8eff5c0479d13685cc4fba355d6cc03a2367b1c7a7bf2fec0f295ca6b1a23b",
+      "multiple_links": false,
+      "partners_screened": [
+        "bromocriptine",
+        "citalopram",
+        "remoxipride"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047044號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047044號",
+            "sha256": "c14ae3e441097ff9bf682d142463e2320d5ba5eb54408c3ec9b329112875eb33",
+            "observed": "2027-01-01T11:29:54.882600+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047044%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "06a3ebba646e2727394f94d8c093185ceab4cfd259a52eec9435bcf6b1876715",
+              "3": "d71474e00fa3f58f1da4d3720339b5f6e0d647c47c2e5ffcb7070c2e15ae75e0",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "N07A-3": {
+      "code": "AC36008100",
+      "permit": "衛署藥製字第036008號",
+      "prior_receipt_sha256": "ceb6940be8955b6466be51777f9907cbc2e6c655bd1a3dc3e42cbbe3dc89e56a",
+      "multiple_links": false,
+      "partners_screened": [
+        "atomoxetine",
+        "growth hormone-releasing hormone",
+        "human galanin",
+        "pirenzepine",
+        "ranitidine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036008號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036008號",
+            "sha256": "f225e14520119d95a129d8ee0aa3e4b7b75e987fa03808b65c9f3d0afccf2c39",
+            "observed": "2027-01-01T11:29:59.096651+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036008%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "d6e97ea0e30ea81355766389753bb13bd4534f712f8dc244c7ffa07f32c914e1",
+              "3": "aafc6ab9621ec050b51d766f583449afc5dfff44ef98ed60daedf3db356d3b29",
+              "7": "a8c15972727cd868fa3845b524949ec3480f1f8ca3e39cf6eaf363e212c6d68d",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "N07C-2": {
+      "code": "AC295721G0",
+      "permit": "衛署藥製字第029572號",
+      "prior_receipt_sha256": "533a19f93e8131fb6c3410fcf6ab500b131a8e218f58f0b1daf18ad831809c37",
+      "multiple_links": false,
+      "partners_screened": [
+        "arginine",
+        "domperidone",
+        "gonadotropin-releasing hormone",
+        "thyrotropin-releasing hormone"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029572號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029572號",
+            "sha256": "8f73f5d472a480c622ebb598300780eb1deb1ce8436e4c816ea041653a53107f",
+            "observed": "2027-01-01T11:30:03.010964+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC029572%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "4d21828320b001aa18ecf90b9b3fba138fc69512d8bfa8caee4303c320cd91c2",
+              "3": "ab888fd6246e72412ed719c824f5e78084ee5aadc4803b9357a2303f38dac9bd",
+              "7": "cd30eedc4768d2df4ab3ca5f1cdd70a42b00b93bf7719b08a8bc6338d9753adb",
+              "11": "5f495dc3d0c0badb5167ea004e75fe03dc0c91cab769f0cf85ed85600a476525"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "P02C-2": {
+      "code": "AC25466100",
+      "permit": "衛署藥製字第025466號",
+      "prior_receipt_sha256": "d59fd05645030768cd892fc161ce55c80344b65d21b17574ed404c78c4a208b7",
+      "multiple_links": false,
+      "partners_screened": [
+        "dinitrochlorobenzene",
+        "diphtheria toxoid",
+        "tetanus toxoid"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第025466號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第025466號",
+            "sha256": "7d084ac1fa0b1cfb389a92869ac2ac76ca8f0921f3cbf19bf3d0e8e5c435134f",
+            "observed": "2027-01-01T11:30:06.970162+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC025466%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "1abc414f979a461b59f85f57f9cc9a9221e1ada529aa3faade6b6a65849dfb39",
+              "3": "2ac26672e4b51c9134105c3df952939b047abca172e4760387aa8f2001e6bcdf",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "R01A-2": {
+      "code": "AC58777424",
+      "permit": "衛部藥製字第058777號",
+      "prior_receipt_sha256": "04d6d38ea71bf3bb7eab52a74829943afd7b0e6abb86c6c65bccbe48a9b11dc6",
+      "multiple_links": false,
+      "partners_screened": [
+        "adenosine monophosphate",
+        "formoterol fumarate",
+        "indacaterol acetate"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058777號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058777號",
+            "sha256": "cdc4d5a1550eb1bd59f6d6fdf35f075b06cb07918943a5b3de5b1d658c48cfb4",
+            "observed": "2027-01-01T11:30:10.317162+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC058777%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "7ad15a48d1d089cd5ae2f8b43282041be76ee64814f5d478a027b8991ed1a6fd",
+              "3": "2a4c02b612002239db5a0c8fab1f6cd6d4a221c4cadaa0493db352acf7f7c38f",
+              "7": "f8821eec9aedf4db9dfd1e6c56a49688e5b3baab5034b8962034ac22cffb16bf",
+              "11": "e4d85b078e771282de6d73527544f9618125bf8e4824e34b06cddad34e6d256c"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "R01A-3": {
+      "code": "AA579194E5",
+      "permit": "衛署藥製字第057919號",
+      "prior_receipt_sha256": "abf27e2ff40699c8a8fc2864e81570e15d8c6856b224ae0512ee9d716c61d60d",
+      "multiple_links": false,
+      "partners_screened": [
+        "cosyntropin",
+        "doxepin (hcl)",
+        "methacholine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057919號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057919號",
+            "sha256": "5c663b89c069e1317e05267edcaa5f37a1ef77d7d0be0b5d7edd87190456defe",
+            "observed": "2027-01-01T11:30:13.932517+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC057919%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "75dfa9ed424eadcefdf3b2276f539e1c4499dbd6c25599a432fb367f67fc5d35",
+              "3": "86add86f2c1a4f7ee4f8a0c6be195ef5369d6b27216d8bc03f358f4fb93460fb",
+              "7": "b2b408a6f183c5b20dc925014f84a193d1c9e8439061992cf0abe1c96015d36d",
+              "11": "e907d871d61971c38c6439174eb320dc8428a9ab70f7e759e42cd6f61a236276"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "R03A-1": {
+      "code": "AB43735112",
+      "permit": "衛署藥製字第043735號",
+      "prior_receipt_sha256": "edf05aa93153e531b94337f1e5239b23346fd1c84f4bae03b5f7b9147a218fa9",
+      "multiple_links": false,
+      "partners_screened": [
+        "bevantolol hydrochloride",
+        "magnesium sulfate",
+        "propranolol hydrochloride"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043735號",
+          "failed": [],
+          "scope": "no_information",
+          "action": "seek_other_evidence",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043735號",
+            "sha256": "2d7d52dcddd070b7a08681920ce314912938238ac19d84a90662b30143a2aee3",
+            "observed": "2027-01-01T11:30:17.588194+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043735%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "no_information",
+            "section_sha256": {
+              "1": "1b4ed7805c194746a9691bbe61a585ed6278e722cd3d3281daf2d035536b9ba4",
+              "3": "b29acf7fdbd816402a9f06260d574ec0f19d6534aa3e12bd806b9b6b3a3d0ff8",
+              "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "R03B-3": {
+      "code": "BC25033161",
+      "permit": "衛署藥輸字第025033號",
+      "prior_receipt_sha256": "d21ecf6ff3431946e14cc96a51634028e9707dfa440cc646c63b04a6a0bb30ab",
+      "multiple_links": false,
+      "partners_screened": [
+        "fenoterol",
+        "formoterol",
+        "ipratropium bromide",
+        "olodaterol",
+        "salmeterol"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025033號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025033號",
+            "sha256": "f4223f98671fe4b410f9db630d33e84b9b704195779a93405959ce0fbf07085d",
+            "observed": "2027-01-01T11:30:21.876712+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025033%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "d61e5e4560dfd75fc96bea3e29d80056a368056b727147babbe2eaaea47f43df",
+              "3": "848d45d2f5f2109da9605b7f558ffdcc4d76e532827104d44ce5d3c8869b5485",
+              "7": "6c22d19623ef045d28e78be4696851770cbf849b8bf8a118bb82188a313e1762",
+              "11": "58474b441e4e9eb6474bca5d25629dc5fbb99ff9561d2670fb6f63bc6bde7d1d"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "R03D-2": {
+      "code": "BC22778100",
+      "permit": "衛署藥輸字第022778號",
+      "prior_receipt_sha256": "2ac5d97adeb79a17737f8dcd05d3c610af17a2bac7de62cd0872b360ed84c623",
+      "multiple_links": false,
+      "partners_screened": [
+        "adenosine monophosphate",
+        "mannitol",
+        "methacholine chloride"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022778號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022778號",
+            "sha256": "65004f17abf38afacc1451bd8e8a916497d5218851c9e92ae519e947014ea1f3",
+            "observed": "2027-01-01T11:30:25.488998+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022778%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "2bd87938c898e58fc1800395e54e66df3d3b22dce9d88f481b8d5875d01806ac",
+              "3": "b20a6d32b6a377a0fead552bddc87a256667ee3bbb676a574531bf93743af0c5",
+              "7": "00d9b245048c70bfd0a06c1e4b4d5722d48e7be43ab5c609156f30c2c9a62079",
+              "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "R05C-1": {
+      "code": "A037598116",
+      "permit": "衛署藥製字第037598號",
+      "prior_receipt_sha256": "ef1a0ff8833fda3394f8f3e82e247f4a615b44c77ab1854629648087d7d1202c",
+      "multiple_links": false,
+      "partners_screened": [
+        "acetylcholine",
+        "cefadroxil",
+        "isosorbide mononitrate",
+        "nicorandil",
+        "sodium nitroprusside"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037598號",
+          "failed": [],
+          "scope": "no_interaction_heading",
+          "action": "locate_other_format",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037598號",
+            "sha256": "f5a03fe04fd287b6e9d21b50e849892208ec4fc30e0a015b4ea981f2689721db",
+            "observed": "2027-01-01T11:30:30.356127+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC037598%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "scope": "no_interaction_heading",
+            "hits": []
+          }
+        }
+      ]
+    },
+    "S01F-3": {
+      "code": "AC30859421",
+      "permit": "衛署藥製字第030859號",
+      "prior_receipt_sha256": "3bab0830ee2d1fa6d39d2175aaf15b8629dd8a0670136a8b52a5d41ef5c9d541",
+      "multiple_links": false,
+      "partners_screened": [
+        "bisoprolol",
+        "ketanserin",
+        "prazosin"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e46d4edd-4e35-4c5f-aafe-2300af9a9742?c=2",
+          "failed": [],
+          "scope": "pdf_trailing_content",
+          "action": "quarantine_response",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e46d4edd-4e35-4c5f-aafe-2300af9a9742?c=2",
+            "sha256": "81eacf233d8e401b47844e8e9fd14832b4d6087a56638e6cb6199a312aabef8d",
+            "observed": "2027-01-01T11:30:33.848519+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e46d4edd-4e35-4c5f-aafe-2300af9a9742?c=2",
+            "mime": "application/pdf",
+            "scope": "pdf_trailing_content",
+            "hits": [],
+            "trailing_bytes": 605
+          },
+          "text_sha256": "64267eec4652fd14e8ea271915a776fccf0e11e23de99b8c96cc98eb83a37db4"
+        }
+      ]
+    },
+    "S01G-1": {
+      "code": "AC39964477",
+      "permit": "衛署藥製字第039964號",
+      "prior_receipt_sha256": "318f072eedb6833ee43f63ca7ef7fe3e5f2ee403f8b7368f58f033837b7d49b0",
+      "multiple_links": false,
+      "partners_screened": [
+        "adenosine",
+        "bradykinin",
+        "histamine",
+        "mannitol",
+        "methacholine"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039964號",
+          "failed": [],
+          "scope": "html_section_7",
+          "action": "compare_study_conditions",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039964號",
+            "sha256": "f1fbf16c1e8f9543fe5894cd9764abfbc5f41812ffaab26b9710e5f8cfd0b63b",
+            "observed": "2027-01-01T11:30:37.332112+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC039964%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "section_hits": {
+              "7": [],
+              "11": []
+            },
+            "scope": "html_section_7",
+            "section_sha256": {
+              "1": "d1b5e98f3631c6a4ae3e47da680eaaa2664558aa876ebe7ac6af49b834ac2904",
+              "3": "4ab1ca8c72a885123cd491ed0ead609772413cf7a65351f16bb0762bced94fb3",
+              "7": "bc704885c26312447a14d8a9ca0d8416e59dda2c3b14bd682693c6748c2b5e92",
+              "11": "bc704885c26312447a14d8a9ca0d8416e59dda2c3b14bd682693c6748c2b5e92"
+            },
+            "hits": []
+          }
+        }
+      ]
+    },
+    "S01X-3": {
+      "code": "B001973421",
+      "permit": "衛署藥輸字第001973號",
+      "prior_receipt_sha256": "1efb5987ea9e714770640d2402711f5dfbf7e1977419686a2ebec89ab372d7fc",
+      "multiple_links": false,
+      "partners_screened": [
+        "cimetidine",
+        "metformin",
+        "omeprazole"
+      ],
+      "files": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第001973號",
+          "failed": [],
+          "scope": "attachment_index",
+          "action": "inspect_attachments",
+          "capture": {
+            "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第001973號",
+            "sha256": "f09f59dd0dfc51af5a13311d68a9e78a9afabc4242ca2241969e1ef7ca883f3c",
+            "observed": "2027-01-01T11:30:41.066963+00:00",
+            "code": "200",
+            "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC001973%E8%99%9F?export=opendata",
+            "mime": "text/html; charset=utf-8",
+            "scope": "attachment_index",
+            "hits": [],
+            "attachments": [
+              "https://mcp.fda.gov.tw/insert/pdfcasefile/i_afb3104e-4698-4900-a06e-975ec3908e3d",
+              "https://mcp.fda.gov.tw/fileshow/trans05065b8187f3-891f-4957-affb-4778bdaef5de"
+            ]
+          },
+          "attachments_by_sha256": {
+            "a543c6e1280e1c01565669f448623a399dc0ebaaff994da52b92bc04a4d9bbeb": {
+              "scope": "pdf_permit_unverified",
+              "text_sha256": "0497c2d459f28eb38d46d749127a04243573da96c1786b7954a3eff17cfd2025",
+              "copies": [
+                {
+                  "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_afb3104e-4698-4900-a06e-975ec3908e3d",
+                  "sha256": "a543c6e1280e1c01565669f448623a399dc0ebaaff994da52b92bc04a4d9bbeb",
+                  "observed": "2027-01-01T11:31:25.210782+00:00",
+                  "code": "200",
+                  "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_afb3104e-4698-4900-a06e-975ec3908e3d",
+                  "mime": "application/pdf",
+                  "scope": "pdf_permit_unverified",
+                  "hits": []
+                },
+                {
+                  "source": "https://mcp.fda.gov.tw/fileshow/trans05065b8187f3-891f-4957-affb-4778bdaef5de",
+                  "sha256": "a543c6e1280e1c01565669f448623a399dc0ebaaff994da52b92bc04a4d9bbeb",
+                  "observed": "2027-01-01T11:31:27.032676+00:00",
+                  "code": "200",
+                  "url": "https://mcp.fda.gov.tw/fileshow/trans05065b8187f3-891f-4957-affb-4778bdaef5de",
+                  "mime": "application/pdf",
+                  "scope": "pdf_permit_unverified",
+                  "hits": []
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

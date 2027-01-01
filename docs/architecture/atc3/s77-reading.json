@@ -1,0 +1,67 @@
+{
+  "scope": "manual_reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "recovery_sha256": "78ac33f6a1d3e66a87b50857a6d6d39c7e04d34c4b99399ab58cc3e83977beb9",
+  "records": {
+    "A03F-1": {
+      "code": "AC476561G0",
+      "section": "11",
+      "section_sha256": "4d4022e074142067c5d84ce3a086f77ab5ce5c82fe594a08bd37f5579c5147f6",
+      "partner": "erythromycin",
+      "pmid": "12718484",
+      "scope": "pk_direction",
+      "note": "仿單第 11 節列 mosapride 峰濃度 42.1 至 65.7 ng/mL，半衰期 1.6 至 2.4 小時，與研究的方向相符。研究未核實途徑。不可推定 QT 安全。"
+    },
+    "A11H-1": {
+      "code": "AC27940100",
+      "section": "7",
+      "section_sha256": "f9d95314e44fcb06f98432fdf46050ed5c2fc6828b0b6f589c543b7cad63f44b",
+      "partner": "levodopa",
+      "pmid": "20170",
+      "scope": "different_route",
+      "note": "仿單第 7.2 節談口服 pyridoxine 及併用 carbidopa 的例外。研究為靜脈 pyridoxine，終點為激素反應，不能當作口服臨床療效或三藥試驗。"
+    },
+    "G03X-1": {
+      "code": "BB24023100",
+      "section": "7",
+      "section_sha256": "4d131deed9744e3b56a22e2218dd1830d0bc164f20f084ebb0b047c612dd4aed",
+      "partner": "warfarin",
+      "pmid": "11496940",
+      "scope": "monitoring_only",
+      "note": "第 7.2 節列開始或停止時監測凝血酶原時間。研究清除率及凝血酶原時間峰值同降，濃度與抗凝強度不能互相換算。研究途徑未核。"
+    },
+    "L01A-3": {
+      "code": "AC56316100",
+      "section": "7",
+      "section_sha256": "018ff1a176a3cc8056383618d5d7c71a64ca0b7a61d69e99d9d02646842805c5",
+      "partner": "ranitidine",
+      "pmid": "10501912",
+      "scope": "endpoint_agreement",
+      "note": "第 7 節與研究均報告 temozolomide 及 MTIC 藥動未見差異。試驗 15 人納入、12 人可評估，合用先後的峰值差異仍待查。"
+    },
+    "L02A-3": {
+      "code": "BC259342AA",
+      "section": "7",
+      "section_sha256": "c17e3a620c581bfa197e82adb3676fcd1d4e2f9650d39e25bba42036e22bc243",
+      "partner": "estriol",
+      "pmid": "10685331",
+      "scope": "different_endpoint",
+      "note": "第 7 節警示性荷爾蒙可能減弱治療作用。研究骨代謝與骨密度結果不能直接判定對肌瘤體積的影響，未提供組間差值。"
+    },
+    "D06A-3": {
+      "code": "N011122342",
+      "section": "3",
+      "section_sha256": "adaf2463283e6527bf797551913e2c00d458e209c286f93721040e0f04466013",
+      "scope": "external_only",
+      "note": "每克含 neomycin sulfate 5 mg，第 3 節限外用不得內服。第 7 節為類別，無交互作用專章。不可套用腸道研究。"
+    },
+    "A10A-1": {
+      "code": "K000739299",
+      "section": "7",
+      "section_sha256": "a6778c6968b0f930c6acc0e82097bae9b7ffeef2303421aa743fb560f74a6f8a",
+      "scope": "class_only",
+      "note": "僅列 growth hormone 類別可能增加胰島素需求。不能消除 PMID 23781325 的血糖條件矛盾。"
+    }
+  }
+}

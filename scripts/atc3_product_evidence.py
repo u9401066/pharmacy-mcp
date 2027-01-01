@@ -252,7 +252,7 @@ def extract(
             page.sections.get("7") in ("儲存條件", "儲存方式")
             or (
                 page.sections.get("7") == "類別"
-                and page.sections.get("8") == "儲存方式"
+                and page.sections.get("8") in ("儲存方式", "儲存條件")
                 and page.sections.get("4") == "用法用量"
             )
         )
@@ -260,6 +260,27 @@ def extract(
         and "交互作用" not in page.sections.values()
     ):
         return {**receipt, "scope": "no_interaction_heading", "hits": []}
+    if not page.sections:
+        # Paper-only inserts can be linked twice, with packaging files nearby.
+        names = {}
+        for target, name in re.findall(
+            r'href="(/(?:insert/pdfcasefile|fileshow)/[A-Za-z0-9_-]+)">([0-9-]+\.pdf)</a>',
+            raw.decode("utf-8-sig"),
+        ):
+            names.setdefault(name, []).append("https://mcp.fda.gov.tw" + target)
+        if len(names) == 1:
+            (urls,) = names.values()
+            if (
+                len(urls) == len(set(urls)) == 2
+                and "/insert/pdfcasefile/" in urls[0]
+                and "/fileshow/" in urls[1]
+            ):
+                return {
+                    **receipt,
+                    "scope": "attachment_index",
+                    "hits": [],
+                    "attachments": urls,
+                }
     if page.sections.get("7") != "交互作用":
         raise ValueError("Unverified label or section")
     sections = {k: " ".join(page.content.get(k, [])) for k in ("1", "3", "7")}
@@ -2141,6 +2162,89 @@ def retry_plan(batch=LATEST):
     }
 
 
+# Frozen timeouts are part of the original route review. Later downloads supply
+# an independent reading queue, never extra reviewed partners or approved versions.
+RECOVERY = ROOT / "s77-recovery.json"
+RECOVERY_SHA256 = "78ac33f6a1d3e66a87b50857a6d6d39c7e04d34c4b99399ab58cc3e83977beb9"
+
+
+def recovered_rows():
+    if SHA(RECOVERY) != RECOVERY_SHA256:
+        raise ValueError("Changed TFDA recovery")
+    data = read(RECOVERY)
+    if (
+        data["review_sha256"] != SHA(locations(data["batch"])[2])
+        or data["credit"]
+        or data["clinical_transfer"]
+    ):
+        raise ValueError("Invalid TFDA recovery basis")
+    reading = ROOT / "s77-reading.json"
+    if (
+        SHA(reading)
+        != "ee1b55980672428b71eb932ad926188229764e9f376f11db2248fdf5787266ae"
+    ):
+        raise ValueError("Changed TFDA reading")
+    notes = read(reading)
+    if (
+        notes["recovery_sha256"] != RECOVERY_SHA256
+        or notes["credit"]
+        or notes["clinical_transfer"]
+    ):
+        raise ValueError("Invalid TFDA reading basis")
+    for key, note in notes["records"].items():
+        row = data["records"][key]
+        if row["code"] != note["code"]:
+            raise ValueError("Wrong TFDA product")
+        row["reading"] = note
+    return data["records"]
+
+
+def match_recovery(previous, row):
+    if row is None or row["prior_receipt_sha256"] != previous["receipt_sha256"]:
+        return False
+    if any(row[k] != previous[k] for k in ("code", "permit")) or [
+        part["source"] for part in row["files"]
+    ] != previous.get("sources", [previous.get("source")]):
+        raise ValueError("Changed recovery identity")
+    return True
+
+
+def follow_up_plan():
+    original = retry_plan()
+    recovered = recovered_rows()
+    return {
+        key: old
+        for key, old in original.items()
+        if not match_recovery(old, recovered.get(key))
+        or any(r["scope"] == "timeout" for r in recovered[key]["files"])
+    }
+
+
+def apply_recovery(result, rows):
+    previous = result.get("retrieval_pending")
+    if not previous:
+        return result
+    row = rows.get(result["seat"])
+    if not match_recovery(previous, row):
+        return result
+    result["download_follow_up"] = row
+    if any(r["scope"] == "timeout" for r in row["files"]):
+        return result
+    result["prior_timeout"] = result.pop("retrieval_pending")
+    result["sources"] = [
+        r["capture"] for r in row["files"] if r["action"] != "quarantine_response"
+    ]
+    result["route_screen"] = {
+        **result["route_screen"],
+        "scope": "awaiting_route_review",
+    }
+    result["prior_next_step"] = result["next_step"]
+    result["next_step"] = (
+        "核實每份附件的證號、成分、版次、給藥途徑與研究條件。未核前不得將詞彙命中當作產品交互作用。"
+    )
+    return result
+
+
 def lookup(code):
     return lookup_many([code])[code]
 
@@ -2157,9 +2261,18 @@ def lookup_many(codes):
     for seat, row in index["records"].items():
         if row["code"] in matches:
             matches[row["code"]].append(seat)
+    recovered = recovered_rows()
     return {
-        code: _product_result(
-            code, seats, index, notes, exemplars, _registry_follow_up(code, *registry)
+        code: apply_recovery(
+            _product_result(
+                code,
+                seats,
+                index,
+                notes,
+                exemplars,
+                _registry_follow_up(code, *registry),
+            ),
+            recovered,
         )
         for code, seats in matches.items()
     }
@@ -2257,7 +2370,9 @@ if __name__ == "__main__":
         "study-delta", help="List changed study arms and their NHI representatives"
     ).add_argument("--batch", choices=PREVIOUS, default=LATEST)
     sub.add_parser("retry-plan").add_argument(
-        "--batch", choices=BATCHES, default=LATEST
+        "--batch",
+        choices=BATCHES,
+        help="Show the original frozen queue before follow-up downloads",
     )
     args = parser.parse_args()
     if args.mode == "timeout-ledger":
@@ -2271,7 +2386,13 @@ if __name__ == "__main__":
     elif args.mode == "study-delta":
         print(json.dumps(study_delta(args.batch), ensure_ascii=False, indent=2))
     elif args.mode == "retry-plan":
-        print(json.dumps(retry_plan(args.batch), ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                retry_plan(args.batch) if args.batch else follow_up_plan(),
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
     elif args.mode in {"lookup", "lookup-many"}:
         try:
             result = (

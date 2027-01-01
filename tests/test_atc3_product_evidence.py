@@ -1534,8 +1534,9 @@ def test_s21_failed_download_is_bound_to_one_attempt_and_cannot_match_route():
             "unknown"
         }
     info = M["lookup"]("AC56316100")
-    assert info["sources"] == [] and not info["clinical_transfer"]
-    assert info["retrieval_pending"]["exit_code"] == 28
+    assert info["sources"] and not info["clinical_transfer"]
+    assert info["prior_timeout"]["exit_code"] == 28
+    assert info["approved_label_version"] is None
     assert not notes["seats"]["G03C-1"]["pairs"]
     bad = deepcopy(doc)
     bad["route_screens"]["J01A-2"]["attempt_sha256"] = queue["L01A-3"]["receipt_sha256"]
@@ -1942,7 +1943,7 @@ def test_batch_lookup_replays_once_and_does_not_hide_missing_links(monkeypatch):
     assert list(rows) == codes
     assert rows[codes[0]]["registry_warnings"] == ["已註銷"]
     assert "retrieval_pending" not in rows[codes[0]]
-    assert rows[codes[1]]["route_screen"]["scope"] == "retrieval_pending"
+    assert rows[codes[1]]["route_screen"]["scope"] == "awaiting_route_review"
     assert rows[codes[2]]["sources"]
     assert all(row["clinical_transfer"] is False for row in rows.values())
     assert rows[codes[0]] == M["lookup"](codes[0])

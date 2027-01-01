@@ -2556,3 +2556,38 @@ uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-s75b.json" "$c"/s7
 | [17132823](https://pubmed.ncbi.nlm.nih.gov/17132823/) | 九位健康男性，八日合用後仍見阻抗與脂肪酸周轉反彈。23781325 方法段引用此文，不得重複計人。 |
 
 [圖譜差異](architecture/audits/ddi-20270101-s76b.json)新增兩組六篇，現有 1,190 對。[50 個訊號及 9 個終點缺口](architecture/audits/ddi-20270101-actions-s76b.json)保留下一步。[出版狀態](architecture/atc3/s76b-status.json)核對 1,101 篇，收件時未直接命中警告。2,814 次 PubMed 搜尋合計 23,786 個不同 PMID，保留 226 個版本衝突與[兩個新增閱讀方向](architecture/atc3/reading-changes-s76b.json)。[進度](architecture/atc3/progress-114-s76b.json)仍 290/459，另有[169 席待查](architecture/atc3/triage-114-s76b.json)，高風險另計 10/10。
+
+## s77
+
+### 重取台灣仿單
+
+2027-01-01 依 s76b 的 56 席、61 個逾時網址逐項重取。[後續回應](architecture/atc3/s77-recovery.json)由 0/61 增至 61/61，含一份隔離回應。下載完成無法確定適用版次。原本 233 份收件、284 項人工對照及 290/459 席成分涵蓋率維持原口徑。N004564321 原本就缺仿單連結，不在重試分母。
+
+| 回應 | 份數 | 下一步 |
+|---|---:|---|
+| HTML 第 7 節有文字 | 30 | 逐一核對途徑、用量、試驗條件和版本 |
+| 第 7 節明列目前無資訊 | 14 | 追其他原始文獻，不推定安全 |
+| 未設交互作用章節 | 2 | 核實警語、標示版型及其他來源 |
+| PDF 文字中有證號 | 5 | 核對印刷版章節，不將全文命中當作交互作用 |
+| PDF 無可讀文字 | 5 | 保留影像原件位置與雜湊 |
+| PDF 文字未能對上證號 | 3 | 追同證核准附件 |
+| PDF 結尾另有 HTML | 1 | S01F-3 結尾標記後仍有 605 位元組，隔離且不輸出命中 |
+| 紙本附件索引頁 | 1 | S01X-3 的歷史與紙本連結內容雜湊相同，保留兩份收件，證號待查 |
+
+A03B-2 的第二份附件曾在 4,158,134 位元組處逾時，HTTP 200 仍不收件。延長時限後重新取得，保留第一次不完整下載的時間與紀錄雜湊。每個網址綁定原證號、代碼、前次收件與時間順序，多附件不能只取第一份。
+
+### 如何判讀
+
+`lookup` 與 `lookup-many` 的 `prior_timeout` 為歷史紀錄，`download_follow_up` 顯示本次結果。新收件不會自動解鎖研究途徑、核准版本或產品層的藥對。[五項研究與兩項限制](architecture/atc3/s77-reading.json)另依章節雜湊保存。
+
+- AC476561G0 的 mosapride 與 erythromycin 數字來自第 11 節，不能誤標為第 7 節。AC56316100 的 temozolomide 及 MTIC 未見差異仍須分開合用先後。
+- AC27940100 口服 pyridoxine 標示列有 carbidopa 例外，PMID 20170 的 pyridoxine 為靜脈給藥。BB24023100 的 warfarin 監測要求不能由濃度推算抗凝強度。BC259342AA 的性荷爾蒙警語不能由骨密度推論肌瘤體積。
+- N011122342 的 neomycin sulfate 每克 5 mg 限外用，第 7 節為類別。K000739299 列 growth hormone 類別警語，無法解開鉗夾條件矛盾。
+
+```bash
+uv run python scripts/atc3_product_evidence.py retry-plan --batch s76b
+uv run python scripts/atc3_product_evidence.py retry-plan
+uv run python scripts/atc3_product_evidence.py lookup-many AC27940100 AC56316100 N011122342
+# 需當次本機原件、收件及不完整下載紀錄
+uv run python scripts/atc3_recovery.py .cache/atc3/s76tw .cache/atc3/s77retry-fail.jsonl --batch s76b
+```
