@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重用全文快取排定 PubMed 收件](docs/atc3.md#t83)。先核對 PMID、PMCID 和正文，再把新文章每 20 篇排成一頁。首批九篇已逐篇核對。
+
 [比較 somatropin 單用與加用 leuprorelin](docs/atc3.md#t82b)。兩年生長速度僅作描述。試驗提前停藥，無法正式比較近成人身高。459 席有 337 席至少一位夥伴，316 席至少三位。
 
 [回查原始研究的分母與比較組](docs/atc3.md#t81)。20 個百分比中有 8 個待釐清，事件數與發生事件的人數分開記。

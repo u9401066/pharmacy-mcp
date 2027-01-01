@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Reuse full texts for PubMed intake](docs/atc3.md#t83). Validate both identifiers and the article body before grouping up to 20 previously unseen PMIDs per page. Nine articles were reviewed in one batch.
+
 [Compare somatropin with and without leuprorelin](docs/atc3.md#t82b). The two-year growth rate is descriptive. Early discontinuation prevented a formal comparison of near-adult height. Of 459 slots, 337 have at least one partner and 316 have three or more.
 
 [Check the original cohort tables](docs/atc3.md#t81). Eight of 20 percentages need denominator clarification. Keep event counts separate from children affected.

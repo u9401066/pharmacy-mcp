@@ -971,3 +971,38 @@ def test_t74_xml_review_and_unread_records_replay():
             )
             == old
         )
+
+
+def test_cached_pages_require_a_single_matching_full_text(tmp_path):
+    folder = tmp_path / "review"
+    folder.mkdir()
+    records = {
+        str(i): {"action": "collect_pubmed", "receipts": {}} for i in range(1, 24)
+    }
+    records["23"]["action"] = "run_preflight"
+    report = {
+        "records": records,
+        "queries": {"search": {"pmids": {i: "PMC" + i for i in records}}},
+    }
+    pick = M["cached_selection"]
+    assert pick(tmp_path, report, "page") == {}
+    for i in range(2, 23):
+        (folder / f"PMC{i}.xml").write_text(
+            f'<article><front><article-meta><article-id pub-id-type="pmid">{i}</article-id><article-id pub-id-type="pmcid">PMC{i}</article-id></article-meta></front><body><p>Results</p></body></article>'
+        )
+    first = folder / "PMC2.xml"
+    (folder / "PMC23.xml").write_bytes(first.read_bytes())
+    assert pick(tmp_path, report, "page") == {
+        "page-1": [str(i) for i in range(2, 22)],
+        "page-2": ["22"],
+    }
+    raw = first.read_text()
+    for invalid in (
+        raw.replace(">2<", ">3<"),
+        raw.replace("PMC2", "PMC3"),
+        raw.replace("Results", ""),
+        "<pmc-articleset>" + raw * 2 + "</pmc-articleset>",
+    ):
+        first.write_text(invalid)
+        with pytest.raises(ValueError):
+            pick(tmp_path, report, "page")

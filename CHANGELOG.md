@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Batch PubMed requests from cached full texts](docs/atc3.md#t83). Skip absent files and reject identifier mismatches, ambiguous articles and empty bodies.
+
 - [Add somatropin and leuprorelin](docs/atc3.md#t82b) in evidence 2027.1.1.87. Keep the randomized, growth and safety populations distinct and surface early discontinuation in both query directions.
 
 - [Verify cohort denominators and arm order](docs/atc3.md#t81). Retain eight discrepancies and the limits of grouped comparators.

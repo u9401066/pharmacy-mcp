@@ -441,6 +441,49 @@ def trace_archive(cache, sweep, report, preflight, notes):
     )
 
 
+def _article(raw, pid, pmc):
+    root = ET.fromstring(raw)
+    if root.tag == "pmc-articleset":
+        articles = root.findall("./article")
+        if len(articles) != 1:
+            raise ValueError("Expected exactly one PMC article")
+        root = articles[0]
+    if root.tag != "article":
+        raise ValueError("Unexpected PMC document")
+    for kind, value in (("pmid", pid), ("pmcid", pmc)):
+        nodes = root.findall(f"./front/article-meta/article-id[@pub-id-type='{kind}']")
+        if len(nodes) != 1 or nodes[0].text != value:
+            raise ValueError("Wrong article")
+    return root
+
+
+def cached_selection(cache, report, prefix):
+    """Use a locally captured full text only to prioritize new PubMed receipts."""
+    pages = novel_pages(report, prefix)
+    matches = defaultdict(set)
+    for query in report["queries"].values():
+        for pid, pmc in query["pmids"].items():
+            matches[pid].add(pmc)
+    ready = {}
+    for ids in pages.values():
+        for pid in ids:
+            if len(matches[pid]) != 1:
+                raise ValueError("Ambiguous PMC identity")
+            pmc = next(iter(matches[pid]))
+            if not re.fullmatch(r"PMC[1-9][0-9]*", pmc):
+                raise ValueError("Invalid PMCID")
+            path = cache / "review" / (pmc + ".xml")
+            if not path.is_file():
+                continue
+            root = _article(path.read_bytes(), pid, pmc)
+            if not any(
+                "".join(n.itertext()).strip() for n in root.findall("./body//p")
+            ):
+                raise ValueError("Missing full text")
+            ready[pid] = report["records"][pid]
+    return novel_pages({**report, "records": ready}, prefix)
+
+
 def trace_sources(cache, checked, notes):
     """Bind non-credit review notes to exact XML paragraphs and numbered rows."""
     if checked.get("scope") != "selected_methods_only" or not notes:
@@ -456,20 +499,7 @@ def trace_sources(cache, checked, notes):
         raw = (cache / "review" / (pmc + ".xml")).read_bytes()
         if hashlib.sha256(raw).hexdigest() != note["xml_sha256"]:
             raise ValueError("Changed full text")
-        root = ET.fromstring(raw)
-        if root.tag == "pmc-articleset":
-            articles = root.findall("./article")
-            if len(articles) != 1:
-                raise ValueError("Expected exactly one PMC article")
-            root = articles[0]
-        if root.tag != "article":
-            raise ValueError("Unexpected PMC document")
-        for kind, value in (("pmid", pid), ("pmcid", pmc)):
-            nodes = root.findall(
-                f"./front/article-meta/article-id[@pub-id-type='{kind}']"
-            )
-            if len(nodes) != 1 or nodes[0].text != value:
-                raise ValueError("Wrong article")
+        root = _article(raw, pid, pmc)
         if (
             not all(note[k].strip() for k in ("basis", "limit", "next_step"))
             or not note["locations"]
@@ -643,6 +673,10 @@ if __name__ == "__main__":
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--selection", type=Path)
     source.add_argument(
+        "--cached-prefix",
+        help="Plan only unseen PMIDs with a matching full text in the local review cache",
+    )
+    source.add_argument(
         "--novel-prefix",
         help="Emit a deterministic selection of unseen PMIDs in groups of up to 20",
     )
@@ -756,6 +790,8 @@ if __name__ == "__main__":
             )
         elif args.source_notes:
             result = trace_sources(args.cache, result, read(args.source_notes))
+    elif args.cached_prefix is not None:
+        result = cached_selection(args.cache, result, args.cached_prefix)
     elif args.trial_prefix is not None:
         result = trial_queue(result, args.files, args.trial_prefix)
     elif args.title_prefix is not None:

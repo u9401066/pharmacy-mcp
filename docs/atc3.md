@@ -4589,3 +4589,25 @@ python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t78b.json" "$c/t83epmc-co
 ```
 
 [圖譜差異](architecture/audits/ddi-20270101-t82b.json)新增一對一篇，共 1,409 對、[1,330 篇](architecture/atc3/t82b-status.json)，保留 15481 題名警示。[固定分母](architecture/atc3/progress-114-t82b.json)至少一位由 336 增至 337，至少三位維持 316/459，距 414 差 98。另列高風險 10/10。加入 t80 收件後累計 3,790 頁、40,077 篇、228 項版本衝突，[待讀變動](architecture/atc3/reading-changes-t82b.json)為零，仍有 1,559 項。
+
+## t83
+
+用已在 review 目錄的全文排定 PubMed 收件。只納入前次 sweep 未見且身分無歧義的 PMID。缺檔留在原待查清單。檔案內 PMID 或 PMCID 不符、多篇共檔、缺正文均停止。每頁最多 20 篇，先以整數 PMID 排序。新增快取後產生的頁面可能不同，核對歷史批次時沿用[凍結選取](architecture/atc3/t83-selection.json)。
+
+從 t82 的 292 篇新線索中取得[一頁九篇](architecture/atc3/t83-receipts.json)，[收件身分](architecture/atc3/t83-checked.json)及[原文段落與表格](architecture/atc3/t83-sources.json)皆可重播。另 283 篇未在此批核讀。九篇均未增加可計分夥伴。
+
+- [31529094 表三](https://pmc.ncbi.nlm.nih.gov/articles/PMC6802569/) 中，pitolisant 試驗曾合用 sodium oxybate 的 11 人有 9 人納入未填補缺值的比較。嗜睡量表變化 −3.8（95% CI −7.69 至 0.14），單用 29 人為 −5.4（−7.73 至 −3.10）。兩者均為組內變化。不能推算兩藥交互作用，亦不能替代 P14-07 的原始論文。
+- [37008942](https://pmc.ncbi.nlm.nih.gov/articles/PMC10064858/) 合用 Zomacton 與 triptorelin acetate，缺單用臂。[37964949](https://pmc.ncbi.nlm.nih.gov/articles/PMC10641280/) 的品名、廠商及觸發劑單位待核，保留原記載。[其餘逐篇筆記](architecture/atc3/t83-notes.json)列出不同隊列、安慰劑、刺激方案和麻醉總用量的判讀限制。
+
+```sh
+export PYTHONPATH=src
+c=.cache/atc3
+d=docs/architecture/atc3
+replay_cached_methods() {
+  python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t82b.json" "$c"/t82epmc-*.json "$c"/t83epmc-*.json "$@"
+}
+replay_cached_methods --cached-prefix t83-new
+replay_cached_methods --selection "$d/t83-selection.json" --capture-plan
+python scripts/atc3_preflight.py "$c" "$d/sweep-114-t82b.json" "$d/t82b-status.json" "$d/t83-receipts.json"
+replay_cached_methods --selection "$d/t83-selection.json" --receipts "$d/t83-receipts.json" --preflight "$d/t83-preflight.json" --source-notes "$d/t83-notes.json"
+```
