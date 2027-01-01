@@ -1,0 +1,1678 @@
+{
+  "scope": "follow_up_only",
+  "through": "20270101-t63b",
+  "credit": false,
+  "clinical_transfer": false,
+  "records": {
+    "1088340": {
+      "pmid": "1088340",
+      "searches": [
+        "J01E-2"
+      ],
+      "needed": 3,
+      "pairs": {
+        "SULFADIAZINE": {
+          "pyrimethamine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-1088340.json",
+          "sha256": "98187bef3bc3c143860ea4ccc0b8fc2d1720b26cedb6fe648d66dd3cd85362ae",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "10940120": {
+      "pmid": "10940120",
+      "searches": [
+        "t19-urene"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BIFONAZOLE": {
+          "urea": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t20-full-10940120.json",
+          "sha256": "4214e8ef5e236d13f71591a613944bdb077e67111bdea61db460aad562e9f9b2",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "1226625": {
+      "pmid": "1226625",
+      "searches": [
+        "t25-t09-dant-0",
+        "t61-dant-a"
+      ],
+      "needed": 1,
+      "pairs": {
+        "DANTROLENE": {
+          "diazepam": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t27-full-1226625.json",
+          "sha256": "8e42623692ce8a4fcaad414d01105a4383557bff71cb5ce8ea6cee876d6342c8",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13281389": {
+      "pmid": "13281389",
+      "searches": [
+        "t13-methyl"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "ethinyl estradiol": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-13281389.json",
+          "sha256": "4f339d25699531772733f352184387b235944746d143831b59b4a5ac87efe26f",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13425381": {
+      "pmid": "13425381",
+      "searches": [
+        "s82-nys",
+        "s96-nys",
+        "t15-retry2"
+      ],
+      "needed": 3,
+      "pairs": {
+        "NYSTATIN": {
+          "tetracycline": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-13425381.json",
+          "sha256": "41e07e81ee9209279802c01e3eee1e9331f672ea0c6ff4e0134410a12bdb054b",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13425383": {
+      "pmid": "13425383",
+      "searches": [
+        "s96-nys"
+      ],
+      "needed": 3,
+      "pairs": {
+        "NYSTATIN": {
+          "tetracycline": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s97-full-13425383.json",
+          "sha256": "e64d8549467357311ed397e49372cee63a4ea23920062a27504cb72dde52e8fe",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13427154": {
+      "pmid": "13427154",
+      "searches": [
+        "t13-dual"
+      ],
+      "needed": 3,
+      "pairs": {
+        "HYDROXYCHLOROQUINE SULFATE": {
+          "chloroquine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-13427154.json",
+          "sha256": "403c00e272cf892d0fd59b3c1566727d261f23ff808309294caecba9be5b5819",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13448054": {
+      "pmid": "13448054",
+      "searches": [
+        "t17-methyl"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "testosterone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t18-full-13448054.json",
+          "sha256": "d1e87bd9e5525d26441530c21aeb107eba8b02f71b020584810e89fb28d6894d",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13522409": {
+      "pmid": "13522409",
+      "searches": [
+        "t25-t11-neo2-0"
+      ],
+      "needed": 3,
+      "pairs": {
+        "NYSTATIN": {
+          "neomycin": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t27-full-13522409.json",
+          "sha256": "4ff2cc82284ffaffb0546488580c3795ca19edfd16ceed2735557abbd3000b01",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13545590": {
+      "pmid": "13545590",
+      "searches": [
+        "t25-s13-noscapine-0",
+        "t25-s51-nos-pd-0",
+        "t25-t11-no-0"
+      ],
+      "needed": 1,
+      "pairs": {
+        "NOSCAPINE": {
+          "codeine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t27-full-13545590.json",
+          "sha256": "a0d16ec4bb43f428f543bc3b7f927b7501d6a92a545942baca1ef1762f0ea7fe",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13595588": {
+      "pmid": "13595588",
+      "searches": [
+        "t22-s34-somatropin-probe"
+      ],
+      "needed": 3,
+      "pairs": {
+        "THYROID": {
+          "calcium": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-13595588.json",
+          "sha256": "0385eab34633e93bc510e866b66bf8525c36ed7cf5b9b8c6676dbe014debc7f2",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13666023": {
+      "pmid": "13666023",
+      "searches": [
+        "t15-retry2"
+      ],
+      "needed": 3,
+      "pairs": {
+        "NYSTATIN": {
+          "tetracycline": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t15-full-13666023.json",
+          "sha256": "a596baf5c4a3ae0d8999992064475f5a34d72d676631cc0da4e027c29795b566",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13766952": {
+      "pmid": "13766952",
+      "searches": [
+        "s53-ch-11",
+        "t17-methyl",
+        "t61-met"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "ethinyl estradiol": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s53-full-13766952.json",
+          "sha256": "0ae4ff23d3fdd9dd1123921017126edb8e2b51a5e3d0b38e3eb9a54854efb25f",
+          "state": "notice",
+          "pmc": null
+        },
+        {
+          "file": "s53r-full-13766952.json",
+          "sha256": "0ae4ff23d3fdd9dd1123921017126edb8e2b51a5e3d0b38e3eb9a54854efb25f",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "13832091": {
+      "pmid": "13832091",
+      "searches": [
+        "t19-tyra"
+      ],
+      "needed": 3,
+      "pairs": {
+        "TETRABENAZINE": {
+          "reserpine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t20-full-13832091.json",
+          "sha256": "481ae0ef5ae5fbdbfc3b2577e9e1f671b07c6fd822bed3108a4faaa610d7d115",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "14048552": {
+      "pmid": "14048552",
+      "searches": [
+        "t13-tetr",
+        "t19-tyra"
+      ],
+      "needed": 3,
+      "pairs": {
+        "TETRABENAZINE": {
+          "desipramine": "retrieve_abstract",
+          "reserpine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-14048552.json",
+          "sha256": "076c9eb0b60b0b700f968a127af7be876dddf5040dc1159d85ba85fd4e78eba0",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "14081399": {
+      "pmid": "14081399",
+      "searches": [
+        "t13-ald",
+        "t13-tetr",
+        "t19-rty"
+      ],
+      "needed": 3,
+      "pairs": {
+        "TETRABENAZINE": {
+          "reserpine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-14081399.json",
+          "sha256": "803667561aecc34504647172d4c60b932fc34f0f9098142abdec86e29bd70be9",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "14320867": {
+      "pmid": "14320867",
+      "searches": [
+        "s35-noscapine-provocation",
+        "t22-s16-noscapine",
+        "t25-s13-noscapine-0",
+        "t25-s51-nos-pd-0",
+        "t25-t11-no-0",
+        "t59-dant"
+      ],
+      "needed": 1,
+      "pairs": {
+        "NOSCAPINE": {
+          "codeine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-14320867.json",
+          "sha256": "04d31c110e8687e5716432cccb9791964ce0643351e50da41f5ea6f9c4555c81",
+          "state": "unavailable",
+          "pmc": "PMC1704138"
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "14351853": {
+      "pmid": "14351853",
+      "searches": [
+        "t15-retry1"
+      ],
+      "needed": 3,
+      "pairs": {
+        "HYOSCYAMINE": {
+          "scopolamine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t15-full-14351853.json",
+          "sha256": "7fc41123149043481f1fe9786d264008ac7cb32e8fea44b05e3e796cc72287c1",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "14385773": {
+      "pmid": "14385773",
+      "searches": [
+        "t61-met"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "chlorpromazine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-14385773.json",
+          "sha256": "0ffd7a3df9b1d15216c2f46fc438910add82bf265be52b1193731bd1af0899eb",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "16027716": {
+      "pmid": "16027716",
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "needed": 3,
+      "pairs": {
+        "PIMECROLIMUS": {
+          "tacrolimus": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t20-full-16027716.json",
+          "sha256": "fc2e0cf77113b5b7588d4b507d74a9dc55ec8d8865eac2c5fa835a0f9b96e3e6",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "18639385": {
+      "pmid": "18639385",
+      "searches": [
+        "P03A-0",
+        "t50-mh-perm"
+      ],
+      "needed": 1,
+      "pairs": {
+        "PERMETHRIN": {
+          "indomethacin": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-18639385.json",
+          "sha256": "dfecf3475ae69ff5908acc6d21a6c70a9522f1185569e0e02e964425c5c89266",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "18886173": {
+      "pmid": "18886173",
+      "searches": [
+        "t17-methyl"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "testosterone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t18-full-18886173.json",
+          "sha256": "76b503bf1764580bb12026ef7eac23fa70abdf4e66bdc1ef6061d76989e7ab81",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "18934385": {
+      "pmid": "18934385",
+      "searches": [
+        "t17-methyl"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "calcium": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-18934385.json",
+          "sha256": "43d2cb41ea355667d831d9e1e0a385a1d4ce6db9a8728e639c1d6781e5a88eb5",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "2449774": {
+      "pmid": "2449774",
+      "searches": [
+        "M03C-0",
+        "t61-dant-a"
+      ],
+      "needed": 1,
+      "pairs": {
+        "DANTROLENE": {
+          "calcium": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-2449774.json",
+          "sha256": "a7b34beb7ab12fc7194455a246f5e9bba7c95fd068e7f34a73248bcb5e88f6db",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "28247221": {
+      "pmid": "28247221",
+      "searches": [
+        "t19-bromc"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BROMELAIN": {
+          "chymotrypsin": "retrieve_abstract"
+        },
+        "CHYMOTRYPSIN": {
+          "bromelain": "retrieve_abstract"
+        }
+      },
+      "state": "quarantine",
+      "holds": [
+        "correction",
+        "prior_alert"
+      ],
+      "captures": [
+        {
+          "file": "t20-full-28247221.json",
+          "sha256": "b24183068fea70c82d344f24f95759cd1578e87cca453f4c54cdb464e7ff7b2c",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "2975153": {
+      "pmid": "2975153",
+      "searches": [
+        "t19-urene"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BIFONAZOLE": {
+          "urea": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t20-full-2975153.json",
+          "sha256": "d2134a985df9dab1a14c4f39897dc6771a52b6cfe56e3ab8fc62d772ee7f016d",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "30809820": {
+      "pmid": "30809820",
+      "searches": [
+        "R05D-1",
+        "r3-noscapine",
+        "r9-noscapine",
+        "s11-noscapine",
+        "s11-noscapine-pair",
+        "s15-noscapine",
+        "s17-noscapine-kinetics",
+        "s22-noscapine",
+        "s25-noscapine",
+        "s27-noscapine",
+        "s34-noscapine",
+        "s36-follow-nosca",
+        "s49-nos-med",
+        "s51-nos-ant",
+        "s94-noc",
+        "t09-nose",
+        "t22-s16-noscapine",
+        "t22-s20-noscapine",
+        "t22-s21-noscapine",
+        "t24-nos",
+        "t25-s13-noscapine-2",
+        "t25-t11-no-2",
+        "t50-mh-nosc"
+      ],
+      "needed": 1,
+      "pairs": {
+        "NOSCAPINE": {
+          "acenocoumarol": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice",
+          "pmc": "PMC6475677"
+        },
+        {
+          "file": "t12-full-30809820.json",
+          "sha256": "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b",
+          "state": "notice",
+          "pmc": "PMC6475677"
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "35381679": {
+      "pmid": "35381679",
+      "searches": [
+        "t13-stz",
+        "t13-stza",
+        "t17-stz",
+        "t61-sts"
+      ],
+      "needed": 1,
+      "pairs": {
+        "STANOZOLOL": {
+          "danazol": "retrieve_abstract"
+        }
+      },
+      "state": "read_content",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-35381679.json",
+          "sha256": "667ac77bb23996b949fe20483d614886bc15c14f778f41c85d879648dcfe029d",
+          "state": "preview",
+          "pmc": "PMC8980652"
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "3555827": {
+      "pmid": "3555827",
+      "searches": [
+        "t17-methyl"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "testosterone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t18-full-3555827.json",
+          "sha256": "98f6ca04c5bb07cdd07bcffe58ca61eddb38c402fb4d080b401b7ddbdaea874d",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "364458": {
+      "pmid": "364458",
+      "searches": [
+        "t19-ureh"
+      ],
+      "needed": 3,
+      "pairs": {
+        "FLUOCINONIDE": {
+          "hydrocortisone": "retrieve_abstract",
+          "urea": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t20-full-364458.json",
+          "sha256": "0be3d572cfdf8e9941c85d791397b19da2711f89ff9e7235e721f0cc84702d87",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "3741731": {
+      "pmid": "3741731",
+      "searches": [
+        "s80-fus"
+      ],
+      "needed": 1,
+      "pairs": {
+        "FUSIDIC ACID": {
+          "neomycin": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s81-full-3741731.json",
+          "sha256": "a665a4e8450cca27b991d62772f370d50969588944098d9a8d2e0c37c98a50a6",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "374799": {
+      "pmid": "374799",
+      "searches": [
+        "t13-flu"
+      ],
+      "needed": 3,
+      "pairs": {
+        "FLUOCINONIDE": {
+          "betamethasone 17-valerate": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-374799.json",
+          "sha256": "4ed5013ecb3ccac4fd15c29f02ee5af921a408141436db4b11e79fa90afe88fe",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "3892290": {
+      "pmid": "3892290",
+      "searches": [
+        "t19-nyst"
+      ],
+      "needed": 3,
+      "pairs": {
+        "NYSTATIN": {
+          "clotrimazole": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t20-full-3892290.json",
+          "sha256": "7b2e0904a03c7ee9b121c05749d5b369ace9a3379d933871583ca899808af982",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "396316": {
+      "pmid": "396316",
+      "searches": [
+        "t13-flu"
+      ],
+      "needed": 3,
+      "pairs": {
+        "FLUOCINONIDE": {
+          "betamethasone 17-valerate": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-396316.json",
+          "sha256": "c738dea53d6d73a515a1a85b2b0a8edbc920974eff21bf80bb6b207175bcc723",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4407697": {
+      "pmid": "4407697",
+      "searches": [
+        "s53-tini",
+        "t13-tini"
+      ],
+      "needed": 3,
+      "pairs": {
+        "TINIDAZOLE": {
+          "metronidazole": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s53-full-4407697.json",
+          "sha256": "516bedf716cde7882422236f2f48dc2aa60508fa4984d008d62812e026e787de",
+          "state": "notice",
+          "pmc": null
+        },
+        {
+          "file": "s53r-full-4407697.json",
+          "sha256": "516bedf716cde7882422236f2f48dc2aa60508fa4984d008d62812e026e787de",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4471413": {
+      "pmid": "4471413",
+      "searches": [
+        "t58-endocrine",
+        "t59-gh"
+      ],
+      "needed": 3,
+      "pairs": {
+        "SOMATROPIN": {
+          "glucagon": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-4471413.json",
+          "sha256": "a603ed884f2c5502d6d5623c7848e3c4f032881705b67da83e74bf9dd664cbd3",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4479011": {
+      "pmid": "4479011",
+      "searches": [
+        "t22-s21-neomycin",
+        "t22-t13-neom"
+      ],
+      "needed": 3,
+      "pairs": {
+        "THYROID": {
+          "neomycin": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t23-full-4479011.json",
+          "sha256": "07ea4cb09cb723652b910e1c3dcc33b4b86e925ae177dec348f84b74a03750be",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4595634": {
+      "pmid": "4595634",
+      "searches": [
+        "t13-sulfa"
+      ],
+      "needed": 3,
+      "pairs": {
+        "SULFADIAZINE": {
+          "trimethoprim": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-4595634.json",
+          "sha256": "b383514be8924513122a6bfcb406a0603f3068547d168e4e51c90ac2ed52e2ff",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4600041": {
+      "pmid": "4600041",
+      "searches": [
+        "D07A-2",
+        "t50-mh-neom"
+      ],
+      "needed": 3,
+      "pairs": {
+        "FLUOCINONIDE": {
+          "neomycin": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-4600041.json",
+          "sha256": "0406a06e8e6b9721a3130d696431fa18c53994d81a61fda12b9a70dd72d96fad",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4616209": {
+      "pmid": "4616209",
+      "searches": [
+        "t25-t09-dant-0",
+        "t61-dant-a"
+      ],
+      "needed": 1,
+      "pairs": {
+        "DANTROLENE": {
+          "diazepam": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t27-full-4616209.json",
+          "sha256": "86ea7ec11407cb8902ca9fd24ca03f2d43e6d54d9298d83eb88192bd6e4109e5",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4617590": {
+      "pmid": "4617590",
+      "searches": [
+        "s94-brom3",
+        "s94-broq"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BROMHEXINE HCL": {
+          "oxytetracycline": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s94-full-4617590.json",
+          "sha256": "9d97bbcfbb64ea35831688e14cecc77beb7ed06cd6e013669183f89e25a14462",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4679183": {
+      "pmid": "4679183",
+      "searches": [
+        "s53-tini",
+        "t13-tini"
+      ],
+      "needed": 3,
+      "pairs": {
+        "TINIDAZOLE": {
+          "metronidazole": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s53-full-4679183.json",
+          "sha256": "3f464b34a55f73ccbdeca50984a303e98d78536d8316d0ef2f70dff7877e929e",
+          "state": "unavailable",
+          "pmc": null
+        },
+        {
+          "file": "s53r-full-4679183.json",
+          "sha256": "3f464b34a55f73ccbdeca50984a303e98d78536d8316d0ef2f70dff7877e929e",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4723051": {
+      "pmid": "4723051",
+      "searches": [
+        "t22-s11-noscapine-metabolism",
+        "t25-s13-noscapine-0",
+        "t25-s51-nos-pd-0",
+        "t25-t11-no-0"
+      ],
+      "needed": 1,
+      "pairs": {
+        "NOSCAPINE": {
+          "codeine": "retrieve_abstract",
+          "diphenhydramine": "retrieve_abstract",
+          "phenobarbital": "retrieve_abstract",
+          "phenylephrine": "retrieve_abstract",
+          "thiamine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t23-full-4723051.json",
+          "sha256": "55075d2cabee8b0702e9c639e6af3d600939d71b874a9100dbcb6d7c55aca941",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "4903799": {
+      "pmid": "4903799",
+      "searches": [
+        "G03B-1",
+        "t50-mh-meth"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "thyroid": "retrieve_abstract"
+        },
+        "THYROID": {
+          "methyltestosterone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-4903799.json",
+          "sha256": "61f0952d3d35f175dd739768aafdde9168a6d52ba1690805e63f35913c75bc5c",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "498163": {
+      "pmid": "498163",
+      "searches": [
+        "t11-chl3",
+        "t17-chlor"
+      ],
+      "needed": 1,
+      "pairs": {
+        "CHLORAMBUCIL": {
+          "prednisone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t12-full-498163.json",
+          "sha256": "6152920bf301656beea1c90654507a3c06f192ac35dce528c9dd6abbd95b3742",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "498164": {
+      "pmid": "498164",
+      "searches": [
+        "t11-chl3",
+        "t17-chlor"
+      ],
+      "needed": 1,
+      "pairs": {
+        "CHLORAMBUCIL": {
+          "fluorouracil": "retrieve_abstract",
+          "methotrexate": "retrieve_abstract",
+          "prednisone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t12-full-498164.json",
+          "sha256": "02aef98ec150a1ee2c37aa6a3f55975b44bc0a2f9fe985572847e0fe8bfc9d81",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5032438": {
+      "pmid": "5032438",
+      "searches": [
+        "t17-chlor",
+        "t50-mh-chl"
+      ],
+      "needed": 1,
+      "pairs": {
+        "CHLORAMBUCIL": {
+          "prednisolone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t18-full-5032438.json",
+          "sha256": "61e36c30345e8f4c65e840188ec404e7fca515120c7007e58bcfc180dd87eb81",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5124256": {
+      "pmid": "5124256",
+      "searches": [
+        "G03B-1",
+        "t50-mh-meth"
+      ],
+      "needed": 1,
+      "pairs": {
+        "METHYLTESTOSTERONE": {
+          "ethinylestradiol": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-5124256.json",
+          "sha256": "34c03fd746e2af25ecaee0c75a69340dcd6652746aa631d3fa765188950adbb3",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5601703": {
+      "pmid": "5601703",
+      "searches": [
+        "t25-s51-nos-pd-0"
+      ],
+      "needed": 1,
+      "pairs": {
+        "NOSCAPINE": {
+          "morphine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t27-full-5601703.json",
+          "sha256": "64356e150f34e658e28c6c2d653148aaab8d6b2070d5956fc73ea5c773c94f26",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5612769": {
+      "pmid": "5612769",
+      "searches": [
+        "J01B-0"
+      ],
+      "needed": 3,
+      "pairs": {
+        "THIAMPHENICOL": {
+          "acetylcysteine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-5612769.json",
+          "sha256": "cfdd73ecf1f25bb385996d93a563f29658354327b3bf9692e83709c1fa922c28",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5630204": {
+      "pmid": "5630204",
+      "searches": [
+        "J01B-0"
+      ],
+      "needed": 3,
+      "pairs": {
+        "THIAMPHENICOL": {
+          "acetylcysteine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-5630204.json",
+          "sha256": "52aed9c33ddd551ec260a82327ed5932b010ebb4b6b190aa4f2527171246a7fc",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5630743": {
+      "pmid": "5630743",
+      "searches": [
+        "C02C-2"
+      ],
+      "needed": 3,
+      "pairs": {
+        "GUANETHIDINE SULFATE": {
+          "desipramine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-5630743.json",
+          "sha256": "e42543566ab8ee62ff2077806d1f4dd2ba438152adbf06346426096a3437fad8",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5737082": {
+      "pmid": "5737082",
+      "searches": [
+        "J01B-0"
+      ],
+      "needed": 3,
+      "pairs": {
+        "THIAMPHENICOL": {
+          "acetylcysteine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-5737082.json",
+          "sha256": "fc64477d74793d567e779a32f48a1162c13d5bee9f656a220a3c61414afd861e",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "5906160": {
+      "pmid": "5906160",
+      "searches": [
+        "s82-nys",
+        "s96-nys",
+        "t15-retry2"
+      ],
+      "needed": 3,
+      "pairs": {
+        "NYSTATIN": {
+          "chloramphenicol": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-5906160.json",
+          "sha256": "49cde5f6e32f458152dd2ee2fa16aed2ca344bb059aaa7b831e6b529ca80199e",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "6131096": {
+      "pmid": "6131096",
+      "searches": [
+        "t59-ach-a"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BETHANECHOL CHLORIDE": {
+          "ascorbic acid": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-6131096.json",
+          "sha256": "207aaec6dc24a4ff7dd5eba5b4735be1ce48fc9d3671922f59b85c9d6a66f3e4",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "6399928": {
+      "pmid": "6399928",
+      "searches": [
+        "t25-t09-dant-0",
+        "t61-dant-a"
+      ],
+      "needed": 1,
+      "pairs": {
+        "DANTROLENE": {
+          "verapamil": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t27-full-6399928.json",
+          "sha256": "1faeafe4fc93253eeaa82bb3c8478327da93996115d1239408c730e0f392b58e",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "6493145": {
+      "pmid": "6493145",
+      "searches": [
+        "s90-res-human",
+        "t19-hyp-listed"
+      ],
+      "needed": 3,
+      "pairs": {
+        "DIHYDROERGOTOXINE": {
+          "hydrochlorothiazide": "retrieve_abstract",
+          "reserpine": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s91-full-6493145.json",
+          "sha256": "d9b816f0700f023c4ff4621761fcdf85e63b49403a08128e01be4dc53b785997",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "6658243": {
+      "pmid": "6658243",
+      "searches": [
+        "t11-chl3",
+        "t17-chlor"
+      ],
+      "needed": 1,
+      "pairs": {
+        "CHLORAMBUCIL": {
+          "aspirin": "retrieve_abstract",
+          "dipyridamole": "retrieve_abstract",
+          "prednisone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t12-full-6658243.json",
+          "sha256": "2bfef4ffaacbe889f4965c8a46b797eccf5066cb05f74d438cce1f9feba5ae26",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "7034366": {
+      "pmid": "7034366",
+      "searches": [
+        "t19-chlr"
+      ],
+      "needed": 1,
+      "pairs": {
+        "CHLORAMBUCIL": {
+          "azathioprine": "retrieve_abstract",
+          "cyclophosphamide": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t20-full-7034366.json",
+          "sha256": "a1744898b58a39d6cffc233f5684862820c95e32dcfce693eddae015abafe27b",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "7073120": {
+      "pmid": "7073120",
+      "searches": [
+        "t13-dyp"
+      ],
+      "needed": 2,
+      "pairs": {
+        "DYPHYLLINE": {
+          "theophylline": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t13-full-7073120.json",
+          "sha256": "c730a339ec9ac3547602730195b2c0449a95f81a751c9eaf3a5a8756cf305f1f",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "7118776": {
+      "pmid": "7118776",
+      "searches": [
+        "s53-tini",
+        "s90-tin-pk",
+        "t13-tini"
+      ],
+      "needed": 3,
+      "pairs": {
+        "TINIDAZOLE": {
+          "metronidazole": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "s53-full-7118776.json",
+          "sha256": "7203cfd3dd3c9c35ca811c86bb0ec42a0bad540988e7308d421a8ccd7cf4beeb",
+          "state": "unavailable",
+          "pmc": null
+        },
+        {
+          "file": "s53r-full-7118776.json",
+          "sha256": "7203cfd3dd3c9c35ca811c86bb0ec42a0bad540988e7308d421a8ccd7cf4beeb",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "7366965": {
+      "pmid": "7366965",
+      "searches": [
+        "t17-chlor"
+      ],
+      "needed": 1,
+      "pairs": {
+        "CHLORAMBUCIL": {
+          "prednisolone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t18-full-7366965.json",
+          "sha256": "effb9ed4667397dec3375a087e225dfd7b6584a0d4d50a35a2ed229cb50787f6",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "7377749": {
+      "pmid": "7377749",
+      "searches": [
+        "J01E-2",
+        "t13-sulfa"
+      ],
+      "needed": 3,
+      "pairs": {
+        "SULFADIAZINE": {
+          "trimethoprim": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-7377749.json",
+          "sha256": "f8e606f65c397392f802c7c5907a7e5ecf8fa379b998d3390f236f3278847cdc",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "7451620": {
+      "pmid": "7451620",
+      "searches": [
+        "s41-dyphylline",
+        "s82-dyp-ok",
+        "t13-dyp"
+      ],
+      "needed": 2,
+      "pairs": {
+        "DYPHYLLINE": {
+          "theophylline": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-7451620.json",
+          "sha256": "aa145efb278d117ab64a438435214ea4c18274c8d09e3e8928909bde9c00f472",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "7591419": {
+      "pmid": "7591419",
+      "searches": [
+        "s43-urea-antif",
+        "t19-urene"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BIFONAZOLE": {
+          "urea": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-7591419.json",
+          "sha256": "b0107d569b88a1d333252e452bb55690b2af9c7127b39b36dc003b249d0028ad",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "8438908": {
+      "pmid": "8438908",
+      "searches": [
+        "t17-chlor"
+      ],
+      "needed": 1,
+      "pairs": {
+        "CHLORAMBUCIL": {
+          "prednisone": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t18-full-8438908.json",
+          "sha256": "a67950ff2f7b3693966f91721a73b3e26f1888c11287fcc667552ab82836f845",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    },
+    "923523": {
+      "pmid": "923523",
+      "searches": [
+        "H03B-1"
+      ],
+      "needed": 3,
+      "pairs": {
+        "THYROID": {
+          "propylthiouracil": "retrieve_abstract"
+        }
+      },
+      "state": "seek_other_source",
+      "holds": [],
+      "captures": [
+        {
+          "file": "t64-full-923523.json",
+          "sha256": "2735fe1310c97551cc55bc174fd26acf88fb6460dd6752cbe16526476fd0763c",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "abstract_sha256": null
+    }
+  },
+  "counts": {
+    "quarantine": 1,
+    "read_content": 1,
+    "seek_other_source": 65
+  },
+  "directions": 81,
+  "inputs": {
+    "sweep-114-t63b.json": "14c2c60bff05f9aaa482595f97ec26dd347e86b0fe5808c7428d758a3f8e6da6",
+    "t64-preflight.json": "6ed8b071378df83ad1f43cfded0a44b0abfab161156ae8b9ae6cfe1728a5c972"
+  }
+}

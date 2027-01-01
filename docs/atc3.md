@@ -4186,3 +4186,22 @@ python scripts/atc3_partner_roles.py .cache/atc3 "$d/sweep-114-t55b.json" "$d/sw
 | 三位涵蓋率 | 2.18% | 68.41% | 68.41% |
 
 距 414 仍差 100 席。三個優先成分的計分夥伴維持 imatinib mesylate 3、tamsulosin HCl 3、oxytocin 4。不同鹽型、試驗衝突、已撤稿或單純合用皆不能消除未解清單。
+
+## t64
+
+[凍結 t63b 的缺摘要線索](architecture/atc3/sweep-114-t63b.json)，按 PMID 合併 81 個方向，保留各自的名稱、夥伴及檢索頁。[重用原頁](architecture/atc3/t64-reuse.json)並[核對版本](architecture/atc3/t64-preflight.json)。比起每篇重取一次，[既有 50 份回應](architecture/atc3/t64-before.json)涵蓋 45/67 篇，故[只送 22 篇](architecture/atc3/t64-requests.json)。這是取文需求數，未量測執行時間。
+
+[補查後共 72 份回應](architecture/atc3/t64-after.json)。新查 18 篇無法取得，4 篇僅有存取提示。[逐篇結果](architecture/atc3/t64-access.json)中 65 篇須另尋來源，28247221 是勘誤，仍隔離。曾讀到的 [35381679](https://pmc.ncbi.nlm.nih.gov/articles/PMC8980652/) 將兩種雄性素分在不同組，不能算兩者併用。針對 noscapine 的 14320867、30809820 另試公開連結，取文端安全限制未放行。
+
+[22 篇題名判讀與下一步](architecture/atc3/t64-notes.json)。先追 [7377749](https://pubmed.ncbi.nlm.nih.gov/7377749/) 的 sulfadiazine 單用及合用 trimethoprim 原表、腎功能及採樣時間，再找 [5630743](https://pubmed.ncbi.nlm.nih.gov/5630743/) 中 desipramine HCl 與 guanethidine sulfate 的降壓反應、時序及分母。不得從題名推算或補分。維持 314/459。
+
+以原始收件快取重播，第一個命令列出要沿用的檢索頁，第二個輸出補查清單，第三個核對新增回應。日後新回應另凍結清單，避免舊批漂移。
+
+```sh
+d=docs/architecture/atc3
+set -- .cache/atc3 "$d/sweep-114-t63b.json"
+PYTHONPATH=src python scripts/atc3_missing_text.py "$@"
+set -- "$@" --preflight "$d/t64-preflight.json"
+PYTHONPATH=src python scripts/atc3_missing_text.py "$@" --captures "$d/t64-before.json" --requests
+PYTHONPATH=src python scripts/atc3_missing_text.py "$@" --captures "$d/t64-after.json"
+```

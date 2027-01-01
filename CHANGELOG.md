@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reuse prior retrievals by PMID](docs/atc3.md#t64) and separate access notices, corrections and previews from new study text.
+
 - [Reconcile two Taiwan label percentages with the primary table](docs/atc3.md#t63b) in evidence 2027.1.1.81. Keep the metabolite discrepancy, absorption timing and retrospective supplement groups separate.
 
 - [Replay all 55 new calcium leads](docs/atc3.md#t62) from 54 records. Keep three full-text checks and the conflicting metabolite identifiers separate.

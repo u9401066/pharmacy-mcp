@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay missing abstract follow-up](docs/atc3.md#t64). Matching 81 drug directions to 67 papers left 22 new retrieval requests. None returned usable study text.
+
 [Trace the 54% and 69% exposure increases](docs/atc3.md#t63b) for `tolvaptan` with `rosuvastatin`. The Taiwan insert matches the concurrent study. A metabolite identifier remains unresolved.
 
 [See how 55 calcium leads were reviewed](docs/atc3.md#t62). A chromatography column, a salt name and a blood test can look like drug exposures in a text search.
