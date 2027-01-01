@@ -1,0 +1,120 @@
+{
+  "scope": "manual_abstract_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "mixed_sha256": "538ebea65bd4809caeab5c78c49d337fba471ce5d2357bd2fd27e92df561cdf8",
+  "records": {
+    "10848718": {
+      "role": "human_probes_salt_unknown",
+      "basis": "七名健康志願者隨機雙盲交叉，hydroxychloroquine 或安慰劑八日。metoprolol AUC 與峰值顯著增加。dextromethorphan 代謝比整組未見顯著變化，一位異型合子表型轉換。CYP2D6 為假說。",
+      "next_step": "摘要未列鹽型。PMC2015042 經 SDK 取 XML 重試後 HTTP 500，另尋方法段確認製劑、代謝比採樣及表型門檻。勿移至 sulfate 或消除 azithromycin 差異。",
+      "reported": {
+        "n": 7,
+        "hcq_mg_daily": 400,
+        "days": 8,
+        "metoprolol_auc_increase_pct": 65,
+        "metoprolol_peak_increase_pct": 72,
+        "phenotype_change_n": 1
+      },
+      "abstract_sha256": "fd3fac38a9ad038126db18c62bc1684a41cf1f1416e28e24f7b79de7e011eabc",
+      "access": [
+        {
+          "file": "t68-full-10848718.json",
+          "sha256": "0f5d2f88356dc7f193efe04a37b87c3963ea4311696d60d92d6884be71df73c0",
+          "state": "unavailable",
+          "pmc": "PMC2015042"
+        }
+      ]
+    },
+    "19878101": {
+      "role": "human_binding_comparison",
+      "basis": "健康人隨機交叉。口服 naproxen 後兩小時輸注 20% albumin 或醋酸林格液。輸注後游離比例短暫升高，與兩種安定劑出現同時。",
+      "next_step": "追產品來源、配方、游離濃度與清除率，不能把安定劑拆作單獨用藥或外推至台灣 25% 製劑。",
+      "reported": {
+        "n": 6,
+        "naproxen_mg": 750,
+        "delay_h": 2,
+        "albumin_pct": 20,
+        "infusion_ml": 100,
+        "washout_weeks": 4
+      },
+      "abstract_sha256": "9ec65178d8e05155846ba597138f18a633b92dc7a29905dbf243d3f74daf7011",
+      "access": [
+        {
+          "file": "t68-full-19878101.json",
+          "sha256": "f1824bf577da7316bdba7ca09b67a676cdf56855656691bcc301f2cbc9140978",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "2163851": {
+      "role": "endogenous_marker",
+      "basis": "人體比較 sinorphan 與 retorphan，觀察 ANF 免疫反應。小鼠另給標記 ANF。",
+      "next_step": "辨別對映體及人體是否給外源性 ANF，不將動物示蹤臂移至人體。",
+      "reported": {
+        "human_n": 9,
+        "urinary_subgroup_n": 5
+      },
+      "abstract_sha256": "b01af35a70d9cf6ae4bda8f8223e2cad9ec93e1137c0e2f4e09a1b609b321ae1",
+      "access": []
+    },
+    "23870287": {
+      "role": "active_comparator",
+      "basis": "血液透析者四期交叉比較兩種造血刺激劑、各兩種間隔，另有模擬背景。",
+      "next_step": "確認換藥與洗脫，不能推定同時合用。",
+      "reported": {
+        "human_n": 30,
+        "periods": 4
+      },
+      "abstract_sha256": "200b77faaf7d2b75dbc738699c6e1146be0c916198065ae2473bb1b51fe46d30",
+      "access": []
+    },
+    "2529543": {
+      "role": "endogenous_marker",
+      "basis": "人體為 acetorphan 對安慰劑，觀察內源性 ANF 免疫反應、尿量與鈉排泄。標記 ANF 降解是動物結果。",
+      "next_step": "追另有外源性 ANF 的人體對照與藥名對應。",
+      "reported": {
+        "human_n": 8
+      },
+      "abstract_sha256": "54077deb8cf7b7e425e82a7d67f65bcc921d97fcbcc47a505bd9c5c7f877f4b6",
+      "access": []
+    },
+    "38445365": {
+      "role": "same_drug",
+      "basis": "人體交叉比較兩款 dantrolene sodium 製劑，第二部分單臂。模擬為配製與施用時間。",
+      "next_step": "追其他藥物對照，不用同成分的製劑比較填第三位。",
+      "reported": {
+        "study_n": 21,
+        "part1_mg": 60,
+        "part2_mg": 120
+      },
+      "abstract_sha256": "c920bbea46cc5bffc6aa2702fae18b6e5e9889e1d1117d225bfc6bf90dd5bc30",
+      "access": []
+    },
+    "39039844": {
+      "role": "marker_not_dosed",
+      "basis": "ticagrelor 後血漿 riboflavin 峰值與給藥前空腹濃度的比，對安慰劑為 1.20 倍。體外另測 BCRP、MRP4。",
+      "next_step": "摘要未確認另給 riboflavin。查飲食、採樣及與 rosuvastatin 試驗的受試者重疊。",
+      "reported": {
+        "ticagrelor_mg": 90,
+        "ratio": 1.2,
+        "ci90_low": 1.1,
+        "ci90_high": 1.32,
+        "p": 0.006
+      },
+      "abstract_sha256": "9a5adbca85572fb26cb536a1f30449592ae4528fa6ca57838b53e5f5a75a4f1d",
+      "access": []
+    },
+    "8723584": {
+      "role": "shared_background",
+      "basis": "骨科手術研究每人都補充口服鐵，比較 epoetin alfa 與安慰劑對輸血的影響。",
+      "next_step": "查鐵劑形式及獨立無鐵對照，不能拆作多種鐵劑夥伴。",
+      "reported": {
+        "study_n": 200
+      },
+      "abstract_sha256": "5f5baa1ecab7ff13b2002806f99264193316640151a43e34b7d906b12848dc81",
+      "access": []
+    }
+  }
+}

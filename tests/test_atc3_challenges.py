@@ -190,3 +190,47 @@ def test_t65_human_challenge_survives_only_as_a_reading_lead():
             )
             == review
         )
+
+
+def test_archived_mixed_trials_verify_pages_without_second_pool(monkeypatch):
+    gate = D / "t68-preflight.json"
+    leads = read(D / "t68-mixed.json")
+    review = read(D / "t68-review.json")
+    assert not review["credit"] and not review["clinical_transfer"]
+    assert review["mixed_sha256"] == M["sha"](D / "t68-mixed.json")
+    assert leads["counts"] == {
+        "outside_filter": 289,
+        "read": 8,
+        "held": 4,
+        "missing_abstract": 6,
+    }
+    rows = review["records"]
+    assert rows.keys() == leads["records"].keys()
+    assert all(
+        row["basis"]
+        and row["next_step"]
+        and row["abstract_sha256"] == leads["records"][pid]["abstract_sha256"]
+        for pid, row in rows.items()
+    )
+    assert rows["38445365"]["role"] == "same_drug"
+    assert rows["10848718"]["access"][0]["state"] == "unavailable"
+    assert rows["19878101"]["access"][0]["state"] == "notice"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        methods = runpy.run_path(str(S / "atc3_methods.py"))
+        files = {v["file"] for row in rows.values() for v in row["access"]}
+        assert methods["cached_responses"](cache / "review", files) == {
+            pid: r["access"] for pid, r in rows.items() if r["access"]
+        }
+        monkeypatch.delitem(M["G"]["T"], "pooled_articles")
+        assert (
+            M["report"](
+                cache,
+                D / "sweep-114-t66b.json",
+                D / "t66b-status.json",
+                D / "t68-reuse.json",
+                gate,
+                mixed=True,
+            )
+            == leads
+        )

@@ -4257,3 +4257,21 @@ python scripts/atc3_product_evidence.py ranked-gaps --batch t66b --needed 1
 `direct_by_name` 與 `held_by_name` 各列夥伴和 PMID，`partners_needed` 僅扣直接研究。三例皆不代表已查核特定仿單版本。不可因缺證認定安全、同藥或可替代。未達三位的代表碼不自動新增仿單配對。
 
 [差一位的 11 席](architecture/atc3/t67-one-short.json)與[原佇列](architecture/atc3/triage-114-t66b.json)綁定。把 `--needed` 改成 2 或 3 分別輸出 10 席、124 席。三組須互斥且合計 145 席。換批次時核對快照、進度檔雜湊、席次、缺口數和衝突，異常時停止。每次正式查詢重新讀取來源。離線測例只對固定的正例共用一次批次讀取，逐例複製，另驗證單碼查詢、無效輸入與變更過的優先順序。
+
+## t68
+
+[重用七組歷史檢索](architecture/atc3/t68-reuse.json)且不重發搜尋。預檢直接交給分流器本次已核實的文獻，不再重新彙整當批文章。為核對歷次版本仍須讀取相交頁。本次[預檢](architecture/atc3/t68-preflight.json)共讀 100 頁、選定 307 篇，四篇隔離、六篇缺摘要、289 篇不符此篩選，另[八篇保留實驗用詞的位置](architecture/atc3/t68-mixed.json)。
+
+[逐篇條件、來源指紋、取得狀態和下一步](architecture/atc3/t68-review.json)僅供回查，不當成已收錄的藥品配對。
+
+- [10848718](https://pubmed.ncbi.nlm.nih.gov/10848718/) 七人交叉。hydroxychloroquine 後 metoprolol AUC、峰值分別增加 65% 和 72%。dextromethorphan 代謝比整體未見顯著變化，一人表型改變。摘要未列鹽型。取文回傳部分資料，Europe PMC 的 PMC2015042 XML 重試後仍為 HTTP 500，須查製劑、實際採樣與表型判準。
+- [19878101](https://pubmed.ncbi.nlm.nih.gov/19878101/) 六人交叉。naproxen 後輸注 20% albumin，游離比例短暫升高。兩種安定劑的出現時間重疊，不足以拆成兩組藥物因果關係。取文僅得到存取提示。追安定劑、來源與實際游離濃度。
+- [38445365](https://pubmed.ncbi.nlm.nih.gov/38445365/) 比較兩款 dantrolene sodium，不是第三位夥伴。[23870287](https://pubmed.ncbi.nlm.nih.gov/23870287/) 為造血刺激劑四期交叉，[8723584](https://pubmed.ncbi.nlm.nih.gov/8723584/) 全員口服鐵。分別追換藥時序與無鐵對照。
+- [2529543](https://pubmed.ncbi.nlm.nih.gov/2529543/) 和 [2163851](https://pubmed.ncbi.nlm.nih.gov/2163851/) 的動物示蹤不能代表人體給藥。[39039844](https://pubmed.ncbi.nlm.nih.gov/39039844/) 測得核黃素濃度變化，未確認另給核黃素。均保留指標與實際給藥的區別。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_challenges.py .cache/atc3 "$d/sweep-114-t66b.json" "$d/t66b-status.json" "$d/t68-reuse.json" "$d/t68-preflight.json" --mixed
+```
+
+證據版維持 2027.1.1.82。335/459 席至少一位夥伴，314/459 席至少三位，距 414 席差 100 席。若 11 席差一位和 10 席差兩位均能補完，仍須至少 79 席從零補到三位，合計至少補 268 個席次與夥伴的關係。這是席次需求下限，不能直接換算所需篇數。

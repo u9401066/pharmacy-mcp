@@ -264,6 +264,21 @@ def interpret_title(cache, status, fresh, rows, papers):
 
 
 def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=False):
+    report, _ = collect_with_articles(
+        cache,
+        prior,
+        status,
+        fresh,
+        case_trials=case_trials,
+        compare_cases=compare_cases,
+    )
+    return report
+
+
+def collect_with_articles(
+    cache, prior, status, fresh, *, case_trials=False, compare_cases=False
+):
+    """Keep the selected articles local for downstream screening in the same pass."""
     queue, alerts = read(prior), read(status)
     if (
         alerts["sweep_sha256"] != sha(prior)
@@ -362,7 +377,7 @@ def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=Fal
                 "credit": False,
                 "holds": reasons,
             }
-    return {
+    report = {
         "scope": "preflight_only",
         **(
             {"title_review": interpret_title(cache, status, fresh, rows, papers)}
@@ -393,6 +408,7 @@ def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=Fal
         "actions": dict(sorted(Counter(r["action"] for r in rows.values()).items())),
         "records": rows,
     }
+    return report, papers
 
 
 def replay(cache, path):

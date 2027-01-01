@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay eight mixed abstracts](docs/atc3.md#t68) from archived pages without a second read of the selected studies. The records identify which arms still need formulation checks.
+
 [Look up all 459 frozen NHI representatives](docs/atc3.md#t67). For incomplete research, `ranked_gap` separates counted and disputed partners. Export the 11 closest slots with `python scripts/atc3_product_evidence.py ranked-gaps --batch t66b --needed 1`.
 
 [Compare three antihistamines under the same AMP challenge](docs/atc3.md#t66b). All three comparisons share 16 participants. Eye surgery outcomes retain the original unit of analysis.

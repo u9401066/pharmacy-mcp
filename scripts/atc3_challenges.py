@@ -132,9 +132,9 @@ def select(articles, gate, *, mixed=False):
 
 def report(cache, prior, status, receipts, preflight, *, mixed=False):
     gate = read(preflight)
-    if G["collect"](cache, prior, status, receipts) != gate:
+    checked, articles = G["collect_with_articles"](cache, prior, status, receipts)
+    if checked != gate:
         raise ValueError("Changed preflight")
-    articles, _, _, _ = G["T"]["pooled_articles"]([receipts], cache)
     return {"preflight_sha256": sha(preflight), **select(articles, gate, mixed=mixed)}
 
 
