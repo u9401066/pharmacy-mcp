@@ -825,6 +825,42 @@ class DDIGraph:
                     )
         return candidates[0] if len(candidates) == 1 else None
 
+    def formulation_lead(self, term: str, other: str) -> Record | None:
+        """Point to a reviewed search lead without resolving a salt or importing a claim."""
+        # These exact combinations have studies of the named drug with no verified
+        # salt. Do not derive keys by trimming words from user input.
+        candidates = {
+            ("cisatracurium besylate", "nitrous oxide"): ("cisatracurium", "20718983"),
+            ("cisatracurium besylate", "dexamethasone"): ("cisatracurium", "28367286"),
+            ("pilocarpine hcl", "dapiprazole"): ("pilocarpine", "7557512"),
+            ("pilocarpine hcl", "uf-021"): ("pilocarpine", "8109466"),
+            ("trazodone hydrochloride", "viloxazine"): ("trazodone", "40360261"),
+        }
+        selected = candidates.get((term, other))
+        if not selected:
+            return None
+        drug, pmid = selected
+        paper = self.reports["research"].get(pmid)
+        if not paper or not paper.get("abstract_sha256"):
+            return None
+        for row in self.claims.get(("drug", drug), ()):
+            if other not in row["pair"]:
+                continue
+            for study in row.get("studies", ()):
+                if study["pmid"] == pmid:
+                    return {
+                        "status": "salt_unverified",
+                        "requested": term,
+                        "study_drug": drug,
+                        "partner": other,
+                        "pmid": pmid,
+                        "abstract_sha256": paper["abstract_sha256"],
+                        "source_disputed": bool(row.get("signals")),
+                        "add_on_only": study["design"] == "randomized_add_on",
+                        "clinical_transfer": False,
+                    }
+        return None
+
     def lookup(self, text: str, filters: DDIFilters, limit: int) -> Record:
         q = key(text)
         partner = key(filters.partner or "")
@@ -1105,6 +1141,17 @@ class DDIGraph:
                     if conflict := review.get("dose_conflict"):
                         question["regulatory_update"]["stop"] = conflict["stop"]
         scope = self.scope.select(relevant, open_questions) if self.scope else None
+        lead = None
+        if (
+            filters.system == "drug"
+            and partner
+            and not matches
+            and not filters.role
+            and not (claims or trials or stops or signals or paths or roles)
+        ):
+            lead = self.formulation_lead(q, partner) or self.formulation_lead(
+                partner, q
+            )
         more = start + limit < len(items)
         return deepcopy(
             {
@@ -1179,6 +1226,7 @@ class DDIGraph:
                 "role_source": table,
                 "open_questions": list(open_questions.values()),
                 **({"label_stops": stops} if stops else {}),
+                **({"formulation_lead": lead} if lead else {}),
                 "uncertainty": "unresolved"
                 if any(
                     s.get("statin_table")

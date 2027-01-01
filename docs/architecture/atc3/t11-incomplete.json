@@ -1,0 +1,30 @@
+[
+  {
+    "id": "t11-dac",
+    "name": "t11-dac",
+    "q": "(dantrolene[tiab]) AND (muscle-relaxant*[tiab] OR tubocurarine[tiab] OR rocuronium[tiab] OR atracurium[tiab] OR vecuronium[tiab] OR cisatracurium[tiab] OR succinylcholine[tiab] OR tubocurarine[tiab] OR pancuronium[tiab] OR calcium-channel-blocker*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 52,
+    "total": 225,
+    "sha256": "1d035ef1922695d72ece5ebd2351a4390cb08737d9f7cb512e03a6f059031814",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "去除未識別詞另查，或按臨床終點縮小範圍。"
+  },
+  {
+    "id": "t11-co",
+    "name": "t11-co",
+    "q": "(noscapine[ti] OR narcosine[ti]) AND (drug interactions[mh] OR clearance[tiab] OR concentration*[tiab] OR antagonis*[tiab] OR plasma[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+    "engine": "sdk",
+    "limit": 60,
+    "returned": 48,
+    "total": 48,
+    "sha256": "b4869ebd9ae783864bc256345b136ffb1b744ace2be8012b1435733759269e35",
+    "warnings": [
+      "PubMed did not find term 'narcosine'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "去除未識別詞另查，或按臨床終點縮小範圍。"
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t11a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t11-cis": {
+      "query": "(cisatracurium[tiab] OR nimbex[tiab]) AND (potentiat*[tiab] OR enhanced[tiab] OR prolongation[tiab] OR reduction[tiab] OR onset-duration[tiab] OR duration-of-block[tiab] OR effect-of[tiab]) AND (randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR crossover[tiab] OR controlled-trial[tiab] OR patients[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "41239230",
+        "32724346",
+        "24745306",
+        "28101342",
+        "28367286",
+        "22841233",
+        "22075345",
+        "26648135",
+        "12897996",
+        "22247724",
+        "40768068",
+        "24257390",
+        "16557440",
+        "32950829",
+        "9623429",
+        "15110367",
+        "10969367",
+        "23602023",
+        "27746544",
+        "35899229",
+        "26894591",
+        "27582302",
+        "11506100",
+        "35890192",
+        "12442933",
+        "31775418",
+        "9806701",
+        "28739730",
+        "32014039",
+        "33165879",
+        "22778886",
+        "10869913",
+        "41112377",
+        "26654517",
+        "33627570",
+        "15220017",
+        "35916802",
+        "10817000",
+        "29517695",
+        "24940443",
+        "30585459",
+        "20462433",
+        "34422586",
+        "24023992",
+        "31550802",
+        "36339775",
+        "21192268",
+        "20718983",
+        "8831329",
+        "19257799",
+        "30583645",
+        "27703625",
+        "14598620",
+        "15673889",
+        "32206357"
+      ],
+      "total": 175,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "20718983": {
+      "pmid": "20718983",
+      "title": "Effect of nitrous oxide on cisatracurium infusion demands: a randomized controlled trial.",
+      "year": "2010",
+      "doi": "10.1186/1471-2253-10-14",
+      "abstract_sha256": "7e249b2b0bf791e1f94b8ce654f76e929ece8d2e660ed1d93c7a9d66d6423f4d",
+      "pmcid": "PMC2931508",
+      "xml_sha256": "80121c640659a942f2ea73debc9af57a088590423831b4341cca107f7dc07a32"
+    },
+    "28367286": {
+      "pmid": "28367286",
+      "title": "Effect of dexamethasone on the onset time and recovery profiles of cisatracurium.",
+      "year": "2017",
+      "doi": "10.4097/kjae.2017.70.2.163",
+      "abstract_sha256": "9bccae5deec02c7c37ad2ef86fde716a7d8fa4ccf0a908f17998e92f023617f4",
+      "pmcid": "PMC5370301",
+      "xml_sha256": "29cbfe4bf57e9b6b4bbb16f2296fd2ece247de3d1069117467639497c1dbffea"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "nitrous oxide",
+        "cisatracurium"
+      ],
+      "searches": [
+        "t11-cis"
+      ],
+      "findings": [
+        {
+          "pmid": "20718983",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "ideal body weight normalized steady state infusion rate at 90 percent block",
+          "direction": "no_significant_change",
+          "observation": "笑氣與空氣組平均穩態速率依序 0.066±0.017 和 0.072±0.018 mg/kg/h。表一列均差 −0.005（95% CI −0.014 至 0.003），未達顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 70.0,
+            "per_arm": 35.0,
+            "minutes": 90.0,
+            "air_mg_kg_h": 0.072,
+            "nitrous_oxide_mg_kg_h": 0.066,
+            "reported_difference": -0.005,
+            "lower": -0.014,
+            "upper": 0.003
+          },
+          "locator": "Table 1, steady-state infusion rate per ideal body weight"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "未解組別分母與排除偏差。",
+        "next_step": "追查原始分派、圖一與勘誤，不重算合併效果。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "28367286": "摘要與結果第三段為 A/B/對照 30/22/28 人，表一、表二及結果第六段為 30/28/22 人。"
+        },
+        "variables": [
+          "group_assignment",
+          "post_randomization_exclusions",
+          "injection_timing"
+        ],
+        "uncertainty": "誘導前和對照組分母互換，且隨機後排除 37 人。"
+      },
+      "pair": [
+        "dexamethasone",
+        "cisatracurium"
+      ],
+      "searches": [
+        "t11-cis"
+      ],
+      "findings": [
+        {
+          "pmid": "28367286",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "onset and total recovery times by timing of dexamethasone",
+          "direction": "decreased",
+          "observation": "早給、誘導前、手術結束三組的起效中位時間依序 520、562.5、586.5 秒，總恢復平均時間 47.1、52.8、50.5 分鐘。早給組相對手術結束組兩終點均較快。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 117.0,
+            "excluded": 37.0,
+            "analyzed": 80.0,
+            "early_onset_s": 520.0,
+            "induction_onset_s": 562.5,
+            "end_onset_s": 586.5,
+            "early_recovery_min": 47.1,
+            "induction_recovery_min": 52.8,
+            "end_recovery_min": 50.5
+          },
+          "locator": "Results / p[1-6]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cisatracurium",
+        "nitrous oxide"
+      ],
+      "pmid": "20718983",
+      "endpoint": "ideal body weight normalized steady state infusion rate at 90 percent block",
+      "locator": "Table 1, steady-state infusion rate per ideal body weight",
+      "source_sha256": "80121c640659a942f2ea73debc9af57a088590423831b4341cca107f7dc07a32",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "全靜脈麻醉，以 propofol 和 remifentanil 為背景。兩組各 35 人，均用 cisatracurium 0.1 mg/kg 起始，閉環維持 90% 阻斷，依理想體重計算。",
+      "limits": "以 90 分鐘累積用量擬合漸近穩態速率，非血中濃度。差值照表列，不能由四捨五入的均值另算，未見顯著差異不能推定等效。未核鹽型。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "dexamethasone"
+      ],
+      "pmid": "28367286",
+      "endpoint": "onset and total recovery times by timing of dexamethasone",
+      "locator": "Results / p[1-6]",
+      "source_sha256": "29cbfe4bf57e9b6b4bbb16f2296fd2ece247de3d1069117467639497c1dbffea",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "靜注 dexamethasone 8 mg 分別於麻醉前 2–3 小時、誘導前或手術結束時給予。cisatracurium 0.05 mg/kg。117 人隨機分組，37 人因 T1 抑制不足遭排除。",
+      "limits": "未核鹽型。摘要與結果第三段列 30/22/28，表一、二及結果第六段列 30/28/22。無法可靠加權。臨床作用時間與恢復指數無顯著組間差異。"
+    }
+  ]
+}

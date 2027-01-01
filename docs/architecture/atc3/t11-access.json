@@ -1,0 +1,57 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "34820e866b58a8a7b13c32a8f2fd31ef80eeee8acbb5b72e91e1c433b54a57f2",
+  "studies": {
+    "7557512": {
+      "searches": [
+        "t11-pil2"
+      ],
+      "basis": "60 名志願者，各一眼。合用 dapiprazole 與 pilocarpine 相對各單方較快縮瞳，正文回應只有存取提示。",
+      "next_step": "核對時間數值、分組與製劑，不能對應特定鹽型。",
+      "response_sha256": "7511492b2ba368ab94962f8e143657edc176d554e1068401988242da34edd609",
+      "observed": "2027-01-01T16:08:02.615240+00:00",
+      "access": "notice"
+    },
+    "8109466": {
+      "searches": [
+        "t11-pil2"
+      ],
+      "basis": "單用與合用的各眼壓時點未見顯著差異，合併時點後顯著。",
+      "next_step": "核實重複測量和同人雙眼的相依性。",
+      "response_sha256": "69634f028388f3d2161e83635698ec580165e8cfa06cedf7af5e1143f3ff05f2",
+      "observed": "2027-01-01T16:08:08.724446+00:00",
+      "access": "unavailable"
+    },
+    "40360261": {
+      "searches": [
+        "t11-tdd"
+      ],
+      "basis": "PMC12951733 列 25 人隨機、24 人至少完成一期。睡眠時間差 22.3 分鐘的 P 值在摘要與正文為 <.065 和 =.065，對安慰劑的 AHI4 差為 10.5 及 10.4。",
+      "next_step": "核交叉期及原始表值，無 trazodone 單用組，也未核實鹽型。",
+      "response_sha256": "55ca23f28b25c3b8ed3d1a519135fc1dd310bf9d2a43eae8169f03ec614d48d4",
+      "observed": "2027-01-01T16:08:17.250023+00:00",
+      "access": "preview"
+    },
+    "25960848": {
+      "searches": [
+        "t11-clpred",
+        "t11-chltri"
+      ],
+      "basis": "70 人回溯資料，40 人單用 chlorambucil，30 人另加 prednisolone。",
+      "next_step": "與 6987521 的 prednisone 和兒童腎病族群不同，缺匹配單方對照，不能跨研究合併。",
+      "response_sha256": "98f67045db5711814e7dbd87769f29b0632bd20adcd7b06f5636d785ead6d58e",
+      "observed": "2027-01-01T16:08:21.624416+00:00",
+      "access": "preview"
+    },
+    "6219733": {
+      "searches": [
+        "t11-pil2"
+      ],
+      "basis": "19 人比較兩種逆轉散瞳的藥物，未確認合用兩種縮瞳劑。",
+      "next_step": "追合用與對照時序，不能由比較推定聯用。",
+      "response_sha256": "51fedd34ed6ee0dd9d9e2998930768cc88f464d752e28729f486a1e8a63cde16",
+      "observed": "2027-01-01T16:08:23.223330+00:00",
+      "access": "unavailable"
+    }
+  }
+}

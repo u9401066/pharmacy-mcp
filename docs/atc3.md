@@ -3211,3 +3211,19 @@ PYTHONPATH=src python scripts/atc3_registration_links.py .cache/atc3 "$d/t09all-
 d=docs/architecture/atc3
 PYTHONPATH=src python scripts/atc3_registry_reports.py .cache/atc3 "$d/t09all-receipts.json" "$d/t09all-preflight.json" "$d/t11-registry-plan.json"
 ```
+
+## t11b
+
+`query_pharmacy` 試用 `{"intent":"interaction","query":"cisatracurium besylate","context":{"partner":"dexamethasone"}}`。藥名和夥伴可互換。回傳 `resolution=unknown`、空的 `claims` 與 `research`。僅下列五個明列的配對可在沒有既有結果時取得 `formulation_lead`。依 `pmid` 對照研究原名與給藥途徑，不得將其當作鹽型已核實。其他鹽型、單藥、機制和比較查詢不自動展開。
+
+| 指定藥名與夥伴 | 研究結果 | 限制 |
+| --- | --- | --- |
+| cisatracurium besylate 與 dexamethasone | [28367286](https://pmc.ncbi.nlm.nih.gov/articles/PMC5370301/) 117 人分組，37 人排除。早給、誘導前及手術結束三組起效中位數依序為 520、562.5、586.5 秒。 | 摘要及結果第三段人數為 30、22、28，表一、表二和結果第六段為 30、28、22。保留分母與排除偏差，停止加權推算。 |
+| cisatracurium besylate 與 nitrous oxide | [20718983](https://pmc.ncbi.nlm.nih.gov/articles/PMC2931508/) 表一兩組各 35 人，笑氣相對空氣的穩態輸注速率均差 −0.005 mg/kg/h，95% CI −0.014 至 0.003。 | 理想體重、閉環 90% 阻斷，未見顯著差異不推定等效。 |
+| pilocarpine HCl 與 dapiprazole | [7557512](https://pubmed.ncbi.nlm.nih.gov/7557512/) 60 位健康志願者各一眼，合用較各單方快縮瞳。 | 未列絕對時間。背景另有兩種散瞳藥。 |
+| pilocarpine HCl 與 UF-021 | [8109466](https://pubmed.ncbi.nlm.nih.gov/8109466/) 10 人 20 眼，各時點未見顯著差異，合併測量值後顯著。 | 先單用後合用，不能當 20 個獨立受試者。 |
+| trazodone hydrochloride 與 viloxazine | [40360261](https://pmc.ncbi.nlm.nih.gov/articles/PMC12951733/) 25 人隨機，24 人至少完成一期。相對 viloxazine，合用總睡眠時間差 22.3 分鐘，95% CI −1.4 至 46.0。 | 缺 trazodone 單用。P 值摘要 <.065、正文 =.065，對安慰劑的 AHI4 差值分別 10.5 和 10.4。保留差異，不拿安慰劑比較代替加藥效果。 |
+
+[取文紀錄](architecture/atc3/t11-access.json)另列 25960848 使用 prednisolone 的回溯資料，與 6987521 的 prednisone 不可合併。[28 頁收件](architecture/atc3/t11all-receipts.json)1,079 筆，[預查](architecture/atc3/t11all-preflight.json)共 1,027 篇、559 篇重見，[另兩頁](architecture/atc3/t11-incomplete.json)分別有警示或收件不足。合併 3,338 頁、49,298 筆、32,353 篇，227 筆版本差異。[53 筆新候選](architecture/atc3/reading-changes-t11b.json)另查。
+
+[圖譜](architecture/audits/ddi-20270101-t11b.json)新增五對和五篇，共 1,308 對、1,228 篇，[出版狀態](architecture/atc3/t11b-status.json)均有收件且當次無直接警示。未解訊號由 61 增至 62，九組終點及 27 項仿單差異保留。[代表品項](architecture/atc3/progress-114-t11b.json)的 M03A-2、N07A-2 和 N06A-1 各維持一、二、二位夥伴。至少三位 306/459（66.67%），其中 195 席原欄位一致，距 414 尚差 108。[153 席待查](architecture/atc3/triage-114-t11b.json)，差一位及差兩位各 12 席，其餘 129 席尚無夥伴。

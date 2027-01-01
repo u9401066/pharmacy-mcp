@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Offer PMID leads for five exact salt queries](docs/atc3.md#t11b) while keeping their resolution unknown. Evidence 2027.1.1.60 adds five studies and flags a group size discrepancy in the cisatracurium paper.
+
 - [Reconcile nine trial registrations with 20 PubMed reports](docs/atc3.md#t11). Preserve enrollment type, first-period counts, missing posted results and potential cohort overlap.
 
 - [Flag named internal standards followed by concentrations](docs/atc3.md#t10). Retain all 44 directed leads from 24 reports. Replay three successive reading batches through the same tests.

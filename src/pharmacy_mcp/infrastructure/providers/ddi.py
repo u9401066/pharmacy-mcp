@@ -1603,6 +1603,23 @@ class DDIEvidenceProvider:
             warnings.append(
                 "有未解差異。並列各研究的條件與結果，變因僅供查證，不代表已證實的原因。"
             )
+        if lead := data.get("formulation_lead"):
+            pid = lead["pmid"]
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title=f"鹽型待核的文獻線索 · PMID {pid}",
+                    uri=f"https://pubmed.ncbi.nlm.nih.gov/{pid}/",
+                    version=lead["abstract_sha256"],
+                )
+            )
+            warnings.append(
+                "研究未核實指定鹽型。僅供依 PMID 複查配方與給藥途徑，不能將研究結論套用至本次配對。"
+            )
+            if lead["source_disputed"]:
+                warnings.append("原研究的分組人數有未解差異，停止加權推算。")
+            if lead["add_on_only"]:
+                warnings.append("該研究僅比較加藥結果，不能判定交互作用。")
         if data["resolution"] == "unknown":
             warnings.append(UNKNOWN_WARNING)
         has_add_on = any(

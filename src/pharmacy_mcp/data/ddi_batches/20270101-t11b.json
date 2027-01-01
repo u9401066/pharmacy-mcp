@@ -1,0 +1,250 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t11b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t11-pil2": {
+      "query": "pilocarpine[ti] AND (miosis[tiab] OR tropicamide[tiab] OR instillation[tiab] OR antagonis*[tiab] OR pupil*[tiab]) AND (combined[tiab] OR reversal[tiab] OR interaction*[tiab] OR pretreat*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 60,
+      "pmids": [
+        "8524578",
+        "29677344",
+        "32074356",
+        "10216053",
+        "41061613",
+        "754381",
+        "17197083",
+        "350263",
+        "9248838",
+        "4675649",
+        "23313550",
+        "10859507",
+        "28893976",
+        "1913914",
+        "8109466",
+        "9493778",
+        "24250797",
+        "41400444",
+        "3706456",
+        "507163",
+        "3321877",
+        "43091510",
+        "7557512",
+        "569861",
+        "6219733",
+        "13959907"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "t11-tdd": {
+      "query": "trazodone[ti] AND (interaction*[ti] OR effect[ti] OR pharmacokinetic*[ti]) AND (ethanol[tiab] OR alcohol[tiab] OR concentration*[tiab] OR levels[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 60,
+      "pmids": [
+        "40360261",
+        "6380447",
+        "7272162",
+        "6626432",
+        "15740727",
+        "35848690",
+        "1438031",
+        "3725002",
+        "31262398",
+        "29061081",
+        "6487494",
+        "17438871",
+        "32488885",
+        "15180173",
+        "8282521",
+        "24291719",
+        "21710406",
+        "33040841",
+        "2072810",
+        "12142643",
+        "11452702",
+        "9315986",
+        "1037253",
+        "39587861",
+        "7465018",
+        "7861945"
+      ],
+      "total": 26,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7557512": {
+      "pmid": "7557512",
+      "title": "The additive miotic effects of dapiprazole and pilocarpine.",
+      "year": "1995",
+      "doi": "10.1007/BF00180951",
+      "abstract_sha256": "c64df60b9d51d4dcf66fd80aea0a8a2ef58203ef806f5c9281226e5144e07f8d"
+    },
+    "8109466": {
+      "pmid": "8109466",
+      "title": "[Interaction between a prostaglandin F2 alpha derivative, UF-021, and pilocarpine in ocular hypotensive therapy].",
+      "year": "1994",
+      "doi": null,
+      "abstract_sha256": "893fb55ef54d80e7bca55ea4bd9c5b19583fc2bf682f4ef5fce23b8e0c627948"
+    },
+    "40360261": {
+      "pmid": "40360261",
+      "title": "Effect of viloxazine and trazodone in obstructive sleep apnoea: a randomised, placebo-controlled, cross-over study.",
+      "year": "2025",
+      "doi": "10.1136/thorax-2024-222513",
+      "abstract_sha256": "92cf773fa2283b7b3159c3f6e557ab77feec38dc549575b14be23c0565e568f3",
+      "pmcid": "PMC12951733"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "dapiprazole",
+        "pilocarpine"
+      ],
+      "searches": [
+        "t11-pil2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "dapiprazole": "0.5%",
+              "pilocarpine": "2%"
+            },
+            "combination": "兩種滴眼液合用",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "7557512",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "time to miosis after tropicamide and phenylephrine mydriasis",
+          "direction": "decreased",
+          "observation": "合用後縮瞳顯著快於各自單用。研究提出虹膜擴張肌與括約肌兩處作用的假說。",
+          "pathways": [],
+          "measurements": {
+            "volunteers": 60.0,
+            "pilocarpine_pct": 2.0,
+            "dapiprazole_pct": 0.5,
+            "tropicamide_pct": 0.5,
+            "phenylephrine_pct": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "uf-021",
+        "pilocarpine"
+      ],
+      "searches": [
+        "t11-pil2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "uf-021": "0.12% 每日兩次",
+              "pilocarpine": "1% 每日四次"
+            },
+            "combination": "後兩週合用",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "8109466",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "intraocular pressure at individual time points and pooled across measurements",
+          "direction": "mixed",
+          "observation": "不同時點各自比較時，合用和單用未見顯著眼壓差異。合併所有測量值後有顯著差異，作者描述相加降壓。",
+          "pathways": [],
+          "measurements": {
+            "patients": 10.0,
+            "eyes": 20.0,
+            "monotherapy_weeks": 2.0,
+            "combination_weeks": 2.0,
+            "pilocarpine_pct": 1.0,
+            "uf021_pct": 0.12
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trazodone",
+        "viloxazine"
+      ],
+      "searches": [
+        "t11-tdd"
+      ],
+      "findings": [
+        {
+          "pmid": "40360261",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "total sleep time and wake after sleep onset with added trazodone",
+          "direction": "no_significant_change",
+          "observation": "相對單用 viloxazine，合用總睡眠時間差 22.3 分鐘（95% CI −1.4 至 46.0），入睡後清醒時間無顯著變化。",
+          "pathways": [],
+          "measurements": {
+            "analyzed": 24.0,
+            "trazodone_mg": 75.0,
+            "viloxazine_mg": 500.0,
+            "total_sleep_difference_min": 22.3,
+            "lower": -1.4,
+            "upper": 46.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "dapiprazole",
+        "pilocarpine"
+      ],
+      "pmid": "7557512",
+      "endpoint": "time to miosis after tropicamide and phenylephrine mydriasis",
+      "locator": "abstract",
+      "source_sha256": "c64df60b9d51d4dcf66fd80aea0a8a2ef58203ef806f5c9281226e5144e07f8d",
+      "index_drug": "pilocarpine",
+      "measured_entity": "physiologic_response",
+      "population": "60 位健康志願者各一眼，先用 tropicamide 和 phenylephrine 散瞳。",
+      "limits": "未核絕對時間、分組人數、隨機方式及鹽型。無法確立正式相加或協同。不能套用至口服錠。"
+    },
+    {
+      "pair": [
+        "pilocarpine",
+        "uf-021"
+      ],
+      "pmid": "8109466",
+      "endpoint": "intraocular pressure at individual time points and pooled across measurements",
+      "locator": "abstract",
+      "source_sha256": "893fb55ef54d80e7bca55ea4bd9c5b19583fc2bf682f4ef5fce23b8e0c627948",
+      "index_drug": "pilocarpine",
+      "measured_entity": "physiologic_response",
+      "population": "開角型青光眼或高眼壓。兩組各五人，先單用兩週再合用兩週。",
+      "limits": "眼數與重複量測不等於獨立樣本，未核群聚處理與順序效應。保留研究代號，不去推定商品及鹽型。"
+    },
+    {
+      "pair": [
+        "trazodone",
+        "viloxazine"
+      ],
+      "pmid": "40360261",
+      "endpoint": "total sleep time and wake after sleep onset with added trazodone",
+      "locator": "abstract",
+      "source_sha256": "92cf773fa2283b7b3159c3f6e557ab77feec38dc549575b14be23c0565e568f3",
+      "index_drug": "viloxazine",
+      "measured_entity": "physiologic_response",
+      "population": "阻塞性睡眠呼吸中止，交叉比較 viloxazine、合用及安慰劑。正文列隨機 25 人、至少完成一期 24 人。",
+      "limits": "無 trazodone 單用組，未核鹽型。總睡眠時間 P 值摘要 <.065、正文 =.065。對安慰劑的 AHI4 差值摘要為 10.5、正文為 10.4，不能當作加藥效應。"
+    }
+  ]
+}

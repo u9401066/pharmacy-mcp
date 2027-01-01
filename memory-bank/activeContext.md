@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t11b
+
+[五個鹽型待查](../docs/atc3.md#t11b)。下一批從 t11b 的 progress、triage、product、sweep、status、t11bresult 和 t11baudit 接續。證據下一版 2027.1.1.61，306/459 距 414 差 108。閱讀由 t10-screen 比較 t09b 與 t11b。先分出 cisatracurium besylate 和母名同現，勿當兩藥。
+
 ## 2027-01-01 t11
 
 [核對九個登錄號與 20 篇報告](../docs/atc3.md#t11)，保留 FIREFISH 延伸分母、ELEVATE-TN 比較組與 CLEAN 登錄類型不明。圖譜尚在 t09b，閱讀 t10-screen。接著查 t11 原始研究。

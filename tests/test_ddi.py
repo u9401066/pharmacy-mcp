@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t09b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t11b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1303 and result["counts"] == {"endpoint": 9, "signal": 61}
+    assert result["pairs"] == 1308 and result["counts"] == {"endpoint": 9, "signal": 62}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 61,
+        "search_history": 62,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -937,6 +937,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
             assert row["uncertainty"] == "unresolved"
     actions = {tuple(row["pair"]): row["actions"][0] for row in result["pending"]}
     assert ("nystatin", "warfarin") in actions
+    assert ("cisatracurium", "dexamethasone") in actions
     assert actions["conivaptan", "digoxin"]["nda"] == "NDA021697"
     assert "048" in actions["conivaptan", "digoxin"]["next_step"]
     assert "禁採" in actions["edoxaban", "itraconazole"]["stop"]
@@ -4968,3 +4969,44 @@ async def test_zinc_factorial_main_effects_are_not_an_interaction_estimate():
         == "add_on_only"
     )
     assert not lookup("zinc sulfate", partner="vitamin d3")["claims"]
+
+
+@pytest.mark.asyncio
+async def test_t11_unverified_salts_offer_reading_only_without_resolving_the_pair():
+    h = PharmacyHarness()
+    for salt, partner, pid in [
+        ("cisatracurium besylate", "nitrous oxide", "20718983"),
+        ("cisatracurium besylate", "dexamethasone", "28367286"),
+        ("pilocarpine hcl", "dapiprazole", "7557512"),
+        ("pilocarpine hcl", "uf-021", "8109466"),
+        ("trazodone hydrochloride", "viloxazine", "40360261"),
+    ]:
+        for left, right in [(salt, partner), (partner, salt)]:
+            reply = await h.query(
+                left, intent="interaction", context={"partner": right}
+            )
+            data = reply.data["provider_results"]["ddi-evidence"]
+            assert reply.status == "partial" and data["resolution"] == "unknown"
+            assert (
+                not data["claims"] and not data["research"] and "name_match" not in data
+            )
+            lead = data["formulation_lead"]
+            assert lead["requested"] == salt and lead["partner"] == partner
+            assert lead["pmid"] == pid and not lead["clinical_transfer"]
+            assert lead["source_disputed"] == (pid == "28367286")
+            assert lead["add_on_only"] == (pid == "40360261")
+            assert any(pid in source.title for source in reply.sources)
+            assert any("指定鹽型" in w for w in reply.warnings)
+    assert "formulation_lead" not in lookup("pilocarpine hcl", partner="fentanyl")
+    assert "formulation_lead" not in lookup("pilocarpine hcl", partner="phenylephrine")
+    assert "formulation_lead" not in lookup(
+        "pilocarpine sulfate", partner="dapiprazole"
+    )
+    assert "formulation_lead" not in lookup("pilocarpine hcl")
+    assert "formulation_lead" not in load_graph("20270101-t09b").lookup(
+        "pilocarpine hcl", DDIFilters(partner="dapiprazole"), 10
+    )
+    unresolved = lookup("cisatracurium", partner="dexamethasone")
+    assert unresolved["uncertainty"] == "unresolved"
+    assert "30/28/22" in unresolved["claims"][0]["signals"][0]["contexts"]["28367286"]
+    assert lookup("trazodone", partner="viloxazine")["resolution"] == "add_on_only"
