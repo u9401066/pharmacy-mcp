@@ -587,6 +587,92 @@ def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def study_access(cache: Path, receipts: Path, tag: str, notes: list[dict]) -> dict:
+    """Bind human review notes to accepted searches and local get_fulltext responses.
+
+    Only emit provenance. A successful response is not evidence of full text.
+    """
+    from datetime import UTC, datetime
+
+    def stamp(path: Path) -> str:
+        return datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat()
+
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,40}", tag) or not notes:
+        raise ValueError("Expected review tag and nonempty study notes")
+    raw = receipts.read_bytes()
+    by_pmid: dict[str, list[str]] = {}
+    for key, row in json.loads(raw).items():
+        if (
+            row["id"] != key
+            or not key.startswith(tag + "-")
+            or len(row["pmids"]) != len(set(row["pmids"]))
+        ):
+            raise ValueError("Mismatched study receipts")
+        for pid in row["pmids"]:
+            by_pmid.setdefault(pid, []).append(key)
+    studies: dict[str, dict] = {}
+    for note in notes:
+        required = {"pmid", "basis", "next_step"}
+        if set(note) not in (required, required | {"pmc"}) or any(
+            not isinstance(v, str) or not v.strip() for v in note.values()
+        ):
+            raise ValueError("Expected PMID, basis and next step with optional PMCID")
+        pid = note["pmid"]
+        if (
+            not re.fullmatch("[1-9][0-9]{0,11}", pid)
+            or pid not in by_pmid
+            or pid in studies
+        ):
+            raise ValueError("Invalid, duplicate or untraced PMID")
+        path = cache / f"{tag}-full-{pid}.json"
+        response = path.read_bytes()
+        data = json.loads(response)
+        ids = data.get("identifiers") or {}
+        if (
+            data.get("tool") != "get_fulltext"
+            or ids.get("pmid") != pid
+            or ids.get("requested") != {"kind": "pmid", "value": pid}
+        ):
+            raise ValueError("Mismatched get_fulltext response")
+        text = (data.get("content") or "").strip()
+        access = "unavailable"
+        if "not available for public api users" in text.casefold():
+            access = "notice"
+        elif text and data.get("fulltext_available") is True:
+            access = "preview"
+        record = {
+            "searches": by_pmid[pid],
+            "basis": note["basis"],
+            "next_step": note["next_step"],
+            "response_sha256": sha(response),
+            "observed": stamp(path),
+            "access": access,
+        }
+        if pmc := note.get("pmc"):
+            if not re.fullmatch("PMC[1-9][0-9]{0,11}", pmc) or ids.get("pmcid") != pmc:
+                raise ValueError("Mismatched PMCID")
+            xml_path = cache / f"{pmc}.xml"
+            xml = xml_path.read_bytes()
+            root = ET.fromstring(xml)
+            meta = root.findall("./front/article-meta/article-id")
+
+            def identifiers(kind, meta=meta):
+                return [a.text for a in meta if a.get("pub-id-type") == kind]
+
+            if (
+                root.tag != "article"
+                or identifiers("pmid") != [pid]
+                or identifiers("pmcid") != [pmc]
+                or not any(
+                    "".join(p.itertext()).strip() for p in root.findall("./body//p")
+                )
+            ):
+                raise ValueError("Unbound or empty article XML")
+            record.update(xml_sha256=sha(xml), pmc=pmc, xml_observed=stamp(xml_path))
+        studies[pid] = record
+    return {"scope": "review_only", "receipts_sha256": sha(raw), "studies": studies}
+
+
 def trial_visits(raw: bytes, nct: str, titles: list[str]) -> dict:
     """Keep visit-specific means or explicit missing endpoints. Never infer a comparison."""
     record = json.loads(raw)
@@ -1042,6 +1128,15 @@ def main() -> None:
     replay.add_argument("cache", type=Path)
     replay.add_argument("report", type=Path)
     replay.add_argument("receipts", type=Path)
+    access = sub.add_parser(
+        "study-access",
+        help="Index local PubMed Search MCP get_fulltext responses once per reviewed PMID",
+    )
+    access.add_argument("cache", type=Path)
+    access.add_argument("receipts", type=Path)
+    access.add_argument("notes", type=Path)
+    access.add_argument("output", type=Path)
+    access.add_argument("--tag", required=True)
     b = sub.add_parser("pack")
     b.add_argument("cache", type=Path)
     b.add_argument("review", type=Path)
@@ -1102,6 +1197,22 @@ def main() -> None:
             json.loads(args.receipts.read_bytes()),
         )
         print(json.dumps(summary))
+    elif args.command == "study-access":
+        report = study_access(
+            args.cache, args.receipts, args.tag, json.loads(args.notes.read_bytes())
+        )
+        write(args.output, report)
+        print(
+            json.dumps(
+                {
+                    "studies": len(report["studies"]),
+                    "responses": Counter(
+                        v["access"] for v in report["studies"].values()
+                    ),
+                    "xml": sum("xml_sha256" in v for v in report["studies"].values()),
+                }
+            )
+        )
     elif args.command == "trial-visits":
         write(
             args.output, trial_visits(args.capture.read_bytes(), args.nct, args.title)

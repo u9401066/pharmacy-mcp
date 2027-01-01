@@ -650,6 +650,24 @@ class DDIGraph:
             if self.statin_table:
                 c = self.statin_table.attach(c)
             findings = c.get("studies", [])
+            # Generated claims inherit pair order. When it disagrees with the
+            # indexed study drug, report the endpoint without guessing causal roles.
+            first = findings[0] if findings else {}
+            condition = first.get("study_condition")
+            if (
+                condition
+                and c.get("trace")
+                and not c.get("label")
+                and c.get("affected")
+                and c.get("endpoint") == first["endpoint"]
+                and c["affected"] != condition["index_drug"]
+            ):
+                c = {
+                    k: v
+                    for k, v in c.items()
+                    if k not in {"affected", "coadministered"}
+                }
+                c["role_scope"] = "endpoint_only"
             has_signal = c["id"] in self.cases
             levels = {self.reports["research"][s["pmid"]]["checked"] for s in findings}
             page["claims"][n] = {

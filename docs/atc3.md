@@ -1547,3 +1547,36 @@ python scripts/atc3_product_evidence.py study-delta --batch s42b
 python scripts/atc3_product_evidence.py lookup-many BC20230343 AC49670343 BC04405421
 python scripts/atc3_product_evidence.py study-delta --batch s43b
 ```
+
+<a id="s44-access"></a>
+
+## s44 研究收件、查詢方向與停止條件
+
+用 `query_pharmacy` 查 `{"intent":"interaction","query":"griseofulvin","context":{"partner":"liraglutide"}}`。研究觀察的是 griseofulvin 的峰濃度。當自動建立的藥對順序與研究索引藥不一致時，`role_scope=endpoint_only` 取代依順序指定的 `affected`、`coadministered`。查 `studies[].study_condition` 取得研究對象與測量種類。反向查、PMID 查與原查詢一致。s43b 有 37 筆這類紀錄，原始配對與研究內容未變。生理指標改變不能推定某藥改變另一藥的血中濃度。
+
+[40 份檢索收據](architecture/atc3/s44-receipts.json)有 577 筆命中，依 PMID 去重後 515 篇，[兩篇先前已入圖](architecture/atc3/s44-intake.json)。[17 篇核讀紀錄](architecture/atc3/s44-access.json)中，九篇只有權限提示，七篇未取得內文，一篇有預覽。這一階段不增加達標席次。
+
+- [PMID 17921613](https://pubmed.ncbi.nlm.nih.gov/17921613/) 人體手部皮膚與離體大鼠數值分開。台灣 [adapalene 第 7 節](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046314號)列早晚分用，無法直接對照五分鐘預處理。核對單一試驗、合併分析和青少年次群重疊後再計數。
+- [Acitretin 第 4、7 節](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022118號)列 methotrexate 禁忌。小型研究未見顯著肝功能變化，無法排除風險。應追查實際暴露、肝纖維化指標與追蹤期間。
+- [高齡男性](https://pubmed.ncbi.nlm.nih.gov/11907490/)與[兒童四週](https://pubmed.ncbi.nlm.nih.gov/16408225/)、[三至六個月](https://pubmed.ncbi.nlm.nih.gov/18840375/)的咖啡因代謝比結果不同。未核實生長激素製劑，不指定 somatropin。另有融合蛋白體外試驗，不替代人體比較。
+
+### 重播批次核讀
+
+先以 `replay-intake` 核實查詢收據，再以 `study-access` 對應人工核讀結果。以下使用本機取得的 PubMed Search MCP 回應。每篇只需一筆筆記，格式為 JSON 陣列，每筆必填字串 `pmid`、`basis`、`next_step`。另有完整 XML 時加上 `pmc`。重播已發布批次時可從收件紀錄取回筆記。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+out=$(mktemp -d)
+python scripts/ddi_update.py replay-intake "$c/hits" "$d/s44-intake.json" "$d/s44-receipts.json"
+python - "$d/s44-access.json" "$out/notes.json" <<'PY'
+import json, sys
+studies = json.load(open(sys.argv[1]))["studies"]
+notes = [dict(pmid=p, **{k:r[k] for k in ("basis","next_step","pmc") if k in r}) for p,r in studies.items()]
+with open(sys.argv[2], "x") as f:
+    json.dump(notes, f)
+PY
+python scripts/ddi_update.py study-access "$c/review" "$d/s44-receipts.json" "$out/notes.json" "$out/access.json" --tag s44
+```
+
+每個 `s44-full-<PMID>.json` 須與請求和回應的編號相同。即使 API 回報成功，僅有權限通知仍標為 `notice`。未取得內容為 `unavailable`，可讀內容只記 `preview`。另行指定的 `PMC<數字>.xml` 須核對 PMCID、PMID 與非空內文。重複 PMID、未命中或來源不符均停止。僅輸出研究核讀資料和雜湊。時間欄位取本機檔案修改時間，複製時可能改變，重播以來源雜湊比對。收件成功不代表原文支持判斷。

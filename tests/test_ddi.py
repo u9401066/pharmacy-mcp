@@ -3334,3 +3334,28 @@ async def test_s43_ingredient_only_names_and_distinct_arms():
     graph = load_graph.__wrapped__("20270101-s43b")
     graph.reports["research"]["10672874"]["abstract_sha256"] = "0" * 64
     assert graph.reviewed_name("oxybuprocaine") is None
+
+
+@pytest.mark.asyncio
+async def test_pair_order_does_not_override_the_study_endpoint():
+    h = PharmacyHarness()
+    for name, partner, pid, drug in [
+        ("calcipotriol", "hydrocortisone", "20732849", "calcipotriol"),
+        ("hydrocortisone", "calcipotriol", "20732849", "calcipotriol"),
+        ("liraglutide", "griseofulvin", "26426736", "griseofulvin"),
+        ("riluzole", "fluvoxamine", "29045303", "riluzole"),
+        ("ranibizumab", "acetazolamide", "25081290", "ranibizumab"),
+    ]:
+        r = await h.query(name, intent="interaction", context={"partner": partner})
+        page = r.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["role_scope"] == "endpoint_only"
+        assert not {"affected", "coadministered"}.intersection(claim)
+        assert claim["studies"][0]["study_condition"]["index_drug"] == drug
+        assert any("方向僅指研究終點" in w for w in r.warnings)
+        assert lookup(pid, system="pmid")["claims"][0]["role_scope"] == "endpoint_only"
+    original = next(c for c in load_graph().reports["claims"] if c["id"] == claim["id"])
+    assert original["affected"] == "acetazolamide"
+    exact = lookup("phenylephrine", partner="benoxinate")["claims"][0]
+    assert exact["affected"] == "phenylephrine" and "role_scope" not in exact
+    assert lookup("adapalene", partner="lymecycline")["claims"][0]["joint_response"]

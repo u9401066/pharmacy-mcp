@@ -550,6 +550,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         warnings.append(
             "微粒化與非微粒化 glyburide 為不同試驗。請按 formulation_arms 各自的劑型、分母與對照引用。不可套用另一製劑的倍數或推論替代性。"
         )
+    if any(c.get("role_scope") == "endpoint_only" for c in page["claims"]):
+        warnings.append(
+            "藥對排列與研究索引藥不一致，方向僅指研究終點。請查 study_condition，不推定哪一種藥影響另一種。"
+        )
     if not arms:
         return warnings
     warnings.append(

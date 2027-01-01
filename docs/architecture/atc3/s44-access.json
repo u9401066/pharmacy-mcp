@@ -1,0 +1,189 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "7281854057f4b4c6e2ed92eb931ce7ee2ebff81d8a1fbbe594cdcc341bd01505",
+  "studies": {
+    "17921613": {
+      "searches": [
+        "s44-ada-synergy",
+        "s44-clinda-abs",
+        "s44-clinda-ada"
+      ],
+      "basis": "五分鐘預處理後人體手部皮膚 clindamycin phosphate 為 19%。離體大鼠的 15.5% 及活性皮層 9.4% 不可套用人體。",
+      "next_step": "追人體各時點及分母，不解讀為全身吸收率或臨床療效。",
+      "response_sha256": "7be2c9f2189e454df81d02767278b29485cdfb8a21fbb783ab09bdc41fd174e6",
+      "observed": "2027-01-01T05:13:01.342411+00:00",
+      "access": "notice"
+    },
+    "19466959": {
+      "searches": [
+        "s44-ada-synergy",
+        "s44-ada-skin"
+      ],
+      "basis": "1,670 人四組隨機比較，固定複方在第一週已比單方有較大病灶變化。短暫不良事件增加，主要是乾燥。",
+      "next_step": "核對兩個單方、載體與複方各臂原值。追加成比較尺度。",
+      "response_sha256": "71855397402a2f5e4918ed4aa9f1950d292342873a79dc6fcc64f586e6ef2fb7",
+      "observed": "2027-01-01T05:13:07.386539+00:00",
+      "access": "notice"
+    },
+    "20666678": {
+      "searches": [
+        "s44-ada-synergy"
+      ],
+      "basis": "三個試驗的合併分析以扣除載體後兩單方效益和比較，第一週總病灶減少效益有 48.7% 歸於作者定義的協同。",
+      "next_step": "分母為複方相對載體的效益。追三個來源試驗，不當作獨立新增試驗。",
+      "response_sha256": "de5abe83741601623ec47dc6f7f422e1a8c0073763d0c0121319afba638c46f6",
+      "observed": "2027-01-01T05:13:25.569256+00:00",
+      "access": "notice"
+    },
+    "21061762": {
+      "searches": [
+        "s44-ada-synergy"
+      ],
+      "basis": "三項試驗的 2,453 名青少年次群分析，第十二週複方成功率 30.9%。",
+      "next_step": "待核與 PMID 20666678 及 19466959 的重疊，不相加。",
+      "response_sha256": "9c046539c1d261b075de4ab9fffd38ec42041f653299cabd7039624cc6e141d1",
+      "observed": "2027-01-01T05:13:27.008524+00:00",
+      "access": "unavailable"
+    },
+    "22007904": {
+      "searches": [
+        "s44-ada-nad"
+      ],
+      "basis": "已收錄 50 人八週加藥療效，另報第一週紅斑變化。",
+      "next_step": "與 PMID 23724808 乾燥終點及時點分列。",
+      "response_sha256": "5c2ff1e43ad08aa5b6844edf37a91ebaa98b774382afc5db674c928f6943a354",
+      "observed": "2027-01-01T05:16:14.987584+00:00",
+      "access": "unavailable"
+    },
+    "23724808": {
+      "searches": [
+        "s44-ada-synergy",
+        "s44-ada-irrit",
+        "s44-ada-nad"
+      ],
+      "basis": "184 人隨機試驗。併用 nadifloxacin 乳膏組 84 人，單用 adapalene 組 100 人。第 2、4 週乾燥在單用組較常見（p=0.04652）。",
+      "next_step": "追各時點分子及乳膏基劑對照。不得從病灶改善推論藥物協同。",
+      "response_sha256": "92128ae26747bf0cf798e3e4f4c03bc135f5e570dfb0911c9e5ad6ab7832c4aa",
+      "observed": "2027-01-01T05:13:21.358121+00:00",
+      "access": "unavailable"
+    },
+    "23839180": {
+      "searches": [
+        "s44-ada-irrit",
+        "s44-ada-irrit2",
+        "s44-clinda-tr"
+      ],
+      "basis": "不同複方與未塗側比較，成分與濃度不一。",
+      "next_step": "不分離個別成分效果。另尋同濃度控制組。",
+      "response_sha256": "7d6481d430a6110d750f9d8ddcc70a600eaa46c5688f6b9df9e18528da8f0574",
+      "observed": "2027-01-01T05:13:54.838185+00:00",
+      "access": "unavailable"
+    },
+    "9872337": {
+      "searches": [
+        "s44-clinda-abs",
+        "s44-clinda-tr"
+      ],
+      "basis": "clindamycin phosphate 合併 tretinoin 的凝膠與單方乳液，12 小時尿排泄相近。鹽酸鹽另列。",
+      "next_step": "基劑與劑型不同，不能單獨歸因 tretinoin。",
+      "response_sha256": "604798191d308d0bc62e1b0840b648e45994e845d6caff799f9aef469f54aaae",
+      "observed": "2027-01-01T05:15:31.955962+00:00",
+      "access": "unavailable"
+    },
+    "8615057": {
+      "searches": [
+        "s44-acit-lipid"
+      ],
+      "basis": "22 名 acitretin 使用者中 14 人進入 gemfibrozil 安慰劑交叉試驗。八週後三酸甘油酯下降，LDL/HDL 比值無顯著變化。",
+      "next_step": "追交叉次序與各期變化量。不能推論 acitretin 清除率。",
+      "response_sha256": "faf4d2339707ab52a29d83588773619cae224fed1327d39379c53d7f8abb59a6",
+      "observed": "2027-01-01T05:13:47.292489+00:00",
+      "access": "unavailable"
+    },
+    "11122016": {
+      "searches": [
+        "s44-acit-eth",
+        "s44-acit-contr"
+      ],
+      "basis": "86 名門診病人的酒精攝取問卷及谷濃度觀察。未飲酒、每週至多 200 克及超過 200 克組分別有 0/20、14/50、16/16 可測 etretinate。",
+      "next_step": "非隨機試驗。追健康受試者單劑量資料，不推定安全界值。",
+      "response_sha256": "28dc6bb03156fe85e7811e4edb1f977488bd6fdeb237ef31010590d4153eaaa7",
+      "observed": "2027-01-01T05:15:34.878639+00:00",
+      "access": "notice"
+    },
+    "28414177": {
+      "searches": [
+        "s44-acit-pre",
+        "s44-acit-pk",
+        "s44-acit-mtx"
+      ],
+      "basis": "39 名患者分組另含動物及細胞實驗。摘要未報告顯著肝功能變化。",
+      "next_step": "追人體分組分母及原表。台灣仿單列 methotrexate 禁忌，小樣本不得用於解除警示。",
+      "response_sha256": "b6f98ecb8477c8db7bdccb64c3b10c0fb384224f39bd4e6c5a584d6c2dbc635e",
+      "observed": "2027-01-01T05:14:20.576061+00:00",
+      "access": "unavailable"
+    },
+    "18273721": {
+      "searches": [
+        "s44-acit-mtx"
+      ],
+      "basis": "18 名患者回溯合用紀錄，無同期對照。",
+      "next_step": "作者意見與仿單限制分列，不採作安全證明。",
+      "response_sha256": "da465d5ce75cd34719456277987586b7327ebee7f4cc997ce6a66e9389cb7a8e",
+      "observed": "2027-01-01T05:15:40.720660+00:00",
+      "access": "notice"
+    },
+    "11907490": {
+      "searches": [
+        "s44-som-pk",
+        "s44-som-probe",
+        "s44-som-cort"
+      ],
+      "basis": "30 名健康高齡男性，12 週重組人類生長激素對安慰劑。咖啡因代謝比和 mephenytoin S/R 比升高。sparteine 比值和 antipyrine 清除率未達顯著差異。",
+      "next_step": "補核實際製劑及原表，兒童與高齡者反應不同，先不指定 somatropin。",
+      "response_sha256": "12adb1937b66f7d33088435f026b97225f7c4695c1c3b74da6d5f60701c5d4f6",
+      "observed": "2027-01-01T05:12:55.778316+00:00",
+      "access": "notice"
+    },
+    "16408225": {
+      "searches": [
+        "s44-som-probe"
+      ],
+      "basis": "31 名生長激素缺乏兒童四週替代治療。咖啡因 CYP1A2 指標中位數由 5.17 至 4.57，未達顯著。",
+      "next_step": "核對製劑、族群、療程及比值定義，不合併 PMID 11907490。",
+      "response_sha256": "5038298b2131aeb647dddefd4eb868a0ffd80810bbba7238b62cb7bc9cbcfc09",
+      "observed": "2027-01-01T05:15:20.343055+00:00",
+      "access": "notice"
+    },
+    "18840375": {
+      "searches": [
+        "s44-som-probe"
+      ],
+      "basis": "兒童 14 人完成，排除 2 人。三與六個月咖啡因及 dextromethorphan 比值未見顯著變化。",
+      "next_step": "追製劑、分析集、飲料探針含量與 CYP2D6 基因型。",
+      "response_sha256": "cc05a903b909ab279ee689bf164f7636f95d2d7c9fa55b530ae15d98ca5a3199",
+      "observed": "2027-01-01T05:15:25.802421+00:00",
+      "access": "notice"
+    },
+    "29721322": {
+      "searches": [
+        "s44-som-probe"
+      ],
+      "basis": "PMC5911691 預覽描述白蛋白融合生長激素 TV-1106 與重組人類生長激素體外比較。",
+      "next_step": "不能從體外資料確認 PMID 11907490 所用製劑或人體代謝。",
+      "response_sha256": "56d5a0b93aaf98fca6457909f56f3ea606486394065e3d868919207915cd744f",
+      "observed": "2027-01-01T05:16:18.235023+00:00",
+      "access": "preview"
+    },
+    "20962655": {
+      "searches": [
+        "s44-t-acid-agg"
+      ],
+      "basis": "40 人觀察研究比較術前停用及持續 aspirin 和 clopidogrel 兩組，tranexamic acid 前後的血小板聚集變化因刺激物而異。",
+      "next_step": "保留雙重療法背景，不能拆分成兩個獨立夥伴或當作臨床止血證據。",
+      "response_sha256": "ff7ce5e47654e1f8194b5f62e2189b96f762e870feb866d1a9c3c9218cd254ba",
+      "observed": "2027-01-01T05:13:49.072489+00:00",
+      "access": "notice"
+    }
+  }
+}
