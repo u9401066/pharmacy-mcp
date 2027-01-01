@@ -1,0 +1,119 @@
+{
+  "scope": "context_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "source_sha256": "fe029828fd4c0b9d6c73b3c7cd82a9d9cc8a82674d95c4abddbe26e1f33e0a85",
+  "records": {
+    "B01A-1": {
+      "methotrexate": {
+        "code": "AC373441G0",
+        "section4_sha256": "cddf1eb945da6a4ac04910d0fe6920a1c1af3fbd76ef443e146ee4eb5f3cafde",
+        "kind": "dose_condition",
+        "basis": "第 4.5 節限定 methotrexate 每週 15 mg 以上（含），列血液毒性及清除與蛋白結合機制。",
+        "next_step": "查每週總劑量和時程，不推定較低劑量安全。"
+      }
+    },
+    "C01E-1": {
+      "warfarin": {
+        "code": "AC40042100",
+        "section4_sha256": "5d3eacd1e858a603253ae3e20f4e774ffbd0e7b6dd4c9a038f7bfd58b88d70c5",
+        "kind": "named_restriction",
+        "basis": "第 4 節列服用 warfarin 者不宜使用，第 7 節無資訊。",
+        "next_step": "保留已核產品停止條件和病例與試驗差異。"
+      }
+    },
+    "C02K-1": {
+      "sildenafil": {
+        "code": "BB26414100",
+        "section4_sha256": "4ec74d2c7778593348c0c7569fa1b3848ba3332ac95a1b6e68029199c691ed0f",
+        "kind": "named_restriction",
+        "basis": "第 4 節列 sildenafil 為不得同用的 PDE-5 抑制劑例子。",
+        "next_step": "核當期品項版本和給藥時間，不自動擴及未列成分。"
+      }
+    },
+    "C04A-1": {
+      "theophylline": {
+        "code": "AC414881G0",
+        "section4_sha256": "93e2613388efba43ed47ac79c38e27967998372fb956ea0b069e29a4bcf4aaeb",
+        "kind": "allergy_history",
+        "basis": "第 4 節所列的是對 methylxanthines 過敏，theophylline 為例。",
+        "next_step": "核過敏史，不以詞彙命中建立一律禁止合用的結論。"
+      }
+    },
+    "C08C-2": {
+      "rifampin": {
+        "code": "AC57219100",
+        "section4_sha256": "22931e57a49fe1ebfa7bd7bc6ef8002ec7add4c428707937ed30400664b4e8ec",
+        "kind": "named_restriction",
+        "basis": "第 4 節以 rifampicin 拼法列不可併用，提示酵素誘導可能使 nifedipine 血中濃度不足。",
+        "next_step": "核持續性製劑及交互作用起迄，保留原拼法。"
+      }
+    },
+    "C09C-1": {
+      "aliskiren": {
+        "code": "BC23374100",
+        "section4_sha256": "d32a92ecc82acfc56cd9d50e22a3d76c67eb5a99cd6fcdb0e67c448c0994d6ce",
+        "kind": "population_condition",
+        "basis": "第 4 節列糖尿病或腎功能不全（GFR <60 mL/min/1.73 m²）族群。",
+        "next_step": "核族群、腎功能指標與測量單位，勿改作 CrCl。"
+      }
+    },
+    "J01F-2": {
+      "colchicine": {
+        "code": "AC44366100",
+        "section4_sha256": "e999acb484ec05f9baa571a3e2592c1a09958a4f64713780a78d45ba0137934c",
+        "kind": "named_restriction",
+        "basis": "第 4.8 節明列不應併用。",
+        "next_step": "核個別劑型、族群與有效版本，不移用其他強效抑制劑的劑量。"
+      },
+      "midazolam": {
+        "code": "AC44366100",
+        "section4_sha256": "e999acb484ec05f9baa571a3e2592c1a09958a4f64713780a78d45ba0137934c",
+        "kind": "section_difference",
+        "basis": "第 4.4 節禁止併用，未區分途徑。第 7 節另述靜脈給藥需監測及可能調量，並提及口腔黏膜。",
+        "next_step": "保留兩節差異，不以監測條件解除第 4 節禁忌。追核准版次、途徑及勘誤。"
+      },
+      "simvastatin": {
+        "code": "AC44366100",
+        "section4_sha256": "e999acb484ec05f9baa571a3e2592c1a09958a4f64713780a78d45ba0137934c",
+        "kind": "named_restriction",
+        "basis": "第 4.7 節明列不應合用，保留肌肉病變與橫紋肌溶解風險。",
+        "next_step": "核對 CYP3A4 相關原始研究及品項，勿推及所有 statin。"
+      }
+    },
+    "J02A-1": {
+      "simvastatin": {
+        "code": "AB46283100",
+        "section4_sha256": "91bbbd78172b2d80eaee687fd3d6a20ebeab2372c8134ca781559dd876dda39a",
+        "kind": "named_restriction",
+        "basis": "第 4 節列為禁止同用的 CYP3A4 代謝 HMG-CoA 還原酶抑制劑。",
+        "next_step": "核實膠囊品項和時程，勿自動換算其他劑型。"
+      },
+      "triazolam": {
+        "code": "AB46283100",
+        "section4_sha256": "91bbbd78172b2d80eaee687fd3d6a20ebeab2372c8134ca781559dd876dda39a",
+        "kind": "named_restriction",
+        "basis": "第 4 節列 triazolam 及口服 midazolam，兩個名稱需分列。",
+        "next_step": "核實原段落及途徑，不把 midazolam 的口服限定移用給 triazolam。"
+      }
+    },
+    "M01A-2": {
+      "aspirin": {
+        "code": "AC30466100",
+        "section4_sha256": "fbc13b809e4d4c03170f5b68f2c722ab8bcfa9c701e5e8365e9ba8dc060ccd26",
+        "kind": "allergy_history",
+        "basis": "第 4 節列使用 aspirin 或其他 NSAID 後出現氣喘、蕁麻疹或過敏反應病史。",
+        "next_step": "核反應史，與其他章節的併用風險分開評估。"
+      }
+    },
+    "M01A-3": {
+      "aspirin": {
+        "code": "BC23177100",
+        "section4_sha256": "51e250fa62bd058a48e27265843984c7b08814870f24771a6a470b924823a50d",
+        "kind": "allergy_history",
+        "basis": "第 4 節列使用 aspirin 或其他 NSAID 後出現氣喘、蕁麻疹或過敏反應病史。",
+        "next_step": "核反應史，與其他章節的併用風險分開評估。"
+      }
+    }
+  }
+}

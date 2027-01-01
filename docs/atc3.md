@@ -3137,3 +3137,21 @@ python scripts/atc3_warning_sections.py .cache/atc3/pklabels "$d/t07-warning-pla
 python scripts/atc3_product_evidence.py lookup AC40042100
 python scripts/atc3_product_evidence.py study-delta --batch t07b
 ```
+
+## t08
+
+[第 4 節盤點](architecture/atc3/t08-section4.json)以 t07b 的 306 個達三位夥伴席次為範圍，搜尋各席已收及待釐清的夥伴。232 席用原收件，56 席按最後一次待重取紀錄、來源及藥證比對重取檔，18 席無收件。308 份檔案中 64 份其他格式待查。244 份可核禁忌標題、原檔雜湊、藥證及第 7 節雜湊，234 份未命中夥伴名稱，10 份命中 13 筆。搜尋可能漏掉類別、別名或不同語言，無命中不表示可併用。A16A-1 的 VC00006100 原逾時仍留存，重取後第 7 節為未知，第 4 節未命中 CoQ10，無從核實試驗製劑對應性。
+
+[逐筆核對](architecture/atc3/t08-section4-review.json)含七筆具名限制、三筆過敏史，及下列三種必須保留條件的案例。
+
+- AC373441G0 的 aspirin 與 methotrexate 限每週至少 15 mg 的 methotrexate，不能去掉週劑量。
+- BC23374100 的 valsartan 與 aliskiren 限糖尿病或 GFR 低於 60 mL/min/1.73 m²。不可換成 CrCl。
+- AC44366100 的 clarithromycin 與 midazolam，第 4.4 節禁止合用且未分途徑，第 7 節另述靜脈給藥監測。保留差異，查版本與途徑前不做放行判斷。
+
+三筆夥伴名只在第 4 節命中。其中 AC40042100 的 warfarin 已有產品警示。AC30466100 的 aspirin 和 AC414881G0 的 theophylline 都是過敏史。收錄檔只存指標、摘要判讀及下一步，這批沒有新增執行期規則。以下需有對應的本機收件及未使用的輸出路徑。
+
+```sh
+PYTHONPATH=src python scripts/atc3_contraindications.py t07b .cache/atc3/pklabels .cache/atc3/s76tw .cache/atc3/t08-replay.json
+```
+
+[沿用清單](architecture/atc3/t08-carry.json)比較 t05b 至 t07b，移出八筆，另有[三筆新線索](architecture/atc3/t08-assays.json)。[判讀](architecture/atc3/t08-notes.json)保留 PMID 20655118 水環境、2592737 甲狀腺功能、2732119 離體比較的排除依據。[閱讀佇列](architecture/atc3/t08-screen.json)追蹤 11 個僅差一位的名稱及 14 篇文章，12 篇已讀，15481 暫緩，30809820 缺摘要。無新增可計分藥對，維持 306/459。

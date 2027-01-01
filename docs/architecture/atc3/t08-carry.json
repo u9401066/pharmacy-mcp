@@ -1,0 +1,35 @@
+{
+  "scope": "carry_candidates_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t07b",
+  "verify_notes": {
+    "17184455": "NEOMYCIN (SULFATE)",
+    "17691589": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+    "1855277": "CHLORAMBUCIL",
+    "1977931": "TRAZODONE HYDROCHLORIDE",
+    "26706627": "PILOCARPINE HCL",
+    "35797300": "PERMETHRIN",
+    "40818473": "RISDIPLAM",
+    "7901438": "DANTROLENE"
+  },
+  "revisit_targets": [
+    "FUSIDIC ACID",
+    "NICERGOLINE",
+    "NOSCAPINE"
+  ],
+  "changed_pmids": [
+    "19281730",
+    "20655118",
+    "2592737",
+    "2732119",
+    "34314511",
+    "42278649"
+  ],
+  "inputs": {
+    "t06-screen.json": "7a3402f88a874ddeda46118e3c543a82105b6ca070962fe2d9ddf5707c43c7cd",
+    "reading-changes-t07b.json": "5a251df3ec5ade3fa4e16f2c4f5b013be6a75e900553ad65111e5d4285cbbf46",
+    "triage-114-t07b.json": "fb0f4d08a6e29a48d486f278cd3e0e94b5471e06cf8d2ccdea6b53f9e9109d35",
+    "t08-follow-preflight.json": "0272aabd4d7cceed3b4e561e205fc1c04373239714301e763b57b975ee15ab22"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t07b",
+  "sweep_sha256": "e4c4deae3f5951fa5af32c92c3afa89cfa7f7343e1708c3b1b7df65e44de875b",
+  "delta_sha256": "5a251df3ec5ade3fa4e16f2c4f5b013be6a75e900553ad65111e5d4285cbbf46",
+  "counts": {
+    "reports": 3,
+    "pairs": 3,
+    "missing_abstract": 0,
+    "assay_reports": 0
+  },
+  "records": {
+    "20655118": {
+      "searches": [
+        "t07-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9ef4fd83aca2ae66fbe51ddebdaddddfb7d3b1fe1cbf6b453152bf51cb221001",
+        "abstract_sha256": "8981c1d8747cd1da65f0fbe58548a8ad64edd9b17ba9b2dd57eb220d1ec031c8"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2592737": {
+      "searches": [
+        "t07-cofour-r",
+        "t07-corev"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "coenzyme q10",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "93ffa999fa86f08f13296e6b4ff02f06d115106764b6a272f1a8ded2711a87cc",
+        "abstract_sha256": "f199a1b7126b2612b4ce012595705073992a24e98fc83587eff3700e248aa11f"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2732119": {
+      "searches": [
+        "t07-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c6becf4e10feb1f230ec15e27f1f993589ec64b96ecb7fd24336b3f6fd5c8bfb",
+        "abstract_sha256": "7cb4ca50f98dde25f269ac35f1415ef97bfcac3b1da9e6676e6047f3467dee63"
+      },
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "1bda3d3b8eb797686c1e29462479d7dad84cbefedac868dff918eec2ff4427b3",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "2723aafe6b7a3700ddec5d30584d8cedf7002df41efe9551da6de01c682b0404",
+    "progress_sha256": [
+      "d0bcb22e48a8303559d0c8ba69aad83da86c7f042a9ad480a8b1f766455fd923",
+      "cd32757afdc8607eee6320bb2e66d00b693724ba7bb2085ede50f4723f987098"
+    ],
+    "new_terms": [],
+    "records": {}
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "other_leads": [
+      {
+        "pmid": "20655118",
+        "name": "FUSIDIC ACID",
+        "partner": "chloramphenicol",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2592737",
+        "name": "THYROID",
+        "partner": "coenzyme q10",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2732119",
+        "name": "FUSIDIC ACID",
+        "partner": "ciprofloxacin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

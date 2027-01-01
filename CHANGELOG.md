@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Replay section 4 against current partners](docs/atc3.md#t08) using original and recovered receipts. Keep all 13 reviews separate from evidence counts. Screen three new literature leads with no new qualifying pairs.
+
 - [Show the warfarin contraindication for AC40042100](docs/atc3.md#t07b) even though section 7 has no information. Count two CoQ10 and L-carnitine trials as one partner. Evidence 2027.1.1.58 reaches 306/459 slots.
 
 - [Split potential self-pairs from other reading leads](docs/atc3.md#t06) using verified registry matches. Preserve all 15 directions and flag both formulation comparisons.
