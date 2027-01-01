@@ -1,0 +1,93 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s54-mph-cbd": "92f307596be84648173ab54c9b249fe3ce43936ac02610e0dbc4f2d815bf6787",
+    "s54-mph-eth": "228bd77da6c02ba9989676a98361e9e812c608f633d093a73b3af01730f28192",
+    "s54-mph-q": "ac24d6d349b4e630d95ec5ade225b71bc125c5f2d555529897d6006079702dd5",
+    "s54-mph-ld": "00063af0640c6a82c84f5bf7a99ddd5811f2bbacda174a6bb7499540939025ec",
+    "s54-mph-coca": "663eec2ab4a84ea1db7e141bec7e0fdcaf8964ac522b613e814d5a50c9a57d34",
+    "s54-mph-cit": "5b060a607a209bfff2d2771048f2fdf9eed893e7921edeed145d9e021d1134ec",
+    "s54-mph-ris": "7bd69dacb0b5c9806d3271c2929278808306de4ac5d01377507d208463673894",
+    "s54-mph-rit": "0a4fcad02f6b57b2c2c208806ba5932c8ad4e031f07d779b71bcadbd800263aa",
+    "s54-rab-typh": "c6501a9f872c02a1d21ce654ad1b7b27a1522110c54b98d0c4fd8e7fe0ea4e4a",
+    "s54-rab-cov": "3b45e6adce01add53708537c0c777c759135d0bccebf3ee20571103180819e39",
+    "s54-rab-ig": "5f25c3b262902e979b03acee60570e84c157ea134e3f6d888791008282b99a1d",
+    "s54-rab-mab": "0c084e1c799aa83f82d087933cf04ec7b1d807eaaf0db50a0261757a55c96e77",
+    "s54-neo-gut": "3494ba51859f659538b2e48f336ccd49e5c7bef8505cbec6b5b23d406eda1296",
+    "s54-neo-blo": "d41ed44538b2eee251ac0e436e119aaf0874a691216a692093404455ede01790",
+    "s54-neo-com2": "bd09421d2459cf5d431685753dc74cd9e1bec5c6d41249884f9c99045bddcaaa",
+    "s54-mph-mdma3": "57b3309219487ad614f6b3d69bd4e62b9923b81d5196b79a7bd20e4d7962b981"
+  },
+  "excluded": {
+    "s54-mph-mdma": {
+      "id": "s54-mph-mdma",
+      "q": "(methylphenidate[tiab]) AND (MDMA[tiab] OR methylenedioxymethamphetamine[tiab] OR ecstasy[tiab]) AND (co-administration[tiab] OR combination[tiab] OR pharmacodynamic[tiab] OR pharmacokinetics[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "incomplete_page",
+      "sha256": "ed31e8ee3f7cdcc577d8009220e9588714575fd3922ca22e0dfed30e1ada92ff",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 7,
+      "total": 8,
+      "replacement": "s54-mph-mdma3"
+    },
+    "s54-neo-com": {
+      "id": "s54-neo-com",
+      "q": "(neomycin-sulfate[tiab] OR neomycin-sulphate[tiab]) AND (bacitracin[tiab] OR corticosteroid[tiab] OR dexamethasone[tiab] OR polymyxin[tiab]) AND (each-component[tiab] OR components-alone[tiab] OR combination[tiab] OR individual-components[tiab] OR alone[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "query_warning",
+      "sha256": "0ec2ac1ee3551757ff6e5bf2ad38b24699693b4069ca36476c47009b8075519d",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'components-alone'; that clause matched nothing."
+      ],
+      "returned": 24,
+      "total": 24,
+      "replacement": "s54-neo-com2"
+    },
+    "s54-mph-mdma2": {
+      "id": "s54-mph-mdma2",
+      "q": "(methylphenidate[tiab]) AND (MDMA[tiab] OR methylenedioxymethamphetamine[tiab]) AND (co-administration[tiab] OR pharmacokinetics[tiab] OR effects[tiab] OR healthy[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 30,
+      "reason": "incomplete_page",
+      "sha256": "82fba3164785639f8a224ce906a70012d8247b6610253c208ae430d4445191fc",
+      "observed": "2027-01-01",
+      "warnings": [],
+      "returned": 29,
+      "total": 47
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s53b",
+    "snapshot": "8875b8c265b5393c7ec9cd51cde32d1d8376dc4fe1856dcd35b330155135ea61",
+    "matches": {
+      "23519656": {
+        "abstract_sha256": "944ac0bae847b447fd7ed829ca1245fb501636b010420b493f05219ddd2015c3",
+        "arms": [
+          {
+            "pair": [
+              "guanfacine",
+              "methylphenidate hcl"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "single-dose extended release d-methylphenidate exposure",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s54-mph-rit": {
+            "abstract_sha256": "944ac0bae847b447fd7ed829ca1245fb501636b010420b493f05219ddd2015c3",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

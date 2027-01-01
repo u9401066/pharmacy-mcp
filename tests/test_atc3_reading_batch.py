@@ -168,7 +168,7 @@ def test_s52_links_only_versions_checked_in_both_batches():
         )
 
 
-@pytest.mark.parametrize("tag", ["s52", "s53"])
+@pytest.mark.parametrize("tag", ["s52", "s53", "s54"])
 def test_batch_intake_and_access(tag):
     def read_batch(suffix):
         return json.loads((DATA / f"{tag}-{suffix}.json").read_bytes())
@@ -189,7 +189,7 @@ def test_batch_intake_and_access(tag):
             "prior_pmids": 2,
             "zero_hits": 1,
         }
-    else:
+    elif tag == "s53":
         assert len(ledger["studies"]) == 9
         assert "未公開" in ledger["studies"]["22790797"]["next_step"]
         assert read_batch("status")["counts"] == {
@@ -204,6 +204,24 @@ def test_batch_intake_and_access(tag):
             "replaced": 1,
             "prior_pmids": 6,
             "zero_hits": 4,
+        }
+    else:
+        assert len(ledger["studies"]) == 12
+        assert "分析標準品" in ledger["studies"]["36467779"]["basis"]
+        assert ledger["studies"]["36467779"]["pmc"] == "PMC9710314"
+        assert "P＝0.09" in ledger["studies"]["17353373"]["basis"]
+        assert "小鼠" in ledger["studies"]["40321794"]["basis"]
+        assert read_batch("status")["counts"] == {
+            "searches": 16,
+            "pmids": 209,
+            "flagged": 0,
+        }
+        expected = {
+            "ready": 16,
+            "excluded": 3,
+            "replaced": 2,
+            "prior_pmids": 1,
+            "zero_hits": 1,
         }
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         base = Path(cache)

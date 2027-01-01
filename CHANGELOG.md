@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Recheck three names with no pending leads](docs/atc3.md#s54) and record why assay standards, different schedules and different exposure groups cannot establish a match.
 - [Plan one reading pass](docs/atc3.md#s53-focus) for all names with the same shortfall. Keep empty queues and flag assay standards before interpreting co-mentions.
 - [Separate intravitreal use from IV cancer regimens](docs/atc3.md#s53b) for aflibercept. Report the three clearance observations with study-specific denominators and historical comparators.
 - [Bind seven studies](docs/atc3.md#s52b) to four newly covered slots. For three trials, show the matched doses and return a partial joint response in both directions.

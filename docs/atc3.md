@@ -1975,3 +1975,11 @@ python scripts/atc3_reading_focus.py "$d/progress-114-s53b.json" "$d/sweep-114-s
 17 篇跨組，重播時按 PMID 共讀，保留各自的藥對。15322325 有題名警訊，先核對出版狀態。清單非空的 65 席即使全數補齊，合計也僅 343 席。至少另有 **71 席**需要找出清單外的藥對線索。現有文章中未被辨識的藥名也可能提供新線索，無候選不能解讀成缺少研究。
 
 下一輪先依 `groups` 的 `names` 中空的 `pmids` 分派搜尋。先查差一位的 neomycin (sulfate)，再查差兩位而無候選的 inactivated rabies virus 與 methylphenidate HCl。保留完整登記鹽型、各途徑與原研究分組。未核實同成分、單藥對照或人體暴露時，不自動增加夥伴。
+
+## s54
+
+2027-01-01。針對[前批無候選](#s53-focus)且已經有一或兩名夥伴的三個名稱補查。[19 組檢索](architecture/atc3/s54-intake.json)保留兩個不完整頁及一筆字詞警告，修正後 [16 組有效收件](architecture/atc3/s54-receipts.json)含一組零命中。[209 個 PMID](architecture/atc3/s54-status.json)當次無直接出版警訊。[核讀 12 篇](architecture/atc3/s54-access.json)，四份可讀片段中有一份另取得全文 XML，七份不可讀，一份只有存取告示。本次收件不計分。
+
+- [17353373](https://pubmed.ncbi.nlm.nih.gov/17353373/) 明列 methylphenidate hydrochloride 與 levodopa。12 人完成交叉試驗，主要敲擊終點 P＝0.09。先查 NCT00359723 的調藥期和其他治療背景。另篇 [36467779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9710314/) 列錠劑來源與分析標準品，只有後者明載 HCl。不能代填實際藥錠鹽型。
+- [34547486](https://pubmed.ncbi.nlm.nih.gov/34547486/) 的 A、C 組可核對相同時程下有無合用流感疫苗，B 組時程不同。尚待確認製劑和分組分母。另有研究依暴露分類給免疫球蛋白，不能視為同條件隨機比較。
+- Neomycin (sulfate) 的 [吸收、合劑與阻斷檢索](architecture/atc3/s54-receipts.json)仍未核實可計分的第三組。續追明列鹽型的給藥紀錄與單一變因對照。未命中不能推定安全。

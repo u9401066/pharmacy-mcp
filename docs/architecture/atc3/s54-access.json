@@ -1,0 +1,129 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "487684c28959e1e4da627875188c36b987abda903a19ba3a2cece5e4448724d4",
+  "studies": {
+    "36467779": {
+      "searches": [
+        "s54-mph-cbd"
+      ],
+      "basis": "十二人安慰劑交叉試驗。合用 cannabidiol 時 methylphenidate AUCinf 幾何平均比 1.09（90% CI 0.89 至 1.32）、Cmax 比 1.08（0.85 至 1.37）。全文列 American Health Packaging 10 mg 錠，HCl 明列在分析標準品及內標。",
+      "next_step": "追試驗當時錠劑的批號或藥品標示，不能以分析用 HCl 指定服用鹽型。不能把上述區間解為等效。",
+      "response_sha256": "2add6e9cd05733ea985c518d5c70d53baea8a19758c6bd8f3b55031aa3f3abe1",
+      "observed": "2027-01-01T07:55:00.924016+00:00",
+      "access": "preview",
+      "xml_sha256": "6216eb07430d482f2908ea6e4922354f0bdf2677aa5742bfaa0228eda0052266",
+      "pmc": "PMC9710314",
+      "xml_observed": "2027-01-01T07:55:00.038842+00:00"
+    },
+    "17353373": {
+      "searches": [
+        "s54-mph-ld"
+      ],
+      "basis": "明列 methylphenidate hydrochloride 與口服 levodopa。13 人中 12 人完成雙盲安慰劑交叉。敲擊判定的開期時間 P＝0.09，步行及異動症分數對應 P＝0.40 及 0.42。另有顫抖下降。",
+      "next_step": "核 NCT00359723。前四天開放調整 levodopa，保留其他巴金森病治療背景及篩選排除，不能從單項顫抖推論整體改善。",
+      "response_sha256": "88be9095c029b235194665e70c7cfaf8855a34cc6c204e6b078f45a4ecbb66c8",
+      "observed": "2027-01-01T07:57:25.221366+00:00",
+      "access": "unavailable"
+    },
+    "10831022": {
+      "searches": [
+        "s54-mph-q"
+      ],
+      "basis": "六人依 CYP2D6 表型分層，四人廣泛代謝、兩人慢代謝，quinidine 對 methylphenidate 和 ritalinic acid 動力學未見顯著影響。",
+      "next_step": "查實際錠劑與鹽型，無法由六人推定等效或排除所有抑制劑效應。",
+      "response_sha256": "79ad766b900a0bb6ab125fbc488c028cc112ab733298417ed3b7d4954e8a754d",
+      "observed": "2027-01-01T07:56:46.478034+00:00",
+      "access": "unavailable"
+    },
+    "24103254": {
+      "searches": [
+        "s54-mph-mdma3"
+      ],
+      "basis": "合用 methylphenidate 與 MDMA 的研究，心理效應和心血管效應並不一致。",
+      "next_step": "追 NCT01465685、實際製劑與心血管終點，不由未增強的主觀反應推定安全。",
+      "response_sha256": "6c5111f67ac406f185bc5d024e25d5ca79e1c5c2b4ae8968d5b762589d197284",
+      "observed": "2027-01-01T07:58:00.384257+00:00",
+      "access": "unavailable"
+    },
+    "17339864": {
+      "searches": [
+        "s54-mph-eth"
+      ],
+      "basis": "二十人乙醇先後給予研究，另分析一位代謝不良者。",
+      "next_step": "追製劑與時序，全文 XML 未成功取得。不能將個別代謝資料混入主分析。",
+      "response_sha256": "6238dec595e891b3e2dbe6331fe4499abbf82e5d54413e4252dedc5e69c38701",
+      "observed": "2027-01-01T07:55:41.391025+00:00",
+      "access": "unavailable"
+    },
+    "23104969": {
+      "searches": [
+        "s54-mph-eth"
+      ],
+      "basis": "24 人比較消旋與單一旋光型在有無乙醇時的暴露。",
+      "next_step": "追原件和與 26075488 的樣本重疊，XML 未成功取得。各旋光型不可互代。",
+      "response_sha256": "d8f219ef23dbaf164f5cae7c1dab1afdf5f8ef8a57a80c200fbaa250f15cc663",
+      "observed": "2027-01-01T07:56:03.286464+00:00",
+      "access": "unavailable"
+    },
+    "26075488": {
+      "searches": [
+        "s54-mph-eth"
+      ],
+      "basis": "可讀方法片段明列立即釋放 dl-MPH·HCl 與 d-MPH·HCl 分開給藥。消旋組與乙醇合用時喜好量表 P＝0.08，不能說所有主觀分量表都升高。",
+      "next_step": "XML 未成功取得。追完整分量表、重複受試者及時間窗，將乙醇暴露與處方藥夥伴分列。",
+      "response_sha256": "271929a3cc624645fd37b4398865193b0213b52c005a74d88d11bb7f2d2a6f6e",
+      "observed": "2027-01-01T07:56:16.390993+00:00",
+      "access": "preview"
+    },
+    "28590363": {
+      "searches": [
+        "s54-mph-eth"
+      ],
+      "basis": "14 人四期交叉，緩釋雙峰劑型給藥後四小時另給乙醇。方法片段列 Ritalin LA。",
+      "next_step": "核當期仿單與第二峰暴露。不可將摘要開頭的速放數值歸給本研究，XML 未成功取得。",
+      "response_sha256": "0919a830b33d38c1aa6009f84712792e4c01ae0090da09016b8832bf583b2c79",
+      "observed": "2027-01-01T07:56:10.866073+00:00",
+      "access": "preview"
+    },
+    "34547486": {
+      "searches": [
+        "s54-rab-cov"
+      ],
+      "basis": "100 名兒童隨機三組。A、C 採相同狂犬病疫苗時程，有無合用四價不活化流感疫苗，第 42 天 RVNA 幾何平均效價 8.98（95% CI 7.06 至 11.42）及 9.94（7.03 至 14.06）。B 的時程不同。",
+      "next_step": "追 Vero 細胞製品不活化證據、各組可分析人數及比較界值，不能由數值相近推論不干擾或臨床保護等效。",
+      "response_sha256": "cd799dbdcae8ed962ad1226650209c73d88f07fd36b02f0653f0c9abb75128f6",
+      "observed": "2027-01-01T07:56:01.770930+00:00",
+      "access": "notice"
+    },
+    "30890382": {
+      "searches": [
+        "s54-rab-ig"
+      ],
+      "basis": "相同時程有無合用馬源免疫球蛋白的 G1、G2 受傷分類不同。報告的非劣比較各以 G3 為對照。",
+      "next_step": "不能把 G1 和 G2 當作隨機對照以分離免疫球蛋白作用，追同暴露分類與時程比較。",
+      "response_sha256": "759c1b2836a15178d1c26def0f8aa4584105aec37cb988ee872b1acc0755f23f",
+      "observed": "2027-01-01T07:56:32.272101+00:00",
+      "access": "unavailable"
+    },
+    "26083005": {
+      "searches": [
+        "s54-rab-ig"
+      ],
+      "basis": "比較兩種狂犬病疫苗，第三類暴露皆接受馬源免疫球蛋白。",
+      "next_step": "查同製劑及同暴露類別的比較，不能由兩產品差異推定免疫球蛋白效應。",
+      "response_sha256": "6b0ac85b865a3293737d871edbc98c5c79e0f5032db1a97355c8573e7c0cf99b",
+      "observed": "2027-01-01T07:57:42.511121+00:00",
+      "access": "unavailable"
+    },
+    "40321794": {
+      "searches": [
+        "s54-rab-cov"
+      ],
+      "basis": "狂犬病與破傷風合劑比較使用小鼠模型。",
+      "next_step": "排除於人體夥伴門檻，另查人體同期給藥研究。",
+      "response_sha256": "f97988f6be69363b67f1d51ddac3c1c5aa612f214c23abaee51e452839a6cb1a",
+      "observed": "2027-01-01T07:57:46.334828+00:00",
+      "access": "preview"
+    }
+  }
+}
