@@ -163,7 +163,61 @@ class StatinTimeCourse(StrictRecord):
         return self
 
 
+class SafetyArm(StrictRecord):
+    """Event denominators in the reviewed parallel trial, not pooled rates."""
+
+    daily_mg: dict[Text, Annotated[int, Field(strict=True, gt=0)]]
+    randomized_fig1: int = Field(strict=True, gt=0)
+    lost: int = Field(strict=True, ge=0)
+    analyzed: int = Field(strict=True, gt=0)
+    male: int = Field(strict=True, gt=0)
+    anejaculation_male: int = Field(strict=True, ge=0)
+    orthostatic_hypotension_all: int = Field(strict=True, ge=0)
+
+    @model_validator(mode="after")
+    def denominators(self) -> Self:
+        if (
+            self.randomized_fig1 - self.lost != self.analyzed
+            or not self.anejaculation_male <= self.male <= self.analyzed
+            or self.orthostatic_hypotension_all > self.analyzed
+        ):
+            raise ValueError("Inconsistent event denominator")
+        return self
+
+
+class SilodosinSafety(StrictRecord):
+    """Fig. 1 and Tables 1–2. Preserve missing comparisons and reported p values."""
+
+    arms: dict[str, SafetyArm]
+    reported_p: dict[
+        Text, dict[Text, Annotated[float, Field(strict=True, ge=0, le=1)] | None]
+    ]
+    locators: dict[Text, Text]
+    population: Text
+    unresolved: list[Text]
+    next_step: Text
+    citation: Text
+    license: Text
+    changes: Text
+    doi: Text
+    sha256: Hash
+    url: Text
+    observed: Text
+
+    @model_validator(mode="after")
+    def verify_source(self) -> Self:
+        # Also binds the A/B/C assignments and the absent A-C p value.
+        payload = json.dumps(self.model_dump(mode="json"), sort_keys=True).encode()
+        if (
+            hashlib.sha256(payload).hexdigest()
+            != "b9c7e55ffd47d792dc9c720a8114ea9901fde34deb38a95dbdca00a83529a0d5"
+        ):
+            raise ValueError("Changed silodosin trial table or source")
+        return self
+
+
 class Finding(StrictRecord):
+    silodosin_safety: SilodosinSafety | None = None
     statin_time_course: StatinTimeCourse | None = None
     psychomotor_context: PsychomotorContext | None = None
     formulation_arms: list[FormulationArm] | None = Field(
@@ -607,6 +661,22 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if (f.silodosin_safety or f.pmid == "38041752") and (
+                    not f.silodosin_safety
+                    or f.pmid != "38041752"
+                    or paper.doi != f.silodosin_safety.doi
+                    or paper.pmcid != "PMC11001674"
+                    or set(decision.pair) != {"silodosin", "mirabegron"}
+                    or f.design != "randomized_trial"
+                    or f.direction != "reported"
+                    or f.relation != "primary_source"
+                    or f.endpoint
+                    != "anejaculation in men and orthostatic hypotension in all analyzed participants"
+                    or f.measurements
+                    or f.pathways
+                    or f.locator != "p. 1606 Fig. 1 and p. 1607 Tables 1-2"
+                ):
+                    raise ValueError("Unbound silodosin comparison")
                 if f.statin_time_course and (
                     f.pmid != "37251310"
                     or paper.pmcid != f.statin_time_course.pmcid
@@ -632,7 +702,11 @@ class EvidenceBatch(StrictRecord):
                         and f.locator != "abstract"
                     ):
                         raise ValueError("Missing source for stratified AUC")
-                elif f.locator != "abstract" and not (paper.pmcid and paper.xml_sha256):
+                elif (
+                    f.locator != "abstract"
+                    and not f.silodosin_safety
+                    and not (paper.pmcid and paper.xml_sha256)
+                ):
                     raise ValueError("Missing original document for locator")
                 cited.add(f.pmid)
         if cited != self.papers.keys():
@@ -678,7 +752,9 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             study = d.findings[0]
             roles: Record = (
                 {"joint_response": True}
-                if study.psychomotor_context or study.design == "randomized_add_on"
+                if study.silodosin_safety
+                or study.psychomotor_context
+                or study.design == "randomized_add_on"
                 else {"coadministered": d.pair[0], "affected": d.pair[1]}
             )
             stable = json.dumps([d.pair, study.pmid, study.endpoint])
@@ -691,6 +767,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     "type": study.design,
                     "mechanism": "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
                     if study.design == "randomized_add_on"
+                    else "Secondary safety outcomes by study arm. No causal role, effect modification or equivalence established."
+                    if study.silodosin_safety
                     else "Study observation. Pathway context does not establish individual mediation.",
                     "pathways": study.pathways,
                     "endpoint": study.endpoint,
@@ -726,6 +804,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             trace["signals"].append(d.signal.model_dump())
         for finding in d.findings:
             obj = finding.model_dump(mode="json", exclude_none=True)
+            if finding.silodosin_safety:
+                reports["research"][finding.pmid]["checked"] = "fulltext_section"
             if course := finding.statin_time_course:
                 # The batch also binds the PubMed abstract. Expose the actual measurement locator.
                 obj["locator"] = course.sections

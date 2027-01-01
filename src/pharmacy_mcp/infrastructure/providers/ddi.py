@@ -632,6 +632,19 @@ def trial_sources(
             "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
             stop["source_sha256"],
         )
+    if "38041752" in papers:
+        warnings.append(
+            "無射精限男性。合用對 silodosin 的 p＝0.435，對 mirabegron 的 p＝0.001。姿勢性低血壓前一比較未列 p 值，不能推定等效或安全。圖 1 隨機 110 人、分析 105 人，討論段一處藥名不一致。"
+        )
+    if "20080287" in papers:
+        warnings.append(
+            "台灣仿單列 24 人，研究摘要列 22 人。陽性姿勢測試為次數，非患者數。未確認同一試驗或相同分母。"
+        )
+        yield (
+            "TFDA · 衛部藥製字第058393號 · 第 7 節",
+            "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058393號",
+            "5fab3b8e376c2ec00ee0afb7bf8ddd462f50dbb5a2053033843cf8702e698975",
+        )
     if "20014909" in papers:
         warnings.append(
             "僅 10 人完成交叉試驗。方法段明列 Strattera，鹽型依美國仿單，未核實批號。"
@@ -1033,6 +1046,16 @@ class DDIEvidenceProvider:
             )
         for claim in data["claims"]:
             for finding in claim.get("studies", []):
+                if safety := finding.get("silodosin_safety"):
+                    sources.append(
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title=safety["citation"] + " · " + finding["locator"],
+                            uri=safety["url"],
+                            version=safety["sha256"],
+                            retrieved_at=safety["observed"],
+                        )
+                    )
                 for proof in finding.get("statin_table", {}).get("sources", []):
                     sources.append(
                         SourceReference(

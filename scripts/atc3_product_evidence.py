@@ -72,8 +72,9 @@ PREVIOUS = {
     "s43b": "s42b",
     "s44b": "s43b",
     "s45b": "s44b",
+    "s46b": "s45b",
 }
-LATEST = "s45b"
+LATEST = "s46b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -98,6 +99,7 @@ CAPTURE_DATES = {
     "s43b": "20270101",
     "s44b": "20270101",
     "s45b": "20270101",
+    "s46b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -870,6 +872,11 @@ def followups(seat, review, through=LATEST):
             ROOT / "source-recheck-s20b.json",
             *locations("s20b")[::2],
             ROOT / "s20-receipts.json",
+        ),
+        (
+            ROOT / "source-recheck-s46b.json",
+            *locations("s46b")[::2],
+            ROOT / "s46-receipts.json",
         ),
     ):
         if patch not in allowed:

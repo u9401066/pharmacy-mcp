@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s45b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s46b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1115 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1116 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3435,3 +3435,62 @@ async def test_s45_brand_and_dose_evidence_is_confined_to_the_trial():
     r = await h.query(a, intent="interaction", context={"partner": "midazolam"})
     assert any("未指明指標及方向" in w for w in r.warnings)
     assert len(r.sources) == 1 and all("Strattera" not in w for w in r.warnings)
+
+
+@pytest.mark.asyncio
+async def test_s46_parallel_arms_bind_comparison_to_its_own_denominator():
+    h = PharmacyHarness()
+    source = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s46-table.json").read_text()
+    )
+    for drug, partner in [("mirabegron", "silodosin"), ("silodosin", "mirabegron")]:
+        r = await h.query(drug, intent="interaction", context={"partner": partner})
+        data = r.data["provider_results"]["ddi-evidence"]
+        (c,) = data["claims"]
+        assert c["joint_response"] and "affected" not in c and "coadministered" not in c
+        assert c["research_status"] == "section_checked"
+        assert set(data["research"]) == {"38041752"}
+        table = c["studies"][0]["silodosin_safety"]
+        for field in (
+            "arms",
+            "reported_p",
+            "locators",
+            "unresolved",
+            "next_step",
+            "population",
+            "license",
+            "citation",
+            "changes",
+        ):
+            assert source[field] == table[field]
+        assert table["reported_p"]["orthostatic_hypotension_all"]["A-C"] is None
+        assert table["sha256"] == source["source"]["sha256"]
+        assert table["sha256"] in {s.version for s in r.sources}
+        assert any("不能推定等效" in w for w in r.warnings)
+    for drug in ("sildenafil", "tadalafil"):
+        r = await h.query(drug, intent="interaction", context={"partner": "silodosin"})
+        assert any("24 人" in w and "22 人" in w and "次數" in w for w in r.warnings)
+        assert any("058393" in s.title for s in r.sources)
+    assert not lookup("silodosin", partner="digoxin")["research"]
+    assert "38041752" not in lookup("tamsulosin hcl", partner="mirabegron")["research"]
+
+
+def test_s46_rejects_denominator_swaps_and_unbound_safety_table():
+    raw = read_batch("ddi_batches/20270101-s46b.json")
+    for key in ("p", "male", "lost", "role", "wrong_drug", "omit"):
+        batch = json.loads(raw)
+        decision = batch["decisions"][0]
+        finding = decision["findings"][0]
+        table = finding["silodosin_safety"]
+        if key == "p":
+            table["reported_p"]["anejaculation_male"]["A-C"] = 0.001
+        elif key in ("male", "lost"):
+            table["arms"]["C"][key] = 35
+        elif key == "wrong_drug":
+            decision["pair"] = ["tamsulosin", "mirabegron"]
+        elif key == "role":
+            finding["direction"] = "increased"
+        else:
+            del finding["silodosin_safety"]
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(batch)

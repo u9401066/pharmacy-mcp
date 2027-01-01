@@ -2336,3 +2336,24 @@ def test_s45_two_legible_inserts_still_require_product_review():
                 },
                 screen | {"source_sha256s": altered},
             )
+
+
+def test_s46_preserves_unresolved_silodosin_denominators():
+    _, index, _ = M["locations"]("s46b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s46b") == M["read"](index)
+    item = M["lookup"]("AC58393100")
+    assert not item["clinical_transfer"]
+    assert set(item["source_followups"]) == {"sildenafil", "tadalafil"}
+    for follow in item["source_followups"].values():
+        assert follow["status"] == "unresolved"
+        assert follow["original"] == "20080287"
+        assert all(word in follow["limits"] for word in ["24 名", "22 名", "53 次"])
+        if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            assert follow["fulltext_request"] == M["fulltext_receipt"](
+                Path(base) / "review/s46-full-20080287.json", "20080287"
+            )
+    assert {v["name"] for v in M["study_delta"]("s46b")["changes"]} == {
+        "SILODOSIN",
+        "MIRABEGRON",
+    }

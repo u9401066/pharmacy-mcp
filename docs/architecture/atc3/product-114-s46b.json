@@ -1,0 +1,89 @@
+{
+  "patch_sha256": "e63a9cc03f7bb29d1262c45b77c16cea91068937de32b78cbb4cbd9fad3e8ca9",
+  "snapshot": "38e75b013c64c4ce1f50332dcceca133206a9daac66d2781916f3ce04381d000",
+  "records": {
+    "G04B-1": {
+      "name": "MIRABEGRON",
+      "code": "BC26216100",
+      "ingredient": "MIRABEGRON 50 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第026216號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號",
+          "sha256": "21c188b065bcdd2dc71c926b738ad3a8314a8c4b41eca317fab71ef53841519d",
+          "observed": "2026-12-31T14:57:12.799679+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026216%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "desipramine",
+              "digoxin",
+              "metoprolol",
+              "warfarin"
+            ],
+            "11": [
+              "desipramine",
+              "digoxin",
+              "metformin",
+              "metoprolol",
+              "warfarin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "8c436f45beebd615c962d4ff111d3075c632e375e0d1fd2a5ca996f4bfbf8b70",
+            "3": "6970156e93026875095b4431b8b2b210dde5649ad78aea7e060b1f53af72f64b",
+            "7": "2fe75553bf6116f0221695b73b56a3256e0b4e098ae1f7abd8cf25d96a234671",
+            "11": "34664b00b60c797201ecc1275f12dbf53ccfc3b2dc9f6d4dd0dcf376f283ce12"
+          },
+          "hits": [
+            "desipramine",
+            "digoxin",
+            "metformin",
+            "metoprolol",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "G04C-2": {
+      "name": "SILODOSIN",
+      "code": "AC58393100",
+      "ingredient": "SILODOSIN 8 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥製字第058393號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058393號",
+          "sha256": "5fab3b8e376c2ec00ee0afb7bf8ddd462f50dbb5a2053033843cf8702e698975",
+          "observed": "2027-01-01T05:46:28.814247+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC058393%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "sildenafil",
+              "tadalafil"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "634b82a63dd74bf19088728913a003279510525efb4ea25860b2ed480f1d94de",
+            "3": "32527b21453c8280ce75f47c7ecfa76aeb0e522ca92eae1ad74ac79e972e2105",
+            "7": "8c3a739ff53abfca707c60e765ab48a3906936997f6564dfaf9b62ea9a0977b9",
+            "11": "632fa74f72635f6028d78baaefb94ede5ac89fc1423c94f6390a9f783caba23a"
+          },
+          "hits": [
+            "sildenafil",
+            "tadalafil"
+          ]
+        }
+      ]
+    }
+  }
+}

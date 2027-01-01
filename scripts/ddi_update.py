@@ -1008,7 +1008,11 @@ def pack(
                 verify_statin(cache.parent / "PMC10213937.json", statin)
             if context := f.get("psychomotor_context"):
                 verify_psychomotor(cache.parent / "PMC3240720.json", context)
-            if f.get("oral_auc_strata"):
+            if proof := f.get("silodosin_safety"):
+                pdf = (cache.parent / "review" / "s46-38041752.pdf").read_bytes()
+                if not pdf.startswith(b"%PDF") or sha(pdf) != proof["sha256"]:
+                    raise ValueError("Changed publisher PDF")
+            elif f.get("oral_auc_strata"):
                 if (
                     pmid != "31222796"
                     or paper["pmcid"] != "PMC6783597"

@@ -212,6 +212,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s43", ("s43b",), 49, 9),
         ("s44", ("s44b",), 40, 6),
         ("s45", ("s45b",), 18, 1),
+        ("s46", ("s46b",), 20, 1),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1865,3 +1866,11 @@ def test_s45_one_new_partner_two_additional_provenance_records():
                 ).hexdigest()
                 == digest
             )
+
+
+def test_s46_shared_trial_adds_only_one_new_qualifying_seat():
+    doc = READ(ROOT / "progress-114-s46b.json")
+    assert doc["counts"]["seats"]["after"] == {"at_least_1": 289, "at_least_3": 268}
+    assert doc["counts"]["seats"]["field_match_and_3"] == 171
+    assert doc["counts"]["names"]["after"]["at_least_3"] == 247
+    assert doc["counts"]["supplement"]["after"]["at_least_3"] == 10

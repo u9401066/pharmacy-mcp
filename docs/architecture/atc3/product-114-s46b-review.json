@@ -1,0 +1,57 @@
+{
+  "index_sha256": "7039fa5c50a818f2bae92fee3783e73a7a4aaafcb374ddff075422da1f64bb15",
+  "prior_sha256": "4aaf63ac7b2b28593de964c27c7e99cdf2e48170bf75028161fcb67bcfe3b9c8",
+  "seats": {
+    "G04C-2": {
+      "code": "AC58393100",
+      "permit": "衛部藥製字第058393號",
+      "form": "膜衣錠",
+      "ingredient": "SILODOSIN 8 MG",
+      "route": "oral",
+      "next_step": "追查原試驗編號、招募與分析分母及仿單核准版本。不得把未見症狀解讀為安全。",
+      "locator": "7",
+      "sha256": "5fab3b8e376c2ec00ee0afb7bf8ddd462f50dbb5a2053033843cf8702e698975",
+      "section_sha256": "8c3a739ff53abfca707c60e765ab48a3906936997f6564dfaf9b62ea9a0977b9",
+      "pairs": {
+        "sildenafil": {
+          "pmid": "20080287",
+          "pmids": [
+            "20080287"
+          ],
+          "status": "source_difference",
+          "limits": "第 7 節列 24 名健康男性。PMID 20080287 摘要列 22 名，silodosin 8 mg 共 21 天，sildenafil 單次 100 mg。陽性姿勢測試 57 次對安慰劑 53 次，不是人數，未見姿勢性症狀。試驗是否相同與分母差異待查。",
+          "locator": "7",
+          "section_sha256": "8c3a739ff53abfca707c60e765ab48a3906936997f6564dfaf9b62ea9a0977b9"
+        },
+        "tadalafil": {
+          "pmid": "20080287",
+          "pmids": [
+            "20080287"
+          ],
+          "status": "source_difference",
+          "limits": "第 7 節列 24 名健康男性。PMID 20080287 摘要列 22 名，silodosin 8 mg 共 21 天，tadalafil 單次 20 mg。陽性姿勢測試 59 次對安慰劑 53 次，不是人數，未見姿勢性症狀。試驗是否相同與分母差異待查。",
+          "locator": "7",
+          "section_sha256": "8c3a739ff53abfca707c60e765ab48a3906936997f6564dfaf9b62ea9a0977b9"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "G04C-2": {
+      "code": "AC58393100",
+      "source_sha256s": [
+        "5fab3b8e376c2ec00ee0afb7bf8ddd462f50dbb5a2053033843cf8702e698975"
+      ],
+      "studies": {
+        "20080287": {
+          "route": "unknown",
+          "basis": "摘要列 silodosin 給藥量，未明確列給藥途徑。"
+        },
+        "38041752": {
+          "route": "unknown",
+          "basis": "方法段列每日劑量，未指明給藥途徑。結石族群不可套至其他用途。"
+        }
+      }
+    }
+  }
+}

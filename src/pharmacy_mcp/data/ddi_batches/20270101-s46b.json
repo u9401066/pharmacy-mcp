@@ -1,0 +1,127 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s46b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s46-silod-mira": {
+      "query": "(silodosin[tiab]) AND (mirabegron[tiab]) AND (anejaculation[tiab] OR hypotension[tiab] OR ejaculation[tiab] OR dizziness[tiab] OR cardiovascular[tiab] OR residual[tiab] OR stone*[tiab] OR adverse[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "35471226",
+        "31873859",
+        "30779375",
+        "40813404",
+        "38041752",
+        "37776033"
+      ],
+      "total": 6,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38041752": {
+      "pmid": "38041752",
+      "title": "Evaluation of the efficacy and safety of either or both mirabegron and silodosin, as a medical expulsive therapy for distal ureteric stones.",
+      "year": "2024",
+      "doi": "10.1007/s11255-023-03880-y",
+      "abstract_sha256": "b42356784cbcd26ce66edb18af1b947636f4bdbd5bb21e94d3c3c0016463005f",
+      "pmcid": "PMC11001674"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "silodosin",
+        "mirabegron"
+      ],
+      "searches": [
+        "s46-silod-mira"
+      ],
+      "findings": [
+        {
+          "silodosin_safety": {
+            "arms": {
+              "A": {
+                "daily_mg": {
+                  "silodosin": 8
+                },
+                "randomized_fig1": 37,
+                "lost": 2,
+                "analyzed": 35,
+                "male": 23,
+                "anejaculation_male": 17,
+                "orthostatic_hypotension_all": 11
+              },
+              "B": {
+                "daily_mg": {
+                  "mirabegron": 50
+                },
+                "randomized_fig1": 36,
+                "lost": 1,
+                "analyzed": 35,
+                "male": 22,
+                "anejaculation_male": 4,
+                "orthostatic_hypotension_all": 0
+              },
+              "C": {
+                "daily_mg": {
+                  "silodosin": 8,
+                  "mirabegron": 50
+                },
+                "randomized_fig1": 37,
+                "lost": 2,
+                "analyzed": 35,
+                "male": 25,
+                "anejaculation_male": 21,
+                "orthostatic_hypotension_all": 11
+              }
+            },
+            "reported_p": {
+              "anejaculation_male": {
+                "A-B": 0.04,
+                "A-C": 0.435,
+                "B-C": 0.001
+              },
+              "orthostatic_hypotension_all": {
+                "A-B": 0.001,
+                "A-C": null,
+                "B-C": 0.001
+              }
+            },
+            "locators": {
+              "flow": "p. 1606 Fig. 1",
+              "dose": "p. 1606 Patients and methods",
+              "male": "p. 1607 Table 1",
+              "events": "p. 1607 Table 2"
+            },
+            "population": "遠端輸尿管單顆結石 ≤10 mm，至排出或最多四週",
+            "unresolved": [
+              "摘要及方法稱 105 人、每組 35 人。圖 1 記載 110 人隨機分組，5 人失訪後各組分析 35 人。",
+              "討論段有一處稱 tamsulosin，與題名、摘要、方法及圖 1 的 silodosin 不同。",
+              "無射精為男性次要安全性終點。表列 p 值按原始比較組保留，不視為已重算驗證。"
+            ],
+            "next_step": "追勘誤、試驗登錄、分析分母與統計方法，勿由未達顯著推定等效或安全。",
+            "citation": "Abdel-Kader MS, Sayed AM, Sayed SM, AbdelRazek M. International Urology and Nephrology 56, 1605–1610 (2024).",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "changes": "Extracted selected counts and comparisons. Added Chinese notes.",
+            "doi": "10.1007/s11255-023-03880-y",
+            "sha256": "62b98823f481dce026466a4df139dd777e22133aa72bfe33c463dabb07b0f457",
+            "url": "https://link.springer.com/content/pdf/10.1007/s11255-023-03880-y.pdf",
+            "observed": "2027-01-01T05:50:49.278312+00:00"
+          },
+          "pmid": "38041752",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "anejaculation in men and orthostatic hypotension in all analyzed participants",
+          "direction": "reported",
+          "observation": "遠端輸尿管結石三組隨機試驗。無射精限男性，silodosin、mirabegron、合用依序為 17/23、4/22、21/25。合用對前兩組 p 值分別為 0.435、0.001。姿勢性低血壓依序 11/35、0/35、11/35。次要不良反應比較，未證明交互作用機制或等效。",
+          "pathways": [],
+          "locator": "p. 1606 Fig. 1 and p. 1607 Tables 1-2"
+        }
+      ],
+      "new": true
+    }
+  ]
+}

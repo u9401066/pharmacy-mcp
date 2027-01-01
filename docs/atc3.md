@@ -1672,3 +1672,29 @@ python scripts/atc3_methods.py "$d/sweep-114-s45b.json" "$d/methods-s46-plan.jso
 ### 台灣仿單預查
 
 [11 席的回應與查詢詞](architecture/atc3/s46-screening.json)獨立於已達標的產品清單。七份可擷取第 7 節，兩份顯示無資料，一份未辨識到交互作用標題，另一份 PDF 未取到文字。這些是文件讀取狀態，未增加產品對照數。clotrimazole 代表品為陰道錠，皮膚乳膏研究無法直接套用。torsemide 的藥名字面命中也不能解除 indomethacin 研究差異。
+
+<a id="s46b"></a>
+
+## s46b 分開看單藥與合用的安全性
+
+[固定清單](architecture/atc3/progress-114-s46b.json)中至少三個研究夥伴由 267 增至 268／459（58.4%），距 414 差 146。至少一個維持 289 席。不同名稱 247／436，欄位一致且有三位夥伴 171 席，另有高風險清單 10／10。[圖譜](architecture/audits/ddi-20270101-s46b.json)新增一篇一對，共 1,116 對、1,033 篇，仍有 8 個終點缺口及 45 項未解差異。[閱讀差異](architecture/atc3/reading-changes-s46b.json)新增 12 項，移出 37 項。移出的是待讀項目，不代表已證明無交互作用。
+
+用下列查詢核對[原表](#s46-overlap)。[PMID 38041752](https://pubmed.ncbi.nlm.nih.gov/38041752/) 在遠端輸尿管結石患者比較 silodosin、mirabegron 與合用。圖 1、表 1、表 2 支持三組次要安全性終點的直接比較。主清單中只有 silodosin 因此達標。未檢定藥物交互項，不指定受影響藥或推定因果機制。原文的人數與討論段藥名歧異仍列在 `unresolved`。
+
+```python
+import asyncio
+from pharmacy_mcp.application.harness import PharmacyHarness
+
+r = asyncio.run(PharmacyHarness().query(
+    "silodosin", intent="interaction", context={"partner": "mirabegron"},
+))
+claim = r.data["provider_results"]["ddi-evidence"]["claims"][0]
+table = claim["studies"][0]["silodosin_safety"]
+print(table["arms"], table["reported_p"], table["unresolved"])
+```
+
+合用組 C 與 silodosin 組 A 的男性無射精比較 p＝0.435，與 mirabegron 組 B 比較 p＝0.001。前一比較的全體姿勢性低血壓 p 值為空白。保留作者報告值。未達顯著及空白都不能推論等效或安全。查詢反向亦可重播。以 `python scripts/atc3_product_evidence.py study-delta --batch s46b` 看兩個代表產品的研究變化。
+
+[台灣 silodosin 仿單](architecture/atc3/product-114-s46b.json)第 7 節列 24 人，[PMID 20080287](https://pubmed.ncbi.nlm.nih.gov/20080287/) 摘要列 22 人。sildenafil、tadalafil、安慰劑的陽性姿勢測試各為 57、59、53 **次**。[兩項追查](architecture/atc3/source-recheck-s46b.json)保留原始分母，全文回覆只有權限提示，尚未確認是否同試驗或不同分析人群。用 `python scripts/atc3_product_evidence.py lookup AC58393100` 讀取。共 212 份仿單收件、263 項對照，含 27 項來源差異。排除來源差異後仍有 32 席各達三項產品對照。
+
+另查 [PMID 6383734](https://pubmed.ncbi.nlm.nih.gov/6383734/) 為皮膚乳膏與兩單方的試驗。摘要列症狀、真菌學療效及未見非預期或嚴重不良反應，無可分組對照的事件數。不能用於陰道錠，未計入。下一步見[191 席未解清單](architecture/atc3/triage-114-s46b.json)。
