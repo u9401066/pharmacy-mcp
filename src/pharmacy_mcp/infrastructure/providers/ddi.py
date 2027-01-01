@@ -166,6 +166,34 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if pmids & {"3849459", "20572"}:
+        warnings.append(
+            "空腸及十二指腸研究分開，不推論腸溶膠囊、其他制酸劑或不同酵素單位。"
+        )
+    if pmids & {"1984743", "8174440"}:
+        warnings.append(
+            "分開兩個胰酶劑量的糞脂結果。未檢定劑量交互項，不推定其他製劑或酵素單位等效。"
+        )
+    if "407393" in pmids:
+        warnings.append("僅限口服二價鐵示蹤劑，未列鐵鹽及合用檢定，不適用其他治療量。")
+    if "7215391" in pmids:
+        warnings.append(
+            "摘要未指明維生素 B12 型別與酵素用量單位，不能對應 cyanocobalamin。"
+        )
+    if pmids & {"32122834", "27343781", "14693594", "8182872"}:
+        warnings.append(
+            "限麻醉研究的溶媒比較，無法分離比重、鈉含量及其他配方差異。不得套用靜脈輸液或推論產品相容、配製及給藥方式。"
+        )
+    if "19229529" in pmids:
+        warnings.append(
+            "原文用 torasemide，INN 依 PMID 15592327。健康志願者的鉀分率排泄不能預測長期電解質安全。"
+        )
+    if "8338977" in pmids:
+        warnings.append(
+            "僅引用截斷前的尿鈣與吸收分率結果，未列途徑。不可外推外用軟膏。"
+        )
+    if "18184078" in pmids:
+        warnings.append("僅細胞內核苷酸的機制觀察，不推論臨床效益。")
     if "16446328" in pmids:
         warnings.append(
             "僅限兒童口服研究的分隊列耐受量，不同劑量下的 SN-38 AUC 不能解讀為等劑量交互作用。不可據此調整劑量。"

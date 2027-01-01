@@ -1,0 +1,240 @@
+{
+  "patch_sha256": "84c7bd1c87aea77f6dc43fe8f3ac8be7f7d6b1d306f9adbb6800ce9fabe1cd88",
+  "snapshot": "2ddebc8236dbe88a4bc3f198f397d0425255fcebc0340bf75512091f4d46e9d3",
+  "records": {
+    "A02B-2": {
+      "name": "CIMETIDINE",
+      "code": "AC36892100",
+      "ingredient": "CIMETIDINE 200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036892號",
+          "sha256": "3bdf077e49f2a4257fbd4bf36a029fe6cef6375c8ff6b62189e773c598f86338",
+          "observed": "2026-12-31T14:56:15.711383+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "propranolol",
+              "theophylline"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5f9ea12e0fd7169ab5b47a09e3ed74b02fbaa418146678212b3c7fc7655106e4",
+            "3": "75b555b0a4fda0db848277ad59e32bcb21fc4a58d64d0b9622035973104569c7",
+            "7": "1945b73c2e1fffd77f1602d912f7297e8d3ade4aefe7c2d42f5c3a85393db000",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "propranolol",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "A02B-3": {
+      "name": "OMEPRAZOLE",
+      "code": "AB45016100",
+      "ingredient": "OMEPRAZOLE 20 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第045016號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第045016號",
+          "sha256": "e5b558ce58c0dfa17ebc9141c803e2f70eede8ef664a48b8fd6b3d3961b1e461",
+          "observed": "2026-12-31T14:56:18.835450+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC045016%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "clarithromycin",
+              "clopidogrel",
+              "phenytoin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "80ad0d8c8e9ebd282f9de01d114d1ac7945012d630fbb6b33424b217bdc3496b",
+            "3": "ba4e3ed1f06945046443af6bedcbad9eebb1dbcd0564ad86844cdc433e4f29b7",
+            "7": "919580e864ba8426d0e989f243c4a41fcf813e4174c879914b3746ef446ab19c",
+            "11": "864f7e6ef70e991e633572bc6481a33634171b3b3a76964d6a638e6741403a07"
+          },
+          "hits": [
+            "clarithromycin",
+            "clopidogrel",
+            "phenytoin"
+          ]
+        }
+      ]
+    },
+    "A09A-1": {
+      "name": "PANCREATIN (PANCREAS POWDER)",
+      "code": "BC27421100",
+      "ingredient": "PANCREATIN (PANCREAS POWDER) 300 MG",
+      "form": "腸溶微粒膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第027421號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A09A-1",
+        "code": "BC27421100",
+        "permit": "衛部藥輸字第027421號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027421號",
+        "observed": "2027-01-01T02:54:01.137879+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "aa0783c8c18cbeeb1e2ce1e31a44d7d3036a01474ae771c42bd5db48595563af"
+      }
+    },
+    "A11C-1": {
+      "name": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-)",
+      "code": "AC40864100",
+      "ingredient": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-) .25 MCG",
+      "form": "軟膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第040864號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A11C-1",
+        "code": "AC40864100",
+        "permit": "衛署藥製字第040864號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040864號",
+        "observed": "2027-01-01T01:32:40.501132+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "dca807963814c133a82aab7d84989f989c395819c56268e964bb6fb7b2511a03"
+      }
+    },
+    "B05B-1": {
+      "name": "DEXTROSE",
+      "code": "NC06067238",
+      "ingredient": "GLUCOSE 500 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "內衛藥製字第006067號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "B05B-1",
+        "code": "NC06067238",
+        "permit": "內衛藥製字第006067號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第006067號",
+        "observed": "2027-01-01T02:56:41.333913+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "7884e1e48d6331013ec7cec5af78df39855b0103b078824f0c95976adfc5a0b3"
+      }
+    },
+    "C03A-2": {
+      "name": "HYDROCHLOROTHIAZIDE",
+      "code": "AB033881G0",
+      "ingredient": "HYDROCHLOROTHIAZIDE 50 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第003388號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第003388號",
+          "sha256": "905029486782444a69e1f8cea9240889a96686d52ef55b02067e940ab42721aa",
+          "observed": "2026-12-31T15:24:50.616499+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC003388%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6e91ea907bbe8a7f8416618d56bd3ae68d1fd4f089fed339911268249112bf5c",
+            "3": "783fb03ac696abd6e40e97d8c6a81ca903f5b16350978aaa20559592a744e789",
+            "7": "d951e619670a07be5cd84cd2296c2750c479e1f1b7a5cc82af50582ff2ff39cf",
+            "11": "01e038143c660488be4081aaa461c33a3dc4edcaaf160bec7e1df5ca9bbc328e"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "D04A-2": {
+      "name": "LIDOCAINE",
+      "code": "AC49320382",
+      "ingredient": "LIDOCAINE 700 MG",
+      "form": "貼片劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第049320號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_023d96ae-12b1-4708-aca9-4e0f1e5be25c?c=2",
+          "sha256": "354f6f3a559d2cc388e19a8f7a4a6a1c108f5e0e99ea327ecb3db6a48a7248a0",
+          "observed": "2026-12-31T15:51:17.945114+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_023d96ae-12b1-4708-aca9-4e0f1e5be25c?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b5c59cbe-dc1e-4848-bb62-d24abf6791a5?c=2",
+          "sha256": "ab2b3cc526d86fa0e900c217c72217b610edaae5ffdb1a01cf8e56a025cb322e",
+          "observed": "2026-12-31T15:51:21.235910+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b5c59cbe-dc1e-4848-bb62-d24abf6791a5?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "D05A-2": {
+      "name": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-)",
+      "code": "BC23403343",
+      "ingredient": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-) 3 MCG/GM (=U",
+      "form": "軟膏劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第023403號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "D05A-2",
+        "code": "BC23403343",
+        "permit": "衛署藥輸字第023403號",
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_063d5ea1-2973-4c9d-8f5b-40159d8452d1?c=2",
+        "observed": "2027-01-01T01:33:12.630598+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "865b0fc0b11a6b7e356176f0071a97c4fed50ac357c28584d5932b51b3667716"
+      }
+    },
+    "N01B-1": {
+      "name": "LIDOCAINE",
+      "code": "A038279238",
+      "ingredient": "LIDOCAINE 20 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥製字第038279號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc6069fc-3312-4310-88bc-d572e46a32ca?c=2",
+          "sha256": "965cbf84096dae2e14e35ae2ed055cd2e9da90d5bc144ced161df8234c5bee43",
+          "observed": "2026-12-31T15:51:37.679974+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc6069fc-3312-4310-88bc-d572e46a32ca?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    }
+  }
+}

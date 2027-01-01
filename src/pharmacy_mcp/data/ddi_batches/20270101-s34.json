@@ -1,0 +1,602 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s34",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s34-pancreatin-b12": {
+      "query": "(pancreatin[tiab]) AND (radioactive[tiab] OR B12[tiab] OR cobalamin[tiab] OR cyanocobalamin[tiab] OR 58Co[tiab] OR cimetidine[tiab] OR duodenal-recovery[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 40,
+      "pmids": [
+        "677981",
+        "2253920",
+        "447041",
+        "32598660",
+        "10531792",
+        "2979269",
+        "36518",
+        "6908433",
+        "3548109",
+        "3042938",
+        "7215391",
+        "20572",
+        "3849459",
+        "2304764",
+        "13996533",
+        "8174440",
+        "4018710",
+        "4448322"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s34-pancreatin-antacid": {
+      "query": "pancreatin[tiab] AND (cimetidine[tiab] OR omeprazole[tiab] OR ranitidine[tiab] OR famotidine[tiab] OR antacid*[tiab] OR bicarbonate[tiab] OR lansoprazole[tiab] OR esomeprazole[tiab]) AND (fat[tiab] OR excretion[tiab] OR absorption[tiab] OR steatorrhea[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "2126147",
+        "677981",
+        "3987214",
+        "3168697",
+        "8174440",
+        "2979269",
+        "2253920",
+        "3042938",
+        "7696449",
+        "3548109",
+        "8811523",
+        "447041",
+        "20572",
+        "6908433",
+        "7774757",
+        "11421292",
+        "964020",
+        "13996533",
+        "36518",
+        "1984743"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s34-pancreatin-absorb": {
+      "query": "pancreatin[tiab] AND (iron[tiab] OR folate[tiab] OR folic acid[tiab] OR vitamin[tiab] OR digoxin[tiab] OR acarbose[tiab] OR ciprofloxacin[tiab] OR levothyroxine[tiab]) AND (absorption[tiab] OR serum[tiab] OR pharmacokinetics[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "10360",
+        "17995893",
+        "8686411",
+        "407393",
+        "28421781",
+        "3187872",
+        "2304764",
+        "13996533",
+        "7215391",
+        "15612808",
+        "22214730",
+        "12566482",
+        "964020",
+        "2702249",
+        "10531792",
+        "4951469",
+        "4959439",
+        "5719115"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s34-depot-t": {
+      "query": "(dextrose[ti]) AND (epidural[tiab] OR subarachnoid[tiab] OR spinal[tiab] OR intrathecal[tiab] OR bupivacaine[tiab] OR lidocaine[tiab] OR ropivacaine[tiab] OR mepivacaine[tiab] OR tetracaine[tiab] OR levobupivacaine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 40,
+      "pmids": [
+        "21343141",
+        "8439713",
+        "15827920",
+        "32122834",
+        "30878157",
+        "28460873",
+        "16703971",
+        "26301385",
+        "27343781",
+        "23876935",
+        "10638900",
+        "8989007",
+        "21757278",
+        "32975923",
+        "27058744",
+        "31713082",
+        "25158896",
+        "32780636",
+        "39621981",
+        "15492576",
+        "8182872",
+        "31738283",
+        "29101774",
+        "6122939",
+        "20308509",
+        "22467889",
+        "18582308",
+        "21969284",
+        "10710805",
+        "11132737",
+        "7573996",
+        "10566921",
+        "22745114",
+        "42828463",
+        "9322463",
+        "15353024",
+        "8942591",
+        "14693594",
+        "10481420",
+        "20427061"
+      ],
+      "total": 51,
+      "warnings": []
+    },
+    "s34-torsemide-arms": {
+      "query": "(torasemide[tiab] OR torsemide[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR pretreat*[tiab] OR pre-treat*[tiab] OR simultaneous*[tiab] OR drug-interaction*[tiab] OR pharmacokinetic-interaction*[tiab]) AND (pharmacokinetic*[tiab] OR clearance[tiab] OR absorption[tiab] OR AUC[tiab] OR bioavailability[tiab] OR half-life[tiab] OR plasma-levels[tiab] OR plasma-concentrations[tiab] OR serum-concentrations[tiab] OR excretion[tiab] OR Cmax[tiab] OR disposition[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 22,
+      "pmids": [
+        "27666126",
+        "23837587",
+        "30069897",
+        "7954550",
+        "11718311",
+        "16344009",
+        "7967362",
+        "7986964",
+        "25636696",
+        "16963831",
+        "3285837",
+        "8690821",
+        "3608350",
+        "26427279",
+        "18081357",
+        "37172335",
+        "3370061",
+        "3536531",
+        "10484078",
+        "18399713",
+        "19229529",
+        "18303146"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "s34-trichlormethiazide-arms": {
+      "query": "(trichlormethiazide[tiab] OR trichloromethiazide[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR pretreat*[tiab] OR pre-treat*[tiab] OR simultaneous*[tiab] OR drug-interaction*[tiab] OR pharmacokinetic-interaction*[tiab]) AND (pharmacokinetic*[tiab] OR clearance[tiab] OR absorption[tiab] OR AUC[tiab] OR bioavailability[tiab] OR half-life[tiab] OR plasma-levels[tiab] OR plasma-concentrations[tiab] OR serum-concentrations[tiab] OR excretion[tiab] OR Cmax[tiab] OR disposition[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 22,
+      "pmids": [
+        "2792461",
+        "21383204",
+        "8338977",
+        "3404813",
+        "2913343",
+        "4032271",
+        "3949917"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s34-hydroxyurea-hiv": {
+      "query": "(hydroxyurea[tiab]) AND (didanosine[tiab] OR zidovudine[tiab] OR stavudine[tiab] OR lamivudine[tiab] OR phosphorylation[tiab] OR intracellular[tiab]) AND (crossover[tiab] OR cross-over[tiab] OR volunteers[tiab] OR randomized[tiab] OR alone[tiab] OR versus[tiab] OR placebo[tiab] OR interaction*[tiab] OR effect*[tiab] OR pharmacokinetic*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 22,
+      "pmids": [
+        "26774458",
+        "18184078",
+        "27576506",
+        "24914133",
+        "11114888",
+        "10582877",
+        "15819974",
+        "27504932",
+        "37127613",
+        "10374889",
+        "11711532",
+        "20589679",
+        "32783654",
+        "33438746",
+        "24081328",
+        "15167288",
+        "9683525",
+        "25864108",
+        "18094172",
+        "11504959",
+        "1954383",
+        "30385713"
+      ],
+      "total": 221,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3849459": {
+      "pmid": "3849459",
+      "title": "Effect of cimetidine on enzyme inactivation, bile acid precipitation, and lipid solubilisation in pancreatic steatorrhoea due to cystic fibrosis.",
+      "year": "1985",
+      "doi": "10.1136/gut.26.9.892",
+      "abstract_sha256": "2dc25e6ec8fc939c0de4a5495f3c6dd54ab8c00073607805b551c5a06d5e2a09",
+      "pmcid": "PMC1432865"
+    },
+    "1984743": {
+      "pmid": "1984743",
+      "title": "Omeprazole enhances the efficacy of pancreatin (pancrease) in cystic fibrosis.",
+      "year": "1991",
+      "doi": "10.7326/0003-4819-114-3-200",
+      "abstract_sha256": "9b47847f84296dfc902a626088bfecc56a464dac8a2eb1a82a7ac39cc14cbb91"
+    },
+    "407393": {
+      "pmid": "407393",
+      "title": "Absorption of inorganic iron- (59Fe2+) in relation to iron stores in pancreatic exocrine insufficiency due to cystic fibrosis.",
+      "year": "1977",
+      "doi": "10.1007/BF01490513",
+      "abstract_sha256": "5724bb5fa1ff8439ca5bb999ccd89f46eeabe29a88cb5c13c0965f9848a38aab"
+    },
+    "7215391": {
+      "pmid": "7215391",
+      "title": "Vitamin B12 absorption and exocrine pancreatic insufficiency in childhood.",
+      "year": "1981",
+      "doi": "10.1007/BF00441715",
+      "abstract_sha256": "e2dddcd2c4d201e17940ceb71a07ee444cb0596e944f080131c5ff7cf1bf191c"
+    },
+    "32122834": {
+      "pmid": "32122834",
+      "title": "Saline vs. dextrose for local anesthetic dilution in brachial plexus block: A randomized study.",
+      "year": "2020",
+      "doi": null,
+      "abstract_sha256": "02f846c01e1d57caf244ef64b289b00c1ecd1476c0b504f0a6d049502ebf2676"
+    },
+    "27343781": {
+      "pmid": "27343781",
+      "title": "Faster onset time of supraclavicular brachial plexus block using local anesthetic diluted with dextrose.",
+      "year": "2016",
+      "doi": "10.1016/j.bjane.2014.11.012",
+      "abstract_sha256": "be5de01009588e03ec770ce6a37c10fd71abe027383f76926647e2df837fe1ca"
+    },
+    "14693594": {
+      "pmid": "14693594",
+      "title": "Spinal 2-chloroprocaine: the effect of added dextrose.",
+      "year": "2004",
+      "doi": "10.1213/01.ANE.0000093362.95618.89",
+      "abstract_sha256": "12bf7cec2c87f043464a4af76ea623c6b52191493effb22fc93f7bfcfdde112b"
+    },
+    "8182872": {
+      "pmid": "8182872",
+      "title": "[Effects of solvent, baricity and dextrose concentration of 0.5% tetracaine solution on the efficacy of spinal anesthesia].",
+      "year": "1994",
+      "doi": null,
+      "abstract_sha256": "e3571c5c0500d8db44155742eab95e5a7c317d3b89857533b04a24d71eed5d4a"
+    },
+    "19229529": {
+      "pmid": "19229529",
+      "title": "Torasemide significantly reduces thiazide-induced potassium and magnesium loss despite supra-additive natriuresis.",
+      "year": "2009",
+      "doi": "10.1007/s00228-009-0626-7",
+      "abstract_sha256": "c8184d5d93a9aea4ff244aebaf7833c4273310cafbff714c4056d1f43a021ee8"
+    },
+    "8338977": {
+      "pmid": "8338977",
+      "title": "Metabolic effects of thiazide and 1,25-(OH)2 vitamin D in postmenopausal osteoporosis.",
+      "year": "1993",
+      "doi": "10.1007/BF01623678",
+      "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44"
+    },
+    "18184078": {
+      "pmid": "18184078",
+      "title": "Effect of hydroxyurea and dideoxyinosine on intracellular 3'-deoxyadenosine-5'-triphosphate concentrations in HIV-infected patients.",
+      "year": "2007",
+      "doi": "10.1089/aid.2007.0078",
+      "abstract_sha256": "4243075711abae8c7534c6495f12653bdd2f384a0c2963625e2563994f2313ea"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "cimetidine",
+        "pancreatin"
+      ],
+      "searches": [
+        "s34-pancreatin-b12"
+      ],
+      "findings": [
+        {
+          "pmid": "3849459",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "postprandial jejunal lipase activity and lipid solubilisation in cystic fibrosis",
+          "direction": "increased",
+          "observation": "囊性纖維化合併脂肪瀉成人 8 人隨機比較三療程。pancreatin 單用、cimetidine 單用、合用時空腸脂肪酶濃度分別 14.2、4.8、38.4 U/L，脂解 16%、9%、24%，脂質溶解 6.7、8.8、18.3 mM/L。作者提出減少酵素失活與膽酸沉澱。無治療和健康比較來自先前研究。劑型不明。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "enzyme_alone_lipase": 14.2,
+            "blocker_alone_lipase": 4.8,
+            "combined_lipase": 38.4,
+            "enzyme_alone_lipolysis_pct": 16.0,
+            "combined_lipolysis_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "pancreatin"
+      ],
+      "searches": [
+        "s34-pancreatin-antacid"
+      ],
+      "findings": [
+        {
+          "pmid": "1984743",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "fecal fat excretion with acid suppression at two pancreatin doses",
+          "direction": "mixed",
+          "observation": "囊性纖維化仍有脂肪瀉的 9 人雙盲交叉研究。Pancrease 每次 2 或 4 粒、每日三次，單用時平均糞脂排泄 22.3%、19.6%，另以 omeprazole 每日 20 mg 研究酸抑制時分別 16.4%、10.7%。低量加藥未顯著降低，高量加藥與兩個單用療程相比均降低（P<0.01）。未報交互項檢定，不能指定其他製劑的酵素單位或替代劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "omeprazole_mg_day": 20.0,
+            "low_alone_pct": 22.3,
+            "high_alone_pct": 19.6,
+            "low_combined_pct": 16.4,
+            "high_combined_pct": 10.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pancreatin",
+        "ferrous iron"
+      ],
+      "searches": [
+        "s34-pancreatin-absorb"
+      ],
+      "findings": [
+        {
+          "pmid": "407393",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "whole body retention after an oral diagnostic ferrous iron tracer",
+          "direction": "reported",
+          "observation": "囊性纖維化兒童的全身計數研究，口服 0.56 mg 放射標記二價鐵，停用或繼續維持用胰酶、同時給予 1 至 1.5 g pancreatin 均未見吸收改變。鐵儲存程度影響吸收，未列人數、鹽型與合用檢定。不能外推治療量鐵製劑。",
+          "pathways": [],
+          "measurements": {
+            "tracer_mg": 0.56,
+            "enzyme_min_g": 1.0,
+            "enzyme_max_g": 1.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pancreatin",
+        "vitamin b12 tracer"
+      ],
+      "searches": [
+        "s34-pancreatin-absorb"
+      ],
+      "findings": [
+        {
+          "pmid": "7215391",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "whole body absorption of a cobalt labelled vitamin B12 test dose",
+          "direction": "increased",
+          "observation": "囊性纖維化患者 19 人及 Shwachman-Diamond 症候群兒童 1 人。加 pancreatin 後標記維生素 B12 平均吸收值自 7.97 升至 61%。摘要起值未附百分號，酵素 0.212 未附單位。未指明 B12 型別，只供機制追查，不作特定藥品配對。",
+          "pathways": [],
+          "measurements": {
+            "n_cf": 19.0,
+            "n_sds": 1.0,
+            "combined_pct": 61.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dextrose",
+        "lidocaine"
+      ],
+      "searches": [
+        "s34-depot-t"
+      ],
+      "findings": [
+        {
+          "pmid": "32122834",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "supraclavicular sensory and motor block onset with two lidocaine diluents",
+          "direction": "reported",
+          "observation": "60 名上肢手術患者隨機比較 lidocaine 2% 研究用稀釋液。5% dextrose 與生理鹽水組每五分鐘評估至 30 分鐘，感覺與運動阻斷起效時間及完成阻斷人數近似。摘要未列效應量或檢定。無法分離鈉含量與溶媒差異，不證明等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "minutes": 30.0,
+            "lidocaine_pct": 2.0,
+            "dextrose_pct": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dextrose",
+        "ropivacaine"
+      ],
+      "searches": [
+        "s34-depot-t"
+      ],
+      "findings": [
+        {
+          "pmid": "27343781",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "onset time of analgesia with two diluents in supraclavicular block",
+          "direction": "decreased",
+          "observation": "上肢手術患者隨機比較 ropivacaine 0.5% 的稀釋液，各分析 25 人。dextrose 與生理鹽水組平均鎮痛起效 37.6±12.9、45.2±13.9 分鐘（P=0.05，效應量 0.567）。未列糖濃度，不能排除鈉含量影響，不推論神經安全性。",
+          "pathways": [],
+          "measurements": {
+            "per_group": 25.0,
+            "ropivacaine_pct": 0.5,
+            "dextrose_min": 37.6,
+            "saline_min": 45.2,
+            "p": 0.05,
+            "effect_size": 0.567
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dextrose",
+        "2-chloroprocaine"
+      ],
+      "searches": [
+        "s34-depot-t"
+      ],
+      "findings": [
+        {
+          "pmid": "14693594",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "residual urine and spinal block endpoints in a dextrose versus saline crossover",
+          "direction": "mixed",
+          "observation": "8 名志願者雙盲隨機交叉，比較含糖及鹽水脊髓麻醉研究。排尿後平均殘餘量 74±67 對 16±35 mL（P=0.02）。阻斷峰值高度及運動功能恢復時間未見顯著差異。不能推論鞘內相容性或給藥方法。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "dextrose_residual_ml": 74.0,
+            "saline_residual_ml": 16.0,
+            "p": 0.02
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dextrose",
+        "tetracaine"
+      ],
+      "searches": [
+        "s34-depot-t"
+      ],
+      "findings": [
+        {
+          "pmid": "8182872",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cephalad spread and hypotension across spinal anesthetic solutions",
+          "direction": "reported",
+          "observation": "108 例脊髓麻醉觀察五種溶液。較高糖濃度組鎮痛向頭側擴展較大，且有須處理的低血壓。相對水及鹽水組，含糖組運動阻斷較快。未列隨機方法、各組人數及檢定，比重與滲透壓無法分離，不可據此配製。",
+          "pathways": [],
+          "measurements": {
+            "cases": 108.0,
+            "solutions": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "torsemide",
+        "hydrochlorothiazide"
+      ],
+      "searches": [
+        "s34-torsemide-arms"
+      ],
+      "findings": [
+        {
+          "pmid": "19229529",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "fractional potassium excretion and natriuresis after single and combined diuretics",
+          "direction": "mixed",
+          "observation": "12 名健康志願者比較兩藥單用與合用。hydrochlorothiazide 25 mg 與 torasemide 5 或 10 mg 合用時排鈉增加，排鉀及鎂減少。作者指出噻嗪引起的鉀分率排泄上升幅度被削弱。未列分組數值，不推論慢性腎衰竭或長期安全。INN 依 PMID 15592327。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "hct_mg": 25.0,
+            "torasemide_low_mg": 5.0,
+            "torasemide_high_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trichlormethiazide",
+        "calcitriol"
+      ],
+      "searches": [
+        "s34-trichlormethiazide-arms"
+      ],
+      "findings": [
+        {
+          "pmid": "8338977",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "urinary calcium and fractional intestinal calcium absorption on active vitamin D",
+          "direction": "mixed",
+          "observation": "停經後骨質疏鬆女性 10 人分期研究，1,25-(OH)2D 每日 0.5 微克四週，續加 trichlormethiazide 每日 2 mg 四週。尿鈣 6.6 降至 4.8 mmol/日。腸鈣吸收分率 0.613 至 0.584、血清 1,25-(OH)2D 平均 154 至 154 pmol/L，作者報告未改變。MeSH 列 Calcitriol。摘要末段截斷，不推論長期骨密度。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "weeks_each": 4.0,
+            "urine_before": 6.6,
+            "urine_after": 4.8,
+            "fraction_before": 0.613,
+            "fraction_after": 0.584
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "didanosine",
+        "hydroxyurea"
+      ],
+      "searches": [
+        "s34-hydroxyurea-hiv"
+      ],
+      "findings": [
+        {
+          "pmid": "18184078",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "peripheral blood mononuclear cell dATP change by day fourteen",
+          "direction": "decreased",
+          "observation": "69 名 HIV 感染者比較單用與合用。合用組依 hydroxyurea 日量分層，細胞內 dATP 中位較基線降 46% 及 62%，相對 hydroxyurea 單用分層比較 P=0.018。這是細胞內核苷酸測量，不能當作病毒量或療效。",
+          "pathways": [],
+          "measurements": {
+            "n": 69.0,
+            "days": 14.0,
+            "lower_arm_reduction_pct": 46.0,
+            "higher_arm_reduction_pct": 62.0,
+            "p": 0.018
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

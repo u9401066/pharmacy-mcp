@@ -1,0 +1,68 @@
+{
+  "scope": "name_and_access_only",
+  "clinical_transfer": false,
+  "records": {
+    "15592327": {
+      "receipt": "s29-torsemide",
+      "receipt_sha256": "88186efb49fe8ab2f50af62848706b66e79fca47d93220974db17565ba0fa614",
+      "abstract_sha256": "107b170d7aea9dd637216e34d14393d4e7e0389a3263c505f29e197946ab23bb",
+      "reason": "摘要明列 torsemide (INN, torasemide)，僅支持 PMID 19229529 的名稱。",
+      "next_step": "同名不能推論劑量、製劑或排鈉差異。"
+    },
+    "7967362": {
+      "receipt": "s34-tor-loop",
+      "receipt_sha256": "aaccb41f9099c109ed5b4c39de90616b9b7bf3af102869648a39fbafa80a0e3d",
+      "abstract_sha256": "84b15af08a43883f44d02c7fb3c011a26dd99ef1a407ec64a8a43c82196e5bfb",
+      "reason": "單用與合用均有設計，但摘要截斷處只見單用數值。",
+      "next_step": "追原表中 butizid 合用結果。不以篇名補結論。",
+      "fulltext": {
+        "sha256": "13c74d7505c4785fb84775e3390568b38a50562f74a57737aff42a81048c3d20",
+        "response": "unavailable"
+      }
+    },
+    "2792461": {
+      "receipt": "s34-trichlormethiazide-arms",
+      "receipt_sha256": "ed1ecd19e543568892b6bf6716aa9155894e374afade229c7e174c585af1f20e",
+      "abstract_sha256": "dcdf85cef9c9893a6622fe9520b223866eb769264209afc0fc867822062452e3",
+      "reason": "1 alpha-OHD 與鈣共同背景，未分離單一成分。",
+      "next_step": "追 1 alpha-OHD 的確切型別與各組原表。",
+      "fulltext": {
+        "sha256": "04e0100d10e278811b885c8e31d90cd02503ad452b9e3396936f2142e4cb2552",
+        "response": "unavailable"
+      }
+    },
+    "8338977": {
+      "receipt": "s34-trichlormethiazide-arms",
+      "receipt_sha256": "ed1ecd19e543568892b6bf6716aa9155894e374afade229c7e174c585af1f20e",
+      "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+      "reason": "摘要截斷前明列 1,25-(OH)2D，MeSH 為 Calcitriol。",
+      "next_step": "查途徑及末段缺文，不外推骨密度。",
+      "fulltext": {
+        "sha256": "68eaf829051b7b78ac4aae3152a219a5e5e4dee14bd21b0ea6cc939b4f9ac915",
+        "response": "access_notice"
+      }
+    },
+    "407393": {
+      "receipt": "s34-pancreatin-absorb",
+      "receipt_sha256": "31b90164d9932126bc49ca354e50b52f223caa0de835d04ccdb658922b327b47",
+      "abstract_sha256": "5724bb5fa1ff8439ca5bb999ccd89f46eeabe29a88cb5c13c0965f9848a38aab",
+      "reason": "診斷二價鐵劑量明確，但鐵鹽和樣本數未列。",
+      "next_step": "查鐵劑鹽型、人數與分組。",
+      "fulltext": {
+        "sha256": "9ee13575be386853666f7734d46a710a154bd6fa1346fba4f99c4be561353aca",
+        "response": "access_notice"
+      }
+    },
+    "7215391": {
+      "receipt": "s34-pancreatin-absorb",
+      "receipt_sha256": "31b90164d9932126bc49ca354e50b52f223caa0de835d04ccdb658922b327b47",
+      "abstract_sha256": "e2dddcd2c4d201e17940ceb71a07ee444cb0596e944f080131c5ff7cf1bf191c",
+      "reason": "放射標記 B12 未明型別，酵素用量無單位。",
+      "next_step": "查標記物及試驗劑量，僅留機制。",
+      "fulltext": {
+        "sha256": "5a78c94f1c47394adf13256710b5a39dfb98446ad8e3d33b92152e0452d037dd",
+        "response": "access_notice"
+      }
+    }
+  }
+}

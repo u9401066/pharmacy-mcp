@@ -1,0 +1,230 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s34b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s34-pancreatin-antacid": {
+      "query": "pancreatin[tiab] AND (cimetidine[tiab] OR omeprazole[tiab] OR ranitidine[tiab] OR famotidine[tiab] OR antacid*[tiab] OR bicarbonate[tiab] OR lansoprazole[tiab] OR esomeprazole[tiab]) AND (fat[tiab] OR excretion[tiab] OR absorption[tiab] OR steatorrhea[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "2126147",
+        "677981",
+        "3987214",
+        "3168697",
+        "8174440",
+        "2979269",
+        "2253920",
+        "3042938",
+        "7696449",
+        "3548109",
+        "8811523",
+        "447041",
+        "20572",
+        "6908433",
+        "7774757",
+        "11421292",
+        "964020",
+        "13996533",
+        "36518",
+        "1984743"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "20572": {
+      "pmid": "20572",
+      "title": "Comparative effects of antacids, cimetidine and enteric coating on the therapeutic response to oral enzymes in severe pancreatic insufficiency.",
+      "year": "1977",
+      "doi": "10.1056/NEJM197710202971603",
+      "abstract_sha256": "60774d17e89eac649116648efc06b746ccee83077be59e2012f3f78d3f8758ca"
+    },
+    "8174440": {
+      "pmid": "8174440",
+      "title": "Comparative effects of adjuvant cimetidine and omeprazole during pancreatic enzyme replacement therapy.",
+      "year": "1994",
+      "doi": "10.1007/BF02087549",
+      "abstract_sha256": "ebcbfe6b7b063e7ead07a187992865a43ef40c1503b1787b596ffabfa6b6ea9b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "cimetidine",
+        "pancreatin"
+      ],
+      "searches": [
+        "s34-pancreatin-antacid"
+      ],
+      "findings": [
+        {
+          "pmid": "20572",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "postprandial duodenal recovery of orally administered pancreatic enzymes",
+          "direction": "increased",
+          "observation": "重度胰功能不全 6 人，固體試餐後口服合用時十二指腸胰蛋白酶及脂肪酶回收量與濃度較高（P<0.05），脂肪瀉 4 人消失。摘要未給酵素數值。不能據此推論制酸劑或其他腸溶製劑有同樣效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "steatorrhea_abolished": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "pancreatin"
+      ],
+      "searches": [
+        "s34-pancreatin-antacid"
+      ],
+      "findings": [
+        {
+          "pmid": "8174440",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "fecal fat excretion with omeprazole during pancreatic enzyme replacement",
+          "direction": "decreased",
+          "observation": "隨機雙盲交叉。相較 pancreatin 單用，加 omeprazole 時糞脂排泄下降（P<0.01），每日 60 mg 時脂肪瀉也幾乎未完全消失。與加 cimetidine 相比差異未達顯著。摘要未列人數、酵素量及個別數值。不同藥量不能合併估計。",
+          "pathways": [],
+          "measurements": {
+            "omeprazole_mg_day": 60.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cimetidine",
+        "pancreatin"
+      ],
+      "pmid": "3849459",
+      "endpoint": "postprandial jejunal lipase activity and lipid solubilisation in cystic fibrosis",
+      "locator": "abstract",
+      "source_sha256": "2dc25e6ec8fc939c0de4a5495f3c6dd54ab8c00073607805b551c5a06d5e2a09",
+      "index_drug": "pancreatin",
+      "measured_entity": "physiologic_response",
+      "population": "囊性纖維化合併脂肪瀉成人 8 人",
+      "limits": "限試餐後空腸酵素與膽酸指標，非腸溶製劑等效性證據。"
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "pancreatin"
+      ],
+      "pmid": "1984743",
+      "endpoint": "fecal fat excretion with acid suppression at two pancreatin doses",
+      "locator": "abstract",
+      "source_sha256": "9b47847f84296dfc902a626088bfecc56a464dac8a2eb1a82a7ac39cc14cbb91",
+      "index_drug": "pancreatin",
+      "measured_entity": "physiologic_response",
+      "population": "囊性纖維化有持續脂肪瀉者 9 人",
+      "limits": "分開二粒與四粒療程的糞脂變化，兩個顯著性結果不等於劑量交互項成立。"
+    },
+    {
+      "pair": [
+        "ferrous iron",
+        "pancreatin"
+      ],
+      "pmid": "407393",
+      "endpoint": "whole body retention after an oral diagnostic ferrous iron tracer",
+      "locator": "abstract",
+      "source_sha256": "5724bb5fa1ff8439ca5bb999ccd89f46eeabe29a88cb5c13c0965f9848a38aab",
+      "index_drug": "ferrous iron",
+      "measured_entity": "parent",
+      "population": "囊性纖維化兒童",
+      "limits": "僅限二價鐵示蹤劑的全身計數，未指定鐵鹽或報相同儲存量下的合用差值。"
+    },
+    {
+      "pair": [
+        "dextrose",
+        "lidocaine"
+      ],
+      "pmid": "32122834",
+      "endpoint": "supraclavicular sensory and motor block onset with two lidocaine diluents",
+      "locator": "abstract",
+      "source_sha256": "02f846c01e1d57caf244ef64b289b00c1ecd1476c0b504f0a6d049502ebf2676",
+      "index_drug": "lidocaine",
+      "measured_entity": "physiologic_response",
+      "population": "上肢手術患者 60 人",
+      "limits": "限鎖骨上臂神經叢阻斷。相對鹽水，不能分離鈉與溶媒效果。"
+    },
+    {
+      "pair": [
+        "dextrose",
+        "ropivacaine"
+      ],
+      "pmid": "27343781",
+      "endpoint": "onset time of analgesia with two diluents in supraclavicular block",
+      "locator": "abstract",
+      "source_sha256": "be5de01009588e03ec770ce6a37c10fd71abe027383f76926647e2df837fe1ca",
+      "index_drug": "ropivacaine",
+      "measured_entity": "physiologic_response",
+      "population": "上肢手術患者兩組各分析 25 人",
+      "limits": "限鎖骨上臂神經叢阻斷的起效時間，未列糖濃度。"
+    },
+    {
+      "pair": [
+        "2-chloroprocaine",
+        "dextrose"
+      ],
+      "pmid": "14693594",
+      "endpoint": "residual urine and spinal block endpoints in a dextrose versus saline crossover",
+      "locator": "abstract",
+      "source_sha256": "12bf7cec2c87f043464a4af76ea623c6b52191493effb22fc93f7bfcfdde112b",
+      "index_drug": "2-chloroprocaine",
+      "measured_entity": "physiologic_response",
+      "population": "雙盲隨機交叉 8 名志願者",
+      "limits": "脊髓麻醉後的排尿終點與阻斷特性不同。停止於研究條件，不推論配製。"
+    },
+    {
+      "pair": [
+        "dextrose",
+        "tetracaine"
+      ],
+      "pmid": "8182872",
+      "endpoint": "cephalad spread and hypotension across spinal anesthetic solutions",
+      "locator": "abstract",
+      "source_sha256": "e3571c5c0500d8db44155742eab95e5a7c317d3b89857533b04a24d71eed5d4a",
+      "index_drug": "tetracaine",
+      "measured_entity": "physiologic_response",
+      "population": "脊髓麻醉 108 例",
+      "limits": "五種溶媒的症狀與阻斷範圍，無法分離比重及滲透壓。"
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "torsemide"
+      ],
+      "pmid": "19229529",
+      "endpoint": "fractional potassium excretion and natriuresis after single and combined diuretics",
+      "locator": "abstract",
+      "source_sha256": "c8184d5d93a9aea4ff244aebaf7833c4273310cafbff714c4056d1f43a021ee8",
+      "index_drug": "hydrochlorothiazide",
+      "measured_entity": "physiologic_response",
+      "population": "健康志願者 12 人",
+      "limits": "分開鉀分率排泄和排鈉，不能推定長期安全或腎功能不全時的效果。"
+    },
+    {
+      "pair": [
+        "calcitriol",
+        "trichlormethiazide"
+      ],
+      "pmid": "8338977",
+      "endpoint": "urinary calcium and fractional intestinal calcium absorption on active vitamin D",
+      "locator": "abstract",
+      "source_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+      "index_drug": "calcitriol",
+      "measured_entity": "physiologic_response",
+      "population": "停經後骨質疏鬆女性 10 人",
+      "limits": "單用四週後加藥四週。末段摘要截斷，僅用尿鈣與吸收分率，未列途徑。"
+    }
+  ]
+}

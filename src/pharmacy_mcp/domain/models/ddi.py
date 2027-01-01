@@ -129,6 +129,19 @@ REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]
         },
         {"G03X-2": ("AC31280100", "衛署藥製字第031280號", "膠囊劑")},
     ),
+    (
+        "20270101-s34",
+        {
+            "basis": "registry_spelling",
+            "term": "pancreatin (pancreas powder)",
+            "registered": "PANCREATIN (PANCREAS POWDER)",
+            "target": "pancreatin",
+            "pmid": "1984743",
+            "abstract_sha256": "9b47847f84296dfc902a626088bfecc56a464dac8a2eb1a82a7ac39cc14cbb91",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"A09A-1": ("BC27421100", "衛部藥輸字第027421號", "腸溶微粒膠囊劑")},
+    ),
 ]
 
 

@@ -61,8 +61,9 @@ PREVIOUS = {
     "s31b": "s30b",
     "s32b": "s31b",
     "s33b": "s32b",
+    "s34b": "s33b",
 }
-LATEST = "s33b"
+LATEST = "s34b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -76,6 +77,7 @@ CAPTURE_DATES = {
     "s31b": "20270101",
     "s32b": "20270101",
     "s33b": "20270101",
+    "s34b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -247,24 +249,99 @@ def extract(
     }
 
 
+class _CohortReplay:
+    """Keep validated, read-only cohort inputs local to one traversal."""
+
+    def __init__(self):
+        raw = (ROOT / "progress-114.json").read_bytes()
+        self.base_sha = hashlib.sha256(raw).hexdigest()
+        self.base = json.loads(raw)
+        identity = (ROOT / "identity-114.json").read_bytes()
+        self.identity_sha = hashlib.sha256(identity).hexdigest()
+        if self.base["identity_sha256"] != self.identity_sha or self.base[
+            "volume_sha256"
+        ] != SHA(ROOT / "volume-114.json"):
+            raise ValueError("Invalid cohort chain")
+        self.exemplars = json.loads(identity)["exemplars"]
+        self.batches = {}
+
+    def load(self, batch):
+        if batch not in self.batches:
+            patch = read(locations(batch)[0])
+            if (
+                patch["from"] != self.base["snapshot"]
+                or patch["prior_sha256"] != self.base_sha
+                or patch["through"]
+                != CAPTURE_DATES.get(batch, "20261231") + "-" + batch
+            ):
+                raise ValueError("Invalid cohort chain")
+            self.batches[batch] = (
+                self.base["seats"] | patch["seats"],
+                self.base["evidence"] | patch["evidence"],
+                patch["snapshot"],
+            )
+        return self.batches[batch]
+
+
 def cohort(batch="pk2"):
-    base = ROOT / "progress-114.json"
-    prior = read(base)
-    patch_path, _, _ = locations(batch)
-    patch = read(patch_path)
-    if (
-        patch["from"] != prior["snapshot"]
-        or patch["prior_sha256"] != SHA(base)
-        or patch["through"] != CAPTURE_DATES.get(batch, "20261231") + "-" + batch
-        or prior["identity_sha256"] != SHA(ROOT / "identity-114.json")
-        or prior["volume_sha256"] != SHA(ROOT / "volume-114.json")
-    ):
-        raise ValueError("Invalid cohort chain")
-    return (
-        prior["seats"] | patch["seats"],
-        prior["evidence"] | patch["evidence"],
-        patch["snapshot"],
-    )
+    return _CohortReplay().load(batch)
+
+
+def _arm_states(study):
+    states = {}
+    for status in ("after", "held"):
+        for partner, pmids in study[status].items():
+            for pmid in pmids:
+                key = (partner, pmid)
+                if key in states:
+                    raise ValueError("Ambiguous study arm")
+                states[key] = "counted" if status == "after" else "held"
+    return states
+
+
+def study_delta(batch):
+    """Queue each changed study arm once, retaining every affected product."""
+    replay = _CohortReplay()
+    prior = PREVIOUS[batch]
+    old, before, source = replay.load(prior)
+    seats, after, target = replay.load(batch)
+    for version, snapshot in ((prior, source), (batch, target)):
+        path, index_path, _ = locations(version)
+        index = read(index_path)
+        if index["patch_sha256"] != SHA(path) or index["snapshot"] != snapshot:
+            raise ValueError("Stale product snapshot")
+    if old.keys() != seats.keys():
+        raise ValueError("Changed cohort seats")
+    products = {}
+    for seat, row in sorted(seats.items()):
+        name, code = row["name"], row["example_code"]
+        if (name, code) != (old[seat]["name"], old[seat]["example_code"]):
+            raise ValueError("Changed representative")
+        products.setdefault(name, {})[seat] = code
+    changes = []
+    for name, codes in sorted(products.items()):
+        left, right = _arm_states(before[name]), _arm_states(after[name])
+        for partner, pid in sorted(left.keys() | right.keys()):
+            key = (partner, pid)
+            if left.get(key) != right.get(key):
+                changes.append(
+                    {
+                        "name": name,
+                        "partner": partner,
+                        "pmid": pid,
+                        "products": codes,
+                        "before": left.get(key),
+                        "after": right.get(key),
+                    }
+                )
+    return {
+        "prior": prior,
+        "batch": batch,
+        "source": source,
+        "target": target,
+        "clinical_transfer": False,
+        "changes": changes,
+    }
 
 
 def targets(seats, batch):
@@ -274,8 +351,8 @@ def targets(seats, batch):
     return ids
 
 
-def changed_products(seats, studies, batch):
-    old, prior, _ = cohort(PREVIOUS[batch])
+def changed_products(seats, studies, batch, replay):
+    old, prior, _ = replay.load(PREVIOUS[batch])
     return {
         k
         for k, v in seats.items()
@@ -293,6 +370,7 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s34b": "872501fcf40a29709d309dd74bcf3c6ec9f2c85c520af1a49675685ef2e6b64f",
     "s33b": "cd49f7fb793005f78f45f8d0e0eeb9d76166c8d918f9a03e9d53a3a6ea538694",
     "s32b": "4866246890ce81e6f04e96a43960a87acef21a183921cbf40e1f360f3e7c2322",
     "s31b": "309f3c01f9c4ac959560bf1f93da171e65063004a4574508d2c75975b8347733",
@@ -404,9 +482,9 @@ def timeout_attempts(raw):
     return {key: group_timeouts(rows) for key, rows in observed.items()}
 
 
-def validate_attempts(attempts, seats):
-    identity = ROOT / "identity-114.json"
-    products = read(identity)["exemplars"]
+def validate_attempts(attempts, seats, products=None):
+    if products is None:
+        products = read(ROOT / "identity-114.json")["exemplars"]
     for key, attempt in attempts.items():
         if key not in seats:
             raise ValueError("Unknown timeout seat")
@@ -467,16 +545,15 @@ def timeout_ledger(raw, batch):
     return doc
 
 
-def pending_inserts(batch, seats, cache=None):
+def pending_inserts(batch, seats, replay, cache=None):
     if batch not in RETRY_LOGS:
         return {}, {}
     path = ROOT / f"insert-retry-{batch}.json"
-    identity = ROOT / "identity-114.json"
     doc = read(path)
-    if SHA(path) != RETRY_LOGS[batch] or doc["identity_sha256"] != SHA(identity):
+    if SHA(path) != RETRY_LOGS[batch] or doc["identity_sha256"] != replay.identity_sha:
         raise ValueError("Changed insert retry ledger")
     attempts = doc["attempts"]
-    validate_attempts(attempts, seats)
+    validate_attempts(attempts, seats, replay.exemplars)
     if cache:
         raw = cache.parent / f"{batch[:-1]}retry-fail.jsonl"
         if raw.exists() and timeout_attempts(raw) != attempts:
@@ -484,14 +561,14 @@ def pending_inserts(batch, seats, cache=None):
     return split_attempts(doc, seats)
 
 
-def inherited_pending(batch, selected):
+def inherited_pending(batch, selected, replay):
     """A new study for an existing seat does not imply a new insert request."""
     carried = {}
     while selected and batch in PREVIOUS:
         batch = PREVIOUS[batch]
         if batch not in RETRY_LOGS:
             continue
-        earlier, _ = pending_inserts(batch, cohort(batch)[0])
+        earlier, _ = pending_inserts(batch, replay.load(batch)[0], replay)
         for key in selected.intersection(earlier):
             if key in carried:
                 raise ValueError("Duplicate original insert failure")
@@ -500,18 +577,19 @@ def inherited_pending(batch, selected):
 
 
 def capture(cache, batch="pk2"):
-    seats, studies, snapshot = cohort(batch)
+    replay = _CohortReplay()
+    seats, studies, snapshot = replay.load(batch)
     selected = (
-        changed_products(seats, studies, batch)
+        changed_products(seats, studies, batch, replay)
         if batch in PREVIOUS
         else targets(seats, batch)
     )
     volume = read(ROOT / "volume-114.json")["groups"]
-    ids = read(ROOT / "identity-114.json")["exemplars"]
-    pending, _ = pending_inserts(batch, seats, cache)
+    ids = replay.exemplars
+    pending, _ = pending_inserts(batch, seats, replay, cache)
     if not pending.keys() <= selected:
         raise ValueError("Unexpected insertion delay")
-    pending.update(inherited_pending(batch, selected - pending.keys()))
+    pending.update(inherited_pending(batch, selected - pending.keys(), replay))
     records = {}
     for key, seat in seats.items():
         if key not in selected:
@@ -1146,6 +1224,8 @@ def screen_routes(row, product_route, partners, screen):
                 "inhaled",
                 "intranasal",
                 "intraurethral",
+                "intrathecal",
+                "perineural",
                 "intracavernosal",
                 "subcutaneous",
                 "unknown",
@@ -1207,10 +1287,14 @@ def screen_routes(row, product_route, partners, screen):
 
 def extend_review(document, cache=None, batch="r2"):
     """Replay the full r2 review and subsequent changed-product deltas."""
+    return _extend_review(document, cache, batch, _CohortReplay())
+
+
+def _extend_review(document, cache, batch, replay):
     patch, path, _ = locations(batch)
-    seats, studies, snapshot = cohort(batch)
+    seats, studies, snapshot = replay.load(batch)
     index = read(path)
-    pending, retries = pending_inserts(batch, seats, cache)
+    pending, retries = pending_inserts(batch, seats, replay, cache)
     delta = index["records"]
     if batch == "r2":
         prior_path = ADJUDICATION
@@ -1218,8 +1302,8 @@ def extend_review(document, cache=None, batch="r2"):
     elif batch in PREVIOUS:
         predecessor = PREVIOUS[batch]
         prior_path = locations(predecessor)[2]
-        previous, notes = extend_review(read(prior_path), cache, predecessor)
-        if index["records"].keys() != changed_products(seats, studies, batch):
+        previous, notes = _extend_review(read(prior_path), cache, predecessor, replay)
+        if index["records"].keys() != changed_products(seats, studies, batch, replay):
             raise ValueError("Incomplete product delta")
         index["records"] = previous["records"] | index["records"]
     else:
@@ -1251,7 +1335,7 @@ def extend_review(document, cache=None, batch="r2"):
         or not previous["records"].keys() <= records.keys()
     ):
         raise ValueError("Stale extension")
-    identities = read(ROOT / "identity-114.json")["exemplars"]
+    identities = replay.exemplars
     additions = document["seats"]
     if not additions.keys() <= records.keys():
         raise ValueError("Unknown addition")
@@ -1581,7 +1665,7 @@ def extend_review(document, cache=None, batch="r2"):
             row = records[seat]
             product = identities[code]
             if (
-                SHA(ROOT / "identity-114.json") != link["identity_sha256"]
+                replay.identity_sha != link["identity_sha256"]
                 or row["name"].casefold() != link["term"]
                 or studies[row["name"]].get("name_match") != link
                 or (row["code"], row["permit"], row["form"]) != (code, permit, form)
@@ -1891,6 +1975,9 @@ if __name__ == "__main__":
         "lookup-many", help="Review exact NHI codes in one snapshot"
     ).add_argument("codes", nargs="+")
     sub.add_parser("names")
+    sub.add_parser(
+        "study-delta", help="List changed study arms and their NHI representatives"
+    ).add_argument("--batch", choices=PREVIOUS, default=LATEST)
     sub.add_parser("retry-plan").add_argument(
         "--batch", choices=BATCHES, default=LATEST
     )
@@ -1903,6 +1990,8 @@ if __name__ == "__main__":
         print(SHA(args.output))
     elif args.mode == "names":
         print(json.dumps(name_audit(), ensure_ascii=False, indent=2))
+    elif args.mode == "study-delta":
+        print(json.dumps(study_delta(args.batch), ensure_ascii=False, indent=2))
     elif args.mode == "retry-plan":
         print(json.dumps(retry_plan(args.batch), ensure_ascii=False, indent=2))
     elif args.mode in {"lookup", "lookup-many"}:

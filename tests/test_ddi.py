@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s33b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s34b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1035 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 1046 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2529,7 +2529,9 @@ async def test_s29_binding_state_challenge_order_and_form_limits():
     from pharmacy_mcp.domain.models.ddi import REGISTRY_NAMES
 
     h = PharmacyHarness()
-    for _, link, _ in REGISTRY_NAMES[1:]:
+    links = [link for start, link, _ in REGISTRY_NAMES if start == "20270101-s29"]
+    assert len(links) == 3
+    for link in links:
         partner, pmids, warning = {
             "sodium cromoglycate": ("histamine", {"1576060", "6421918"}, "預處理順序"),
             "cyanocobalamin": ("omeprazole", {"8273984", "8853757"}, "蛋白結合型"),
@@ -2751,3 +2753,28 @@ async def test_s33_trial_boundaries_and_early_late_aspart_exposure():
             )
     assert lookup("leuprolide acetate", partner="flutamide")["resolution"] == "unknown"
     assert lookup("estriol", partner="desogestrel")["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_s34_diluents_and_tracers_never_authorize_a_presentation():
+    h = PharmacyHarness()
+    name = "pancreatin (pancreas powder)"
+    assert load_graph("20270101-s33b").reviewed_name(name) is None
+    for q, p, pmids, warning in [
+        (name, "omeprazole", {"1984743", "8174440"}, "交互項"),
+        ("cimetidine", name, {"3849459", "20572"}, "腸溶"),
+        ("ferrous iron", "pancreatin", {"407393"}, "示蹤"),
+        ("lidocaine", "dextrose", {"32122834"}, "溶媒"),
+        ("dextrose", "2-chloroprocaine", {"14693594"}, "溶媒"),
+        ("torsemide", "hydrochlorothiazide", {"19229529"}, "15592327"),
+        ("trichlormethiazide", "calcitriol", {"8338977"}, "截斷"),
+    ]:
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert any(warning in w for w in result.warnings)
+        if name in (q, p):
+            assert page["name_match"]["clinical_transfer"] is False
+    assert lookup("glucose monohydrate", partner="lidocaine")["resolution"] == "unknown"
+    assert lookup("pancreatin", partner="cyanocobalamin")["resolution"] == "unknown"
+    assert lookup("torsemide", partner="butizid")["resolution"] == "unknown"

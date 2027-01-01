@@ -1,0 +1,106 @@
+{
+  "index_sha256": "9939df62fe635182f29eb6c9ae75dc87d93688e766eccea30b9ff3de50a94c51",
+  "prior_sha256": "76cb888c672bf43e21f06bf36231d2c61dc7fdbe6f65518b1cdd02c9b428b062",
+  "seats": {
+    "A09A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對腸溶微粒、酵素單位及餐次。配方或診斷示蹤劑不推定治療量適用。",
+      "pairs": {}
+    },
+    "B05B-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。登錄為 GLUCOSE MONOHYDRATE，須核實水合物與含量。麻醉溶媒不直接對應靜脈輸液，不能據此混製。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A11C-1": {
+      "code": "AC40864100",
+      "source_sha256s": [],
+      "studies": {
+        "20921291": {
+          "route": "oral",
+          "basis": "午餐口服 calcitriol，兩種結合劑分開。"
+        },
+        "3131152": {
+          "route": "oral",
+          "basis": "口服四日。"
+        },
+        "3150956": {
+          "route": "oral",
+          "basis": "激發前口服四日。"
+        },
+        "8338977": {
+          "route": "unknown",
+          "basis": "列 1,25-(OH)2D 劑量與採檢時點，未列給藥途徑。"
+        }
+      },
+      "attempt_sha256": "dca807963814c133a82aab7d84989f989c395819c56268e964bb6fb7b2511a03"
+    },
+    "D05A-2": {
+      "code": "BC23403343",
+      "source_sha256s": [],
+      "studies": {
+        "20921291": {
+          "route": "oral",
+          "basis": "午餐口服 calcitriol，兩種結合劑分開。"
+        },
+        "3131152": {
+          "route": "oral",
+          "basis": "口服四日。"
+        },
+        "3150956": {
+          "route": "oral",
+          "basis": "激發前口服四日。"
+        },
+        "8338977": {
+          "route": "unknown",
+          "basis": "列 1,25-(OH)2D 劑量與採檢時點，未列給藥途徑。"
+        }
+      },
+      "attempt_sha256": "865b0fc0b11a6b7e356176f0071a97c4fed50ac357c28584d5932b51b3667716"
+    },
+    "A09A-1": {
+      "code": "BC27421100",
+      "source_sha256s": [],
+      "studies": {
+        "3849459": {
+          "route": "unknown",
+          "basis": "試餐後空腸採樣，摘要未明示酵素如何給予。"
+        },
+        "1984743": {
+          "route": "unknown",
+          "basis": "列每日三次膠囊，摘要未明列途徑。"
+        },
+        "407393": {
+          "route": "unknown",
+          "basis": "口服明列於二價鐵，未明列胰酶給藥途徑。"
+        }
+      },
+      "attempt_sha256": "aa0783c8c18cbeeb1e2ce1e31a44d7d3036a01474ae771c42bd5db48595563af"
+    },
+    "B05B-1": {
+      "code": "NC06067238",
+      "source_sha256s": [],
+      "studies": {
+        "32122834": {
+          "route": "perineural",
+          "basis": "超音波引導鎖骨上臂神經叢阻斷。"
+        },
+        "27343781": {
+          "route": "perineural",
+          "basis": "鎖骨上臂神經叢阻斷。"
+        },
+        "14693594": {
+          "route": "intrathecal",
+          "basis": "脊髓麻醉。"
+        },
+        "8182872": {
+          "route": "intrathecal",
+          "basis": "明載鞘內給藥。"
+        }
+      },
+      "attempt_sha256": "7884e1e48d6331013ec7cec5af78df39855b0103b078824f0c95976adfc5a0b3"
+    }
+  }
+}

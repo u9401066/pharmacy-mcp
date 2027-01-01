@@ -201,6 +201,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s31", ("s31", "s31b"), 33, 9),
         ("s32", ("s32", "s32b"), 40, 10),
         ("s33", ("s33", "s33b"), 45, 11),
+        ("s34", ("s34", "s34b"), 78, 13),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1405,3 +1406,52 @@ def test_s33_names_and_add_on_only_are_not_additional_partners():
     )
     assert "danazol" not in hormone
     assert len(patch["evidence"]["INSULIN ASPART"]["after"]) == 2
+
+
+def test_s34_tracer_and_cellular_endpoints_do_not_imply_a_third_drug():
+    receipts = READ(ROOT / "s34-receipts.json")
+    report = READ(ROOT / "s34-intake.json")
+    access = READ(ROOT / "s34-access.json")
+    assert access["clinical_transfer"] is False
+    assert (
+        receipts["s29-torsemide"] == READ(ROOT / "s29-receipts.json")["s29-torsemide"]
+    )
+    for pid, record in access["records"].items():
+        receipt = receipts[record["receipt"]]
+        assert record["receipt_sha256"] == receipt["sha256"] and pid in receipt["pmids"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](Path(cache) / "hits", report, receipts) == {
+            "ready": 78,
+            "zero_hits": 5,
+            "excluded": 2,
+            "replaced": 2,
+            "prior_pmids": 20,
+        }
+        for pid, row in access["records"].items():
+            items = READ(Path(cache) / "hits" / (row["receipt"] + ".json"))["items"]
+            article = next(a for a in items if a["pmid"] == pid)
+            assert (
+                hashlib.sha256(article["abstract"].encode()).hexdigest()
+                == row["abstract_sha256"]
+            )
+            if pid == "15592327":
+                assert "torsemide (INN, torasemide)" in article["abstract"]
+            if pid == "8338977":
+                assert "Calcitriol" in article["mesh_terms"]
+    patch = READ(ROOT / "progress-114-s34b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 275, "at_least_3": 252}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 161
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 231
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    pancreatin = patch["evidence"]["PANCREATIN (PANCREAS POWDER)"]["after"]
+    assert set(pancreatin) == {"cimetidine", "omeprazole", "ferrous iron"}
+    assert set(patch["evidence"]["DEXTROSE"]["after"]) == {
+        "lidocaine",
+        "ropivacaine",
+        "2-chloroprocaine",
+        "tetracaine",
+    }
+    assert "indomethacin" in patch["evidence"]["TORSEMIDE"]["held"]
+    assert "butizid" not in patch["evidence"]["TORSEMIDE"]["after"]
+    assert "amiloride" not in patch["evidence"]["TRICHLORMETHIAZIDE"]["after"]

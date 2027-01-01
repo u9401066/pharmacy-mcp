@@ -1285,3 +1285,24 @@ python scripts/atc3_product_evidence.py lookup-many N004564321 AC56316100 BC2191
 python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s33-intake.json docs/architecture/atc3/s33-receipts.json
 python scripts/atc3_product_evidence.py lookup-many AC48892100 BC259342AA AC59868500
 ```
+
+<a id="s34b"></a>
+
+## s34b 胰酶劑量、溶媒與電解質
+
+2027-01-01。[重播](architecture/atc3/progress-114-s34b.json)由 250 增至 252/459（54.9%），距 414 差 162 席。229 增至 231/436 個名稱，登記欄位相符且達標由 160 增至 161 席，額外高風險 10/10。[圖譜差異](architecture/audits/ddi-20270101-s34b.json)新增 11 對、13 篇，累計 1,046 對與 955 篇。
+
+- A09A-1 BC27421100 的 PANCREATIN (PANCREAS POWDER) 僅以完整登記名稱、單成分、證號、劑型及[文獻](https://pubmed.ncbi.nlm.nih.gov/1984743/)綁定。Omeprazole 試驗中，較低胰酶量下糞脂排泄變化未達顯著，較高量下與兩個單用療程相比均下降。沒有劑量交互項檢定。[另一試驗](https://pubmed.ncbi.nlm.nih.gov/8174440/)未列酵素量。Cimetidine 的[空腸](https://pubmed.ncbi.nlm.nih.gov/3849459/)與[十二指腸](https://pubmed.ncbi.nlm.nih.gov/20572/)試驗分開。[二價鐵](https://pubmed.ncbi.nlm.nih.gov/407393/)限診斷示蹤量，不推定治療量或鹽型。
+- B05B-1 NC06067238 登記為 GLUCOSE MONOHYDRATE。Dextrose 研究分開神經周圍的[lidocaine](https://pubmed.ncbi.nlm.nih.gov/32122834/)及[ropivacaine](https://pubmed.ncbi.nlm.nih.gov/27343781/)，鞘內的[2-chloroprocaine](https://pubmed.ncbi.nlm.nih.gov/14693594/)及[tetracaine](https://pubmed.ncbi.nlm.nih.gov/8182872/)。比重、鈉含量與溶媒差異未分離。保留水合物警示，不推論靜脈輸液產品相容性或配製方式。
+- [Torsemide 別名](https://pubmed.ncbi.nlm.nih.gov/15592327/)僅用於[健康志願者尿鉀與排鈉研究](https://pubmed.ncbi.nlm.nih.gov/19229529/)。與 indomethacin 合用的未解方向仍保留。[Butizid](https://pubmed.ncbi.nlm.nih.gov/7967362/)合用結果被截斷，不能用題名補數據。[Trichlormethiazide](https://pubmed.ncbi.nlm.nih.gov/8338977/)加用前後尿鈣及腸鈣吸收不同步。與[amiloride](https://pubmed.ncbi.nlm.nih.gov/2609140/)比較的兩組噻嗪量不同，暫不計。
+- [B12 示蹤劑](https://pubmed.ncbi.nlm.nih.gov/7215391/)的型別與酵素單位未明，[didanosine](https://pubmed.ncbi.nlm.nih.gov/18184078/)限細胞內指標。兩組只供機制追查。
+
+[收件](architecture/atc3/s34-intake.json)78 組含 1 組重用、5 組零命中，1,274 筆命中共 1,160 個 PMID，20 篇已收。另隔離並重查兩組帶詞項警告的檢索。[名稱與原文追查](architecture/atc3/s34-access.json)的權限通知不能當作全文。[前期十一個名稱](architecture/atc3/last-partner-s34b.json)與兩個新利尿劑都差一位。[產品](architecture/atc3/product-114-s34b-review.json)201 份仿單、258 項對照、25 項來源差異、33 項暫停。38 席至少三項對照，排除差異後 32 席。50 席 55 個網址待重試，一席缺網址。[逾時紀錄](architecture/atc3/insert-retry-s34b.json)另保留四席未達標候選。
+
+`study-delta` 比較相鄰兩批固定名單的計分與暫停紀錄，先核對產品索引中的摘要值和快照。一列對應一個名單成分、夥伴與 PMID，列出全部代表碼。前後值 `counted` 表示已計入，`held` 表示暫停，空值表示該側未列此組。本批 14 列涵蓋 16 個品項與研究的關聯。貼片 AC49320382 和注射劑 A038279238 共用 lidocaine 的研究線索，兩者的 PDF 皆未抽得文字，不能推定可用於神經周圍。只供分派查核工作，包含尚未滿三個夥伴的成分。產品登錄、代表碼或版本不符時停查。單次重播共用基線與已讀批次，下一次呼叫重新驗證。第一行需本機收件。
+
+```sh
+python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s34-intake.json docs/architecture/atc3/s34-receipts.json
+python scripts/atc3_product_evidence.py study-delta --batch s34b
+python scripts/atc3_product_evidence.py lookup-many BC27421100 NC06067238
+```

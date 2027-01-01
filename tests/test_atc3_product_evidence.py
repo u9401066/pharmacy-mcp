@@ -1974,3 +1974,58 @@ def test_s33_candidate_timeouts_remain_outside_the_review():
         route = notes["seats"][seat]["route_screen"]
         assert route["scope"] == "retrieval_pending"
         assert route["studies"][pid]["status"] == "unknown"
+
+
+def test_s34_route_unknown_when_diluent_study_lacks_product_link():
+    _, index, review = M["locations"]("s34b")
+    ledger = M["read"](M["ROOT"] / "insert-retry-s34b.json")
+    assert set(ledger["candidates"]) == {"C03C-3", "C03A-1", "L01X-1", "P02C-2"}
+    access = M["read"](M["ROOT"] / "s34-access.json")["records"]
+    assert access["8338977"]["fulltext"]["response"] == "access_notice"
+    assert access["7967362"]["fulltext"]["response"] == "unavailable"
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s34retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s34b") == ledger
+        assert M["capture"](Path(cache), "s34b") == M["read"](index)
+        for pid, row in access.items():
+            path = Path(cache).parent / "review" / f"full-{pid}.json"
+            if "fulltext" in row and path.exists():
+                assert M["fulltext_receipt"](path, pid) == row["fulltext"]
+    ix, notes = M["extend_review"](M["read"](review), batch="s34b")
+    assert len(notes["seats"]) == 252
+    assert sum(len(x["captures"]) for x in ix["records"].values()) == 201
+    for seat, pid, route in [
+        ("B05B-1", "27343781", "perineural"),
+        ("B05B-1", "8182872", "intrathecal"),
+        ("A09A-1", "1984743", "unknown"),
+        ("D05A-2", "8338977", "unknown"),
+    ]:
+        item = notes["seats"][seat]["route_screen"]["studies"][pid]
+        assert item["route"] == route and item["status"] == "unknown"
+
+
+def test_study_delta_retains_all_products_without_reusing_previous_validation(
+    monkeypatch,
+):
+    delta = M["study_delta"]("s34b")
+    assert delta["prior"] == "s33b" and not delta["clinical_transfer"]
+    assert len(delta["changes"]) == 14
+    (lidocaine,) = [arm for arm in delta["changes"] if arm["name"] == "LIDOCAINE"]
+    assert lidocaine["products"] == {"D04A-2": "AC49320382", "N01B-1": "A038279238"}
+    assert lidocaine["before"] is None and lidocaine["after"] == "counted"
+    assert not {"7215391", "18184078"} & {arm["pmid"] for arm in delta["changes"]}
+    with pytest.raises(ValueError, match="Ambiguous"):
+        M["_arm_states"]({"after": {"a": ["1"]}, "held": {"a": ["1"]}})
+    original = M["read"]
+    index = M["locations"]("s33b")[1]
+
+    def stale(path):
+        data = original(path)
+        if path == index:
+            data["patch_sha256"] = "0" * 64
+        return data
+
+    monkeypatch.setitem(M["study_delta"].__globals__, "read", stale)
+    with pytest.raises(ValueError, match="Stale product"):
+        M["study_delta"]("s34b")
