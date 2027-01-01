@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t88b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t89b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1412 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1413 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6428,3 +6428,49 @@ def test_t88_challenge_is_not_a_new_salt_or_a_unique_combination_effect():
             )
             == notes["access"]["24281730"]["sha256"]
         )
+
+
+@pytest.mark.asyncio
+async def test_t89_two_histamine_challenges_give_one_partner_not_two():
+    data = SCRIPT.parents[1] / "docs/architecture/atc3"
+    protocols = json.loads((data / "t89-protocols.json").read_bytes())
+    drug = "levocetirizine dihydrochloride"
+    entries = json.loads((data / "progress-114-t89b.json").read_bytes())["evidence"][
+        drug.upper()
+    ]
+    assert entries["after"] == {
+        "adenosine monophosphate": ["12589354"],
+        "histamine": ["11167352", "11284803"],
+    }
+    h = PharmacyHarness()
+    for q, other in [(drug, "histamine"), ("histamine", drug)]:
+        result = await h.query(q, intent="interaction", context={"partner": other})
+        page = result.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["affected"] == "histamine" and claim["coadministered"] == drug
+        by_id = {s["pmid"]: s for s in claim["studies"]}
+        assert set(by_id) == {"11167352", "11284803"}
+        assert any("試驗刺激" in w for w in result.warnings)
+        for capture in protocols["sources"].values():
+            assert any(
+                str(s.uri) == capture["request"] and s.version == capture["sha256"]
+                for s in result.sources
+            )
+        for code, row in protocols["trials"].items():
+            s = by_id[row["pmid"]]
+            condition = s["study_condition"]
+            assert condition["source_sha256"] == row["abstract_sha256"]
+            assert (
+                code in condition["population"] and not condition["clinical_transfer"]
+            )
+            assert (
+                s["measurements"]["reported_n"]
+                == row["completed"]
+                == row["enrolled"] - row["discontinued"]
+            )
+            assert s["direction"] == "decreased"
+        assert by_id["11167352"]["measurements"]["wheal_max_inhibition_pct"] == 83.8
+        assert by_id["11284803"]["measurements"]["active_threshold_mg_ml"] == 32
+        assert "2.5 mg" in by_id["11284803"]["study_condition"]["limits"]
+    for other in ("cetirizine", "dextrocetirizine", "montelukast"):
+        assert not lookup(drug, partner=other)["claims"]

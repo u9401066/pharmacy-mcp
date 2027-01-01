@@ -1,0 +1,25 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "t89-l2": "d9ebce7a9da288408048eec80920aed5b0e14c3072dd6e93de14da0d69bb3735",
+    "t89-l3": "5611253ce6e0a26504512850a098bf641493557a8cca708b18177a6d72b4c971",
+    "t89-l4": "6357e7d0e2df392f007f7e98820287a3d54ef855c512b5ea1f7ac039cf0d762a"
+  },
+  "excluded": {
+    "t89-l1": {
+      "id": "t89-l1",
+      "q": "cetirizine[tiab] AND (enantiomer*[tiab] OR dextrocetirizine[tiab] OR ucb28557[tiab] OR ucb28556[tiab]) AND (wheal[tiab] OR histamine[tiab] OR nasal[tiab] OR flare[tiab])",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "76f2c9021e72f39aedef493dd6c2e573098a2c9d9828180f51d2f670bd060807",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'ucb28557'; that clause matched nothing.",
+        "PubMed did not find term 'ucb28556'; that clause matched nothing."
+      ],
+      "returned": 29,
+      "total": 29,
+      "replacement": "t89-l4"
+    }
+  }
+}

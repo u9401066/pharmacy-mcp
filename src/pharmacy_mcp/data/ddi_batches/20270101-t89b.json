@@ -1,0 +1,97 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t89b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t89-l3": {
+      "query": "(levocetirizine[tiab] OR UCB 28556[tiab] OR UCB L060[tiab] OR Xyzal[tiab]) AND (wheal[tiab] OR histamine[tiab]) AND (dextrocetirizine[tiab] OR enantiomer*[tiab] OR stereoisomer*[tiab] OR 32 hours[tiab] OR 2.5 mg[tiab])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "17017922",
+        "36947656",
+        "38044280",
+        "38877684",
+        "37786674",
+        "19175892",
+        "15319796",
+        "27440959",
+        "16083790",
+        "11284803",
+        "14505791",
+        "15212608",
+        "18926057",
+        "12787835",
+        "23855419",
+        "11576078",
+        "12968983",
+        "11167352",
+        "21437140",
+        "30558340",
+        "11809864",
+        "11868924"
+      ],
+      "total": 22,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11284803": {
+      "pmid": "11284803",
+      "title": "Effect of cetirizine, levocetirizine, and dextrocetirizine on histamine-induced nasal response in healthy adult volunteers.",
+      "year": "2001",
+      "doi": "10.1034/j.1398-9995.2001.00775.x",
+      "abstract_sha256": "7e25d6fcade98553cd59bf6a1a18f799be07b0233d11f6d9fca2ad0671d712c4"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "levocetirizine dihydrochloride",
+        "histamine"
+      ],
+      "searches": [
+        "t89-l3"
+      ],
+      "findings": [
+        {
+          "pmid": "11284803",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "median nasal resistance at maximum aerosol histamine concentration four hours after levocetirizine",
+          "direction": "decreased",
+          "observation": "最高組織胺濃度下，安慰劑與 levocetirizine 期鼻阻力中位數分別為 2.51 與 1.29 Pa/(cm³/s)。刺激閾值從 8 升至 32 mg/mL。方向指鼻阻力。",
+          "pathways": [],
+          "measurements": {
+            "reported_n": 24.0,
+            "levocetirizine_mg": 5.0,
+            "interval_h": 4.0,
+            "histamine_min_mg_ml": 0.25,
+            "histamine_max_mg_ml": 32.0,
+            "placebo_median_resistance": 2.51,
+            "active_median_resistance": 1.29,
+            "placebo_threshold_mg_ml": 8.0,
+            "active_threshold_mg_ml": 32.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "histamine",
+        "levocetirizine dihydrochloride"
+      ],
+      "pmid": "11284803",
+      "endpoint": "median nasal resistance at maximum aerosol histamine concentration four hours after levocetirizine",
+      "locator": "abstract",
+      "source_sha256": "7e25d6fcade98553cd59bf6a1a18f799be07b0233d11f6d9fca2ad0671d712c4",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "健康成人四期雙盲交叉。PMDA P201000063 A190 口服二鹽酸鹽膠囊，四小時後鼻腔刺激。表 2.7.6-12 納入 30 人、6 人中止、24 人完成。",
+      "limits": "論文報阻力，申請摘要報鼻腔壓，不能直接合併。對照 dextrocetirizine 在申請摘要目的列 2.5 mg，方法、製劑及論文列 5 mg。保留差異，待核原始方案。未評估一般治療合用。"
+    }
+  ]
+}

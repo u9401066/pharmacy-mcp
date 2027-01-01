@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add two histamine challenge studies](docs/atc3.md#t89b) in evidence 2027.1.1.91. Retain the conflicting comparator dose and separate enrollment, completion and safety counts.
+
 - [Verify two escitalopram oxalate protocols](docs/atc3.md#t88b) against PMDA and TFDA in evidence 2027.1.1.90. Keep levocetirizine with montelukast separate from an unverified salt.
 
 - [Reconcile 197 pending records](docs/atc3.md#t87) with seven source checks and 190 preliminary screens. Preserve mixed exposures and uncertain product names without adding graph edges.

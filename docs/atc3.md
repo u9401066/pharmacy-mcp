@@ -4708,3 +4708,18 @@ PYTHONPATH=src python scripts/atc3_product_evidence.py study-delta --batch t88b
 [PMID 24281730](https://pmc.ncbi.nlm.nih.gov/articles/PMC3921455/) 表二 A 組 20 人，四期交叉。六週後組織胺點刺紅暈平均值為安慰劑 11.30、levocetirizine 2.05、montelukast 8.95、合用 2.75。作者報告合用相對抗組織胺單用差異未達顯著。表二未指明單位，另有兩人失訪，待查逐期分母。查 `levocetirizine` 加 `montelukast` 回傳共同反應，改查 `levocetirizine dihydrochloride` 不應帶入此篇。組織胺為試驗刺激，未作第三項治療用藥。
 
 [圖譜差異](architecture/audits/ddi-20270101-t88b.json)新增一對一篇。[出版註記](architecture/atc3/t88b-status.json)覆核 1,333 篇，15481 題名警示仍保留。沿用既有收件，[檢索差異](architecture/atc3/reading-changes-t88b.json)與證據進度分開。
+
+## t89b
+
+[進度](architecture/atc3/progress-114-t89b.json)中 R06A-2 由一位增至兩位。組織胺與原有的 AMP 分開，兩項組織胺研究只有一位夥伴。[待查 142 席](architecture/atc3/triage-114-t89b.json)現有 11 席缺一位、9 席缺兩位、122 席尚未計分。317/459 未變，距目標差 97 席。
+
+`{"intent":"interaction","query":"levocetirizine dihydrochloride","context":{"partner":"histamine"}}` 有兩個人體藥效觀察。組織胺用於誘發試驗反應，不能推定為常規合併治療。反查相同，改查 `dextrocetirizine` 不能命中這兩篇。
+
+| 研究 | 給藥與觀察 | 仍須核對 |
+|---|---|---|
+| [A184／11167352](https://pubmed.ncbi.nlm.nih.gov/11167352/) | 三期交叉，19 人納入、18 人完成。口服 2.5 mg 後，皮膚膨疹與紅暈最大抑制率為 83.8% 及 83.6%。 | 論文約 6 小時達峰，審查列 6 至 8 小時。不要把最大值當作整段曲線下面積。 |
+| [A190／11284803](https://pubmed.ncbi.nlm.nih.gov/11284803/) | 四期交叉，30 人納入、24 人完成。口服 5 mg 後 4 小時鼻腔刺激，最高刺激濃度下鼻阻力中位數由安慰劑期 2.51 降至 1.29 Pa/(cm³/s)，閾值由 8 增至 32 mg/mL。 | 安全表另列 28 人。申請摘要目的將對照 dextrocetirizine 寫為 2.5 mg，方法及原文為 5 mg。追原始計畫及分析集。 |
+
+[PMDA 審查](https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_A100_1.pdf) PDF 第 2 頁明列二鹽酸鹽與化學式，第 24 頁對應兩項試驗。[申請資料](https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K100_1.pdf)第 21 頁列早期膠囊。[個別試驗表](https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K101_1.pdf)第 71、78–79 頁核給藥與分母。[核讀結果](architecture/atc3/t89-protocols.json)不外推到其他試驗及台灣錠劑。阻力與壓力分開，未用換算推估療效。
+
+[收件](architecture/atc3/t89-intake.json)保留兩個未命中代碼的檢索警示，以去掉這兩個代碼的查詢替換。[三頁](architecture/atc3/t89-receipts.json)共 61 筆，[去重](architecture/atc3/t89-preflight.json)40 篇、7 篇曾收件。[圖譜增量](architecture/audits/ddi-20270101-t89b.json)新增一對兩篇。檢索累計 40,402 個 PMID，原有 228 項版本差異未變。

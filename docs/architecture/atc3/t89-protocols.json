@@ -1,0 +1,84 @@
+{
+  "scope": "challenge_protocol_review",
+  "clinical_transfer": false,
+  "credit": false,
+  "jurisdiction": "JP",
+  "review_date": "2010-07-15",
+  "review_id": "P201000063",
+  "sources": {
+    "leR": {
+      "observed": "2027-01-01T23:41:41.799357+00:00",
+      "request": "https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_A100_1.pdf",
+      "response": "200 https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_A100_1.pdf application/pdf",
+      "size": 1293669,
+      "sha256": "990de9242dd37cc1a88922ba93154add588558442487bc31bc690cd97a4c1d9a"
+    },
+    "leK0": {
+      "observed": "2027-01-01T23:48:25.620561+00:00",
+      "request": "https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K100_1.pdf",
+      "response": "200 https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K100_1.pdf application/pdf",
+      "size": 8710991,
+      "sha256": "cf230b639bb3ac205913544e1c3dfbd2feb37defa7b716d96622c032023e929b"
+    },
+    "leK1": {
+      "observed": "2027-01-01T23:48:29.755468+00:00",
+      "request": "https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K101_1.pdf",
+      "response": "200 https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K101_1.pdf application/pdf",
+      "size": 9799126,
+      "sha256": "3ad87caae4ccb7d9d1a8ac33be8b4170672bb4bdba4c4068dc872e254d30d2b3"
+    }
+  },
+  "ingredient": {
+    "review_page": 2,
+    "formula": "C21H25ClN2O3·2HCl",
+    "name": "levocetirizine dihydrochloride",
+    "formulation_page": 21,
+    "form": "capsule",
+    "limits": "鹽型來自審查報告一般名與化學式，早期試驗膠囊由 2.7.1.1.1 及個別試驗表定位，不能延伸至另一試驗或其他錠劑。"
+  },
+  "trials": {
+    "A184": {
+      "pmid": "11167352",
+      "abstract_sha256": "cd00834a3516fd901a8f345d144e059ab48f052f8c7142bc7f13a97ddc5ce0f8",
+      "reference": "2.7.6-11",
+      "leK1_pdf_pages": [
+        71,
+        72
+      ],
+      "leK0_pdf_pages": [
+        61,
+        62,
+        63
+      ],
+      "leR_pdf_page": 24,
+      "dose_mg": 2.5,
+      "enrolled": 19,
+      "discontinued": 1,
+      "completed": 18,
+      "anchor": "三期雙盲交叉。100 mg/mL 皮膚刺激，32 小時觀察。最大膨疹與紅暈抑制率分別 83.8% 與 83.6%。",
+      "uncertainty": "原論文約六小時，審查列六至八小時達峰。受試者均為健康成年男性。",
+      "next_step": "查峰值的實際採樣時點與個體資料，勿將最大抑制率代入 32 小時曲線下面積。"
+    },
+    "A190": {
+      "pmid": "11284803",
+      "abstract_sha256": "7e25d6fcade98553cd59bf6a1a18f799be07b0233d11f6d9fca2ad0671d712c4",
+      "reference": "2.7.6-12",
+      "leK1_pdf_pages": [
+        78,
+        79
+      ],
+      "leK0_pdf_pages": [
+        63,
+        64
+      ],
+      "leR_pdf_page": 24,
+      "dose_mg": 5,
+      "enrolled": 30,
+      "discontinued": 6,
+      "completed": 24,
+      "anchor": "四期雙盲交叉，四小時後鼻腔刺激。相對安慰劑，閾值由 8 至 32 mg/mL。",
+      "uncertainty": "表 2.7.6-12 對照 dextrocetirizine 目的列 2.5 mg，方法及用藥列 5 mg。第 79 頁安全表列 28 人，不能用作療效分母。壓力與阻力的量綱也不同。",
+      "next_step": "查原始計畫及安全分析集，釐清對照給藥量、28 人分母與中止時序。"
+    }
+  }
+}

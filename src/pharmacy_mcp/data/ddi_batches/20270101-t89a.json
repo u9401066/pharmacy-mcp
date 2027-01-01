@@ -1,0 +1,96 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t89a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t89-l3": {
+      "query": "(levocetirizine[tiab] OR UCB 28556[tiab] OR UCB L060[tiab] OR Xyzal[tiab]) AND (wheal[tiab] OR histamine[tiab]) AND (dextrocetirizine[tiab] OR enantiomer*[tiab] OR stereoisomer*[tiab] OR 32 hours[tiab] OR 2.5 mg[tiab])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "17017922",
+        "36947656",
+        "38044280",
+        "38877684",
+        "37786674",
+        "19175892",
+        "15319796",
+        "27440959",
+        "16083790",
+        "11284803",
+        "14505791",
+        "15212608",
+        "18926057",
+        "12787835",
+        "23855419",
+        "11576078",
+        "12968983",
+        "11167352",
+        "21437140",
+        "30558340",
+        "11809864",
+        "11868924"
+      ],
+      "total": 22,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11167352": {
+      "pmid": "11167352",
+      "title": "A randomized, double-blind, crossover comparison among cetirizine, levocetirizine, and ucb 28557 on histamine-induced cutaneous responses in healthy adult volunteers.",
+      "year": "2001",
+      "doi": "10.1034/j.1398-9995.2001.00726.x",
+      "abstract_sha256": "cd00834a3516fd901a8f345d144e059ab48f052f8c7142bc7f13a97ddc5ce0f8"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "levocetirizine dihydrochloride",
+        "histamine"
+      ],
+      "searches": [
+        "t89-l3"
+      ],
+      "findings": [
+        {
+          "pmid": "11167352",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cutaneous histamine challenge wheal and flare after levocetirizine in healthy volunteers",
+          "direction": "decreased",
+          "observation": "相對治療前，levocetirizine 2.5 mg 後膨疹、紅暈最大抑制率分別為 83.8%、83.6%。約一小時出現抑制。與 H1 受體拮抗相符。",
+          "pathways": [],
+          "measurements": {
+            "reported_n": 18.0,
+            "levocetirizine_mg": 2.5,
+            "wheal_max_inhibition_pct": 83.8,
+            "flare_max_inhibition_pct": 83.6,
+            "wheal_mean_duration_h": 28.4,
+            "flare_mean_duration_h": 26.0,
+            "observation_h": 32.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "histamine",
+        "levocetirizine dihydrochloride"
+      ],
+      "pmid": "11167352",
+      "endpoint": "cutaneous histamine challenge wheal and flare after levocetirizine in healthy volunteers",
+      "locator": "abstract",
+      "source_sha256": "cd00834a3516fd901a8f345d144e059ab48f052f8c7142bc7f13a97ddc5ce0f8",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "健康成人三期雙盲交叉。對應 PMDA P201000063 A184，口服二鹽酸鹽膠囊，組織胺刺激 100 mg/mL。表 2.7.6-11 納入 19 人、1 人中止、18 人完成。",
+      "limits": "皮膚刺激試驗以給藥前為基準。摘要約 6 小時、審查報告列 6–8 小時達峰。消旋體與另一對映異構物在不同期，未證實合用或台灣品項等效。"
+    }
+  ]
+}

@@ -861,6 +861,21 @@ def taiwan_warning_sources(
 
 # Fixed receipt URLs and digests. Never attach a sibling arm by PMID alone.
 _PROTOCOL_SOURCES = {
+    "P201000063-leR": (
+        "PMDA · P201000063 · 審查報告 · PDF pp.2,24",
+        "https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_A100_1.pdf",
+        "990de9242dd37cc1a88922ba93154add588558442487bc31bc690cd97a4c1d9a",
+    ),
+    "P201000063-leK0": (
+        "PMDA · P201000063 · 臨床概要 · PDF pp.21,61–64",
+        "https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K100_1.pdf",
+        "cf230b639bb3ac205913544e1c3dfbd2feb37defa7b716d96622c032023e929b",
+    ),
+    "P201000063-leK1": (
+        "PMDA · P201000063 · 表 2.7.6-11、12 · PDF pp.71,78–79",
+        "https://www.pmda.go.jp/drugs/2010/P201000063/34027800_22200AMX00949_K101_1.pdf",
+        "3ad87caae4ccb7d9d1a8ac33be8b4170672bb4bdba4c4068dc872e254d30d2b3",
+    ),
     "P201100076": (
         "PMDA · P201100076 · PDF pp.4–5,45–46",
         "https://www.pmda.go.jp/drugs/2011/P201100076/79000500_22300AMX00517_A100_1.pdf",
@@ -1003,6 +1018,19 @@ def protocol_sources(
                 warnings.append(
                     "本篇每組六人，未核實研究鹽型。另查 epirubicin hcl 與 paclitaxel 可見 PMID 10561171，兩篇的代謝物數值不可合併。"
                 )
+            if (batch, study["pmid"]) in {
+                ("20270101-t89a", "11167352"),
+                ("20270101-t89b", "11284803"),
+            } and set(claim["pair"]) == {"levocetirizine dihydrochloride", "histamine"}:
+                keys.update(
+                    dict.fromkeys(
+                        ("P201000063-leR", "P201000063-leK0", "P201000063-leK1")
+                    )
+                )
+                note = "組織胺為試驗刺激。皮膚與鼻腔終點分開，對照藥分期給予。研究膠囊不能代表台灣膜衣錠。"
+                if note not in warnings:
+                    warnings.append(note)
+                continue
             if batch == "20270101-t88b" and study["pmid"] == "16120067":
                 keys.update(dict.fromkeys(("N06A-2", "P201100076", "Lexapro JP")))
                 note = "兩項獨立交叉試驗。PMDA 採 90% CI，論文採 95% CI。日本仿單稱峰值未受影響，審查報告另列 Cmax 比值。台灣第 7 節描述濃度方向，不能推論產品等效或三藥合用。"
