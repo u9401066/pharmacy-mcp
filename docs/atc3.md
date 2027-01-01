@@ -1934,3 +1934,44 @@ python scripts/atc3_reading_batch.py "$d/sweep-114-s49b.json" "$d/sweep-114-s51b
 [檢索](architecture/atc3/s53-intake.json)62 組中 60 組有效，含四組零命中。保留不完整頁與錯詞，另存修正檢索。[744 篇出版狀態](architecture/atc3/s53-status.json)隔離撤稿 32385711、34888378。[核讀九篇](architecture/atc3/s53-access.json)，三篇取得 JATS 全文。合用速效類似物未列成分與多重背景調藥均未計分。
 
 [新增兩篇三對](architecture/audits/ddi-20270101-s53b.json)，累計 1,144 對，1,062 篇均有[出版收件](architecture/atc3/s53b-status.json)。[跨批閱讀差異](architecture/atc3/reading-changes-s53b.json)新增 61 筆，移出 13 筆，重分 0 筆，維持 1448 筆。[未滿三位的 181 席與下一步](architecture/atc3/triage-114-s53b.json)保留全部名稱。
+
+## s53-focus
+
+2027-01-01。[61 筆新增方向](architecture/atc3/s53-reading-review.json)按 PMID 核讀 41 篇，保留每個方向的停止理由與下一步。[八次全文回查](architecture/atc3/s53-reading-access.json)中，五篇缺摘要者有三篇只有存取告示、兩篇沒有可讀內容。另核 [29159123](https://pmc.ncbi.nlm.nih.gov/articles/PMC5680437/) 全文，兩個療程改變基礎和餐時方案，無法分離 glulisine。這些紀錄不增減研究夥伴。
+
+[只差一位的八個名稱](architecture/atc3/s53-focus.json)涵蓋 555 筆方向、321 篇。依名稱列出的篇數會重疊。查詢線索未經核讀前不計分。
+
+| 成分 | 篇數 | 先查什麼 |
+|---|---:|---|
+| insulin aspart | 153 | [26592732](https://pubmed.ncbi.nlm.nih.gov/26592732/) 的合劑及分開注射組給藥頻率與總劑量不同，未證實非劣性。 |
+| insulin glargine | 147 | [33299890](https://pubmed.ncbi.nlm.nih.gov/33299890/) 有背景口服降糖藥，追調藥紀錄及可分離的交互作用。 |
+| clotrimazole | 19 | [23307542](https://pubmed.ncbi.nlm.nih.gov/23307542/) 的 nystatin 是另一組，不能算為合用。 |
+| noscapine | 10 | [15899371](https://pubmed.ncbi.nlm.nih.gov/15899371/) 中 diphenhydramine 為檢測內標，另有四成分口服製劑，未見單藥對照。 |
+| griseofulvin | 9 | [9029748](https://pubmed.ncbi.nlm.nih.gov/9029748/) 中 fluvoxamine 為另一期陽性對照。 |
+| risdiplam | 8 | [41540943](https://pubmed.ncbi.nlm.nih.gov/41540943/) 報告腎功能，未核實和 nusinersen 同時給藥。 |
+| trazodone hydrochloride | 1 | [24291719](https://pubmed.ncbi.nlm.nih.gov/24291719/) 的 prazosin 只作內標。 |
+| neomycin (sulfate) | 0 | 本輪未讀藥對佇列為空。另查明示鹽型及給藥途徑的人體研究。 |
+
+在有原始收件的開發環境，用 Bash 重播本次整理。加上 `--needed 1`、`--needed 2` 或 `--needed 3` 可只看指定缺口。若資料版本、收件、藥對或出版紀錄不符，先重建差異。
+
+```bash
+d=docs/architecture/atc3
+python scripts/atc3_reading_focus.py "$d/progress-114-s53b.json" "$d/sweep-114-s53b.json" "$d/s53b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json" --access "$d"/s{42..53}-access.json "$d/s53-reading-access.json"
+```
+
+先看出版警訊、缺摘要與已讀紀錄。若有核讀筆記，須回原檢索核實是否為同一配對。這裡有 9 篇可回查筆記、5 篇待取摘要、2 篇有檢測內標詞、8 篇有對照和暴露量詞、4 篇只有對照詞、137 篇只有暴露量詞，另外 156 篇仍待判讀。文字提示只用於安排順序，不會剔除候選或證實分組。出版警訊優先於其他提示。
+
+### 90% 還需要哪些資料
+
+目前 278/459，門檻 414，還差 136 席。下表一律按席次計算。兩個不同名稱各出現兩席，故 179 個名稱對應 181 席。
+
+| 每席缺少的研究夥伴 | 未達席次 | 清單無候選席次 | 核讀方向 | 篇數 |
+|---|---:|---:|---:|---:|
+| 1 | 8 | 1 | 555 | 321 |
+| 2 | 10 | 2 | 167 | 119 |
+| 3 | 163 | 113 | 787 | 438 |
+| 合計 | 181 | 116 | 1,509 | 861（去重） |
+
+17 篇跨組，重播時按 PMID 共讀，保留各自的藥對。15322325 有題名警訊，先核對出版狀態。清單非空的 65 席即使全數補齊，合計也僅 343 席。至少另有 **71 席**需要找出清單外的藥對線索。現有文章中未被辨識的藥名也可能提供新線索，無候選不能解讀成缺少研究。
+
+下一輪先依 `groups` 的 `names` 中空的 `pmids` 分派搜尋。先查差一位的 neomycin (sulfate)，再查差兩位而無候選的 inactivated rabies virus 與 methylphenidate HCl。保留完整登記鹽型、各途徑與原研究分組。未核實同成分、單藥對照或人體暴露時，不自動增加夥伴。

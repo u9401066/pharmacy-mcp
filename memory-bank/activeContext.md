@@ -22,7 +22,7 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 
 [s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713、29106076 與 11882828 已於 s49b 核對。
 
-最新圖譜 20270101-s53b，證據 2027.1.1.30。接續 .cache/atc3/s53bresult.json、s53baudit.json、s53delta.json。[本批](../docs/atc3.md#s53b) 278/459，距 414 差 136。優先核讀 s53 的閱讀差異。另追 PMID 25930164 原始眼內注射案例成分、PMID 22790797 未展示資料及 30657223 引文 19 至 22。不得將三項靜脈清除率比較用於 KC00936248。s53 兩個撤稿與不完整頁留在稽核層。八個差一位的名稱仍沿用下方清單。
+最新圖譜 20270101-s53b，證據 2027.1.1.30。接續 .cache/atc3/s53bresult.json、s53baudit.json、s53delta.json。[本批](../docs/atc3.md#s53b) 278/459，距 414 差 136。[閱讀差異與集中核讀](../docs/atc3.md#s53-focus)已核讀 41 篇，含八個全文回應。先追 13989647 的 norepinephrine 刺激條件，另尋 neomycin (sulfate) 的人體合用研究。不要把 15899371 的 diphenhydramine 或 24291719 的 prazosin 當夥伴。181 個未達席次中，116 席在本次佇列無候選。至少另需 71 席的新線索。下批先核 34547486 同時程 A、C 組及 36467779 實際用藥鹽型，分析標準品無法佐證製劑。另追 PMID 25930164 原始眼內注射案例成分、PMID 22790797 未展示資料及 30657223 引文 19 至 22。不得將三項靜脈清除率比較用於 KC00936248。s53 兩個撤稿與不完整頁留在稽核層。八個差一位的名稱仍沿用下方清單。
 
 前期圖譜 20270101-s52b，證據 2027.1.1.29。接續 .cache/atc3/s52bresult.json、s52baudit.json、s52delta.json。[本批](../docs/atc3.md#s52b) 277/459，距 414 差 137。八個僅差一位的名稱為 clotrimazole、griseofulvin、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride。先讀 s52-gris-chal、s52-neom-inh 及 s52-aspart-chal 收件。新摘要須核人類直接比較、給藥型態和出版狀態。保留 31420703 組序疑義與 7741369 單位疑義。
 

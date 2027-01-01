@@ -1,0 +1,89 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "c6d743cde8d6988af6c954878c61e86ee66954318d3b8dc78e68750334bdf1af",
+  "studies": {
+    "10986062": {
+      "searches": [
+        "s53-filg"
+      ],
+      "basis": "兩週期比較 docetaxel 與 topotecan 給藥順序，filgrastim 和 docetaxel 劑量並非固定。",
+      "next_step": "追同劑量 filgrastim 分層和各期分母。另將 topotecan 的順序效應獨立核讀，不能歸因給 filgrastim。",
+      "response_sha256": "f35bb971db7340eab88565872663c9fe373381b4b7b0d592ca9af3ba1a397345",
+      "observed": "2027-01-01T07:46:02.372222+00:00",
+      "access": "notice"
+    },
+    "13766952": {
+      "searches": [
+        "s53-ch-11"
+      ],
+      "basis": "僅有題名層次可比較不同荷爾蒙，缺摘要。",
+      "next_step": "追方法及分組，確認 methyltestosterone 與 ethinyl estradiol 是否同時給予。",
+      "response_sha256": "0ae4ff23d3fdd9dd1123921017126edb8e2b51a5e3d0b38e3eb9a54854efb25f",
+      "observed": "2027-01-01T07:45:38.629865+00:00",
+      "access": "notice"
+    },
+    "13989647": {
+      "searches": [
+        "s53-ch-6"
+      ],
+      "basis": "題名涉及 reserpine 與 norepinephrine 循環反應，缺摘要。",
+      "next_step": "追原文刺激劑量、傾斜試驗條件與血壓變化，不由標題給方向。",
+      "response_sha256": "d89ab0ca730157b3658a6f13407a5e9453a6e6171cbc7480d11039daec58eb84",
+      "observed": "2027-01-01T07:45:33.537355+00:00",
+      "access": "notice"
+    },
+    "16622259": {
+      "searches": [
+        "s53-filg"
+      ],
+      "basis": "隨機比較核心是 etanercept，後續提高 docetaxel 劑量才加 filgrastim 維持劑量強度。",
+      "next_step": "分開原始隨機組、升量及支持治療組，不能把 etanercept 濃度比較移給 filgrastim。",
+      "response_sha256": "7f19c2461f9c550fd3c7c753492a15f8c9f7ca198b6a543243466a63b55018ad",
+      "observed": "2027-01-01T07:46:08.834183+00:00",
+      "access": "notice"
+    },
+    "29159123": {
+      "searches": [
+        "s53-ch-23"
+      ],
+      "basis": "全文兩組隨機序列、洗除至少八週。比較 glargine 與 glulisine 療程對 lispro 預混療程。沒有單獨改變 glulisine。",
+      "next_step": "須相同成分分開與合用比較，不能以 insulin 類名或健康組補足。",
+      "response_sha256": "2d60cfd29b4a62f7890440e48cb1adf0a718425ac4846218770a78c8e1306d00",
+      "observed": "2027-01-01T07:46:16.210188+00:00",
+      "access": "preview",
+      "xml_sha256": "8ca74ae6578607110c58b013af9d70ff234982dbd555adb40b25fb9a4c407699",
+      "pmc": "PMC5680437",
+      "xml_observed": "2027-01-01T07:46:43.480282+00:00"
+    },
+    "4407697": {
+      "searches": [
+        "s53-tini"
+      ],
+      "basis": "只有 metronidazole 和 tinidazole 的動力學題名，未取得摘要。",
+      "next_step": "查原始分組、採血和同期用藥。無原始結果前保留缺證。",
+      "response_sha256": "516bedf716cde7882422236f2f48dc2aa60508fa4984d008d62812e026e787de",
+      "observed": "2027-01-01T07:45:56.563039+00:00",
+      "access": "notice"
+    },
+    "4679183": {
+      "searches": [
+        "s53-tini"
+      ],
+      "basis": "只有 metronidazole 和 tinidazole 的動力學題名，未取得摘要。",
+      "next_step": "查原始分組、採血和同期用藥。無原始結果前保留缺證。",
+      "response_sha256": "3f464b34a55f73ccbdeca50984a303e98d78536d8316d0ef2f70dff7877e929e",
+      "observed": "2027-01-01T07:45:57.491341+00:00",
+      "access": "unavailable"
+    },
+    "7118776": {
+      "searches": [
+        "s53-tini"
+      ],
+      "basis": "只有 metronidazole 和 tinidazole 的動力學題名，未取得摘要。",
+      "next_step": "查原始分組、採血和同期用藥。無原始結果前保留缺證。",
+      "response_sha256": "7203cfd3dd3c9c35ca811c86bb0ec42a0bad540988e7308d421a8ccd7cf4beeb",
+      "observed": "2027-01-01T07:45:50.931578+00:00",
+      "access": "unavailable"
+    }
+  }
+}

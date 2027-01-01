@@ -1,0 +1,915 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s53b",
+  "sweep_sha256": "8afb1b9beae80b7a20a0c3d3322d04bacb2162063c9bb01d8ce3707151748a52",
+  "delta_sha256": "9bdda644ca36cd2c7847248ffc344610b65fd8767e98e7c76b27e51e86f8bd68",
+  "counts": {
+    "reports": 41,
+    "pairs": 61,
+    "missing_abstract": 5
+  },
+  "records": {
+    "10986062": {
+      "searches": [
+        "s53-filg"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "docetaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "299750087f9bac23d3c27991df181d69d8bf4bcf3f2ef99eed1368dd73a14e39",
+        "abstract_sha256": "9c7a736e87c81edd38a8d6cb32d83fd6f0abe62e292d1b0ea697addf97d7c0ec"
+      },
+      "stop": "兩週期比較 docetaxel 與 topotecan 給藥順序，filgrastim 和 docetaxel 劑量並非固定。",
+      "next_step": "追同劑量 filgrastim 分層和各期分母。另將 topotecan 的順序效應獨立核讀，不能歸因給 filgrastim。"
+    },
+    "11378678": {
+      "searches": [
+        "s53-ch-14"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "clarithromycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c15bce14d7f2825552914406e63cd193a8d04945c41593f6127a9f99dcd823a8",
+        "abstract_sha256": "74db29bea5d40aebd7a6378e506ad12d0e341f613ec605d9491a1a072a5a5839"
+      },
+      "stop": "研究三合療程根除成敗因素。",
+      "next_step": "查胃酸抑制、抗藥性與分組，不由整體根除率指定兩藥作用。"
+    },
+    "12855624": {
+      "searches": [
+        "s53-filg"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7a59412c0a982b75601196cf1c69d3d6c4d11c58610210c377480aa0c8806db9",
+        "abstract_sha256": "640ec5fc8596bca4f318568352e856c466410343979555ed5df4baac3171984e"
+      },
+      "stop": "Topotecan、etoposide 與 cisplatin 序列中包含 filgrastim 支持治療。",
+      "next_step": "查是否有其他藥量及時序相同的無 filgrastim 對照。"
+    },
+    "13766952": {
+      "searches": [
+        "s53-ch-11"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "ethinyl estradiol",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "9a3b93f72baaa674a04a9000c56f345cd90903be1579dd6a6f09edd9b4462a5a",
+        "abstract_sha256": null
+      },
+      "stop": "僅有題名層次可比較不同荷爾蒙，缺摘要。",
+      "next_step": "追方法及分組，確認 methyltestosterone 與 ethinyl estradiol 是否同時給予。"
+    },
+    "13989647": {
+      "searches": [
+        "s53-ch-6"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "f08b9b31c56f955bdc3ceede77613ea7e3f397be95b4ede68218403b0aca6de3",
+        "abstract_sha256": null
+      },
+      "stop": "題名涉及 reserpine 與 norepinephrine 循環反應，缺摘要。",
+      "next_step": "追原文刺激劑量、傾斜試驗條件與血壓變化，不由標題給方向。"
+    },
+    "14571829": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "clarithromycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "omeprazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d3a6b8c41a011a887830e54053225b38b02b16496b63c6bb1c2d8fdc3126d4c8",
+        "abstract_sha256": "769aabf0958116d62840ba8c81a11303a5875fdb636944f53345397af8907674"
+      },
+      "stop": "全體接受相同一週三合療程。",
+      "next_step": "追僅改變一個成分的比較，不能把療程效果分攤到兩個藥對。"
+    },
+    "16622259": {
+      "searches": [
+        "s53-filg"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "docetaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fcf160b0aeeef13f6d7d4a7381f42432c60db2dabe827355b62c118fd79e739e",
+        "abstract_sha256": "4c535a7a84d8bf5680fa2890b478a3eb81a0fb6e0e041957afc06e7f519711a0"
+      },
+      "stop": "隨機比較核心是 etanercept，後續提高 docetaxel 劑量才加 filgrastim 維持劑量強度。",
+      "next_step": "分開原始隨機組、升量及支持治療組，不能把 etanercept 濃度比較移給 filgrastim。"
+    },
+    "17026493": {
+      "searches": [
+        "s53-mix-asp"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "human insulin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "28aa8b238f676525b83bfbce04163f3766dff2e3fb5ae64f81d9a55bc2bdb50c",
+        "abstract_sha256": "3de2b049139bc3d474db86fd8a00cd50433eb2f5a1a0d533d1442fbe9ecd454a"
+      },
+      "stop": "雙相 insulin aspart 與人類胰島素療程比較。",
+      "next_step": "查製劑組成與合用對照，不能拆解同一混合製劑或以類名作夥伴。"
+    },
+    "19949018": {
+      "searches": [
+        "s53-afli-pk"
+      ],
+      "pairs": [
+        {
+          "name": "HUMAN IMMUNOGLOBULIN",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8f49c787f5e27aacb0e605c23bcda209421b56279fc6eb9c68c61b91d63014e3",
+        "abstract_sha256": "277c0b5044915553ce081e2e988af06857be4901856caeabee4b23c2ab2f2e54"
+      },
+      "stop": "Human immunoglobulin G 屬 aflibercept 結構的一部分。",
+      "next_step": "查獨立的免疫球蛋白給藥紀錄，融合蛋白成分不能拆成兩藥。"
+    },
+    "21343556": {
+      "searches": [
+        "s53-deno-2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b54b010b2b81f6f114d52166d0a6c6847aa62a7ceffb6ff8f0938c98e18b0c7b",
+        "abstract_sha256": "218af133254979dedfa17334ac79fcd15e0f9c03998d05fde0421a66593b69df"
+      },
+      "stop": "Denosumab 與 zoledronic acid 為不同治療組。",
+      "next_step": "另找合併暴露或明確的序列研究，保留適應症差異。"
+    },
+    "21353695": {
+      "searches": [
+        "s53-deno-2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0c66159c6a9faa12222a29f7392faae61329b8453378724ae2847429fdfcc051",
+        "abstract_sha256": "8cd448d37235207391c806a598de2d0102c9e0f7e9b2078b69d9cb76fe9424f9"
+      },
+      "stop": "Denosumab 與 zoledronic acid 為不同治療組。",
+      "next_step": "另找合併暴露或明確的序列研究，保留適應症差異。"
+    },
+    "21404570": {
+      "searches": [
+        "s53-thyr-iod"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "thyrotropin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROTROPIN ALFA",
+          "partner": "thyroid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f11044736d2b64ae34312798705bf316baef165397e7eb5e19e2109516b9968b",
+        "abstract_sha256": "dd4c772721ade3eb7d945adfbcfaae4c7f760a12d5a3c3d0821a6f5e2a6ea7d4"
+      },
+      "stop": "十人比較使用 thyrotropin alfa 與停甲狀腺荷爾蒙後的診斷性檢查，thyroid 也可指器官。",
+      "next_step": "回查核種、活度與顯像條件，不能把停藥視為合用。"
+    },
+    "22211799": {
+      "searches": [
+        "s53-acit"
+      ],
+      "pairs": [
+        {
+          "name": "ACITRETIN",
+          "partner": "dutasteride",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "ACITRETIN",
+          "partner": "finasteride",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "ACITRETIN",
+          "partner": "isotretinoin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "eea604db637f739c245938ae58791351fd6e2a943d739b5bea2c92e699c8b272",
+        "abstract_sha256": "39d2fd0de33db82752abdaf45e503f7f11f6e0cc9223f929f81bc750c21b830f"
+      },
+      "stop": "捐血樣本篩查分別報告多種致畸藥物檢出數。未核實相同捐血者合用。",
+      "next_step": "查同人暴露時序及單藥對照，不以檢出清單推論交互作用。"
+    },
+    "25071417": {
+      "searches": [
+        "s53-me-estr"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "estradiol",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "norethindrone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "progesterone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "testosterone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1d288617ecc8254bd8701dc55b7d7a5f0d85268f4e0d8f1496b2d0fd67846fc6",
+        "abstract_sha256": "6b07480d1aaa797343c841535b42a4fc5172ca579316921bc8b5692b6306b4aa"
+      },
+      "stop": "免疫分析測定的類固醇交叉反應。",
+      "next_step": "分開檢測干擾與人體藥效，查實際共同暴露資料。"
+    },
+    "29159123": {
+      "searches": [
+        "s53-ch-23"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "aef3d975d3ad24f0017bef0470377e80639fb15649baef80538d10a36b255743",
+        "abstract_sha256": "6e82dc79193ac05879fa474ca72835196f3aee98c78f588c52d3b5b7a6839553"
+      },
+      "stop": "基礎加餐時 glargine 與 glulisine 對照不同預混方案，另有健康組。",
+      "next_step": "須相同成分分開與合用比較，不能以 insulin 類名或健康組補足。"
+    },
+    "29218442": {
+      "searches": [
+        "s53-ch-16"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "fluconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b5f922faf4fbd7a774d544cb488ebbe36bf76508ceacfe7af8d5770c1a4fcc62",
+        "abstract_sha256": "b65c45ac0f2a657b734968a3a48f8691777a3b2f5db9e01fe8600523ccd913ae"
+      },
+      "stop": "奈米粒子與各藥結合的實驗，未建立人體共同用藥。",
+      "next_step": "分開金、銀載體條件，另找兩種抗黴菌藥共同使用的人體試驗。"
+    },
+    "30415525": {
+      "searches": [
+        "s53-ch-16"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "fluconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c05993cf69952573683daef32e8fadd89ebbfadf196d7e7f6a89dc6ed15d1827",
+        "abstract_sha256": "ebca6c233a01cf8229ce6325bf5fec9bfc9e1a2a28dd9817ff13045f3915ea06"
+      },
+      "stop": "奈米粒子與各藥結合的實驗，未建立人體共同用藥。",
+      "next_step": "分開金、銀載體條件，另找兩種抗黴菌藥共同使用的人體試驗。"
+    },
+    "30756511": {
+      "searches": [
+        "s53-gla-pep"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "liraglutide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7a034addd2c59efcfa220b8ecee5686043870c1fc0480a6e764830e049f26ebf",
+        "abstract_sha256": "d0b698d1e294297ef4e232be287de39ce6f6c775721284f6f396d6a421927181"
+      },
+      "stop": "事後分析比較不同降糖療程的高血糖貢獻，未證實同人合用。",
+      "next_step": "回查每個原始試驗分組及背景降糖藥。"
+    },
+    "33228795": {
+      "searches": [
+        "s53-ch-13"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "pyrimethamine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "41e8fdb34d8a15303ecc764450857bf7727a578af6d1d9a319cb5403387909af",
+        "abstract_sha256": "b045f7eed5ece8fceb9909d2b59b6eadeb0673bba272b8f5a2c0e50657656ba2"
+      },
+      "stop": "孕婦接受 pyrimethamine 與 sulfadiazine，觀察血中濃度。",
+      "next_step": "需保留妊娠狀態和對照組用藥，不能把妊娠差異歸給另一成分。"
+    },
+    "35642509": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a32d4b6405c64a458ee2b8b78670fc03144a07577be74e5aec20bac18f4650a4",
+        "abstract_sha256": "a921fc606c2dbc3a26944412cee1b761123f7959b6d7e813af24f2aea068cc3f"
+      },
+      "stop": "Nitroimidazole 類藥物的綜述或背景比較。",
+      "next_step": "追原始合用研究，不能從同類藥物敘述推斷共同暴露。"
+    },
+    "35679709": {
+      "searches": [
+        "s53-ch-16"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "tetanus toxoid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "999a49a7d9a2268f847711a0fa453b389cadad7fd59f3d22fa5048d03ddcc752",
+        "abstract_sha256": "b23dfd3efd6dfc9f5b2787bdd785e8324acd872a149f00dd28d0a8a64e04a882"
+      },
+      "stop": "Tetanus toxoid 用於檢測方法的免疫原設計。",
+      "next_step": "核對分析交叉反應，不將試劑列為患者用藥。"
+    },
+    "3595258": {
+      "searches": [
+        "s53-ch-13"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6d9a35e09401a411ef5eab6efeb1f28e42ac101c4a620465c3d8ff334c1a4029",
+        "abstract_sha256": "8d3ea0d0c7013f501c6205b1456a6d73d2f2e84db991fb9959efb15dbf102692"
+      },
+      "stop": "急性膽囊炎九人血清、膽汁與膽囊壁藥物濃度。",
+      "next_step": "查單用對照，組織分布差不能代表交互作用。"
+    },
+    "37255793": {
+      "searches": [
+        "s53-ch-23"
+      ],
+      "pairs": [
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "partner": "insulin glargine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "partner": "insulin aspart",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "89be0e5e6ba59cedd9a2cc35df9eb23997c876be4ec0fcf1caa62ad081227391",
+        "abstract_sha256": "62dd3d8ae317321c60214926f712577c3a748b403c44ea679d58c7f087cd3ef4"
+      },
+      "stop": "Insulin aspart 及 glargine 藥物經濟學評估。",
+      "next_step": "回溯輸入研究與實際合用條件，成本結果不作藥效。"
+    },
+    "3731918": {
+      "searches": [
+        "s53-ch-13"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "sulfamethoxazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "dcd851e59a5a2fcb7cd2d00afd4c8c78bdcfc2fbe2091d30be1e4149cbfd4815",
+        "abstract_sha256": "beea3eddab1143fc29a1696c3c07977de18ea8bb325fdd7b2486762e5c93a270"
+      },
+      "stop": "四種磺胺和兩種還原酶抑制劑的組織穿透與動力學比較。",
+      "next_step": "回查各次實際給藥組成，不能任意兩兩配對。"
+    },
+    "3865352": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7d5dd706c1606b5d36a76e8abeb13444c53b075a868a55cd1527a929b3556eff",
+        "abstract_sha256": "cde5d418b77c67e769cdec87f6756b2c3c3e3affcbd83f23425a4ff8cafdd453"
+      },
+      "stop": "Nitroimidazole 類藥物的綜述或背景比較。",
+      "next_step": "追原始合用研究，不能從同類藥物敘述推斷共同暴露。"
+    },
+    "4081633": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b02dcd41fe4a075025849bf58cfce960f39225ef0f193fd9ce6831c8dc1b1c68",
+        "abstract_sha256": "1daa1f21b367b84fa5d641eb6001d2f2f349ac39b36878a26af37fe199b9d1b2"
+      },
+      "stop": "大腸直腸手術預防用藥的 metronidazole 與 tinidazole 比較。",
+      "next_step": "追分組與給藥途徑。未建立同時給藥，不能把組間差異當成交互作用。"
+    },
+    "41729428": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "albendazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2d26dda553a0a21299945f83b4049c11492401d944d19af5447d296a61cbaf46",
+        "abstract_sha256": "b1023787e6f8050c0d1394a9fafbdd1c14bf8ebe148abe71e3d55ef236266744"
+      },
+      "stop": "合用 tinidazole 加 albendazole 與其他治療比較，單用組將不同 nitroimidazole 合併。",
+      "next_step": "查可分離的 tinidazole 單用對照、適應症及追蹤。"
+    },
+    "4407697": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "8851baaff153cdd1a8c455ed163ed213d90d2728a9d1645a252606314f879cae",
+        "abstract_sha256": null
+      },
+      "stop": "只有 metronidazole 和 tinidazole 的動力學題名，未取得摘要。",
+      "next_step": "查原始分組、採血和同期用藥。無原始結果前保留缺證。"
+    },
+    "4679183": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "5edf190b632401afbfdffa8ca394a115fbfad84d947bfda3967004f8a44ac5d6",
+        "abstract_sha256": null
+      },
+      "stop": "只有 metronidazole 和 tinidazole 的動力學題名，未取得摘要。",
+      "next_step": "查原始分組、採血和同期用藥。無原始結果前保留缺證。"
+    },
+    "657994": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "urea",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "tinidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "39901009e90052acd305362f3a88b3475c94a4acb01e3ab32419f7b6fb7af860",
+        "abstract_sha256": "3d1f24d5470998769852f682a1ce32ead109fbcd1d4cad2e865bc91751d55500"
+      },
+      "stop": "兒童隨機接受其中一種 nitroimidazole 藥物。",
+      "next_step": "查各次給藥時序，另辨識 urea 名稱命中與治療成分。"
+    },
+    "6588485": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "72dfb7a546bbb8edf9299ef64e73b372108764af00aae76a145d176136276936",
+        "abstract_sha256": "ca33d29b976902ea5d75c5f1c68d5fe47dc4f4bb5d17da25ca63fcd81ce0e933"
+      },
+      "stop": "大腸直腸手術預防用藥的 metronidazole 與 tinidazole 比較。",
+      "next_step": "追分組與給藥途徑。未建立同時給藥，不能把組間差異當成交互作用。"
+    },
+    "6588486": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "24d0fbd872b5d7572c76ca2fd8965e593862ae789bbcd3afd6107de1654025e2",
+        "abstract_sha256": "79b844c6fdfc7ee9b5b1abb7f227cf87e04e83a543cab8ad647392dda6dd038d"
+      },
+      "stop": "大腸直腸手術預防用藥的 metronidazole 與 tinidazole 比較。",
+      "next_step": "追分組與給藥途徑。未建立同時給藥，不能把組間差異當成交互作用。"
+    },
+    "6870221": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "640f1db6afaf17334d6f01c3aafa41a76d2fede3d5648e61c660302227d0db01",
+        "abstract_sha256": "085851de24cf7c8bf0b9b8aaf763a3f783f457c6c52c71b2a1446bf2627da9c8"
+      },
+      "stop": "四個分開的隨機交叉研究比較不同途徑的單次給藥。",
+      "next_step": "追每期給藥與洗除，交叉不代表合併。"
+    },
+    "6941457": {
+      "searches": [
+        "s53-ch-14",
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a423b3a7d6c1723026fdc57de9432cc15d311706e63fb3d45df34993532b6c2d",
+        "abstract_sha256": "af2c0f0c2a01f7500b88a98a674703cdc06c5e514038ba4fa14c48a10798ae54"
+      },
+      "stop": "Nitroimidazole 類藥物的綜述或背景比較。",
+      "next_step": "追原始合用研究，不能從同類藥物敘述推斷共同暴露。"
+    },
+    "7118776": {
+      "searches": [
+        "s53-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "66ee7f161d7035d1229c7370249448ce511ccd2503f7483b1ea0beaa4e3711a8",
+        "abstract_sha256": null
+      },
+      "stop": "只有 metronidazole 和 tinidazole 的動力學題名，未取得摘要。",
+      "next_step": "查原始分組、採血和同期用藥。無原始結果前保留缺證。"
+    },
+    "729608": {
+      "searches": [
+        "s53-ch-13"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "db8b51afc3eec014c4a7879436b14b1b23368b46b5ea50330e5966704d2db4df",
+        "abstract_sha256": "bebd3c7c25592c583578239b60c756d26a8c22be6b3f54449b352f9f9c26de70"
+      },
+      "stop": "十位受試者共同口服 sulfadiazine 800 mg 及 trimethoprim 160 mg，測量血清及尿中濃度比。",
+      "next_step": "追各自單用曲線，兩種藥的濃度比不能當成有無合用之比。"
+    },
+    "9058291": {
+      "searches": [
+        "s53-ch-14"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "clarithromycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "partner": "omeprazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c3e423053296673524652e3ab44129be763c95d687bc8bb148e45dfbaf3df5a5",
+        "abstract_sha256": "000b1c6880d116e0ebdfc6cc6b07482a182b86730d623aef3cabfba5e1fe5b6d"
+      },
+      "stop": "Omeprazole、clarithromycin、tinidazole 療程失敗的病人相關因素。",
+      "next_step": "查各組相同劑量及獨立藥動終點，不可分派整體結果。"
+    },
+    "9114194": {
+      "searches": [
+        "s53-ch-13"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "clindamycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "SULFADIAZINE",
+          "partner": "pyrimethamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3107c9642c2b49cce58606863a9efdedbfdfa680ee180e417d9f31f7fbad802c",
+        "abstract_sha256": "2cdb72ce9df3a282da9790c548ef9ee6798646900e1af2184d666e62fbe599f5"
+      },
+      "stop": "Atovaquone 救援研究涉及過去失敗或無法耐受的療程。",
+      "next_step": "區分先前與共同暴露，追原先治療組別。"
+    },
+    "9437410": {
+      "searches": [
+        "s53-thia"
+      ],
+      "pairs": [
+        {
+          "name": "THIAMINE",
+          "partner": "furosemide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b0b1b21e3ba3e4b58b7d2ccc1ed69a391c31acd335db022f47eee8156d5ee834",
+        "abstract_sha256": "f8d7293cc60d9e4bb7f11ebd4ce19e1d966deb9566d1aef005ea2a6f8ddfc143"
+      },
+      "stop": "Furosemide 治療患者的 thiamine diphosphate 濃度調查。",
+      "next_step": "追外源 thiamine 補充紀錄，營養狀態指標不能當成合併處方。"
+    },
+    "977712": {
+      "searches": [
+        "s53-dyp"
+      ],
+      "pairs": [
+        {
+          "name": "DYPHYLLINE",
+          "partner": "theophylline",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "71f4ae0de406b053fbb73bbebbc12ac980e0abd9fd4b458805664ea435c7045a",
+        "abstract_sha256": "2bc3fc98a3d68e740b95fbc220244ab7f08b154bf10054323ded976eb67b8b36"
+      },
+      "stop": "血清色譜測定方法同列 theophylline 和 dyphylline。",
+      "next_step": "確認實際同服、採血時間和各自單藥曲線。"
+    },
+    "995300": {
+      "searches": [
+        "s53-ch-5"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "insulin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "SOMATROPIN",
+          "partner": "tolbutamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fa171bf7c81d43fcb890babce8d5e2c027efc00de753adb24b2d720bc75b24cb",
+        "abstract_sha256": "1f50f5446286eefa5013903081ed482986dfbcb50452767107fa3242c5b10c7d"
+      },
+      "stop": "靜脈 tolbutamide 刺激後量測內源激素。",
+      "next_step": "確認是否另給外源生長激素或胰島素，不能把檢測標的算作藥物。"
+    }
+  }
+}
