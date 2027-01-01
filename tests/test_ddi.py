@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t66b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t71b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1390 and result["counts"] == {"endpoint": 9, "signal": 85}
+    assert result["pairs"] == 1396 and result["counts"] == {"endpoint": 9, "signal": 85}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5887,5 +5887,89 @@ def test_t66_separate_comparator_arms_do_not_imply_joint_use():
         ("levocetirizine dihydrochloride", "desloratadine", "12589354"),
         ("cetirizine dihydrochloride", "dexchlorpheniramine maleate", "2972549"),
         ("levocetirizine", "adenosine monophosphate", "12589354"),
+    ]:
+        assert pid not in lookup(a, partner=b)["research"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "a,b,pid,cue,key,value,direction",
+    [
+        (
+            "hydroxychloroquine",
+            "metoprolol",
+            "10848718",
+            "探針",
+            "auc_increase_pct",
+            65,
+            "increased",
+        ),
+        (
+            "hydroxychloroquine",
+            "dextromethorphan",
+            "10848718",
+            "表型轉換",
+            "phenotype_switch_n",
+            1,
+            "no_significant_change",
+        ),
+        ("albumin", "naproxen", "19878101", "游離比例", "albumin_pct", 20, "increased"),
+        (
+            "lidocaine",
+            "cisatracurium besylate",
+            "40415064",
+            "肌鬆深度",
+            "p",
+            0.345,
+            "no_significant_change",
+        ),
+        (
+            "dexmedetomidine",
+            "cisatracurium besylate",
+            "37732030",
+            "按需追加",
+            "dexmedetomidine_arm_mg",
+            29.8,
+            "decreased",
+        ),
+        (
+            "methyltestosterone",
+            "esterified estrogens",
+            "1497051",
+            "三臂整體",
+            "completed",
+            16,
+            "no_significant_change",
+        ),
+    ],
+)
+async def test_t71_probes_doses_and_three_arm_comparison(
+    a, b, pid, cue, key, value, direction
+):
+    harness = PharmacyHarness()
+    for left, right in ((a, b), (b, a)):
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(cue in msg for msg in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        study = next(
+            v for c in page["claims"] for v in c["studies"] if v["pmid"] == pid
+        )
+        assert study["measurements"][key] == value
+        assert study["direction"] == direction
+        if b == "cisatracurium besylate":
+            assert study["design"] == "randomized_add_on"
+        if pid == "1497051":
+            assert study["measurements"]["arms"] == 3
+            assert "p" not in study["measurements"]
+
+
+def test_t71_do_not_transfer_active_control_salt_or_formulation():
+    for a, b, pid in [
+        ("hydroxychloroquine sulfate", "metoprolol", "10848718"),
+        ("human albumin", "naproxen", "19878101"),
+        ("methyltestosterone", "conjugated estrogens", "1497051"),
+        ("methyltestosterone", "esterified estrogens", "11449079"),
     ]:
         assert pid not in lookup(a, partner=b)["research"]

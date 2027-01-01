@@ -1,0 +1,144 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t71ab",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t70-novel": {
+      "query": "40415064[pmid] OR 38912522[pmid] OR 37732030[pmid] OR 41413766[pmid] OR 41808026[pmid] OR 35568822[pmid] OR 35570329[pmid] OR 37662806[pmid] OR 41684568[pmid] OR 40545597[pmid] OR 41852856[pmid] OR 27861620[pmid] OR 33053113[pmid]",
+      "observed": "2027-01-01",
+      "limit": 13,
+      "pmids": [
+        "41413766",
+        "41852856",
+        "38912522",
+        "40545597",
+        "33053113",
+        "35570329",
+        "35568822",
+        "37732030",
+        "37662806",
+        "41684568",
+        "40415064",
+        "27861620",
+        "41808026"
+      ],
+      "total": 13,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "40415064": {
+      "pmid": "40415064",
+      "title": "Effect of intravenous lidocaine on postoperative fatigue syndrome in patients undergoing laparoscopic radical colorectal cancer surgery: a randomized clinical trial.",
+      "year": "2025",
+      "doi": "10.1038/s41598-025-01892-5",
+      "abstract_sha256": "c73a1b121204c1286176bf6ae752e60e25c4e63e8bdba6669c845023fad98d5b",
+      "pmcid": "PMC12104370",
+      "xml_sha256": "21a25f37a5a541b695d956f02a76ca43050b399933b4956b0da77a0ae393fd12"
+    },
+    "37732030": {
+      "pmid": "37732030",
+      "title": "Application of dexmedetomidine for lung injury in elderly patients undergoing one-lung ventilation.",
+      "year": "2023",
+      "doi": "10.5114/aoms.2020.94944",
+      "abstract_sha256": "dc7af804f16f4be899d0d3de247246c4d0ea80b4b3c895e25ddc17b4b6a528f3",
+      "pmcid": "PMC10507749",
+      "xml_sha256": "b485e718d8ca1dabd9c219d1de753046db36ffe7fdaf96f172c278d4f1799bb8"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "lidocaine",
+        "cisatracurium besylate"
+      ],
+      "searches": [
+        "t70-novel"
+      ],
+      "findings": [
+        {
+          "pmid": "40415064",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "cumulative intraoperative cisatracurium besylate dose with intravenous lidocaine or saline",
+          "direction": "no_significant_change",
+          "observation": "Table 1 第 15 列兩組術中累積量 15.80±4.65 與 16.85±5.21 mg，P=0.345。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 86.0,
+            "analyzed": 80.0,
+            "per_arm": 40.0,
+            "lidocaine_arm_mg": 15.8,
+            "lidocaine_arm_sd_mg": 4.65,
+            "saline_arm_mg": 16.85,
+            "saline_arm_sd_mg": 5.21,
+            "p": 0.345
+          },
+          "locator": "Table 1 / tr[15]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dexmedetomidine",
+        "cisatracurium besylate"
+      ],
+      "searches": [
+        "t70-novel"
+      ],
+      "findings": [
+        {
+          "pmid": "37732030",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "reported total intraoperative cisatracurium dose under dexmedetomidine or saline",
+          "direction": "decreased",
+          "observation": "Table VII 第 3 列術中 cisatracurium 用量 29.8±4.9 與 33.2±5.9 mg，正文 P<0.05，表列 0.000 為顯示精度。",
+          "pathways": [],
+          "measurements": {
+            "per_arm": 60.0,
+            "dexmedetomidine_arm_mg": 29.8,
+            "dexmedetomidine_arm_sd_mg": 4.9,
+            "saline_arm_mg": 33.2,
+            "saline_arm_sd_mg": 5.9,
+            "p_lt": 0.05
+          },
+          "locator": "Table VII / tr[3]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cisatracurium besylate",
+        "lidocaine"
+      ],
+      "pmid": "40415064",
+      "endpoint": "cumulative intraoperative cisatracurium besylate dose with intravenous lidocaine or saline",
+      "locator": "Table 1 / tr[15]",
+      "source_sha256": "21a25f37a5a541b695d956f02a76ca43050b399933b4956b0da77a0ae393fd12",
+      "index_drug": "cisatracurium besylate",
+      "measured_entity": "physiologic_response",
+      "population": "隨機 86 人，分析各 40 人。誘導前靜脈 lidocaine 1.5 mg/kg，續 1.5 mg/kg/h 或同體積鹽水。間歇給肌鬆劑。",
+      "limits": "多重麻醉背景，未固定肌鬆深度。手術時間欄原列 1146.50 與 1122.00 分鐘，待核單位，不回推速率或等效。"
+    },
+    {
+      "pair": [
+        "cisatracurium besylate",
+        "dexmedetomidine"
+      ],
+      "pmid": "37732030",
+      "endpoint": "reported total intraoperative cisatracurium dose under dexmedetomidine or saline",
+      "locator": "Table VII / tr[3]",
+      "source_sha256": "b485e718d8ca1dabd9c219d1de753046db36ffe7fdaf96f172c278d4f1799bb8",
+      "index_drug": "cisatracurium besylate",
+      "measured_entity": "physiologic_response",
+      "population": "高齡肺癌單肺通氣，隨機每臂 60 人，靜脈 dexmedetomidine 0.5 μg/kg/h 或鹽水。誘導 cisatracurium 0.2 mg/kg，視需要追加 besylate 5 mg。",
+      "limits": "僅追加段明列鹽型，總量未分起始與追加。未固定肌鬆深度。sufentanil 表列 mg，方法列 μg/kg，不據此比較。"
+    }
+  ]
+}

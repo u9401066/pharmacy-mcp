@@ -1,0 +1,58 @@
+{
+  "index_sha256": "db3955c1f4e6e29d014bbe489357f5c87e035ea5e072fec60ecd5d18d9e95398",
+  "prior_sha256": "1a9a27f530ce876b0d255d6762c79a6bdc4c6d7eeea54fbfea4aa9bf96927e30",
+  "seats": {
+    "G03B-2": {
+      "route": "oral",
+      "next_step": "兩份台灣仿單均為單方 10 mg 錠。另核三組研究夥伴的劑量、製劑與直接比較，不移用合劑濃度結果。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "G03B-2": {
+      "code": "NC01796100",
+      "source_sha256s": [
+        "83793628ca2ad37d1875eac05888d948e04c181de761975c9de94ae1bfc6a878",
+        "cd05537a110d57003684d3a2eff0b96542d94bc28c1db0e16b6e3719e3f8af7b"
+      ],
+      "studies": {
+        "1871327": {
+          "route": "oral",
+          "basis": "研究明列受試者口服 methyltestosterone，兩小時後皮下注射的是 apomorphine。"
+        },
+        "9851788": {
+          "route": "unknown",
+          "basis": "摘要報 5 mg 每日三次，未列給藥途徑。輸注的是 insulin。"
+        },
+        "1497051": {
+          "route": "unknown",
+          "basis": "摘要列 Estratest H.S. 合劑含 methyltestosterone 1.25 mg，未明列途徑。勿外推至台灣 10 mg 單方錠。"
+        }
+      }
+    },
+    "R05D-1": {
+      "code": "AC27528100",
+      "source_sha256s": [
+        "348578eebd00a8ddc5ea8504ea1721f1c1dbd7929138719db930aa3843b1b714"
+      ],
+      "studies": {
+        "11304901": {
+          "route": "unknown",
+          "basis": "以尿中代謝比評估，摘要未核 dextromethorphan 途徑。"
+        },
+        "9757149": {
+          "route": "oral",
+          "basis": "摘要明列口服 30 mg 探針，未核鹽型。"
+        },
+        "7593709": {
+          "route": "oral",
+          "basis": "摘要明列單次口服 dextromethorphan HBr 30 mg。"
+        },
+        "10848718": {
+          "route": "unknown",
+          "basis": "明列單次口服的是 metoprolol，未述 dextromethorphan 途徑或鹽型。"
+        }
+      }
+    }
+  }
+}

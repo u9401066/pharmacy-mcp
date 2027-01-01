@@ -4310,3 +4310,21 @@ set -- "$c" "$d/sweep-114-t66b.json" "$c"/t70epmc-*.json
 PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --selection "$d/t70-selection.json" --receipts "$d/t70-receipts.json" --preflight "$d/t70-receipts-preflight.json" --source-notes "$d/t70-notes.json"
 PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --archive-preflight "$d/t70-archive-preflight.json" --source-notes "$d/t70-old-notes.json"
 ```
+
+## t71b
+
+[固定分母進度](architecture/atc3/progress-114-t71b.json)從 314/459（68.41%）增至 315/459（68.63%），距 414 尚差 99。至少一位仍為 335 席。去重後 294/436 名稱達三位，額外高風險 10/10 另計。欄位相符且有三位研究夥伴 202 → 203 席。[讀取清單](architecture/atc3/triage-114-t71b.json)剩 144 席、142 名稱，10 席缺一位、10 席缺兩位、124 席缺三位。
+
+- [PMID 1497051](https://pubmed.ncbi.nlm.nih.gov/1497051/) 隨機 17 人、完成 16 人。[三組比較](../src/pharmacy_mcp/data/ddi_batches/20270101-t71b.json)直接測量血漿 estrone 和 estradiol，包含同為 0.625 mg 酯化雌激素的單用和加 1.25 mg methyltestosterone 兩臂。第三臂是結合型雌激素。摘要只報三組間未達顯著，不能推出兩兩差值、等效或安全。[11449079](https://pubmed.ncbi.nlm.nih.gov/11449079/) 比較合劑與安慰劑，17β-estradiol 上升，無同量酯化雌激素單用組，不能據此分離加藥效應或判為衝突。G03B-2 另有 apomorphine 1871327、insulin 9851788，venlafaxine 16645534 維持未解。
+- [兩種探針與蛋白結合](../src/pharmacy_mcp/data/ddi_batches/20270101-t71a.json)。10848718 同七人中 metoprolol 暴露上升，另一探針代謝比整體未達顯著但一人表型轉換。19878101 僅見 naproxen 游離比例短暫升高。未從摘要補填 hydroxychloroquine 鹽型或 albumin 來源。
+- [兩項術中用量](../src/pharmacy_mcp/data/ddi_batches/20270101-t71ab.json)對應[全文表列](architecture/atc3/t70-sources.json)。40415064 表 1 第 15 列與 37732030 表 VII 第 3 列均未固定肌鬆深度，保留為加藥背景，兩者均不計直接夥伴。
+
+[藥證收件](architecture/atc3/product-114-t71b.json)增加兩份同證 10 mg 單方錠 PDF，未核定適用版次。[途徑複核](architecture/atc3/product-114-t71b-review.json)不把研究夥伴的給藥途徑移用給代表藥。原收件累計 256 份，另保留逾時後重取記錄。286 項仿單對照、27 項來源差異及 38 項暫停均未變。
+
+[圖譜差異](architecture/audits/ddi-20270101-t71b.json)增加六對，共 1,396 對。[出版狀態](architecture/atc3/t71b-status.json)可追溯 1,319/1,319 個 PMID，15481 保留標記。這是書目收件率。全文、撤稿與最新更正須另核。[未解清單](architecture/audits/ddi-20270101-t71b-queue.json)維持 85 組訊號及九組終點。[合併檢索](architecture/atc3/sweep-114-t71b.json)納入 t69all 與 t70，39,675 個 PMID、228 項版本衝突。[閱讀差異](architecture/atc3/reading-changes-t71b.json)新增八項、移出 21 項、保留 1,550 項，移出不表示獲得直接證據。
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many NC01796100 AC27528100
+python scripts/atc3_product_evidence.py study-delta --batch t71b
+python scripts/atc3_product_evidence.py ranked-gaps --batch t71b --needed 1
+```

@@ -1,0 +1,109 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t71b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t69x-mt": {
+      "query": "(methyltestosterone[tiab] OR methyl-testosterone[tiab] OR testred[tiab] OR estratest[tiab]) AND (androgen alone[tiab] OR testosterone alone[tiab] OR methyltestosterone alone[tiab] OR factorial[tiab] OR combined therapy[tiab] OR synergy[tiab] OR synergistic[tiab] OR androgen-only[tiab] OR free estradiol[tiab] OR estrogen levels[tiab] OR estradiol levels[tiab] OR estradiol concentrations[tiab] OR estrone concentrations[tiab] OR oestradiol concentrations[tiab] OR hormone replacement[tiab] OR endogenous androgen[tiab]) AND (humans[mh] OR volunteers[tiab] OR patients[tiab]) NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "11449079",
+        "1497051",
+        "20821581",
+        "11887177",
+        "25011395",
+        "1690746",
+        "18555683",
+        "12730620",
+        "6863484",
+        "8550780",
+        "16037752",
+        "11850230",
+        "16822626",
+        "12218381",
+        "11932273",
+        "9647968",
+        "9385494",
+        "19104362",
+        "7898828",
+        "8233265",
+        "12798881",
+        "10374221",
+        "10649811",
+        "20850731",
+        "15126543",
+        "11571096",
+        "11268301",
+        "6527534",
+        "6277411",
+        "1871327",
+        "899863",
+        "4119677",
+        "5151212",
+        "13206415",
+        "658477",
+        "14182325"
+      ],
+      "total": 36,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1497051": {
+      "pmid": "1497051",
+      "title": "A comparison of circulating hormone levels in postmenopausal women receiving hormone replacement therapy.",
+      "year": "1992",
+      "doi": "10.1016/s0002-9378(11)91429-x",
+      "abstract_sha256": "627ea0486e7b4e4166aaf87d50640042a0fd49d54ad59e1358860dca341757ef"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "methyltestosterone",
+        "esterified estrogens"
+      ],
+      "searches": [
+        "t69x-mt"
+      ],
+      "findings": [
+        {
+          "pmid": "1497051",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "plasma estrone and estradiol over time across three randomized estrogen regimens",
+          "direction": "no_significant_change",
+          "observation": "分時測量血漿 estrone 及 estradiol，三組間未見顯著差異。兩臂酯化雌激素同為 0.625 mg，分為單用與合併 methyltestosterone 1.25 mg，第三臂為結合型雌激素 0.625 mg。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 17.0,
+            "completed": 16.0,
+            "arms": 3.0,
+            "esterified_estrogen_mg": 0.625,
+            "methyltestosterone_mg": 1.25,
+            "conjugated_estrogen_mg": 0.625
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "esterified estrogens",
+        "methyltestosterone"
+      ],
+      "pmid": "1497051",
+      "endpoint": "plasma estrone and estradiol over time across three randomized estrogen regimens",
+      "locator": "abstract",
+      "source_sha256": "627ea0486e7b4e4166aaf87d50640042a0fd49d54ad59e1358860dca341757ef",
+      "index_drug": "esterified estrogens",
+      "measured_entity": "physiologic_response",
+      "population": "17 名停經後女性隨機分至 Estratab、Estratest H.S.、Premarin 三臂，16 人完成。比較相同酯化雌激素劑量有無合併 methyltestosterone 的研究另有活性對照。",
+      "limits": "摘要只報整體比較，未列兩兩差值、信賴區間或個別時點。未區分內生來源，不能推定母藥暴露、等效或臨床安全。"
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t71a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t53-human-21": {
+      "query": "\"hydroxychloroquine\"[nm] AND (drug interactions[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] AND (pharmacokinetics[sh] OR blood[sh] OR clinical trial[pt] OR cross-over studies[mh]) NOT (review[pt] OR case reports[pt] OR animals[mh:noexp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "33408029",
+        "32874009",
+        "32495148",
+        "33944915",
+        "32600363",
+        "28941496",
+        "33848675",
+        "40679004",
+        "38577751",
+        "33759449",
+        "10848718",
+        "38114885",
+        "11708429",
+        "14639053"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "t19-albp": {
+      "query": "(albumin[ti]) AND (infusion[tiab] OR albumin-infusion[tiab] OR albumin-administration[tiab] OR albumin-replacement[tiab] OR transfusion[tiab] OR administration[tiab] OR bolus[tiab]) AND (concentration[tiab] OR clearance[tiab] OR pharmacokinetic*[tiab] OR volume-of-distribution[tiab] OR unbound[tiab] OR free-fraction[tiab] OR elimination[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "24635772",
+        "33386550",
+        "28800610",
+        "40618323",
+        "25381263",
+        "31681137",
+        "31479235",
+        "26727076",
+        "36193285",
+        "37291463",
+        "34867382",
+        "26698868",
+        "29914162",
+        "32047429",
+        "30704023",
+        "16839950",
+        "36600664",
+        "33686177",
+        "40628263",
+        "32798638",
+        "17557777",
+        "35856321",
+        "36001395",
+        "38570359",
+        "32366324",
+        "41331368",
+        "35491239",
+        "41309823",
+        "34163845",
+        "37507790",
+        "8953120",
+        "30644120",
+        "8796410",
+        "25089830",
+        "18990234",
+        "31604114",
+        "27386391",
+        "30756411",
+        "14758176",
+        "22859609",
+        "30481647",
+        "31699587",
+        "1738219",
+        "25662106",
+        "35849214",
+        "2348243",
+        "38904000",
+        "32488630",
+        "22382312",
+        "41794960",
+        "9328365",
+        "10050089",
+        "18710318",
+        "36113378",
+        "11788361",
+        "17259102",
+        "37652488",
+        "41540819",
+        "35097135",
+        "40006609",
+        "35976352",
+        "1028122",
+        "42494757",
+        "35027593",
+        "20678999",
+        "11872677",
+        "20978277",
+        "25819167",
+        "14678008",
+        "31196803",
+        "3302332",
+        "3584463",
+        "2478340",
+        "16971855",
+        "34062873",
+        "14606263",
+        "18218831",
+        "29372410",
+        "6159932",
+        "6704453",
+        "19878101",
+        "1909352",
+        "31991767",
+        "7324912",
+        "11014951",
+        "9853015",
+        "24072068",
+        "3360270",
+        "35607633",
+        "25654695",
+        "37998986",
+        "25307015",
+        "30321441",
+        "26539808",
+        "8430673",
+        "36328480",
+        "29414798",
+        "31022951",
+        "38787395",
+        "24576052"
+      ],
+      "total": 546,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10848718": {
+      "pmid": "10848718",
+      "title": "Influence of hydroxychloroquine on the bioavailability of oral metoprolol.",
+      "year": "2000",
+      "doi": "10.1046/j.1365-2125.2000.00197.x",
+      "abstract_sha256": "fd3fac38a9ad038126db18c62bc1684a41cf1f1416e28e24f7b79de7e011eabc",
+      "pmcid": "PMC2015042"
+    },
+    "19878101": {
+      "pmid": "19878101",
+      "title": "Infusions of albumin increase free fraction of naproxen in healthy volunteers: a randomized crossover study.",
+      "year": "2010",
+      "doi": "10.1111/j.1399-6576.2009.02142.x",
+      "abstract_sha256": "9ec65178d8e05155846ba597138f18a633b92dc7a29905dbf243d3f74daf7011"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "hydroxychloroquine",
+        "metoprolol"
+      ],
+      "searches": [
+        "t53-human-21"
+      ],
+      "findings": [
+        {
+          "pmid": "10848718",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single oral metoprolol plasma AUC and maximum concentration after hydroxychloroquine",
+          "direction": "increased",
+          "observation": "metoprolol 血漿 AUC 及峰濃度分別顯著增加 65±4.6% 及 72±6.9%。作者推測可能抑制 CYP2D6 轉化。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "shared_n": 7.0,
+            "hcq_mg_day": 400.0,
+            "days": 8.0,
+            "auc_increase_pct": 65.0,
+            "auc_plus_minus_pct": 4.6,
+            "cmax_increase_pct": 72.0,
+            "cmax_plus_minus_pct": 6.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydroxychloroquine",
+        "dextromethorphan"
+      ],
+      "searches": [
+        "t53-human-21"
+      ],
+      "findings": [
+        {
+          "pmid": "10848718",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dextromethorphan metabolic ratio before and after hydroxychloroquine or placebo",
+          "direction": "no_significant_change",
+          "observation": "群體代謝比未顯著改變，有一名 CYP2D6 變異等位基因異合子於使用 hydroxychloroquine 後表型轉為低代謝者。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "shared_n": 7.0,
+            "hcq_mg_day": 400.0,
+            "days": 8.0,
+            "phenotype_switch_n": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "albumin",
+        "naproxen"
+      ],
+      "searches": [
+        "t19-albp"
+      ],
+      "findings": [
+        {
+          "pmid": "19878101",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum free fraction of naproxen during and after intravenous albumin",
+          "direction": "increased",
+          "observation": "輸注後 naproxen 游離比例短暫升高（P<0.05），輸注結束後迅速回落。穩定劑同步出現，N-acetyl-DL-tryptophan 半衰期約 30 分鐘，caprylate 少於 15 分鐘。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "naproxen_mg": 750.0,
+            "lead_h": 2.0,
+            "albumin_pct": 20.0,
+            "volume_ml": 100.0,
+            "crossover_interval_weeks": 4.0,
+            "p_lt": 0.05,
+            "tryptophan_derivative_half_life_approx_min": 30.0,
+            "caprylate_half_life_lt_min": 15.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "hydroxychloroquine",
+        "metoprolol"
+      ],
+      "pmid": "10848718",
+      "endpoint": "single oral metoprolol plasma AUC and maximum concentration after hydroxychloroquine",
+      "locator": "abstract",
+      "source_sha256": "fd3fac38a9ad038126db18c62bc1684a41cf1f1416e28e24f7b79de7e011eabc",
+      "index_drug": "metoprolol",
+      "measured_entity": "parent",
+      "population": "7 名健康 CYP2D6 廣泛代謝者隨機雙盲交叉，每日 hydroxychloroquine 400 mg 或安慰劑共 8 日。",
+      "limits": "單次口服探針。摘要未註明離散量類型及藥物鹽型。機制推測不可跨探針或產品外推。"
+    },
+    {
+      "pair": [
+        "dextromethorphan",
+        "hydroxychloroquine"
+      ],
+      "pmid": "10848718",
+      "endpoint": "dextromethorphan metabolic ratio before and after hydroxychloroquine or placebo",
+      "locator": "abstract",
+      "source_sha256": "fd3fac38a9ad038126db18c62bc1684a41cf1f1416e28e24f7b79de7e011eabc",
+      "index_drug": "dextromethorphan",
+      "measured_entity": "physiologic_response",
+      "population": "7 名健康 CYP2D6 廣泛代謝者隨機雙盲交叉，每日 hydroxychloroquine 400 mg 或安慰劑共 8 日。",
+      "limits": "基線和給藥後測量代謝比。單人表型變動不能代表群體效應，亦不可視為等效。摘要未核鹽型。"
+    },
+    {
+      "pair": [
+        "albumin",
+        "naproxen"
+      ],
+      "pmid": "19878101",
+      "endpoint": "serum free fraction of naproxen during and after intravenous albumin",
+      "locator": "abstract",
+      "source_sha256": "9ec65178d8e05155846ba597138f18a633b92dc7a29905dbf243d3f74daf7011",
+      "index_drug": "naproxen",
+      "measured_entity": "parent",
+      "population": "6 名健康志願者隨機交叉，口服 naproxen 750 mg 兩小時後靜脈輸入 100 mL 20% albumin 或等體積醋酸林格液，四週後交換。",
+      "limits": "游離比例不等於游離濃度或清除率。同步變動未分離穩定劑效應，摘要未核來源與特定製劑。"
+    }
+  ]
+}

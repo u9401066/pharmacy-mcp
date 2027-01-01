@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add six pairs from five studies](docs/atc3.md#t71b) in evidence 2027.1.1.83. Methyltestosterone reaches three study partners. Background anaesthetic doses receive no direct credit.
+
 - [Trace 18 clinical and experimental reports to XML locations](docs/atc3.md#t70), including a discrepancy in how sore throat comparisons may have been tested.
 
 - [Verify date splits and recheck every one-partner gap](docs/atc3.md#t69) against the frozen search history, with per-code reading notes and rejected query diagnostics.

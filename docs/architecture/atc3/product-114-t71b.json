@@ -1,0 +1,68 @@
+{
+  "patch_sha256": "7d9598abc06ac9091cd70aee5911c5cfbb7d1f4730cf3c782a532467621c1a22",
+  "snapshot": "63f3bec8c2e9387bd9b88471651f6123b2001b218475e361cd82a74cd62d318f",
+  "records": {
+    "G03B-2": {
+      "name": "METHYLTESTOSTERONE",
+      "code": "NC01796100",
+      "ingredient": "METHYLTESTOSTERONE 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "內衛藥製字第001796號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_365b8e1e-18a4-4ca6-b64d-e57e14e6f54b?c=2",
+          "sha256": "83793628ca2ad37d1875eac05888d948e04c181de761975c9de94ae1bfc6a878",
+          "observed": "2027-01-01T09:05:32.299748+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_365b8e1e-18a4-4ca6-b64d-e57e14e6f54b?c=2",
+          "mime": "application/pdf",
+          "exit": 0,
+          "scope": "pdf_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_57251618-6566-4b3d-aa55-bd26db9e1c1f?c=2",
+          "sha256": "cd05537a110d57003684d3a2eff0b96542d94bc28c1db0e16b6e3719e3f8af7b",
+          "observed": "2027-01-01T09:05:39.071583+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_57251618-6566-4b3d-aa55-bd26db9e1c1f?c=2",
+          "mime": "application/pdf",
+          "exit": 0,
+          "scope": "pdf_text",
+          "hits": []
+        }
+      ]
+    },
+    "R05D-1": {
+      "name": "DEXTROMETHORPHAN",
+      "code": "AC27528100",
+      "ingredient": "DEXTROMETHORPHAN HBR 30 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第027528號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027528號",
+          "sha256": "348578eebd00a8ddc5ea8504ea1721f1c1dbd7929138719db930aa3843b1b714",
+          "observed": "2026-12-31T17:12:52.997715+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC027528%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "f727298343a3b76fa001feb946beb89c33bf2ac990e68463bd86bb8a602f4159",
+            "3": "2c30ca3c358aa014d5f0a18332d5cca4990e0fce4ef719d436dd26ab0b460554",
+            "7": "49d7528e11018caf5a9783da4a231a4e84ce769cb2c3e4dd6bef2b869ca34891",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}
