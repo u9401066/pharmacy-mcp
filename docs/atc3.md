@@ -1719,3 +1719,26 @@ print(table["arms"], table["reported_p"], table["unresolved"])
 python scripts/ddi_update.py study-access .cache/atc3/review docs/architecture/atc3/s47-receipts.json notes.json access.json --tag s47 --also-tag s47x
 python scripts/atc3_trial_arms.py .cache/atc3/review arms.json
 ```
+
+<a id="s47b"></a>
+## s47b 麻醉研究與眼用製劑
+
+[固定分母](architecture/atc3/progress-114-s47b.json)由基線 10 席、上批 268 席至 270／459（58.8%），距 414 差 144 席。291 席有至少一位夥伴，173 席兼具欄位一致與三位夥伴。不同名稱 249／436，另列高風險 10／10。這些都是研究夥伴數。台灣產品有至少三項仿單對照的仍為 38 席，排除來源差異後為 32 席。
+
+| 研究 | 可重播的發現 | 停止條件 |
+|---|---|---|
+| [6305381](https://pubmed.ncbi.nlm.nih.gov/6305381/) | 11 人肌電圖研究，neostigmine 拮抗 atracurium besylate 阻斷 | 未說明反轉劑鹽型或反轉時間 |
+| [1467071](https://pubmed.ncbi.nlm.nih.gov/1467071/) | 41 人，isoflurane 組 atracurium 清除率高於另兩種麻醉方案 | 年齡、性別及共同麻醉背景須保留，無未麻醉對照 |
+| [484693](https://pubmed.ncbi.nlm.nih.gov/484693/) | 靜脈 neostigmine methylsulfate 減弱高劑量 atropine 或 glycopyrrolate 引起的散瞳 | 同一篇的兩位夥伴，不能外推眼藥水 |
+| [2537588](https://pubmed.ncbi.nlm.nih.gov/2537588/) | neostigmine methylsulphate 反轉 pipecuronium bromide 的殘留阻斷 | 未列反轉途徑與分組人數 |
+| [10680107](https://pubmed.ncbi.nlm.nih.gov/10680107/) | 相同 cisatracurium besylate 劑量，isoflurane 與 propofol 組的作用時間分別為 24.5 ± 10 與 21.3 ± 9 分鐘 | 摘要未載該組間比較的顯著性，succinylcholine 是共同前處置 |
+| [9930158](https://pubmed.ncbi.nlm.nih.gov/9930158/) | 白內障術後同用 fluorometholone，latanoprost 相對安慰劑組的房水閃輝與血管攝影囊樣黃斑水腫較多 | 開放性抗炎藥分組，僅回傳 add_on_only，不加直接夥伴 |
+
+用共用介面查 interaction，atracurium besylate 與 neostigmine 回傳 6305381，換成 neostigmine methylsulfate 則為 unknown。以後者查 atropine 正反向都回傳 484693。使用下列命令對照[台灣仿單](architecture/atc3/product-114-s47b.json)與[逐篇途徑](architecture/atc3/product-114-s47b-review.json)。AC42879214 第 7 節有藥名連寫，須核准原件確認，且阻斷強度與清除率不能互換。AC29343429 未取得可用交互作用段落，與 AC47473421 同為點眼液。
+
+```sh
+python scripts/atc3_product_evidence.py study-delta --batch s47b
+python scripts/atc3_product_evidence.py lookup-many AC42879214 AC29343429 AC47473421
+```
+
+[圖譜增量](architecture/audits/ddi-20270101-s47b.json)共 1,123 對、1,039 篇，另列 [8 個終點缺口及 45 項訊號](architecture/audits/ddi-20270101-s47b-queue.json)。[閱讀差異](architecture/atc3/reading-changes-s47b.json)新增 13 組、移出 12 組。[189 席缺口](architecture/atc3/triage-114-s47b.json)對應 187 名稱，先讀 28 席摘要，另 6 席取摘要、138 席擴查名稱及其他夥伴、17 席追其他來源。跨批 225 個版本差異仍保留。論文、登錄與仿單差異須回到原件，無法靠算式判定哪個來源正確。

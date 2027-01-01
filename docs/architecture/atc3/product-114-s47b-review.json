@@ -1,0 +1,88 @@
+{
+  "index_sha256": "4c1cf88ede44445d70941d34015819d8adbabb81c997c32828572be5b2331166",
+  "prior_sha256": "07824b5526b82b90d03dda38edc89135c5f096ada3df34871f065a3a10e0b7a8",
+  "seats": {
+    "M03A-3": {
+      "route": "injection",
+      "next_step": "第 7 節的 Halothaneisoflurane 連寫及 enthrane 拼法均待查核准原件，暫不拆字或改名。阻斷強度與清除率需分開核對。",
+      "pairs": {}
+    },
+    "S01E-3": {
+      "route": "ophthalmic",
+      "next_step": "仿單收件無可用交互作用資料。查眼用製劑原件和直接點眼研究。全麻靜脈資料不得套用。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "M03A-3": {
+      "code": "AC42879214",
+      "source_sha256s": [
+        "9f8cd74aac7f98bfa00bd93ac7ebb845fe26322950f1f4e3a9d7041df5fb0e9b"
+      ],
+      "studies": {
+        "2006738": {
+          "route": "unknown",
+          "basis": "調整輸注維持固定阻斷。靜脈採血不能確認輸注途徑。"
+        },
+        "6305381": {
+          "route": "unknown",
+          "basis": "摘要只列 atracurium 劑量，未明列途徑。"
+        },
+        "1467071": {
+          "route": "unknown",
+          "basis": "摘要列麻醉組別、劑量與清除率，未指定 atracurium 的途徑。"
+        }
+      },
+      "injection_route": "intravenous",
+      "administration_sha256": "84de36aa016e8c3cdb763d9e3d426e4321046c5511112e337b2472cb11026bed"
+    },
+    "S01E-3": {
+      "code": "AC29343429",
+      "source_sha256s": [
+        "21d67e083f3053990635a86c2155c7c2e52bf8d048de7f254bf292ca9ac91fa9"
+      ],
+      "studies": {
+        "484693": {
+          "route": "intravenous",
+          "basis": "明列靜脈 neostigmine methylsulfate 與兩種抗膽鹼藥分別合用。"
+        },
+        "2537588": {
+          "route": "unknown",
+          "basis": "殘留阻斷反轉劑列劑量，未明載途徑。"
+        }
+      }
+    },
+    "S01F-1": {
+      "code": "AC47473421",
+      "source_sha256s": [
+        "c5a28949c7447e10dfd7404f8dcb569ce1a7884642741a05859c930b8ee1452f"
+      ],
+      "studies": {
+        "6994791": {
+          "route": "intravenous",
+          "basis": "靜脈給藥與口服 mexiletine。"
+        },
+        "1859009": {
+          "route": "intravenous",
+          "basis": "口服 clonidine 後靜脈注射。"
+        },
+        "8281643": {
+          "route": "intracoronary",
+          "basis": "冠狀動脈內給藥與 dobutamine。"
+        },
+        "12145057": {
+          "route": "intravenous",
+          "basis": "propofol 麻醉時靜脈注射。"
+        },
+        "15486003": {
+          "route": "intravenous",
+          "basis": "兒童 remifentanil 及 sevoflurane 麻醉，題名明列靜脈。"
+        },
+        "484693": {
+          "route": "intravenous",
+          "basis": "全麻下大劑量靜脈 atropine 散瞳。不能視作眼藥水。"
+        }
+      }
+    }
+  }
+}

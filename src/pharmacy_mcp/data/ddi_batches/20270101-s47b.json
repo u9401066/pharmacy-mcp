@@ -1,0 +1,475 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s47b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s47-atra-pk": {
+      "query": "(atracurium-besylate[tiab] OR atracurium-besilate[tiab] OR tracrium[tiab]) AND (magnesium[tiab] OR gentamicin[tiab] OR lidocaine[tiab] OR neostigmine[tiab] OR isoflurane[tiab] OR sevoflurane[tiab] OR halothane[tiab] OR enflurane[tiab]) AND (neuromuscular[tiab] OR block[tiab] OR relaxation[tiab] OR recovery[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "37340813",
+        "9084549",
+        "6239574",
+        "2574836",
+        "2394062",
+        "16269882",
+        "6687951",
+        "2006738",
+        "12611293",
+        "22433639",
+        "14971538",
+        "1965590",
+        "8880817",
+        "3229962",
+        "12712872",
+        "6305381",
+        "7293706",
+        "3840335",
+        "2215995"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s47x-atra-deep": {
+      "query": "(atracurium-besylate[tiab] OR atracurium-besilate[tiab] OR tracrium[tiab]) AND (potentiat*[tiab] OR pharmacodynamic*[tiab] OR effect*[tiab] OR enhanced[tiab] OR prolonged[tiab] OR recovery[tiab]) AND (anesthetic[tiab] OR anaesthetic[tiab] OR succinylcholine[tiab] OR suxamethonium[tiab] OR aminoglycoside[tiab] OR magnesium[tiab] OR antibiotic*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "2564715",
+        "9084549",
+        "1467071",
+        "12221878",
+        "32588688",
+        "27141626",
+        "9379624",
+        "9567632",
+        "1961960",
+        "8983628",
+        "2893564",
+        "12712872",
+        "2147234",
+        "6230950"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s47x-neo-eye": {
+      "query": "(neostigmine-methylsulfate[tiab] OR neostigmine-methylsulphate[tiab] OR prostigmin[tiab] OR prostigmine[tiab]) AND (pilocarpine[tiab] OR ocular[tiab] OR eye[tiab] OR miotic[tiab] OR mydriasis[tiab] OR pupil[tiab] OR response[tiab] OR pharmacological[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "920690",
+        "3999598",
+        "6153371",
+        "456230",
+        "484693",
+        "27596695",
+        "214017",
+        "979031",
+        "10797402",
+        "7082206",
+        "1750586",
+        "25599220",
+        "2942566",
+        "1524959",
+        "7856891",
+        "975152",
+        "2537588",
+        "20486100",
+        "213537",
+        "10365332",
+        "7067604",
+        "31497797",
+        "20281329",
+        "16229927"
+      ],
+      "total": 49,
+      "warnings": []
+    },
+    "s47x-neo-anaes": {
+      "query": "(neostigmine-methylsulfate[tiab] OR neostigmine-methylsulphate[tiab]) AND (succinylcholine[tiab] OR suxamethonium[tiab] OR tubocurarine[tiab] OR curare[tiab] OR mivacurium[tiab] OR block*[tiab] OR anesthe*[tiab] OR anaesthe*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "20356808",
+        "484693",
+        "1750586",
+        "2537588",
+        "12651677",
+        "5694188",
+        "30939422",
+        "1139387",
+        "2593512",
+        "2615272",
+        "1294792"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s47-fml-bp": {
+      "query": "(fluorometholone[tiab]) AND (timolol[tiab] OR dorzolamide[tiab] OR latanoprost[tiab] OR brimonidine[tiab] OR difluprednate[tiab]) AND (ocular-hypertension[tiab] OR intraocular-pressure[tiab] OR steroid-response[tiab] OR hypertensive[tiab] OR responders[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "6639505",
+        "11231772",
+        "16848199",
+        "9930158",
+        "41305740",
+        "11489570"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s47-cis-br": {
+      "query": "(cisatracurium-besylate[tiab] OR cisatracurium-besilate[tiab] OR nimbex[tiab]) AND (magnesium[tiab] OR lidocaine[tiab] OR rocuronium[tiab] OR neostigmine[tiab] OR isoflurane[tiab] OR sevoflurane[tiab] OR desflurane[tiab]) AND (block[tiab] OR antagonis*[tiab] OR onset[tiab] OR duration[tiab] OR recovery[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "10680107",
+        "28739730",
+        "23659825",
+        "35253564",
+        "12611296",
+        "11315282",
+        "32311965",
+        "19266825"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6305381": {
+      "pmid": "6305381",
+      "title": "Electromyographic assessment of neuromuscular blockade induced by atracurium.",
+      "year": "1983",
+      "doi": null,
+      "abstract_sha256": "fca18ae409d198326d088384ff614fbcaf78daa4143260605ed41951083b35d3"
+    },
+    "1467071": {
+      "pmid": "1467071",
+      "title": "Effect of age, sex and anaesthetic technique on the pharmacokinetics of atracurium.",
+      "year": "1992",
+      "doi": "10.1093/bja/69.5.439",
+      "abstract_sha256": "ad6f8de00719f686079a179553fa829cf7f63031db91f496fc4a87784f905860"
+    },
+    "484693": {
+      "pmid": "484693",
+      "title": "Mydriatic effect of anticholinergic drugs used during reversal of nondepolarizing muscle relaxants.",
+      "year": "1979",
+      "doi": "10.1016/0002-9394(79)90523-3",
+      "abstract_sha256": "800cce4fe6deffbd6d85d31c97348a4b6921f140dbc2d5c073a33f97983d40fc"
+    },
+    "2537588": {
+      "pmid": "2537588",
+      "title": "Dose-response relation and time course of action of pipecuronium bromide in humans anesthetized with nitrous oxide and isoflurane, halothane, or droperidol and fentanyl.",
+      "year": "1989",
+      "doi": null,
+      "abstract_sha256": "c70b2c1a16b6cf99675564d71764b3fe44a099662100b9137d054056fb9a1c5b"
+    },
+    "9930158": {
+      "pmid": "9930158",
+      "title": "Latanoprost accelerates disruption of the blood-aqueous barrier and the incidence of angiographic cystoid macular edema in early postoperative pseudophakias.",
+      "year": "1999",
+      "doi": "10.1001/archopht.117.1.34",
+      "abstract_sha256": "babf9a348a70e396aad570491b5c50bcfcd983055058fa190b65ceb466a40bb9"
+    },
+    "10680107": {
+      "pmid": "10680107",
+      "title": "Duration and recovery profile of cisatracurium after succinylcholine during propofol or isoflurane anesthesia.",
+      "year": "1999",
+      "doi": "10.1016/s0952-8180(99)00118-x",
+      "abstract_sha256": "a3f602747786a29f49d84ffb35b664cac58c263224b6c5c8f4ff2be0deba8b9a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "neostigmine",
+        "atracurium besylate"
+      ],
+      "searches": [
+        "s47-atra-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "6305381",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal of nondepolarizing neuromuscular blockade",
+          "direction": "decreased",
+          "observation": "麻醉後以肌電圖評估 atracurium besylate 阻斷。Neostigmine 迅速拮抗其作用，摘要未量化反轉時間或交代反轉劑鹽型。",
+          "pathways": [],
+          "measurements": {
+            "subjects": 11.0,
+            "atracurium_low_mg_kg": 0.3,
+            "atracurium_high_mg_kg": 0.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isoflurane",
+        "atracurium besylate"
+      ],
+      "searches": [
+        "s47x-atra-deep"
+      ],
+      "findings": [
+        {
+          "pmid": "1467071",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "clearance during isoflurane relative to halothane or midazolam anesthesia",
+          "direction": "increased",
+          "observation": "相同 atracurium besylate 劑量與氧化亞氮背景下，isoflurane 組清除率高於 halothane 或 midazolam 組。未見麻醉技術對分布容積的顯著影響。未與無麻醉比較。",
+          "pathways": [],
+          "measurements": {
+            "patients": 41.0,
+            "atracurium_mg_kg": 0.25,
+            "isoflurane_end_tidal_pct": 0.9,
+            "halothane_end_tidal_pct": 0.5,
+            "midazolam_min_mg": 3.0,
+            "midazolam_max_mg": 10.0,
+            "nitrous_oxide_pct": 66.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "neostigmine methylsulfate",
+        "atropine"
+      ],
+      "searches": [
+        "s47x-neo-eye"
+      ],
+      "findings": [
+        {
+          "pmid": "484693",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "mydriasis with high-dose atropine during general anesthesia",
+          "direction": "decreased",
+          "observation": "全身麻醉時靜脈合用 neostigmine methylsulfate，減弱高劑量 atropine 的散瞳作用。未報告個別組別人數及效應量，不能套用至 neostigmine 眼藥水。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "neostigmine methylsulfate",
+        "glycopyrrolate"
+      ],
+      "searches": [
+        "s47x-neo-eye"
+      ],
+      "findings": [
+        {
+          "pmid": "484693",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "mydriasis with high-dose glycopyrrolate during general anesthesia",
+          "direction": "decreased",
+          "observation": "全身麻醉時靜脈合用 neostigmine methylsulfate，減弱高劑量 glycopyrrolate 的散瞳作用。未報告個別組別人數及效應量，不能套用至 neostigmine 眼藥水。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "neostigmine methylsulfate",
+        "pipecuronium bromide"
+      ],
+      "searches": [
+        "s47x-neo-anaes"
+      ],
+      "findings": [
+        {
+          "pmid": "2537588",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal of residual neuromuscular blockade",
+          "direction": "decreased",
+          "observation": "Neostigmine methylsulphate 迅速反轉 pipecuronium bromide 殘留阻斷，摘要未量化反轉時間。Edrophonium 是另一種反轉方式。",
+          "pathways": [],
+          "measurements": {
+            "neostigmine_micrograms_kg": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "latanoprost",
+        "fluorometholone"
+      ],
+      "searches": [
+        "s47-fml-bp"
+      ],
+      "findings": [
+        {
+          "pmid": "9930158",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "aqueous flare and angiographic cystoid macular edema after cataract surgery",
+          "direction": "increased",
+          "observation": "同用 fluorometholone 眼藥水時，latanoprost 組較其安慰劑組術後第 3 天與第 1、2 週房水閃輝及第 5 週血管攝影所見囊樣黃斑水腫發生率顯著較高。僅為組間比較，未證實交互項。",
+          "pathways": [],
+          "measurements": {
+            "latanoprost_pct": 0.005,
+            "postoperative_weeks": 5.0,
+            "study_groups": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isoflurane",
+        "cisatracurium besylate"
+      ],
+      "searches": [
+        "s47-cis-br"
+      ],
+      "findings": [
+        {
+          "pmid": "10680107",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "duration of action during isoflurane versus propofol after succinylcholine",
+          "direction": "reported",
+          "observation": "相同 cisatracurium 劑量下，第 2 組 isoflurane 與第 3 組 propofol 作用持續時間分別為 24.5 ± 10 和 21.3 ± 9 分鐘。原摘要未交代此比較的顯著性或離散量類型，不推定方向或等效。",
+          "pathways": [],
+          "measurements": {
+            "randomized_total": 40.0,
+            "per_group": 10.0,
+            "cisatracurium_mg_kg": 0.05,
+            "isoflurane_minutes": 24.5,
+            "propofol_minutes": 21.3,
+            "isoflurane_spread_minutes": 10.0,
+            "propofol_spread_minutes": 9.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "atracurium besylate",
+        "neostigmine"
+      ],
+      "pmid": "6305381",
+      "endpoint": "reversal of nondepolarizing neuromuscular blockade",
+      "locator": "abstract",
+      "source_sha256": "fca18ae409d198326d088384ff614fbcaf78daa4143260605ed41951083b35d3",
+      "index_drug": "atracurium besylate",
+      "measured_entity": "physiologic_response",
+      "population": "麻醉後接受肌電圖評估的 11 位受試者",
+      "limits": "只核實阻斷被拮抗。無法從摘要指定給藥途徑或反轉速度，勿把插管時間當作反轉時間。"
+    },
+    {
+      "pair": [
+        "atracurium besylate",
+        "isoflurane"
+      ],
+      "pmid": "1467071",
+      "endpoint": "clearance during isoflurane relative to halothane or midazolam anesthesia",
+      "locator": "abstract",
+      "source_sha256": "ad6f8de00719f686079a179553fa829cf7f63031db91f496fc4a87784f905860",
+      "index_drug": "atracurium besylate",
+      "measured_entity": "parent",
+      "documented_background": [
+        "nitrous oxide"
+      ],
+      "population": "41 位使用三種麻醉方案之一的患者",
+      "limits": "年齡和性別也影響清除率。摘要未載個別組別數值及 atracurium 途徑。清除率不代表阻斷強度。"
+    },
+    {
+      "pair": [
+        "atropine",
+        "neostigmine methylsulfate"
+      ],
+      "pmid": "484693",
+      "endpoint": "mydriasis with high-dose atropine during general anesthesia",
+      "locator": "abstract",
+      "source_sha256": "800cce4fe6deffbd6d85d31c97348a4b6921f140dbc2d5c073a33f97983d40fc",
+      "index_drug": "atropine",
+      "measured_entity": "physiologic_response",
+      "population": "除斜視外無眼部異常的成人，靜脈給藥",
+      "limits": "虹膜色素深淺可能影響散瞳。兩種抗膽鹼藥來自同一研究，不能視為獨立樣本，也不能推論點眼途徑。"
+    },
+    {
+      "pair": [
+        "glycopyrrolate",
+        "neostigmine methylsulfate"
+      ],
+      "pmid": "484693",
+      "endpoint": "mydriasis with high-dose glycopyrrolate during general anesthesia",
+      "locator": "abstract",
+      "source_sha256": "800cce4fe6deffbd6d85d31c97348a4b6921f140dbc2d5c073a33f97983d40fc",
+      "index_drug": "glycopyrrolate",
+      "measured_entity": "physiologic_response",
+      "population": "除斜視外無眼部異常的成人，靜脈給藥",
+      "limits": "虹膜色素深淺可能影響散瞳。兩種抗膽鹼藥來自同一研究，不能視為獨立樣本，也不能推論點眼途徑。"
+    },
+    {
+      "pair": [
+        "neostigmine methylsulfate",
+        "pipecuronium bromide"
+      ],
+      "pmid": "2537588",
+      "endpoint": "reversal of residual neuromuscular blockade",
+      "locator": "abstract",
+      "source_sha256": "c70b2c1a16b6cf99675564d71764b3fe44a099662100b9137d054056fb9a1c5b",
+      "index_drug": "pipecuronium bromide",
+      "measured_entity": "physiologic_response",
+      "population": "在不同麻醉方案下接受神經肌肉阻斷的患者",
+      "limits": "摘要未列各反轉組分母、反轉劑途徑或定量時間。不同麻醉背景的阻斷持續時間不等於反轉所需時間。"
+    },
+    {
+      "pair": [
+        "fluorometholone",
+        "latanoprost"
+      ],
+      "pmid": "9930158",
+      "endpoint": "aqueous flare and angiographic cystoid macular edema after cataract surgery",
+      "locator": "abstract",
+      "source_sha256": "babf9a348a70e396aad570491b5c50bcfcd983055058fa190b65ceb466a40bb9",
+      "index_drug": "latanoprost",
+      "measured_entity": "physiologic_response",
+      "population": "眼高壓、正常眼壓性青光眼或原發性開角型青光眼接受白內障手術的眼",
+      "limits": "只比較 B 與 D 組，latanoprost 分派採隨機雙盲，抗炎藥比較為開放性。眼數、患者數及絕對風險待查。"
+    },
+    {
+      "pair": [
+        "cisatracurium besylate",
+        "isoflurane"
+      ],
+      "pmid": "10680107",
+      "endpoint": "duration of action during isoflurane versus propofol after succinylcholine",
+      "locator": "abstract",
+      "source_sha256": "a3f602747786a29f49d84ffb35b664cac58c263224b6c5c8f4ff2be0deba8b9a",
+      "index_drug": "cisatracurium besylate",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "succinylcholine",
+        "nitrous oxide"
+      ],
+      "population": "選擇性手術的 ASA I 或 II 級成人，四組隨機開放試驗",
+      "limits": "共同先使用 succinylcholine，僅比較相同劑量兩組。不能分離共同前處置效果，也沒有未使用麻醉劑的對照。"
+    }
+  ]
+}

@@ -2357,3 +2357,23 @@ def test_s46_preserves_unresolved_silodosin_denominators():
         "SILODOSIN",
         "MIRABEGRON",
     }
+
+
+def test_s47_iv_is_not_ophthalmic_even_for_mydriasis():
+    _, index, review = M["locations"]("s47b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s47b") == M["read"](index)
+    neo = M["lookup"]("AC29343429")
+    assert not neo["pairs"] and not neo["clinical_transfer"]
+    studies = neo["route_screen"]["studies"]
+    assert studies["484693"]["status"] == "different_route"
+    assert studies["484693"]["partners"] == ["atropine", "glycopyrrolate"]
+    assert studies["2537588"]["status"] == "unknown"
+    assert not M["lookup"]("AC42879214")["pairs"]
+    assert "FLUOROMETHOLONE" not in {
+        v["name"] for v in M["study_delta"]("s47b")["changes"]
+    }
+    missing = M["read"](review)
+    del missing["route_screens"]["S01E-3"]["studies"]["484693"]
+    with pytest.raises(ValueError, match="Incomplete route"):
+        M["extend_review"](missing, batch="s47b")

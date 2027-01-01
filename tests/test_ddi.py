@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s46b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s47b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1116 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1123 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3494,3 +3494,28 @@ def test_s46_rejects_denominator_swaps_and_unbound_safety_table():
             del finding["silodosin_safety"]
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(batch)
+
+
+def test_s47_preserves_salt_background_and_comparator():
+    atr = "atracurium besylate"
+    salt = "neostigmine methylsulfate"
+    assert set(lookup(atr, partner="neostigmine")["research"]) == {"6305381"}
+    assert lookup(atr, partner=salt)["resolution"] == "unknown"
+    for partner in ("atropine", "glycopyrrolate"):
+        d = lookup(partner, partner=salt)
+        assert set(d["research"]) == {"484693"}
+        item = d["claims"][0]["studies"][0]
+        assert item["direction"] == "decreased"
+        assert item["study_condition"]["index_drug"] == partner
+        assert not item["study_condition"]["clinical_transfer"]
+    cis = lookup("cisatracurium besylate", partner="isoflurane")["claims"][0][
+        "studies"
+    ][0]
+    assert cis["direction"] == "reported"
+    assert cis["study_condition"]["documented_background"] == [
+        "succinylcholine",
+        "nitrous oxide",
+    ]
+    assert (
+        lookup("fluorometholone", partner="latanoprost")["resolution"] == "add_on_only"
+    )
