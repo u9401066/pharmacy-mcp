@@ -1,0 +1,857 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t13b",
+  "sweep_sha256": "bb278dd77ad91edc82d79fb965ce52211319f5628ecf3862224c4a38e7704a8f",
+  "delta_sha256": "5e1505e3066c3b1cb55a2b7628e32bd3174bc5f2eed998b1c9418c7bd6725500",
+  "counts": {
+    "reports": 25,
+    "pairs": 31,
+    "missing_abstract": 11,
+    "reports_with_mention_hints": 3,
+    "assay_reports": 0
+  },
+  "records": {
+    "10123835": {
+      "searches": [
+        "t13-teic"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f3b478a181c0d3ce448dcd6ffc97fa31dbd196bcbb338af9449bb214440ed46a",
+        "abstract_sha256": "13384d9b92b986cb204828bf2c6378a6c45a228afeb30279f8b9b3314c88eeb4"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "11302598": {
+      "searches": [
+        "t13-sulfa"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "morphine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f9bc7422b322d611b98b746cc78a3755f5e3d42417cc4df5a64d863e26136743",
+        "abstract_sha256": "56b43c85e54cc44154b5c1abfda4e9683adad64c7527c45b27ebc0e2916bc61f"
+      },
+      "mention_hints": [
+        {
+          "term": "sulfadiazine",
+          "role": "silver_salt",
+          "field": "title",
+          "start": 17,
+          "end": 36
+        },
+        {
+          "term": "sulfadiazine",
+          "role": "silver_salt",
+          "field": "abstract",
+          "start": 535,
+          "end": 554
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1159013": {
+      "searches": [
+        "t13-thia"
+      ],
+      "pairs": [
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e57927ebb4305a117b6a308b12640985aa21b5dbec8ba4731ea1003a9206009d",
+        "abstract_sha256": "d83cab14c1b3f5c73c2471fdc6a1ddf7d5a267d2ed44991103d874f69a3065f3"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13281389": {
+      "searches": [
+        "t13-methyl"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "ethinyl estradiol",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "be6c04f28636b70a50c99c27c0e3e675f342a18b9291be0ab4bc2119cb296bc1",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13427154": {
+      "searches": [
+        "t13-dual"
+      ],
+      "pairs": [
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "chloroquine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "fcb9a70f9f8d6af8fe5b4f3b8feeca112feede22d08e4c7ab44e2e4c2b83953a",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13952975": {
+      "searches": [
+        "t13-ald"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "4926c66c586db6b42b4720a40ef3af801fbdefbb2fcf539613f5dc8aef09f12d",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "14048552": {
+      "searches": [
+        "t13-tetr"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "desipramine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "RESERPINE",
+          "partner": "tetrabenazine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "desipramine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "reserpine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "3f2b61b857ba9546673d09e9cdf572e04e18532a2f603e546b98c74ad9149ba1",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "14081399": {
+      "searches": [
+        "t13-ald",
+        "t13-tetr"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "tetrabenazine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "reserpine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "1b065f90d0f4eabfc031f4bec76beb8f257208307633171a95ec90e37ebc63ee",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1425889": {
+      "searches": [
+        "t13-prz"
+      ],
+      "pairs": [
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "prazosin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "propranolol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "eb7ad203eb9fb5fcf583394179d1ba82660488d782a6b4dfbed8ac96021a90bb",
+        "abstract_sha256": "5941344dbe25cc16af38ca928d4ece21d439ea3d9a4145a71e6ee793f842b814"
+      },
+      "mention_hints": [
+        {
+          "term": "plasma protein",
+          "role": "binding_assay",
+          "field": "title",
+          "start": 0,
+          "end": 22
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "14345228": {
+      "searches": [
+        "t13-ald"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "chlorpromazine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "5ecbd1999bde8d3b61da00e75a31da32354bf7380c627f207b49c3d0f1cb9b6c",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1871327": {
+      "searches": [
+        "t13-methyl"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f2bcb61d53bcb4e309dabb478400982e4375698eee31d172325043cd1134e1f1",
+        "abstract_sha256": "9e56bc144b58eeb769cfa22b6bab84aff2e6b4fc17b4c210d179504d061c2bb4"
+      },
+      "mention_hints": [
+        {
+          "term": "dopamine",
+          "role": "receptor",
+          "field": "title",
+          "start": 71,
+          "end": 88
+        }
+      ],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2533051": {
+      "searches": [
+        "t13-teic"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "rifampin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "033f0d93527a676bf44124ba6c2e5aa74dbae220a191d731a4f38003893a6619",
+        "abstract_sha256": "92c284d5f7cfca6cb3510a40eaa61c5d0e1256bcf0817888fac9ce4acdde2d7a"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "33063209": {
+      "searches": [
+        "t13-sulfa"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "amoxicillin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "21a4eb3799c53068994b6ef69eb7283e239102286e4507d9e869263725fad72b",
+        "abstract_sha256": "e862f194e84939f818c21f306f1463f3985b1b3b3f11fc3a0b5d7da43c390e9f"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "35381679": {
+      "searches": [
+        "t13-stz",
+        "t13-stza"
+      ],
+      "pairs": [
+        {
+          "name": "STANOZOLOL",
+          "partner": "danazol",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "d8690430ebe96202921ddaa2d6a9042010c1eb7c129cf6c7144b442d35abe45f",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3557734": {
+      "searches": [
+        "t13-sulfa"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "73d731e1e379d063cdc9efb3e43a481d49a55ba00c0abd8970b24caad06c8198",
+        "abstract_sha256": "ed878dd1000e4d2e8f84c73721cfdac638d30f6d1db8f973653891f79716ae57"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "36805897": {
+      "searches": [
+        "t13-sulfa"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "tetracycline",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "766b66cef3c172d7ecb31a8b8d271aedcd01bdb043f6db3d802b61c3623e45ee",
+        "abstract_sha256": "5fcb144ae4300ad829baf822ef66aaee3ddaebfe8da67a46be842b1342201a68"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "374799": {
+      "searches": [
+        "t13-flu"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOCINONIDE",
+          "partner": "betamethasone 17-valerate",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "764a86ebaeebe0b99f59b6a4c7cbac04daa826f0038f9346f65917e706878b61",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "396316": {
+      "searches": [
+        "t13-flu"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOCINONIDE",
+          "partner": "betamethasone 17-valerate",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "ab29722d1455b93eb3d6c9f26404aaec607a4d069a8b2c296c5f998707e271fb",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "4595634": {
+      "searches": [
+        "t13-sulfa"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "631b5bca757b3b3dad3746eaa04bdb40d69bf0b66c604110984de0bb59e42c69",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6615752": {
+      "searches": [
+        "t13-flu"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "25b0ee28b1e7868b636aa0cb857d7044b156022a12f46b2ec9072be0ff188def",
+        "abstract_sha256": "a1552c0d34d7ca2259e904ac61c5e90d87ce6cd011d60066f6283340c80883cb"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6765962": {
+      "searches": [
+        "t13-stz",
+        "t13-stza"
+      ],
+      "pairs": [
+        {
+          "name": "STANOZOLOL",
+          "partner": "danazol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "29b6d5dce4b217c5ba7ed942deadfdd91d31b250769ccd769eebcaefab94b921",
+        "abstract_sha256": "3a9966dd249af81a1f2de859a5a19c4f5f640b88dba4346a1188a86f73a11313"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "6893544": {
+      "searches": [
+        "t13-flu"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "261bef54840ff8df4520bd42cc71c95b733c709e848f10a3cb81a4e80173597b",
+        "abstract_sha256": "8e7ccfc2ba606c9bb059230524ca252890bf93b5fe9f6d69adbfe37578373fd7"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7073120": {
+      "searches": [
+        "t13-dyp"
+      ],
+      "pairs": [
+        {
+          "name": "DYPHYLLINE",
+          "partner": "theophylline",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "998f2e1e2e3cf795b4986f5e37ccadd5bb6f8683076b5df064156374c317d2ea",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7323109": {
+      "searches": [
+        "t13-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "074de9a6ef2314895c8aa74c7ca3af99860c9805c72f7c4039cf8afba4b59123",
+        "abstract_sha256": "b1010352c471d8239189f8161993fa72e540b9d56f96f86ddccbe8dfadc7aa7e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "884922": {
+      "searches": [
+        "t13-sulfa"
+      ],
+      "pairs": [
+        {
+          "name": "SULFADIAZINE",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bfe66f3a0e29f3c190b5f38b9ef960874c8da8ed9ae2bae7c90831997c60388c",
+        "abstract_sha256": "5774375847cfb490d8218ecd8debe355f8ffb285a845e3d798734525a5734325"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "e6737d757b92c928d449c9f83e71211d75f3eaf3b12a635f02e6c90751479149",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "0aead30b605891c6212071e10ff53851393b85c9806a8e7c2f18115c60679010",
+    "progress_sha256": [
+      "d11c71a719f3cdb3b3b94f31152117e464b5cfe473129ea022aa6bd622f61883",
+      "e0871d0c1e10547205050d4b0fedaf4b4de3aa50b2e09d9be8bcdb0077ee7b71"
+    ],
+    "new_terms": [
+      "penicillamine"
+    ],
+    "records": {}
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "10123835",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "11302598",
+        "name": "SULFADIAZINE",
+        "partner": "morphine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1159013",
+        "name": "THIAMPHENICOL",
+        "partner": "chloramphenicol",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "13281389",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "ethinyl estradiol",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "13427154",
+        "name": "HYDROXYCHLOROQUINE SULFATE",
+        "partner": "chloroquine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "13952975",
+        "name": "RESERPINE",
+        "partner": "norepinephrine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14048552",
+        "name": "RESERPINE",
+        "partner": "desipramine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14048552",
+        "name": "RESERPINE",
+        "partner": "tetrabenazine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14048552",
+        "name": "TETRABENAZINE",
+        "partner": "desipramine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14048552",
+        "name": "TETRABENAZINE",
+        "partner": "reserpine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14081399",
+        "name": "RESERPINE",
+        "partner": "tetrabenazine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "14081399",
+        "name": "TETRABENAZINE",
+        "partner": "reserpine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "1425889",
+        "name": "PLASMA PROTEIN",
+        "partner": "prazosin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1425889",
+        "name": "PLASMA PROTEIN",
+        "partner": "propranolol",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "14345228",
+        "name": "RESERPINE",
+        "partner": "chlorpromazine",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "1871327",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2533051",
+        "name": "TEICOPLANIN",
+        "partner": "rifampin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "33063209",
+        "name": "SULFADIAZINE",
+        "partner": "amoxicillin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "33063209",
+        "name": "SULFADIAZINE",
+        "partner": "trimethoprim",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35381679",
+        "name": "STANOZOLOL",
+        "partner": "danazol",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "3557734",
+        "name": "SULFADIAZINE",
+        "partner": "trimethoprim",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "36805897",
+        "name": "SULFADIAZINE",
+        "partner": "tetracycline",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "374799",
+        "name": "FLUOCINONIDE",
+        "partner": "betamethasone 17-valerate",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "396316",
+        "name": "FLUOCINONIDE",
+        "partner": "betamethasone 17-valerate",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "4595634",
+        "name": "SULFADIAZINE",
+        "partner": "trimethoprim",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "6615752",
+        "name": "FLUOROMETHOLONE",
+        "partner": "dexamethasone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6765962",
+        "name": "STANOZOLOL",
+        "partner": "danazol",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6893544",
+        "name": "FLUOROMETHOLONE",
+        "partner": "dexamethasone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7073120",
+        "name": "DYPHYLLINE",
+        "partner": "theophylline",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "7323109",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "884922",
+        "name": "SULFADIAZINE",
+        "partner": "trimethoprim",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      }
+    ]
+  }
+}

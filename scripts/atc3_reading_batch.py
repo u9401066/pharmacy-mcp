@@ -63,7 +63,45 @@ def assay_roles(abstract, pairs, *, viability_markers=False):
     return hints
 
 
-def bind(records, receipts, cache, *, mark_assays=False, viability_markers=False):
+# Literal phrases identify where to inspect a mention, never whether the
+# underlying ingredient was also administered elsewhere in the same study.
+def mention_roles(article, pairs):
+    """Return character offsets relative to the hashed title or abstract."""
+    terms = {p[key].casefold() for p in pairs for key in ("name", "partner")}
+    hints = []
+    for term in sorted(terms):
+        if not term:
+            continue
+        phrases = {"receptor": re.escape(term) + r"[ -]receptors?"}
+        if term == "plasma protein":
+            phrases["binding_assay"] = r"plasma protein[ -]binding"
+        if term == "sulfadiazine":
+            phrases["silver_salt"] = r"silver[ -]sulfadiazine|sulfadiazine[ -]silver"
+        for role, phrase in phrases.items():
+            pattern = re.compile(r"(?<![\w-])(?:" + phrase + r")(?![\w-])", re.I)
+            for field in ("title", "abstract"):
+                for hit in pattern.finditer(article.get(field) or ""):
+                    hints.append(
+                        {
+                            "term": term,
+                            "role": role,
+                            "field": field,
+                            "start": hit.start(),
+                            "end": hit.end(),
+                        }
+                    )
+    return hints
+
+
+def bind(
+    records,
+    receipts,
+    cache,
+    *,
+    mark_assays=False,
+    viability_markers=False,
+    flag_mentions=False,
+):
     """Load only captures behind the changed PMIDs. Preserve multiple sources."""
     pending = {}
     for pid, record in records.items():
@@ -94,6 +132,8 @@ def bind(records, receipts, cache, *, mark_assays=False, viability_markers=False
                 }
                 if row.setdefault("source", source) != source:
                     raise ValueError("Publication version changed")
+                if flag_mentions and "mention_hints" not in row:
+                    row["mention_hints"] = mention_roles(article, row["pairs"])
                 if mark_assays and "assay_hints" not in row:
                     row["assay_hints"] = assay_roles(
                         abstract, row["pairs"], viability_markers=viability_markers
@@ -271,7 +311,10 @@ def batch(
     viability_markers=False,
     split_aliases=False,
     flag_salt_overlap=False,
+    flag_mentions=False,
 ):
+    if flag_mentions and not assay_preflight:
+        raise ValueError("Mention hints require verified assay sources")
     if flag_salt_overlap and not split_aliases:
         raise ValueError("Salt hints require alias review")
     if split_aliases and not progress:
@@ -287,6 +330,7 @@ def batch(
         sweep["receipts"],
         cache,
         mark_assays=assay_preflight is not None,
+        flag_mentions=flag_mentions,
         viability_markers=viability_markers,
     )
     review(records, notes)
@@ -307,6 +351,10 @@ def batch(
         "records": records,
     }
 
+    if flag_mentions:
+        result["counts"]["reports_with_mention_hints"] = sum(
+            bool(row["mention_hints"]) for row in records.values()
+        )
     if viability_markers:
         result["viability_markers"] = True
     if assay_preflight is not None:
@@ -431,6 +479,11 @@ if __name__ == "__main__":
         action="store_true",
         help="With --split-aliases, flag exact salt and unsuffixed names for review only",
     )
+    parser.add_argument(
+        "--flag-mentions",
+        action="store_true",
+        help="With --assay-roles, locate receptor, protein binding and silver salt phrases without excluding reports",
+    )
     args = parser.parse_args()
     if args.assay_roles and (args.review or args.crosscheck):
         parser.error("--assay-roles produces reading hints only")
@@ -446,6 +499,7 @@ if __name__ == "__main__":
         viability_markers=args.viability_markers,
         split_aliases=args.split_aliases,
         flag_salt_overlap=args.flag_salt_overlap,
+        flag_mentions=args.flag_mentions,
     )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)

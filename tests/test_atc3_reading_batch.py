@@ -770,6 +770,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t05b", "t07b", "t06", "t08", [], 3, 11, 14),
         ("t07b", "t09b", "t08", "t10", ["t09-nct"], 44, 12, 36),
         ("t09b", "t11b", "t10", "t12", [], 53, 12, 53),
+        ("t11b", "t13b", "t12", "t14", [], 31, 11, 36),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -819,7 +820,8 @@ def test_incremental_batch_and_follow_up(
                 progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
-                flag_salt_overlap=screen == "t12",
+                flag_salt_overlap=screen in {"t12", "t14"},
+                flag_mentions=screen == "t14",
             )
             == batch
         )
@@ -876,3 +878,28 @@ def test_twelve_preserves_missing_abstracts_despite_full_text_requests():
         "6658243": ["unavailable"],
     }
     assert all(item["abstract_sha256"] is None for item in missing.values())
+
+
+def test_mentions_locate_roles_without_deciding_exposure():
+    find = M["mention_roles"]
+    pairs = [{"name": "SULFADIAZINE", "partner": "dopamine"}]
+    title = "β study of dopamine receptors and SILVER SULFADIAZINE"
+    text = "Dopamine was also given."
+    hits = find({"title": title, "abstract": text}, pairs)
+    assert [(h["role"], h["field"], title[h["start"] : h["end"]]) for h in hits] == [
+        ("receptor", "title", "dopamine receptors"),
+        ("silver_salt", "title", "SILVER SULFADIAZINE"),
+    ]
+    assert not find(
+        {"title": "levodopamine receptor and sulfadiazine silverware"}, pairs
+    )
+    assert not find({"abstract": "Plasma protein binding of dopamine"}, pairs)
+    with pytest.raises(ValueError, match="verified assay sources"):
+        M["batch"](None, None, None, None, flag_mentions=True)
+    batch = M["M"]["read"](DATA / "t14-assays.json")
+    assert batch["counts"]["reports_with_mention_hints"] == 3
+    assert batch["counts"]["pairs"] == 31
+    assert not batch["credit"] and not batch["clinical_transfer"]
+    assert len(batch["records"]["1425889"]["pairs"]) == 2
+    assert batch["records"]["1425889"]["mention_hints"][0]["role"] == "binding_assay"
+    assert batch["records"]["1871327"]["mention_hints"][0]["role"] == "receptor"

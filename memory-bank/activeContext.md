@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t14
+
+[閱讀提示與增量審查](../docs/atc3.md#t14)。下一批 t15a/b 從 t13b 的 progress、triage、product、sweep、status、t13bresult、t13baudit 和 t14-screen 接續，證據 2027.1.1.62。307/459 距 414 差 107。延用 --assay-roles 加 --flag-mentions。缺一位的 11 個名稱保留九份可核紀錄、15481 警示及 30809820 缺摘要。先核對 14048552 和 4595634 的研究分組、查受體挑戰研究實際用藥。
+
 ## 2027-01-01 t13b
 
 [續查 152 席](../docs/atc3.md#t13b)。由 t13b 的 progress、triage、product、sweep、status、t13bresult 及 t13baudit 接續。下一版 2027.1.1.62。307/459 距 414 差 107。增量核讀由 t12-screen 比較 t11b、t13b。留意元素縮寫 Zn 及化合物所屬鹽，勿全域擴展。

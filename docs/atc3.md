@@ -3267,3 +3267,20 @@ PYTHONPATH=src python scripts/atc3_reading_batch.py \
 [另三篇](../src/pharmacy_mcp/data/ddi_batches/20270101-t13b.json)保留原文身分與終點。1871327 的 methyltestosterone 預處理未顯著改變 apomorphine 誘發的 GH 峰值，dopamine 是受體名稱的一部分。6831825 的硫酸亞鐵後 penicillamine 濃度為空腹的 35%，未確定對映體或具體百分比終點。6481720 則明列 D 型與 probenecid 的排泄結果，併用亞群人數待查。代表碼 X000210100 缺定位，M01C-1 仍為零。模擬無法補足這些身分及來源缺口。
 
 用 `python scripts/atc3_product_evidence.py study-delta --batch t13b` 查各受影響健保碼。[閱讀差異](architecture/atc3/reading-changes-t13b.json)新增 31 筆方向候選並移出 7 筆，保留原批供回查。
+
+## t14
+
+[閱讀批次](architecture/atc3/t14-assays.json)把 31 筆新增方向候選合為 25 篇，不必對六筆重複方向另取原文。[續查紀錄](architecture/atc3/t14-carry.json)另列 11 個只缺一位夥伴的成分，九筆可依來源摘要核實，15481 的出版警示和 30809820 的權限提示仍需追查。[36 篇逐項原因和下一步](architecture/atc3/t14-notes.json)及[結果](architecture/atc3/t14-screen.json)含 23 篇已核讀、12 篇缺摘要、1 篇暫停。無新增計分，維持 307/459。
+
+以下指令在原收件快取可用時重播。保留來源雜湊和題名或摘要的字元位置，從零起算，終點不含。以相同文獻的其他段落另有給藥為反例，標記不能刪除候選、解除隔離或證明未併用。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-t11b.json" "$d/sweep-114-t13b.json" \
+  "$d/reading-changes-t13b.json" "$PHARMACY_ATC3_CAPTURE_DIR" \
+  --assay-roles "$d/t14-plan-preflight.json" --viability-markers \
+  --split-aliases --flag-salt-overlap --flag-mentions \
+  --progress "$d/progress-114-t11b.json" "$d/progress-114-t13b.json"
+```
+
+三篇出現提示。1871327 的 dopamine 在受體名稱內，實際給藥為 apomorphine。1425889 的 plasma protein 屬結合試驗，兩個藥名都保留，但未證明輸入血漿蛋白。11302598 的銀鹽乳膏不能直接掛到 sulfadiazine 單方。14048552 尚無摘要，四筆方向線索共用同一篇，先查 desipramine 各搭配哪一種藥和對照組。4595634 須核實不同劑量下的單方與合用資料。

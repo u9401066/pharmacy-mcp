@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Locate ambiguous mentions in verified titles and abstracts](docs/atc3.md#t14). The optional reading hints retain both directions and all prior holds.
+
 - [Distinguish acetate from carbonate in a zinc challenge](docs/atc3.md#t13b). Evidence 2027.1.1.61 adds five pairs from four reports and retains separate penicillamine identities. Coverage reaches 307 of 459 ranked slots.
 
 - [Flag a salt and an unsuffixed name in the same reading candidate](docs/atc3.md#t12) without creating a drug alias or removing the original report.

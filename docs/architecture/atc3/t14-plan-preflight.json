@@ -1,0 +1,5732 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t13b",
+  "inputs": {
+    "sweep-114-t13b.json": "bb278dd77ad91edc82d79fb965ce52211319f5628ecf3862224c4a38e7704a8f",
+    "t13b-status.json": "328cc8b4fc64b53245b87713b9039492924c26b403da45c020a7ab1ff826e83e",
+    "t14-plan.json": "f758dcf6a7e81338290100ba168f5d6ed7d70d6a2911be75d23aa734082fe972"
+  },
+  "current_sha256": {
+    "t13-ald": "b1990deeba188e1f4ee3a4b87b4898a18465b59dcbe9c5f143e347eb85127502",
+    "t13-dual": "f60e59e837feb55f2c106252740f9dfaa35e41b0457b6f4014547851517e6758",
+    "t13-dyp": "829f486a18f98f143e7e45eb4dfe927200027099b74827f41db74d859b119dfb",
+    "t13-flu": "6f7f676e35e1b8cba781083da24cfb86aef00d80ec746f5daab3fd288f7a265f",
+    "t13-methyl": "040cef99ec8801c9361f03b146441fd87e55f39e04076bfc3f94a121d077162b",
+    "t13-prz": "ee385f6f003c9fa8f8e3cab246c7d4d7965fade88a741ebebf2ed4bee59e3f69",
+    "t13-stz": "53bc5ae8345c5bfdf41812af78c62bbf036189ac01183ac2fe77c9fc4c70d2e4",
+    "t13-sulfa": "4c76acefae7cb8c751019a2889049f089983365e7069b409cf5a8ded5832af8e",
+    "t13-teic": "867089f25b72bc011b9f3e59bc1bb7ffba9ea8d4a59a6584c9ce809dfb42cc1d",
+    "t13-tetr": "b8d330e787346e9970a3ddc0ee9ee6ca0415ce61b55772fbcf34025b6a8823e8",
+    "t13-thia": "a3b6d02aa3e3e6d401e5264cdea007b79bbd5e95a0fa9ee4380c471508f7f94e",
+    "t13-tini": "d632392ec3d270c6d0e03ce6c2aa7b9aa43f85e922d230cc5974d10aa0a16576"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 12,
+    "historical_searches": 3370,
+    "historical_pages_read": 153,
+    "pmids": 489,
+    "repeated": 489
+  },
+  "actions": {
+    "check_species": 65,
+    "inspect_control_and_endpoint": 28,
+    "read_other": 294,
+    "retrieve_abstract": 102
+  },
+  "records": {
+    "10123835": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "13384d9b92b986cb204828bf2c6378a6c45a228afeb30279f8b9b3314c88eeb4"
+    },
+    "10218041": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [
+        "s32-clobetasol-add",
+        "s92-fluo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f1b527b525461568bcb62919152353bb4496786800c33851f2010ceb8d62d93f"
+    },
+    "10513554": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2fb844081c32ab06b070d756aee0dc357b86635a2485b723b9663510190e3c5c"
+    },
+    "1052150": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1055318": {
+      "current": [
+        "t13-dual",
+        "t13-prz"
+      ],
+      "previous": [
+        "s26-prazosin",
+        "s49-pra-cu",
+        "s50-praz",
+        "s53-ch-4",
+        "s58-praz-diur",
+        "s60-praz-form",
+        "s92-pro",
+        "s96-pra",
+        "t03-praz",
+        "t05-praza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08a4a98f3cc48d867fe7a6d3d242e5efcdb528723f0d3ceac1d959e73ed336e3"
+    },
+    "10610387": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1070852": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "10744204": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5001b0ae5225993858aefeea81e13c5a8954b8cd8d0e098b4c713e95859e5e4"
+    },
+    "10847232": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "74a2dc00b8c10d66df10f1a26bdb44156dd223e070edeb0c518779d69bd93d63"
+    },
+    "1092424": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s34-tinidazole-pairs",
+        "s53-tini",
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e839f15f7f6bcf3984c90886cb1252b4764fc3ac443c5b75f4edc97df24a742c"
+    },
+    "1104668": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "97d68942d367bb80dc2fc380fe5ccb6e7632e75cb2c2d126442d7d80b0b4fdd8"
+    },
+    "11167976": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a88f7abd0bec1b0e3154773b4d8041922d93e2c60d75149bc72664128db1b5f5"
+    },
+    "11229106": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1c40055b0cc36d654add99eeedbedd0741b0e012967920a26e77308e9375c468"
+    },
+    "11302598": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "56b43c85e54cc44154b5c1abfda4e9683adad64c7527c45b27ebc0e2916bc61f"
+    },
+    "11375404": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23b40769ec0408098d304b5b1b4a5bdd7cf51b968d1ea56a46180b3f673767cc"
+    },
+    "11449079": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s53-ch-11",
+        "s98-meth",
+        "t05-mtha",
+        "t05-mthb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "53e5c3dfd29dc9a6dfadab51ad0db6c5b9fce220234d242b112d605872cfa94b"
+    },
+    "11495297": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s92-xy",
+        "s98-hydro"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e307ddcffca3aa25aaba0231b3beaede943802f68b3c903ab28428ec7ae161aa"
+    },
+    "11571096": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0bcd293250d4084c58a005f8c6028cc29097a09fea01dbfe91c08af4f70ce219"
+    },
+    "1159013": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d83cab14c1b3f5c73c2471fdc6a1ddf7d5a267d2ed44991103d874f69a3065f3"
+    },
+    "1167909": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e4fcd09d1067c5b5e071f22d921fba37d2e68532c5e8f3d0ae9d6ff3717eb29"
+    },
+    "1172306": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "11733478": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67d056c7f7f0807cc49d9d6218d78f5c80273466cb980c395cfdaee1ec2e6fac"
+    },
+    "1181352": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "06b4b187c79bc9dc353bd038cdbf009d4bfe5125522a91178790c4baac7e7c9a"
+    },
+    "11859662": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s96-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e6c989b32949f9a4f431f168b5498c0b3c74b7b076da4ea93c8b01fdc1423a43"
+    },
+    "11937961": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea134b8ab8b214d0aab4f788e832c4cf28849d0b240dcc23454dde26cefbf4a2"
+    },
+    "12041783": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s96-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e9d42a70c35293066aaf51167d3c052f53244a7a3651ddf243e19e39ce91a18"
+    },
+    "12218381": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "563087df4e5c57f869f52d0ca5cc7f0ad30a594e5bc8e614c63be5fbd6c7a151"
+    },
+    "12227192": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4a04eaf0b4f028c0088990c8c8656e4309901883686f3b5f8a8815f479bc2d01"
+    },
+    "1241367": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "C02A-2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94a9f1dcfa6f8533180a83defce1eabcf3398a4a8657bbdf8921613373b782d4"
+    },
+    "12661802": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff18f7fe90aba6d783b8c6617e0c220b6cd8fe4f005a3e9076847346fe656328"
+    },
+    "1267434": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e96df02bc0645cd801d70b82bf7214ae26df767272475ec48a7ce41ee158c05d"
+    },
+    "12798881": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s30-methyltestosterone-pk",
+        "s39-andro-challenge-redo",
+        "s39-andro-oral",
+        "s53-ch-10",
+        "s53-ch-11",
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "39e8fed449b52c77b2c887a4da99f3a0ef56cbb56a20767d827e861e162fd3f3"
+    },
+    "12827214": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f9ec007102e40a778fc06601cc2deadbcd876d98f0caaa96864a24591d6d93a"
+    },
+    "13101600": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13102494": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13246197": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13281389": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1336524": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9ef2abe4791fb4cf67a29ee1c41ba7ede55e71b2cc8f5c91851a69f13b8cd36"
+    },
+    "13376290": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13401241": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13427154": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13505590": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13506598": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13548127": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13609025": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13735640": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13807780": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s53-ch-6",
+        "t01-res"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13821944": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13832087": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4698ddb7a64b37ce408c4e02bf3b99efa318af1af843a27e5fa6b9e863b5edaa"
+    },
+    "1383579": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s49-mid-press",
+        "s96-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12705b4c2296da523e55be6ff67addd049bf114f74d72afc348aefaf49c018ce"
+    },
+    "13884062": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13936847": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s26-reserpine-pressor",
+        "s29-reserpine",
+        "s53-ch-6"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13952975": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13967453": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13977833": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13989647": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s53-ch-6"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14005722": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14010383": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14025626": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bdd2ae457018f363396331f8c68d9fcb1b672f92b1d75a6b1853f1b49d7fa71a"
+    },
+    "14048552": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14058786": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14065879": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14076851": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "t01-res"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14081399": {
+      "current": [
+        "t13-ald",
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14081666": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e47c1fcacc37eba75ac864c80378b8f4fb8150c4f3269500a4974fe7f632d22d"
+    },
+    "14118082": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14132166": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c08fbc8cde78552ea586eaafc47269f47029fdf573b0661813cd53e42cd609d1"
+    },
+    "14139993": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "090dd3cd347f717139204322bfbdbb170d6c2a5843e9e06e68d5f423b5c672f1"
+    },
+    "1425889": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5941344dbe25cc16af38ca928d4ece21d439ea3d9a4145a71e6ee793f842b814"
+    },
+    "14296639": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14308743": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14345228": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "143800": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14417251": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14422109": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14449829": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14612342": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff3eee48279da3faa3f0908fa82c1d256f294913f51693130b3d7cd07a16a769"
+    },
+    "14620516": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s96-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8587bbd15acf81862fb675d252886228049b3ea96f28c2b1e52e7c31d08d2fc7"
+    },
+    "147268": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "t01-res"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9c2086bda8a33af56c9343816feac5f7e1b942999df3535d3f23bc7ce8875b72"
+    },
+    "14742225": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b3c7e5983c3704accb486288cb987244adfc11c21b85c5cf1136d8cc37158a8f"
+    },
+    "1483489": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c7f410f729dd1a12a68cf7d2f0d5912c665ebb6b4203c5afabe1f9312ba93e8"
+    },
+    "1490487": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "s82-dyp-ok",
+        "t01-dy"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d80770bd01778e108b8617ce94f9f0a649e6c7a5ce4b926fd9c879c57d989c92"
+    },
+    "15126543": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "G03B-1",
+        "s30-methyltestosterone-pk",
+        "s53-ch-11",
+        "t05-mtha",
+        "t05-mthb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c6dd08dcc188718f45a19b98a9afdbf544cc7c227582f020163b3e1fa8156b74"
+    },
+    "1533561": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5cd9e63e89beb1e971ca71b1b2ae587d005c47d9dc3db391a428ef47047bf7ab"
+    },
+    "15843491": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b4129a10ec7db747610526db5f8d60661769e8c3d0d119dce2076b618d944e85"
+    },
+    "15953447": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "13beaf78fd5482ed7a1d153b3cc8f66b4619a0447b26e831d7ae892fe3719512"
+    },
+    "16037752": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s39-andro-challenge-redo",
+        "s53-ch-10",
+        "s53-ch-11",
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3643ce721daaddf4e19eba898e1016bba3771b1301cf1c6cb05a102e3383f64d"
+    },
+    "16382002": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s30-methyltestosterone-pk",
+        "s53-ch-10",
+        "s53-ch-11",
+        "s92-meth",
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0117b2f07a16c8c90982d81284a0d8b29dc45bcec3f4ff6cf462705e2e363399"
+    },
+    "16522362": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2cb01fabf0e02ae21ffa56310d3cd09c3e8b505f7e8d498b7988af08a0e17401"
+    },
+    "16645534": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "339c864d3edf5fc412a99fad002058ff28dcc048a2708ddbfef048021db80ca0"
+    },
+    "16801450": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "J01X-0"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ac563672e4f3f2f60b6c7f583e95774bd71c75157d598a8fad20dff8633a13b7"
+    },
+    "16935599": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7d64614a0bfb038951bf2d4003b700b37da433440d8cd958e376b2efb77397ee"
+    },
+    "17137891": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s96-mida",
+        "s98-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0962f62e470e68f72e1be959e20f49c45e8a6c7fc642fb98b51d177dc18dbdd3"
+    },
+    "1722376": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6155767e3b339b266e379000a2fee1b67b45bbf00e1bf549fed05b3a5620a97d"
+    },
+    "17309575": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s96-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cafa5d331b6fb4bc0ba202454a55de6fd070e4d470e745d9af383faaf6713467"
+    },
+    "17692155": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "881a9576e16608b08c19dc84a7063e7c6c1508ddf2ab351c6887f60ece103933"
+    },
+    "17728952": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db053615f0b85f91cebad75f76e24363b2b24cd138658b74319c4459ccf53e24"
+    },
+    "18202961": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da3cd3359ac843fdb8474aeca508922985c1866021e9f706809e62714a75302f"
+    },
+    "1829090": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "60e944e780cc8823ae4c7370139eca4a7331a44cbba822164f28c5233135b3e6"
+    },
+    "1832374": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8f210e24409b8f31e9fadab0119b0ff6860aeeb1bb33ffc01ef24a9f852176b0"
+    },
+    "183554": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "34a9a016ada2e6652d02ee4a931b7a97cd03a4ece3fff500b15bb1395078e291"
+    },
+    "1871327": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e56bc144b58eeb769cfa22b6bab84aff2e6b4fc17b4c210d179504d061c2bb4"
+    },
+    "19064114": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5af10ffafec82d42df0812e094c4528879d4f1c613306f679a07d4ddf400e24b"
+    },
+    "19137912": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aae8131309aa06a9871e4dcb1c77eff2393923dfda980e0d643e904cd3953110"
+    },
+    "19434587": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c26b7429658d04bdf7066ae4cc63c9aa2f1f12a71ddb00cd0c651d642eb86996"
+    },
+    "1944742": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "G03B-1",
+        "s30-methyltestosterone-pk",
+        "supp-cyclosporine"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "19732495": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7bba4bb7a4ab53703deb2af14c3a93ac294322d9e0966afdd27b74ce7a56021"
+    },
+    "19950567": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s96-mida",
+        "s98-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f348f1e21212650646d95a2d0c475700cb8758541b29fa3489ef152b52df827"
+    },
+    "20238894": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "20531202": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [
+        "s47-fml-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c841add052c9188e7b37845c664a2368b930b259aa4f9b6e4c2d13f8f94593aa"
+    },
+    "20708269": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s19-sulfadiazine"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1b01ffc5891e36f07b7662d3fd8d5b88e566aad155c5c6b76b378c973a526398"
+    },
+    "2078143": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s28-prazosin-block",
+        "s49-pra-press",
+        "s96-pra",
+        "t05-praza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "846be47cac27c38a3487cf37ae48606b539615020725d11445eb19f7b0a98585"
+    },
+    "20801263": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s31-midodrine",
+        "s49-mid-cu",
+        "s92-pra",
+        "s96-mida",
+        "s98-mida",
+        "t03-mid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eec5a3cf641ace3b1fd865f56e76564b99021ed2cf09ef05622b5a4fd438e9a0"
+    },
+    "20850731": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f430b7203767f1c8a6bc1e13e61a0bfbb1fe5453e59bb12e1289a813d43aa2c0"
+    },
+    "20992877": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "21393131": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "J01X-0",
+        "s18-teicoplanin",
+        "s50-teic-int"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e2cf56224ba3494d5882e8a55301a685a713169e140843c92421943d452b4ea4"
+    },
+    "2141343": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "t09-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ed584d35a4fe433c11853b570f42a79607028dc2f1c56f250d02ddeeb9411985"
+    },
+    "2147674": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "J01X-0",
+        "s19-teicoplanin",
+        "s50-teic-int",
+        "s92-teko2",
+        "t09-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9c96adfcee190018192ff1bbb33c94d0de8d6a86f96822901d09f63e8fbae50b"
+    },
+    "2149045": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "271c69c0dcbf25908ba6cbc109118c1e6500859a79a0271c35fdd36465e9c31f"
+    },
+    "2149046": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "edb5c25485b809082e53e6271f219a368fe8d01f296083c71d17b8d127ba51b1"
+    },
+    "2149050": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s88-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0728bba958f6e86429518a478da187d5e119d49e73a604b3ae2f96309f1bfcf5"
+    },
+    "2149052": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s50-teic"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "915e49bc2da797894e499fa3ea26a5dca9e696093a499cf7472c62af3b0cac1c"
+    },
+    "2149492": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s12-teicoplanin",
+        "s16-vancomycin-trial",
+        "s50-teic-all",
+        "s96-teico",
+        "s98-teico"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bca08412255e30e3b4fa2f03ac6464e28badf0499096554a17a3ea7c458d5c98"
+    },
+    "21496402": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "02c10aebb61482721ae4f299785d1e68a8e399e64efea6dcc1331eeb6e9782bf"
+    },
+    "2150408": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s18-teicoplanin",
+        "t09-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe1587cf5af42ea27bd02e8ce74886eff9b5b7a7b20c463ecdde41c2eec09770"
+    },
+    "2150814": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "37fec8eedf710a57b020b22782c90537f5a3a35b471741a6904450907fbcd824"
+    },
+    "2151061": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7dd855139a8cdecb169d2c654197d0a051735e88d5f48bf0b16ead9608b284bd"
+    },
+    "21733737": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "21769864": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "s30-stanozolol-fixed",
+        "t01-st"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e9c99b75c3f60a512f517a965da3c694253d6e297311500f4c0aaed90f0def4"
+    },
+    "21799199": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "519c081de9e3d9dba32897b5a820102923ab8f2a7874e8a04a9c87623747c022"
+    },
+    "21823523": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "s94-sta",
+        "t01-st"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7fa8acea19aad9a3e7fde74aca1e42136d302daca3ac3f1882f7569bb6ed44dc"
+    },
+    "22116988": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f6d071eb03db7e07f077ed1905a881a59a8d3542732ab106c22cdcbcaa56c887"
+    },
+    "22133328": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b40efe1561bfd531c0de09e37d61a51254641c999809740b4b108ff4d77ab635"
+    },
+    "22198452": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "N07X-1",
+        "s90-tetr",
+        "s98-teta"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d8b80f4e01b3bd3564fd2736d54078cbf52786f8157500f070f01cd56b7e10ab"
+    },
+    "2228823": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94160c3fcc2c6b2fb64f6ba73bdfc19beeb7fd2a21a7055bed8585bb4953f6c5"
+    },
+    "22385220": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s96-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a66a406e3295eb050ccbb5ec16d9c3f91b673a3471fde560730d075359a4949"
+    },
+    "22577909": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s22-teicoplanin",
+        "s47-albumin-ant",
+        "s90-teico-pk",
+        "t09-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d79542ab5bf06fc53e4efaca162a2010435b958709c107000cf60673b2b13430"
+    },
+    "22878997": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "adc1b2c1531432cb3fd553259c44888adb36e8d739df3b71eb929e5942a38481"
+    },
+    "22906881": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "A14A-0",
+        "A14A-1-alternate",
+        "t01-st",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "af6f473a31f3fa83c3c862dbebdba197c33e19c7a3ebdf6f72f191c2354b708c"
+    },
+    "23023407": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf77b6ab3b7ec9ad260365a3caeef9ccab6e2be102d9f482d83a50dbc779f264"
+    },
+    "23138518": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s42-hcq",
+        "s92-xy"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f06c072203659d9ce3044bccc8c59ed700f02b08699edc9faf0218f10c09a9ce"
+    },
+    "2316353": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s82-dyp-ok",
+        "t01-probe4two"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "23178367": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "J01E-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3881577f7c3e7627f889ea2b89afdca5d9d91a62a6f8a6aaae3f3c0416c0e50b"
+    },
+    "23280482": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s39-tetrab-form",
+        "s98-teta"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "69f2c52acc68fb3e2db875f4386724f51978c558e9e1769e93786a0e4dec8348"
+    },
+    "23322489": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "J01E-2",
+        "s16-sulfadiazine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "860c0f341bfa36de77e0272a6c95f334df4859dbd4595944b913e889ba925594"
+    },
+    "23339053": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s34-tetrabenazine-arms",
+        "s39-tetrab-form",
+        "s90-tetr",
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e1395fc6a727a7b3ccc02d6384b9229d79d846de4ce13b2fc838144a8830f6ad"
+    },
+    "23469599": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s88-hydro",
+        "s98-hydro"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3569e2075ea51187f54f5639ab5a88d057ab4df3b134018d3707cf6911332569"
+    },
+    "2383353": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c07a6ceb8ad3101b01aeb62b0c3025c12b51650e2043fe51fe5de244a21a5184"
+    },
+    "2394157": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c2a1b7234810af2812c79c3ac630178ebfa7bd422a2813ef9086d73441b1f275"
+    },
+    "24061442": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s34-tinidazole-arms",
+        "s90-tin-3",
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0ca608cab9667a917da64aba187d95a26bab31967087a330330730d5d313fa2f"
+    },
+    "24062308": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cee4b693c922d176dd74e67541851073a8d7113dda750c097c06fb96ff09a64b"
+    },
+    "24074291": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [
+        "s14-fluorometholone",
+        "s47-fml-kin",
+        "s92-flu",
+        "s92-flu2",
+        "s96-fluo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa5df2aa66887984c7797514d0610c26aab8363a2d4ed07ea1971bf744bb7578"
+    },
+    "24125559": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "58cc467476812e5edbcf7fbc365e1f46a75be236e9d885ba51b87fbe12d6277d"
+    },
+    "2429799": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1af703960037865a57279e29d0765641d2c4212736b611ecedbe3a7863039e5d"
+    },
+    "24494811": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s19-teicoplanin-arm",
+        "s48-ter-clearance",
+        "s98-teico",
+        "t09-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7e163295476061dacf8fd08c68a436f8596cce51eed20252183328d01e016c7"
+    },
+    "24535830": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "A14A-0",
+        "s94-sta"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "834712692e472e2d95b0cde11c70505efaa72f6b99883f406216dd40afa26077"
+    },
+    "24597465": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b2e6b49f3edbbe96fbe672ec45bd8947fdc48f476e0d47242706d2faadddaaa2"
+    },
+    "2487537": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "C02C-1",
+        "s94-praz3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f22ee310ecc2a6948623d7a311a73a4019c498bac459ed07c18bab191d046c5"
+    },
+    "2488608": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e3385ede983f12e8c0551c83a292e728466744b25aecd7b8f6215451850d3a36"
+    },
+    "25011395": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "t05-mtha"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8e074c9aa1f13828f5918b8c20564d0d6ac2a5864d1a1b5ada49f426e2dc73a"
+    },
+    "25128852": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57e75a4bda5648c38aa250d111382d3884b17166dbbeea69c382e5ec90e615de"
+    },
+    "25129408": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5612cad9fef631fe3e375a271d13f109b1fab3e28e9f1cc8283e862c44ccbb65"
+    },
+    "2520406": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d10a24029c59352cbfda0b42d29c9a7ee817e448c97b743c3a5d54f48a056623"
+    },
+    "2526010": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e46339ffbfbace54e46cfdcc0656d1c9c998cbb30f6e1bdb8c0d429163e4757"
+    },
+    "2526112": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "30ef1754c3a4d70b5cf2c84fc603ea1c9fca3f4bc5ebff320a4b0512d0b7828f"
+    },
+    "2527483": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s92-teko2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67eff71b07f684cd787b6d7670035a16107ecf99a3768e1072f6eab3fbec7dd8"
+    },
+    "2529097": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3a9aa684c713d875d4ea0cc8f6273e26caeaffbbc2def0e252da26167dc84a15"
+    },
+    "2529815": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s88-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0d3bbe0897b4d8f89c5945d4e0d00bdf2985ff0942210d4bfe94000d54cace74"
+    },
+    "2533051": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "92c284d5f7cfca6cb3510a40eaa61c5d0e1256bcf0817888fac9ce4acdde2d7a"
+    },
+    "2534679": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s90-tetr"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e2e437e5ac44b0a58b0bcda209c4ff411ae8fe2f559857319dce4b4832d48c59"
+    },
+    "25471210": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7d3fd79579c4cc8640835cce2b4d3f386828e99af8e327bca0abd81b39003d2f"
+    },
+    "25614358": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "J01X-0",
+        "s48-ter-clinical"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "883ec7fd2d74b32bd09246ced4643fcdc366863f94514f8023e2f8124849d34a"
+    },
+    "2591463": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31930548322bc477f25bf739a41b975ef87e1f7a3c458a7c399c8f0f20a9d119"
+    },
+    "25936500": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2de0aed1d5a0670ec468ca359908e013d8a8179703a88f3012ce150547c8294b"
+    },
+    "26186394": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "226e04b2d1a4d098886a221952b0c46b7103c3b7df052990e2c9e1f5c1d5294a"
+    },
+    "2631068": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s27-dyphylline",
+        "s82-dyp-ok"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "264066": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4410b65d1a47d88321958d92b946767fd7cf2ab4e6fb45bccda10e67465362e7"
+    },
+    "26568465": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s45-prz-block"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a43a7f04d48f7a090eaaca7b6cf84feeb9c08a4829c9451db51db3b5ab9e8d23"
+    },
+    "2657199": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a116e0a4beee49c80769526ba7e2f1c788e327bece928b8cc8fec4cc8730cdc9"
+    },
+    "2673079": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce16028f0cefb5bc809bd08d50bcad50b1b5433e4ad48f43ecab9820c79d3355"
+    },
+    "2707840": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s34-tinidazole-arms",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a2995b808e488e9e34f9873f3af5915b9060b0c6af11676c5d32a28068401870"
+    },
+    "2713217": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6545f03a9f6fc0f96f45133731a06a57ccda9b7c09157d79ae2793498923c130"
+    },
+    "27381871": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "16a9703fef936188794692f6d18b3a94a3f9f51afaac3db44ebf66bf5d97e52e"
+    },
+    "2764016": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b89ec91fa57c970fd3fafe76e2d5d37f1827e7d29f30419c2dd0b9d3b2824ac5"
+    },
+    "28583874": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "13b0907b6be560b1e12624ac5249638946e64c52d318883cc12d743777192337"
+    },
+    "28674307": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "J01X-0",
+        "s16-teicoplanin",
+        "s18-teicoplanin",
+        "s19-teicoplanin-arm",
+        "s22-teicoplanin",
+        "s34-teicoplanin-arms",
+        "s50-teic-inr",
+        "s50-teic-int",
+        "s90-teico-pk",
+        "s92-teko2",
+        "s98-teico",
+        "t09-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0"
+    },
+    "2871100": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "J01X-0",
+        "s17-teicoplanin",
+        "s18-teicoplanin",
+        "s90-teico-pk",
+        "s92-teko2",
+        "s96-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29c9059569b915c3ae1ac08f15688b4c09a7ea68de9033d74172466f280cef20"
+    },
+    "2872958": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0b536c420e077abf5942b2e3e7e38aee5437888526a243b85e0911d5dffc6db6"
+    },
+    "28776237": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s39-tetrab-form",
+        "s90-tetr",
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ffdc7e7fbf2cdd5822f0fc97798f6f7313961b2cbf9ce152ffaa8b73a3cce62a"
+    },
+    "2882986": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "34b716cf6ce164152a62f03e3348d9b790803174306e1a1f1e690515a4408c87"
+    },
+    "2886621": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s27-dyphylline",
+        "s34-dyphylline-arms",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s82-dyp-ok",
+        "s90-dyp",
+        "t01-dy"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb6ad45439cb4c21c06994e07249822a453c64a59aebb975bf087c20c6d86244"
+    },
+    "2892862": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "51e472c31e52000a966de49d9cc62cf0b9b99bbf1a6054a1e5753c473180fd30"
+    },
+    "2913765": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s58-praz-vol"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8bf1664e24ad0ad0e248f4993bde813c3d8bd04f736c3d7b680f503199c12812"
+    },
+    "2913770": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6e14db596501fb89e736571abe8e6969bcb5a3181667e8844ca16ff8bc4652e5"
+    },
+    "2913776": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "47c559779e05459b2ce1de7fc14226feddde6a75fb0116c4154b244adc841af9"
+    },
+    "2913779": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12cfaf46c89eeb9f5e617b2188c04636a474dfe4b6f1dcb920ec0c3d5a10f438"
+    },
+    "29221992": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31171ec07c272a372880c79bf31303da225676b5b25081bd4fcea61d5bbcb247"
+    },
+    "2935077": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fad9d7577c9ae51a7f069e6c23565a986b8186f07879c9389bf84a0d84f9bea7"
+    },
+    "29450829": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d54e25cbc0ae6e8b7bbeb106dc141d8df68d5bd42e5ef26d44aa9aa9dc2cfd6"
+    },
+    "2950065": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s22-teicoplanin",
+        "t09-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "874ff6f0c2c3d6458eb2599dbe5bf79bcf37f0d2133542f041a46000d016c00d"
+    },
+    "2953239": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6023fa80262a52d5f3590d36ca5ca8b065a24bdf9c7ea339ad1171ca258b2d7e"
+    },
+    "2954919": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "875964e46b127345d8af7786360ca73bfe08cf3aea6e22cff3a531b4e989eddc"
+    },
+    "2956228": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s96-teico",
+        "t09-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "558390fc3766f9379677fb791130263365ba2c06c1f46cebbd5af62d20888553"
+    },
+    "2956564": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c0e374b1c08d08a1528066eb10ddb35f67ab2b23b865b130962afcb1966e4b15"
+    },
+    "2959197": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s88-teico",
+        "t09-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "226da791c93e1d25e57b1ce4458fb3aabc92fe3ba0138a12cceba2fbf38572f6"
+    },
+    "2961570": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s22-teicoplanin",
+        "t09-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a4fa4fbc0ae422d85c2cc3bdc6f0fd351ab448e2248c60b6e46d3015c99efc28"
+    },
+    "2962845": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s96-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "875f2c4cb5ce31b1fb8c0174865f63ccd2d90107c36e93712dbcb8d25524b3a0"
+    },
+    "2963587": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s50-teic-inr"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d6ab83944b79ecfff95e15f4632d0e9e5c0cf98dcc3d5038a8cfb3e0231ed90d"
+    },
+    "2966140": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1da46a77f667862fce34f2030b6fd3b22fd6cb93994e2562e50371c1f9da96ae"
+    },
+    "2972301": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s96-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "99e9e587715c6cbeab2672221694b90badebf9aa10169ecf8dc0b5d0faf8cbf2"
+    },
+    "29782196": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [
+        "s47x-fml-enhance",
+        "s92-flu",
+        "s92-flu2"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89cea6c7001462e8e69d72c41bd7f56b0f9281a2eec0aec91076a0d547f90d84"
+    },
+    "29790536": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c2ddeef0d42a6b1a78d91bf43ce404c3d860f339da8174d629702b42691e38ca"
+    },
+    "29870736": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s19-sulfadiazine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4bae4235c78c7060eed9464a2982900eb3f8ec11d607903b6e34102d51cfdb09"
+    },
+    "30153753": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c75d6f91cf63c39dc70943e07f2ca2cdc85b259f54f5c886dd712206c733dae6"
+    },
+    "3027884": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae97cde28608c4cae13593993783a729044a4740582f5fb8bc5a79de2b70ad69"
+    },
+    "3031718": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a5c7237805cd87efee4d7fbf5019382eebecb8ca4e4c5bd3ca92cc7433cbaf6"
+    },
+    "3032884": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s96-teico"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7017bc167bbb398ae485d8e9c235381156a3af343f107915f5da1f38b4466b4e"
+    },
+    "30411331": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "310fe94698ed130d700bddbe5a04042b0cbe80c1db20d8b2e0d6f7deb1c620ab"
+    },
+    "30698839": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e10084f6a79ba7dc1d226ba0e0582e99b678735ad2af3d0bf900609251c86844"
+    },
+    "3080882": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aba92cdddc7529e6bf0faca2e8c0924ac35921fc9696ea8b3bb7ebff77624a98"
+    },
+    "30963711": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [
+        "s92-flu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "11ad6371ceb9c55b8e2d4a9b7ee2b4fda519249f4eefb99ccfe0ed46b22178fb"
+    },
+    "3107462": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3f14587f992d8ccbd568d758cd558d8c51ff0a617007a0086063ddd443f918a6"
+    },
+    "3107546": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a46fa03e9808ce1a27e3afd8f385fbcb8e258f64e9d2db85e437ba06730aba84"
+    },
+    "31251331": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s34-tinidazole-arms",
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "efd9661ccfeea3fa9fdc6fcceefbe5891c525a2bf7e20a6c258a463afa19d391"
+    },
+    "31839506": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d2f1d17b1eec1fc56af1eb54177dee061e61d37f3f8e1446f59561054ca6189"
+    },
+    "31884014": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s92-xy"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7c6f9a2c0e4440644c3ec3ce300a7058a637861bdb0fee4456d12b8474998c8"
+    },
+    "3199959": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "A14A-0",
+        "s94-sta"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "32155315": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s39-tetrab-form",
+        "s90-tetr",
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc4f4a4cb1149cbf9db021fbe0c0befcff1cb256bf06591414eb5b09324f6e13"
+    },
+    "3234537": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s53-dyp"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "32503662": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s92-xy",
+        "s98-hydro"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "25360008aa077f21a43724cdfa8dd5c6dc85a5a458dc38941df0d071883878ac"
+    },
+    "33038289": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "N07X-1",
+        "s39-tetrab-form",
+        "s53-ch-15",
+        "s90-tetr",
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dd9736c5c3e2e7acf4f3582ab4b80007205a73690fd19387221e1eeae78f0f3b"
+    },
+    "33063209": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e862f194e84939f818c21f306f1463f3985b1b3b3f11fc3a0b5d7da43c390e9f"
+    },
+    "331994": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "75f3eb1f424877c277decbb587c1d2987909421425757a2cb25dafec6f01307d"
+    },
+    "33207935": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf24bdfe75ca1666fa55cb1d46f30d59a41aa83a2e0c60ff977f9469255c890a"
+    },
+    "33241466": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c9ad5e12fd17be6cd6900c8511cd96a1e4d0c755a885a3a18e6e69739f88e40"
+    },
+    "332465": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s19-sulfadiazine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aea0650331797d452ce6ad056aab4f8d1cef1ca5a9dc3dcc30ecda58c52af6c9"
+    },
+    "3333125": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9dfc07a43f8d73d0bdecf45f30e4fef3aefac77b1b45e01208e8fa8d268acbb"
+    },
+    "3343596": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "t01-res"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e893f12f56ab429878b545baf4088765ff6cff32d6fe78f2b2e2f559b237031c"
+    },
+    "3361424": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s82-dyp-ok",
+        "t01-probe4two"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86d683e2563ca69b31ff227a2b59aff948e695e9fe211924134cbf47ad7c14f3"
+    },
+    "3363307": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db50e7b562d84e142ba9f464df38e82438f748331a832c2f3d5ea0899e3b8245"
+    },
+    "33801475": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s26-reserpine-pressor",
+        "s29-reserpine",
+        "s48-re-response",
+        "s50-res",
+        "s50-res2",
+        "s53-ch-6",
+        "s53-ch-7",
+        "t01-res"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3186dd46a7abb5a66490047f557354f91465efd7cb0e225d0e4afbf5626fcdff"
+    },
+    "339412": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "339413": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3403867": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "A14A-0",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4dec3045be77de7c232c1010801f1b516e1f6c65fe46b0cf4567572067cc4563"
+    },
+    "34325772": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "33a5a9e50fea007df97b4554feeb12ed5b942a8ee1ca1004ed593859d7bf3dfc"
+    },
+    "34330111": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0326e000e4ca2ac35b232d21a70513ef1ec9ad25fff97792f14e88b2a9de4a1"
+    },
+    "3452810": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s27-dyphylline",
+        "s82-dyp-ok"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "34863267": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "448f6a91c575b3b82f012b31e037d7dbc6fe976c5a07432304a53302d9cb0fe6"
+    },
+    "34949210": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca2cb1f3c972a2357ae50c1a52ca54ef867b5efed2d252f1201fd38608104b18"
+    },
+    "350265": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e3c476bd4dec6923a9fc60b960d3a2c48a42b4297aba6ae3e7136f7f35b4d74b"
+    },
+    "3507410": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3511694": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3234a8a9a5cb2f6091a1cb0828668e9cce44a279820eeb0e455c04f04a9d15c4"
+    },
+    "352088": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "80cf5387c79ee4c7a901c0368230d010d586a462a257357b9537846f21a15df9"
+    },
+    "35229402": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s98-hydro"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b55c2206ffe229e36ea2a49c1df6d884f7bea88b92703b65dce8f9067a00bf0e"
+    },
+    "35381679": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "t13-stza"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3557734": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ed878dd1000e4d2e8f84c73721cfdac638d30f6d1db8f973653891f79716ae57"
+    },
+    "35656997": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s14-hydroxychloroquine-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ee321c6a448126051649f85d5e097309d80c71c22fe9d2e96852a0488198862c"
+    },
+    "3590078": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "s53-ch-12",
+        "s94-sta",
+        "s96-stano",
+        "s98-stano",
+        "t01-st",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "48cb3ea2d776476335f7b8497b11afd570f5e224ed5497ccce4032eceecfb850"
+    },
+    "3597645": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s18-dyphylline",
+        "s53-dyp",
+        "s82-dyp-ok",
+        "t01-probe4two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cdd40d88383444e808b7d3841201e5e4447c807584c5d2963983cc95241d99fa"
+    },
+    "36063969": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s48-re-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8812b676e2eec8ebdea50df074e6af84eb84e522ab39493f6cc1a2d0665db13a"
+    },
+    "367432": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1c6ac6e9a24589ab25abda3a86e8b2c9cd202495a125e1c4f6846b85b3516498"
+    },
+    "36805897": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5fcb144ae4300ad829baf822ef66aaee3ddaebfe8da67a46be842b1342201a68"
+    },
+    "36850017": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfadiazine-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "801db8d5a456c836edbd0a2aed8a77666477b658f4d77ee4ea64e083315b7e4d"
+    },
+    "3688391": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29d3e5ffe1620fb6a94053deb41741054bc84c5d29a43da411cd7f6424fe13c4"
+    },
+    "3690998": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "A14A-0",
+        "s18-stanozolol",
+        "s94-sta",
+        "t01-probe3two"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "36916436": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s22-teicoplanin",
+        "s50-teic-int",
+        "s90-teico-pk",
+        "s92-teko2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f8f7f660cd2252b57492cfb69a66e4e76be091343be98f12a5d2746ed2168e2"
+    },
+    "3709270": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s19-sulfadiazine",
+        "s34-sulfadiazine-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d108f75796aa46023ab92caaa8f2b7503555415483ef3655658540f3658b1111"
+    },
+    "3709613": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c1ccf7d08968037a49a402804fdf8fc955f1be872b33e6603dda644bf78194a"
+    },
+    "37150031": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s92-xy"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb31b33040d1c556de29f3e5faaedec0065d9e1e420f4fc0ea9ac3f06f3cd241"
+    },
+    "373108": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s27-dyphylline",
+        "s82-dyp-ok",
+        "s90-dyp",
+        "t01-dy"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "665e8263de5b4caede1787a4561ca1a070d3d7e7ccc6e8d8006a3a26f88fb9d3"
+    },
+    "3733593": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "88a963df9a8a5b7c2ee6b18884b8b15a2d7486501ce5604a4bf42fb167ee7d52"
+    },
+    "37366978": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c7ed6251d7497e0a70b592bfa0bc6785961619305c4cfb5c5e52a07f183c42d4"
+    },
+    "37407727": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8bc821b7bdabed26a4845b3fe259c81ea617ca93637c0d17776ab993d973602c"
+    },
+    "374799": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "37488813": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7418d63ed1f25fcd4d984e10e887b54b7f4a064b258d81bbdb7e5496497fcda2"
+    },
+    "375150": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "38fb11c7941f77d40290d7889e52abcd6aae7aab730b4f24f4997586bbe19dc0"
+    },
+    "37532013": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s26-reserpine-pressor",
+        "s30-reserpine-response",
+        "s48-re-clinical",
+        "s53-ch-6"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ae4f72d14c2744669ca14de24bd1429507ed6cabfa3cc7f7f5fd8be9929d7d6"
+    },
+    "3759284": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f9d2e3ba5a7b442aafd44ba500f6fc4a47d4c58616cbf33c58439158245952b5"
+    },
+    "37633977": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s90-teico-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "624f7284b956aeda7c0a427193853fb7594bc007d8bef311df64d6fbf269e6ae"
+    },
+    "37836548": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s14-hydroxychloroquine-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f5c8311bdedb59b644cc514d9d967d19563eb0f368b32ff9a875a08131745b4a"
+    },
+    "37910441": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9d21c0ecc5b407d946872d913d99cb3b47cf91bc95e43257cc3d2520e86a0c59"
+    },
+    "3802953": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "55eb508725ef703e0a36f78b1171ec2d08ced88ba0d0aa83d9a9db2cba157049"
+    },
+    "38517752": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f1c5cafe5067dc602308c7a1cfddb0e0121de796e6cd0c1736d15ca3824f69e"
+    },
+    "3866411": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5fd63d438f08e3c7984211e633b2c95d8b1032da2ff928ef2022cab93378f77e"
+    },
+    "3873118": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "s96-stano",
+        "s98-stano",
+        "t01-st"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e656a5427a4808cec6fc831d9254bef9c6d66879a5a62979b436ebbeb1b7736"
+    },
+    "38904701": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b49560759ee6eef57f0b1810aabf0f95bcbe53ef04bd5a32a00188f0ec2c0137"
+    },
+    "39030482": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s88-hydro"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c28876d4b50550f4a9265c31645b68d90bcef37ed83933707d93a8a83207fede"
+    },
+    "3914368": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e891c8cf28e3a22da14486dbc50636607ffae5e9d43f38113ff74f8efda5f3b"
+    },
+    "39186960": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a39d69fb2a77765ad7bee66ca48ed82b8ce41322a2bc492dcad5d1335cfa1a59"
+    },
+    "3931287": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "s96-stano",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e182dc91fc682bb0138cab9a2bf65fd282a65300045721650fd4736a9562314b"
+    },
+    "39326134": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d098760d3686e8275481d7af6032c2d74b763e3d7c33fb8381a94945793d5d4c"
+    },
+    "393300": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f22d70ad9a19c176d9995c1af9da0b735a4d7344cf946ef5597d26fcd013f54e"
+    },
+    "396316": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3975213": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s48-dy-clinical",
+        "s48-dy-pk",
+        "s82-dyp-ok",
+        "t01-dy",
+        "t01-probe4two"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "39800144": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s50-res2-int"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8c79a8222f7617be6cc62e00a0ec4adb215ac679111266e91945994f2c01539c"
+    },
+    "4003344": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "s96-stano",
+        "t01-st",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8fd6de135a4cb8f0956052ebc093f763f1b883253aa79c983ba33189bec33671"
+    },
+    "4009445": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s82-dyp-ok",
+        "t01-dy"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3a5b50259c66da4b478850a0fef591e931c93240c36e8dc4b8b2e4236bd66fb9"
+    },
+    "40125860": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "P01B-0",
+        "s92-xy",
+        "s98-hydro"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e9193dc57ea6e2cfdca727ac3be7591fb762bb26d9bf4f8d971a497de15fee07"
+    },
+    "4026927": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e4b85fcde2fec369e41b2cfc6c8b8d269e7c1c0649604b4621a9b222591479a7"
+    },
+    "4039599": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5b11b35da53cc2c8d3db7b82b604b29f215e426752612a547408d6347841259b"
+    },
+    "40749954": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "46f974f983620180e370ce11fb98814b3d777d2b1ad0f26ea4b8a3ae36fd2397"
+    },
+    "4081633": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s53-tini",
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1daa1f21b367b84fa5d641eb6001d2f2f349ac39b36878a26af37fe199b9d1b2"
+    },
+    "40913572": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "581b9744d1dfae8607034b61da91e1fcc62e5caf6eaa627fd4957889a82b4760"
+    },
+    "4167184": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "42143842": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6b35a21866b11f74fb52a1de7cbc5c8212535bedc2b9c1aebaa5843eff48915e"
+    },
+    "42167682": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f2341819281ba8ef49b51b108e2e378c6615dfc840867649751c7f568ac49605"
+    },
+    "42192522": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s92-xy",
+        "s98-hydro"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e768c2cb25ce2b0ea311e6beb5a4cb6a99b8a5dd064714b9ba42c1f0e7839513"
+    },
+    "42372889": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "N07X-1"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "693e86eb16952b8b6e525818019fe7ad2a8068d8a2675fa26512a28dda0198de"
+    },
+    "42471168": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s22-teicoplanin",
+        "s34-teicoplanin-arms"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b47d1e5d9d834b0459ff9462dad06f645c74dcb0717e52112814635d3c6c4af0"
+    },
+    "4295249": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "430498": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c1ac7adf0e3fbf1ef55a45e004585670ff217c8abeeda0d0735669571a6a9bc"
+    },
+    "43095741": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "baaf9e0e63ff019cfdc5417edd6c4df2ff5160561741937dd33188b58eaf81d0"
+    },
+    "435032": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "01ea28f8cfdfb0f736c392fc17d96be80d382d87fa50bd81ddebd404bd32474e"
+    },
+    "4381903": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4406094": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4406121": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4407697": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s53-tini"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4463557": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4468102": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4470811": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4470815": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4470819": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "453775": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "r10-methyldopa"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c4916e6f38b336723064e5a5bc2b38a61dae3a268be1336abae4bfe92371c712"
+    },
+    "4570750": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4578145": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "N07X-1",
+        "s19-tetrabenazine"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4579958": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4591248": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4595634": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4679183": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s53-tini"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4695380": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4735415": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4786019": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "484435": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s94-praz",
+        "s96-pra"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ec4bf90facb25ee56a3a63febb75db76886ebee0362790e669d8ee1867056f39"
+    },
+    "4854476": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4856059": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4947904": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "495617": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s82-dyp-ok"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "495792": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bfcefb064c285c52b36d0c9f4ee7d39c17182ab80a8245625b737af12ff854c7"
+    },
+    "4964216": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "N07X-1"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4967321": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "501905": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s26-reserpine-pressor",
+        "s29-reserpine",
+        "s48-re-response",
+        "s53-ch-6",
+        "t01-res"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "defebc1f5db7b24577fa2140f2db22fa5cd69f196a9d30edda1f6e9e51e30ee6"
+    },
+    "511351": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa91097236beadf7f0032a3a64f6388acca2e74c6ab66d3ad26e7ff6a1b4af7a"
+    },
+    "511352": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c3332173aa398f1f7e3ce9da2494d896c5534af30c9a73b0a81d2d6e2037c83f"
+    },
+    "512873": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s27-dyphylline",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s82-dyp-ok",
+        "s90-dyp",
+        "t01-dy",
+        "t01-probe4two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1798df10fb983291e8449c64b518afce4588c10c47c81851996bfd35a7b25055"
+    },
+    "5290737": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "5321986": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "N07X-1"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "534582": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s96-pra",
+        "t03-praz"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ff55c3d2e97634c0978626266437f684d81057c2ce6cd2039e0aec048e53005"
+    },
+    "541526": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "571c23f35eda7e07578520fc5a38d6a24f651b8600745b0f6b919f0f2820ded7"
+    },
+    "5431666": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f93b510833ac9b2911d9dacfeb04f77eb4d771732507568065c441f1e0f40fc7"
+    },
+    "5481994": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "5488957": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "5494879": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "5676026": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "570058": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2026f1814dd5e9d3f9d3ac1aa3319c6766f16ff2f2e3d233ddfcb477abb4b9e4"
+    },
+    "572553": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "N07X-1",
+        "s47-mph-neuro2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "34bfa84b84a58804a2d78611f33cd56733c72ab07654d6c8269fae8723a846c4"
+    },
+    "5762045": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "165d36054cfbc32c49ff04ed6b50725aeb8acf2d82772b71b00e1a39228a73e3"
+    },
+    "5781738": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "580400": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s82-dyp-ok",
+        "s90-dyp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41a5d9cc181446943cf572de39ba025330a80caa16fbeb6ac8ac237488d43a5b"
+    },
+    "5848708": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6104255": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "C02C-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "251e8f78b37996aade48302dd1d3c89fef5cbec62d8b2a9fa09d4d38f515a15b"
+    },
+    "6109587": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5c5d292db752e14fb81bc68a773e9e1607a1855b7ee8bfa41a45ff099c3469a7"
+    },
+    "6110503": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s45-prz-bp",
+        "s94-praz3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "042894f345f999a68def216f9526e280700d91bad0b1523a2551183a85c40243"
+    },
+    "6115731": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "539eb2e0cee6f3af00fa0281e16a33d7b43a29d36639d920bec0b219851f5b5d"
+    },
+    "6134530": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "C02A-2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2586fa7620788e164e47d0cbf8c28a4318891b395e8a3b40b9519654afd6f6b0"
+    },
+    "6138377": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "79ff7d6f9f7e2a20dd488385da07ca1f30198c924a14476ca44319fadcfa9b6a"
+    },
+    "6166804": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08d72519b3510b76e7bac4a835c63c142fb094eca8edc845d67f51e3e3e32c5f"
+    },
+    "6175835": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a93ff50a5acf0e11e7335f1ffe085d5efcdbe8c9ea5c63ce4c7ce4235e9eadc"
+    },
+    "6181911": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s48-dy-pk",
+        "s53-dyp",
+        "t01-probe2two",
+        "t01-probe4two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d38753d59565fb8948c427d0a278ce37376b35e559944f17be00a45fb05da78f"
+    },
+    "619795": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s26-reserpine-pressor",
+        "s29-reserpine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e686e8c09ddf929e0732fe9cafd9bae97dd952b00e28cfd3cfb5e86affbd7eb3"
+    },
+    "6275540": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "72d85de8487622c6e62e9d1e719e31de31a1d2cc52fe7466764123ac8768c07f"
+    },
+    "6282526": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b2dbf3d499d060e1373e4a1b27c2b452a601d36510327fcf5bca8229e7d63b7e"
+    },
+    "6364759": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s28-prazosin-block",
+        "s49-pra-press",
+        "s96-pra",
+        "t05-prazb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6de6e98048bb6b42f4a2184bbddf70d6e426348026a6f55490a8bab9dcd87641"
+    },
+    "6364760": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8a1859e7e8b91fa3148dc23542198d94a2f0b4e891c533fb8d8563d05133b88c"
+    },
+    "6385355": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e85dfd36984b69a4b0337a8e5c51baed3612003cc022f93b0617aa780e8ab8b1"
+    },
+    "6427823": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "C02A-2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "00837a7f03e8834a2fb13b21e4f69f9cd960516520a27e3067b6be059c17dcaf"
+    },
+    "6510012": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "99c4d56310545f1cdbe9b2ce6ced6f2445e19ecd446add4d4d9e699ac5d5b17d"
+    },
+    "6523312": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df29e323e908a0f2de691b3791f85fb2d227a9cf1f7b86950863c8bc8d3115a5"
+    },
+    "6546815": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "s53-ch-12",
+        "s94-sta",
+        "s96-stano",
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e03422688218cddadaa4891162b5fd8d42f2e29422df0e99ca5ebb357ac5a63"
+    },
+    "658477": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94b9a5637b47fc2458481a1f033f7048d1a6349cba92fa8cffb30059f0acb9fa"
+    },
+    "6588485": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s53-tini",
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca33d29b976902ea5d75c5f1c68d5fe47dc4f4bb5d17da25ca63fcd81ce0e933"
+    },
+    "6588486": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s53-tini",
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "79b844c6fdfc7ee9b5b1abb7f227cf87e04e83a543cab8ad647392dda6dd038d"
+    },
+    "6615752": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a1552c0d34d7ca2259e904ac61c5e90d87ce6cd011d60066f6283340c80883cb"
+    },
+    "6628514": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "s41-dyphylline",
+        "s82-dyp-ok",
+        "t01-dy"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebad8e66ef44907ecc0287006915113474e572cc61788131978da6e9f91484d1"
+    },
+    "6630383": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s34-dyphylline-arms",
+        "s41-dyphylline",
+        "s48-dy-clinical",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s82-dyp-ok",
+        "t01-dy",
+        "t01-probe4two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5a08f36179df25227d900050e31edc4336ac200858c06c99f07830cf8fa8ea56"
+    },
+    "6630584": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ed2991db236ff35cc4845c15c1d9948a2f998721ce2973bc8050aff216cd924"
+    },
+    "6640389": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0c095a96b092ab4ea3a2affdd83ce37312756a9ec63070a4ed45c8da380a3ed"
+    },
+    "6643694": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s27-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "258adaca0b02882012b51761018c6e5da63025965e80cd79af2c8689b971d083"
+    },
+    "6658382": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c45b549da59bc7b6e61a9febf03b268f07d6b7de26ccb3ff357b677d2f5f2bb4"
+    },
+    "6692632": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8350a020da8b0d7f2bcff6e29066fc732a836f0dc8456b1c285de04081136431"
+    },
+    "6695766": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s94-praz3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b444fdc7884ac57125fd032d9a7a0ed9cec3e07a17e4c65010c4077f1b91aa6a"
+    },
+    "6700375": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8618025e99af643678222c9c10ec1d08f4e9bbea7d336a2f07241d455d32c707"
+    },
+    "6702864": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b829e2ecb9afe0ee2e81cd2bf5cdd6767826ed546e66e7198a65db89835e9a4f"
+    },
+    "6713738": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "170042636d3e0107e2d0cb1da4ab2b8b5a5ace8c2fab2a2a11d1bdb0ed890ad2"
+    },
+    "6765962": {
+      "current": [
+        "t13-stz"
+      ],
+      "previous": [
+        "t13-stza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3a9966dd249af81a1f2de859a5a19c4f5f640b88dba4346a1188a86f73a11313"
+    },
+    "6771093": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "65ccdcc39ff21a6b26e9cc1fc91449eb9186225994fbcb231a505c8fa5f60b4c"
+    },
+    "6781010": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fba07420c92cf08e829aae45b34b9efac3c2405792c0af681fd867c1bd0262ea"
+    },
+    "6784129": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "780aab1bdd9be1f78f12318dd3c59534f200c00300192eda1136602ff2c99a11"
+    },
+    "6794530": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "22de73eaadd0324a9a00b3baf06258eb0055809f8800c0a42ab0f2b838a7c6e4"
+    },
+    "6837110": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6840178": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f400aece4ba3a7f716dd36a4695c6944f00dd6fca0b1e2927b3813229ddb379d"
+    },
+    "6851414": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "R03D-2",
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s48-dy-clinical",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s86-dip",
+        "s90-dyp",
+        "t01-dy",
+        "t01-probe4two"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474"
+    },
+    "6860180": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57d784adba321dcb1f19b5f66219be17b93d25555171df85758383bdb7837646"
+    },
+    "6861856": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a10bdd23064095a4de1454aa7e7702beb83ce6e1418757c0be0232dc4c48ff3a"
+    },
+    "6866714": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c155c3fc527c854ce43b51af6407bba3352b1da4f1f8d7da052c0180fcc7a0a0"
+    },
+    "6867381": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "353c30b786837a5eccff9f81f55d6c5ba5493aba192815b1fecb2caf723d2ecd"
+    },
+    "6869411": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e46519eac493d4276ce7ba7f7afa0ad7675d3eddfacc2ab18e1bcd93c9a7f67"
+    },
+    "6870221": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s53-tini",
+        "s90-tin-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "085851de24cf7c8bf0b9b8aaf763a3f783f457c6c52c71b2a1446bf2627da9c8"
+    },
+    "6871072": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "75e8f7973d8422d40961738989d9bb99953e8f93bb7311ed753e92178830fc1b"
+    },
+    "6893544": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e7ccfc2ba606c9bb059230524ca252890bf93b5fe9f6d69adbfe37578373fd7"
+    },
+    "690251": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eda40cfc0815165f9582772a2d72ccfd20cb154717c7090f987b4fde48c00af5"
+    },
+    "6903108": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s58-pilocarp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b4e43583d8c6e52a87bc7bf2126fc854e8c342d23aa6f86c4cfeb6cb5d638fed"
+    },
+    "6905682": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "77f3e94978b4b3263974a5b56379fe6f97eedaedc10b8a07f8cef364e737ffcf"
+    },
+    "6905683": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db67881aea27fffdd8be2aa4597096f1f7d75289f61e2f0e6da13e4a81d55a8a"
+    },
+    "6957527": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "t01-dy"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ada3ddd8d07af2d1ff46002124f41dd5f7800a0a24904d1a4b78fcc6d270959"
+    },
+    "7003510": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ce009f0b324b3b68ae47fb9a43206c7ad86f5e84ec70e5336da2238a17ce982"
+    },
+    "7004478": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1bd11d11ecc69280cc445c8bda387748cb49ed1c718795c140a69a70d7cb4851"
+    },
+    "7015988": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s94-praz3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5bbfd1da778348077832aff79ffaa81ee13e09b5bca9f9b3c32e174b1dfa1cce"
+    },
+    "7039667": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0db44e807f972145066f3776dd196dbbde2465eeb17818fedebdc2e10d499d97"
+    },
+    "7049592": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f7e545446d981df3d34b0d9ef43f2456feff83d97186a97566efa9ca9c52715"
+    },
+    "7061132": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db122e343d7f69bec0a9609b87ef6691d94740cad2eee6549872b4610a1f30f7"
+    },
+    "7066725": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "72385a3bede6c9b87d3b6187602f6d89c804048c944659a5c99c530497da6cbc"
+    },
+    "7073120": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7077901": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s60-praz-form",
+        "s96-pra",
+        "t05-praza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c9c9db8250ee16797a2899a31af473fc6af57450b8070773c64a79580e2d975"
+    },
+    "7084617": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s48-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c9b9a0db41fce90aecd66f55687956b69d6bb6653a19fe0cc81e53031b45523b"
+    },
+    "7094503": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s45-prz-bp",
+        "s94-praz3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2984b0445f53d040885d0cfbbd014a5e83f4a93237773303134445896a5688c5"
+    },
+    "7097818": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "D06B-0",
+        "J01E-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d7e2501878cfea3ca12d64dca2467fa9d16afbb4f189bd02cc41908f5efd9f9"
+    },
+    "7118775": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7118776": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s53-tini",
+        "s90-tin-pk"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7161410": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85d14edcb2aaa08b269ff65d99ccc77d11d851115e67b6a66035444e7e03f82e"
+    },
+    "7193333": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f69413d019837747c832030d2a6e843ce9162d47a9b9e0a3788e9eb6ab992ef"
+    },
+    "7193876": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "C02A-2",
+        "s47-mph-neuro2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "16ffca5027b2104eee626095254ecfdcfa15b7286055dc5a9a7fad04789bf7ed"
+    },
+    "7216625": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19ab65d72a7221441788f5e822c1e67e659d4d1cd569f11ae59da4deb205ce24"
+    },
+    "7229976": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "s41-dyphylline",
+        "s82-dyp-ok",
+        "t01-dy"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6acb3db10df856e972f2a449acc838afcd2f581ea66245fd5472df707c379ccf"
+    },
+    "7249915": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3590d7436153858c4544d35cdda0e1ff715d4220df84853e930921998096e438"
+    },
+    "7249916": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e31c5194630f75df06f580e578f8e0a8b1fedd6dd35ee28dca89387334cb25e3"
+    },
+    "7281171": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7294511": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7294765": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [
+        "s90-tin-pk",
+        "t09-tini"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f58944c6debcce3f0188d08b91827a1072bf41cc297d20b495150059d810b96f"
+    },
+    "729608": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s53-ch-13"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bebd3c7c25592c583578239b60c756d26a8c22be6b3f54449b352f9f9c26de70"
+    },
+    "7298552": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7309903": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s82-dyp-ok",
+        "s90-dyp",
+        "t01-probe4two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f7fc0bcd3455fec96fa866698a748a996a302a39b2f8e93973e8e3c4990e2e4"
+    },
+    "7323109": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b1010352c471d8239189f8161993fa72e540b9d56f96f86ddccbe8dfadc7aa7e"
+    },
+    "7372953": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s82-dyp-ok",
+        "s90-dyp",
+        "t01-dy",
+        "t01-probe4two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b5b891d8912bf21b297e198eac5dc5b41703014c36179672c20a970cebdbf48e"
+    },
+    "7377746": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9fd41d89673643cdf8406df2ba1bb43455e0a94ce53a8589f38cf4642c340a6a"
+    },
+    "7377748": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "J01E-2",
+        "s16-sulfadiazine",
+        "s19-sulfadiazine",
+        "s53-ch-13"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6443d9db7f372d05d12717859c6dcf0128023831e5fd9a26d3f6e22795cc25f6"
+    },
+    "7377749": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "J01E-2"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7398734": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s96-pra",
+        "t05-prazb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a11a64eef6053ca6459b4ae2b312fa7a2408027aa7cba4ee9d9f0b6b904c7ac"
+    },
+    "7438656": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "18cc43b99e578102915bbd537d6c22ef2354199f6dd0ecba123eba19ed9ad1ce"
+    },
+    "7438992": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d67b998e80cd5ea7b36c37a67b2363442a28a4f6adc93ee2b925547e9cfd6740"
+    },
+    "7451620": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s82-dyp-ok"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7464894": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s27-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp",
+        "s90-dyp"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7493069": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s34-sulfa-t"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9fe10094ddba5d311993657cb30a4b8d7c962075c17cbc02dd2feb4b80da78e0"
+    },
+    "7509120": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s96-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f458377fcbd096becb1c4c9919bdc1ff80cce10985369872d91331da5f532de1"
+    },
+    "7557093": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "889042fffa9aa17bc67ecd6af07daf363834b9e7b2b023da2cf33274b4cf6d59"
+    },
+    "760744": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "78d259c942a20602b69831e539a00ed026110fbf228236dbabe7581f27a59358"
+    },
+    "7813087": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [
+        "s16-sulfadiazine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c76e6eaae7882ea7bbc567bd17e37043016894d2ba496dfe56005f72b5867354"
+    },
+    "7842828": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8afcaeee726db2ea02e5e714546071101cf27e73344aefa9e0c02bf8770dc50b"
+    },
+    "7929921": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0bff27c470095ef9f5e918ef67908b19257a8ebd4858014e3fdbf88330d9ad18"
+    },
+    "794002": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s94-praz",
+        "s96-pra",
+        "t05-praza"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "164149fbe9e46ab0a5bb617edc60de336702186cd0c4edcf08814de27c4481a7"
+    },
+    "799557": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "s26-reserpine-pressor",
+        "s29-reserpine",
+        "t01-res"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f63273416b863f12a9a188ff4b8ba569ab436ddeb0fbf1c33f48ae5597dc4e26"
+    },
+    "8002095": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s16-teicoplanin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0cbbf2062928f2a4e4efa9894fef3f4fbb744345316f895ff539d237c81d8cd8"
+    },
+    "800971": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b7a94ef103269b403b325cf76b7aca1c3764a367f9e8cf4bfda4fe5c55584e73"
+    },
+    "8233265": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s98-meth",
+        "t05-mtha"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "15c463fac4bfaeb8768efbd9015bd93fadb1a43e98bac7651f9d8372f7a3cb30"
+    },
+    "8247194": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b039334ac9523ceaef8c35d680d3c4ef41802fb273de25dac25e46c19d9de8d2"
+    },
+    "8329808": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "8351678": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f9938663b3b02ba0a433709afeed3de75b58df34ec3eeafd85f8f5a1a02c1f23"
+    },
+    "8463463": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc96c74ad84ebf3c7b8973921a56fe1f3e51bab4d17f4c42bff881569cd05ee9"
+    },
+    "8489249": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b916eedee557601cf0453512b24a7aafeeb53c34024e33dfebec31872d0d293b"
+    },
+    "8492135": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "037dbcd273c8f792aabf9e637d1e9b84ebb21a19b5e8b1b8eb7812a070a71175"
+    },
+    "849997": {
+      "current": [
+        "t13-dyp"
+      ],
+      "previous": [
+        "s41-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d89b9159a3b6e288c287a1f1fb18961d05e057d684001a7032f199754924246"
+    },
+    "8521743": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s88-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "42b921b3ff9509782271bd0ef532a71356f0dc4c3c0670b25a76b18e03668260"
+    },
+    "8723363": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s96-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3af3ade7f1a7db5dea62f396b3cc76424f4716c48d73012116e270595e578c9c"
+    },
+    "8731667": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "49744c581eff59616a95bc74d88c155c0c456f1e51a07d6897b10970437f0c37"
+    },
+    "8739810": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b325d2b844939ac077815215625c87f24a3978befd138626829fa1974b7e4c4f"
+    },
+    "884922": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5774375847cfb490d8218ecd8debe355f8ffb285a845e3d798734525a5734325"
+    },
+    "9004946": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1655bdff4156a1d028158e06a00e161dff3fe3cc54e85d7e3e3cff1cb21b7beb"
+    },
+    "9051209": {
+      "current": [
+        "t13-tini"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce85791be19a6dd2954282e173c870659c45af454a20da5ed0c6f110a2b77bcb"
+    },
+    "9116967": {
+      "current": [
+        "t13-dual"
+      ],
+      "previous": [
+        "s49-mid-press",
+        "s92-pra",
+        "s96-mida"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b492c039002a4f0c5899b7d2ed6006cd71759a66f11ead71652f630aa66d7003"
+    },
+    "9234277": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [
+        "s39-tetrab-form",
+        "s90-tetr",
+        "s98-teta",
+        "t09-tet"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f1de17ecf641c636413b5a94ce12dc82ab8980c7f8c53f6333a2d7b4b1042df"
+    },
+    "934535": {
+      "current": [
+        "t13-ald"
+      ],
+      "previous": [
+        "t01-res"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3460d3e7ac1aedca1a659bcc176a94254de041f2e344f77270ff0c8def1aef8c"
+    },
+    "936712": {
+      "current": [
+        "t13-thia"
+      ],
+      "previous": [
+        "s92-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc8321760b3c67d74ebcc57120588bd2c404aa3d07ace49937bf6f6b669af27b"
+    },
+    "9368084": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "J01X-0"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6dc68c85729920bd4aad04c2f84e88f0bbfcffe731eac7806b2d41c2b966cb94"
+    },
+    "9377614": {
+      "current": [
+        "t13-flu"
+      ],
+      "previous": [
+        "s92-fluo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb2e7b635546097469b7ac40b3229a192a7429c1085c00afa9f6b184d7b4fdc4"
+    },
+    "9385494": {
+      "current": [
+        "t13-methyl"
+      ],
+      "previous": [
+        "s30-methyltestosterone-pk",
+        "s92-meth",
+        "s98-meth",
+        "t05-mtha",
+        "t05-mthb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e122de252a32e23895718e9a957a4cbe1161e8da2ab91b08e3db13427d739214"
+    },
+    "9488745": {
+      "current": [
+        "t13-sulfa"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "05ce589fda2126189bd280d3faf97aff7376c2f5b92a6e212a97f2a97c39227d"
+    },
+    "9649466": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [
+        "s94-praz3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "03b4f0f2c4d5083fa5282d4537407cf3ed1d9c00bbd0c407178b33b2fa29e5b5"
+    },
+    "9738842": {
+      "current": [
+        "t13-teic"
+      ],
+      "previous": [
+        "s48-ter-clinical",
+        "s48-ter-pk",
+        "s96-teico"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "53947bc66df777b362142bbbadde4f9e71235999eef26d58f962664d6448c57a"
+    },
+    "9822553": {
+      "current": [
+        "t13-prz"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9bc4751c27e72dc13d13ad6de7791ee9fe2706276de36dcda5e109eba2b40175"
+    },
+    "9918362": {
+      "current": [
+        "t13-tetr"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    }
+  }
+}

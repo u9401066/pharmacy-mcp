@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[查藥名在文中扮演的角色](docs/atc3.md#t14)。批次核讀時在 `--assay-roles` 加上 `--flag-mentions`，可定位受體、血漿蛋白結合及磺胺嘧啶銀的字樣。保留全部 31 筆候選。
+
 [比較兩種鈣鹽](docs/atc3.md#t13b)。查 `zinc gluconate` 分別搭配 `calcium acetate` 和 `calcium carbonate`。同一研究中，醋酸鈣組兩小時血清鋅增量 AUC 下降，碳酸鈣組未見顯著差異。台灣 AC22960100 仿單未提供交互作用資訊。
 
 [先標示重疊藥名](docs/atc3.md#t12)。批次閱讀選用 `--flag-salt-overlap` 時，53 筆候選中七筆先核對鹽型與成分名稱，所有原始方向都保留。
