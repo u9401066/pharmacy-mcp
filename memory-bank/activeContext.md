@@ -16,6 +16,8 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
+[s47 收件](../docs/atc3.md#s47-arms)已合併 41 次查詢，勿重抓。先查 M03A-3 的 6305381 與 1467071，再查 S01E-3 的 484693、1139387、2537588。靜脈資料不可套給眼藥水。NCT01673594 兩報告不可重複計數，28640990 的分組衝突待原表與勘誤。
+
 最新圖譜 20270101-s46b，證據 2027.1.1.24。接續 .cache/atc3/s46bresult.json、s46baudit.json、s46delta.json。268/459，距 414 差 146。先讀 [s46b](../docs/atc3.md#s46b)。已加入 s46 收據，保留 s46x-*、review/s46-full-*、review/s46-38041752.pdf、pklabels 11 席。待查 PMID 38041752 勘誤、39792210 兩處組別互換、20080287 的 22 人與仿單 24 人。下批用 intake --through 20270101-s46b --study-details --receipts、study-access 和 --split-reviewed --challenges，方法核對可用 --overlap。先查剩餘十個已有兩位夥伴的成分，硫酸鹽不能直接引用 neomycin 的 7054022。保留 clotrimazole 皮膚乳膏與陰道錠差異。
 
 前期圖譜 20270101-s45b，證據 2027.1.1.23。接續 .cache/atc3/s45bresult.json、s45baudit.json、s45delta.json 與產品 s45b。267/459，距 414 差 147。先讀 [s45b](../docs/atc3.md#s45b)。保留 .cache/atc3/s45x-*、review/s45-full-*、review/s45-021411s029s030lbl.pdf、agency35/NDA021411.json、pklabels/N06B-3-{1,2}.*。兩份 PDF 可讀但成分欄、核准版本與研究編號待查。維持劑量歧異與產品停止條件。新收件用 intake --through 20270101-s45b --study-details --receipts、study-access、--split-reviewed --challenges 及 study-delta。以 methods 新計畫回查 11 個已有兩個夥伴的成分，優先看 insulin aspart 新增線索是否真有第三藥、trazodone 鹽型和 silodosin 試驗分組。

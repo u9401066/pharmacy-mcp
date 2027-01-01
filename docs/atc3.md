@@ -1698,3 +1698,24 @@ print(table["arms"], table["reported_p"], table["unresolved"])
 [台灣 silodosin 仿單](architecture/atc3/product-114-s46b.json)第 7 節列 24 人，[PMID 20080287](https://pubmed.ncbi.nlm.nih.gov/20080287/) 摘要列 22 人。sildenafil、tadalafil、安慰劑的陽性姿勢測試各為 57、59、53 **次**。[兩項追查](architecture/atc3/source-recheck-s46b.json)保留原始分母，全文回覆只有權限提示，尚未確認是否同試驗或不同分析人群。用 `python scripts/atc3_product_evidence.py lookup AC58393100` 讀取。共 212 份仿單收件、263 項對照，含 27 項來源差異。排除來源差異後仍有 32 席各達三項產品對照。
 
 另查 [PMID 6383734](https://pubmed.ncbi.nlm.nih.gov/6383734/) 為皮膚乳膏與兩單方的試驗。摘要列症狀、真菌學療效及未見非預期或嚴重不良反應，無可分組對照的事件數。不能用於陰道錠，未計入。下一步見[191 席未解清單](architecture/atc3/triage-114-s46b.json)。
+
+<a id="s47-arms"></a>
+## s47 跨批取文與試驗分組核對
+
+[初查和補查](architecture/atc3/s47-intake.json)共 41 次，收回 [593 個命中、497 個不同 PMID](architecture/atc3/s47-receipts.json)。同一 PMID 跨查詢只取一次，保留所有命中路徑。例如 1139387 出現四次。[18 份取文紀錄](architecture/atc3/s47-access.json)中，11 份未取得、4 份只收到提示、3 份有預覽。逐筆列出實際可讀範圍與下一步。取文回應不代表已核對全文。
+
+[登錄 NCT01673594](https://clinicaltrials.gov/study/NCT01673594) 的 Safety 終點為六週平均不良事件數。登錄的最後更新日期標為估計值 2016-11-30。[論文 28640990](https://pmc.ncbi.nlm.nih.gov/articles/PMC6438372/) 的 Adverse Events 段落報告 P = 0.18，兩組平均數的歸屬與登錄相反。
+
+| 加用組別 | 登錄 ID | 登錄人數 | 登錄平均數（標準差） | 論文平均數 |
+|---|---|---:|---:|---:|
+| Naltrexone | OG000 | 15 | 6.73（4.7） | 4.75 |
+| 安慰劑 | OG001 | 16 | 4.75（3.4） | 6.73 |
+
+[來源、雜湊與未決事項](architecture/atc3/s47-mph.json)保留兩組值，待查原表、分析分母、分組代碼與勘誤。事件數不能解作患者百分比。未釐清前不指定方向、不推定安全、不加計夥伴。登錄兩組皆用 Ritalin LA，[美國 FDA 2013 年仿單第 1 頁](https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/021284s023lbl.pdf)確認長效製劑為 methylphenidate hydrochloride。同試驗 [29617066](https://pubmed.ncbi.nlm.nih.gov/29617066/) 的速放測試藥仍須另查，兩報告不算獨立試驗。
+
+有本機收件時，以全新輸出路徑重播。notes.json 使用 s47-access.json 的 studies 各項鍵作 pmid，連同 basis、next_step 組成陣列。未列明的批次、重複組別或不明分母均停止。跨來源比對限這一組已核對過的終點，其他試驗須先核定組名、時間與單位。
+
+```sh
+python scripts/ddi_update.py study-access .cache/atc3/review docs/architecture/atc3/s47-receipts.json notes.json access.json --tag s47 --also-tag s47x
+python scripts/atc3_trial_arms.py .cache/atc3/review arms.json
+```

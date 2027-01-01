@@ -1,0 +1,71 @@
+{
+  "scope": "source_discrepancy",
+  "clinical_transfer": false,
+  "credit": false,
+  "trial": "NCT01673594",
+  "publication": "28640990",
+  "related_reports": [
+    "29617066"
+  ],
+  "posted": {
+    "date": "2016-11-30",
+    "type": "ESTIMATED"
+  },
+  "sources": {
+    "s47-NCT01673594.json": {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01673594",
+      "sha256": "6c542104383dbd3fd7d512d444bc97f18d8933faa9c886a785e3a695502013de",
+      "observed": "2027-01-01T06:06:33.880008+00:00"
+    },
+    "s47-full-28640990.json": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6438372/",
+      "sha256": "960647d0f1a3fa977eeade1bc3244d0494d7e974df11e05059222c10064934e8",
+      "observed": "2027-01-01T06:07:06.815982+00:00"
+    },
+    "s47-NDA021284.json": {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA021284",
+      "sha256": "6aec117c90a42189fb4e4fff5ea1372969c9e744fd7e3cd48b0c871a6e6be7a3",
+      "observed": "2027-01-01T06:07:04.936198+00:00"
+    },
+    "s47-021284s023lbl.pdf": {
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/021284s023lbl.pdf",
+      "sha256": "bde71d205f6460eaa826074cf6106040914857fee8f417c0ee9f0dbd8bb1c4f4",
+      "observed": "2027-01-01T06:07:15.191983+00:00"
+    }
+  },
+  "endpoint": "Safety",
+  "unit": "adverse events",
+  "time_frame": "6 Weeks",
+  "registry_location": "resultsSection.outcomeMeasuresModule",
+  "article_location": "Adverse Events",
+  "article_p": "0.18",
+  "comparison": {
+    "status": "reversed_values",
+    "arms": [
+      {
+        "id": "OG000",
+        "arm": "Naltrexone",
+        "registry_n": 15,
+        "registry_mean": "6.73",
+        "registry_sd": "4.7",
+        "article_mean": "4.75"
+      },
+      {
+        "id": "OG001",
+        "arm": "Placebo",
+        "registry_n": 16,
+        "registry_mean": "4.75",
+        "registry_sd": "3.4",
+        "article_mean": "6.73"
+      }
+    ]
+  },
+  "formulation": {
+    "brand": "Ritalin LA",
+    "basis": "NDA021284, 2013-12-13, Description p. 1",
+    "ingredient": "methylphenidate hydrochloride",
+    "scope": "SODAS MPH only"
+  },
+  "limits": "兩篇屬同一登錄。只核實共同使用的長效製劑，未證明另一篇速放測試藥的鹽型。平均事件數不能當成患者比例或推定安全。",
+  "next_step": "追查分組代碼、分析分母、原表及勘誤。未核定前不指定方向。"
+}

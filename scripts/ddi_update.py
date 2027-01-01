@@ -587,7 +587,14 @@ def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def study_access(cache: Path, receipts: Path, tag: str, notes: list[dict]) -> dict:
+def study_access(
+    cache: Path,
+    receipts: Path,
+    tag: str,
+    notes: list[dict],
+    *,
+    also_tags: tuple[str, ...] = (),
+) -> dict:
     """Bind human review notes to accepted searches and local get_fulltext responses.
 
     Only emit provenance. A successful response is not evidence of full text.
@@ -597,19 +604,29 @@ def study_access(cache: Path, receipts: Path, tag: str, notes: list[dict]) -> di
     def stamp(path: Path) -> str:
         return datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat()
 
-    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,40}", tag) or not notes:
+    tags = (tag, *also_tags)
+    if (
+        not notes
+        or len(set(tags)) != len(tags)
+        or any(not re.fullmatch(r"[a-zA-Z0-9_-]{1,40}", t) for t in tags)
+    ):
         raise ValueError("Expected review tag and nonempty study notes")
     raw = receipts.read_bytes()
     by_pmid: dict[str, list[str]] = {}
+    used = set()
     for key, row in json.loads(raw).items():
+        matches = [t for t in tags if key.startswith(t + "-") and len(key) > len(t) + 1]
         if (
             row["id"] != key
-            or not key.startswith(tag + "-")
+            or len(matches) != 1
             or len(row["pmids"]) != len(set(row["pmids"]))
         ):
             raise ValueError("Mismatched study receipts")
+        used.add(matches[0])
         for pid in row["pmids"]:
             by_pmid.setdefault(pid, []).append(key)
+    if used != set(tags):
+        raise ValueError("Missing receipt group")
     studies: dict[str, dict] = {}
     for note in notes:
         required = {"pmid", "basis", "next_step"}
@@ -670,7 +687,12 @@ def study_access(cache: Path, receipts: Path, tag: str, notes: list[dict]) -> di
                 raise ValueError("Unbound or empty article XML")
             record.update(xml_sha256=sha(xml), pmc=pmc, xml_observed=stamp(xml_path))
         studies[pid] = record
-    return {"scope": "review_only", "receipts_sha256": sha(raw), "studies": studies}
+    return {
+        "scope": "review_only",
+        "receipts_sha256": sha(raw),
+        **({"capture_tag": tag, "search_tags": list(tags)} if also_tags else {}),
+        "studies": studies,
+    }
 
 
 def trial_visits(raw: bytes, nct: str, titles: list[str]) -> dict:
@@ -1141,6 +1163,12 @@ def main() -> None:
     access.add_argument("notes", type=Path)
     access.add_argument("output", type=Path)
     access.add_argument("--tag", required=True)
+    access.add_argument(
+        "--also-tag",
+        action="append",
+        default=[],
+        help="Additional search prefix in the same receipt ledger. Keep one get_fulltext capture per PMID under --tag.",
+    )
     b = sub.add_parser("pack")
     b.add_argument("cache", type=Path)
     b.add_argument("review", type=Path)
@@ -1203,7 +1231,11 @@ def main() -> None:
         print(json.dumps(summary))
     elif args.command == "study-access":
         report = study_access(
-            args.cache, args.receipts, args.tag, json.loads(args.notes.read_bytes())
+            args.cache,
+            args.receipts,
+            args.tag,
+            json.loads(args.notes.read_bytes()),
+            also_tags=tuple(args.also_tag),
         )
         write(args.output, report)
         print(
