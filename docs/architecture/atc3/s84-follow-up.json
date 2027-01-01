@@ -1,0 +1,115 @@
+{
+  "scope": "interim_insert_and_study_follow_up",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s84b",
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "seat": "S01B-3",
+  "code": "BC18654421",
+  "permit": "衛署藥輸字第018654號",
+  "form": "點眼懸液劑",
+  "capture": {
+    "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第018654號",
+    "sha256": "52dca003c9047cc9912bb6c06f2ef2bc9f2c6f441130b572231ae817dce674e6",
+    "observed": "2027-01-01T12:28:25.711304+00:00",
+    "code": "200",
+    "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC018654%E8%99%9F?export=opendata",
+    "mime": "text/html; charset=utf-8",
+    "section_hits": {
+      "7": [],
+      "11": []
+    },
+    "scope": "html_section_7",
+    "section_sha256": {
+      "1": "120662b99da14b5ecfd17338b12084a5ec9714ac135ce8b9a7ec319dc796ad5d",
+      "3": "75b7b68d991839d3310bdcad15b5d9441774a8ad49c283c504144da73ef154c5",
+      "7": "fdf940d834ec549f971afaab6307a5c074cd8c8c0006b9e38f93ee34de862e03",
+      "11": "0e926b9ad9c0547c281dfa8a9b304090235fce272a92662562e2492851a0400e"
+    },
+    "hits": []
+  },
+  "observations": {
+    "1": "每毫升含 prednisolone acetate 10 mg，點眼懸液劑。",
+    "3": "結膜囊局部點用。",
+    "7": "與 CYP3A 抑制劑併用仍需注意全身性類固醇相關副作用。不能從類別警示推定三個 NSAID 的作用。"
+  },
+  "unresolved": {
+    "pmid": "11054327",
+    "endpoint": "at least two Snellen lines",
+    "overall": [
+      16,
+      26
+    ],
+    "arms": {
+      "ketorolac": [
+        6,
+        9
+      ],
+      "prednisolone": [
+        4,
+        8
+      ],
+      "combined": [
+        8,
+        9
+      ]
+    },
+    "next_step": "查原刊各訪視應答者與更正，不能合併分子。"
+  },
+  "comparator": {
+    "pmid": "15180141",
+    "combined": 6,
+    "ketorolac": 4,
+    "basis": "急慢性混合，未見兩組視力或囊腫消退差異達顯著，無 prednisolone 單用，不推定等效。"
+  },
+  "captures": {
+    "11054327": [
+      {
+        "file": "s84-full-11054327.json",
+        "sha256": "e52f65f01a9c58c8e994abee14bd443b7016cb4a6a4d80d3c1cf68750c3215cd",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "15180141": [
+      {
+        "file": "s84-full-15180141.json",
+        "sha256": "346baeb0c7fd9f75314ca27eeacee521eaacdcc4c9fe828ce2d46f9f22e69e9f",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "28355112": [
+      {
+        "file": "s84-full-28355112.json",
+        "sha256": "dc7c6325be2ecc363516e9a358dcf9649e60ed83c6eeac2ceb765029f8a2e71a",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "31801388": [
+      {
+        "file": "s84-full-31801388.json",
+        "sha256": "cc40f2fb293acc0d192f59b7dc37360a10f46527b25846fca37941f1f13f8fe8",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "32590482": [
+      {
+        "file": "s84-full-32590482.json",
+        "sha256": "c11ccbf923c911ad2cdc5db53f34aa67ae4aab61d25a0c79b04ab8898ea26177",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "39912572": [
+      {
+        "file": "s84-full-39912572.json",
+        "sha256": "a7b320ba08a46d5879dfeccb6da7fce1251635844977d8c8ac0dbf1f12428d6c",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ]
+  }
+}

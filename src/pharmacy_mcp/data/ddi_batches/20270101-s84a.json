@@ -1,0 +1,192 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s84a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s84-pa-ket": {
+      "query": "(\"prednisolone acetate\"[tiab]) AND (ketorolac[tiab]) AND (combined[tiab] OR combination[tiab] OR alone[tiab] OR concomitant[tiab] OR monotherap*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 65,
+      "pmids": [
+        "27249170",
+        "11054327",
+        "15180141",
+        "11008052",
+        "18599019",
+        "16952098",
+        "19241773",
+        "39903917"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s84-chl": {
+      "query": "(chlorambucil[ti]) AND (rituximab[tiab] OR prednisone[tiab] OR prednisolone[tiab] OR obinutuzumab[tiab] OR fludarabine[tiab] OR bendamustine[tiab]) AND (combination[tiab] OR combined[tiab]) AND (alone[tiab] OR monotherap*[tiab]) AND (random*[tiab] OR trial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 65,
+      "pmids": [
+        "32305093",
+        "28355112",
+        "26308278",
+        "17420513",
+        "3338014",
+        "35687839",
+        "15370247",
+        "22978684",
+        "30522969",
+        "27494089",
+        "11504743",
+        "24824310",
+        "7680398",
+        "24401022",
+        "28573505",
+        "958261",
+        "21120481",
+        "11114313"
+      ],
+      "total": 18,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11054327": {
+      "pmid": "11054327",
+      "title": "Ketorolac versus prednisolone versus combination therapy in the treatment of acute pseudophakic cystoid macular edema.",
+      "year": "2000",
+      "doi": "10.1016/s0161-6420(00)00365-1",
+      "abstract_sha256": "47f24e6ed097b9d2503d0cbe86a8b5707a6aecc211c8f007f8a55dee281296db"
+    },
+    "15370247": {
+      "pmid": "15370247",
+      "title": "Chlorambucil plus theophylline vs chlorambucil alone as a front line therapy for B-cell chronic lymphatic leukemia.",
+      "year": "2004",
+      "doi": "10.1080/10428190410001714061",
+      "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "同一摘要兩行改善的人數不一致，公開原文回應只有權限通知。",
+        "next_step": "查期刊原表、勘誤與各訪視的有效分析人數。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "11054327": "摘要稱改善至少兩行 16/26，分臂 4/8、6/9、8/9 的分母共 26，分子共 18。"
+        },
+        "variables": [
+          "analysis_population",
+          "response_visit",
+          "responder_count"
+        ],
+        "uncertainty": "未核對是否在不同訪視或分析集計數，不能替來源選定總數。"
+      },
+      "pair": [
+        "ketorolac tromethamine",
+        "prednisolone acetate"
+      ],
+      "searches": [
+        "s84-pa-ket"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "ketorolac tromethamine": "0.5% 眼用溶液",
+              "prednisolone acetate": "1% 眼用製劑"
+            },
+            "combination": "兩藥合用每日四次，至水腫消退或滿三個月",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "11054327",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "Snellen acuity and internally discrepant two-line responder counts",
+          "direction": "reported",
+          "observation": "28 人中 26 人完成。平均 Snellen 改善行數合用 3.8、ketorolac 單用 1.6、類固醇單用 1.1。改善至少兩行的總數報 16/26，分組卻列 8/9、6/9、4/8，分子合計 18。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 28.0,
+            "completed": 26.0,
+            "reported_responders": 16.0,
+            "combination_responders": 8.0,
+            "combination_n": 9.0,
+            "ketorolac_responders": 6.0,
+            "ketorolac_n": 9.0,
+            "prednisolone_responders": 4.0,
+            "prednisolone_n": 8.0,
+            "combined_lines": 3.8,
+            "ketorolac_lines": 1.6,
+            "prednisolone_lines": 1.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "theophylline",
+        "chlorambucil"
+      ],
+      "searches": [
+        "s84-chl"
+      ],
+      "findings": [
+        {
+          "pmid": "15370247",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "nine-month remission and survival with added theophylline",
+          "direction": "mixed",
+          "observation": "210 人隨機分組。九個月臨床和血液學緩解合用 26/101、單用 14/109（P=0.01）。總存活中位數 56 對 55 個月，死亡 44 對 49 人（P=0.371）。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 210.0,
+            "combination_n": 101.0,
+            "control_n": 109.0,
+            "combination_remission": 26.0,
+            "control_remission": 14.0,
+            "remission_p": 0.01,
+            "combination_median_os_months": 56.0,
+            "control_median_os_months": 55.0,
+            "death_p": 0.371
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ketorolac tromethamine",
+        "prednisolone acetate"
+      ],
+      "pmid": "11054327",
+      "endpoint": "Snellen acuity and internally discrepant two-line responder counts",
+      "locator": "abstract",
+      "source_sha256": "47f24e6ed097b9d2503d0cbe86a8b5707a6aecc211c8f007f8a55dee281296db",
+      "index_drug": "prednisolone acetate",
+      "measured_entity": "physiologic_response",
+      "population": "白內障術後 21 至 90 日內發生急性囊樣黃斑水腫，前瞻雙盲三組，局部治療。",
+      "limits": "摘要分組與總數矛盾，未核原表，不合併應答率或推論加乘效果。"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "theophylline"
+      ],
+      "pmid": "15370247",
+      "endpoint": "nine-month remission and survival with added theophylline",
+      "locator": "abstract",
+      "source_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "B 細胞慢性淋巴性白血病，口服 chlorambucil 加或不加 theophylline。",
+      "limits": "缺單用 theophylline 組。不能將體外機制當成人體交互作用或由緩解推定存活獲益。"
+    }
+  ]
+}

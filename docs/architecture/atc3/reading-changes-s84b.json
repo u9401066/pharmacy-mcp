@@ -1,0 +1,75 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "a21fcfeb89c648047b513fe59aba5fb5adce85b7b98873d3cd5c1fe92d6e5a78",
+  "from": "20270101-s82b",
+  "through": "20270101-s84b",
+  "patch_sha256": "c886bdef788164ccb51387680a8389af309f91f0aa8ed058c378e33b638f5a96",
+  "sources_added": [
+    "s84-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 8,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1015
+  },
+  "changes": [
+    {
+      "pmid": "12678152",
+      "name": "FLUOROMETHOLONE",
+      "partner": "ketorolac tromethamine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17420513",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "21120481",
+      "name": "CHLORAMBUCIL",
+      "partner": "imatinib mesylate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "21855758",
+      "name": "FLUOROMETHOLONE",
+      "partner": "nepafenac",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23429038",
+      "name": "FLUOROMETHOLONE",
+      "partner": "bromfenac",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27876365",
+      "name": "FILGRASTIM",
+      "partner": "rituximab",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "27876365",
+      "name": "SOMATROPIN",
+      "partner": "rituximab",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "33245790",
+      "name": "DENOSUMAB",
+      "partner": "rituximab",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

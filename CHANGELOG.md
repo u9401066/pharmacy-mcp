@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace six more primary studies](docs/atc3.md#s84b) and surface conflicting responder counts in both directions. Keep survival, postoperative pain and inflammation endpoints separate. Evidence 2027.1.1.46.
+
 - [Find multi-arm trials before the partner is known](docs/atc3.md#s83). Bind reading leads to abstract versions, recover three archived reports, and revisit the nine previous two-partner gaps without changing credit.
 
 - [Trace seven primary reports and distinguish changes in dose, strength and schedule](docs/atc3.md#s82b). Two more representatives reach three partners. Exclude three add-on comparisons from coverage. Evidence 2027.1.1.45.

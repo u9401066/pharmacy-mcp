@@ -94,6 +94,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s78b", "s76b", 307, 291, 188, 1111),
         ("s80b", "s78b", 311, 295, 190, 1125),
         ("s82b", "s80b", 312, 297, 190, 1132),
+        ("s84b", "s82b", 314, 297, 190, 1138),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -618,3 +619,59 @@ def test_s82_different_schedules_and_procedural_limits():
         assert p["capture"](Path(folder), "s82b") == load(index)
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         gate["replay"](Path(folder), preflight)
+
+
+def test_s84_screened_arms_keep_an_unsettled_numerator():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    read = p["read"]
+    d = M["DATA"]
+    patch, index, review = p["locations"]("s84b")
+    evidence = read(patch)["evidence"]
+    assert set(evidence["PREDNISOLONE ACETATE"]["after"]) == {"bromfenac", "nepafenac"}
+    assert evidence["PREDNISOLONE ACETATE"]["held"] == {
+        "ketorolac tromethamine": ["11054327"]
+    }
+    assert evidence["CHLORAMBUCIL"]["after"] == {"rituximab": ["28355112"]}
+    assert evidence["ESTAZOLAM"]["after"]["remimazolam"] == ["39912572"]
+    assert read(index)["records"] == {} and read(review)["seats"] == {}
+    trail = read(d / "s84-follow-up.json")
+    assert not trail["credit"] and not trail["clinical_transfer"]
+    assert trail["identity_sha256"] == p["SHA"](d / "identity-114.json")
+    raw = read(d / "identity-114.json")["exemplars"][trail["code"]]
+    assert (raw["permit"], raw["form"]) == (trail["permit"], trail["form"])
+    conflict = trail["unresolved"]
+    assert conflict["overall"] == [16, 26]
+    assert [sum(v) for v in zip(*conflict["arms"].values(), strict=True)] == [18, 26]
+    assert trail["captures"][conflict["pmid"]][0]["state"] == "notice"
+    for tag, source in (("s84a", "s84-preflight"), ("s84b", "s84-archive-preflight")):
+        packet = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json")
+        for decision in packet["decisions"]:
+            gate["check_selection"](read(d / f"{source}.json"), decision)
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            gate["replay"](Path(folder), d / f"{source}.json")
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
+        assert (
+            methods["cached_responses"](
+                cache / "review",
+                [
+                    entry["file"]
+                    for rows in trail["captures"].values()
+                    for entry in rows
+                ],
+            )
+            == trail["captures"]
+        )
+        assert (
+            p["extract"](
+                cache / "s84tw/S01B-3-1.raw",
+                raw["permit"],
+                p["ATC"]["links"](raw["inserts"])[0],
+                ["ketorolac tromethamine", "bromfenac", "nepafenac"],
+                include_pk=True,
+                record_stops=True,
+            )
+            == trail["capture"]
+        )

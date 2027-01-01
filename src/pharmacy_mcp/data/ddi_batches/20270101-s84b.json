@@ -1,0 +1,340 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s84b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s47-pred-acet": {
+      "query": "(prednisolone-acetate[tiab] OR pred-forte[tiab]) AND (ketorolac[tiab] OR nepafenac[tiab] OR diclofenac[tiab] OR bromfenac[tiab]) AND (combination[tiab] OR ocular[tiab] OR intraocular-pressure[tiab] OR safety[tiab] OR postoperative[tiab] OR adverse[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "26703278",
+        "38212520",
+        "28007113",
+        "23271338",
+        "28392176",
+        "31801388",
+        "36573765",
+        "35067660",
+        "11054327",
+        "18599019",
+        "32590482",
+        "18165210",
+        "32672612",
+        "8509683",
+        "20639824",
+        "25234015",
+        "27249170",
+        "10374166",
+        "12678152",
+        "16083539",
+        "38781576",
+        "19241773",
+        "24881610",
+        "34120417"
+      ],
+      "total": 47,
+      "warnings": []
+    },
+    "s48-chl-clinical": {
+      "query": "(chlorambucil[tiab]) AND (prednisolone[tiab] OR prednisone[tiab] OR fludarabine[tiab] OR rituximab[tiab] OR chloramphenicol[tiab] OR interferon[tiab] OR melphalan[tiab] OR cyclophosphamide[tiab]) AND (coadministration[tiab] OR co-administration[tiab] OR receiving[tiab] OR concurrent[tiab] OR concomitant[tiab] OR combined[tiab] OR combination[tiab] OR crossover[tiab] OR cross-over[tiab] OR pretreatment[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "26458447",
+        "28355112",
+        "25826029",
+        "32579486",
+        "2001906",
+        "26383629",
+        "34898565",
+        "29976743",
+        "17931976",
+        "42402625",
+        "30598495",
+        "10942926",
+        "9694706",
+        "8057664",
+        "14531908",
+        "1931705",
+        "23782076",
+        "10627890",
+        "12943608",
+        "33884738",
+        "28961843",
+        "22012966",
+        "21575925",
+        "27021305"
+      ],
+      "total": 370,
+      "warnings": []
+    },
+    "s82-est": {
+      "query": "(estazolam[ti]) AND (pharmacokinetic*[tiab] OR drug-interaction*[tiab] OR simultaneous*[tiab] OR combination[tiab] OR concomitant[tiab] OR coadminist*[tiab] OR co-administ*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "16012077",
+        "1779659",
+        "6126067",
+        "19025059",
+        "1918423",
+        "12691790",
+        "39972371",
+        "39182049",
+        "40581702",
+        "1968715",
+        "12021628",
+        "9264050",
+        "39912572",
+        "43552",
+        "12579961",
+        "6125155"
+      ],
+      "total": 16,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "31801388": {
+      "pmid": "31801388",
+      "title": "Anti-inflammatory Medication of Cataract Surgery in Pseudoexfoliation Syndrome - NSAID Is Needed.",
+      "year": "2020",
+      "doi": "10.1080/02713683.2019.1701686",
+      "abstract_sha256": "6fb7d654c878f0918daa1c2c6c15c046afa4ee77b539bc46b20ccfb8124ab00d"
+    },
+    "32590482": {
+      "pmid": "32590482",
+      "title": "Comparative study of topical steroids vs nonsteroidal anti-inflammatory drugs to control postcataract surgery inflammation.",
+      "year": "2020",
+      "doi": "10.1097/j.jcrs.0000000000000291",
+      "abstract_sha256": "b776dd1949ee7002db047d8034410848c24114d2b166d53a565ad91f7dbd9844"
+    },
+    "28355112": {
+      "pmid": "28355112",
+      "title": "Final Results of the IELSG-19 Randomized Trial of Mucosa-Associated Lymphoid Tissue Lymphoma: Improved Event-Free and Progression-Free Survival With Rituximab Plus Chlorambucil Versus Either Chlorambucil or Rituximab Monotherapy.",
+      "year": "2017",
+      "doi": "10.1200/JCO.2016.70.6994",
+      "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d"
+    },
+    "39912572": {
+      "pmid": "39912572",
+      "title": "Effect of estazolam plus remimazolam on attenuating preoperative anxiety and remifentanil-induced postoperative hyperalgesia in elective gynecological laparoscopic surgery: a randomized clinical trial.",
+      "year": "2025",
+      "doi": "10.23736/S0375-9393.24.18563-X",
+      "abstract_sha256": "0828a5b1e46ba339e59c7beca807ab94840824926d429d95017005c4171ca17f"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "nepafenac",
+        "prednisolone acetate"
+      ],
+      "searches": [
+        "s47-pred-acet"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "nepafenac": "1 mg/mL",
+              "prednisolone acetate": "10 mg/mL"
+            },
+            "combination": "兩藥術後局部合用",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "31801388",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "central subfield macular thickness change by visit after cataract surgery",
+          "direction": "mixed",
+          "observation": "60 人 60 眼。第 28 天中央黃斑厚度變化，合用 −0.3、nepafenac +1.7、類固醇 +11.4 µm，前兩組各與類固醇比較 P=0.010 及 0.017。三個月變化依序 −1.3、+1.8、+11.8 µm，兩項比較 P 均為 0.055。",
+          "pathways": [],
+          "measurements": {
+            "eyes": 60.0,
+            "day": 28.0,
+            "combination_um": -0.3,
+            "nepafenac_um": 1.7,
+            "prednisolone_um": 11.4,
+            "combination_vs_steroid_p": 0.01,
+            "nepafenac_vs_steroid_p": 0.017,
+            "month_three_p": 0.055
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bromfenac",
+        "prednisolone acetate"
+      ],
+      "searches": [
+        "s47-pred-acet"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "bromfenac": "0.09% 每日三次一個月",
+              "prednisolone acetate": "1% 每日四次一個月"
+            },
+            "combination": "類固醇每日四次兩週及 bromfenac 每日兩次一個月",
+            "dose_basis": "different_schedule"
+          },
+          "pmid": "32590482",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "postoperative central foveal thickening and anterior chamber response",
+          "direction": "mixed",
+          "observation": "每組 150 眼。術後第 21 日類固醇組中央凹增厚較另兩組明顯（P<0.001）。第 1、7 日前房反應在 bromfenac 單用與另兩組間有別（P<0.001），摘要未列方向。",
+          "pathways": [],
+          "measurements": {
+            "eyes_per_group": 150.0,
+            "fovea_day": 21.0,
+            "p_lt": 0.001,
+            "combination_steroid_weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rituximab",
+        "chlorambucil"
+      ],
+      "searches": [
+        "s48-chl-clinical"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "rituximab": "靜注 rituximab",
+              "chlorambucil": "口服 chlorambucil"
+            },
+            "combination": "兩者依原試驗時程合用",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "28355112",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "event-free versus overall survival at five years in IELSG-19",
+          "direction": "mixed",
+          "observation": "五年無事件存活率合用 68%、chlorambucil 單用 51%、rituximab 單用 50%（P=0.0009）。合用對 chlorambucil 無事件存活 HR 0.54（95% CI 0.38–0.77）。各組五年總存活率約 90%。",
+          "pathways": [],
+          "measurements": {
+            "final_sample": 454.0,
+            "median_followup_years": 7.4,
+            "efs_years": 5.0,
+            "combination_pct": 68.0,
+            "chlorambucil_pct": 51.0,
+            "rituximab_pct": 50.0,
+            "efs_p": 0.0009,
+            "hr": 0.54,
+            "ci_lower": 0.38,
+            "ci_upper": 0.77
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "remimazolam",
+        "estazolam"
+      ],
+      "searches": [
+        "s82-est"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "remimazolam": "入手術室後靜注 0.1 mg/kg，前晚澱粉",
+              "estazolam": "術前晚口服 1 mg，入室後食鹽水"
+            },
+            "combination": "前晚口服 estazolam 並於入室後靜注 remimazolam",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "39912572",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "rest pain after gynecologic laparoscopy at eight and twenty-four hours",
+          "direction": "decreased",
+          "observation": "108 人四組，術後 8 小時合用的疼痛評分低於兩單方，24 小時低於 estazolam 單用。未報與 remimazolam 單用在 24 小時有顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 108.0,
+            "primary_hour": 24.0,
+            "both_comparisons_hour": 8.0,
+            "estazolam_mg": 1.0,
+            "remimazolam_mg_kg": 0.1
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "nepafenac",
+        "prednisolone acetate"
+      ],
+      "pmid": "31801388",
+      "endpoint": "central subfield macular thickness change by visit after cataract surgery",
+      "locator": "abstract",
+      "source_sha256": "6fb7d654c878f0918daa1c2c6c15c046afa4ee77b539bc46b20ccfb8124ab00d",
+      "index_drug": "prednisolone acetate",
+      "measured_entity": "physiologic_response",
+      "population": "假性剝落症候群白內障術後局部治療，隨機雙盲。",
+      "limits": "時間點分開。兩例水腫均在類固醇單方組，不足以推論其他組零風險。"
+    },
+    {
+      "pair": [
+        "bromfenac",
+        "prednisolone acetate"
+      ],
+      "pmid": "32590482",
+      "endpoint": "postoperative central foveal thickening and anterior chamber response",
+      "locator": "abstract",
+      "source_sha256": "b776dd1949ee7002db047d8034410848c24114d2b166d53a565ad91f7dbd9844",
+      "index_drug": "prednisolone acetate",
+      "measured_entity": "physiologic_response",
+      "population": "白內障超音波乳化術後，研究者遮盲，皆有術前及術後抗感染標準照護。",
+      "limits": "以眼為分母。劑次與療程不同，未列厚度差值，不將單方與合用推為等效。"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "rituximab"
+      ],
+      "pmid": "28355112",
+      "endpoint": "event-free versus overall survival at five years in IELSG-19",
+      "locator": "abstract",
+      "source_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "黏膜相關淋巴組織淋巴瘤，第三期。原先兩組，修訂方案後加入 rituximab 單用組，最終樣本 454 人。",
+      "limits": "無事件存活優勢未轉為總存活改善。前次兩臂報告不代表另一獨立樣本。"
+    },
+    {
+      "pair": [
+        "estazolam",
+        "remimazolam"
+      ],
+      "pmid": "39912572",
+      "endpoint": "rest pain after gynecologic laparoscopy at eight and twenty-four hours",
+      "locator": "abstract",
+      "source_sha256": "0828a5b1e46ba339e59c7beca807ab94840824926d429d95017005c4171ca17f",
+      "index_drug": "estazolam",
+      "measured_entity": "physiologic_response",
+      "population": "婦科腹腔鏡手術，雙盲，另有澱粉與食鹽水對照，主要終點為術後 24 小時靜息疼痛。",
+      "limits": "摘要未列疼痛分數差值。不同術式、訪視與鎮靜條件分開，不能外推安全性或用藥建議。"
+    }
+  ]
+}

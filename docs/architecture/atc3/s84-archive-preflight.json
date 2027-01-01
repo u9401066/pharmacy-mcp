@@ -1,0 +1,727 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s82b",
+  "inputs": {
+    "sweep-114-s82b.json": "a21fcfeb89c648047b513fe59aba5fb5adce85b7b98873d3cd5c1fe92d6e5a78",
+    "s82b-status.json": "17d3d130a6b7ce5cad1d71fd84d6dd8126f7809550fa472ceb7052fd407eb281",
+    "s84-archive.json": "e3c54d5ae8514717f3e78498bc2dd5788b1c8480135e1a227d604ab4b7767c16"
+  },
+  "current_sha256": {
+    "s47-pred-acet": "41cb62dcb14e2cfefcf3864b496d61ba916feed88910952804188b35af1b8415",
+    "s48-chl-clinical": "9dfc380d8d6c474eebb862c81236adc6dca838b7d5fb0b638de15672537429d6",
+    "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 3,
+    "historical_searches": 2855,
+    "historical_pages_read": 24,
+    "pmids": 64,
+    "repeated": 64
+  },
+  "actions": {
+    "check_species": 2,
+    "inspect_control_and_endpoint": 13,
+    "read_other": 48,
+    "retrieve_abstract": 1
+  },
+  "records": {
+    "10374166": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "811b3f342fa1bc0e1e174c31642358a10315edbfb315f4fdb0145904d948c492"
+    },
+    "10627890": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08280372801149b98864d7f468e3e05ac1aebb1e447b664517065f0c7534c173"
+    },
+    "10942926": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "803d34c88247a01d42143bfda4671daa1607740380c5dc4b170c7a1a161caea5"
+    },
+    "11054327": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "47f24e6ed097b9d2503d0cbe86a8b5707a6aecc211c8f007f8a55dee281296db"
+    },
+    "12021628": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "N05C-1",
+        "s13-estazolam",
+        "s19-estazolam",
+        "s34-estazolam-drug",
+        "s36-estaz-sed",
+        "s41-estaz-trial",
+        "s48-es-clinical",
+        "s48-es-pk",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32bc1b3e933881f34849b184b6e9e76d68102e3090f8628ce764ff36d3bec540"
+    },
+    "12579961": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s14-estazolam"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "010679935cc8a84ca785776b985852e4cd505f88e3dca6221bc5e5863a99011a"
+    },
+    "12678152": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [
+        "s14-fluorometholone",
+        "s47x-pred-fml"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f44d320c3e55a0824796e50e7ab5a415da3e3f7ecfb1a0cdf4234294aaff1bc9"
+    },
+    "12691790": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-drug",
+        "s35-estazolam-psych",
+        "s36-estaz-sed"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8217a3e201b3db306b16ebefe0f9226eafed8e762252484c5f84eb42f1d5f127"
+    },
+    "12943608": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "88a30ba051eb4b48629a2c01fb7c767abc48d0ab73a68d9a02b560413868a25b"
+    },
+    "14531908": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "25ea2b5f0735b1982df17115ca1f5a5a518acaa9e34ae6a1ac183e1b24c48d10"
+    },
+    "16012077": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s48-es-pk",
+        "s49-estr",
+        "s50-est"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26e277ed7e993b915c287bfbb222b9dd738b0a01b159836e8b3cc4437c513b0f"
+    },
+    "16083539": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2ee68dfb3e9c2c8980efbd3c84196d8c72fd7a594e5a757e331df57158def759"
+    },
+    "1779659": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s36-estaz-sed"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4d15f26aae2bcb7cde8038dc69e719b13f3c01899516bd7d3428ba688be0aef0"
+    },
+    "17931976": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cfe7f80f0057839fabf487e7bcae44b617adb488fdd2534941ea3f12038b2dc8"
+    },
+    "18165210": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8bc2e01139a3919184f262351a6c52c557dab082ff990732a6679befca7a0f45"
+    },
+    "18599019": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b72aeb982ff6c068e56e578323086fc4da3e5957188a0b7cc6dd0ef32b50f236"
+    },
+    "19025059": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "659d22a3cbc870bdcd09b036c30b6dde2ba91221c8d516628916dcf81917f117"
+    },
+    "1918423": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a14ca93a2ff47680ee7ec6e1198bc6aebadeab0d3eb5962e618fc6dc0d61bc9a"
+    },
+    "19241773": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "78fc5184f9ab8190138b43232a9cfd9cd75f14827e76b1562e4f96139708305c"
+    },
+    "1931705": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c441c7d9d3dbd4422229e3394cec04cc8059d6bf26b39e39c4e85504b9da689a"
+    },
+    "1968715": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7af7848d9479f23c7d8ae632fee80ecb2d071c79c62aeede67c85fc5a0c8d77f"
+    },
+    "2001906": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08df1810bfea5cc0eee26d005511a7e6a756f5fe36ad90a126c5324d6805b16b"
+    },
+    "20639824": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "06a8ba0415ecb87f984c984e28d25cc986e7ff1fd884ab7995c69e31d75ceda9"
+    },
+    "21575925": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb88187636d70b1dc1cfa0e60908eb4d7b7b33f4ead5a1f79fdc2380c6d38f7b"
+    },
+    "22012966": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef73af06eb3d31648ab6ed80bcedbe2028b0daa57e24aa828c222f3d14de237a"
+    },
+    "23271338": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d519ed829c6f545a9f3629d43dcacbdfb3d5da5072c0128941aabdb2ebbb226"
+    },
+    "23782076": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e938adeb71f37bd0a7ecd5f4dbb9efa1851f20c7e7bfdcc27826da4fc85164d"
+    },
+    "24881610": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e82cd57cbebc7dbdd6f19eb6359c837bf69edcdc747d4b098c1849414ccd93e0"
+    },
+    "25234015": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "176048ea482ec768f8b95f82132a9d0a24ab7ad53426ab68740d4e8f9e30c149"
+    },
+    "25826029": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "66a7f846f00df0cec11b2cd60df86198b6b1daca9f362dd2472ebdc2518b73b1"
+    },
+    "26383629": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d367a9d0eaeb62bd2e79d383ac321b76058217c269a1a96ab093625ef86549f6"
+    },
+    "26458447": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca59ef22b80921b4e5fa25ab114d7fff6d4b87b6bb90ceb734f1c27d3a638a1b"
+    },
+    "26703278": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bda5c99fdc8e5699c90137ca0e017ea2b0f44d6e652ee810d8b5f329a490a652"
+    },
+    "27021305": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "72d19223d420a9c64bf247a2139306d8767b76e32c99709b2f3c702c14fbe892"
+    },
+    "27249170": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70746ee1a4ad32051251b97e4c3e560153305039193e3d16ee15f3eef88f1a89"
+    },
+    "28007113": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "492d0d4a09d740e36588f588b93b66e054134f5997733b96817cd32ac1cf95a0"
+    },
+    "28355112": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d"
+    },
+    "28392176": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d46e9e52c1adccfcbe2240ec679180bdb39d7e60788dd4a991e73aad6bce2fef"
+    },
+    "28961843": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [
+        "s48-chl-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4833517becbb64ccfec335d4986c4c495b53c8c05fa37e1d3faee8607728ab16"
+    },
+    "29976743": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7c8b4789ee615fcd2469c541b83c479e3af89832f86ac99d13d02fcd921189e"
+    },
+    "30598495": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "31801388": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6fb7d654c878f0918daa1c2c6c15c046afa4ee77b539bc46b20ccfb8124ab00d"
+    },
+    "32579486": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1196a06ff3f2f4e1fb11e273db90b6aefc4a8c2e10494dd353011c5677821700"
+    },
+    "32590482": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b776dd1949ee7002db047d8034410848c24114d2b166d53a565ad91f7dbd9844"
+    },
+    "32672612": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c36c489dfa320d1f67b596036d178c9fd9bb2c8c4f18a5883342ef839de808fa"
+    },
+    "33884738": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebac74c208bd4ed36610b0a7626c5803ea8512cfe40215e59d665574ba3b0598"
+    },
+    "34120417": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "77b6aa8785a80bde4d041f57b2d444daac1f046ad259e70dfded344f39f15334"
+    },
+    "34898565": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6b956faed06d4641d80778d9634ad39dce377a4569684ea65ad5f4fc0250fa63"
+    },
+    "35067660": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f815f5ff99d2fa8b75cc9341c9d368f810d76ce3a434b9e7c005c16020544ad"
+    },
+    "36573765": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [
+        "s47-pred-ht"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a038b3f1f1b04f5438a4a1d8f8f381afe08853e103d45c7f6d9817522e48700f"
+    },
+    "38212520": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f01d78487c5fe705ecb199f1f8760b04d64658e0b221337a97c143088f1202b1"
+    },
+    "38781576": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [
+        "s42-ran-press",
+        "s42-ran-tim",
+        "s43-pred-pres",
+        "s47-pred-ht"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "98f791371ee36f61d27785d5cc408ac992c5203f30f3ba07bb24350e37ed9240"
+    },
+    "39182049": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1"
+    },
+    "39912572": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0828a5b1e46ba339e59c7beca807ab94840824926d429d95017005c4171ca17f"
+    },
+    "39972371": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-drug",
+        "s35-estazolam-psych"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64163a68e9a2704cccd0d71692ae20a66b5d7db27d111f9caf823477af890578"
+    },
+    "40581702": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fcae84d51d382b973220b1a4cb784bec3173851e986347485fe028cdef1b3b21"
+    },
+    "42402625": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "724a3e0b996e0d43496a2edd373a5ea3909e691c3b4dceafeb2a031dffa7a47b"
+    },
+    "43552": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s50-est"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0b5527ab49ebe716a93f722f621ea2c844a5a0d5cc2422d53cc95a74f82d411"
+    },
+    "6125155": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5338174cb34cb4c93879eefbda624753a1dfa95879625923f62c49bd0d630be3"
+    },
+    "6126067": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s41-estaz-trial",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d9dc41aabbfd9527e8ea3faf4f3026f4c558cea9680e630d84224171a75b10b"
+    },
+    "8057664": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1a2447e44f8c6c06d4d958e5873290b78d5889919bf55ccced5b36e8034c7e95"
+    },
+    "8509683": {
+      "current": [
+        "s47-pred-acet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e6f471210df52c3acf8e1c342dc52e2555475d9de54033004f6c34304339394e"
+    },
+    "9264050": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c679f24cc81ae2b427fd431d21f170d099dd8f4f25da9a244723718758d081b5"
+    },
+    "9694706": {
+      "current": [
+        "s48-chl-clinical"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "11b83d6a135c6563992ab16e155d5d650f6b9bd5950329e4dd7e495af3e98587"
+    }
+  }
+}

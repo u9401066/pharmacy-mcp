@@ -2689,3 +2689,14 @@ python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s82b.json" --e
 - [PMC9051209](https://pmc.ncbi.nlm.nih.gov/articles/PMC9051209/) 的實際介入為 Pabrinex 綜合維生素。不能將試驗結果歸給單方 thiamine。
 - [PMC11344320](https://pmc.ncbi.nlm.nih.gov/articles/PMC11344320/) 方法段的 estazolam 為睡前口服，摘要的靜注句同列兩藥。保留差異，勿套用於其他術式。[PMC11837291](https://pmc.ncbi.nlm.nih.gov/articles/PMC11837291/) 與 [39912572](https://pubmed.ncbi.nlm.nih.gov/39912572/) 另分膽囊切除和婦科手術。三篇最多同一位 remimazolam 夥伴。
 - [11054327](https://pubmed.ncbi.nlm.nih.gov/11054327/) 提到視力改善至少兩行的總數 16/26，但分組為 4/8、6/9 和 8/9。分子合計 18，保留原數字。待追原表、隨訪時間和另一項急慢性混合研究，不以加總覆蓋原文。
+
+## s84b
+
+[新檢索](architecture/atc3/s84-preflight.json)五次共 58 筆、52 個 PMID，18 篇先前見過。另重用[三頁歷史收件](architecture/atc3/s84-archive-preflight.json)。依摘要建立[新查詢的兩對](../src/pharmacy_mcp/data/ddi_batches/20270101-s84a.json)與[原收件的四對](../src/pharmacy_mcp/data/ddi_batches/20270101-s84b.json)，累計 1,222 對、[1,138 篇](architecture/atc3/s84b-status.json)。[固定分母](architecture/atc3/progress-114-s84b.json)至少一位夥伴從 34 經 312 到 314，至少三位從 10 到 **297/459**，欄位相符且至少三位 190。額外高風險 10/10。仍有 [162 席待查](architecture/atc3/triage-114-s84b.json)，八席僅差一位。[未解訊號](architecture/audits/ddi-20270101-actions-s84b.json)由 52 增至 53。
+
+1. 用 `{"intent":"interaction","query":"prednisolone acetate","context":{"partner":"ketorolac tromethamine"}}` 或反查。11054327 的 16/26 和各組合計 18/26 同時保留，結果為 `partial`、`unresolved`。15180141 只有十人，包含急慢性病例，無法解決分母問題。先查勘誤與訪視時間，不作跨研究重算。
+2. 同成分改查 nepafenac（31801388）比較第 28 天與第三月的黃斑厚度。換成 bromfenac（32590482）看不同劑次與療程。每組 150 眼，受試者人數不能由眼數推定。[台灣 BC18654421 預先核讀](architecture/atc3/s84-follow-up.json)第 1、3、7 節確認點眼用途及 CYP3A 抑制劑類別警示。未因此增加 NSAID 藥對或變動達標品項版本。
+3. 查 estazolam 與 remimazolam（39912572），婦科手術後八小時與兩個單方比較，24 小時只明載相較 estazolam 的差異。未報的比較保持未知。另兩種手術見上節。
+4. 查 chlorambucil 與 rituximab（28355112），五年無事件存活率合用 68%，兩單方 51% 與 50%，各組五年總存活率約 90%。另一疾病的 theophylline（15370247）僅有加藥對照，不算第二位夥伴。
+
+[閱讀差異](architecture/atc3/reading-changes-s84b.json)與[達標品項差異](architecture/atc3/product-114-s84b.json)分開處理。本輪沒有新增達三位的產品，亦無足夠參數進行四庫驗算。

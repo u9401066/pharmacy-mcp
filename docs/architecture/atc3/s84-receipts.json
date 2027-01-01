@@ -1,0 +1,120 @@
+{
+  "s84-pa-ket": {
+    "id": "s84-pa-ket",
+    "q": "(\"prednisolone acetate\"[tiab]) AND (ketorolac[tiab]) AND (combined[tiab] OR combination[tiab] OR alone[tiab] OR concomitant[tiab] OR monotherap*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+    "limit": 65,
+    "name": "s84-pa-ket",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "62fd4ae00bbf27cab71f56808ff9fa128c20b29cec3073b59149f18a5a89d6ef",
+    "total": 8,
+    "pmids": [
+      "27249170",
+      "11054327",
+      "15180141",
+      "11008052",
+      "18599019",
+      "16952098",
+      "19241773",
+      "39903917"
+    ]
+  },
+  "s84-pa-other": {
+    "id": "s84-pa-other",
+    "q": "(\"prednisolone acetate\"[tiab]) AND (diclofenac[tiab] OR flurbiprofen[tiab] OR indomethacin[tiab] OR loteprednol[tiab] OR pranoprofen[tiab]) AND (combined[tiab] OR combination[tiab] OR alone[tiab] OR concomitant[tiab] OR monotherap*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+    "limit": 65,
+    "name": "s84-pa-other",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "3c3b4b89da530dc690c74d995ef40f7466db185cce2a4dfe5b6097e84ea77f6f",
+    "total": 6,
+    "pmids": [
+      "36573765",
+      "27249170",
+      "26984315",
+      "11008052",
+      "7950119",
+      "1614102"
+    ]
+  },
+  "s84-pa-eye": {
+    "id": "s84-pa-eye",
+    "q": "(\"prednisolone acetate\"[tiab]) AND (cyclosporine[tiab] OR ciclosporin[tiab] OR tobramycin[tiab] OR gatifloxacin[tiab] OR moxifloxacin[tiab] OR chloramphenicol[tiab] OR dorzolamide[tiab] OR timolol[tiab] OR latanoprost[tiab]) AND (combined[tiab] OR combination[tiab] OR alone[tiab] OR concomitant[tiab] OR monotherap*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+    "limit": 65,
+    "name": "s84-pa-eye",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "5b1cef2c9474804e6d747ea6ec7a9d9c2643fdb0afdd13da45ceb8dce50d526a",
+    "total": 15,
+    "pmids": [
+      "19730097",
+      "31764288",
+      "36573765",
+      "19241773",
+      "26260280",
+      "27249170",
+      "26984315",
+      "27550824",
+      "29099437",
+      "12777034",
+      "23778476",
+      "42366835",
+      "15849551",
+      "35442856",
+      "2741916"
+    ]
+  },
+  "s84-ester": {
+    "id": "s84-ester",
+    "q": "(estazolam[tiab]) AND (alprazolam[tiab] OR zolpidem[tiab] OR clonazepam[tiab] OR paroxetine[tiab] OR fluoxetine[tiab] OR trazodone[tiab] OR melatonin[tiab] OR mirtazapine[tiab] OR dexmedetomidine[tiab] OR zolpiclone[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR placebo[tiab] OR combined[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+    "limit": 65,
+    "name": "s84-ester",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "89e38203e8b7b3bcf4c23dcf4c6d2677cb7c8d2c2bee586e4ba9e340a3004d0e",
+    "total": 11,
+    "pmids": [
+      "28094153",
+      "22258993",
+      "36320845",
+      "25532388",
+      "26976671",
+      "25921631",
+      "33120459",
+      "15291010",
+      "37193564",
+      "16517453",
+      "41056862"
+    ]
+  },
+  "s84-chl": {
+    "id": "s84-chl",
+    "q": "(chlorambucil[ti]) AND (rituximab[tiab] OR prednisone[tiab] OR prednisolone[tiab] OR obinutuzumab[tiab] OR fludarabine[tiab] OR bendamustine[tiab]) AND (combination[tiab] OR combined[tiab]) AND (alone[tiab] OR monotherap*[tiab]) AND (random*[tiab] OR trial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+    "limit": 65,
+    "name": "s84-chl",
+    "engine": "sdk",
+    "observed": "2027-01-01",
+    "sha256": "2a30798603d644c9846138dd5128557abb78ae121aaef2b7c4813fc5b98ad66a",
+    "total": 18,
+    "pmids": [
+      "32305093",
+      "28355112",
+      "26308278",
+      "17420513",
+      "3338014",
+      "35687839",
+      "15370247",
+      "22978684",
+      "30522969",
+      "27494089",
+      "11504743",
+      "24824310",
+      "7680398",
+      "24401022",
+      "28573505",
+      "958261",
+      "21120481",
+      "11114313"
+    ]
+  }
+}

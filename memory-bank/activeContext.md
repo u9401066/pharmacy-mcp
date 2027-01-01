@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s84b
+
+[314 席至少一位，297 席至少三位](../docs/atc3.md#s84b)。差 117 席。接續 s84b 圖譜、sweep、status、triage、product 與本機 .cache/atc3/s84bresult.json、s84baudit.json。53 組未解，勿以 18 覆寫 16。S01B-3 另有 s84tw 收件，未計入已達標品項。
+
 ## 2027-01-01 s83
 
 [九席回查](../docs/atc3.md#s83)保留 39182049 途徑差異。沿用 s82b 的圖譜、進度及 sweep。優先核讀 s47-pred-acet 與 s48-chl-clinical 及 s82-est。11054327 摘要的分母問題未解，勿按加總替代來源。

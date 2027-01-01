@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s82b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s84b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1216 and result["counts"] == {"endpoint": 9, "signal": 52}
+    assert result["pairs"] == 1222 and result["counts"] == {"endpoint": 9, "signal": 53}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 52,
+        "search_history": 53,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4437,3 +4437,29 @@ def test_component_controls_require_both_components_and_no_inferred_mechanism(er
         finding["design"] = "randomized_add_on"
     with pytest.raises(ValueError):
         EvidenceBatch.model_validate(raw)
+
+
+@pytest.mark.asyncio
+async def test_s84_different_responder_totals_stop_in_both_directions():
+    h = PharmacyHarness()
+    a, b = "ketorolac tromethamine", "prednisolone acetate"
+    for name, other in ((a, b), (b, a)):
+        reply = await h.query(name, intent="interaction", context={"partner": other})
+        data = reply.data["provider_results"]["ddi-evidence"]
+        assert reply.status == "partial" and data["uncertainty"] == "unresolved"
+        (claim,) = data["claims"]
+        assert (
+            claim["joint_response"]
+            and claim["signals"][0]["kind"] == "source_discrepancy"
+        )
+        values = claim["studies"][0]["measurements"]
+        assert values["reported_responders"] == 16
+        assert (
+            sum(
+                values[k + "_responders"]
+                for k in ("combination", "ketorolac", "prednisolone")
+            )
+            == 18
+        )
+    assert lookup("chlorambucil", partner="theophylline")["resolution"] == "add_on_only"
+    assert lookup("estazolam", partner="remimazolam")["claims"][0]["joint_response"]
