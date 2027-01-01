@@ -1,0 +1,188 @@
+{
+  "patch_sha256": "fd0e3617744dc2ee6a22739f6fd973894bb1282443d118d39cb69715eca41d8c",
+  "snapshot": "c00ada921e2ef474227269d3e84683b373dd4eec94fd853ac2233b1ce0521e44",
+  "records": {
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "code": "AB091021G0",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009102號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009102號",
+          "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+          "observed": "2026-12-31T15:58:31.615397+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009102%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "epinephrine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "da871c217bdb52f3156eb93a916451640087907bc754d6134d7c25bc9d772a05",
+            "3": "2c0c688cf5501a698a3defe2049f0f2eeddba43bd59ab5329761fb285f3970c5",
+            "7": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+            "11": "6460dbb0357e210130795c8e8408e7a786593c4208ad9fbf490e6aab2b2b155a"
+          },
+          "hits": [
+            "epinephrine"
+          ]
+        }
+      ]
+    },
+    "J04A-3": {
+      "name": "RIFAMPIN",
+      "code": "AC44061100",
+      "ingredient": "RIFAMPIN (= RIFAMPICIN) (=RIMACTAN) 300 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第044061號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044061號",
+          "sha256": "d4ffe1fe665690bc686298c7520c1fc11b104d8294a358d295a5ab92b0f24b98",
+          "observed": "2026-12-31T14:57:43.285530+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044061%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "isoniazid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b8431734f7f0048da699747948d36c875721040addc5508464a3514791efd3f5",
+            "3": "ef830b1329d94d1a50d73f908f69e609de98cc625bf0f78a8f4c0e2bb234f606",
+            "7": "4691989b6f17b39023f5b5de962a703be534522072e57a19012d864c1cc3f8d7",
+            "11": "ee783c0d7256e64be3223ac9ba4f81815f84755de5c89a7a2f46d21d6825f656"
+          },
+          "hits": [
+            "isoniazid"
+          ]
+        }
+      ]
+    },
+    "L01E-2": {
+      "name": "ALECTINIB HCL",
+      "code": "BC27028100",
+      "ingredient": "ALECTINIB HCL 150 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第027028號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027028號",
+          "sha256": "8d65be1f8eb8ea1e87a599c532db8f3c0b3790412f5230f8b5cd1be3aca38826",
+          "observed": "2027-01-01T08:40:25.698250+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027028%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "esomeprazole",
+              "posaconazole",
+              "rifampin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "193edb9bdabca62768637f06622433f3b0cb2327f7b005d462a026b531b29afa",
+            "3": "815abb2f2c5e6ca7de3e9dfb6477d79fa94315de7cacd74c6ba73893f571eba6",
+            "7": "3b5b56fe72de83119ec56ea37c6021228d34f11f2734c0c577169fbfbf4fe174",
+            "11": "d07002b41d9ea13d02f5052c6de5fa723d85546aa874a1add2b537f0cbd13207"
+          },
+          "hits": [
+            "esomeprazole",
+            "posaconazole",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "N02C-2": {
+      "name": "RIZATRIPTAN (BENZOATE)",
+      "code": "AC52537100",
+      "ingredient": "RIZATRIPTAN (BENZOATE) 5 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第052537號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第052537號",
+          "sha256": "ba22a63857a2c2d25d77e29b5c479d2f4c1c2c0283d8c8900a76e980cfaebb45",
+          "observed": "2027-01-01T08:40:29.553143+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC052537%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "metoprolol",
+              "nadolol",
+              "propranolol"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "c0e8d7699b7dbe7d9ed9f9f5a67af327eed46b7cb1fa56a195accbdeda1eb557",
+            "3": "749562d7af6d58a8eca748e4eda28e80bc1ee92ce3b1449cf6c1fcb031cf2bb6",
+            "7": "ee0f99316b27a66e78c4c87a66209c42cb3b9a2055b088438afd64fd97deaae5",
+            "11": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82"
+          },
+          "hits": [
+            "metoprolol",
+            "nadolol",
+            "propranolol"
+          ]
+        }
+      ]
+    },
+    "N06A-3": {
+      "name": "DULOXETINE( HYDROCHLORIDE)",
+      "code": "AA56776100",
+      "ingredient": "DULOXETINE( HYDROCHLORIDE) 30 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第056776號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第056776號",
+          "sha256": "e90a7570ceb119213215bf3f0936cc8c27f0cc79521f6d5e7dec64f6a5ef85e1",
+          "observed": "2027-01-01T08:40:33.812318+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC056776%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "desipramine",
+              "fluvoxamine",
+              "paroxetine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "276181304eb2e8bbf53b42c885ffa8ee20a3943d6a48c84b610476b8a5c1003a",
+            "3": "efd05aea641a557b376466e577f4e151b101cf2ac1e2ca881b6857a6b9e44976",
+            "7": "a232b3b66b785cf744f26d752a6f2d6da9751a903e09e873bc959f13654ac043",
+            "11": "fb60c536077a3a6da607cdd4676a6b57d46465a7ac9e7663a765268a51b3d667"
+          },
+          "hits": [
+            "desipramine",
+            "fluvoxamine",
+            "paroxetine"
+          ]
+        }
+      ]
+    }
+  }
+}

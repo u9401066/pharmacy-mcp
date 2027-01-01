@@ -77,3 +77,67 @@ def test_refuse_wrong_trial_comparison(field):
         outcome["title"] = "Cmax of RO5468924"
     with pytest.raises(ValueError, match="Protocol mismatch"):
         check(outcome, "parent_cmax", row)
+
+
+def test_s57_receipts_and_sweep():
+    DATA = M["DATA"]
+
+    def read(path):
+        return json.loads(path.read_bytes())
+
+    patch = DATA / "progress-114-s57b.json"
+    current = read(patch)
+    assert current["counts"]["seats"]["after"] == {"at_least_1": 299, "at_least_3": 283}
+    assert current["counts"]["seats"]["field_match_and_3"] == 183
+    triage = runpy.run_path(str(ROOT / "scripts/atc3_triage.py"))
+    queue = read(DATA / "sweep-114-s57b.json")
+    assert triage["reading_changes"](DATA / "sweep-114-s55b.json", queue) == read(
+        DATA / "reading-changes-s57b.json"
+    )
+    status = read(DATA / "s57b-status.json")
+    assert status["graph"] == {
+        "total": 1071,
+        "seen": 1071,
+        "missing": [],
+        "flagged": [],
+    }
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert triage["queue"](patch, Path(cache)) == read(
+            DATA / "triage-114-s57b.json"
+        )
+        files = [DATA / file for file in queue["receipts"]]
+        assert (
+            triage["sweep"](
+                patch, Path(cache), files, split_reviewed=True, challenges=True
+            )
+            == queue
+        )
+        history = runpy.run_path(
+            str(
+                Path(__file__).resolve().parents[1]
+                / "scripts/atc3_publication_status.py"
+            )
+        )["history"]
+        assert (
+            history(
+                Path(cache),
+                DATA / "sweep-114-s57b.json",
+                [DATA / "s50index-receipts.json"],
+            )
+            == status
+        )
+
+
+def test_three_protocols_per_product():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    _, index, review = product["locations"]("s57b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(cache), "s57b") == json.loads(index.read_bytes())
+    _, notes = product["extend_review"](json.loads(review.read_bytes()), batch="s57b")
+    for seat in ("L01E-2", "N02C-2", "N06A-3"):
+        row = notes["seats"][seat]
+        assert len(row["pairs"]) == 3
+        assert all(
+            t["status"] == "same_route" for t in row["route_screen"]["studies"].values()
+        )
+    assert "穩態" in notes["seats"]["N06A-3"]["pairs"]["paroxetine"]["limits"]

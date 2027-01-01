@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s55b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s57b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1148 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1157 and result["counts"] == {"endpoint": 9, "signal": 47}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3784,3 +3784,59 @@ async def test_rabies_results_use_separate_study_populations():
                 for s in result.sources
             )
             assert not any("NCT02564471" in w for w in result.warnings)
+
+
+@pytest.mark.asyncio
+async def test_s57_protocols_are_directional_even_on_reverse_lookup():
+    root = SCRIPT.parents[1] / "docs/architecture/atc3"
+    records = json.loads((root / "product-114-s57b.json").read_bytes())["records"]
+    logs = json.loads((root / "s57-replay.json").read_bytes())["sources"]
+    h = PharmacyHarness()
+    a = "alectinib hcl"
+    b = "rizatriptan (benzoate)"
+    x = "duloxetine( hydrochloride)"
+    for seat, drug, partner, pid, target, trial in [
+        ("L01E-2", a, "posaconazole", "27545757", a, "NP28990"),
+        ("L01E-2", a, "rifampin", "27545757", a, "NP29042"),
+        ("L01E-2", a, "esomeprazole", "27545320", a, "NP28991"),
+        ("N02C-2", b, "propranolol", "11453892", b, None),
+        ("N02C-2", b, "metoprolol", "11453892", b, None),
+        ("N02C-2", b, "nadolol", "11453892", b, None),
+        ("N06A-3", x, "desipramine", "12621382", "desipramine", None),
+        ("N06A-3", x, "paroxetine", "12621382", x, None),
+        ("N06A-3", x, "fluvoxamine", "18307373", x, None),
+    ]:
+        for q, other in [(drug, partner), (partner, drug)]:
+            result = await h.query(q, intent="interaction", context={"partner": other})
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == {pid}
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            condition = study["study_condition"]
+            assert claim["affected"] == condition["index_drug"] == target
+            assert claim["coadministered"] == ({drug, partner} - {target}).pop()
+            assert condition["clinical_transfer"] is False
+            hashes = {s.version for s in result.sources}
+            assert records[seat]["captures"][0]["sha256"] in hashes
+            assert any(s.title.startswith("FDA ·") for s in result.sources)
+            assert {
+                t
+                for t, r in logs.items()
+                if t.startswith("NP") and r["sha256"] in hashes
+            } == ({trial} if trial else set())
+            if trial:
+                assert condition["metabolite"] == "M4"
+                assert condition["measured_entity"] == "parent_and_metabolite"
+            if partner in ("nadolol", "metoprolol"):
+                assert claim["direction"] == "no_significant_change"
+            if partner == "paroxetine":
+                assert any("未達穩態" in w for w in result.warnings)
+    for drug, partner in [
+        (a, "midazolam"),
+        (b, "moclobemide"),
+        (b, "paroxetine"),
+        (x, "warfarin"),
+        (x, "theophylline"),
+    ]:
+        page = lookup(drug, partner=partner)
+        assert not page["claims"]

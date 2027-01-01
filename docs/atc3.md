@@ -2073,3 +2073,21 @@ python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s55b.json" --e
 - FDA 3842065 圖 1、表 15–17 與登錄的 12 個估計相符。每列依次為合用相對單用的幾何平均比百分數、雙側 90% 信賴區間下限和上限。分別比較原藥及 M4 的峰值和無限時間 AUC。合併暴露六個估計只出自 FDA，不能把兩個比值直接相加。
 - NP28990 排除低劑量組六人。NP28991 依食物與抑酸劑兩部分設計和人數對照，摘要未列方案號。表 17 標題與方法對患者及穩態的描述有異，限定健康人單劑條件。NP28673 全試驗 138 人無法說明 midazolam 子研究的 10 與 15 人落差。
 - 核對 benzoate 審查 019、038 和鹽酸 duloxetine 的 HMAZ、SBAG。保留 moclobemide 頻次、rizatriptan 劑量、paroxetine 穩態、theophylline 研究歸屬、warfarin 分母及 INR 符號差異。方案相符不能證明台灣特定製劑或批次，也不能推定安全。
+
+## s57b
+
+2027-01-01。[固定 459 席](architecture/atc3/progress-114-s57b.json)中三位以上證據夥伴由 280 至 **283（61.66%）**，距 414 差 131。至少一位從 296 至 299，欄位相符且至少三位從 182 至 183，按名稱從 259 至 262/436，另列高風險維持 10/10。首批凍結基線分別為 10、34 席。[五篇九對](architecture/audits/ddi-20270101-s57b.json)使圖譜達 1,157 對，[1,071 個 PMID](architecture/atc3/s57b-status.json)均有收件，未直接命中當次出版警訊。研究覆蓋包括未見顯著變化的直接比較。
+
+用 `interaction` 及 `context.partner` 逐對查，或交換兩個查詢名稱。作用方向由測量對象決定。審查表提供的數值和分組見[核讀與保留差異](#s57)。
+
+| 查詢名稱 | 夥伴 | 可回答的問題 |
+| --- | --- | --- |
+| `alectinib hcl` | posaconazole、rifampin | [27545757](https://pubmed.ncbi.nlm.nih.gov/27545757/) 的兩組 CYP3A 作用相反。合用 rifampin 時原藥 AUC 為單用的 26.8%，M4 為 179%，合併為 81.6%。依 FDA 審查表 15，不能以合併值代替原藥。 |
+| `alectinib hcl` | esomeprazole | [27545320](https://pubmed.ncbi.nlm.nih.gov/27545320/) 只用第 2 組，排除食物試驗。 |
+| `rizatriptan (benzoate)` | propranolol、nadolol、metoprolol | [11453892](https://pubmed.ncbi.nlm.nih.gov/11453892/) 前者使 rizatriptan AUC 約增 67%，後兩者未見顯著改變。MAO-A 機制有體外支持。研究用 10 mg，不能代入代表品項的 5 mg。 |
+| `duloxetine( hydrochloride)` | desipramine、paroxetine | [12621382](https://pubmed.ncbi.nlm.nih.gov/12621382/) 第一組測 desipramine，第二組測 duloxetine。保留 paroxetine 是否達穩態的兩種說法。 |
+| `duloxetine( hydrochloride)` | fluvoxamine | [18307373](https://pubmed.ncbi.nlm.nih.gov/18307373/) 只取單劑口服 60 mg，AUC 增加 460%，非變成 460%。排除靜注及另一劑量慢代謝組。 |
+
+`python scripts/atc3_product_evidence.py lookup-many BC27028100 AC52537100 AA56776100` 一次重播[仿單](architecture/atc3/product-114-s57b.json)及[逐項審查](architecture/atc3/product-114-s57b-review.json)。三份均核證號及第 1、3、7 節，登錄與健保欄位有差異的兩席維持人工判讀。區分原藥等量與鹽重量，保留共同仿單多規格限制。收件雜湊僅識別當次內容。非同批次證明，亦不推定可替代性或安全。
+
+[尚餘 176 席](architecture/atc3/triage-114-s57b.json)，24 席待讀摘要、5 席待取摘要、130 席擴查、17 席追其他來源。Alectinib 與 midazolam、rizatriptan 與 moclobemide 或 paroxetine、duloxetine 與 warfarin 或 theophylline 暫不入圖。[原名清單](architecture/atc3/reading-changes-s57b.json)維持 1,514 條，20642546 在 A02B-2 未附摘要、s57-esc-np 有摘要，須比對原件。[鹽型擴查](architecture/atc3/s57-variant-changes.json)相對 s54 新增 93、移出 48、維持 702。移出可能源於席次達標，不表示研究失效。

@@ -1,0 +1,487 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s57b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s57-alec-patients": {
+      "query": "(alectinib[tiab]) AND (proton-pump-inhibitors[tiab] OR antisecretory-agents[tiab] OR acid-suppressive-agents[tiab] OR rifampicin[tiab] OR rifampin[tiab] OR azoles[tiab] OR itraconazole[tiab]) AND (AUC[tiab] OR exposure[tiab] OR concentration[tiab] OR concentrations[tiab] OR clinical[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "27545757",
+        "33449423",
+        "27545320",
+        "27450228"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s57-riz-trial": {
+      "query": "(rizatriptan[tiab] OR MK-0462[tiab]) AND (beta-blockers[tiab] OR CYP2D6[tiab] OR moclobemide[tiab] OR paroxetine[tiab] OR propranolol[tiab]) AND (interaction*[tiab] OR MAO-A[tiab] OR AUC[tiab] OR placebo[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "33434187",
+        "37266987",
+        "37266988",
+        "42709902",
+        "12864757",
+        "11453892",
+        "11563413",
+        "10417495"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s57-dul-probe": {
+      "query": "(duloxetine[tiab] OR duloxetine-hydrochloride[tiab]) AND (desipramine[tiab] OR theophylline[tiab] OR tolterodine[tiab] OR warfarin[tiab]) AND (interaction[tiab] OR concentrations[tiab] OR CYP1A2[tiab] OR CYP2D6[tiab] OR pharmacokinetics[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "20825390",
+        "15290000",
+        "31936154",
+        "8640460",
+        "18201587",
+        "19793910",
+        "23920436",
+        "25646891",
+        "12621382",
+        "28111036",
+        "18809731",
+        "15089819",
+        "18307373",
+        "33513512",
+        "18510583",
+        "16650830",
+        "42549822",
+        "16595756",
+        "17045620",
+        "30199985"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "27545757": {
+      "pmid": "27545757",
+      "title": "Clinical Drug-Drug Interactions Through Cytochrome P450 3A (CYP3A) for the Selective ALK Inhibitor Alectinib.",
+      "year": "2017",
+      "doi": "10.1002/cpdd.298",
+      "abstract_sha256": "9aed178755dc2f9ea02dfa32dffa16f34f815228ec14289d81cd638b1a26c924"
+    },
+    "27545320": {
+      "pmid": "27545320",
+      "title": "Effect of Food and Esomeprazole on the Pharmacokinetics of Alectinib, a Highly Selective ALK Inhibitor, in Healthy Subjects.",
+      "year": "2017",
+      "doi": "10.1002/cpdd.296",
+      "abstract_sha256": "170f3591090da441adcc692eaf3c70c971634b73c809050044bd28d420440937"
+    },
+    "11453892": {
+      "pmid": "11453892",
+      "title": "Influence of beta-adrenoceptor antagonists on the pharmacokinetics of rizatriptan, a 5-HT1B/1D agonist: differential effects of propranolol, nadolol and metoprolol.",
+      "year": "2001",
+      "doi": "10.1046/j.0306-5251.2001.01417.x",
+      "abstract_sha256": "c2e08ef204a42c7867d4e510c66b76cb6f8d7b9ea2e557d1dc1682037b97446b",
+      "pmcid": "PMC2014502"
+    },
+    "12621382": {
+      "pmid": "12621382",
+      "title": "Duloxetine is both an inhibitor and a substrate of cytochrome P4502D6 in healthy volunteers.",
+      "year": "2003",
+      "doi": "10.1067/mcp.2003.28",
+      "abstract_sha256": "d7256545f07dceab57df2ff7e3d1ff8c704f07c9858c0618d2bbf4efbea1f9f3"
+    },
+    "18307373": {
+      "pmid": "18307373",
+      "title": "In vitro and in vivo evaluations of cytochrome P450 1A2 interactions with duloxetine.",
+      "year": "2008",
+      "doi": "10.2165/00003088-200847030-00005",
+      "abstract_sha256": "5b1f7c4a634801b0a0a47866be3a7de13189e9ce94e29b5b18ebe8c977e56482"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "posaconazole",
+        "alectinib hcl"
+      ],
+      "searches": [
+        "s57-alec-patients"
+      ],
+      "findings": [
+        {
+          "pmid": "27545757",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "combined alectinib and active M4 exposure in NP28990",
+          "direction": "reported",
+          "observation": "NP28990 健康受試者 17 人，固定順序。以 posaconazole 強效抑制 CYP3A，作者報告單次口服 alectinib 與活性代謝物 M4 的合併暴露變化較小。未指原藥與 M4 各自變化小。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "cohort_n": 17.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "alectinib hcl"
+      ],
+      "searches": [
+        "s57-alec-patients"
+      ],
+      "findings": [
+        {
+          "pmid": "27545757",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "combined alectinib and active M4 exposure in NP29042",
+          "direction": "reported",
+          "observation": "NP29042 健康受試者 24 人，固定順序。以 rifampin 強效誘導 CYP3A，作者報告單次口服 alectinib 與活性代謝物 M4 的合併暴露變化較小。未指原藥與 M4 各自變化小。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "cohort_n": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "esomeprazole",
+        "alectinib hcl"
+      ],
+      "searches": [
+        "s57-alec-patients"
+      ],
+      "findings": [
+        {
+          "pmid": "27545320",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "combined alectinib and active M4 exposure with esomeprazole",
+          "direction": "reported",
+          "observation": "第 2 組 24 名健康受試者，固定順序。作者未認為 esomeprazole 對合併暴露的影響具臨床意義。第 1 組 18 人的高脂餐結果不屬本比較。",
+          "pathways": [],
+          "measurements": {
+            "group_two_n": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "rizatriptan (benzoate)"
+      ],
+      "searches": [
+        "s57-riz-trial"
+      ],
+      "findings": [
+        {
+          "pmid": "11453892",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rizatriptan AUC0-inf and Cmax",
+          "direction": "increased",
+          "observation": "Propranolol 120 mg 每日兩次共 7.5 天，使 rizatriptan 10 mg 單劑 AUC 約增 67%、峰值約增 75%。減量或錯開一至兩小時未顯著改變交互作用。體外代謝物結果支持 MAO-A 抑制假說。",
+          "pathways": [],
+          "measurements": {
+            "propranolol_bid_mg": 120.0,
+            "days": 7.5,
+            "rizatriptan_mg": 10.0,
+            "auc_approx_increase_pct": 67.0,
+            "cmax_approx_increase_pct": 75.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nadolol",
+        "rizatriptan (benzoate)"
+      ],
+      "searches": [
+        "s57-riz-trial"
+      ],
+      "findings": [
+        {
+          "pmid": "11453892",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rizatriptan pharmacokinetics with nadolol",
+          "direction": "no_significant_change",
+          "observation": "健康受試者使用 nadolol 80 mg 每日兩次七天，未觀察到單劑 rizatriptan 10 mg 藥動顯著改變。未證實等效，不推及其他乙型阻斷劑。",
+          "pathways": [],
+          "measurements": {
+            "blocker_bid_mg": 80.0,
+            "days": 7.0,
+            "rizatriptan_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metoprolol",
+        "rizatriptan (benzoate)"
+      ],
+      "searches": [
+        "s57-riz-trial"
+      ],
+      "findings": [
+        {
+          "pmid": "11453892",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rizatriptan pharmacokinetics with metoprolol",
+          "direction": "no_significant_change",
+          "observation": "健康受試者使用 metoprolol 100 mg 每日兩次七天，未觀察到單劑 rizatriptan 10 mg 藥動顯著改變。未證實等效，不推及其他乙型阻斷劑。",
+          "pathways": [],
+          "measurements": {
+            "blocker_bid_mg": 100.0,
+            "days": 7.0,
+            "rizatriptan_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "duloxetine( hydrochloride)",
+        "desipramine"
+      ],
+      "searches": [
+        "s57-dul-probe"
+      ],
+      "findings": [
+        {
+          "pmid": "12621382",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "desipramine AUC and Cmax",
+          "direction": "increased",
+          "observation": "研究一，duloxetine 60 mg 每日兩次達穩態，使單劑 desipramine 50 mg 的 AUC 為單用的 2.9 倍，峰值為 1.7 倍。符合 CYP2D6 抑制方向。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "duloxetine_bid_mg": 60.0,
+            "desipramine_mg": 50.0,
+            "auc_ratio": 2.9,
+            "cmax_ratio": 1.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paroxetine",
+        "duloxetine( hydrochloride)"
+      ],
+      "searches": [
+        "s57-dul-probe"
+      ],
+      "findings": [
+        {
+          "pmid": "12621382",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "duloxetine AUC and Cmax",
+          "direction": "increased",
+          "observation": "研究二，paroxetine 每日 20 mg 抑制 CYP2D6，合用 duloxetine 每日 40 mg 時後者的 AUC 和峰值均為單用的 1.6 倍。摘要稱兩藥均達穩態，paroxetine 穩態有疑義。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "duloxetine_daily_mg": 40.0,
+            "paroxetine_daily_mg": 20.0,
+            "auc_ratio": 1.6,
+            "cmax_ratio": 1.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "duloxetine( hydrochloride)"
+      ],
+      "searches": [
+        "s57-dul-probe"
+      ],
+      "findings": [
+        {
+          "pmid": "18307373",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral duloxetine AUC0-inf and Cmax",
+          "direction": "increased",
+          "observation": "Fluvoxamine 每日 100 mg 抑制 CYP1A2，使單劑口服 duloxetine 60 mg 的 AUC 增加 460%（90% CI 359 至 584），峰值增加 141%（90% CI 93 至 200）。生體可用率由 42.8% 升至 81.9%。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "duloxetine_oral_mg": 60.0,
+            "fluvoxamine_daily_mg": 100.0,
+            "auc_increase_pct": 460.0,
+            "auc_low90_pct": 359.0,
+            "auc_high90_pct": 584.0,
+            "cmax_increase_pct": 141.0,
+            "cmax_low90_pct": 93.0,
+            "cmax_high90_pct": 200.0,
+            "bioavailability_before_pct": 42.8,
+            "bioavailability_after_pct": 81.9
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "alectinib hcl",
+        "posaconazole"
+      ],
+      "pmid": "27545757",
+      "endpoint": "combined alectinib and active M4 exposure in NP28990",
+      "locator": "abstract",
+      "source_sha256": "9aed178755dc2f9ea02dfa32dffa16f34f815228ec14289d81cd638b1a26c924",
+      "index_drug": "alectinib hcl",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "M4",
+      "population": "健康人，NP28990 B 組高脂餐，300 mg 於第 1、15 天口服。Posaconazole 400 mg 每日兩次，第 8–21 天。",
+      "limits": "FDA 表 16 與 NCT01984229 的 16 人分析。原藥及 M4 的 AUC 比分別為 175%、75.1%。FDA 合併 AUC 比 136%（90% CI 124–149）。全試驗 23 人含另組六人。比值均為合用對單用。NDA 208434 記鹽酸鹽膠囊。摘要未報這些比值。"
+    },
+    {
+      "pair": [
+        "alectinib hcl",
+        "rifampin"
+      ],
+      "pmid": "27545757",
+      "endpoint": "combined alectinib and active M4 exposure in NP29042",
+      "locator": "abstract",
+      "source_sha256": "9aed178755dc2f9ea02dfa32dffa16f34f815228ec14289d81cd638b1a26c924",
+      "index_drug": "alectinib hcl",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "M4",
+      "population": "健康人，NP29042 標準餐，600 mg 於第 1、17 天口服。Rifampin 600 mg 每日一次，第 8–20 天。",
+      "limits": "FDA 表 15 與 NCT01940510 的 24 人分析。原藥及 M4 的 AUC 比分別為 26.8%、179%。FDA 合併 AUC 比 81.6%（90% CI 74–90.1）。比值均為合用對單用。NDA 208434 記鹽酸鹽膠囊。摘要未報這些比值。"
+    },
+    {
+      "pair": [
+        "alectinib hcl",
+        "esomeprazole"
+      ],
+      "pmid": "27545320",
+      "endpoint": "combined alectinib and active M4 exposure with esomeprazole",
+      "locator": "abstract",
+      "source_sha256": "170f3591090da441adcc692eaf3c70c971634b73c809050044bd28d420440937",
+      "index_drug": "alectinib hcl",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "M4",
+      "population": "健康人，NP28991 第 2 組標準餐，600 mg 於第 1、16 天口服。Esomeprazole 40 mg 每日一次，第 11–16 天。",
+      "limits": "FDA 表 17 與 NCT02023125 的 24 人分析。原藥及 M4 的 AUC 比分別為 122%、110%。FDA 合併 AUC 比 117%（90% CI 104–131）。按方法採單劑，表題的患者與穩態描述有異。抑酸改變吸收為待驗機制。比值均為合用對單用。NDA 208434 記鹽酸鹽膠囊。摘要未報這些比值。"
+    },
+    {
+      "pair": [
+        "propranolol",
+        "rizatriptan (benzoate)"
+      ],
+      "pmid": "11453892",
+      "endpoint": "rizatriptan AUC0-inf and Cmax",
+      "locator": "abstract",
+      "source_sha256": "c2e08ef204a42c7867d4e510c66b76cb6f8d7b9ea2e557d1dc1682037b97446b",
+      "index_drug": "rizatriptan (benzoate)",
+      "measured_entity": "parent",
+      "population": "健康人隨機雙盲交叉研究，四個試驗合計 51 人，非此組分母。",
+      "limits": "FDA benzoate 審查 020864a 方案 019 共 11 人，審查 AUC 幾何平均比 1.7（90% CI 1.44–1.93），標示約增 70%。不以約數覆寫論文。按劑量與時程對照，未確認實際批號及台灣品項。未量化反方向。"
+    },
+    {
+      "pair": [
+        "nadolol",
+        "rizatriptan (benzoate)"
+      ],
+      "pmid": "11453892",
+      "endpoint": "rizatriptan pharmacokinetics with nadolol",
+      "locator": "abstract",
+      "source_sha256": "c2e08ef204a42c7867d4e510c66b76cb6f8d7b9ea2e557d1dc1682037b97446b",
+      "index_drug": "rizatriptan (benzoate)",
+      "measured_entity": "parent",
+      "population": "健康人隨機雙盲交叉研究，四個試驗合計 51 人，非此組分母。",
+      "limits": "FDA benzoate 審查 020864a 方案 038 第 I 組 12 人。按劑量與時程對照，未確認實際批號及台灣品項。未量化反方向。"
+    },
+    {
+      "pair": [
+        "metoprolol",
+        "rizatriptan (benzoate)"
+      ],
+      "pmid": "11453892",
+      "endpoint": "rizatriptan pharmacokinetics with metoprolol",
+      "locator": "abstract",
+      "source_sha256": "c2e08ef204a42c7867d4e510c66b76cb6f8d7b9ea2e557d1dc1682037b97446b",
+      "index_drug": "rizatriptan (benzoate)",
+      "measured_entity": "parent",
+      "population": "健康人隨機雙盲交叉研究，四個試驗合計 51 人，非此組分母。",
+      "limits": "FDA benzoate 審查 020864a 方案 038 第 II 組 12 人。按劑量與時程對照，未確認實際批號及台灣品項。未量化反方向。"
+    },
+    {
+      "pair": [
+        "desipramine",
+        "duloxetine( hydrochloride)"
+      ],
+      "pmid": "12621382",
+      "endpoint": "desipramine AUC and Cmax",
+      "locator": "abstract",
+      "source_sha256": "d7256545f07dceab57df2ff7e3d1ff8c704f07c9858c0618d2bbf4efbea1f9f3",
+      "index_drug": "desipramine",
+      "measured_entity": "parent",
+      "population": "健康 CYP2D6 廣泛代謝者，21 至 63 歲。",
+      "limits": "FDA NDA 021427 HMAZ 為鹽酸 duloxetine 10% 腸溶微粒膠囊，14 人。標示 7.9 的三倍為概數。僅報 desipramine 的變化。"
+    },
+    {
+      "pair": [
+        "duloxetine( hydrochloride)",
+        "paroxetine"
+      ],
+      "pmid": "12621382",
+      "endpoint": "duloxetine AUC and Cmax",
+      "locator": "abstract",
+      "source_sha256": "d7256545f07dceab57df2ff7e3d1ff8c704f07c9858c0618d2bbf4efbea1f9f3",
+      "index_drug": "duloxetine( hydrochloride)",
+      "measured_entity": "parent",
+      "population": "健康 CYP2D6 廣泛代謝者，21 至 63 歲。",
+      "limits": "NDA 021427 表 11 支持 paroxetine 試驗使用鹽酸鹽 20% 腸溶微粒。SBAG 審查稱五天未達 paroxetine 穩態，與原摘要不一致。限該療程，不推估更長時間。"
+    },
+    {
+      "pair": [
+        "duloxetine( hydrochloride)",
+        "fluvoxamine"
+      ],
+      "pmid": "18307373",
+      "endpoint": "oral duloxetine AUC0-inf and Cmax",
+      "locator": "abstract",
+      "source_sha256": "5b1f7c4a634801b0a0a47866be3a7de13189e9ce94e29b5b18ebe8c977e56482",
+      "index_drug": "duloxetine( hydrochloride)",
+      "measured_entity": "parent",
+      "population": "健康人，18 至 65 歲。單劑口服鹽酸 duloxetine。",
+      "limits": "FDA CYMBALTA 2023 標示第 11 節及 7.1 節核對成分和劑量，AUC 約六倍、峰值約 2.5 倍。僅對應口服組，排除靜注 10 mg 及標示 7.3 的 CYP2D6 慢代謝者 40 mg 每日兩次組，未核實批次。"
+    }
+  ]
+}

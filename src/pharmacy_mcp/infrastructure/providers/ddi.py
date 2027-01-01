@@ -645,6 +645,112 @@ def taiwan_warning_sources(
                 )
 
 
+# Fixed receipt URLs and digests. Never attach a sibling arm by PMID alone.
+_PROTOCOL_SOURCES = {
+    "NP28990": (
+        "ClinicalTrials.gov · NCT01984229",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=NP28990&pageSize=16",
+        "d1ccc54ad422f83dcbb552031d2f531dbd934900681293abeb8050d387f812e5",
+    ),
+    "NP29042": (
+        "ClinicalTrials.gov · NCT01940510",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=NP29042&pageSize=16",
+        "2f7f7240f4c35b5dcd116b336ac6be1176cb0ad2a7cdd39c5129d9c8d12fc33c",
+    ),
+    "NP28991": (
+        "ClinicalTrials.gov · NCT02023125",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=NP28991&pageSize=16",
+        "a4b1062642f33e50358861362b27ebd81ff2c7acdd7b7245db886d1bbb054757",
+    ),
+    "Tables 15–17": (
+        "FDA · NDA 208434 · 3842065 · Tables 15–17",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/208434Orig1s000ClinPharmR.pdf",
+        "c7379468f7d2908465d0c2f17ac358bcc653a765337ed4fa29279febd7b69e2c",
+    ),
+    "benzoate": (
+        "FDA · 020864a · benzoate",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020864a-stat-clinpharm-14.pdf",
+        "08804fd33d06de4bfd157ac9072389b9f96220f8207d2c3e1e83d8b65425c514",
+    ),
+    "019 / 038": (
+        "FDA · 020864a · 019 / 038",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020864a-clinpharm-15.pdf",
+        "28261b9d837574171eb406479b666bad77456346d8d64a037c80a147e852bbb2",
+    ),
+    "20260129": (
+        "FDA · MAXALT · 20260129",
+        "https://api.fda.gov/drug/label.json?search=openfda.application_number:NDA020864&limit=5",
+        "d4fdebf96a524ca274c8a6eebf44890a23a0926e633ed6f263b846eb07ee5a82",
+    ),
+    "P1": (
+        "FDA · 021427 · P1",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/021427_s000_Cymbalta_BioPharmr_P1.pdf",
+        "5d6f93391ecd9ae2c3f8862df3893f8ad84c6db1c554b19977f1e1025fb3c1bf",
+    ),
+    "P2": (
+        "FDA · 021427 · P2",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/021427_s000_Cymbalta_BioPharmr_P2.pdf",
+        "57231aaeb945b57c2bed26cb9922776b279ea94ceced7a9e6d6be9fe90000e98",
+    ),
+    "2023": (
+        "FDA · CYMBALTA · 2023",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/021427s055s057lbl.pdf",
+        "f3ce1e0e83e144a92e4dd90cdb304621937225dd2b447d9bda7549a43935d700",
+    ),
+    "L01E-2": (
+        "TFDA · 衛部藥輸字第027028號 · 第 1、3、7 節",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027028%E8%99%9F?export=opendata",
+        "8d65be1f8eb8ea1e87a599c532db8f3c0b3790412f5230f8b5cd1be3aca38826",
+    ),
+    "N02C-2": (
+        "TFDA · 衛署藥製字第052537號 · 第 1、3、7 節",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC052537%E8%99%9F?export=opendata",
+        "ba22a63857a2c2d25d77e29b5c479d2f4c1c2c0283d8c8900a76e980cfaebb45",
+    ),
+    "N06A-3": (
+        "TFDA · 衛署藥製字第056776號 · 第 1、3、7 節",
+        "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC056776%E8%99%9F?export=opendata",
+        "e90a7570ceb119213215bf3f0936cc8c27f0cc79521f6d5e7dec64f6a5ef85e1",
+    ),
+}
+
+
+def protocol_sources(
+    data: dict[str, Any], warnings: list[str]
+) -> Iterator[tuple[str, str, str]]:
+    keys: dict[str, None] = {}
+    for claim in data["claims"]:
+        for study in claim.get("studies", []):
+            if (study.get("study_condition") or {}).get("batch") != "20270101-s57b":
+                continue
+            pair = set(claim["pair"])
+            if "alectinib hcl" in pair:
+                (partner,) = pair - {"alectinib hcl"}
+                trial = {
+                    "posaconazole": "NP28990",
+                    "rifampin": "NP29042",
+                    "esomeprazole": "NP28991",
+                }[partner]
+                keys.update(dict.fromkeys(("L01E-2", "Tables 15–17", trial)))
+                note = "合併暴露與原藥分開判讀。合併比值見 FDA 審查，不能將兩種分析物的比值相加。"
+            elif "rizatriptan (benzoate)" in pair:
+                keys.update(
+                    dict.fromkeys(("N02C-2", "benzoate", "019 / 038", "20260129"))
+                )
+                note = "四個試驗合計 51 人。台灣代表錠為 5 mg，研究為 10 mg。未顯著不等於無風險。"
+            else:
+                keys.update(dict.fromkeys(("N06A-3", "2023")))
+                if study["pmid"] == "12621382":
+                    keys.update(dict.fromkeys(("P1", "P2")))
+                note = "僅限對應口服組。"
+                if "paroxetine" in pair:
+                    note += "摘要稱 paroxetine 已達穩態，FDA 審查認為五日未達穩態。"
+            if note not in warnings:
+                warnings.append(note)
+    for key in keys:
+        yield _PROTOCOL_SOURCES[key]
+
+
 def trial_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
@@ -1166,6 +1272,7 @@ class DDIEvidenceProvider:
             *taiwan_warning_sources(data, warnings),
             *pk_sources(data, warnings),
             *trial_sources(data, warnings),
+            *protocol_sources(data, warnings),
             *case_sources(data, warnings),
             *scope_sources(data, warnings),
         ):

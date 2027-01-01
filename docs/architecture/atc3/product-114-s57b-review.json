@@ -1,0 +1,197 @@
+{
+  "index_sha256": "3a25ce8e3c0117c9e17be076dee5154e0a6b6b22d00704dd3e534e9487ed4236",
+  "prior_sha256": "939d5b0a2c9fdec3a00f113b214e6ac7313fa6367fd40625e59ab2b268bed8e0",
+  "seats": {
+    "L01E-2": {
+      "code": "BC27028100",
+      "permit": "衛部藥輸字第027028號",
+      "form": "膠囊劑",
+      "ingredient": "ALECTINIB HCL 150 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "8d65be1f8eb8ea1e87a599c532db8f3c0b3790412f5230f8b5cd1be3aca38826",
+      "section_sha256": "3b5b56fe72de83119ec56ea37c6021228d34f11f2734c0c577169fbfbf4fe174",
+      "pairs": {
+        "posaconazole": {
+          "pmid": "27545757",
+          "pmids": [
+            "27545757"
+          ],
+          "status": "direction_only",
+          "limits": "仿單以原藥與 M4 合併暴露評估臨床意義。CYP3A 抑制下原藥上升、M4 下降。健康人單次給藥，不能視為各分析物均無變化。",
+          "locator": "7",
+          "section_sha256": "3b5b56fe72de83119ec56ea37c6021228d34f11f2734c0c577169fbfbf4fe174"
+        },
+        "rifampin": {
+          "pmid": "27545757",
+          "pmids": [
+            "27545757"
+          ],
+          "status": "direction_only",
+          "limits": "仿單以原藥與 M4 合併暴露評估臨床意義。CYP3A 誘導下原藥下降、M4 上升。健康人單次給藥，不能視為各分析物均無變化。",
+          "locator": "7",
+          "section_sha256": "3b5b56fe72de83119ec56ea37c6021228d34f11f2734c0c577169fbfbf4fe174"
+        },
+        "esomeprazole": {
+          "pmid": "27545320",
+          "pmids": [
+            "27545320"
+          ],
+          "status": "direction_only",
+          "limits": "仿單以原藥與 M4 合併暴露評估臨床意義。僅取抑酸劑組，不含食物組。健康人單次給藥，不能視為各分析物均無變化。",
+          "locator": "7",
+          "section_sha256": "3b5b56fe72de83119ec56ea37c6021228d34f11f2734c0c577169fbfbf4fe174"
+        }
+      }
+    },
+    "N02C-2": {
+      "code": "AC52537100",
+      "permit": "衛署藥製字第052537號",
+      "form": "錠劑",
+      "ingredient": "RIZATRIPTAN (BENZOATE) 5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "ba22a63857a2c2d25d77e29b5c479d2f4c1c2c0283d8c8900a76e980cfaebb45",
+      "section_sha256": "ee0f99316b27a66e78c4c87a66209c42cb3b9a2055b088438afd64fd97deaae5",
+      "pairs": {
+        "propranolol": {
+          "pmid": "11453892",
+          "pmids": [
+            "11453892"
+          ],
+          "status": "different_conditions",
+          "limits": "血中濃度上升，仿單以 MAO-A 參與首渡代謝解釋。研究給予 10 mg，與仿單併用時的 5 mg 不同。",
+          "locator": "7",
+          "section_sha256": "ee0f99316b27a66e78c4c87a66209c42cb3b9a2055b088438afd64fd97deaae5"
+        },
+        "metoprolol": {
+          "pmid": "11453892",
+          "pmids": [
+            "11453892"
+          ],
+          "status": "direction_only",
+          "limits": "仿單未見藥動交互作用，研究未見顯著改變。勿外推其他乙型阻斷劑、反方向或等效。",
+          "locator": "7",
+          "section_sha256": "ee0f99316b27a66e78c4c87a66209c42cb3b9a2055b088438afd64fd97deaae5"
+        },
+        "nadolol": {
+          "pmid": "11453892",
+          "pmids": [
+            "11453892"
+          ],
+          "status": "direction_only",
+          "limits": "仿單未見藥動交互作用，研究未見顯著改變。勿外推其他乙型阻斷劑、反方向或等效。",
+          "locator": "7",
+          "section_sha256": "ee0f99316b27a66e78c4c87a66209c42cb3b9a2055b088438afd64fd97deaae5"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "RIZATRIPTAN BENZOATE"
+        ],
+        "section_sha256": "c0e8d7699b7dbe7d9ed9f9f5a67af327eed46b7cb1fa56a195accbdeda1eb557",
+        "administration_sha256": "749562d7af6d58a8eca748e4eda28e80bc1ee92ce3b1449cf6c1fcb031cf2bb6",
+        "basis": "第 1 節每錠 rizatriptan benzoate 7.265 mg 相當於 rizatriptan 5 mg，與登錄苯甲酸鹽一致。保留原括號字串。"
+      }
+    },
+    "N06A-3": {
+      "code": "AA56776100",
+      "permit": "衛署藥製字第056776號",
+      "form": "膠囊劑",
+      "ingredient": "DULOXETINE( HYDROCHLORIDE) 30 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "e90a7570ceb119213215bf3f0936cc8c27f0cc79521f6d5e7dec64f6a5ef85e1",
+      "section_sha256": "a232b3b66b785cf744f26d752a6f2d6da9751a903e09e873bc959f13654ac043",
+      "pairs": {
+        "desipramine": {
+          "pmid": "12621382",
+          "pmids": [
+            "12621382"
+          ],
+          "status": "direction_only",
+          "limits": "第 7.1.9 節為 desipramine 暴露約三倍，研究 2.9 倍。非 duloxetine 濃度。",
+          "locator": "7",
+          "section_sha256": "a232b3b66b785cf744f26d752a6f2d6da9751a903e09e873bc959f13654ac043"
+        },
+        "paroxetine": {
+          "pmid": "12621382",
+          "pmids": [
+            "12621382"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7.1.2 節為 duloxetine AUC 約增 60%。FDA SBAG 與摘要對 paroxetine 是否達穩態有異，限短期觀察。",
+          "locator": "7",
+          "section_sha256": "a232b3b66b785cf744f26d752a6f2d6da9751a903e09e873bc959f13654ac043"
+        },
+        "fluvoxamine": {
+          "pmid": "18307373",
+          "pmids": [
+            "18307373"
+          ],
+          "status": "direction_only",
+          "limits": "只比第 7.1.1 節男性 14 人口服 60 mg 組的概數，摘要為 AUC 增 460%。排除第 7.1.3 節慢代謝者。",
+          "locator": "7",
+          "section_sha256": "a232b3b66b785cf744f26d752a6f2d6da9751a903e09e873bc959f13654ac043"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "DULOXETINE HYDROCHLORIDE"
+        ],
+        "section_sha256": "276181304eb2e8bbf53b42c885ffa8ee20a3943d6a48c84b610476b8a5c1003a",
+        "administration_sha256": "efd05aea641a557b376466e577f4e151b101cf2ac1e2ca881b6857a6b9e44976",
+        "basis": "第 1 節載 duloxetine HCl 33.7 或 67.4 mg 分別相當於 30 或 60 mg。登錄為鹽酸鹽。第 3 節為口服延遲釋放，保留共同仿單多規格限制。"
+      }
+    }
+  },
+  "route_screens": {
+    "L01E-2": {
+      "code": "BC27028100",
+      "source_sha256s": [
+        "8d65be1f8eb8ea1e87a599c532db8f3c0b3790412f5230f8b5cd1be3aca38826"
+      ],
+      "studies": {
+        "27545757": {
+          "route": "oral",
+          "basis": "摘要明列兩項健康人單次口服研究。"
+        },
+        "27545320": {
+          "route": "oral",
+          "basis": "FDA 3842065 NP28991 口服膠囊，第 2 組抑酸劑試驗。"
+        }
+      }
+    },
+    "N02C-2": {
+      "code": "AC52537100",
+      "source_sha256s": [
+        "ba22a63857a2c2d25d77e29b5c479d2f4c1c2c0283d8c8900a76e980cfaebb45"
+      ],
+      "studies": {
+        "11453892": {
+          "route": "oral",
+          "basis": "FDA 020864a 口服錠審查，019 及 038 以單次 10 mg 對照，未證實相同錠劑。"
+        }
+      }
+    },
+    "N06A-3": {
+      "code": "AA56776100",
+      "source_sha256s": [
+        "e90a7570ceb119213215bf3f0936cc8c27f0cc79521f6d5e7dec64f6a5ef85e1"
+      ],
+      "studies": {
+        "12621382": {
+          "route": "oral",
+          "basis": "FDA 021427 HMAZ 及 paroxetine 試驗分別使用 10% 及 20% 腸溶微粒口服膠囊。"
+        },
+        "18307373": {
+          "route": "oral",
+          "basis": "摘要限定單次口服 60 mg，排除靜脈 10 mg。"
+        }
+      }
+    }
+  }
+}

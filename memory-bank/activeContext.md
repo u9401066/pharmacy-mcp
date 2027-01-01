@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s57b 交班
+
+九對按受影響藥逐一核對，查詢用排名原名。查照 [s57b](../docs/atc3.md#s57b) 的五組暫停、SBAG 穩態、台灣兩種括號拼法與 20642546 收件版本。s57variants.json 為本機候選，未作計分依據。
+
 ## 2027-01-01 s57 交班
 
 [原始試驗對照](../docs/atc3.md#s57)見 s57-protocols.json。核對 L01E-2、N02C-2、N06A-3，勿把 FDA 數值歸給摘要。原件只在本機，含 s57-*.raw 及對應 .log。
@@ -42,7 +46,7 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 
 [s49 試驗分母](../docs/atc3.md#s49-enrollment)已存兩個登錄與摘要的核對結果。循 38906614 追同一簡化報餐條件下的對照。23927461 先查試驗計畫修訂。18399713、29106076 與 11882828 已於 s49b 核對。
 
-最新圖譜 20270101-s55b，證據 2027.1.1.32。接續 .cache/atc3/s55bresult.json、s55baudit.json、s55delta.json。[本批](../docs/atc3.md#s55b) 280/459，距 414 差 134。先查 34547486 同時程 A、C 組的製劑及 13989647 刺激條件。s55 已入圖，40456820 暫停，禁止自動去鹽。補查 neomycin (sulfate) 的人體合用研究，勿把 15899371 的 diphenhydramine 或 24291719 的 prazosin 當夥伴。另追 PMID 25930164 原始眼內注射案例成分、PMID 22790797 未展示資料及 30657223 引文 19 至 22。不得將三項靜脈清除率比較用於 KC00936248。s53 兩個撤稿與不完整頁留在稽核層。八個差一位的名稱仍沿用下方清單。
+最新圖譜 20270101-s57b，證據 2027.1.1.33。接續 .cache/atc3/s57bresult.json、s57baudit.json、s57delta.json。[本批](../docs/atc3.md#s57b) 283/459，距 414 差 131。先查 34547486 同時程 A、C 組的製劑及 13989647 刺激條件。s55 已入圖，40456820 暫停，禁止自動去鹽。補查 neomycin (sulfate) 的人體合用研究，勿把 15899371 的 diphenhydramine 或 24291719 的 prazosin 當夥伴。另追 PMID 25930164 原始眼內注射案例成分、PMID 22790797 未展示資料及 30657223 引文 19 至 22。不得將三項靜脈清除率比較用於 KC00936248。s53 兩個撤稿與不完整頁留在稽核層。八個差一位的名稱仍沿用下方清單。
 
 前期圖譜 20270101-s52b，證據 2027.1.1.29。接續 .cache/atc3/s52bresult.json、s52baudit.json、s52delta.json。[本批](../docs/atc3.md#s52b) 277/459，距 414 差 137。八個僅差一位的名稱為 clotrimazole、griseofulvin、insulin aspart、insulin glargine、neomycin (sulfate)、noscapine、risdiplam、trazodone hydrochloride。先讀 s52-gris-chal、s52-neom-inh 及 s52-aspart-chal 收件。新摘要須核人類直接比較、給藥型態和出版狀態。保留 31420703 組序疑義與 7741369 單位疑義。
 
