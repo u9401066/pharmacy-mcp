@@ -1,0 +1,32 @@
+{
+  "index_sha256": "0188aa9d61ea3ec8794180e988746284cd60cbe00e17efcfd8b48829bb895376",
+  "prior_sha256": "4c67ea7a0697640e1aebfcce6cd623e269f0c89382d3cac667df00d64813d4b5",
+  "seats": {
+    "N05C-2": {
+      "route": "identity_unresolved",
+      "next_step": "AC124581G0 的通關編號 01012458 未對應唯一藥證。雙語索引有衛署藥製字第012458號線索，仍需在通關、健保及許可證來源核一致後才能比對仿單。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "N05C-2": {
+      "code": "AC124581G0",
+      "source_sha256s": [],
+      "studies": {
+        "43552": {
+          "route": "unknown",
+          "basis": "明列口服的是單次 estazolam，探針試驗前多次使用階段未另列途徑。"
+        },
+        "12021628": {
+          "route": "oral",
+          "basis": "第四天口服 estazolam 4 mg。"
+        },
+        "39912572": {
+          "route": "oral",
+          "basis": "術前晚口服 estazolam 1 mg，另於術室靜脈給予 remimazolam 或生理食鹽水。"
+        }
+      },
+      "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+    }
+  }
+}

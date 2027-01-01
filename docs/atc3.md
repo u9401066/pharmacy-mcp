@@ -2988,3 +2988,13 @@ python scripts/atc3_reading_review.py "$d/triage-114-s98b.json" --cache .cache/a
 ```
 
 第一個命令的 `vocabulary_delta` 另存為 s99-vocabulary，其餘欄位為 s99-assays。輸出只決定閱讀次序。未提供兩份進度時，歷史重播保持原格式。
+
+## s99b
+
+[進度](architecture/atc3/progress-114-s99b.json)從 303 到 304/459（66.23%），至少一位仍為 324 席，至少三位且代表品欄位一致仍為 194 席。436 個成分名稱中有 283 個達三位夥伴。另一份高風險名單仍為 10/10。[剩餘 155 席](architecture/atc3/triage-114-s99b.json)中，10 席只差一位、10 席差兩位、135 席缺首位。距 414 席還差 110 席。
+
+沿用 [s99 的預查](architecture/atc3/s99-follow-preflight.json)，[本批無新檢索頁](architecture/atc3/reading-changes-s99b.json)，移出 38 筆，保留 1,276 筆線索。用同一個 `query_pharmacy` 介面重播 `{"intent":"interaction","query":"estazolam","context":{"partner":"antipyrine"}}`。查 `python scripts/atc3_product_evidence.py lookup AC124581G0` 可見[品項停止條件](architecture/atc3/product-114-s99b-review.json)。
+
+- [43552](https://pubmed.ncbi.nlm.nih.gov/43552/) 只報告多次 estazolam 對單次 antipyrine 動力學沒有顯著影響。17 小時半衰期及 1.84 累積比屬於 estazolam，未填入探針測量。連同 [itraconazole](https://pubmed.ncbi.nlm.nih.gov/12021628/) 與 [remimazolam](https://pubmed.ncbi.nlm.nih.gov/39912572/) 達三位。健保 2 mg 錠在凍結通關資料缺唯一藥證，雙語索引列衛署藥製字第012458號，核實前停止產品對照。
+- [10584978](https://pubmed.ncbi.nlm.nih.gov/10584978/) 30 人隨機三組。Fusidic acid 14 天組未見探針變化，28 天組總清除率從 43.0 增至 51.0 mL/min，半衰期從 12.3 降至 9.4 小時。不能把兩組當作相同受試者的時間曲線。酵素活化是作者提出的解釋，不能外推台灣外用製劑或指定同功酵素。
+- [35004986](https://pubmed.ncbi.nlm.nih.gov/35004986/) 只比較 vancomycin 與加用 teicoplanin，無獨立 teicoplanin 組，保留 `add_on_only`，不計分。另查 [16645534 和 6468473](architecture/atc3/s99b-access.json) 只收到存取提示，[58 組訊號與九組終點](architecture/audits/ddi-20270101-actions-s99b.json)仍待核對。

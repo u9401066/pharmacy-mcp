@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Recover estazolam and fusidic acid probe studies](docs/atc3.md#s99b) without new search pages. Evidence 2027.1.1.54 reaches 304/459 research slots and keeps the unresolved permit separate.
+
 - [Reopen prior PubMed pages when partner names change](docs/atc3.md#s99) while preserving assay roles, publication holds and all other reading leads.
 
 - [Distinguish dose-normalized ratios and variable-dose crossovers](docs/atc3.md#s98b) in both query directions. Evidence 2027.1.1.53 adds six pairs, retains the unresolved CGI result, and reaches 303/459 slots.

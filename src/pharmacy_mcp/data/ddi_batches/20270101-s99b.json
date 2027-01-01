@@ -1,0 +1,304 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s99b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s50-est": {
+      "query": "(estazolam[tiab]) AND (flumazenil[tiab] OR ethanol[tiab] OR alcohol[tiab] OR erythromycin[tiab] OR ritonavir[tiab] OR rifampin[tiab] OR diazepam[tiab]) AND (response*[tiab] OR pressor*[tiab] OR antagonis*[tiab] OR potentiat*[tiab] OR challenge*[tiab] OR infusion*[tiab] OR inhibit*[tiab] OR attenuat*[tiab] OR suppress*[tiab] OR action*[tiab] OR AUC[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR concentration*[tiab] OR disposition[tiab] OR plasma-level*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR interaction*[tiab] OR co-treatment[tiab] OR together[tiab] OR pretreat*[tiab] OR concurrent*[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "27550995",
+        "8738039",
+        "11995921",
+        "27302585",
+        "12137605",
+        "6108906",
+        "29908135",
+        "31970955",
+        "16012077",
+        "33780181",
+        "30348014",
+        "6151995",
+        "23340435",
+        "28094153",
+        "16336040",
+        "41757543",
+        "34318500",
+        "6149174",
+        "19648689",
+        "22290753",
+        "6541265",
+        "43552",
+        "24877596",
+        "25890213"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "s98-fus": {
+      "query": "(fusidic-acid[ti]) AND (absorption*[tiab] OR serum*[tiab] OR plasma*[tiab] OR interaction*[tiab] OR clearance*[tiab] OR toxicity*[tiab] OR rhabdomyolysis[tiab]) AND (random*[tiab] OR placebo[tiab] OR crossover[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR pharmacokinetic*[tiab] OR participants[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "27813241",
+        "25987639",
+        "8475816",
+        "10350394",
+        "18676227",
+        "5136455",
+        "23147726",
+        "7388562",
+        "35232830",
+        "20888103",
+        "21546627",
+        "4026265",
+        "37804700",
+        "4090962",
+        "10717560",
+        "28115938",
+        "35810737",
+        "9222051",
+        "15163651",
+        "1610710",
+        "8345001",
+        "27682068",
+        "20546290",
+        "8460918",
+        "18644925",
+        "15301684",
+        "38532184",
+        "10418024",
+        "7979302",
+        "42708226",
+        "6867701",
+        "8475801",
+        "21125037",
+        "9137379",
+        "23102978",
+        "43150982",
+        "31032795",
+        "8639443",
+        "10584978",
+        "43030660"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "s98-teico": {
+      "query": "(teicoplanin[ti]) AND (concomitant*[tiab] OR co-administration[tiab] OR coadminist*[tiab] OR pharmacokinetic-interaction*[tiab] OR drug-interaction*[tiab] OR affect*[tiab] OR nephrotoxicity[tiab] OR combination-therapy[tiab]) AND (random*[tiab] OR placebo[tiab] OR crossover[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR pharmacokinetic*[tiab] OR participants[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "2965122",
+        "25651463",
+        "31870587",
+        "26228465",
+        "33152760",
+        "1840325",
+        "33209040",
+        "42570321",
+        "37188268",
+        "29702731",
+        "36474610",
+        "30315920",
+        "26960579",
+        "34250964",
+        "17129837",
+        "12495686",
+        "32489961",
+        "35633105",
+        "42208049",
+        "24494811",
+        "9189106",
+        "25224001",
+        "18611626",
+        "41849094",
+        "28674307",
+        "2957955",
+        "2149492",
+        "22065089",
+        "15546968",
+        "36163239",
+        "17164688",
+        "31672434",
+        "40521008",
+        "38831261",
+        "21710160",
+        "35350761",
+        "41544845",
+        "24610668",
+        "33870888",
+        "2969302",
+        "31373043",
+        "31608579",
+        "12654757",
+        "28655381",
+        "37908001",
+        "41161582",
+        "32944771",
+        "39846780",
+        "37524134",
+        "32832095",
+        "39982576",
+        "10123838",
+        "7811016",
+        "29379306",
+        "35004986"
+      ],
+      "total": 115,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "43552": {
+      "pmid": "43552",
+      "title": "Single- and multiple-dose kinetics of estazolam, a triazolo benzodiazepine.",
+      "year": "1979",
+      "doi": "10.1007/BF00428318",
+      "abstract_sha256": "f0b5527ab49ebe716a93f722f621ea2c844a5a0d5cc2422d53cc95a74f82d411"
+    },
+    "10584978": {
+      "pmid": "10584978",
+      "title": "Effect of fusidic acid on the hepatic cytochrome P450 enzyme system.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36"
+    },
+    "35004986": {
+      "pmid": "35004986",
+      "title": "Teicoplanin combined with conventional vancomycin therapy for the treatment of pulmonary methicillin-resistant <i>Staphylococcus aureus</i> and <i>Staphylococcus epidermidis</i> infections.",
+      "year": "2021",
+      "doi": "10.12998/wjcc.v9.i34.10549",
+      "abstract_sha256": "ffea1a47f7648e70e6f65dc479e64482ec981036bf4d68f8baa84d4ee841572a",
+      "pmcid": "PMC8686121"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "estazolam",
+        "antipyrine"
+      ],
+      "searches": [
+        "s50-est"
+      ],
+      "findings": [
+        {
+          "pmid": "43552",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose antipyrine kinetics after repeated estazolam",
+          "direction": "no_significant_change",
+          "observation": "多次使用 estazolam 後，單次 antipyrine 的動力學未見顯著改變。未報探針效應量及信賴區間。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "antipyrine"
+      ],
+      "searches": [
+        "s98-fus"
+      ],
+      "findings": [
+        {
+          "pmid": "10584978",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total clearance and elimination half-life of antipyrine at days 14 and 28",
+          "direction": "mixed",
+          "observation": "14 天組與對照未見變化。28 天組總清除率從 43.0±7.62 增至 51.0±9.03 mL/min，半衰期從 12.3±2.8 降至 9.4±2.2 小時，後者報告顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "arms": 3.0,
+            "fusidic_acid_mg_day": 500.0,
+            "short_days": 14.0,
+            "long_days": 28.0,
+            "cl_before_ml_min": 43.0,
+            "cl_after_ml_min": 51.0,
+            "half_life_before_h": 12.3,
+            "half_life_after_h": 9.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "teicoplanin",
+        "vancomycin"
+      ],
+      "searches": [
+        "s98-teico"
+      ],
+      "findings": [
+        {
+          "pmid": "35004986",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "author-defined overall clinical response with added teicoplanin",
+          "direction": "reported",
+          "observation": "合用組及對照組的作者定義總有效率分別為 93.02% 及 76.74%（P<0.05）。",
+          "pathways": [],
+          "measurements": {
+            "n": 86.0,
+            "per_arm": 43.0,
+            "combined_pct": 93.02,
+            "control_pct": 76.74
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "antipyrine",
+        "estazolam"
+      ],
+      "pmid": "43552",
+      "endpoint": "single-dose antipyrine kinetics after repeated estazolam",
+      "locator": "abstract",
+      "source_sha256": "f0b5527ab49ebe716a93f722f621ea2c844a5a0d5cc2422d53cc95a74f82d411",
+      "index_drug": "antipyrine",
+      "measured_entity": "parent",
+      "population": "健康志願者的單次與多次 estazolam 藥動研究，另以單次 antipyrine 檢視酵素活性。",
+      "limits": "半衰期均值 17 小時及累積比 1.84 是 estazolam 的資料。探針的劑量、途徑、分母、時間及檢定力待核，不推論無酵素作用或安全。"
+    },
+    {
+      "pair": [
+        "antipyrine",
+        "fusidic acid"
+      ],
+      "pmid": "10584978",
+      "endpoint": "total clearance and elimination half-life of antipyrine at days 14 and 28",
+      "locator": "abstract",
+      "source_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+      "index_drug": "antipyrine",
+      "measured_entity": "parent",
+      "population": "30 人隨機三組，均接受 L-methadone 替代治療。另分別用 fusidic acid 每日 500 mg 共 14 或 28 天，或未加藥。",
+      "limits": "不是同組不同日的直接比較。作者提出時間相關 CYP 活化假說，不能歸因特定同功酵素。沒有 methadone 濃度對照，不推及外用製劑。"
+    },
+    {
+      "pair": [
+        "teicoplanin",
+        "vancomycin"
+      ],
+      "pmid": "35004986",
+      "endpoint": "author-defined overall clinical response with added teicoplanin",
+      "locator": "abstract",
+      "source_sha256": "ffea1a47f7648e70e6f65dc479e64482ec981036bf4d68f8baa84d4ee841572a",
+      "index_drug": "vancomycin",
+      "measured_entity": "physiologic_response",
+      "population": "肺部感染患者，依亂數表分組，每組 43 人，均接受 vancomycin。",
+      "limits": "缺單用 teicoplanin，需查有效率定義、盲化及給藥條件。無法推定協同、安全或治療選擇。"
+    }
+  ]
+}

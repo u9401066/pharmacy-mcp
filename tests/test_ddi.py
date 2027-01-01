@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s98b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s99b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1274 and result["counts"] == {"endpoint": 9, "signal": 58}
+    assert result["pairs"] == 1277 and result["counts"] == {"endpoint": 9, "signal": 58}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3664,7 +3664,10 @@ async def test_s51_disputed_osmolarity_cannot_confirm_a_different_report():
     assert set(anticoag["research"]) == {"28674307"}
     assert "9407741" in anticoag["open_questions"][0]["reason"]
     assert anticoag["open_questions"][0]["scope"] == "endpoint"
-    assert lookup("teicoplanin", partner="vancomycin")["resolution"] == "unknown"
+    historical = load_graph("20270101-s51b").lookup(
+        "teicoplanin", DDIFilters(partner="vancomycin"), 10
+    )
+    assert historical["resolution"] == "unknown"
 
 
 def test_s50_three_doses_do_not_triple_the_population_or_import_retraction():
@@ -4695,3 +4698,19 @@ def test_s98_does_not_mix_dose_and_formulation(change):
         decisions["3528889"]["pair"][0] = "lecithin"
     with pytest.raises(ValueError):
         EvidenceBatch.model_validate(packet)
+
+
+def test_s99b_probe_is_distinct_from_hypnotic_and_control_arm():
+    (probe,) = lookup("estazolam", partner="antipyrine")["claims"][0]["studies"]
+    assert probe["pmid"] == "43552" and probe["direction"] == "no_significant_change"
+    assert (
+        not probe.get("measurements")
+        and probe["study_condition"]["index_drug"] == "antipyrine"
+    )
+    (duration,) = lookup("antipyrine", partner="fusidic acid")["claims"][0]["studies"]
+    assert duration["direction"] == "mixed" and duration["pmid"] == "10584978"
+    assert duration["measurements"]["cl_after_ml_min"] == 51
+    assert duration["measurements"]["half_life_after_h"] == 9.4
+    adjunct = lookup("teicoplanin", partner="vancomycin")
+    assert adjunct["resolution"] == "add_on_only"
+    assert set(adjunct["research"]) == {"35004986"}

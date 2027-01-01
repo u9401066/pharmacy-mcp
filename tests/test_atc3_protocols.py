@@ -102,6 +102,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s94b", "s92b", 322, 300, 192, 1182),
         ("s96b", "s94b", 322, 302, 193, 1186),
         ("s98b", "s96b", 324, 303, 194, 1192),
+        ("s99b", "s98b", 324, 304, 194, 1195),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -990,3 +991,24 @@ def test_s98_partner_coverage_does_not_override_product_or_formulation():
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         gate["replay"](Path(folder), preflight)
         p["extend_review"](review, Path(folder) / "pklabels", "s98b")
+
+
+def test_s99b_old_page_can_add_a_partner_but_not_a_taiwan_permit():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    d = M["DATA"]
+    preflight = d / "s99-follow-preflight.json"
+    read = gate["read"]
+    packet = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-s99b.json")
+    for decision in packet["decisions"]:
+        gate["check_selection"](read(preflight), decision)
+    _, index, review = map(read, product["locations"]("s99b"))
+    row = index["records"]["N05C-2"]
+    assert row["identity"] == "permit_not_unique" and row["permit"] is None
+    screen = review["route_screens"]["N05C-2"]
+    assert screen["studies"]["43552"]["route"] == "unknown"
+    assert review["seats"]["N05C-2"]["route"] == "identity_unresolved"
+    assert not read(d / "reading-changes-s99b.json")["sources_added"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), preflight)
+        product["extend_review"](review, Path(folder) / "pklabels", "s99b")
