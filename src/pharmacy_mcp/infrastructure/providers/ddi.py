@@ -161,6 +161,46 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
     pmids = {s.get("pmid") for s in findings}
+    if "14650101" in pmids:
+        warnings.append(
+            "口服六週後 AMP 激發 PC20 未變。運動耐受度與呼氣 NO 改善為其他終點，開放試驗無平行對照。"
+        )
+    if "7870930" in pmids:
+        warnings.append(
+            "作者總結單次給藥無交互作用，但泌乳素 AUC 小幅上升（P=0.04）。泌乳素和藥物濃度分開判讀。"
+        )
+    if "2375243" in pmids:
+        warnings.append(
+            "Biperiden 組僅五人。另臂 levodopa 有合併用藥及單位疑義，不移用其數值。"
+        )
+    if "6869204" in pmids:
+        warnings.append(
+            "達到相同升壓幅度所需劑量增加，表示敏感度降低。Phenylephrine 用 μg/kg，angiotensin II 用 ng/kg，兩者分開激發。"
+        )
+    if "3341390" in pmids:
+        warnings.append(
+            "外源 norepinephrine 的升壓反應與內源濃度分開，不推定特定鹽型或腎功能分組效果。"
+        )
+    if pmids & {"9352971", "9335408", "11579354"}:
+        warnings.append(
+            "分開靜脈與口服結合型雌激素的血流研究，不能推論長期心血管事件。"
+        )
+    if "2209876" in pmids:
+        warnings.append(
+            "12 人共 36 週期。兩種雌激素分組使用，P=0.96 是三組整體檢定，未提供成對檢定。"
+        )
+    if "1730327" in pmids:
+        warnings.append("子宮內膜及體積變化不能推論妊娠結局。")
+    if "6233752" in pmids:
+        warnings.append("治療前後可比較者只有五人，不可用整個九人次群作分母。")
+    if "2421511" in pmids:
+        warnings.append(
+            "基礎皮質醇下降與 dexamethasone 抑制試驗反應不同，不能外推至口內膏。"
+        )
+    if pmids & {"2998129", "204140"}:
+        warnings.append(
+            "限 insulin 誘發低血糖的刺激試驗。分開兩週與六個月以上的反應，不推定特定胰島素製劑或長期安全性。"
+        )
     if pmids & {"1359818", "10231333", "8497817"}:
         warnings.append(
             "高張氯化鈉在試驗中用於吸入激發或誘痰，不能推論注射、沖洗或一般補液。"

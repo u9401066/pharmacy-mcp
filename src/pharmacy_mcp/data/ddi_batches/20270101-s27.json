@@ -1,0 +1,660 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s27",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s27-montelukast": {
+      "query": "\"montelukast sodium\"[tiab] AND (challenge[tiab] OR provocation[tiab] OR induced bronchoconstriction[tiab] OR bronchoprotection[tiab] OR premedication[tiab] OR pretreatment[tiab]) AND (aspirin[tiab] OR lysine[tiab] OR adenosine[tiab] OR histamine[tiab] OR saline[tiab] OR leukotriene D4[tiab] OR capsaicin[tiab] OR prostaglandin[tiab] OR bradykinin[tiab] OR ibuprofen[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 14,
+      "pmids": [
+        "10979060",
+        "14650101",
+        "11371412"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s27-biperiden-psych": {
+      "query": "biperiden[ti] AND (placebo[tiab] OR crossover[tiab] OR double-blind[tiab]) AND (nicotine[tiab] OR galantamine[tiab] OR donepezil[tiab] OR rivastigmine[tiab] OR scopolamine[tiab] OR caffeine[tiab] OR ketamine[tiab] OR diazepam[tiab] OR alcohol[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "25466702",
+        "41313723",
+        "1912107",
+        "16041534",
+        "8448266"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s27-biperiden-pk": {
+      "query": "biperiden[tiab] AND (interaction*[ti] OR bioavailability[ti] OR pharmacokinetic*[ti] OR plasma levels[ti]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "27552677",
+        "33780894",
+        "25466702",
+        "11888334",
+        "1978492",
+        "7870930",
+        "24831298",
+        "3588663",
+        "10495985",
+        "6519170",
+        "14503667",
+        "9267855",
+        "3709619",
+        "1676658",
+        "9832353",
+        "39444184",
+        "658848",
+        "3594682"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s27-biperiden-neuro": {
+      "query": "biperiden[ti] AND (haloperidol[tiab] OR chlorpromazine[tiab] OR risperidone[tiab] OR neuroleptic[tiab] OR fluphenazine[tiab] OR levodopa[tiab]) AND (placebo[tiab] OR controlled[tiab] OR crossover[tiab] OR plasma[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "9267855",
+        "2375243",
+        "17502777",
+        "8927233",
+        "7713856",
+        "2880362",
+        "3835398",
+        "6134430",
+        "3299955"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s27-indapamide": {
+      "query": "indapamide[tiab] AND (challenge[tiab] OR pressor[tiab] OR reactivity[tiab] OR antagonism[tiab] OR attenuated[tiab]) AND (noradrenaline[tiab] OR norepinephrine[tiab] OR angiotensin[tiab] OR adrenaline[tiab] OR isoprenaline[tiab] OR tyramine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "24215578",
+        "14715189",
+        "6869204",
+        "3341390",
+        "7295437",
+        "19789415",
+        "6352184"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s27-estrogen-pressor": {
+      "query": "(\"conjugated estrogens\"[tiab] OR \"conjugated estrogen\"[tiab] OR \"conjugated oestrogens\"[tiab]) AND (pressor response[tiab] OR vasoconstriction[tiab] OR vasodilation[tiab] OR coronary flow[tiab]) AND (acetylcholine[tiab] OR adenosine[tiab] OR nitroglycerin[tiab] OR bradykinin[tiab] OR angiotensin[tiab] OR methacholine[tiab] OR serotonin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "11738288",
+        "9352971",
+        "9335408",
+        "11579354"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s27-clomiphene-ovary": {
+      "query": "\"clomiphene citrate\"[ti] AND (endometrial thickness[tiab] OR cervical mucus[tiab] OR antiestrogenic[tiab]) AND (estradiol[tiab] OR estrogen[tiab] OR tamoxifen[tiab] OR guaifenesin[tiab] OR sildenafil[tiab]) AND (reversal[tiab] OR reverse[tiab] OR counteract[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "2209876",
+        "11223706",
+        "10632418",
+        "15219887",
+        "1730327",
+        "33367742",
+        "23937319",
+        "3051880"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s27-cyproterone": {
+      "query": "\"cyproterone acetate\"[tiab] AND (response[ti] OR stimulation[ti] OR suppression[ti] OR inhibition[ti]) AND (gonadotropin releasing hormone[tiab] OR luteinizing hormone releasing hormone[tiab] OR LHRH[tiab] OR TRH[tiab] OR hCG[tiab] OR ACTH[tiab]) AND (administration[tiab] OR stimulated[tiab] OR test[tiab] OR challenge[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "8294225",
+        "6233752",
+        "6215543",
+        "147656"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s27-cyproterone-stim": {
+      "query": "\"cyproterone acetate\"[tiab] AND (stimulated[tiab] OR stimulation test[tiab] OR challenge[tiab] OR induced[tiab]) AND (metoclopramide[tiab] OR bromocriptine[tiab] OR tetracosactide[tiab] OR cosyntropin[tiab] OR insulin[tiab] OR dexamethasone[tiab] OR naloxone[tiab]) AND (cortisol[tiab] OR prolactin[tiab] OR gonadotropins[tiab] OR growth hormone[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "16893644",
+        "2421511",
+        "228907",
+        "6288518",
+        "12396561",
+        "204140",
+        "2998129",
+        "6299625",
+        "6227191",
+        "7193368"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "14650101": {
+      "pmid": "14650101",
+      "title": "The effect of montelukast on bronchial provocation tests and exhaled nitric oxide levels in asthmatic patients.",
+      "year": "2003",
+      "doi": null,
+      "abstract_sha256": "0899a1aa097050564a26fefc13ff9a705522b75a5f570854a8a9a5898ede22d0"
+    },
+    "25466702": {
+      "pmid": "25466702",
+      "title": "Biperiden selectively induces memory impairment in healthy volunteers: no interaction with citalopram.",
+      "year": "2015",
+      "doi": "10.1007/s00213-014-3822-9",
+      "abstract_sha256": "c2cb210c5a79fab9ad86f549d09f919e3004b4bae6ba360196f4eb96747586b0"
+    },
+    "7870930": {
+      "pmid": "7870930",
+      "title": "Interaction study between remoxipride and biperiden.",
+      "year": "1993",
+      "doi": "10.1007/BF02257403",
+      "abstract_sha256": "43db17b6faae4f8c829f451ba36a9b0fbc55d10ab54e91ddff0920bc9701225b"
+    },
+    "2375243": {
+      "pmid": "2375243",
+      "title": "Bromocriptine blood levels after the concomitant administration of levodopa, amantadine and biperiden in Parkinson's disease.",
+      "year": "1990",
+      "doi": "10.1111/j.1600-0404.1990.tb00986.x",
+      "abstract_sha256": "f2c208572a66775085d5649f50873bcf03af9954193534e0921be4a19adb62be"
+    },
+    "6869204": {
+      "pmid": "6869204",
+      "title": "Extrarenal contributions to indapamide's antihypertensive mechanism of action.",
+      "year": "1983",
+      "doi": "10.1016/0002-8703(83)90120-5",
+      "abstract_sha256": "f63a81f185e7404f9418708ae61333b850590cbf04f06d87d8bdc8b7eae0e45e"
+    },
+    "3341390": {
+      "pmid": "3341390",
+      "title": "Cardiovascular effects of indapamide in hypertensive patients with or without renal failure. A dose-response curve.",
+      "year": "1988",
+      "doi": null,
+      "abstract_sha256": "8ed3ed4220cac93ca6959af63a980adf188cdbfebacfb019363e85a709078d73"
+    },
+    "9352971": {
+      "pmid": "9352971",
+      "title": "Acute effects of conjugated estrogens on coronary blood flow response to acetylcholine in men.",
+      "year": "1997",
+      "doi": "10.1016/s0002-9149(97)00596-1",
+      "abstract_sha256": "3d96cf07a394c65040e10e4df8b722524014c97e840fe91f38cc696ef1351c68"
+    },
+    "11579354": {
+      "pmid": "11579354",
+      "title": "Short-term oral estrogen replacement therapy does not augment endothelium-independent myocardial perfusion in postmenopausal women.",
+      "year": "2001",
+      "doi": "10.1067/mhj.2001.118111",
+      "abstract_sha256": "84adee6bd0b21a897f8a24286156a472d04e0c481017b5502015230b6a79d8bb"
+    },
+    "2209876": {
+      "pmid": "2209876",
+      "title": "Exogenous estrogen therapy for treatment of clomiphene citrate-induced cervical mucus abnormalities: is it effective?",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "db60dedfe35eae45d954f0f9d7cf891d0c02520d9ec1a6e50e5e6e11b9c5e6b0"
+    },
+    "1730327": {
+      "pmid": "1730327",
+      "title": "The effect of ethinyl estradiol on endometrial thickness and uterine volume during ovulation induction by clomiphene citrate.",
+      "year": "1992",
+      "doi": "10.1016/s0015-0282(16)54772-4",
+      "abstract_sha256": "071a7fcaa18ff2a7475b5a62d1fb0e38df51adb1081c7665ed59b1712deacce6"
+    },
+    "6233752": {
+      "pmid": "6233752",
+      "title": "Prolactin response to thyrotropin-releasing hormone in children with gynecomastia, premature thelarche and idiopathic precocious puberty.",
+      "year": "1984",
+      "doi": "10.1620/tjem.142.283",
+      "abstract_sha256": "bd2090d39b2966e281786098cefa50b8ffcddeb0042b0de040795af70f8cb8cc"
+    },
+    "2421511": {
+      "pmid": "2421511",
+      "title": "Effect of oestrogen or cyproterone acetate treatment on adrenocortical function in prostate carcinoma patients.",
+      "year": "1986",
+      "doi": "10.1530/acta.0.1110360",
+      "abstract_sha256": "522253f8be4d82dd0db63d0ae6f4185f992d06c3585bea00816df3c9985dcf41"
+    },
+    "2998129": {
+      "pmid": "2998129",
+      "title": "Time dependency and reversibility of the effects of exclusive cyproterone acetate therapy on pituitary adrenal function in hirsute women.",
+      "year": "1985",
+      "doi": "10.1530/acta.0.1100164",
+      "abstract_sha256": "681246fe309f1026e79767b15083cd9f5280c633bf6281affcd48084cdbe0220"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "montelukast (sodium)",
+        "adenosine monophosphate"
+      ],
+      "searches": [
+        "s27-montelukast"
+      ],
+      "findings": [
+        {
+          "pmid": "14650101",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "adenosine-5-monophosphate provocation PC20 before and after six weeks",
+          "direction": "no_significant_change",
+          "observation": "20 名未用類固醇的輕中度氣喘受試者，兩週前導期後開放口服 montelukast-sodium 六週。腺苷單磷酸激發 PC20 未變，未列數值。運動後 FEV1 變化中位數由 20% 降至 15%（P=0.029），呼氣 NO 由 16 降至 13 ppb（P=0.016），不能代替激發終點。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "weeks": 6.0,
+            "exercise_before_pct": 20.0,
+            "exercise_after_pct": 15.0,
+            "no_before_ppb": 16.0,
+            "no_after_ppb": 13.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "citalopram",
+        "biperiden"
+      ],
+      "searches": [
+        "s27-biperiden-psych"
+      ],
+      "findings": [
+        {
+          "pmid": "25466702",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal of biperiden-induced episodic memory impairment",
+          "direction": "no_significant_change",
+          "observation": "16 名志願者雙盲安慰劑四期交叉，biperiden 2 mg、citalopram 20 mg、兩者合用及安慰劑，洗除至少四天。Citalopram 未逆轉 biperiden 造成的語文、連續辨認和空間記憶障礙。僅為短期認知模型，摘要未列效應量。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "biperiden_mg": 2.0,
+            "citalopram_mg": 20.0,
+            "washout_min_days": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "biperiden",
+        "remoxipride"
+      ],
+      "searches": [
+        "s27-biperiden-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "7870930",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "parent plasma concentrations, remoxipride renal clearance and prolactin response",
+          "direction": "mixed",
+          "observation": "12 名健康男性隨機雙盲三期交叉，remoxipride 100 mg 和 biperiden 4 mg 單用及合用。相互血漿濃度與 remoxipride 腎清除未變，泌乳素峰值與達峰時間未見顯著差異，泌乳素 AUC 小幅上升（P=0.04）。作者總結單次無交互作用，勿抹去分項結果。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "remoxipride_mg": 100.0,
+            "biperiden_mg": 4.0,
+            "prolactin_auc_p": 0.04
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "biperiden",
+        "bromocriptine"
+      ],
+      "searches": [
+        "s27-biperiden-neuro"
+      ],
+      "findings": [
+        {
+          "pmid": "2375243",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "bromocriptine plasma profile over four hours in the biperiden arm",
+          "direction": "no_significant_change",
+          "observation": "巴金森病患者口服 bromocriptine 5 mg，單用或與 biperiden 5 mg 合用（此臂五人），四小時放射免疫分析。作者未見 biperiden 干擾藥動，摘要未列此臂效應量。另臂 levodopa 與脫羧酶抑制劑合用且數值單位待查，不移用。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 5.0,
+            "hours": 4.0,
+            "bromocriptine_mg": 5.0,
+            "biperiden_mg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indapamide",
+        "phenylephrine"
+      ],
+      "searches": [
+        "s27-indapamide"
+      ],
+      "findings": [
+        {
+          "pmid": "6869204",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "dose of phenylephrine in micrograms per kg required for a fixed pressor response",
+          "direction": "increased",
+          "observation": "六名健康男性，單盲安慰劑自身對照。Indapamide 5 mg 每日一次 14 天後，達到收縮壓升高 25–35、舒張壓升高 20–30 mmHg 的 phenylephrine 劑量由 5.03 增至 10.72 μg/kg（P<0.05）。劑量反應曲線右移，升壓敏感度降低。兩種探針分開，單位不同。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "days": 14.0,
+            "before_micrograms_kg": 5.03,
+            "after_micrograms_kg": 10.72
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indapamide",
+        "angiotensin ii"
+      ],
+      "searches": [
+        "s27-indapamide"
+      ],
+      "findings": [
+        {
+          "pmid": "6869204",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "dose of angiotensin ii in nanograms per kg required for a fixed pressor response",
+          "direction": "increased",
+          "observation": "六名健康男性，單盲安慰劑自身對照。Indapamide 5 mg 每日一次 14 天後，達到收縮壓升高 25–35、舒張壓升高 20–30 mmHg 的 angiotensin ii 劑量由 16.7 增至 31.7 ng/kg（P<0.05）。劑量反應曲線右移，升壓敏感度降低。兩種探針分開，單位不同。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "days": 14.0,
+            "before_nanograms_kg": 16.7,
+            "after_nanograms_kg": 31.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indapamide",
+        "norepinephrine"
+      ],
+      "searches": [
+        "s27-indapamide"
+      ],
+      "findings": [
+        {
+          "pmid": "3341390",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pressor responsiveness to exogenous norepinephrine",
+          "direction": "decreased",
+          "observation": "15 名高血壓患者，10 名腎功能正常、5 名下降。安慰劑和 indapamide 每日 1、2.5、5 mg 各四週，外源性 norepinephrine 升壓反應減弱，血漿 norepinephrine 未變。九人有降壓反應。未提供按腎功能分組的激發效應量。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "reduced_renal_n": 5.0,
+            "weeks_per_period": 4.0,
+            "bp_responders": 9.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estrogen conjugated",
+        "acetylcholine"
+      ],
+      "searches": [
+        "s27-estrogen-pressor"
+      ],
+      "findings": [
+        {
+          "pmid": "9352971",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acetylcholine-evoked coronary blood flow after intravenous conjugated estrogens",
+          "direction": "increased",
+          "observation": "20 名男性接受冠狀動脈攝影，12 人靜脈注射 conjugated estrogens 0.625 mg、8 人安慰劑。給藥十五分鐘後重做 acetylcholine 輸注，雌激素組冠脈血流由 41 升至 54 mL/min（P=0.02），誘發變化與給藥前不同（P=0.03）。不得外推長期心血管事件。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "estrogen_n": 12.0,
+            "minutes": 15.0,
+            "flow_pre_ml_min": 41.0,
+            "flow_post_ml_min": 54.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estrogen conjugated",
+        "adenosine"
+      ],
+      "searches": [
+        "s27-estrogen-pressor"
+      ],
+      "findings": [
+        {
+          "pmid": "11579354",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "adenosine-induced myocardial perfusion on oral conjugated estrogens",
+          "direction": "no_significant_change",
+          "observation": "24 名健康停經後女性雙盲隨機試驗，口服 conjugated estrogens 0.625 mg/日或安慰劑四至六週。腺苷輸注期間心肌灌流為 2.66±0.96 對 3.3±0.45 mL/g/min，灌流儲備 2.24±0.83 對 2.88±0.64，未見顯著差異。與腺苷單磷酸分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "estrogen_mg": 0.625,
+            "perfusion_treated": 2.66,
+            "perfusion_placebo": 3.3,
+            "reserve_treated": 2.24,
+            "reserve_placebo": 2.88
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estradiol",
+        "clomiphene citrate"
+      ],
+      "searches": [
+        "s27-clomiphene-ovary"
+      ],
+      "findings": [
+        {
+          "pmid": "2209876",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cervical mucus score in repeated poor responders on clomiphene citrate with estradiol",
+          "direction": "no_significant_change",
+          "observation": "12 人在 clomiphene citrate 期間反覆出現子宮頸黏液不良，共 36 週期。週期第 9–14 天隨機使用口服微粒化 estradiol、結合型雌激素或安慰劑。estradiol 2 mg 組與安慰劑平均評分 4.2 對 4.7，三組整體 P=0.96，未見改善。未提供成對檢定，不推論受孕率。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "cycles": 36.0,
+            "estrogen_mg": 2.0,
+            "active_mean": 4.2,
+            "placebo_mean": 4.7,
+            "overall_p": 0.96
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estrogen conjugated",
+        "clomiphene citrate"
+      ],
+      "searches": [
+        "s27-clomiphene-ovary"
+      ],
+      "findings": [
+        {
+          "pmid": "2209876",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cervical mucus score in repeated poor responders on clomiphene citrate with estrogen conjugated",
+          "direction": "no_significant_change",
+          "observation": "12 人在 clomiphene citrate 期間反覆出現子宮頸黏液不良，共 36 週期。週期第 9–14 天隨機使用口服微粒化 estradiol、結合型雌激素或安慰劑。estrogen conjugated 5 mg 組與安慰劑平均評分 4.3 對 4.7，三組整體 P=0.96，未見改善。未提供成對檢定，不推論受孕率。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "cycles": 36.0,
+            "estrogen_mg": 5.0,
+            "active_mean": 4.3,
+            "placebo_mean": 4.7,
+            "overall_p": 0.96
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ethinyl estradiol",
+        "clomiphene citrate"
+      ],
+      "searches": [
+        "s27-clomiphene-ovary"
+      ],
+      "findings": [
+        {
+          "pmid": "1730327",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal of reduced endometrial and uterine growth during clomiphene citrate treatment",
+          "direction": "increased",
+          "observation": "不孕治療中以陰道超音波追蹤四組。Clomiphene citrate 組濾泡期內膜厚度及子宮體積增長較對照組低。加 ethinyl estradiol 後此作用逆轉，未干擾排卵。摘要未列人數和原始差值，不推論妊娠結局。",
+          "pathways": [],
+          "measurements": {
+            "groups": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cyproterone acetate",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s27-cyproterone"
+      ],
+      "findings": [
+        {
+          "pmid": "6233752",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin response to synthetic TRH in the treated precocious puberty subgroup",
+          "direction": "increased",
+          "observation": "特發性性早熟組九人，五人可比較 cyproterone acetate 治療前及治療期間合成 TRH 激發後的泌乳素反應，四人反應增強。不能以九人為比較分母，未報此組檢定。",
+          "pathways": [],
+          "measurements": {
+            "subgroup_n": 9.0,
+            "compared_n": 5.0,
+            "enhanced_n": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cyproterone acetate",
+        "dexamethasone"
+      ],
+      "searches": [
+        "s27-cyproterone-stim"
+      ],
+      "findings": [
+        {
+          "pmid": "2421511",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "sensitivity to dexamethasone suppression during antiandrogen treatment",
+          "direction": "no_significant_change",
+          "observation": "攝護腺癌患者使用 cyproterone acetate 至少六個月，dexamethasone 抑制試驗敏感度未見顯著改變。血清基礎皮質醇下降 40%，不代表抑制反應減弱。另有雌激素治療組，不合併。",
+          "pathways": [],
+          "measurements": {
+            "min_months": 6.0,
+            "basal_cortisol_change_pct": -40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cyproterone acetate",
+        "insulin"
+      ],
+      "searches": [
+        "s27-cyproterone-stim"
+      ],
+      "findings": [
+        {
+          "pmid": "2998129",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "ACTH response to insulin-induced hypoglycemia during continuous antiandrogen therapy",
+          "direction": "increased",
+          "observation": "30 名多毛症女性使用 cyproterone acetate 每日 100 mg，最長 12 個月。前四個月未見垂體腎上腺分泌改變，第六個月起 insulin 誘發低血糖後 ACTH 反應增強，一年時更明顯。未報各時點人數和 insulin 製劑，不得推論特定類似物。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "daily_mg": 100.0,
+            "month_onset": 6.0,
+            "max_months": 12.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

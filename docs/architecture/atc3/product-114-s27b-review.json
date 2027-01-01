@@ -1,0 +1,176 @@
+{
+  "index_sha256": "b166a1e6812bfda406ea2cf7770335db81aeeb5efc11e944a79e946c3016d546",
+  "prior_sha256": "346f571d2d6738b832aac73ad9a63bc050f9e9bc11ca58042b0d64ba3e1c23c9",
+  "seats": {
+    "C03B-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。兩種升壓探針單位不同，不可當作併用劑量。",
+      "pairs": {}
+    },
+    "G03C-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。靜脈和口服試驗分開，核對實際配方。",
+      "pairs": {}
+    },
+    "G03G-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對產品和療程，生理指標不代表受孕。",
+      "pairs": {}
+    },
+    "G03H-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對療程與刺激時點，成人和兒童不得互推。",
+      "pairs": {}
+    },
+    "N04A-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。確認製劑，不能把認知試驗或泌乳素當作藥物濃度。",
+      "pairs": {}
+    },
+    "R03D-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對激發條件，不能以運動結果替代 AMP。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C03B-1": {
+      "code": "BC223871G0",
+      "source_sha256s": [],
+      "studies": {
+        "6869204": {
+          "route": "unknown",
+          "basis": "每日 indapamide，摘要未述途徑。"
+        },
+        "3341390": {
+          "route": "unknown",
+          "basis": "每日三個劑量分期，未明述途徑。"
+        }
+      },
+      "attempt_sha256": "9311563740f67b7d4f100e96d0ccead43e93d9cc6da881cc92c5996a7a434ee2"
+    },
+    "G03C-2": {
+      "code": "AC39304100",
+      "source_sha256s": [],
+      "studies": {
+        "8380310": {
+          "route": "unknown",
+          "basis": "Premarin 前晚和當晨使用，明載口服的是 clonidine。"
+        },
+        "9352971": {
+          "route": "intravenous",
+          "basis": "靜脈 conjugated estrogens 後重做激發。"
+        },
+        "11579354": {
+          "route": "oral",
+          "basis": "口服 Premarin。"
+        },
+        "2209876": {
+          "route": "unknown",
+          "basis": "摘要明示口服微粒化 estradiol，結合型製劑途徑仍待查。"
+        }
+      },
+      "attempt_sha256": "9bf630212ec39f08ae335cffbac76e5dd8d0007064ed9c2358d46050b8df60b4"
+    },
+    "G03G-1": {
+      "code": "AC27338100",
+      "source_sha256s": [],
+      "studies": {
+        "2209876": {
+          "route": "unknown",
+          "basis": "Clomiphene citrate 的給藥途徑未明示。"
+        },
+        "1730327": {
+          "route": "unknown",
+          "basis": "週期監測，摘要未明示途徑。"
+        }
+      },
+      "attempt_sha256": "973cfc0aaff52e4cb6a2a30234eb1f34138a45d2eadefcdc45b1c18941d2b231"
+    },
+    "G03H-1": {
+      "code": "BC12554100",
+      "source_sha256s": [],
+      "studies": {
+        "6233752": {
+          "route": "unknown",
+          "basis": "治療前後，途徑待查。"
+        },
+        "2998129": {
+          "route": "unknown",
+          "basis": "每日連續用藥，未明示途徑。"
+        },
+        "2421511": {
+          "route": "unknown",
+          "basis": "至少六個月，途徑待查。"
+        }
+      },
+      "attempt_sha256": "33eb9e78c8d2050e76c7a05852b4e9c90b97c3b9b6260d1f3a8a09bad4968d70"
+    },
+    "N04A-2": {
+      "code": "AC470441G0",
+      "source_sha256s": [],
+      "studies": {
+        "25466702": {
+          "route": "unknown",
+          "basis": "雙盲四期，未述給藥途徑。"
+        },
+        "7870930": {
+          "route": "unknown",
+          "basis": "雙盲三期，未述途徑。"
+        },
+        "2375243": {
+          "route": "unknown",
+          "basis": "原文摘要口服表述以 bromocriptine 為主，需核對 biperiden。"
+        }
+      },
+      "attempt_sha256": "5b8eff5c0479d13685cc4fba355d6cc03a2367b1c7a7bf2fec0f295ca6b1a23b"
+    },
+    "R03D-2": {
+      "code": "BC22778100",
+      "source_sha256s": [],
+      "studies": {
+        "15776131": {
+          "route": "oral",
+          "basis": "口服鈉鹽單劑。"
+        },
+        "11371412": {
+          "route": "unknown",
+          "basis": "三次預處理，未述途徑。"
+        },
+        "14650101": {
+          "route": "oral",
+          "basis": "口服鈉鹽六週，無平行對照。"
+        }
+      },
+      "attempt_sha256": "2ac5d97adeb79a17737f8dcd05d3c610af17a2bac7de62cd0872b360ed84c623"
+    },
+    "G03C-1": {
+      "code": "AC39822100",
+      "source_sha256s": [
+        "c652ce53ca6f3f586615497e66116653d79d6806f9a8481fd5af90cebc178f79"
+      ],
+      "studies": {
+        "10585174": {
+          "route": "oral",
+          "basis": "單次口服 E2 1 mg 與 NETA 0.5 mg。"
+        },
+        "22266175": {
+          "route": "oral",
+          "basis": "口服 17β-estradiol 後分別挑戰兩種藥。"
+        },
+        "15358441": {
+          "route": "oral",
+          "basis": "連續口服 E2 2 mg，陰道給藥為另一成分。"
+        },
+        "39184322": {
+          "route": "oral",
+          "basis": "口服 E2 後在抗膽鹼挑戰下比較。"
+        },
+        "2209876": {
+          "route": "oral",
+          "basis": "口服微粒化 estradiol 2 mg，與結合型雌激素為分開的試驗組。"
+        }
+      }
+    }
+  }
+}

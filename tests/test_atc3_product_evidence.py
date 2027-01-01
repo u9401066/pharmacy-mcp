@@ -1735,3 +1735,39 @@ def test_s26_pending_routes_and_receipts_replay():
             route,
             "unknown",
         )
+
+
+def test_s27_pending_routes_and_receipts_replay():
+    _, index, review = M["locations"]("s27b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s27retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s27b") == M["read"](
+                M["ROOT"] / "insert-retry-s27b.json"
+            )
+        assert M["capture"](Path(cache), "s27b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s27b")
+    plan = M["retry_plan"]("s27b")
+    assert len(notes["seats"]) == 230 and len(plan) == 30
+    assert len(plan["B05X-1"]["receipts"]) == 3
+    assert sum(len(v["captures"]) for v in ix["records"].values()) == 200
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    first = M["read"](M["ROOT"] / "insert-retry-s25b.json")["attempts"]["R03D-2"]
+    assert first["receipt_sha256"] != plan["R03D-2"]["receipt_sha256"]
+    assert first["observed"] < plan["R03D-2"]["observed"]
+    assert (
+        notes["seats"]["G03C-1"]["route_screen"]["studies"]["2209876"]["route"]
+        == "oral"
+    )
+    for key, pmid, route in [
+        ("R03D-2", "14650101", "oral"),
+        ("G03C-2", "9352971", "intravenous"),
+        ("G03C-2", "2209876", "unknown"),
+        ("G03H-1", "2998129", "unknown"),
+    ]:
+        case = notes["seats"][key]
+        study = case["route_screen"]["studies"][pmid]
+        assert not case["pairs"] and (study["route"], study["status"]) == (
+            route,
+            "unknown",
+        )

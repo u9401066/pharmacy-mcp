@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s26b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s27b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 960 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 975 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2404,3 +2404,61 @@ async def test_s26_local_exposures_do_not_imply_systemic_interactions():
         assert set(page["research"]) == expected
         assert any(warning in w for w in result.warnings)
     assert lookup("sodium chloride", partner="mannitol")["resolution"] == "unknown"
+
+
+def test_intake_study_details_require_snapshot_and_do_not_merge_distinct_endpoints(
+    tmp_path,
+):
+    cli = runpy.run_path(str(SCRIPT))
+    with pytest.raises(ValueError, match="through"):
+        cli["intake"]([], tmp_path, [], study_details=True)
+    studies = [
+        {
+            "pmid": "1",
+            "design": "human_pk",
+            "endpoint": "AUC",
+            "relation": "primary_source",
+            "direction": "increased",
+        },
+        {
+            "pmid": "1",
+            "design": "human_pd",
+            "endpoint": "response",
+            "relation": "different_endpoint",
+            "direction": "mixed",
+        },
+    ]
+    reports = {
+        "claims": [
+            {
+                "pair": ["b", "a"],
+                "signals": [{"kind": "unresolved"}],
+                "studies": studies,
+            }
+        ],
+        "research": {"1": {}},
+    }
+    prior = cli["prior_studies"](reports)
+    assert prior["1"]["arms"] == [{"pair": ["a", "b"], "signals": ["unresolved"]}]
+    arm = cli["prior_studies"](reports, study_details=True)["1"]["arms"][0]
+    assert [s["endpoint"] for s in arm["findings"]] == ["AUC", "response"]
+    assert arm["signals"] == ["unresolved"] and "findings" not in prior["1"]["arms"][0]
+
+
+@pytest.mark.asyncio
+async def test_s27_separate_units_timepoints_and_controls():
+    h = PharmacyHarness()
+    for drug, partner, pmids, warning in [
+        ("montelukast sodium", "adenosine monophosphate", {"14650101"}, "PC20 未變"),
+        ("remoxipride", "biperiden", {"7870930"}, "P=0.04"),
+        ("indapamide", "angiotensin ii", {"6869204"}, "ng/kg"),
+        ("estrogen conjugated", "acetylcholine", {"9335408", "9352971"}, "心血管事件"),
+        ("clomiphene citrate", "estradiol", {"2209876"}, "三組整體檢定"),
+        ("cyproterone acetate", "insulin", {"2998129", "204140"}, "兩週與六個月"),
+    ]:
+        result = await h.query(drug, intent="interaction", context={"partner": partner})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert any(warning in w for w in result.warnings)
+    assert lookup("biperiden", partner="rivastigmine")["resolution"] == "unknown"
+    assert lookup("montelukast sodium", partner="adenosine")["resolution"] == "unknown"

@@ -1105,3 +1105,35 @@ python scripts/atc3_product_evidence.py timeout-ledger "$c/s26retry-fail.jsonl" 
 python scripts/atc3_product_evidence.py retry-plan --batch s26b
 python scripts/atc3_product_evidence.py lookup AA10654277
 ```
+
+<a id="s27b"></a>
+
+## s27b 重播試驗組、激發終點及時間差異
+
+2027-01-01。[固定分母](architecture/atc3/progress-114-s27b.json)由 224 增至 230/459（50.1%），距 414 席差 184 席。欄位一致且至少三位夥伴由 148 增至 152 席，按名稱則由 205 增至 211/436。另列高風險清單 10/10。[新增 15 對及 15 篇](architecture/audits/ddi-20270101-s27b.json)，合計 975 對、876 篇。舊 960 對中的 953 對研究連結仍在。[8 項終點缺口與 36 項訊號](architecture/audits/ddi-20270101-actions-s27b.json)保留。以成分為單位計數，尚未確認台灣品項的劑量、途徑和版本適用性。
+
+| 席次與人體研究 | 可追溯的結果與停止條件 |
+|---|---|
+| R03D-2 montelukast (sodium) | [14650101](https://pubmed.ncbi.nlm.nih.gov/14650101/) 明載口服鈉鹽。20 名氣喘患者開放試驗，六週後腺苷單磷酸激發 PC20 未變。運動耐受度及呼氣 NO 改善不能代替該終點。[10979060](https://pubmed.ncbi.nlm.nih.gov/10979060/) 的 loratadine 加藥結果仍不計。 |
+| N04A-2 biperiden | [citalopram](https://pubmed.ncbi.nlm.nih.gov/25466702/) 未逆轉記憶障礙。[remoxipride](https://pubmed.ncbi.nlm.nih.gov/7870930/) 相互血中濃度未變，作者總結單劑無交互作用，仍保留泌乳素 AUC 小幅上升（P=0.04）。[bromocriptine](https://pubmed.ncbi.nlm.nih.gov/2375243/) 合用組五人，另臂 levodopa 濃度單位待查。[rivastigmine](https://pubmed.ncbi.nlm.nih.gov/16041534/) 只有分開用藥組。 |
+| C03B-1 indapamide | [6869204](https://pubmed.ncbi.nlm.nih.gov/6869204/) 同一升壓目標所需 phenylephrine 由 5.03 增至 10.72 μg/kg，angiotensin II 由 16.7 增至 31.7 ng/kg，代表敏感度降低。[3341390](https://pubmed.ncbi.nlm.nih.gov/3341390/) 區分外源 norepinephrine 升壓反應與內源濃度。 |
+| G03C-2 estrogen conjugated | acetylcholine 激發分[男性冠脈](https://pubmed.ncbi.nlm.nih.gov/9352971/)與[停經後女性前臂](https://pubmed.ncbi.nlm.nih.gov/9335408/)血流，不能與[口服雌激素後的腺苷輸注](https://pubmed.ncbi.nlm.nih.gov/11579354/)併算。 |
+| G03G-1 clomiphene citrate | [2209876](https://pubmed.ncbi.nlm.nih.gov/2209876/) 在反覆出現子宮頸黏液不良者比較口服微粒化 estradiol、結合型雌激素和安慰劑。12 人共 36 週期，三組總體 P=0.96，未報成對檢定。按各組相對安慰劑的實測評分記錄，無法確立等效。[1730327](https://pubmed.ncbi.nlm.nih.gov/1730327/) 觀察 ethinyl estradiol 逆轉內膜增長減少，不推論妊娠。 |
+| G03H-1 cyproterone acetate | [合成 TRH](https://pubmed.ncbi.nlm.nih.gov/6233752/) 治療前後只有五人可比較。[dexamethasone](https://pubmed.ncbi.nlm.nih.gov/2421511/) 抑制試驗與基礎皮質醇分開。insulin 低血糖刺激的 ACTH 反應[兩週相近](https://pubmed.ncbi.nlm.nih.gov/204140/)，[第六個月起增強](https://pubmed.ncbi.nlm.nih.gov/2998129/)，未指明胰島素製劑。 |
+
+以 `query_pharmacy` 查 `{"intent":"interaction","query":"montelukast sodium","context":{"partner":"adenosine monophosphate"}}`。換成 adenosine 即停止。查 biperiden 和 rivastigmine 也回傳未知。陰性結果及未命中都不能證明安全。
+
+[收件檢查](architecture/atc3/s27-intake.json)隔離 s27-zinc-pk 的片語警告，保留替換紀錄。[有效檢索](architecture/atc3/s27-receipts.json)共 46 組，6 次零命中，220 筆共 215 個 PMID。指定 `--through` 和 `--study-details` 可在收件時檢視七篇已讀研究各組的設計、關係、終點、方向及可用的段落位置。摘要雜湊有異仍須回讀，舊組別不代表同篇其他組已審過。[跨批清單](architecture/atc3/sweep-114-s27b.json)彙整 12,575 個 PMID，224 個版本差異另列，502 個候選待讀。
+
+[十二個差一位夥伴的成分](architecture/atc3/last-partner-s27b.json)有十一個仍待追查。[31243774](https://pubmed.ncbi.nlm.nih.gov/31243774/) 及 [30809820](https://pubmed.ncbi.nlm.nih.gov/30809820/) 來函未取得正文，追 PMC6710514、PMC6475677 和完整併用時序。[26839321](https://pubmed.ncbi.nlm.nih.gov/26839321/) 報告嗜睡評分增幅降低 60%，按 1.82 與 3.57 直接換算約 49%。全文工具未取得正文，須核對分母、調整模型及勘誤，未列入圖譜。
+
+[新增六席逾時](architecture/atc3/insert-retry-s27b.json)，R03D-2 使用新觀測，保留 s25b 候選紀錄。[產品審查](architecture/atc3/product-114-s27b-review.json)更新 G03C-1 口服途徑。累計 30 席 32 網址待重試，200 份仿單收件、258 項對照、25 項來源差異，另有 33 項暫停。38 席至少三項對照，排除差異後 32 席。
+
+前兩項重播需本機原始收件及未占用的輸出路徑。最後一項直接讀取已提交資料。
+
+```sh
+c=.cache/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/replay27.json" "$c/s27plan.json" "$c/s27more.json" "$c/s27last.json" --through 20270101-s26b --study-details --replace s27-zinc-pk s27-zinc-pk2
+python scripts/atc3_product_evidence.py timeout-ledger "$c/s27retry-fail.jsonl" "$c/retry27.json" --batch s27b
+python scripts/atc3_product_evidence.py lookup BC22778100
+```

@@ -194,6 +194,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s24", ("s24", "s24b"), 29, 10),
         ("s25", ("s25", "s25b"), 41, 14),
         ("s26", ("s26", "s26b"), 47, 10),
+        ("s27", ("s27", "s27b"), 46, 15),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1103,4 +1104,42 @@ def test_s26_replays_with_distinct_ingredients_and_repeated_routes():
         "furosemide",
         "salbutamol",
         "nedocromil sodium",
+    }
+
+
+def test_s27_review_details_separate_add_on_and_direct_challenge():
+    report = READ(ROOT / "s27-intake.json")
+    receipts = READ(ROOT / "s27-receipts.json")
+    prior = report["prior_studies"]
+    matches = prior["matches"]
+    assert prior["through"] == "20270101-s26b" and len(matches) == 7
+    assert report["ready"] == {k: r["sha256"] for k, r in receipts.items()}
+    issue = report["excluded"]["s27-zinc-pk"]
+    assert issue["reason"] == "query_warning" and issue["replacement"] == "s27-zinc-pk2"
+    assert issue["id"] not in receipts and issue["replacement"] in receipts
+    assert sum(not r["pmids"] for r in receipts.values()) == 6
+    assert len(matches["11371412"]["arms"]) == 2
+    assert (
+        matches["10979060"]["arms"][0]["findings"][0]["design"] == "randomized_add_on"
+    )
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        replay, plan = cli["intake"](
+            [*receipts.values(), issue],
+            Path(cache) / "hits",
+            [(issue["id"], issue["replacement"])],
+            through=prior["through"],
+            study_details=True,
+        )
+        assert replay == report
+        assert M["capture"](plan, Path(cache)) == receipts
+    patch = READ(ROOT / "progress-114-s27b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 255, "at_least_3": 230}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 152
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 211
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    assert patch["evidence"]["MONTELUKAST (SODIUM)"]["after"] == {
+        "adenosine monophosphate": ["14650101"],
+        "mannitol": ["11371412"],
+        "methacholine chloride": ["15776131"],
     }

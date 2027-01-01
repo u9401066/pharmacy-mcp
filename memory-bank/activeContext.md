@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20270101-s26b，證據 2027.1.1.4。接續 .cache/atc3/s26bresult.json、s26baudit.json 與產品前版 s26b。224/459，差 190 席。先執行 ddi_update.py intake --through 20270101-s26b，從 12 個只差一位夥伴的成分及 15 個差兩位的成分追原始人體研究。PMID 26360835 僅細胞研究，續查 cimetidine 原始比較及 Singulair 試驗使用鹽型。24 席共 26 個網址待重試。用 atc3_inserts.links 拆開同證多檔，單檔讀 source，多檔讀 receipts，僅所有網址都有獨立零位元組逾時時才收整組。保留未明途徑及既有爭議。詳見[交班與重播](../docs/atc3.md#s26b)。
+最新圖譜 20270101-s27b，證據 2027.1.1.5。由 .cache/atc3/s27bresult.json、s27baudit.json 和產品 s27b 接續。230/459，距 414 差 184 席。下一輪 intake --through 20270101-s27b --study-details，區分同篇多臂及加藥研究。十二個只差一位夥伴的名稱中，只有 montelukast (sodium) 新增 AMP 直接激發。先追其餘十一個名稱、PMC6710514 與 PMC6475677 來函及 PMID 26839321 量表差異。30 席 32 個網址待重試，沿用 atc3_inserts.links 拆檔。不要把刺激試驗視為特定製劑臨床建議。詳見[交班與重播](../docs/atc3.md#s27b)。
+
+前期圖譜 20270101-s26b，證據 2027.1.1.4。接續 .cache/atc3/s26bresult.json、s26baudit.json 與產品前版 s26b。224/459，差 190 席。先執行 ddi_update.py intake --through 20270101-s26b，從 12 個只差一位夥伴的成分及 15 個差兩位的成分追原始人體研究。PMID 26360835 僅細胞研究，續查 cimetidine 原始比較及 Singulair 試驗使用鹽型。24 席共 26 個網址待重試。用 atc3_inserts.links 拆開同證多檔，單檔讀 source，多檔讀 receipts，僅所有網址都有獨立零位元組逾時時才收整組。保留未明途徑及既有爭議。詳見[交班與重播](../docs/atc3.md#s26b)。
 
 前期圖譜 20270101-s25b，證據 2027.1.1.3。下輪以 .cache/atc3/s25bresult.json、s25baudit.json 和產品前版 s25b 為準。218/459，距目標差 196 席。先用 ddi_update.py intake --through 20270101-s25b 核對 PMID，別重收 7094972 的 D-thyroxine 異名。十二個差一位夥伴的名稱包括 montelukast (sodium)，loratadine 為加藥試驗。用 [timeout-ledger](../docs/atc3.md#s25b) 產生新逾時檔，人工固定雜湊後重播。十八席待重試。追 PMC9302254 表二和 PMID 30156361 原始分母。保留鹽型和跨途徑停止條件。
 

@@ -5,11 +5,11 @@ Updated: 2027-01-01
 ## ATC 第三級交互作用調查
 
 [健保申報量](docs/atc3.md)已凍結 188 類及 459 席。先核實身分與具體研究，另追高風險成分。每席調查三個夥伴，至少 90% 有三組直接證據為目標，持續保留未知及反例。
-[固定分母重播](docs/atc3.md)已涵蓋全名單檢索。二輪零命中已逐項追查。下一步釐清 25 項品項警示、19 類排名差異，擴充直接研究並按途徑審核。224 席和額外 10 個高風險成分有至少三個研究夥伴，距 414 席還差 190 席。224 席共 200 份仿單收件，另有二十四席[逾時待重試](docs/architecture/atc3/insert-retry-s26b.json)，38 席有至少三項對照，排除來源差異後 32 席。續查 25 項來源差異、15 份無文字及 5 份未能從文字核實證號的 PDF 與各品項核准版次。另有 33 項仿單命中暫停，其中 23 項研究未解、2 項找不到對應原藥試驗、2 項註銷、3 項途徑不符、1 項製劑未核實、1 項版本待查、1 項僅列於複方註腳。九筆品名差異有六筆確認為標點或商標顯示差異，三筆仍待釐清。
+[固定分母重播](docs/atc3.md)已涵蓋全名單檢索。二輪零命中已逐項追查。下一步釐清 25 項品項警示、19 類排名差異，擴充直接研究並按途徑審核。230 席和額外 10 個高風險成分有至少三個研究夥伴，距 414 席還差 184 席。230 席共 200 份仿單收件，另有三十席[逾時待重試](docs/architecture/atc3/insert-retry-s27b.json)，38 席有至少三項對照，排除來源差異後 32 席。續查 25 項來源差異、15 份無文字及 5 份未能從文字核實證號的 PDF 與各品項核准版次。另有 33 項仿單命中暫停，其中 23 項研究未解、2 項找不到對應原藥試驗、2 項註銷、3 項途徑不符、1 項製劑未核實、1 項版本待查、1 項僅列於複方註腳。九筆品名差異有六筆確認為標點或商標顯示差異，三筆仍待釐清。
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
-[閱讀清單](docs/architecture/atc3/triage-114-s26b.json)按 231 個名稱列出未滿三個直接夥伴的 235 席，41 席有待核讀的摘要，6 席須先取摘要，171 席須擴充名稱與夥伴，17 席須追其他來源。先做[檢索收件檢查](docs/atc3.md#s24b)，隔離警告與不完整頁，辨識已收研究的爭議配對，再重播固定分母差異。以[跨批去重清單](docs/architecture/atc3/sweep-114-s26b.json)優先查十二個僅差一組的成分，包含 montelukast sodium、 neomycin sulfate、atomoxetine hydrochloride、cefixime 與 trazodone hydrochloride。另查眼用 atropine、口服 minoxidil 與 guanethidine、cefixime 觀察組原表。延伸逐篇途徑核對，先核實[名稱稽核](docs/architecture/atc3/name-audit-114.json)中原欄位一致但文字不同的 44 席，分開酯、鹽、含量與製劑，不更改凍結排名。
+[閱讀清單](docs/architecture/atc3/triage-114-s27b.json)按 225 個名稱列出未滿三個直接夥伴的 229 席，38 席有待核讀的摘要，8 席須先取摘要，166 席須擴充名稱與夥伴，17 席須追其他來源。先做[檢索收件檢查](docs/atc3.md#s27b)，隔離警告與不完整頁，辨識已收研究的爭議配對，再重播固定分母差異。以[跨批去重清單](docs/architecture/atc3/sweep-114-s27b.json)優先查十一個僅差一組的成分，包含 neomycin sulfate、atomoxetine hydrochloride、cefixime 與 trazodone hydrochloride。另查眼用 atropine、口服 minoxidil 與 guanethidine、cefixime 觀察組原表。延伸逐篇途徑核對，先核實[名稱稽核](docs/architecture/atc3/name-audit-114.json)中原欄位一致但文字不同的 44 席，分開酯、鹽、含量與製劑，不更改凍結排名。
 
 ## 1.1 研究交班
 

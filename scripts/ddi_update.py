@@ -359,7 +359,7 @@ def page_issue(page: dict) -> str | None:
     return None
 
 
-def prior_studies(reports: dict) -> dict:
+def prior_studies(reports: dict, *, study_details: bool = False) -> dict:
     """Index every reviewed arm, including evidence withheld from coverage."""
     by_pmid = {}
     for claim in reports["claims"]:
@@ -368,13 +368,32 @@ def prior_studies(reports: dict) -> dict:
         for study in claim.get("studies", []):
             pid = study["pmid"]
             arms = by_pmid.setdefault(pid, {})
-            arms.setdefault(pair, set()).update(signals)
+            arm = arms.setdefault(pair, {"signals": set(), "findings": []})
+            arm["signals"].update(signals)
+            if study_details:
+                arm["findings"].append(
+                    {
+                        key: study[key]
+                        for key in (
+                            "design",
+                            "relation",
+                            "endpoint",
+                            "direction",
+                            "locator",
+                        )
+                        if key in study
+                    }
+                )
     return {
         pid: {
             "abstract_sha256": reports["research"][pid].get("abstract_sha256"),
             "arms": [
-                {"pair": list(pair), "signals": sorted(signals)}
-                for pair, signals in sorted(pairs.items())
+                {
+                    "pair": list(pair),
+                    "signals": sorted(arm["signals"]),
+                    **({"findings": arm["findings"]} if study_details else {}),
+                }
+                for pair, arm in sorted(pairs.items())
             ],
         }
         for pid, pairs in by_pmid.items()
@@ -387,15 +406,18 @@ def intake(
     replacements: list[tuple[str, str]],
     *,
     through: str | None = None,
+    study_details: bool = False,
 ) -> tuple[dict, list[dict]]:
     """Partition search captures before review. Never repair a query silently."""
+    if study_details and not through:
+        raise ValueError("Study details require a frozen --through batch")
     index = {}
     matches = {}
     if through is not None:
         from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
         graph = load_graph(through)
-        index = prior_studies(graph.reports)
+        index = prior_studies(graph.reports, study_details=study_details)
     ready = {}
     excluded = {}
     plan = []
@@ -812,6 +834,11 @@ def main() -> None:
     intake_parser.add_argument(
         "--through", help="Flag known PMID arms and signals at this frozen graph batch"
     )
+    intake_parser.add_argument(
+        "--study-details",
+        action="store_true",
+        help="Include study designs and endpoints for each known arm (requires --through)",
+    )
     intake_parser.add_argument("cache", type=Path)
     intake_parser.add_argument("output", type=Path)
     intake_parser.add_argument("plans", nargs="+", type=Path)
@@ -852,7 +879,15 @@ def main() -> None:
         write(args.output, plan(args.scope, args.since, args.limit, args.add_pairs))
     elif args.command == "intake":
         rows = [row for path in args.plans for row in json.loads(path.read_bytes())]
-        report, accepted = intake(rows, args.cache, args.replace, through=args.through)
+        if args.study_details and not args.through:
+            parser.error("--study-details requires --through")
+        report, accepted = intake(
+            rows,
+            args.cache,
+            args.replace,
+            through=args.through,
+            study_details=args.study_details,
+        )
         if args.ready and (
             args.ready.exists() or args.ready.resolve() == args.output.resolve()
         ):

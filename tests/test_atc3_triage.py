@@ -565,3 +565,23 @@ def test_bucketed_matcher_keeps_exact_names_and_punctuation():
     assert pattern.findall(
         "montelukast (sodium), adenosine monophosphate. mometasone furoate-like xadenosine"
     ) == ["montelukast (sodium)", "adenosine monophosphate"]
+
+
+def test_s27_last_partner_needs_the_direct_amp_challenge():
+    patch = ROOT / "progress-114-s27b.json"
+    notes = M["read"](ROOT / "last-partner-s27b.json")
+    left = M["last_partner"](
+        ROOT / "progress-114-s26b.json", patch, ROOT / "s27-receipts.json", notes
+    )
+    assert len(left) == 11 and left.keys() == notes["records"].keys() - {
+        "MONTELUKAST (SODIUM)"
+    }
+    queue = M["read"](ROOT / "triage-114-s27b.json")
+    assert (queue["seats"], queue["names"]) == (229, 225)
+    assert "MONTELUKAST (SODIUM)" not in queue["records"]
+    sweep = M["read"](ROOT / "sweep-114-s27b.json")
+    assert sweep["counts"]["candidate_pmids"] == 502
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

@@ -1,0 +1,216 @@
+{
+  "patch_sha256": "8a5a202c8da2a5f88c96fc371ccba0fcf0dc19d1837163d038a49a9bf5641d5f",
+  "snapshot": "978082d12b98e14c423d9d2250c2c4f9a931b2c8950ccdf5411707543be23624",
+  "records": {
+    "A01A-2": {
+      "name": "DEXAMETHASONE",
+      "code": "AC42271421",
+      "ingredient": "DEXAMETHASONE 1 MG/GM",
+      "form": "口內膏",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第042271號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042271號",
+          "sha256": "a57c8f4c89fdd4beef49970e445ea58dde4dc013699cd7752cae71d8bf4472d8",
+          "observed": "2026-12-31T15:39:27.134726+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC042271%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "66e364979b3272212645c7a1fb4d14db423f3eb5f1d348e70122da7b90a1cc7d",
+            "3": "6fad4d5682c60c5dea1add5c75bd15abef21b2bff83ea20d8818809340d7e362",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "C03B-1": {
+      "name": "INDAPAMIDE",
+      "code": "BC223871G0",
+      "ingredient": "INDAPAMIDE 1.5 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022387號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "C03B-1",
+        "code": "BC223871G0",
+        "permit": "衛署藥輸字第022387號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022387號",
+        "observed": "2027-01-01T01:17:42.559290+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "9311563740f67b7d4f100e96d0ccead43e93d9cc6da881cc92c5996a7a434ee2"
+      }
+    },
+    "G03C-1": {
+      "name": "ESTRADIOL",
+      "code": "AC39822100",
+      "ingredient": "ESTRADIOL VALERATE 2 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第039822號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039822號",
+          "sha256": "c652ce53ca6f3f586615497e66116653d79d6806f9a8481fd5af90cebc178f79",
+          "observed": "2026-12-31T19:39:23.869979+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC039822%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "70f384b16c38b68010b324b1363e67eeaa560bbafb86a1311a73c5d0cc3ce5a7",
+            "3": "da954f5a79b3fe4397b559b30ba5ba26b8ebbbb895f0321a41bef7dd27e72acf",
+            "7": "40e20218d6c106430492f290fccad063966b713923a180f0f688a1bef3eadb87",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G03C-2": {
+      "name": "ESTROGEN CONJUGATED",
+      "code": "AC39304100",
+      "ingredient": "ESTROGEN CONJUGATED .62 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第039304號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03C-2",
+        "code": "AC39304100",
+        "permit": "衛署藥製字第039304號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039304號",
+        "observed": "2027-01-01T01:18:14.584218+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "9bf630212ec39f08ae335cffbac76e5dd8d0007064ed9c2358d46050b8df60b4"
+      }
+    },
+    "G03G-1": {
+      "name": "CLOMIPHENE CITRATE",
+      "code": "AC27338100",
+      "ingredient": "CLOMIPHENE CITRATE 50 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第027338號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03G-1",
+        "code": "AC27338100",
+        "permit": "衛署藥製字第027338號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027338號",
+        "observed": "2027-01-01T01:18:46.604229+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "973cfc0aaff52e4cb6a2a30234eb1f34138a45d2eadefcdc45b1c18941d2b231"
+      }
+    },
+    "G03H-1": {
+      "name": "CYPROTERONE ACETATE",
+      "code": "BC12554100",
+      "ingredient": "CYPROTERONE ACETATE 50 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第012554號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03H-1",
+        "code": "BC12554100",
+        "permit": "衛署藥輸字第012554號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第012554號",
+        "observed": "2027-01-01T01:19:18.635072+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "33eb9e78c8d2050e76c7a05852b4e9c90b97c3b9b6260d1f3a8a09bad4968d70"
+      }
+    },
+    "H02A-2": {
+      "name": "DEXAMETHASONE",
+      "code": "AC10168100",
+      "ingredient": "DEXAMETHASONE .75 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第010168號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第010168號",
+          "sha256": "169a7921d35d3ba84564c71bbe88c5a5b116d9b627361f0a60ca25d3b6f5ee47",
+          "observed": "2026-12-31T15:39:39.085663+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC010168%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "11126724c5720813a0855cab3d4210b8d470bf28aa0923b9edb6ef929c7fa01c",
+            "3": "3187e9123a5c3ae39214330ab9574e7821cc294b190fe8e799dfb0e9e76b98b3",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93",
+            "11": "108b8b38167fcc8459e27ec084d80931eee9567b2102b2fb615bf4105384f9ee"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "N04A-2": {
+      "name": "BIPERIDEN",
+      "code": "AC470441G0",
+      "ingredient": "BIPERIDEN HCL 2 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047044號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "N04A-2",
+        "code": "AC470441G0",
+        "permit": "衛署藥製字第047044號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047044號",
+        "observed": "2027-01-01T01:19:50.662156+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "5b8eff5c0479d13685cc4fba355d6cc03a2367b1c7a7bf2fec0f295ca6b1a23b"
+      }
+    },
+    "R03D-2": {
+      "name": "MONTELUKAST (SODIUM)",
+      "code": "BC22778100",
+      "ingredient": "MONTELUKAST (SODIUM) 10 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥輸字第022778號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "R03D-2",
+        "code": "BC22778100",
+        "permit": "衛署藥輸字第022778號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022778號",
+        "observed": "2027-01-01T01:19:13.197253+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "2ac5d97adeb79a17737f8dcd05d3c610af17a2bac7de62cd0872b360ed84c623"
+      }
+    }
+  }
+}

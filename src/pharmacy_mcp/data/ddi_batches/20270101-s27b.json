@@ -1,0 +1,319 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s27b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s27-estrogen-pressor": {
+      "query": "(\"conjugated estrogens\"[tiab] OR \"conjugated estrogen\"[tiab] OR \"conjugated oestrogens\"[tiab]) AND (pressor response[tiab] OR vasoconstriction[tiab] OR vasodilation[tiab] OR coronary flow[tiab]) AND (acetylcholine[tiab] OR adenosine[tiab] OR nitroglycerin[tiab] OR bradykinin[tiab] OR angiotensin[tiab] OR methacholine[tiab] OR serotonin[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "11738288",
+        "9352971",
+        "9335408",
+        "11579354"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s27-cyproterone-stim": {
+      "query": "\"cyproterone acetate\"[tiab] AND (stimulated[tiab] OR stimulation test[tiab] OR challenge[tiab] OR induced[tiab]) AND (metoclopramide[tiab] OR bromocriptine[tiab] OR tetracosactide[tiab] OR cosyntropin[tiab] OR insulin[tiab] OR dexamethasone[tiab] OR naloxone[tiab]) AND (cortisol[tiab] OR prolactin[tiab] OR gonadotropins[tiab] OR growth hormone[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "16893644",
+        "2421511",
+        "228907",
+        "6288518",
+        "12396561",
+        "204140",
+        "2998129",
+        "6299625",
+        "6227191",
+        "7193368"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9335408": {
+      "pmid": "9335408",
+      "title": "Short-term estrogen augments both nitric oxide-mediated and non-nitric oxide-mediated endothelium-dependent forearm vasodilation in postmenopausal women.",
+      "year": "1997",
+      "doi": "10.1097/00005344-199710000-00012",
+      "abstract_sha256": "5213e12f2a081315f9d1febefaa16de91f3b11a5d6fb4e7dff966dc254c3dedb"
+    },
+    "204140": {
+      "pmid": "204140",
+      "title": "The effect of cyproterone acetate on the pituitary-adrenal axis in hirsute women.",
+      "year": "1978",
+      "doi": "10.1530/acta.0.0870352",
+      "abstract_sha256": "d2b2648d0526c3ac95ba40ecaaab12f76906d6595b3ee88dedbc5ed5c78cc738"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "estrogen conjugated",
+        "acetylcholine"
+      ],
+      "searches": [
+        "s27-estrogen-pressor"
+      ],
+      "findings": [
+        {
+          "pmid": "9335408",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "forearm vasodilation with acetylcholine before and after intravenous conjugated estrogen",
+          "direction": "increased",
+          "observation": "12 名停經後女性，靜脈注射 conjugated estrogen 後前臂 acetylcholine 舒張反應增強。其後動脈內加入一氧化氮合成抑制劑 L-NMMA，增強效果幾乎消失。另有 substance P 測試。限前臂血流，不能取代男性冠脈試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "age_mean": 64.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "cyproterone acetate",
+        "insulin"
+      ],
+      "searches": [
+        "s27-cyproterone-stim"
+      ],
+      "findings": [
+        {
+          "pmid": "204140",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "ACTH and cortisol responses to insulin-induced hypoglycemia after two weeks",
+          "direction": "no_significant_change",
+          "observation": "10 名特發性多毛症女性使用 cyproterone acetate 50 mg 每日兩次兩週，insulin 所致低血糖的 ACTH 與皮質醇反應與治療前相近。另四名較長治療者只述基礎濃度，不能取代長期刺激反應。",
+          "pathways": [],
+          "measurements": {
+            "short_term_n": 10.0,
+            "weeks": 2.0,
+            "mg_per_dose": 50.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "adenosine monophosphate",
+        "montelukast (sodium)"
+      ],
+      "pmid": "14650101",
+      "endpoint": "adenosine-5-monophosphate provocation PC20 before and after six weeks",
+      "locator": "abstract",
+      "source_sha256": "0899a1aa097050564a26fefc13ff9a705522b75a5f570854a8a9a5898ede22d0",
+      "index_drug": "adenosine monophosphate",
+      "measured_entity": "physiologic_response",
+      "population": "20 名未用類固醇的輕中度氣喘患者",
+      "limits": "開放前後比較。PC20 未變，不能以運動或呼氣 NO 改善替代。"
+    },
+    {
+      "pair": [
+        "biperiden",
+        "citalopram"
+      ],
+      "pmid": "25466702",
+      "endpoint": "reversal of biperiden-induced episodic memory impairment",
+      "locator": "abstract",
+      "source_sha256": "c2cb210c5a79fab9ad86f549d09f919e3004b4bae6ba360196f4eb96747586b0",
+      "index_drug": "biperiden",
+      "measured_entity": "physiologic_response",
+      "population": "16 名志願者",
+      "limits": "短期記憶損害模型，不等於長期療效或安全。"
+    },
+    {
+      "pair": [
+        "biperiden",
+        "remoxipride"
+      ],
+      "pmid": "7870930",
+      "endpoint": "parent plasma concentrations, remoxipride renal clearance and prolactin response",
+      "locator": "abstract",
+      "source_sha256": "43db17b6faae4f8c829f451ba36a9b0fbc55d10ab54e91ddff0920bc9701225b",
+      "index_drug": "remoxipride",
+      "measured_entity": "parent",
+      "population": "12 名健康男性",
+      "limits": "泌乳素 AUC 小幅上升與作者整體結論分開，無藥動數值。"
+    },
+    {
+      "pair": [
+        "biperiden",
+        "bromocriptine"
+      ],
+      "pmid": "2375243",
+      "endpoint": "bromocriptine plasma profile over four hours in the biperiden arm",
+      "locator": "abstract",
+      "source_sha256": "f2c208572a66775085d5649f50873bcf03af9954193534e0921be4a19adb62be",
+      "index_drug": "bromocriptine",
+      "measured_entity": "parent",
+      "population": "巴金森病患者，biperiden 臂五人",
+      "limits": "僅四小時觀察。其他試驗臂的數值、單位及背景不可移用。"
+    },
+    {
+      "pair": [
+        "indapamide",
+        "phenylephrine"
+      ],
+      "pmid": "6869204",
+      "endpoint": "dose of phenylephrine in micrograms per kg required for a fixed pressor response",
+      "locator": "abstract",
+      "source_sha256": "f63a81f185e7404f9418708ae61333b850590cbf04f06d87d8bdc8b7eae0e45e",
+      "index_drug": "phenylephrine",
+      "measured_entity": "physiologic_response",
+      "population": "六名健康男性",
+      "limits": "固定飲食。達標劑量增加表示升壓反應降低，兩種探針分開且單位不同。"
+    },
+    {
+      "pair": [
+        "angiotensin ii",
+        "indapamide"
+      ],
+      "pmid": "6869204",
+      "endpoint": "dose of angiotensin ii in nanograms per kg required for a fixed pressor response",
+      "locator": "abstract",
+      "source_sha256": "f63a81f185e7404f9418708ae61333b850590cbf04f06d87d8bdc8b7eae0e45e",
+      "index_drug": "angiotensin ii",
+      "measured_entity": "physiologic_response",
+      "population": "六名健康男性",
+      "limits": "固定飲食。達標劑量增加表示升壓反應降低，兩種探針分開且單位不同。"
+    },
+    {
+      "pair": [
+        "indapamide",
+        "norepinephrine"
+      ],
+      "pmid": "3341390",
+      "endpoint": "pressor responsiveness to exogenous norepinephrine",
+      "locator": "abstract",
+      "source_sha256": "8ed3ed4220cac93ca6959af63a980adf188cdbfebacfb019363e85a709078d73",
+      "index_drug": "norepinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "15 名高血壓患者，其中五人腎功能下降",
+      "limits": "外源升壓試驗，不能以內源濃度解讀或套用特定鹽型。"
+    },
+    {
+      "pair": [
+        "acetylcholine",
+        "estrogen conjugated"
+      ],
+      "pmid": "9352971",
+      "endpoint": "acetylcholine-evoked coronary blood flow after intravenous conjugated estrogens",
+      "locator": "abstract",
+      "source_sha256": "3d96cf07a394c65040e10e4df8b722524014c97e840fe91f38cc696ef1351c68",
+      "index_drug": "acetylcholine",
+      "measured_entity": "physiologic_response",
+      "population": "20 名男性接受冠狀動脈攝影",
+      "limits": "限靜脈給藥十五分鐘後的冠脈反應。"
+    },
+    {
+      "pair": [
+        "adenosine",
+        "estrogen conjugated"
+      ],
+      "pmid": "11579354",
+      "endpoint": "adenosine-induced myocardial perfusion on oral conjugated estrogens",
+      "locator": "abstract",
+      "source_sha256": "84adee6bd0b21a897f8a24286156a472d04e0c481017b5502015230b6a79d8bb",
+      "index_drug": "adenosine",
+      "measured_entity": "physiologic_response",
+      "population": "24 名健康停經後女性",
+      "limits": "口服結合型雌激素，腺苷輸注只測量心肌灌流反應。"
+    },
+    {
+      "pair": [
+        "clomiphene citrate",
+        "estradiol"
+      ],
+      "pmid": "2209876",
+      "endpoint": "cervical mucus score in repeated poor responders on clomiphene citrate with estradiol",
+      "locator": "abstract",
+      "source_sha256": "db60dedfe35eae45d954f0f9d7cf891d0c02520d9ec1a6e50e5e6e11b9c5e6b0",
+      "index_drug": "clomiphene citrate",
+      "measured_entity": "physiologic_response",
+      "population": "12 人共 36 週期",
+      "limits": "子宮頸黏液不良者，三臂整體檢定，分開兩個雌激素組。"
+    },
+    {
+      "pair": [
+        "clomiphene citrate",
+        "estrogen conjugated"
+      ],
+      "pmid": "2209876",
+      "endpoint": "cervical mucus score in repeated poor responders on clomiphene citrate with estrogen conjugated",
+      "locator": "abstract",
+      "source_sha256": "db60dedfe35eae45d954f0f9d7cf891d0c02520d9ec1a6e50e5e6e11b9c5e6b0",
+      "index_drug": "clomiphene citrate",
+      "measured_entity": "physiologic_response",
+      "population": "12 人共 36 週期",
+      "limits": "子宮頸黏液不良者，三臂整體檢定，分開兩個雌激素組。"
+    },
+    {
+      "pair": [
+        "clomiphene citrate",
+        "ethinyl estradiol"
+      ],
+      "pmid": "1730327",
+      "endpoint": "reversal of reduced endometrial and uterine growth during clomiphene citrate treatment",
+      "locator": "abstract",
+      "source_sha256": "071a7fcaa18ff2a7475b5a62d1fb0e38df51adb1081c7665ed59b1712deacce6",
+      "index_drug": "clomiphene citrate",
+      "measured_entity": "physiologic_response",
+      "population": "接受不孕症治療的女性",
+      "limits": "四組比較，未列人數和差值，僅反映內膜及子宮發育。"
+    },
+    {
+      "pair": [
+        "cyproterone acetate",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "6233752",
+      "endpoint": "prolactin response to synthetic TRH in the treated precocious puberty subgroup",
+      "locator": "abstract",
+      "source_sha256": "bd2090d39b2966e281786098cefa50b8ffcddeb0042b0de040795af70f8cb8cc",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "五名可比較治療前後的特發性性早熟患者",
+      "limits": "合成 TRH 刺激，未提供次群檢定。"
+    },
+    {
+      "pair": [
+        "cyproterone acetate",
+        "dexamethasone"
+      ],
+      "pmid": "2421511",
+      "endpoint": "sensitivity to dexamethasone suppression during antiandrogen treatment",
+      "locator": "abstract",
+      "source_sha256": "522253f8be4d82dd0db63d0ae6f4185f992d06c3585bea00816df3c9985dcf41",
+      "index_drug": "dexamethasone",
+      "measured_entity": "physiologic_response",
+      "population": "攝護腺癌患者",
+      "limits": "抑制試驗敏感度與基礎皮質醇分開。"
+    },
+    {
+      "pair": [
+        "cyproterone acetate",
+        "insulin"
+      ],
+      "pmid": "2998129",
+      "endpoint": "ACTH response to insulin-induced hypoglycemia during continuous antiandrogen therapy",
+      "locator": "abstract",
+      "source_sha256": "681246fe309f1026e79767b15083cd9f5280c633bf6281affcd48084cdbe0220",
+      "index_drug": "insulin",
+      "measured_entity": "physiologic_response",
+      "population": "30 名多毛症女性",
+      "limits": "低血糖刺激的 ACTH 反應隨時間改變，未指明 insulin 製劑。"
+    }
+  ]
+}
