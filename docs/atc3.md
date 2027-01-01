@@ -2004,3 +2004,18 @@ N06B-2 methylphenidate HCl 原有 [guanfacine](https://pubmed.ncbi.nlm.nih.gov/2
 用 `python scripts/atc3_product_evidence.py study-delta --batch s54b` 列兩個增量，用 `python scripts/atc3_product_evidence.py lookup BC27080100` 重播[品項停止條件](architecture/atc3/product-114-s54b-review.json)。凍結來源僅有 52027080 及雙語品名線索，沒有唯一藥證。三篇口服研究的品項途徑對照均為未知，不套入候選藥證、不列為取檔逾時。
 
 [閱讀差異](architecture/atc3/reading-changes-s54b.json)保留 1,509 項，新增 PMID 40456820 一項待查。[180 席待辦](architecture/atc3/triage-114-s54b.json)中 24 席待讀摘要、5 席待取摘要、134 席擴查名稱與夥伴、17 席追其他來源。
+
+## s54-variants
+
+2027-01-01。從 s54b 的 2,651 組檢索、22,173 個 PMID 重用收件，排除 225 組版本衝突及出版警訊。只對未滿三個夥伴的席次產生檢索詞。限定單一成分及列明的鹽型字尾，分開記錄完整鹽型的拼法變體和未註鹽型的名稱，詞界與已知較長成分優先。[擴查清單](architecture/atc3/s54-variants.json)不修改藥名、分母、舊收件或證據圖譜。
+
+- 32 個名稱，386 個名稱與論文組合，按 PMID 合併成 363 筆核讀任務。同篇跨藥名只需取文一次。19 組為鹽型拼法，367 組只找到未限定名稱。原本沒有候選的 25 席現在有線索。這些線索沒有增加已達標的席次。
+- 先看 10 筆兼有暴露及對照用語的紀錄，另有 5 筆須查試劑角色、70 筆標有製劑風險。這些分類只影響閱讀順序。看[內標例子](https://pubmed.ncbi.nlm.nih.gov/10604827/)及[複方與另一療程比較](https://pubmed.ncbi.nlm.nih.gov/16968576/)時，都不能用字詞共現推定同時給藥。
+- [26706627](https://pubmed.ncbi.nlm.nih.gov/26706627/) 明列 pilocarpine hydrochloride。九名患者依序接受不預處理、口腔濕潤、給予 pilocarpine 後的舌下 fentanyl。追各期數值與順序效應，不能將濕潤與藥物兩組合併。
+
+本機需有指定批次的原始收件。下次更換批號並附加 `--changes-from "$d/s54-variants.json"`，按論文、原名稱、夥伴列出新增、移出與重分類。離開清單不能解讀為交互作用消失。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_variants.py "$d/progress-114-s54b.json" "$d/sweep-114-s54b.json" "$d/s54b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json"
+```
