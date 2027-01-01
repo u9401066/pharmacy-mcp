@@ -1034,6 +1034,39 @@ def trial_sources(
                 "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
                 stop["source_sha256"],
             )
+    if "8440814" in papers:
+        warnings.append(
+            "原研究只寫 zinc，銅平衡相近不能排除排泄途徑的差異，未核鋅鹽與台灣製劑。"
+        )
+    # Wilzin is an independent EU label comparator. Never infer a study formulation.
+    zinc_partners = {
+        other
+        for claim in data["claims"]
+        for study in claim.get("studies", [])
+        if study["pmid"] == "8440814"
+        for other in claim["pair"]
+        if other != "zinc"
+    }
+    zinc_partners.update(
+        other
+        for stop in data.get("label_stops", [])
+        if stop.get("code") == "W000009100"
+        for other in stop["pair"]
+        if other != "zinc (acetate dihydrate)"
+    )
+    if zinc_partners:
+        warnings.append(
+            "歐盟 Wilzin 第 4.5 節未見整體銅平衡顯著變化，不能推定不同製劑合用安全。"
+        )
+        if zinc_partners & {"penicillamine", "trientine"}:
+            warnings.append(
+                "歐盟仿單記載合用螯合劑較單用鋅的糞銅減少、尿銅增加。形成複合物為推測。"
+            )
+        yield (
+            "EMA · Wilzin · EU/1/04/286/002 · §4.5 · FR",
+            "https://www.ema.europa.eu/fr/documents/product-information/wilzin-epar-product-information_fr.pdf",
+            "5f1211bcb7b69783e7f7ef0cede27688f47c98d69b0a8b0af29a1c7d50d2d965",
+        )
     if "23781325" in papers:
         warnings.append(
             "血糖條件未解。高胰島素不等同高血糖，不能把鉗夾輸注率換算為胰島素劑量。"
@@ -1834,6 +1867,7 @@ class DDIEvidenceProvider:
                 "15481",
                 "9029745",
                 "36038585",
+                "8440814",
             }
             & data["research"].keys()
             or data["counts"].get("trial_reviews")

@@ -3992,3 +3992,23 @@ python scripts/atc3_index_terms.py "$d/t50-preflight.json" .cache/atc3/t50-index
 | 葡萄糖酸鋅 150 mg 每日一次 | 9 | 28.1 → 22.0 | 另一指標為基線的 85%（95% CI 54–116），未顯著低於 100%。 |
 
 不可從平均值變小推定各組顯著或臨床療效。兩種鹽都保留[待查訊號](architecture/audits/ddi-20270101-actions-t51b.json)，需調原始統計與勘誤。[跨批重播](architecture/atc3/sweep-114-t51b.json)累計 3,654 次檢索、38,644 篇，228 個版本衝突保留。[固定分母](architecture/atc3/progress-114-t51b.json)維持 314/459，未將未明鹽型或示蹤差異計入代表品項。
+
+## t52b
+
+以 `query_pharmacy` 查 `{"intent":"interaction","query":"zinc","context":{"partner":"trientine"}}`，再把 query 改成 `zinc acetate dihydrate`。兩方向均可查。
+
+| 來源 | 查詢結果與限制 |
+|---|---|
+| [PMID 8440814](https://pubmed.ncbi.nlm.nih.gov/8440814/) | Wilson 病維持期。鋅與 penicillamine 或 trientine 合用的銅平衡和單用鋅相近，作者仍提及可能有交互作用。每日 1 g 維生素 C 未檢出銅平衡交互作用。摘要無分組數值、信賴區間或鋅鹽，三對方向未定。 |
+| [台灣威爾鋅](https://mcp.fda.gov.tw/exportpdf/衛署罕藥製字第000009號) | [W000009100 第 7 節](architecture/atc3/t52-tw.json)列維生素 C 與 trientine，交互作用與安全均未獲證實。查水合物回傳 `regulatory_only`，不帶入原研究。第 5 節提及青黴胺，不把它補進第 7 節。 |
+| [EMA Wilzin 法文仿單](https://www.ema.europa.eu/fr/documents/product-information/wilzin-epar-product-information_fr.pdf) | EU/1/04/286/002 第 4.5 節未見整體銅平衡顯著改變，合用螯合劑的糞銅減少、尿銅增加。形成複合物是推測。不能從整體結果排除分項差異。 |
+
+[收件與缺口](architecture/atc3/t52-sources.json)保留 EMA 英文文件及科學審查報告限流。登記頁與法文第 9 節初許日期相差一天。台灣含量描述 168 mg，成分段同列 84、168 mg。歐盟第 2 節列 167.84 mg 二水合物對應 50 mg 鋅。未核實兩地產品一致或與原研究同批。另用 `python scripts/atc3_product_evidence.py lookup NC06513212`，摘要口服指銅示蹤劑，維生素 C 途徑未明，暫停外推至注射劑。
+
+[三頁收件](architecture/atc3/t52-receipts.json)中一頁限前 100/105。[預檢](architecture/atc3/t52-preflight.json)129 篇有 24 篇重複，22138653、39653981 有撤稿警示。8440814 先前已讀，本輪從三組檢索核對並連回兩地仿單。[差異](architecture/atc3/reading-changes-t52b.json)多 13 筆閱讀工作，[覆蓋](architecture/atc3/progress-114-t52b.json)仍為 314/459。用本機收件執行下列重播。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t51b.json" "$d/t51b-status.json" "$d/t52-receipts.json"
+python scripts/atc3_product_evidence.py study-delta --batch t52b
+```

@@ -1,0 +1,62 @@
+{
+  "scope": "mentions_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "records": {
+    "A16A-2": {
+      "name": "ZINC (ACETATE DIHYDRATE)",
+      "code": "W000009100",
+      "permit": "衛署罕藥製字第000009號",
+      "form": "膠囊劑",
+      "identity": "review",
+      "record_modified": [
+        "2024/12/26"
+      ],
+      "terms": [
+        "trientine",
+        "維生素c",
+        "青黴胺",
+        "penicillamine"
+      ],
+      "source": {
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E7%BD%95%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC000009%E8%99%9F?export=opendata",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥製字第000009號",
+        "sha256": "4787d62f8db20c4a8edb1d80e8f839d81a31b39a92d640669463ff87b0421de2",
+        "observed": "2027-01-01T09:02:35.569141+00:00",
+        "scope": "html_section_7"
+      },
+      "sections": {
+        "5": {
+          "heading": "警語及注意事項",
+          "sha256": "bf64fb00ac06076f57c20226e769c38bc42d84246fc61441386720ae9d988885",
+          "mentions": [
+            "trientine",
+            "青黴胺"
+          ]
+        },
+        "7": {
+          "heading": "交互作用",
+          "sha256": "fd64a3bef814aaf21ee8b577c0465ef9087887c52c182f934b04178372eecc12",
+          "mentions": [
+            "trientine",
+            "維生素c"
+          ]
+        },
+        "8": {
+          "heading": "副作用/不良反應",
+          "sha256": "67f823ff04e44170a5cf4940e39d49955c8d74d31cebccf569c9bccea87de2b8",
+          "mentions": []
+        },
+        "11": {
+          "heading": "藥物動力學特性",
+          "sha256": "b6dd78c7c98d5bc9d006df7915683094f85030db6758507c58d75312c77328aa",
+          "mentions": []
+        }
+      },
+      "additional_mentions": [
+        "青黴胺"
+      ]
+    }
+  }
+}

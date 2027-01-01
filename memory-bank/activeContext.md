@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t52b
+
+[現行基線](../docs/atc3.md#t52b)。以 t52b sweep、progress、triage、product、status、t52baudit 續跑。新增 13 筆閱讀工作，未核鋅鹽。t52-wz-1 只收前 100/105。追 8440814 原表、維生素 C 途徑、W000009100 及 EU/1/04/286/002 版本。9029745 的全文欄位只有存取提示，376211、4772727 仍缺全文。
+
 ## 2027-01-01 t51b
 
 [新圖譜與差異](../docs/atc3.md#t51b)。基線 t51b sweep、progress、triage、product、status、t51baudit 已含 t50-receipts。下一步核 A16A-2 威爾鋅膠囊、EMA Wilzin 和 8440814，勿由一般鋅或不同產品轉給台灣二水合物。追原刊 9029745 的鹽型。

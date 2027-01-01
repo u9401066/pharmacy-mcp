@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t51b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t52b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1363 and result["counts"] == {"endpoint": 9, "signal": 84}
+    assert result["pairs"] == 1366 and result["counts"] == {"endpoint": 9, "signal": 84}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5603,3 +5603,73 @@ async def test_t51_distinct_tracer_arms_both_hold_reporting_discrepancies(
     assert (
         "36038585" not in lookup("zinc (acetate dihydrate)", partner=tracer)["research"]
     )
+
+
+@pytest.mark.asyncio
+async def test_t52_hydrate_labels_never_inherit_unqualified_zinc_evidence():
+    h = PharmacyHarness()
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    refs = json.loads((d / "t52-sources.json").read_bytes())
+    for n, digest in refs["inputs"].items():
+        assert hashlib.sha256((d / n).read_bytes()).hexdigest() == digest
+    eu = refs["authority"]["fr"]
+    tw = json.loads((d / "t52-tw.json").read_bytes())["records"]["A16A-2"]
+    assert tw["sections"]["7"]["mentions"] == ["trientine", "維生素c"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            hashlib.sha256((cache / eu["file"]).read_bytes()).hexdigest()
+            == eu["sha256"]
+        )
+        screen = runpy.run_path(str(SCRIPT.with_name("atc3_warning_sections.py")))[
+            "screen"
+        ]
+        assert (
+            screen(cache / "s59labels", {"A16A-2": tw["terms"]})["records"]["A16A-2"]
+            == tw
+        )
+        for pid, receipt in refs["access"].items():
+            response = cache / "review" / receipt["file"]
+            assert (
+                hashlib.sha256(response.read_bytes()).hexdigest() == receipt["sha256"]
+            )
+            data = json.loads(response.read_bytes())
+            assert data["identifiers"]["pmid"] == pid
+            assert (
+                not data["content"]
+                or data["content"] == "Not available for public API users."
+            )
+    for z in ("zinc (acetate dihydrate)", "zinc acetate dihydrate"):
+        for drug in ("ascorbic acid", "trientine"):
+            for left, right in ((z, drug), (drug, z)):
+                r = await h.query(
+                    left, intent="interaction", context={"partner": right}
+                )
+                page = r.data["provider_results"]["ddi-evidence"]
+                (stop,) = page["label_stops"]
+                assert (
+                    stop["status"] == "insufficient_evidence"
+                    and not stop["clinical_transfer"]
+                )
+                assert stop["section_sha256"]["7"] == tw["sections"]["7"]["sha256"]
+                assert r.status == "partial" and page["resolution"] == "regulatory_only"
+                assert not page["research"] and not page["claims"]
+                assert {tw["source"]["sha256"], eu["sha256"]} <= {
+                    s.version for s in r.sources
+                }
+                assert any("尿銅" in w for w in r.warnings) == (drug == "trientine")
+    assert "label_stops" not in lookup(
+        "zinc acetate dihydrate", partner="penicillamine"
+    )
+    assert "label_stops" not in lookup("zinc sulfate", partner="trientine")
+    assert "label_stops" not in load_graph("20270101-t51b").lookup(
+        "zinc acetate dihydrate", DDIFilters(partner="trientine"), 10
+    )
+    for partner in ("ascorbic acid", "trientine", "penicillamine"):
+        for a, b in (("zinc", partner), (partner, "zinc")):
+            r = await h.query(a, intent="interaction", context={"partner": b})
+            page = r.data["provider_results"]["ddi-evidence"]
+            assert r.status == "partial" and set(page["research"]) == {"8440814"}
+            assert "label_stops" not in page
+            assert page["claims"][0]["studies"][0]["direction"] == "undetermined"
+            assert any("未核鋅鹽" in w for w in r.warnings)

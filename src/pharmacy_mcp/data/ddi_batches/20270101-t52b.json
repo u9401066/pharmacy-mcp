@@ -1,0 +1,142 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t52b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t52-wz-2": {
+      "query": "(hepatolenticular degeneration[mh] OR \"Wilson disease\"[tiab] OR \"Wilson's disease\"[tiab]) AND zinc[tiab] AND (ascorbic acid[mh] OR ascorbate[tiab] OR \"ascorbic acid\"[tiab] OR \"metabolic balance\"[tiab])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "31773400",
+        "32784855",
+        "8440814",
+        "10327155"
+      ],
+      "total": 4,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "8440814": {
+      "pmid": "8440814",
+      "title": "Treatment of Wilson's disease with zinc: XI. Interaction with other anticopper agents.",
+      "year": "1993",
+      "doi": "10.1080/07315724.1993.10718278",
+      "abstract_sha256": "192ebb70408fb938da9d144748b941c7c0cb27ec36c995f1933abde1c95b66ea"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "zinc",
+        "penicillamine"
+      ],
+      "searches": [
+        "t52-wz-2"
+      ],
+      "findings": [
+        {
+          "pmid": "8440814",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "net copper balance with penicillamine added to zinc during maintenance",
+          "direction": "undetermined",
+          "observation": "合用 penicillamine 與單用鋅的淨銅平衡相近，作者仍指出可能有交互作用，未報各排泄途徑的量。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "zinc",
+        "trientine"
+      ],
+      "searches": [
+        "t52-wz-2"
+      ],
+      "findings": [
+        {
+          "pmid": "8440814",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "net copper balance with trientine added to zinc during maintenance",
+          "direction": "undetermined",
+          "observation": "合用 trientine 與單用鋅的淨銅平衡相近，作者仍指出可能有交互作用，未報各排泄途徑的量。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "zinc",
+        "ascorbic acid"
+      ],
+      "searches": [
+        "t52-wz-2"
+      ],
+      "findings": [
+        {
+          "pmid": "8440814",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "net copper balance with ascorbic acid added to zinc during maintenance",
+          "direction": "undetermined",
+          "observation": "每日維生素 C 1000 mg 與鋅合用，未檢出銅平衡交互作用。未報信賴區間。",
+          "pathways": [],
+          "measurements": {
+            "ascorbic_acid_mg_day": 1000.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "penicillamine",
+        "zinc"
+      ],
+      "pmid": "8440814",
+      "endpoint": "net copper balance with penicillamine added to zinc during maintenance",
+      "locator": "abstract",
+      "source_sha256": "192ebb70408fb938da9d144748b941c7c0cb27ec36c995f1933abde1c95b66ea",
+      "index_drug": "zinc",
+      "measured_entity": "physiologic_response",
+      "population": "威爾森病維持治療，與單獨用鋅相比。研究另測口服銅-64 吸收，摘要未列各組吸收量。",
+      "limits": "摘要未提供鋅鹽、製劑、樣本數、各組數值及估計精度，不能推定等效、安全、台灣產品或個別鹽型。"
+    },
+    {
+      "pair": [
+        "trientine",
+        "zinc"
+      ],
+      "pmid": "8440814",
+      "endpoint": "net copper balance with trientine added to zinc during maintenance",
+      "locator": "abstract",
+      "source_sha256": "192ebb70408fb938da9d144748b941c7c0cb27ec36c995f1933abde1c95b66ea",
+      "index_drug": "zinc",
+      "measured_entity": "physiologic_response",
+      "population": "威爾森病維持治療，與單獨用鋅相比。研究另測口服銅-64 吸收，摘要未列各組吸收量。",
+      "limits": "摘要未提供鋅鹽、製劑、樣本數、各組數值及估計精度，不能推定等效、安全、台灣產品或個別鹽型。"
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "zinc"
+      ],
+      "pmid": "8440814",
+      "endpoint": "net copper balance with ascorbic acid added to zinc during maintenance",
+      "locator": "abstract",
+      "source_sha256": "192ebb70408fb938da9d144748b941c7c0cb27ec36c995f1933abde1c95b66ea",
+      "index_drug": "zinc",
+      "measured_entity": "physiologic_response",
+      "population": "威爾森病維持治療，與單獨用鋅相比。研究另測口服銅-64 吸收，摘要未列各組吸收量。",
+      "limits": "摘要未提供鋅鹽、製劑、樣本數、各組數值及估計精度，不能推定等效、安全、台灣產品或個別鹽型。"
+    }
+  ]
+}

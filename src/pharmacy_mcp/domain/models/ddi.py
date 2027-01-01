@@ -65,6 +65,51 @@ UBIDECARENONE_TW: Record = {
 }
 
 
+def zinc_label_stops(
+    query: str, partner: str, filters: DDIFilters, papers: Record
+) -> list[Record]:
+    """Show label-only partners for the reviewed hydrate, never inherit zinc studies."""
+    if (
+        filters.system != "drug"
+        or filters.role
+        or papers.get("8440814", {}).get("abstract_sha256")
+        != "192ebb70408fb938da9d144748b941c7c0cb27ec36c995f1933abde1c95b66ea"
+    ):
+        return []
+    hydrate = {"zinc (acetate dihydrate)", "zinc acetate dihydrate"}
+    if query in hydrate:
+        other = partner
+    elif partner in hydrate:
+        other = query
+    else:
+        return []
+    names = {"ascorbic acid": "維生素 C", "trientine": "trientine"}
+    if other in {"vitamin c", "維生素c", "維生素 c"}:
+        other = "ascorbic acid"
+    return [
+        {
+            "pair": sorted(["zinc (acetate dihydrate)", drug]),
+            "status": "insufficient_evidence",
+            "partner_scope": "ingredient",
+            "jurisdiction": "TW",
+            "code": "W000009100",
+            "permit": "衛署罕藥製字第000009號",
+            "form": "膠囊劑",
+            "sections": ["7"],
+            "section_sha256": {
+                "7": "fd64a3bef814aaf21ee8b577c0465ef9087887c52c182f934b04178372eecc12"
+            },
+            "source_sha256": "4787d62f8db20c4a8edb1d80e8f839d81a31b39a92d640669463ff87b0421de2",
+            "observed": "2027-01-01T09:02:35.569141+00:00",
+            "approved_label_version": None,
+            "clinical_transfer": False,
+            "reason": f"台灣威爾鋅膠囊第 7 節未證實與 {name} 的交互作用，也未證實合用安全。原研究未明列鋅鹽，不套用至此品項。",
+        }
+        for drug, name in names.items()
+        if not other or other == drug
+    ]
+
+
 def acitretin_stops(
     query: str, partner: str, filters: DDIFilters, claims: list[Record], papers: Record
 ) -> list[Record]:
@@ -1110,6 +1155,7 @@ class DDIGraph:
         case_reports = []
         relevant = claims if partner and filters.system == "drug" else page["claims"]
         stops = acitretin_stops(q, partner, filters, relevant, self.reports["research"])
+        stops.extend(zinc_label_stops(q, partner, filters, self.reports["research"]))
         if self.include_ubidecarenone_stop:
             pair = UBIDECARENONE_TW["pair"]
             if filters.system == "drug" and not filters.role:

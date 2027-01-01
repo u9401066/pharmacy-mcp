@@ -1,0 +1,83 @@
+{
+  "scope": "sources_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "inputs": {
+    "t52-preflight.json": "33a27a6ba629fcb597b37f99791e94cbb76f03ed9eb6c7f1f2f4e5ac533fbef1",
+    "t52-tw.json": "4135d3b0b12706c7ee4fa520f9635256c8246431eccf4d87b8efa43c3fffc47c",
+    "t13-access.json": "bb42ebbbda8c2fd0a94b17e728abb20d72cf66df8011d70cc84360794f91d562",
+    "t50-preflight.json": "d67df2acc1cb591e8ebe20007895f99dab9e7e682438a5d97c8277424bfb6a7b"
+  },
+  "access": {
+    "9029745": {
+      "file": "t52-full-9029745.json",
+      "observed": "2027-01-01T20:28:44.772873+00:00",
+      "sha256": "a48d4390eecbe8fe49a6275be2bf15febf183ee4a188d9af9ded29e1f038ca42",
+      "doi": "10.1097/00007691-199702000-00007",
+      "reported_available": true,
+      "usable_fulltext": false,
+      "next": "回傳存取提示，非全文。查方法段鹽型及血樣時間。"
+    },
+    "376211": {
+      "file": "t52-full-376211.json",
+      "observed": "2027-01-01T20:29:05.862744+00:00",
+      "sha256": "0613c1094c024ece8773b44f54e932a60ced7ebd397b901e885ca0fda54e8de6",
+      "doi": "10.1002/cpt197926124",
+      "reported_available": false,
+      "usable_fulltext": false,
+      "next": "無摘要亦無全文。查原刊受試者與實際使用製劑。"
+    },
+    "4772727": {
+      "file": "t52-full-4772727.json",
+      "observed": "2027-01-01T20:29:32.643545+00:00",
+      "sha256": "fd33f1068f2874a9703f22225648e569d920fbb8b74cdea3bf9f1b1e3f66627c",
+      "doi": "10.1136/jnnp.36.6.936",
+      "reported_available": false,
+      "usable_fulltext": false,
+      "next": "未取得全文。追 PMC1083593 的 benzhexol 製劑及撤藥分組。"
+    }
+  },
+  "authority": {
+    "jurisdiction": "EU",
+    "landing": {
+      "file": "t51-ema.html",
+      "observed": "2027-01-01T20:24:47.366450+00:00",
+      "sha256": "9f6f17ac22b570b1d072ef469b3e3f29d6e6fa62177662f12d3a3f7fc95f2dca",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/wilzin",
+      "authorization_shown": "2004-10-12"
+    },
+    "fr": {
+      "file": "t51-fr.raw",
+      "observed": "2027-01-01T20:26:01.737947+00:00",
+      "sha256": "5f1211bcb7b69783e7f7ef0cede27688f47c98d69b0a8b0af29a1c7d50d2d965",
+      "url": "https://www.ema.europa.eu/fr/documents/product-information/wilzin-epar-product-information_fr.pdf",
+      "authorization": "EU/1/04/286/002",
+      "sections": [
+        "2",
+        "4.5",
+        "9",
+        "10"
+      ],
+      "first_authorization_shown": "2004-10-13",
+      "revision": null,
+      "zinc_mg": 50,
+      "zinc_acetate_dihydrate_mg": 167.84
+    },
+    "retrieval_stops": {
+      "https://www.ema.europa.eu/en/documents/product-information/wilzin-epar-product-information_en.pdf": [
+        429
+      ],
+      "https://www.ema.europa.eu/en/documents/scientific-discussion/wilzin-epar-scientific-discussion_en.pdf": [
+        429,
+        429
+      ]
+    }
+  },
+  "comparison": {
+    "pmid": "8440814",
+    "tw": "W000009100 仿單第 7 節未證實與維生素 C 或 trientine 的交互作用，也未證明合併安全。第 5 節提及青黴胺不能移作第 7 節試驗結果。",
+    "eu": "第 4.5 節的整體銅平衡未見顯著改變，與螯合劑合用糞銅較少、尿銅較多。形成複合物屬推測。",
+    "unknown": "摘要只寫 Zn，未核實研究鹽型及是否為仿單所引試驗。台灣品項含量描述 168 mg，仿單同列 84、168 mg，不直接比附歐盟 167.84 mg。",
+    "next": "追原始研究的藥品規格、各組銅平衡及吸收數據。核台灣第 1 節兩個含量、歐盟初許日期相差一天及有效版次。"
+  }
+}

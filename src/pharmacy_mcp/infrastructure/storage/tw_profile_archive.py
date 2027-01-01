@@ -10,8 +10,8 @@ from importlib.resources import files
 from pathlib import Path
 
 ARCHIVE = "pharmacy_evidence.v5.xz"
-EVIDENCE_VERSION = "2027.1.1.77"
-EVIDENCE_SHA256 = "5a520a41fc8142898e0307362263058290278f85828e06c5727eb2bdc11a07e1"
+EVIDENCE_VERSION = "2027.1.1.78"
+EVIDENCE_SHA256 = "d7ffea5959842c6f80869088dd83eceaecd9734e441f9e9135bf65af4981e3ad"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
