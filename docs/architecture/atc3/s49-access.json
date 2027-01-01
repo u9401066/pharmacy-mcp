@@ -1,0 +1,181 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "047214ed407484f1b50c0d2192311d527f6913394ce7c04cad1d13055c196bd1",
+  "studies": {
+    "18399713": {
+      "searches": [
+        "s49-tor-inter",
+        "s49-tora-arb"
+      ],
+      "basis": "24 人穩定使用 torasemide，兩組各 12 人分別加 irbesartan 或 losartan 三天。前者劑量校正穩態 AUC 增 13%，後者未見影響。",
+      "next_step": "核對 PMID 15592327 的 INN 拼法。分開基因型、性別和合併用藥，不推定等效。",
+      "response_sha256": "788218b8510f287e9d6f947a67f332687f32bf95df185893fa59ad61c791599a",
+      "observed": "2027-01-01T06:40:57.374919+00:00",
+      "access": "notice"
+    },
+    "29106076": {
+      "searches": [
+        "s49-txa-hae",
+        "s49-txa-riv"
+      ],
+      "basis": "147 位健康人超治療劑量 rivaroxaban 後，靜脈 TXA 對照生理食鹽水未見逆轉 PT 或 ETP，切片出血未減。",
+      "next_step": "核對個別組分母及估計區間。4F-PCC 為另一組，不合併計數。",
+      "response_sha256": "cdb2eb054027aa60e7be02b141b1997b714b94ecad06831178e68f8765d75b28",
+      "observed": "2027-01-01T06:41:04.650343+00:00",
+      "access": "notice"
+    },
+    "11882828": {
+      "searches": [
+        "s49-txa-hae",
+        "s49-txa-ddavp"
+      ],
+      "basis": "冠狀動脈繞道手術 100 人，desmopressin 加先行 TXA 對照 desmopressin，引流減少。",
+      "next_step": "缺獨立交互項，僅列加用研究，分離體外循環效應。",
+      "response_sha256": "f220f2b4359024c209ff72881e5dfacb67bbdab4b1e0357ee3407fffd22b88d4",
+      "observed": "2027-01-01T06:41:16.979504+00:00",
+      "access": "unavailable"
+    },
+    "7677965": {
+      "searches": [
+        "s49-hy-fetal",
+        "s49-hy-epo"
+      ],
+      "basis": "四名鐮刀型疾病患者，hydroxyurea 交替重組 EPO 加口服硫酸亞鐵後 HbF 較先前單用增加。",
+      "next_step": "時序與補鐵同時改變，追固定背景對照。",
+      "response_sha256": "151017e3cf41ac12fb51cd476a66088ed06faf7a5175daedb634e2c13e13263e",
+      "observed": "2027-01-01T06:41:22.471758+00:00",
+      "access": "notice"
+    },
+    "12461418": {
+      "searches": [
+        "s49-hy-rna"
+      ],
+      "basis": "229 人試驗的 24 人子群，22 人完成。細胞內三磷酸未見改變，zidovudine 比值較高。",
+      "next_step": "追各藥和各組分析分母。多藥背景不拆成個別直接作用。",
+      "response_sha256": "cfaaa6a9c7f946dfe4bfd781687dca69af24115b2c3e22eea76eacaded7934ac",
+      "observed": "2027-01-01T06:41:34.543708+00:00",
+      "access": "unavailable"
+    },
+    "7187184": {
+      "searches": [
+        "s49-gris-ddi"
+      ],
+      "basis": "Phenobarbital 與 griseofulvin 兩名兒科個案，僅一例有藥物濃度資料。",
+      "next_step": "追劑型、吸收條件與停藥測值，個案不外推。",
+      "response_sha256": "d71a2846df55670c81ed13d3c51cf1f1479bba01acc5976d884d353d7306494c",
+      "observed": "2027-01-01T06:41:35.618377+00:00",
+      "access": "unavailable"
+    },
+    "3698827": {
+      "searches": [
+        "s49-gris-ddi"
+      ],
+      "basis": "Warfarin 與 griseofulvin 合用單例，凝血酶原時間縮短，warfarin 三個月內累計增量 41%。",
+      "next_step": "追調劑量時序和凝血紀錄，個案不作一般證據。",
+      "response_sha256": "78fdd1023ddc64a3ed3420be1398b7bb793951cf451c94028368d439cfb94eca",
+      "observed": "2027-01-01T06:41:48.326031+00:00",
+      "access": "unavailable"
+    },
+    "23837587": {
+      "searches": [
+        "s49-tor-inter"
+      ],
+      "basis": "Torsemide 合用時 warfarin 的藥動結果來自大鼠。191 人回溯部分合併多種利尿劑。",
+      "next_step": "追人體單獨分層與藥動數據，不跨物種。",
+      "response_sha256": "c3d1776143ee056e6c89c72a4430b2c400e2ce2b257a009ace016cbe772398c4",
+      "observed": "2027-01-01T06:42:18.726539+00:00",
+      "access": "unavailable"
+    },
+    "28523460": {
+      "searches": [
+        "s49-tor-inter"
+      ],
+      "basis": "18 人回溯換用 torsemide 前後，warfarin 週劑量變化未顯著，有兩例 INR 上升。",
+      "next_step": "分離 bumetanide 停用與換藥效應，核對調量和個別 INR。",
+      "response_sha256": "5d725eeb3a2158d5d713fb9a8afc91353a7f3202c0d0b85910245f34181a1fb7",
+      "observed": "2027-01-01T06:42:51.175660+00:00",
+      "access": "unavailable"
+    },
+    "7901438": {
+      "searches": [
+        "s49-dant-act"
+      ],
+      "basis": "Dantrolene 與 vecuronium 兩個案使用不同麻醉背景，未見明顯延長。",
+      "next_step": "追對照組與神經肌肉阻斷監測條件，未見不代表安全。",
+      "response_sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+      "observed": "2027-01-01T06:42:52.631625+00:00",
+      "access": "unavailable"
+    },
+    "1695325": {
+      "searches": [
+        "s49-hy-epo2"
+      ],
+      "basis": "五名鐮刀型疾病患者，三名合用 hydroxyurea 與 EPO 未見額外 F 細胞效應。",
+      "next_step": "與 1379376 核對受試者重疊及時序，暫不合併。",
+      "response_sha256": "ab229c6b4db035e18b0aa22529fdad9fd42e4a519dd224020ef7bdef190552c6",
+      "observed": "2027-01-01T06:42:35.818252+00:00",
+      "access": "unavailable"
+    },
+    "1379376": {
+      "searches": [
+        "s49-hy-epo2"
+      ],
+      "basis": "三人先靜脈 rhEPO，再口服 hydroxyurea 至最佳劑量後重加 rhEPO。另兩人單用 hydroxyurea，未見 rhEPO 顯著改善 F 細胞。",
+      "next_step": "核對與 1695325 的群體重疊，保留和 HbF 數值端點差異。",
+      "response_sha256": "93a70f779cf40a7d511e49555e3984aa8c041fae667530b838f3084fee00c06b",
+      "observed": "2027-01-01T06:42:41.661780+00:00",
+      "access": "unavailable"
+    },
+    "7502628": {
+      "searches": [
+        "s49-hy-epo2"
+      ],
+      "basis": "七人 HbF 反應不一，原值較高的兩人下降。",
+      "next_step": "追基線、輸血及不同時序，勿合併推定方向。",
+      "response_sha256": "41df42b867f2c3a65c923cbceccd4ef33f76ecadbe7dc3a71eea88476a7e678f",
+      "observed": "2027-01-01T06:43:13.297133+00:00",
+      "access": "unavailable"
+    },
+    "23927461": {
+      "searches": [
+        "s49-hy-epo2"
+      ],
+      "basis": "中間型 β 地中海貧血兒少 80 人，hydroxyurea 加 rHuEPO 與單用各 40 人，報告脫離輸血比例 37.5% 與 15%。",
+      "next_step": "NCT01624038 預估總數 40，追計畫修訂及實收，不能判為已證實衝突或借用鐮刀型貧血研究。",
+      "response_sha256": "71cf0575980b4d5148355ee945505434efea5fd4b8d66984f322f19ded8469b9",
+      "observed": "2027-01-01T06:43:46.907464+00:00",
+      "access": "unavailable"
+    },
+    "7543719": {
+      "searches": [
+        "s49-hy-epo",
+        "s49-hy-epo2"
+      ],
+      "basis": "六名重度鐮刀型貧血患者，hydroxyurea 與 EPO 合併鐵及葉酸後以 hydroxyurea 維持。",
+      "next_step": "追固定補充治療的同期對照，不能隔離 EPO。",
+      "response_sha256": "57b9c278621f392fd4511927175f9599984211810c6ed0915a39f10462f5a21c",
+      "observed": "2027-01-01T06:44:48.386628+00:00",
+      "access": "unavailable"
+    },
+    "38906614": {
+      "searches": [
+        "s49-aspart-pram"
+      ],
+      "basis": "Faster insulin aspart 三期交叉研究收案 32 人，分析 30 人。主要比較同時改變 pramlintide 和餐食輸入方式。",
+      "next_step": "NCT04163874 實收 36 人，追受試者流程與同為簡化報餐的安慰劑對照結果。",
+      "response_sha256": "10a234923cfd1e382c2925abe4fe4698334ee00a03998382f4358712e028b44a",
+      "observed": "2027-01-01T06:45:42.519207+00:00",
+      "access": "unavailable"
+    },
+    "34580055": {
+      "searches": [
+        "s49-aspart-pram"
+      ],
+      "basis": "自動給藥系統與 pramlintide 比較時餐食輸入亦改變。",
+      "next_step": "追輸入方式固定的對照，不與 38906614 合併。",
+      "response_sha256": "44779c73a6ba9c2c8fbf3fefbb7635f1f8833cb67186b4b3c09c9dbe35bef3af",
+      "observed": "2027-01-01T06:46:08.809337+00:00",
+      "access": "unavailable"
+    }
+  }
+}

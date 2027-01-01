@@ -1,0 +1,364 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s49-txa-factor": "b1c11cc283cdef3ad35f7079f0dfaba8d15fd7601713096a57f8b543d4ed542c",
+    "s49-txa-lyse": "816e71eb184879e216ada72b69fc3f07bc99f4076d38be18f08de292f8e2adbb",
+    "s49-txa-pph": "f9c27b47b1396552ef3ed979f35a81436a519af524f72198cb6f2c7c7b727efe",
+    "s49-txa-red": "49afec740cced4c44e5c4d989216876e15e291c31ced054cf825034deeb8fd03",
+    "s49-txa-hae": "b1dab886ea7f59b10f2c4b644030ec7788e758a7373e96e5fedb9e1745fc5449",
+    "s49-hy-fetal": "00debcf89d909add28a3e973e63b316a5491ac174d127ffedb90541ca20c48e8",
+    "s49-hy-kin": "64f6e006c92e5d8581589f9a0424737a260b34c257d50591294b42a38c18b1d4",
+    "s49-hy-rna": "35817fc5d05c48e8daa753882459f138576765c6617c8393bed662d20278e158",
+    "s49-hy-met": "6140ffda7ab9b47c3a8ecc2e1b77f86342f692abc0baed8f0df0e4c171c164bb",
+    "s49-hy-mod": "1c78a7a8f95cc11ea45cf7cb752aff809432626653e1f7937c7f88f88103b404",
+    "s49-txa-arg": "0f702ce9344eeb7ab127acab93c0866a0c4c0256e29ff183ca7c8ea860d85f3a",
+    "s49-glarg-gcg": "460e0e8665aed7b84182cba7ec0983cc0b46290993a618c04a4b107187c97b5d",
+    "s49-aspart-gcg": "c6c39d153915a79b2584aa2e0b02bb8ce3bd7ce898769fc99fad4c9c88ed1c6e",
+    "s49-aspart-mix": "87ffdbb77128876221caf2bbdedf4352d9ff36ce89daac97747137ba430df836",
+    "s49-aspart-glp": "1f73fffd4f88a644b7c3aade0a52b46c08d6549b1f59e98c21c7240637d04b88",
+    "s49-glarg-hypo": "017c23294b63fdd63f61c467bf12246f37a9ccdf9c026ef6a5dfacc100b04006",
+    "s49-tor-mixed": "8283370f08e5635f2e39ba51fc551f5e4dfdef564229d4ff0ab25609851a6a77",
+    "s49-tor-new": "0657fa81d0a8f69647b36f1de52c9ecb1b066b25de622023546924a7a16d76ab",
+    "s49-tor-inter": "572cacbdd560daf4f6f8545ecec91b805b7f618a28db66676aae9a2ed7005337",
+    "s49-thiaz": "aaf7fcb70e51576956ce95627e2414b710f7836a69ac9870ae1511ea3d5d9f8a",
+    "s49-gris-ddi": "ecaf8f1fd97207853f10ad0d4b4d2ec791e8b89d400e89182839f5a248d46e81",
+    "s49-gris-gi": "c2bde961069c02330062c41d4defeea1e60e4852f34d9ae92bbb70d0ef66a855",
+    "s49-clot-az": "816f9f11a1d6f575fe3c9d3c44b2f0b89c339857d84762d624d5b3f0bbc1f012",
+    "s49-neo-int": "0db98e3143e2c57c077b9455fe6f6b35a052c3468b5174bfa86aadb2b4d02421",
+    "s49-ris-med": "0e11daae1336c87f76d1f83d3953913fdc5554b7bbfd332ddeb5dd2cced03f2c",
+    "s49-nos-med": "c2db105d818dbbdf1cf9d24d43b082485d194f20f0d7516f6f6ba15d642002e0",
+    "s49-traz-m": "7867a4d6fe367e33f7a174c1f0f6fede6e72d02e4806c9ce9aa4f73fab2106c6",
+    "s49-traz-mech": "bc98ee1426945e05aa407b8ee8ab685f961cbf1a7e2fd0bb402f3b1d76b79f5a",
+    "s49-bis-rev": "7e952356080232ce9851b805b1ad74e0a94780db3b84039ef636517587fa6397",
+    "s49-bis-gi": "4730b439b976f425afb425892db8545623889b2877e7829581fe53cc2269ae77",
+    "s49-phe-press": "c6e72c7973cf736b9c18d16bd9e3f04109b0378e03c10d584aaab77520092828",
+    "s49-pra-press": "6171d8147ffd83d838db7d4a8a164c025719f30828356adeb9957ca0ce580e12",
+    "s49-hyd-press": "b8a7c72f9dd1f310570112b5f42aaebac4ef8a4fa9167497e5679e33a257cedd",
+    "s49-mid-press": "262b557684ea3da1e9e988e164f05f0634855f2784bae9507b77365b0ed2f3d9",
+    "s49-lev-hist": "889ee4ad5f616b01316a6dceba0f24b00a83f398b53e641c7d3f56e7e25fc05a",
+    "s49-dex-hist": "6fdd6d92a08e763b5bd61787c2686f0aaf210f57aeedbcefcf2fd06777ddf2c5",
+    "s49-fen-adr": "d7122f8deddfe01ebb5aab207a3faffabda741383939ec81bdaf5a5db5784e03",
+    "s49-proc-adr": "96e05da69ca7ac74d6e081ae9f897a4755d948331f47e7fc74efe90b8747dc20",
+    "s49-dant-act": "60c42fb9a5f9646e98e6ed1f60ca14e616c04eaeeee8dd07fb4ede435e3a5161",
+    "s49-dant-test": "bfeca82ce0625eb38991c3cc569dd1bb96fefe03a840a082b4f44ccbec0af5ca",
+    "s49-estr": "adc329d60095ab05ac3cf87b850e84a2dfd10f7fe5d39c10bf9e010179be7bb4",
+    "s49-rab-vax": "7efb8c88d31901bf1006986a97e8355d31e51829a37da1c3ac19dea08ca03da6",
+    "s49-rab-exp": "925cf59d3f634e3f870a201642e5dedb999d27cdffdd07c47ff734483e587f0e",
+    "s49-aspart-niacin": "58b42fd03358f516323cbc9a057ed790451e28ad2926d6d81c8a88964d72e2f3",
+    "s49-hy-epo": "f5d8cdf3d23770c37ab18ab1f84ed6802e23b006026fa49c6dc69035bccbc92a",
+    "s49-hy-epo2": "b4c11fe2d70612dd3022b6e57582e1098dc416893da9fd2f8ba60a919a287c9c",
+    "s49-hy-azt": "22a2c5bb9cc4e1f9869ffa46523cc09334ae5f0af352f32b61513ce9946101d9",
+    "s49-rab-ab": "30dc38edc7340f2425a5f0c8f0acf9da5d6b7f092da3179bbcc61c7f408abbdb",
+    "s49-rab-ig": "393a862308f2c63300700d3ad1613c8c040b58fe59dba957ffd3f6679b56b820",
+    "s49-dant-vol": "1dc07d6b854719c069b8b1cabb20c4528cf63f85dcf3eb7ad30a3a098c36aacf",
+    "s49-hydra-cu": "863d2694ecebbfe1e2f1801d615c8c26c36ed5bb719111e5b496288fd065e2dc",
+    "s49-pra-cu": "8f7f97f5e3b9f1be2e7e1d990135edf63264ba9bac8c1849748ac25ef23fd2d9",
+    "s49-mid-cu": "727b9795c395853b6f87decb5ff8ed36142ac74b4cbea02a3dc8c47c6b99c0f2",
+    "s49-beta-hist": "81bb472249ff69c6dc0541b031a709e29dc7c7cdc58b62e6051ce4429bf94234",
+    "s49-aspart-hypo": "2bba0139cb54214c132d8ac7530061b3dae224c4dc28e54cbd024d4ab9da6c4c",
+    "s49-aspart-pram": "5d4d8d807086f121f20bd9417aa85fa84bbad7750074b07b79408aafa42ae423",
+    "s49-aspart-ph": "a77efeb7c591c31d48e32d198a95147320fbeb3cc16a980e0909e7e589443a1f",
+    "s49-aspart-fiasp": "74832aded7550a83f4e460403438caae72097130283e8482564358d5bd2981f2",
+    "s49-glarg-mix": "cf5052e7f880fdfaa8d569afaa0519524f69de7d24b8fdbea3fba5bca575cfd8",
+    "s49-ris-ss": "a06565629bf76b8fb39ba7366e728c1d99ab58905bcda8bbe379797b8f876b41",
+    "s49-txa-pro": "8451c34bf67656e0a583241964f9c5a2fa1366181f10a53fc9938bb834912889",
+    "s49-hy-adjust2": "b172650c753d70fd35d2b87d4a1495248fb73b2b57b697ff2ee0fce879800b31",
+    "s49-glarg-gly2": "a237179ef2a82ca29aa956a04a74c75a3dcc9fdb1de41e3ce00d6f675d1acdf4",
+    "s49-tora-arb": "dc9a12f725b0d9dfcd456d8962b80dbbafc7f3c8f14b8e4694033a3ef308c15f",
+    "s49-txa-riv": "469a0eef8a86df34a4c9bcff6055a1aaca3d5148aa5f2e546abdf6a16c5ece23",
+    "s49-txa-ddavp": "2fb62362b7f4b2248369d479b4f8f0c1e6019bcff653f3b7a0d080b27ba47e03"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270101-s48b",
+    "snapshot": "9bd990ebf61453863a345c6dbc7dd26be648dc316df0d353d50a1ec363d8807b",
+    "matches": {
+      "30459103": {
+        "abstract_sha256": "4d1f7b077dddf229adbe2c7fe28b77d51d5e0016c5429629ca62ffd0bcdb0222",
+        "arms": [
+          {
+            "pair": [
+              "aspirin",
+              "tranexamic acid"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "supporting_endpoint",
+                "endpoint": "interaction with aspirin exposure for one-year death or severe disability",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-txa-factor": {
+            "abstract_sha256": "4d1f7b077dddf229adbe2c7fe28b77d51d5e0016c5429629ca62ffd0bcdb0222",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20504899": {
+        "abstract_sha256": "0936d5fa7db629169bceca463f752a97d9665264816e215be17aa2f70862d326",
+        "arms": [
+          {
+            "pair": [
+              "insulin aspart",
+              "insulin detemir"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "48 hour glucose excursions with mixed versus separate insulin injections in children",
+                "direction": "no_significant_change",
+                "locator": "RESULTS / p[1]"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-aspart-mix": {
+            "abstract_sha256": "0936d5fa7db629169bceca463f752a97d9665264816e215be17aa2f70862d326",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "19017829": {
+        "abstract_sha256": "de4a6080c0ee137f6d5835f1d50af10f6e742c813e0df7a840197680e2269c32",
+        "arms": [
+          {
+            "pair": [
+              "torsemide",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "INR after starting torsemide",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-tor-inter": {
+            "abstract_sha256": "de4a6080c0ee137f6d5835f1d50af10f6e742c813e0df7a840197680e2269c32",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "28523460": {
+        "abstract_sha256": "9d2c8d7f8530e8b8d17d0b38fd81c39826f18e44d3afa3f4df9dbb0d03883eff",
+        "arms": [
+          {
+            "pair": [
+              "torsemide",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "weekly warfarin requirement after torsemide initiation",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-tor-inter": {
+            "abstract_sha256": "9d2c8d7f8530e8b8d17d0b38fd81c39826f18e44d3afa3f4df9dbb0d03883eff",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8338977": {
+        "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+        "arms": [
+          {
+            "pair": [
+              "calcitriol",
+              "trichlormethiazide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary calcium and fractional intestinal calcium absorption on active vitamin D",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-thiaz": {
+            "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26426736": {
+        "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+        "arms": [
+          {
+            "pair": [
+              "griseofulvin",
+              "liraglutide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "griseofulvin peak concentration after steady-state liraglutide",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-gris-gi": {
+            "abstract_sha256": "0d59baa8fb6f18df81358bf881842965238b14f2bb543f4a8bba80dc2310f65a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26684920": {
+        "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+        "arms": [
+          {
+            "pair": [
+              "clotrimazole",
+              "tacrolimus"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-clot-az": {
+            "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20668444": {
+        "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+        "arms": [
+          {
+            "pair": [
+              "losartan",
+              "noscapine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary losartan / E3174 probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "noscapine",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "plasma omeprazole / 5-hydroxyomeprazole probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-nos-med": {
+            "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "4073445": {
+        "abstract_sha256": "75d0cee3652759bb91845414304984aca1aa714058c08f8692546abe5c08eac6",
+        "arms": [
+          {
+            "pair": [
+              "dantrolene",
+              "succinylcholine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "serum myoglobin at 30 minutes after succinylcholine",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-dant-act": {
+            "abstract_sha256": "75d0cee3652759bb91845414304984aca1aa714058c08f8692546abe5c08eac6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22564116": {
+        "abstract_sha256": "e72cdc269b44853aaf31c05c0a659467769a9f4e33f0a512799ecff22b073236",
+        "arms": [
+          {
+            "pair": [
+              "insulin glargine",
+              "insulin lispro"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "serum lispro peak with mixed versus separate subcutaneous injections",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s49-glarg-mix": {
+            "abstract_sha256": "e72cdc269b44853aaf31c05c0a659467769a9f4e33f0a512799ecff22b073236",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

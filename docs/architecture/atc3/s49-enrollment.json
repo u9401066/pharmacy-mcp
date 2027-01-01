@@ -1,0 +1,62 @@
+{
+  "scope": "enrollment_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "records": {
+    "38906614": {
+      "nct": "NCT04163874",
+      "pmid": "38906614",
+      "receipt": "s49-aspart-pram",
+      "abstract_sha256": "bf482bcd241487d1f65b639eab2998cafea982cf003debffe9b30040aba4e48c",
+      "arms": [
+        "Fiasp-plus-Placebo with Full Carbohydrate Counting",
+        "Fiasp-plus-placebo with Simple Meal Announcement",
+        "Fiasp-plus-Pramlintide with Simple Meal Announcement"
+      ],
+      "reported": 32,
+      "analyzed": 30,
+      "observed": "2027-01-01",
+      "next_step": "核對登錄與收案流程，另取簡化報餐相同條件的分組數值。",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT04163874",
+      "last_update": {
+        "date": "2022-10-10",
+        "type": "ACTUAL"
+      },
+      "registered": {
+        "count": 36,
+        "type": "ACTUAL"
+      },
+      "posted_results": false,
+      "status": "different_actual",
+      "capture_sha256": "e24a655226f5ff1004525964e6341a44e02c190941ba6a281ca64c1de2f9b246",
+      "receipt_sha256": "5d4d8d807086f121f20bd9417aa85fa84bbad7750074b07b79408aafa42ae423"
+    },
+    "23927461": {
+      "nct": "NCT01624038",
+      "pmid": "23927461",
+      "receipt": "s49-hy-epo2",
+      "abstract_sha256": "37b729212ffdab061bf46ffa68893efc345e190d0f33dd06dbcb59b8ed372bd4",
+      "arms": [
+        "Hydroxyurea,blood transfusion",
+        "Hydroxyurea, Epiao"
+      ],
+      "reported": 80,
+      "analyzed": null,
+      "observed": "2027-01-01",
+      "next_step": "追計畫變更、實收及分析分母。論文各組 40 人不等於登錄預估總人數的驗證。",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01624038",
+      "last_update": {
+        "date": "2012-06-20",
+        "type": "ESTIMATED"
+      },
+      "registered": {
+        "count": 40,
+        "type": "ESTIMATED"
+      },
+      "posted_results": false,
+      "status": "planned_only",
+      "capture_sha256": "369cf7f94bea81e182da52a114395a5ebc70634ca22867ca4746e0aad2f9ebdb",
+      "receipt_sha256": "b4c11fe2d70612dd3022b6e57582e1098dc416893da9fd2f8ba60a919a287c9c"
+    }
+  }
+}

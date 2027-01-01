@@ -1777,3 +1777,20 @@ python scripts/atc3_warning_sections.py .cache/atc3/pklabels docs/architecture/a
 收錄時 `scripts/ddi_update.py pack` 的人工審查項目可在 signal 內附 taiwan_warning，須同時提供 `--warning-receipts docs/architecture/atc3/s48-warnings.json`。輸入順序為仿單成分、夥伴。核對健保碼、藥證、時間、來源及章節雜湊與夥伴命中。只綁定該未解配對，人工核讀的摘要與追查步驟須另附。章節提及不能自動產生結論。
 
 [研究變動](architecture/audits/ddi-20270101-s48b.json)含七篇、三個新配對及兩個既有配對，累積 1,126 對、1,046 篇。[8 個終點缺口與 46 項訊號](architecture/audits/ddi-20270101-s48b-queue.json)仍待查。[固定 459 席](architecture/atc3/progress-114-s48b.json)至少一位夥伴由 291 增至 293，至少三位維持 270（58.8%），其中 173 席欄位一致。高風險 10／10。兩份[產品途徑核對](architecture/atc3/product-114-s48b-review.json)共 20 筆，兩筆途徑相同、一筆胃內灌注與口服腸溶膠囊不同、17 筆未知。[閱讀清單變動](architecture/atc3/reading-changes-s48b.json)新增 120 組、移出 10 組，保留跨批 225 個版本差異。
+
+<a id="s49-enrollment"></a>
+## s49 不同階段的試驗分母
+
+[66 組有效檢索](architecture/atc3/s49-intake.json)有 [831 筆結果](architecture/atc3/s49-receipts.json)，756 個 PMID，10 個已在庫。三次診斷回應沒有當作零命中。aspart-fast、hy-adjust、glarg-gly 分別改查 aspart-niacin、hy-adjust2、glarg-gly2。以 [17 篇核讀紀錄](architecture/atc3/s49-access.json)追全文，3 份提示、14 份未取得，均無全文 XML。下列兩項不增加夥伴。
+
+| 原始論文與登錄 | 登錄人數 | 論文收案 | 分析 | 停止原因 |
+|---|---|---|---|---|
+| [38906614](https://pubmed.ncbi.nlm.nih.gov/38906614/) 與 [NCT04163874](https://clinicaltrials.gov/study/NCT04163874) | 實收 36 | 32 | 30 | 兩人退出可解釋 32 到 30 的差距，另四人差距待查。固定 faster insulin aspart 的主要比較同時改變 pramlintide 與報餐方式。缺同為簡化報餐時的分組數值。 |
+| [23927461](https://pubmed.ncbi.nlm.nih.gov/23927461/) 與 [NCT01624038](https://clinicaltrials.gov/study/NCT01624038) | 預估 40 | 各組 40，共 80 | 未另列 | 追修訂版本和實收。預估值不足以判定衝突。兒少中間型 β 地中海貧血與鐮刀型疾病的 EPO 反應分開核對。 |
+
+重播時由人工在[計畫](architecture/atc3/s49-enrollment-plan.json)登錄論文人數及摘要雜湊。程式逐篇核對雙向識別碼、組名、摘要、檢索收件與[登錄狀態](architecture/atc3/s49-enrollment.json)。已公布結果、組別變更或身分不符就停止重審。需有本機 hits 及 review 原件，無須重新搜尋。
+
+```sh
+python scripts/atc3_trial_enrollment.py .cache/atc3 s49 > enrollment-replay.json
+diff docs/architecture/atc3/s49-enrollment.json enrollment-replay.json
+```
