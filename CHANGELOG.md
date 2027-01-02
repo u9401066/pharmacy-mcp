@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Screen 66 PubMed records for two remaining gaps](docs/atc3.md#t93). Retain timing, denominators and missing salt or comparator evidence. Coverage remains at 318/459.
+
 - [Replay article paragraphs, trial registrations and European and Japanese regulatory pages](docs/atc3.md#t92). Distinguish manually read pages from verified text, keep adjacent numeric columns separate and preserve two unresolved differences.
 
 - [Link three ivabradine partners to the exact study formulations](docs/atc3.md#t91b) in evidence 2027.1.2.1. Recheck all endpoints against original digests without adding duplicate studies. Ranked coverage reaches 318/459.

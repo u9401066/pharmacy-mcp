@@ -435,3 +435,58 @@ def test_t49_therapeutic_correction_is_scoped_and_not_a_notice_bypass():
     }
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["replay"](Path(folder), path) == gate
+
+
+def test_t93_two_one_short_seats_separate_periods_from_combinations():
+    report = read(D / "t93-screen.json")
+    gate = read(D / "t93-preflight.json")
+    assert report["through"] == gate["through"] == "20270102-t91b"
+    assert not report["credit"] and not report["clinical_transfer"]
+    for name, digest in report["inputs"].items():
+        assert M["sha"](D / name) == digest
+    ids = [p for g in report["groups"].values() for p in g["pmids"]]
+    assert sorted(ids) == sorted(gate["records"]) and len(ids) == 66
+    assert len(report["new_pmids"]) == 21
+    assert report["new_pmids"] == sorted(
+        pid for pid, row in gate["records"].items() if not row["previous"]
+    )
+    assert sorted(report["groups"]["missing"]["pmids"]) == sorted(
+        pid for pid, row in gate["records"].items() if not row["abstract_sha256"]
+    )
+    challenge = report["challenge"]
+    assert challenge["salt"] is None and not challenge["credit"]
+    assert (
+        challenge["abstract_sha256"]
+        == gate["records"][challenge["pmid"]]["abstract_sha256"]
+    )
+    assert not challenge["pointwise_significant"]
+    assert challenge["auc_significance_vs_placebo"] == {
+        "levocetirizine": "not_significant",
+        "rupatadine": "p<0.05",
+    }
+    progress = read(D / "progress-114-t91b.json")["evidence"]
+    assert len(progress["LEVOCETIRIZINE DIHYDROCHLORIDE"]["after"]) == 2
+    assert set(progress["FUSIDIC ACID"]["held"]) == {"diltiazem", "rifampin"}
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        assert M["replay"](cache, D / "t93-preflight.json") == gate
+        cli = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        stats = cli["replay_intake"](
+            cache / "hits", read(D / "t93-intake.json"), read(D / "t93-receipts.json")
+        )
+        assert stats["ready"] == 4 and stats["excluded"] == 0
+        replay = runpy.run_path(str(ROOT / "scripts/atc3_protocol_replay.py"))
+        rows = replay["body"](
+            cache, challenge["pmid"], challenge, challenge["xml_sha256"], {}
+        )
+        terms = {
+            8: ["Twenty subjects", "10 HV", "10 SAR"],
+            10: ["10 mg", "20 mg", "15 days"],
+            11: ["20, 40, and 80", "4% ethanol"],
+            13: ["30 to 240 minutes"],
+            16: ["23%", "73%", "non-statistically significant"],
+            19: ["no differences"],
+        }
+        assert sorted(terms) == challenge["body_paragraphs"]
+        for i, anchors in terms.items():
+            replay["locate"](rows[str(i)], anchors)

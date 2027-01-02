@@ -1,0 +1,240 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-t91b",
+  "inputs": {
+    "t93-preflight.json": "8eec291db15d221f53999c1c66e0b48cd300f788c216e9c50adc4e8e5187bbf6",
+    "t93-intake.json": "fbdbb79d0ab19266bcc5b363c8d71bf79c05f0c832c32b43a043617271fe7497",
+    "t93-receipts.json": "c61f9e5333e385e2f3666b3a4a83c634cf4cb0cd27dccb86c445a38bf079b39c"
+  },
+  "groups": {
+    "nasal_challenge": {
+      "pmids": [
+        "24499312"
+      ],
+      "basis": "三期交叉，PAF 為實驗性刺激。文中未列 levocetirizine 鹽型，rupatadine 在另一期間。",
+      "next_step": "追西班牙試驗藥批號、製劑與計畫，不以利益揭露中的廠商推定品牌。"
+    },
+    "form_comparison": {
+      "pmids": [
+        "30021691",
+        "32271144"
+      ],
+      "basis": "固定複方與分開錠同時使用比較，兩組均暴露兩成分。",
+      "next_step": "追每種成分單用的交叉期。"
+    },
+    "background": {
+      "pmids": [
+        "31012599",
+        "32728814"
+      ],
+      "basis": "鼻沖洗或脈衝光為主要介入，目標藥為共同或伴隨治療。",
+      "next_step": "需單獨改變目標藥的對照。"
+    },
+    "parallel": {
+      "pmids": [
+        "25521304",
+        "28066101"
+      ],
+      "basis": "兩種抗組織胺分組比較，或在 montelukast 背景換藥。",
+      "next_step": "找具各單方及合用組的原表。"
+    },
+    "topical": {
+      "pmids": [
+        "3903779",
+        "6719973",
+        "17225018"
+      ],
+      "basis": "3903779 左右側 steroid 對合用，細菌清除 51% 對 67%，非患者治癒率。6719973 比單用與合用未列分臂數值。17225018 比兩複方與基劑。",
+      "next_step": "查成分酯型、兩單方、分臂與逐側分母，不拼接不同試驗。"
+    },
+    "course": {
+      "pmids": [
+        "15901972"
+      ],
+      "basis": "18 名兒童，13 人曾接受兩種療程。prednisolone 單用 17 療程、合用 14 療程，緩解期平均 17.8 和 18.3 週，P>0.05。",
+      "next_step": "取逐人交叉與復發時換組資料，31 療程不能算 31 人。"
+    },
+    "rifampin": {
+      "pmids": [
+        "27813241",
+        "27682068",
+        "42708226",
+        "32330996",
+        "15301684"
+      ],
+      "basis": "保留 t91b 的 rifampin 差異。母群模型、預期參照、首日參照、目標達成及腦脊髓液濃度不可互換。",
+      "next_step": "分辨受測藥物、時間、自我誘導、鹽型與實測單用對照。"
+    },
+    "statin": {
+      "pmids": [
+        "20888103",
+        "28115938",
+        "18644925"
+      ],
+      "basis": "Atorvastatin 合用後橫紋肌溶解。四病例系列有三人死亡，另兩篇分別有 moxifloxacin、flucloxacillin 同時介入。",
+      "next_step": "核病史、共藥、停藥順序、病例重複及全身用藥途徑。無暴露分母，不計發生率或因果。"
+    },
+    "other_exposure": {
+      "pmids": [
+        "9538424",
+        "21067251",
+        "29782305",
+        "24260733"
+      ],
+      "basis": "併調 vancomycin 劑量、置換潛勢、疾病病例或交叉過敏。",
+      "next_step": "查是否有獨立人體對照及可核實產品。"
+    },
+    "other_design": {
+      "pmids": [
+        "12950351",
+        "32419859",
+        "25126257",
+        "25126304"
+      ],
+      "basis": "知識、處方模式或經濟評估。",
+      "next_step": "追引用的原始療效試驗。"
+    },
+    "laboratory": {
+      "pmids": [
+        "29162115",
+        "7947486",
+        "2054169",
+        "3845915",
+        "26774158",
+        "25115316",
+        "22020787",
+        "37928871",
+        "27758758",
+        "34799342"
+      ],
+      "basis": "動物、細胞、菌株或分析測定。",
+      "next_step": "另取同成分的人體原始比較，不由實驗結果推臨床。"
+    },
+    "formulation": {
+      "pmids": [
+        "27270283",
+        "24963956",
+        "21081290",
+        "39065660",
+        "26379426",
+        "43247215",
+        "36693486",
+        "36709387",
+        "37241927",
+        "23071928",
+        "20169858",
+        "36047012",
+        "36839640"
+      ],
+      "basis": "劑型開發、製劑相容性或測定方法線索。",
+      "next_step": "查有無獨立人體併用與單用對照。"
+    },
+    "secondary": {
+      "pmids": [
+        "29713630",
+        "25491409",
+        "28622592",
+        "14571286",
+        "15071612",
+        "40961985",
+        "19808127",
+        "27522261",
+        "19943707",
+        "12688835",
+        "41330702"
+      ],
+      "basis": "綜述、彙整或試驗清單。",
+      "next_step": "優先追兩篇 montelukast 彙整中的具名單方及合用組原始研究。"
+    },
+    "missing": {
+      "pmids": [
+        "40152721",
+        "31169808",
+        "33848281",
+        "33848282",
+        "40152722"
+      ],
+      "basis": "PubMed 無摘要。",
+      "next_step": "依題名取原文及原始引用，未見資料不表示安全。"
+    }
+  },
+  "new_pmids": [
+    "12688835",
+    "14571286",
+    "19808127",
+    "20169858",
+    "22020787",
+    "24499312",
+    "24963956",
+    "25126257",
+    "25491409",
+    "25521304",
+    "27522261",
+    "27758758",
+    "28622592",
+    "29162115",
+    "29713630",
+    "29782305",
+    "31012599",
+    "34799342",
+    "37241927",
+    "41330702",
+    "7947486"
+  ],
+  "challenge": {
+    "pmid": "24499312",
+    "pmcid": "PMC4029526",
+    "abstract_sha256": "eb3ee22066a77603f601797b39b2b5e6b6bc22303acade4f70e06fb23b750ab8",
+    "xml_sha256": "9893ddb960341ab0bc1d3a7b56122b37bf99d4e51008b1b4dab9fe8cb9be5b42",
+    "observed": "2027-01-02",
+    "body_paragraphs": [
+      8,
+      10,
+      11,
+      13,
+      16,
+      19
+    ],
+    "population": {
+      "healthy": 10,
+      "seasonal_allergic_rhinitis": 10
+    },
+    "design": "randomized_double_blind_crossover",
+    "washout_min_days": 15,
+    "pretreatment_days": 5,
+    "separate_periods": [
+      "levocetirizine 10 mg",
+      "rupatadine 20 mg",
+      "placebo"
+    ],
+    "stimulus": "platelet-activating factor",
+    "intranasal_nmol": [
+      20,
+      40,
+      80
+    ],
+    "time_min": [
+      0,
+      30,
+      60
+    ],
+    "solvent": "4% ethanol",
+    "seasonal_t4ss_inhibition_at_60_min_pct": {
+      "levocetirizine": 23,
+      "rupatadine": 73
+    },
+    "pointwise_significant": false,
+    "auc_min": [
+      30,
+      240
+    ],
+    "auc_significance_vs_placebo": {
+      "levocetirizine": "not_significant",
+      "rupatadine": "p<0.05"
+    },
+    "salt": null,
+    "credit": false
+  }
+}

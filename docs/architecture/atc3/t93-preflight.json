@@ -1,0 +1,917 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-t91b",
+  "inputs": {
+    "sweep-114-t91b.json": "17d230f05f5f7688388c927912ee61377405bf64e8a9475823a71d9dd0d31c09",
+    "t91b-status.json": "004fc533e44e0b515353d59c29b1462ef9855a84b118f4759775d12b179c9a94",
+    "t93-receipts.json": "c61f9e5333e385e2f3666b3a4a83c634cf4cb0cd27dccb86c445a38bf079b39c"
+  },
+  "current_sha256": {
+    "t93-fucid": "b94e15e21c0810f216f3a20da100d8ca1dbd96cbab805fa8784519ad2afdc8f8",
+    "t93-fucpk": "20ff8aaa8067db9959558363c21eef6bddcb62b2ab5ae3322434c572e1bceba8",
+    "t93-le": "5266f60812312614fd7b913029d2d8d7490881d4ce9edbaa3ce3bb6a04e8928a",
+    "t93-lepk": "48d3495a3a7d4668e6553fc5af3f93402906af2b486492ffc7060864dd11b3ce"
+  },
+  "counts": {
+    "new_searches": 4,
+    "historical_searches": 3809,
+    "historical_pages_read": 51,
+    "pmids": 66,
+    "repeated": 45
+  },
+  "actions": {
+    "check_species": 16,
+    "inspect_control_and_endpoint": 8,
+    "read_other": 37,
+    "retrieve_abstract": 5
+  },
+  "records": {
+    "12688835": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df9f5d4a157ad1be256345c15d8c179da57a6f68f509d96965427992ff0ac7c8"
+    },
+    "12950351": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [
+        "s92-fus",
+        "s92-fus2",
+        "s92-ny",
+        "t03-nys",
+        "t25-s92-fus2-2",
+        "t80y-fu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "77cb572b6656aca937f67a13ba0ea69f8b0a552e326661e706dc1ea268727655"
+    },
+    "14571286": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "24da7edafac6f42eab2d53a8db2ce2cf768009fd02dcbf1f2d94e83650098fc8"
+    },
+    "15071612": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s35-prandial-clean",
+        "s38-pim-vacc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e080c3143276f4c289dd84458f79486b6ac3495a57ad8a647a9780157ce6a4f8"
+    },
+    "15301684": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s98-fus",
+        "t19-fuc1",
+        "t25-t07-fus-2",
+        "t69x-fus"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8495cbe4ee417748941dc36c44183f3ebad588df92b534cbc3f0be8f0d9d40ea"
+    },
+    "15901972": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [
+        "s88-fus",
+        "t17-fus",
+        "t19-fuc2",
+        "t80y-fu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "62a327ba6f584003e247ae0772ce134afc10e25424b5ffb194da84a78a055ed1"
+    },
+    "17225018": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [
+        "s80-fus",
+        "t03-fuc",
+        "t25-s92-fus2-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "953f66b8569116c81ff4dcbd5833c9a7394fe6163091d6ebb7791427263dec45"
+    },
+    "18644925": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "D06A-0",
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s82-fus",
+        "s94-fus",
+        "s98-fus",
+        "t01-fus",
+        "t03-rhab",
+        "t03-stat",
+        "t09-fus",
+        "t11-fusi",
+        "t19-fuc1",
+        "t22-s48-fus-pk",
+        "t25-t07-fus-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6d9be55d37a2305161b405df5d6274106c2d9e47ad9a8543bbf0d05dea63127e"
+    },
+    "19808127": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f05e989bc7d8c12b65cf56b8ef6ad39864e192b1a5f9200f489127320964f020"
+    },
+    "19943707": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bec259388c003d22730949273aa0d340740fac7960b43525168f2e68122deed9"
+    },
+    "20169858": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb5dd2c2e6bf4a6f1c27979aa3f4bd19896158459c1946068f366263a53c1c78"
+    },
+    "2054169": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "t01-fus",
+        "t25-t07-fus-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd42737b6e50ce7f361176b40509e84b52f660716df6154f4e52d0db66a625b8"
+    },
+    "20888103": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "D06A-0",
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s48-fus-pk",
+        "s82-fus",
+        "s94-fus",
+        "s98-fus",
+        "t01-fus",
+        "t03-rhab",
+        "t03-stat",
+        "t09-fus",
+        "t11-fusi",
+        "t19-fuc1",
+        "t22-s48-fus-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b64fa7fa19a613c26264ddb90abd9a552ba31681dbd930ed6c15dcd4c960bfee"
+    },
+    "21067251": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s34-fusidic-arms",
+        "s48-fus-clinical",
+        "s48-fus-pk",
+        "s92-fus",
+        "t03-fus",
+        "t11-fusi",
+        "t22-s48-fus-pk",
+        "t25-s92-fus2-2",
+        "t25-t07-fus-2",
+        "t69x-fus"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2fa450bce807489688044f04c74ac98d26bf75f4f80549260c147b2ee64edf3e"
+    },
+    "21081290": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s58-levo-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a6f895bb5e1789aa4aaba8c1b2997261545471d6bf748e9ff8d959762d05fa2e"
+    },
+    "22020787": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "14a0e414c828adcfa2fa92cb69ecf25ffd1dab6050894df62f8c0f802b375276"
+    },
+    "23071928": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s92-lev",
+        "t11-levo",
+        "t65x-prov"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a8da1ffd9f6a60a873039444507854043b7643e0d55a3b55b59eb087565693e"
+    },
+    "24260733": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5fec52c2accdbfad85edd4835f070796b249dc7776982c813edf7c7a81b5e17f"
+    },
+    "24499312": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb3ee22066a77603f601797b39b2b5e6b6bc22303acade4f70e06fb23b750ab8"
+    },
+    "24963956": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d1786ab1298e10ade33afb828e55aa8fc02c05bab58bc0025d9cffdab7278d50"
+    },
+    "25115316": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "t03-levo"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "39963660677626398e40ba66f4dd8f8ceb76c28bbf5837e5c694d5482a3975e6"
+    },
+    "25126257": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca14a30f8c1376a028b4d5ee27d153cfbb493c13e0f7bb6c89f8198b3149085a"
+    },
+    "25126304": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "t15-lep2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c45ffed7599473fc1291000ab3b545650c5f1a0fc94ab2ca6d242eb87104cada"
+    },
+    "25491409": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "30ad3f68ed4254b26efafe13c791de5d5ba1da5d53462df8d49a0adb36189567"
+    },
+    "25521304": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ecad43f5947c6f6511614d8b15425dc500880cd96e76686689f3d5872f7bee88"
+    },
+    "26379426": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s14-levocetirizine-salt",
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "44a7340d4cc38c20148021fbedf4711945a32d397d117d9f399c445ab10165cf"
+    },
+    "26774158": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s13-fusidic-acid",
+        "s82-fus",
+        "s94-fus",
+        "t19-fuc1",
+        "t25-t07-fus-3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1dfe6712dcba0a440ed27763e945b06b6d52202724b07b16290213dbea3ba59b"
+    },
+    "27270283": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s13-fusidic-acid",
+        "s48-fus-pk",
+        "s94-fus",
+        "t03-fus",
+        "t07-fus",
+        "t11-fusi",
+        "t22-s48-fus-pk",
+        "t25-t07-fus-3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29faeb0dbb1768953e28e807ef11c18bf90d3b869743685784a9651db11d4a12"
+    },
+    "27522261": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe7afe1b23dd9f2bbd011b3c714f64c62d12bdd210fc93056fd0eb37fcfc3328"
+    },
+    "27682068": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s48-fus-pk",
+        "s82-fus",
+        "s94-fus",
+        "s98-fus",
+        "t03-fuc",
+        "t11-fusi",
+        "t19-fuc1",
+        "t22-s48-fus-pk",
+        "t25-t07-fus-3",
+        "t50-mh-fus"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0"
+    },
+    "27758758": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f50628a184e10c3f5ad763930041e903d6e7ff51c430579cc78276f3345d3713"
+    },
+    "27813241": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "D06A-0",
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s82-fus",
+        "s92-fus",
+        "s94-fus",
+        "s98-fus",
+        "t03-fus",
+        "t07-fus",
+        "t11-fusi",
+        "t19-fuc1",
+        "t25-t07-fus-3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831"
+    },
+    "28066101": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "s58-levo-anti",
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26a6df14f8bd8a41daf76f4b73bbcc1c7a1672b24e772b11d6bc12cd5d28f312"
+    },
+    "28115938": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s82-fus",
+        "s94-fus",
+        "s98-fus",
+        "t01-fus",
+        "t03-rhab",
+        "t03-stat",
+        "t09-fus",
+        "t11-fusi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b570bf953aea7c2989246b6ad201b62d499f73d5bccf425b5c87801f0eb7e298"
+    },
+    "28622592": {
+      "current": [
+        "t93-le",
+        "t93-lepk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "30e9de81c72c16beda12a26b1388ad7d8963aebb215cf6ff625470d442c8d52f"
+    },
+    "29162115": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "488f95b576abb4456b66e131db49276a98fe0177b8e07b083692928576a8c61a"
+    },
+    "29713630": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9869f4ee45bf64c0e7d37a9a60a17959f878d2b1a54437b92795dd7a16eb1eac"
+    },
+    "29782305": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e088519ef7b7e5e51e4fded3efb3a8431e36a7973774b9f8aef02f0636213b40"
+    },
+    "30021691": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-ltra",
+        "s60-lev-isomer",
+        "t13-carb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "795b841b377a014d1ce3649769586547589384526100162226713178636745ab"
+    },
+    "31012599": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32053c89bce963e2fafcd90c2cafdcf5fd734101cebf599cfb0079d1c8efee9c"
+    },
+    "31169808": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "t03-levo"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "32271144": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-ltra",
+        "s60-lev-isomer",
+        "t13-carb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c0eca23d6c1949c78bd7169c5c2342c804b87b2b94d17325e3190392e006417"
+    },
+    "32330996": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s94-fus",
+        "t03-fus",
+        "t07-fus",
+        "t11-fusi",
+        "t25-t07-fus-3"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d9e30b17a586025e7a4c79d88a51c47d65a359539735bb63073bf478b9462c9"
+    },
+    "32419859": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "t15-lep2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e1e9a205d6456e58278f2eb79d10a10163e28a175b7b6b3af72235473caaa02b"
+    },
+    "32728814": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [
+        "s88-fus",
+        "t03-fuc",
+        "t25-s92-fus2-3"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29d5866fe66e274a6e2466ab1ed06023260ab43b78397820edc30253805ad372"
+    },
+    "33848281": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "t03-levo"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "33848282": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "t03-levo"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "34799342": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89aae0febee61e29e5da35620604d377ed190d0b3b53e391084422c13be20dce"
+    },
+    "36047012": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s58-levo-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a2d9d4afa1f4a75a33b10355450a8f747758d2f38009ebe840b539fc94d7b33d"
+    },
+    "36693486": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "t11-levo",
+        "t65x-prov"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ad19bfbf373788793b7940ac5332f59cdfd893f811719c1f395940224120e55"
+    },
+    "36709387": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s58-levo-ltra",
+        "t11-levo",
+        "t65x-prov"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1350ed3f3ed5648753a2e2f51fda22f7872fb80869dac78b5d3a1002e9f56dec"
+    },
+    "36839640": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "t65x-prov"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9aea780a9e93ae5a0cc30c327147eb950ec2cd0b10ae5402bf1f72e7c91c5e9"
+    },
+    "37241927": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "25ec152b3e3e8c31c8a34eb5a8fddc3fc0862d83a14f7d80e5cf801c0a06c996"
+    },
+    "37928871": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "t15-lep2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64ced509075a406ada2963df79fd84e5e479e8bd61c2cf0b55fd445609292495"
+    },
+    "3845915": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s90-teico-pk",
+        "s94-fus",
+        "t22-s90-teico-pk",
+        "t25-t07-fus-0"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7fd710e6338e18ee872e24cec55250a66d4ee64eee7f692471d8ef2e80f4f194"
+    },
+    "3903779": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [
+        "s88-fus",
+        "t17-fus",
+        "t19-fuc2",
+        "t25-s92-fus2-0",
+        "t80y-fu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a528f003f2773726b5a925e76640f0fba0f846a3d7d2df4cbcfaf807169e8f38"
+    },
+    "39065660": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "60a8cbc2773aee98e44ed5053fe5573faf2fea0c0a69cdbc8fb6e27cb6208275"
+    },
+    "40152721": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "t03-levo"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "40152722": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "t03-levo"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "40961985": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [
+        "t15-lep2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df4bd59f27fbcc3776cd0b9c8bdf205abb2481f03202b67c1b9b6b05aa585172"
+    },
+    "41330702": {
+      "current": [
+        "t93-lepk"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "51d7ca81c154201cfa4d7efca878bce5bcf4e61fc0d168eba6da460824b67442"
+    },
+    "42708226": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "s34-fusidic-arms",
+        "s82-fus",
+        "s94-fus",
+        "s98-fus",
+        "t11-fusi",
+        "t19-fuc1",
+        "t25-t07-fus-3",
+        "t50-mh-fus"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e"
+    },
+    "43247215": {
+      "current": [
+        "t93-le"
+      ],
+      "previous": [
+        "s58-levo-anti",
+        "t11-levo",
+        "t65x-prov"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f86bd066be6c8e2f6bd667d8c8019b1dcbb4e31401b58fd04b8826f16570e8ee"
+    },
+    "6719973": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [
+        "s80-fus",
+        "t17-fus",
+        "t19-fuc2",
+        "t25-s92-fus2-0",
+        "t80y-fu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a1055dcdef767cbe2e97e32b4f3606821afbe6b028406e454e37739b613280b0"
+    },
+    "7947486": {
+      "current": [
+        "t93-fucid"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0e3f9d79f914ecc925455b0702fa6da3995f56c09c2ebdbc0422a1ceec5aee2"
+    },
+    "9538424": {
+      "current": [
+        "t93-fucpk"
+      ],
+      "previous": [
+        "t22-s48-fus-pk",
+        "t25-t07-fus-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9ffff2265480f26bc3e49565434a160087687b31c2e36225959371abde8ec175"
+    }
+  }
+}

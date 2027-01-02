@@ -4769,3 +4769,13 @@ PYTHONPATH=src python scripts/atc3_product_evidence.py lookup BC26097100
 - [10848718](https://pubmed.ncbi.nlm.nih.gov/10848718/) 摘要為 7 人每日 400 mg，PMDA 2015 年報告 4.3-133 PDF 第 28 頁列 6 人、硫酸鹽 400 mg 每日兩次。不能假定差一人就是表型改變者。保留摘要增幅和審查表達的原始濃度及暴露量，另查原文方法與分組。PMDA 此段僅列 metoprolol，不可移植至 dextromethorphan。
 
 後兩組均不增加鹽型計分。分母及進度沿用 [t91b](#t91b)。
+
+## t93
+
+[四頁 PubMed Search MCP 收件](architecture/atc3/t93-receipts.json)均完整，67 筆合併為 66 篇。[預檢](architecture/atc3/t93-preflight.json)依前批索引比對，從 3,809 頁舊收件中只需重讀 51 頁，找出 45 篇重複與 21 篇新線索。[初篩清單](architecture/atc3/t93-screen.json)每個 PMID 一個去向，五篇無摘要。這批尚未併入 t91b 的累積檢索數，亦未新增圖譜夥伴。
+
+**BC23792100** 仍有兩位夥伴。[24499312](https://pmc.ncbi.nlm.nih.gov/articles/PMC4029526/) 正文第 8、10、11、13、16、19 段，健康與季節性過敏性鼻炎各 10 人。levocetirizine、rupatadine 與安慰劑在不同試驗期間給予。鼻腔 PAF 刺激後 60 分鐘，過敏組症狀分數相對安慰劑抑制 23% 與 73%，各單一時點未達顯著。30 至 240 分鐘曲線下面積只有 rupatadine 達顯著。4% 乙醇是溶媒，未核 levocetirizine 鹽型。另兩篇 [30021691](https://pubmed.ncbi.nlm.nih.gov/30021691/) 與 [32271144](https://pubmed.ncbi.nlm.nih.gov/32271144/) 兩臂都有兩種成分，無法隔離併用效應。
+
+**AC49339321** 仍有兩位夥伴。保留 rifampin、diltiazem 兩組未解結果。[3903779](https://pubmed.ncbi.nlm.nih.gov/3903779/) 比較左右側皮膚的細菌清除，不能用作病人治癒率。[15901972](https://pubmed.ncbi.nlm.nih.gov/15901972/) 有 18 名兒童、31 個療程，復發會換組。[20888103](https://pubmed.ncbi.nlm.nih.gov/20888103/) 的 atorvastatin 併用橫紋肌溶解病例系列有四例、三人死亡。病例系列缺乏暴露分母，不能推算發生率、確認機制或推至外用產品。
+
+重播需保留 `hits/t93-*.json` 與 `review/PMC4029526.xml`。用 `scripts/atc3_preflight.py` 依序帶入本機收件目錄、`sweep-114-t91b.json`、`t91b-status.json`、`t93-receipts.json`。依據 [t93-intake](architecture/atc3/t93-intake.json) 核對搜尋參數與回應雜湊。新研究優先由 [40961985](https://pubmed.ncbi.nlm.nih.gov/40961985/) 及 [41330702](https://pubmed.ncbi.nlm.nih.gov/41330702/) 的引用回查試驗分臂、劑型與製造廠。
