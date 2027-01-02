@@ -1,0 +1,419 @@
+{
+  "scope": "archived_reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "u12-one-short.json": "037b0862b63d0890efeb496175d83afe7e9fe6707721520017bb217b49764e8d",
+    "u12-index.json": "35078d96ba432b06799d93443fe75579831353afbb46754b23f8a1cdddc30f63"
+  },
+  "records": {
+    "378580": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "2891d06160419ea72d0d98cb634a07dbdb929559a272c59a6e9c57f47c5ef6b7",
+      "basis": "21 位兒童兩期試驗，未見持續的血中抗癲癇藥濃度、發作或腦波改變。索引 Anticonvulsants、Hydantoins 的登記號均為 0，無法分辨個別成分。",
+      "next_step": "追各受試藥名稱、濃度時點與分母，不依類別指認特定藥物。",
+      "access": {
+        "file": "u12-full-378580.json",
+        "sha256": "e407f9a8de2b5b8f42b379ed04a7a7655e730ed375cbe88431581722c46058d1",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "527635": {
+      "code": "AC46403100",
+      "pages": [
+        "s28-noscapine"
+      ],
+      "abstract_sha256": "1f406ec89a973e12c153a652b5b84ccc100ce0b23ea585fd006fca1e45f36945",
+      "basis": "18 人以 citric acid 誘發咳嗽。摘要僅稱 codeine 優於安慰劑，未列 noscapine 30 mg 對安慰劑的個別估計。",
+      "next_step": "追 1.25 和 2.5 小時分臂值，不從其他藥反推。",
+      "access": {
+        "file": "u12-full-527635.json",
+        "sha256": "d1f1d068836dd19fd0403cc1884547e1fe3795f94d32adf7ca15ed9cdbfbb822",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "3524586": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "b568f84012e3f9475d25a136296c962f8a85747b0258e22bf4cf509d6dd98298",
+      "basis": "21 人先後比較 mevinolin 及合用 neomycin。另降 LDL 4%、HDL 19%。未取得獨立 neomycin 組數值。",
+      "next_step": "核對原文分組、使用鹽型與分母。",
+      "access": {
+        "file": "u12-full-3524586.json",
+        "sha256": "935a2025e4ae222f041b8a657230fa465abd453f8c8cf5ffeea647206fb44459",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "3887883": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "76ed402cbdedf2640182626f6074ce347f49d1aa575b68fca7ab53b2bff20df1",
+      "basis": "18 人九個月研究，先 cholestyramine 再加 neomycin，總膽固醇另降 20 mg/dL，作者歸於 HDL 下降。",
+      "next_step": "查獨立單方、研究鹽型及與其他研究人群是否重疊。",
+      "access": {
+        "file": "u12-full-3887883.json",
+        "sha256": "c92543d4c161908cf000643ba4cb0aab8cc8209ea20666cbe5e4802f7447bd23",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "14020544": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": null,
+      "basis": "題名及索引見 penicillin V 和 neomycin，無摘要，不能只據索引判定吸收方向或鹽型。",
+      "next_step": "追 1962 年原文與產品規格。",
+      "access": {
+        "file": "u12-full-14020544.json",
+        "sha256": "89f0923dbe9a6826c1d5d623ce2582f3d2f5cdae1713575585c0477d5785926e",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "14404157": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo"
+      ],
+      "abstract_sha256": null,
+      "basis": "題名及索引涉及 vitamin A，無摘要或正文。",
+      "next_step": "追原文、試驗劑型及吸收測量。",
+      "access": {
+        "file": "u12-full-14404157.json",
+        "sha256": "b6e82952d75d0ced3a54dd5170cbafc602696eba50b06b998fdfaea366d6a93e",
+        "state": "unavailable",
+        "pmc": null
+      }
+    },
+    "13955976": {
+      "code": "AC11518100",
+      "pages": [
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": null,
+      "basis": "題名指明 neomycin sulphate，無摘要，無可辨別的第二種藥物。",
+      "next_step": "追吸收不良所測物，不能移用此研究鹽型補別篇。",
+      "access": {
+        "file": "u12-full-13955976.json",
+        "sha256": "7b0ee68ef222b94393dc87807ace8aaa52b648843189677f6597516128c2dd1e",
+        "state": "unavailable",
+        "pmc": null
+      }
+    },
+    "1109175": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo",
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "46aebc5d33e9c7e80f65b71fa935927c982d02cec00da07274b98afee01d0884",
+      "basis": "膽固醇池、周轉率、脂蛋白反應或示蹤測量，未核實第二種實際給藥。",
+      "next_step": "查方法段鹽型，分辨示蹤劑和藥物暴露。"
+    },
+    "4875006": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "2a822c7ec9b0dfc38921ec781896f7cf2d69ef0d8ffdfa01f89339055d4baeb1",
+      "basis": "膽固醇池、周轉率、脂蛋白反應或示蹤測量，未核實第二種實際給藥。",
+      "next_step": "查方法段鹽型，分辨示蹤劑和藥物暴露。"
+    },
+    "6383687": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "10d1e64e4639df7d295c92b8b0589c07c84e91fe0e077ea815a4971b1540d790",
+      "basis": "膽固醇池、周轉率、脂蛋白反應或示蹤測量，未核實第二種實際給藥。",
+      "next_step": "查方法段鹽型，分辨示蹤劑和藥物暴露。"
+    },
+    "6691845": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo",
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "9921077813d9e07edb58ecc286c0aae60d37d0c522af8e6795dcab487b27ba7a",
+      "basis": "膽固醇池、周轉率、脂蛋白反應或示蹤測量，未核實第二種實際給藥。",
+      "next_step": "查方法段鹽型，分辨示蹤劑和藥物暴露。"
+    },
+    "14049": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "41ff114cf19b53aa146130d19d27b3c633b73e43df06cfbf605e5a8bb482ac26",
+      "basis": "不同治療方案比較，未建立第二成分對指定鹽型的獨立效果。",
+      "next_step": "查分臂與同期給藥，區分背景、比較藥與合用。"
+    },
+    "176876": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "c426cb441ade37ca7a2eb9bcc0c36f29cc586967107e2909cc1bfc98d9c9066f",
+      "basis": "不同治療方案比較，未建立第二成分對指定鹽型的獨立效果。",
+      "next_step": "查分臂與同期給藥，區分背景、比較藥與合用。"
+    },
+    "215985": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo",
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "a1556ad1314c882e27fde063a9c4d3bfd06fa286ffdebe4c54d3312424c77999",
+      "basis": "不同治療方案比較，未建立第二成分對指定鹽型的獨立效果。",
+      "next_step": "查分臂與同期給藥，區分背景、比較藥與合用。"
+    },
+    "8033496": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo"
+      ],
+      "abstract_sha256": "07b4155981c382c4ef19ef8fc0a5206ac7e9743a6d4147b2614def7649197445",
+      "basis": "不同治療方案比較，未建立第二成分對指定鹽型的獨立效果。",
+      "next_step": "查分臂與同期給藥，區分背景、比較藥與合用。"
+    },
+    "15105208": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "cf1f2064321d80ed360f2fbf81ca4ae0b6f07b362ebd5e0b2daf0ebbd4e5138e",
+      "basis": "體溫調節或運動反應，生理量測不足以認定另一項用藥。",
+      "next_step": "追實際合用藥及配對對照。"
+    },
+    "2089128": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "3c9ec175298b1cd56df48feac90889f816bccdf43ade0cdb972a036e193d440d",
+      "basis": "體溫調節或運動反應，生理量測不足以認定另一項用藥。",
+      "next_step": "追實際合用藥及配對對照。"
+    },
+    "3124047": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "c7eb4578de7ee483ebe344f56ca62fb727f4f6edab0a6ae9f867ea66687ddbed",
+      "basis": "113 人雙盲研究，dantrolene 或安慰劑術後五日，摘要稱止痛藥需求降低。",
+      "next_step": "追明列止痛藥、追加準則和各組劑量。"
+    },
+    "3792214": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "c30c0a6c271ee32c36bcc21ef3021e7192cf4c3ef6d60761d1400055a75abcc2",
+      "basis": "血漿 alpha-tocopherol 是測量終點，不能依索引 Vitamin E 認定補充製劑。",
+      "next_step": "查給藥、飲食及補充量。"
+    },
+    "41022502": {
+      "code": "AC11518100",
+      "pages": [
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "e605cab59b9eb8653819f48302f08be90a688e2ae1974111e933c5f2bc7f67c4",
+      "basis": "螢光檢測或監測技術，未核實人體合用。",
+      "next_step": "另查人體給藥與對照。"
+    },
+    "42961677": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "7f7aa6787f76d226cca56a9886f0554de89860b605191c01c02fa350f8aa2989",
+      "basis": "螢光檢測或監測技術，未核實人體合用。",
+      "next_step": "另查人體給藥與對照。"
+    },
+    "525647": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+      "basis": "既有 spironolactone 夥伴，代謝物索引不能擴充夥伴。",
+      "next_step": "依原研究核對測量對象。"
+    },
+    "8932545": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "0187d72b1d9772967312bf2372fa4010cbdc150a40989f98960501dcd053fa67",
+      "basis": "既有 metoclopramide 夥伴。",
+      "next_step": "保留不同脊髓損傷狀況的分組。"
+    },
+    "7270864": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "be9159676bb5555e45b5b742bca5250ec9f57eac6befb110a314e0c3c7b56189",
+      "basis": "20 名兒童同用 halothane 和 suxamethonium，dantrolene 抑制肌酸激酶上升並減少肌束顫動。",
+      "next_step": "後者為既有夥伴，無法獨立分離 halothane。查另有無 halothane 的比較。"
+    },
+    "2935163": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "e192dddc39eae2d43c55cfffa4e9576267fddc77db6f7d140e66ba4b18170184",
+      "basis": "Niacin 加用研究均列 14 人合用、neomycin 2 g/日與 niacin 3 g/日。6388897 入組 25 人，11 人無法繼續 niacin。",
+      "next_step": "確認兩文受試者重疊、獨立 niacin 期與鹽型，分開 Lp(a) 與 LDL。"
+    },
+    "6388897": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "567f5bb4c2505dc3373bac68d64526c90ea3c2bb76b4f4ac06552e706a9a8d2c",
+      "basis": "Niacin 加用研究均列 14 人合用、neomycin 2 g/日與 niacin 3 g/日。6388897 入組 25 人，11 人無法繼續 niacin。",
+      "next_step": "確認兩文受試者重疊、獨立 niacin 期與鹽型，分開 Lp(a) 與 LDL。"
+    },
+    "387820": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo",
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "ca5a05ee4156bc289332ad5726204cd7f741165714db5b0f826d1320185bd4b0",
+      "basis": "兩文均報 cholestyramine 與加 neomycin 的總膽固醇降幅 25% 及 38%。",
+      "next_step": "核對研究時段、是否重複受試者及實際鹽型，不以相同結果認定同一批人。"
+    },
+    "7134802": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "47245a524bda2cbafe6541288e78c263131c1b32f57b6029cda1d0e2df7f8fcc",
+      "basis": "兩文均報 cholestyramine 與加 neomycin 的總膽固醇降幅 25% 及 38%。",
+      "next_step": "核對研究時段、是否重複受試者及實際鹽型，不以相同結果認定同一批人。"
+    },
+    "6876687": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo"
+      ],
+      "abstract_sha256": "1784674da29ad9d3ea5708fdbf5ed4dda75fe11558ebf9acafbd86904910eeab",
+      "basis": "綜述討論脂蛋白及膽酸代謝。",
+      "next_step": "追引用的原始人體研究。"
+    },
+    "7094972": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+      "basis": "八週指定硫酸鹽單用及八週合用 D-thyroxine，缺獨立後者組。",
+      "next_step": "維持既有機制線索，不擴充直接夥伴。"
+    },
+    "7151637": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "4afd6b7b0acb4de53e34fde4923c6a95a31148bd87960dc49e2c54aa8d4c9d42",
+      "basis": "兩位早產兒口服吸收觀察。",
+      "next_step": "查共同治療與獨立對照。"
+    },
+    "846062": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed",
+        "t22-t13-neom"
+      ],
+      "abstract_sha256": "27c5ac77cf1498f8af66d558f67c9a162d0bb3c84b7b0db3d31b535c4d27241c",
+      "basis": "口服 neomycin 或 kanamycin，15 次實驗中僅 7 次尿素降解顯著下降者進入分析。",
+      "next_step": "核實兩藥分層與納入標準，不當作合用。"
+    },
+    "8801876": {
+      "code": "AC11518100",
+      "pages": [
+        "t11-neo"
+      ],
+      "abstract_sha256": "694e99f2105d7912509f27eed0bff2e1b4815a8829b17b6b07cae72271943572",
+      "basis": "六名男性比較 neomycin 及加用 sitostanol。",
+      "next_step": "查獨立 sitostanol 組與鹽型。"
+    },
+    "37662391": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "1c6004100d26e36054bc9e3778f407c587dfd715f78819dde36e378bb43709ff",
+      "basis": "索引中的關聯紀錄互相指向，不能把版本直接視為獨立研究。",
+      "next_step": "追發表版本與給藥方法，保留各 PMID。"
+    },
+    "38078905": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "8809c7295785b84ee0c61bb2363d8cc3a17db0f320a57eafb5881cc4c5fd78a0",
+      "basis": "索引中的關聯紀錄互相指向，不能把版本直接視為獨立研究。",
+      "next_step": "追發表版本與給藥方法，保留各 PMID。"
+    },
+    "40093091": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "657585b1c9b300c28daa9cd4cfbb63f6e416c46864976dd6874af5ee58769a42",
+      "basis": "索引中的關聯紀錄互相指向，不能把版本直接視為獨立研究。",
+      "next_step": "追發表版本與給藥方法，保留各 PMID。"
+    },
+    "40646185": {
+      "code": "AC11518100",
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "886f10f6e2b6b30c79086cda4d109294b59d0074b66579d6d771f72f859fea8d",
+      "basis": "索引中的關聯紀錄互相指向，不能把版本直接視為獨立研究。",
+      "next_step": "追發表版本與給藥方法，保留各 PMID。"
+    },
+    "27885969": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "a7277e0c65965c8f44a93bb06741e5a033313b08b03eafb834a78f55da1866cd",
+      "basis": "索引有相關出版紀錄，會議集或試驗設計不能作為配對結果。",
+      "next_step": "核對所有關聯紀錄的性質、研究編號與結果論文。"
+    },
+    "31866190": {
+      "code": "X000014238",
+      "pages": [
+        "s90-dant"
+      ],
+      "abstract_sha256": "5c81c044697d57010b58ab8ff67872d5110d45ba6fc16039733286d2802d1bb7",
+      "basis": "索引有相關出版紀錄，會議集或試驗設計不能作為配對結果。",
+      "next_step": "核對所有關聯紀錄的性質、研究編號與結果論文。"
+    }
+  }
+}

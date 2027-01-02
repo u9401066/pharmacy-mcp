@@ -5100,3 +5100,25 @@ p=.venv/bin/python
 $p scripts/atc3_gap_recheck.py .cache/atc3 "$d/u03-one-short.json" "$d/u03-receipts.json" "$d/u03-preflight.json" "$d/u03-notes.json" --access-tag u04 --retry-tag u11
 $p scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json" --access-tag u05 --retry-tag u11
 ```
+
+## u12
+
+[差一位夥伴的 11 席](architecture/atc3/u12-one-short.json)中，先追 AC11518100、X000014238 與 AC46403100。重用[五頁檢索](architecture/atc3/u12-archive.json)，核對 [194 個不同 PMID](architecture/atc3/u12-preflight.json)，以每批最多 90 篇取回 [PubMed 物質與出版關聯](architecture/atc3/u12-index.json)。全部都是先前檢索已有的文獻，沒有新增進度。預設仍只查新文。指定 `--archive` 時只接受全由歷史頁組成的收件，繼續隔離版本與題名警示。
+
+[逐篇紀錄](architecture/atc3/u12-review.json)包括 28 篇藥動或血液指標線索、6 篇關聯紀錄及 5 篇指定追查。關聯 PMID 供回查，不能直接判為更正或撤稿。七份全文回應中五份只含存取提示，兩份未取得。原始收件與全文不入庫。
+
+- [378580](https://pubmed.ncbi.nlm.nih.gov/378580/) 的 21 名兒童在 dantrolene 期間未見持續的血中抗癲癇藥濃度變化。Hydantoins、Anticonvulsants 的索引登記號都是 0，不能認定其中使用了哪個成分。
+- [527635](https://pubmed.ncbi.nlm.nih.gov/527635/) 的 18 人誘發試驗沒有 noscapine 與安慰劑的分臂估計。保留 30 mg、1.25 和 2.5 小時，不能從 codeine 結果推斷。
+- [6388897](https://pubmed.ncbi.nlm.nih.gov/6388897/) 及 [2935163](https://pubmed.ncbi.nlm.nih.gov/2935163/) 都有 14 人合用 neomycin 和 niacin，前一篇入組 25 人。未確認兩文群體是否重疊。另有 [14020544](https://pubmed.ncbi.nlm.nih.gov/14020544/) 題名含 penicillin V，未取得摘要與原文。Neomycin 索引不足以證明指定鹽型。
+
+重播需要原始收件。新取書目須改用新檔名並加 `--fetch`，先比較差異再採用。
+
+```sh
+export PYTHONPATH=src
+p=.venv/bin/python
+d=docs/architecture/atc3
+c=.cache/atc3
+$p scripts/atc3_product_evidence.py ranked-gaps --batch u08b --needed 1
+$p scripts/atc3_preflight.py "$c" "$d/sweep-114-u08b.json" "$d/u08b-status.json" "$d/u12-archive.json" --arm-hints --species-hints
+$p scripts/atc3_index_terms.py "$d/u12-preflight.json" "$c/u12-index.json" --archive
+```

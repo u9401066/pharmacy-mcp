@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Batch archived substance headings](docs/atc3.md#u12) with registry identifiers and linked PMIDs. Reject mixed inputs and preserve publication holds.
+
 - [Replay transient full-text failures](docs/atc3.md#u11). Keep initial receipts and subsequent error codes per PMID. Stop retrying notices and preserve unresolved sources.
 
 - [Screen 128 further abstracts](docs/atc3.md#u10) across three batches. Preserve sequential treatment, single-arm results and uncertain species separately from controlled coadministration.

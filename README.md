@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check substance indexing for archived studies](docs/atc3.md#u12). A registry number belongs to a PubMed heading. Verify the actual formulation and treatment arms separately.
+
 [Retry failed full-text requests](docs/atc3.md#u11) without replacing the first response. Seven retries returned no usable text. Access notices remain unresolved.
 
 [Inspect the 189 new records](docs/atc3.md#u10). All 177 available abstracts have screening notes. Twelve still lack abstracts. Screening does not establish an interaction.

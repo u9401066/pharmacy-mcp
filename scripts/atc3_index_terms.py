@@ -1,4 +1,4 @@
-"""Recover indexed co-substances in new PubMed hits, without asserting exposure."""
+"""Recover indexed co-substances in PubMed hits, without asserting exposure."""
 
 import argparse
 import asyncio
@@ -22,15 +22,29 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def select(gate):
+def select(gate, *, archive=False):
     if gate["scope"] != "preflight_only" or gate["credit"] or gate["clinical_transfer"]:
         raise ValueError("Expected preflight")
+    if archive:
+        counts = gate["counts"]
+        if (
+            counts.get("new_searches") != 0
+            or not counts.get("reused_searches")
+            or counts["reused_searches"] != len(gate["current_sha256"])
+            or any(
+                not set(row["current"]) <= gate["current_sha256"].keys()
+                for row in gate["records"].values()
+            )
+            or counts["repeated"] != len(gate["records"])
+            or counts["pmids"] != len(gate["records"])
+        ):
+            raise ValueError("Expected only frozen archive pages")
     ids = []
     for pid, r in gate["records"].items():
         if not re.fullmatch("[1-9][0-9]*", pid) or not r["current"]:
             raise ValueError("Invalid receipt")
         if not (
-            r["previous"]
+            (r["previous"] and not archive)
             or r["holds"]
             or r["title_matches"]
             or r["action"] == "quarantine"
@@ -39,12 +53,12 @@ def select(gate):
     return sorted(ids)
 
 
-async def fetch(gate, path):
+async def fetch(gate, path, *, archive=False):
     from pubmed_search.api import PubMedSearchClient, PubMedSearchConfig
 
     if version("pubmed-search-mcp") != "0.12.0" or path.exists():
         raise ValueError("Require pinned SDK and fresh capture path")
-    ids = select(read(gate))
+    ids = select(read(gate), archive=archive)
     config = PubMedSearchConfig(
         email=os.getenv("NCBI_EMAIL", PubMedSearchConfig().email),
         api_key=os.getenv("NCBI_API_KEY"),
@@ -69,6 +83,7 @@ async def fetch(gate, path):
         json.dump(
             {
                 "engine": ENGINE,
+                **({"archive": True} if archive else {}),
                 "observed": date.today().isoformat(),
                 "gate_sha256": sha(gate),
                 "records": records,
@@ -78,7 +93,7 @@ async def fetch(gate, path):
         )
 
 
-def summarize(pid, capture, row):
+def summarize(pid, capture, row, *, archive=False):
     m = capture["citation"]
     if m["PMID"] != pid:
         raise ValueError("Identifier mismatch")
@@ -113,27 +128,50 @@ def summarize(pid, capture, row):
         "version": capture["version"],
         "vernacular_sha256": digest(ver),
         "substances": drugs,
+        **(
+            {
+                "substance_index": [
+                    {
+                        "name": v["NameOfSubstance"],
+                        "registry": v.get("RegistryNumber") or None,
+                    }
+                    for v in m.get("ChemicalList", [])
+                ],
+                "linked_pmids": sorted(
+                    {
+                        v["PMID"]
+                        for v in m.get("CommentsCorrectionsList", [])
+                        if v.get("PMID")
+                    }
+                ),
+            }
+            if archive
+            else {}
+        ),
         "qualifiers": qualified,
         "abstract_matches": same_text,
         "linked_records": len(m.get("CommentsCorrectionsList", [])),
     }
 
 
-def audit(gate, path):
+def audit(gate, path, *, archive=False):
     pre = read(gate)
-    ids = select(pre)
+    ids = select(pre, archive=archive)
     data = read(path)
     if (
         data["engine"] != ENGINE
+        or data.get("archive", False) is not archive
         or data["gate_sha256"] != sha(gate)
         or set(ids) != data["records"].keys()
     ):
         raise ValueError("Changed preflight or incomplete index")
     rows = {
-        pid: summarize(pid, data["records"][pid], pre["records"][pid]) for pid in ids
+        pid: summarize(pid, data["records"][pid], pre["records"][pid], archive=archive)
+        for pid in ids
     }
     return {
         "scope": "indexed_leads_only",
+        **({"archive": True} if archive else {}),
         "credit": False,
         "clinical_transfer": False,
         "preflight_sha256": sha(gate),
@@ -151,7 +189,18 @@ if __name__ == "__main__":
     parser.add_argument("gate", type=Path)
     parser.add_argument("capture", type=Path)
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument(
+        "--archive",
+        action="store_true",
+        help="Include previously seen PMIDs only on a pure archived preflight. No exposure credit.",
+    )
     args = parser.parse_args()
     if args.fetch:
-        asyncio.run(fetch(args.gate, args.capture))
-    print(json.dumps(audit(args.gate, args.capture), indent=2, ensure_ascii=False))
+        asyncio.run(fetch(args.gate, args.capture, archive=args.archive))
+    print(
+        json.dumps(
+            audit(args.gate, args.capture, archive=args.archive),
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
