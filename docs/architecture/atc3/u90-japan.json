@@ -1,0 +1,637 @@
+{
+  "scope": "title_screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "jurisdiction": "JP",
+  "queries": [
+    "A14A-1-0",
+    "A14A-1-1",
+    "B03A-1-0",
+    "B03A-1-1",
+    "D06A-1-0",
+    "D06A-1-1",
+    "J01G-3-0",
+    "J01G-3-1",
+    "L01A-2-0",
+    "L01A-2-1",
+    "M03A-1-0",
+    "M03C-1-0",
+    "M03C-1-1",
+    "M09A-2-0",
+    "M09A-2-1",
+    "N06A-1-0",
+    "N06A-1-1",
+    "P03A-1-0",
+    "P03A-1-1",
+    "R05D-2-0",
+    "R05D-2-1",
+    "R05D-3-0",
+    "R05D-3-1",
+    "R06A-2-0",
+    "R06A-2-1",
+    "G02C-1-0",
+    "G02C-1-1",
+    "G02C-1-2",
+    "J01X-1-0",
+    "R03D-3-0",
+    "R03D-3-1",
+    "G02A-2-0",
+    "B06A-1-0",
+    "B06A-1-1"
+  ],
+  "sources": {
+    "A14A-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%B9%E3%82%BF%E3%83%8E%E3%82%BE%E3%83%AD%E3%83%BC%E3%83%AB&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%B9%E3%82%BF%E3%83%8E%E3%82%BE%E3%83%AD%E3%83%BC%E3%83%AB&count=100",
+      "http": 200,
+      "bytes": 878,
+      "file": "u90-A14A-1-0.raw",
+      "sha256": "12352bc4027b544d771c68e53f767c8964b098b792f922e7bcfae6a61472ea8e"
+    },
+    "A14A-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Stanozolol&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Stanozolol&count=100",
+      "http": 200,
+      "bytes": 2565,
+      "file": "u90-A14A-1-1.raw",
+      "sha256": "1c284b8f9e53144b217c68ed9943cb039e95ecd15a02fcc0dddda216c7051cf8"
+    },
+    "B03A-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E9%89%84%E3%83%9D%E3%83%AA%E3%83%9E%E3%83%AB%E3%83%88%E3%83%BC%E3%82%B9&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E9%89%84%E3%83%9D%E3%83%AA%E3%83%9E%E3%83%AB%E3%83%88%E3%83%BC%E3%82%B9&count=100",
+      "http": 200,
+      "bytes": 896,
+      "file": "u90-B03A-1-0.raw",
+      "sha256": "08c44a8441a9226ba2ffb81c186bd80559894f16aadc68f3cf5bff852e3f496f"
+    },
+    "B03A-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=iron%20polymaltose&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=iron%20polymaltose&count=100",
+      "http": 200,
+      "bytes": 788,
+      "file": "u90-B03A-1-1.raw",
+      "sha256": "240a2784ebb5e3888c3927c112df6bdb31f792677bbc838728ea02c0be86c590"
+    },
+    "D06A-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%95%E3%82%B7%E3%82%B8%E3%83%B3%E9%85%B8&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%95%E3%82%B7%E3%82%B8%E3%83%B3%E9%85%B8&count=100",
+      "http": 200,
+      "bytes": 2489,
+      "file": "u90-D06A-1-0.raw",
+      "sha256": "e8533980cf2f077e91134abd5dc1cf9f13677d1234bd41c0a979fe5f62650443"
+    },
+    "D06A-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Fusidic%20Acid&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Fusidic%20Acid&count=100",
+      "http": 200,
+      "bytes": 27948,
+      "file": "u90-D06A-1-1.raw",
+      "sha256": "88008da6aae97be23dc28d249afd96d05f190b1bcf5eacb4e1ab62ba7a7f415c"
+    },
+    "J01G-3-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%95%E3%83%A9%E3%82%B8%E3%82%AA%E3%83%9E%E3%82%A4%E3%82%B7%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%95%E3%83%A9%E3%82%B8%E3%82%AA%E3%83%9E%E3%82%A4%E3%82%B7%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 25141,
+      "file": "u90-J01G-3-0.raw",
+      "sha256": "c192193c5d78480929f2a8612198d1f1e0e24537ba9861df9e78c55d96b1e7e6"
+    },
+    "J01G-3-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Neomycin%20sulfate&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Neomycin%20sulfate&count=100",
+      "http": 200,
+      "bytes": 2779,
+      "file": "u90-J01G-3-1.raw",
+      "sha256": "e48aeb1f1df88b9628b56be00087b9c5e12b93564426427b6c9e79830465fc17"
+    },
+    "L01A-2-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%AF%E3%83%AD%E3%83%A9%E3%83%A0%E3%83%96%E3%82%B7%E3%83%AB&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%AF%E3%83%AD%E3%83%A9%E3%83%A0%E3%83%96%E3%82%B7%E3%83%AB&count=100",
+      "http": 200,
+      "bytes": 6600,
+      "file": "u90-L01A-2-0.raw",
+      "sha256": "68e4c43d4729be6b04cf50eeb5ab78999897396c2e97d214b46f14fd45c20354"
+    },
+    "L01A-2-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Chlorambucil&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Chlorambucil&count=100",
+      "http": 200,
+      "bytes": 19258,
+      "file": "u90-L01A-2-1.raw",
+      "sha256": "fde502a2899185d6181c3f9b6c1cb7e47b9f38d0c919090025d88e07ddde0b02"
+    },
+    "M03A-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%9C%E3%83%84%E3%83%AA%E3%83%8C%E3%82%B9%E7%99%82%E6%B3%95%20%E4%BD%B5%E7%94%A8&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%9C%E3%83%84%E3%83%AA%E3%83%8C%E3%82%B9%E7%99%82%E6%B3%95%20%E4%BD%B5%E7%94%A8&count=100",
+      "http": 200,
+      "bytes": 47070,
+      "file": "u90-M03A-1-0.raw",
+      "sha256": "009c9de3ab4424de8d04370fce53b3b43de5221fa7c379f7386dacd821353a82"
+    },
+    "M03C-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%80%E3%83%B3%E3%83%88%E3%83%AD%E3%83%AC%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%80%E3%83%B3%E3%83%88%E3%83%AD%E3%83%AC%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 41271,
+      "file": "u90-M03C-1-0.raw",
+      "sha256": "08116dc07a864e503d344d9441469e396f044b32523f1e53db6f6cee177c4308"
+    },
+    "M03C-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=dantrolene&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=dantrolene&count=100",
+      "http": 200,
+      "bytes": 75720,
+      "file": "u90-M03C-1-1.raw",
+      "sha256": "292a15ebaa0e31756320f45741cb172bfd69658178cfb3b8801ebfdb5f2713f0"
+    },
+    "M09A-2-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AA%E3%82%B9%E3%82%B8%E3%83%97%E3%83%A9%E3%83%A0&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AA%E3%82%B9%E3%82%B8%E3%83%97%E3%83%A9%E3%83%A0&count=100",
+      "http": 200,
+      "bytes": 860,
+      "file": "u90-M09A-2-0.raw",
+      "sha256": "98efcb432989dd00f9abb3fca8df9327a0e50a1be807a35391bbac42aad6db8c"
+    },
+    "M09A-2-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Risdiplam&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Risdiplam&count=100",
+      "http": 200,
+      "bytes": 770,
+      "file": "u90-M09A-2-1.raw",
+      "sha256": "b93fed89213929cdf6e5465bf595c9224e32045de77827d98070706809cd568a"
+    },
+    "N06A-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%88%E3%83%A9%E3%82%BE%E3%83%89%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%88%E3%83%A9%E3%82%BE%E3%83%89%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 17761,
+      "file": "u90-N06A-1-0.raw",
+      "sha256": "da4cb4f58240176bff4774c9c207ff4f72cfc3cae0325976e60b354b80e384e5"
+    },
+    "N06A-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=trazodone&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=trazodone&count=100",
+      "http": 200,
+      "bytes": 36727,
+      "file": "u90-N06A-1-1.raw",
+      "sha256": "83f969469ade8bd90908f00dd6f17a1d849711ed18d35e98a75ee32fc5bdab5e"
+    },
+    "P03A-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%9A%E3%83%AB%E3%83%A1%E3%83%88%E3%83%AA%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%9A%E3%83%AB%E3%83%A1%E3%83%88%E3%83%AA%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 55585,
+      "file": "u90-P03A-1-0.raw",
+      "sha256": "818aabf13ee671a3ad8d4050cabda4a2b6e36b2fc3a6f3ed16d64d48ab676270"
+    },
+    "P03A-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=permethrin%20%E4%BD%B5%E7%94%A8&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=permethrin%20%E4%BD%B5%E7%94%A8&count=100",
+      "http": 200,
+      "bytes": 814,
+      "file": "u90-P03A-1-1.raw",
+      "sha256": "f92ca9b28400b35cefb87919472b436ce914333cb5a6cde77a6e9cdad1aee65c"
+    },
+    "R05D-2-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%8E%E3%82%B9%E3%82%AB%E3%83%94%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%8E%E3%82%B9%E3%82%AB%E3%83%94%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 12197,
+      "file": "u90-R05D-2-0.raw",
+      "sha256": "22d4ae8742e52aa85e77813ed51814699c6ff109a5a48f2b4172a8a5fb5ec19a"
+    },
+    "R05D-2-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Noscapine&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Noscapine&count=100",
+      "http": 200,
+      "bytes": 9588,
+      "file": "u90-R05D-2-1.raw",
+      "sha256": "9750f7b61e3494cf83795663f8863662ac6730d19fc0143400f22889d37d3ee3"
+    },
+    "R05D-3-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%99%E3%83%B3%E3%82%BE%E3%83%8A%E3%83%86%E3%83%BC%E3%83%88&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%99%E3%83%B3%E3%82%BE%E3%83%8A%E3%83%86%E3%83%BC%E3%83%88&count=100",
+      "http": 200,
+      "bytes": 878,
+      "file": "u90-R05D-3-0.raw",
+      "sha256": "60feacc5a01d79a17e2f733a29bfb8669e931a4e7e1471700293c7c5ac25f73b"
+    },
+    "R05D-3-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Benzonatate&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Benzonatate&count=100",
+      "http": 200,
+      "bytes": 4194,
+      "file": "u90-R05D-3-1.raw",
+      "sha256": "c251c75fa1ed1b6ab29cb50e3d0b6780b7944e4fc9f8992e7d52a29f45131a8b"
+    },
+    "R06A-2-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AC%E3%83%9C%E3%82%BB%E3%83%81%E3%83%AA%E3%82%B8%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AC%E3%83%9C%E3%82%BB%E3%83%81%E3%83%AA%E3%82%B8%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 16902,
+      "file": "u90-R06A-2-0.raw",
+      "sha256": "aac250f52c649772250a895c8227463400d1e29fade001ed4993840cd53358ab"
+    },
+    "R06A-2-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Levocetirizine&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Levocetirizine&count=100",
+      "http": 200,
+      "bytes": 22646,
+      "file": "u90-R06A-2-1.raw",
+      "sha256": "8d17db5a737de2f3a0d325487b2966267474f2b98efd1c0bf84353d1aaf3cb18"
+    },
+    "G02C-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E5%A1%A9%E9%85%B8%E3%83%AA%E3%83%88%E3%83%89%E3%83%AA%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E5%A1%A9%E9%85%B8%E3%83%AA%E3%83%88%E3%83%89%E3%83%AA%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 35502,
+      "file": "u90-G02C-1-0.raw",
+      "sha256": "efbe84caae758b1845b5e5726f3535974c74c8a46f0b0f533ee6587edfa57bbd"
+    },
+    "G02C-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AA%E3%83%88%E3%83%89%E3%83%AA%E3%83%B3%20%E4%BD%B5%E7%94%A8&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AA%E3%83%88%E3%83%89%E3%83%AA%E3%83%B3%20%E4%BD%B5%E7%94%A8&count=100",
+      "http": 200,
+      "bytes": 7089,
+      "file": "u90-G02C-1-1.raw",
+      "sha256": "a5188536b5b2d14db1a0490a73621828721f2a76cb585895c7de106f49859db3"
+    },
+    "G02C-1-2": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AA%E3%83%88%E3%83%89%E3%83%AA%E3%83%B3%20%E7%A1%AB%E9%85%B8%E3%83%9E%E3%82%B0%E3%83%8D%E3%82%B7%E3%82%A6%E3%83%A0&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%AA%E3%83%88%E3%83%89%E3%83%AA%E3%83%B3%20%E7%A1%AB%E9%85%B8%E3%83%9E%E3%82%B0%E3%83%8D%E3%82%B7%E3%82%A6%E3%83%A0&count=100",
+      "http": 200,
+      "bytes": 8799,
+      "file": "u90-G02C-1-2.raw",
+      "sha256": "fbebe70b42c3557028b52f2298092a28756bd720cd93231cc250476256e211d6"
+    },
+    "J01X-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%86%E3%82%A4%E3%82%B3%E3%83%97%E3%83%A9%E3%83%8B%E3%83%B3%20%E4%BD%B5%E7%94%A8&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%86%E3%82%A4%E3%82%B3%E3%83%97%E3%83%A9%E3%83%8B%E3%83%B3%20%E4%BD%B5%E7%94%A8&count=100",
+      "http": 200,
+      "bytes": 17985,
+      "file": "u90-J01X-1-0.raw",
+      "sha256": "c481123d3e919d72a201f52ba320ffa0bca50dec4e472e51ff002e20087ebbb0"
+    },
+    "R03D-3-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%B8%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%AA%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%B8%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%AA%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 9602,
+      "file": "u90-R03D-3-0.raw",
+      "sha256": "f32837dba55256199652e419a666ecb57b22c0f10cdb55115a71414b61d97ac1"
+    },
+    "R03D-3-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=diprophylline&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=diprophylline&count=100",
+      "http": 200,
+      "bytes": 9502,
+      "file": "u90-R03D-3-1.raw",
+      "sha256": "18189954f431661025bebec03206e389c8e9a36054e931224d9616e950b26070"
+    },
+    "G02A-2-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%A1%E3%83%81%E3%83%AB%E3%82%A8%E3%83%AB%E3%82%B4%E3%83%A1%E3%83%88%E3%83%AA%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%A1%E3%83%81%E3%83%AB%E3%82%A8%E3%83%AB%E3%82%B4%E3%83%A1%E3%83%88%E3%83%AA%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 14285,
+      "file": "u90-G02A-2-0.raw",
+      "sha256": "8d08f8f383b041f24a18cd4ea28312f67bbed7227e85b8d1ec124fb3bdc59fda"
+    },
+    "B06A-1-0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%82%A2%E3%83%97%E3%83%AD%E3%83%BC%E3%82%BCS&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%82%A2%E3%83%97%E3%83%AD%E3%83%BC%E3%82%BCS&count=100",
+      "http": 200,
+      "bytes": 28499,
+      "file": "u90-B06A-1-0.raw",
+      "sha256": "f0ae6d6ac605259297f51bb9591c13817352c4174c6c8ee0622b9e93bda23a50"
+    },
+    "B06A-1-1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Seaprose%20S&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Seaprose%20S&count=100",
+      "http": 200,
+      "bytes": 30435,
+      "file": "u90-B06A-1-1.raw",
+      "sha256": "28d8907630ef4bb928fd70a67cc5fa29522b52594e5cb96bea2ae9510f9a90e3"
+    },
+    "danjp": {
+      "url": "https://www.jstage.jst.go.jp/article/jscpt1970/14/1/14_1_289/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jscpt1970/14/1/14_1_289/_article/-char/ja/",
+      "http": 200,
+      "bytes": 69363,
+      "file": "u90-danjp.raw",
+      "sha256": "c1f8467eb9a54a7ded17ee7fe067b58fb7933722dcb5975d0e4368654b2907b0"
+    },
+    "danjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.3999/jscpt.14.289",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.3999%252Fjscpt.14.289",
+      "http": 200,
+      "bytes": 2416,
+      "file": "u90-danjal.raw",
+      "sha256": "0fe945de225f94e5b6346c3da3ce981061d52cb5730a8a8320c61a7a402381fb"
+    },
+    "frajp": {
+      "url": "https://www.jstage.jst.go.jp/article/nishinihonhifu/38/2/38_2_317/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/nishinihonhifu/38/2/38_2_317/_article/-char/ja/",
+      "http": 200,
+      "bytes": 66152,
+      "file": "u90-frajp.raw",
+      "sha256": "818ddcd4f31ea27816bd1e4c23a35490427e11a50e926b2816c1ab8bf0227cd6"
+    },
+    "frajal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.2336/nishinihonhifu.38.317",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.2336%252Fnishinihonhifu.38.317",
+      "http": 200,
+      "bytes": 3829,
+      "file": "u90-frajal.raw",
+      "sha256": "f661a2c7aed018a1f3fbeca2febd7004c1201ef9fcd7ecf16d67ec8698608535"
+    },
+    "hctjp": {
+      "url": "https://www.jstage.jst.go.jp/article/jjoms1967/26/1/26_1_227/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jjoms1967/26/1/26_1_227/_article/-char/ja/",
+      "http": 200,
+      "bytes": 77510,
+      "file": "u90-hctjp.raw",
+      "sha256": "716e398d7c804307eb339c3221607c27315638ed55066b963c845193b288ece5"
+    },
+    "hctjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.5794/jjoms.26.227",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.5794%252Fjjoms.26.227",
+      "http": 200,
+      "bytes": 4856,
+      "file": "u90-hctjal.raw",
+      "sha256": "8387f5660feb8ee794ee6b81a3acc105eca05961420a0473cf2d012f4f244b01"
+    },
+    "prejp": {
+      "url": "https://www.jstage.jst.go.jp/article/chemotherapy1953/16/6/16_6_833/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/chemotherapy1953/16/6/16_6_833/_article/-char/ja/",
+      "http": 200,
+      "bytes": 70751,
+      "file": "u90-prejp.raw",
+      "sha256": "9c1bbcd25048c7500d173292ff76758cf1b2a9bc3615d4561dd747c8767eb44f"
+    },
+    "prejal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.11250/chemotherapy1953.16.833",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.11250%252Fchemotherapy1953.16.833",
+      "http": 200,
+      "bytes": 3047,
+      "file": "u90-prejal.raw",
+      "sha256": "8a5ac1c13b6c6cfbb07348e488fd1ce3d6f3d7ed07ff3751d254697fa05a3df9"
+    },
+    "trajp": {
+      "url": "https://www.jstage.jst.go.jp/article/jjpm/37/Abs/37_KJ00002385936/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jjpm/37/Abs/37_KJ00002385936/_article/-char/ja/",
+      "http": 200,
+      "bytes": 68772,
+      "file": "u90-trajp.raw",
+      "sha256": "8008c8e2211bac015fe164c8778127655867102a14912b297ea99df0a87794d5"
+    },
+    "trajal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.15064/jjpm.37.Abs_216_1",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.15064%252Fjjpm.37.Abs_216_1",
+      "http": 200,
+      "bytes": 2554,
+      "file": "u90-trajal.raw",
+      "sha256": "f77ef07105f9092db328872372e51d05f70008f683bd262617a31060a5e78bb3"
+    },
+    "imijp": {
+      "url": "https://www.jstage.jst.go.jp/article/jnms/69/3/69_3_262/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jnms/69/3/69_3_262/_article/-char/ja/",
+      "http": 200,
+      "bytes": 85240,
+      "file": "u90-imijp.raw",
+      "sha256": "0a2d5a68529580abf2c329206c5c152185960cdefdd4ba788a6798616774039a"
+    },
+    "imijal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.1272/jnms.69.262",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.1272%252Fjnms.69.262",
+      "http": 200,
+      "bytes": 15836,
+      "file": "u90-imijal.raw",
+      "sha256": "7035af62ef9501c97db713bda53a35d42856afecfa5f58392c0b383a5d5200dd"
+    },
+    "thejp": {
+      "url": "https://www.jstage.jst.go.jp/article/jsma1939/42/6/42_6_755/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jsma1939/42/6/42_6_755/_article/-char/ja/",
+      "http": 200,
+      "bytes": 82698,
+      "file": "u90-thejp.raw",
+      "sha256": "e41f1ce5230de29f7822a92a6ee4c1344ec2eaa2d86ae7fdbb3802d43af0f8bb"
+    },
+    "thejal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.14930/jsma1939.42.755",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.14930%252Fjsma1939.42.755",
+      "http": 200,
+      "bytes": 7180,
+      "file": "u90-thejal.raw",
+      "sha256": "b79b9d4a9ac9c1c5e6587c454de8d5002df1426f8b75ff8431c181cfca5aab0a"
+    },
+    "levjp": {
+      "url": "https://www.jstage.jst.go.jp/article/arerugi/63/3-4/63_KJ00009515248/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/arerugi/63/3-4/63_KJ00009515248/_article/-char/ja/",
+      "http": 200,
+      "bytes": 69943,
+      "file": "u90-levjp.raw",
+      "sha256": "588d47327f978d395fa3d9e6cc17ead6032b00589ca795cd2d6710ef1c3c2bff"
+    },
+    "levjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.15036/arerugi.63.597_1",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.15036%252Farerugi.63.597_1",
+      "http": 200,
+      "bytes": 2411,
+      "file": "u90-levjal.raw",
+      "sha256": "1b2fface5a9921b4d841b18938de8c5a9bd0db0ca9836e3839041e96c21d26d1"
+    },
+    "ritjp": {
+      "url": "https://www.jstage.jst.go.jp/article/sanpunosinpo/54/4/54_4_330/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/sanpunosinpo/54/4/54_4_330/_article/-char/ja/",
+      "http": 200,
+      "bytes": 70477,
+      "file": "u90-ritjp.raw",
+      "sha256": "919051b01f3d88a505411edd12950624ea019c33f5160c5c6d556bfcab7d1a41"
+    },
+    "ritjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.11437/sanpunosinpo.54.330",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.11437%252Fsanpunosinpo.54.330",
+      "http": 200,
+      "bytes": 5011,
+      "file": "u90-ritjal.raw",
+      "sha256": "f2372e9edc37d6d8e0a0a3d467607dcfc90fc88c530409094acb37fe08689ff8"
+    },
+    "dypjp": {
+      "url": "https://www.jstage.jst.go.jp/article/jjsca/33/1/33_070/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jjsca/33/1/33_070/_article/-char/ja/",
+      "http": 200,
+      "bytes": 77647,
+      "file": "u90-dypjp.raw",
+      "sha256": "83d2ac2d64d8ba96d72ff7fe0fb5c40b7d7d320e0b2af7b25a41965e14681079"
+    },
+    "dypjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.2199/jjsca.33.070",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.2199%252Fjjsca.33.070",
+      "http": 200,
+      "bytes": 8822,
+      "file": "u90-dypjal.raw",
+      "sha256": "0dcfa182511d6c19643a704e81fddb59acb4ca5ddd67a9f8e9c7853a6800107e"
+    },
+    "dphjp": {
+      "url": "https://www.jstage.jst.go.jp/article/jjsca/26/7/26_7_674/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jjsca/26/7/26_7_674/_article/-char/ja/",
+      "http": 200,
+      "bytes": 76766,
+      "file": "u90-dphjp.raw",
+      "sha256": "cfc87f45141a10ab375a61c2f623e000821ec4d7cd8bcb6fb211adbb6aa1fc54"
+    },
+    "dphjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.2199/jjsca.26.674",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.2199%252Fjjsca.26.674",
+      "http": 200,
+      "bytes": 8042,
+      "file": "u90-dphjal.raw",
+      "sha256": "14467398046e4df8386dec2f0607e2a806350780ae676ef5ef2cb4e375714115"
+    },
+    "danpdf": {
+      "url": "https://www.jstage.jst.go.jp/article/jscpt1970/14/1/14_1_289/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/jscpt1970/14/1/14_1_289/_pdf",
+      "http": 200,
+      "bytes": 293745,
+      "file": "u90-danpdf.raw",
+      "sha256": "305c5f08b8bac054a38f0e96ac986ff5e6369f95cdd4d2e9f7f3baf44c3fa0d5"
+    },
+    "frapdf": {
+      "url": "https://www.jstage.jst.go.jp/article/nishinihonhifu/38/2/38_2_317/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/sblogin/nishinihonhifu/38/2/38_2_317/-char/en?sourceurl=%2Farticle%2Fnishinihonhifu%2F38%2F2%2F38_2_317%2F_pdf&backurl=%2Fbrowse%2F-char%2Fen",
+      "http": 200,
+      "bytes": 24325,
+      "file": "u90-frapdf.raw",
+      "sha256": "ab197612eb43769ac78ec087a4779cada4b0e291b191608efbb92bed64f47215",
+      "excluded": "subscription_login"
+    },
+    "hctpdf": {
+      "url": "https://www.jstage.jst.go.jp/article/jjoms1967/26/1/26_1_227/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/jjoms1967/26/1/26_1_227/_pdf",
+      "http": 200,
+      "bytes": 11547828,
+      "file": "u90-hctpdf.raw",
+      "sha256": "5c49acacee728b1ae67b010d32be3f9636eef00c8dabdee49f2bf188cf59ecfc"
+    },
+    "prepdf": {
+      "url": "https://www.jstage.jst.go.jp/article/chemotherapy1953/16/6/16_6_833/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/chemotherapy1953/16/6/16_6_833/_pdf",
+      "http": 200,
+      "bytes": 757409,
+      "file": "u90-prepdf.raw",
+      "sha256": "1cc9cfabc7f7ae13c68d5f4bc17e6f3699400656eb22678fa8c122edba69cfd7"
+    },
+    "trapdf": {
+      "url": "https://www.jstage.jst.go.jp/article/jjpm/37/Abs/37_KJ00002385936/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/jjpm/37/Abs/37_KJ00002385936/_pdf",
+      "http": 200,
+      "bytes": 169014,
+      "file": "u90-trapdf.raw",
+      "sha256": "246649cabfc8e04582d74b45ad8729f9d877ffb71860dfc78330e6629212c585"
+    },
+    "levpdf": {
+      "url": "https://www.jstage.jst.go.jp/article/arerugi/63/3-4/63_KJ00009515248/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/arerugi/63/3-4/63_KJ00009515248/_pdf",
+      "http": 200,
+      "bytes": 226395,
+      "file": "u90-levpdf.raw",
+      "sha256": "45d4e14f0b16b56bebd97f19c8cd1469a6070334086cd4e11d2226c6b803eab7"
+    }
+  },
+  "articles": {
+    "10.3999/jscpt.14.289": [
+      "danjal",
+      "danjp",
+      "danpdf"
+    ],
+    "10.5794/jjoms.26.227": [
+      "hctjal",
+      "hctjp",
+      "hctpdf"
+    ],
+    "10.11250/chemotherapy1953.16.833": [
+      "prejal",
+      "prejp",
+      "prepdf"
+    ],
+    "10.15064/jjpm.37.Abs_216_1": [
+      "trajal",
+      "trajp",
+      "trapdf"
+    ],
+    "10.15036/arerugi.63.597_1": [
+      "levjal",
+      "levjp",
+      "levpdf"
+    ]
+  },
+  "review": {
+    "dan": {
+      "doi": "10.3999/jscpt.14.289",
+      "scope": "pdf",
+      "reason": "非人體神經肌肉標本。",
+      "next_step": "另查人體臨床比較，不外推拮抗方向。"
+    },
+    "fra": {
+      "doi": "10.2336/nishinihonhifu.38.317",
+      "scope": "login",
+      "reason": "1976 年雙盲皮膚科研究。PDF 連到訂戶登入，未取得分組、製劑或結果。",
+      "next_step": "查授權館藏或作者典藏，核實鹽型與單藥對照。"
+    },
+    "hct": {
+      "doi": "10.5794/jjoms.26.227",
+      "scope": "pdf",
+      "reason": "非人體實驗。",
+      "next_step": "查相同製劑人體試驗。"
+    },
+    "pre": {
+      "doi": "10.11250/chemotherapy1953.16.833",
+      "scope": "pdf",
+      "reason": "50 人留置導尿研究。兩藥軟膏與對照比較，不能歸因單一成分。",
+      "next_step": "另尋兩個單方對照及成分確認。"
+    },
+    "tra": {
+      "doi": "10.15064/jjpm.37.Abs_216_1",
+      "scope": "pdf",
+      "reason": "第 216 頁 D-2-27。10 人先靜脈單用 clomipramine，再改口服並加 trazodone，途徑與時序同時變更。",
+      "next_step": "查鹽型和相同途徑及時序的對照。"
+    },
+    "imi": {
+      "doi": "10.1272/jnms.69.262",
+      "scope": "abstract",
+      "reason": "PMID 12068317 研究兩種藥對睡眠的影響，未確認合用比較。",
+      "next_step": "先核實暴露時序與製劑。"
+    },
+    "the": {
+      "doi": "10.14930/jsma1939.42.755",
+      "scope": "abstract",
+      "reason": "21 名兒童的緩釋 theophylline 濃度研究。未核得 noscapine 獨立對照。",
+      "next_step": "查兩種緩釋製劑的組成及分組。"
+    },
+    "lev": {
+      "doi": "10.15036/arerugi.63.597_1",
+      "scope": "pdf",
+      "reason": "第 597 頁 P-217。37 人分為 pranlukast 單方 14 人、加 levocetirizine 14 人及加 epinastine 9 人。缺抗組織胺單方，也未核得鹽型。",
+      "next_step": "找有兩個單方的比較並核對 dihydrochloride。"
+    },
+    "rit": {
+      "doi": "10.11437/sanpunosinpo.54.330",
+      "scope": "metadata",
+      "reason": "僅核對書目，鹽酸 ritodrine 與硫酸鎂已是既有配對。",
+      "next_step": "核對母體血清指標及單方比較，不重算。"
+    },
+    "dyp": {
+      "doi": "10.2199/jjsca.33.070",
+      "scope": "abstract",
+      "reason": "249 人回溯研究，在 fentanyl 背景比較複方與 droperidol。",
+      "next_step": "查可分離 diprophylline 的前瞻比較。"
+    },
+    "dph": {
+      "doi": "10.2199/jjsca.26.674",
+      "scope": "abstract",
+      "reason": "兩組各 60 人，術後噁心嘔吐 10% 對 38%，比較複方與未用複方。",
+      "next_step": "查兩個單方對照，不分派給單一成分。"
+    }
+  }
+}

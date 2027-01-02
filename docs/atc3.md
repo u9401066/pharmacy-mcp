@@ -6452,3 +6452,13 @@ B06A-2 的英文摘要未列完整分析分母。由 [J-STAGE、JaLC、Crossref�
 B06A-2 既有 cefotiam、sulbenicillin，加上 [cefmenoxime](https://doi.org/10.5631/jibirin.79.1745)。僅限成分名稱的研究追蹤。產品仿單核對沿用 u84b，沒有提升臨床適用程度。剩 13 席差一位，13 席差兩位，112 席沒有可計入夥伴。
 
 在開發環境以 `PYTHONPATH=src python scripts/atc3_journal_delta.py docs/architecture/atc3/progress-114-u84b.json` 重播。表 5 重算僅保留分組人數、總和與平方和。用樣本變異數分母 n−1，兩組標準差 1.7322 與 3.4960，均不符原表。此檢查無法確定印刷、計算或欄位定義何者有誤，不重算顯著性或替換原值。
+
+## u90
+
+以上一輪僅差一位夥伴的 13 席加上 G02C-1、J01X-1、R03D-3、G02A-2、B06A-1 進行 [34 組題名檢索與逐篇核讀](architecture/atc3/u90-japan.json)。[原頁對帳](architecture/atc3/u90-index.json)列出各篇出現的查詢，27 組可核總數，共 292 筆，依 DOI 或無 DOI 時的出版頁網址去重後為 242 筆。其餘七組 ERR_001 沒有總數，不作零篇或安全結論。題名檢索有遺漏風險，僅追查其中 11 篇，五份 PDF 可核。
+
+- [1976 年雙盲外用藥研究](https://doi.org/10.2336/nishinihonhifu.38.317)全文連結回傳訂戶登入頁。另有 50 人導尿研究只比較兩藥軟膏與對照。未確認單獨的 neomycin sulfate 作用。
+- [P-217](https://doi.org/10.15036/arerugi.63.597_1) 的 37 人只有 pranlukast 單方及兩個加藥組。另查到 120 人的術後噁心嘔吐研究，用複方與未用複方為 10% 與 38%，缺各單方。
+- trazodone 加用與 clomipramine 給藥途徑改變同時發生。dantrolene 的拮抗研究及 hydrocortisone 配合研究均非人體比較。保留其他待查條件，未提升 321/459。
+
+重播指令為 `python scripts/atc3_jstage_index.py .cache/atc3 docs/architecture/atc3/u90-japan.json`。需相同本機收件，僅追溯公開出處與雜湊，無法以資料庫題名或 DOI 認定試驗結果。

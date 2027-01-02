@@ -1,5 +1,9 @@
 # Progress (Updated: 2027-01-02)
 
+## 2027-01-02 u90
+
+[日本期刊追查](../docs/atc3.md#u90)核對 34 組查詢與 11 篇候選。七組 ERR_001 不作陰性。J01G-3 另需 1976 年雙盲研究合法全文。R06A-2 追查兩個單方對照和 dihydrochloride。u84b 加 DOI 維持 321/459。
+
 ## 2027-01-02 u89
 
 [合併差異](../docs/atc3.md#u89)以 progress-114.json 還原 u84b，依研究夥伴去重。PMID 320/459，合併 DOI 321/459，差 93。B06A-2 只增加 cefmenoxime。ampicillin 表 5 核算不符，停算。下一批以新 progress patch 重跑 atc3_journal_delta.py，避免重算。u86、u87 收件仍待加入下次 PMID sweep。依 u89-delta 的 needs_partners 選題，先查 13 個僅差一位的成分在日文出版物的異名，保留鹽型及劑型限制。

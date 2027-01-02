@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay the bilingual Japanese literature screen](docs/atc3.md#u90). All 13 seats one partner short were searched. Seven responses lacked usable counts and one PDF request returned a subscription page.
+
 [Combined ingredient coverage](docs/atc3.md#u89) reaches **321/459** with three research partners. The frozen PMID series remains at 320. The additional seat uses a directly controlled human tissue study indexed by DOI. There are 93 seats to go to reach 414.
 
 Query `serratiopeptidase` with `cefmenoxime` or look up DOI `10.5631/jibirin.79.1745` to see [sampling windows and human controls](docs/atc3.md#u88). The ampicillin table remains disputed. PMID 3525882 now distinguishes enrollment from paired sampling.

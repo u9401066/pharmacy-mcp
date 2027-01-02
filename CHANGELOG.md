@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Screen J-STAGE results by DOI and article URL](docs/atc3.md#u90), detecting incomplete pages, search errors and a subscription response. Record 11 decisions without clinical credit.
+
 - [Replay the DOI increment against all 459 seats](docs/atc3.md#u89). One additional seat meets the research threshold. Quarantine Table 5 after reproducing both means and finding different standard deviations.
 
 - [Expose four Japanese full-text reviews in interaction queries](docs/atc3.md#u88), including a paired-sampling denominator correction. Preserve DOI-only citations, differences by collection time and a disputed table in evidence 2027.1.2.35.
