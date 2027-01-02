@@ -32,6 +32,8 @@ Query `pasireotide` with `metformin` to compare [the published glucose response 
 
 [Cross-check archive descriptions](docs/atc3.md#v02) for missing abstracts and incomplete identifier links.
 
+[Check the corrected search assignments](docs/atc3.md#v07) before using journal request IDs. Hymecromone belongs to A05A-2.
+
 [Replay the Japanese journal search](docs/atc3.md#v05) to see 681 additional identifiers and why 12 source reviews remain outside the coverage count.
 
 Query `bromhexine hcl` with `hydroxychloroquine sulfate` for [a trial exposure warning](docs/atc3.md#v06). Actual co-exposure remains unknown.

@@ -30,6 +30,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [典藏說明查核](docs/atc3.md#v02)會分開截斷文字、無摘要提示與缺少識別碼的紀錄。
 
+[核對日文檢索席次](docs/atc3.md#v07)。Hymecromone 應歸 A05A-2。
+
 [重播日文期刊檢索](docs/atc3.md#v05)，查閱新增 681 筆識別碼和 12 篇原始研究的保留原因。
 
 查 `bromhexine hcl` 與 `hydroxychloroquine sulfate` 會顯示[實際合用人數未知的原因](docs/atc3.md#v06)。

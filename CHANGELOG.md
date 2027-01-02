@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - [Expose the randomized stanozolol and phenformin comparison](docs/atc3.md#u98) by drug, DOI or PMID. Evidence 2027.1.2.38 reaches 322/459 with at least three research partners. Unknown arm counts remain unknown.
 
+- [Reconcile 77 requests against frozen representatives](docs/atc3.md#v07) and correct two hymecromone assignments without changing source records or coverage.
+
 - [Validate contiguous J-STAGE pages](docs/atc3.md#v05), compare archived batches and preserve uncertainty in 12 article reviews.
 
 - [Show unresolved trial exposures for exact pairs](docs/atc3.md#v06) in evidence 2027.1.2.39. Return source fingerprints and no inferred interaction claim.
