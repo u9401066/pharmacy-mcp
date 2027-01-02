@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t99b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u02b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1427 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1431 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6643,3 +6643,53 @@ async def test_t99_same_dose_controls_use_original_complete_period_population():
     raw["decisions"][0]["findings"][0]["matched_monotherapy_mg"][name] = 20
     with pytest.raises(ValueError, match="matched monotherapy"):
         EvidenceBatch.model_validate(raw)
+
+
+@pytest.mark.asyncio
+async def test_u02_distinguish_titrated_requirement_from_flow_and_tracer_from_product():
+    h = PharmacyHarness()
+    for name, baseline, after in [
+        ("terlipressin", 0.57, 0.16),
+        ("arginine vasopressin", 0.40, 0.23),
+    ]:
+        result = await h.query(
+            "norepinephrine", intent="interaction", context={"partner": name}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["affected"] == "norepinephrine" and claim["coadministered"] == name
+        (study,) = claim["studies"]
+        assert study["pmid"] == "21929764"
+        m = study["measurements"]
+        assert (m["baseline_median_mcg_kg_min"], m["at_6h_median_mcg_kg_min"]) == (
+            baseline,
+            after,
+        )
+        assert any("微循環" in w for w in result.warnings)
+    for tracer, original, supporting in [
+        ("iodine-123", "16317054", "11232037"),
+        ("fludeoxyglucose f 18", "14715833", "11976802"),
+    ]:
+        name = "recombinant human thyrotropin"
+        for q, p in [(name, tracer), (tracer, name)]:
+            page = lookup(q, partner=p)
+            assert set(page["research"]) == {original, supporting}
+            (claim,) = page["claims"]
+            assert claim["affected"] == tracer
+            assert all(
+                not s["study_condition"]["clinical_transfer"] for s in claim["studies"]
+            )
+        result = await h.query(
+            "thyrotropin alfa", intent="interaction", context={"partner": tracer}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert not page["claims"]
+        lead = page["formulation_lead"]
+        assert lead["status"] == "product_unverified" and lead["pmid"] == original
+        assert any("未核實指定製劑" in w for w in result.warnings)
+    for salt in ("terlipressin acetate", "terlipressin-acetate (=glypressin)"):
+        page = lookup(salt, partner="norepinephrine")
+        assert (
+            not page["claims"]
+            and page["formulation_lead"]["status"] == "salt_unverified"
+        )

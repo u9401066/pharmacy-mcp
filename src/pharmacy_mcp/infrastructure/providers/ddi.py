@@ -194,6 +194,11 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "21929764": "六小時調量是次要終點。兩組共用安慰劑對照，舌下微循環未見組間差異，不代表生存獲益。",
+    "14715833": "僅七人配對顯像，不能將病灶數當成人數。未核實 rhTSH 製劑。",
+    "11976802": "攝取變化受組織及選區影響，兩次顯像平均相隔 9.3 週。",
+    "16317054": "24 小時間隔的升幅不能套用至 72 小時。實測碘 123，並非碘 131 治療效果。未核實 rhTSH 製劑。",
+    "11232037": "給予碘化物後的相對增幅，不是絕對攝取率。不能由兩組百分比還原全組估計。",
     "17581601": "75 人隨機，原報告 62 人完成四期有效監測。重分析 66 人門檻為至少三期，不能相加或移用另一研究的商品名。鹽型未核。",
     "11714064": "角質層濃度來自人數未列的健康組。45 位病人的症狀和健康組局部濃度分開，不可推定全身暴露。",
     "352088": "眼用合劑和兩單方交叉比較，副作用較嚴重。單方濃度與 guanethidine 鹽型待核。",
@@ -1852,16 +1857,17 @@ class DDIEvidenceProvider:
             )
         if lead := data.get("formulation_lead"):
             pid = lead["pmid"]
+            detail = "製劑" if lead["status"] == "product_unverified" else "鹽型"
             sources.append(
                 SourceReference(
                     provider=self.descriptor.id,
-                    title=f"鹽型待核的文獻線索 · PMID {pid}",
+                    title=f"{detail}待核的文獻線索 · PMID {pid}",
                     uri=f"https://pubmed.ncbi.nlm.nih.gov/{pid}/",
                     version=lead["abstract_sha256"],
                 )
             )
             warnings.append(
-                "研究未核實指定鹽型。僅供依 PMID 複查配方與給藥途徑，不能將研究結論套用至本次配對。"
+                f"研究未核實指定{detail}。僅供依 PMID 複查配方與給藥途徑，不能將研究結論套用至本次配對。"
             )
             if lead["source_disputed"]:
                 warnings.append("原研究的分組人數有未解差異，停止加權推算。")

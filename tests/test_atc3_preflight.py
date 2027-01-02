@@ -574,3 +574,17 @@ def test_species_mentions_route_mixed_populations_without_clinical_inference():
             and indexed["animal_index"]
             and not indexed["mentions"]
         )
+
+
+def test_u02_screen_preserves_version_conflict_and_deduplicates_hits():
+    path = D / "u02-preflight.json"
+    screen = read(path)
+    assert screen["counts"]["pmids"] == 184
+    assert screen["counts"]["repeated"] == 103
+    assert screen["records"]["33478218"]["holds"] == ["version_conflict"]
+    assert (
+        "33478218" not in screen["species_hints"]
+        and "33478218" not in screen["arm_hints"]
+    )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["replay"](Path(folder), path) == screen

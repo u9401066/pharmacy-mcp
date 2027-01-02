@@ -4914,3 +4914,26 @@ export PYTHONPATH=src
 .venv/bin/python scripts/atc3_preflight.py "$c" "$d/sweep-114-t99b.json" "$d/t99b-status.json" "$d/u01-receipts.json" --species-hints --arm-hints
 .venv/bin/python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t99b.json" "$c"/u01epmc-*.json --selection "$d/u01-selection.json" --receipts "$d/u01-receipts.json" --preflight "$d/u01-preflight.json" --source-notes "$d/u01-notes.json" --reading-pages
 ```
+
+## u02b
+
+[11 組查詢](architecture/atc3/u02-receipts.json)共 190 筆、184 篇，103 篇見於 t99b。[預查](architecture/atc3/u02-preflight.json)將 23 篇列為物種待核，保留 33478218 版本衝突。兩批併入後[掃描](architecture/atc3/sweep-114-u02b.json)從 3,825 至 3,840 頁、40,495 至 40,626 個 PMID，版本衝突 228。[1,575 個閱讀方向](architecture/atc3/reading-changes-u02b.json)沒有變動。[圖譜差異](architecture/audits/ddi-20270102-u02b.json)為 1,427 → 1,431 組，1,349 → 1,354 篇。[出版狀態](architecture/atc3/u02b-status.json)全有收件，保留 15481 題名警示。
+
+以 `query_pharmacy` 傳入以下查詢，交換兩種藥名也應保留作用方向。
+
+```json
+{"intent":"interaction","query":"recombinant human thyrotropin","context":{"partner":"iodine-123"}}
+```
+
+- [16317054](https://pubmed.ncbi.nlm.nih.gov/16317054/) 的間隔 24、48、72 小時各自對應給予示蹤劑的時間。實際量測窗為給藥後 24 小時。第一組攝取率由 25% 至 47%，第三組未變。[11232037](https://pubmed.ncbi.nlm.nih.gov/11232037/) 在另給碘化物的低基線下測 16 小時攝取，報相對增幅 88%，不能合併或外推碘 131。
+- 換 `fludeoxyglucose f 18`。[14715833](https://pubmed.ncbi.nlm.nih.gov/14715833/) 七人一週內比較病灶背景比。[11976802](https://pubmed.ncbi.nlm.nih.gov/11976802/) 三十人平均間隔 9.3 週，分開記錄焦點與受試者。指定 `thyrotropin alfa` 時為 `product_unverified`，只給原文線索。[20017617](https://pubmed.ncbi.nlm.nih.gov/20017617/) 有 Thyrogen 名稱，缺同人未刺激的 FDG 對照，不能移用品牌。
+- 查 `norepinephrine` 搭配 `terlipressin` 或 `arginine vasopressin`。[21929764](https://pmc.ncbi.nlm.nih.gov/articles/PMC3334762/) 正文第 20 段和圖二顯示維持目標血壓的六小時輸注速率中位數，分別自 0.57 至 0.16、0.40 至 0.23 μg/kg/min。兩個比較共用一個安慰劑組。主要微循環終點未見組間差異。指定 acetate 時為 `salt_unverified`。[18308741](https://pubmed.ncbi.nlm.nih.gov/18308741/) 使用可調量 dobutamine，缺獨立單方組。[37145232](https://pubmed.ncbi.nlm.nih.gov/37145232/) 缺 noradrenaline 單方，兩者均待補對照。
+
+[主研究](../src/pharmacy_mcp/data/ddi_batches/20270102-u02a.json)與[補充終點](../src/pharmacy_mcp/data/ddi_batches/20270102-u02b.json)均留摘要雜湊，無機制或療效推算。[凍結進度](architecture/atc3/progress-114-u02b.json)至少一位 340，至少三位 318/459，另列高風險 10/10。[未達標的 141 席](architecture/atc3/triage-114-u02b.json)分別有 11、11、119 席缺一、二、三位。距 414 還差 96 席。imatinib mesylate、tamsulosin HCl、oxytocin 仍為 3、3、4，保留既有爭議。持有本機收件時依下列指令重播。
+
+```sh
+d=docs/architecture/atc3
+export PYTHONPATH=src
+.venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t99b.json" "$d/t99b-status.json" "$d/u02-receipts.json" --arm-hints --species-hints
+.venv/bin/python scripts/atc3_product_evidence.py ranked-gaps --batch u02b --needed 1
+```

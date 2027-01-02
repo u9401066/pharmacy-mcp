@@ -1,0 +1,179 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u02b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u02-fdg": {
+      "query": "(thyrotropin-alfa[tiab] OR thyrogen[tiab] OR rhTSH[tiab] OR recombinant-human-thyrotropin[tiab]) AND (FDG[tiab] OR fluorodeoxyglucose[tiab] OR deoxyglucose[tiab] OR fluorodeoxyglucose-F18[tiab]) AND (baseline[tiab] OR paired[tiab] OR unstimulated[tiab] OR stimulation[tiab] OR withdrawal[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "25088108",
+        "10803328",
+        "20017617",
+        "39475131",
+        "14715833",
+        "25058708",
+        "24906384",
+        "29666563",
+        "24067080",
+        "27774839",
+        "19225935",
+        "34363597",
+        "17726546",
+        "28478664",
+        "23517405",
+        "15753676",
+        "11976802",
+        "34382670",
+        "11373937",
+        "16483183"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "u02-123": {
+      "query": "(thyrotropin-alfa[tiab] OR thyrogen[tiab] OR rhTSH[tiab] OR recombinant-human-thyrotropin[tiab]) AND (iodine-123[tiab] OR 123I[tiab] OR I-123[tiab] OR iodine-124[tiab] OR 124I[tiab] OR I-124[tiab] OR pertechnetate[tiab] OR technetium[tiab] OR 99mTc[tiab] OR sestamibi[tiab] OR fluorocholine[tiab]) AND (uptake[tiab] OR retention[tiab] OR comparison[tiab] OR versus[tiab] OR stimulated[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "40998731",
+        "20661558",
+        "20087238",
+        "18798789",
+        "1569160",
+        "18996810",
+        "19856257",
+        "12864801",
+        "22310247",
+        "27349131",
+        "20927023",
+        "23209716",
+        "11232037",
+        "21825849",
+        "12544124",
+        "15068612",
+        "24801227",
+        "22315442",
+        "28104741",
+        "16317054",
+        "35045748",
+        "20688462",
+        "16984246",
+        "19225935",
+        "17077133",
+        "23406027",
+        "11701700",
+        "21607603",
+        "41398087"
+      ],
+      "total": 29,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11976802": {
+      "pmid": "11976802",
+      "title": "Influence of rhTSH on [(18)F]fluorodeoxyglucose uptake by differentiated thyroid carcinoma.",
+      "year": "2002",
+      "doi": "10.1007/s00259-001-0745-6",
+      "abstract_sha256": "ddcec95dbf6166d7c2736ff01b5d4d9b7b52922de071ac31f066f6000d807a1f"
+    },
+    "11232037": {
+      "pmid": "11232037",
+      "title": "The effect of recombinant human tsh on the thyroid (123)i uptake in iodide treated normal subjects.",
+      "year": "2001",
+      "doi": "10.1210/jcem.86.1.7279",
+      "abstract_sha256": "001385553185a6a424b1fbd67045cc514a995a944b6a860123fb9be7941fdb57"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "fludeoxyglucose f 18"
+      ],
+      "searches": [
+        "u02-fdg"
+      ],
+      "findings": [
+        {
+          "pmid": "11976802",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "standardized uptake values in FDG positive regions during stimulation versus suppression",
+          "direction": "increased",
+          "observation": "抑制時 9 人及刺激時 19 人見局部攝取。任一條件下有對比的區域 SUV 由 2.05 至 2.77。四個發炎淋巴結焦點變化未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "suppressed_patients": 9.0,
+            "stimulated_patients": 19.0,
+            "suppressed_suv": 2.05,
+            "stimulated_suv": 2.77,
+            "inflammatory_foci": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "iodine-123"
+      ],
+      "searches": [
+        "u02-123"
+      ],
+      "findings": [
+        {
+          "pmid": "11232037",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "relative change in sixteen hour iodine-123 thyroid uptake after stimulation during iodide administration",
+          "direction": "increased",
+          "observation": "16 小時攝取率相對低基準提升，間隔 8 小時四人增加 62%，32 小時五人增加 97%。作者報整體相對增幅 88%。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 9.0,
+            "delay_8h_n": 4.0,
+            "delay_32h_n": 5.0,
+            "delay_8h_increase_pct": 62.0,
+            "delay_32h_increase_pct": 97.0,
+            "reported_overall_increase_pct": 88.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "fludeoxyglucose f 18"
+      ],
+      "pmid": "11976802",
+      "endpoint": "standardized uptake values in FDG positive regions during stimulation versus suppression",
+      "locator": "abstract",
+      "source_sha256": "ddcec95dbf6166d7c2736ff01b5d4d9b7b52922de071ac31f066f6000d807a1f",
+      "index_drug": "fludeoxyglucose f 18",
+      "measured_entity": "physiologic_response",
+      "population": "前瞻研究 30 人，分化型甲狀腺癌追蹤，抑制與刺激兩次 PET 平均相隔 9.3 週。",
+      "limits": "掃描時間、區域篩選與組織不同。不能以焦點數當作病人數，未核 rhTSH 製劑。"
+    },
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "iodine-123"
+      ],
+      "pmid": "11232037",
+      "endpoint": "relative change in sixteen hour iodine-123 thyroid uptake after stimulation during iodide administration",
+      "locator": "abstract",
+      "source_sha256": "001385553185a6a424b1fbd67045cc514a995a944b6a860123fb9be7941fdb57",
+      "index_drug": "iodine-123",
+      "measured_entity": "physiologic_response",
+      "population": "九名甲狀腺功能正常男性，每日碘化物 15 mg 共七天。與給碘化物後低攝取基準比較，肌注 rhTSH 後 8 或 32 小時給碘 123。",
+      "limits": "不同背景與時間窗。相對增幅不是絕對攝取率，不能按組別增幅直接還原全組估計。追原始個體分母及 rhTSH 製劑。"
+    }
+  ]
+}

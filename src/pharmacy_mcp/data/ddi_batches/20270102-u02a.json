@@ -1,0 +1,320 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u02a",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u02-terli": {
+      "query": "(terlipressin[tiab] OR glypressin[tiab]) AND (norepinephrine[tiab] OR noradrenaline[tiab] OR vasopressor requirement[tiab] OR catecholamine requirement[tiab] OR phenylephrine[tiab]) AND (randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "41121365",
+        "30076614",
+        "21336777",
+        "37812332",
+        "22322237",
+        "27633962",
+        "30178092",
+        "29971593",
+        "27762512",
+        "21962618",
+        "34606933",
+        "30971593",
+        "18027874",
+        "23601499",
+        "28625256",
+        "18557715",
+        "21929764",
+        "28294557",
+        "15618781",
+        "42107132",
+        "11133595",
+        "28564127",
+        "37145232",
+        "16148457",
+        "34719443",
+        "19664253",
+        "37543161",
+        "18308741",
+        "28924736",
+        "22580654"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "u02-fdg": {
+      "query": "(thyrotropin-alfa[tiab] OR thyrogen[tiab] OR rhTSH[tiab] OR recombinant-human-thyrotropin[tiab]) AND (FDG[tiab] OR fluorodeoxyglucose[tiab] OR deoxyglucose[tiab] OR fluorodeoxyglucose-F18[tiab]) AND (baseline[tiab] OR paired[tiab] OR unstimulated[tiab] OR stimulation[tiab] OR withdrawal[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "25088108",
+        "10803328",
+        "20017617",
+        "39475131",
+        "14715833",
+        "25058708",
+        "24906384",
+        "29666563",
+        "24067080",
+        "27774839",
+        "19225935",
+        "34363597",
+        "17726546",
+        "28478664",
+        "23517405",
+        "15753676",
+        "11976802",
+        "34382670",
+        "11373937",
+        "16483183"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "u02-123": {
+      "query": "(thyrotropin-alfa[tiab] OR thyrogen[tiab] OR rhTSH[tiab] OR recombinant-human-thyrotropin[tiab]) AND (iodine-123[tiab] OR 123I[tiab] OR I-123[tiab] OR iodine-124[tiab] OR 124I[tiab] OR I-124[tiab] OR pertechnetate[tiab] OR technetium[tiab] OR 99mTc[tiab] OR sestamibi[tiab] OR fluorocholine[tiab]) AND (uptake[tiab] OR retention[tiab] OR comparison[tiab] OR versus[tiab] OR stimulated[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "40998731",
+        "20661558",
+        "20087238",
+        "18798789",
+        "1569160",
+        "18996810",
+        "19856257",
+        "12864801",
+        "22310247",
+        "27349131",
+        "20927023",
+        "23209716",
+        "11232037",
+        "21825849",
+        "12544124",
+        "15068612",
+        "24801227",
+        "22315442",
+        "28104741",
+        "16317054",
+        "35045748",
+        "20688462",
+        "16984246",
+        "19225935",
+        "17077133",
+        "23406027",
+        "11701700",
+        "21607603",
+        "41398087"
+      ],
+      "total": 29,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21929764": {
+      "pmid": "21929764",
+      "title": "Effects of vasopressinergic receptor agonists on sublingual microcirculation in norepinephrine-dependent septic shock.",
+      "year": "2011",
+      "doi": "10.1186/cc10453",
+      "abstract_sha256": "e55d3f920b088f52ebb6772f07f2accaa2d6cfff89c53303fb5b2f6dde5c2a6a",
+      "pmcid": "PMC3334762"
+    },
+    "14715833": {
+      "pmid": "14715833",
+      "title": "Recombinant human thyrotropin stimulation of fluoro-D-glucose positron emission tomography uptake in well-differentiated thyroid carcinoma.",
+      "year": "2004",
+      "doi": "10.1210/jc.2003-031027",
+      "abstract_sha256": "b59ac077debae52208e2858b95c702e94e0cee2b2a1c296f672988965da6bd66"
+    },
+    "16317054": {
+      "pmid": "16317054",
+      "title": "123I thyroid uptake and thyroid size at 24, 48, and 72 hours after the administration of recombinant human thyroid-stimulating hormone to normal volunteers.",
+      "year": "2006",
+      "doi": "10.1210/jc.2005-1986",
+      "abstract_sha256": "7eacc7a12e56452cdfa3c4bd3daa95fe650d4716ba6c802430b944e3a09f030a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "terlipressin",
+        "norepinephrine"
+      ],
+      "searches": [
+        "u02-terli"
+      ],
+      "findings": [
+        {
+          "pmid": "21929764",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "norepinephrine infusion requirement at six hours to maintain target mean arterial pressure versus placebo",
+          "direction": "decreased",
+          "observation": "terlipressin 組 norepinephrine 需求中位數由 0.57 降至 0.16 μg/kg/min，六小時相對基線及安慰劑均顯著。舌下微循環指標未見組間差異。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 60.0,
+            "arm_n": 20.0,
+            "hours": 6.0,
+            "baseline_median_mcg_kg_min": 0.57,
+            "baseline_q1": 0.29,
+            "baseline_q3": 1.04,
+            "at_6h_median_mcg_kg_min": 0.16,
+            "at_6h_q1": 0.03,
+            "at_6h_q3": 0.37
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "arginine vasopressin",
+        "norepinephrine"
+      ],
+      "searches": [
+        "u02-terli"
+      ],
+      "findings": [
+        {
+          "pmid": "21929764",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "norepinephrine infusion requirement at six hours to maintain target mean arterial pressure versus placebo",
+          "direction": "decreased",
+          "observation": "arginine vasopressin 組 norepinephrine 需求中位數由 0.4 降至 0.23 μg/kg/min，六小時相對基線及安慰劑均顯著。舌下微循環指標未見組間差異。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 60.0,
+            "arm_n": 20.0,
+            "hours": 6.0,
+            "baseline_median_mcg_kg_min": 0.4,
+            "baseline_q1": 0.2,
+            "baseline_q3": 1.05,
+            "at_6h_median_mcg_kg_min": 0.23,
+            "at_6h_q1": 0.03,
+            "at_6h_q3": 0.77
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "fludeoxyglucose f 18"
+      ],
+      "searches": [
+        "u02-fdg"
+      ],
+      "findings": [
+        {
+          "pmid": "14715833",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "lesion to background ratios on FDG PET after stimulation versus suppression within one week",
+          "direction": "increased",
+          "observation": "刺激後平均病灶背景比 2.54 對 1.79，最大值比 2.49 對 1.74，兩項 P 均為 0.02，另見四個病灶。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "stimulated_mean_ratio": 2.54,
+            "suppressed_mean_ratio": 1.79,
+            "stimulated_max_ratio": 2.49,
+            "suppressed_max_ratio": 1.74,
+            "additional_lesions": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "iodine-123"
+      ],
+      "searches": [
+        "u02-123"
+      ],
+      "findings": [
+        {
+          "pmid": "16317054",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "thyroid uptake over 24 hours when iodine-123 follows stimulation by 24 hours versus baseline",
+          "direction": "increased",
+          "observation": "間隔 24 小時組由 25% 增至 47%，48 小時組由 29.8% 至 40.5%，72 小時組未變。24 與 72 小時組增幅不同。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 25.0,
+            "delay_h": 24.0,
+            "baseline_pct": 25.0,
+            "stimulated_pct": 47.0,
+            "delay_48h_baseline_pct": 29.8,
+            "delay_48h_stimulated_pct": 40.5
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "terlipressin",
+        "norepinephrine"
+      ],
+      "pmid": "21929764",
+      "endpoint": "norepinephrine infusion requirement at six hours to maintain target mean arterial pressure versus placebo",
+      "locator": "abstract",
+      "source_sha256": "e55d3f920b088f52ebb6772f07f2accaa2d6cfff89c53303fb5b2f6dde5c2a6a",
+      "index_drug": "norepinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "容量恢復後敗血性休克 60 人。雙盲隨機各 20 人，持續輸注 terlipressin 1 μg/kg/h 或另一活性對照或生理鹽水，開放調整 norepinephrine 以維持平均動脈壓 65 至 75 mmHg。",
+      "limits": "調量需求是次要藥效終點，不代表血中濃度、微循環改善或生存獲益。兩個配對來自同一試驗並共用安慰劑組。未核實 terlipressin 鹽型。"
+    },
+    {
+      "pair": [
+        "arginine vasopressin",
+        "norepinephrine"
+      ],
+      "pmid": "21929764",
+      "endpoint": "norepinephrine infusion requirement at six hours to maintain target mean arterial pressure versus placebo",
+      "locator": "abstract",
+      "source_sha256": "e55d3f920b088f52ebb6772f07f2accaa2d6cfff89c53303fb5b2f6dde5c2a6a",
+      "index_drug": "norepinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "容量恢復後敗血性休克 60 人。雙盲隨機各 20 人，持續輸注 arginine vasopressin 0.04 U/min 或另一活性對照或生理鹽水，開放調整 norepinephrine 以維持平均動脈壓 65 至 75 mmHg。",
+      "limits": "調量需求是次要藥效終點，不代表血中濃度、微循環改善或生存獲益。兩個配對來自同一試驗並共用安慰劑組。未核實 terlipressin 鹽型。"
+    },
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "fludeoxyglucose f 18"
+      ],
+      "pmid": "14715833",
+      "endpoint": "lesion to background ratios on FDG PET after stimulation versus suppression within one week",
+      "locator": "abstract",
+      "source_sha256": "b59ac077debae52208e2858b95c702e94e0cee2b2a1c296f672988965da6bd66",
+      "index_drug": "fludeoxyglucose f 18",
+      "measured_entity": "physiologic_response",
+      "population": "七位分化型甲狀腺癌病人，碘 131 掃描陰性但生化指標提示殘餘疾病。隨機前瞻設計，一週內在抑制和刺激條件下做 FDG PET。",
+      "limits": "僅影像對比。未確認個別 rhTSH 製劑，不推定腫瘤進展或治療效果。"
+    },
+    {
+      "pair": [
+        "recombinant human thyrotropin",
+        "iodine-123"
+      ],
+      "pmid": "16317054",
+      "endpoint": "thyroid uptake over 24 hours when iodine-123 follows stimulation by 24 hours versus baseline",
+      "locator": "abstract",
+      "source_sha256": "7eacc7a12e56452cdfa3c4bd3daa95fe650d4716ba6c802430b944e3a09f030a",
+      "index_drug": "iodine-123",
+      "measured_entity": "physiologic_response",
+      "population": "25 位甲狀腺功能正常且無甲狀腺腫的志願者，先測基線。rhTSH 0.1 mg 後 24、48 或 72 小時投予碘 123，另測 24 小時攝取率。",
+      "limits": "方向限 24 小時間隔，72 小時不可沿用。各組人數及製劑待核。實測碘 123，不能改寫成碘 131 治療。"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add four pairs from five studies](docs/atc3.md#u02b) in evidence 2027.1.2.5. Separate adjusted vasopressor requirements from microcirculation, and flag unverified biologic products independently of salts.
+
 - [Separate species cues from study arm hints](docs/atc3.md#u01). Preserve mixed populations, exact paragraph hashes and inconsistent source denominators across 11 full texts.
 
 - [Select archived pages for changed reading leads](docs/atc3.md#t100). Retain every direction and source. Suppress mention hints on quarantined articles. Recheck the three priority drugs and preserve disputed partners.

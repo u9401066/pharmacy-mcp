@@ -944,9 +944,9 @@ class DDIGraph:
         return candidates[0] if len(candidates) == 1 else None
 
     def formulation_lead(self, term: str, other: str) -> Record | None:
-        """Point to a reviewed search lead without resolving a salt or importing a claim."""
+        """Point to a reviewed search lead without resolving a formulation or importing a claim."""
         # These exact combinations have studies of the named drug with no verified
-        # salt. Do not derive keys by trimming words from user input.
+        # formulation. Do not derive keys by trimming words from user input.
         candidates = {
             ("cisatracurium besylate", "ephedrine"): ("cisatracurium", "25097735"),
             ("cisatracurium besylate", "ketamine"): ("cisatracurium", "23115682"),
@@ -964,6 +964,19 @@ class DDIGraph:
             ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
             ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
             ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
+            ("thyrotropin alfa", "iodine-123"): (
+                "recombinant human thyrotropin",
+                "16317054",
+            ),
+            ("thyrotropin alfa", "fludeoxyglucose f 18"): (
+                "recombinant human thyrotropin",
+                "14715833",
+            ),
+            ("terlipressin acetate", "norepinephrine"): ("terlipressin", "21929764"),
+            ("terlipressin-acetate (=glypressin)", "norepinephrine"): (
+                "terlipressin",
+                "21929764",
+            ),
             ("lercanidipine hydrochloride", "enalapril"): ("lercanidipine", "17581601"),
             ("lercanidipine hydrochloride", "fluvastatin"): (
                 "lercanidipine",
@@ -993,7 +1006,9 @@ class DDIGraph:
             for study in row.get("studies", ()):
                 if study["pmid"] == pmid:
                     return {
-                        "status": "salt_unverified",
+                        "status": "product_unverified"
+                        if term == "thyrotropin alfa"
+                        else "salt_unverified",
                         "requested": term,
                         "study_drug": drug,
                         "partner": other,
