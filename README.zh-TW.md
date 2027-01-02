@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[比對登錄與論文的主要終點](docs/atc3.md#u13)。以 `growth hormone` 查 `acipimox`，核對終點排序、時間及製劑限制。
+
 [回查舊文的物質索引](docs/atc3.md#u12)。從類別與關聯 PMID 追查原文，另核對試驗製劑和分組。
 
 [重試缺文收件](docs/atc3.md#u11)。保留兩次回應的雜湊與逐篇下一步。七篇未取到正文，存取提示仍列缺證。

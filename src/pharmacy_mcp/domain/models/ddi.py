@@ -964,6 +964,7 @@ class DDIGraph:
             ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
             ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
             ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
+            ("somatropin", "acipimox"): ("growth hormone", "32945898"),
             ("somatropin", "prednisolone"): ("growth hormone", "9440482"),
             ("somatropin", "hydrocortisone"): ("growth hormone", "8796136"),
             ("somatropin", "cortisone acetate"): ("growth hormone", "14616886"),

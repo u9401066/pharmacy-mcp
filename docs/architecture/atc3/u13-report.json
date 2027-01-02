@@ -1,0 +1,69 @@
+{
+  "scope": "registered_outcome_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u08b",
+  "inputs": {
+    "u13-archive.json": "e12ec037450dab0a7d8fb988113e1092058d7baf697b7ad9870b2b297f498795",
+    "u13-preflight.json": "9eb7b6282bd4f7ae73675f4bd6a10f52d11afbd2404926e6709225f61b12e431",
+    "u13-outcomes.json": "f52e1bb19333d3db96055099444fb06fc30be926c6c357d4143eb2087dffa134"
+  },
+  "records": {
+    "32945898": {
+      "nct": "NCT02782208",
+      "tag": "u13",
+      "registry_sha256": "f5e9ed4334c2852d9566b10244528db4fdfd4c2df8a21b67fa3d66a8ce429ca3",
+      "primary_phrase": "The primary outcome was insulin sensitivity",
+      "registry_phrase": "Insulin sensitivity as measured by M value and GIR",
+      "basis": "登錄的主要終點為鉗夾前及期間的游離脂肪酸 AUC。M 值與 GIR 列在次要終點。論文摘要稱以 GIR AUC 表示的胰島素敏感性為主要終點。兩者排序與定義須分開。",
+      "next_step": "查原始方案、歷史版本與統計分析計畫，未取得前不推定選擇性報告。GH 沿用受試者日常替代品，未核實特定製劑。",
+      "registered": {
+        "count": 9,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2020-03-26",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "32945898": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "dates": {
+        "start": {
+          "date": "2016-02-10",
+          "type": "ACTUAL"
+        },
+        "submitted": "2016-05-18",
+        "posted": {
+          "date": "2016-05-25",
+          "type": "ESTIMATED"
+        },
+        "submission_vs_start": "after",
+        "posting_vs_start": "unknown"
+      },
+      "abstract_primary_span": [
+        654,
+        697
+      ],
+      "registry_group": "secondaryOutcomes",
+      "registry_index": 1,
+      "primary_measures": [
+        "Lipolytic activity measured as area under the curve (AUC) for FFA (free fatty acid) before and during clamp-conditions."
+      ],
+      "registered_measure": {
+        "measure": "Insulin sensitivity as measured by M value and GIR (glucose infusion rate)",
+        "timeFrame": "6 months"
+      },
+      "status": "check_rank_difference",
+      "abstract_sha256": "e2b2165703461cfc4d20ae0482be19c654d82b7aa387075680cf2428ae19fff4",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02782208",
+      "observed": "2027-01-02T01:56:09.721896+00:00"
+    }
+  }
+}

@@ -5122,3 +5122,24 @@ $p scripts/atc3_product_evidence.py ranked-gaps --batch u08b --needed 1
 $p scripts/atc3_preflight.py "$c" "$d/sweep-114-u08b.json" "$d/u08b-status.json" "$d/u12-archive.json" --arm-hints --species-hints
 $p scripts/atc3_index_terms.py "$d/u12-preflight.json" "$c/u12-index.json" --archive
 ```
+
+## u13
+
+以 `{"intent":"interaction","query":"growth hormone","context":{"partner":"acipimox"}}` 或反查。檢視警語與來源中的 [NCT02782208](https://clinicaltrials.gov/study/NCT02782208)。指定 `somatropin` 時，只提供製劑未確認、有爭議的文獻方向。沒有增加直接夥伴。
+
+| 核對項目 | [登錄資料](architecture/atc3/u13-report.json) | [原始研究摘要](https://pubmed.ncbi.nlm.nih.gov/32945898/) |
+|---|---|---|
+| 主要終點 | 脂解活性，鉗夾前及期間游離脂肪酸曲線下面積（FFA AUC） | 胰島素敏感性，以葡萄糖輸注率曲線下面積（GIR AUC）表示 |
+| 胰島素敏感性 | 次要終點，使用 M 值與 GIR，時框六個月 | GH 與合用的 GIR AUC 分別 468、654，P＝0.004，單位待查 |
+| 分母 | 實收 9 人，未在登錄站張貼結果 | 隨機分派 9 人。兩人共三次訪視因 GH 給藥錯誤排除，不推算每組完整人數 |
+
+登錄註明沿用平常的 GH 替代療程，未指明特定品項。實際開始日 2016-02-10、首次提交 2016-05-18，首次公開日期標為估計值。核對的是 2020-03-26 更新版。歷史版本清單本次回 HTTP 403，仍需原始方案、修訂及統計分析計畫。終點定義和排序的差異不能證明選擇性報告。
+
+[指定核對詞](architecture/atc3/u13-outcomes.json)由人工配對。重播要求原摘要只有同一 NCT 編號、登錄反向列出研究 PMID 且為結果或衍生文章、摘要定位唯一、登錄量測項亦唯一。背景引文、多編號、不能唯一定位或來源變動均停止。不同版本不得覆寫。重播使用本機原始收件。
+
+```sh
+export PYTHONPATH=src
+d=docs/architecture/atc3
+.venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u08b.json" "$d/u08b-status.json" "$d/u13-archive.json" --arm-hints --species-hints
+.venv/bin/python scripts/atc3_registry_reports.py .cache/atc3 "$d/u13-archive.json" "$d/u13-preflight.json" "$d/u13-outcomes.json" --outcomes
+```

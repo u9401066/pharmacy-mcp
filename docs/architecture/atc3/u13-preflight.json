@@ -1,0 +1,1687 @@
+{
+  "scope": "preflight_only",
+  "species_hints": {
+    "11855850": {
+      "mentions": {
+        "title": [
+          84,
+          88
+        ],
+        "abstract": [
+          73,
+          77
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "16803850": {
+      "mentions": {
+        "title": [
+          148,
+          151
+        ],
+        "abstract": [
+          593,
+          596
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "22977252": {
+      "mentions": {
+        "abstract": [
+          1506,
+          1510
+        ]
+      },
+      "animal_index": true,
+      "human_index": true,
+      "credit": false
+    },
+    "3114306": {
+      "mentions": {
+        "abstract": [
+          632,
+          638
+        ]
+      },
+      "animal_index": false,
+      "human_index": true,
+      "credit": false
+    },
+    "40158592": {
+      "mentions": {},
+      "animal_index": true,
+      "human_index": true,
+      "credit": false
+    }
+  },
+  "arm_hints": {
+    "11574412": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        440,
+        445
+      ],
+      "joint": [
+        543,
+        559
+      ],
+      "credit": false
+    },
+    "12699450": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        576,
+        588
+      ],
+      "joint": [
+        1164,
+        1175
+      ],
+      "credit": false
+    },
+    "14559725": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        941,
+        946
+      ],
+      "joint": [
+        905,
+        913
+      ],
+      "credit": false
+    },
+    "19996983": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        775,
+        780
+      ],
+      "joint": [
+        517,
+        528
+      ],
+      "credit": false
+    },
+    "21502796": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        1070,
+        1075
+      ],
+      "joint": [
+        813,
+        817
+      ],
+      "credit": false
+    },
+    "21532330": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        697,
+        702
+      ],
+      "joint": [
+        573,
+        581
+      ],
+      "credit": false
+    },
+    "3524586": {
+      "reason": "single_and_joint",
+      "field": "title",
+      "cue": [
+        38,
+        43
+      ],
+      "joint": [
+        48,
+        62
+      ],
+      "credit": false
+    },
+    "3611949": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        429,
+        434
+      ],
+      "joint": [
+        41,
+        45
+      ],
+      "credit": false
+    },
+    "387820": {
+      "reason": "single_and_joint",
+      "field": "title",
+      "cue": [
+        20,
+        25
+      ],
+      "joint": [
+        30,
+        44
+      ],
+      "credit": false
+    },
+    "7094972": {
+      "reason": "single_and_joint",
+      "field": "title",
+      "cue": [
+        28,
+        33
+      ],
+      "joint": [
+        38,
+        52
+      ],
+      "credit": false
+    },
+    "7134802": {
+      "reason": "single_and_joint",
+      "field": "title",
+      "cue": [
+        20,
+        25
+      ],
+      "joint": [
+        30,
+        44
+      ],
+      "credit": false
+    },
+    "7859805": {
+      "reason": "single_and_joint",
+      "field": "abstract",
+      "cue": [
+        1091,
+        1096
+      ],
+      "joint": [
+        1123,
+        1137
+      ],
+      "credit": false
+    }
+  },
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u08b",
+  "inputs": {
+    "sweep-114-u08b.json": "12b5132ad494898b4d5f6a8c1eefef73d1c2c5b16be22f53966abf7eb865ddf7",
+    "u08b-status.json": "0dd771963c7cd62772c59305876eb2ba2f96e1c66eb8e1771cbeb01a64ed0d80",
+    "u13-archive.json": "e12ec037450dab0a7d8fb988113e1092058d7baf697b7ad9870b2b297f498795"
+  },
+  "current_sha256": {
+    "s76-lip": "6846762da6dc45c30c154313ce601a3c24103caf77603dd868ae0524a4507834",
+    "t19-neo2-listed": "0a33a30092bb8ec65016085496d9035e17bb72898941ff5cf7a8637b0145e544",
+    "u05-soma": "94663acbb7a4c046f6e3337e886fa68ca5f352710cc785fc9fc2f4ef42c93fc2"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 3,
+    "historical_searches": 3864,
+    "historical_pages_read": 88,
+    "pmids": 98,
+    "repeated": 98
+  },
+  "actions": {
+    "check_species": 8,
+    "inspect_control_and_endpoint": 7,
+    "read_other": 74,
+    "retrieve_abstract": 9
+  },
+  "records": {
+    "10323396": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [
+        "u06-acip"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cdf6a9f79d8a6a88b289f9dcf5356f638d2f2889071ced4c05d181b3de37aa71"
+    },
+    "10484056": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b1aa82c9793a60a81bad57f45904782d36c23cd911aacddbc1b156be1ab96c26"
+    },
+    "1109175": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s21-neomycin",
+        "s22-neomycin",
+        "t11-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t13-neom",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "46aebc5d33e9c7e80f65b71fa935927c982d02cec00da07274b98afee01d0884"
+    },
+    "11509860": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "s44-som-brand",
+        "s76-chal",
+        "t22-t15-gh-i"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0799785ddf4442b3c350adc02934c6e428dca15b25b471f50664f94ac0c63486"
+    },
+    "11574412": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4debcf8514a334d0331630d4e1eed766be060a80f1cb2e2197b24e147d296bf1"
+    },
+    "11855850": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7f93bd567b9b37af77dd3146c13de35c0df32b79ddbf9e015221744ea029df3f"
+    },
+    "11925670": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e154afbbc1e0960b5c668a0c6e7dea035bbe7e90274e4974693cfdb5e9406dc2"
+    },
+    "12107236": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "301f689095aa6caf0ee4bb6632f0da4bfa0f5fc544e5a636ea9426697e3a7160"
+    },
+    "12423628": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e7931eb8b77aa9a7b2dca1f05e21690d1ff86e311cc633e776f9573ab981cdb"
+    },
+    "12561247": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s30-neomycin",
+        "s82-neo",
+        "s94-neoq",
+        "s96-neo",
+        "t09-neo",
+        "t19-neom-listed",
+        "t22-t09-neo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df42ce2391bd33a3853ce18cc088229c5b4f2f75b5d115fe708f61107db732a4"
+    },
+    "12699450": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "s44-som-brand",
+        "t22-t15-gh-i"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2bea2e45cf7c13b65f941706013f3c8c6d94071a1fb1a336bd6ff2018237ceda"
+    },
+    "13390636": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s17-neomycin",
+        "t11-neo2",
+        "t13-neom",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t13-neom",
+        "t25-t11-neo2-0"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14049": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s46-neo-urea",
+        "t19-neom-listed"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41ff114cf19b53aa146130d19d27b3c633b73e43df06cfbf605e5a8bb482ac26"
+    },
+    "14201404": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t22-t13-neom"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14255732": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14412744": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s17-neomycin",
+        "s21-neomycin",
+        "t11-neo2",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t13-neom",
+        "t25-t11-neo2-0"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14412745": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t19-neom-listed"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14559725": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "700c4c0a7af75626b1cb0f514a6af550676761ec86fc99f3c3ddf1f6fca54018"
+    },
+    "14983408": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [
+        "t13-soma"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "319a9e5fa234924d400b4da31cde6be9c77e647d293d44f8e620f913a4b2b351"
+    },
+    "15191347": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0b7217c20e15346115b97869f1d0680ce2b6199030d23d160154be040895534"
+    },
+    "15339744": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "s44-som-brand",
+        "s76-chal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ed18f7a8638555f291f49dc5b225bda80d7a0dfb644e14af08290373aaec8b7"
+    },
+    "15476445": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "s76-chal",
+        "t22-t15-gh-i"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2bec8093c686e97fb141ef8455ffc18c3dbdbc41c08a8399fe874b0935cc321e"
+    },
+    "15755850": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef2e6a68056d22fb3d6911a4f9742a84e39bcde8b7cacd16e1f834665c6294ba"
+    },
+    "1619004": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ec395b37ae908252cb851d4bca9c97c09035c75d35170ba28e11d3f08c7c5b40"
+    },
+    "16275246": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c97838f827749eff6403af1234672451bb8258271975197a04de744f4f40c9d6"
+    },
+    "16803850": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "862bfcb714863b745c442ecb605de63b2aef8d2d2e3727deda00952b227bf42d"
+    },
+    "16832617": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s46-neo-urea"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea23fb4a6da36f7cda842e747d4b8378a00f358efa480e73bc6e48cbc7d52ecc"
+    },
+    "17132823": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [
+        "s76-rbp"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6191f3ca7aecba3a232626ced929b33cf9415f321d47b04defb30b8b22c5a23a"
+    },
+    "17204837": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "t22-t15-gh-i"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bdfda808005421517d5e93b17024a221fbf2a7fdf4656b853365056ac925a1ab"
+    },
+    "17341555": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae347427b7564827ea89a3438f4cfc66a1c80be491b96466d4ba1a4ead730f1a"
+    },
+    "1742538": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3caf0e3afdcc9b2aad237a452f329659a631c04c8c25db151202f8120fd58024"
+    },
+    "17539031": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "22d94d02ae8f7025adc6f1763c7ff15fbcaa39cc3c1c7e51d66d2873d6a4257d"
+    },
+    "176876": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c426cb441ade37ca7a2eb9bcc0c36f29cc586967107e2909cc1bfc98d9c9066f"
+    },
+    "19567515": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [
+        "s36-somatropin-ins",
+        "u06-acip"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "af71ac698e9ee7c7ec155116e8a383f749d514d6c74b225e3b404e6dd0cb9334"
+    },
+    "19771523": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1911c7072d64246a33788542c34446f25c419d92f006d4318891a0b48c48e375"
+    },
+    "19996983": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s22-neomycin",
+        "t11-neo2",
+        "t25-t11-neo2-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c73f7785e571ab733a5a49920a550bc09e97219f83b7014a1e3a1081090a77b2"
+    },
+    "21502796": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d5e5586255508405f7212eb5ba62871db04d024fb2314007162a59589215cea"
+    },
+    "21532330": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2fad2ef2dfb710014802720558a21c0d836cb03069afb21f03762a7e1048bef6"
+    },
+    "215985": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t11-neo",
+        "t22-t13-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a1556ad1314c882e27fde063a9c4d3bfd06fa286ffdebe4c54d3312424c77999"
+    },
+    "2198432": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [
+        "u06-acip"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6fbd6ac3afa391ca8b99ecb9bba876cc7d434b82d17e372673c2df52cd00373"
+    },
+    "22977252": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5df6190cfeb1e09a0477574da2da1904e8f33c9de6d81bf326b56eb7d2e74f51"
+    },
+    "2488912": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61fb270779e51b27b17c2030dff2d9a7c4e0a8ab9f61a51be85522078a580763"
+    },
+    "25645325": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "s44-som-brand",
+        "s76-chal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fef03d8282682c70b08f1eb98abaf3b8d5b76e9baa22e5c6deece63c60735103"
+    },
+    "25663624": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90540e9365b03ea42029391258e0af3fa980799d68189d98ffd85af8c537098f"
+    },
+    "2736055": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "s29-somatropin",
+        "s44-som-ant",
+        "s53-ch-5",
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f40f8b1eea46042749f8d78527c92d23664e73dc24bea215d98cc60e4ca4b803"
+    },
+    "27876365": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [
+        "s38-fil-kin",
+        "s42-gh",
+        "t59-gh",
+        "u06-ghmet"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "58e12be7b2b82806192e900bcfe0b66dbe8ff66bc0d685d769e75484f21ca80c"
+    },
+    "2935163": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t13-neom",
+        "t22-t13-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e192dddc39eae2d43c55cfffa4e9576267fddc77db6f7d140e66ba4b18170184"
+    },
+    "3114306": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t19-neotb"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fcad228b3d686e8df0ecb4eb1405ce6b6ddd43ef8fe993eb5b240f0199004f88"
+    },
+    "32084431": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "320cf83be197e61354f20d71a67e93fd6e14dfb74a8a582c4291a0b0239de3b2"
+    },
+    "32945898": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [
+        "u06-acip"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e2b2165703461cfc4d20ae0482be19c654d82b7aa387075680cf2428ae19fff4"
+    },
+    "33456155": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t19-neom-listed"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "beda6027ba3b00b6e957c2f10d607b695d5883a01a2d0fd4485d3a6dbd1fab54"
+    },
+    "35056543": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ba7e235ee2e842f496c32f4aee2faa113abe90b55fe1253bdfb1516575a6d14f"
+    },
+    "3524586": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "D06A-2",
+        "J01G-2",
+        "t11-neo2",
+        "t19-neotb",
+        "t25-t11-neo2-1",
+        "t50-mh-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b568f84012e3f9475d25a136296c962f8a85747b0258e22bf4cf509d6dd98298"
+    },
+    "354373": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s19-neomycin",
+        "s46-neo-urea"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "043a01ca7668da80c88979eb654b297db21bed03622788876201a2f5bc3dc549"
+    },
+    "3611949": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s46-neo-urea",
+        "t13-neom",
+        "t22-t13-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "43741c975d4c98a6aab1d6b2cb2b2fdf4d3f409fd8c2f42560f56530ac6091f4"
+    },
+    "36404771": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s30-neomycin",
+        "s70-neo-contact",
+        "s82-neo",
+        "s90-neo",
+        "s94-neot",
+        "s96-neo",
+        "s98-neo",
+        "t01-neo",
+        "t09-neo",
+        "t19-neom-listed",
+        "t22-t09-neo",
+        "t25-s94-neot-2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff27e912c16d265d1f2d8189ab65767afc2fb19d31adc73134af2e70754ed6b0"
+    },
+    "37015214": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bff3b2736ae2495377f722dee02bfea159bff8eb6b6abaf75e873521a77f44c"
+    },
+    "37720145": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5ba227f52630598fbaa51dc4a3e1ea3d8859ffffe331f63116a3650ab918715"
+    },
+    "3792214": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c30c0a6c271ee32c36bcc21ef3021e7192cf4c3ef6d60761d1400055a75abcc2"
+    },
+    "38025494": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc1f23f36c6d94854dd45c1116db21eb49f70b4cb12cf1ff2a5cd6e5031c9365"
+    },
+    "38348887": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85724f1b772de0591e5e615ad888a360d0d292ff399fdf4dc543f8e34b8ecf78"
+    },
+    "38421647": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "68e8d4853d2128b1470799d49f9ba23117831a2c57404fea262eb2b1a91adfea"
+    },
+    "387820": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s18-neomycin",
+        "t11-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t19-neotb",
+        "t22-s15-neomycin-joint",
+        "t22-t13-neom",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca5a05ee4156bc289332ad5726204cd7f741165714db5b0f826d1320185bd4b0"
+    },
+    "3887883": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t11-neo2",
+        "t13-neom",
+        "t19-neotb",
+        "t22-t13-neom",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "76ed402cbdedf2640182626f6074ce347f49d1aa575b68fca7ab53b2bff20df1"
+    },
+    "39902947": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1503fd4f71df6e4b3a1993f54693b0b7f48d54b9c2feb8979fde0a3db4770319"
+    },
+    "40093091": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "657585b1c9b300c28daa9cd4cfbb63f6e416c46864976dd6874af5ee58769a42"
+    },
+    "40158592": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t13-neom",
+        "t22-t13-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "46f649f241db4c5d4c229b409876308c8b1a87fe8e1df246d11630f249ac6feb"
+    },
+    "40292644": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cbed0bcb468e65aa666813a9c5763b94eb81ccae1e8951e01a2c45146844b3d1"
+    },
+    "40646185": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "886f10f6e2b6b30c79086cda4d109294b59d0074b66579d6d771f72f859fea8d"
+    },
+    "41696242": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5b165a4bfb30380fc2ea6130c1a50a3135a4a58efcdcf95c327f997f05548001"
+    },
+    "41890160": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7cd690af1c6734aff125ecb98907d075098d99b49e96be109e0331025a731563"
+    },
+    "42961677": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7f7aa6787f76d226cca56a9886f0554de89860b605191c01c02fa350f8aa2989"
+    },
+    "4448315": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t19-neom-listed"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4829021": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "4875006": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "t19-neom-listed",
+        "t22-s15-neomycin-joint"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a822c7ec9b0dfc38921ec781896f7cf2d69ef0d8ffdfa01f89339055d4baeb1"
+    },
+    "525647": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "D06A-2",
+        "J01G-2",
+        "s22-neomycin",
+        "s23-neomycin-sulphate",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s33-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s82-neo",
+        "s90-neo-3",
+        "s96-neo",
+        "t09-neo",
+        "t19-neom-listed",
+        "t22-s17-neomycin",
+        "t22-t09-neo",
+        "t22-t13-neom",
+        "t24-neo",
+        "t25-s94-neot-0",
+        "t50-mh-neom",
+        "t69-neo",
+        "t80-ne",
+        "u02-neo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92"
+    },
+    "5540170": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s46-neo-sulf",
+        "s49-neo-int",
+        "s51-neo-pk",
+        "s53-neo",
+        "s82-neo",
+        "s90-neo",
+        "s90-neo-3",
+        "s94-neoq",
+        "s96-neo",
+        "s98-neo",
+        "t01-neo",
+        "t03-neo",
+        "t11-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t09-neo",
+        "t22-t13-neom",
+        "t24-neo",
+        "t25-s94-neot-0",
+        "t25-t11-neo2-0",
+        "t69-neo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "847f87b03a6cc4ecceda2564f930224957c59e779ea4af2d080e2eef50c8a021"
+    },
+    "577287": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s70-neo-contact",
+        "s82-neo",
+        "s90-neo-3",
+        "s96-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t09-neo",
+        "t22-t13-neom",
+        "t24-neo",
+        "t25-s94-neot-0",
+        "t25-t11-neo2-1",
+        "t69-neo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d752a5a1b5e1674d751a7ce2c2a825a6203d209c33d23bb109917bc156a59f86"
+    },
+    "6021780": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t22-s15-neomycin-joint"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "622058": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6383687": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "10d1e64e4639df7d295c92b8b0589c07c84e91fe0e077ea815a4971b1540d790"
+    },
+    "6388897": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t11-neo2",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-t13-neom",
+        "t25-t11-neo2-1"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "567f5bb4c2505dc3373bac68d64526c90ea3c2bb76b4f4ac06552e706a9a8d2c"
+    },
+    "6691845": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s21-neomycin",
+        "t11-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t13-neom",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9921077813d9e07edb58ecc286c0aae60d37d0c522af8e6795dcab487b27ba7a"
+    },
+    "7016484": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s98-neo",
+        "t19-neom-listed"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64e6fb79ad1070f38a877ca99ace24df89525ecb7b4f3b39b77468dca9229900"
+    },
+    "7054022": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "D02A-0",
+        "D06A-2",
+        "J01G-2",
+        "s21-neomycin",
+        "s46-neo-urea",
+        "t13-neom",
+        "t22-s21-neomycin",
+        "t22-t13-neom",
+        "t50-mh-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8"
+    },
+    "7094972": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s25-neomycin",
+        "s27-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s36-follow-neo",
+        "s37-follow-neomycin",
+        "s42-follow-neomycin",
+        "s51-neo-pk",
+        "s70-neo-gut",
+        "s70-neo-lipids",
+        "s82-neo",
+        "s88-nega",
+        "s90-neo",
+        "s90-neo-3",
+        "s94-neoq",
+        "s94-neot",
+        "s96-neo",
+        "s98-neo",
+        "t01-neo",
+        "t03-neo",
+        "t09-neo",
+        "t11-neo2",
+        "t19-neom-listed",
+        "t19-neos",
+        "t19-neotb",
+        "t22-s15-neomycin-joint",
+        "t22-t09-neo",
+        "t24-neo",
+        "t25-s94-neot-0",
+        "t25-t11-neo2-1",
+        "t59-neo",
+        "t69-neo",
+        "u02-neo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7"
+    },
+    "7134802": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "t11-neo2",
+        "t19-neotb",
+        "t22-s15-neomycin-joint",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "47245a524bda2cbafe6541288e78c263131c1b32f57b6029cda1d0e2df7f8fcc"
+    },
+    "7151637": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s82-neo",
+        "s90-neo-3",
+        "s96-neo",
+        "t09-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t09-neo",
+        "t22-t13-neom",
+        "t24-neo",
+        "t25-s94-neot-0",
+        "t25-t11-neo2-1",
+        "t69-neo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4afd6b7b0acb4de53e34fde4923c6a95a31148bd87960dc49e2c54aa8d4c9d42"
+    },
+    "7198477": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s19-neomycin",
+        "s23-neomycin-sulphate",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s51-neo-gi",
+        "s70-neo-vit",
+        "s82-neo",
+        "s90-neo-3",
+        "s94-neoq",
+        "s96-neo",
+        "t09-neo",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-s21-neomycin",
+        "t22-t09-neo",
+        "t22-t13-neom",
+        "t24-neo",
+        "t25-s94-neot-0",
+        "t69-neo",
+        "t80-ne"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aed5ee0711abeb0273e3f4c4cd1a553e54ea5d3d12b55e5d0cd7fbeab54cc0c9"
+    },
+    "7750678": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s46-neo-urea",
+        "t11-neo2",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f5dcf05e39de4c15893354ce74ded84c47f8e5705da5cef3134c277dc966bed"
+    },
+    "7809530": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s17-neomycin",
+        "s18-neomycin",
+        "t11-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t13-neom",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "002f6c439012de2c8a962ec26431edaeae66e3fb8a06197358b7c27902c04d20"
+    },
+    "7859805": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s18-neomycin",
+        "t11-neo",
+        "t13-neom",
+        "t19-neotb",
+        "t22-s15-neomycin-joint",
+        "t22-t13-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bda39524beb863b244a4f58e7a2584d9957ff700272c2f51eb198c75935d5b97"
+    },
+    "846062": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s21-neomycin",
+        "t13-neom",
+        "t19-neom-listed",
+        "t19-uremal",
+        "t22-s21-neomycin",
+        "t22-t13-neom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "27c5ac77cf1498f8af66d558f67c9a162d0bb3c84b7b0db3d31b535c4d27241c"
+    },
+    "8686917": {
+      "current": [
+        "u05-soma"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d13f2dfb7e3fbfb82400c54e1f6be72e6d9577ca8e1d71cc60a1ffa4ef2bd6f5"
+    },
+    "883468": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s18-neomycin",
+        "s21-neomycin",
+        "t11-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t13-neom",
+        "t25-t11-neo2-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d61041b66424dd21cdfaca88c7e4c94a946c96e6d9f365ab38609fc5aeb00d98"
+    },
+    "8923850": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "50d6430c7459ee6642546900616a642037bf7ecc5d260d8f782f39bbc9c3d6a0"
+    },
+    "9215300": {
+      "current": [
+        "s76-lip"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8fc41e3699b910ef1a30831b1c97d20f02a3e4a53d2d570ae1437e6ea62c9ca"
+    },
+    "950089": {
+      "current": [
+        "t19-neo2-listed"
+      ],
+      "previous": [
+        "s12-neomycin",
+        "s15-neomycin",
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s18-neomycin",
+        "s19-neomycin",
+        "s21-neomycin",
+        "s21-neomycin-absorption",
+        "s22-neomycin",
+        "s23-neomycin-sulphate",
+        "s25-neomycin",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s82-neo",
+        "s90-neo-3",
+        "s94-neoq",
+        "s96-neo",
+        "t01-probe3one",
+        "t03-neo",
+        "t09-neo",
+        "t11-neo",
+        "t11-neo2",
+        "t13-neom",
+        "t19-neom-listed",
+        "t22-s15-neomycin-joint",
+        "t22-s17-neomycin",
+        "t22-s21-neomycin",
+        "t22-t09-neo",
+        "t22-t13-neom",
+        "t24-neo",
+        "t25-s94-neot-0",
+        "t25-t11-neo2-1",
+        "t69-neo",
+        "u02-neo"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a"
+    }
+  }
+}

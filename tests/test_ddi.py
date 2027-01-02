@@ -6780,3 +6780,34 @@ async def test_u08_hormone_steroid_pairs_distinguish_calculated_free_and_total_c
             and lead["formulation_lead"]["status"] == "product_unverified"
         )
         assert lead["formulation_lead"]["pmid"] == pid
+
+
+@pytest.mark.asyncio
+async def test_u13_acipimox_queries_retain_registered_outcome_priority_and_gh_uncertainty():
+    source = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/u13-report.json").read_text()
+    )["records"]["32945898"]
+    h = PharmacyHarness()
+    for q, p in [("growth hormone", "acipimox"), ("acipimox", "growth hormone")]:
+        response = await h.query(q, intent="interaction", context={"partner": p})
+        page = response.data["provider_results"]["ddi-evidence"]
+        assert page["uncertainty"] == "unresolved"
+        assert (
+            page["research"]["32945898"]["abstract_sha256"] == source["abstract_sha256"]
+        )
+        assert any(
+            "NCT02782208" in w and "次要" in w and "GIR AUC" in w
+            for w in response.warnings
+        )
+        assert any(
+            str(s.uri) == source["url"] and s.version == source["registry_sha256"]
+            for s in response.sources
+        )
+    response = await h.query(
+        "growth hormone", intent="interaction", context={"partner": "prednisolone"}
+    )
+    assert not any("NCT02782208" in w for w in response.warnings)
+    candidate = lookup("somatropin", partner="acipimox")
+    assert not candidate["claims"] and not candidate["research"]
+    assert candidate["formulation_lead"]["source_disputed"]
+    assert candidate["formulation_lead"]["status"] == "product_unverified"

@@ -1213,6 +1213,15 @@ def trial_sources(
         warnings.append(
             "血糖條件未解。高胰島素不等同高血糖，不能把鉗夾輸注率換算為胰島素劑量。"
         )
+    if "32945898" in papers:
+        warnings.append(
+            "NCT02782208 登錄主要終點為游離脂肪酸 AUC，胰島素敏感性列為次要。32945898 摘要以 GIR AUC 表示的胰島素敏感性為主要終點。待核原始方案與版本。"
+        )
+        yield (
+            "ClinicalTrials.gov · NCT02782208 · 2020-03-26 · outcomesModule",
+            "https://clinicaltrials.gov/api/v2/studies/NCT02782208",
+            "f5e9ed4334c2852d9566b10244528db4fdfd4c2df8a21b67fa3d66a8ce429ca3",
+        )
     if papers & {"32945898", "11574412", "15191347", "19567515", "17132823"}:
         warnings.append(
             "生長激素製劑與給藥方案待核。脂解及胰島素阻抗反應不一致，不能據此推定 acipimox 可抵消作用。"

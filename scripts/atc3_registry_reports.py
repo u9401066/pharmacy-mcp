@@ -1,6 +1,7 @@
 """Check repeated NCT mentions against registry publications and participant flow."""
 
 import argparse
+import hashlib
 import json
 import re
 import runpy
@@ -192,6 +193,111 @@ def outcome_slice(trial, selection):
     return result
 
 
+def registry_capture(cache, tag, nct, digest):
+    if not re.fullmatch("NCT[0-9]{8}", nct) or not re.fullmatch("[a-z0-9]+", tag):
+        raise ValueError("Invalid registration review")
+    path = cache / "review" / f"{tag}-{nct}.raw"
+    log = read(path.with_suffix(".log"))
+    url = f"https://clinicaltrials.gov/api/v2/studies/{nct}"
+    if (
+        sha(path) != log["sha256"]
+        or sha(path) != digest
+        or log["request"] != url
+        or log["response"] != f"200 {url} application/json"
+        or path.stat().st_size != log["size"]
+    ):
+        raise ValueError("Changed registry capture")
+    return path, log, url
+
+
+def outcome_rank(trial, pid, abstract, note):
+    """Replay a reviewed endpoint comparison without inferring selective reporting."""
+    nct = note["nct"]
+    section = trial["protocolSection"]
+    summary = inspect_trial(trial, nct, [pid])
+    if set(re.findall(r"\bNCT[0-9]{8}\b", abstract)) != {nct} or summary["references"][
+        pid
+    ] not in (["DERIVED"], ["RESULT"]):
+        raise ValueError("Unverified publication link")
+    phrase = note["primary_phrase"]
+    if (
+        not re.match(r"the primary outcome was ", phrase, re.I)
+        or not phrase[len("the primary outcome was ") :].strip()
+        or abstract.count(phrase) != 1
+    ):
+        raise ValueError("Missing or ambiguous primary outcome")
+    start = abstract.index(phrase)
+    outcomes = section["outcomesModule"]
+    match = note["registry_phrase"]
+    if not match.strip():
+        raise ValueError("Empty registered measure")
+    hits = []
+    for group in ("primaryOutcomes", "secondaryOutcomes", "otherOutcomes"):
+        for i, row in enumerate(outcomes.get(group, [])):
+            if match.casefold() in row["measure"].casefold():
+                hits.append((group, i))
+    if len(hits) != 1 or not outcomes.get("primaryOutcomes"):
+        raise ValueError("Missing or ambiguous registered measure")
+    group, index = hits[0]
+    return {
+        **summary,
+        "dates": chronology(section["statusModule"]),
+        "abstract_primary_span": [start, start + len(phrase)],
+        "registry_group": group,
+        "registry_index": index,
+        "primary_measures": [r["measure"] for r in outcomes["primaryOutcomes"]],
+        "registered_measure": outcomes[group][index],
+        "status": "check_definition"
+        if group == "primaryOutcomes"
+        else "check_rank_difference",
+    }
+
+
+def audit_outcomes(cache, receipts, preflight, plan):
+    gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))["replay"](
+        cache, preflight
+    )
+    if gate["inputs"].get(receipts.name) != sha(receipts):
+        raise ValueError("Changed search selection")
+    result = {}
+    for pid, note in read(plan).items():
+        record = gate["records"][pid]
+        if (
+            record["holds"]
+            or record["title_matches"]
+            or not record["abstract_sha256"]
+            or not note["basis"].strip()
+            or not note["next_step"].strip()
+        ):
+            raise ValueError("Unverified study or missing interpretation")
+        path, log, url = registry_capture(
+            cache, note["tag"], note["nct"], note["registry_sha256"]
+        )
+        page = cache / "hits" / (record["current"][0] + ".json")
+        if sha(page) != gate["current_sha256"][record["current"][0]]:
+            raise ValueError("Changed page")
+        (abstract,) = (i["abstract"] for i in read(page)["items"] if i["pmid"] == pid)
+        if hashlib.sha256(abstract.encode()).hexdigest() != record["abstract_sha256"]:
+            raise ValueError("Changed abstract")
+        result[pid] = {
+            **note,
+            **outcome_rank(read(path), pid, abstract, note),
+            "abstract_sha256": record["abstract_sha256"],
+            "url": url,
+            "observed": log["observed"],
+        }
+    if not result:
+        raise ValueError("No outcome reviews")
+    return {
+        "scope": "registered_outcome_review_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": gate["through"],
+        "inputs": {p.name: sha(p) for p in (receipts, preflight, plan)},
+        "records": result,
+    }
+
+
 def audit_dates(cache, receipts, preflight, plan):
     """Bind the reviewed paper to a registry snapshot. Never establish efficacy."""
     gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))["replay"](
@@ -227,17 +333,7 @@ def audit_dates(cache, receipts, preflight, plan):
             != pmc
         ):
             raise ValueError("Changed trial identity")
-        path = cache / "review" / f"{tag}-{nct}.raw"
-        log = read(path.with_suffix(".log"))
-        url = f"https://clinicaltrials.gov/api/v2/studies/{nct}"
-        if (
-            sha(path) != log["sha256"]
-            or sha(path) != note["registry_sha256"]
-            or log["request"] != url
-            or log["response"] != f"200 {url} application/json"
-            or path.stat().st_size != log["size"]
-        ):
-            raise ValueError("Changed registry capture")
+        path, log, url = registry_capture(cache, tag, nct, note["registry_sha256"])
         trial = read(path)
         section = trial["protocolSection"]
         if section["identificationModule"]["nctId"] != nct:
@@ -290,17 +386,7 @@ def audit(cache, receipts, preflight, plan):
             or not all(s.strip() for s in [*row["articles"].values(), row["next_step"]])
         ):
             raise ValueError("Check publication review")
-        path = cache / "review" / f"{tag}-{nct}.raw"
-        log = read(path.with_suffix(".log"))
-        url = f"https://clinicaltrials.gov/api/v2/studies/{nct}"
-        if (
-            sha(path) != log["sha256"]
-            or sha(path) != row["registry_sha256"]
-            or log["request"] != url
-            or log["response"] != f"200 {url} application/json"
-            or path.stat().st_size != log["size"]
-        ):
-            raise ValueError("Changed registry capture")
+        path, log, url = registry_capture(cache, tag, nct, row["registry_sha256"])
         result[nct] = {
             **row,
             **inspect_trial(read(path), nct, pmids),
@@ -321,13 +407,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("cache", "receipts", "preflight", "plan"):
         parser.add_argument(name, type=Path)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--outcomes",
+        action="store_true",
+        help="Check the reported primary outcome against one linked registry snapshot",
+    )
+    mode.add_argument(
         "--dates",
         action="store_true",
         help="Check trial dates against full-text identifiers",
     )
     args = parser.parse_args()
-    build = audit_dates if args.dates else audit
+    build = audit_outcomes if args.outcomes else audit_dates if args.dates else audit
     print(
         json.dumps(
             build(args.cache, args.receipts, args.preflight, args.plan),

@@ -688,3 +688,78 @@ def test_t37_albumin_enters_cohort_without_promoting_post_hoc_or_disputed_arms()
         product["extend_review"](
             read(D / "product-114-t37b-review.json"), cache / "pklabels", "t37b"
         )
+
+
+def test_u13_registered_outcome_rank_requires_bidirectional_link():
+    trial = {
+        "hasResults": False,
+        "protocolSection": {
+            "identificationModule": {"nctId": "NCT12345678"},
+            "designModule": {"enrollmentInfo": {"count": 9, "type": "ACTUAL"}},
+            "statusModule": {"lastUpdatePostDateStruct": {"date": "2026-02-01"}},
+            "referencesModule": {"references": [{"type": "DERIVED", "pmid": "88"}]},
+            "outcomesModule": {
+                "primaryOutcomes": [{"measure": "lipolysis"}],
+                "secondaryOutcomes": [{"measure": "insulin sensitivity"}],
+            },
+        },
+    }
+    note = {
+        "nct": "NCT12345678",
+        "primary_phrase": "The primary outcome was insulin sensitivity",
+        "registry_phrase": "insulin sensitivity",
+    }
+    abstract = note["primary_phrase"] + ". NCT12345678"
+    rank = M["outcome_rank"]
+    result = rank(trial, "88", abstract, note)
+    assert result["status"] == "check_rank_difference"
+    assert (
+        result["registry_index"] == 0
+        and result["registry_group"] == "secondaryOutcomes"
+    )
+    assert abstract[slice(*result["abstract_primary_span"])] == note["primary_phrase"]
+    for bad in (
+        abstract + " NCT87654321",
+        abstract + abstract,
+        abstract.replace("primary", "secondary"),
+        "NCT12345678",
+    ):
+        with pytest.raises(ValueError):
+            rank(trial, "88", bad, note)
+    section = trial["protocolSection"]
+    section["outcomesModule"]["primaryOutcomes"].append(
+        {"measure": "insulin sensitivity"}
+    )
+    with pytest.raises(ValueError, match="ambiguous"):
+        rank(trial, "88", abstract, note)
+    section["outcomesModule"]["secondaryOutcomes"] = []
+    assert rank(trial, "88", abstract, note)["status"] == "check_definition"
+    section["referencesModule"]["references"][0]["type"] = "BACKGROUND"
+    with pytest.raises(ValueError, match="link"):
+        rank(trial, "88", abstract, note)
+
+
+def test_u13_report_preserves_endpoint_and_timing_differences():
+    report = read(D / "u13-report.json")
+    assert not report["credit"] and not report["clinical_transfer"]
+    assert all(
+        M["sha"](D / name) == digest for name, digest in report["inputs"].items()
+    )
+    r = report["records"]["32945898"]
+    assert r["registered"] == {"type": "ACTUAL", "count": 9}
+    assert r["dates"]["submission_vs_start"] == "after"
+    assert r["dates"]["posting_vs_start"] == "unknown"
+    assert r["references"] == {"32945898": ["DERIVED"]}
+    assert r["status"] == "check_rank_difference" and "FFA" in r["primary_measures"][0]
+    assert "GIR" in r["registered_measure"]["measure"]
+    assert r["flow"]["state"] == "no_posted_results"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["audit_outcomes"](
+                Path(folder),
+                D / "u13-archive.json",
+                D / "u13-preflight.json",
+                D / "u13-outcomes.json",
+            )
+            == report
+        )
