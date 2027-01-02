@@ -1,0 +1,26 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u57-tra": "89181f0e06c896e544edbe8731f4f260325c879bcd1f11d09d668ff01c796276",
+    "u57-barticle": "f61387adc409123a28adc01ce07761036c04ff4d23d3b0e12c032617cd9b78d8",
+    "u57-fullarticle": "7adddfa46153721acfe443282ba1c8125080c9e1e74c536c6d75499ea4ed2589"
+  },
+  "excluded": {
+    "u57-trb": {
+      "id": "u57-trb",
+      "q": "((trazodone[tiab] OR trazodon[tiab] OR trittico[tiab]) AND (methadone maintenance[tiab] OR methadone substitution[tiab] OR methadone treatment[tiab] OR levomethadone[tiab] OR methadone plasma levels[tiab] OR methadone kinetics[tiab] OR trazodone pharmacokinetics[tiab] OR methadone withdrawal[tiab] OR methadone dose[tiab] OR methadone maintained[tiab]) NOT review[pt]) AND (2015:2099[dp])",
+      "limit": 100,
+      "reason": "incomplete_page",
+      "sha256": "2a6f34af8fc63751a87b4f124fa78c0b6fdab584086135f2180a58e4e1c63ab1",
+      "observed": "2027-01-02",
+      "warnings": [],
+      "returned": 31,
+      "total": 32
+    }
+  },
+  "prior_studies": {
+    "through": "20270102-u53b",
+    "snapshot": "d4d2c0150533e2288a85a3804ffd504183dc4aedbaca18135af74ac5fa5587a9",
+    "matches": {}
+  }
+}

@@ -1,0 +1,574 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u56a",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u54-pra-2": {
+      "query": "((\"Prazosin\"[nm]) AND (Antipyrine[mh] OR Theophylline[mh] OR Midazolam[mh] OR Digoxin[mh] OR Warfarin[mh] OR Dextromethorphan[mh] OR Caffeine[mh] OR Metoclopramide[mh] OR Diazepam[mh] OR Phenytoin[mh] OR Propranolol[mh] OR Probenecid[mh] OR Phenobarbital[mh] OR Cimetidine[mh] OR Rifampin[mh] OR Methotrexate[mh] OR Cyclosporine[mh] OR Lidocaine[mh] OR Acetaminophen[mh] OR Antacids[mh] OR Methadone[mh]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])) AND (1986:1990[dp])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "2892346",
+        "3942672",
+        "3345614",
+        "3080882",
+        "2713217",
+        "2913770",
+        "2913779",
+        "3520086",
+        "2913775",
+        "3031718",
+        "3560617",
+        "2262892",
+        "2245422",
+        "2887519",
+        "2316649",
+        "3443139",
+        "2965770",
+        "2118705",
+        "2563311",
+        "3520265",
+        "3031716",
+        "2164161",
+        "2551395",
+        "3316599",
+        "2617659",
+        "3107546",
+        "2687423",
+        "3031717",
+        "3511693",
+        "2949585",
+        "2675400",
+        "2827944",
+        "2202853",
+        "3302040",
+        "3371837",
+        "2547482",
+        "3560631",
+        "2626354",
+        "2643865",
+        "3427970",
+        "2536869",
+        "3136765",
+        "2849097",
+        "2148192",
+        "3253928",
+        "3588366",
+        "2360263"
+      ],
+      "total": 47,
+      "warnings": []
+    },
+    "u54-pra": {
+      "query": "(\"Prazosin\"[nm]) AND (Antipyrine[mh] OR Theophylline[mh] OR Midazolam[mh] OR Digoxin[mh] OR Warfarin[mh] OR Dextromethorphan[mh] OR Caffeine[mh] OR Metoclopramide[mh] OR Diazepam[mh] OR Phenytoin[mh] OR Propranolol[mh] OR Probenecid[mh] OR Phenobarbital[mh] OR Cimetidine[mh] OR Rifampin[mh] OR Methotrexate[mh] OR Cyclosporine[mh] OR Lidocaine[mh] OR Acetaminophen[mh] OR Antacids[mh] OR Methadone[mh]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "8435889",
+        "2892346",
+        "6142645",
+        "8500246",
+        "6147208",
+        "3942672",
+        "9038218",
+        "3345614",
+        "2987484",
+        "3080882",
+        "7902993",
+        "9649466",
+        "1663164",
+        "2713217",
+        "16050864",
+        "6702864",
+        "2913770",
+        "6151199",
+        "6307216",
+        "6364760",
+        "7557093",
+        "18234154",
+        "2913779",
+        "1282075",
+        "11959086",
+        "41550",
+        "3966370",
+        "21402712",
+        "6360815",
+        "3520086",
+        "7615018",
+        "11233083",
+        "2913775",
+        "6695764",
+        "1671008",
+        "10078564",
+        "3031718",
+        "11821714",
+        "3560617",
+        "26136480",
+        "19806783",
+        "6115731",
+        "6177963",
+        "3923176",
+        "6102839",
+        "9116922",
+        "6320622",
+        "2262892",
+        "2245422",
+        "6702866",
+        "2887519",
+        "20333678",
+        "10999497",
+        "39705590",
+        "32371329",
+        "17347325",
+        "2316649",
+        "31232864",
+        "3443139",
+        "15850595",
+        "32133594",
+        "6840172",
+        "2965770",
+        "6721962",
+        "6378464",
+        "6124209",
+        "2118705",
+        "2563311",
+        "6141922",
+        "3520265",
+        "7397054",
+        "3031716",
+        "17576303",
+        "7094503",
+        "6141834",
+        "25561369",
+        "1428267",
+        "6137925",
+        "2164161",
+        "2551395",
+        "40669291",
+        "3316599",
+        "1336972",
+        "7066169",
+        "12193485",
+        "10472778",
+        "7713120",
+        "2410671",
+        "2867620",
+        "4021272",
+        "453775",
+        "6695766",
+        "368538",
+        "6367445",
+        "6100732",
+        "2617659",
+        "3107546",
+        "7618053",
+        "2687423",
+        "6104226"
+      ],
+      "total": 216,
+      "warnings": []
+    },
+    "u54-pra-3": {
+      "query": "((\"Prazosin\"[nm]) AND (Antipyrine[mh] OR Theophylline[mh] OR Midazolam[mh] OR Digoxin[mh] OR Warfarin[mh] OR Dextromethorphan[mh] OR Caffeine[mh] OR Metoclopramide[mh] OR Diazepam[mh] OR Phenytoin[mh] OR Propranolol[mh] OR Probenecid[mh] OR Phenobarbital[mh] OR Cimetidine[mh] OR Rifampin[mh] OR Methotrexate[mh] OR Cyclosporine[mh] OR Lidocaine[mh] OR Acetaminophen[mh] OR Antacids[mh] OR Methadone[mh]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])) AND (1991:1999[dp])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "8435889",
+        "8500246",
+        "9038218",
+        "7902993",
+        "9649466",
+        "1663164",
+        "7557093",
+        "1282075",
+        "7615018",
+        "1671008",
+        "10078564",
+        "9116922",
+        "1336972",
+        "1428267",
+        "10472778",
+        "7713120",
+        "7618053",
+        "1792613",
+        "1655353",
+        "1792612",
+        "1425889",
+        "8044531",
+        "9380680",
+        "8136619",
+        "8765149",
+        "9730954",
+        "8885893",
+        "8145439",
+        "7783654",
+        "7843777",
+        "9099430",
+        "9431876",
+        "9040456",
+        "1679435",
+        "1441326",
+        "9650000",
+        "1767316"
+      ],
+      "total": 37,
+      "warnings": []
+    },
+    "u54-tra": {
+      "query": "(\"Trazodone\"[nm]) AND (Antipyrine[mh] OR Theophylline[mh] OR Midazolam[mh] OR Digoxin[mh] OR Warfarin[mh] OR Dextromethorphan[mh] OR Caffeine[mh] OR Metoclopramide[mh] OR Diazepam[mh] OR Phenytoin[mh] OR Propranolol[mh] OR Probenecid[mh] OR Phenobarbital[mh] OR Cimetidine[mh] OR Rifampin[mh] OR Methotrexate[mh] OR Cyclosporine[mh] OR Lidocaine[mh] OR Acetaminophen[mh] OR Antacids[mh] OR Methadone[mh]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "37926037",
+        "2741669",
+        "26945835",
+        "19351801",
+        "23450804",
+        "10812288",
+        "17923275",
+        "35930218",
+        "10860134",
+        "8215814",
+        "17225163",
+        "28667541",
+        "31743428",
+        "16050439",
+        "21798674",
+        "17071547",
+        "924703",
+        "3712292",
+        "7219734",
+        "399320",
+        "2860641",
+        "3145473",
+        "28953513",
+        "17767644",
+        "18671926",
+        "7782491",
+        "776498",
+        "6718667",
+        "7047257",
+        "340314",
+        "7181639",
+        "822990",
+        "377453",
+        "3944071",
+        "3779574"
+      ],
+      "total": 35,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3031717": {
+      "pmid": "3031717",
+      "title": "Effects of receptor blockers (methysergide, propranolol, phentolamine, yohimbine and prazosin) on desimipramine-induced pituitary hormone stimulation in humans--II. Prolactin.",
+      "year": "1986",
+      "doi": "10.1016/0306-4530(86)90007-7",
+      "abstract_sha256": "d538f90666a87e6d0fd8ec6939296bad2bab32f99ac22d031a2432360b2c1efa"
+    },
+    "1671008": {
+      "pmid": "1671008",
+      "title": "Determination of alpha-adrenergic blocking potency.",
+      "year": "1991",
+      "doi": "10.1038/clpt.1991.12",
+      "abstract_sha256": "a5c824fa561d2b7e9a9b97344a75d11da99295b4659af7ac2d15c7c663377c2d"
+    },
+    "21798674": {
+      "pmid": "21798674",
+      "title": "Trazodone for sleep disturbance during methadone maintenance: a double-blind, placebo-controlled trial.",
+      "year": "2012",
+      "doi": "10.1016/j.drugalcdep.2011.06.026",
+      "abstract_sha256": "fe5c786f63ca9ed4b3b8259a6f8fb26f97b98aad5e21a2c38d4149e80b1a88e4",
+      "pmcid": "PMC3214692"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "methysergide",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031717",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin secretion after intravenous DMI",
+          "direction": "decreased",
+          "observation": "泌乳素反應較低（p＜0.01）。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 12.0,
+            "alone_n": 12.0,
+            "combination_n": 12.0,
+            "prl_p_lt": 0.01
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031717",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin secretion after intravenous DMI",
+          "direction": "increased",
+          "observation": "相較單用 DMI 50 mg，泌乳素反應較高（p＜0.01）。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 15.0,
+            "n": 18.0,
+            "dmi_alone_mg": 50.0,
+            "prl_p_lt": 0.01
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phentolamine",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031717",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin secretion after intravenous DMI",
+          "direction": "no_significant_change",
+          "observation": "泌乳素反應差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 60.0,
+            "n": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "yohimbine",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031717",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin secretion after intravenous DMI",
+          "direction": "no_significant_change",
+          "observation": "泌乳素反應差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 10.0,
+            "n": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prazosin",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031717",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin secretion after intravenous DMI",
+          "direction": "no_significant_change",
+          "observation": "泌乳素反應差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 1.0,
+            "n": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prazosin",
+        "phenylephrine"
+      ],
+      "searches": [
+        "u54-pra",
+        "u54-pra-3"
+      ],
+      "findings": [
+        {
+          "pmid": "1671008",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "phenylephrine pressor dose ratio for prazosin blockade",
+          "direction": "reported",
+          "observation": "以升壓反應估算 prazosin 阻斷效力，自主神經阻斷前後的劑量比為 5.2 及 5.0（p＝0.465）。",
+          "pathways": [],
+          "measurements": {
+            "dose_ratio_before_blockade": 5.2,
+            "dose_ratio_after_blockade": 5.0,
+            "between_backgrounds_p": 0.465
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trazodone",
+        "methadone"
+      ],
+      "searches": [
+        "u54-tra"
+      ],
+      "findings": [
+        {
+          "pmid": "21798674",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "mean Pittsburgh Sleep Quality Index during six months of maintenance therapy",
+          "direction": "reported",
+          "observation": "六個月追蹤平均 PSQI 的治療效果未達顯著（p＝0.10）。一個月有 121 人完成睡眠多項生理檢查。21 項睡眠比較中一項達未校正的 p＜0.05。",
+          "pathways": [],
+          "measurements": {
+            "enrolled_n": 137.0,
+            "psg_month_one_n": 121.0,
+            "psqi_p": 0.1,
+            "followup_months": 6.0,
+            "comparisons": 21.0,
+            "nominally_significant": 1.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "methysergide",
+        "desipramine"
+      ],
+      "pmid": "3031717",
+      "endpoint": "prolactin secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "d538f90666a87e6d0fd8ec6939296bad2bab32f99ac22d031a2432360b2c1efa",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用口服 methysergide 12 mg 比較。兩組各 12 人，為不同受試者。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。"
+    },
+    {
+      "pair": [
+        "propranolol",
+        "desipramine"
+      ],
+      "pmid": "3031717",
+      "endpoint": "prolactin secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "d538f90666a87e6d0fd8ec6939296bad2bab32f99ac22d031a2432360b2c1efa",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用靜脈 propranolol 15 mg 比較。共 18 人。不完全區集設計。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。"
+    },
+    {
+      "pair": [
+        "phentolamine",
+        "desipramine"
+      ],
+      "pmid": "3031717",
+      "endpoint": "prolactin secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "d538f90666a87e6d0fd8ec6939296bad2bab32f99ac22d031a2432360b2c1efa",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用靜脈 phentolamine 60 mg 比較。共 12 人。同一受試者比較。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。"
+    },
+    {
+      "pair": [
+        "yohimbine",
+        "desipramine"
+      ],
+      "pmid": "3031717",
+      "endpoint": "prolactin secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "d538f90666a87e6d0fd8ec6939296bad2bab32f99ac22d031a2432360b2c1efa",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用靜脈 yohimbine 10 mg 比較。共 6 人。同一受試者比較。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。"
+    },
+    {
+      "pair": [
+        "prazosin",
+        "desipramine"
+      ],
+      "pmid": "3031717",
+      "endpoint": "prolactin secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "d538f90666a87e6d0fd8ec6939296bad2bab32f99ac22d031a2432360b2c1efa",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用口服 prazosin 1 mg 比較。共 12 人。同一受試者比較。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。未確認 prazosin 鹽型。"
+    },
+    {
+      "pair": [
+        "prazosin",
+        "phenylephrine"
+      ],
+      "pmid": "1671008",
+      "endpoint": "phenylephrine pressor dose ratio for prazosin blockade",
+      "locator": "abstract",
+      "source_sha256": "a5c824fa561d2b7e9a9b97344a75d11da99295b4659af7ac2d15c7c663377c2d",
+      "index_drug": "phenylephrine",
+      "measured_entity": "physiologic_response",
+      "population": "人體靜脈 phenylephrine 劑量與血壓反應試驗，設對照、propranolol 加 atropine、prazosin 及三者合用條件。",
+      "limits": "p 值比較兩種背景，不能解讀成 prazosin 無阻斷作用，亦不能拆開兩種背景藥或推定鹽型。摘要未列人數。"
+    },
+    {
+      "pair": [
+        "trazodone",
+        "methadone"
+      ],
+      "pmid": "21798674",
+      "endpoint": "mean Pittsburgh Sleep Quality Index during six months of maintenance therapy",
+      "locator": "abstract",
+      "source_sha256": "fe5c786f63ca9ed4b3b8259a6f8fb26f97b98aad5e21a2c38d4149e80b1a88e4",
+      "index_drug": "methadone",
+      "measured_entity": "physiologic_response",
+      "population": "美國八個中心 137 人接受 methadone 維持治療至少一個月，睡眠品質指數 PSQI 至少六分，隨機雙盲加用 trazodone 或安慰劑。",
+      "limits": "僅評估維持治療下的加用結果，無 trazodone 單用組，不能推定雙藥機轉、無風險或鹽型。"
+    }
+  ]
+}

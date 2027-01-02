@@ -195,6 +195,12 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "3031717": "泌乳素與生長激素是不同終點，兩篇受試者可能重疊。不可合計樣本或推定臨床療效。",
+    "3031716": "健康男性靜脈激發試驗，不能外推至長期口服治療，也不能由未達顯著推定等效。",
+    "1671008": "p＝0.465 比較自主神經阻斷前後的劑量比，不能用來否定 prazosin 的阻斷作用。",
+    "21798674": "methadone 維持治療下的睡眠試驗，無 trazodone 單用組，未核實鹽型。不能推斷無交互作用。",
+    "705227": "加藥順序相反的研究不可合併。體液容積為加用 prazosin 前後比較，未隔離雙藥效應。",
+    "3560617": "42 人是全研究人數，接受加用 propranolol 的分母不明。",
     "10584978": "清除率是 antipyrine 的結果，不能當成 levomethadone 濃度。徵象無分組人數，不適用於台灣代表品 AC49339321 乳膏。",
     "2016843": "四例只有第三例涉及 fucidic acid（PubMed 標引 Fusidic Acid）。不可合計暴露、推算發生率或調量。",
     "38763761": "配對後急性腎損傷 OR 的 95% CI 為 0.503–9.043，不能排除風險或分拆複方。",

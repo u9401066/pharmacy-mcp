@@ -1,0 +1,142 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u56-dmi": "df357d367d4e556acdfd800e80e407614dda636ba18b6cf64179639958166c19",
+    "u56-pra": "4890c042886ea837d21dfbad01fa09ea9ace4362473e6f45c8c45900ee3cf8ff",
+    "u56-traz": "885132f9f628c19d73383970f8066b1a487953f557936d6c66e981a5c2044a83",
+    "u56-levo": "596780716b8b3cfe5d834269fbd5f528b5c69d6cdec6f00704568ae23de05014",
+    "u56-str": "5dc7e075dff8a7267e07eadafeccca4ebf26fb64189a6c1cd91e5b1149e7afc2",
+    "u56-neuror": "c4b6549911ebede9c7b63099719eae6acd1c98d914f02505932c0d236f270c61"
+  },
+  "excluded": {
+    "u56-tr2": {
+      "id": "u56-tr2",
+      "q": "(trazodone[tiab] OR trazodon[tiab] OR trittico[tiab]) AND (methadone maintenance[tiab] OR methadone substitution[tiab] OR methadone treatment[tiab] OR levomethadone[tiab] OR methadone plasma levels[tiab] OR methadone kinetics[tiab] OR trazodone pharmacokinetics[tiab] OR methadone withdrawal[tiab] OR methadone dose[tiab] OR methadone maintained[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "incomplete_page",
+      "sha256": "c7beb3fad1984bdac86aca85813cbd1415d996fbb2a40883d4a50e8e1b9d28c6",
+      "observed": "2027-01-02",
+      "warnings": [],
+      "returned": 55,
+      "total": 56
+    },
+    "u56-st": {
+      "id": "u56-st",
+      "q": "(stanozolol[tiab] OR winstrol[tiab] OR stanazolol[tiab] OR stromba[tiab] OR stanozol[tiab] OR stanazolone[tiab] OR stanozolole[tiab]) AND (aggregation[tiab] OR phenformin[tiab] OR adhesiveness[tiab] OR adherence[tiab] OR theophylline[tiab] OR platelet function[tiab] OR platelet response[tiab] OR epinephrine[tiab] OR adrenaline[tiab] OR ADP[tiab] OR dipyridamole[tiab] OR ristocetin[tiab] OR thrombin[tiab] OR adenosine diphosphate[tiab] OR acetylsalicylic acid[tiab] OR aspirin[tiab] OR salicylate[tiab] OR arachidonic acid[tiab] OR fibrinolytic response[tiab] OR venous occlusion[tiab] OR vasopressin[tiab] OR desmopressin[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "3fad64974c5e14dc44ca3bf403d394f8a389b1d702c46484c6a60bca29e6911a",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'stanazolone'; that clause matched nothing.",
+        "PubMed did not find term 'stanozolole'; that clause matched nothing."
+      ],
+      "returned": 26,
+      "total": 26,
+      "replacement": "u56-str"
+    },
+    "u56-neuro": {
+      "id": "u56-neuro",
+      "q": "(trazodone[tiab] OR noscapine[tiab] OR dantrolene[tiab] OR chlorambucil[tiab] OR levocetirizine[tiab] OR risdiplam[tiab] OR permethrin[tiab] OR stanozolol[tiab] OR fusidic acid[tiab]) AND (desimipramine[tiab] OR desipramine[tiab] OR DMI-induced[tiab] OR growth hormone stimulation[tiab] OR prolactin stimulation[tiab] OR prolactin response[tiab] OR growth hormone response[tiab] OR neuroendocrine response[tiab] OR prolactin challenge[tiab] OR clonidine test[tiab] OR response to clonidine[tiab] OR neuroendocrine challenge[tiab] OR hormone challenge[tiab] OR hormone stimulation test[tiab] OR clonidine challenge[tiab] OR m-CPP challenge[tiab] OR cortisol response[tiab]) NOT review[pt] AND humans[mh]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "203ff16afa06fe9d9269ead7f728694e44fb99327e05e2c8c695d08fc1056cd6",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed ignored 'to' (stopword)."
+      ],
+      "returned": 35,
+      "total": 35,
+      "replacement": "u56-neuror"
+    }
+  },
+  "prior_studies": {
+    "through": "20270102-u53b",
+    "snapshot": "d4d2c0150533e2288a85a3804ffd504183dc4aedbaca18135af74ac5fa5587a9",
+    "matches": {
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor and subjective responses after oral challenge",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u56-traz": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "34778037": {
+        "abstract_sha256": "a7779cfcd4243eb45d60dab4a414a79d39713ec8cbf21ebe66da9313a9ed26c9",
+        "arms": [
+          {
+            "pair": [
+              "recombinant human thrombopoietin",
+              "stanozolol"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "platelet response at one and two months during supportive care for lower-risk myelodysplastic syndrome",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u56-str": {
+            "abstract_sha256": "a7779cfcd4243eb45d60dab4a414a79d39713ec8cbf21ebe66da9313a9ed26c9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3406237": {
+        "abstract_sha256": "7e190e33d240389b22a31a557fab54a153537ce59c121234e99190329f42adb8",
+        "arms": [
+          {
+            "pair": [
+              "l-tryptophan",
+              "trazodone"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "prolactin response to intravenous L-tryptophan before and during trazodone",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u56-neuror": {
+            "abstract_sha256": "7e190e33d240389b22a31a557fab54a153537ce59c121234e99190329f42adb8",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

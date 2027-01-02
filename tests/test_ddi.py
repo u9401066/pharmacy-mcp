@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u53b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u56b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1481 and result["counts"] == {
+    assert result["pairs"] == 1488 and result["counts"] == {
         "endpoint": 11,
         "signal": 110,
     }
@@ -7987,3 +7987,72 @@ async def test_u53_distinguish_measured_probe_enantiomer_and_combination():
         ("sodium bicarbonate", "levomethadone"),
     ):
         assert not lookup(q, partner=p)["claims"]
+
+
+@pytest.mark.asyncio
+async def test_u56_separate_endocrine_endpoints_and_treatment_backgrounds():
+    h = PharmacyHarness()
+    pmids = set()
+    for drug, partner, pid, warning in [
+        *(
+            (name, "desipramine", "3031717", "不同終點")
+            for name in (
+                "prazosin",
+                "propranolol",
+                "phentolamine",
+                "yohimbine",
+                "methysergide",
+            )
+        ),
+        ("prazosin", "phenylephrine", "1671008", "自主神經阻斷前後"),
+        ("trazodone", "methadone", "21798674", "未核實鹽型"),
+        ("propranolol", "prazosin", "705227", "加藥順序相反"),
+    ]:
+        for q, p in [(drug, partner), (partner, drug)]:
+            reply = await h.query(q, intent="interaction", context={"partner": p})
+            assert reply.status == "partial" and any(
+                warning in w for w in reply.warnings
+            )
+            data = reply.data["provider_results"]["ddi-evidence"]
+            (claim,) = data["claims"]
+            studies = {s["pmid"]: s for s in claim["studies"]}
+            s = studies[pid]
+            pmids.add(pid)
+            assert not s["study_condition"]["clinical_transfer"]
+            m = s["measurements"]
+            if partner == "desipramine":
+                gh = studies["3031716"]
+                pmids.add(gh["pmid"])
+                assert (
+                    "growth hormone" in gh["endpoint"] and "prolactin" in s["endpoint"]
+                )
+                if drug == "propranolol":
+                    assert (
+                        gh["measurements"]["dmi_25_p_lt"] == 0.05
+                        and "dmi_50_p_lt" not in gh["measurements"]
+                    )
+                if drug in {"phentolamine", "yohimbine"}:
+                    assert (
+                        gh["direction"] == "decreased"
+                        and s["direction"] == "no_significant_change"
+                    )
+            elif pid == "1671008":
+                assert m["between_backgrounds_p"] == 0.465
+            elif pid == "21798674":
+                assert (
+                    s["design"] == "randomized_add_on"
+                    and m["enrolled_n"] == 137
+                    and m["psg_month_one_n"] == 121
+                )
+            else:
+                pmids.add("3560617")
+                assert m["n"] == 15 and studies["3560617"]["measurements"] == {
+                    "study_n": 42
+                }
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    assert sorted(pmids) == json.loads((d / "u56-arms.json").read_bytes())["extract"]
+    for name, partner in [
+        ("trazodone hydrochloride", "methadone"),
+        ("prazosin hydrochloride", "desipramine"),
+    ]:
+        assert not lookup(name, partner=partner)["claims"]

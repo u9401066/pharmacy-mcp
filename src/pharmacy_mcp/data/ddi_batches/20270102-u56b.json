@@ -1,0 +1,528 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u56b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u54-pra": {
+      "query": "(\"Prazosin\"[nm]) AND (Antipyrine[mh] OR Theophylline[mh] OR Midazolam[mh] OR Digoxin[mh] OR Warfarin[mh] OR Dextromethorphan[mh] OR Caffeine[mh] OR Metoclopramide[mh] OR Diazepam[mh] OR Phenytoin[mh] OR Propranolol[mh] OR Probenecid[mh] OR Phenobarbital[mh] OR Cimetidine[mh] OR Rifampin[mh] OR Methotrexate[mh] OR Cyclosporine[mh] OR Lidocaine[mh] OR Acetaminophen[mh] OR Antacids[mh] OR Methadone[mh]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "8435889",
+        "2892346",
+        "6142645",
+        "8500246",
+        "6147208",
+        "3942672",
+        "9038218",
+        "3345614",
+        "2987484",
+        "3080882",
+        "7902993",
+        "9649466",
+        "1663164",
+        "2713217",
+        "16050864",
+        "6702864",
+        "2913770",
+        "6151199",
+        "6307216",
+        "6364760",
+        "7557093",
+        "18234154",
+        "2913779",
+        "1282075",
+        "11959086",
+        "41550",
+        "3966370",
+        "21402712",
+        "6360815",
+        "3520086",
+        "7615018",
+        "11233083",
+        "2913775",
+        "6695764",
+        "1671008",
+        "10078564",
+        "3031718",
+        "11821714",
+        "3560617",
+        "26136480",
+        "19806783",
+        "6115731",
+        "6177963",
+        "3923176",
+        "6102839",
+        "9116922",
+        "6320622",
+        "2262892",
+        "2245422",
+        "6702866",
+        "2887519",
+        "20333678",
+        "10999497",
+        "39705590",
+        "32371329",
+        "17347325",
+        "2316649",
+        "31232864",
+        "3443139",
+        "15850595",
+        "32133594",
+        "6840172",
+        "2965770",
+        "6721962",
+        "6378464",
+        "6124209",
+        "2118705",
+        "2563311",
+        "6141922",
+        "3520265",
+        "7397054",
+        "3031716",
+        "17576303",
+        "7094503",
+        "6141834",
+        "25561369",
+        "1428267",
+        "6137925",
+        "2164161",
+        "2551395",
+        "40669291",
+        "3316599",
+        "1336972",
+        "7066169",
+        "12193485",
+        "10472778",
+        "7713120",
+        "2410671",
+        "2867620",
+        "4021272",
+        "453775",
+        "6695766",
+        "368538",
+        "6367445",
+        "6100732",
+        "2617659",
+        "3107546",
+        "7618053",
+        "2687423",
+        "6104226"
+      ],
+      "total": 216,
+      "warnings": []
+    },
+    "u54-pra-2": {
+      "query": "((\"Prazosin\"[nm]) AND (Antipyrine[mh] OR Theophylline[mh] OR Midazolam[mh] OR Digoxin[mh] OR Warfarin[mh] OR Dextromethorphan[mh] OR Caffeine[mh] OR Metoclopramide[mh] OR Diazepam[mh] OR Phenytoin[mh] OR Propranolol[mh] OR Probenecid[mh] OR Phenobarbital[mh] OR Cimetidine[mh] OR Rifampin[mh] OR Methotrexate[mh] OR Cyclosporine[mh] OR Lidocaine[mh] OR Acetaminophen[mh] OR Antacids[mh] OR Methadone[mh]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])) AND (1986:1990[dp])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "2892346",
+        "3942672",
+        "3345614",
+        "3080882",
+        "2713217",
+        "2913770",
+        "2913779",
+        "3520086",
+        "2913775",
+        "3031718",
+        "3560617",
+        "2262892",
+        "2245422",
+        "2887519",
+        "2316649",
+        "3443139",
+        "2965770",
+        "2118705",
+        "2563311",
+        "3520265",
+        "3031716",
+        "2164161",
+        "2551395",
+        "3316599",
+        "2617659",
+        "3107546",
+        "2687423",
+        "3031717",
+        "3511693",
+        "2949585",
+        "2675400",
+        "2827944",
+        "2202853",
+        "3302040",
+        "3371837",
+        "2547482",
+        "3560631",
+        "2626354",
+        "2643865",
+        "3427970",
+        "2536869",
+        "3136765",
+        "2849097",
+        "2148192",
+        "3253928",
+        "3588366",
+        "2360263"
+      ],
+      "total": 47,
+      "warnings": []
+    },
+    "u54-pra-0": {
+      "query": "((\"Prazosin\"[nm]) AND (Antipyrine[mh] OR Theophylline[mh] OR Midazolam[mh] OR Digoxin[mh] OR Warfarin[mh] OR Dextromethorphan[mh] OR Caffeine[mh] OR Metoclopramide[mh] OR Diazepam[mh] OR Phenytoin[mh] OR Propranolol[mh] OR Probenecid[mh] OR Phenobarbital[mh] OR Cimetidine[mh] OR Rifampin[mh] OR Methotrexate[mh] OR Cyclosporine[mh] OR Lidocaine[mh] OR Acetaminophen[mh] OR Antacids[mh] OR Methadone[mh]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])) AND (1800:1981[dp])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "41550",
+        "6115731",
+        "6102839",
+        "6124209",
+        "7397054",
+        "453775",
+        "368538",
+        "6104226",
+        "94637",
+        "705227",
+        "7213407",
+        "6104255",
+        "6274578",
+        "7359264",
+        "7285023",
+        "6459206",
+        "586220",
+        "549783",
+        "6949460",
+        "590023",
+        "420060",
+        "6103981",
+        "7468405",
+        "7292748",
+        "437820",
+        "331040",
+        "447083",
+        "16723",
+        "64803",
+        "920574",
+        "862383",
+        "7285024",
+        "6992337",
+        "685996",
+        "799569",
+        "738011",
+        "6992338",
+        "601283",
+        "42515",
+        "7449331",
+        "551803",
+        "7378215",
+        "7285032",
+        "94638",
+        "479380"
+      ],
+      "total": 45,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3031716": {
+      "pmid": "3031716",
+      "title": "Effect of receptor blockers (methysergide, propranolol, phentolamine, yohimbine and prazosin) on desimipramine-induced pituitary hormone stimulation in humans--I. Growth hormone.",
+      "year": "1986",
+      "doi": "10.1016/0306-4530(86)90006-5",
+      "abstract_sha256": "0a0202a115c5125ce78d8c0af6f6161907b2846046d39cc066fa8656062ca85c"
+    },
+    "705227": {
+      "pmid": "705227",
+      "title": "Changes in plasma volume and extracellular fluid volume after addition of prazosin to propranolol treatment in patients with hypertension.",
+      "year": "1978",
+      "doi": "10.1080/00365517809108446",
+      "abstract_sha256": "308c39a530ee00eb223a73c471d22d6e05421df27686acc6d2dc37405c42c7ff"
+    },
+    "3560617": {
+      "pmid": "3560617",
+      "title": "[Long-term use of prazosin alone and combined with propranolol in patients with essential hypertension].",
+      "year": "1986",
+      "doi": null,
+      "abstract_sha256": "4cd8e9e1662c201a8f505e8afaa132ea83b4a19d58e6157fb9a633049a669374"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "methysergide",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra",
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031716",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "growth hormone secretion after intravenous DMI",
+          "direction": "no_significant_change",
+          "observation": "生長激素反應差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 12.0,
+            "alone_n": 12.0,
+            "combination_n": 12.0,
+            "pretreatment_days": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "propranolol",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra",
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031716",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "growth hormone secretion after intravenous DMI",
+          "direction": "reported",
+          "observation": "摘要報告 DMI 25 mg（p＜0.05）及 50 mg 刺激分泌增加，未逐一列出相對各單用期的效量。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 15.0,
+            "n": 18.0,
+            "dmi_low_mg": 25.0,
+            "dmi_high_mg": 50.0,
+            "dmi_25_p_lt": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "phentolamine",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra",
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031716",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "growth hormone secretion after intravenous DMI",
+          "direction": "decreased",
+          "observation": "相較同一組單用 DMI，生長激素反應較低（p＜0.01）。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 60.0,
+            "n": 12.0,
+            "gh_p_lt": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "yohimbine",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra",
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031716",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "growth hormone secretion after intravenous DMI",
+          "direction": "decreased",
+          "observation": "相較單用 DMI，生長激素反應較低（p＜0.05）。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 10.0,
+            "n": 6.0,
+            "gh_p_lt": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "prazosin",
+        "desipramine"
+      ],
+      "searches": [
+        "u54-pra",
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3031716",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "growth hormone secretion after intravenous DMI",
+          "direction": "reported",
+          "observation": "作者描述生長激素反應與單用 DMI 相近。",
+          "pathways": [],
+          "measurements": {
+            "blocker_mg": 1.0,
+            "n": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "propranolol",
+        "prazosin"
+      ],
+      "searches": [
+        "u54-pra",
+        "u54-pra-0",
+        "u54-pra-2"
+      ],
+      "findings": [
+        {
+          "pmid": "705227",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "plasma and extracellular fluid volume after adding prazosin",
+          "direction": "reported",
+          "observation": "血漿及細胞外液容積平均增加 8% 及 5%。仰臥收縮壓和舒張壓平均下降 11 與 4 mmHg。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "months": 3.0,
+            "propranolol_mean_mg_day": 333.0,
+            "prazosin_mean_mg_day": 9.0,
+            "plasma_volume_rise_pct": 8.0,
+            "extracellular_volume_rise_pct": 5.0,
+            "supine_sbp_fall_mmhg": 11.0,
+            "supine_dbp_fall_mmhg": 4.0
+          }
+        },
+        {
+          "pmid": "3560617",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "sympathetic stimulation symptoms after adding propranolol",
+          "direction": "reported",
+          "observation": "作者描述加藥後交感刺激表現消退，降壓反應增強。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 42.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "methysergide",
+        "desipramine"
+      ],
+      "pmid": "3031716",
+      "endpoint": "growth hormone secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "0a0202a115c5125ce78d8c0af6f6161907b2846046d39cc066fa8656062ca85c",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用口服 methysergide 12 mg 比較。兩組各 12 人，為不同受試者。合用組先處理三天。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。"
+    },
+    {
+      "pair": [
+        "propranolol",
+        "desipramine"
+      ],
+      "pmid": "3031716",
+      "endpoint": "growth hormone secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "0a0202a115c5125ce78d8c0af6f6161907b2846046d39cc066fa8656062ca85c",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用靜脈 propranolol 15 mg 比較。共 18 人。不完全區集設計。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。不能將 25 mg 的 p 值套至 50 mg。"
+    },
+    {
+      "pair": [
+        "phentolamine",
+        "desipramine"
+      ],
+      "pmid": "3031716",
+      "endpoint": "growth hormone secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "0a0202a115c5125ce78d8c0af6f6161907b2846046d39cc066fa8656062ca85c",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用靜脈 phentolamine 60 mg 比較。共 12 人。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。"
+    },
+    {
+      "pair": [
+        "yohimbine",
+        "desipramine"
+      ],
+      "pmid": "3031716",
+      "endpoint": "growth hormone secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "0a0202a115c5125ce78d8c0af6f6161907b2846046d39cc066fa8656062ca85c",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用靜脈 yohimbine 10 mg 比較。共 6 人。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。"
+    },
+    {
+      "pair": [
+        "prazosin",
+        "desipramine"
+      ],
+      "pmid": "3031716",
+      "endpoint": "growth hormone secretion after intravenous DMI",
+      "locator": "abstract",
+      "source_sha256": "0a0202a115c5125ce78d8c0af6f6161907b2846046d39cc066fa8656062ca85c",
+      "index_drug": "desipramine",
+      "measured_entity": "physiologic_response",
+      "population": "健康男性，靜脈 desimipramine（DMI，索引為 desipramine）單用與合用口服 prazosin 1 mg 比較。共 12 人。",
+      "limits": "急性激發試驗，受體機轉為假說。兩篇的受試者是否重疊未核實，不能合計樣本、推斷等效、療效或用藥安全。未確認 prazosin 鹽型。"
+    },
+    {
+      "pair": [
+        "propranolol",
+        "prazosin"
+      ],
+      "pmid": "705227",
+      "endpoint": "plasma and extracellular fluid volume after adding prazosin",
+      "locator": "abstract",
+      "source_sha256": "308c39a530ee00eb223a73c471d22d6e05421df27686acc6d2dc37405c42c7ff",
+      "index_drug": "prazosin",
+      "measured_entity": "physiologic_response",
+      "population": "15 人單用 propranolol 平均每日 333 mg 血壓控制不足，加用 prazosin 平均每日 9 mg 三個月。",
+      "limits": "加藥前後比較，無同期兩單藥對照。體液擴張對降壓反應的影響為假說，不可推定因果。"
+    },
+    {
+      "pair": [
+        "propranolol",
+        "prazosin"
+      ],
+      "pmid": "3560617",
+      "endpoint": "sympathetic stimulation symptoms after adding propranolol",
+      "locator": "abstract",
+      "source_sha256": "4cd8e9e1662c201a8f505e8afaa132ea83b4a19d58e6157fb9a633049a669374",
+      "index_drug": "prazosin",
+      "measured_entity": "physiologic_response",
+      "population": "42 名原發性高血壓患者接受 prazosin 長期治療，反應不足者才加用 propranolol。",
+      "limits": "42 人為全研究人數，加藥人數和效量不明。未隨機隔離加藥效果，順序與容積研究相反，不得合併推估。"
+    }
+  ]
+}

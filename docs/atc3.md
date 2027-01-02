@@ -5902,3 +5902,31 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_index_recovery.py "$d"/u54-{roles,r
 d=docs/architecture/atc3
 uv run python scripts/atc3_index_arms.py "$d/u54-roles.json" "$d/u56-notes.json" "$d/u54-receipts.json" "$d/u54-preflight.json" .cache/atc3
 ```
+
+## u56b
+
+查 `{"intent":"interaction","query":"phentolamine","context":{"partner":"desipramine"}}`。交換兩藥，仍以靜脈 desimipramine（索引名 desipramine）刺激後的分泌為終點。健康男性的[泌乳素研究](https://pubmed.ncbi.nlm.nih.gov/3031717/)與[生長激素研究](https://pubmed.ncbi.nlm.nih.gov/3031716/)可能共用受試者。合併用藥與 DMI 單用的結果分列如下。
+
+| 拮抗劑 | 泌乳素 | 生長激素 |
+| --- | --- | --- |
+| phentolamine | 未達顯著 | 降低，p＜0.01 |
+| yohimbine | 未達顯著 | 降低，p＜0.05 |
+| methysergide | 降低，p＜0.01 | 未達顯著，前處理三天，兩組各 12 人 |
+| propranolol | 高於單用 DMI 50 mg，p＜0.01 | 報告刺激增加，25 mg 的 p＜0.05 不外推到 50 mg |
+| prazosin | 未達顯著 | 作者描述相近 |
+
+受體機轉是研究假說。各激素差異不能當作同一終點的矛盾，未達顯著也不能證明等效。
+
+- [1671008](https://pubmed.ncbi.nlm.nih.gov/1671008/) 的 p＝0.465 比較自主神經阻斷前後 prazosin 對 phenylephrine 升壓反應的劑量比 5.2 和 5.0。未分離兩種背景藥。
+- [705227](https://pubmed.ncbi.nlm.nih.gov/705227/) 加 prazosin 三個月後，15 人血漿與細胞外液容積平均增加 8% 及 5%。[3560617](https://pubmed.ncbi.nlm.nih.gov/3560617/) 先用 prazosin，反應不佳才加 propranolol，42 人是研究總數。
+- [21798674](https://pmc.ncbi.nlm.nih.gov/articles/PMC3214692/) 的 methadone 維持治療下加 trazodone 試驗納入 137 人，一個月 121 人完成睡眠多項生理檢查。六個月平均 PSQI 比較 p＝0.10。缺 trazodone 單用組，未證實鹽型，不能判定沒有交互作用。
+
+[原收件](architecture/atc3/u56-intake.json)保留兩條警告及一頁缺錄。2027 年 1 月 2 日經 PubMed Search MCP 0.12.0 [按出版年回查](architecture/atc3/u57-intake.json)。第一段 24/24，第二段明細 31/32，摘要書目模式取得 32 筆。差集只有 [29262060](https://pubmed.ncbi.nlm.nih.gov/29262060/)。[明細重播](architecture/atc3/u57-gap.json)另查排除該 PMID 的第二段與全年份，逐欄相同。該篇保留書目，不能據此推斷研究設計。原頁均維持不完整。需本機保留的明細與書目回應。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+uv run python scripts/atc3_page_gap.py "$d/u56-intake.json" u56-tr2 "$d/u57-intake.json" "$d/u57-receipts.json" u57-tra u57-trb u57-barticle u57-fullarticle "$c/u57metadata.json" "$c"
+```
+
+[新增七對](architecture/audits/ddi-20270102-u56b.json)，共 1,488 對、[1,433 篇有收件](architecture/atc3/u56b-status.json)。[110 組訊號及 11 項終點](architecture/audits/ddi-20270102-actions-u56b.json)仍未解。[四批合併](architecture/atc3/sweep-114-u56b.json)累計 4,084 次檢索、76,411 筆命中、46,381 個 PMID，保留 229 個版本差異。[閱讀清單](architecture/atc3/reading-changes-u56b.json)新增 21 個方向。[固定分母](architecture/atc3/progress-114-u56b.json)至少三位從凍結基線 10/459 到 320/459（69.72%），本批未變。至少一位 344 席，三位且仿單欄位相符 204 席。距 414 差 94 席。[逐席下一步](architecture/atc3/triage-114-u56b.json)保留缺一、二、三位各 13、11、115 席。
