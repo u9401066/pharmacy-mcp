@@ -5761,3 +5761,17 @@ python scripts/atc3_trial_windows.py "$d/u46-receipts.json" "$d/u46-splits.json"
 - [8722937](https://pubmed.ncbi.nlm.nih.gov/8722937/) 比較四種口服藥，受試者分屬四組。不能由此產生六對交互作用。
 - [2506371](https://pubmed.ncbi.nlm.nih.gov/2506371/) 手術病人 60 人先隨機分為 stanozolol 或對照，再隨機分三種營養療程。單純胺基酸輸注組氮平衡改善，混合輸注組未見相同結果。未核實配方或交互作用檢定。[16837304](https://pubmed.ncbi.nlm.nih.gov/16837304/) 的 42 人營養比較及 [16829432](https://pubmed.ncbi.nlm.nih.gov/16829432/) 的 36 人禁食研究不可補成原試驗。
 - [29798120](https://pubmed.ncbi.nlm.nih.gov/29798120/) 的題名與方法分別寫 cetirizine 和 levocetirizine，待查原文及製劑。4906766、15446162、6061929、9507294 只有題名線索。維持 320/459，不從題名推定效果。
+
+## u47
+
+[來源存取紀錄](architecture/atc3/u47-access.json)保留 PubMed Search MCP 0.12.0 對 Europe PMC、Crossref、OpenAlex 及 Semantic Scholar 的查找。u46 新收件中 52 筆缺摘要，Europe PMC 仍無摘要。其中一筆有 PMC 編號，XML 僅含書目，改從[期刊公開正文](https://haematologica.org/article/view/9357)核實。第 7、9 段比較來自兩個試驗的 136 人與 98 人。HR 0.184（95% CI 0.111–0.306）不能解讀成 chlorambucil 與 obinutuzumab 的交互作用。
+
+- Crossref 比對 3905324、804674、4580210、14158494 四個候選 DOI。出版年、卷頁吻合。最後一篇的副標文字不同。3905324 的 Crossref 摘要有背景描述，未取得兩藥原始比較。出版社分別回應 429、403、403、402。
+- 八篇的引用查詢回傳 16 條 Europe PMC 線索，去除既有 2506371 後有 [15 個新 PMID](architecture/atc3/u47-receipts.json)。[預檢](architecture/atc3/u47-preflight.json)提示 16437447，但該綜述摘要未釐清 noscapine 配方對照。OpenAlex 與 Semantic Scholar 部分請求失敗。限流及空清單均不能排除其他引用。
+- [35628700](https://pmc.ncbi.nlm.nih.gov/articles/PMC9147304/) 第 73 筆書目確實指向 [29798120](https://pubmed.ncbi.nlm.nih.gov/29798120/)，正文第 28 段卻在談另一情境下的 IgA，不能解決鼻炎研究題名與方法的成分差異。中文出版頁要求驗證，待查授權原文。
+
+重播時使用相同的本機 JATS 原檔。下列指令回傳書目序號、正文段落位置與雜湊。若 DOI 或 PMID 不符、找不到唯一書目 ID 就停止。缺正文指標時保留待定位狀態。此批沒有新增達標夥伴。
+
+```bash
+python scripts/atc3_citation_context.py .cache/atc3/review/PMC9147304.xml 35628700 PMC9147304 29798120 10.13201/j.issn.1001-1781.2017.21.007
+```

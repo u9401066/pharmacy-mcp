@@ -1,0 +1,225 @@
+{
+  "scope": "preflight_only",
+  "experiment_context": {
+    "credit": false,
+    "clinical_transfer": false,
+    "groups": {
+      "check_species": [
+        "10569356"
+      ]
+    },
+    "fertility_mentions": {}
+  },
+  "species_hints": {
+    "10456254": {
+      "mentions": {},
+      "animal_index": true,
+      "human_index": true,
+      "credit": false
+    },
+    "10569356": {
+      "mentions": {
+        "title": [
+          127,
+          133
+        ],
+        "abstract": [
+          362,
+          368
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "22231829": {
+      "mentions": {},
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "6284446": {
+      "mentions": {},
+      "animal_index": true,
+      "human_index": true,
+      "credit": false
+    }
+  },
+  "arm_hints": {},
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u45b",
+  "inputs": {
+    "sweep-114-u45b.json": "03dbf9df447de801db9035144a0b6e61fe256128b706bcbdaec8d3c723ee1107",
+    "u45b-status.json": "4b201c19f4552da58602fd5faa127c9b12aa7d09f3f2d0058f502f2d2b9d1f3e",
+    "u47-receipts.json": "ecb30c399ede1ba8379f03f4213515976195f051140889d21cd6ada25318a8de"
+  },
+  "current_sha256": {
+    "u47-cited": "fad7a849cdf17d8f2c3063ae9f3c69bb7dd37489b75944e6717ee6411c7f322a"
+  },
+  "counts": {
+    "new_searches": 1,
+    "historical_searches": 3938,
+    "historical_pages_read": 0,
+    "pmids": 15,
+    "repeated": 0
+  },
+  "actions": {
+    "check_species": 1,
+    "inspect_control_and_endpoint": 1,
+    "read_other": 12,
+    "retrieve_abstract": 1
+  },
+  "records": {
+    "10456254": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "06ef16f52ceca363cf1ef5956a88ed76e8606693150a9a0366c4c49823c27bb7"
+    },
+    "10569356": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f6c48d529636fa9b80a1d1cd09b7b3d59f61bb5e7fc1288fe8ad3c523af4744a"
+    },
+    "11079282": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c4180318999d515705e1eb9ee6f457fb0cfb07a6d30ec991bbb727d77ebc4111"
+    },
+    "11606512": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "584bc3b763f15de8661901eeb87f33932ec9ca48d261ff6a34ea8ded0bf14fc7"
+    },
+    "14527336": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8883ff1f580b71b2a4cad12123ea46c81d1f5f2e8f83ad88ff5fe4bb7af98457"
+    },
+    "16048658": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "395bcb1d2f0c43cf3df68f50af83ab7704720f894e33a0fb508aa47f52e76c0a"
+    },
+    "16437447": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5d523d2141d3bf70accddfa87b77fc8d1cef672b12d4860524b0df0034f8307"
+    },
+    "2080178": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "22231829": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d703b48393a1e80a3d98331ebdb72008963deea7c505bf1b92aa999d82c8f69c"
+    },
+    "3149908": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6b293d4b8b3b7eb1c3a94b1d86ed0acfa54305d882544c456fde0df2c355d618"
+    },
+    "35628700": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "153c53a07decc9c188e9d428670d66a3504ca8f529f17d94e1a81e3f54047826"
+    },
+    "39384419": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "069e89365c17d870c61e20f04953954dd2677dc466195e3c3ef23bd905f146a8"
+    },
+    "6284446": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0532f6786cb9c98a89b5a357015e2d9b7fb94bc358e4371046bb0484404d559e"
+    },
+    "7486340": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2ef32c122d429f9cdc78e05e349082ae1b0440e243f826cd675e500645fdb71a"
+    },
+    "8078449": {
+      "current": [
+        "u47-cited"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c61a3147a25846706fad7e21cd50391c03aaa781a6800eab5ff0898e251bb1b2"
+    }
+  }
+}

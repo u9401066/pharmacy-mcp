@@ -1,0 +1,481 @@
+{
+  "scope": "access_and_context_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0",
+  "through": "20270102-u45b",
+  "inputs": {
+    "u46-preflight.json": "62174e5b10844e95bb89acccaea04dae5fc372b4994e91f8f458fa5c5affc853",
+    "u46-notes.json": "669d73f9e9c1ca3d33d112b8c8cc56fb857a93868d3a7f506e371a6aa7e7eb1b",
+    "u47-receipts.json": "ecb30c399ede1ba8379f03f4213515976195f051140889d21cd6ada25318a8de",
+    "u47-preflight.json": "9684e3c8d78cc1fbeb10173f767330344d7fdc10aff057415b2d4113dce205e6",
+    "sweep-114-u45b.json": "03dbf9df447de801db9035144a0b6e61fe256128b706bcbdaec8d3c723ee1107"
+  },
+  "europe_pmc": {
+    "file": "u47ep.json",
+    "sha256": "4ade288ca5dbca0a91ed17cf70978b378e26a0ba22bba66965157a0df17b7616",
+    "missing": [
+      "48704",
+      "342654",
+      "343514",
+      "372941",
+      "688257",
+      "765492",
+      "782482",
+      "804674",
+      "821715",
+      "1107103",
+      "1694468",
+      "1955234",
+      "2179695",
+      "2261122",
+      "3148126",
+      "3528785",
+      "3905324",
+      "4135663",
+      "4445080",
+      "4564128",
+      "4578848",
+      "4580210",
+      "4878092",
+      "4890442",
+      "4895429",
+      "4906766",
+      "4920746",
+      "4933014",
+      "5382534",
+      "6061929",
+      "6463950",
+      "7032925",
+      "7037702",
+      "7996972",
+      "8555671",
+      "9507294",
+      "9646136",
+      "10456443",
+      "11203059",
+      "12928869",
+      "12928874",
+      "12928875",
+      "12928876",
+      "14102406",
+      "14158494",
+      "14180974",
+      "14273203",
+      "15446162",
+      "21806638",
+      "22489613",
+      "22936013",
+      "31413095"
+    ],
+    "additional": [
+      "2506371",
+      "16837304",
+      "16829432",
+      "29798120"
+    ],
+    "query": "SRC:MED AND (EXT_ID:48704 OR EXT_ID:342654 OR EXT_ID:343514 OR EXT_ID:372941 OR EXT_ID:688257 OR EXT_ID:765492 OR EXT_ID:782482 OR EXT_ID:804674 OR EXT_ID:821715 OR EXT_ID:1107103 OR EXT_ID:1694468 OR EXT_ID:1955234 OR EXT_ID:2179695 OR EXT_ID:2261122 OR EXT_ID:3148126 OR EXT_ID:3528785 OR EXT_ID:3905324 OR EXT_ID:4135663 OR EXT_ID:4445080 OR EXT_ID:4564128 OR EXT_ID:4578848 OR EXT_ID:4580210 OR EXT_ID:4878092 OR EXT_ID:4890442 OR EXT_ID:4895429 OR EXT_ID:4906766 OR EXT_ID:4920746 OR EXT_ID:4933014 OR EXT_ID:5382534 OR EXT_ID:6061929 OR EXT_ID:6463950 OR EXT_ID:7032925 OR EXT_ID:7037702 OR EXT_ID:7996972 OR EXT_ID:8555671 OR EXT_ID:9507294 OR EXT_ID:9646136 OR EXT_ID:10456443 OR EXT_ID:11203059 OR EXT_ID:12928869 OR EXT_ID:12928874 OR EXT_ID:12928875 OR EXT_ID:12928876 OR EXT_ID:14102406 OR EXT_ID:14158494 OR EXT_ID:14180974 OR EXT_ID:14273203 OR EXT_ID:15446162 OR EXT_ID:21806638 OR EXT_ID:22489613 OR EXT_ID:22936013 OR EXT_ID:31413095 OR EXT_ID:2506371 OR EXT_ID:16837304 OR EXT_ID:16829432 OR EXT_ID:29798120)",
+    "result_type": "core",
+    "limit": 100
+  },
+  "references": {
+    "scope": "incoming_citations_only",
+    "credit": false,
+    "clinical_transfer": false,
+    "sources": {
+      "15446162": {
+        "file": "u47epcite-15446162.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "citing_pmids": []
+      },
+      "16829432": {
+        "file": "u47epcite-16829432.json",
+        "sha256": "ee423706c683c0737ad797e44451a07614204abd66ee949e44123b5c66a56931",
+        "citing_pmids": [
+          "2080178",
+          "2506371",
+          "3149908"
+        ]
+      },
+      "16837304": {
+        "file": "u47epcite-16837304.json",
+        "sha256": "804013002dedb0fdf708d8839d60fa517e3407eb464195ae5c325c4c37374d76",
+        "citing_pmids": [
+          "39384419"
+        ]
+      },
+      "2506371": {
+        "file": "u47epcite-2506371.json",
+        "sha256": "dc9774cb3996e73a17900fcd062b179fbf98ed72768418f5fcd26a27a0168e20",
+        "citing_pmids": [
+          "22231829",
+          "16048658",
+          "14527336",
+          "11606512",
+          "11079282",
+          "10569356",
+          "10456254",
+          "7486340",
+          "8078449"
+        ]
+      },
+      "29798120": {
+        "file": "u47epcite-29798120.json",
+        "sha256": "4c96c421d119f70938b347d3a04f18f27dfde04811d1a733ac68ace30d69c236",
+        "citing_pmids": [
+          "35628700"
+        ]
+      },
+      "4906766": {
+        "file": "u47epcite-4906766.json",
+        "sha256": "d2111f102e402282635ed4c55ff54d0db83f547b10b9a21aeb81098b9fb6026a",
+        "citing_pmids": [
+          "16437447"
+        ]
+      },
+      "6061929": {
+        "file": "u47epcite-6061929.json",
+        "sha256": "2740f649deee120c54706778569364f831b5e3dc962c83afcb481b40289a0d0e",
+        "citing_pmids": [
+          "6284446"
+        ]
+      },
+      "9507294": {
+        "file": "u47epcite-9507294.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "citing_pmids": []
+      }
+    },
+    "cites": {
+      "10456254": [
+        "2506371"
+      ],
+      "10569356": [
+        "2506371"
+      ],
+      "11079282": [
+        "2506371"
+      ],
+      "11606512": [
+        "2506371"
+      ],
+      "14527336": [
+        "2506371"
+      ],
+      "16048658": [
+        "2506371"
+      ],
+      "16437447": [
+        "4906766"
+      ],
+      "2080178": [
+        "16829432"
+      ],
+      "22231829": [
+        "2506371"
+      ],
+      "2506371": [
+        "16829432"
+      ],
+      "3149908": [
+        "16829432"
+      ],
+      "35628700": [
+        "29798120"
+      ],
+      "39384419": [
+        "16837304"
+      ],
+      "6284446": [
+        "6061929"
+      ],
+      "7486340": [
+        "2506371"
+      ],
+      "8078449": [
+        "2506371"
+      ]
+    },
+    "archived": [
+      "2506371"
+    ],
+    "collect": [
+      "2080178",
+      "3149908",
+      "6284446",
+      "7486340",
+      "8078449",
+      "10456254",
+      "10569356",
+      "11079282",
+      "11606512",
+      "14527336",
+      "16048658",
+      "16437447",
+      "22231829",
+      "35628700",
+      "39384419"
+    ]
+  },
+  "context": {
+    "scope": "citation_context_only",
+    "credit": false,
+    "clinical_transfer": false,
+    "source": "35628700",
+    "pmc": "PMC9147304",
+    "target": "29798120",
+    "doi": "10.13201/j.issn.1001-1781.2017.21.007",
+    "ordinal": 73,
+    "id": "B73-jof-08-00444",
+    "xml_sha256": "00c1b6ff7fb66a0ebf3e028fbc548e7ff89fc460e9e27af5049664086e1a6b24",
+    "locations": [
+      {
+        "paragraph": 28,
+        "links": [
+          [
+            "B70-jof-08-00444"
+          ],
+          [
+            "B71-jof-08-00444"
+          ],
+          [
+            "B72-jof-08-00444"
+          ],
+          [
+            "B73-jof-08-00444"
+          ],
+          [
+            "B74-jof-08-00444"
+          ],
+          [
+            "B75-jof-08-00444"
+          ],
+          [
+            "B8-jof-08-00444"
+          ]
+        ],
+        "sha256": "64b4c284a307ddeedc2c79029c1e4398859a5e1279d8c05b29a0121f1872ed0d"
+      }
+    ],
+    "next": "inspect_citation_context"
+  },
+  "openalex": {
+    "15446162": {
+      "file": "u47oa-15446162.json",
+      "sha256": "046e8f7f8265cbd750f128d3de2560dfbdf52d8c2d6d978c6b926f73e5b324b3",
+      "id": "https://openalex.org/W2415690894",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": false
+    },
+    "16829432": {
+      "file": "u47oa-16829432.json",
+      "sha256": "a184ca4d115bbf04d25b0d30c764c84c3db1ed204aec903b2acfdf3eea0bbf56",
+      "id": "https://openalex.org/W2009489854",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": false
+    },
+    "16837304": {
+      "file": "u47oa-16837304.json",
+      "sha256": "15243c59dbfbdd099cf69bc7df9ff13196344c824f15019c5f8a510cc1c6714e",
+      "id": "https://openalex.org/W1977180581",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": false
+    },
+    "2506371": {
+      "file": "u47oa-2506371.json",
+      "sha256": "ed034cadc81a38117f65bb18dda6c24d2bf2210bdaa9c4d535a326ac852e7224",
+      "id": "https://openalex.org/W1981833429",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": true
+    },
+    "29798120": {
+      "file": "u47oa-29798120.json",
+      "sha256": "88a78f42608c0d1e57c04eab19239ce1fa2bd5dc4f1b2bea35a4f3ed098b3aaf",
+      "id": "https://openalex.org/W2981489917",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": true
+    },
+    "4906766": {
+      "file": "u47oa-4906766.json",
+      "sha256": "7db033c3135581ed25470e8bd48863ad06b01af12111a95bc433c84fb97747dc",
+      "id": "https://openalex.org/W2394854574",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": false
+    },
+    "6061929": {
+      "file": "u47oa-6061929.json",
+      "sha256": "9816d550feb34e8bd983e9ca11524320d14d3b5a529bfb6f956222cafeebfc82",
+      "id": "https://openalex.org/W2397822882",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": false
+    },
+    "9507294": {
+      "file": "u47oa-9507294.json",
+      "sha256": "dabfa8f20304c2a3020ad6b11f4a70a195fe8a26303835188fadbca0355d4aca",
+      "id": "https://openalex.org/W2472217200",
+      "oa_status": "closed",
+      "has_pdf": false,
+      "has_abstract": false
+    }
+  },
+  "citation_attempts": {
+    "u47cite-15446162": {
+      "file": "u47cite-15446162.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "returned",
+      "ids": []
+    },
+    "u47cite-4906766": {
+      "file": "u47cite-4906766.json",
+      "sha256": "27ff9dc91d46e44f53b74db48258ecb5c27a3ad4e51ea4c0417be696366e6501",
+      "status": "returned",
+      "ids": [
+        "16437447"
+      ]
+    },
+    "u47cite-6061929": {
+      "file": "u47cite-6061929.json",
+      "sha256": "d07cab096a6c8b1f1171459817b8b308f83c5f0169f9b7b84efc692daf48ead7",
+      "status": "RetryableOperationError",
+      "ids": []
+    },
+    "u47ss-15446162": {
+      "file": "u47ss-15446162.json",
+      "sha256": "2630e92662e0a3510a161eef2d135c5dabd1ef9f21b21e096e529701c7d71ba0",
+      "status": "APIRequestError",
+      "ids": []
+    },
+    "u47ss-4906766": {
+      "file": "u47ss-4906766.json",
+      "sha256": "d07cab096a6c8b1f1171459817b8b308f83c5f0169f9b7b84efc692daf48ead7",
+      "status": "RetryableOperationError",
+      "ids": []
+    }
+  },
+  "limits": "OpenAlex 引用查詢與 Semantic Scholar 書目查詢遇到限流或請求失敗後停止，未執行的查詢沒有結果。Europe PMC 傳回的引用只供查找，空清單不能排除其他引用。",
+  "doi_candidates": {
+    "3905324": {
+      "file": "u47cr-3905324.json",
+      "sha256": "75c4e625850383de358c02fcc5236836632b38877c75d245d4e3528aa1478abd",
+      "doi": "10.1136/dtb.23.23.91",
+      "year": 1985,
+      "volume": "23",
+      "pubmed_pages": "91-2",
+      "crossref_pages": "91-92",
+      "abstract_sha256": "d07910fc8dd129f1ed445cf4a6913075ede61a145b4cfbc64375b82c22ecdd1b",
+      "publisher_status": 429,
+      "http_receipt": {
+        "file": "u47recovery-3905324.html",
+        "sha256": "e395ad55dd18b1bf23944d00b156714accfae4ec834df208053575542dfae602"
+      },
+      "basis": "Crossref 有摘要，描述靜脈潰瘍與 stanozolol 的背景，未列兩藥比較。",
+      "next_step": "追公開典藏、作者版或授權原文，核對題頁、分組和終點。"
+    },
+    "804674": {
+      "file": "u47cr-804674.json",
+      "sha256": "7e1d4157d87fcfebb3ddecb54a95a76d6dab92a065333472d99e88c169ec9a70",
+      "doi": "10.1093/milmed/140.1.26",
+      "year": 1975,
+      "volume": "140",
+      "pubmed_pages": "26-9",
+      "crossref_pages": "26-29",
+      "abstract_sha256": null,
+      "publisher_status": 403,
+      "http_receipt": {
+        "file": "u47recovery-804674.html",
+        "sha256": "5423a40467f76a080674b98a88d021af2eafbd99c0c3630da4ff8ff5e48b6c4b"
+      },
+      "basis": "dantrolene sodium 痙攣療效研究，未取到原文分組資料。",
+      "next_step": "追公開典藏、作者版或授權原文，核對題頁、分組和終點。"
+    },
+    "4580210": {
+      "file": "u47cr-4580210.json",
+      "sha256": "66b5d7c3cb73f91a0b7d919f2524dc723653b5cf638f679ef3d73fb57c722a32",
+      "doi": "10.1111/j.1742-1241.1973.tb08982.x",
+      "year": 1973,
+      "volume": "27",
+      "pubmed_pages": "92-4",
+      "crossref_pages": "92-94",
+      "abstract_sha256": null,
+      "publisher_status": 403,
+      "http_receipt": {
+        "file": "u47recovery-4580210.html",
+        "sha256": "8537ca450aa3708ec78b2a4a92bb2708a629c55e5a6b7d6459ba3e1562a8faec"
+      },
+      "basis": "fusidic acid 乾癬試驗，未確認有共同用藥與對照。",
+      "next_step": "追公開典藏、作者版或授權原文，核對題頁、分組和終點。"
+    },
+    "14158494": {
+      "file": "u47cr-14158494.json",
+      "sha256": "ad7c3d6b7f906ac9826f14fdc153faf8ccaf3fcaf77de098e33061b249dfffe9",
+      "doi": "10.1097/00000441-196405000-00009",
+      "year": 1964,
+      "volume": "247",
+      "pubmed_pages": "585-600",
+      "crossref_pages": "585-600",
+      "abstract_sha256": null,
+      "publisher_status": 402,
+      "http_receipt": {
+        "file": "u47recovery-14158494.html",
+        "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664"
+      },
+      "basis": "題名副標在 PubMed 為 INITATION、OR，Crossref 為 INITIATION、OF。年份、卷頁相符，保留字詞差異。",
+      "next_step": "追公開典藏、作者版或授權原文，核對題頁、分組和終點。"
+    }
+  },
+  "reviews": {
+    "29798120": {
+      "basis": "35628700 參考文獻 73 的 PMID、DOI 與鼻炎研究相符，但正文第 28 段的引文涉及其他情境下的 IgA，不能說明該鼻炎試驗使用 cetirizine 或 levocetirizine。",
+      "access": "DOI 到 CNKI，遇驗證頁停止。",
+      "next_step": "取得授權的中文方法段與製劑資料，保留題名和方法差異。"
+    },
+    "31413095": {
+      "xml": {
+        "file": "review/PMC7109731.xml",
+        "sha256": "bafabb5a0c9ded077f59e0c89c895c3c53076b78997cd79e9fc3ca5dcd8855ec"
+      },
+      "publisher": {
+        "file": "u47page-31413095.html",
+        "sha256": "46168cacd2ab908a67d9cf6ec730ecb9c9e9ca892466e17a18e2582beeda31f6"
+      },
+      "url": "https://haematologica.org/article/view/9357",
+      "doi": "10.3324/haematol.2019.223743",
+      "access": "PMC XML 僅有書目，PDF 未取得，eScholarship 429。期刊公開 HTML 已核對。",
+      "basis": "第 4、5、7、9 段與圖 1A，RESONATE-2 的 136 人單用 ibrutinib 對 iLLUMINATE 的 98 人 chlorambucil 加 obinutuzumab，追蹤中位 48.8 與 31.3 月。無惡化存活 HR 0.184，95% CI 0.111–0.306。跨試驗比較，缺各成分單藥對照。",
+      "next_step": "回各試驗核對分派、分析集與追蹤期，不把比值轉為兩藥交互作用。"
+    },
+    "16437447": {
+      "xml": {
+        "file": "review/PMC6999802.xml",
+        "sha256": "44d51bc06a543e657dfc9ddec00c66d3dd5d0fdb96cdf75fdc974c00e2afdc86"
+      },
+      "access": "XML 僅有書目。",
+      "basis": "Cochrane 兒童氣喘維持療法綜述。OpenAlex 和 Europe PMC 都列為 4906766 的引用，摘要未核實 noscapine。",
+      "next_step": "查納入及排除研究附表與 4906766 全文。"
+    },
+    "6061929": {
+      "basis": "6284446 為綜述，未取得 6061929 的獨立對照與分母。",
+      "next_step": "查 Annals of Allergy 25 卷 11 期 649–653 頁的原始研究。"
+    },
+    "2506371": {
+      "basis": "9 個引用線索的摘要未補到本研究的胺基酸製劑。期刊頁面回應 403。",
+      "next_step": "追期刊公開典藏或授權的原始營養配方表。"
+    },
+    "15446162": {
+      "basis": "Europe PMC 與 OpenAlex 都回傳空的引用清單，摘要仍缺。",
+      "next_step": "查 Clinical Medicine 71 卷 853–861 頁。"
+    },
+    "9507294": {
+      "basis": "Europe PMC 無新引用，題名中的比較對象為安慰劑，兩成分未分開。",
+      "next_step": "查 La Tunisie médicale 74 卷 3 期 129–134 頁。"
+    }
+  }
+}
