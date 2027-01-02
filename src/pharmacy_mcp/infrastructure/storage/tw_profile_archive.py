@@ -10,8 +10,8 @@ from importlib.resources import files
 from pathlib import Path
 
 ARCHIVE = "pharmacy_evidence.v5.xz"
-EVIDENCE_VERSION = "2027.1.2.36"
-EVIDENCE_SHA256 = "e86af23fd7d5c8fc8f115fbc20cfae8c266f53580e9b9a3c0d0feec5e6e508e8"
+EVIDENCE_VERSION = "2027.1.2.37"
+EVIDENCE_SHA256 = "86750ad25ea9f9f9445d6ce93a48e6b8a759990253253837c4be394abe3bee47"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
@@ -39,7 +39,7 @@ NAME = re.compile(
     "|".join(map(re.escape, CATALOGS))
     + "|"
     + DDI_PATTERN
-    + r"|ddi_(?:aciphex|scope|posted|overlap_20270102|jstage_20270102|registry|case_reports|comparisons|evidence|pk_tables|statin_table_20261215|regulatory(?:_[0-9]{8})?|regulatory_20270101_wakix|roles)\.json|"
+    + r"|ddi_(?:aciphex|scope|posted|publisher_20270102|overlap_20270102|jstage_20270102|registry|case_reports|comparisons|evidence|pk_tables|statin_table_20261215|regulatory(?:_[0-9]{8})?|regulatory_20270101_wakix|roles)\.json|"
     + r"tw_profile_(?:formulations|mechanisms|repeats)_[0-9]{8}[a-z]{0,2}\.json"
 )
 

@@ -6525,3 +6525,29 @@ uv run --frozen python scripts/atc3_publisher.py .cache/atc3 docs/architecture/a
 ```
 
 Bromelain 仍缺原始數據。OpenAIRE 的 308156、4623701 只確認書目，7434888 在這輪未匹配，728330 的 Wiley 原刊回 403。下次查館藏時需確認四環素組的劑量、比較分母、痰液與血中濃度的採樣時點。
+
+## u95
+
+[Alapati 等，2001 年，783–787 頁](https://doi.org/10.2165/00044011-200121110-00006)的原刊摘要有 12 名健康男性。比較空腹口服 tinidazole 500 mg 與先給 rifampicin 600 mg 每日一次、共五日後再給 tinidazole。這是非盲的同人前後研究。收案人數不能替代各終點實際配對人數。
+
+| tinidazole 終點 | 預處理前 | 預處理後 | 以摘要兩值計算的變化 |
+|---|---:|---:|---:|
+| AUC 0–48 h | 254.77 | 208.07 | −18.3% |
+| AUC 0–∞ | 299.86 | 231.54 | −22.8% |
+| 半衰期 h | 16.98 | 13.93 | −18.0% |
+| 清除率 ml/h/kg | 27.62 | 35.82 | +29.7% |
+
+摘要概述清除率增加 29%，AUC 印作 mg/h/L，均保留原文數值，待核原表、量綱與離散量定義。Cmax、Tmax 和表觀分布容積未達顯著差異。CYP、P-gp 機制是作者假說。沒有等效、臨床安全性或調整用藥的結論。此處無須四庫模擬，算術差異無法代替缺少的原始統計。
+
+```python
+await PharmacyHarness().query("tinidazole", intent="interaction", context={"partner":"rifampin"})
+await PharmacyHarness().query("10.2165/00044011-200121110-00006", sources=["ddi-evidence"], context={"system":"doi"})
+```
+
+回應為 partial。查看 ddi-evidence 的 journal_studies，反查仍以 affected 標示 tinidazole。publisher_sha256 對應[結構化收錄](../src/pharmacy_mcp/data/ddi_publisher_20270102.json)，來源版本使用 u94 的摘要雜湊，無虛構 PMID。norfloxacin（29552066）仍隔離。
+
+```sh
+uv run --frozen python scripts/atc3_journal_delta.py docs/architecture/atc3/progress-114-u84b.json --publisher
+```
+
+[固定分母差異](architecture/atc3/u95-delta.json)由 u89 的 347 席至少一位增為 348/459。P01A-2 從零增為一位，J04A-3 已有三位以上。差一、二、三位的席次各為 13、14、111。達三位維持 321/459，距 414 席還差 93。未變更台灣仿單或產品核對結果。

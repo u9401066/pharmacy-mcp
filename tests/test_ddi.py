@@ -8532,3 +8532,35 @@ def test_overlapping_reports_require_matching_arms_sources_and_no_credit():
             raw = (Path(base) / name).read_bytes()
             assert raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF")
             assert hashlib.sha256(raw).hexdigest() == r["pdf_sha256"]
+
+
+@pytest.mark.asyncio
+async def test_publisher_abstract_preserves_windows_direction_and_stop():
+    raw = read_batch("ddi_publisher_20270102.json")
+    row = json.loads(raw)[0]
+    harness = PharmacyHarness()
+    for q, ctx in [
+        ("tinidazole", {"partner": "rifampin"}),
+        ("rifampin", {"partner": "tinidazole"}),
+        (row["doi"], {"system": "doi"}),
+    ]:
+        result = await harness.query(q, sources=["ddi-evidence"], context=ctx)
+        data = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and data["uncertainty"] == "unresolved"
+        assert data["journal_studies"] == [row] and data["resolution"] == "journal_only"
+        assert not data["research"] and "journal_sha256" not in data
+        assert data["publisher_sha256"] == hashlib.sha256(raw).hexdigest()
+        assert row["abstract_sha256"] in {s.version for s in result.sources}
+    assert row["affected"] == "tinidazole" and row["pretreatment"] == "rifampin"
+    assert row["registered_pmid"] is None and not row["clinical_transfer"]
+    short, long, half, clearance, *rest = row["observations"]
+    assert [
+        round(100 * (v["after_pretreatment"] / v["alone"] - 1), 1)
+        for v in [short, long, half, clearance]
+    ] == [-18.3, -22.8, -18.0, 29.7]
+    assert all(v["direction"] == "no_significant_difference" for v in rest)
+    assert not lookup("tinidazole", partner="norfloxacin").get("publisher_sha256")
+    old = load_graph("20270102-u84b").lookup(
+        "tinidazole", DDIFilters(partner="rifampin"), 1
+    )
+    assert not old.get("journal_studies")

@@ -1,0 +1,346 @@
+{
+  "scope": "ingredient_research_only",
+  "clinical_transfer": false,
+  "inputs": {
+    "progress-114-u84b.json": "a064be0f9e1e38a6618ed1fa90638a8455b7c730a0534df648d70e7d11a097e4",
+    "u87-bindings.json": "556de9478f655cfdfaa9523b9c355d3802e8178debb536383f6c1e5a0c81aad4",
+    "ddi_jstage_20270102.json": "f15680e57732e03a39db1585ae9e03d55bc3fc6593f7e128eaf7c947fd77e5e9",
+    "u94-bindings.json": "d2e8fe3e59ee75c54ffc025a204c8fa60340e6f2e6ca904b9f3feb0351a79243",
+    "ddi_publisher_20270102.json": "efd71e068837bd0d053a08fc8f2582123d1883f048e5f5464c13cecdb29ff1b9"
+  },
+  "through": "20270102-u84b",
+  "denominator": 459,
+  "required": 414,
+  "prior": 320,
+  "combined": 321,
+  "missing_to_target": 93,
+  "changes": {
+    "B06A-2": {
+      "name": "SERRAPEPTASE (=SERRATIOPEPTIDASE)",
+      "prior": {
+        "cefotiam": [
+          "3525882"
+        ],
+        "sulbenicillin": [
+          "853579"
+        ]
+      },
+      "added": {
+        "cefmenoxime": [
+          "10.5631/jibirin.79.1745"
+        ]
+      },
+      "after": 3,
+      "identity": "review"
+    },
+    "J04A-3": {
+      "name": "RIFAMPIN",
+      "prior": {
+        "abrocitinib": [
+          "35226304"
+        ],
+        "alectinib hcl": [
+          "27545757"
+        ],
+        "apixaban": [
+          "26749408"
+        ],
+        "bisoprolol": [
+          "2877885"
+        ],
+        "bosentan": [
+          "17251982"
+        ],
+        "clindamycin": [
+          "33915288",
+          "37302771"
+        ],
+        "clopidogrel": [
+          "20492465"
+        ],
+        "cyclosporine": [
+          "1424418"
+        ],
+        "dienogest": [
+          "22445438"
+        ],
+        "emtricitabine": [
+          "30815689"
+        ],
+        "estradiol valerate": [
+          "22445438"
+        ],
+        "ethambutol": [
+          "14700343"
+        ],
+        "glimepiride": [
+          "11136298"
+        ],
+        "imatinib mesylate": [
+          "14605865"
+        ],
+        "isoniazid": [
+          "7447424"
+        ],
+        "levothyroxine": [
+          "23647409"
+        ],
+        "lorazepam": [
+          "15961980"
+        ],
+        "losartan": [
+          "9542475"
+        ],
+        "macitentan": [
+          "22189899"
+        ],
+        "midazolam": [
+          "16580903"
+        ],
+        "morphine": [
+          "9272811"
+        ],
+        "nifedipine": [
+          "8894514"
+        ],
+        "olaparib": [
+          "27745744"
+        ],
+        "osimertinib": [
+          "29381826"
+        ],
+        "oxycodone hcl": [
+          "19417618"
+        ],
+        "pitavastatin": [
+          "23831870"
+        ],
+        "praziquantel": [
+          "12426514"
+        ],
+        "prednisolone": [
+          "6403136"
+        ],
+        "simvastatin": [
+          "16580903"
+        ],
+        "tacrolimus": [
+          "9987705"
+        ],
+        "tamoxifen": [
+          "9871429"
+        ],
+        "tenofovir alafenamide": [
+          "30815689"
+        ],
+        "tramadol": [
+          "23242004"
+        ],
+        "triazolam": [
+          "9024169"
+        ],
+        "zolpidem": [
+          "9433391"
+        ]
+      },
+      "added": {
+        "tinidazole": [
+          "10.2165/00044011-200121110-00006"
+        ]
+      },
+      "after": 36,
+      "identity": "review"
+    },
+    "P01A-2": {
+      "name": "TINIDAZOLE",
+      "prior": {},
+      "added": {
+        "rifampin": [
+          "10.2165/00044011-200121110-00006"
+        ]
+      },
+      "after": 1,
+      "identity": "concordant_fields"
+    }
+  },
+  "needs_partners": {
+    "1": [
+      "A14A-1",
+      "B03A-1",
+      "D06A-1",
+      "J01G-3",
+      "L01A-2",
+      "M03A-1",
+      "M03C-1",
+      "M09A-2",
+      "N06A-1",
+      "P03A-1",
+      "R05D-2",
+      "R05D-3",
+      "R06A-2"
+    ],
+    "2": [
+      "A03B-3",
+      "B03A-2",
+      "D01A-2",
+      "G02A-2",
+      "G02C-1",
+      "H01A-1",
+      "J01X-1",
+      "M03A-2",
+      "M05B-1",
+      "N04A-1",
+      "P01A-2",
+      "P03A-2",
+      "R03D-3",
+      "R06A-3"
+    ],
+    "3": [
+      "A01A-3",
+      "A02A-2",
+      "A03A-1",
+      "A03A-2",
+      "A03A-3",
+      "A03B-1",
+      "A05A-2",
+      "A05B-2",
+      "A06A-1",
+      "A07A-1",
+      "A07A-2",
+      "A07A-3",
+      "A07B-1",
+      "A07F-1",
+      "A07F-2",
+      "A07F-3",
+      "A07X-1",
+      "A07X-2",
+      "A11D-2",
+      "A11D-3",
+      "A11H-2",
+      "A12A-1",
+      "A12B-2",
+      "A12B-3",
+      "A14A-2",
+      "A16A-2",
+      "A16A-3",
+      "B02A-2",
+      "B02A-3",
+      "B02B-1",
+      "B02B-2",
+      "B02B-3",
+      "B03B-1",
+      "B03B-3",
+      "B03X-1",
+      "B03X-2",
+      "B03X-3",
+      "B05A-2",
+      "B05A-3",
+      "B06A-1",
+      "B06A-3",
+      "C01C-1",
+      "C02C-2",
+      "C02C-3",
+      "C02D-1",
+      "C04A-2",
+      "C05B-1",
+      "C05C-1",
+      "C05C-2",
+      "C05C-3",
+      "C08C-3",
+      "D01A-1",
+      "D01A-3",
+      "D03A-1",
+      "D03A-2",
+      "D03A-3",
+      "D06B-1",
+      "D07A-3",
+      "D08A-1",
+      "D08A-2",
+      "D11A-1",
+      "G01A-1",
+      "G03X-3",
+      "G04B-3",
+      "H01A-2",
+      "H01B-3",
+      "H01C-2",
+      "H03A-2",
+      "J01B-1",
+      "J01D-3",
+      "J01E-3",
+      "J06A-1",
+      "J06A-2",
+      "J06B-1",
+      "J06B-2",
+      "J06B-3",
+      "L01B-3",
+      "L01C-1",
+      "L01X-2",
+      "L03A-1",
+      "L03A-2",
+      "M02A-2",
+      "M03B-3",
+      "M05B-2",
+      "M09A-1",
+      "M09A-3",
+      "N02C-1",
+      "N05B-3",
+      "N07A-1",
+      "N07X-2",
+      "N07X-3",
+      "P01A-3",
+      "P01B-1",
+      "P03A-3",
+      "R01B-2",
+      "R02A-1",
+      "R02A-2",
+      "R03C-1",
+      "R03C-2",
+      "R03C-3",
+      "R05C-3",
+      "R07A-1",
+      "S01B-1",
+      "S01B-2",
+      "S01G-3",
+      "S01L-2",
+      "S01X-1",
+      "S01X-2",
+      "V03A-2",
+      "V03A-3",
+      "V10X-1"
+    ]
+  },
+  "excluded": {
+    "10.11553/antibiotics1968b.39.761": "clarification",
+    "10.5631/jibirin.66.557": "held",
+    "10.11334/jibi1954.39.4_577": "formulation_only"
+  },
+  "table_check": {
+    "doi": "10.5631/jibirin.66.557",
+    "table": 5,
+    "n_sum_sum_squares": [
+      [
+        5,
+        11.45,
+        38.2225
+      ],
+      [
+        7,
+        45.65,
+        371.0353
+      ]
+    ],
+    "means": [
+      2.29,
+      6.52
+    ],
+    "sample_sd": [
+      1.7322,
+      3.496
+    ],
+    "printed_sd": [
+      0.68,
+      1.02
+    ],
+    "status": "held"
+  }
+}

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add the tinidazole and rifampin comparison](docs/atc3.md#u95) in evidence 2027.1.2.37. Preserve the printed units and endpoint windows, return partial results by either ingredient or DOI, and leave the norfloxacin dispute open.
+
 - [Bind publisher abstracts to Crossref](docs/atc3.md#u94). Retry the tinidazole search and keep four unresolved bromelain leads separate.
 
 - [Reconcile new intake against overlapping pages only](docs/atc3.md#u93). Keep the same graph and frozen cohort. Recover version conflicts across batches and verify the resulting queue against a separate replay.

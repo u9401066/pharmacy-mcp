@@ -15,12 +15,27 @@ class JournalLayer:
         claims: dict[tuple[str, str], list[Record]],
         research: dict[str, Record],
         overlap: bytes | None = None,
+        publisher: bytes | None = None,
     ) -> None:
         self.sha256 = hashlib.sha256(raw).hexdigest()
         self.overlap_sha256 = hashlib.sha256(overlap).hexdigest() if overlap else None
         self.index: dict[tuple[str, str], list[Record]] = defaultdict(list)
         self.clarifications: dict[str, Record] = {}
-        for item in json.loads(raw):
+        self.publisher_sha256 = (
+            hashlib.sha256(publisher).hexdigest() if publisher else None
+        )
+        abstracts = json.loads(publisher) if publisher else []
+        for paper in abstracts:
+            if (
+                paper.get("source_level") != "publisher_abstract"
+                or paper.get("registered_pmid") is not None
+                or paper["status"] not in {"held", "direct"}
+                or not paper.get("abstract_sha256")
+                or "pdf_sha256" in paper
+                or {paper["affected"], paper["pretreatment"]} != set(paper["pair"])
+            ):
+                raise ValueError("Invalid abstract evidence")
+        for item in [*json.loads(raw), *abstracts]:
             doi = item["doi"].casefold()
             pair = set(item["pair"])
             if (

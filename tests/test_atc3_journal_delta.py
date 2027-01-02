@@ -36,3 +36,17 @@ def test_replay_verified_cohort_with_journal_increment():
     assert list(report["changes"]) == ["B06A-2"]
     assert [len(v) for v in report["needs_partners"].values()] == [13, 13, 112]
     assert not report["clinical_transfer"]
+
+
+def test_publisher_increment_does_not_replace_prior_or_release_disputed_pair():
+    report = M["report"](D / "progress-114-u84b.json", publisher=True)
+    assert report == json.loads((D / "u95-delta.json").read_bytes())
+    assert (report["combined"], report["missing_to_target"]) == (321, 93)
+    changes = report["changes"]
+    assert changes["P01A-2"]["added"] == {
+        "rifampin": ["10.2165/00044011-200121110-00006"]
+    }
+    assert changes["J04A-3"]["added"] == {
+        "tinidazole": ["10.2165/00044011-200121110-00006"]
+    }
+    assert [len(v) for v in report["needs_partners"].values()] == [13, 14, 111]

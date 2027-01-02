@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+Query `tinidazole` with `rifampin` for [a 12-person study](docs/atc3.md#u95). Exposure fell after pretreatment. Keep the 48-hour and extrapolated AUC values separate. Across 459 slots, 348 have at least one research partner and 321 have three or more.
+
 [Verify a publisher abstract](docs/atc3.md#u94) against the DOI record and check its fingerprint. The source check does not grade an interaction.
 
 [Append searches on a fixed graph](docs/atc3.md#u93). The new intake adds 1,155 distinct PMIDs. Only 31 of 4,175 earlier article pages intersected the incoming identifiers. Source conflicts remain quarantined.

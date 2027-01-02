@@ -1,0 +1,99 @@
+[
+  {
+    "doi": "10.2165/00044011-200121110-00006",
+    "url": "https://link.springer.com/article/10.2165/00044011-200121110-00006",
+    "source_level": "publisher_abstract",
+    "journal": "Clinical Drug Investigation",
+    "year": 2001,
+    "volume": "21",
+    "pages": "783-787",
+    "authors": [
+      "Alapati",
+      "Chaluvadi",
+      "Krishna"
+    ],
+    "abstract_sha256": "888ba3fa9675b438f580aae38867a830c94a13e490201676be120421874b25a0",
+    "registered_pmid": null,
+    "observed": "2027-01-02",
+    "jurisdiction": "not_specified_in_abstract",
+    "locator": "Abstract, design, methods, results and conclusion",
+    "pair": [
+      "rifampin",
+      "tinidazole"
+    ],
+    "affected": "tinidazole",
+    "pretreatment": "rifampin",
+    "design": "human_pk",
+    "relation": "primary_source",
+    "status": "direct",
+    "clinical_transfer": false,
+    "population": "12 名健康男性，年齡 24 ± 3 歲，非盲、同人前後比較。空腹口服 tinidazole 500 mg，對照為未預處理，另一條件為先用 rifampicin 每日 600 mg 共五天。",
+    "enrolled_n": 12,
+    "endpoint": "血清 tinidazole 非房室藥動參數。數值依序為預處理前、後。",
+    "observations": [
+      {
+        "measure": "auc_0_48h",
+        "unit_as_printed": "mg/h/L",
+        "alone": 254.77,
+        "after_pretreatment": 208.07,
+        "spread": [
+          31.46,
+          25.57
+        ],
+        "p_lt": 0.0001,
+        "direction": "decreased"
+      },
+      {
+        "measure": "auc_0_inf",
+        "unit_as_printed": "mg/h/L",
+        "alone": 299.86,
+        "after_pretreatment": 231.54,
+        "spread": [
+          47.7,
+          36.19
+        ],
+        "p_lt": 0.0001,
+        "direction": "decreased"
+      },
+      {
+        "measure": "elimination_half_life",
+        "unit_as_printed": "h",
+        "alone": 16.98,
+        "after_pretreatment": 13.93,
+        "spread": [
+          2.73,
+          3.45
+        ],
+        "p_lt": 0.0018,
+        "direction": "decreased"
+      },
+      {
+        "measure": "clearance",
+        "unit_as_printed": "ml/h/kg",
+        "alone": 27.62,
+        "after_pretreatment": 35.82,
+        "spread": [
+          3.61,
+          4.95
+        ],
+        "p_lt": 0.0001,
+        "direction": "increased"
+      },
+      {
+        "measure": "cmax",
+        "direction": "no_significant_difference"
+      },
+      {
+        "measure": "tmax",
+        "direction": "no_significant_difference"
+      },
+      {
+        "measure": "apparent_volume_of_distribution",
+        "direction": "no_significant_difference"
+      }
+    ],
+    "mechanism": "作者提出 CYP2C9、CYP3A4 誘導或 P-gp 腸道外排等解釋，未直接量測，不能區分。",
+    "limitations": "摘要的 AUC 單位印為 mg/h/L，量綱待核。未確認 ± 的定義或各終點配對人數。作者概述 AUC 降 23%、清除率升 29%，不可套用至 0–48 小時 AUC。未測臨床療效。",
+    "next_step": "取全文核對表格單位、分母、受試者順序及統計方法，不據摘要調整用量。"
+  }
+]

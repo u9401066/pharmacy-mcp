@@ -65,7 +65,7 @@ def additional(partners, held, rows, drug):
     return {p: sorted(added[p]) for p in sorted(added.keys() - disputed)}
 
 
-def report(progress):
+def report(progress, *, publisher=False):
     bindings = D / "u87-bindings.json"
     inputs = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -79,6 +79,21 @@ def report(progress):
         any(r[k] != v for k, v in sources[r["doi"]].items()) for r in rows
     ):
         raise ValueError("Duplicate or inconsistent source")
+    if publisher:
+        mapping = D / "u94-bindings.json"
+        batch = BATCH.with_name("ddi_publisher_20270102.json")
+        for path in (mapping, batch):
+            inputs[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        extra = json.loads(batch.read_bytes())
+        bound = json.loads(mapping.read_bytes())
+        if (
+            {r["doi"] for r in extra} != bound.keys()
+            or len({r["doi"].casefold() for r in rows + extra})
+            != len(rows) + len(extra)
+            or any(any(r[k] != v for k, v in bound[r["doi"]].items()) for r in extra)
+        ):
+            raise ValueError("Unbound publisher evidence")
+        rows.extend(extra)
     checks = table_check(rows)
     seats = json.loads((D / "progress-114.json").read_bytes())["seats"] | base["seats"]
     if len(seats) != 459 or len({s["name"] for s in seats.values()}) != 436:
@@ -139,6 +154,12 @@ def report(progress):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("progress", type=Path)
+    parser.add_argument("--publisher", action="store_true")
+    args = parser.parse_args()
     print(
-        json.dumps(report(parser.parse_args().progress), indent=2, ensure_ascii=False)
+        json.dumps(
+            report(args.progress, publisher=args.publisher),
+            indent=2,
+            ensure_ascii=False,
+        )
     )
