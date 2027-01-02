@@ -6363,3 +6363,27 @@ uv run python scripts/atc3_registry_links.py "$d/u79-scan.json" "$d/sweep-114-u7
 d=docs/architecture/atc3
 uv run python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u75b.json" "$d/u75b-status.json" "$d/u83all-receipts.json" | diff - "$d/u83all-preflight.json"
 ```
+
+## u84b
+
+2027 年 1 月 2 日。[四組研究](../src/pharmacy_mcp/data/ddi_batches/20270102-u84b.json)在共用介面雙向可查。下列查詢回傳歷史對照、來源及限制。
+
+```json
+{"intent":"interaction","query":"SERRAPEPTASE (=SERRATIOPEPTIDASE)","context":{"partner":"cefotiam"}}
+```
+
+|夥伴與原文|條件、結果與限制|
+|---|---|
+|[cefotiam](https://pubmed.ncbi.nlm.nih.gov/3525882/)|肺癌手術 35 人。單用 17 人、加用鋸齒酵素 18 人。肺組織對血液濃度百分比 29.1 ± 2.5% 與 44.2 ± 6.0%（P<0.05）。摘要未定義離散量，不能推論感染療效。|
+|[sulbenicillin](https://pubmed.ncbi.nlm.nih.gov/853579/)|8 人的滲出液研究，合用六天。僅報告移行增加趨勢，未報量差與顯著性。保留直接藥動研究，方向未確定。|
+|[acetaminophen](https://pubmed.ncbi.nlm.nih.gov/18272344/)|24 人拔牙交叉試驗。共同使用 paracetamol，另加鋸齒酵素或安慰劑。只算加藥研究，不能確認交互作用。|
+|[seaprose 與 erythromycin](https://pubmed.ncbi.nlm.nih.gov/1425205/)|兩組各 20 人。報告分泌物濃度增加，不能推定血清同向變化。查 seaprose，不將結果轉給 B06A-1 的 seaprose S。|
+
+[兩份台灣仿單](architecture/atc3/u84-name.json)皆提示抗凝血劑類別，未指定個別成分。[AC39719100](https://mcp.fda.gov.tw/insert/pdfcasefile/i_dce7f45d-a100-4b8e-80cc-179a794ded0a?c=2) 已註銷，健保 B06AA91 與藥證 V03AX 有別。只用歷史品名、成份與兩個研究拼法對照，不證明產品供應、臨床可替代性或個別抗凝血劑交互作用。
+
+[進度](architecture/atc3/progress-114-u84b.json)以 459 席為分母，至少一位由 346 升至 347。三位仍為 320（69.72%），其中 204 席的代表品項欄位一致。距 414 差 94。[139 席清單](architecture/atc3/triage-114-u84b.json)中 14 席差一位、13 席差兩位、112 席差三位。[圖譜差異](architecture/audits/ddi-20270102-u84b.json)共增 4 對至 1,505 對。[出版核對](architecture/atc3/u84b-status.json)涵蓋 1,456 篇，保留 15481 警示。[跨批次掃描](architecture/atc3/sweep-114-u84b.json)共 4,175 次、79,722 筆、49,030 個 PMID、229 個版本衝突。[閱讀差異](architecture/atc3/reading-changes-u84b.json)新增 25 個方向，1,824 個不變。
+
+```bash
+uv run python scripts/atc3_product_evidence.py ranked-gaps --batch u84b --needed 1
+uv run python scripts/atc3_product_evidence.py lookup AC39719100
+```

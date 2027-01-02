@@ -57,3 +57,25 @@ def test_u83_intake_distinguishes_query_retries_and_abstract_sign():
             if i["pmid"] == "35711596"
         )
         assert "and 1.2% for placebo" in abstract
+
+
+def test_u84_two_confirmed_partners_and_no_product_credit():
+    note = read(D / "u84-name.json")
+    assert not note["clinical_transfer"] and not note["credit"]
+    assert all(sha(D / k) == v for k, v in note["inputs"].items())
+    for seat, code in [("B06A-1", "sea"), ("B06A-2", "ser")]:
+        row = note["records"][seat]
+        product = read(D / "identity-114.json")["exemplars"][row["code"]]
+        assert product["inserts"] == [row["source"]]
+        assert row["nhi_atc"] != row["tfda_atc"] == ["V03AX"]
+        assert row["cancelled"] == product["cancelled"]
+        if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            assert sha(Path(base) / f"u84-{code}.raw") == row["sha256"]
+    patch = read(D / "progress-114-u84b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 347, "at_least_3": 320}
+    assert patch["seats"]["B06A-2"]["after"] == 2
+    assert patch["evidence"][row["name"]]["after"] == {
+        "cefotiam": ["3525882"],
+        "sulbenicillin": ["853579"],
+    }
+    assert "B06A-1" not in patch["seats"]

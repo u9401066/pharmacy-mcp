@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace four enzyme studies and two Taiwan inserts](docs/atc3.md#u84b). Evidence 2027.1.2.34 adds two counted partners for B06A-2 and preserves a cancelled permit, a separate add-on result and an unverified Seaprose-S mapping.
+
 - [Screen 1,404 distinct citations across 29 searches](docs/atc3.md#u83), preserve nine query warnings and document a placebo sign discrepancy.
 
 - [Pin seven full texts to their original paragraphs](docs/atc3.md#u82). Resolve ORIGIN study arms and preserve a poster access gap without assigning a second drug.

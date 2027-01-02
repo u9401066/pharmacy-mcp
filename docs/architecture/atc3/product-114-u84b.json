@@ -1,0 +1,66 @@
+{
+  "patch_sha256": "a064be0f9e1e38a6618ed1fa90638a8455b7c730a0534df648d70e7d11a097e4",
+  "snapshot": "bc36b727346e30e43f3d6b8ee80b8279097ccb5d91942a4775aaf049fce8a392",
+  "records": {
+    "J01F-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC24789100",
+      "ingredient": "ERYTHROMYCIN (ESTOLATE) 250 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第024789號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024789號",
+          "sha256": "cabc45626d6a4303238d4f202dd90e9348ec5c9ef63d9d0399b3af0af7f9fea0",
+          "observed": "2026-12-31T14:57:24.189677+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC024789%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b4324b536eff6ae39f4cd0c1c9e70d86bda43d219fb2e98e0aaee429e4eafb1f",
+            "3": "907c1ad5072855ff2802e95d8810b77dc706fbe47dc04b8d08b447c64c517133",
+            "7": "354396e8bd5cfe14cf6579fe7d7f9b089ef069f35e484f2a2a4bc9dd9093ebd0",
+            "11": "698cf52f6ee9c4e969be65b167f6b230d833bef497df2c91d87f81df9e8ca930"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01A-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC47370417",
+      "ingredient": "ERYTHROMYCIN BASE 5 MG/GM",
+      "form": "眼用軟膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047370號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047370號",
+          "sha256": "889c7c4d9fd564ba8ef2b92976f36e4a71f815a792ff13efb906f89ae175db13",
+          "observed": "2026-12-31T14:57:49.551654+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047370%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "aa11bc408b7f78676a8507bd57bcce45dcdbb5357c0d7772ddab4de4e6c3749f",
+            "3": "1e76b0dbdd68363213a07a8d0c1d151aac0959105cc82582d9981baee46d4095",
+            "7": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e",
+            "11": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

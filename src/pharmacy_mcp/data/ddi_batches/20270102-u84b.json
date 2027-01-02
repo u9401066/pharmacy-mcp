@@ -1,0 +1,562 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u84b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u83s-ser": {
+      "query": "(serrapeptase[tiab] OR serratiopeptidase[tiab] OR serralysin[tiab]) AND (penetration[tiab] OR distribution[tiab] OR antibiotic*[tiab] OR concentration*[tiab] OR absorption[tiab]) AND (patient*[tiab] OR humans[mh] OR volunteers[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "36291677",
+        "37049893",
+        "36293502",
+        "3525882",
+        "36635396",
+        "24963801",
+        "38821483",
+        "28351512",
+        "37741938",
+        "29212390",
+        "18479885",
+        "33727807",
+        "35377988",
+        "25177625",
+        "23139510",
+        "38502196",
+        "18159928",
+        "15944522",
+        "24067485",
+        "23811076",
+        "17025256",
+        "40322557",
+        "9676386",
+        "16837737",
+        "41257148",
+        "40989943",
+        "853579",
+        "22540900"
+      ],
+      "total": 28,
+      "warnings": []
+    },
+    "u84r-dan": {
+      "query": "(danzen[tiab] OR dasen[tiab] OR serrapeptase[tiab] OR serratiopeptidase[tiab] OR serratio-peptidase[tiab] OR serratia peptidase[tiab]) AND humans[mh]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "36291677",
+        "32944940",
+        "30062666",
+        "17636577",
+        "11405948",
+        "41642311",
+        "33475574",
+        "23380245",
+        "31482506",
+        "37049893",
+        "41336165",
+        "35771651",
+        "42751310",
+        "2693781",
+        "36293502",
+        "28605401",
+        "6366808",
+        "36635396",
+        "38821483",
+        "37086660",
+        "3525882",
+        "37741938",
+        "24067485",
+        "33653320",
+        "27351423",
+        "29212390",
+        "12911824",
+        "28351512",
+        "18272344",
+        "18479885",
+        "33727807",
+        "18839656",
+        "28379302",
+        "2038999",
+        "19348276",
+        "35377988",
+        "11019569",
+        "23811076",
+        "38502196",
+        "21978698",
+        "23057709",
+        "10722270",
+        "6354943",
+        "2404442",
+        "19931422",
+        "1816962",
+        "1747249",
+        "24799449",
+        "27889883",
+        "2647603",
+        "30184794",
+        "29447935",
+        "11273304",
+        "11225219",
+        "18159928",
+        "15944522",
+        "27770948",
+        "17025256",
+        "16837737",
+        "11310402",
+        "6375756",
+        "3279939",
+        "2257960",
+        "40975591",
+        "23649050",
+        "1479230",
+        "35694981",
+        "16409921",
+        "22540900",
+        "4559043",
+        "4928891",
+        "853579",
+        "2672036",
+        "22023207",
+        "19168326",
+        "9091835",
+        "2688125",
+        "3893867",
+        "5166065",
+        "3911996"
+      ],
+      "total": 80,
+      "warnings": []
+    },
+    "u83-enz": {
+      "query": "(serrapeptase[tiab] OR serratiopeptidase[tiab] OR serralysin[tiab] OR seaprose[tiab] OR bromelain[tiab] OR bromelin[tiab] OR bromelaine[tiab] OR bromelains[tiab]) AND (interaction*[tiab] OR potentiat*[tiab] OR interfer*[tiab] OR concomitant*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR AUC[tiab] OR alone and[tiab] OR combination with[tiab] OR in combination[tiab] OR pretreat*[tiab] OR synerg*[tiab] OR crossover[tiab] OR cross-over[tiab] OR coingestion[tiab] OR simultaneous administration[tiab] OR combined administration[tiab] OR antagoniz*[tiab] OR antagonis*[tiab] OR interaction[tiab]) AND ((patient*[tiab] OR subject*[tiab] OR human*[tiab] OR volunteer*[tiab] OR participants[tiab] OR double-blind[tiab] OR adult*[tiab] OR children[tiab] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab]) OR humans[mh])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "36291677",
+        "40415927",
+        "24963801",
+        "29633783",
+        "34466585",
+        "33378520",
+        "11577981",
+        "37157782",
+        "41441556",
+        "38075000",
+        "17102739",
+        "18272344",
+        "29359669",
+        "176270",
+        "12126112",
+        "10902065",
+        "39929877",
+        "28439939",
+        "38193087",
+        "7693094",
+        "41385726",
+        "19469538",
+        "9755891",
+        "19413651",
+        "15944522",
+        "33735410",
+        "31554850",
+        "41483276",
+        "7529614",
+        "14533795",
+        "37650738",
+        "6104563",
+        "3279939",
+        "40074130",
+        "7265335",
+        "3378034",
+        "6746000",
+        "39860053",
+        "24244398",
+        "35818276",
+        "22923162",
+        "3287010",
+        "14607361",
+        "38680241",
+        "39204333",
+        "17292418",
+        "37663260",
+        "1633907",
+        "7571403",
+        "24067485",
+        "28154803",
+        "19727022",
+        "43153312",
+        "11204230",
+        "39600004",
+        "43111620",
+        "36908369",
+        "34681298",
+        "9393961",
+        "39593139",
+        "39040879",
+        "15201696",
+        "40803821",
+        "3373156",
+        "42782830",
+        "42636048",
+        "28734166",
+        "105480",
+        "17979993",
+        "22615313",
+        "37741938",
+        "8225701",
+        "41527666",
+        "1573556",
+        "20494823",
+        "14282458",
+        "2107344",
+        "17043106",
+        "6536786",
+        "42828850",
+        "1821412",
+        "43156840",
+        "28351512",
+        "28261914",
+        "12911824",
+        "35234563",
+        "41226574",
+        "1425205",
+        "39967325",
+        "1700741",
+        "32378661",
+        "29079537",
+        "1334733",
+        "853579",
+        "18160345",
+        "39244410",
+        "23057709",
+        "28716747",
+        "5368640",
+        "39666287"
+      ],
+      "total": 285,
+      "warnings": []
+    },
+    "u84-jap": {
+      "query": "(peptide hydrolases[mh] OR proteolytic enzyme*[tiab] OR anti-inflammatory agents[mh]) AND (Drug Therapy, Combination[mh] OR concomitant[tiab]) AND (exudate*[tiab] OR tissue concentration*[tiab] OR permeability[tiab] OR tissue penetration[tiab]) AND japanese[la] AND humans[mh]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "15114711",
+        "15222121",
+        "853579"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "u84-pen": {
+      "query": "(proteolytic enzyme*[tiab] OR protease[tiab] OR proteolytic agent*[tiab] OR anti-inflammatory enzyme*[tiab] OR peptidase[tiab]) AND (permeation[tiab] OR penetration[tiab] OR transfer[tiab] OR tissue concentration*[tiab]) AND (antibiotic*[tiab] OR Anti-Bacterial Agents[mh]) AND humans[mh] AND 1960:1998[dp]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "7519885",
+        "9612275",
+        "1425205",
+        "853579",
+        "8056816"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "u83t-sea": {
+      "query": "seaprose[tiab] OR seaprose-S[tiab]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "1821412",
+        "7521171",
+        "10713864",
+        "8225701",
+        "8200722",
+        "1425205",
+        "2277801",
+        "2293075",
+        "9091835",
+        "8135108",
+        "7049188",
+        "7506144",
+        "21480921",
+        "4795333",
+        "6372919"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "u84-enz": {
+      "query": "(serrapeptase[tiab] OR serratiopeptidase[tiab] OR bromelain[tiab] OR seaprose[tiab] OR serralysin[tiab]) AND (diclofenac[tiab] OR paracetamol[tiab] OR ibuprofen[tiab] OR amoxicillin[tiab] OR dexamethasone[tiab] OR ketoprofen[tiab] OR aceclofenac[tiab] OR acetaminophen[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "39324023",
+        "38090449",
+        "18272344",
+        "33653320",
+        "42733390",
+        "32855925",
+        "30311061",
+        "15278753",
+        "37109533",
+        "30358745",
+        "27755433",
+        "28217537",
+        "38800751",
+        "31763219",
+        "35377988",
+        "36994021",
+        "7708812",
+        "37645550",
+        "39575037",
+        "12466693",
+        "27470088",
+        "21611915",
+        "25177625",
+        "32122870",
+        "18256496",
+        "1418059",
+        "41257148",
+        "38562319",
+        "7990266",
+        "18839656",
+        "35169618",
+        "24589242",
+        "8872516",
+        "23649050",
+        "35047980",
+        "28764284",
+        "40827177",
+        "19168326",
+        "38322061",
+        "40904898",
+        "39569246",
+        "34207735",
+        "40260785",
+        "43143719",
+        "1714278",
+        "23781657",
+        "43255096",
+        "40195407",
+        "38542694",
+        "42473278",
+        "36819609",
+        "21350623",
+        "3467190"
+      ],
+      "total": 53,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3525882": {
+      "pmid": "3525882",
+      "title": "[Augmentation by serrapeptase of tissue permeation by cefotiam].",
+      "year": "1986",
+      "doi": null,
+      "abstract_sha256": "0c5e954c5bc0a4413d4bab7185194bde9fad795a2b43af4fac13ac4b51547bb5"
+    },
+    "853579": {
+      "pmid": "853579",
+      "title": "[Effects of a proteolytic-enzyme preparation used concomitantly with an antibiotic in osteoarticular infections (author's transl)].",
+      "year": "1977",
+      "doi": null,
+      "abstract_sha256": "fb0e75f33b4e2c57dcd484606080bfde74b8a9c1b20117db8f5fffbac1845889"
+    },
+    "1425205": {
+      "pmid": "1425205",
+      "title": "The influence of seaprose on erythromycin penetration into bronchial mucus in bronchopulmonary infections.",
+      "year": "1992",
+      "doi": null,
+      "abstract_sha256": "c84963839886e48bb07a35ac3034f6190c9c6a4829464547a5f3a91fc7fb020b"
+    },
+    "18272344": {
+      "pmid": "18272344",
+      "title": "Effect of the proteolytic enzyme serrapeptase on swelling, pain and trismus after surgical extraction of mandibular third molars.",
+      "year": "2008",
+      "doi": "10.1016/j.ijom.2007.11.011",
+      "abstract_sha256": "8dd9246caf5f39210bbd06e86e4696c75106fa7d7d3c9cf69a9078b53c0142a5"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "serrapeptase",
+        "cefotiam"
+      ],
+      "searches": [
+        "u83s-ser",
+        "u84r-dan"
+      ],
+      "findings": [
+        {
+          "pmid": "3525882",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "肺組織對血液的 cefotiam 濃度百分比",
+          "direction": "increased",
+          "observation": "組織對血液的濃度百分比由單用組 29.1 ± 2.5% 至合用組 44.2 ± 6.0%（P<0.05）。兩組發炎組織的濃度均低於正常組織。",
+          "pathways": [],
+          "measurements": {
+            "total": 35.0,
+            "alone_n": 17.0,
+            "combination_n": 18.0,
+            "alone_pct": 29.1,
+            "combination_pct": 44.2,
+            "alone_spread": 2.5,
+            "combination_spread": 6.0,
+            "p_upper_exclusive": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "serrapeptase",
+        "sulbenicillin"
+      ],
+      "searches": [
+        "u83-enz",
+        "u83s-ser",
+        "u84-jap",
+        "u84-pen",
+        "u84r-dan"
+      ],
+      "findings": [
+        {
+          "pmid": "853579",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "骨關節感染滲出液的 sulbenicillin 移行趨勢",
+          "direction": "undetermined",
+          "observation": "作者報告向滲出液移行有增加趨勢，要求擴大樣本並改善方法。",
+          "pathways": [],
+          "measurements": {
+            "total": 8.0,
+            "days": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "seaprose",
+        "erythromycin"
+      ],
+      "searches": [
+        "u83-enz",
+        "u83t-sea",
+        "u84-pen"
+      ],
+      "findings": [
+        {
+          "pmid": "1425205",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "痰液和血液中 erythromycin 的峰值、AUC 與平均滯留時間",
+          "direction": "reported",
+          "observation": "作者報告合用組首末次與兩組間三項參數均有顯著差異，並描述進入支氣管分泌物的量增加。",
+          "pathways": [],
+          "measurements": {
+            "combination_n": 20.0,
+            "control_n": 20.0,
+            "first_day": 1.0,
+            "last_day": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "serrapeptase",
+        "acetaminophen"
+      ],
+      "searches": [
+        "u83-enz",
+        "u84-enz",
+        "u84r-dan"
+      ],
+      "findings": [
+        {
+          "pmid": "18272344",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "下顎第三大臼齒手術後腫脹、疼痛及最大張口距離",
+          "direction": "reported",
+          "observation": "加藥後第 2、3、7 日腫脹與疼痛較低（P<0.05），最大門齒間距未見顯著組間差（P>0.05）。",
+          "pathways": [],
+          "measurements": {
+            "participants": 24.0,
+            "sessions_per_person": 2.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "serrapeptase",
+        "cefotiam"
+      ],
+      "pmid": "3525882",
+      "endpoint": "肺組織對血液的 cefotiam 濃度百分比",
+      "locator": "abstract",
+      "source_sha256": "0c5e954c5bc0a4413d4bab7185194bde9fad795a2b43af4fac13ac4b51547bb5",
+      "index_drug": "cefotiam",
+      "measured_entity": "parent",
+      "population": "肺癌開胸手術 35 人，cefotiam 單用 17 人，術前使用 serrapeptase 後以相同方式給 cefotiam 18 人。",
+      "limits": "摘要未交代隨機分派或離散量定義。病理與血流可能影響組織分布，不能推論臨床療效、劑量或台灣產品。"
+    },
+    {
+      "pair": [
+        "serrapeptase",
+        "sulbenicillin"
+      ],
+      "pmid": "853579",
+      "endpoint": "骨關節感染滲出液的 sulbenicillin 移行趨勢",
+      "locator": "abstract",
+      "source_sha256": "fb0e75f33b4e2c57dcd484606080bfde74b8a9c1b20117db8f5fffbac1845889",
+      "index_drug": "sulbenicillin",
+      "measured_entity": "parent",
+      "population": "8 位骨關節感染患者，測量靜脈血及滲出液濃度，另測口服 serratiopeptidase 合用 6 日時的滲出液。",
+      "limits": "未報個別配對分母、組間差值或顯著性。只保留方向描述，不能認定確有增加或外推至其他抗生素。"
+    },
+    {
+      "pair": [
+        "seaprose",
+        "erythromycin"
+      ],
+      "pmid": "1425205",
+      "endpoint": "痰液和血液中 erythromycin 的峰值、AUC 與平均滯留時間",
+      "locator": "abstract",
+      "source_sha256": "c84963839886e48bb07a35ac3034f6190c9c6a4829464547a5f3a91fc7fb020b",
+      "index_drug": "erythromycin",
+      "measured_entity": "parent",
+      "population": "支氣管肺部感染雙盲研究，每組 20 人，erythromycin 加 seaprose 或安慰劑。第 1 及 7 日測血清、痰液。",
+      "limits": "摘要未列各檢體的效應量、精確 P 值或分別方向。不能判定血清同向改變、臨床協同或台灣 seaprose S 製劑。"
+    },
+    {
+      "pair": [
+        "serrapeptase",
+        "acetaminophen"
+      ],
+      "pmid": "18272344",
+      "endpoint": "下顎第三大臼齒手術後腫脹、疼痛及最大張口距離",
+      "locator": "abstract",
+      "source_sha256": "8dd9246caf5f39210bbd06e86e4696c75106fa7d7d3c9cf69a9078b53c0142a5",
+      "index_drug": "acetaminophen",
+      "measured_entity": "physiologic_response",
+      "population": "24 人分兩次拔牙，雙盲隨機交叉，在共同 paracetamol 背景下加 serrapeptase 或安慰劑。",
+      "limits": "無 serrapeptase 單方。沒有獨立交互作用估計，未見顯著差異不能推定相同或安全。"
+    }
+  ]
+}

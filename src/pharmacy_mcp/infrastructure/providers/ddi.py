@@ -374,6 +374,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
             warnings.append(
                 "只核對健保成分名稱的 D 型。X000210100 藥證未定位，不套用同席產品或未指定構型的研究。"
             )
+        if match.get("basis") == "cancelled_enzyme_insert":
+            warnings.append(
+                "AC39719100 藥證已註銷，健保 B06AA91 與藥證 V03AX 不同。僅核對鋸齒酵素歷史名稱，不能推定產品適用或供應。"
+            )
         if match.get("basis") == "historical_insert":
             warnings.append(
                 "N016796100 藥證已註銷。僅用歷史仿單核對核黃素名稱，不能推定供應、產品適用性、磷酸酯或鈉鹽等效。"
@@ -1762,6 +1766,23 @@ class DDIEvidenceProvider:
                         version=match["source_sha256"],
                     )
                 )
+            elif match.get("basis") == "cancelled_enzyme_insert":
+                sources.extend(
+                    [
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title="B06A-2 · 歷史成分名稱與分類差異",
+                            uri="https://github.com/u9401066/pharmacy-mcp/blob/main/docs/architecture/atc3/u84-name.json",
+                            version=match["source_sha256"],
+                        ),
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title="衛署藥製字第039719號（已註銷）· 仿單第 1 頁",
+                            uri=match["url"],
+                            version=match["pdf_sha256"],
+                        ),
+                    ]
+                )
             elif match.get("basis") == "historical_insert":
                 sources.extend(
                     [
@@ -2222,7 +2243,11 @@ class DDIEvidenceProvider:
             or any(
                 (data.get(k) or {}).get("abstract_term")
                 or (data.get(k) or {}).get("basis")
-                in {"nhi_stereochemistry", "historical_insert"}
+                in {
+                    "nhi_stereochemistry",
+                    "historical_insert",
+                    "cancelled_enzyme_insert",
+                }
                 for k in ("name_match", "partner_name_match")
             )
             or COQ_STUDIES.intersection(data["research"])

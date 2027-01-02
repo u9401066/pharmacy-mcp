@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u75b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u84b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1501 and result["counts"] == {
+    assert result["pairs"] == 1505 and result["counts"] == {
         "endpoint": 11,
         "signal": 114,
     }
@@ -8339,3 +8339,48 @@ def test_posted_group_integrity_and_replay():
         m["by_id"]([{"id": "OG000"}] * 2, "id")
     if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert m["build"](Path(base)) == rows
+
+
+@pytest.mark.asyncio
+async def test_enzyme_spelling_holds_cancellation_and_distinguishes_analgesic_background():
+    harness = PharmacyHarness()
+    for name in (
+        "SERRAPEPTASE (=SERRATIOPEPTIDASE)",
+        "serratiopeptidase",
+        "Serrapeptase (Serratiopeptidase)",
+    ):
+        for p, pid in [
+            ("cefotiam", "3525882"),
+            ("sulbenicillin", "853579"),
+            ("acetaminophen", "18272344"),
+        ]:
+            for q, other in [(name, p), (p, name)]:
+                result = await harness.query(
+                    q, intent="interaction", context={"partner": other}
+                )
+                data = result.data["provider_results"]["ddi-evidence"]
+                match = data["name_match"]
+                assert (
+                    match["cancelled"] == ["已註銷"] and not match["clinical_transfer"]
+                )
+                assert {match["source_sha256"], match["pdf_sha256"]} <= {
+                    s.version for s in result.sources
+                }
+                assert result.status == "partial" and any(
+                    "AC39719100" in w and "已註銷" in w for w in result.warnings
+                )
+                assert set(data["research"]) == {pid}
+                study = data["claims"][0]["studies"][0]
+                if pid == "3525882":
+                    assert study["measurements"]["combination_pct"] == 44.2
+                elif pid == "853579":
+                    assert (
+                        study["direction"] == "undetermined"
+                        and study["measurements"]["total"] == 8
+                    )
+                else:
+                    assert data["resolution"] == "add_on_only"
+    assert load_graph("20270102-u75b").reviewed_name("serratiopeptidase") is None
+    assert not lookup("serrapeptase", partner="warfarin")["claims"]
+    assert "1425205" in lookup("seaprose", partner="erythromycin")["research"]
+    assert not lookup("seaprose s", partner="erythromycin")["claims"]

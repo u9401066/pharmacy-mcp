@@ -346,6 +346,25 @@ D_PENICILLAMINE_NAME = {
 
 # A cancelled registration supplies a historical spelling only. Keep the exact
 # NHI and TFDA names distinct from phosphate derivatives and clinical products.
+SERRAPEPTASE_NAME: Record = {
+    "basis": "cancelled_enzyme_insert",
+    "term": "serrapeptase (=serratiopeptidase)",
+    "registered": "SERRAPEPTASE (SERRATIOPEPTIDASE)",
+    "synonym": "serratiopeptidase",
+    "target": "serrapeptase",
+    "seat": "B06A-2",
+    "code": "AC39719100",
+    "permit": "衛署藥製字第039719號",
+    "cancelled": ["已註銷"],
+    "source_sha256": "ceffbc409a964e43199bd8abf1278e0efdbf1abdcfdc455d6f71b8bf661f4192",
+    "pdf_sha256": "31bd7dfd676a9fcb427bdb20f07b012e00ae4624460d7c91744236dab4eaaf9f",
+    "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_dce7f45d-a100-4b8e-80cc-179a794ded0a?c=2",
+    "pmid": "3525882",
+    "abstract_sha256": "0c5e954c5bc0a4413d4bab7185194bde9fad795a2b43af4fac13ac4b51547bb5",
+    "synonym_pmid": "853579",
+    "synonym_sha256": "fb0e75f33b4e2c57dcd484606080bfde74b8a9c1b20117db8f5fffbac1845889",
+}
+
 RIBOFLAVIN_NAME: Record = {
     "basis": "historical_insert",
     "term": "riboflavin (=vit b2)",
@@ -969,6 +988,7 @@ class DDIGraph:
                 *NHI_STUDY_NAMES,
                 D_PENICILLAMINE_NAME,
                 RIBOFLAVIN_NAME,
+                SERRAPEPTASE_NAME,
                 *STUDY_SPELLINGS,
             )
             if term in (row["term"], row.get("registered", "").casefold())
@@ -1001,6 +1021,7 @@ class DDIGraph:
             "registry_spelling",
             "nhi_stereochemistry",
             "historical_insert",
+            "cancelled_enzyme_insert",
         }:
             title = key(self.reports["research"].get(pid, {}).get("title", ""))
             target = match["target"]

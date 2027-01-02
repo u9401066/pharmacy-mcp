@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270102-u75b"
+AFTER = "20270102-u84b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -290,18 +290,25 @@ def report(receipts, through, follow=None):
         aliases[name] = stereo
         after[name] = after[target]
         held[name] = held.get(target, {})
-    if through >= "20270102-u23b":
-        from pharmacy_mcp.domain.models.ddi import RIBOFLAVIN_NAME as historic
+    from pharmacy_mcp.domain.models.ddi import RIBOFLAVIN_NAME, SERRAPEPTASE_NAME
 
+    for start, manifest, historic, expected_atc in (
+        ("20270102-u23b", "u23-name.json", RIBOFLAVIN_NAME, "A11HA04"),
+        ("20270102-u84b", "u84-name.json", SERRAPEPTASE_NAME, "B06AA91"),
+    ):
+        if through < start:
+            continue
+        group, rank = historic["seat"].split("-")
+        seat = groups[group]["top"][int(rank) - 1]
         name = historic["term"].upper()
         target = historic["target"].upper()
-        seat = groups["A11H"]["top"][2]
         product = ident["exemplars"][historic["code"]]
         if (
-            sha(ROOT / "u23-name.json") != historic["source_sha256"]
+            sha(ROOT / manifest) != historic["source_sha256"]
             or seat["name"] != name
             or seat["example_code"] != historic["code"]
-            or seat["atc"] != ["A11HA04"]
+            or seat["atc"] != [expected_atc]
+            or (expected_atc == "B06AA91" and product["atcs"] != ["V03AX"])
             or product["cancelled"] != historic["cancelled"]
             or product["permit"] != historic["permit"]
             or product["ingredients"] != [historic["registered"]]

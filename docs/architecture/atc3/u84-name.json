@@ -1,0 +1,70 @@
+{
+  "scope": "ingredient_spelling_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "jurisdiction": "TW",
+  "inputs": {
+    "volume-114.json": "3aca7241dc7457a76b40e1b1423db2402981b27104ef368d0771a8352f6ab88f",
+    "identity-114.json": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+    "u83all-preflight.json": "5c4b506b401236abba243a6b905bffa2aae1e81b236247892afdcc856764baa3"
+  },
+  "records": {
+    "B06A-1": {
+      "name": "SEAPROSE S",
+      "code": "AB26442100",
+      "nhi_atc": [
+        "B06AA93"
+      ],
+      "tfda_atc": [
+        "V03AX"
+      ],
+      "registered": [
+        "SEAPROSE S"
+      ],
+      "permit": "衛署藥製字第026442號",
+      "cancelled": [],
+      "modified": [
+        "2024/07/26"
+      ],
+      "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1d6ca96f-b4fb-4311-b3fd-42997061b208?c=2",
+      "sha256": "db3b4fa1c178f3765880f095e46ee4e9384aeaed8a6c2e99922ff2b2495c84f8",
+      "page": 1,
+      "method": "visual",
+      "ingredient": "Seaprose-S",
+      "strength_mg": 15,
+      "locator": "標題、成分、注意事項③",
+      "class_warning": "仿單提示可能增強抗凝血劑效力，合用須小心觀察。",
+      "stop": "研究只寫 seaprose，未確認 S 名稱、相同製劑或用藥批次，不將 1425205 計入此席。"
+    },
+    "B06A-2": {
+      "name": "SERRAPEPTASE (=SERRATIOPEPTIDASE)",
+      "code": "AC39719100",
+      "nhi_atc": [
+        "B06AA91"
+      ],
+      "tfda_atc": [
+        "V03AX"
+      ],
+      "registered": [
+        "SERRAPEPTASE (SERRATIOPEPTIDASE)"
+      ],
+      "permit": "衛署藥製字第039719號",
+      "cancelled": [
+        "已註銷"
+      ],
+      "modified": [
+        "2016/01/28"
+      ],
+      "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_dce7f45d-a100-4b8e-80cc-179a794ded0a?c=2",
+      "sha256": "31bd7dfd676a9fcb427bdb20f07b012e00ae4624460d7c91744236dab4eaaf9f",
+      "page": 1,
+      "method": "text",
+      "ingredient": "Serratiopeptidase",
+      "strength_mg": 10,
+      "locator": "英文品名、成份、特點第 4 點、交互作用",
+      "class_warning": "仿單建議避免與抗凝血劑合用，否則慎用及觀察。另提抗生物質滲透，未指定個別藥物。",
+      "stop": "已註銷，僅核對歷史成分拼法。無法據此推定現行供應、可替代性、適應症或任何具名抗凝血劑。"
+    }
+  }
+}
