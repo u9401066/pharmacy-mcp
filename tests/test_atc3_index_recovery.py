@@ -98,3 +98,22 @@ def test_cited_reports_are_deduplicated_before_follow_up():
             ]
             == 1
         )
+
+
+@pytest.mark.asyncio
+async def test_resume_all_four_original_ranges_without_reordering(
+    monkeypatch, tmp_path
+):
+    ids = sorted(str(i) for i in range(1, 261))
+    original = {pid: {"pmc_id": ""} for pid in ids}
+    roles = D / "u54-roles.json"
+
+    async def capture(pids, digest, cache, prefix, *, original):
+        assert pids == ids and list(original) == ids
+        assert digest == M["sha"](roles) and cache == tmp_path and prefix == "u55"
+
+    monkeypatch.setitem(
+        M["fetch"].__globals__, "cohort", lambda *_: (dict.fromkeys(ids), original)
+    )
+    monkeypatch.setitem(M["fetch"].__globals__, "fetch_batches", capture)
+    await M["fetch"](roles, D / "u54-receipts.json", tmp_path, "u55")

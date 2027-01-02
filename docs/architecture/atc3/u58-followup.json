@@ -1,0 +1,174 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "reuse": [
+    "3578379",
+    "4646004",
+    "8251311",
+    "9613881"
+  ],
+  "links": {
+    "23689788": [
+      {
+        "kind": "CommentOn",
+        "pmid": "23312808"
+      }
+    ],
+    "41484582": [
+      {
+        "kind": "ErratumIn",
+        "pmid": "41902985"
+      }
+    ]
+  },
+  "held": [
+    "11303303",
+    "18640497",
+    "22630103",
+    "26573884",
+    "26995708",
+    "33432225",
+    "33542523",
+    "41484582",
+    "41902985"
+  ],
+  "primary": [
+    "14198511",
+    "14328048",
+    "20668444",
+    "23312808",
+    "23689788",
+    "41484582",
+    "41902985",
+    "9950297"
+  ],
+  "remaining_notices": [
+    "11303303",
+    "18640497",
+    "22630103",
+    "26573884",
+    "26995708",
+    "33432225",
+    "33542523"
+  ],
+  "inputs": {
+    "u58-review.json": "113053355abd4aa56d364103d7602b41081fb1b013215c59c6d597120ffbd80b",
+    "u58-preflight.json": "7636a5bc45c19db5a2e92fdcec8e64c41c7473b4f0fcfd6ab6b08942ccee1a29",
+    "u54-preflight.json": "d2d87e9534ca698fe202ed463a5939d086c73b41c26d3dbb3b6f86d716370802",
+    "u54-roles.json": "12d07e7a1510ed2ee6be3201d3011443572d129e8382544890f00684158dc8bd",
+    "u55-recovery.json": "b3cef4e0f4d54dbcf6de6d6b514e49a9e1793f293f780701d3f1d4607f6898a1",
+    "u54-links.json": "146b1697e8cc5440fa44d20aa36770fe8aad6b359697d6013b526099e9aa1acb"
+  },
+  "captures": {
+    "u58ep-0.json": {
+      "observed": "2027-01-02",
+      "sha256": "e475539cc97e7d8d7818171bde93225e5cfe851460a8d7ad2bbf267c43621d9f"
+    },
+    "u58notice-0.json": {
+      "observed": "2027-01-02",
+      "sha256": "a040a3c2e4ce41c87f2f53304f7cd6a2b2372217fda6c102860cb930b47189c1"
+    }
+  },
+  "details": {
+    "11303303": {
+      "doi": "10.1053/sarh.2001.19819",
+      "pmc": null,
+      "abstract": true
+    },
+    "14198511": {
+      "doi": null,
+      "pmc": null,
+      "abstract": false
+    },
+    "14328048": {
+      "doi": null,
+      "pmc": null,
+      "abstract": false
+    },
+    "18640497": {
+      "doi": "10.1016/j.ijrobp.2008.04.020",
+      "pmc": "PMC2572218",
+      "abstract": true,
+      "xml": {
+        "file": "PMC2572218.xml",
+        "sha256": "6ce33cdc986d695960924041dac5ccc86d2cce83498a1976fec84379527b5a36",
+        "scanned": false,
+        "body_text": true
+      }
+    },
+    "20668444": {
+      "doi": "10.1038/clpt.2010.107",
+      "pmc": null,
+      "abstract": true
+    },
+    "22630103": {
+      "doi": "06.2012/jcpsp.398400",
+      "pmc": null,
+      "abstract": true
+    },
+    "23312808": {
+      "doi": "10.1016/s0140-6736(12)61566-9",
+      "pmc": "PMC3590447",
+      "abstract": true,
+      "xml": {
+        "file": "PMC3590447.xml",
+        "sha256": "540e3c13aa7e3925df0845bb7e1407a9043a950a3ddae75b5d12bd168815ca56",
+        "scanned": false,
+        "body_text": true
+      }
+    },
+    "23689788": {
+      "doi": "10.7326/0003-4819-158-10-201305210-02009",
+      "pmc": null,
+      "abstract": false
+    },
+    "26573884": {
+      "doi": "10.1111/head.12712",
+      "pmc": null,
+      "abstract": true
+    },
+    "26995708": {
+      "doi": "10.1111/head.12811",
+      "pmc": null,
+      "abstract": false
+    },
+    "33432225": {
+      "doi": "10.1038/s41587-020-00788-1",
+      "pmc": null,
+      "abstract": false
+    },
+    "33542523": {
+      "doi": "10.1038/s41587-021-00841-7",
+      "pmc": null,
+      "abstract": false
+    },
+    "41484582": {
+      "doi": "10.1007/s00415-025-13589-w",
+      "pmc": "PMC12764637",
+      "abstract": true,
+      "xml": {
+        "file": "PMC12764637.xml",
+        "sha256": "765e0e51ac1d4d8ce378db7caf381d4db3db943ab04a8731c8340a6feb2ff96b",
+        "scanned": false,
+        "body_text": true
+      }
+    },
+    "41902985": {
+      "doi": "10.1007/s00415-026-13669-5",
+      "pmc": "PMC13032986",
+      "abstract": false,
+      "xml": {
+        "file": "PMC13032986.xml",
+        "sha256": "4b778577bd425de6eff5e2fbaff0280818875bcc09d9e02ca4bb78eea3d6cbba",
+        "scanned": false,
+        "body_text": true
+      }
+    },
+    "9950297": {
+      "doi": "10.1023/a:1011951602894",
+      "pmc": null,
+      "abstract": false
+    }
+  }
+}

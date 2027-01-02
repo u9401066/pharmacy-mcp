@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Trace a commentary to its trial](docs/atc3.md#u58). The trial used alternating months of prednisolone and chlorambucil. The follow-up tool keeps both identifiers and flags missing or corrected records.
+
 Query `phentolamine` with `desipramine` to [compare two hormone responses](docs/atc3.md#u56b). Growth hormone fell while the prolactin comparison did not reach significance. The two papers may share participants.
 
 [Review trial arms once per PMID](docs/atc3.md#u56). One study can answer multiple search questions. Separate treatment periods with washout do not establish co-exposure.

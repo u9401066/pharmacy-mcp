@@ -1,0 +1,115 @@
+{
+  "observed": "2027-01-02",
+  "credit": false,
+  "clinical_transfer": false,
+  "records": [
+    {
+      "pmid": "20668444",
+      "url": "https://api.crossref.org/works/10.1038/clpt.2010.107",
+      "http": 200,
+      "file": "u58-cross.raw",
+      "sha256": "b4688a005897db5cf9e749a821fc822acd5f932732ee4299ca49cfef81c962f8",
+      "basis": "書目與 DOI 一致，12 名受試者的摘要僅有 losartan、omeprazole 探針比值。",
+      "next_step": "查原表的其他探針與分期。glucosamine 分期給藥，warfarin 為機制說明。"
+    },
+    {
+      "pmid": "20668444",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1038/clpt.2010.107",
+      "http": 429,
+      "file": "u58-oa.raw",
+      "sha256": "3087a1ac0e085f21c326b6d36eb3561bc815a8ecda18322690bfa15d7c20ee07",
+      "basis": "本次 API 限流。",
+      "next_step": "等待服務恢復後以 DOI 查機構典藏。"
+    },
+    {
+      "pmid": "20668444",
+      "url": "https://www.nature.com/articles/clpt2010107",
+      "http": 404,
+      "file": "u58-nature.raw",
+      "sha256": "1bbd295186ee75749aee0bacb85ffe1b30461e9a7e5aac3ade5747410d77c7b7",
+      "basis": "舊出版頁未取回文章。",
+      "next_step": "依現行出版商與 DOI 回查。"
+    },
+    {
+      "pmid": "20668444",
+      "url": "https://ascpt.onlinelibrary.wiley.com/doi/10.1038/clpt.2010.107",
+      "http": 403,
+      "file": "u58-ascpt.raw",
+      "sha256": "26f430a62c89091ca5a3a511e613224b25ba3d8909061f9bbb0abcf4e54357f2",
+      "basis": "出版頁未取得正文。",
+      "next_step": "查作者公開手稿或合法授權全文。"
+    },
+    {
+      "pmid": "20668444",
+      "url": "https://api.figshare.com/v2/articles?resource_doi=10.1038%2Fclpt.2010.107",
+      "http": 200,
+      "file": "u58-fig.raw",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "basis": "按 DOI 查 Figshare 無連結附件。",
+      "next_step": "查作者公開典藏，不推定不存在附件。"
+    },
+    {
+      "pmid": "9950297",
+      "url": "https://link.springer.com/article/10.1023/A:1011951602894",
+      "http": 200,
+      "file": "u58-lip.raw",
+      "sha256": "c06db13ee43eddf2456f286eabde3cc17f0a360e8e2a8b4737584c5dbf337f0e",
+      "basis": "公開頁為訂閱預覽。",
+      "next_step": "取得授權方法段核對是否為離體試驗。"
+    },
+    {
+      "pmid": "9950297",
+      "url": "https://api.crossref.org/works/10.1023/a:1011951602894",
+      "http": 200,
+      "file": "u58-lipref.raw",
+      "sha256": "743555c2ecc28d3e627319580c68551e41707eb2b2631d2ed880b4ff75abf8fc",
+      "basis": "Crossref 書目未提供摘要。",
+      "next_step": "補全文確認對照。"
+    },
+    {
+      "pmid": "20668444",
+      "url": "https://api.openaire.eu/search/publications?doi=10.1038%2Fclpt.2010.107&format=json",
+      "http": 200,
+      "file": "u58-nosref.raw",
+      "sha256": "560bf12227d1c77643c91dcb728d5cc25559b1a2708092db21ced385ae8421f1",
+      "basis": "OpenAIRE 連結未提供獨立正文。",
+      "next_step": "查正式研究的附表。"
+    },
+    {
+      "pmid": "33542523",
+      "url": "https://www.nature.com/articles/s41587-021-00841-7",
+      "http": 200,
+      "file": "u58-corr1.raw",
+      "sha256": "35b6897eced78ff55398bfad1fef1b9f2783c58c3f07267d95874e63d084abac",
+      "basis": "更正 nusinersen 前停課的表述。部分家長的做法不能作為必要條件。",
+      "next_step": "保留出版鎖定，新聞文章不可引用為試驗。"
+    },
+    {
+      "pmid": "26995708",
+      "url": "https://headachejournal.onlinelibrary.wiley.com/doi/10.1111/head.12811",
+      "http": 403,
+      "file": "u58-corr2.raw",
+      "sha256": "e38415c9f1370c2d07485012037d2c132cf94ca49ea8d1441c77571d968550cf",
+      "basis": "出版社頁未取得更正內容。",
+      "next_step": "追期刊卷頁，不推定更正影響。"
+    },
+    {
+      "pmid": "26995708",
+      "url": "https://api.crossref.org/works/10.1111/head.12811",
+      "http": 200,
+      "file": "u58-corr3.raw",
+      "sha256": "d8f2ce9731eb869145f5716699ed68f8a479b567e98adb4839c545f5bcfed694",
+      "basis": "Crossref 僅核到勘誤書目。",
+      "next_step": "查正文更正範圍。"
+    },
+    {
+      "pmid": "33542523",
+      "url": "https://api.crossref.org/works/10.1038/s41587-021-00841-7",
+      "http": 200,
+      "file": "u58-corr4.raw",
+      "sha256": "0a39f67f71f20b4bef481c179d23c9f7ce9a82bed462cccd1edf23487fb44402",
+      "basis": "Crossref 更正指向原始 DOI 10.1038/s41587-020-00788-1。",
+      "next_step": "與原文版本對讀，不能作為人體配對依據。"
+    }
+  ]
+}

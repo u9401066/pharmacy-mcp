@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace 21 new reading directions to 16 articles](docs/atc3.md#u58). Reuse four unchanged metadata checks, retrieve linked notices in resumable batches and preserve publication holds.
+
 - [Separate growth hormone and prolactin responses](docs/atc3.md#u56b) in evidence 2027.1.2.28. Add seven pairs from six publications, preserve treatment sequence and reconcile 55 detailed records with one summary-only PMID.
 
 - [Reconcile 120 search directions with 119 arm reviews](docs/atc3.md#u56). Bind each review to its abstract and verify the identifiers and body status of eight PMC files.

@@ -138,7 +138,22 @@ def cohort(roles, receipts, cache, prefix):
 
 
 async def fetch(roles, receipts, cache, prefix):
-    """Resume whole validated batches, retaining raw public metadata only locally."""
+    targets, original = cohort(roles, receipts, cache, prefix)
+    await fetch_batches(list(targets), sha(roles), cache, prefix, original=original)
+
+
+async def fetch_batches(ids, digest, cache, prefix, *, tag="ep", original=None):
+    """Resume validated batches. Only original PubMed pages support DOI reconciliation."""
+    if (
+        not re.fullmatch("[a-zA-Z0-9_-]+", prefix)
+        or tag not in ("ep", "notice")
+        or ids != sorted(set(ids))
+        or not all(re.fullmatch("[1-9][0-9]*", p) for p in ids)
+    ):
+        raise ValueError("Invalid batch selection")
+    if not ids:
+        return
+
     import asyncio
     import os
     from importlib.metadata import version
@@ -156,13 +171,10 @@ async def fetch(roles, receipts, cache, prefix):
         def _normalize_article(self, article):
             return article
 
-    targets, original = cohort(roles, receipts, cache, prefix)
-    digest = sha(roles)
     api = Core(email=os.getenv("NCBI_EMAIL", PubMedSearchConfig().email))
-    ids = list(targets)
     for start in range(0, len(ids), 70):
         batch = ids[start : start + 70]
-        path = cache / f"{prefix}ep-{start}.json"
+        path = cache / f"{prefix}{tag}-{start}.json"
         if not path.exists():
             q = "SRC:MED AND (EXT_ID:" + " OR EXT_ID:".join(batch) + ")"
             hits = await api.search(q, result_type="core", limit=100)
@@ -178,7 +190,11 @@ async def fetch(roles, receipts, cache, prefix):
                 json.dump(raw, out)
         rows = check_batch(read(path), batch, digest)
         for pid, item in rows.items():
-            pmc = original[pid].get("pmc_id")
+            pmc = (
+                original[pid].get("pmc_id")
+                if original is not None
+                else item.get("pmcid")
+            )
             if pmc:
                 if not re.fullmatch("PMC[1-9][0-9]*", pmc):
                     raise ValueError("Invalid PMCID")
@@ -192,6 +208,8 @@ async def fetch(roles, receipts, cache, prefix):
                         out.write(xml)
                     await asyncio.sleep(1)
                 xml_scope(dest, pid, pmc)
+            if original is None:
+                continue
             doi = item.get("doi")
             dest = cache / f"{prefix}cross-{pid}.json"
             if doi and not original[pid].get("doi") and not dest.exists():

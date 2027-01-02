@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[從評論追查原試驗](docs/atc3.md#u58)。prednisolone 與 chlorambucil 在試驗中按月交替。批次工具保留兩篇識別碼，也列出勘誤與缺件。
+
 查 `phentolamine` 與 `desipramine` 可[分開讀兩個荷爾蒙終點](docs/atc3.md#u56b)。生長激素反應下降，泌乳素反應差異未達顯著。兩篇研究的受試者可能重疊。
 
 [依 PMID 核對試驗分組](docs/atc3.md#u56)。同一篇可回答多個問題，分期洗脫的兩種單藥不能當成合併使用。

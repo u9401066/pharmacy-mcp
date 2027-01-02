@@ -1,0 +1,354 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u56b",
+  "sweep_sha256": "a0a0ee963b1113b18eb78fc429cf8423770f3a8ef349e60a670544c270104dac",
+  "delta_sha256": "b6f133d16bfa5db26f63eecda0d6d70e467477bf505d698bc89c5e5ec62ab0f8",
+  "counts": {
+    "reports": 16,
+    "pairs": 21,
+    "missing_abstract": 8
+  },
+  "records": {
+    "12562708": {
+      "searches": [
+        "u54-tei"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7c9652d9c966155c42dce5f25de4aecafb2b719cdde51d22bfe1d5ef27138670",
+        "abstract_sha256": "5c71a47ef85d9453cde0455b545c0b4a91ee1234fbac0dff2692f0bf440a6ee3"
+      },
+      "stop": "55 個療程的成本稽核，linezolid 為假設情境，未與 teicoplanin 實際合用。",
+      "next_step": "查實測雙藥暴露及藥物濃度。"
+    },
+    "14198511": {
+      "searches": [
+        "u54-chg-0",
+        "u54early-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "84bc8260adc1989d1b807c56dc14d6e2ace546fc63c2423ae2839ad9942b1fd0",
+        "abstract_sha256": null
+      },
+      "stop": "題名為放療後三種用藥的病例，無摘要。",
+      "next_step": "追 1964 年第 499 頁起原始療程及時間軸。"
+    },
+    "14328048": {
+      "searches": [
+        "u54-chg-0",
+        "u54early-1"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "50440554b2db8cc3dfd05cc35422f9a6749ebe8ef9887f389ee464851b704e88",
+        "abstract_sha256": null
+      },
+      "stop": "題名列兒童三藥療程，缺摘要。",
+      "next_step": "查 1965 年第 45 至 51 頁給藥分期及雙藥對照。"
+    },
+    "19170197": {
+      "searches": [
+        "u54-tet"
+      ],
+      "pairs": [
+        {
+          "name": "TETRABENAZINE",
+          "partner": "aripiprazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c71158de7c780ae9afdfc48d7c6074e4aeb6a7b9995d557417716bbebf50e900",
+        "abstract_sha256": "94c26b7c7e0ac91fd462cf6eb5e830f96537d3e672428b1a29aff950387d9327"
+      },
+      "stop": "六人比較 aripiprazole 與 tetrabenazine，未報合用。",
+      "next_step": "追同時暴露及單藥基線。"
+    },
+    "20464112": {
+      "searches": [
+        "u54-chg",
+        "u54-chg-5"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ce7f84a8d3088cf84a00152d2f4a73fbf24b6ab8dca43cc95794959e7658ebcf",
+        "abstract_sha256": "65fdccfb56589fe5995669e86c25e164a70cf7c806bd016a20c117139457447b"
+      },
+      "stop": "22 人起始分組 13 與 9 人，因反應不佳或副作用換藥，後報兩組各 14 人。",
+      "next_step": "查交疊人數與轉換日期，不相加分母。"
+    },
+    "21385882": {
+      "searches": [
+        "u54-fil"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epirubicin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "paclitaxel",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c3aee4bd858c2778a70780384e747f6f835d2fd91ade4bf32bbcfa3bade0642c",
+        "abstract_sha256": "8ab64a73c4194bec1420a97457bff0370963d1ce0d4c432b0692dcb01ccaccfd"
+      },
+      "stop": "PREPARE 兩種多藥序列共 733 人，另分 darbepoetin alfa 356 人及未加用 377 人。無法歸因任何一種化療夥伴。",
+      "next_step": "另查單一化療成分的對照及事件分母。"
+    },
+    "2314519": {
+      "searches": [
+        "u54-chg",
+        "u54-chg-2"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b9529d03f1a5387c8b2fbf2347be3e542722b2e0a37d3d67bdfad0752d7b9e86",
+        "abstract_sha256": "bed2ee02603a39584857ffaea0fb921e048bc79fa9500f7c9c0cac1e379d836a"
+      },
+      "stop": "33 人 135 個療程，三藥合用。",
+      "next_step": "查兩單方和雙藥比較，不由反應率拆分。"
+    },
+    "23689788": {
+      "searches": [
+        "u54-chg-5"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "22f9d24983455af823688d55eb483406484af876530af459da26b40afcb13404",
+        "abstract_sha256": null
+      },
+      "stop": "題名為評論。回查原文 23312808，六個月內按月交替用藥。",
+      "next_step": "追同時用藥及對照，評論與原文不重計。"
+    },
+    "27499389": {
+      "searches": [
+        "u54-nys"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "lidocaine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fc9cb207b68a5f154999c62e448c3e09e04e35e332901af15b0d85c205931263",
+        "abstract_sha256": "fe28387ae1ba63ddee08e2d790732903f0a49ad713d8e1a48315809d1a6a48f3"
+      },
+      "stop": "製劑研究測崩解、穩定性等，38 位健康志願者評估適口性。",
+      "next_step": "另查合用的藥效或濃度對照。"
+    },
+    "3578379": {
+      "searches": [
+        "u54-chg-2"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methylprednisolone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "33585e768e471b33d629d95fb54696afe6574275ee695aedf822537ceed0c72e",
+        "abstract_sha256": null
+      },
+      "stop": "題名指前療法無反應後改用 cyclosporin，缺摘要。",
+      "next_step": "核原文 methylprednisolone 與 chlorambucil 的時序。"
+    },
+    "41484582": {
+      "searches": [
+        "u54-ris"
+      ],
+      "pairs": [
+        {
+          "name": "NUSINERSEN",
+          "partner": "risdiplam",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "RISDIPLAM",
+          "partner": "nusinersen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bdbbb54fb52a86c79ab69560949442b0361da4549da4abe2038f9bcca0e9198c",
+        "abstract_sha256": "13a24d8aead35e594149639cbe0c770768de745a1da55c0309a60f4bf811853a"
+      },
+      "stop": "101 人中配成 24 對，兩藥分組，轉換治療為追蹤資料缺失原因之一。41902985 更正作者姓名結構，仍保留出版鎖定。",
+      "next_step": "追雙藥重疊治療期與單藥對照。"
+    },
+    "4646004": {
+      "searches": [
+        "u54-chg-0",
+        "u54early-2"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "e07e7ae93d0888436d8ac3b91cb063ef214a796604aba6d1345b3fe9e37e5247",
+        "abstract_sha256": null
+      },
+      "stop": "題名列兩藥，無法確認是比較或合用，無摘要。",
+      "next_step": "追西文原文第 330 至 336 頁。"
+    },
+    "8251311": {
+      "searches": [
+        "u54-chg-3"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "levamisole",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "dae1abbbe97aff44cb7b256ee5ac217bb1690bf6a2e814620cafb49727e9afbe",
+        "abstract_sha256": null
+      },
+      "stop": "題名問治療先後，無摘要，不能從候選名稱推定同時暴露。",
+      "next_step": "追 1993 年第 514 頁及引用的原研究。"
+    },
+    "9613881": {
+      "searches": [
+        "u54-chg-3"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "e6b21de0b1315803cf096587059f58e1ad636a034c4409baa7da67ac3f7018e8",
+        "abstract_sha256": null
+      },
+      "stop": "題名討論更換第二線療法，無摘要。",
+      "next_step": "查 1998 年第 367 至 369 頁所引的原始試驗。"
+    },
+    "9700530": {
+      "searches": [
+        "u54-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d2cea6ab2f078b832884d22f64431748a476843c162255dc186f72719252f7df",
+        "abstract_sha256": "b7743f0b91bcc4155a4f8df47b19cbd4f31a4b6cb16db3d05c7d17f8cb5476aa"
+      },
+      "stop": "抗藥性研究，缺人體配對給藥對照。",
+      "next_step": "追獨立的人體藥效或濃度對照。"
+    },
+    "9950297": {
+      "searches": [
+        "u54-nys"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "1de4a2b40c5c9bf123ef1138c9c775c662fab2de4b6e0b3836b2886b47521901",
+        "abstract_sha256": null
+      },
+      "stop": "題名比較脂蛋白分布量測方法，無摘要，出版社頁限訂閱。",
+      "next_step": "核對原表的樣本來源及藥物是否分開分析。"
+    }
+  }
+}

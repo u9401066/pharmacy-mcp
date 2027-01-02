@@ -5930,3 +5930,22 @@ uv run python scripts/atc3_page_gap.py "$d/u56-intake.json" u56-tr2 "$d/u57-inta
 ```
 
 [新增七對](architecture/audits/ddi-20270102-u56b.json)，共 1,488 對、[1,433 篇有收件](architecture/atc3/u56b-status.json)。[110 組訊號及 11 項終點](architecture/audits/ddi-20270102-actions-u56b.json)仍未解。[四批合併](architecture/atc3/sweep-114-u56b.json)累計 4,084 次檢索、76,411 筆命中、46,381 個 PMID，保留 229 個版本差異。[閱讀清單](architecture/atc3/reading-changes-u56b.json)新增 21 個方向。[固定分母](architecture/atc3/progress-114-u56b.json)至少三位從凍結基線 10/459 到 320/459（69.72%），本批未變。至少一位 344 席，三位且仿單欄位相符 204 席。距 414 差 94 席。[逐席下一步](architecture/atc3/triage-114-u56b.json)保留缺一、二、三位各 13、11、115 席。
+
+## u58
+
+[21 個新方向](architecture/atc3/reading-changes-u56b.json)按 PMID 合併成[16 篇審查](architecture/atc3/u58-review.json)，保留各方向及後續行動。11 頁既有檢索足以重播預檢。八篇缺摘要，其中四篇先前的來源頁、題名核對及缺文狀態未變，可沿用書目結果。另四篇和關聯紀錄分兩批查 Europe PMC，合計 15 筆、四份 XML 有正文。[批次對帳](architecture/atc3/u58-followup.json)保留九個出版鎖定。
+
+- [23689788](https://pubmed.ncbi.nlm.nih.gov/23689788/) 為評論。[23312808 原試驗](https://pmc.ncbi.nlm.nih.gov/articles/PMC3590447/) 的六個月療程按月交替 prednisolone 和 chlorambucil，不支持同時用藥的比較。
+- [41484582](https://pmc.ncbi.nlm.nih.gov/articles/PMC12764637/) 在 101 人中配成 24 對，分用 risdiplam 或 nusinersen，換藥屬追蹤資料缺失的原因之一。[41902985](https://pmc.ncbi.nlm.nih.gov/articles/PMC13032986/) 更正作者姓名欄位，沒有提供新用藥組別。
+- [33542523 更正](https://www.nature.com/articles/s41587-021-00841-7) 指出停課是部分家長的做法，不能列為 nusinersen 治療前提。另一次勘誤 26995708 僅核對書目，尚缺正文。11303303、18640497、22630103 的更正須追期刊卷頁。
+- [20668444](https://doi.org/10.1038/clpt.2010.107) 的摘要報告 12 人在 noscapine 期間尿中 losartan/E3174 比值上升至 4.9 倍，血中 omeprazole 及其代謝物比值上升至 3.6 倍。glucosamine 分期給藥，warfarin 為可能的解釋，仍須核其他探針原表。[12 份網頁收件](architecture/atc3/u58-access.json)保留出版商、DOI、典藏與未取得原因。9950297 僅見訂閱預覽。
+
+使用本機收件重播下列流程。省略 `--cache` 只產生清單。用獨立的 PubMed Search MCP 0.12.0 環境加上 `--fetch` 才會查缺少的書目及 XML，原始資料只存本機。每批至多 70 篇，識別碼重複、來源雜湊或關聯不符即停止。來源頁改版的舊核對退回重查。書目或正文取得狀態均不計分。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+export PYTHONPATH=src
+uv run python scripts/atc3_reading_batch.py "$d/sweep-114-u53b.json" "$d/sweep-114-u56b.json" "$d/reading-changes-u56b.json" "$c" --review "$d/u58-review.json"
+uv run python scripts/atc3_reading_followup.py "$d/u58-review.json" "$d/u58-preflight.json" "$d/u54-preflight.json" "$d/u54-roles.json" "$d/u55-recovery.json" "$d/u54-links.json" --probes 20668444 --cache "$c"
+```
