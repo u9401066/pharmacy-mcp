@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+Query `levocetirizine` with `montelukast` for [two publications with matching results](docs/atc3.md#u92). Both DOI lookups return one review. The trial count and pooled enrollment remain unknown.
+
 [Recover short PubMed responses](docs/atc3.md#u91) by comparing the full PMID set. Three partial pages lacked the same identifier. All three replacements match their expected sets.
 
 [Replay the bilingual Japanese literature screen](docs/atc3.md#u90). All 13 seats one partner short were searched. Seven responses lacked usable counts and one PDF request returned a subscription page.

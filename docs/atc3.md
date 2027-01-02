@@ -6476,3 +6476,17 @@ python scripts/atc3_short_index.py "$d/u91-partial.json" "$c" "$c/u91-index" --v
 ```
 
 新批次先用 collect 收件，只有無警示、總數未超出頁面上限且至少有一筆的少回頁可進此路徑。以獨立 SDK 環境對新目錄使用 `--fetch` 取得編號，再用 `--plan-only` 輸出替代查詢交 collect。原頁及缺失識別碼各自保留，不將補查視為陰性。明細查詢按唯一缺件每百篇一組列在 `detail_queries`，須另行查核。
+
+## u92
+
+兩篇印度季節性鼻炎報告都比較 montelukast 加 levocetirizine 與兩種單方。用 `{"intent":"interaction","query":"levocetirizine","context":{"partner":"montelukast"}}` 查詢，或以 `sources=["ddi-evidence"]`、`context={"system":"doi"}` 輸入下列任一 DOI。單藥結果跨頁時須讀取後續頁面。兩份出版者 PDF 各有獨立來源雜湊，合為一份 [journal_studies 核讀](../src/pharmacy_mcp/data/ddi_overlap_20270102.json)。以 `overlap_sha256` 核對補充層。未確認鹽型，不套用到 levocetirizine dihydrochloride。
+
+| 出處 | 原始資料核讀 |
+|---|---|
+| [Bylappa 等，2018 年，第 469 頁表 1](https://doi.org/10.18203/issn.2454-5929.ijohns20180708) | 依複方、montelukast、levocetirizine 順序，三組為 92、92、90 人。第 1 至 14 日的日間鼻症狀分數變化最小平方法平均為 −1.10、−0.93、−0.98，標準誤 0.056、0.053、0.057。整體 P=0.0159，複方分別對兩單方 P=0.0054、0.0425 |
+| [Panchal 等，2020 年線上、2021 年卷期，第 85–86 頁表 1、2 及圖 2](https://doi.org/10.18203/issn.2454-5929.ijohns20205625) | 依圖 2 的意向治療分析組別與上述人數、結果相符。依計畫分析另為 82、82、84 人，整體 P=0.0483。表 2 欄標與列標混雜，不能把兩組分析分母互換 |
+| [Hwang 等，PMID 41170705](https://doi.org/10.23822/EurAnnACI.1764-1489.420) | 文獻 19 引用 Panchal，表中列 186。不能當作原試驗三組總數。[PMID 40664175](https://pubmed.ncbi.nlm.nih.gov/40664175/) 的 Crossref 參考文獻 14 也連到 Panchal |
+
+Panchal 摘要寫 279，結果文字及流程圖頂端寫 273。圖中三組各 93，合計 279，完成 263 人，退出 16 人。意向治療共 274、依計畫共 248。可重播分組算術，仍需試驗方案與勘誤確認。相符數值只提示可能共用資料，不能確定兩篇為同一試驗。獨立試驗數及合併人數均回傳 null。不得據此推定協同作用或改變固定分母進度。
+
+[89 份取件紀錄](architecture/atc3/u92-sources.json)包括 Crossref 的 33 頁有限搜尋結果，共 2,220 筆，依 DOI 去重後 1,843 筆，僅篩選部分候選核讀。初始請求含不支援的欄位，移除後重試，tinidazole 仍遇 HTTP 429。沒有把轉向網頁的四個 PDF 連結當作正文。ClinicalTrials.gov 的兩個印度或廠商條件未命中，尚須查印度試驗登錄及收案日期。另一研究 [NCT01430260](https://clinicaltrials.gov/study/NCT01430260) 登錄 349 人，與 PMID 25729623 篩選數相符，隨機分派為 260 人。該研究是 ciclesonide 的比較，不能借用其商品名為本組核對鹽型。

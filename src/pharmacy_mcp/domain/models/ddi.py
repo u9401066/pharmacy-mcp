@@ -738,6 +738,7 @@ class DDIGraph:
         posted_results: list[Record] | None = None,
         posted_sha256: str | None = None,
         journal_raw: bytes | None = None,
+        overlap_raw: bytes | None = None,
     ):
         self.snapshot = snapshot
         self.maleate_review = through is None or through >= "20270102-u71b"
@@ -822,10 +823,12 @@ class DDIGraph:
                 self.claims["pmid", pmid].append(claim)
             for doi in dois:
                 self.claims["doi", doi].append(claim)
+        if overlap_raw and not journal_raw:
+            raise ValueError("Missing journal layer")
         if journal_raw and through is not None:
             raise ValueError("Journal supplement is current-only")
         self.journal = (
-            JournalLayer(journal_raw, self.claims, reports["research"])
+            JournalLayer(journal_raw, self.claims, reports["research"], overlap_raw)
             if journal_raw
             else None
         )
@@ -1303,7 +1306,11 @@ class DDIGraph:
                     self.case_sha256,
                     self.registry_sha256,
                     *([self.posted_sha256] if posted else []),
-                    *([self.journal.sha256] if self.journal else []),
+                    *(
+                        [self.journal.sha256, self.journal.overlap_sha256]
+                        if self.journal
+                        else []
+                    ),
                     *([self.trial_sha256] if self.trial_sha256 else []),
                     *([self.statin_table.sha256] if self.statin_table else []),
                     self.scope.sha256 if self.scope else None,
@@ -1550,8 +1557,11 @@ class DDIGraph:
                         "checked": "fulltext_section",
                         "locator": review["locator"],
                     }
+        has_overlap = any(
+            r.get("scope") == "possible_shared_population" for r in articles
+        )
         has_journal = bool(
-            articles
+            any("doi" in r for r in articles)
             or any(
                 s.get("journal_review")
                 for c in page["claims"]
@@ -1565,6 +1575,11 @@ class DDIGraph:
                 **(
                     {"journal_sha256": self.journal.sha256}
                     if has_journal and self.journal
+                    else {}
+                ),
+                **(
+                    {"overlap_sha256": self.journal.overlap_sha256}
+                    if has_overlap and self.journal
                     else {}
                 ),
                 **({"name_match": matches[0]} if matches else {}),
@@ -1585,11 +1600,7 @@ class DDIGraph:
                         if (study.get("doi") or "").casefold() == q
                     ),
                     "case_dois": [report["doi"] for report in case_reports],
-                    **(
-                        {"journal_dois": [r["doi"] for r in articles]}
-                        if articles
-                        else {}
-                    ),
+                    **({"journal_dois": [q]} if articles else {}),
                     **(
                         {
                             "registry_pmids": [
@@ -1647,6 +1658,7 @@ class DDIGraph:
                 "uncertainty": "unresolved"
                 if posted
                 or has_journal
+                or has_overlap
                 or any(
                     s.get("statin_table")
                     for c in page["claims"]

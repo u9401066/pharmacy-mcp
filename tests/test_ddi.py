@@ -8453,3 +8453,82 @@ def test_journal_subgroup_projection_and_pagination_preserve_frozen_abstract():
             break
         page = lookup("serrapeptase", limit=1, cursor=page["next_cursor"])
     assert len(set(seen)) == len(seen) == 3
+
+
+@pytest.mark.asyncio
+async def test_report_overlap_is_one_review_not_two_independent_trials():
+    raw = read_batch("ddi_overlap_20270102.json")
+    group = json.loads(raw)[0]
+    a, b = group["pair"]
+    x, y = group["observations"]
+    harness = PharmacyHarness()
+    for q, ctx in [
+        (a, {"partner": b}),
+        (b, {"partner": a}),
+        (x["doi"], {"system": "doi"}),
+        (y["doi"].upper(), {"system": "doi"}),
+    ]:
+        result = await harness.query(q, sources=["ddi-evidence"], context=ctx)
+        data = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and data["uncertainty"] == "unresolved"
+        assert data["overlap_sha256"] == hashlib.sha256(raw).hexdigest()
+        assert len(data["journal_studies"]) == 1
+        r = data["journal_studies"][0]
+        assert r["observations"] == [x, y]
+        assert (
+            not r["credit"]
+            and r["pooled_n"] is None
+            and r["independent_trials"] is None
+        )
+        assert r["denominator_audit"] == {
+            "arms_total": 279,
+            "itt": 274,
+            "per_protocol": 248,
+            "completed": 263,
+            "withdrawn": 16,
+            "conflict": True,
+        }
+        assert {x["pdf_sha256"], y["pdf_sha256"]} <= {s.version for s in result.sources}
+        assert any("273" in w and "279" in w for w in result.warnings)
+        if "system" in ctx:
+            assert data["doi_match"]["journal_dois"] == [q.lower()]
+            assert not data["research"]
+    assert not lookup("levocetirizine dihydrochloride", partner=b).get(
+        "journal_studies"
+    )
+    assert not lookup(a, partner="ciclesonide").get("journal_studies")
+    assert (
+        not load_graph("20270102-u84b")
+        .lookup(a, DDIFilters(partner=b), 10)
+        .get("journal_studies")
+    )
+
+
+def test_overlapping_reports_require_matching_arms_sources_and_no_credit():
+    from pharmacy_mcp.domain.models.ddi_journal import overlap_review
+
+    group = json.loads(read_batch("ddi_overlap_20270102.json"))[0]
+    a, b = group["observations"]
+    with pytest.raises(ValueError, match="pair"):
+        overlap_review(group | {"pooled_n": 548})
+    for update in (
+        {"overall_p": 0.04},
+        {"arm_n": [90, 92, 92]},
+        {"completed": [87, 87, 88]},
+        {"doi": a["doi"]},
+    ):
+        with pytest.raises(ValueError):
+            overlap_review(group | {"observations": [a, b | update]})
+    sources = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/u92-sources.json").read_bytes()
+    )["sources"]
+    for r in [a, b]:
+        (name,) = [
+            name
+            for name, row in sources.items()
+            if row["url"] == r["url"] and row["sha256"] == r["pdf_sha256"]
+        ]
+        if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            raw = (Path(base) / name).read_bytes()
+            assert raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF")
+            assert hashlib.sha256(raw).hexdigest() == r["pdf_sha256"]

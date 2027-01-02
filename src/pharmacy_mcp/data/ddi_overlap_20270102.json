@@ -1,0 +1,113 @@
+[
+  {
+    "pair": [
+      "levocetirizine",
+      "montelukast"
+    ],
+    "status": "held",
+    "scope": "possible_shared_population",
+    "jurisdiction": "IN",
+    "observed": "2027-01-02",
+    "credit": false,
+    "clinical_transfer": false,
+    "independent_trials": null,
+    "pooled_n": null,
+    "arm_order": [
+      "combination",
+      "montelukast",
+      "levocetirizine"
+    ],
+    "endpoint": "季節性過敏性鼻炎第 1 至 14 天日間鼻症狀分數變化",
+    "design": "randomized_trial",
+    "observations": [
+      {
+        "doi": "10.18203/issn.2454-5929.ijohns20180708",
+        "citation": "Bylappa et al.",
+        "print_year": 2018,
+        "locator": "p. 469 Table 1",
+        "url": "https://www.ijorl.com/index.php/ijorl/article/download/728/433",
+        "pdf_sha256": "6c155e932fdbed898ca368b1880141b095ff029506caa7b51ff9411cc1a0546a",
+        "arm_n": [
+          92,
+          92,
+          90
+        ],
+        "least_squares_means": [
+          -1.1,
+          -0.93,
+          -0.98
+        ],
+        "standard_errors": [
+          0.056,
+          0.053,
+          0.057
+        ],
+        "overall_p": 0.0159,
+        "vs_single_p": [
+          0.0054,
+          0.0425
+        ]
+      },
+      {
+        "doi": "10.18203/issn.2454-5929.ijohns20205625",
+        "citation": "Panchal et al.",
+        "print_year": 2021,
+        "locator": "pp. 85–86 Tables 1–2, Fig. 2",
+        "url": "https://www.ijorl.com/index.php/ijorl/article/download/2658/1539",
+        "pdf_sha256": "89ad7aa40107ea941423ffa9998ef19deda6b5c284ac94915755deccc8501b74",
+        "arm_n": [
+          92,
+          92,
+          90
+        ],
+        "least_squares_means": [
+          -1.1,
+          -0.93,
+          -0.98
+        ],
+        "standard_errors": [
+          0.056,
+          0.053,
+          0.057
+        ],
+        "overall_p": 0.0159,
+        "vs_single_p": [
+          0.0054,
+          0.0425
+        ],
+        "analysis": "ITT",
+        "randomized_text": 273,
+        "randomized_abstract": 279,
+        "randomized_arms": [
+          93,
+          93,
+          93
+        ],
+        "completed": [
+          87,
+          88,
+          88
+        ],
+        "withdrawn": [
+          6,
+          5,
+          5
+        ],
+        "per_protocol": [
+          82,
+          82,
+          84
+        ],
+        "per_protocol_means": [
+          -1.09,
+          -0.95,
+          -0.96
+        ],
+        "per_protocol_p": 0.0483
+      }
+    ],
+    "mechanism": "療效終點，未評估藥物濃度或機制。",
+    "limitations": "兩篇的三組分析人數、最小平方法平均值、標準誤和 P 值相符，試驗是否獨立待核，禁止合計樣本或當作兩次驗證。Panchal 文內及圖 2 列隨機 273 人，摘要與三組各 93 人合計 279 人。未核實二鹽酸鹽，不推定協同、替代性或安全。",
+    "next_step": "核對試驗登錄號、收案機構與日期及勘誤。依圖 2 與表 2 分開 ITT 及 PP，勿由人數反推分組。"
+  }
+]

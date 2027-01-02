@@ -1,0 +1,594 @@
+{
+  "scope": "source_review_only",
+  "observed": "2027-01-02",
+  "credit": false,
+  "clinical_transfer": false,
+  "sources": {
+    "u91-cis.raw": {
+      "url": "https://api.crossref.org/works?query.title=cisatracurium+besylate+interaction+patients+neuromuscular&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-cisa.raw": {
+      "url": "https://api.crossref.org/works?query.title=cisatracurium+besilate+combination+patients+anesthesia+effects&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-cisz.raw": {
+      "url": "https://api.crossref.org/works?query.title=%E8%8B%AF%E7%A3%BA%E9%A1%BA%E9%98%BF%E6%9B%B2%E5%BA%93%E9%93%B5+%E5%AF%B9+%E8%82%8C%E6%9D%BE%E4%BD%9C%E7%94%A8+%E5%BD%B1%E5%93%8D&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-cispre.raw": {
+      "url": "https://api.crossref.org/works?query.title=effect+on+cisatracurium+besylate+duration+blockade+patients&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-cisiv.raw": {
+      "url": "https://api.crossref.org/works?query.title=interactions+neuromuscular+effect+cisatracurium+besylate+anesthetics&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-meth.raw": {
+      "url": "https://api.crossref.org/works?query.title=methylergometrine+maleate+interaction+effects+patients+coronary&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91-traz.raw": {
+      "url": "https://api.crossref.org/works?query.title=trazodone+hydrochloride+pharmacokinetics+interaction+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91-traz2.raw": {
+      "url": "https://api.crossref.org/works?query.title=trazodone+hydrochloride+combined+controlled+trial+patients+placebo&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91-lev.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+dihydrochloride+montelukast+combination+pharmacokinetic+healthy+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-lev2.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+dihydrochloride+combination+treatment+randomized+trial+monotherapy&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91-neom.raw": {
+      "url": "https://api.crossref.org/works?query.title=neomycin+sulfate+combined+double+blind+human+absorption+study&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-ris.raw": {
+      "url": "https://api.crossref.org/works?query.title=risdiplam+drug+interactions+pharmacokinetics+coadministration&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-iron.raw": {
+      "url": "https://api.crossref.org/works?query.title=iron+polymaltose+complex+human+absorption+interaction+drug&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-dant.raw": {
+      "url": "https://api.crossref.org/works?query.title=dantrolene+interaction+neuromuscular+volunteers+calcium+antagonist&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-sta.raw": {
+      "url": "https://api.crossref.org/works?query.title=stanozolol+drug+interaction+effect+patients+combined+therapy+double+blind&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-chl.raw": {
+      "url": "https://api.crossref.org/works?query.title=chlorambucil+drug+interaction+pharmacokinetic+effect+patients+combination&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91-nosc.raw": {
+      "url": "https://api.crossref.org/works?query.title=noscapine+pharmacokinetics+interaction+healthy+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91-ben.raw": {
+      "url": "https://api.crossref.org/works?query.title=benzonatate+drug+interaction+cough+clinical+trials+combined&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-perm.raw": {
+      "url": "https://api.crossref.org/works?query.title=permethrin+combined+therapy+randomized+trial+alone+patients&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-fus.raw": {
+      "url": "https://api.crossref.org/works?query.title=fusidic+acid+pharmacokinetic+interaction+controlled+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91-rit.raw": {
+      "url": "https://api.crossref.org/works?query.title=ritodrine+hydrochloride+interaction+pharmacokinetics+combination+tocolysis&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-praz.raw": {
+      "url": "https://api.crossref.org/works?query.title=prazosin+hydrochloride+interaction+effects+healthy+volunteers+blood+pressure&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-mid.raw": {
+      "url": "https://api.crossref.org/works?query.title=midodrine+hydrochloride+combination+monotherapy+hemodialysis+orthostatic+hypotension&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-hcq.raw": {
+      "url": "https://api.crossref.org/works?query.title=hydroxychloroquine+sulfate+pharmacokinetic+interactions+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 400,
+      "bytes": 899,
+      "sha256": "d9a4f3564a99cf85544d5c94693195cf468d7dff4bd46e454711661c69c4c709",
+      "excluded": "http_error"
+    },
+    "u91-tin.raw": {
+      "url": "https://api.crossref.org/works?query.title=tinidazole+pharmacokinetics+interaction+healthy+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Clanguage%2Ccontainer-title%2Clink",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91b-cis.raw": {
+      "url": "https://api.crossref.org/works?query.title=cisatracurium+besylate+interaction+patients+neuromuscular&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 35522,
+      "sha256": "b697cd099b136589f9d1f1dfdbdce29e4723069c6655669bcb0f4e9700b27b0f"
+    },
+    "u91b-cisa.raw": {
+      "url": "https://api.crossref.org/works?query.title=cisatracurium+besilate+combination+patients+anesthesia+effects&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 9292,
+      "sha256": "c6a18a373ab162e5b572a773742f22d1a40675b460995922dd3462f2efdff47c"
+    },
+    "u91b-cisz.raw": {
+      "url": "https://api.crossref.org/works?query.title=%E8%8B%AF%E7%A3%BA%E9%A1%BA%E9%98%BF%E6%9B%B2%E5%BA%93%E9%93%B5+%E5%AF%B9+%E8%82%8C%E6%9D%BE%E4%BD%9C%E7%94%A8+%E5%BD%B1%E5%93%8D&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 30098,
+      "sha256": "ddd7fef819aa0f940cc0486047e07307025353a457162e69777a055207160dc9"
+    },
+    "u91b-cispre.raw": {
+      "url": "https://api.crossref.org/works?query.title=effect+on+cisatracurium+besylate+duration+blockade+patients&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 37364,
+      "sha256": "247e8a3ceb6973018e1a4781708f1d496bfd9f5d504d4f636b0bc4a9669bb0c1"
+    },
+    "u91b-cisiv.raw": {
+      "url": "https://api.crossref.org/works?query.title=interactions+neuromuscular+effect+cisatracurium+besylate+anesthetics&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 29436,
+      "sha256": "3a4ccbde98aedd54ce78110977a55d65ab44a9b5313651003516559be2ca9aa9"
+    },
+    "u91b-meth.raw": {
+      "url": "https://api.crossref.org/works?query.title=methylergometrine+maleate+interaction+effects+patients+coronary&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 15850,
+      "sha256": "a7429ef594ed41eca3016c61fa449b8c1486740bc5ebe594e42e28321d0510c0"
+    },
+    "u91b-traz.raw": {
+      "url": "https://api.crossref.org/works?query.title=trazodone+hydrochloride+pharmacokinetics+interaction+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 23206,
+      "sha256": "11eddb1b653dfc1bac7b39f2e97ab31219403e073b68b3dd6849204124bb1d94"
+    },
+    "u91b-traz2.raw": {
+      "url": "https://api.crossref.org/works?query.title=trazodone+hydrochloride+combined+controlled+trial+patients+placebo&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 38522,
+      "sha256": "85936a2e1d20e41b758b0fb34eaea46b4ad4efa02ddf6c228d3e74bc5a271448"
+    },
+    "u91b-lev.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+dihydrochloride+montelukast+combination+pharmacokinetic+healthy+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 30763,
+      "sha256": "8773a70f610721dc1fefc63937e49797f69b69ada7b03a0bdd969ee76ecf2dd6"
+    },
+    "u91b-lev2.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+dihydrochloride+combination+treatment+randomized+trial+monotherapy&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 49516,
+      "sha256": "e1d5d57112c59607a23ad49cdafad00197e161b67fbcf6591452805c35e59800"
+    },
+    "u91b-neom.raw": {
+      "url": "https://api.crossref.org/works?query.title=neomycin+sulfate+combined+double+blind+human+absorption+study&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 28257,
+      "sha256": "67fddf7d0620f17898d85c3d947d59203ae7c474010faea3d5b6008a6f67b719"
+    },
+    "u91b-ris.raw": {
+      "url": "https://api.crossref.org/works?query.title=risdiplam+drug+interactions+pharmacokinetics+coadministration&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 43984,
+      "sha256": "ed4896859c9eb246e8532221a801158f6beb83b9cb575a4217698313926a4934"
+    },
+    "u91b-iron.raw": {
+      "url": "https://api.crossref.org/works?query.title=iron+polymaltose+complex+human+absorption+interaction+drug&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 42225,
+      "sha256": "2b8596066ffff1ef92bd5a096472a31e72898a26861360d6728fcfcf12895624"
+    },
+    "u91b-dant.raw": {
+      "url": "https://api.crossref.org/works?query.title=dantrolene+interaction+neuromuscular+volunteers+calcium+antagonist&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 14381,
+      "sha256": "611a69fafff3a8a791c426620abecc06bf017382208ab86d096e79c77cadfa4f"
+    },
+    "u91b-sta.raw": {
+      "url": "https://api.crossref.org/works?query.title=stanozolol+drug+interaction+effect+patients+combined+therapy+double+blind&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 36323,
+      "sha256": "14c96ce37d4f291ca8eecf9ebbed18364fa250bb852599adf26ce7314dd9ee9d"
+    },
+    "u91b-chl.raw": {
+      "url": "https://api.crossref.org/works?query.title=chlorambucil+drug+interaction+pharmacokinetic+effect+patients+combination&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 40411,
+      "sha256": "f3351e903578907a60964a3b5a34e86c095884ef315e08c38e9bf1b535f394f6"
+    },
+    "u91b-nosc.raw": {
+      "url": "https://api.crossref.org/works?query.title=noscapine+pharmacokinetics+interaction+healthy+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 46851,
+      "sha256": "eea9cfd7401a239e64292eef42ddf843a27606b6eff3c62b55873bcd4f97763f"
+    },
+    "u91b-ben.raw": {
+      "url": "https://api.crossref.org/works?query.title=benzonatate+drug+interaction+cough+clinical+trials+combined&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 16547,
+      "sha256": "3db9d975e2fb4dd0b8b837ee1c24169642395a07edf8f84c9dcc84d9f46114f0"
+    },
+    "u91b-perm.raw": {
+      "url": "https://api.crossref.org/works?query.title=permethrin+combined+therapy+randomized+trial+alone+patients&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 67708,
+      "sha256": "8019011027bb40857ef0741855d7caeaa28778311f4dc7c431fea0d8f02ef22a"
+    },
+    "u91b-fus.raw": {
+      "url": "https://api.crossref.org/works?query.title=fusidic+acid+pharmacokinetic+interaction+controlled+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 23071,
+      "sha256": "0809502e3ca4a7d52ab98c1eaf6f4491b24acb2ae182045b50577c16fa59bd8b"
+    },
+    "u91b-rit.raw": {
+      "url": "https://api.crossref.org/works?query.title=ritodrine+hydrochloride+interaction+pharmacokinetics+combination+tocolysis&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 21534,
+      "sha256": "d4c97fbae253b618a4a96580ec32dde7e157c37f386c217d65e424d169d7c68b"
+    },
+    "u91b-praz.raw": {
+      "url": "https://api.crossref.org/works?query.title=prazosin+hydrochloride+interaction+effects+healthy+volunteers+blood+pressure&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 34834,
+      "sha256": "de6671a70a213bcbb06bf3f9682ff1abbef50103d0903ce8d0858e97537464c0"
+    },
+    "u91b-mid.raw": {
+      "url": "https://api.crossref.org/works?query.title=midodrine+hydrochloride+combination+monotherapy+hemodialysis+orthostatic+hypotension&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 29310,
+      "sha256": "18eafb95107a30e428ae1639b8984cd5d2d1118355b4521f5b5964d8255c4d60"
+    },
+    "u91b-hcq.raw": {
+      "url": "https://api.crossref.org/works?query.title=hydroxychloroquine+sulfate+pharmacokinetic+interactions+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 53687,
+      "sha256": "c9c3bffc663acbb46173422c997689c0cdc9f3e3182281c555a5ef730864a519"
+    },
+    "u91b-tin.raw": {
+      "url": "https://api.crossref.org/works?query.title=tinidazole+pharmacokinetics+interaction+healthy+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 429,
+      "bytes": 0,
+      "sha256": null,
+      "excluded": "http_error"
+    },
+    "u91f-lcms.raw": {
+      "url": "https://doi.org/10.1556/1326.2018.00439",
+      "http": 403,
+      "bytes": 919,
+      "sha256": "5a9a5105801f444f2d548466af588976ae92724ee6cd2a034952188f68a6bd91",
+      "excluded": "http_error",
+      "resolved": "https://www.akjournals.com:443/view/journals/1326/31/3/article-p194.xml"
+    },
+    "u91f-all.raw": {
+      "url": "https://doi.org/10.18203/issn.2454-5929.ijohns20180708",
+      "http": 200,
+      "bytes": 51370,
+      "sha256": "242d366b09384fe7ab5860c56667a816c034d499ef744ae79489dcddec2ba55f",
+      "resolved": "https://www.ijorl.com/index.php/ijorl/article/view/728"
+    },
+    "u91f-allergy.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+montelukast&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 84595,
+      "sha256": "ff3f75fbe442d52e3d716d0d5c28450da11f09c6d87061ebd48a965921bbf037"
+    },
+    "u91f-deslo.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+combination&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 85369,
+      "sha256": "65812159c88a64d665f19b812d2b0a0eab737b9ec16d39612e5297fd601ff8b3"
+    },
+    "u91f-levo.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+dihydrochloride&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 89248,
+      "sha256": "4dbc50e099085e8cff712b1689a1e6aa28caea7d8fbb0d21efc82b24cf01e232"
+    },
+    "u91f-mont.raw": {
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+plus+montelukast&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 92253,
+      "sha256": "06dd632864a33e52222a39126dcd3fd75d5a3b1214e2401c6975bcfd4fcd06c9"
+    },
+    "u91f-trazo.raw": {
+      "url": "https://api.crossref.org/works?query.title=trazodone+combined&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 57330,
+      "sha256": "329ddc2036240f0003dc14f8441933ba3c44438ce27f7eee613b150386ef63ed"
+    },
+    "u91f-chlor.raw": {
+      "url": "https://api.crossref.org/works?query.title=chlorambucil+pharmacokinetics&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 62468,
+      "sha256": "7d9a8575281574cb5b265c0a55cf30299099149f8bd484309193d343c43f2eda"
+    },
+    "u91f-fusi.raw": {
+      "url": "https://api.crossref.org/works?query.title=fusidic+acid+rifampicin+pharmacokinetics&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 66695,
+      "sha256": "45e07fff852430df9ab1e778845c472e846d6e6a6879af41be58a4e78bed7dfe"
+    },
+    "u91f-praz.raw": {
+      "url": "https://api.crossref.org/works?query.title=prazosin+pharmacokinetics&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 61372,
+      "sha256": "e11799f63ef05cf6b95831c6c333a2290596d36981aac0d8d02e4eb9fd284a00"
+    },
+    "u91f-neom.raw": {
+      "url": "https://api.crossref.org/works?query.title=neomycin+sulphate+absorption&filter=type%3Ajournal-article&rows=100&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title%2Clink%2Cresource",
+      "http": 200,
+      "bytes": 75150,
+      "sha256": "fe8d2aeacafccb9c1536f4122a598dde9e5e44c26facc1a255875c10336900af"
+    },
+    "u91r-a18pdf.raw": {
+      "url": "https://www.ijorl.com/index.php/ijorl/article/download/728/433",
+      "http": 200,
+      "bytes": 315249,
+      "sha256": "6c155e932fdbed898ca368b1880141b095ff029506caa7b51ff9411cc1a0546a"
+    },
+    "u91r-a20.raw": {
+      "url": "https://doi.org/10.18203/issn.2454-5929.ijohns20205625",
+      "http": 200,
+      "bytes": 52272,
+      "sha256": "d82316dafa16268ebf1b65227e9ac4e85d2bd34b7cdc8ada10d29500679bfeb4",
+      "resolved": "https://www.ijorl.com/index.php/ijorl/article/view/2658"
+    },
+    "u91r-a10.raw": {
+      "url": "https://doi.org/10.4172/2155-6121.1000103",
+      "http": 200,
+      "bytes": 159582,
+      "sha256": "3bf806a20d032457f7d84e031c004e7bd9d225c17d48b2cbf92c31514bc72ebe",
+      "resolved": "https://www.walshmedicalmedia.com/articles/18291/efficacy-of-montelukast-and-levocetirizine-as-treatment-for-allergic-rhinitis"
+    },
+    "u91r-a11.raw": {
+      "url": "https://doi.org/10.2500/ajra.2011.25.3540",
+      "http": 403,
+      "bytes": 5916,
+      "sha256": "f7a7d000ca4e371638880ddeceda7ab7a9e9eb0eb8f8f6f8b18d4f0473f66f24",
+      "excluded": "http_error",
+      "resolved": "https://journals.sagepub.com/doi/10.2500/ajra.2011.25.3540"
+    },
+    "u91r-a13.raw": {
+      "url": "https://doi.org/10.5958/j.2231-671x.2.3.046",
+      "http": 200,
+      "bytes": 74598,
+      "sha256": "f46854c4b0d3244968a6931a47c9d03ea0381fc9e3e9611893fb7c3c7a30a94d",
+      "resolved": "https://indianjournals.com/article/jrmee-2-3-013"
+    },
+    "u91r-a15.raw": {
+      "url": "https://doi.org/10.4168/aair.2015.7.2.158",
+      "http": 200,
+      "bytes": 159688,
+      "sha256": "1414d36b3fdd8097626d0289e6051436a8d2f82a345051941d1920d9484f1adb",
+      "resolved": "https://e-aair.org/DOIx.php"
+    },
+    "u91r-a16.raw": {
+      "url": "https://doi.org/10.1007/s12070-015-0910-z",
+      "http": 200,
+      "bytes": 256093,
+      "sha256": "2c5085380ce2595d74de184fefb4f24387c00dbc81c9db599d20420e369ad794",
+      "resolved": "https://link.springer.com/article/10.1007/s12070-015-0910-z"
+    },
+    "u91r-a16b.raw": {
+      "url": "https://doi.org/10.4103/ijdvl.ijdvl_551_16",
+      "http": 503,
+      "bytes": 91,
+      "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+      "excluded": "http_error",
+      "resolved": "https://ijdvl.com/effectiveness-and-safety-of-levocetirizine-10-mg-versus-a-combination-of-levocetirizine-5-mg-and-montelukast-10-mg-in-chronic-urticaria-resistant-to-levocetirizine-5-mg-a-double-blind-randomized-co/"
+    },
+    "u91r-a23.raw": {
+      "url": "https://doi.org/10.18565/therapy.2023.8.173-178",
+      "http": 200,
+      "bytes": 65721,
+      "sha256": "0192f499704db84462f85b52d66df81ac617ada87cce1f9cfbdaaf2ec54feeb2",
+      "resolved": "https://therapy-journal.ru/articles/Fiksirovannaya-kombinaciya-levocetirizin-montelukast-v-terapii-allergicheskogo-rinita.html"
+    },
+    "u91r-a20pdf.raw": {
+      "url": "https://www.ijorl.com/index.php/ijorl/article/download/2658/1539",
+      "http": 200,
+      "bytes": 334809,
+      "sha256": "89ad7aa40107ea941423ffa9998ef19deda6b5c284ac94915755deccc8501b74"
+    },
+    "u91r-a13pdf.raw": {
+      "url": "https://indianjournals.com/api/article-view/jrmee-2-3-013",
+      "http": 200,
+      "bytes": 74598,
+      "sha256": "98a730e7359b9425408f1771208d4d9132ff591f37d069c8e13fe9260b89426a",
+      "excluded": "not_pdf",
+      "resolved": "https://indianjournals.com/article/jrmee-2-3-013"
+    },
+    "u91r-a16pdf.raw": {
+      "url": "https://link.springer.com/content/pdf/10.1007/s12070-015-0910-z.pdf",
+      "http": 200,
+      "bytes": 256093,
+      "sha256": "5737adb2e7668d2394cd3b7d3283d577da72d39361af0fdb85b6e60477e13507",
+      "excluded": "not_pdf",
+      "resolved": "https://link.springer.com/article/10.1007/s12070-015-0910-z"
+    },
+    "u91r-a10pdf.raw": {
+      "url": "https://walshmedicalmedia.com/open-access/efficacy-of-montelukast-and-levocetirizine-as-treatment-for-allergic-rhinitis-2155-6121.1000103.pdf",
+      "http": 200,
+      "bytes": 159582,
+      "sha256": "3bf806a20d032457f7d84e031c004e7bd9d225c17d48b2cbf92c31514bc72ebe",
+      "excluded": "not_pdf",
+      "resolved": "https://www.walshmedicalmedia.com/articles/18291/efficacy-of-montelukast-and-levocetirizine-as-treatment-for-allergic-rhinitis"
+    },
+    "u91r-a15pdf.raw": {
+      "url": "https://e-aair.org/Synapse/Data/PDFData/9999AAIR/aair-7-158.pdf",
+      "http": 200,
+      "bytes": 1730,
+      "sha256": "ca47548539ee0d33689dc12fc248bc456f5a8cf5cea3ff8831a559a29258e77e",
+      "excluded": "not_pdf"
+    },
+    "u91x-a18cr.raw": {
+      "url": "https://api.crossref.org/works/10.18203/issn.2454-5929.ijohns20180708",
+      "http": 200,
+      "bytes": 4515,
+      "sha256": "a0d8da5152af9574643291e716789dd27cd8e2b6e2d899f5ffa9cac121ae6314"
+    },
+    "u91x-a20cr.raw": {
+      "url": "https://api.crossref.org/works/10.18203/issn.2454-5929.ijohns20205625",
+      "http": 200,
+      "bytes": 4288,
+      "sha256": "28eb25fa1f07230e51127721a578c886b77f54ebe9d9707a8c7fe4ac02e4b718"
+    },
+    "u91x-nasal.raw": {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01430260",
+      "http": 200,
+      "bytes": 5923,
+      "sha256": "1217aadf6246d53f2dc1ef97a3ce039f58f4d85d4588666eb834a2097a86ec46"
+    },
+    "u91x-alltrial.raw": {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=levocetirizine%20AND%20montelukast&query.locn=India&pageSize=100&countTotal=true",
+      "http": 200,
+      "bytes": 31,
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    "u91x-glentrial.raw": {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=levocetirizine%20AND%20Glenmark&pageSize=100&countTotal=true",
+      "http": 200,
+      "bytes": 31,
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    "u91ref-39171880cr.raw": {
+      "url": "https://api.crossref.org/works/10.17116/otorino20248904168",
+      "http": 200,
+      "bytes": 14826,
+      "sha256": "469f4c64710ddbb917e9c8d112e91993752ee41e266ea422ec51f6acfbc1e758"
+    },
+    "u91ref-39171880web.raw": {
+      "url": "https://doi.org/10.17116/otorino20248904168",
+      "http": 200,
+      "bytes": 327126,
+      "sha256": "2f34ce9fc25204a813d2dcb39c0716967e731992edf795d615ace1a3cab1f418",
+      "resolved": "https://www.mediasphera.ru/issues/vestnik-otorinolaringologii/2024/4/1004246682024041068"
+    },
+    "u91ref-39394937cr.raw": {
+      "url": "https://api.crossref.org/works/10.1080/02770903.2024.2415544",
+      "http": 200,
+      "bytes": 13493,
+      "sha256": "97230b2bcc9a3ad988f4f38639f25572b09313ea1cd6b74fa39389b8c46e42ec"
+    },
+    "u91ref-39394937web.raw": {
+      "url": "https://doi.org/10.1080/02770903.2024.2415544",
+      "http": 403,
+      "bytes": 5941,
+      "sha256": "2a9586c6662606d57503ebaba635f7e4580302a5bda9dd6493de8ebe93afcfb0",
+      "excluded": "http_error",
+      "resolved": "https://www.tandfonline.com/doi/full/10.1080/02770903.2024.2415544"
+    },
+    "u91ref-40664175cr.raw": {
+      "url": "https://api.crossref.org/works/10.1159/000547410",
+      "http": 200,
+      "bytes": 6525,
+      "sha256": "7e57263b52e8b4b618c12f0c1f7952022aa68df0ce9022e82b3a0e50576be67f"
+    },
+    "u91ref-40664175web.raw": {
+      "url": "https://doi.org/10.1159/000547410",
+      "http": 403,
+      "bytes": 5864,
+      "sha256": "0927c4c27c984cdab0506f11e164a96112534cbaa75db403fc7d2f7e59bd32ed",
+      "excluded": "http_error",
+      "resolved": "https://karger.com/article/doi/10.1159/000547410"
+    },
+    "u91ref-41170705cr.raw": {
+      "url": "https://api.crossref.org/works/10.23822/EurAnnACI.1764-1489.420",
+      "http": 200,
+      "bytes": 2036,
+      "sha256": "b5569118aeed4ba03a7502d412b1792bcb665d39c5bc1b2c8eebf47ba8ddec63"
+    },
+    "u91ref-41170705web.raw": {
+      "url": "https://doi.org/10.23822/EurAnnACI.1764-1489.420",
+      "http": 200,
+      "bytes": 48093,
+      "sha256": "aac37b1c09e344f75996231acf7aacefcf6e9d4b468383b78cb493835250a2e9",
+      "resolved": "https://www.eurannallergyimm.com/efficacy-comparison-of-combined-montelukast-antihistamine-and-montelukast-monotherapy-in-allergic-rhinitis-a-meta-analysis-of-randomized-controlled-trials/"
+    },
+    "u91ref-hwang.raw": {
+      "url": "https://www.eurannallergyimm.com/wp-content/uploads/2025/10/Hwang-1.pdf",
+      "http": 200,
+      "bytes": 1638561,
+      "sha256": "a8d3a6c88e177c78149f3f3ea148a11c54590fe1b20b40a0f7e4361e5e5ac20c"
+    }
+  }
+}

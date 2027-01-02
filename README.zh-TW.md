@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+查 `levocetirizine` 與 `montelukast`，可看[兩篇結果相同且分母待核的原文](docs/atc3.md#u92)。兩個 DOI 均指向同一份核讀，獨立試驗數與合計人數維持未知。
+
 [按完整 PMID 清單處理少回的資料](docs/atc3.md#u91)。三個不完整頁都缺同一筆，分開保留缺證，三個重查頁已逐筆對帳。
 
 [重播日本文獻雙語檢索](docs/atc3.md#u90)。涵蓋 13 席只差一位夥伴的成分。七頁缺可判讀的總數，另有一份 PDF 連到訂閱登入頁，均保留缺口。

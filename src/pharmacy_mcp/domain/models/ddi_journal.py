@@ -14,8 +14,10 @@ class JournalLayer:
         raw: bytes,
         claims: dict[tuple[str, str], list[Record]],
         research: dict[str, Record],
+        overlap: bytes | None = None,
     ) -> None:
         self.sha256 = hashlib.sha256(raw).hexdigest()
+        self.overlap_sha256 = hashlib.sha256(overlap).hexdigest() if overlap else None
         self.index: dict[tuple[str, str], list[Record]] = defaultdict(list)
         self.clarifications: dict[str, Record] = {}
         for item in json.loads(raw):
@@ -52,6 +54,16 @@ class JournalLayer:
                     self.index["drug", drug].append(item)
                 self.index["doi", doi].append(item)
 
+        for group in json.loads(overlap) if overlap else []:
+            review = overlap_review(group)
+            for item in group["observations"]:
+                idx = ("doi", item["doi"].casefold())
+                if self.index.get(idx) or claims.get(idx):
+                    raise ValueError("Already indexed DOI")
+                self.index[idx].append(review)
+            for drug in group["pair"]:
+                self.index["drug", drug].append(review)
+
     def project(self, claim: Record) -> Record:
         studies = claim.get("studies", [])
         if len(studies) != 1 or not (
@@ -86,3 +98,74 @@ class JournalLayer:
             "journal_review": article,
         }
         return {**claim, "endpoint": article["endpoint"], "studies": [corrected]}
+
+
+def overlap_review(group: Record) -> Record:
+    """Flag matching arm-level results without deciding whether the trials are independent."""
+    reports = group["observations"]
+    if (
+        len(reports) != 2
+        or len(set(group["pair"])) != 2
+        or group["status"] != "held"
+        or group["scope"] != "possible_shared_population"
+        or group["credit"] is not False
+        or group["clinical_transfer"] is not False
+        or group["independent_trials"] is not None
+        or group["pooled_n"] is not None
+        or len({r["doi"].casefold() for r in reports}) != 2
+        or len({r["pdf_sha256"] for r in reports}) != 2
+    ):
+        raise ValueError("Unverified report pair")
+    first, second = reports
+    n = len(group["arm_order"])
+    if (
+        n != 3
+        or len(set(group["arm_order"])) != n
+        or any(
+            len(first[k]) != n
+            for k in ("arm_n", "least_squares_means", "standard_errors")
+        )
+        or len(first["vs_single_p"]) != n - 1
+        or any(
+            first[k] != second[k]
+            for k in (
+                "arm_n",
+                "least_squares_means",
+                "standard_errors",
+                "overall_p",
+                "vs_single_p",
+            )
+        )
+    ):
+        raise ValueError("Unmatched arm statistics")
+    counts = second["randomized_arms"]
+    if (
+        len(counts) != n
+        or len(second["per_protocol"]) != n
+        or any(
+            a != b + c or not 0 < p <= i <= a
+            for a, b, c, p, i in zip(
+                counts,
+                second["completed"],
+                second["withdrawn"],
+                second["per_protocol"],
+                second["arm_n"],
+                strict=True,
+            )
+        )
+    ):
+        raise ValueError("Inconsistent arm flow")
+    return {
+        **group,
+        "denominator_audit": {
+            "arms_total": sum(counts),
+            "completed": sum(second["completed"]),
+            "withdrawn": sum(second["withdrawn"]),
+            "itt": sum(second["arm_n"]),
+            "per_protocol": sum(second["per_protocol"]),
+            "conflict": len(
+                {sum(counts), second["randomized_text"], second["randomized_abstract"]}
+            )
+            != 1,
+        },
+    }

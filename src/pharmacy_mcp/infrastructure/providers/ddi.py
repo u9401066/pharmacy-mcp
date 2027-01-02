@@ -175,6 +175,13 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         != "f15680e57732e03a39db1585ae9e03d55bc3fc6593f7e128eaf7c947fd77e5e9"
     ):
         raise ValueError("Changed J-STAGE evidence")
+    overlap = read_batch("ddi_overlap_20270102.json") if through is None else None
+    if (
+        overlap is not None
+        and hashlib.sha256(overlap).hexdigest()
+        != "28e52fdd01f8b7f94553baf2cc44b58d4ab3219ed56a8b609ad235f213c55961"
+    ):
+        raise ValueError("Changed report overlap review")
     return DDIGraph(
         merged,
         json.loads(table),
@@ -202,6 +209,7 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         posted_results=json.loads(posted_raw) if posted_raw is not None else None,
         posted_sha256=posted_sha256,
         journal_raw=journal_raw,
+        overlap_raw=overlap,
         through=through,
         include_ubidecarenone_stop=through is None or through >= "20270101-t07b",
     )
@@ -2086,6 +2094,22 @@ class DDIEvidenceProvider:
             ),
         ]
         for article in articles:
+            if article.get("scope") == "possible_shared_population":
+                warnings.append(article["limitations"])
+                for paper in article["observations"]:
+                    sources.append(
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title=paper["citation"]
+                            + " · "
+                            + paper["doi"]
+                            + " · "
+                            + paper["locator"],
+                            uri=paper["url"],
+                            version=paper["pdf_sha256"],
+                        )
+                    )
+                continue
             warnings.append(
                 "日本人體研究，不能外推產品、臨床療效或安全。" + article["limitations"]
             )
@@ -2249,6 +2273,7 @@ class DDIEvidenceProvider:
             status=ResponseStatus.PARTIAL
             if data["truncated"]
             or data.get("journal_sha256")
+            or data.get("overlap_sha256")
             or phosphate
             or data.get("label_stops")
             or STUDY_LIMITS.keys() & data["research"].keys()

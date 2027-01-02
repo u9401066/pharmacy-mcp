@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Show a cross-publication overlap warning](docs/atc3.md#u92) for two rhinitis reports in evidence 2027.1.2.36. Preserve the conflicting randomized totals and display analysis populations separately.
+
 - [Reconcile partial SDK responses](docs/atc3.md#u91) with the original search population. Deduplicate missing IDs across queries and keep the original pages outside evidence intake.
 
 - [Screen J-STAGE results by DOI and article URL](docs/atc3.md#u90), detecting incomplete pages, search errors and a subscription response. Record 11 decisions without clinical credit.
