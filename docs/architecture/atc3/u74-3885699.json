@@ -1,0 +1,52 @@
+{
+  "observed_at": "2027-01-02T08:35Z",
+  "pmid": "3885699",
+  "doi": "10.1016/0002-8703(85)90636-2",
+  "credit": false,
+  "attempts": {
+    "cr": {
+      "url": "https://api.crossref.org/works/10.1016/0002-8703(85)90636-2",
+      "last_url": "https://api.crossref.org/works/10.1016/0002-8703(85)90636-2",
+      "status": 200,
+      "bytes": 11287,
+      "sha256": "99a4f447577ccd0ea859961a8e1c8ed064e796548b0ec59668bfc07d1aa05c24",
+      "result": "metadata_only"
+    },
+    "oa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.1016%2F0002-8703%2885%2990636-2&format=json",
+      "last_url": "https://api.openaire.eu/search/publications?doi=10.1016%2F0002-8703%2885%2990636-2&format=json",
+      "status": 200,
+      "bytes": 23715,
+      "sha256": "2731360179f34fb8e37382781ff6e8a96aee9f2b1e8d19b745a6ed0b0398f40f",
+      "result": "metadata_only"
+    },
+    "doi": {
+      "url": "https://doi.org/10.1016/0002-8703(85)90636-2",
+      "last_url": "https://linkinghub.elsevier.com/retrieve/pii/0002870385906362",
+      "status": null,
+      "result": "proxy_connect_403"
+    },
+    "journal": {
+      "url": "https://www.ahjonline.com/article/0002-8703(85)90636-2/fulltext",
+      "last_url": "https://www.sciencedirect.com/science/article/pii/0002870385906362",
+      "status": null,
+      "result": "proxy_connect_403"
+    },
+    "sd": {
+      "url": "https://www.sciencedirect.com/science/article/pii/0002870385906362",
+      "last_url": "https://www.sciencedirect.com/science/article/pii/0002870385906362",
+      "status": null,
+      "result": "proxy_connect_403"
+    },
+    "hal": {
+      "url": "https://api.archives-ouvertes.fr/search/?q=doiId_s:%2210.1016/0002-8703(85)90636-2%22&fl=title_s,doiId_s,fileMain_s,uri_s",
+      "last_url": "https://api.archives-ouvertes.fr/search/?q=doiId_s:%2210.1016/0002-8703(85)90636-2%22&fl=title_s,doiId_s,fileMain_s,uri_s",
+      "status": 200,
+      "bytes": 116,
+      "sha256": "316b596864c92e18c8f6688107ad49ecfc3fe632ebdc85efe82c65ed28ba8064",
+      "result": "no_records"
+    }
+  },
+  "limit": "書目不能證明使用 maleate，代理未能連線不代表沒有全文。",
+  "next_step": "以授權館藏核對方法段製劑名稱、配對結果和救援處置。"
+}

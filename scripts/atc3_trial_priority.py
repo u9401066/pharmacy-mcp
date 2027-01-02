@@ -185,6 +185,40 @@ def screen_progress(reading, notes):
     }
 
 
+def name_index(source, articles, pending):
+    """Index literal terms only within their own method query's PMID set."""
+    terms = defaultdict(set)
+    for query in source["queries"].values():
+        names = re.findall(r'\bMETHODS:"([^"]+)"', query["query"])
+        for pid in query["pmids"]:
+            terms[pid].update(names)
+    matches = {}
+    others = []
+    patterns = {}
+    for pid in sorted(pending, key=int):
+        hits = {}
+        for name in sorted(terms[pid]):
+            if name not in patterns:
+                patterns[name] = re.compile(
+                    r"(?<!\w)" + re.escape(name) + r"(?!\w)", re.I
+                )
+            for field in ("title", "abstract"):
+                if m := patterns[name].search(articles[pid].get(field) or ""):
+                    hits[name] = [field, m.start(), m.end()]
+                    break
+        if hits:
+            matches[pid] = hits
+        else:
+            others.append(pid)
+    return {
+        "scope": "pending_reading_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "first_mentions": matches,
+        "no_literal_match": others,
+    }
+
+
 def report(
     cache,
     sweep,
@@ -196,6 +230,7 @@ def report(
     *,
     additional_notes=(),
     check_registrations=False,
+    index_names=False,
     all_novel=False,
     batch_size=20,
     additional_receipt=(),
@@ -235,21 +270,19 @@ def report(
     gate, articles = G["collect_with_articles"](cache, sweep, status, receipts)
     checked = M["reconcile"](cache, source, trials["pages"], read(receipts), gate)
     reading = M["reading_pages"](cache, source, checked, gate, reviewed, {})
+    priorities = partition(articles, trials, reading, all_novel=all_novel)
+    if abstract_notes or index_names:
+        progress = screen_progress(reading, merge_reviews(abstract_notes))
+        if abstract_notes:
+            metadata["abstract_progress"] = progress
+        if index_names:
+            metadata["method_names"] = name_index(source, articles, progress["pending"])
     return {
         "inputs": {p.name: sha(p) for p in inputs},
         "through": source["through"],
         "prefix": prefix,
         **metadata,
-        **(
-            {
-                "abstract_progress": screen_progress(
-                    reading, merge_reviews(abstract_notes)
-                )
-            }
-            if abstract_notes
-            else {}
-        ),
-        **partition(articles, trials, reading, all_novel=all_novel),
+        **priorities,
         **(
             {"registrations": registration_check(cache, reading, articles)}
             if check_registrations
@@ -263,6 +296,11 @@ if __name__ == "__main__":
     for name in ("cache", "sweep", "status", "receipts", "methods", "notes"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--prefix", required=True)
+    parser.add_argument(
+        "--index-names",
+        action="store_true",
+        help="Locate literal METHODS terms in pending titles and abstracts. Retain unmatched reports.",
+    )
     parser.add_argument(
         "--batch-size",
         type=int,

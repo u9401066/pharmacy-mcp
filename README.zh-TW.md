@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[在待讀文獻定位方法段檢索詞](docs/atc3.md#u74)。9 批收齊 872 篇，保留所有未命中者。藥名出現只能協助排序。
+
 [核對不同表格的人數](docs/atc3.md#u73)。區分隨機分派及實際分析的人數，僅有用藥人數時保留同時暴露未知。
 
 查 `methylergonovine maleate` 與 `estradiol 17beta` 可見[同一鹽型的兩個名稱與冠脈激發研究](docs/atc3.md#u71b)。改查 `tiapamil` 則只見待核鹽型的線索。固定 459 席中，345 席至少一位夥伴，320 席至少三位。

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Find exact query terms in pending papers](docs/atc3.md#u74). Nine PubMed pages cover 872 new records. A name match helps order reading and never proves exposure.
+
 [Compare participant counts across tables](docs/atc3.md#u73). The audit distinguishes randomized and analyzed groups and keeps concurrent exposure unknown when only separate treatment counts are available.
 
 Query `methylergonovine maleate` with `estradiol 17beta` to see [the matched salt and the limits of a coronary challenge](docs/atc3.md#u71b). Changing the partner to `tiapamil` gives a lead with unconfirmed salt identity. Among 459 frozen slots, 345 now have at least one partner and 320 have at least three.

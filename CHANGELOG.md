@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile 872 remaining methods leads](docs/atc3.md#u74), index pending name mentions and trace ten full texts to paragraphs and tables.
+
 - [Screen all 41 selected methods reports](docs/atc3.md#u73). Check participant counts across 15 full texts and bound possible overlap without inferring concurrent treatment.
 
 - [Link both names for one maleate salt](docs/atc3.md#u71b) to two specified reports and withhold the rescue observation. Evidence 2027.1.2.31 adds three pairs and five papers. Keep conflicting denominators, dosing schedules and scan timing visible.

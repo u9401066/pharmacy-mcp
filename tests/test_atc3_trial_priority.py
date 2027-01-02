@@ -383,3 +383,70 @@ def test_bulk_priority_records_only_traced_sources_as_reviewed():
             )
             == doc
         )
+
+
+def test_pending_name_index_never_assigns_an_arm_or_uses_another_pages_query():
+    source = {
+        "queries": {
+            "one": {
+                "query": 'METHODS:"alpha" OR METHODS:"x+y" OR TITLE_ABS:"beta"',
+                "pmids": ["1", "2", "3"],
+            },
+            "two": {"query": 'METHODS:"beta"', "pmids": ["3", "4"]},
+        }
+    }
+    articles = {
+        "1": {"title": "ALPHA", "abstract": "x+y and alpha"},
+        "2": {"title": "alphas and beta", "abstract": "xxy"},
+        "3": {"title": "Beta"},
+    }
+    index = M["name_index"](source, articles, {"1", "2", "3"})
+    assert index["first_mentions"] == {
+        "1": {"alpha": ["title", 0, 5], "x+y": ["abstract", 0, 3]},
+        "3": {"beta": ["title", 0, 4]},
+    }
+    assert index["no_literal_match"] == ["2"]
+    assert not index["credit"] and not index["clinical_transfer"]
+
+
+def test_u74_all_remaining_methods_are_reconciled_once():
+    out = read(D / "u74-priority.json")
+    completed = read(D / "u74-sources.json")["records"]
+    names = out["method_names"]
+    sets = [
+        set(completed),
+        set(names["first_mentions"]),
+        set(names["no_literal_match"]),
+    ]
+    assert [len(group) for group in sets] == [10, 91, 771]
+    pages = read(D / "u74-selection.json")
+    assert [len(page) for page in pages.values()] == [100] * 8 + [72]
+    remaining = {
+        k
+        for k, v in read(D / "u70-methods.json")["records"].items()
+        if v["action"] == "collect_pubmed"
+    } - set().union(*read(D / "u70-selection.json").values())
+    assert len(remaining) == 872
+    assert remaining == set().union(*sets) == set().union(*pages.values())
+    assert "floats-group / Table 1[4]" in completed["23533796"]["text_sha256"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        assert (
+            M["report"](
+                cache,
+                D / "sweep-114-u71b.json",
+                D / "u71b-status.json",
+                D / "u74-receipts.json",
+                D / "u74-methods.json",
+                "u74-method",
+                D / "u74-notes.json",
+                all_novel=True,
+                batch_size=100,
+                index_names=True,
+                check_registrations=True,
+            )
+            == out
+        )
+        assert M["M"]["trace_sources"](
+            cache, read(D / "u74-checked.json"), read(D / "u74-notes.json")
+        ) == read(D / "u74-sources.json")

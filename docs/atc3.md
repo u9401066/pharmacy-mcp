@@ -6204,3 +6204,20 @@ PYTHONPATH=src uv run python scripts/atc3_preflight.py "$c" "$d/sweep-114-u66b.j
 d=docs/architecture/atc3
 uv run python scripts/atc3_arm_margins.py .cache/atc3/u70 "$d" | diff - "$d/u73-margins.json"
 ```
+
+## u74
+
+2027 年 1 月 2 日沿用 u70 的 13 個方法段查詢。原有 913 個新 PMID 扣除先前核對的 41 個，[剩餘 872 篇](architecture/atc3/u74-selection.json)以 PubMed Search MCP 每批最多 100 筆收件，8 批各 100 筆及最後 72 筆。若用原本的 20 筆上限需 44 批。這是分頁數比較，沒有量測網路耗時。
+
+[閱讀索引](architecture/atc3/u74-priority.json)在每篇所屬查詢內找 METHODS 字串，標題優先，紀錄首次命中的欄位與從零起算的半開區間。待讀 862 篇中 91 篇有位置，771 篇仍須核對方法、別名與藥物角色。不得因藥名出現就視為合用，或因未命中就排除。此步不變更 320/459。
+
+[十篇原文定位](architecture/atc3/u74-sources.json)含表格、段落及雜湊。PMID 23533796 的表一以 ≥120 分組，正文寫 above。第 1 天 34/37 對 4/8 的 OR 11.3 是血糖門檻，並非酮酸中毒發生率。PMID 35962336 的肺水腫 HR 恰巧也是 11.3，但暴露是安胎藥類別與 betamethasone，無法歸到單一成分。
+
+[3885699 六項追查](architecture/atc3/u74-3885699.json)中 Crossref 及 OpenAIRE 只有書目可核，HAL 該 DOI 無命中，另三條路徑未建立連線。待合法館藏確認 maleate，不從書目推回鹽型。
+
+以保留收件的工作區重播，舊快照維持不變。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u71b-status,u74-receipts,u74-methods,u74-notes}.json --prefix u74-method --batch-size 100 --all-novel --check-registrations --index-names | diff - "$d/u74-priority.json"
+```
