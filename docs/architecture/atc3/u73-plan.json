@@ -1,0 +1,333 @@
+{
+  "notes": {
+    "28052111": {
+      "locations": {
+        "body": [
+          11,
+          35,
+          38,
+          39
+        ],
+        "Table 4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "basis": "早期八組隨機試驗資料重建。表四分派 2308 人、分析 1599 人，列各組對安慰劑的改善比例差。",
+      "limit": "摘要兩組拼字與表四不同。方法的 pyridoxine 有 hydrochloride 及 succinate，dicyclomine 的因子分析未報。研究者指出資料完整性疑慮。",
+      "next_step": "取得原始分組碼、藥品紀錄、遺漏與排除資料前，暫停使用該研究建邊。",
+      "xml_sha256": "c83d4a89386a4995eaa71420c49545c68ffedbdc9f8dff6f0daab18d7ee13f6c"
+    },
+    "22577544": {
+      "locations": {
+        "body": [
+          6,
+          7,
+          9,
+          10
+        ]
+      },
+      "basis": "急性腎絞痛開放隨機比較。兩組皆肌注 dicyclomine 20 mg，分別搭配 dexketoprofen 或 diclofenac 50 mg。",
+      "limit": "替換止痛成分，無單用組。",
+      "next_step": "查相同止痛成分加減 dicyclomine 的比較。",
+      "xml_sha256": "d285ff9c7c42893f0f72e492805fd46a9215d49f362dca75b62ed3eaab2bd76f"
+    },
+    "37800559": {
+      "locations": {
+        "body": [
+          9,
+          44
+        ]
+      },
+      "basis": "傷口浸潤用 ropivacaine 加 Diprospan。",
+      "limit": "第九段寫 dipropionate，第 44 段寫 propionate。複方含不同酯，無法單獨歸因到磷酸鹽。",
+      "next_step": "核品項及原始處方，追單酯對照。",
+      "xml_sha256": "2ed6a933035a0293e5d818708c257a9f533edad3667dc767724af7cd27eebae8"
+    },
+    "43144193": {
+      "locations": {
+        "body": [
+          6,
+          11,
+          26,
+          31
+        ]
+      },
+      "basis": "三組各分派 35 人，依方案分析 97 人。7 mg 複方含等效 2 mg 磷酸鹽及 5 mg 雙丙酸酯。三組首次啟動靜脈自控止痛平均 12.08、17.74、18.57 小時。",
+      "limit": "所有組均有 ropivacaine，兩個加藥組皆為複方。不可拆成單酯效應。",
+      "next_step": "查有獨立磷酸鹽組的試驗。",
+      "xml_sha256": "89fbeaf59f83a9cfbac0ac8e9a74bbc2cbd2759deba16abd3ddeb8b53be74656"
+    },
+    "35201475": {
+      "locations": {
+        "body": [
+          2,
+          9,
+          10,
+          34
+        ]
+      },
+      "basis": "BromAc 合用 bromelain 和 acetylcysteine。32 個治療期。另兩人濃度測量的途徑、體積及採樣時間不同。",
+      "limit": "治療期數不是人數，沒有兩成分獨立對照。",
+      "next_step": "核重複受試者與途徑相同的單方對照。",
+      "xml_sha256": "1b5c822691847409ffe389e97038476f34eb65359fcb84698c7f9b89d0e002e6"
+    },
+    "37895453": {
+      "locations": {
+        "body": [
+          5
+        ],
+        "floats-group / Table 2": [
+          1,
+          3,
+          7,
+          8,
+          9
+        ]
+      },
+      "basis": "225 人依先測血管分組，133 和 92 人中各有 4 和 8 人使用 methylergometrine maleate。僅部分人在 acetylcholine 後接受此藥。",
+      "limit": "表二序列激發的首組 1 人旁列 2%，與 133 人的簡單比例不同。匹配後各 60 人，勿混用。",
+      "next_step": "查序列激發的實際分母，另核參考文獻 18 的 ergonovine，勿混同甲基衍生物。",
+      "xml_sha256": "c9d0a058deb7a1bad867a606b191b99857219af6dde7aa909fe8593d1935f20e"
+    },
+    "39047141": {
+      "locations": {
+        "body": [
+          4,
+          5,
+          6,
+          8,
+          11,
+          12,
+          15,
+          16
+        ]
+      },
+      "basis": "八人收案，七人可評估。三週 digoxin 前後比較 sodium iodide I-123 影像。兩次均先用 Thyrogen，未見恢復攝取。",
+      "limit": "方法稱第 1、2 日刺激先於第 0 日掃描，濃度門檻為 ng/L，結果為 µg/L。登錄首日與正文給法不同。",
+      "next_step": "核給藥日曆、濃度單位及登錄首日負荷量，勿用於劑量推算或視為 thyrotropin 獨立效應。",
+      "xml_sha256": "70a2f94bab59a8c937428a564efc63421340ca713800571afeeee8b41ad4136b"
+    },
+    "30350178": {
+      "locations": {
+        "body": [
+          7,
+          25,
+          38
+        ]
+      },
+      "basis": "Afatinib 加 trastuzumab，表一列 racecadotril、loperamide 處理腹瀉。第 38 段明列藥動數據與歷史隊列比較。",
+      "limit": "處置表不等於實際給藥。未見藥動交互作用不能解讀成有同步單方對照或排除藥效作用。",
+      "next_step": "查實際止瀉用藥紀錄及同期單方研究。",
+      "xml_sha256": "150bb1e360b67e9c5933923da3e856405cee929c78f35c1f1186455810ec5460"
+    },
+    "37851092": {
+      "locations": {
+        "body": [
+          8
+        ]
+      },
+      "basis": "Methenamine 加 methylthioninium chloride 對 phenazopyridine hydrochloride，三日口服。",
+      "limit": "已核實鹽酸鹽在另一臂，無法認定與前兩藥合用。",
+      "next_step": "查保留同一背景、只改變一個有效成分的對照。",
+      "xml_sha256": "12435de140fedd9184c474005d097e0bd30ab63990e37d83414012981540b2d0"
+    },
+    "41499296": {
+      "locations": {
+        "body": [
+          7
+        ]
+      },
+      "basis": "Dextromethorphan/quinidine 試驗把正在使用 tetrabenazine 列為排除條件。",
+      "limit": "排除條件不能當作共同暴露，也不足以判斷安全性。",
+      "next_step": "查實際合用的研究及分期。",
+      "xml_sha256": "4e4cd2abc943513260e27d4c6d24df3bed735e5582a0e3addd4cdf4db70337fa"
+    },
+    "37202946": {
+      "locations": {
+        "body": [
+          5
+        ]
+      },
+      "basis": "標準治療含局部 erythromycin、fluorometholone、熱敷與清潔，另一臂使用多成分眼膠。",
+      "limit": "沒有逐一移除藥物的對照，不能把整組效應歸給兩藥。",
+      "next_step": "查同一照護下的單藥及合用對照。",
+      "xml_sha256": "f7aef96a963cbe7477b8474bbfdb9735e62b20535bb73519d69454821d051a9f"
+    },
+    "42268261": {
+      "locations": {
+        "body": [
+          13,
+          55
+        ]
+      },
+      "basis": "共同注射液含磷酸鹽、雙丙酸酯和 lidocaine。正文列兩酯 1.25 和 0.5 mg，先調配 10 mL 再移除 1 mL。",
+      "limit": "調配量與實際注入量有別。不得從其他研究的配方倒推本研究單酯劑量。",
+      "next_step": "查配藥紀錄、共同介入與實際注射量。",
+      "xml_sha256": "2790091102f8fb4c119f5d80e8e8e2a043976439d5e480a0254b70909f775343"
+    },
+    "33152450": {
+      "locations": {
+        "body": [
+          10,
+          16,
+          22
+        ],
+        "Table 2": [
+          1,
+          3,
+          4
+        ]
+      },
+      "basis": "對照組 22 人中 18 人完成並納入。表二列 hydroxychloroquine 5 人及 Arbidol 15 人。第十段明列 hydroxychloroquine sulfate。",
+      "limit": "只有分項人數，未知實際個人交集、給藥是否重疊及配對結果。",
+      "next_step": "查用藥時間及按兩藥暴露分層的結果，勿將全體視為同時使用。",
+      "xml_sha256": "d589cc525fae2c2a14b376a821b9c8b6a4875d9a56a3b0e855cf19fc64f4090f"
+    },
+    "35674861": {
+      "locations": {
+        "body": [
+          5,
+          6,
+          10
+        ]
+      },
+      "basis": "229 人中 202 人納入分析，單用 89 人、合用 MTX 88 人、合用任一 csDMARD 113 人。最後一組明列包含 MTX 及多種可能藥品。",
+      "limit": "次群可重疊，不能相加。列出允許 hydroxychloroquine sulfate 不能當作所有人均使用。",
+      "next_step": "取各成分使用人數、個人時序與單獨對照。",
+      "xml_sha256": "362b949079c74bf871a75f3f467b7f01e6de6991d4cfcc99879f463d0ee5fd64"
+    },
+    "32062671": {
+      "locations": {
+        "body": [
+          5,
+          6,
+          16
+        ],
+        "floats-group / Table 1": [
+          1,
+          5
+        ],
+        "floats-group / Table 2": [
+          1,
+          2,
+          3
+        ],
+        "floats-group / Table 3": [
+          1
+        ],
+        "floats-group / Table 4": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "basis": "摘要總數 96，依治療線別 41 和 55。正文第六段 48 和 48，含 calcium leucovorin。表一、二各列 55 和 55，表三 41 和 55，表四依治療線別 26 和 29。",
+      "limit": "表四 ORR、DCR 末列分別 0.001、0.119，正文第十六段的兩個 P 值順序相反。無法判明分組和分析單位，不單獨歸因至 folinate。",
+      "next_step": "查試驗流程、原分組碼、各表分母與勘誤。",
+      "xml_sha256": "09ea8a1a3c1eb354a9b0a8edd56928a1a53d52a7a7e33b389c870c57a482008a"
+    }
+  },
+  "groups": {
+    "other_assignment": {
+      "pmids": [
+        "20403176",
+        "22549281",
+        "24266596",
+        "42520054"
+      ],
+      "basis": "各為溫度策略、血管張力素途徑藥物、C1 抑制劑途徑或 tranexamic acid 研究。未從摘要確認目標止血成分有獨立對照。",
+      "next_step": "核伴隨及救援藥給藥表，區分其他止血成分。"
+    },
+    "laboratory": {
+      "pmids": [
+        "24244398"
+      ],
+      "basis": "Bromelain 與 selectin 的細胞研究缺人體藥對比較。",
+      "next_step": "查人體合用與單藥對照。"
+    },
+    "neurologic_background": {
+      "pmids": [
+        "24347577",
+        "35941373"
+      ],
+      "basis": "研究比較移植或 pepinemab，未見按 tetrabenazine 暴露分組的效果。",
+      "next_step": "查神經症狀治療使用表，辨別排除條件。"
+    },
+    "procedure": {
+      "pmids": [
+        "26445823",
+        "30915366",
+        "37109598",
+        "42472794"
+      ],
+      "basis": "分別涉及組織膠、針刀、椎間盤血小板製劑或手法治療。未分離目標藥物與另一成分的作用。",
+      "next_step": "核處置組成及背景藥。"
+    },
+    "classes": {
+      "pmids": [
+        "27038789",
+        "28560470"
+      ],
+      "basis": "抗膽鹼藥類別或抗風濕藥比較未分出目標成分的合用結果。",
+      "next_step": "取具體製劑及各藥分層結果。"
+    },
+    "different_resin": {
+      "pmids": [
+        "28919716"
+      ],
+      "basis": "樹脂適口性與物性研究，不能把鈉鹽當鈣鹽。",
+      "next_step": "查單獨標示鈣鹽的吸附與人體研究。"
+    },
+    "antenatal": {
+      "pmids": [
+        "30707225",
+        "38557442",
+        "39365094",
+        "40435347",
+        "40484425"
+      ],
+      "basis": "產前類固醇療程、重複劑量或長期追蹤，未確認第二種藥物的獨立比較。",
+      "next_step": "查原試驗編號及追蹤樣本重疊，核酯型。"
+    },
+    "parallel_or_switch": {
+      "pmids": [
+        "32729888",
+        "32729897"
+      ],
+      "basis": "AVENUE 的 E 臂先 ranibizumab 至第八週再換 faricimab。另一篇分臂使用兩藥且不允許救援注射。",
+      "next_step": "僅在能證實實際合用與單藥比較時重開。"
+    },
+    "monotherapy": {
+      "pmids": [
+        "34037911"
+      ],
+      "basis": "HCQ 預防研究檢驗遠距試驗可行性，未分出交互作用。",
+      "next_step": "查介入期用藥與暴露分層。"
+    },
+    "ocular_models": {
+      "pmids": [
+        "39535744",
+        "39535745",
+        "41927600"
+      ],
+      "basis": "眼內單藥藥動、藥效或篩選期分析，無法從雙標的結合或不同產品試驗判定合用。",
+      "next_step": "先核共同暴露及研究重複，再找交互作用比較。"
+    },
+    "vehicle": {
+      "pmids": [
+        "41795141"
+      ],
+      "basis": "局部 folinic acid 加凝膠或僅凝膠，各五人。載體無法當第二個有效成分。",
+      "next_step": "核途徑、鹽型及其他具名藥物對照。"
+    }
+  }
+}

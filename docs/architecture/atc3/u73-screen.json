@@ -1,0 +1,706 @@
+{
+  "scope": "methods_screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "counts": {
+    "abstract_screen": 26,
+    "fulltext_review": 15
+  },
+  "categories": {
+    "other_assignment": {
+      "basis": "各為溫度策略、血管張力素途徑藥物、C1 抑制劑途徑或 tranexamic acid 研究。未從摘要確認目標止血成分有獨立對照。",
+      "next_step": "核伴隨及救援藥給藥表，區分其他止血成分。",
+      "count": 4
+    },
+    "laboratory": {
+      "basis": "Bromelain 與 selectin 的細胞研究缺人體藥對比較。",
+      "next_step": "查人體合用與單藥對照。",
+      "count": 1
+    },
+    "neurologic_background": {
+      "basis": "研究比較移植或 pepinemab，未見按 tetrabenazine 暴露分組的效果。",
+      "next_step": "查神經症狀治療使用表，辨別排除條件。",
+      "count": 2
+    },
+    "procedure": {
+      "basis": "分別涉及組織膠、針刀、椎間盤血小板製劑或手法治療。未分離目標藥物與另一成分的作用。",
+      "next_step": "核處置組成及背景藥。",
+      "count": 4
+    },
+    "classes": {
+      "basis": "抗膽鹼藥類別或抗風濕藥比較未分出目標成分的合用結果。",
+      "next_step": "取具體製劑及各藥分層結果。",
+      "count": 2
+    },
+    "different_resin": {
+      "basis": "樹脂適口性與物性研究，不能把鈉鹽當鈣鹽。",
+      "next_step": "查單獨標示鈣鹽的吸附與人體研究。",
+      "count": 1
+    },
+    "antenatal": {
+      "basis": "產前類固醇療程、重複劑量或長期追蹤，未確認第二種藥物的獨立比較。",
+      "next_step": "查原試驗編號及追蹤樣本重疊，核酯型。",
+      "count": 5
+    },
+    "parallel_or_switch": {
+      "basis": "AVENUE 的 E 臂先 ranibizumab 至第八週再換 faricimab。另一篇分臂使用兩藥且不允許救援注射。",
+      "next_step": "僅在能證實實際合用與單藥比較時重開。",
+      "count": 2
+    },
+    "monotherapy": {
+      "basis": "HCQ 預防研究檢驗遠距試驗可行性，未分出交互作用。",
+      "next_step": "查介入期用藥與暴露分層。",
+      "count": 1
+    },
+    "ocular_models": {
+      "basis": "眼內單藥藥動、藥效或篩選期分析，無法從雙標的結合或不同產品試驗判定合用。",
+      "next_step": "先核共同暴露及研究重複，再找交互作用比較。",
+      "count": 3
+    },
+    "vehicle": {
+      "basis": "局部 folinic acid 加凝膠或僅凝膠，各五人。載體無法當第二個有效成分。",
+      "next_step": "核途徑、鹽型及其他具名藥物對照。",
+      "count": 1
+    }
+  },
+  "records": {
+    "30707225": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC6484607",
+      "abstract_sha256": "316ff703ebd582a98c1da54574fdb983c465794fc5fc0bc591e003a5d0186ec1",
+      "state": "abstract_screen",
+      "group": "antenatal"
+    },
+    "35674861": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC9485169",
+      "abstract_sha256": "36c07d15ea632bd16ec220985f0d9bb328abce6b104a6670bbbab5d256c269a4",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            5,
+            6,
+            10
+          ]
+        },
+        "basis": "229 人中 202 人納入分析，單用 89 人、合用 MTX 88 人、合用任一 csDMARD 113 人。最後一組明列包含 MTX 及多種可能藥品。",
+        "limit": "次群可重疊，不能相加。列出允許 hydroxychloroquine sulfate 不能當作所有人均使用。",
+        "next_step": "取各成分使用人數、個人時序與單獨對照。",
+        "xml_sha256": "362b949079c74bf871a75f3f467b7f01e6de6991d4cfcc99879f463d0ee5fd64",
+        "pmc": "PMC9485169",
+        "receipt": "u70-trial-1",
+        "text_sha256": {
+          "body[5]": "03b2b6da940824168c6f8f97b39ea65f91f439cdb3bb17c00a0bd7275792878a",
+          "body[6]": "18981b8b1fca0c6ae87c8ec4f9b7fc4e347fc983088e1659f7a6ab4dd4411bf8",
+          "body[10]": "9a8022606a42c613d7578950eca70e3a83ed7d69099e2295578a331694e54185"
+        }
+      }
+    },
+    "35941373": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC9361919",
+      "abstract_sha256": "1bc5de26c12a056179c9ede4fec7236d769fd51d0cb0eb772d440aa2d81eab7a",
+      "state": "abstract_screen",
+      "group": "neurologic_background"
+    },
+    "27038789": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC4818856",
+      "abstract_sha256": "6568eddd975bad8949a869e79324d67782b492c2bdea85ddedf7e68beec10bea",
+      "state": "abstract_screen",
+      "group": "classes"
+    },
+    "32729897": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC7489851",
+      "abstract_sha256": "a1326cbf3c302fcc150b64691ddea3eaac4aab7421131e20ecfac496b79f333a",
+      "state": "abstract_screen",
+      "group": "parallel_or_switch"
+    },
+    "32729888": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC7393587",
+      "abstract_sha256": "30d7418b29f46cd1e1fa82a581326664e3e6de53eb47305cc1d436f2789eac31",
+      "state": "abstract_screen",
+      "group": "parallel_or_switch"
+    },
+    "28919716": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC5593397",
+      "abstract_sha256": "1de42db0720449eb0fc1934b0d787c5a775589685336bbf49c27793536cd5a12",
+      "state": "abstract_screen",
+      "group": "different_resin"
+    },
+    "32062671": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC7043334",
+      "abstract_sha256": "a56693ae965e6fd8ff0fa2c0c216a8bfa56a800f5b1a57e75f2208c01f9ce8dd",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            5,
+            6,
+            16
+          ],
+          "floats-group / Table 1": [
+            1,
+            5
+          ],
+          "floats-group / Table 2": [
+            1,
+            2,
+            3
+          ],
+          "floats-group / Table 3": [
+            1
+          ],
+          "floats-group / Table 4": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        "basis": "摘要總數 96，依治療線別 41 和 55。正文第六段 48 和 48，含 calcium leucovorin。表一、二各列 55 和 55，表三 41 和 55，表四依治療線別 26 和 29。",
+        "limit": "表四 ORR、DCR 末列分別 0.001、0.119，正文第十六段的兩個 P 值順序相反。無法判明分組和分析單位，不單獨歸因至 folinate。",
+        "next_step": "查試驗流程、原分組碼、各表分母與勘誤。",
+        "xml_sha256": "09ea8a1a3c1eb354a9b0a8edd56928a1a53d52a7a7e33b389c870c57a482008a",
+        "pmc": "PMC7043334",
+        "receipt": "u70-trial-1",
+        "text_sha256": {
+          "body[5]": "3a7d777ac4a0c44d9a9c5e704bf9a901371383c9b4fa6033922f057c3e3bab36",
+          "body[6]": "ef33a57823ed69bab2d65484256b9a03ba298a812697a171dd494d3bee2084ae",
+          "body[16]": "2c1a98d7c98508c7eb482066001a606fccfe672f284317be93da88c24506ec14",
+          "floats-group / Table 1[1]": "336a200cde436fedd89596f079617d9ec67a709ca8c5ef78d7d7d9bdef7ca4cd",
+          "floats-group / Table 1[5]": "bac7723c38925d57d5368fa102c211896c0db0723ba32e870f5073b14361b160",
+          "floats-group / Table 2[1]": "f40ea1c9aa371621d447732018e86204e8f3231c854ffee232dec2eb124ae215",
+          "floats-group / Table 2[2]": "a8272d1dc01bc55b659f0d7cbcf3d2ea16500afc7c5386e9b23677983bc3e53e",
+          "floats-group / Table 2[3]": "2e4e51ba72ced24be673f06197a5b383bec9a7adb1eca5c9400ebcb7779f2399",
+          "floats-group / Table 3[1]": "cb5af10585de1c0d95527f9a7231aa9db789c9d2f7a9201b49bd4f4d7dcd8879",
+          "floats-group / Table 4[1]": "f40ea1c9aa371621d447732018e86204e8f3231c854ffee232dec2eb124ae215",
+          "floats-group / Table 4[2]": "6a2cf4799db6893e6b48b555349cbbc190a360c6a4dc71831f8958f5403fe19f",
+          "floats-group / Table 4[3]": "f404941af347432e7d69ac25bd38a9f8df07b0025c0ed6572ffc62fa005e87cb",
+          "floats-group / Table 4[5]": "f3928d32c5d6673462962181752c575b6e315a07f51f898c308437d0e35c9c27"
+        }
+      }
+    },
+    "22549281": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC3822756",
+      "abstract_sha256": "058ad0b817c87853ec59850f129d3ab90075f6c587aced59f2ce0120ca22d40f",
+      "state": "abstract_screen",
+      "group": "other_assignment"
+    },
+    "28052111": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC5215753",
+      "abstract_sha256": "f1e2041b4da789fe75866a7bb71de6a13c9e8832242c71b9fd0f9c99ccfa1be7",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            11,
+            35,
+            38,
+            39
+          ],
+          "Table 4": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "basis": "早期八組隨機試驗資料重建。表四分派 2308 人、分析 1599 人，列各組對安慰劑的改善比例差。",
+        "limit": "摘要兩組拼字與表四不同。方法的 pyridoxine 有 hydrochloride 及 succinate，dicyclomine 的因子分析未報。研究者指出資料完整性疑慮。",
+        "next_step": "取得原始分組碼、藥品紀錄、遺漏與排除資料前，暫停使用該研究建邊。",
+        "xml_sha256": "c83d4a89386a4995eaa71420c49545c68ffedbdc9f8dff6f0daab18d7ee13f6c",
+        "pmc": "PMC5215753",
+        "receipt": "u70-trial-1",
+        "text_sha256": {
+          "body[11]": "7a6e3c2c232ec9fead928f9de335b579e84f64de59feba71e24d89ea331321b9",
+          "body[35]": "d556dd92b9a63674f5f07b4ec4846e4b265c3258aa447ef8ea1765685fd859b6",
+          "body[38]": "6b3010c5833195efa5ea033621a6129ac329d11a729105eafb9ed753a29340b6",
+          "body[39]": "905e250050e5b0ef854aa4789e1eea7aec5499d853fa54e3254f2f58180d363f",
+          "Table 4[1]": "6fe17141ce885a9795359aaf80262f8ef55f6f2e9a4df96c40967047b89e6526",
+          "Table 4[2]": "28ec69de40db412095d05df70d77b2eea02c1f5fa698d96619613e7b4eebc8f8",
+          "Table 4[3]": "c2ecfea0626f899494de11ad58e75cf35f4557ff8b1b41822a1ff32227571d99",
+          "Table 4[4]": "6e0b0e159fec68859ae2aa02537df6cd63d99369d887c36ec7dfb16444fdd0bf",
+          "Table 4[5]": "67f19f13d31971a23220f3f151adfbd659d17db58cc4a47627c2247abf2ad12f",
+          "Table 4[6]": "8ddd19ed3214a2dcb9325cf30566598ae47551246573650ea207c2b6e81d1981",
+          "Table 4[7]": "2f7eccbd12264bab2d28fe2f80eb47f292cc3debbdc09d846e5752d8696691df",
+          "Table 4[8]": "36b359a69b210eb71c25721fd115c425e4e77ce1cc5f40fa9ed8bbdf1d62075c",
+          "Table 4[9]": "3af392ebd9b69d343f39e63ccc63d154d8f4eb6f66cd5b0b321ecb55463a741a"
+        }
+      }
+    },
+    "26445823": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC4597766",
+      "abstract_sha256": "f6f620006ead64c00c9f732683c17e3c6930782413aad2c233eb9ab79eaa1293",
+      "state": "abstract_screen",
+      "group": "procedure"
+    },
+    "30350178": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC6267664",
+      "abstract_sha256": "a59fbb961f0fb50751d24b5ae461247199d5fc86dd4844c4d5b6cc7be95b8736",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            7,
+            25,
+            38
+          ]
+        },
+        "basis": "Afatinib 加 trastuzumab，表一列 racecadotril、loperamide 處理腹瀉。第 38 段明列藥動數據與歷史隊列比較。",
+        "limit": "處置表不等於實際給藥。未見藥動交互作用不能解讀成有同步單方對照或排除藥效作用。",
+        "next_step": "查實際止瀉用藥紀錄及同期單方研究。",
+        "xml_sha256": "150bb1e360b67e9c5933923da3e856405cee929c78f35c1f1186455810ec5460",
+        "pmc": "PMC6267664",
+        "receipt": "u70-trial-1",
+        "text_sha256": {
+          "body[7]": "cef777b23a2e2df3bace386ccfdc1dd2ae14c2c3c8acc2f749a85058ddece7f3",
+          "body[25]": "31def365d0dc108b00bdc0928616e9bbc1f6cdd275b4031dfd906e893a178ce0",
+          "body[38]": "63d4b7787ae05a3d2254f12c517039de34fc3733bab9d2e556b972616ef1b416"
+        }
+      }
+    },
+    "24244398": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC3823987",
+      "abstract_sha256": "635869f0d1133cc3378d9b69ea39edd6334e247a539a9f7732372b0c575ce1a5",
+      "state": "abstract_screen",
+      "group": "laboratory"
+    },
+    "24266596": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC4215596",
+      "abstract_sha256": "6ba9140dbe5d53b87d8818dd9bf2002c4e792e0db5dbcf62ae6a11954c8f39a5",
+      "state": "abstract_screen",
+      "group": "other_assignment"
+    },
+    "30915366": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC6409054",
+      "abstract_sha256": "8e8eaac22929898356685716f755bc8b8868d4c106f5321dc6a14b78e2690896",
+      "state": "abstract_screen",
+      "group": "procedure"
+    },
+    "28560470": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC5486786",
+      "abstract_sha256": "da1c3673c1071d65abceeac5ec77432b7db517fc129453edbcb7bd1d66cf20c6",
+      "state": "abstract_screen",
+      "group": "classes"
+    },
+    "33152450": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC7605811",
+      "abstract_sha256": "ba617accb76873c9be5859c7da9785fe871f482023dd68cbd3e7fd4be0c95f22",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            10,
+            16,
+            22
+          ],
+          "Table 2": [
+            1,
+            3,
+            4
+          ]
+        },
+        "basis": "對照組 22 人中 18 人完成並納入。表二列 hydroxychloroquine 5 人及 Arbidol 15 人。第十段明列 hydroxychloroquine sulfate。",
+        "limit": "只有分項人數，未知實際個人交集、給藥是否重疊及配對結果。",
+        "next_step": "查用藥時間及按兩藥暴露分層的結果，勿將全體視為同時使用。",
+        "xml_sha256": "d589cc525fae2c2a14b376a821b9c8b6a4875d9a56a3b0e855cf19fc64f4090f",
+        "pmc": "PMC7605811",
+        "receipt": "u70-trial-1",
+        "text_sha256": {
+          "body[10]": "ddb300a20ba8512b3150087c2df9d605bf09debe9cc41c8d0c27122c1043c79d",
+          "body[16]": "d3026148cb31d935ccc3b47aa7eb31eefa844870e179b90b9b764dae9582996d",
+          "body[22]": "f1525a8c04e0c312f0ba5e1c44f3237b61a5f9339c10c3a4db469f3490ec4ecf",
+          "Table 2[1]": "552d6579a2e804cfd61eacaf9bc12da09c438bafb033ad0f1a16264cae0f0fac",
+          "Table 2[3]": "0e4d1d990d81b60867034c6280231102d51bbeed2c7de3acba4ecf12594e03ad",
+          "Table 2[4]": "b6fad50ab83ee66e7475a1514a5a8ef7152f9c3a75128927a8eac63bccbe16f9"
+        }
+      }
+    },
+    "34037911": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC8149293",
+      "abstract_sha256": "f5fadde1ea1e0c6c9a894a3908d0b4e9a39c04d926e98afa83301ee82bf4f3df",
+      "state": "abstract_screen",
+      "group": "monotherapy"
+    },
+    "20403176": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC2865456",
+      "abstract_sha256": "d4b86b483f1cc61af2237c0ca79c6945bebd5761798c870680b1935eb59c29af",
+      "state": "abstract_screen",
+      "group": "other_assignment"
+    },
+    "24347577": {
+      "receipt": "u70-trial-1",
+      "pmc": "PMC4145428",
+      "abstract_sha256": "fb83fd2abd9fa63108189d453fa736b637b4a7bd2f40a00f9dc1aa8a2f72d16a",
+      "state": "abstract_screen",
+      "group": "neurologic_background"
+    },
+    "39535745": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC11562974",
+      "abstract_sha256": "c5e26d091d7127c54e2d8d29572695a3ce27d29b6c2d24ba9ba00bfccbf6ba24",
+      "state": "abstract_screen",
+      "group": "ocular_models"
+    },
+    "40435347": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC12118977",
+      "abstract_sha256": "91d3332fd9019aa0ad5a1242a500f3c8dbc9a1a051119e57f16f6c0669e8fc41",
+      "state": "abstract_screen",
+      "group": "antenatal"
+    },
+    "41795141": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC12967698",
+      "abstract_sha256": "44debbfea32918b59293680edaad470eee50a26c1641120ec7688fa630622bbc",
+      "state": "abstract_screen",
+      "group": "vehicle"
+    },
+    "42268261": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC13251545",
+      "abstract_sha256": "57001ac87ac1ba97b368ddd7f3688bba8d306f9952d3db47bc319c20934da837",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            13,
+            55
+          ]
+        },
+        "basis": "共同注射液含磷酸鹽、雙丙酸酯和 lidocaine。正文列兩酯 1.25 和 0.5 mg，先調配 10 mL 再移除 1 mL。",
+        "limit": "調配量與實際注入量有別。不得從其他研究的配方倒推本研究單酯劑量。",
+        "next_step": "查配藥紀錄、共同介入與實際注射量。",
+        "xml_sha256": "2790091102f8fb4c119f5d80e8e8e2a043976439d5e480a0254b70909f775343",
+        "pmc": "PMC13251545",
+        "receipt": "u70-trial-2",
+        "text_sha256": {
+          "body[13]": "000a5ad16d765c50f0d5708816a3899742ef2644a1ca63d22c72b2cf007ded19",
+          "body[55]": "dd6f0abbea740d0a6d8fdff79f1f0c2062d319190c6d3d669861c464373d0cea"
+        }
+      }
+    },
+    "39535744": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC11563007",
+      "abstract_sha256": "bb7a3c7fbe6fb74a0882739510465f84494158ed18c513198e95dd836f2429a8",
+      "state": "abstract_screen",
+      "group": "ocular_models"
+    },
+    "38557442": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC11018286",
+      "abstract_sha256": "0b1252d13c7c3d121173cc5c61b19fdb4a09ce11ed03a7230d8d401f8ca9d25e",
+      "state": "abstract_screen",
+      "group": "antenatal"
+    },
+    "37851092": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC10756887",
+      "abstract_sha256": "280dfb760e46f656fd4ceefc966f345657b9f2b9b819dcaa15ff020cb0cd4ecb",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            8
+          ]
+        },
+        "basis": "Methenamine 加 methylthioninium chloride 對 phenazopyridine hydrochloride，三日口服。",
+        "limit": "已核實鹽酸鹽在另一臂，無法認定與前兩藥合用。",
+        "next_step": "查保留同一背景、只改變一個有效成分的對照。",
+        "xml_sha256": "12435de140fedd9184c474005d097e0bd30ab63990e37d83414012981540b2d0",
+        "pmc": "PMC10756887",
+        "receipt": "u70-trial-2",
+        "text_sha256": {
+          "body[8]": "ced2268d6f8ad08c0e781bb35271b3d4e7014fcbd09e22c5ad692d9531c582d7"
+        }
+      }
+    },
+    "39365094": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC11610002",
+      "abstract_sha256": "e1b0b7b76e72807b1d215eb19581a6ab1eb538aa0e91b93ee7fa659f4f19063a",
+      "state": "abstract_screen",
+      "group": "antenatal"
+    },
+    "42472794": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC13425935",
+      "abstract_sha256": "516a101ce41b8e91002089700f191c838afb67d69a7eccadc9adc1c1db322a87",
+      "state": "abstract_screen",
+      "group": "procedure"
+    },
+    "37109598": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC10146982",
+      "abstract_sha256": "373d582087d9db8a4d6b9b6e845a52a6c7f8fef7c02ba2ae260427cd283f16de",
+      "state": "abstract_screen",
+      "group": "procedure"
+    },
+    "37800559": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC10793746",
+      "abstract_sha256": "c02582c98701a7e18938a96c2dfb99ceb4b969d7bc67075bfc30feb99d3aa1fa",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            9,
+            44
+          ]
+        },
+        "basis": "傷口浸潤用 ropivacaine 加 Diprospan。",
+        "limit": "第九段寫 dipropionate，第 44 段寫 propionate。複方含不同酯，無法單獨歸因到磷酸鹽。",
+        "next_step": "核品項及原始處方，追單酯對照。",
+        "xml_sha256": "2ed6a933035a0293e5d818708c257a9f533edad3667dc767724af7cd27eebae8",
+        "pmc": "PMC10793746",
+        "receipt": "u70-trial-2",
+        "text_sha256": {
+          "body[9]": "54a7e8c6b60c3ce9fe234073249efe5db4512e8e94ae3af811994ace5784c4c8",
+          "body[44]": "4a4b48788ca97dfbefd3efaa09a16b40f9df02161552d0deeaef1f05ed75de72"
+        }
+      }
+    },
+    "40484425": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC12161439",
+      "abstract_sha256": "069a9939b90aa51897a7dc27e47ebdeba4dd5a8b12a3e982faefc82714822349",
+      "state": "abstract_screen",
+      "group": "antenatal"
+    },
+    "37202946": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC10391484",
+      "abstract_sha256": "5a06f759d36fc7b841bb835ef150fdbbbe0baeb5907b565af88b1ba89783e129",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            5
+          ]
+        },
+        "basis": "標準治療含局部 erythromycin、fluorometholone、熱敷與清潔，另一臂使用多成分眼膠。",
+        "limit": "沒有逐一移除藥物的對照，不能把整組效應歸給兩藥。",
+        "next_step": "查同一照護下的單藥及合用對照。",
+        "xml_sha256": "f7aef96a963cbe7477b8474bbfdb9735e62b20535bb73519d69454821d051a9f",
+        "pmc": "PMC10391484",
+        "receipt": "u70-trial-2",
+        "text_sha256": {
+          "body[5]": "08ed2f649ae87f45bfbb44d69e6fb7935db82c8d083b7923a118f308ce77324b"
+        }
+      }
+    },
+    "41499296": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC13396419",
+      "abstract_sha256": "5630c414fde428537c43bb459ff0d720e52b5381b8540b36de2458fea7b32dce",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            7
+          ]
+        },
+        "basis": "Dextromethorphan/quinidine 試驗把正在使用 tetrabenazine 列為排除條件。",
+        "limit": "排除條件不能當作共同暴露，也不足以判斷安全性。",
+        "next_step": "查實際合用的研究及分期。",
+        "xml_sha256": "4e4cd2abc943513260e27d4c6d24df3bed735e5582a0e3addd4cdf4db70337fa",
+        "pmc": "PMC13396419",
+        "receipt": "u70-trial-2",
+        "text_sha256": {
+          "body[7]": "17de557c7bd70cb3d0cf552328c2183c6f80d19c7dbe0775a9be45859a241c16"
+        }
+      }
+    },
+    "42520054": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC13411930",
+      "abstract_sha256": "371a0b8e6a8900d89e7cbafdad27f4edb7ecece1adf84ebbc109ada47c20a13b",
+      "state": "abstract_screen",
+      "group": "other_assignment"
+    },
+    "41927600": {
+      "receipt": "u70-trial-2",
+      "pmc": "PMC13187178",
+      "abstract_sha256": "c051205c5423789afc3dde90412bc6102d53c45e243e8cd759bb1463fcbbae93",
+      "state": "abstract_screen",
+      "group": "ocular_models"
+    },
+    "35201475": {
+      "receipt": "u70-review-1",
+      "pmc": "PMC8777505",
+      "abstract_sha256": "292a9cd22e1002398350eeca0920a9993f9237ce954cfde21f4cada0f6cc8643",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            2,
+            9,
+            10,
+            34
+          ]
+        },
+        "basis": "BromAc 合用 bromelain 和 acetylcysteine。32 個治療期。另兩人濃度測量的途徑、體積及採樣時間不同。",
+        "limit": "治療期數不是人數，沒有兩成分獨立對照。",
+        "next_step": "核重複受試者與途徑相同的單方對照。",
+        "xml_sha256": "1b5c822691847409ffe389e97038476f34eb65359fcb84698c7f9b89d0e002e6",
+        "pmc": "PMC8777505",
+        "receipt": "u70-review-1",
+        "text_sha256": {
+          "body[2]": "8a12cb991dd4ce5f707bfe4fa9c605f3d1206eafb7aed482e07aa23bd2e31a99",
+          "body[9]": "50a0265ecf5daaffcd0f2749f62ee764bc8edf1656269a8722b70909448e2bf9",
+          "body[10]": "87679a3a8d6cb1bb440a43c609d3cbb277f8ff943457020a23855a0f2f6425a6",
+          "body[34]": "72947663180fc1181e7eeb509b69a272dc5c255f42aed16a56facdd7c78ba948"
+        }
+      }
+    },
+    "39047141": {
+      "receipt": "u70-review-1",
+      "pmc": "PMC11378125",
+      "abstract_sha256": "15e2797db8b5774a825bc5eddf9e16f6238a9eda7c6bc7af7c417a2abd37102a",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            4,
+            5,
+            6,
+            8,
+            11,
+            12,
+            15,
+            16
+          ]
+        },
+        "basis": "八人收案，七人可評估。三週 digoxin 前後比較 sodium iodide I-123 影像。兩次均先用 Thyrogen，未見恢復攝取。",
+        "limit": "方法稱第 1、2 日刺激先於第 0 日掃描，濃度門檻為 ng/L，結果為 µg/L。登錄首日與正文給法不同。",
+        "next_step": "核給藥日曆、濃度單位及登錄首日負荷量，勿用於劑量推算或視為 thyrotropin 獨立效應。",
+        "xml_sha256": "70a2f94bab59a8c937428a564efc63421340ca713800571afeeee8b41ad4136b",
+        "pmc": "PMC11378125",
+        "receipt": "u70-review-1",
+        "text_sha256": {
+          "body[4]": "91584dde8e8d3dfd4b303080fdf8827b122ccf3ff083a507b46c2a85031130c6",
+          "body[5]": "2ed9f3f90bd1f107e534c5e9e98adcc1c22977642e9bec6e735d9559a638c6f3",
+          "body[6]": "5c7d0785dc664e4809d8207e54247a305f3da4299b849898a4d3818801af59c7",
+          "body[8]": "b5ad520ea5d591ca5397dc64598c8f9964714691b0bc380b319fa681b4bfe2b2",
+          "body[11]": "e6638db3d1f8b472e95b139184f8fd2fb1ac50435a2f67a8f7ccc50f4bbe3908",
+          "body[12]": "07aaffb175fb514054bfbdefc43fccc6dc6ea2a33e166adecb4d75d402820c7c",
+          "body[15]": "f79fc315ece0cdd8c91d5523a01bb8f4dd20361adf5ea6c78a6f7edbf89f7fed",
+          "body[16]": "30819449ca7cef974e7fed1ee9b40a66680a316dcefc187ba20f3aa175fc7e2d"
+        }
+      }
+    },
+    "37895453": {
+      "receipt": "u70-review-1",
+      "pmc": "PMC10608489",
+      "abstract_sha256": "bbbd380539d6c919629e78d629811ea307941959c4bb03b0426fc14e1521f638",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            5
+          ],
+          "floats-group / Table 2": [
+            1,
+            3,
+            7,
+            8,
+            9
+          ]
+        },
+        "basis": "225 人依先測血管分組，133 和 92 人中各有 4 和 8 人使用 methylergometrine maleate。僅部分人在 acetylcholine 後接受此藥。",
+        "limit": "表二序列激發的首組 1 人旁列 2%，與 133 人的簡單比例不同。匹配後各 60 人，勿混用。",
+        "next_step": "查序列激發的實際分母，另核參考文獻 18 的 ergonovine，勿混同甲基衍生物。",
+        "xml_sha256": "c9d0a058deb7a1bad867a606b191b99857219af6dde7aa909fe8593d1935f20e",
+        "pmc": "PMC10608489",
+        "receipt": "u70-review-1",
+        "text_sha256": {
+          "body[5]": "c3c167e177e33e45a71489f91670610dc1485147541d469ceb7ca0dc5b05ca6b",
+          "floats-group / Table 2[1]": "7c74216a9b9e37eb0371b1498361f1342d2af4bf269208342b870ff293681f1e",
+          "floats-group / Table 2[3]": "83a2820fbd72afc68cea173c63fe42b4a7e5e054dc7182727d8470b38832dc5a",
+          "floats-group / Table 2[7]": "e8f91f7ac1a2df8f8f67ffc220cc4d566bf236fe9f4630b8e45092d156d61c7d",
+          "floats-group / Table 2[8]": "1932368cf1f3d8665f26483b959c5bcbdafb7c27a83803b1cf68687d705b34de",
+          "floats-group / Table 2[9]": "3ca9c875c0efd67a2532b7357e00aec2e09a796bd7ee3beae26afafef44845a4"
+        }
+      }
+    },
+    "43144193": {
+      "receipt": "u70-review-1",
+      "pmc": "PMC13840170",
+      "abstract_sha256": "1e393300c7b28bd298cd545cb67f7687ddbf78729fe179a6b2228365ad14f491",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            6,
+            11,
+            26,
+            31
+          ]
+        },
+        "basis": "三組各分派 35 人，依方案分析 97 人。7 mg 複方含等效 2 mg 磷酸鹽及 5 mg 雙丙酸酯。三組首次啟動靜脈自控止痛平均 12.08、17.74、18.57 小時。",
+        "limit": "所有組均有 ropivacaine，兩個加藥組皆為複方。不可拆成單酯效應。",
+        "next_step": "查有獨立磷酸鹽組的試驗。",
+        "xml_sha256": "89fbeaf59f83a9cfbac0ac8e9a74bbc2cbd2759deba16abd3ddeb8b53be74656",
+        "pmc": "PMC13840170",
+        "receipt": "u70-review-1",
+        "text_sha256": {
+          "body[6]": "21c7880860332f8ea0957d2ae84baf3dd2d4848be6fbde276846bf416bbddb28",
+          "body[11]": "2e6cd13099abfdac21eb3c7b3b311fc26499db7b597965840e9145e7267795a3",
+          "body[26]": "bea9ffcae45f550dd648746f8fbc2dabc078b2de5ca6b20233a6b77c18d3492f",
+          "body[31]": "312923e7c455e36d8c844650d3a088c93a515cee55e32052866e3809290980d3"
+        }
+      }
+    },
+    "22577544": {
+      "receipt": "u70-review-1",
+      "pmc": "PMC3347880",
+      "abstract_sha256": "05735a2f6a06e0643309f00b789acf528e710f21bf6c912aa3bb1e8438285972",
+      "state": "fulltext_review",
+      "review": {
+        "locations": {
+          "body": [
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        "basis": "急性腎絞痛開放隨機比較。兩組皆肌注 dicyclomine 20 mg，分別搭配 dexketoprofen 或 diclofenac 50 mg。",
+        "limit": "替換止痛成分，無單用組。",
+        "next_step": "查相同止痛成分加減 dicyclomine 的比較。",
+        "xml_sha256": "d285ff9c7c42893f0f72e492805fd46a9215d49f362dca75b62ed3eaab2bd76f",
+        "pmc": "PMC3347880",
+        "receipt": "u70-review-1",
+        "text_sha256": {
+          "body[6]": "4e6bb0b92bee034e871b48890d3184762bdd521af8ac561a499924fc783b35d8",
+          "body[7]": "7903a2d66fe2562995691f1f7031cc097b0a7cef43293c6b1b9b172f3ce9972e",
+          "body[9]": "062d4ad86014c7675a48747661f3cdf52f17d72246e0a189cb9035c98c739d8b",
+          "body[10]": "fa73e1346450f858b7555a9e88618b0f4089f179278b9f0e9e9259d347b67189"
+        }
+      }
+    }
+  }
+}

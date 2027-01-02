@@ -6185,3 +6185,22 @@ c=.cache/atc3
 uv run python scripts/atc3_salt_identity.py "$c" | diff - "$d/u72-salt.json"
 PYTHONPATH=src uv run python scripts/atc3_preflight.py "$c" "$d/sweep-114-u66b.json" "$d/u66b-status.json" "$d/u71-receipts.json" | diff - "$d/u71-preflight.json"
 ```
+
+## u73
+
+2027 年 1 月 2 日補讀 u70 的 34 篇待查摘要，另從 PubMed Search MCP 取得八篇 PMC 原文。原收件與原閱讀清單不動。[最新判讀](architecture/atc3/u73-screen.json)共 41 篇，15 篇核至全文，26 篇僅做摘要初篩。依[分組理由](architecture/atc3/u73-plan.json)保留下一步，未涵蓋其餘 872 篇方法段候選。
+
+[跨表核對](architecture/atc3/u73-margins.json)只檢查表格首列明列 n 或 N 的同名欄位。不同分母需依研究設計解釋，不自動判成錯誤，也不更正來源。
+
+| 來源 | 可核回的資料 | 停止條件 |
+| --- | --- | --- |
+| [43144193](https://pmc.ncbi.nlm.nih.gov/articles/PMC13840170/) | 表一三組各 35 人。正文第 26 段說明依方案排除 3、3、2 人，表三分別 32、32、33 人。 | 分派與分析集分列，不改算單酯效果。 |
+| [32062671](https://pmc.ncbi.nlm.nih.gov/articles/PMC7043334/) | 摘要 41 和 55，方法第六段各 48，表一及二各 55，表三 41 和 55。表四依線別 26 和 29。 | 表四 ORR、DCR 的 P 值依次為 0.001、0.119，正文第 16 段順序相反。先核原始分組、治療線別與欄位，不抽取為 calcium leucovorin 的獨立效應。 |
+| [33152450](https://pmc.ncbi.nlm.nih.gov/articles/PMC7605811/) | 表二對照組 18 人中，hydroxychloroquine 5 人、Arbidol 15 人。若均為同一批人的不重複計數，交集最少 max(0, 5 + 15 − 18) = 2 人，最多 min(5, 15) = 5 人。 | 只限制同一群體內曾用過兩者的人數。未取得給藥時間與配對結果，不推定同時使用或交互作用。 |
+
+另查 [41499296](https://pmc.ncbi.nlm.nih.gov/articles/PMC13396419/) 第七段把 tetrabenazine 列在排除條件。[37851092](https://pmc.ncbi.nlm.nih.gov/articles/PMC10756887/) 第八段的 phenazopyridine hydrochloride 在對照臂。[30350178](https://pmc.ncbi.nlm.nih.gov/articles/PMC6267664/) 第 38 段以歷史隊列比較藥動資料，表一的止瀉處置不代表實際用藥。均未增加計分夥伴。沿用 u71b 的固定 320/459 席。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_arm_margins.py .cache/atc3/u70 "$d" | diff - "$d/u73-margins.json"
+```

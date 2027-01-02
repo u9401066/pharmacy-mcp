@@ -1,0 +1,43 @@
+{
+  "scope": "review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "review_sha256": "b045464c57a5c4c860f75321cf7aee2d0f32d6c3a837dcf46757ea2b6e569c69",
+  "different_headers": {
+    "32062671": {
+      "Observation group": {
+        "1. Table 1": 55,
+        "3. Table 3": 41
+      }
+    },
+    "43144193": {
+      "Control": {
+        "1. Table 1": 35,
+        "3. Table 3": 32
+      },
+      "3.5 mg": {
+        "1. Table 1": 35,
+        "3. Table 3": 32
+      },
+      "7 mg": {
+        "1. Table 1": 35,
+        "3. Table 3": 33
+      }
+    }
+  },
+  "margins": {
+    "pmid": "33152450",
+    "table": "Table 2",
+    "arm": "Control",
+    "n": 18,
+    "counts": {
+      "Hydroxychloroquine": 5,
+      "Arbidol": 15
+    },
+    "same_cohort_only": {
+      "minimum": 2,
+      "maximum": 5,
+      "concurrent_use": "unknown"
+    }
+  }
+}
