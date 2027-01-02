@@ -5423,3 +5423,21 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_probe_review.py "$d/u25-gaps.json" 
 | bethanechol chloride 和 bunazosin hydrochloride | [1981126](https://pubmed.ncbi.nlm.nih.gov/1981126/) 28 人先單方後合用，分組背景不同，無法分離時序和藥物效果。 |
 
 [新舊閱讀差異](architecture/atc3/reading-changes-u28b.json)移出已建檔的 9453690，另有八條新方向。[逐項初篩](architecture/atc3/u28-leads.json)合併為五篇，屬分析方法、歷史配方估算或非人體試驗。[進度](architecture/atc3/progress-114-u28b.json)仍為 320/459，距 414 席尚差 94 席。
+
+## u29
+
+[十組方法檢索](architecture/atc3/u29-methods.json)涵蓋 levocetirizine、cisatracurium、prazosin、hydralazine、neomycin、gemcitabine、vinorelbine、trazodone、midodrine 及另外四種藥的鹽型或商品名。267 筆共 258 篇。107 篇已有收件，151 篇新線索中有[五篇帶試驗標籤](architecture/atc3/u29-trials.json)，合成[一頁收件](architecture/atc3/u29-receipts.json)。另 146 篇尚未逐篇判讀。Europe PMC 全文請求逾時後改以 PubMed Search MCP 的 PMC XML 核對五篇，僅存[位置和雜湊](architecture/atc3/u29-sources.json)及摘要判讀。仍為 320/459，未增加直接夥伴。未通過篩選不能解讀為沒有交互作用。
+
+- [16721369](https://pmc.ncbi.nlm.nih.gov/articles/PMC2361302/) 胰臟癌 40 人。gemcitabine 第 1、8 天給予，第 8 天先用 epirubicin。缺分日配對效應或獨立對照，不能從反應率認定協同，也不從商品名轉入 hydrochloride 席。摘要進展時間中位數 5.1 個月，正文第 14 段 4.2 個月。第 15 段整體存活 7.4 個月的區間下限也為 5.1，不能據此推定誤植。第 14 段整體反應 9/40 列 23%，第 16 段臨床效益反應 18/37 列 49%，均列 95% CI 0.29–0.62。查勘誤、分母和分析方法前保留兩組原值。
+- [36569463](https://pmc.ncbi.nlm.nih.gov/articles/PMC9779996/)、[40098902](https://pmc.ncbi.nlm.nih.gov/articles/PMC11911234/)、[42375149](https://pmc.ncbi.nlm.nih.gov/articles/PMC13312050/) 的 cisatracurium besylate 均用於誘導。分派的是阻滯、操作方式或局部麻醉藥，沒有分離肌鬆藥反應。
+- [40081971](https://pmc.ncbi.nlm.nih.gov/articles/PMC11907038/) 第 18 段與表三第 3 列只允許特定時間使用救援藥。待查 trazodone 實際暴露與正式結果。
+
+有原始收件快取時，在 repo 根目錄重播[數值提示](architecture/atc3/u29-numbers.json)。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_method_leads.py "$c" "$d/sweep-114-u28b.json" "$c"/u29epmc-*.json --selection "$d/u29-selection.json" --receipts "$d/u29-receipts.json" --preflight "$d/u29-preflight.json" --source-notes "$d/u29-notes.json" --numbers
+```
+
+只檢視已核 XML 的摘要與指定段落或表列。字元區間依空白正規化後的文字，起點包含、終點不含。限英文進展時間、無進展存活及整體存活中位數的部分寫法，以及百分比後括號內的 95% CI。比對同單位的數值集合，可能混有不同組別，未標單位的界限須回查量尺。提示不裁決正誤，不改動原值或覆蓋率。未命中不代表數值一致。

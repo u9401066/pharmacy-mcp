@@ -1112,3 +1112,55 @@ def test_u01_species_hints_keep_background_and_switches_out_of_evidence():
             )
             == archive
         )
+
+
+def test_numeric_cues_separate_units_endpoints_and_missing_context():
+    cues = M["numeric_cues"]
+    sample = {
+        "abstract[1]": "Median time to progression was 5 months. Median time to progression was 7 months.",
+        "body[1]": "Median time to disease progression was 7 months. Median time to progression was 5.0 months.",
+        "body[2]": "Median time to progression was 14 days. Median overall survival was 12 months.",
+        "body[3]": "50% (95% CI 0.3–0.7). 50% (95% CI 40%-60%). 23% (90% CI 29–62).",
+    }
+    assert not cues(sample)
+    assert not cues({"body[1]": sample["body[1]"]})
+    flags = cues({"body[1]": "12% (95% CI: 5–10%). 21% (95% CI 0.7–0.3)"})
+    assert [f["reason"] for f in flags] == ["check_interval", "reversed_bounds"]
+
+
+def test_u29_numeric_review_replays_five_verified_full_texts():
+    def read(tag):
+        return M["read"](D / f"u29-{tag}.json")
+
+    numbers = read("numbers")
+    report = read("methods")
+    records = numbers["records"]
+    assert numbers["scope"] == "numeric_review_only"
+    assert not numbers["credit"] and not numbers["clinical_transfer"]
+    assert len(report["records"]) == 258
+    assert read("trials")["pages"] == read("selection")
+    assert len(records) == 5 and read("reading")["counts"] == {"fulltext_review": 5}
+    assert [pid for pid, row in records.items() if row["numeric_cues"]] == ["16721369"]
+    scale, medians = records["16721369"]["numeric_cues"]
+    assert scale["reason"] == "check_scale" and scale["location"] == "body[14]"
+    assert medians["reason"] == "check_medians"
+    assert [i["value"] for i in medians["items"]] == ["4.2", "5.1"]
+    assert "Table 3[3]" in records["40081971"]["text_sha256"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        files = [c / name for name in report["queries"]]
+        assert M["join"](c, D / "sweep-114-u28b.json", files) == report
+        assert M["trial_queue"](report, files, "u29-trial") == read("trials")
+        checked = M["reconcile"](
+            c, report, read("selection"), read("receipts"), read("preflight")
+        )
+        assert checked == read("checked")
+        notes = read("notes")
+        assert M["trace_sources"](c, checked, notes) == read("sources")
+        assert M["reading_pages"](
+            c, report, checked, read("preflight"), notes, {}
+        ) == read("reading")
+        assert M["trace_sources"](c, checked, notes, numbers=True) == numbers
+        notes["16721369"]["xml_sha256"] = "0" * 64
+        with pytest.raises(ValueError, match="Changed full text"):
+            M["trace_sources"](c, checked, notes, numbers=True)

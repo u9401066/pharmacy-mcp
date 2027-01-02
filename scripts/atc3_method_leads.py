@@ -7,6 +7,7 @@ import re
 import runpy
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
+from decimal import Decimal
 from pathlib import Path
 
 T = runpy.run_path(str(Path(__file__).with_name("atc3_triage.py")))
@@ -484,7 +485,82 @@ def cached_selection(cache, report, prefix):
     return novel_pages({**report, "records": ready}, prefix)
 
 
-def trace_sources(cache, checked, notes):
+# Reading cues only. Differences may reflect distinct arms, estimands or rounding.
+_MEDIAN = re.compile(
+    r"\bmedian\s+(time to (?:disease )?progression|(?:progression[- ]free|overall) survival(?: time)?)"
+    r"(?: for all patients)? (?:was|of) (\d+(?:\.\d+)?)(?: \(range \d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\))? (days?|weeks?|months?|years?)\b",
+    re.I,
+)
+_RATE = re.compile(
+    r"(?<![\w.+−-])(\d+(?:\.\d+)?)\s*%\s*\(95\s*%\s*CI\s*[:,]?\s*"
+    r"(\d+(?:\.\d+)?)\s*(%?)\s*(?:–|-|to)\s*(\d+(?:\.\d+)?)\s*(%?)\s*\)",
+    re.I,
+)
+
+
+def numeric_cues(passages):
+    """Locate reported values. No unit imputation or selection of a preferred source."""
+    medians = defaultdict(list)
+    flags = []
+    for locator, text in passages.items():
+        for m in _MEDIAN.finditer(text):
+            label, value, unit = m.groups()
+            endpoint = (
+                label.lower()
+                .replace("disease ", "")
+                .removesuffix(" time")
+                .replace("-", " ")
+            )
+            medians[endpoint, unit.lower().rstrip("s")].append(
+                {"location": locator, "span": list(m.span()), "value": value}
+            )
+        for m in _RATE.finditer(text):
+            value, lo, left, hi, right = m.groups()
+            point, lower, upper = map(Decimal, (value, lo, hi))
+            if left and not right:
+                reason = "check_units"
+            elif lower > upper:
+                reason = "reversed_bounds"
+            elif not right and upper <= 1:
+                # Both fractions and unmarked percentage points are possible.
+                reason = "check_scale" if not lower <= point / 100 <= upper else None
+            elif not lower <= point <= upper:
+                reason = "check_interval"
+            else:
+                continue
+            if reason:
+                flags.append(
+                    {
+                        "reason": reason,
+                        "location": locator,
+                        "span": list(m.span()),
+                        "percent": value,
+                        "lower": lo + left,
+                        "upper": hi + right,
+                    }
+                )
+    for (endpoint, unit), items in sorted(medians.items()):
+        abstract = {
+            Decimal(i["value"]) for i in items if i["location"].startswith("abstract[")
+        }
+        body = {
+            Decimal(i["value"])
+            for i in items
+            if not i["location"].startswith("abstract[")
+        }
+        if abstract and body and abstract != body:
+            flags.append(
+                {
+                    "reason": "check_medians",
+                    "endpoint": endpoint,
+                    "unit": unit,
+                    "items": items,
+                }
+            )
+    return flags
+
+
+def trace_sources(cache, checked, notes, *, numbers=False):
     """Bind non-credit review notes to exact XML paragraphs and numbered rows."""
     if checked.get("scope") != "selected_methods_only" or not notes:
         raise ValueError("Expected reconciled publications and notes")
@@ -505,7 +581,7 @@ def trace_sources(cache, checked, notes):
             or not note["locations"]
         ):
             raise ValueError("Incomplete review")
-        locations = {}
+        passages = {}
         for label, indexes in note["locations"].items():
             if label == "body":
                 nodes = root.findall("./body//p")
@@ -530,15 +606,22 @@ def trace_sources(cache, checked, notes):
                 text = " ".join(" ".join(nodes[i - 1].itertext()).split())
                 if not text:
                     raise ValueError("Empty text")
-                locations[f"{label}[{i}]"] = hashlib.sha256(text.encode()).hexdigest()
+                passages[f"{label}[{i}]"] = text
+        if numbers:
+            for i, node in enumerate(root.findall("./front/article-meta/abstract"), 1):
+                passages[f"abstract[{i}]"] = " ".join(" ".join(node.itertext()).split())
         records[pid] = {
             **note,
             "pmc": pmc,
             "receipt": row["receipt"],
-            "text_sha256": locations,
+            "text_sha256": {
+                key: hashlib.sha256(value.encode()).hexdigest()
+                for key, value in passages.items()
+            },
+            **({"numeric_cues": numeric_cues(passages)} if numbers else {}),
         }
     return {
-        "scope": "fulltext_review_only",
+        "scope": "numeric_review_only" if numbers else "fulltext_review_only",
         "credit": False,
         "clinical_transfer": False,
         "records": records,
@@ -685,6 +768,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Emit the SDK plan for both collection and receipt capture",
     )
+    parser.add_argument(
+        "--numbers",
+        action="store_true",
+        help="Flag selected JATS intervals and median differences for manual review",
+    )
     parser.add_argument("--receipts", type=Path)
     parser.add_argument("--preflight", type=Path)
     parser.add_argument(
@@ -737,6 +825,13 @@ if __name__ == "__main__":
         )
     if args.retry_notes and not args.reading_pages:
         parser.error("Retry notes require --reading-pages")
+    if args.numbers and (
+        not args.source_notes
+        or args.reading_pages
+        or args.archive_preflight
+        or args.screen_plan
+    ):
+        parser.error("--numbers requires reconciled --source-notes only")
     if args.reading_pages and (
         args.screen_plan or not (args.selection and args.receipts and args.preflight)
     ):
@@ -789,7 +884,9 @@ if __name__ == "__main__":
                 read(args.retry_notes) if args.retry_notes else {},
             )
         elif args.source_notes:
-            result = trace_sources(args.cache, result, read(args.source_notes))
+            result = trace_sources(
+                args.cache, result, read(args.source_notes), numbers=args.numbers
+            )
     elif args.cached_prefix is not None:
         result = cached_selection(args.cache, result, args.cached_prefix)
     elif args.trial_prefix is not None:

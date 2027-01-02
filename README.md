@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Compare reported medians and intervals](docs/atc3.md#u29) in reviewed JATS passages with `--numbers`. PMID 16721369 reports 5.1 and 4.2 months to progression. Keep both values pending clarification.
+
 [Check what was actually randomized](docs/atc3.md#u28b). Query `l-hyoscyamine` with `glucagon` for discretionary rescue use, or `otilonium bromide` with `simethicone` for an untreated control with inconsistent satisfaction percentages.
 
 [Replay the remaining 62 abstract decisions](docs/atc3.md#u27). The check reconstructs both evidence snapshots and rejects a changed abstract, a different ingredient or a missing PMID. A rescue treatment does not establish a controlled interaction.

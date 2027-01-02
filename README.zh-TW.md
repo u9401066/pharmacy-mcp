@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[批次核對全文與摘要的中位數及區間](docs/atc3.md#u29)。加上 `--numbers` 可定位 PMID 16721369 進展時間的兩個數值，保留 5.1 和 4.2 個月待查。
+
 [確認隨機分派的對象](docs/atc3.md#u28b)。查 `l-hyoscyamine` 和 `glucagon` 可見醫師裁量的救援用量。查 `otilonium bromide` 和 `simethicone` 可見未用藥對照的比例疑義。
 
 [重播 62 篇摘要初篩](docs/atc3.md#u27)。工具重建兩版證據，摘要或成分有變、漏列 PMID 時停止。急救用藥不可當作預先分派的合用組。

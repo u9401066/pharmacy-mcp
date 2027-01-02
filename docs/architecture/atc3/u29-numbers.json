@@ -1,0 +1,166 @@
+{
+  "scope": "numeric_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "records": {
+    "16721369": {
+      "locations": {
+        "body": [
+          4,
+          6,
+          8,
+          9,
+          14,
+          15,
+          16
+        ]
+      },
+      "basis": "第 1 天單用 Gemzar，第 8 天 epirubicin 在 gemcitabine 前給予。40 人，開放性劑量遞增及後續療效評估。",
+      "limit": "摘要疾病進展時間中位 5.1 個月，正文 4.2 個月。正文整體反應 9/40 列 23%，95% CI 0.29–0.62，區間與臨床效益 18/37 的 49% 相同。缺獨立比較，不能推定協同或直接映射鹽型。",
+      "next_step": "核對勘誤、估計方法、兩項分母、分析群體和給藥分日的配對結果。保留摘要及正文異值。",
+      "xml_sha256": "7b73b0108761c1f124a82d12d31862a5613a6f6be6f75ed479d2161d3cb14975",
+      "pmc": "PMC2361302",
+      "receipt": "u29-trial-1",
+      "text_sha256": {
+        "body[4]": "cf23768e211a47ee630129c1f11078ace076cbbd6c482e45b55acfe0e5b1e26e",
+        "body[6]": "3aad58b87f6dd831ddba17ea6841dd4c31b0b96f9019dd93dcdcc1b553cfe83c",
+        "body[8]": "3e3320df2b8cf36c7d5aa5108200d0c58018d5c7fcf2ba90a12c1a6a48b0dcf2",
+        "body[9]": "e7feac4a6b9fde4b7fc38f14010a05e01ecb132baa22933a7447686348a8bdda",
+        "body[14]": "81b732e9253a93147231c7c25051992dcf2a6987a947f7d80cd399ad8328a5d9",
+        "body[15]": "5457e57ea57618542e8822d6a207f8397e3b296fa3fdc70acb313db70607b45b",
+        "body[16]": "73e641e83d56d2871e9ffe169a3228f37a6daeac3e48491a5f12a0df18f60cc1",
+        "abstract[1]": "8a83fb65569647b42a3cfb0563419e73cc26daf8ad2a8d4d1dabb5584118f4ef"
+      },
+      "numeric_cues": [
+        {
+          "reason": "check_scale",
+          "location": "body[14]",
+          "span": [
+            30,
+            53
+          ],
+          "percent": "23",
+          "lower": "0.29",
+          "upper": "0.62"
+        },
+        {
+          "reason": "check_medians",
+          "endpoint": "time to progression",
+          "unit": "month",
+          "items": [
+            {
+              "location": "body[14]",
+              "span": [
+                348,
+                427
+              ],
+              "value": "4.2"
+            },
+            {
+              "location": "abstract[1]",
+              "span": [
+                217,
+                258
+              ],
+              "value": "5.1"
+            }
+          ]
+        }
+      ]
+    },
+    "36569463": {
+      "locations": {
+        "body": [
+          6,
+          11,
+          12,
+          15
+        ]
+      },
+      "basis": "63 人隨機分為腰方肌阻滯與對照組，59 人完成。誘導用 cisatracurium besylate，主終點是 sufentanil 累計用量。",
+      "limit": "背景麻醉用藥和阻滯分派不同，未分出肌鬆藥作用。",
+      "next_step": "另查固定劑量下的神經肌肉阻滯指標及對照。",
+      "xml_sha256": "22cea9efbee3e321d52d5972b8221c26d8d7f7cc6c9e9998dbc761d914aaa909",
+      "pmc": "PMC9779996",
+      "receipt": "u29-trial-1",
+      "text_sha256": {
+        "body[6]": "0968fce3cdb784558d4bef591ccdd3a16555bfc5af74e229c735c47750578078",
+        "body[11]": "70cfcde3b3c822a043f3843603cfb9b3aee587658e64a89cfc4662fa22378cbf",
+        "body[12]": "14378c6dc2ee1e9de5625e4a774c484a6e5b05c3424227dfaad6412734a8ac89",
+        "body[15]": "cf118b501eacd8e5a081401c35566957d87ade75896f3eccc86860c5b8285cdd",
+        "abstract[1]": "ac27b2e4a01e4bba8452e072bd8e7827253cbfcaebb20deb2efc1702e1fe00a7"
+      },
+      "numeric_cues": []
+    },
+    "40081971": {
+      "locations": {
+        "body": [
+          18
+        ],
+        "Table 3": [
+          3
+        ]
+      },
+      "basis": "REPOSE 試驗計畫的鎮靜助眠藥表列 trazodone，術後研究用藥一小時後至午夜可按條件救援。",
+      "limit": "未確認實際使用者、製劑、劑量或分藥結果。",
+      "next_step": "查正式試驗報告及逐藥救援分布。",
+      "xml_sha256": "94a63733b51b37a48cbb937767e583bae75ed6a6ec25944793b2f92cb32d0947",
+      "pmc": "PMC11907038",
+      "receipt": "u29-trial-1",
+      "text_sha256": {
+        "body[18]": "570c67a3687df7b28afeb7c0952ee83596c1f47b76b4360bb84dd7a93fdf469a",
+        "Table 3[3]": "25e396d8b60a8e806f531b503f6bb2237f0ac68a39df1ed1c2bc8f09b6d053be",
+        "abstract[1]": "9e0c8aabdd1c0cf8063b44ab0778a58fa02a01d9c82c60da2e5ddc8f521e2e4b"
+      },
+      "numeric_cues": []
+    },
+    "40098902": {
+      "locations": {
+        "body": [
+          7,
+          9,
+          14,
+          22
+        ]
+      },
+      "basis": "68 人分配至兩種胸椎旁阻滯技術，cisatracurium besylate 作為誘導藥。",
+      "limit": "主終點為 sufentanil 等效用量，未分派肌鬆藥或比較其反應。",
+      "next_step": "另查依肌鬆藥暴露分層且具用藥對照的研究。",
+      "xml_sha256": "9d40b82f6f24569808a6a52bf8a13b15c05f76e6f110ba667d51d61e2eacf928",
+      "pmc": "PMC11911234",
+      "receipt": "u29-trial-1",
+      "text_sha256": {
+        "body[7]": "1b01320df56f26b606331e9c09684a751214f9be6f9804d0ff6027e390692621",
+        "body[9]": "ca3b8735367fcbb15bfcce798f7f154a037dc8f61230c8ad5e02864e5882a38e",
+        "body[14]": "5dcb4ce665d017a7d4bf783458da22ef1823f0fbc983248744910f2305f020d1",
+        "body[22]": "f8b688f4d55e576d32b2517410bbc0ca9833580d3a522a82f098b84a40d45997",
+        "abstract[1]": "413fae5a3c5c7a9bd27fb8d3f600b76cdb9e7840b366977ef9c8628f6555dbaa"
+      },
+      "numeric_cues": []
+    },
+    "42375149": {
+      "locations": {
+        "body": [
+          6,
+          7,
+          10,
+          20
+        ]
+      },
+      "basis": "44 人分派至 ropivacaine 或脂質體 bupivacaine 組，誘導使用 cisatracurium besylate。",
+      "limit": "術後疼痛評估無法分出背景肌鬆藥與兩種局部麻醉藥的作用。",
+      "next_step": "追有單藥對照和神經肌肉功能量測的試驗。",
+      "xml_sha256": "c0aaac27bef2311f6c1a316b138cc5e8dbab01289936c63d1b5d924ef967b2df",
+      "pmc": "PMC13312050",
+      "receipt": "u29-trial-1",
+      "text_sha256": {
+        "body[6]": "fd921628ea89e821702c1f96ff02d2d187f3dead6cdc65dd9fb993f4de4cd24a",
+        "body[7]": "4961320133e3624a97c3680a21dc2d78263e8f93f054f70f1275b6839e3a8ec2",
+        "body[10]": "10dbf098d91494ad82635d23970ee3726357f4c583d96bff05439fe68bfc7c35",
+        "body[20]": "40812d4789ae1e1486f1daf469df8da729484eb3d278d30ee3a240f1d86749d9",
+        "abstract[1]": "9d523b3f9ea6936910175ce6149f4f46f985b30df4a9b0f39b60fdacd5da6a62"
+      },
+      "numeric_cues": []
+    }
+  }
+}

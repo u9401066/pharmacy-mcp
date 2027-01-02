@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Flag intervals and differences between medians](docs/atc3.md#u29) in verified XML with passage hashes and character offsets. Review five new papers without adding direct partners.
+
 - [Separate discretionary rescue use and combination versus no drug](docs/atc3.md#u28b) from direct partner coverage. Evidence 2027.1.2.16 includes five comparisons, 1,460 pairs and 1,401 papers. Keep the reported 105% total open for source review.
 
 - [Reconcile 62 abstract decisions against two evidence snapshots](docs/atc3.md#u27). All 71 additional abstracts have screening notes. One already matched a partner and two remain disputed.
