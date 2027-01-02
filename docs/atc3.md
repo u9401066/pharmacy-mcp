@@ -5485,3 +5485,21 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --manifest docs/a
 規劃下一輪時可在 `--through` 命令加 `--previous docs/architecture/atc3/u31-manifest.json`。對照指定的一批，分列新增或變動、移除及不變的 PMID。沒有變更時網址為空，若要查登錄本身是否更新，省略 `--previous`。超過 50 個 PMID 或回應超過一頁時可重複使用 `--pmid` 分批指定待查編號。新收件使用新標記。將網址的完整回應存為 `review/<tag>-trials.json`，非背景引用另按 `review/<tag>-<NCT>.raw` 及同名 `.log` 保存原回應與時間、網址、狀態、大小和雜湊。清單記錄每份來源的限制與下一步。超過單頁、缺少審閱、跨版的介入名稱或引用角色差異均停止。原圖譜與凍結檔不覆寫。
 
 [圖譜追查](architecture/audits/ddi-20270102-actions-u31b.json) 1,461 對、1,402 篇，未解訊號由 94 增至 96 對，另有 9 項終點。[固定分母](architecture/atc3/progress-114-u31b.json)逐席證據與 u30b 相同，320/459，距 414 差 94 席。本次爭議不影響三種優先藥已計分的夥伴。
+
+## u32
+
+[139 席](architecture/atc3/u32-pages.json)逐席保留預計補足的夥伴數。按圖譜原名、已核對的名稱和[只供檢索的詞](architecture/atc3/u32-terms.json)找到 53 個名稱、55 席有論文可追，含所有缺一位或兩位的席次。其餘 84 席未由這組詞對上圖譜研究，要另尋原始來源。搜尋時保留不同鹽型及不明映射，不能據此增加席次或變更用藥判讀。
+
+197 篇中 29 篇可沿用 u31 同 PMID 與摘要雜湊的收件。另查四頁 50、50、50、18 篇。[逐篇記錄](architecture/atc3/u32-references.json)有 142 篇未命中，14 篇只有背景引用，12 篇列為結果或衍生論文，共 13 條待核連結。跨頁合計 33 個登錄，12 個須核完整紀錄，其中五個未貼結果。未命中不表示沒有試驗。
+
+- [22778886](https://pubmed.ncbi.nlm.nih.gov/22778886/) 於 2012 年發表，[NCT02483611](https://clinicaltrials.gov/study/NCT02483611) 於 2015 年啟動。[9849281](https://pubmed.ncbi.nlm.nih.gov/9849281/) 及 [14693597](https://pubmed.ncbi.nlm.nih.gov/14693597/) 分別於 1998、2004 年發表，[NCT02495038](https://clinicaltrials.gov/study/NCT02495038) 於 2014 年啟動。三篇均在登錄列為 RESULT，不能把後來研究的商品名補給早期試驗。
+- [33439748](https://pubmed.ncbi.nlm.nih.gov/33439748/) 同時被兩個試驗引用。須核對 E2905、E1912、病種、分組與終點。試驗開始早於出版只是初步檢查，不能證明是同一研究。
+- [兩頁補查](architecture/atc3/u32-receipts.json)共 11 篇，[預檢](architecture/atc3/u32-preflight.json)六篇曾收件。NCT00843882 未被 PubMed 識別，移除該詞重查，PMID 集合相同。[清單](architecture/atc3/u32-manifest.json)記錄原查詢警示及各試驗待核項目。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --gaps "$d/triage-114-u31b.json" --terms "$d/u32-terms.json" --reuse "$d/u31-manifest.json"
+PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --gap-plan "$d/u32-pages.json" --manifest "$d/u32-manifest.json" --cache .cache/atc3
+```
+
+第一行產生查詢頁面，依缺少夥伴數排序，同篇多個藥對只查一次。可重複指定 `--reuse`，只沿用有核對結果的實查頁面，跳過的項目仍需原收件。若要查登錄本身異動，移除沿用選項。第二行依本機 `review/<tag>p<頁碼>-trials.json` 和各 NCT 快取重播。缺頁、重複編號、跨頁版本不同及未審的結果連結都會中止。與 u31b 同為 320/459。

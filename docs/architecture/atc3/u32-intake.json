@@ -1,0 +1,41 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u32-linked": "2a0497686d639793f4211b2da88a774d8aeda1a319d8a8c1e63c678f414b0eef",
+    "u32-epo-r": "96590270e8ba76e311765c283e7a9016f5b2ea3877849f0df1f63a46c910e7a1"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u31b",
+    "snapshot": "5b7c0ece7838c7ce89da005b787961e625d467698e27cb00c553584b832e0ee4",
+    "matches": {
+      "33439748": {
+        "abstract_sha256": "9236ebc237574a19c507b62d05a1e10fbe482e434fab3a3f427ea37b8074746c",
+        "arms": [
+          {
+            "pair": [
+              "epoetin alfa",
+              "lenalidomide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "major erythroid response at four cycles in lower-risk non-del(5q) myelodysplastic syndromes",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u32-epo-r": {
+            "abstract_sha256": "9236ebc237574a19c507b62d05a1e10fbe482e434fab3a3f427ea37b8074746c",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

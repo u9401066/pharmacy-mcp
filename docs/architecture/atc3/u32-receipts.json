@@ -1,0 +1,37 @@
+{
+  "u32-linked": {
+    "id": "u32-linked",
+    "q": "23295789[pmid] OR 24420643[pmid] OR 26144908[pmid] OR 26964731[pmid] OR 29517695[pmid] OR 31365801[pmid] OR 33773580[pmid] OR 34865212[pmid] OR 35427411[pmid] OR 37801678[pmid]",
+    "limit": 10,
+    "name": "u32-linked",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "2a0497686d639793f4211b2da88a774d8aeda1a319d8a8c1e63c678f414b0eef",
+    "total": 10,
+    "pmids": [
+      "26144908",
+      "31365801",
+      "35427411",
+      "26964731",
+      "24420643",
+      "23295789",
+      "34865212",
+      "29517695",
+      "37801678",
+      "33773580"
+    ]
+  },
+  "u32-epo-r": {
+    "id": "u32-epo-r",
+    "q": "33439748[pmid] OR 10.1200/JCO.20.01691[aid] OR E2905[tiab] OR (lenalidomide[ti] AND epoetin[ti] AND (erratum[ti] OR correction[ti]))",
+    "limit": 80,
+    "name": "u32-epo-r",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "96590270e8ba76e311765c283e7a9016f5b2ea3877849f0df1f63a46c910e7a1",
+    "total": 1,
+    "pmids": [
+      "33439748"
+    ]
+  }
+}

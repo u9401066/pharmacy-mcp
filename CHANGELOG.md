@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Page registry searches by remaining partner count](docs/atc3.md#u32). Reuse unchanged PubMed identifiers and abstract hashes. Flag multiple registrations and papers predating enrollment.
+
 - [Batch registry lookups for formulation leads](docs/atc3.md#u31b) and distinguish background references. Evidence 2027.1.2.18 retains the disputed comparator and the microcirculation endpoint for both pairs in PMID 21929764.
 
 - [Keep single-arm combinations separate from direct partner counts](docs/atc3.md#u30b). Evidence 2027.1.2.17 adds PMID 21120481 with conflicting units and an unconfirmed registry link. The graph contains 1,461 pairs and 1,402 papers.

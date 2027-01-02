@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[按 139 席缺口反查登錄](docs/atc3.md#u32)。可沿用已核收件，先讀只缺一位的成分。三篇標成結果的論文早於試驗開始，不能套用該登錄的製劑。
+
 [從待核製劑批次反查試驗登錄](docs/atc3.md#u31b)。查 norepinephrine 與 terlipressin 或 arginine vasopressin 可見兩個比較共用的第三組在論文與登錄描述不同。
 
 [核對三種優先藥的原始研究](docs/atc3.md#u30b)。查 `imatinib mesylate` 與 `chlorambucil` 可見單臂研究的單位衝突。兩個方向均未計入直接夥伴。

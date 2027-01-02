@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Review registry links for all 139 open slots](docs/atc3.md#u32). Skip unchanged captures and flag publications predating trial enrollment. A registry reference can point to an earlier study.
+
 [Trace formulation leads back to trial registries](docs/atc3.md#u31b). The published saline control in PMID 21929764 differs from the third intervention in NCT00995839. Both comparisons remain unresolved.
 
 [Check the three priority drugs](docs/atc3.md#u30b). Query `imatinib mesylate` with `chlorambucil` for a single-arm study with conflicting dose units. It remains unresolved and contributes no direct partner.

@@ -90,3 +90,81 @@ def test_reference_delta_reopens_changed_sources_without_losing_removed_ids():
     }
     with pytest.raises(ValueError, match="prior"):
         M["delta"](updated, {"selection": {**selection, "url": "different"}})
+
+
+def test_gap_partition_keeps_all_study_drugs_and_skips_only_known_abstracts():
+    def item(name, digest):
+        return {"requested": name, "abstract_sha256": digest}
+
+    rows = {"FOO": {"needed": 3}, "BAR": {"needed": 1}}
+    inputs = {
+        "3": [item("foo", "changed")],
+        "4": [item("foo", "known")],
+        "1": [item("foo", None)],
+        "2": [item("foo", "a"), item("bar", "a")],
+    }
+    prior = {
+        "selection": {
+            "url": M["request_url"](["1", "3", "4"]),
+            "targets": {"1": inputs["1"], "3": [item("foo", "old")], "4": inputs["4"]},
+        }
+    }
+    reuse, pages = M["partition"](inputs, rows, [prior], 2)
+    assert reuse == ["4"]
+    assert [page["pmids"] for page in pages] == [["2", "3"], ["1"]]
+    with pytest.raises(ValueError, match="page size"):
+        M["partition"](inputs, rows, [], 0)
+
+
+def test_registry_chronology_does_not_accept_result_tags_at_face_value():
+    links = {
+        "1": {"a": ["RESULT"], "b": ["DERIVED"], "c": ["BACKGROUND"]},
+        "2": {"a": ["BACKGROUND"]},
+    }
+    r = M["chronology"](links, {"a": "2014-03", "b": ""}, {"1": "2004"})
+    assert set(r) == {"1"} and r["1"]["multiple_registrations"]
+    dates = r["1"]["registrations"]
+    assert set(dates) == {"a", "b"}
+    assert dates["a"]["action"] == "predates_start"
+    assert dates["b"]["action"] == "missing_year"
+
+
+def test_u32_gap_pages_reconcile_all_references_and_trial_versions():
+    plan_path = D / "u32-pages.json"
+    manifest = D / "u32-manifest.json"
+    plan = M["read"](plan_path)
+    prior = D / "u31-manifest.json"
+    report = M["read"](D / "u32-references.json")
+    assert (
+        M["gap_plan"](D / "triage-114-u31b.json", D / "u32-terms.json", [prior], 50)
+        == plan
+    )
+    assert len(plan["records"]) == 137 and len(plan["targets"]) == 197
+    assert sum(len(r["seats"]) for r in plan["records"].values()) == 139
+    assert all(row["pmids"] for row in plan["records"].values() if row["needed"] == 1)
+    assert len(plan["reuse"]) == 29
+    assert (
+        len(report["links"]) == 168
+        and sum(not v for v in report["links"].values()) == 142
+    )
+    assert len(report["reviews"]) == len(report["chronology"]) == 12
+    assert report["chronology"]["33439748"]["multiple_registrations"]
+    assert not report["credit"] and not report["clinical_transfer"]
+    early = {
+        p
+        for p, r in report["chronology"].items()
+        if any(x["action"] == "predates_start" for x in r["registrations"].values())
+    }
+    assert early == {"9849281", "14693597", "22778886"}
+    old = M["completed_pages"](prior) + M["completed_pages"](manifest)
+    assert M["partition"](plan["targets"], plan["records"], old, 50)[1] == []
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        assert M["gap_replay"](c, plan_path, manifest) == report
+        warning = M["read"](manifest)["warning"]
+        original = c / "hits/u32-epo.json"
+        assert M["sha"](original) == warning["sha256"]
+        assert warning["same_pmids"] and M["read"](original)["warnings"]
+        assert [r["pmid"] for r in M["read"](original)["items"]] == [
+            r["pmid"] for r in M["read"](c / "hits/u32-epo-r.json")["items"]
+        ]
