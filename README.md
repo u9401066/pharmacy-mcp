@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Review hormone mentions](docs/atc3.md#u07). Trace a name overlap or thyroid test back to the source before inferring a second exposure.
+
 [Compare hormone formulations](docs/atc3.md#u06b). Query `growth hormone` with `testosterone` or `testosterone enanthate`. Keep oral and transdermal arms separate from the Taiwanese intramuscular cypionate product.
 
 [Check the 11 slots two partners short](docs/atc3.md#u05). The queue groups unfinished abstracts by PMID, with all affected NHI codes. It separates 152 pending abstracts from 12 unavailable abstracts and the studies actually screened.

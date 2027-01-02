@@ -5012,3 +5012,23 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-
 ```sh
 PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u06b
 ```
+
+## u07
+
+[19 個歷史檢索](architecture/atc3/u07-archive.json)可重播 [77 個方向](architecture/atc3/u07-review.json)，共 61 篇。[定位結果](architecture/atc3/u07-screen.json)有 43 篇帶提示，32 篇須辨別 somatropin 和 growth hormone 是否指同一種治療。以題名或摘要的字元區間定位，保留原配對。功能、濃度、結合蛋白及替代治療用詞均不能單獨證明特定 thyroid 製劑給藥。缺摘要的 13595588、1375206、23541567、8712847 仍待取文。
+
+Stanozolol 尚缺可分辨兩單方效應的比較。[12840880](https://pubmed.ncbi.nlm.nih.gov/12840880/) 為 10 名女孩合用前後觀察，報告生長速率 9.0 ± 1.9 cm/年。[25824243](https://pubmed.ncbi.nlm.nih.gov/25824243/) 比較 44 名合用和 22 名未治療者，成年或近成年身高 151.42 對 137.75 cm。兩者均不增加第三位夥伴。另轉查類固醇試驗 8796136、9440482，保留原方向的停止紀錄。
+
+使用原始收件目錄重播下列各步，依序對照 archive、[preflight](architecture/atc3/u07-preflight.json)、screen 和 review。提示只供閱讀排序，預設關閉。
+
+```sh
+export PYTHONPATH=src
+d=docs/architecture/atc3
+c=.cache/atc3
+p=.venv/bin/python
+set -- "$d/sweep-114-u02b.json" "$d/sweep-114-u06b.json" "$d/reading-changes-u06b.json" "$c"
+$p scripts/atc3_reading_batch.py "$@" --archive-pages
+$p scripts/atc3_preflight.py "$c" "$d/sweep-114-u06b.json" "$d/u06b-status.json" "$d/u07-archive.json" --arm-hints --species-hints
+$p scripts/atc3_reading_batch.py "$@" --assay-roles "$d/u07-preflight.json" --viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context --flag-hormones --progress "$d/progress-114-u02b.json" "$d/progress-114-u06b.json"
+$p scripts/atc3_reading_batch.py "$@" --review "$d/u07-review.json"
+```

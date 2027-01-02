@@ -1,0 +1,1369 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u06b",
+  "sweep_sha256": "857ccf2ced78866e122b6a1738443646199b9fea197c4c9e8c884195a803ce1a",
+  "delta_sha256": "9416f529dbc7fe313f5f32d7923cecb9feddcb143c8ed18541574a2a92e778c2",
+  "counts": {
+    "reports": 61,
+    "pairs": 77,
+    "missing_abstract": 4
+  },
+  "records": {
+    "10451949": {
+      "searches": [
+        "s36-somatropin",
+        "s44-som-thyr"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4ccd60649e7427acd18965faf0cae96ca483872170583532ca2ce330c6cc29f7",
+        "abstract_sha256": "94e6c5f7c84979e626fc481583d106ab9a6a17f809ead4a7bbcbc1fafa16d061"
+      },
+      "stop": "甲狀腺功能為評估項目。thyroid 用詞不能確認甲狀腺製劑或分離合用藥效。",
+      "next_step": "查背景用藥成分、分組及替代治療開始時間。"
+    },
+    "10984298": {
+      "searches": [
+        "s20-somatropin",
+        "s44-som-ant",
+        "t15-gh-i",
+        "t22-t15-gh-i",
+        "t58-endocrine",
+        "t59-gh"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8789aa9c6cde6b076625ced813c580a4473d07294588ff3f275852c9bacfc9d4",
+        "abstract_sha256": "4c7a8949f2d38ec08c11930c77192a9aa5d719c691425e07a894b87758b196dd"
+      },
+      "stop": "生長激素缺乏、替代治療或製劑追蹤。somatropin 與 growth hormone 的文字共現未確立兩種藥物。",
+      "next_step": "追明列第二種實際給藥與其單獨比較的研究。"
+    },
+    "11505794": {
+      "searches": [
+        "s27-somatropin",
+        "s42-gh",
+        "t15-hghi"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1993b4b91ccc0917f690726ecb20d088087dc0152156ea0ee818bc00b0d6ceb1",
+        "abstract_sha256": "4fd194fba688ee0f5be8b6bd8e5d73b1d5d6fdb8263778a221bb849fa32c5a58"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "11603388": {
+      "searches": [
+        "u03-per",
+        "u03-per0"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "ivermectin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3805581f0026d2b6860a4618b50d6db5004e622c49c7a8ceded1829ec3f84a81",
+        "abstract_sha256": "e14364cbe3deabfb9069ff1c9077ed19a95bf6eb0b2434776920a42e89949ab0"
+      },
+      "stop": "ivermectin 和 lindane 分組比較，未見同臂合用。",
+      "next_step": "查同期合用與單方對照。"
+    },
+    "12364427": {
+      "searches": [
+        "s17-somatropin",
+        "s29-somatropin",
+        "s34-somatropin-probe",
+        "s42-estrogen-gh",
+        "s44-som-brand",
+        "s44-som-est",
+        "s48-so-clinical",
+        "s48-so-pk",
+        "s53-ch-5",
+        "t15-gh-t",
+        "t15-hghi",
+        "t22-s34-somatropin-probe",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "693b96a9579a8bdf7c420f8115203ce5f1ad36a2c6d720744a4c6c3c597fbd55",
+        "abstract_sha256": "46dc2d9605956709d51d1e8d6914be06db41aeca1e42ed3279c5ace4b95df967"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "12744480": {
+      "searches": [
+        "s36-rhgh-interaction",
+        "s36-somatropin",
+        "s50-gluc"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a71b634bbcc11937737393458cb6df2860e9c8a5f8c414eee1c53de2364b7d0d",
+        "abstract_sha256": "dbc245db25c32bce011fc339f773fb6f7afa849e2e19515e44486b659779ca9d"
+      },
+      "stop": "甲狀腺激素結合位點是量測對象。",
+      "next_step": "查給藥紀錄，分開結合蛋白和實際游離濃度。"
+    },
+    "12840880": {
+      "searches": [
+        "t13-stza",
+        "t19-stzh"
+      ],
+      "pairs": [
+        {
+          "name": "STANOZOLOL",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "01268eb2a59535ac34ad97ba8e39b4dcdbf8877bed74523e5e54702f2725ce53",
+        "abstract_sha256": "95ad7cd86cd9993d88a85bf31cf9ea145c1872e55adad2d24de8c13b6b77fa2b"
+      },
+      "stop": "十位女孩合用 rhGH 與 stanozolol。首年生長 9.0 ± 1.9 cm/年，缺個別單方對照。",
+      "next_step": "查兩藥分別給予及合用的比較。區分預測與實際身高。"
+    },
+    "13595588": {
+      "searches": [
+        "t22-s34-somatropin-probe"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "6f8904dbdaa4f586fd1d2baaf4440b6744e41f3d92b515bea3283cdf273b4d76",
+        "abstract_sha256": null
+      },
+      "stop": "收件缺摘要。無法從題名確認合用、研究設計及個別藥效。",
+      "next_step": "循期刊或授權副本追查。保留所有方向，不按題名給分。"
+    },
+    "1375206": {
+      "searches": [
+        "u03-per0"
+      ],
+      "pairs": [
+        {
+          "name": "CROTAMITON",
+          "partner": "lindane",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "CROTAMITON",
+          "partner": "permethrin",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "LINDANE",
+          "partner": "crotamiton",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "crotamiton",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "02c48289ffda45e923af30a07a927edf243b8c8a42dff93f09f06b23e71eac78",
+        "abstract_sha256": null
+      },
+      "stop": "收件缺摘要。無法從題名確認合用、研究設計及個別藥效。",
+      "next_step": "循期刊或授權副本追查。保留所有方向，不按題名給分。"
+    },
+    "1462011": {
+      "searches": [
+        "u05-teico"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "theophylline",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bf701c52509931cf6b8101230a174fa4358aa6666bb88c0899ada59e667022b8",
+        "abstract_sha256": "ba2343b04db9cb40fc6bf3c0cda53110837cab269b10ea3bc632ce188fd3453f"
+      },
+      "stop": "血液過濾時用量估算涵蓋多種藥，並列不代表合用。",
+      "next_step": "追同一藥物有無合併用藥的濃度。"
+    },
+    "14756384": {
+      "searches": [
+        "s44-som-brand",
+        "s50-gluc"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "88f8c108f8ff49e768b4023eefbd115d838f84e0dc87bbea02c9a37754b3ff9f",
+        "abstract_sha256": "914b4829af761ec85faf0b5f3a948a80d6189b4bfdd4dddb6941c15869053cf0"
+      },
+      "stop": "甲狀腺功能為評估項目。thyroid 用詞不能確認甲狀腺製劑或分離合用藥效。",
+      "next_step": "查背景用藥成分、分組及替代治療開始時間。"
+    },
+    "15240597": {
+      "searches": [
+        "s42-gh",
+        "t15-hghi"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f5271a229c1ba1a68516276c732b1af31ea5d1ca0547c0c04699f0af1e4f3b07",
+        "abstract_sha256": "fdf2353776703e88d7cb00af3175296fd21c49308a6f26beb76e774eae727973"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "16466607": {
+      "searches": [
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "81aa9d5ae264c0b3a69cad5d3e5d6c9374724e88f6d004b20880ec4847e47089",
+        "abstract_sha256": "2f7be1d198b8abb5600bd2ac04c8dadef34a795104720f6cb48fb9276c6a8544"
+      },
+      "stop": "經濟評估、給藥裝置或製劑開發，未提供可分離的人體合用試驗。",
+      "next_step": "追實際給藥與人體藥效終點。"
+    },
+    "16677056": {
+      "searches": [
+        "s20-somatropin",
+        "s42-gh",
+        "s44-som-brand",
+        "s53-ch-5",
+        "t15-hghi",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ecd1d9edc64141d942c0cafa783a81dfeda4c3f07749cbffb256ce467f81a273",
+        "abstract_sha256": "cecf3963b82d08b04fea29d862546867cddcd4a56e820c7d48842dba39f4ec66"
+      },
+      "stop": "經濟評估、給藥裝置或製劑開發，未提供可分離的人體合用試驗。",
+      "next_step": "追實際給藥與人體藥效終點。"
+    },
+    "18802875": {
+      "searches": [
+        "s27-somatropin",
+        "s42-gh",
+        "s50-glu2",
+        "s50-glu2-int",
+        "s98-som",
+        "t13-soma",
+        "t15-hghi"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d2bd0b28303a03729df75e13c9065f77ed9b191d4d6f47b37830c9d79a22fb49",
+        "abstract_sha256": "3c9a33f8560ef380fa04ae27eeb4b310fb40a57446efab4a38f3299c9e4abe43"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "19012473": {
+      "searches": [
+        "s36-somatropin",
+        "s44-som-thyr"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6bfa195407088a80ff14b7c04d5355ecb50f9ee55d280734b28bc78d1b04e165",
+        "abstract_sha256": "680176ef9d7e7975376076d383f723e4d786dc83e54909c9bd8ee020c1255826"
+      },
+      "stop": "甲狀腺功能為評估項目。thyroid 用詞不能確認甲狀腺製劑或分離合用藥效。",
+      "next_step": "查背景用藥成分、分組及替代治療開始時間。"
+    },
+    "19040826": {
+      "searches": [
+        "u03-per1"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "ivermectin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ab84cc0042944e6737d4e85558a1ac66821117bbcab1001bf16785cd0e3bbc2a",
+        "abstract_sha256": "ee8d2925c1a2ce6288f220105fe0dd1d414f01a24d57c1850c14614567ca1805"
+      },
+      "stop": "群體疫情處理，復發後改用 permethrin，未見獨立合用效應。",
+      "next_step": "查個人用藥重疊和失敗後替換的時序。"
+    },
+    "19170715": {
+      "searches": [
+        "u06-andro"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "testosterone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "506916f99571f0ef0bbb5a91ae92b6961c03b9bf97e0280c7856766eca73b287",
+        "abstract_sha256": "5c0fad1ddfa4d9fe1e1cc791120b633a92410a743bd199f763f5ad28d839c9d7"
+      },
+      "stop": "不同 testosterone 途徑的研究未給 GH 替代，thyroid binding globulin 是指標。",
+      "next_step": "另查 21239519 合用條件與實測終點。"
+    },
+    "20215772": {
+      "searches": [
+        "s98-som",
+        "t15-hghi"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d12e6520adf1a817d011ad788c99efbb109b68c5c9dd0a4751d835c3129ec868",
+        "abstract_sha256": "49de8c87f339a2451b6c97c319dcd683d056595ba9ba5f71eb2ad4057cf6b578"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "20708421": {
+      "searches": [
+        "s50-glu2-int"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3a5be536426174e8906f7b4de05e9c0cce338f7f81edbb5c9c9323cf54dcfd6f",
+        "abstract_sha256": "b78371d8b1990187b4899da1cf99c2fa62d4a66ad4ceaf360b5684fd093d58b4"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "20961422": {
+      "searches": [
+        "s36-rhgh-interaction",
+        "s50-glu2-int",
+        "s92-fil",
+        "t13-soma",
+        "t15-gh-i",
+        "t15-hghi",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "343ca8bce3a80a08f3404e3256bd9b5ad4862a7feed8730cf89219b2e8baf51c",
+        "abstract_sha256": "3ee5dc6b592a0068e388fb2cb87e4a8976506ff80c063100be45bdea71be3019"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "2146452": {
+      "searches": [
+        "u05-teico"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "amikacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "ofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "850d5572d299cfe092f66a922ca5573b7d306bc82eaefa556e617621d5ede26f",
+        "abstract_sha256": "7d9afd9ff27630d86a530d1ea646427988c127f7aef12bf03f16f87cec1b71aa"
+      },
+      "stop": "藥動模型及體外效果參數未證實兩個藥對的人體合用差異。",
+      "next_step": "另追人體分組暴露表。"
+    },
+    "23541567": {
+      "searches": [
+        "u05-den"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "d962a278e0a7d14020b8e81e4c11b5010c8905ad661026299daeddb04dfdb862",
+        "abstract_sha256": null
+      },
+      "stop": "收件缺摘要。無法從題名確認合用、研究設計及個別藥效。",
+      "next_step": "循期刊或授權副本追查。保留所有方向，不按題名給分。"
+    },
+    "25824243": {
+      "searches": [
+        "s96-stano",
+        "t13-stza",
+        "t17-stz",
+        "t19-stzh"
+      ],
+      "pairs": [
+        {
+          "name": "STANOZOLOL",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f28a33ba70eb1b0336a4cfe458ee9c46f8d22d61eab65691719c51e645585c3f",
+        "abstract_sha256": "23205fbd77583dfcee705c68b85968b739c17f3d14c68d903a21087fc8e49eb1"
+      },
+      "stop": "44 人合用、22 人未治療。摘要報 151.42 對 137.75 cm，兩單方未分離。",
+      "next_step": "追單方組別及成年或接近成年身高分母，不計 stanozolol 第三位。"
+    },
+    "2598470": {
+      "searches": [
+        "s36-somatropin"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e885df187783e935f179026cf32fa470d2823781dbd935ac1c342739ab5b091f",
+        "abstract_sha256": "acf98c1b43d736a2b4602cb7a84b5fa5917662c759c5b674637e69d21e17307e"
+      },
+      "stop": "甲狀腺功能為評估項目。thyroid 用詞不能確認甲狀腺製劑或分離合用藥效。",
+      "next_step": "查背景用藥成分、分組及替代治療開始時間。"
+    },
+    "26727076": {
+      "searches": [
+        "t15-hghi",
+        "t19-albp"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "48d07b37e0f86c97a5eb11c00c2395706d53767002e645f3718bb828bb0531b6",
+        "abstract_sha256": "657bc450e98f347152c397ee649b60433e80b26081df949ebbcacdcc364b45ad"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "2685007": {
+      "searches": [
+        "s44-som-brand"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8141e4c17ae03d4fdcb3b98cfcbf27adc1994f8df78fc45a3945a361ae827122",
+        "abstract_sha256": "9125e6d15c4a4227f6ae25dcff6b16277159bd43f4084e144e3518afd11ccbfc"
+      },
+      "stop": "甲狀腺功能為評估項目。thyroid 用詞不能確認甲狀腺製劑或分離合用藥效。",
+      "next_step": "查背景用藥成分、分組及替代治療開始時間。"
+    },
+    "2691122": {
+      "searches": [
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d084df4c7759021b5dbefc26acb6577ec685e5dfc168593f92312d7b129d54e4",
+        "abstract_sha256": "90abc17d0b635d798589e11eb1c7508e1f9498aac938f38adda6863ff271190e"
+      },
+      "stop": "生長激素缺乏、替代治療或製劑追蹤。somatropin 與 growth hormone 的文字共現未確立兩種藥物。",
+      "next_step": "追明列第二種實際給藥與其單獨比較的研究。"
+    },
+    "27876365": {
+      "searches": [
+        "s38-fil-kin",
+        "s42-gh",
+        "t59-gh",
+        "u05-soma",
+        "u06-ghmet"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "047170bf8029fe526459f75dbb04d4ee9822fba7fde1ac89ebe3a18cedeada79",
+        "abstract_sha256": "58e12be7b2b82806192e900bcfe0b66dbe8ff66bc0d685d769e75484f21ca80c"
+      },
+      "stop": "生物相似性製劑法規評論。somatropin 與 human growth hormone 是同段名稱說明，filgrastim 另列，無同人合用對照。",
+      "next_step": "追原始製劑試驗的實際給藥紀錄。"
+    },
+    "29623516": {
+      "searches": [
+        "s36-somatropin"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "77184b28ee1c314e66a8a7edee9746eeb3e0cb58fa279f641cc5543848acb65a",
+        "abstract_sha256": "d7890b5e1dd3f5f9ce4730b67d46d5f55e5413c7780fb191c55f4a503fa33d0b"
+      },
+      "stop": "64 名低正常 FT4 兒童在 GH 治療下隨機接受 L-T4 或安慰劑，另 39 人基線 FT4 較高。L-T4 非 thyroid 製劑，摘要單位 g/(kg·d) 有疑義。",
+      "next_step": "追勘誤、原始單位和未給 GH 的獨立比較，不自行改單位。"
+    },
+    "29699852": {
+      "searches": [
+        "H01A-0-follow",
+        "s11-octreotide",
+        "s17-somatropin",
+        "s20-somatropin",
+        "s29-somatropin",
+        "s34-somatropin-arms",
+        "s53-ch-5",
+        "s98-som",
+        "t15-gh-i",
+        "t15-hghi",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8338e84d42ef6776d316847ad0035239021bc61b77ec4de5259172aefafcd4ac",
+        "abstract_sha256": "14bc7b500fbcb3acc24e8a168f84054e4536e0b99b57d7518747c275824e6393"
+      },
+      "stop": "製劑、濃度或給藥方式相關研究。同一治療的製劑名與生長激素通稱不能形成兩藥對照。",
+      "next_step": "查試驗期別、配方與獨立成分的合用資料。"
+    },
+    "3018822": {
+      "searches": [
+        "s92-hyos",
+        "t59-ach-a",
+        "u05-meth"
+      ],
+      "pairs": [
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4eed4dbba9444acf4a72c8ee141d6dc4c498f8de0bbe14b42c61b333bc52737d",
+        "abstract_sha256": "eb5f39c0044ba86d26cf916e411d4ea99f8e2e5db0e45e7f57b5e3542feb010a"
+      },
+      "stop": "growth hormone 為荷爾蒙反應指標，未作為第二藥物給予。",
+      "next_step": "追實際合用之激發藥和適當對照。"
+    },
+    "31829160": {
+      "searches": [
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c78eb20ffc38e172900f48b6eaed819d098cedb28b1676cf84f3d8398e3d098d",
+        "abstract_sha256": "55cec5f56a277f5b9247baddd6ba583ec698dfacc16d990d2ccc7fccd4fec31f"
+      },
+      "stop": "生長激素缺乏、替代治療或製劑追蹤。somatropin 與 growth hormone 的文字共現未確立兩種藥物。",
+      "next_step": "追明列第二種實際給藥與其單獨比較的研究。"
+    },
+    "31972476": {
+      "searches": [
+        "s76-chal"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fd1df479903a2737a8f66304b211d40c09b69654a74309bf1ada3228d9f45202",
+        "abstract_sha256": "2036bae03ff30d941aea9b307d718733ca7812421dbcdb408847385053749733"
+      },
+      "stop": "生長激素缺乏、替代治療或製劑追蹤。somatropin 與 growth hormone 的文字共現未確立兩種藥物。",
+      "next_step": "追明列第二種實際給藥與其單獨比較的研究。"
+    },
+    "32557273": {
+      "searches": [
+        "s44-som-ins",
+        "s53-ch-5",
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d80ad56e5fc31592df6092800870e7356cdad5a3b3f262202fa49effb073e264",
+        "abstract_sha256": "5ee44c1eb24d781640204d25647cd58c77ceefdee6d32695538d402f07106177"
+      },
+      "stop": "生長激素缺乏、替代治療或製劑追蹤。somatropin 與 growth hormone 的文字共現未確立兩種藥物。",
+      "next_step": "追明列第二種實際給藥與其單獨比較的研究。"
+    },
+    "32973992": {
+      "searches": [
+        "t84-6"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9f66442f0054e3e944961230489e3723f624185e25478f2ebf2159d1fdb37d8b",
+        "abstract_sha256": "7f2800882b2604bd6d25a0ff3e00b3d9e19a181161b74381bcf542533a278da4"
+      },
+      "stop": "生長激素缺乏、替代治療或製劑追蹤。somatropin 與 growth hormone 的文字共現未確立兩種藥物。",
+      "next_step": "追明列第二種實際給藥與其單獨比較的研究。"
+    },
+    "34913019": {
+      "searches": [
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1ebc4772b3974937a0df983d679bb72bf18e5441b71c238abb217c03fca8014e",
+        "abstract_sha256": "b3850721c18c8f75ca7b1e479a6a77fcf9325448c170542262c0f6610a663ac7"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "35251796": {
+      "searches": [
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3afd820ed9a3cb28223b60b00576b27f715066f3aa06b1d80d55ce5a5e7f072d",
+        "abstract_sha256": "75c4bad127a3cff73b4824093feaca7dba98d0ff838120516f88c18718efc288"
+      },
+      "stop": "甲狀腺功能為評估項目。thyroid 用詞不能確認甲狀腺製劑或分離合用藥效。",
+      "next_step": "查背景用藥成分、分組及替代治療開始時間。"
+    },
+    "35263755": {
+      "searches": [
+        "s76-chal"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5ebd7bf19973fa34efc52d4638134b961820bd48c0e41d95bf2cbd8082384a46",
+        "abstract_sha256": "328512ea5531483fdf8154e4f782d122708a995ce771c605e7a7f3d324d53045"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "35428884": {
+      "searches": [
+        "s42-gh",
+        "s53-ch-5",
+        "s76-chal",
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ba76a8dff79d725147306274f1b5e9b5eadda7e413e2ecdc7b588f089c30993f",
+        "abstract_sha256": "d77b3ccca75ae1d8852aed85c13abf3e921dcf5ed1ea19f644127e4a5188f7c7"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "35521713": {
+      "searches": [
+        "s29-somatropin",
+        "s34-somatropin-probe",
+        "s42-estrogen-gh",
+        "s42-gh",
+        "s44-som-hrt",
+        "s53-ch-5",
+        "t15-hghi",
+        "t22-s34-somatropin-probe",
+        "t22-t15-gh-i",
+        "u06-oral"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "603c96cba6391977b19cf19211bf0f83b8a7bf60d646728ac5b37d45e6ecf5e9",
+        "abstract_sha256": "d89d238c89a379dc0d16232153dc170f687296258fe45114df11253db0403970"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "36101713": {
+      "searches": [
+        "t84-9"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9176ab0b1c0f11f868abfffb44cb8117fa7879abb808cb8463522fad76243db7",
+        "abstract_sha256": "15d2c50565f403a3c98dc9e5447d98becfeeb5a81c76e6f251fc6ffb954b9206"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "38395247": {
+      "searches": [
+        "u05-den"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "alendronate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ee6205826cd8706c2d2b7a2eaf20ad439f2cb4d48c648961532627d41ed8ce20",
+        "abstract_sha256": "0e3fbbd4201b30e062b19e3ec0e196b92f857e35fed0232efff88634da21af54"
+      },
+      "stop": "已接受 alendronate 至少六個月後轉 denosumab 與單用 alendronate 比較。",
+      "next_step": "追重疊暴露與既往使用的殘留效應。"
+    },
+    "387329": {
+      "searches": [
+        "u05-meth"
+      ],
+      "pairs": [
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "82f84261abd80e01df3f2d1b6d29a64b737f0c5967c8912621ff9746266b9100",
+        "abstract_sha256": "df412078457891204e02d57b333e46d9bd90b64fd5418b19db692f32a37ccfd7"
+      },
+      "stop": "血中 norepinephrine 是量測項目，不能視為外源給藥。",
+      "next_step": "查具名升壓藥激發試驗。"
+    },
+    "39612101": {
+      "searches": [
+        "s44-som-ant",
+        "s53-ch-5",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1620d0c211027c96b5e578a33a9314117ccec2e16a1e89da1ca5cb005f70de0b",
+        "abstract_sha256": "8101561f03be03fef5ac221dcda53f499a32f94bd37a28863cdb7ba5094d5492"
+      },
+      "stop": "生長激素缺乏、替代治療或製劑追蹤。somatropin 與 growth hormone 的文字共現未確立兩種藥物。",
+      "next_step": "追明列第二種實際給藥與其單獨比較的研究。"
+    },
+    "39843388": {
+      "searches": [
+        "s53-ch-5",
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a6505a429d2e0b6765531e4e4e86f79903c7cacc54b1042843b12312b0d2ddd6",
+        "abstract_sha256": "9c3e50be72cb0647ac526e59bc3c36cf128932e546ce3d968264a51c75a56d27"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "40878642": {
+      "searches": [
+        "u05-den"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "pazopanib",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b9fe15d7eece32f447501b020fa997a06fa620603b5f0080e697caddc85f2094",
+        "abstract_sha256": "b3cc2d7fe0f9c3978f0809c27cee1fc14edc6f3970579072a1f520ed8e4ac72b"
+      },
+      "stop": "腎癌真實世界研究，骨保護與抗腫瘤用藥多種且時序不同。",
+      "next_step": "查個別藥對的分母、暴露時間及獨立對照。"
+    },
+    "41253009": {
+      "searches": [
+        "u05-den"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "calcium",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DENOSUMAB",
+          "partner": "vitamin d3",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "22be6410b10bdb6581146b8b18cc7e19bfabf31d0960435d28583d83693862b7",
+        "abstract_sha256": "510ab0bc12611d7527863340c189748af8870cb0c458e7fc95b9f00f72306ba9"
+      },
+      "stop": "zoledronic acid 25 人與 denosumab 42 人分組，補充維生素 D 方案不同。血鈣是量測值。",
+      "next_step": "查具名製劑、相同補充背景及單獨對照。"
+    },
+    "41472888": {
+      "searches": [
+        "s76-chal"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "099dfc142688668796a134c80b667da1c229a11c00869dd1bb363e0dc55e445c",
+        "abstract_sha256": "347a0e5d5989480d0211183d23ce4698edd27857bdc83243bbfd4178af14b456"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "41955533": {
+      "searches": [
+        "s76-chal",
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cdd8f618e81e212c721f7a1a71429ead8689451ce50eb9f5e4c0db758ae56767",
+        "abstract_sha256": "704a7db57c52652adea55f211380a3eb185744b924ef3379c53a30c10522aa09"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "42335808": {
+      "searches": [
+        "s42-estrogen-gh",
+        "s44-som-thyr",
+        "s53-ch-5",
+        "s76-chal",
+        "s98-som",
+        "t22-s34-somatropin-probe"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "497dc2fa3cc0efc427717d9dee4bc5e88f75330198b22d846a7dab3a84915ebf",
+        "abstract_sha256": "34619f214254ce6bbce9822677e02a0cac6683d4b08f8f400d7b97ae807a57c0"
+      },
+      "stop": "somatropin 轉 somapacitan，thyroid 指甲狀腺激素數值。兩個方向均未證實獨立合用。",
+      "next_step": "查背景甲狀腺用藥與換藥前後時序。"
+    },
+    "42720214": {
+      "searches": [
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c81a7a6526e34dfbd65121286926c340bdeacf12f45c15e7737247c38f967e93",
+        "abstract_sha256": "e92abec2f46ae085e007f5e9dae4a747cde32de9bf7c478f2fef0eaff1c86cbd"
+      },
+      "stop": "經濟評估、給藥裝置或製劑開發，未提供可分離的人體合用試驗。",
+      "next_step": "追實際給藥與人體藥效終點。"
+    },
+    "42860242": {
+      "searches": [
+        "t15-gh-i",
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "6f8db68c27f979b496aaf32f49d098ac0db16f16eedbe91a230b3e9f984ad29a",
+        "abstract_sha256": "914958cb60dd3b6b5e907a7b7b8ca53cdfe9139e20bb4576e6b8777aa4824e8c"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "43089689": {
+      "searches": [
+        "t22-t15-gh-i"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7c5e018b84315b405cb3ae48bce733332d6073ea6c59916249895592a53003eb",
+        "abstract_sha256": "6d2d59c9a858c2eadf114955b07fb17764364327ba850842854e2a7f7dd6eba4"
+      },
+      "stop": "不同生長激素療法的對照、轉換或模型。不能把前後療程及模型換算當作同時給予兩種製劑。",
+      "next_step": "查實際重疊期間、洗除與獨立比較。"
+    },
+    "7000030": {
+      "searches": [
+        "u05-meth"
+      ],
+      "pairs": [
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "desipramine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "41d0eb28bdfe7f5770c69b22857ac1cc534b6d0f9e547c114167873758d3a2ca",
+        "abstract_sha256": "3c00bc076a2f3fe609f8207a8767f6baef26a4972a2070b4013f52d280f32675"
+      },
+      "stop": "遺尿治療中各藥為不同治療組，研究列 methscopolamine bromide。",
+      "next_step": "查同時給藥和台灣登記鹽型。"
+    },
+    "7010995": {
+      "searches": [
+        "s88-soma",
+        "t15-gh-t",
+        "u06-andro"
+      ],
+      "pairs": [
+        {
+          "name": "SOMATROPIN",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8ab842d35e15031a4dde1242b625e188478cb50fe924a8f9e10f30ef5052c5c5",
+        "abstract_sha256": "0d6bc434af67e5e26566e83ebd24d88c3b708286750b467b2b5171377bc93ad6"
+      },
+      "stop": "12 人、五個半年期。列 somatropin 單用及與 oxandrolone 合用，未確認 oxandrolone 單用期。GH 字樣不構成第二個曝露。",
+      "next_step": "查時序和獨立單方，勿移用 3537249 的 methionyl human growth hormone。"
+    },
+    "8416024": {
+      "searches": [
+        "s21-estradiol-drugs"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2df64440698f8ca620fceaf2c7b63b6e521d4f23dce569ebaf2c933f84d7650e",
+        "abstract_sha256": "729c903f25e4144dcf83b2f3a5d7f999acaa5c4448597ab9b400c6d1bbf4e8b4"
+      },
+      "stop": "睡眠剝奪為介入，甲狀腺及生長激素為分泌指標。",
+      "next_step": "追實際藥品的給藥和分組。"
+    },
+    "8424733": {
+      "searches": [
+        "u05-meth"
+      ],
+      "pairs": [
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "scopolamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "75d349f98703d1c875f56061fa36548dcd1cf17de6956f5b0f88c365d9b1ecfb",
+        "abstract_sha256": "25fc43004d6f8e1f03f849c8c70313270b88e1dc34078dd6d37a1945e9fdc0fd"
+      },
+      "stop": "60 人分別接受 scopolamine、methscopolamine 或安慰劑。",
+      "next_step": "查實際合用組。"
+    },
+    "8712847": {
+      "searches": [
+        "u03-per0"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "retrieve_abstract"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "650bb09285acf60ac54d6f6e346ff599bbd36147cec729b601a12d327e94ce43",
+        "abstract_sha256": null
+      },
+      "stop": "收件缺摘要。無法從題名確認合用、研究設計及個別藥效。",
+      "next_step": "循期刊或授權副本追查。保留所有方向，不按題名給分。"
+    },
+    "8796136": {
+      "searches": [
+        "u06-ghmet"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "bromocriptine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "hydrocortisone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "649086b7da24e1dac61d117e4596cba38666490b575635872671daca027df8bb",
+        "abstract_sha256": "8aff930885c9e3bafe0d09c4d3e4561aad7037f86a6e8d6e8682b0f0931bbf74"
+      },
+      "stop": "甲狀腺檢驗及按需補充不能支撐三個 thyroid 藥對。另有 14 人固定 hydrocortisone 下比較有無 GH，總 cortisol 降低但推算游離值未見顯著差異。",
+      "next_step": "另查 GH 與 hydrocortisone。分開總量、推算游離量和結合蛋白，保留原 AUC 單位。"
+    },
+    "9440482": {
+      "searches": [
+        "s16-somatropin"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "growth hormone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5e560151740c0367a2bce7c4f162f2b244c800590e2bad3880fd011709dc750c",
+        "abstract_sha256": "d93757dc71c0d6f622025ab035d53e157a7d8100dbf86c3fab5316440b1353a7"
+      },
+      "stop": "甲狀腺功能是觀察指標。另有 GH 和 prednisolone 的四期比較，合用組 P 值符號異常。",
+      "next_step": "另查 GH 與 prednisolone，待核原表與 P 值方向。"
+    }
+  }
+}

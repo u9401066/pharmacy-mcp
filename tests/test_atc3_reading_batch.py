@@ -1122,3 +1122,81 @@ def test_t100_salt_overlaps_and_alternative_arms_stay_in_the_reading_queue():
             )
             == screen
         )
+
+
+def test_hormone_mentions_do_not_identify_a_product_or_delete_a_pair():
+    article = {
+        "title": "Growth hormone and somatropin",
+        "abstract": "Thyroid function tests, thyroid hormone levels, thyroid-binding globulin, thyroid hormone therapy",
+    }
+    pairs = [
+        {"name": "THYROID", "partner": "growth hormone"},
+        {"name": "Growth hormone", "partner": "SOMATROPIN"},
+    ]
+    roles = M["mention_roles"]
+    assert not roles(article, pairs)
+    hints = roles(article, pairs, flag_hormones=True)
+    assert {h["role"]: article[h["field"]][h["start"] : h["end"]] for h in hints} == {
+        "check_hormone_identity": "Growth hormone",
+        "thyroid_function": "Thyroid function tests",
+        "thyroid_binding": "thyroid-binding globulin",
+        "thyroid_measurement": "thyroid hormone levels",
+        "thyroid_replacement": "thyroid hormone therapy",
+    }
+    assert not roles(
+        {
+            "title": article["title"],
+            "abstract": "hypothyroid function or thyroid extract",
+        },
+        pairs[:1],
+        flag_hormones=True,
+    )
+
+
+def test_u07_replay_keeps_hormone_mentions_for_review():
+    read = M["M"]["read"]
+    prior = DATA / "sweep-114-u02b.json"
+    current = DATA / "sweep-114-u06b.json"
+    change = DATA / "reading-changes-u06b.json"
+    rows = M["group"](prior, read(current), read(change))
+    selection = read(DATA / "u07-archive.json")
+    assert (
+        M["archive_pages"](rows) == selection and len(selection["reuse_searches"]) == 19
+    )
+    screen = read(DATA / "u07-screen.json")
+    review = read(DATA / "u07-review.json")
+    assert len(rows) == 61 and screen["counts"]["pairs"] == 77
+    assert screen["counts"]["missing_abstract"] == 4
+    assert screen["counts"]["reports_with_mention_hints"] == 43
+    assert (
+        sum(
+            any(h["role"] == "check_hormone_identity" for h in rec["mention_hints"])
+            for rec in screen["records"].values()
+        )
+        == 32
+    )
+    assert not review["credit"] and all(
+        r["stop"] and r["next_step"] for r in review["records"].values()
+    )
+    with pytest.raises(ValueError, match="Hormone hints"):
+        M["batch"](prior, current, change, DATA, flag_hormones=True)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        args = (prior, current, change, Path(folder))
+        assert M["batch"](*args, review["records"]) == review
+        assert (
+            M["batch"](
+                *args,
+                assay_preflight=DATA / "u07-preflight.json",
+                progress=[
+                    DATA / "progress-114-u02b.json",
+                    DATA / "progress-114-u06b.json",
+                ],
+                viability_markers=True,
+                split_aliases=True,
+                flag_salt_overlap=True,
+                flag_mentions=True,
+                flag_context=True,
+                flag_hormones=True,
+            )
+            == screen
+        )

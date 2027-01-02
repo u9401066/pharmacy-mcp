@@ -85,7 +85,7 @@ def assay_roles(abstract, pairs, *, viability_markers=False):
 
 # Literal phrases identify where to inspect a mention, never whether the
 # underlying ingredient was also administered elsewhere in the same study.
-def mention_roles(article, pairs, *, flag_context=False):
+def mention_roles(article, pairs, *, flag_context=False, flag_hormones=False):
     """Return character offsets relative to the hashed title or abstract."""
     neighbors = {}
     for pair in pairs:
@@ -104,6 +104,21 @@ def mention_roles(article, pairs, *, flag_context=False):
             phrases["binding_assay"] = r"plasma protein[ -]binding"
         if term == "sulfadiazine":
             phrases["silver_salt"] = r"silver[ -]sulfadiazine|sulfadiazine[ -]silver"
+        if flag_hormones and term == "thyroid":
+            phrases.update(
+                thyroid_function=r"thyroid function(?: tests?)?",
+                thyroid_binding=r"thyroid(?: hormone)?[ -]binding (?:globulin|sites?)",
+                thyroid_measurement=r"thyroid hormone (?:levels?|concentrations?)|thyroid[ -]stimulating hormone",
+                thyroid_replacement=r"thyroid hormone (?:supplementation|replacement|therapy)|(?:supplementation|replacement) of thyroid hormone",
+            )
+        if (
+            flag_hormones
+            and term == "growth hormone"
+            and "somatropin" in neighbors[term]
+        ):
+            # An umbrella term can refer to the same intervention or to a
+            # different preparation. Never turn this cue into a name mapping.
+            phrases["check_hormone_identity"] = r"growth hormone"
         if flag_context:
             name = re.escape(term)
             phrases.update(
@@ -155,6 +170,7 @@ def bind(
     viability_markers=False,
     flag_mentions=False,
     flag_context=False,
+    flag_hormones=False,
 ):
     """Load only captures behind the changed PMIDs. Preserve multiple sources."""
     pending = {}
@@ -188,7 +204,10 @@ def bind(
                     raise ValueError("Publication version changed")
                 if flag_mentions and "mention_hints" not in row:
                     row["mention_hints"] = mention_roles(
-                        article, row["pairs"], flag_context=flag_context
+                        article,
+                        row["pairs"],
+                        flag_context=flag_context,
+                        flag_hormones=flag_hormones,
                     )
                 if mark_assays and "assay_hints" not in row:
                     row["assay_hints"] = assay_roles(
@@ -371,7 +390,10 @@ def batch(
     flag_salt_overlap=False,
     flag_mentions=False,
     flag_context=False,
+    flag_hormones=False,
 ):
+    if flag_hormones and not flag_mentions:
+        raise ValueError("Hormone hints require mention offsets")
     if flag_context and not flag_mentions:
         raise ValueError("Context hints require mention offsets")
     if flag_mentions and not assay_preflight:
@@ -393,6 +415,7 @@ def batch(
         mark_assays=assay_preflight is not None,
         flag_mentions=flag_mentions,
         flag_context=flag_context,
+        flag_hormones=flag_hormones,
         viability_markers=viability_markers,
     )
     review(records, notes)
@@ -558,6 +581,11 @@ if __name__ == "__main__":
         help="With --flag-mentions, locate exclusion, common background, rescue, tracer, binding and anatomical terms for inspection",
     )
     parser.add_argument(
+        "--flag-hormones",
+        action="store_true",
+        help="With --flag-mentions, locate thyroid context and possible somatropin name overlaps",
+    )
+    parser.add_argument(
         "--archive-pages",
         action="store_true",
         help="Only select existing search pages for preflight of changed reports",
@@ -589,6 +617,7 @@ if __name__ == "__main__":
         flag_salt_overlap=args.flag_salt_overlap,
         flag_mentions=args.flag_mentions,
         flag_context=args.flag_context,
+        flag_hormones=args.flag_hormones,
     )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)

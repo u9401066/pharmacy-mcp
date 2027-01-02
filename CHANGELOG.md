@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Locate ambiguous hormone mentions](docs/atc3.md#u07) on demand. Keep every candidate, stop reason and follow-up across 61 reports.
+
 - [Add four hormone comparisons](docs/atc3.md#u06b) in evidence 2027.1.2.6. Preserve study-specific doses, denominators and both testosterone routes in one publication. Keep unconfirmed growth hormone identities out of somatropin coverage.
 
 - [Track incomplete abstract review by representative code](docs/atc3.md#u05). Reconcile batches missing one, two or three partners, with separate queues for retrieval and pending abstracts.
