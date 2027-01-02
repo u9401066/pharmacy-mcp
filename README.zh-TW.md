@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播 62 篇摘要初篩](docs/atc3.md#u27)。工具重建兩版證據，摘要或成分有變、漏列 PMID 時停止。急救用藥不可當作預先分派的合用組。
+
 [比較 denosumab 和 teriparatide 六篇研究](docs/atc3.md#u26b)。骨切片與不同時點加藥的世代研究仍無法解決 CTX 差異。判讀信賴區間前需先核對骨區域與比較組。
 
 [用新缺口回查舊摘要](docs/atc3.md#u25)。以 `--gaps` 讀取凍結清單或以 `--probes` 指定名稱，同一 PMID 只讀一次。先核對對照、量測值及鹽型。

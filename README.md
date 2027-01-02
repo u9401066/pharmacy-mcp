@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay the remaining 62 abstract decisions](docs/atc3.md#u27). The check reconstructs both evidence snapshots and rejects a changed abstract, a different ingredient or a missing PMID. A rescue treatment does not establish a controlled interaction.
+
 [Compare six studies of denosumab and teriparatide](docs/atc3.md#u26b). A biopsy trial and a cohort with different treatment timing leave the earlier CTX disagreement open. Check the endpoint and the comparison before interpreting the reported interval.
 
 [Revisit archived abstracts](docs/atc3.md#u25). Use `--gaps` for a frozen list or `--probes` for literal terms. Each PMID gets one reading task. Mentions may identify a control, a measurement or a different salt.

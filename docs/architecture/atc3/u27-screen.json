@@ -1,0 +1,740 @@
+{
+  "inputs": {
+    "u25-gaps.json": "032eb2bf455ca3a0712b4dad4a84292d958173649108b81fd80376afde90247a",
+    "u25-limits.json": "c755321061050745016f8b248313da5a0256fd2dd99dc7c3918516856d75c701",
+    "progress-114-u24b.json": "1378b80cfc4dfbc58e8e362574825982f55d7ba8a1c310249fe61638833d3e1e",
+    "progress-114-u26b.json": "bef375b5fc2457c180a6fff50eaa5c496e48d8084f12a136d483ea8c2769da97"
+  },
+  "scope": "abstract_screen_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "from": "20270102-u24b",
+  "through": "20270102-u26b",
+  "previous": 9,
+  "screened": 62,
+  "counts": {
+    "addon": 1,
+    "already": 1,
+    "arms": 8,
+    "background": 4,
+    "control": 9,
+    "endpoint": 17,
+    "held": 2,
+    "history": 3,
+    "identity": 2,
+    "lab": 6,
+    "nondrug": 4,
+    "rescue": 3,
+    "sequence": 2
+  },
+  "records": {
+    "10528523": {
+      "abstract_sha256": "d2b358c853983083dd16d23152aed3b8fe266c0f15934ab3d91be52b287796a2",
+      "terms": [
+        "chlorambucil"
+      ],
+      "status": "endpoint",
+      "reason": "初治患者使用 chlorambucil 後評估凋亡與預後因子。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "10537958": {
+      "abstract_sha256": "662dec4486c31867f19b74f35dd405310fef5724ac5651a4d994b0d29cd22938",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "history",
+      "reason": "口服三藥反應不佳為入選背景，研究比較鞘內 baclofen 成本。",
+      "before": [],
+      "after": [],
+      "next_step": "確認當期用藥與時序，既往使用或過敏史不算合用。"
+    },
+    "10937928": {
+      "abstract_sha256": "83f4d4639409f6ca531defea2ed58d210dc40cb426edfe86b2b154a17ab12f68",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "lab",
+      "reason": "心肌製備物分成對照、dantrolene 或 verapamil，不能算人體藥對。",
+      "before": [],
+      "after": [],
+      "next_step": "查有患者實際合用與對照的原始研究，離體結果另列。"
+    },
+    "10984298": {
+      "abstract_sha256": "4c7a8949f2d38ec08c11930c77192a9aa5d719c691425e07a894b87758b196dd",
+      "terms": [
+        "somatropin"
+      ],
+      "status": "nondrug",
+      "reason": "20 人運動能力與荷爾蒙反應研究，運動並非外加藥品。",
+      "before": [],
+      "after": [],
+      "next_step": "另找有具名藥物暴露的研究，物理介入不計。"
+    },
+    "10996199": {
+      "abstract_sha256": "4e2d92e507836743edcb1ed82517c5856759cf62609c6baa5ad974959d6e44bf",
+      "terms": [
+        "chlorambucil"
+      ],
+      "status": "lab",
+      "reason": "比較患者及健康人的細胞藥物敏感性，不能轉為人體共同暴露。",
+      "before": [],
+      "after": [],
+      "next_step": "查有患者實際合用與對照的原始研究，離體結果另列。"
+    },
+    "11188982": {
+      "abstract_sha256": "cfb2e436b25864efcb75c9bc2b8676a939ffa164b1b6f45588b8212d51f9dca0",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "identity",
+      "reason": "三項安慰劑試驗的主角為 B 型，不能當 A 型合用。",
+      "before": [],
+      "after": [],
+      "next_step": "核對製劑成分與原始試驗用藥，身分不同不沿用。"
+    },
+    "11903527": {
+      "abstract_sha256": "fd8a584b8983280facf1f2837f5e48008826522c34b12274793e9040303c5fc2",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "control",
+      "reason": "八人緊張型頭痛研究比較治療與安慰劑。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "14501352": {
+      "abstract_sha256": "c0231b7b03562b5665a90340863ea3ca9f60b910c75bccfb6553a569f343162b",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "background",
+      "reason": "惡性高熱處置敘述缺具名同期比較組。",
+      "before": [],
+      "after": [],
+      "next_step": "拆查共用背景、具名對照與可分離的終點。"
+    },
+    "15167723": {
+      "abstract_sha256": "4b177a56ebeb257a3daae2c0485b01fae1d04ec474fe7f0c30c264d54d28d767",
+      "terms": [
+        "botulinum toxin type a",
+        "thyroid"
+      ],
+      "status": "endpoint",
+      "reason": "18 人眼瞼退縮系列，thyroid 指疾病。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "15299003": {
+      "abstract_sha256": "30c9dcb3dcafb9eb79ff2bdb3cb1f48aa23cd8b11b5f468bcefc7db895b025e3",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "lab",
+      "reason": "以患者來源肌管測細胞激素，無人體合用結果。",
+      "before": [],
+      "after": [],
+      "next_step": "查有患者實際合用與對照的原始研究，離體結果另列。"
+    },
+    "15611398": {
+      "abstract_sha256": "a837dd8ed4589aa96fda4b6a90157890d75f60a905702b2c9b6851e1e91c5f52",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "痙攣性發聲障礙治療前後由聽者評估聲音，無具名藥物對照。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "15726575": {
+      "abstract_sha256": "68839a037cd8bba06f13266853a686a627ea7a2d8e0eecd8d0a0ca4bf48f605a",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "nondrug",
+      "reason": "神經電刺激是物理介入。",
+      "before": [],
+      "after": [],
+      "next_step": "另找有具名藥物暴露的研究，物理介入不計。"
+    },
+    "15741614": {
+      "abstract_sha256": "2eac065ce73398a9003b7245483e6923a137f6e1da0026c07290223b70918838",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "control",
+      "reason": "網球肘的類固醇為既往治療，隨機對照為生理食鹽水。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "16100966": {
+      "abstract_sha256": "c32546eeeb4812093006ff2cd561be6070dff9ba2d284b62ef2b131010977342",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "眼瞼痙攣十年回顧，379 次治療不等於患者或夥伴數。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "17613573": {
+      "abstract_sha256": "09990c03405663df7eed3ab9f287848adfa00f95172a25c49bc1d830cc252e11",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "nondrug",
+      "reason": "多發性硬化症試驗比較是否加物理治療。",
+      "before": [],
+      "after": [],
+      "next_step": "另找有具名藥物暴露的研究，物理介入不計。"
+    },
+    "17784887": {
+      "abstract_sha256": "68c95c196c446b8f8755bbeb798389cb2c2e82dca1c5de7fc086ebccb64f0366",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "膀胱組織的 SNAP-25 片段為量測值。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "17868356": {
+      "abstract_sha256": "0577a4b44762ac6ded28404bdb9217db1cdca8bea25e285973cf71e9ee2f8523",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "慢性頭痛病史與失能量表屬預測變因。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "17905018": {
+      "abstract_sha256": "ef5401b6054c149969a6c7e3e08a28256b4c1f525ff60d2065a9ac1875e69e43",
+      "terms": [
+        "hyoscyamine"
+      ],
+      "status": "rescue",
+      "reason": "200 人 ERCP 前置試驗以補用 glucagon 的量為終點，由內視鏡醫師裁量，實際共用人數未核，差異未達顯著。",
+      "before": [],
+      "after": [],
+      "next_step": "核實實際接受救援的人數、先後與適應症，勿推定計畫性合用。"
+    },
+    "19624547": {
+      "abstract_sha256": "957023b82edacca56848009b81c89483adde2eed3fa67c104ee3de3799a5b2ae",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "already",
+      "reason": "組織胺點刺與搔癢反應已核對，收於 u24a。",
+      "before": [
+        [
+          "botulinum toxin type a",
+          "after",
+          "histamine"
+        ]
+      ],
+      "after": [
+        [
+          "botulinum toxin type a",
+          "after",
+          "histamine"
+        ]
+      ],
+      "next_step": "沿用已核摘要，確認同一成分與夥伴，勿重複計數。"
+    },
+    "1979900": {
+      "abstract_sha256": "e2298305bc3d7fb26fa67f079781eaaffdab9f38f32ca02ed797e2ba47be4874",
+      "terms": [
+        "bethanechol chloride"
+      ],
+      "status": "arms",
+      "reason": "323 例中 bunazosin、bethanechol 與安慰劑各自成組，三種分析分母亦不同。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "20674409": {
+      "abstract_sha256": "b6f230606de71bd9ce888d533b29fbad10faf22d57e55d752bb69beb27090509",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "rescue",
+      "reason": "難治性神經痛病例的後續止痛僅提藥類，缺可分離對照。",
+      "before": [],
+      "after": [],
+      "next_step": "核實實際接受救援的人數、先後與適應症，勿推定計畫性合用。"
+    },
+    "211984": {
+      "abstract_sha256": "27699876c5e16a4653d4ee6b7288737f5e90ec614bbb8a738dafc543f4bb9f90",
+      "terms": [
+        "methscopolamine"
+      ],
+      "status": "background",
+      "reason": "17 人共同預先使用 methscopolamine 再比較 physostigmine 和安慰劑，缺前者未暴露組。",
+      "before": [],
+      "after": [],
+      "next_step": "拆查共用背景、具名對照與可分離的終點。"
+    },
+    "21546875": {
+      "abstract_sha256": "7dcc150d0e15f07aacfb30211d5d90b4f74af017b4c2e5a285ad44f51ec94362",
+      "terms": [
+        "bethanechol chloride"
+      ],
+      "status": "control",
+      "reason": "子宮根除術後預防研究比較 bethanechol 與安慰劑。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "22492424": {
+      "abstract_sha256": "4dba7dc185698d49a28d39f396b4037fd715a9989ab1d3f07154cebdd0c63f7c",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "control",
+      "reason": "42 人神經痛雙盲試驗為 22 人治療、20 人生理食鹽水。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "22622849": {
+      "abstract_sha256": "7329033a73863df12505e5f0153be7ecd280eb73346985942431988e23116817",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "膀胱過動症重複治療與首次比較，未確認獨立夥伴。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "23292545": {
+      "abstract_sha256": "02d5d9f2b4ce290f1978cf658343c5bda6f173d26cdaf2efde714eaabdff3252",
+      "terms": [
+        "gestrinone"
+      ],
+      "status": "arms",
+      "reason": "西藥組使用 GnRH 致效劑或 gestrinone，tibolone 明列屬前者。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "2403006": {
+      "abstract_sha256": "ea6b869ed471c1ec04368d69e9c255bfb5b42d4405d8cafe2949367343b7df41",
+      "terms": [
+        "somatropin"
+      ],
+      "status": "control",
+      "reason": "兒童身高研究按年度與未治療組比較，未列具名共同藥物。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "24842179": {
+      "abstract_sha256": "57197b74b65b7db7f6c6f9e7493e6901e32e3eb36ef4f6dbb8ef4ab82ddf8775",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "control",
+      "reason": "首輪有反應的 54 人再隨機比較第二次治療與安慰劑。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "2571689": {
+      "abstract_sha256": "5bd71e834125f4f51a65696bd7d7663248284cb540e2d2f0765c686abf48381b",
+      "terms": [
+        "bethanechol chloride"
+      ],
+      "status": "control",
+      "reason": "49 名阿茲海默症患者的安慰劑交叉研究。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "26303606": {
+      "abstract_sha256": "5e47ae1e38e96d2f340c5c3636398becf0e14b0bf07dace96aface3c88b7fb26",
+      "terms": [
+        "otilonium bromide"
+      ],
+      "status": "lab",
+      "reason": "離體乙狀結腸肌條的反應，非人體合用。",
+      "before": [],
+      "after": [],
+      "next_step": "查有患者實際合用與對照的原始研究，離體結果另列。"
+    },
+    "2679444": {
+      "abstract_sha256": "fa12d69e2cde005b13f14896ae49a48d4342c9005515a078611b234d7d1388da",
+      "terms": [
+        "gestrinone"
+      ],
+      "status": "arms",
+      "reason": "30 人比較 gestrinone 與 danazol 六個月。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "2723028": {
+      "abstract_sha256": "963b1aee1f247278138317243e9328b209ab1c116606f700e7d9847502a62ac5",
+      "terms": [
+        "stanozolol"
+      ],
+      "status": "endpoint",
+      "reason": "Stanozolol 測雄性素反應，SHBG 是內源性量測，不能把引言中的 testosterone 當成合用。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "27925287": {
+      "abstract_sha256": "f0b181127d9fa8c859ed8811630875df374e5f8291c66a858e01e4c26c4ace21",
+      "terms": [
+        "denosumab"
+      ],
+      "status": "sequence",
+      "reason": "文中描述多項骨質疏鬆換藥與加藥比較，須回到各自原始世代。",
+      "before": [],
+      "after": [],
+      "next_step": "追逐期用藥及重疊時段，換藥不視為共同暴露。"
+    },
+    "28580511": {
+      "abstract_sha256": "6a9579822a6fd24369846f09efd26c326e8f6b703e58caac13d80f9ecc8799f3",
+      "terms": [
+        "denosumab"
+      ],
+      "status": "endpoint",
+      "reason": "脊髓受傷族群比較用藥前後與健康人，OPG 和 RANKL 為量測值。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "2898227": {
+      "abstract_sha256": "2e651d450b22c22bd4b30010d5fe06df44e8bea9cefb51975784207323ed374c",
+      "terms": [
+        "bethanechol chloride"
+      ],
+      "status": "control",
+      "reason": "腦室給藥與安慰劑交叉，可能涉及另一報告的研究群體。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "32802833": {
+      "abstract_sha256": "b86bfd54d1e80aac4ffff4cc0181fffe64d68286f5ba51fdf1531daada660f85",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "addon",
+      "reason": "63 人毛髮研究比較單用和加 finasteride，缺 finasteride 單用與可分離的交互效應。",
+      "before": [],
+      "after": [],
+      "next_step": "補查獨立單方對照及效應，單一加藥結果不給直接夥伴分數。"
+    },
+    "32911375": {
+      "abstract_sha256": "08097426c8aeaef5e9889cb1de55de39e6a4504dca512f1f72b3f4dca5cd0eab",
+      "terms": [
+        "chlorambucil"
+      ],
+      "status": "arms",
+      "reason": "比較 ibrutinib、ofatumumab 或 chlorambucil 下的免疫細胞變化。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "33350546": {
+      "abstract_sha256": "4f4458ef47453c1b55f0f19c094f4bb35ffec730dd056f80992aafb447e73035",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "頸部肌張力異常影像學比較，健康人為參照。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "33683662": {
+      "abstract_sha256": "3686827830e6855113f21d2638ae73b1648c9f3b6415003ad0156576f52d3b02",
+      "terms": [
+        "somatropin",
+        "thyroid"
+      ],
+      "status": "endpoint",
+      "reason": "腦瘤倖存者追蹤中生長速度與 somatropin 起用年齡相關。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "33788944": {
+      "abstract_sha256": "e1e8a5b43a3502d809cdacd299f705d4e64e587db2d780f77a24ffe3b4798c5c",
+      "terms": [
+        "denosumab"
+      ],
+      "status": "endpoint",
+      "reason": "15 人比較是否使用 denosumab，氟化物是影像檢查示蹤物。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "33959947": {
+      "abstract_sha256": "5e78a6114d820327985607b9cc93854d65484433169b7612e4f4ed52d2d1dadf",
+      "terms": [
+        "chlorambucil"
+      ],
+      "status": "background",
+      "reason": "R-CHOP 與 R-bendamustine 合併分析，另一組合併 R-CVP 與 R-chlorambucil。",
+      "before": [],
+      "after": [],
+      "next_step": "拆查共用背景、具名對照與可分離的終點。"
+    },
+    "35305510": {
+      "abstract_sha256": "3743e9e02666a200fddf2378671cbeb3108af6ddea3531b6157a4abb5e0f0f9e",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "廣泛性焦慮症及量表分數為反應預測因子。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "35546328": {
+      "abstract_sha256": "bd773fa9351084f8c14f95d5e22fc76ba4dca64a9baca814c1a193dfe7adba85",
+      "terms": [
+        "thyroid"
+      ],
+      "status": "endpoint",
+      "reason": "thyroid 指眼疾背景，超音波肌肉厚度屬預測變數。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "36201369": {
+      "abstract_sha256": "9fb769eac8d3f5e78b41e0d829f8212124abe3bab92fadb88ad110f4bd6f0228",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "endpoint",
+      "reason": "164 人開始口服 dantrolene 的回溯研究，未能分離具名第二種藥。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "36595228": {
+      "abstract_sha256": "02f55ca2a23acee8b885e66bea31ecf8c517d79c27602e6de034985745b82188",
+      "terms": [
+        "denosumab"
+      ],
+      "status": "arms",
+      "reason": "WNT1 變異患者分述雙磷酸鹽或 denosumab 的反應。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "38602262": {
+      "abstract_sha256": "451520e2435e0f73e93024369293874e644383825b155d7b080ee53ba5935a9d",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "history",
+      "reason": "對 minoxidil 過敏是入選條件，非同時暴露證明。",
+      "before": [],
+      "after": [],
+      "next_step": "確認當期用藥與時序，既往使用或過敏史不算合用。"
+    },
+    "39545923": {
+      "abstract_sha256": "36a79e9267b83e4b9e69d0c8f7e93b186142e34bcbdea868c47efe226c400f5f",
+      "terms": [
+        "leucovorin calcium"
+      ],
+      "status": "background",
+      "reason": "多藥新輔助化療比較未治療者，無法分離 leucovorin calcium 的獨立貢獻。",
+      "before": [],
+      "after": [],
+      "next_step": "拆查共用背景、具名對照與可分離的終點。"
+    },
+    "41128757": {
+      "abstract_sha256": "6746f4e9941c39265e6e180c3e1697fa45fe7ddcde0a19c5ea9eeda962fe4cef",
+      "terms": [
+        "denosumab"
+      ],
+      "status": "held",
+      "reason": "三個月骨切片形成率。骨內膜區間跨零，正文同列 P<0.001，納入 u26b 暫停清單。",
+      "before": [],
+      "after": [
+        [
+          "denosumab",
+          "held",
+          "teriparatide"
+        ]
+      ],
+      "next_step": "保留原圖譜暫停狀態，依對應藥對的未解訊號追查原表與版本。"
+    },
+    "42386513": {
+      "abstract_sha256": "f9ecb47e4dc9736399671df3c1250932ce3710e4a077c3ff039b6193dd4be7b5",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "依首次反應決定後續追加，非第二種藥的對照。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "42823542": {
+      "abstract_sha256": "d9280546cd9f8811af387e5d9dec0cae31487db2f74bc67b21d331dc3858fef6",
+      "terms": [
+        "denosumab"
+      ],
+      "status": "held",
+      "reason": "一年世代分早期與後期加藥，非單方對照，納入 u26b 暫停清單。",
+      "before": [],
+      "after": [
+        [
+          "denosumab",
+          "held",
+          "teriparatide"
+        ]
+      ],
+      "next_step": "保留原圖譜暫停狀態，依對應藥對的未解訊號追查原表與版本。"
+    },
+    "43140147": {
+      "abstract_sha256": "a54c2282c878c2ffe0d563f8faadcdee1cced0f664fd0bbcae4dbf182454a240",
+      "terms": [
+        "botulinum toxin type a"
+      ],
+      "status": "endpoint",
+      "reason": "ANCOVA 交互項為咬合力不平衡與臉型分組。",
+      "before": [],
+      "after": [],
+      "next_step": "追具名給藥與對照，不把指標、共病或亞群算作共同藥物。"
+    },
+    "605356": {
+      "abstract_sha256": "616166c9725ee04e1bdf88f7782fafa3a103d3db1e456e0332e0cb98ed9cb06e",
+      "terms": [
+        "hyoscyamine"
+      ],
+      "status": "nondrug",
+      "reason": "進食狀態與兩種劑型，未證實 propantheline 和 L-hyoscyamine 共同使用。",
+      "before": [],
+      "after": [],
+      "next_step": "另找有具名藥物暴露的研究，物理介入不計。"
+    },
+    "6125135": {
+      "abstract_sha256": "4be8e31c1d45a648247f6a28b203dba9d6d6404549cb9112b6307dd7d0930575",
+      "terms": [
+        "bethanechol chloride"
+      ],
+      "status": "arms",
+      "reason": "43 人六週比較 cimetidine 與 bethanechol，未列合用。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "6140844": {
+      "abstract_sha256": "337f9529ca3cf2cb48647042204aa710374d2d6ec78581e2de6088fc7d956a8b",
+      "terms": [
+        "bethanechol chloride"
+      ],
+      "status": "sequence",
+      "reason": "七名女性的病例資料只述先後療程，未確認 bethanechol 和複方抗生素的重疊與獨立對照。",
+      "before": [],
+      "after": [],
+      "next_step": "追逐期用藥及重疊時段，換藥不視為共同暴露。"
+    },
+    "7874895": {
+      "abstract_sha256": "d1badb37dce083cf359f14357881ccbd19560bf011a1312c7254ec3ab4e2ce8a",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "lab",
+      "reason": "血液檢體研究，不能把體外反應當成敗血症患者合用反應。",
+      "before": [],
+      "after": [],
+      "next_step": "查有患者實際合用與對照的原始研究，離體結果另列。"
+    },
+    "8273637": {
+      "abstract_sha256": "dd2d6a79cef4de0272292a6aa2db40742a3c55d56d6e27dfed1da05e57a9bd01",
+      "terms": [
+        "hyoscyamine"
+      ],
+      "status": "arms",
+      "reason": "349 人分為無藥、glucagon 及兩個 hyoscyamine sulfate 劑量組。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "827772": {
+      "abstract_sha256": "1fa3466059c6f954d2be8c04c2b367d9cad1b949d95823b46d6805eef551d787",
+      "terms": [
+        "methscopolamine"
+      ],
+      "status": "identity",
+      "reason": "兩組都先使用 methscopolamine bromide，不外推甲基硫酸鹽。",
+      "before": [],
+      "after": [],
+      "next_step": "核對製劑成分與原始試驗用藥，身分不同不沿用。"
+    },
+    "8534741": {
+      "abstract_sha256": "460d667bb09a142c955c863826421d2a5157ce9e1fb22002825e95ca5e8b036e",
+      "terms": [
+        "bethanechol chloride"
+      ],
+      "status": "control",
+      "reason": "腹膜透析研究比較兩個五日期間，透析液排出量是終點。",
+      "before": [],
+      "after": [],
+      "next_step": "查獨立夥伴與實際暴露，安慰劑或未治療組不算夥伴。"
+    },
+    "8661572": {
+      "abstract_sha256": "f74a303f607e5402e4912b639282b731ac669c8a011a9f5119eff8c833a511a0",
+      "terms": [
+        "dicyclomine"
+      ],
+      "status": "arms",
+      "reason": "腹部磁振造影比較無藥、glucagon、butylscopolamine 及 dicyclomine 等獨立組別。",
+      "before": [],
+      "after": [],
+      "next_step": "查明同一組內是否有具名共同用藥，不跨臂配對。"
+    },
+    "8827744": {
+      "abstract_sha256": "906a616bec48867087c5c5cd0eb557889faa0cdba28a917b2f3e0cf2ac2cd119",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "rescue",
+      "reason": "428 名兒童比較吸入麻醉劑，halothane 組一人發病後接受 dantrolene 救援，不能當成隨機合用組。",
+      "before": [],
+      "after": [],
+      "next_step": "核實實際接受救援的人數、先後與適應症，勿推定計畫性合用。"
+    },
+    "8839133": {
+      "abstract_sha256": "0d75e84d86683a982ef03d1c84f4d19e2b17134d0dc8960e9bfd1bc0970ddd82",
+      "terms": [
+        "chlorambucil"
+      ],
+      "status": "lab",
+      "reason": "懷孕期間淋巴球增殖研究是離體刺激試驗。",
+      "before": [],
+      "after": [],
+      "next_step": "查有患者實際合用與對照的原始研究，離體結果另列。"
+    },
+    "9285459": {
+      "abstract_sha256": "8d6b1a38b73ffabe55562fc2bbc01699b24f581a9aa2e8f6d9aa912e1a181845",
+      "terms": [
+        "dantrolene"
+      ],
+      "status": "history",
+      "reason": "22 人鞘內 baclofen 試驗，口服 dantrolene 反應不佳屬既往病史。",
+      "before": [],
+      "after": [],
+      "next_step": "確認當期用藥與時序，既往使用或過敏史不算合用。"
+    }
+  }
+}

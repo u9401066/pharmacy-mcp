@@ -5394,3 +5394,16 @@ d=docs/architecture/atc3
 - [PMID 41128757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13202730/) 為 NCT04026256 三臂隨機試驗。正文 Results 的基線段記載隨機分派 34 人、完成並接受切片 27 人、26 份可評估，其中一份鬆質骨不足。Histomorphometry 前兩段分開記錄三個月鬆質骨與骨內膜 BFR/BS。前者的 teriparatide 單方減合用為 +0.077 mm³/mm²/年（95% CI 0.047 至 0.107），後者合用組組內變化 +0.038（−0.022 至 0.053），同段列 P<0.001，待查區間、檢定方法與圖四。另一個 P=0.106 屬合用相對 denosumab 的組間差，不可代填。
 - [PMID 42823542](https://pubmed.ncbi.nlm.nih.gov/42823542/) 為回溯世代，六個月內加藥 54 人，超過六個月後加藥 25 人。十二個月全髖骨密度分別變化 +6.0%、−5.1%，前組區間跨零。PubMed Search MCP 取全文只回存取提示，摘要的 P=0.009 比較對象待核。
 - [早期 CTX 差異](#s14b-聯合療效與交互作用)與 [28690911](https://pmc.ncbi.nlm.nih.gov/articles/PMC5494185/) 分派時點問題仍保留。兩項新結果不能推論骨折率或臨床可替代性。
+
+## u27
+
+[62 篇初篩與逐項後續](architecture/atc3/u27-screen.json)補齊 [u25 差異名單](architecture/atc3/u25-limits.json)的 71 篇。依 PMID 合併，名稱集合與原始摘要雜湊一併核對。進度檔只含相對凍結基線的差異，先以 `verified_cohort` 重建兩版圖譜，再比對對應名稱的夥伴與暫停狀態。重複鍵、缺筆、來源異動、查不到原先夥伴或暫停狀態改變時停止。純閱讀結果無計分權限。
+
+[19624547](https://pubmed.ncbi.nlm.nih.gov/19624547/) 已計入 histamine，兩篇骨質疏鬆研究保留於[未解清單](#u26b)。餘 59 篇未確認符合計分的獨立夥伴。例見 [8827744](https://pubmed.ncbi.nlm.nih.gov/8827744/) 的 dantrolene 是發生惡性高熱後的救援，[17905018](https://pubmed.ncbi.nlm.nih.gov/17905018/) 的 glucagon 補用量由醫師裁量，[38602262](https://pubmed.ncbi.nlm.nih.gov/38602262/) 使用 minoxidil 的過敏史是入選條件。未取得正式藥對不能推論安全。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_probe_review.py "$d/u25-gaps.json" "$d/u25-limits.json" "$d/progress-114-u24b.json" "$d/progress-114-u26b.json" "$d/u27-screen.json"
+```
+
+新批次末參數可改用以 PMID 為鍵的判讀檔，每列包含 `abstract_sha256`、`terms`、`status`、`reason`。以新檔名保存結果，保留上批輸入。此步只重播摘要初篩與圖譜連結，不能證明全文取得或臨床適用。

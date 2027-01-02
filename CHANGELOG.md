@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile 62 abstract decisions against two evidence snapshots](docs/atc3.md#u27). All 71 additional abstracts have screening notes. One already matched a partner and two remain disputed.
+
 - [Distinguish three-month bone formation from twelve-month bone density](docs/atc3.md#u26b). Evidence 2027.1.2.15 adds two studies and retains the disputed endocortical estimate in both query directions.
 
 - [Group named terms by PMID](docs/atc3.md#u25) in archived challenge studies. Retain the original queues and species flags. Replaying 627 abstracts and records without abstracts surfaced 71 additional leads, nine checked and 62 pending.
