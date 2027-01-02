@@ -1,0 +1,49 @@
+{
+  "scope": "source_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "d4eb3d1582679f8078bc4f967e66397e76845c1b14896aac68d4098ffa2f4fca",
+  "records": {
+    "23624757": {
+      "pages": [
+        "u15-csa0",
+        "u15-csa1"
+      ],
+      "abstract_sha256": "37cac9c4e1eaf010b224057e2d9575672465179d1e5bb2d2e48b860cba4a2f00",
+      "basis": "PubMed 摘要僅列群體 CL/F 及共變項。MCP get_fulltext 為 API 存取提示，PMC XML 無正文，Europe PMC 未取得正文。",
+      "next_step": "查原表 stanozolol 校正係數及實測對照、納入合用人數與濃度時間點。",
+      "capture": {
+        "file": "u15-full-23624757.json",
+        "sha256": "4e9648fb42440d604991f4560d6b60e9a391c6c1d7530c02ccd1021cb5a5b962",
+        "state": "notice",
+        "pmc": "PMC4002619"
+      },
+      "xml_sha256": "926cf94e4864a6ad2460088e4ef813d685bbcc203cfa692ff024c518916cdcf3"
+    },
+    "11848327": {
+      "pages": [
+        "u15-csa0",
+        "u15-csa1"
+      ],
+      "abstract_sha256": "fd621da9d664ee3a7e737f25fb739a5a767119b0ae2fad25ef13029ad1aff55a",
+      "basis": "兩個不同治療組比較，沒有證據顯示同人合用。",
+      "next_step": "找兩單方及合用的同條件對照。"
+    },
+    "43134731": {
+      "pages": [
+        "u15-csa0"
+      ],
+      "abstract_sha256": "401155906d7e3eac6a7c1075b89aa733c51965d843518c69c3ca3633f53d90f1",
+      "basis": "三十人合用 avatrombopag 的單組回顧，缺單方。",
+      "next_step": "查同病因與病程的對照，不把單組反應當作交互作用。"
+    },
+    "8120555": {
+      "pages": [
+        "u15-clad"
+      ],
+      "abstract_sha256": "1753a4eac4e897eb6a3f4c8a502266675e968e18bdd61cd3f181c8a21798532f",
+      "basis": "第一期比較採同院不同輸注時程的其他研究。",
+      "next_step": "需同時程對照的 2-CdA 清除率及不確定範圍。"
+    }
+  }
+}

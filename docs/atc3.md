@@ -5161,3 +5161,23 @@ d=docs/architecture/atc3
 ```sh
 PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u14b
 ```
+
+## u15b
+
+查 `{"intent":"interaction","query":"stanozolol","context":{"partner":"cyclosporine"}}`，也可交換兩藥。看 `claims[].studies[].comparison_basis` 和 `study_condition`。兩組都保留 `joint_response`，不指定受影響藥物或因果方向。
+
+| 原始研究 | 可核實的觀察與停止條件 |
+|---|---|
+| [23624757](https://pubmed.ncbi.nlm.nih.gov/23624757/) | `population_pk_covariate`。再生不良性貧血兒童 102 人，體重、肌酸酐及合用 stanozolol 為 ciclosporin 清除率共變項。0.45 L/h/kg 是全體估計，無合用係數及實測組間差。全文介面為存取提示，XML 無正文。 |
+| [38074827](https://pubmed.ncbi.nlm.nih.gov/38074827/) | 六個月回溯比較，各 45 人，合用與單用 stanozolol 反應率 91.11% 與 71.11%。沒有 cyclosporine 單方或清除率對照。 |
+| [8120555](https://pubmed.ncbi.nlm.nih.gov/8120555/) | 改查 `chlorambucil` 和 `cladribine`。第一期計畫 15 人，`historical_pk_control`。作者認為 2-CdA 清除率不受影響，但合用連續輸注七天，其他試驗給藥五天。需同時程對照。 |
+| [10521069](https://pubmed.ncbi.nlm.nih.gov/10521069/) | 第二期未治療患者 30 人，嚴重嗜中性球減少 33%。單臂觀察不能判定毒性歸因。 |
+| [8946937](https://pubmed.ncbi.nlm.nih.gov/8946937/)、[9793266](https://pubmed.ncbi.nlm.nih.gov/9793266/)、[10194131](https://pubmed.ncbi.nlm.nih.gov/10194131/) | 先 chlorambucil 後 2-CdA 時，12 份患者細胞有十份呈協同。另一研究以濃度組合為分母，34.8% 呈協同。兩株淋巴瘤細胞試驗未報此組顯著增強。細胞、濃度、給藥順序與算法待查，保留差異，不能推論臨床協同或安全。 |
+
+[三頁收件](architecture/atc3/u15all-receipts.json) 76 筆去重成 [67 篇](architecture/atc3/u15all-preflight.json)，37 篇已見，[差異](architecture/atc3/reading-changes-u15b.json)移出一條已建檔題名，1,651 條未變。見[存取與排除](architecture/atc3/u15-access.json)、[原始條件](../src/pharmacy_mcp/data/ddi_batches/20270102-u15a.json)、[延伸研究](../src/pharmacy_mcp/data/ddi_batches/20270102-u15b.json)與[未解清單](architecture/audits/ddi-20270102-actions-u15b.json)。[圖譜](architecture/audits/ddi-20270102-u15b.json) 1,439 → 1,441 對、[文獻](architecture/atc3/u15b-status.json) 1,366 → 1,373 篇。保留 228 處版本衝突、27 項仿單差異、39 項產品暫停。[固定席次](architecture/atc3/progress-114-u15b.json)至少一位 340/459、三位 318/459，高風險另計 10/10。距 414 尚差 96。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u14b.json" "$d/u14b-status.json" "$d/u15all-receipts.json" --arm-hints --species-hints
+PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py ranked-gaps --batch u15b --needed 1
+```

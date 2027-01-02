@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u14b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u15b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1439 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1441 and result["counts"] == {"endpoint": 9, "signal": 89}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 88,
+        "search_history": 89,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -950,6 +950,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
             assert row["uncertainty"] == "unresolved"
     actions = {tuple(row["pair"]): row["actions"][0] for row in result["pending"]}
     assert ("nystatin", "warfarin") in actions
+    assert "濃度矩陣" in actions["chlorambucil", "cladribine"]["next_step"]
     assert (
         "年齡描述相反" in actions["radioiodine i-131", "thyrotropin alfa"]["remaining"]
     )
@@ -6912,3 +6913,57 @@ def test_u14_replay_abstract_limitations_and_no_full_text_credit():
             == notes["records"]["19567515"]["xml_sha256"]
         )
         assert b"<body" not in data
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("left", "right", "pid", "basis", "warning"),
+    [
+        ("stanozolol", "cyclosporine", "23624757", "population_pk_covariate", "共變項"),
+        ("chlorambucil", "cladribine", "8120555", "historical_pk_control", "歷史對照"),
+    ],
+)
+async def test_indirect_pk_keeps_comparator_limits_and_never_adds_a_partner(
+    left, right, pid, basis, warning
+):
+    harness = PharmacyHarness()
+    for q, p in ((left, right), (right, left)):
+        reply = await harness.query(q, intent="interaction", context={"partner": p})
+        assert any(warning in w for w in reply.warnings)
+        (claim,) = reply.data["provider_results"]["ddi-evidence"]["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        studies = {s["pmid"]: s for s in claim["studies"]}
+        study = studies[pid]
+        assert study["design"] == "observational" and study["comparison_basis"] == basis
+        assert study["study_condition"]["index_drug"] == right
+        assert not study["study_condition"]["clinical_transfer"]
+        assert not study.get("ratio_intervals")
+        if pid == "23624757":
+            assert study["measurements"]["overall_cl_f_l_h_kg"] == 0.45
+            assert studies["38074827"]["relation"] == "association"
+        else:
+            assert claim["signals"]
+            assert studies["8946937"]["measurements"]["synergistic_n"] == 10
+            assert all(
+                studies[k]["relation"] == "supporting_mechanism"
+                for k in ("8946937", "9793266", "10194131")
+            )
+        selected, held = runpy.run_path(str(SCRIPT.with_name("atc3_progress.py")))[
+            "pairs"
+        ]([claim])
+        assert not selected and bool(held) == (pid == "8120555")
+    for mutation in ("design", "comparison_basis", "index_drug"):
+        packet = json.loads(read_batch("ddi_batches/20270102-u15a.json"))
+        finding = next(
+            f for d in packet["decisions"] for f in d["findings"] if f["pmid"] == pid
+        )
+        if mutation == "design":
+            finding["design"] = "human_pk"
+        elif mutation == "index_drug":
+            next(c for c in packet["conditions"] if c["pmid"] == pid)["index_drug"] = (
+                left
+            )
+        else:
+            finding.pop("comparison_basis")
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(packet)

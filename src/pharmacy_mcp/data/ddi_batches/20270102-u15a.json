@@ -1,0 +1,216 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u15a",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u15-csa0": {
+      "query": "(stanozolol[tiab] OR winstrol[tiab]) AND (ciclosporin[tiab] OR cyclosporin*[tiab] OR CsA[tiab] OR aplastic-anemia[tiab] OR antilymphocyte[tiab] OR tacrolimus[tiab] OR transplantation[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "31741184",
+        "31715352",
+        "14151161",
+        "23791060",
+        "17997890",
+        "38074827",
+        "40909442",
+        "42860753",
+        "3524789",
+        "43134731",
+        "11848327",
+        "23624757",
+        "43172291",
+        "34124083",
+        "9371526",
+        "16797409",
+        "23361447",
+        "34627438",
+        "19573384",
+        "14151162",
+        "21729573",
+        "17609906",
+        "42411645",
+        "11789277",
+        "19951496",
+        "40630205",
+        "29070131",
+        "32664077",
+        "36405262",
+        "11477910",
+        "15498138",
+        "35381679",
+        "14283248",
+        "6152419"
+      ],
+      "total": 34,
+      "warnings": []
+    },
+    "u15-csa1": {
+      "query": "(stanozolol[nm] OR stanozolol[tiab]) AND (cyclosporine[nm] OR calcineurin inhibitors[mh] OR immunosuppressive agents[mh])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "23519183",
+        "23361447",
+        "19573384",
+        "23791060",
+        "21435410",
+        "42961161",
+        "16797409",
+        "16800995",
+        "32664077",
+        "11848327",
+        "19951496",
+        "2325343",
+        "15498138",
+        "9651572",
+        "15806975",
+        "23624757"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "u15-clad": {
+      "query": "(chlorambucil[tiab] OR leukeran[tiab] OR chlorambucil[nm]) AND (cladribine[nm] OR cladribine[tiab] OR 2-CdA[tiab] OR chlorodeoxyadenosine[tiab] OR 2-chlorodeoxyadenosine[tiab]) AND (pharmacokinetic*[tiab] OR clearance[tiab] OR combined[tiab] OR combination[tiab] OR concomitant[tiab] OR plasma[tiab] OR concentrations[tiab] OR toxicity[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "12943608",
+        "25677267",
+        "10350343",
+        "17264763",
+        "10942926",
+        "24739048",
+        "10521069",
+        "8120555",
+        "11426611",
+        "15802533",
+        "17308061",
+        "8025525",
+        "11836167",
+        "27463492",
+        "24524339",
+        "8171930",
+        "11480558",
+        "9711919",
+        "9793266",
+        "10194131",
+        "21869855",
+        "19911856",
+        "11023504",
+        "16192912",
+        "8946937",
+        "7884417"
+      ],
+      "total": 26,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "23624757": {
+      "pmid": "23624757",
+      "title": "Population pharmacokinetics of ciclosporin in Chinese children with aplastic anemia: effects of weight, renal function and stanozolol administration.",
+      "year": "2013",
+      "doi": "10.1038/aps.2013.9",
+      "abstract_sha256": "37cac9c4e1eaf010b224057e2d9575672465179d1e5bb2d2e48b860cba4a2f00",
+      "pmcid": "PMC4002619"
+    },
+    "8120555": {
+      "pmid": "8120555",
+      "title": "Phase I study of combined 2-chlorodeoxyadenosine and chlorambucil in chronic lymphoid leukemia and low-grade lymphoma.",
+      "year": "1994",
+      "doi": "10.1200/JCO.1994.12.3.569",
+      "abstract_sha256": "1753a4eac4e897eb6a3f4c8a502266675e968e18bdd61cd3f181c8a21798532f"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "stanozolol",
+        "cyclosporine"
+      ],
+      "searches": [
+        "u15-csa0",
+        "u15-csa1"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "population_pk_covariate",
+          "pmid": "23624757",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "concomitant stanozolol as a covariate of ciclosporin CL/F",
+          "direction": "reported",
+          "observation": "體重、血清肌酸酐與合用 stanozolol 為 CL/F 共變項。全體體重校正 CL/F 為 0.45 L/h/kg，範圍 0.27 至 0.70。",
+          "pathways": [],
+          "measurements": {
+            "n": 102.0,
+            "overall_cl_f_l_h_kg": 0.45,
+            "overall_min_l_h_kg": 0.27,
+            "overall_max_l_h_kg": 0.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "searches": [
+        "u15-clad"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "historical_pk_control",
+          "pmid": "8120555",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "2-CdA clearance during combination vs other phase I protocols",
+          "direction": "reported",
+          "observation": "作者認為合用 chlorambucil 未影響 2-CdA 清除率。較高劑量或延長療程時觀察到嚴重持續全血球減少，有時伴危及生命的感染。",
+          "pathways": [],
+          "measurements": {
+            "planned_n": 15.0,
+            "combination_infusion_days": 7.0,
+            "historical_days": 5.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "stanozolol",
+        "cyclosporine"
+      ],
+      "pmid": "23624757",
+      "endpoint": "concomitant stanozolol as a covariate of ciclosporin CL/F",
+      "locator": "abstract",
+      "source_sha256": "37cac9c4e1eaf010b224057e2d9575672465179d1e5bb2d2e48b860cba4a2f00",
+      "index_drug": "cyclosporine",
+      "measured_entity": "parent",
+      "population": "中國再生不良性貧血兒童 102 人，0.9 至 17.6 歲。使用 ciclosporin 治療藥物監測資料及 NONMEM 一室模型。",
+      "limits": "摘要未列 stanozolol 係數、效應方向、分組人數及同條件下實測濃度差。不能將整體估計當交互作用量或以移植病患作單方對照。需查原表及個別共變項校正。"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "pmid": "8120555",
+      "endpoint": "2-CdA clearance during combination vs other phase I protocols",
+      "locator": "abstract",
+      "source_sha256": "1753a4eac4e897eb6a3f4c8a502266675e968e18bdd61cd3f181c8a21798532f",
+      "index_drug": "cladribine",
+      "measured_entity": "parent",
+      "population": "復發或難治性慢性淋巴性白血病或低度惡性淋巴瘤的第一期研究計畫納入 15 人。合用時 2-CdA 連續靜脈輸注七日，對照為同院其他研究五日短時給藥。",
+      "limits": "未列清除率差值或信賴區間。給藥時程與合用狀態同時改變，應查同時程單方對照及實際藥動分析人數。不能由歷史比較排除交互作用或推論安全。"
+    }
+  ]
+}

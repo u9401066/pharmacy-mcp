@@ -1952,6 +1952,14 @@ class DDIEvidenceProvider:
             warnings.append(
                 "多數血中濃度低於偵測限。未檢出不能當作零，不能估算暴露比、確認因果方向或外推其他給藥途徑。"
             )
+        if "population_pk_covariate" in limited_comparisons:
+            warnings.append(
+                "群體藥動模型的共變項不能當作有無合用的實測暴露比，不能由整體清除率推定個別交互作用方向。"
+            )
+        if "historical_pk_control" in limited_comparisons:
+            warnings.append(
+                "歷史對照與合用組的給藥時程不同，無法分離藥物作用。不能推定沒有交互作用或合用安全。"
+            )
         if "observational_add_on" in limited_comparisons:
             warnings.append(
                 "觀察性加藥比較缺單方對照，不能確認交互作用、協同或因果方向。"

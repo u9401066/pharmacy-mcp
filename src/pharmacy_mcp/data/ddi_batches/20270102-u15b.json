@@ -1,0 +1,316 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u15b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u15-csa0": {
+      "query": "(stanozolol[tiab] OR winstrol[tiab]) AND (ciclosporin[tiab] OR cyclosporin*[tiab] OR CsA[tiab] OR aplastic-anemia[tiab] OR antilymphocyte[tiab] OR tacrolimus[tiab] OR transplantation[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "31741184",
+        "31715352",
+        "14151161",
+        "23791060",
+        "17997890",
+        "38074827",
+        "40909442",
+        "42860753",
+        "3524789",
+        "43134731",
+        "11848327",
+        "23624757",
+        "43172291",
+        "34124083",
+        "9371526",
+        "16797409",
+        "23361447",
+        "34627438",
+        "19573384",
+        "14151162",
+        "21729573",
+        "17609906",
+        "42411645",
+        "11789277",
+        "19951496",
+        "40630205",
+        "29070131",
+        "32664077",
+        "36405262",
+        "11477910",
+        "15498138",
+        "35381679",
+        "14283248",
+        "6152419"
+      ],
+      "total": 34,
+      "warnings": []
+    },
+    "u15-clad": {
+      "query": "(chlorambucil[tiab] OR leukeran[tiab] OR chlorambucil[nm]) AND (cladribine[nm] OR cladribine[tiab] OR 2-CdA[tiab] OR chlorodeoxyadenosine[tiab] OR 2-chlorodeoxyadenosine[tiab]) AND (pharmacokinetic*[tiab] OR clearance[tiab] OR combined[tiab] OR combination[tiab] OR concomitant[tiab] OR plasma[tiab] OR concentrations[tiab] OR toxicity[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "12943608",
+        "25677267",
+        "10350343",
+        "17264763",
+        "10942926",
+        "24739048",
+        "10521069",
+        "8120555",
+        "11426611",
+        "15802533",
+        "17308061",
+        "8025525",
+        "11836167",
+        "27463492",
+        "24524339",
+        "8171930",
+        "11480558",
+        "9711919",
+        "9793266",
+        "10194131",
+        "21869855",
+        "19911856",
+        "11023504",
+        "16192912",
+        "8946937",
+        "7884417"
+      ],
+      "total": 26,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38074827": {
+      "pmid": "38074827",
+      "title": "Effect of Stanozolol combined with Cyclosporine A on aplastic anemia.",
+      "year": "2023",
+      "doi": null,
+      "abstract_sha256": "937b6df9539bb2022019014cca27a6da17a812af000ba789c48bc5dda7f01611",
+      "pmcid": "PMC10703648"
+    },
+    "10521069": {
+      "pmid": "10521069",
+      "title": "Phase II study of 2-chlorodeoxyadenosine in combination with chlorambucil in previously untreated B-cell chronic lymphocytic leukemia.",
+      "year": "1999",
+      "doi": "10.1097/00000421-199910000-00018",
+      "abstract_sha256": "62fe27264ec85aab811bef8baeddf1ea15f8015b571771ac6dff83b553003544"
+    },
+    "8946937": {
+      "pmid": "8946937",
+      "title": "In vitro cytotoxicity of 2-chlorodeoxyadenosine and chlorambucil in chronic lymphocytic leukemia.",
+      "year": "1996",
+      "doi": null,
+      "abstract_sha256": "16ff0a6fbceae9560e1035ec492fb64f929caecdc5852091b6e6a35a67275f01"
+    },
+    "9793266": {
+      "pmid": "9793266",
+      "title": "Chlorambucil synergizes with purine analogs in inducing in vitro cytotoxicity in B-cell chronic lymphocytic leukemia.",
+      "year": "1998",
+      "doi": null,
+      "abstract_sha256": "cb772c347984d757a97e4ce4e8929bc8ea4e2992a359d91b1534a70fb68b5c23"
+    },
+    "10194131": {
+      "pmid": "10194131",
+      "title": "Cytotoxicity of 2-chlorodeoxadenosine (cladribine, 2-cdA) in combination with other chemotherapy drugs against two lymphoma cell lines.",
+      "year": "1999",
+      "doi": "10.3109/10428199909093735",
+      "abstract_sha256": "c9edd4d9701297cf2d9abe2ac27c8ff178e5e9bf28ba041a941b20c69d7e6162"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "stanozolol",
+        "cyclosporine"
+      ],
+      "searches": [
+        "u15-csa0"
+      ],
+      "findings": [
+        {
+          "pmid": "38074827",
+          "design": "observational",
+          "relation": "association",
+          "endpoint": "hematologic response after addition of cyclosporine A",
+          "direction": "reported",
+          "observation": "合用及單用的總反應率分別為 91.11% 和 71.11%（P<0.05）。不良反應發生率為 11.11% 和 17.78%，作者報告未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 45.0,
+            "single_n": 45.0,
+            "combined_response_pct": 91.11,
+            "single_response_pct": 71.11,
+            "months": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "不同細胞來源、濃度組合及先後次序不能合併。",
+        "next_step": "核對濃度矩陣、實驗順序、細胞敏感度與協同算法。另查相同輸注時程的臨床對照。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "8946937": "患者來源白血病細胞，限先給 chlorambucil。",
+          "9793266": "不同濃度組合有協同也有拮抗，分母不同。",
+          "10194131": "兩株淋巴瘤細胞，未報此藥對顯著增強。"
+        },
+        "variables": [
+          "細胞來源",
+          "濃度矩陣",
+          "給藥順序",
+          "協同算法"
+        ],
+        "uncertainty": "體外結果受條件影響，不能推論人體協同、無交互作用或安全。"
+      },
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "searches": [
+        "u15-clad"
+      ],
+      "findings": [
+        {
+          "pmid": "10521069",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "response and hematologic toxicity during combination therapy",
+          "direction": "reported",
+          "observation": "整體緩解率 80%，完全緩解 20%。嚴重嗜中性球減少及血小板減少分別為 33% 及 7%。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "remission_pct": 80.0,
+            "complete_remission_pct": 20.0,
+            "severe_neutropenia_pct": 33.0,
+            "severe_thrombocytopenia_pct": 7.0
+          }
+        },
+        {
+          "pmid": "8946937",
+          "design": "in_vitro",
+          "relation": "supporting_mechanism",
+          "endpoint": "sequence-dependent cytotoxicity in CLL cells",
+          "direction": "reported",
+          "observation": "十份樣本見 2.3 至 7.5 倍協同細胞毒性，兩份為相加。僅先給 chlorambucil 時見協同。DNA 摻入增加或交聯修復受抑均未能解釋。",
+          "pathways": [],
+          "measurements": {
+            "samples": 12.0,
+            "synergistic_n": 10.0,
+            "additive_n": 2.0,
+            "first_h": 6.0,
+            "second_h": 18.0,
+            "synergy_min_fold": 2.3,
+            "synergy_max_fold": 7.5
+          }
+        },
+        {
+          "pmid": "9793266",
+          "design": "in_vitro",
+          "relation": "supporting_mechanism",
+          "endpoint": "fraction of concentration combinations with synergistic cytotoxicity",
+          "direction": "reported",
+          "observation": "CLB 加 2-CDA 的濃度組合中 34.8% 呈協同。細胞存活率不高於 50% 時，該組呈協同者為全部組合的 16.4%。2-CDA 組拮抗交互作用的平均值較高（P=0.037）。",
+          "pathways": [],
+          "measurements": {
+            "synergistic_combinations_pct": 34.8,
+            "survival_threshold_pct": 50.0,
+            "synergistic_below_or_at_threshold_of_all_pct": 16.4
+          }
+        },
+        {
+          "pmid": "10194131",
+          "design": "in_vitro",
+          "relation": "supporting_mechanism",
+          "endpoint": "cytotoxicity relative to individual drugs in B-cell lymphoma lines",
+          "direction": "reported",
+          "observation": "作者報告僅 cisplatin 組相較單藥顯著增加細胞毒性，未報 chlorambucil 組顯著增加。",
+          "pathways": [],
+          "measurements": {
+            "cell_lines": 2.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "stanozolol",
+        "cyclosporine"
+      ],
+      "pmid": "38074827",
+      "endpoint": "hematologic response after addition of cyclosporine A",
+      "locator": "abstract",
+      "source_sha256": "937b6df9539bb2022019014cca27a6da17a812af000ba789c48bc5dda7f01611",
+      "index_drug": "cyclosporine",
+      "measured_entity": "physiologic_response",
+      "population": "再生不良性貧血 90 人回溯比較，單用 stanozolol 及加用 cyclosporine A 各 45 人，治療六個月。",
+      "limits": "非隨機，無獨立 cyclosporine 組，組間基線差異及選擇偏差待查。未報 CL/F 或血中濃度。不能解讀為藥動交互作用、協同或安全等效。"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "pmid": "10521069",
+      "endpoint": "response and hematologic toxicity during combination therapy",
+      "locator": "abstract",
+      "source_sha256": "62fe27264ec85aab811bef8baeddf1ea15f8015b571771ac6dff83b553003544",
+      "index_drug": "cladribine",
+      "measured_entity": "physiologic_response",
+      "population": "第二期研究 30 位未治療的 B 細胞慢性淋巴性白血病患者。口服 chlorambucil 併用兩療程靜脈 2-CdA。",
+      "limits": "單臂研究，與第一期復發或難治族群不同。未核實相同療程下的單方對照，不能判定超加成毒性、清除率改變或優於單方。"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "pmid": "8946937",
+      "endpoint": "sequence-dependent cytotoxicity in CLL cells",
+      "locator": "abstract",
+      "source_sha256": "16ff0a6fbceae9560e1035ec492fb64f929caecdc5852091b6e6a35a67275f01",
+      "index_drug": "cladribine",
+      "measured_entity": "physiologic_response",
+      "population": "12 位慢性淋巴性白血病患者的細胞體外試驗，先 chlorambucil 六小時，再 2-CdA 十八小時。",
+      "limits": "患者來源的細胞非人體合用試驗。需核對各序列時間與濃度、協同算法和細胞敏感度，不推論臨床療效或給藥順序。"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "pmid": "9793266",
+      "endpoint": "fraction of concentration combinations with synergistic cytotoxicity",
+      "locator": "abstract",
+      "source_sha256": "cb772c347984d757a97e4ce4e8929bc8ea4e2992a359d91b1534a70fb68b5c23",
+      "index_drug": "cladribine",
+      "measured_entity": "physiologic_response",
+      "population": "白血病細胞不同藥物濃度組合，區分 2-CDA 和 FAMP。",
+      "limits": "分母為濃度組合而非病人。未提供絕對組合數，需核對存活率門檻、實驗順序和比較基準。不能與患者樣本數直接合併。"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "pmid": "10194131",
+      "endpoint": "cytotoxicity relative to individual drugs in B-cell lymphoma lines",
+      "locator": "abstract",
+      "source_sha256": "c9edd4d9701297cf2d9abe2ac27c8ff178e5e9bf28ba041a941b20c69d7e6162",
+      "index_drug": "cladribine",
+      "measured_entity": "physiologic_response",
+      "population": "兩株人類 B 細胞淋巴瘤細胞體外試驗，cladribine 各與五種抗腫瘤藥物之一合用。",
+      "limits": "未列 chlorambucil 組效應量。非同一細胞模型或終點，不能用未達顯著推翻其他濃度及先後順序的結果。"
+    }
+  ]
+}

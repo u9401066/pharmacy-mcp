@@ -265,6 +265,8 @@ class Finding(StrictRecord):
             "variable_dose_crossover",
             "limited_detectability",
             "observational_add_on",
+            "population_pk_covariate",
+            "historical_pk_control",
             "titrated_rescue",
         ]
         | None
@@ -537,10 +539,15 @@ class Finding(StrictRecord):
                     "cmax",
                 }:
                     raise ValueError("Require both dose-normalized PK intervals")
-            elif self.comparison_basis in {"observational_add_on", "titrated_rescue"}:
+            elif self.comparison_basis in {
+                "observational_add_on",
+                "population_pk_covariate",
+                "historical_pk_control",
+                "titrated_rescue",
+            }:
                 expected = (
                     "observational"
-                    if self.comparison_basis == "observational_add_on"
+                    if self.comparison_basis != "titrated_rescue"
                     else "randomized_trial"
                 )
                 if self.design != expected or self.ratio_intervals or self.isobole:
@@ -990,6 +997,36 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                restricted_pk = {
+                    "23624757": (
+                        "population_pk_covariate",
+                        ("stanozolol", "cyclosporine"),
+                    ),
+                    "8120555": (
+                        "historical_pk_control",
+                        ("chlorambucil", "cladribine"),
+                    ),
+                }.get(f.pmid)
+                if (
+                    restricted_pk
+                    and (f.comparison_basis, decision.pair) != restricted_pk
+                ):
+                    raise ValueError(
+                        "Keep original indirect PK comparison and drug pair"
+                    )
+                if f.comparison_basis in {
+                    "population_pk_covariate",
+                    "historical_pk_control",
+                } and not any(
+                    c.pmid == f.pmid
+                    and c.endpoint == f.endpoint
+                    and c.locator == f.locator
+                    and set(c.pair) == {a, b}
+                    and c.index_drug == b
+                    and c.measured_entity == "parent"
+                    for c in self.conditions
+                ):
+                    raise ValueError("Missing indirect PK conditions")
                 if f.pmid in {"41965525", "43229610", "33688374"} and (
                     f.comparison_basis
                     != {
@@ -1283,6 +1320,10 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.comparison_basis == "dose_normalized_formulations"
                     else "Variable-dose crossover. No isolated treatment contrast established."
                     if study.comparison_basis == "variable_dose_crossover"
+                    else "Population PK covariate. No isolated exposure contrast or causal direction established."
+                    if study.comparison_basis == "population_pk_covariate"
+                    else "External historical PK control. Schedule differences prevent isolating a drug effect."
+                    if study.comparison_basis == "historical_pk_control"
                     else "Observational add-on comparison. Baseline and treatment selection may affect the response."
                     if study.comparison_basis == "observational_add_on"
                     else "Protocol-titrated rescue use. No exposure ratio or isolated drug effect established."
