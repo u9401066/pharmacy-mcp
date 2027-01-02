@@ -4989,3 +4989,26 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u03-
 d=docs/architecture/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json"
 ```
+
+## u06b
+
+[五組查詢](architecture/atc3/u06-receipts.json)112 筆合併為 111 篇，33 篇曾收。[四項原始研究](../src/pharmacy_mcp/data/ddi_batches/20270102-u06b.json)以兩單方和合用結果建檔。用下例或交換藥名查詢，取 `joint_response` 及 `component_controls`。共同反應不提供個人劑量建議、臨床可替代性或已證實的協同機制。
+
+```json
+{"intent":"interaction","query":"growth hormone","context":{"partner":"testosterone"}}
+```
+
+| 原文 | 核對與停止條件 |
+|---|---|
+| [21239519](https://pubmed.ncbi.nlm.nih.gov/21239519/) | 11 人交叉研究。口服 40 mg 與經皮 10 mg testosterone 合用 GH 時 leucine 氧化減少。全身周轉不能證明肝臟機制或兩途徑等效。 |
+| [15827107](https://pubmed.ncbi.nlm.nih.gov/15827107/) | 改查 testosterone enanthate。12 人，兩項交叉研究，細胞外水分相對 GH 單用 P=0.07，相對 testosterone enanthate 單用 P<0.01，對照不可互換。 |
+| [7350294](https://pubmed.ncbi.nlm.nih.gov/7350294/) | 改查 oxandrolone，六位女孩、六個三月期。摘要報協同但未列交互項估計值。製劑待核。 |
+| [3537249](https://pubmed.ncbi.nlm.nih.gov/3537249/) | 指定 methionyl human growth hormone 和 oxandrolone。70 人隨機、67 人至少參與一年。對照、兩單方及合用生長速率依序 3.8、6.6、7.9、9.8 cm/年。另核 [3397807](https://pubmed.ncbi.nlm.nih.gov/3397807/) 轉組及調量，不累加人數或當作最終成年身高。 |
+
+[台灣 AC13985209](architecture/atc3/product-114-u06b-review.json)為肌注 cypionate。[途徑核對](architecture/atc3/product-114-u06b.json)將 21239519 的兩條途徑完整保留，均與代表品不同。指定 somatropin 僅給待查製劑線索。[7010995](https://pubmed.ncbi.nlm.nih.gov/7010995/) 雖列 somatropin，摘要未交代獨立 oxandrolone 組，不把別篇試驗的製劑補入。Europe PMC 六篇取文失敗（PMC2846959、PMC3032430、PMC3930448、PMC2266949、PMC11294979、PMC13326008），保留待查。
+
+[本批差異](architecture/audits/ddi-20270102-u06b.json)1,431 → 1,435 對。[研究收件](architecture/atc3/u06b-status.json)1,354 → 1,358 篇，保留 15481 題名警示。[掃描](architecture/atc3/sweep-114-u06b.json)併入 u03、u05、u06，共 3,864 頁、40,960 個 PMID，版本衝突 228。[新增 77 個閱讀方向](architecture/atc3/reading-changes-u06b.json)。[進度](architecture/atc3/progress-114-u06b.json)至少一位維持 340，三位維持 318/459，高風險另計 10/10。距 414 差 96 席。
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u06b
+```

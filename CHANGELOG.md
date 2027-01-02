@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add four hormone comparisons](docs/atc3.md#u06b) in evidence 2027.1.2.6. Preserve study-specific doses, denominators and both testosterone routes in one publication. Keep unconfirmed growth hormone identities out of somatropin coverage.
+
 - [Track incomplete abstract review by representative code](docs/atc3.md#u05). Reconcile batches missing one, two or three partners, with separate queues for retrieval and pending abstracts.
 
 - [Trace missing abstracts by PMID across representative codes](docs/atc3.md#u04). Record access notices, partial responses and retries without awarding evidence credit.

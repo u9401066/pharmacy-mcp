@@ -2,6 +2,10 @@
 
 Updated: 2027-01-02
 
+## 2027-01-02 u06b
+
+[更新與重播](../docs/atc3.md#u06b)。基於 u06bresult、u06baudit、sweep-114-u06b、u06b-status。已併 u03、u05、u06。77 個新增方向合併成 61 篇。下批先查同義重疊與甲狀腺功能提及。尚差 96 席。
+
 ## 2027-01-02 u05
 
 [雙夥伴缺口](../docs/atc3.md#u05)。下次掃描在 u02 後加 u03、u05。圖譜 u02b。u05-recheck.pending_by_pmid 有 152 篇待讀，另有 12 篇缺摘要，u05-access 四筆可重試。30463816 為額外追全文，未取得。優先查 somatropin 具名試驗及各單方，不從 GH 通名推定。

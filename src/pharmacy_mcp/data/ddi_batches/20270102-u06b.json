@@ -1,0 +1,284 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u06b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u06-andro": {
+      "query": "(GH replacement[tiab] OR growth-hormone replacement[tiab] OR recombinant GH[tiab] OR rhGH[tiab] OR human growth hormone[tiab] OR somatropin[tiab]) AND (testosterone enanthate[tiab] OR testosterone gel[tiab] OR testosterone replacement[tiab] OR transdermal testosterone[tiab] OR oral testosterone[tiab] OR testosterone undecanoate[tiab] OR dihydrotestosterone[tiab] OR oxandrolone[tiab]) AND (combination[tiab] OR combined[tiab] OR factorial[tiab] OR alone[tiab] OR interaction[tiab] OR synergistic[tiab] OR additive[tiab] OR crossover[tiab] OR placebo-controlled[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "31696666",
+        "21239519",
+        "15827107",
+        "1490666",
+        "7350292",
+        "3537249",
+        "12519835",
+        "10965213",
+        "8461179",
+        "11344229",
+        "21059836",
+        "24738516",
+        "2816362",
+        "2681348",
+        "1625092",
+        "3397807",
+        "19170715",
+        "8964855",
+        "7010995",
+        "9050948",
+        "7350294",
+        "9039510",
+        "23784898",
+        "3300157",
+        "10084580",
+        "3057808",
+        "38570732",
+        "3667631",
+        "9506648",
+        "2210618"
+      ],
+      "total": 30,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "15827107": {
+      "pmid": "15827107",
+      "title": "Independent and combined effects of testosterone and growth hormone on extracellular water in hypopituitary men.",
+      "year": "2005",
+      "doi": "10.1210/jc.2005-0553",
+      "abstract_sha256": "8615c7e7b449cf3f1ccbe5385d65f716a1065834de89800e878d96365b100a98"
+    },
+    "21239519": {
+      "pmid": "21239519",
+      "title": "Interaction between testosterone and growth hormone on whole-body protein anabolism occurs in the liver.",
+      "year": "2011",
+      "doi": "10.1210/jc.2010-2521",
+      "abstract_sha256": "5babc4997040d80731bb66548e183f3bd51d3bd18a1d5c11a83cf287fd500b55"
+    },
+    "7350294": {
+      "pmid": "7350294",
+      "title": "Effect of growth hormone and oxandrolone singly and together on growth rate in girls with X chromosome abnormalities.",
+      "year": "1980",
+      "doi": "10.1016/s0022-3476(80)80349-0",
+      "abstract_sha256": "97e216d1223ce2d797f2d210111ac63de2f9057ddd4bc22010277d0c340d0462"
+    },
+    "3537249": {
+      "pmid": "3537249",
+      "title": "Methionyl human growth hormone and oxandrolone in Turner syndrome: preliminary results of a prospective randomized trial.",
+      "year": "1986",
+      "doi": "10.1016/s0022-3476(86)80272-4",
+      "abstract_sha256": "4156a3c42b8b87a19e9b0bd78e0c84e7c5ddac4903268e12705dacd409a79f27"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "testosterone enanthate",
+        "growth hormone"
+      ],
+      "searches": [
+        "u06-andro"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "testosterone enanthate": "第二項研究的 testosterone enanthate 單用期",
+              "growth hormone": "第一項研究的 GH 單用期"
+            },
+            "combination": "兩項研究各自的 GH 與 testosterone enanthate 合用期",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "15827107",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "extracellular water in two separate crossover comparisons of combination against one component per study",
+          "direction": "reported",
+          "observation": "兩單方各自增加細胞外水分。相對 GH 單用，加 testosterone 的組間比較 P=0.07。相對 testosterone 單用，加 GH 的比較 P<0.01。作者描述為相加，提出腎小管機制假說。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 12.0,
+            "gh_mg_day": 0.5,
+            "testosterone_enanthate_mg": 250.0,
+            "versus_gh_p": 0.07,
+            "versus_testosterone_p_below": 0.01
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "testosterone",
+        "growth hormone"
+      ],
+      "searches": [
+        "u06-andro"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "testosterone": "口服或經皮 testosterone，未用 GH",
+              "growth hormone": "單用 GH"
+            },
+            "combination": "分別合併口服或經皮 testosterone 和 GH",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "21239519",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "whole-body leucine appearance and oxidation with oral or transdermal testosterone in the presence or absence of growth hormone",
+          "direction": "reported",
+          "observation": "無 GH 時，兩途徑均未見 leucine 出現速率或氧化改變。合用時 GH 引起的出現速率增加減弱，氧化減少。作者由口服與經皮結果提出肝臟作用假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "weeks": 2.0,
+            "oral_testosterone_mg": 40.0,
+            "transdermal_testosterone_mg": 10.0,
+            "gh_mg_day": 0.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "oxandrolone",
+        "growth hormone"
+      ],
+      "searches": [
+        "u06-andro"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "oxandrolone": "oxandrolone 單用期",
+              "growth hormone": "human growth hormone 單用期"
+            },
+            "combination": "兩藥合用期",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "7350294",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "linear growth during six successive three-month periods with oxandrolone and human growth hormone",
+          "direction": "reported",
+          "observation": "作者報告線性生長有協同效應（P<0.001）。摘要未列交互項估計值、各期生長速率或順序。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "periods": 6.0,
+            "months_per_period": 3.0,
+            "reported_p_below": 0.001
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "oxandrolone",
+        "methionyl human growth hormone"
+      ],
+      "searches": [
+        "u06-andro"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "oxandrolone": "oxandrolone 0.125 mg/kg/day",
+              "methionyl human growth hormone": "methionyl human growth hormone 0.125 mg/kg 每週三次"
+            },
+            "combination": "兩成分合用，摘要未單列合用劑量",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "3537249",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "first year growth velocity and advancement of bone age in girls with Turner syndrome",
+          "direction": "reported",
+          "observation": "平均生長速率各為 3.8、6.6、7.9、9.8 cm/年。兩單方及合用的平均骨齡進展各為 1.0、1.3、1.6 年。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 70.0,
+            "at_least_one_year_n": 67.0,
+            "untreated_cm_year": 3.8,
+            "met_gh_cm_year": 6.6,
+            "ox_cm_year": 7.9,
+            "joint_cm_year": 9.8,
+            "met_gh_bone_years": 1.0,
+            "ox_bone_years": 1.3,
+            "joint_bone_years": 1.6
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "testosterone enanthate",
+        "growth hormone"
+      ],
+      "pmid": "15827107",
+      "endpoint": "extracellular water in two separate crossover comparisons of combination against one component per study",
+      "locator": "abstract",
+      "source_sha256": "8615c7e7b449cf3f1ccbe5385d65f716a1065834de89800e878d96365b100a98",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "12 位腦下垂體功能低下、GH 缺乏及性腺功能低下男性。兩項開放隨機兩期交叉研究，第一項以 GH 單用為對照，第二項以 testosterone enanthate 單用為對照。",
+      "limits": "兩個對照分屬不同研究。不可視為同一個三臂試驗或假定所有人完成兩者。未列絕對變化量，腎小管作用未直接證實，GH 製劑未核。"
+    },
+    {
+      "pair": [
+        "testosterone",
+        "growth hormone"
+      ],
+      "pmid": "21239519",
+      "endpoint": "whole-body leucine appearance and oxidation with oral or transdermal testosterone in the presence or absence of growth hormone",
+      "locator": "abstract",
+      "source_sha256": "5babc4997040d80731bb66548e183f3bd51d3bd18a1d5c11a83cf287fd500b55",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "11 位腦下垂體功能低下、GH 與 testosterone 缺乏的男性。開放隨機交叉，各兩週。分別比較口服 40 mg 和經皮 10 mg，有或無 GH 0.6 mg/day。",
+      "limits": "全身 leucine 周轉為代理指標，未直接分離肝肌貢獻。摘要未列組間數值，不可認定兩途徑等效，亦不套用至 enanthate 注射或特定 GH 製劑。"
+    },
+    {
+      "pair": [
+        "oxandrolone",
+        "growth hormone"
+      ],
+      "pmid": "7350294",
+      "endpoint": "linear growth during six successive three-month periods with oxandrolone and human growth hormone",
+      "locator": "abstract",
+      "source_sha256": "97e216d1223ce2d797f2d210111ac63de2f9057ddd4bc22010277d0c340d0462",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "六位 11 至 15 歲、X 染色體異常的女孩。連續六個三個月時期，比較未治療、oxandrolone、human growth hormone 及合用。",
+      "limits": "樣本小，製劑、來源及殘留作用待核。保留作者描述，不判定機制或成年身高，不能由 human growth hormone 推定為 somatropin 或 methionyl human growth hormone。"
+    },
+    {
+      "pair": [
+        "oxandrolone",
+        "methionyl human growth hormone"
+      ],
+      "pmid": "3537249",
+      "endpoint": "first year growth velocity and advancement of bone age in girls with Turner syndrome",
+      "locator": "abstract",
+      "source_sha256": "4156a3c42b8b87a19e9b0bd78e0c84e7c5ddac4903268e12705dacd409a79f27",
+      "index_drug": "methionyl human growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "Turner 症候群女孩 70 人隨機，67 人至少參與一年。未治療、methionyl human growth hormone、oxandrolone、合用四組。",
+      "limits": "明列 methionyl human growth hormone，不能當作 somatropin。未證明交互作用係數或最終成年身高。後續報告 3397807 有轉組及調量，不累加研究人數。"
+    }
+  ]
+}

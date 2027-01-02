@@ -2738,3 +2738,28 @@ def test_t97_ophthalmic_trial_cannot_be_promoted_to_injection_evidence():
     assert (
         gap["direct_by_name"] == {"urea": ["11714064"]} and gap["partners_needed"] == 2
     )
+
+
+def test_u06_testosterone_has_two_routes_neither_matches_the_representative_injection():
+    _, index, review = M["locations"]("u06b")
+    product = M["read"](index)["records"]["G03B-1"]
+    screen = M["read"](review)["route_screens"]["G03B-1"]
+    partners = {
+        "growth hormone": ["21239519"],
+        "anastrozole": ["11397860"],
+        "vitamin d3": ["38552276"],
+        "finasteride": ["16400081"],
+        "dutasteride": ["16400081"],
+    }
+    routes = M["screen_routes"](product, "injection", partners, screen)
+    assert routes["product_route"] == "intramuscular"
+    study = routes["studies"]["21239519"]
+    assert (
+        study["route"] == "oral_and_transdermal"
+        and study["status"] == "different_route"
+    )
+    for route in ("oral", "transdermal", "intramuscular", "unknown"):
+        changed = deepcopy(screen)
+        changed["studies"]["21239519"]["route"] = route
+        with pytest.raises(ValueError, match="both testosterone routes"):
+            M["screen_routes"](product, "injection", partners, changed)

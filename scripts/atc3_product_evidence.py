@@ -144,8 +144,9 @@ PREVIOUS = {
     "t97b": "t95b",
     "t99b": "t97b",
     "u02b": "t99b",
+    "u06b": "u02b",
 }
-LATEST = "u02b"
+LATEST = "u06b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -242,6 +243,7 @@ CAPTURE_DATES = {
     "t97b": "20270102",
     "t99b": "20270102",
     "u02b": "20270102",
+    "u06b": "20270102",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1720,8 +1722,18 @@ def screen_routes(row, product_route, partners, screen):
     if studies.keys() != expected or not expected:
         raise ValueError("Incomplete route screen")
     out = {}
+    combined_routes = {
+        "oral_and_intravenous": {"oral", "intravenous"},
+        "oral_and_transdermal": {"oral", "transdermal"},
+    }
     for pid, item in studies.items():
         route = item["route"]
+        if (
+            pid == "21239519"
+            and row["code"] == "AC13985209"
+            and route != "oral_and_transdermal"
+        ):
+            raise ValueError("Check both testosterone routes")
         if pid == "6689446" and route != "ophthalmic":
             raise ValueError("Pupil response study requires ophthalmic exposure")
         if (
@@ -1735,7 +1747,7 @@ def screen_routes(row, product_route, partners, screen):
                 "vaginal",
                 "rectal",
                 "intramuscular",
-                "oral_and_intravenous",
+                *combined_routes,
                 "oromucosal",
                 "intravenous",
                 "intravitreal",
@@ -1761,8 +1773,7 @@ def screen_routes(row, product_route, partners, screen):
             "status": "unknown"
             if pending or missing or unresolved or route == "unknown"
             else "mixed_routes"
-            if route == "oral_and_intravenous"
-            and allowed.intersection({"oral", "intravenous"})
+            if allowed.intersection(combined_routes.get(route, ()))
             else "same_route"
             if route in allowed
             else "different_route",
@@ -1782,7 +1793,7 @@ def screen_routes(row, product_route, partners, screen):
                 indication: "unknown"
                 if route == "unknown"
                 else "mixed_routes"
-                if route == "oral_and_intravenous" and "intravenous" in routes_for_use
+                if combined_routes.get(route, set()).intersection(routes_for_use)
                 else "same_route"
                 if route in routes_for_use
                 else "different_route"

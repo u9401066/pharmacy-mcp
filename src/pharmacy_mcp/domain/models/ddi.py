@@ -964,6 +964,9 @@ class DDIGraph:
             ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
             ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
             ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
+            ("somatropin", "testosterone"): ("growth hormone", "21239519"),
+            ("somatropin", "testosterone enanthate"): ("growth hormone", "15827107"),
+            ("somatropin", "oxandrolone"): ("growth hormone", "7350294"),
             ("thyrotropin alfa", "iodine-123"): (
                 "recombinant human thyrotropin",
                 "16317054",
@@ -1007,7 +1010,7 @@ class DDIGraph:
                 if study["pmid"] == pmid:
                     return {
                         "status": "product_unverified"
-                        if term == "thyrotropin alfa"
+                        if term in {"somatropin", "thyrotropin alfa"}
                         else "salt_unverified",
                         "requested": term,
                         "study_drug": drug,
