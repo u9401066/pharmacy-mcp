@@ -195,6 +195,7 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "28355112": "IELSG-19 勘誤 PMID 28679103 將圖一隨機分派總數 452 更正為 454、合用 B 組 151 更正為 152，灰框 A 改為 C。流程圖人數不能當成生存分析分母。勘誤未列存活率更動。",
     "950089": "單次 neomycin 的 D-xylose 吸收試驗未單列製劑、對照與分母，不能借用 digoxin 組的劑量。PMID 7809530 為肝硬化病人十天療程，鹽型未明，不能合併或推定安全。",
     "7809530": "十天療程摘要的總數 38 與分組合計 36 不一致，劑量文字及鹽型待核。不能與 PMID 950089 的單次吸收試驗合併，也不能用發酵推論吸收。",
     "19121573": "同一篇 30 名成人的誘發咳嗽研究，每人只接受四種條件中的三種。辣椒素是試驗刺激物。不可將三項比較當成三次驗證，或從 log C5 推定自發性咳嗽療效、協同作用與安全性。",
@@ -1215,6 +1216,12 @@ def trial_sources(
                 "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
                 stop["source_sha256"],
             )
+    if "28355112" in papers:
+        yield (
+            "J Clin Oncol · IELSG-19 · 勘誤 PMID 28679103",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162013/",
+            "08013c8264d4b160d14f94e09483f21409da618a64f508c6be6fa9ce5ea100d5",
+        )
     if "6499353" in papers:
         warnings.append(
             "台灣 verapamil 仿單列 prazosin 峰值約增 40%，八人原始摘要只報上升，未提供增幅。"

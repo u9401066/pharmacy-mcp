@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check corrected enrollment](docs/atc3.md#u52) for rituximab with chlorambucil. Query either direction for the original trial and a link to the correction.
+
 [Compare the two D-xylose studies](docs/atc3.md#u51b). Look up `d-xylose` with `neomycin (sulfate)` and then `neomycin`. The single dose and ten-day results have different limits. Neither adds a ranked partner.
 
 [Filter review articles during intake](docs/atc3.md#u50) with `--review-hints`. Follow their references and verify the original study before adding a partner.

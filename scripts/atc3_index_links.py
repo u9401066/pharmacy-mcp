@@ -129,8 +129,8 @@ def relationships(records, selected):
     return rows
 
 
-def audit(gate, index, raw, path):
-    if INDEX["audit"](gate, raw) != read(index):
+def audit(gate, index, raw, path, *, focus=None):
+    if INDEX["audit"](gate, raw, archive=focus is not None, focus=focus) != read(index):
         raise ValueError("Changed source index")
     original = read(raw)
     data = read(path)
@@ -152,7 +152,9 @@ def audit(gate, index, raw, path):
         "scope": "index_links_only",
         "clinical_transfer": False,
         "credit": False,
-        "inputs": {p.name: sha(p) for p in (gate, index, raw, path)},
+        "inputs": {
+            p.name: sha(p) for p in (gate, index, raw, path, focus) if p is not None
+        },
         "observed": date.fromisoformat(data["observed"]).isoformat(),
         "sdk": data["sdk"],
         "types": dict(Counter(link["kind"] for link in links)),
@@ -167,14 +169,17 @@ if __name__ == "__main__":
     for key in ("gate", "index", "raw", "links"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--focus", type=Path, help="Replay a focused archive index")
     args = parser.parse_args()
     if args.fetch:
-        if INDEX["audit"](args.gate, args.raw) != read(args.index):
+        if INDEX["audit"](
+            args.gate, args.raw, archive=args.focus is not None, focus=args.focus
+        ) != read(args.index):
             parser.error("Index changed")
         asyncio.run(fetch(args.raw, args.links))
     print(
         json.dumps(
-            audit(args.gate, args.index, args.raw, args.links),
+            audit(args.gate, args.index, args.raw, args.links, focus=args.focus),
             indent=2,
             ensure_ascii=False,
         )

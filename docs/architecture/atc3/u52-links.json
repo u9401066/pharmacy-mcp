@@ -1,0 +1,181 @@
+{
+  "scope": "index_links_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "inputs": {
+    "u52-preflight.json": "10515bcaef22d3592eb8ebcd7840ac73eabbb03443f65decf59ab2e906a26ea8",
+    "u52-index.json": "70f563b078a364f8a01d0d64350fd4ffb1e9a7f3712de4be2f3d91e62390c285",
+    "u52-medline.json": "4deeef71480ef219217ac8f5318cd72030db6acd441d6e48f640210aec76b13f",
+    "u52-comments.json": "bc5855ecd8e4f1a51379af65d417f0d9678dc93993dd5a2984ef3e10fdd40130",
+    "u52-focus.json": "b3d41eda0194ff8282ce49fe32c8c24ee0517cc10c84841b1892a8e1ddcde52a"
+  },
+  "observed": "2027-01-02",
+  "sdk": "0.12.0",
+  "types": {
+    "CommentIn": 6,
+    "ErratumIn": 1
+  },
+  "states": {
+    "reciprocal": 7
+  },
+  "held": [
+    "28355112",
+    "28679103"
+  ],
+  "records": {
+    "11114313": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "11114321",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2000 Dec 14;343(24):1799-801. doi: 10.1056/NEJM200012143432410."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "11302140",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2001 Apr 12;344(15):1166-7; author reply 1167-8. doi: 10.1056/NEJM200104123441511."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "11302141",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2001 Apr 12;344(15):1166; author reply 1167-8."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "11302142",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2001 Apr 12;344(15):1166; author reply 1167-8."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "11302143",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2001 Apr 12;344(15):1167; author reply 1167-8."
+        }
+      ],
+      "hold": false
+    },
+    "11114321": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "11114313",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2000 Dec 14;343(24):1750-7. doi: 10.1056/NEJM200012143432402."
+        }
+      ],
+      "hold": false
+    },
+    "11302140": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "11114313",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2000 Dec 14;343(24):1750-7. doi: 10.1056/NEJM200012143432402."
+        }
+      ],
+      "hold": false
+    },
+    "11302141": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "11114313",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2000 Dec 14;343(24):1750-7. doi: 10.1056/NEJM200012143432402."
+        }
+      ],
+      "hold": false
+    },
+    "11302142": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "11114313",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2000 Dec 14;343(24):1750-7. doi: 10.1056/NEJM200012143432402."
+        }
+      ],
+      "hold": false
+    },
+    "11302143": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "11114313",
+          "state": "reciprocal",
+          "source": "N Engl J Med. 2000 Dec 14;343(24):1750-7. doi: 10.1056/NEJM200012143432402."
+        }
+      ],
+      "hold": false
+    },
+    "19624547": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "20346021",
+          "state": "reciprocal",
+          "source": "Br J Dermatol. 2010 Aug;163(2):424-6. doi: 10.1111/j.1365-2133.2010.09783.x."
+        }
+      ],
+      "hold": false
+    },
+    "20346021": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "19624547",
+          "state": "reciprocal",
+          "source": "Br J Dermatol. 2009 Oct;161(4):737-45. doi: 10.1111/j.1365-2133.2009.09305.x."
+        }
+      ],
+      "hold": false
+    },
+    "28355112": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumIn",
+          "pmid": "28679103",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2017 Jul 10;35(20):2342. doi: 10.1200/JCO.2017.74.4441."
+        }
+      ],
+      "hold": true
+    },
+    "28679103": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumFor",
+          "pmid": "28355112",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2017 Jun 10;35(17):1905-1912. doi: 10.1200/JCO.2016.70.6994."
+        }
+      ],
+      "hold": true
+    }
+  }
+}

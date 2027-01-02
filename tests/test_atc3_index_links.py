@@ -18,7 +18,7 @@ def test_relations_cross_check_and_replay():
     assert x["states"] == {"reciprocal": 51, "no_pmid": 10}
     assert len(x["records"]) == 96 and len(x["held"]) == 29
     assert not x["credit"] and not x["clinical_transfer"]
-    assert P["linked_holds"]() == set(x["held"])
+    assert P["linked_holds"]() == set(x["held"]) | {"28679103"}
     for pid, target, kind in [
         ("27529073", "42231610", "ExpressionOfConcernIn"),
         ("11731678", "11230611", "CommentOn"),

@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[查 rituximab 與 chlorambucil 的人數更正](docs/atc3.md#u52)。正反向查詢都會列出原始研究、勘誤與分析分母限制。
+
 [查 D-xylose 吸收研究](docs/atc3.md#u51b)。分別指定 `neomycin (sulfate)` 與 `neomycin`，核對單次和十天的差異。兩者都不增加達標席次。
 
 批次預檢可加 `--review-hints` [辨認綜述與統合分析](docs/atc3.md#u50)，循引用回查原始試驗後再決定能否收錄。

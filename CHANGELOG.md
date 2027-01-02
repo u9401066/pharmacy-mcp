@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Recheck secondary endpoints in credited studies](docs/atc3.md#u52). Batch 39 articles across 24 slots and verify reciprocal publication notices. Surface the IELSG-19 enrollment correction without counting another study.
+
 - [Separate neomycin sugar probes by formulation and duration](docs/atc3.md#u51b) in evidence 2027.1.2.26. Preserve contradictory enrollment counts and the independent lactulose endpoint. Coverage stays at 320/459.
 
 - [Identify review articles among trial leads](docs/atc3.md#u50). Recheck 84 missing abstracts and 37 citing records. Preserve blocked text and exclude a nonhuman Tessalon study from clinical coverage.

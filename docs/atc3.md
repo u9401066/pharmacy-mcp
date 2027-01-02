@@ -5817,3 +5817,24 @@ python scripts/atc3_citation_context.py .cache/atc3/review/PMC9147304.xml 356287
 [七頁](architecture/atc3/u51-receipts.json) 共 94 個 PMID，[預檢](architecture/atc3/u51-preflight.json) 找到 40 個重複。u50 與 u51 [併入歷史](architecture/atc3/sweep-114-u51b.json) 後累計 4,007 次檢索，73,472 筆、45,047 個 PMID，229 個版本差異。[新增一條候選](architecture/atc3/reading-changes-u51b.json) 的 [3275861](https://pubmed.ncbi.nlm.nih.gov/3275861/) 用乳糖作安慰劑，不能當成 THYROID 合用。
 
 [圖譜差異](architecture/audits/ddi-20270102-u51b.json) 新增三組並補一組，合計 1,478 對、[1,424 篇有收件](architecture/atc3/u51b-status.json)。[109 組訊號與 11 項終點](architecture/audits/ddi-20270102-actions-u51b.json) 待查。[固定分母](architecture/atc3/progress-114-u51b.json) 仍有 320/459 席至少三位，204 席同時符合產品欄位。J01G-3 僅計 digoxin、spironolactone。
+
+## u52
+
+[24 席](architecture/atc3/u52-focus.json)已有一至兩個夥伴。同一篇研究可能有多個終點。從直接證據反查，[重用 33 頁](architecture/atc3/u52-pages.json)，[304 篇](architecture/atc3/u52-preflight.json) 中只須擷取 [39 篇索引](architecture/atc3/u52-index.json)，少取 265 篇。未拿到原文不能從物質索引補作用方向。八篇需辨識物種或混合實驗，三篇需追來源連結。這些索引不改變 u51b 的 320/459。
+
+[關聯](architecture/atc3/u52-links.json)有六則評論、一則勘誤，七則均雙向相符。原研究和勘誤先同時隔離。[Crossref](https://api.crossref.org/works/10.1200/JCO.2017.74.4441) 確認出版商的更正對象。ASCO 直接連結回傳 403，XML 僅有書目，循 Europe PMC 索引取得 [PMC 上的更正全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6162013/)。[核對紀錄](architecture/atc3/u52-correction.json)列出各來源雜湊。
+
+- [IELSG-19](https://pubmed.ncbi.nlm.nih.gov/28355112/) 圖一隨機分派人數 452 改 454，合用 B 組 151 改 152，灰框 A 改 C，補回 C 組 144 至分析 138 的箭頭。另更正作者及圖 A1 圖說。庫內既有總數為 454。勘誤未列存活率異動，不能從流程圖換算事件數。
+- `await PharmacyHarness().query("rituximab", intent="interaction", context={"partner":"chlorambucil"})` 和反查保留三份同一試驗的報告。勘誤只列來源與警語，不能當新試驗。再有版本差異時停止套用本次核對。
+- [10584978](https://pubmed.ncbi.nlm.nih.gov/10584978/) 提及 L-methadone 用量不足的臨床徵象，但測量清除率的是 antipyrine。[6380447](https://pubmed.ncbi.nlm.nih.gov/6380447/) 的兒茶酚胺是量測值。[35686900](https://pubmed.ncbi.nlm.nih.gov/35686900/) 的 gamma benzene hexachloride 屬另一組。
+
+在獨立輸出目錄重建選頁與索引。先用含本庫的環境，取件用已安裝 PubMed Search MCP 0.12.0 的獨立環境。已有收件時省略兩個 `--fetch`，不得覆寫基線。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+out=$(mktemp -d)
+PYTHONPATH=src .venv/bin/python scripts/atc3_secondary_index.py "$c" "$d/progress-114-u51b.json" "$d/sweep-114-u51b.json" "$d/u51b-status.json" "$out"/u52-{pages,preflight,focus}.json
+python scripts/atc3_index_terms.py "$out/u52-preflight.json" "$c/u52-medline.json" --archive --focus "$out/u52-focus.json" --fetch > "$out/u52-index.json"
+python scripts/atc3_index_links.py "$out/u52-preflight.json" "$out/u52-index.json" "$c/u52-medline.json" "$c/u52-comments.json" --focus "$out/u52-focus.json" --fetch > "$out/u52-links.json"
+```

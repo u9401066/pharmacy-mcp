@@ -1,0 +1,2029 @@
+{
+  "scope": "indexed_leads_only",
+  "archive": true,
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "10515bcaef22d3592eb8ebcd7840ac73eabbb03443f65decf59ab2e906a26ea8",
+  "focus_sha256": "b3d41eda0194ff8282ce49fe32c8c24ee0517cc10c84841b1892a8e1ddcde52a",
+  "capture_sha256": "4deeef71480ef219217ac8f5318cd72030db6acd441d6e48f640210aec76b13f",
+  "observed": "2027-01-02",
+  "total": 304,
+  "selected": 39,
+  "actions": {
+    "check_species": 8,
+    "read_kinetics": 18,
+    "read_other": 10,
+    "recheck_source": 3
+  },
+  "records": {
+    "10584978": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Antipyrine",
+        "Cytochrome P-450 Enzyme System",
+        "Fusidic Acid",
+        "Methadone",
+        "Narcotics"
+      ],
+      "substance_index": [
+        {
+          "name": "Anti-Bacterial Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Narcotics",
+          "registry": "0"
+        },
+        {
+          "name": "Fusidic Acid",
+          "registry": "59XE10C19C"
+        },
+        {
+          "name": "Cytochrome P-450 Enzyme System",
+          "registry": "9035-51-2"
+        },
+        {
+          "name": "Antipyrine",
+          "registry": "T3CHA1B51H"
+        },
+        {
+          "name": "Methadone",
+          "registry": "UC6VBE7V1Z"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "blood",
+          "pharmacokinetics",
+          "urine"
+        ],
+        "Antipyrine": [
+          "blood",
+          "pharmacokinetics",
+          "urine"
+        ],
+        "Cytochrome P-450 Enzyme System": [
+          "drug effects",
+          "metabolism"
+        ],
+        "Fusidic Acid": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Methadone": [
+          "therapeutic use"
+        ],
+        "Narcotics": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "10680107": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Atracurium",
+        "Isoflurane",
+        "Neuromuscular Blocking Agents",
+        "Propofol",
+        "Succinylcholine",
+        "cisatracurium"
+      ],
+      "substance_index": [
+        {
+          "name": "Neuromuscular Blocking Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Atracurium",
+          "registry": "2GQ1IRY63P"
+        },
+        {
+          "name": "Isoflurane",
+          "registry": "CYS9AKD70P"
+        },
+        {
+          "name": "Succinylcholine",
+          "registry": "J2R869A8YF"
+        },
+        {
+          "name": "cisatracurium",
+          "registry": "QX62KLI41N"
+        },
+        {
+          "name": "Propofol",
+          "registry": "YI7VU623SF"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Atracurium": [
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Isoflurane": [
+          "pharmacology"
+        ],
+        "Neuromuscular Blocking Agents": [
+          "pharmacology"
+        ],
+        "Propofol": [
+          "pharmacology"
+        ],
+        "Succinylcholine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11114313": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Chlorambucil",
+        "Vidarabine",
+        "fludarabine"
+      ],
+      "substance_index": [
+        {
+          "name": "Antineoplastic Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Chlorambucil",
+          "registry": "18D0SL7309"
+        },
+        {
+          "name": "Vidarabine",
+          "registry": "FA2DM6879K"
+        },
+        {
+          "name": "fludarabine",
+          "registry": "P2K93U8740"
+        }
+      ],
+      "linked_pmids": [
+        "11114321",
+        "11302140",
+        "11302141",
+        "11302142",
+        "11302143"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Chlorambucil": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Vidarabine": [
+          "adverse effects",
+          "analogs & derivatives",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 5
+    },
+    "11167352": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Allergic Agents",
+        "Cetirizine",
+        "Histamine",
+        "Histamine H1 Antagonists"
+      ],
+      "substance_index": [
+        {
+          "name": "Anti-Allergic Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Histamine H1 Antagonists",
+          "registry": "0"
+        },
+        {
+          "name": "Histamine",
+          "registry": "820484N8I3"
+        },
+        {
+          "name": "Cetirizine",
+          "registry": "YO7261ME24"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Anti-Allergic Agents": [
+          "adverse effects",
+          "pharmacokinetics",
+          "pharmacology"
+        ],
+        "Cetirizine": [
+          "adverse effects",
+          "pharmacokinetics",
+          "pharmacology"
+        ],
+        "Histamine": [
+          "pharmacology"
+        ],
+        "Histamine H1 Antagonists": [
+          "adverse effects",
+          "pharmacokinetics",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11284803": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cetirizine",
+        "Histamine",
+        "Histamine H1 Antagonists"
+      ],
+      "substance_index": [
+        {
+          "name": "Histamine H1 Antagonists",
+          "registry": "0"
+        },
+        {
+          "name": "Histamine",
+          "registry": "820484N8I3"
+        },
+        {
+          "name": "Cetirizine",
+          "registry": "YO7261ME24"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Cetirizine": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Histamine": [
+          "adverse effects"
+        ],
+        "Histamine H1 Antagonists": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11504743": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chlorambucil",
+        "Vidarabine",
+        "fludarabine"
+      ],
+      "substance_index": [
+        {
+          "name": "Chlorambucil",
+          "registry": "18D0SL7309"
+        },
+        {
+          "name": "Vidarabine",
+          "registry": "FA2DM6879K"
+        },
+        {
+          "name": "fludarabine",
+          "registry": "P2K93U8740"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Chlorambucil": [
+          "administration & dosage"
+        ],
+        "Vidarabine": [
+          "administration & dosage",
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11714064": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antifungal Agents",
+        "Benzylamines",
+        "Naphthalenes",
+        "Ointments",
+        "Urea",
+        "butenafine"
+      ],
+      "substance_index": [
+        {
+          "name": "Antifungal Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Benzylamines",
+          "registry": "0"
+        },
+        {
+          "name": "Naphthalenes",
+          "registry": "0"
+        },
+        {
+          "name": "Ointments",
+          "registry": "0"
+        },
+        {
+          "name": "Urea",
+          "registry": "8W8T17847W"
+        },
+        {
+          "name": "butenafine",
+          "registry": "91Y494NL0X"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Antifungal Agents": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Benzylamines": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Naphthalenes": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Urea": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "12589354": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetates",
+        "Adenosine Monophosphate",
+        "Cetirizine",
+        "Histamine H1 Antagonists",
+        "Loratadine",
+        "Piperazines",
+        "Terfenadine",
+        "desloratadine",
+        "fexofenadine",
+        "levocetirizine"
+      ],
+      "substance_index": [
+        {
+          "name": "Acetates",
+          "registry": "0"
+        },
+        {
+          "name": "Histamine H1 Antagonists",
+          "registry": "0"
+        },
+        {
+          "name": "Piperazines",
+          "registry": "0"
+        },
+        {
+          "name": "Adenosine Monophosphate",
+          "registry": "415SHH325A"
+        },
+        {
+          "name": "levocetirizine",
+          "registry": "6U5EA9RT2O"
+        },
+        {
+          "name": "Loratadine",
+          "registry": "7AJO3BO7QN"
+        },
+        {
+          "name": "Terfenadine",
+          "registry": "7BA5G9Y06Q"
+        },
+        {
+          "name": "fexofenadine",
+          "registry": "E6582LOH6V"
+        },
+        {
+          "name": "desloratadine",
+          "registry": "FVF865388R"
+        },
+        {
+          "name": "Cetirizine",
+          "registry": "YO7261ME24"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Acetates": [
+          "therapeutic use"
+        ],
+        "Histamine H1 Antagonists": [
+          "therapeutic use"
+        ],
+        "Loratadine": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Piperazines": [
+          "therapeutic use"
+        ],
+        "Terfenadine": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "12723462": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "HIV Protease Inhibitors",
+        "Ritonavir",
+        "Selective Serotonin Reuptake Inhibitors",
+        "Trazodone"
+      ],
+      "substance_index": [
+        {
+          "name": "HIV Protease Inhibitors",
+          "registry": "0"
+        },
+        {
+          "name": "Ritonavir",
+          "registry": "O3J8G9O825"
+        },
+        {
+          "name": "Selective Serotonin Reuptake Inhibitors",
+          "registry": "0"
+        },
+        {
+          "name": "Trazodone",
+          "registry": "YBK48BXK30"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "HIV Protease Inhibitors": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Ritonavir": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Selective Serotonin Reuptake Inhibitors": [
+          "adverse effects",
+          "blood",
+          "pharmacokinetics"
+        ],
+        "Trazodone": [
+          "adverse effects",
+          "blood",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "16650232": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Albendazole",
+        "Insecticides",
+        "Permethrin"
+      ],
+      "substance_index": [
+        {
+          "name": "Insecticides",
+          "registry": "0"
+        },
+        {
+          "name": "Permethrin",
+          "registry": "509F88P9SZ"
+        },
+        {
+          "name": "Albendazole",
+          "registry": "F4216019LN"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Albendazole": [
+          "administration & dosage"
+        ],
+        "Insecticides": [
+          "administration & dosage"
+        ],
+        "Permethrin": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17479164": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "substance_index": [],
+      "linked_pmids": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17691587": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Ferric Compounds",
+        "Ferritins",
+        "Hemoglobins",
+        "Iron",
+        "Iron Chelating Agents",
+        "Iron Radioisotopes",
+        "Tetracycline",
+        "ferric hydroxide",
+        "teferrol"
+      ],
+      "substance_index": [
+        {
+          "name": "Anti-Bacterial Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Ferric Compounds",
+          "registry": "0"
+        },
+        {
+          "name": "Hemoglobins",
+          "registry": "0"
+        },
+        {
+          "name": "Iron Chelating Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Iron Radioisotopes",
+          "registry": "0"
+        },
+        {
+          "name": "ferric hydroxide",
+          "registry": "2UA751211N"
+        },
+        {
+          "name": "Ferritins",
+          "registry": "9007-73-2"
+        },
+        {
+          "name": "Iron",
+          "registry": "E1UOL152H7"
+        },
+        {
+          "name": "Tetracycline",
+          "registry": "F8VB5M810T"
+        },
+        {
+          "name": "teferrol",
+          "registry": "UM5219H89V"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "blood",
+          "pharmacokinetics"
+        ],
+        "Ferric Compounds": [
+          "blood",
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Ferritins": [
+          "blood"
+        ],
+        "Hemoglobins": [
+          "metabolism"
+        ],
+        "Iron": [
+          "blood",
+          "pharmacokinetics"
+        ],
+        "Iron Chelating Agents": [
+          "pharmacology"
+        ],
+        "Iron Radioisotopes": [
+          "pharmacokinetics"
+        ],
+        "Tetracycline": [
+          "blood",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17691588": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Ferric Compounds",
+        "Tetracycline",
+        "teferrol"
+      ],
+      "substance_index": [
+        {
+          "name": "Anti-Bacterial Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Ferric Compounds",
+          "registry": "0"
+        },
+        {
+          "name": "Tetracycline",
+          "registry": "F8VB5M810T"
+        },
+        {
+          "name": "teferrol",
+          "registry": "UM5219H89V"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "pharmacokinetics"
+        ],
+        "Ferric Compounds": [
+          "adverse effects",
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Tetracycline": [
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17691589": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Aluminum Hydroxide",
+        "Antacids",
+        "Ferric Compounds",
+        "Ferritins",
+        "Iron",
+        "Iron Radioisotopes",
+        "teferrol"
+      ],
+      "substance_index": [
+        {
+          "name": "Antacids",
+          "registry": "0"
+        },
+        {
+          "name": "Ferric Compounds",
+          "registry": "0"
+        },
+        {
+          "name": "Iron Radioisotopes",
+          "registry": "0"
+        },
+        {
+          "name": "Aluminum Hydroxide",
+          "registry": "5QB0T2IUN0"
+        },
+        {
+          "name": "Ferritins",
+          "registry": "9007-73-2"
+        },
+        {
+          "name": "Iron",
+          "registry": "E1UOL152H7"
+        },
+        {
+          "name": "teferrol",
+          "registry": "UM5219H89V"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Aluminum Hydroxide": [
+          "pharmacology"
+        ],
+        "Antacids": [
+          "pharmacology"
+        ],
+        "Ferric Compounds": [
+          "adverse effects",
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Ferritins": [
+          "blood"
+        ],
+        "Iron": [
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17723081": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Delayed-Action Preparations",
+        "Enzyme Inhibitors",
+        "Ferrous Compounds",
+        "Hematinics",
+        "Iron",
+        "Mycophenolic Acid",
+        "Niferex",
+        "Polysaccharides",
+        "ferrous sulfate"
+      ],
+      "substance_index": [
+        {
+          "name": "Delayed-Action Preparations",
+          "registry": "0"
+        },
+        {
+          "name": "Enzyme Inhibitors",
+          "registry": "0"
+        },
+        {
+          "name": "Ferrous Compounds",
+          "registry": "0"
+        },
+        {
+          "name": "Hematinics",
+          "registry": "0"
+        },
+        {
+          "name": "Polysaccharides",
+          "registry": "0"
+        },
+        {
+          "name": "ferrous sulfate",
+          "registry": "39R4TAN1VT"
+        },
+        {
+          "name": "Niferex",
+          "registry": "75534-60-0"
+        },
+        {
+          "name": "Iron",
+          "registry": "E1UOL152H7"
+        },
+        {
+          "name": "Mycophenolic Acid",
+          "registry": "HU9DX48N0T"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Enzyme Inhibitors": [
+          "pharmacokinetics"
+        ],
+        "Ferrous Compounds": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Hematinics": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Iron": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ],
+        "Mycophenolic Acid": [
+          "pharmacokinetics"
+        ],
+        "Polysaccharides": [
+          "administration & dosage",
+          "chemistry",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "19121573": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antitussive Agents",
+        "Butylamines",
+        "Capsaicin",
+        "Guaifenesin",
+        "Sensory System Agents",
+        "benzonatate"
+      ],
+      "substance_index": [
+        {
+          "name": "Antitussive Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Butylamines",
+          "registry": "0"
+        },
+        {
+          "name": "Sensory System Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Guaifenesin",
+          "registry": "495W7451VQ"
+        },
+        {
+          "name": "benzonatate",
+          "registry": "5P4DHS6ENR"
+        },
+        {
+          "name": "Capsaicin",
+          "registry": "S07O44R1ZM"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Antitussive Agents": [
+          "therapeutic use"
+        ],
+        "Butylamines": [
+          "therapeutic use"
+        ],
+        "Guaifenesin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "19538183": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetylcholine",
+        "Botulinum Toxins, Type A"
+      ],
+      "substance_index": [
+        {
+          "name": "Botulinum Toxins, Type A",
+          "registry": "EC 3.4.24.69"
+        },
+        {
+          "name": "Acetylcholine",
+          "registry": "N9YNS0M02X"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Acetylcholine": [
+          "pharmacology"
+        ],
+        "Botulinum Toxins, Type A": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "19624547": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antipruritics",
+        "Botulinum Toxins, Type A",
+        "Histamine"
+      ],
+      "substance_index": [
+        {
+          "name": "Antipruritics",
+          "registry": "0"
+        },
+        {
+          "name": "Histamine",
+          "registry": "820484N8I3"
+        },
+        {
+          "name": "Botulinum Toxins, Type A",
+          "registry": "EC 3.4.24.69"
+        }
+      ],
+      "linked_pmids": [
+        "20346021"
+      ],
+      "qualifiers": {
+        "Antipruritics": [
+          "administration & dosage"
+        ],
+        "Botulinum Toxins, Type A": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "1988776": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Arginine",
+        "Blood Glucose",
+        "Glucose",
+        "Growth Hormone",
+        "Insulin",
+        "N-Methylscopolamine",
+        "Parasympatholytics",
+        "Scopolamine Derivatives"
+      ],
+      "substance_index": [
+        {
+          "name": "Blood Glucose",
+          "registry": "0"
+        },
+        {
+          "name": "Insulin",
+          "registry": "0"
+        },
+        {
+          "name": "Parasympatholytics",
+          "registry": "0"
+        },
+        {
+          "name": "Scopolamine Derivatives",
+          "registry": "0"
+        },
+        {
+          "name": "Growth Hormone",
+          "registry": "9002-72-6"
+        },
+        {
+          "name": "Arginine",
+          "registry": "94ZLA3W45F"
+        },
+        {
+          "name": "Glucose",
+          "registry": "IY9XDZ35W2"
+        },
+        {
+          "name": "N-Methylscopolamine",
+          "registry": "VDR09VTQ8U"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Arginine": [
+          "pharmacology"
+        ],
+        "Blood Glucose": [
+          "analysis"
+        ],
+        "Glucose": [
+          "pharmacology"
+        ],
+        "Growth Hormone": [
+          "antagonists & inhibitors",
+          "metabolism"
+        ],
+        "Insulin": [
+          "blood",
+          "metabolism"
+        ],
+        "Parasympatholytics": [
+          "pharmacology"
+        ],
+        "Scopolamine Derivatives": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "20668444": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "2-Pyridinylmethylsulfinylbenzimidazoles",
+        "5-hydroxymethylomeprazole",
+        "Anticoagulants",
+        "Antitussive Agents",
+        "Aryl Hydrocarbon Hydroxylases",
+        "CYP2C19 protein, human",
+        "CYP2C9 protein, human",
+        "Cytochrome P-450 CYP2C19",
+        "Cytochrome P-450 CYP2C9",
+        "Glucosamine",
+        "Losartan",
+        "Noscapine",
+        "Omeprazole",
+        "Warfarin"
+      ],
+      "substance_index": [
+        {
+          "name": "2-Pyridinylmethylsulfinylbenzimidazoles",
+          "registry": "0"
+        },
+        {
+          "name": "Anticoagulants",
+          "registry": "0"
+        },
+        {
+          "name": "Antitussive Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Warfarin",
+          "registry": "5Q7ZVV76EI"
+        },
+        {
+          "name": "Noscapine",
+          "registry": "8V32U4AOQU"
+        },
+        {
+          "name": "5-hydroxymethylomeprazole",
+          "registry": "92340-57-3"
+        },
+        {
+          "name": "CYP2C9 protein, human",
+          "registry": "EC 1.14.13.-"
+        },
+        {
+          "name": "Cytochrome P-450 CYP2C9",
+          "registry": "EC 1.14.13.-"
+        },
+        {
+          "name": "Aryl Hydrocarbon Hydroxylases",
+          "registry": "EC 1.14.14.1"
+        },
+        {
+          "name": "CYP2C19 protein, human",
+          "registry": "EC 1.14.14.1"
+        },
+        {
+          "name": "Cytochrome P-450 CYP2C19",
+          "registry": "EC 1.14.14.1"
+        },
+        {
+          "name": "Losartan",
+          "registry": "JMS50MPO89"
+        },
+        {
+          "name": "Omeprazole",
+          "registry": "KG60484QX9"
+        },
+        {
+          "name": "Glucosamine",
+          "registry": "N08U5BOQ1K"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "2-Pyridinylmethylsulfinylbenzimidazoles": [
+          "pharmacokinetics"
+        ],
+        "Anticoagulants": [
+          "pharmacokinetics"
+        ],
+        "Antitussive Agents": [
+          "pharmacology"
+        ],
+        "Aryl Hydrocarbon Hydroxylases": [
+          "antagonists & inhibitors"
+        ],
+        "Glucosamine": [
+          "pharmacology"
+        ],
+        "Losartan": [
+          "pharmacokinetics"
+        ],
+        "Noscapine": [
+          "pharmacology"
+        ],
+        "Omeprazole": [
+          "pharmacokinetics"
+        ],
+        "Warfarin": [
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "25505582": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "substance_index": [],
+      "linked_pmids": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "28355112": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chlorambucil",
+        "Rituximab"
+      ],
+      "substance_index": [
+        {
+          "name": "Chlorambucil",
+          "registry": "18D0SL7309"
+        },
+        {
+          "name": "Rituximab",
+          "registry": "4F4X42SYQ6"
+        }
+      ],
+      "linked_pmids": [
+        "28679103"
+      ],
+      "qualifiers": {
+        "Chlorambucil": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Rituximab": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "2971498": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetylglucosaminidase",
+        "Glycopeptides",
+        "Netilmicin",
+        "Teicoplanin"
+      ],
+      "substance_index": [
+        {
+          "name": "Glycopeptides",
+          "registry": "0"
+        },
+        {
+          "name": "Netilmicin",
+          "registry": "4O5J85GJJB"
+        },
+        {
+          "name": "Teicoplanin",
+          "registry": "61036-62-2"
+        },
+        {
+          "name": "Acetylglucosaminidase",
+          "registry": "EC 3.2.1.52"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Acetylglucosaminidase": [
+          "urine"
+        ],
+        "Glycopeptides": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Netilmicin": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2972549": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cetirizine",
+        "Chlorpheniramine",
+        "Delayed-Action Preparations",
+        "Histamine",
+        "Hydroxyzine",
+        "dexchlorpheniramine"
+      ],
+      "substance_index": [
+        {
+          "name": "Delayed-Action Preparations",
+          "registry": "0"
+        },
+        {
+          "name": "Hydroxyzine",
+          "registry": "30S50YM8OG"
+        },
+        {
+          "name": "dexchlorpheniramine",
+          "registry": "3Q9Q0B929N"
+        },
+        {
+          "name": "Chlorpheniramine",
+          "registry": "3U6IO1965U"
+        },
+        {
+          "name": "Histamine",
+          "registry": "820484N8I3"
+        },
+        {
+          "name": "Cetirizine",
+          "registry": "YO7261ME24"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Chlorpheniramine": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Hydroxyzine": [
+          "administration & dosage",
+          "analogs & derivatives",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "30302786": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Azo Compounds",
+        "Cytochrome P-450 CYP3A Inhibitors",
+        "Itraconazole",
+        "Neuromuscular Agents",
+        "Pyrimidines",
+        "RNA, Messenger",
+        "Risdiplam",
+        "SMN2 protein, human",
+        "Survival of Motor Neuron 2 Protein"
+      ],
+      "substance_index": [
+        {
+          "name": "Azo Compounds",
+          "registry": "0"
+        },
+        {
+          "name": "Cytochrome P-450 CYP3A Inhibitors",
+          "registry": "0"
+        },
+        {
+          "name": "Neuromuscular Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Pyrimidines",
+          "registry": "0"
+        },
+        {
+          "name": "RNA, Messenger",
+          "registry": "0"
+        },
+        {
+          "name": "SMN2 protein, human",
+          "registry": "0"
+        },
+        {
+          "name": "Survival of Motor Neuron 2 Protein",
+          "registry": "0"
+        },
+        {
+          "name": "Itraconazole",
+          "registry": "304NUG5GF4"
+        },
+        {
+          "name": "Risdiplam",
+          "registry": "76RS4S2ET1"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Azo Compounds": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Cytochrome P-450 CYP3A Inhibitors": [
+          "pharmacokinetics"
+        ],
+        "Itraconazole": [
+          "pharmacokinetics"
+        ],
+        "Neuromuscular Agents": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Pyrimidines": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "RNA, Messenger": [
+          "genetics"
+        ],
+        "Survival of Motor Neuron 2 Protein": [
+          "genetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3333017": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Calcitonin",
+        "Calcium, Dietary",
+        "Stanozolol"
+      ],
+      "substance_index": [
+        {
+          "name": "Calcium, Dietary",
+          "registry": "0"
+        },
+        {
+          "name": "Stanozolol",
+          "registry": "4R1VB9P8V3"
+        },
+        {
+          "name": "Calcitonin",
+          "registry": "9007-12-9"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Calcitonin": [
+          "blood",
+          "metabolism"
+        ],
+        "Calcium, Dietary": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Stanozolol": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "34347881": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Azo Compounds",
+        "Cytochrome P-450 CYP3A Inhibitors",
+        "Midazolam",
+        "Neuromuscular Agents",
+        "Pyrimidines",
+        "Risdiplam"
+      ],
+      "substance_index": [
+        {
+          "name": "Azo Compounds",
+          "registry": "0"
+        },
+        {
+          "name": "Cytochrome P-450 CYP3A Inhibitors",
+          "registry": "0"
+        },
+        {
+          "name": "Neuromuscular Agents",
+          "registry": "0"
+        },
+        {
+          "name": "Pyrimidines",
+          "registry": "0"
+        },
+        {
+          "name": "Risdiplam",
+          "registry": "76RS4S2ET1"
+        },
+        {
+          "name": "Midazolam",
+          "registry": "R60L0SM5BC"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Azo Compounds": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Cytochrome P-450 CYP3A Inhibitors": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Midazolam": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Neuromuscular Agents": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Pyrimidines": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "35686900": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Hexachlorocyclohexane",
+        "Insecticides",
+        "Ivermectin",
+        "Permethrin"
+      ],
+      "substance_index": [
+        {
+          "name": "Insecticides",
+          "registry": "0"
+        },
+        {
+          "name": "Permethrin",
+          "registry": "509F88P9SZ"
+        },
+        {
+          "name": "Hexachlorocyclohexane",
+          "registry": "59NEE7PCAB"
+        },
+        {
+          "name": "Ivermectin",
+          "registry": "70288-86-7"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Hexachlorocyclohexane": [
+          "adverse effects"
+        ],
+        "Insecticides": [
+          "adverse effects"
+        ],
+        "Ivermectin": [
+          "adverse effects"
+        ],
+        "Permethrin": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4051157": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Creatine Kinase",
+        "Dantrolene",
+        "Myoglobin",
+        "Potassium",
+        "Succinylcholine"
+      ],
+      "substance_index": [
+        {
+          "name": "Myoglobin",
+          "registry": "0"
+        },
+        {
+          "name": "Creatine Kinase",
+          "registry": "EC 2.7.3.2"
+        },
+        {
+          "name": "Dantrolene",
+          "registry": "F64QU97QCR"
+        },
+        {
+          "name": "Succinylcholine",
+          "registry": "J2R869A8YF"
+        },
+        {
+          "name": "Potassium",
+          "registry": "RWP5GA015D"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Creatine Kinase": [
+          "blood"
+        ],
+        "Dantrolene": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Myoglobin": [
+          "analysis"
+        ],
+        "Potassium": [
+          "blood"
+        ],
+        "Succinylcholine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4073445": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": "fa6033769f815f1122eacea3f8fc2d663b155866876f5e7eb1504cffda5d8abf",
+      "substances": [
+        "Dantrolene",
+        "Halothane",
+        "Myoglobin",
+        "Succinylcholine"
+      ],
+      "substance_index": [
+        {
+          "name": "Myoglobin",
+          "registry": "0"
+        },
+        {
+          "name": "Dantrolene",
+          "registry": "F64QU97QCR"
+        },
+        {
+          "name": "Succinylcholine",
+          "registry": "J2R869A8YF"
+        },
+        {
+          "name": "Halothane",
+          "registry": "UQT9G45D1P"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Dantrolene": [
+          "pharmacology"
+        ],
+        "Halothane": [
+          "pharmacology"
+        ],
+        "Myoglobin": [
+          "blood"
+        ],
+        "Succinylcholine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "525647": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Canrenone",
+        "Neomycin",
+        "Spironolactone"
+      ],
+      "substance_index": [
+        {
+          "name": "Spironolactone",
+          "registry": "27O7W4T232"
+        },
+        {
+          "name": "Canrenone",
+          "registry": "78O20X9J0U"
+        },
+        {
+          "name": "Neomycin",
+          "registry": "I16QD7X297"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Canrenone": [
+          "blood",
+          "urine"
+        ],
+        "Neomycin": [
+          "pharmacology"
+        ],
+        "Spironolactone": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6153210": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antipyrine",
+        "Hexachlorocyclohexane"
+      ],
+      "substance_index": [
+        {
+          "name": "Hexachlorocyclohexane",
+          "registry": "59NEE7PCAB"
+        },
+        {
+          "name": "Antipyrine",
+          "registry": "T3CHA1B51H"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Antipyrine": [
+          "metabolism"
+        ],
+        "Hexachlorocyclohexane": [
+          "administration & dosage",
+          "adverse effects",
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6380447": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cocaine",
+        "Epinephrine",
+        "Norepinephrine",
+        "Piperazines",
+        "Placebos",
+        "Trazodone"
+      ],
+      "substance_index": [
+        {
+          "name": "Piperazines",
+          "registry": "0"
+        },
+        {
+          "name": "Placebos",
+          "registry": "0"
+        },
+        {
+          "name": "Cocaine",
+          "registry": "I5Y540LHVR"
+        },
+        {
+          "name": "Norepinephrine",
+          "registry": "X4W3ENH1CV"
+        },
+        {
+          "name": "Trazodone",
+          "registry": "YBK48BXK30"
+        },
+        {
+          "name": "Epinephrine",
+          "registry": "YKH834O4BH"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Cocaine": [
+          "administration & dosage",
+          "metabolism",
+          "pharmacology"
+        ],
+        "Epinephrine": [
+          "blood"
+        ],
+        "Norepinephrine": [
+          "blood"
+        ],
+        "Piperazines": [
+          "pharmacology"
+        ],
+        "Trazodone": [
+          "administration & dosage",
+          "pharmacology",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6468473": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "5-Aminolevulinate Synthetase",
+        "Cytochrome P-450 Enzyme System",
+        "Oxygenases",
+        "Porphyrins",
+        "Stanozolol"
+      ],
+      "substance_index": [
+        {
+          "name": "Porphyrins",
+          "registry": "0"
+        },
+        {
+          "name": "Stanozolol",
+          "registry": "4R1VB9P8V3"
+        },
+        {
+          "name": "Cytochrome P-450 Enzyme System",
+          "registry": "9035-51-2"
+        },
+        {
+          "name": "Oxygenases",
+          "registry": "EC 1.13.-"
+        },
+        {
+          "name": "5-Aminolevulinate Synthetase",
+          "registry": "EC 2.3.1.37"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "5-Aminolevulinate Synthetase": [
+          "analysis"
+        ],
+        "Cytochrome P-450 Enzyme System": [
+          "analysis"
+        ],
+        "Oxygenases": [
+          "analysis"
+        ],
+        "Porphyrins": [
+          "biosynthesis"
+        ],
+        "Stanozolol": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6851414": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dyphylline",
+        "Probenecid",
+        "Theophylline"
+      ],
+      "substance_index": [
+        {
+          "name": "Dyphylline",
+          "registry": "263T0E9RR9"
+        },
+        {
+          "name": "Theophylline",
+          "registry": "C137DTR5RG"
+        },
+        {
+          "name": "Probenecid",
+          "registry": "PO572Z7917"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Dyphylline": [
+          "adverse effects",
+          "metabolism"
+        ],
+        "Probenecid": [
+          "pharmacology"
+        ],
+        "Theophylline": [
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7352851": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Chlorpromazine",
+        "Trihexyphenidyl"
+      ],
+      "substance_index": [
+        {
+          "name": "Trihexyphenidyl",
+          "registry": "6RC5V8B7PO"
+        },
+        {
+          "name": "Chlorpromazine",
+          "registry": "U42B7VYA4P"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Chlorpromazine": [
+          "blood",
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7880791": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fusidic Acid",
+        "Oxytetracycline"
+      ],
+      "substance_index": [
+        {
+          "name": "Fusidic Acid",
+          "registry": "59XE10C19C"
+        },
+        {
+          "name": "Oxytetracycline",
+          "registry": "X20I9EN955"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Fusidic Acid": [
+          "therapeutic use"
+        ],
+        "Oxytetracycline": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8932545": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dantrolene",
+        "Dopamine Antagonists",
+        "Metoclopramide",
+        "Muscle Relaxants, Central"
+      ],
+      "substance_index": [
+        {
+          "name": "Dopamine Antagonists",
+          "registry": "0"
+        },
+        {
+          "name": "Muscle Relaxants, Central",
+          "registry": "0"
+        },
+        {
+          "name": "Dantrolene",
+          "registry": "F64QU97QCR"
+        },
+        {
+          "name": "Metoclopramide",
+          "registry": "L4YEB44I46"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Dantrolene": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ],
+        "Dopamine Antagonists": [
+          "pharmacology"
+        ],
+        "Metoclopramide": [
+          "pharmacology"
+        ],
+        "Muscle Relaxants, Central": [
+          "pharmacokinetics",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "950089": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Digoxin",
+        "Neomycin",
+        "Xylose"
+      ],
+      "substance_index": [
+        {
+          "name": "Digoxin",
+          "registry": "73K4184T59"
+        },
+        {
+          "name": "Xylose",
+          "registry": "A1TA934AKO"
+        },
+        {
+          "name": "Neomycin",
+          "registry": "I16QD7X297"
+        }
+      ],
+      "linked_pmids": [],
+      "qualifiers": {
+        "Digoxin": [
+          "antagonists & inhibitors",
+          "blood",
+          "urine"
+        ],
+        "Neomycin": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Xylose": [
+          "antagonists & inhibitors",
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    }
+  }
+}
