@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check whether a publisher actually returned a paper](docs/atc3.md#u67). One PDF request returned a successful HTTP response containing only the abstract page. The importer leaves it out of full-text evidence.
+
 Query `chlorambucil` with `obinutuzumab` to [compare the published median with longer registry follow-up](docs/atc3.md#u66b). The two first-stage CLL11 comparisons share 118 controls. Keep their denominators separate.
 
 [Screen grouped search terms against MEDLINE](docs/atc3.md#u65). Of 164 unique records, 81 already had captures. The other 83 were checked for indexing and publication links without assigning clinical credit.

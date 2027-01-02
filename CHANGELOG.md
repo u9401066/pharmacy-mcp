@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Replay 41 public retrieval records for ten papers](docs/atc3.md#u67) with separate transport, format and bibliographic checks. Keep conflicting journal identifiers and years visible.
+
 - [Track shared controls and follow-up in CLL11 and COMPLEMENT 1](docs/atc3.md#u66b) in evidence 2027.1.2.30. Add two pairs and three comparisons from two publications. Keep article estimates and registry versions separate.
 
 - [Replay multi-term search pages](docs/atc3.md#u65) and require complete reviewed term groups. Preserve all 14 reading decisions, including cross-arm pairs, assay standards and missing abstracts.

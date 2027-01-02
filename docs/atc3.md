@@ -6075,3 +6075,19 @@ PYTHONPATH=src uv run python scripts/atc3_shared_controls.py "$c/review" "$d/u66
 [其他查核](architecture/atc3/u66-access.json)分開記載無命中、HTTP 拒絕、限流和只有書目等狀態。2519061 刊於增刊，未見相符 DOI。27079589 原文依初始嚴重程度調整治療，55 人的成功比例不能套用到合用子集。9360530 尚未核實第二方案是否逐人接受激發。24499312 缺鹽型。均不新增直接夥伴。
 
 [圖譜差異](architecture/audits/ddi-20270102-u66b.json)新增兩對、兩篇，累計 1,492 對、1,438 篇。[固定分母](architecture/atc3/progress-114-u66b.json)至少一位為 344/459，至少三位 320/459，另有 10/10 高風險補充名稱達三位。產品欄位吻合且有三位夥伴的仍為 204 席。[閱讀差異](architecture/atc3/reading-changes-u66b.json)納入 u65 九組收件，累計 4,120 組、76,966 筆、46,817 個 PMID，229 個版本差異，1,816 項既有閱讀方向未變。
+
+## u67
+
+2027 年 1 月 2 日在[八頁舊收件](architecture/atc3/u67-archive.json)選十篇回查。39 次新嘗試，加兩份 u58 已核雜湊的回應，見[逐筆網址、狀態及版本](architecture/atc3/u67-public.json)。[可重播結果](architecture/atc3/u67-findings.json)以 PMID 分組。六篇書目吻合，兩篇待複核，另兩篇沒有取得唯一相符的 Crossref 紀錄。
+
+- [378580](https://doi.org/10.1159/000119837) 的 PubMed ISSN 為 [0302-2803](https://portal.issn.org/resource/ISSN/0302-2803)，Crossref 則列 [1016-2291](https://portal.issn.org/resource/ISSN/1016-2291) 及 [1423-0305](https://portal.issn.org/resource/ISSN/1423-0305)。ISSN Portal 分列 Child's Brain 和 Pediatric Neurosurgery。需原刊確認實際用藥與分析分母，不能從藥物類別指定 phenytoin。
+- [1843801](https://doi.org/10.1192/bjp.159.5.709) 的 PDF 連結回到摘要頁，雖回傳 HTTP 200，仍分類為 `not_pdf`。需原始分組結果與治療前嚴重程度。
+- [30182671](https://pubmed.ncbi.nlm.nih.gov/30182671/) 的題名、第一作者、ISSN、卷及起頁符合[候選 DOI](https://doi.org/10.5005/ijcdas-58-2-103)。OpenAIRE 同列兩個識別碼，但 PubMed 為 2016 年，Crossref 紙本、線上均列 2022 年。該次 Crossref 結果有九筆第 58 卷，皆列 2022 年。保留年份差異，待查 103–105 頁原刊與製劑。23972320、17165277 也缺足以確立鹽型的原始資料。
+- 19242403 需 trazodone 製劑資訊，7974947 仍缺單方對照。20668444 沿用兩份書目，須取原表才能判讀其他探針。29798120 的 Crossref 回傳 404，先核 cetirizine 與 levocetirizine 的題名及方法差異。4670729 請依原卷頁核共同給藥，不採近似題名。
+
+41 筆中有 19 筆書目、4 筆目錄、2 個待讀網頁、1 個 PDF 連結實為其他格式、11 個 HTTP 錯誤、4 次未取得 HTTP 回應。未取得可核讀 PDF。檔頭與結尾相符時也僅列待查，仍須核實內文。以本機保留的收件重播，原檔或頁面雜湊異動即停。
+
+```bash
+d=docs/architecture/atc3
+PYTHONPATH=src uv run python scripts/atc3_public_retrieval.py .cache/atc3 "$d/u67-preflight.json" "$d/u67-public.json" | diff - "$d/u67-findings.json"
+```

@@ -1,0 +1,355 @@
+{
+  "observed": "2027-01-02",
+  "articles": {
+    "378580": {
+      "u67-dan.raw": {
+        "request": "https://doi.org/10.1159/000119837",
+        "resolved": "https://karger.com/article/doi/10.1159/000119837",
+        "http": 403,
+        "size": 5870,
+        "sha256": "d007bf04980a288d51bc0faf6de325bc316906ce17d16cea9d0ffe29b4c9e122",
+        "kind": "page"
+      },
+      "u67-dancr.raw": {
+        "request": "https://api.crossref.org/works/10.1159/000119837",
+        "resolved": "https://api.crossref.org/works/10.1159/000119837",
+        "http": 200,
+        "size": 3091,
+        "sha256": "9429f77238abeffa4173c64dc17cefc9c61e456f9f0df76b8b36c02207b91f0a",
+        "kind": "crossref"
+      },
+      "u67-danoa.raw": {
+        "request": "https://api.openaire.eu/search/publications?doi=10.1159%2F000119837&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.1159%2F000119837&format=json",
+        "http": 200,
+        "size": 20036,
+        "sha256": "89c3a32138004e64e91645bc389846a85b21188b87fc60ff0366d52cd80c6841",
+        "kind": "openaire"
+      },
+      "u67-danpdf.raw": {
+        "request": "https://www.karger.com/Article/Pdf/119837",
+        "resolved": "https://www.karger.com/Article/Pdf/119837",
+        "http": 403,
+        "size": 93,
+        "sha256": "0d3e98ca727fc1201b436170af5a63f23348aaf146a3ac6234f6c4da283e8b34",
+        "kind": "pdf"
+      },
+      "u67c-old.raw": {
+        "request": "https://portal.issn.org/resource/ISSN/0302-2803?format=json",
+        "resolved": "https://portal.issn.org/resource/ISSN/0302-2803?format=json",
+        "kind": "catalogue",
+        "sha256": "82a0aac34df102298f9833c83662f2937ea8c928853edef134125d5303a65848",
+        "http": 200,
+        "size": 42771
+      },
+      "u67c-new.raw": {
+        "request": "https://portal.issn.org/resource/ISSN/1016-2291?format=json",
+        "resolved": "https://portal.issn.org/resource/ISSN/1016-2291?format=json",
+        "kind": "catalogue",
+        "sha256": "3f2ed3f6a0e1af4796543ed36ce15a394e216697f7c8d04cb936c127e70bfda6",
+        "http": 200,
+        "size": 43341
+      },
+      "u67c-electronic.raw": {
+        "request": "https://portal.issn.org/resource/ISSN/1423-0305?format=json",
+        "resolved": "https://portal.issn.org/resource/ISSN/1423-0305?format=json",
+        "kind": "catalogue",
+        "sha256": "005a162c10e5af35115f2c18900831726b133379a301a0f5f156d49e44464401",
+        "http": 200,
+        "size": 66573
+      }
+    },
+    "1843801": {
+      "u67-bro.raw": {
+        "request": "https://doi.org/10.1192/bjp.159.5.709",
+        "resolved": "https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/abs/treatment-of-neuroleptic-malignant-syndrome-are-dantrolene-and-bromocriptine-useful-adjuncts-to-supportive-care/C916C540B087A7EDF8AD93AA59DBC5C1",
+        "http": 200,
+        "size": 1001245,
+        "sha256": "538661a99adadc97d76ca64195ac1b92ac9ab52701d6092713971e7dc745d55b",
+        "kind": "page"
+      },
+      "u67-brocr.raw": {
+        "request": "https://api.crossref.org/works/10.1192/bjp.159.5.709",
+        "resolved": "https://api.crossref.org/works/10.1192/bjp.159.5.709",
+        "http": 200,
+        "size": 3771,
+        "sha256": "da7812d11133a824afc702fd6b5a3c65c0e78618531b19943631b4a7df4e4e20",
+        "kind": "crossref"
+      },
+      "u67-brooa.raw": {
+        "request": "https://api.openaire.eu/search/publications?doi=10.1192%2Fbjp.159.5.709&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.1192%2Fbjp.159.5.709&format=json",
+        "http": 200,
+        "size": 21846,
+        "sha256": "735a32e9500830028c36dee727bce1e703425b1006c6e367302d1a869739cb66",
+        "kind": "openaire"
+      },
+      "u67-bropdf.raw": {
+        "request": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C916C540B087A7EDF8AD93AA59DBC5C1/S0007125000031123a.pdf/div-class-title-the-treatment-of-neuroleptic-malignant-syndrome-are-dantrolene-and-bromocriptine-useful-adjuncts-to-supportive-care-div.pdf",
+        "resolved": "https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/abs/treatment-of-neuroleptic-malignant-syndrome-are-dantrolene-and-bromocriptine-useful-adjuncts-to-supportive-care/C916C540B087A7EDF8AD93AA59DBC5C1",
+        "http": 200,
+        "size": 1001245,
+        "sha256": "f6af3a17dccaa385d8202220b430cdf4f12f4f1814697832c2fef6d5484568e2",
+        "kind": "pdf"
+      }
+    },
+    "23972320": {
+      "u67-23972320doi.raw": {
+        "request": "https://doi.org/10.3109/00016489.2013.824113",
+        "resolved": "https://www.tandfonline.com/doi/full/10.3109/00016489.2013.824113",
+        "http": 403,
+        "size": 5935,
+        "sha256": "d7d168dfe9a08b92e42424f5c18772c7716903f29f673c1453396c07c2783553",
+        "kind": "page"
+      },
+      "u67-23972320cr.raw": {
+        "request": "https://api.crossref.org/works/10.3109/00016489.2013.824113",
+        "resolved": "https://api.crossref.org/works/10.3109/00016489.2013.824113",
+        "http": 200,
+        "size": 5952,
+        "sha256": "bf6ab673fe2463e386419efe2409d6732678a1664bef055f0ed6075e64c93948",
+        "kind": "crossref"
+      },
+      "u67-23972320oa.raw": {
+        "request": "https://api.openaire.eu/search/publications?doi=10.3109%2F00016489.2013.824113&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.3109%2F00016489.2013.824113&format=json",
+        "http": 200,
+        "size": 28736,
+        "sha256": "a1cb07df6954187ba9904a693b98c9b924534fd34d3cee5e6dd7620838e781fd",
+        "kind": "openaire"
+      },
+      "u67b-23972320uni.raw": {
+        "request": "https://avesis.ogu.edu.tr/publication/details/1d2e5a18-be71-4b37-a053-0429fb910575/oai",
+        "resolved": "https://avesis.ogu.edu.tr/publication/details/1d2e5a18-be71-4b37-a053-0429fb910575/oai",
+        "http": 503,
+        "size": 91,
+        "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+        "kind": "page"
+      },
+      "u67b-23972320pdf.raw": {
+        "request": "https://www.tandfonline.com/doi/pdf/10.3109/00016489.2013.824113",
+        "resolved": "https://www.tandfonline.com/doi/pdf/10.3109/00016489.2013.824113",
+        "http": 403,
+        "size": 5931,
+        "sha256": "9f17a8f86ca6092381413eaf4bd291811fa2efc0007a427cb151ffb6c1e12b6a",
+        "kind": "pdf"
+      }
+    },
+    "17165277": {
+      "u67-17165277doi.raw": {
+        "request": "https://doi.org/10.1016/S1081-1206(10)61098-8",
+        "resolved": "https://linkinghub.elsevier.com/retrieve/pii/S1081120610610988",
+        "http": 0,
+        "size": 0,
+        "sha256": null,
+        "kind": "page"
+      },
+      "u67-17165277cr.raw": {
+        "request": "https://api.crossref.org/works/10.1016/S1081-1206(10)61098-8",
+        "resolved": "https://api.crossref.org/works/10.1016/S1081-1206(10)61098-8",
+        "http": 200,
+        "size": 13689,
+        "sha256": "ba03ef4fa0cb830b2cb3c9e004983a0e7fc75a75d92232f874e5935488d8d346",
+        "kind": "crossref"
+      },
+      "u67-17165277oa.raw": {
+        "request": "https://api.openaire.eu/search/publications?doi=10.1016%2FS1081-1206%2810%2961098-8&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.1016%2FS1081-1206%2810%2961098-8&format=json",
+        "http": 200,
+        "size": 23510,
+        "sha256": "895ff0522756997287a50b305de12e6a75a4fe463ccb3679ea243e8c3c35da8a",
+        "kind": "openaire"
+      }
+    },
+    "30182671": {
+      "u67-30182671cr.raw": {
+        "request": "https://api.crossref.org/works?query.title=Comparison+of+Effect+of+Levocetirizine+or+Montelukast+Alone+and+in+Combination+on+Symptoms+of+Allergic+Rhinitis.&query.author=Andhale&rows=5",
+        "resolved": "https://api.crossref.org/works?query.title=Comparison+of+Effect+of+Levocetirizine+or+Montelukast+Alone+and+in+Combination+on+Symptoms+of+Allergic+Rhinitis.&query.author=Andhale&rows=5",
+        "http": 200,
+        "size": 16791,
+        "sha256": "29c6050e53bed7530a412ef104e4f993c324964ea6050c15df568d72dde39722",
+        "kind": "crossref"
+      },
+      "u67-30182671oa.raw": {
+        "request": "https://api.openaire.eu/search/publications?title=Comparison+of+Effect+of+Levocetirizine+or+Montelukast+Alone+and+in+Combination+on+Symptoms+of+Allergic+Rhinitis.&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?title=Comparison+of+Effect+of+Levocetirizine+or+Montelukast+Alone+and+in+Combination+on+Symptoms+of+Allergic+Rhinitis.&format=json",
+        "http": 200,
+        "size": 16831,
+        "sha256": "906c33109c588457ce299462f0c247c5c94dabd3794d0d7b2c8212813cb88b6f",
+        "kind": "openaire"
+      },
+      "u67b-30182671pdf.raw": {
+        "request": "https://www.ijcdas.com/doi/pdf/10.5005/ijcdas-58-2-103",
+        "resolved": "https://www.ijcdas.com/doi/pdf/10.5005/ijcdas-58-2-103",
+        "http": 0,
+        "size": 0,
+        "sha256": null,
+        "kind": "pdf"
+      },
+      "u67b-30182671page.raw": {
+        "request": "https://www.ijcdas.com/doi/10.5005/ijcdas-58-2-103",
+        "resolved": "https://www.ijcdas.com/doi/10.5005/ijcdas-58-2-103",
+        "http": 0,
+        "size": 0,
+        "sha256": null,
+        "kind": "page"
+      },
+      "u67c-india.raw": {
+        "request": "https://api.crossref.org/journals/0377-9343/works?query.bibliographic=58%20103%20Andhale&rows=12&select=DOI,title,page,volume,issue,published-print",
+        "resolved": "https://api.crossref.org/journals/0377-9343/works?query.bibliographic=58%20103%20Andhale&rows=12&select=DOI,title,page,volume,issue,published-print",
+        "kind": "catalogue",
+        "sha256": "f78e1e7d65ec989168806f74107b2d62bcf807fc0c512f2ff4f9db7f77cb0e28",
+        "http": 200,
+        "size": 2239
+      }
+    },
+    "19242403": {
+      "u67-19242403doi.raw": {
+        "request": "https://doi.org/10.1038/clpt.2008.293",
+        "resolved": "http://doi.wiley.com/10.1038/clpt.2008.293",
+        "http": 403,
+        "size": 5759,
+        "sha256": "8b9f9f22f489f9148868ff0deb9761bd22986f767da8918fa6ee9c9c3c7633e9",
+        "kind": "page"
+      },
+      "u67-19242403cr.raw": {
+        "request": "https://api.crossref.org/works/10.1038/clpt.2008.293",
+        "resolved": "https://api.crossref.org/works/10.1038/clpt.2008.293",
+        "http": 200,
+        "size": 7823,
+        "sha256": "0dc45af0470d50753fe67c060a2bdde8cb85723f16880bd9ade8b6793673b896",
+        "kind": "crossref"
+      },
+      "u67-19242403oa.raw": {
+        "request": "https://api.openaire.eu/search/publications?doi=10.1038%2Fclpt.2008.293&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.1038%2Fclpt.2008.293&format=json",
+        "http": 200,
+        "size": 21800,
+        "sha256": "4cc0e0aeb60c0dfcbb4d67a9e4b4132e3ca6f350e1cd2b00736a57942ca304fc",
+        "kind": "openaire"
+      },
+      "u67b-19242403pub.raw": {
+        "request": "https://ascpt.onlinelibrary.wiley.com/doi/10.1038/clpt.2008.293",
+        "resolved": "https://ascpt.onlinelibrary.wiley.com/doi/10.1038/clpt.2008.293",
+        "http": 403,
+        "size": 5914,
+        "sha256": "53bc0b7e389701847b1b1fdeee8cfa270c598b24755f43a7a0f37ec3c3672efa",
+        "kind": "page"
+      }
+    },
+    "29798120": {
+      "u67-29798120doi.raw": {
+        "request": "https://doi.org/10.13201/j.issn.1001-1781.2017.21.007",
+        "resolved": "https://www.chndoi.org/Resolution/Handler?doi=10.13201/j.issn.1001-1781.2017.21.007",
+        "http": 200,
+        "size": 1746,
+        "sha256": "88090c13217e0eb4cb42276a990e1d6106c791ba8a0fdf324431cd9a5be5bf6c",
+        "kind": "page"
+      },
+      "u67-29798120cr.raw": {
+        "request": "https://api.crossref.org/works/10.13201/j.issn.1001-1781.2017.21.007",
+        "resolved": "https://api.crossref.org/works/10.13201/j.issn.1001-1781.2017.21.007",
+        "http": 404,
+        "size": 19,
+        "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+        "kind": "crossref"
+      },
+      "u67-29798120oa.raw": {
+        "request": "https://api.openaire.eu/search/publications?doi=10.13201%2Fj.issn.1001-1781.2017.21.007&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.13201%2Fj.issn.1001-1781.2017.21.007&format=json",
+        "http": 200,
+        "size": 458,
+        "sha256": "487f4fad0538bf59a3057b7880dc68ca3392d0c547f8f49210b8115a52ed3da4",
+        "kind": "openaire"
+      },
+      "u67b-29798120cn.raw": {
+        "request": "https://link.cnki.net/doi/10.13201/j.issn.1001-1781.2017.21.007",
+        "resolved": "https://link.cnki.net/doi/10.13201/j.issn.1001-1781.2017.21.007",
+        "http": 418,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "page"
+      }
+    },
+    "4670729": {
+      "u67-4670729cr.raw": {
+        "request": "https://api.crossref.org/works?query.title=The+influence+of+some+drugs+on+platelet+aggregation+and+adhesion.&query.author=Bielawiec&rows=5",
+        "resolved": "https://api.crossref.org/works?query.title=The+influence+of+some+drugs+on+platelet+aggregation+and+adhesion.&query.author=Bielawiec&rows=5",
+        "http": 200,
+        "size": 20715,
+        "sha256": "fdb0f44f9f8158478d27111ff5c806a5864028bb1ae476eec110e0643d0d6483",
+        "kind": "crossref"
+      },
+      "u67-4670729oa.raw": {
+        "request": "https://api.openaire.eu/search/publications?title=The+influence+of+some+drugs+on+platelet+aggregation+and+adhesion.&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?title=The+influence+of+some+drugs+on+platelet+aggregation+and+adhesion.&format=json",
+        "http": 200,
+        "size": 14317,
+        "sha256": "b35460e79c8fa0de25b594bccbd80c00a3a516a05186ac3ba2331d8943ed3c11",
+        "kind": "openaire"
+      }
+    },
+    "7974947": {
+      "u67-7974947doi.raw": {
+        "request": "https://doi.org/10.1016/s0090-4295(94)80216-5",
+        "resolved": "https://linkinghub.elsevier.com/retrieve/pii/S0090429594802165",
+        "http": 0,
+        "size": 0,
+        "sha256": null,
+        "kind": "page"
+      },
+      "u67-7974947cr.raw": {
+        "request": "https://api.crossref.org/works/10.1016/s0090-4295(94)80216-5",
+        "resolved": "https://api.crossref.org/works/10.1016/s0090-4295(94)80216-5",
+        "http": 200,
+        "size": 7178,
+        "sha256": "ede7ada097f639db6ace5c9b9503ec08a4ddc1858d4c37a65d9286fa502d9af9",
+        "kind": "crossref"
+      },
+      "u67-7974947oa.raw": {
+        "request": "https://api.openaire.eu/search/publications?doi=10.1016%2Fs0090-4295%2894%2980216-5&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.1016%2Fs0090-4295%2894%2980216-5&format=json",
+        "http": 200,
+        "size": 26475,
+        "sha256": "68bd6f037841eaaa4b99573b071aa6bbb1ba130e901286fede4fc09c57354562",
+        "kind": "openaire"
+      },
+      "u67b-7974947uni.raw": {
+        "request": "https://hdl.handle.net/20.500.11768/2179",
+        "resolved": "https://iris.unisr.it/handle/20.500.11768/2179",
+        "http": 403,
+        "size": 5893,
+        "sha256": "66cf9718667e13ba7ffa3e48759ce1eb680c2fc342a89457d5e304e6790cfbdc",
+        "kind": "page"
+      }
+    },
+    "20668444": {
+      "u67-20668444doi.raw": {
+        "request": "https://doi.org/10.1038/clpt.2010.107",
+        "resolved": "http://doi.wiley.com/10.1038/clpt.2010.107",
+        "http": 403,
+        "size": 5753,
+        "sha256": "97e7b64506da956f99ff558c5c323167904a6469b0185edc596fe62c22582747",
+        "kind": "page"
+      },
+      "u58-cross.raw": {
+        "kind": "crossref",
+        "sha256": "b4688a005897db5cf9e749a821fc822acd5f932732ee4299ca49cfef81c962f8",
+        "request": "https://api.crossref.org/works/10.1038/clpt.2010.107",
+        "resolved": "https://api.crossref.org/works/10.1038/clpt.2010.107",
+        "size": 5125,
+        "http": 200,
+        "reused": "u58-access.json"
+      },
+      "u58-nosref.raw": {
+        "kind": "openaire",
+        "sha256": "560bf12227d1c77643c91dcb728d5cc25559b1a2708092db21ced385ae8421f1",
+        "request": "https://api.openaire.eu/search/publications?doi=10.1038%2Fclpt.2010.107&format=json",
+        "resolved": "https://api.openaire.eu/search/publications?doi=10.1038%2Fclpt.2010.107&format=json",
+        "size": 24474,
+        "http": 200,
+        "reused": "u58-access.json"
+      }
+    }
+  }
+}
