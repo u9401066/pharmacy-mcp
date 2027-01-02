@@ -155,7 +155,12 @@ def rank(empty, reports, groups, products):
 
 def recover(patch, sweep, status, focus, variants, gaps, cache, extra=()):
     frozen = read(gaps)
-    if G["report"](patch, sweep, status, focus, variants) != frozen:
+    if (
+        G["report"](
+            patch, sweep, status, focus, variants, with_workload="workload" in frozen
+        )
+        != frozen
+    ):
         raise ValueError("Changed gap table")
     _, evidence, _ = M["verified_cohort"](patch)
     query, scan = read(sweep), read(status)

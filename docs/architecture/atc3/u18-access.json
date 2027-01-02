@@ -1,0 +1,92 @@
+{
+  "scope": "source_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "b850fb0164faa5fb538671b4475182cc5465e4cd3f4a2d8c041ce20694c251a4",
+  "records": {
+    "6367750": {
+      "pages": [
+        "t13-dpen"
+      ],
+      "abstract_sha256": "b1dc3ef19394664d660c87d3cec33414fa477f283bb66224206b2dab7ee1bc7a",
+      "basis": "兩年雙盲，D-penicillamine 與 hydroxychloroquine 各單方及合用。作者報告合用未及 D-penicillamine 單方，後者效果隨時間下降。",
+      "next_step": "核對人數、分派、各期效應值與交互項。M01C-1 代表碼缺藥證定位，另核 hydroxychloroquine 鹽型。",
+      "capture": {
+        "file": "u18-full-6367750.json",
+        "sha256": "5275ab3d9469f0ba03236ed7fb8d56b04270448d66cc9d170d37b5493fe49bd3",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "18308741": {
+      "pages": [
+        "u02-terli"
+      ],
+      "abstract_sha256": "bdb1ff5a0f6b0a321f6cf81d28ad4acf831c7902a4b90856f2390fbcf0a94d05",
+      "basis": "DOBUPRESS 三組 20、19、20 人。Terlipressin 後滴定 dobutamine，四小時 SvO2 為 59% 與 69%（P=0.028）。各組另有 norepinephrine 背景。",
+      "next_step": "核實組序、製劑、滴定目標與背景劑量。無 dobutamine 獨立單方，不推論協同或死亡率。",
+      "capture": {
+        "file": "u18-full-18308741.json",
+        "sha256": "ff01cd550d3573c6bb73089aa6b43f6544580e7bd16ef39280170c792b043624",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "42107132": {
+      "pages": [
+        "u02-terli"
+      ],
+      "abstract_sha256": "88b4e922de1a3c5c54abfcf0b9527c342597389b8606a6be53d30e6520ef0d24",
+      "basis": "104 人兩藥均用，分組比較加入 terlipressin 時的 norepinephrine 劑量門檻，28 天死亡率差異未達顯著。",
+      "next_step": "核對時點、存活及停藥天數定義。缺單方對照。"
+    },
+    "16148457": {
+      "pages": [
+        "u02-terli"
+      ],
+      "abstract_sha256": "bea2b3f9f65e5d0e26cb607cd2aa4b7813c75955b00a8e0e00cf9e4ed3422efc",
+      "basis": "20 人開放隨機，兩藥分組。",
+      "next_step": "核實救援藥物時序，不把平行比較當成合用。"
+    },
+    "17535045": {
+      "pages": [
+        "t65x-prov"
+      ],
+      "abstract_sha256": "5fab3000db0ea7af7bbb77e1e4191ad15320a04b7eb2827737ec281affc45931",
+      "basis": "明列 emedastine difumarate，與 ketotifen 分期交叉，花粉為激發條件。",
+      "next_step": "未證明同時給藥，另查具合用對照的試驗。"
+    },
+    "18027874": {
+      "pages": [
+        "u02-terli"
+      ],
+      "abstract_sha256": "81af466e6498ffdc8e16258259672d3e0e3f055d4f37ff6e50b5f5a6b743a825",
+      "basis": "23 人，15 人隨機 terlipressin 或安慰劑，八人另給 terlipressin。鋰清除率為腎功能指標。",
+      "next_step": "查鋰測試流程及實際暴露，不把指標當獨立合用處方。"
+    },
+    "28625256": {
+      "pages": [
+        "u02-terli"
+      ],
+      "abstract_sha256": "9c95262eae16a1803d702329553319836737711409e96b12196e31deeea0e10f",
+      "basis": "ARDS 伴敗血性休克，分派 norepinephrine 或 terlipressin。",
+      "next_step": "核對後續是否實際重疊、救援條件與對照。"
+    },
+    "29971593": {
+      "pages": [
+        "u02-terli"
+      ],
+      "abstract_sha256": "ac0c11dccd18d8a80eee615b8af9508537d2116837cf5f66d27059eaf33b9c9e",
+      "basis": "617 人分派兩種升壓劑之一，後續才允許開放給藥。",
+      "next_step": "核對救援分層與時間，不能以全體分派人數計算合用效果。"
+    },
+    "3517643": {
+      "pages": [
+        "t15-pen"
+      ],
+      "abstract_sha256": "b36c70a94b4c128d3ad979cb60440390b63ce313ed048f3184eabd190b41369f",
+      "basis": "162 名兒童，兩藥單方及安慰劑三組，均允許一種 NSAID。",
+      "next_step": "未見兩藥合用組，不能與 6367750 合併或把 NSAID 類別當已知藥物。"
+    }
+  }
+}

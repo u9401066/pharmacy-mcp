@@ -77,7 +77,48 @@ def plan(evidence, seats, sweep, variants, blocked):
     return dict(sorted(records.items(), key=lambda kv: (kv[1]["needed"], kv[0])))
 
 
-def report(patch, sweep, status, focus, variants):
+def workload(records, target):
+    """Count independent slot deficits. Shared studies are reading tasks, not credits."""
+    costs = {}
+    by_pmid = defaultdict(dict)
+    for name, row in records.items():
+        need = row["needed"]
+        if need not in (1, 2, 3) or not row["seats"]:
+            raise ValueError("Invalid slot deficit")
+        for seat in row["seats"]:
+            if seat in costs:
+                raise ValueError("Duplicate seat")
+            costs[seat] = need
+        if need != 3:
+            continue
+        for term, ids in row["literal"].items():
+            for pid in ids:
+                by_pmid[pid].setdefault(name, set()).add(term)
+    if not 0 <= target <= len(costs):
+        raise ValueError("Impossible workload")
+    ordered = sorted(costs.values())[:target]
+    grouped = {
+        pid: {name: sorted(terms) for name, terms in sorted(hits.items())}
+        for pid, hits in sorted(by_pmid.items())
+    }
+    return {
+        "slots_needed": target,
+        "slots_by_deficit": dict(sorted(Counter(map(str, costs.values())).items())),
+        "minimum_slot_partner_additions": sum(ordered),
+        "minimum_zero_slots": ordered.count(3),
+        "zero_slots_literal_mentions": sum(
+            len(v) for names in grouped.values() for v in names.values()
+        ),
+        "zero_slots_distinct_pmids": len(grouped),
+        "zero_slots_multiple_partners": {
+            pid: hits
+            for pid, hits in grouped.items()
+            if any(len(v) > 1 for v in hits.values())
+        },
+    }
+
+
+def report(patch, sweep, status, focus, variants, *, with_workload=False):
     base = M["read"](D / "progress-114.json")
     frozen, q, s, f, v = map(M["read"], (patch, sweep, status, focus, variants))
     if (
@@ -138,6 +179,11 @@ def report(patch, sweep, status, focus, variants):
         "including_unverified_names": gap(
             records, max(0, target - total + short), True
         ),
+        **(
+            {"workload": workload(records, max(0, target - total + short))}
+            if with_workload
+            else {}
+        ),
         "records": records,
     }
 
@@ -146,4 +192,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for k in ("patch", "sweep", "status", "focus", "variants"):
         parser.add_argument(k, type=Path)
+    parser.add_argument(
+        "--with-workload",
+        action="store_true",
+        help="Bound seat deficits and group multi-partner literal leads by PMID",
+    )
     print(json.dumps(report(**vars(parser.parse_args())), ensure_ascii=False, indent=2))

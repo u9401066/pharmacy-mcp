@@ -1,0 +1,7362 @@
+{
+  "scope": "partner_term_shortfall_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u17b",
+  "inputs": {
+    "progress-114-u17b.json": "925891fb0997d96fed6dc3c6b28d83711339296df13f26271dd74eb833ca3623",
+    "sweep-114-u17b.json": "32dfc2e56368526b4c1f36ba538b11b635aacb6cf16c0e1b7d80abc40da7ff8d",
+    "u17b-status.json": "d4ceb002c69146eb96929ded44f18a5ba52bfd8743a54f85abfeadc435543b1e",
+    "u18-focus.json": "36e893469e4dfc43850395142e805e9a57ff66fbedb39289e29a162cf3466967",
+    "u18-variants.json": "d9e4e4937c8a5608f6b55372a7801560e3190b2bb3e56381b5415365e4261279"
+  },
+  "seats": 459,
+  "threshold": 414,
+  "remaining": 141,
+  "literal_only": {
+    "slots_by_missing_terms": {
+      "0": 50,
+      "1": 9,
+      "2": 10,
+      "3": 72
+    },
+    "slots_requiring_new_terms_for_target": 46,
+    "additional_slot_partner_terms_for_target": 110
+  },
+  "including_unverified_names": {
+    "slots_by_missing_terms": {
+      "0": 66,
+      "1": 7,
+      "2": 9,
+      "3": 59
+    },
+    "slots_requiring_new_terms_for_target": 30,
+    "additional_slot_partner_terms_for_target": 67
+  },
+  "workload": {
+    "slots_needed": 96,
+    "slots_by_deficit": {
+      "1": 11,
+      "2": 11,
+      "3": 119
+    },
+    "minimum_slot_partner_additions": 255,
+    "minimum_zero_slots": 74,
+    "zero_slots_literal_mentions": 851,
+    "zero_slots_distinct_pmids": 524,
+    "zero_slots_multiple_partners": {
+      "10080614": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "paclitaxel"
+        ]
+      },
+      "10333196": {
+        "TINIDAZOLE": [
+          "azithromycin",
+          "lansoprazole",
+          "pantoprazole"
+        ]
+      },
+      "10630486": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "ranitidine"
+        ]
+      },
+      "10672782": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "paclitaxel"
+        ]
+      },
+      "10893282": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "paclitaxel"
+        ]
+      },
+      "11020908": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "ranitidine"
+        ]
+      },
+      "11096748": {
+        "TETRABENAZINE": [
+          "clonazepam",
+          "dopamine",
+          "reserpine",
+          "vitamin e"
+        ]
+      },
+      "11157037": {
+        "FILGRASTIM": [
+          "paclitaxel",
+          "valspodar"
+        ]
+      },
+      "11181685": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "cyclophosphamide",
+          "paclitaxel"
+        ]
+      },
+      "11350887": {
+        "FILGRASTIM": [
+          "doxorubicin",
+          "paclitaxel",
+          "valspodar"
+        ]
+      },
+      "11428657": {
+        "PLASMA PROTEIN": [
+          "doxorubicin",
+          "epirubicin"
+        ]
+      },
+      "11716045": {
+        "THYROID": [
+          "calcium",
+          "calcium carbonate",
+          "levothyroxine"
+        ]
+      },
+      "12055112": {
+        "ESCIN": [
+          "heparin",
+          "salicylate"
+        ]
+      },
+      "12123336": {
+        "FILGRASTIM": [
+          "docetaxel",
+          "doxorubicin"
+        ]
+      },
+      "12419756": {
+        "THYROID": [
+          "ciprofloxacin",
+          "cyclophosphamide",
+          "docetaxel",
+          "epirubicin"
+        ]
+      },
+      "12439592": {
+        "THYROID": [
+          "gemcitabine",
+          "hydroxyurea"
+        ]
+      },
+      "12560443": {
+        "FILGRASTIM": [
+          "cisplatin",
+          "methylprednisolone"
+        ]
+      },
+      "12678152": {
+        "FLUOROMETHOLONE": [
+          "ketorolac tromethamine",
+          "prednisolone acetate"
+        ]
+      },
+      "12721265": {
+        "FILGRASTIM": [
+          "docetaxel",
+          "paclitaxel"
+        ]
+      },
+      "12872361": {
+        "THYROID": [
+          "methimazole",
+          "potassium iodide"
+        ]
+      },
+      "13595588": {
+        "THYROID": [
+          "calcium",
+          "growth hormone"
+        ]
+      },
+      "1375206": {
+        "CROTAMITON": [
+          "lindane",
+          "permethrin"
+        ]
+      },
+      "14048552": {
+        "TETRABENAZINE": [
+          "desipramine",
+          "reserpine"
+        ]
+      },
+      "1425889": {
+        "PLASMA PROTEIN": [
+          "prazosin",
+          "propranolol"
+        ]
+      },
+      "1444292": {
+        "NYSTATIN": [
+          "ampicillin",
+          "gentamicin"
+        ]
+      },
+      "14565651": {
+        "FILGRASTIM": [
+          "cyclophosphamide",
+          "doxorubicin",
+          "prednisolone"
+        ]
+      },
+      "14571829": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "omeprazole"
+        ]
+      },
+      "15204150": {
+        "PIMECROLIMUS": [
+          "hydrocortisone",
+          "triamcinolone acetonide"
+        ]
+      },
+      "15332224": {
+        "DARBEPOETIN ALFA": [
+          "enoxaparin",
+          "epoetin alfa"
+        ],
+        "EPOETIN ALFA": [
+          "darbepoetin alfa",
+          "enoxaparin"
+        ]
+      },
+      "15514375": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "irinotecan",
+          "paclitaxel"
+        ]
+      },
+      "15762795": {
+        "NYSTATIN": [
+          "itraconazole",
+          "posaconazole",
+          "voriconazole"
+        ]
+      },
+      "15899371": {
+        "METHYLEPHEDRINE": [
+          "chlorpheniramine maleate",
+          "diphenhydramine",
+          "noscapine"
+        ]
+      },
+      "16129844": {
+        "FILGRASTIM": [
+          "cyclophosphamide",
+          "epirubicin"
+        ]
+      },
+      "16622259": {
+        "FILGRASTIM": [
+          "docetaxel",
+          "etanercept"
+        ]
+      },
+      "17216296": {
+        "THYROID": [
+          "calcium acetate",
+          "calcium carbonate",
+          "levothyroxine"
+        ]
+      },
+      "17337086": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "cisplatin",
+          "gemcitabine",
+          "paclitaxel"
+        ]
+      },
+      "17687066": {
+        "EPOETIN ALFA": [
+          "ascorbic acid",
+          "folic acid"
+        ]
+      },
+      "1781807": {
+        "THIAMPHENICOL": [
+          "cefadroxil",
+          "doxycycline",
+          "erythromycin"
+        ]
+      },
+      "1827622": {
+        "PLASMA PROTEIN": [
+          "ketoconazole",
+          "prednisolone"
+        ]
+      },
+      "18524871": {
+        "PIMECROLIMUS": [
+          "plasma protein",
+          "tacrolimus"
+        ],
+        "PLASMA PROTEIN": [
+          "pimecrolimus",
+          "tacrolimus"
+        ]
+      },
+      "19170715": {
+        "THYROID": [
+          "growth hormone",
+          "testosterone"
+        ]
+      },
+      "19269903": {
+        "LEUCOVORIN CALCIUM": [
+          "calcium",
+          "leucovorin",
+          "teicoplanin"
+        ]
+      },
+      "19712596": {
+        "PLASMA PROTEIN": [
+          "dabigatran",
+          "dabigatran etexilate",
+          "rivaroxaban"
+        ]
+      },
+      "19920107": {
+        "FILGRASTIM": [
+          "cyclophosphamide",
+          "doxorubicin"
+        ]
+      },
+      "19954391": {
+        "PIMECROLIMUS": [
+          "methylprednisolone",
+          "metronidazole"
+        ]
+      },
+      "20019087": {
+        "FILGRASTIM": [
+          "docetaxel",
+          "doxorubicin"
+        ]
+      },
+      "20708269": {
+        "SULFADIAZINE": [
+          "clindamycin",
+          "dexamethasone",
+          "prednisolone",
+          "pyrimethamine"
+        ]
+      },
+      "20809272": {
+        "THYROID": [
+          "insulin",
+          "zinc"
+        ]
+      },
+      "20818603": {
+        "TETRABENAZINE": [
+          "aripiprazole",
+          "dopamine"
+        ]
+      },
+      "21288838": {
+        "TINIDAZOLE": [
+          "azithromycin",
+          "doxycycline"
+        ]
+      },
+      "21365202": {
+        "TETRABENAZINE": [
+          "amantadine",
+          "dopamine",
+          "levetiracetam",
+          "quetiapine",
+          "reserpine"
+        ]
+      },
+      "21437090": {
+        "THYROID": [
+          "glimepiride",
+          "insulin",
+          "insulin glargine",
+          "liraglutide",
+          "metformin",
+          "rosiglitazone"
+        ]
+      },
+      "21794999": {
+        "NYSTATIN": [
+          "hydrocortisone",
+          "lidocaine"
+        ]
+      },
+      "21869688": {
+        "THYROID": [
+          "paroxetine",
+          "risperidone",
+          "trazodone",
+          "valproate"
+        ]
+      },
+      "2231760": {
+        "LEUCOVORIN CALCIUM": [
+          "fluorouracil",
+          "zidovudine"
+        ]
+      },
+      "2287773": {
+        "TINIDAZOLE": [
+          "amikacin",
+          "ampicillin",
+          "netilmicin"
+        ]
+      },
+      "2328562": {
+        "PLASMA PROTEIN": [
+          "methotrexate",
+          "naproxen"
+        ]
+      },
+      "23307542": {
+        "NYSTATIN": [
+          "clotrimazole",
+          "tacrolimus"
+        ]
+      },
+      "23429038": {
+        "FLUOROMETHOLONE": [
+          "bromfenac",
+          "dexamethasone"
+        ]
+      },
+      "23647409": {
+        "THYROID": [
+          "ciprofloxacin",
+          "levothyroxine",
+          "rifampin"
+        ]
+      },
+      "23900000": {
+        "THYROID": [
+          "bevacizumab",
+          "fluorouracil",
+          "hydroxyurea",
+          "sorafenib"
+        ]
+      },
+      "24061442": {
+        "TINIDAZOLE": [
+          "levofloxacin",
+          "linezolid"
+        ]
+      },
+      "24308152": {
+        "BOTULINUM TOXIN TYPE A": [
+          "epinephrine",
+          "lidocaine"
+        ]
+      },
+      "24310603": {
+        "TETRABENAZINE": [
+          "amantadine",
+          "clonazepam",
+          "dopamine",
+          "levetiracetam",
+          "piracetam",
+          "propranolol"
+        ]
+      },
+      "24708229": {
+        "FILGRASTIM": [
+          "boceprevir",
+          "cyclosporine",
+          "tacrolimus",
+          "telaprevir"
+        ]
+      },
+      "25129408": {
+        "PLASMA PROTEIN": [
+          "chlorzoxazone",
+          "thiamphenicol"
+        ],
+        "THIAMPHENICOL": [
+          "chlorzoxazone",
+          "plasma protein"
+        ]
+      },
+      "25388637": {
+        "NYSTATIN": [
+          "fluconazole",
+          "ketoconazole"
+        ]
+      },
+      "2576330": {
+        "PLASMA PROTEIN": [
+          "aspirin",
+          "diclofenac",
+          "indomethacin",
+          "lithium",
+          "methotrexate",
+          "piroxicam"
+        ]
+      },
+      "25838136": {
+        "LACTOBACILLI": [
+          "arginine",
+          "clindamycin",
+          "metronidazole"
+        ]
+      },
+      "2598470": {
+        "THYROID": [
+          "growth hormone",
+          "insulin"
+        ]
+      },
+      "26303606": {
+        "OTILONIUM BROMIDE": [
+          "atropine",
+          "calcium",
+          "carbachol"
+        ]
+      },
+      "26325169": {
+        "TETRABENAZINE": [
+          "dextromethorphan",
+          "paroxetine"
+        ]
+      },
+      "26980471": {
+        "HUMAN IMMUNOGLOBULIN": [
+          "cisplatin",
+          "gemcitabine"
+        ]
+      },
+      "27366373": {
+        "THYROID": [
+          "dexmedetomidine",
+          "remifentanil"
+        ]
+      },
+      "27695531": {
+        "BETAMETHASONE SODIUM PHOSPHATE": [
+          "betamethasone dipropionate",
+          "prednisolone"
+        ]
+      },
+      "27876365": {
+        "FILGRASTIM": [
+          "bevacizumab",
+          "etanercept",
+          "glucagon",
+          "growth hormone",
+          "hyaluronidase",
+          "infliximab",
+          "rituximab",
+          "somatropin",
+          "trastuzumab"
+        ]
+      },
+      "27990365": {
+        "FLUOROMETHOLONE": [
+          "dexamethasone",
+          "levofloxacin"
+        ]
+      },
+      "28081173": {
+        "THYROID": [
+          "levothyroxine",
+          "rifampin"
+        ]
+      },
+      "28828345": {
+        "THYROID": [
+          "calcium",
+          "levothyroxine"
+        ]
+      },
+      "2904118": {
+        "TETRABENAZINE": [
+          "dopamine",
+          "reserpine"
+        ]
+      },
+      "29782196": {
+        "FLUOROMETHOLONE": [
+          "dexamethasone",
+          "diclofenac"
+        ]
+      },
+      "30213190": {
+        "HYOSCYAMINE": [
+          "atropine",
+          "olanzapine",
+          "quetiapine",
+          "scopolamine"
+        ]
+      },
+      "30256155": {
+        "THYROID": [
+          "lindane",
+          "permethrin"
+        ]
+      },
+      "30309761": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "cisplatin",
+          "cyclophosphamide",
+          "paclitaxel"
+        ]
+      },
+      "30587015": {
+        "HYOSCYAMINE": [
+          "scopolamine",
+          "sodium nitroprusside"
+        ]
+      },
+      "31035691": {
+        "BIFONAZOLE": [
+          "amikacin",
+          "aprepitant",
+          "azithromycin",
+          "ciprofloxacin",
+          "clotrimazole",
+          "doxycycline",
+          "erythromycin",
+          "gentamicin",
+          "lopinavir",
+          "miconazole",
+          "rifampin",
+          "ritonavir"
+        ]
+      },
+      "31128553": {
+        "NITROFURAZONE": [
+          "amoxicillin",
+          "chloramphenicol",
+          "ciprofloxacin",
+          "dexamethasone",
+          "diclofenac",
+          "sulfamethoxazole"
+        ]
+      },
+      "31251331": {
+        "TINIDAZOLE": [
+          "esomeprazole",
+          "oxytetracycline"
+        ]
+      },
+      "31286354": {
+        "SULFADIAZINE": [
+          "pravastatin",
+          "pyrimethamine",
+          "simvastatin"
+        ]
+      },
+      "31366830": {
+        "TINIDAZOLE": [
+          "amoxicillin",
+          "clarithromycin",
+          "metronidazole",
+          "omeprazole"
+        ]
+      },
+      "32224200": {
+        "THIAMPHENICOL": [
+          "amikacin",
+          "cefepime",
+          "chloramphenicol",
+          "ciprofloxacin",
+          "linezolid",
+          "minocycline",
+          "trimethoprim"
+        ]
+      },
+      "32493494": {
+        "HYDROXYCHLOROQUINE SULFATE": [
+          "chloroquine",
+          "raloxifene",
+          "tamoxifen"
+        ]
+      },
+      "32565355": {
+        "PLASMA PROTEIN": [
+          "diazepam",
+          "ibuprofen"
+        ]
+      },
+      "3275861": {
+        "THYROID": [
+          "propranolol",
+          "propranolol hydrochloride",
+          "terbutaline"
+        ]
+      },
+      "32827162": {
+        "HUMAN IMMUNOGLOBULIN": [
+          "cyclophosphamide",
+          "docetaxel"
+        ]
+      },
+      "33063209": {
+        "SULFADIAZINE": [
+          "amoxicillin",
+          "trimethoprim"
+        ]
+      },
+      "332465": {
+        "SULFADIAZINE": [
+          "sulfamethoxazole",
+          "trimethoprim"
+        ]
+      },
+      "33336359": {
+        "PLASMA PROTEIN": [
+          "levetiracetam",
+          "phenytoin"
+        ]
+      },
+      "33742787": {
+        "PLASMA PROTEIN": [
+          "calcium",
+          "furosemide",
+          "rosuvastatin",
+          "tolvaptan"
+        ]
+      },
+      "3400500": {
+        "TETRABENAZINE": [
+          "dopamine",
+          "reserpine"
+        ]
+      },
+      "34155923": {
+        "THYROID": [
+          "levothyroxine",
+          "thyrotropin alfa"
+        ],
+        "THYROTROPIN ALFA": [
+          "levothyroxine",
+          "thyroid"
+        ]
+      },
+      "34801972": {
+        "BIFONAZOLE": [
+          "cisplatin",
+          "clotrimazole"
+        ]
+      },
+      "34918094": {
+        "TINIDAZOLE": [
+          "amoxicillin",
+          "lansoprazole",
+          "naproxen"
+        ]
+      },
+      "34949936": {
+        "BETAMETHASONE SODIUM PHOSPHATE": [
+          "betamethasone dipropionate",
+          "dexamethasone"
+        ]
+      },
+      "35068503": {
+        "PIMECROLIMUS": [
+          "methotrexate",
+          "mycophenolate mofetil"
+        ]
+      },
+      "35268736": {
+        "PLASMA PROTEIN": [
+          "gemcitabine",
+          "ibuprofen"
+        ]
+      },
+      "3583222": {
+        "THYROID": [
+          "carbimazole",
+          "prednisolone"
+        ]
+      },
+      "364458": {
+        "FLUOCINONIDE": [
+          "hydrocortisone",
+          "urea"
+        ]
+      },
+      "3731918": {
+        "SULFADIAZINE": [
+          "sulfamethoxazole",
+          "trimethoprim"
+        ]
+      },
+      "3761718": {
+        "BROMELAIN": [
+          "ampicillin",
+          "cephalexin"
+        ]
+      },
+      "38554774": {
+        "THYROID": [
+          "levothyroxine",
+          "omeprazole"
+        ]
+      },
+      "39828116": {
+        "PLASMA PROTEIN": [
+          "cannabidiol",
+          "diclofenac"
+        ]
+      },
+      "39972534": {
+        "TETRABENAZINE": [
+          "baclofen",
+          "clonazepam",
+          "clonidine",
+          "diazepam",
+          "gabapentin",
+          "lorazepam",
+          "midazolam"
+        ]
+      },
+      "3998150": {
+        "NYSTATIN": [
+          "acetazolamide",
+          "bumetanide"
+        ]
+      },
+      "40319121": {
+        "THYROID": [
+          "lithium",
+          "lorazepam",
+          "risperidone",
+          "valproate"
+        ]
+      },
+      "40754174": {
+        "TINIDAZOLE": [
+          "doxycycline",
+          "levofloxacin"
+        ]
+      },
+      "40822896": {
+        "MECOBALAMIN": [
+          "docetaxel",
+          "paclitaxel"
+        ]
+      },
+      "40871722": {
+        "THYROID": [
+          "l-carnitine",
+          "methimazole"
+        ]
+      },
+      "41350545": {
+        "THYROID": [
+          "carboplatin",
+          "cyclophosphamide",
+          "docetaxel",
+          "doxorubicin",
+          "epirubicin",
+          "paclitaxel"
+        ]
+      },
+      "41502969": {
+        "CROTAMITON": [
+          "ivermectin",
+          "permethrin"
+        ]
+      },
+      "41519407": {
+        "PLASMA PROTEIN": [
+          "ampicillin",
+          "sulbactam"
+        ]
+      },
+      "41666379": {
+        "FARICIMAB": [
+          "aflibercept",
+          "ranibizumab"
+        ]
+      },
+      "41729428": {
+        "TINIDAZOLE": [
+          "albendazole",
+          "metronidazole"
+        ]
+      },
+      "42192522": {
+        "HYDROXYCHLOROQUINE SULFATE": [
+          "aspirin",
+          "enoxaparin"
+        ]
+      },
+      "42335808": {
+        "THYROID": [
+          "growth hormone",
+          "somatropin"
+        ]
+      },
+      "42682735": {
+        "EPOETIN ALFA": [
+          "amlodipine",
+          "calcium carbonate",
+          "clopidogrel",
+          "furosemide",
+          "losartan"
+        ]
+      },
+      "43231689": {
+        "HYDROXYCHLOROQUINE SULFATE": [
+          "hydrocortisone",
+          "sildenafil"
+        ]
+      },
+      "443241": {
+        "DICYCLOMINE": [
+          "ampicillin",
+          "aspirin",
+          "codeine",
+          "diazepam",
+          "insulin",
+          "phenobarbital",
+          "phenylephrine",
+          "progesterone",
+          "pyridoxine",
+          "tetracycline"
+        ]
+      },
+      "6322709": {
+        "PLASMA PROTEIN": [
+          "aminophylline",
+          "cimetidine",
+          "ranitidine",
+          "theophylline"
+        ]
+      },
+      "6488685": {
+        "THYROID": [
+          "aminophylline",
+          "carbimazole",
+          "theophylline"
+        ]
+      },
+      "6489432": {
+        "THYROID": [
+          "antipyrine",
+          "carbimazole"
+        ]
+      },
+      "6493145": {
+        "DIHYDROERGOTOXINE": [
+          "hydrochlorothiazide",
+          "reserpine"
+        ]
+      },
+      "657994": {
+        "TINIDAZOLE": [
+          "metronidazole",
+          "urea"
+        ]
+      },
+      "6777108": {
+        "PLASMA PROTEIN": [
+          "phenytoin",
+          "valproate"
+        ]
+      },
+      "6821552": {
+        "TINIDAZOLE": [
+          "clotrimazole",
+          "metronidazole"
+        ]
+      },
+      "6990859": {
+        "SULFADIAZINE": [
+          "sulfamethoxazole",
+          "trimethoprim"
+        ]
+      },
+      "7073151": {
+        "PLASMA PROTEIN": [
+          "cimetidine",
+          "lidocaine",
+          "propranolol"
+        ]
+      },
+      "7377748": {
+        "SULFADIAZINE": [
+          "sulfamethoxazole",
+          "trimethoprim"
+        ]
+      },
+      "7489070": {
+        "THYROID": [
+          "dexamethasone",
+          "dopamine"
+        ]
+      },
+      "7788170": {
+        "PLASMA PROTEIN": [
+          "methotrexate",
+          "piroxicam"
+        ]
+      },
+      "8295245": {
+        "NYSTATIN": [
+          "clotrimazole",
+          "ketoconazole"
+        ]
+      },
+      "8416024": {
+        "THYROID": [
+          "estradiol",
+          "growth hormone"
+        ]
+      },
+      "8534741": {
+        "BETHANECHOL CHLORIDE": [
+          "acetylcholine",
+          "urea"
+        ]
+      },
+      "8777303": {
+        "TINIDAZOLE": [
+          "amoxicillin",
+          "clarithromycin",
+          "lansoprazole",
+          "metronidazole",
+          "omeprazole"
+        ]
+      },
+      "8796136": {
+        "THYROID": [
+          "bromocriptine",
+          "growth hormone",
+          "hydrocortisone"
+        ]
+      },
+      "8956800": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "cyclophosphamide"
+        ]
+      },
+      "8971304": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "omeprazole"
+        ]
+      },
+      "9058291": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "omeprazole"
+        ]
+      },
+      "9114194": {
+        "SULFADIAZINE": [
+          "clindamycin",
+          "pyrimethamine"
+        ]
+      },
+      "9124202": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "cyclophosphamide"
+        ]
+      },
+      "9150898": {
+        "FILGRASTIM": [
+          "doxorubicin",
+          "leucovorin"
+        ]
+      },
+      "9213323": {
+        "FILGRASTIM": [
+          "cyclophosphamide",
+          "docetaxel"
+        ]
+      },
+      "9241112": {
+        "SULFADIAZINE": [
+          "pyrimethamine",
+          "zidovudine"
+        ]
+      },
+      "9365765": {
+        "NIFUROXAZIDE": [
+          "albendazole",
+          "chloroquine",
+          "doxycycline",
+          "itraconazole",
+          "metronidazole",
+          "pyrimethamine"
+        ]
+      },
+      "9372267": {
+        "TETRABENAZINE": [
+          "dopamine",
+          "norepinephrine"
+        ]
+      },
+      "9377855": {
+        "FILGRASTIM": [
+          "carboplatin",
+          "cyclophosphamide"
+        ]
+      },
+      "9440482": {
+        "THYROID": [
+          "epinephrine",
+          "growth hormone",
+          "norepinephrine",
+          "prednisolone"
+        ]
+      },
+      "9516922": {
+        "FILGRASTIM": [
+          "cyclophosphamide",
+          "paclitaxel"
+        ]
+      },
+      "9517646": {
+        "TINIDAZOLE": [
+          "azithromycin",
+          "clarithromycin",
+          "lansoprazole",
+          "omeprazole"
+        ]
+      },
+      "9605943": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "omeprazole"
+        ]
+      },
+      "9617020": {
+        "NYSTATIN": [
+          "itraconazole",
+          "metronidazole"
+        ]
+      },
+      "9678813": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "ranitidine"
+        ]
+      },
+      "9695205": {
+        "NYSTATIN": [
+          "carboplatin",
+          "thyroid"
+        ],
+        "THYROID": [
+          "carboplatin",
+          "nystatin"
+        ]
+      },
+      "9775343": {
+        "BETHANECHOL CHLORIDE": [
+          "quinidine",
+          "rifampin",
+          "tetracycline"
+        ]
+      },
+      "9840021": {
+        "TINIDAZOLE": [
+          "clarithromycin",
+          "omeprazole"
+        ]
+      }
+    }
+  },
+  "records": {
+    "CHLORAMBUCIL": {
+      "seats": [
+        "L01A-2"
+      ],
+      "needed": 1,
+      "held": {
+        "cladribine": [
+          "10194131",
+          "10521069",
+          "8120555",
+          "8946937",
+          "9793266"
+        ]
+      },
+      "literal": {
+        "adenosine": [
+          "15802533"
+        ],
+        "aspirin": [
+          "6658243"
+        ],
+        "azathioprine": [
+          "10451066",
+          "1111464",
+          "19048585",
+          "7034366",
+          "85455",
+          "8761185"
+        ],
+        "busulfan": [
+          "23739289"
+        ],
+        "carboplatin": [
+          "11578387",
+          "1739629"
+        ],
+        "cisplatin": [
+          "1710121",
+          "17108137",
+          "21112930",
+          "3510944",
+          "3517243",
+          "3839443",
+          "3903062",
+          "8663001"
+        ],
+        "cyclophosphamide": [
+          "10451066",
+          "12040435",
+          "16878325",
+          "16898486",
+          "17021843",
+          "19048585",
+          "2016618",
+          "21112930",
+          "2536911",
+          "27878835",
+          "2966873",
+          "3065738",
+          "36087660",
+          "3839443",
+          "3886497",
+          "3899346",
+          "7034366",
+          "7052040",
+          "8014932",
+          "8042821",
+          "8089863",
+          "85455",
+          "8587257",
+          "8761185",
+          "9179056",
+          "9215818",
+          "9513907",
+          "9709470"
+        ],
+        "cyclosporine": [
+          "14712422",
+          "16898486",
+          "2966873"
+        ],
+        "dexamethasone": [
+          "10606896",
+          "10912580",
+          "17107904",
+          "22012966",
+          "27878835",
+          "32150649"
+        ],
+        "dipyridamole": [
+          "6658243"
+        ],
+        "doxorubicin": [
+          "12040435",
+          "16878325",
+          "22012966",
+          "2536911",
+          "7903202",
+          "9179056"
+        ],
+        "fluorouracil": [
+          "498164",
+          "9215818"
+        ],
+        "flutamide": [
+          "36087660"
+        ],
+        "gemcitabine": [
+          "17021843",
+          "27206493"
+        ],
+        "hydroxyurea": [
+          "23739289",
+          "2536911"
+        ],
+        "imatinib mesylate": [
+          "21120481"
+        ],
+        "irinotecan": [
+          "27206493"
+        ],
+        "methotrexate": [
+          "10451066",
+          "12466237",
+          "17021843",
+          "2536911",
+          "3534585",
+          "498164",
+          "9215818"
+        ],
+        "methylprednisolone": [
+          "10454777",
+          "1640953",
+          "16898486",
+          "17211287",
+          "2642605",
+          "3245016",
+          "6366560",
+          "8544420",
+          "9420390",
+          "9513907"
+        ],
+        "mitomycin c": [
+          "21112930",
+          "37326959"
+        ],
+        "mycophenolate mofetil": [
+          "16898486",
+          "17995584",
+          "19048585",
+          "36087660"
+        ],
+        "prednisolone": [
+          "1102806",
+          "17420513",
+          "17995584",
+          "18422779",
+          "1855277",
+          "1891177",
+          "19953990",
+          "2298419",
+          "2369796",
+          "25804839",
+          "27463488",
+          "2902317",
+          "2924378",
+          "3065739",
+          "3596472",
+          "5032438",
+          "6352005",
+          "6840176",
+          "6849759",
+          "6897633",
+          "7015669",
+          "7301281",
+          "7366965",
+          "7874005",
+          "8043974",
+          "8208913",
+          "8587257",
+          "911666",
+          "9420390"
+        ],
+        "prednisone": [
+          "11023504",
+          "11378572",
+          "14630681",
+          "15061201",
+          "15662110",
+          "15996945",
+          "16192912",
+          "16878325",
+          "16898486",
+          "17071931",
+          "2016618",
+          "27463487",
+          "2917308",
+          "3065738",
+          "3065740",
+          "336116",
+          "3527402",
+          "3899346",
+          "438282",
+          "498163",
+          "498164",
+          "6658243",
+          "6987521",
+          "7434066",
+          "7515649",
+          "8236503",
+          "8316324",
+          "8438908",
+          "9179056"
+        ],
+        "tamoxifen": [
+          "21112930",
+          "36087660"
+        ],
+        "theophylline": [
+          "16518606",
+          "8822937"
+        ],
+        "warfarin": [
+          "32305093"
+        ],
+        "zinc": [
+          "8663001"
+        ]
+      },
+      "verify_name": {}
+    },
+    "DANTROLENE": {
+      "seats": [
+        "M03C-1"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {
+        "adenosine": [
+          "11911839"
+        ],
+        "baclofen": [
+          "1194383"
+        ],
+        "bromocriptine": [
+          "1843801"
+        ],
+        "bumetanide": [
+          "27812757"
+        ],
+        "calcium": [
+          "10780986",
+          "11750901",
+          "11911839",
+          "16826409",
+          "17972624",
+          "1928768",
+          "1943084",
+          "19912801",
+          "2449774",
+          "30655298",
+          "30798905",
+          "31525786",
+          "33090434",
+          "8119663",
+          "8913363",
+          "9073558"
+        ],
+        "diazepam": [
+          "1226625",
+          "4616209",
+          "778344"
+        ],
+        "diltiazem": [
+          "2612062"
+        ],
+        "dopamine": [
+          "10780986",
+          "7678377"
+        ],
+        "furosemide": [
+          "27812757"
+        ],
+        "heparin": [
+          "10780986"
+        ],
+        "magnesium sulfate": [
+          "30798905"
+        ],
+        "netupitant": [
+          "34566660"
+        ],
+        "nifedipine": [
+          "1943084",
+          "19912801",
+          "34566660",
+          "9073558"
+        ],
+        "palonosetron": [
+          "34566660"
+        ],
+        "prazosin": [
+          "28630284"
+        ],
+        "progesterone": [
+          "37655689"
+        ],
+        "ranitidine": [
+          "24764253"
+        ],
+        "rocuronium": [
+          "24624274"
+        ],
+        "urea": [
+          "22115838"
+        ],
+        "verapamil": [
+          "16826409",
+          "1943084",
+          "2612062",
+          "6399928",
+          "8040329"
+        ]
+      },
+      "verify_name": {}
+    },
+    "FUSIDIC ACID": {
+      "seats": [
+        "D06A-1"
+      ],
+      "needed": 1,
+      "held": {
+        "diltiazem": [
+          "43150982"
+        ],
+        "rifampin": [
+          "27682068",
+          "27813241",
+          "42708226"
+        ]
+      },
+      "literal": {
+        "amoxicillin": [
+          "41918525"
+        ],
+        "atorvastatin": [
+          "21918658"
+        ],
+        "azithromycin": [
+          "8239620"
+        ],
+        "betamethasone 17-valerate": [
+          "17225018"
+        ],
+        "betamethasone dipropionate": [
+          "35803531"
+        ],
+        "cefepime": [
+          "18676227"
+        ],
+        "chloramphenicol": [
+          "20655118",
+          "2803775",
+          "3554881",
+          "42800844"
+        ],
+        "ciprofloxacin": [
+          "1361798",
+          "27270283",
+          "2732119",
+          "41918525",
+          "7730233",
+          "8997576"
+        ],
+        "clarithromycin": [
+          "21923567",
+          "8239620"
+        ],
+        "clindamycin": [
+          "35171906",
+          "3527702",
+          "42800844",
+          "748388"
+        ],
+        "co-trimoxazole": [
+          "35171906",
+          "7695302"
+        ],
+        "dicloxacillin": [
+          "10223598",
+          "40021086",
+          "9738840"
+        ],
+        "doxycycline": [
+          "35171906",
+          "41918525",
+          "42948604"
+        ],
+        "erythromycin": [
+          "21923567",
+          "35171906",
+          "40287901",
+          "42800844",
+          "748388"
+        ],
+        "gentamicin": [
+          "25426104",
+          "35171906",
+          "42948604",
+          "748388",
+          "7730233"
+        ],
+        "heparin": [
+          "17914310"
+        ],
+        "levofloxacin": [
+          "16570701",
+          "35171906",
+          "41918525"
+        ],
+        "linezolid": [
+          "23571532",
+          "35171906",
+          "42948604"
+        ],
+        "metronidazole": [
+          "15163651",
+          "17595541",
+          "3527702"
+        ],
+        "mometasone furoate": [
+          "19222927"
+        ],
+        "neomycin": [
+          "23716800",
+          "3741731",
+          "748388"
+        ],
+        "ofloxacin": [
+          "8239620"
+        ],
+        "prednisolone": [
+          "15901972"
+        ],
+        "simvastatin": [
+          "21931583"
+        ],
+        "sulfadiazine": [
+          "39830519"
+        ],
+        "teicoplanin": [
+          "1361798",
+          "17178427",
+          "8521744"
+        ],
+        "vancomycin": [
+          "1361798",
+          "17595541",
+          "21149626",
+          "23571532",
+          "25426104",
+          "35171906",
+          "6826485",
+          "7730233",
+          "9137379"
+        ],
+        "zinc": [
+          "22308410",
+          "42948604"
+        ]
+      },
+      "verify_name": {}
+    },
+    "IRON (HYDROXIDE POLYMALTOSE COMPLEX)": {
+      "seats": [
+        "B03A-1"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "LEVOCETIRIZINE DIHYDROCHLORIDE": {
+      "seats": [
+        "R06A-2"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {
+        "ambroxol hydrochloride": [
+          "20046721",
+          "26439526"
+        ],
+        "cefixime": [
+          "37674954"
+        ],
+        "metronidazole": [
+          "37674954"
+        ],
+        "valproate": [
+          "37674954"
+        ],
+        "zinc": [
+          "36943358"
+        ]
+      },
+      "verify_name": {
+        "bevacizumab": [
+          "31183190"
+        ],
+        "calcium": [
+          "15536428"
+        ],
+        "capecitabine": [
+          "31183190"
+        ],
+        "cimetidine": [
+          "15536428"
+        ],
+        "diazepam": [
+          "12685505"
+        ],
+        "diphenhydramine": [
+          "25785934",
+          "26999510",
+          "29532516"
+        ],
+        "fexofenadine": [
+          "11868924",
+          "15080821",
+          "15963090",
+          "16842390",
+          "17345837",
+          "17345838",
+          "18162446",
+          "18345712",
+          "23147964",
+          "25466429",
+          "25785934",
+          "26999510",
+          "29669663",
+          "35221703"
+        ],
+        "fluticasone furoate": [
+          "27536443"
+        ],
+        "histamine phosphate": [
+          "16083790"
+        ],
+        "hydroxyzine": [
+          "35221703"
+        ],
+        "loratadine": [
+          "11576078",
+          "11868924",
+          "12968983",
+          "17345838",
+          "20606830",
+          "25785934",
+          "42436900"
+        ],
+        "phenylephrine": [
+          "29669663"
+        ],
+        "warfarin": [
+          "12685505"
+        ]
+      }
+    },
+    "NEOMYCIN (SULFATE)": {
+      "seats": [
+        "J01G-3"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "amikacin": [
+          "42961677"
+        ],
+        "budesonide": [
+          "38368629"
+        ],
+        "calcium": [
+          "17907408",
+          "5694535",
+          "883468"
+        ],
+        "carbachol": [
+          "1331918"
+        ],
+        "chloramphenicol": [
+          "38368629",
+          "39479209",
+          "4871513"
+        ],
+        "chloroquine": [
+          "13340691"
+        ],
+        "chlorpromazine": [
+          "2338143"
+        ],
+        "cholestyramine": [
+          "176876",
+          "2743706",
+          "387820",
+          "7134802",
+          "7836548",
+          "883468"
+        ],
+        "ciprofloxacin": [
+          "11077352",
+          "19192973"
+        ],
+        "clindamycin": [
+          "748388"
+        ],
+        "clotrimazole": [
+          "41696242"
+        ],
+        "colchicine": [
+          "5416781",
+          "5450844"
+        ],
+        "dexamethasone": [
+          "17184455",
+          "19192973",
+          "5734896",
+          "9466064"
+        ],
+        "erythromycin": [
+          "16129531",
+          "2658918",
+          "3083705",
+          "4000983",
+          "5585720",
+          "748388"
+        ],
+        "fluconazole": [
+          "40946518"
+        ],
+        "fluocinonide": [
+          "4600041"
+        ],
+        "fusidic acid": [
+          "23716800",
+          "3741731",
+          "748388"
+        ],
+        "gentamicin": [
+          "10604827",
+          "16981214",
+          "35497594",
+          "748388"
+        ],
+        "heparin": [
+          "13973945"
+        ],
+        "hydrocortisone": [
+          "11077352",
+          "13460337",
+          "16968576",
+          "19192973"
+        ],
+        "ketoconazole": [
+          "2044647"
+        ],
+        "lactulose": [
+          "14049",
+          "19996983",
+          "3611949",
+          "4448315",
+          "4637575",
+          "622058",
+          "7016484",
+          "7054022"
+        ],
+        "lorazepam": [
+          "2743706",
+          "7836548"
+        ],
+        "mannitol": [
+          "3933134"
+        ],
+        "metronidazole": [
+          "115830",
+          "3083705",
+          "7017122"
+        ],
+        "nystatin": [
+          "13522409"
+        ],
+        "ofloxacin": [
+          "16968576"
+        ],
+        "oxytetracycline": [
+          "9064530"
+        ],
+        "prednisolone": [
+          "13975961"
+        ],
+        "riboflavin": [
+          "14469991"
+        ],
+        "tetracycline": [
+          "16129531"
+        ],
+        "thiamine": [
+          "14469991"
+        ],
+        "thyroid": [
+          "4479011"
+        ],
+        "urea": [
+          "5957515",
+          "7054022",
+          "846062"
+        ],
+        "vitamin e": [
+          "32127988"
+        ],
+        "zinc": [
+          "169602",
+          "2490093",
+          "2490095",
+          "2490096",
+          "4311410",
+          "7741168"
+        ]
+      }
+    },
+    "NOSCAPINE": {
+      "seats": [
+        "R05D-2"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {
+        "acenocoumarol": [
+          "30809820"
+        ],
+        "aminophylline": [
+          "12946529"
+        ],
+        "bradykinin": [
+          "16109080",
+          "35780642"
+        ],
+        "chlorpheniramine maleate": [
+          "15899371"
+        ],
+        "codeine": [
+          "11550816",
+          "13545590",
+          "14320867",
+          "15652374",
+          "19081219",
+          "22165856",
+          "24901495",
+          "32625895",
+          "34359458",
+          "4723051",
+          "527635"
+        ],
+        "dextromethorphan": [
+          "527635"
+        ],
+        "diphenhydramine": [
+          "15652374",
+          "15899371",
+          "4723051"
+        ],
+        "dopamine": [
+          "18982500"
+        ],
+        "ephedrine": [
+          "15652374"
+        ],
+        "lorazepam": [
+          "34904003"
+        ],
+        "methylephedrine": [
+          "15899371"
+        ],
+        "morphine": [
+          "11550816",
+          "18371637",
+          "18970639",
+          "22079300",
+          "22165856",
+          "24901495",
+          "32625895",
+          "34359458",
+          "5601703"
+        ],
+        "paclitaxel": [
+          "29552052"
+        ],
+        "phenobarbital": [
+          "4723051"
+        ],
+        "phenylephrine": [
+          "4723051"
+        ],
+        "raloxifene": [
+          "35780642"
+        ],
+        "riboflavin": [
+          "35231758"
+        ],
+        "thiamine": [
+          "4723051"
+        ]
+      },
+      "verify_name": {}
+    },
+    "PERMETHRIN": {
+      "seats": [
+        "P03A-1"
+      ],
+      "needed": 1,
+      "held": {
+        "co-trimoxazole": [
+          "11230611"
+        ]
+      },
+      "literal": {
+        "crotamiton": [
+          "1375206",
+          "2188239",
+          "24881286",
+          "31094122",
+          "41502969"
+        ],
+        "indomethacin": [
+          "18639385"
+        ],
+        "lindane": [
+          "1375206",
+          "16481707",
+          "1689135",
+          "17884035",
+          "2426940",
+          "2437521",
+          "2444166",
+          "2472724",
+          "2472976",
+          "26861425",
+          "30256155",
+          "34319145",
+          "35204751",
+          "8712847"
+        ],
+        "pyridostigmine bromide": [
+          "16620527",
+          "17036555"
+        ],
+        "sulfamethoxazole": [
+          "11230611"
+        ],
+        "testosterone": [
+          "29057334"
+        ],
+        "thyroid": [
+          "30256155"
+        ],
+        "trimethoprim": [
+          "11230611"
+        ]
+      },
+      "verify_name": {}
+    },
+    "RISDIPLAM": {
+      "seats": [
+        "M09A-2"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {
+        "nusinersen": [
+          "36780114",
+          "37898509",
+          "37995087",
+          "38540986",
+          "38705943",
+          "38733387",
+          "40803915",
+          "41540943",
+          "41668709",
+          "42090081",
+          "42563034",
+          "42626503"
+        ]
+      },
+      "verify_name": {}
+    },
+    "STANOZOLOL": {
+      "seats": [
+        "A14A-1"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {
+        "danazol": [
+          "35381679",
+          "6765962",
+          "8187233"
+        ],
+        "epoetin alfa": [
+          "33837816"
+        ],
+        "growth hormone": [
+          "12840880",
+          "25824243"
+        ],
+        "heparin": [
+          "3873118"
+        ],
+        "prednisone": [
+          "31242816"
+        ],
+        "testosterone": [
+          "16726297",
+          "2915439"
+        ]
+      },
+      "verify_name": {}
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "seats": [
+        "N06A-1"
+      ],
+      "needed": 1,
+      "held": {},
+      "literal": {
+        "prazosin": [
+          "24291719"
+        ]
+      },
+      "verify_name": {
+        "alprazolam": [
+          "2860641",
+          "39512763"
+        ],
+        "amiodarone": [
+          "34798832",
+          "36002899"
+        ],
+        "anastrozole": [
+          "36002899"
+        ],
+        "apomorphine": [
+          "35494721"
+        ],
+        "aripiprazole": [
+          "29723928",
+          "39502532",
+          "41991716"
+        ],
+        "atorvastatin": [
+          "41991716"
+        ],
+        "bupropion": [
+          "15742359",
+          "21796718",
+          "27851687",
+          "34798832",
+          "36002899",
+          "37371937",
+          "37829299",
+          "40213690",
+          "41991716"
+        ],
+        "cannabidiol": [
+          "39502532"
+        ],
+        "carbamazepine": [
+          "8721280"
+        ],
+        "citalopram": [
+          "12503813",
+          "15180173",
+          "15554748",
+          "15742359",
+          "21796718",
+          "24636953",
+          "27851687",
+          "29723928",
+          "29946546",
+          "36133817",
+          "37829299",
+          "39632598"
+        ],
+        "clarithromycin": [
+          "19242403"
+        ],
+        "desipramine": [
+          "15554748",
+          "2860641"
+        ],
+        "diazepam": [
+          "31161572",
+          "39512763"
+        ],
+        "diclofenac": [
+          "36133817"
+        ],
+        "diphenhydramine": [
+          "31161572",
+          "36133817"
+        ],
+        "donepezil hcl": [
+          "38837846"
+        ],
+        "dopamine": [
+          "29956218"
+        ],
+        "escitalopram": [
+          "15742359",
+          "29946546",
+          "29956218",
+          "36133817",
+          "36949223",
+          "37056809",
+          "37296505",
+          "37829299",
+          "39512763",
+          "40213690"
+        ],
+        "fluoxetine": [
+          "12503813",
+          "14516488",
+          "1492009",
+          "15180173",
+          "15554748",
+          "15742359",
+          "2071559",
+          "2140380",
+          "21796718",
+          "25467077",
+          "2668259",
+          "2699556",
+          "27851687",
+          "3053668",
+          "34798832",
+          "34859759",
+          "36133817",
+          "36949223",
+          "37296505",
+          "37829299",
+          "39512763",
+          "39632598",
+          "40213690",
+          "41991716",
+          "8376610",
+          "8490074",
+          "8988452",
+          "9315986",
+          "9334895"
+        ],
+        "fluvoxamine": [
+          "15554748",
+          "15742359",
+          "39502532",
+          "40213690",
+          "40669682"
+        ],
+        "gabapentin": [
+          "12950711",
+          "32936427",
+          "33040841",
+          "37098097",
+          "38914876",
+          "39475768"
+        ],
+        "growth hormone": [
+          "7814826"
+        ],
+        "histamine": [
+          "29956218"
+        ],
+        "hydroxyzine": [
+          "31161572"
+        ],
+        "ibuprofen": [
+          "36133817"
+        ],
+        "lamotrigine": [
+          "37296505"
+        ],
+        "lithium": [
+          "15554748",
+          "21796718",
+          "2860641"
+        ],
+        "lorazepam": [
+          "2860641",
+          "31161572",
+          "39512763"
+        ],
+        "memantine": [
+          "35798516"
+        ],
+        "methotrexate": [
+          "34798832"
+        ],
+        "metoprolol": [
+          "41991716"
+        ],
+        "nebivolol": [
+          "41991716"
+        ],
+        "nefazodone": [
+          "11452702",
+          "15554748",
+          "15742359",
+          "21796718",
+          "7809568",
+          "9832363"
+        ],
+        "norepinephrine": [
+          "29956218",
+          "376211",
+          "8057411"
+        ],
+        "olanzapine": [
+          "29723928",
+          "37296505"
+        ],
+        "omeprazole": [
+          "36133817"
+        ],
+        "oxytocin": [
+          "39512763"
+        ],
+        "paroxetine": [
+          "15554748",
+          "15742359",
+          "16083521",
+          "21796718",
+          "21869688",
+          "27851687",
+          "29956218",
+          "36133817",
+          "37829299",
+          "40213690"
+        ],
+        "pindolol": [
+          "8988452",
+          "9315986"
+        ],
+        "pravastatin": [
+          "41991716"
+        ],
+        "progesterone": [
+          "36002899"
+        ],
+        "propranolol": [
+          "41991716"
+        ],
+        "quetiapine": [
+          "21768982",
+          "29723928",
+          "34798832",
+          "37296505",
+          "39502532"
+        ],
+        "riluzole": [
+          "35798516"
+        ],
+        "risperidone": [
+          "21869688",
+          "29723928"
+        ],
+        "rosuvastatin": [
+          "41991716"
+        ],
+        "sertraline": [
+          "15554748",
+          "15742359",
+          "21796718",
+          "24636953",
+          "25467077",
+          "27851687",
+          "29723928",
+          "29956218",
+          "36133817",
+          "37296505",
+          "37829299",
+          "39502532",
+          "39512763",
+          "39632598",
+          "40213690",
+          "41991716"
+        ],
+        "sildenafil": [
+          "35494721",
+          "36133817"
+        ],
+        "simvastatin": [
+          "41991716"
+        ],
+        "thyroid": [
+          "21869688"
+        ],
+        "tramadol": [
+          "34798832",
+          "35494721"
+        ],
+        "trastuzumab": [
+          "36002899"
+        ],
+        "triazolam": [
+          "10435388"
+        ],
+        "valproate": [
+          "21869688"
+        ],
+        "venlafaxine": [
+          "15554748",
+          "15742359",
+          "21796718",
+          "24636953",
+          "29946546",
+          "29956218",
+          "37296505",
+          "37829299",
+          "39512763",
+          "40213690"
+        ],
+        "verapamil": [
+          "11452702"
+        ],
+        "zolpidem": [
+          "10435388",
+          "19242403",
+          "26066943",
+          "31161572",
+          "39512763"
+        ]
+      }
+    },
+    "BUTENAFINE HCL": {
+      "seats": [
+        "D01A-2"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "betamethasone dipropionate": [
+          "21391486"
+        ],
+        "bifonazole": [
+          "23283047"
+        ],
+        "fluconazole": [
+          "24347774"
+        ],
+        "itraconazole": [
+          "23688403"
+        ],
+        "ketoconazole": [
+          "23688403"
+        ],
+        "terbinafine": [
+          "23688403"
+        ]
+      }
+    },
+    "CISATRACURIUM BESYLATE": {
+      "seats": [
+        "M03A-2"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {
+        "midazolam": [
+          "23659825"
+        ],
+        "propofol": [
+          "16492821",
+          "23659825",
+          "31746124",
+          "34050969",
+          "9571542"
+        ],
+        "rocuronium": [
+          "38725766"
+        ]
+      },
+      "verify_name": {
+        "adenosine": [
+          "15220017"
+        ],
+        "alfentanil": [
+          "9428852"
+        ],
+        "atracurium besylate": [
+          "9349062"
+        ],
+        "carbamazepine": [
+          "15673889"
+        ],
+        "dexamethasone": [
+          "21192268",
+          "28367286"
+        ],
+        "diazepam": [
+          "15220017"
+        ],
+        "ephedrine": [
+          "17665078",
+          "25097735"
+        ],
+        "epinephrine": [
+          "15220017",
+          "36926434",
+          "39030153"
+        ],
+        "fentanyl": [
+          "10525592",
+          "10869913",
+          "11506100",
+          "15220017",
+          "16675938",
+          "21192268",
+          "23252750",
+          "23683446",
+          "25558191",
+          "28101342",
+          "9349062"
+        ],
+        "histamine": [
+          "9706946"
+        ],
+        "lidocaine": [
+          "16731321"
+        ],
+        "magnesium sulfate": [
+          "22752440",
+          "22778886"
+        ],
+        "midazolam": [
+          "10069278",
+          "10869913",
+          "11007629",
+          "23683446",
+          "9349062"
+        ],
+        "neostigmine": [
+          "11309015",
+          "17426802",
+          "17953333"
+        ],
+        "phenytoin": [
+          "15673889"
+        ],
+        "propofol": [
+          "10442969",
+          "10525592",
+          "11007629",
+          "11444446",
+          "11506100",
+          "14739797",
+          "15595593",
+          "16675938",
+          "17665078",
+          "19923079",
+          "21192268",
+          "23252750",
+          "23372884",
+          "23683446",
+          "24573971",
+          "25558191",
+          "25844131",
+          "28101342",
+          "35117858",
+          "37875833",
+          "40295922",
+          "9428852",
+          "9806701"
+        ],
+        "remifentanil": [
+          "10442969",
+          "11007629",
+          "14739797",
+          "21192268",
+          "22977750",
+          "23372884"
+        ],
+        "rocuronium": [
+          "11049917",
+          "12776646",
+          "14617582",
+          "14693597",
+          "15110367",
+          "15264506",
+          "15721727",
+          "17156221",
+          "17426802",
+          "17953333",
+          "22584638",
+          "23372884",
+          "24257390",
+          "24567808",
+          "27482310",
+          "28261559",
+          "29517695",
+          "40156177",
+          "40859970",
+          "9821999",
+          "9849281"
+        ],
+        "tetracaine": [
+          "35117858"
+        ],
+        "thyroid": [
+          "43253581"
+        ],
+        "tramadol": [
+          "25558191"
+        ]
+      }
+    },
+    "DENOSUMAB": {
+      "seats": [
+        "M05B-1"
+      ],
+      "needed": 2,
+      "held": {
+        "teriparatide": [
+          "23683600",
+          "25933031",
+          "27250971",
+          "28690911"
+        ]
+      },
+      "literal": {
+        "abatacept": [
+          "29535527"
+        ],
+        "aflibercept": [
+          "36316649"
+        ],
+        "alendronate": [
+          "17708711",
+          "18495508",
+          "18767928",
+          "20222106",
+          "20827547",
+          "21927922",
+          "24141036",
+          "24275677",
+          "25726417",
+          "25933031",
+          "28087216",
+          "29543887",
+          "30690785",
+          "31002319",
+          "31665314",
+          "33631355",
+          "34530172",
+          "37323099",
+          "37798320",
+          "38395247",
+          "38477808",
+          "38753892",
+          "39112628",
+          "39248270",
+          "40496553",
+          "41225545",
+          "41258429",
+          "41281932",
+          "42056270",
+          "42096654",
+          "42307760",
+          "42334992"
+        ],
+        "bevacizumab": [
+          "36316649",
+          "39922223"
+        ],
+        "calcitonin salmon": [
+          "25726417"
+        ],
+        "calcitriol": [
+          "23265605",
+          "25955225",
+          "42212302"
+        ],
+        "calcium": [
+          "21060033",
+          "21353695",
+          "21491487",
+          "22461041",
+          "23265605",
+          "24162260",
+          "28445420",
+          "29021920",
+          "29495518",
+          "29721807",
+          "29933364",
+          "30588001",
+          "33132906",
+          "33387064",
+          "33975993",
+          "34738836",
+          "34853264",
+          "35383950",
+          "37873516",
+          "38205220",
+          "38360579",
+          "39008783",
+          "40650741",
+          "41253009",
+          "41444308",
+          "41760038",
+          "43106968",
+          "43259480"
+        ],
+        "calcium gluconate": [
+          "22461041"
+        ],
+        "cinacalcet": [
+          "32333877"
+        ],
+        "etanercept": [
+          "33245790"
+        ],
+        "insulin": [
+          "37373436"
+        ],
+        "lapatinib": [
+          "39922223"
+        ],
+        "metformin": [
+          "40932197"
+        ],
+        "methotrexate": [
+          "33245790"
+        ],
+        "pazopanib": [
+          "40878642"
+        ],
+        "pertuzumab": [
+          "39922223"
+        ],
+        "pioglitazone": [
+          "37873516"
+        ],
+        "raloxifene": [
+          "25726417",
+          "35884799",
+          "37798320"
+        ],
+        "risedronate": [
+          "24141036",
+          "25726417",
+          "29631782",
+          "32715031"
+        ],
+        "rituximab": [
+          "33245790"
+        ],
+        "sodium chloride": [
+          "43259480"
+        ],
+        "sunitinib": [
+          "39922223"
+        ],
+        "tocilizumab": [
+          "29535527"
+        ],
+        "trastuzumab": [
+          "39922223"
+        ],
+        "vitamin d3": [
+          "38205220",
+          "41253009"
+        ],
+        "zinc": [
+          "38324176"
+        ],
+        "zoledronic acid": [
+          "21060033",
+          "21343556",
+          "21353695",
+          "22870908",
+          "23265605",
+          "23541567",
+          "24162260",
+          "26345558",
+          "27270237",
+          "27402103",
+          "27679503",
+          "28485692",
+          "29123990",
+          "29395290",
+          "29429912",
+          "32026309",
+          "33507574",
+          "33560384",
+          "33791853",
+          "34738836",
+          "36333954",
+          "37402061",
+          "37808402",
+          "38360579",
+          "39498489",
+          "40005476",
+          "40821653",
+          "40831958",
+          "40878642",
+          "41056494",
+          "41110337",
+          "41253009",
+          "42096654",
+          "42437851",
+          "42591318",
+          "43106968",
+          "43259480"
+        ]
+      },
+      "verify_name": {}
+    },
+    "DEXCHLORPHENIRAMINE MALEATE": {
+      "seats": [
+        "R06A-3"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {
+        "budesonide": [
+          "6139040"
+        ]
+      },
+      "verify_name": {
+        "arginine": [
+          "956343"
+        ],
+        "dexamethasone": [
+          "11237379"
+        ],
+        "diphenhydramine": [
+          "25785934"
+        ],
+        "fexofenadine": [
+          "25785934"
+        ],
+        "growth hormone": [
+          "956343"
+        ],
+        "insulin": [
+          "956343"
+        ],
+        "loratadine": [
+          "25785934"
+        ],
+        "paclitaxel": [
+          "11237379"
+        ]
+      }
+    },
+    "DYPHYLLINE": {
+      "seats": [
+        "R03D-3"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {
+        "acetaminophen": [
+          "6181911"
+        ],
+        "salicylate": [
+          "6181911"
+        ],
+        "theophylline": [
+          "12207237",
+          "14522037",
+          "3597645",
+          "512873",
+          "6181911",
+          "6643694",
+          "6851414",
+          "7073120",
+          "7309903",
+          "7451620",
+          "977712"
+        ]
+      },
+      "verify_name": {}
+    },
+    "IRON (POLYSACCHARIDE COMPLEX)": {
+      "seats": [
+        "B03A-2"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "LINDANE": {
+      "seats": [
+        "P03A-2"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {
+        "crotamiton": [
+          "1375206"
+        ],
+        "ivermectin": [
+          "11603388",
+          "19040826",
+          "23772999"
+        ],
+        "permethrin": [
+          "1375206",
+          "16481707",
+          "1689135",
+          "17884035",
+          "2426940",
+          "2437521",
+          "2444166",
+          "2472724",
+          "2472976",
+          "26861425",
+          "30256155",
+          "34319145",
+          "35204751",
+          "8712847"
+        ],
+        "sulfamethoxazole": [
+          "12666731"
+        ],
+        "thyroid": [
+          "27187793",
+          "30256155"
+        ],
+        "trimethoprim": [
+          "12666731"
+        ]
+      },
+      "verify_name": {}
+    },
+    "METHSCOPOLAMINE": {
+      "seats": [
+        "A03B-3"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {
+        "atropine": [
+          "1120394",
+          "94631"
+        ],
+        "desipramine": [
+          "7000030"
+        ],
+        "dopamine": [
+          "3018822"
+        ],
+        "epinephrine": [
+          "3018822"
+        ],
+        "growth hormone": [
+          "3018822"
+        ],
+        "neostigmine": [
+          "3018822"
+        ],
+        "norepinephrine": [
+          "3018822",
+          "387329"
+        ],
+        "scopolamine": [
+          "3018822",
+          "8424733"
+        ]
+      },
+      "verify_name": {}
+    },
+    "SOMATROPIN": {
+      "seats": [
+        "H01A-1"
+      ],
+      "needed": 2,
+      "held": {
+        "human insulin": [
+          "23781325"
+        ]
+      },
+      "literal": {
+        "bevacizumab": [
+          "27876365"
+        ],
+        "dextrose": [
+          "34150571"
+        ],
+        "etanercept": [
+          "27876365"
+        ],
+        "filgrastim": [
+          "27876365"
+        ],
+        "glucagon": [
+          "27876365",
+          "4471413"
+        ],
+        "growth hormone": [
+          "10984298",
+          "11505794",
+          "12364427",
+          "15240597",
+          "16466607",
+          "16677056",
+          "18802875",
+          "20215772",
+          "20708421",
+          "20961422",
+          "26727076",
+          "2691122",
+          "27876365",
+          "29699852",
+          "31829160",
+          "31972476",
+          "32557273",
+          "32973992",
+          "34913019",
+          "35263755",
+          "35428884",
+          "35521713",
+          "36101713",
+          "39612101",
+          "39843388",
+          "41472888",
+          "41955533",
+          "42335808",
+          "42720214",
+          "42860242",
+          "43089689",
+          "7010995"
+        ],
+        "hyaluronidase": [
+          "27876365"
+        ],
+        "infliximab": [
+          "27876365"
+        ],
+        "insulin": [
+          "12364427",
+          "41472888",
+          "995300"
+        ],
+        "octreotide": [
+          "29699852"
+        ],
+        "rituximab": [
+          "27876365"
+        ],
+        "thyroid": [
+          "42335808"
+        ],
+        "tolbutamide": [
+          "995300"
+        ],
+        "trastuzumab": [
+          "27876365"
+        ]
+      },
+      "verify_name": {}
+    },
+    "TEICOPLANIN": {
+      "seats": [
+        "J01X-1"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {
+        "amikacin": [
+          "2146452",
+          "2149492",
+          "25880733",
+          "27538956",
+          "28686663",
+          "2956228",
+          "30439311",
+          "8723474"
+        ],
+        "amoxicillin": [
+          "25880733"
+        ],
+        "ampicillin": [
+          "1520797",
+          "18473099",
+          "25880733",
+          "9756756"
+        ],
+        "calcium": [
+          "19269903"
+        ],
+        "cefepime": [
+          "28139739"
+        ],
+        "ceftazidime": [
+          "1829879",
+          "2149492",
+          "25880733"
+        ],
+        "charcoal": [
+          "9506285"
+        ],
+        "ciprofloxacin": [
+          "1361798",
+          "1520797",
+          "17855186",
+          "24901926",
+          "2808210",
+          "28427133"
+        ],
+        "clindamycin": [
+          "10473235",
+          "30439311"
+        ],
+        "co-trimoxazole": [
+          "2808210"
+        ],
+        "dextrose": [
+          "2533683"
+        ],
+        "erythromycin": [
+          "28427133"
+        ],
+        "fluconazole": [
+          "2149047",
+          "37144212"
+        ],
+        "fusidic acid": [
+          "1361798",
+          "17178427",
+          "8521744"
+        ],
+        "gentamicin": [
+          "10473235",
+          "15866007",
+          "2149049",
+          "2526111",
+          "25880733",
+          "27538956",
+          "28427133",
+          "2871099",
+          "30439311",
+          "9096188",
+          "9573458",
+          "9756756"
+        ],
+        "histamine": [
+          "1384423"
+        ],
+        "imipenem": [
+          "2808210",
+          "28427133",
+          "36084471",
+          "41366645",
+          "41849094",
+          "41995939"
+        ],
+        "isavuconazole": [
+          "39691397"
+        ],
+        "ketoconazole": [
+          "38917389"
+        ],
+        "leucovorin": [
+          "19269903"
+        ],
+        "leucovorin calcium": [
+          "19269903"
+        ],
+        "levofloxacin": [
+          "11561805",
+          "17855186"
+        ],
+        "linezolid": [
+          "11561805",
+          "12860502",
+          "14711840",
+          "14729745",
+          "15705641",
+          "17855184",
+          "18728718",
+          "19803704",
+          "28427133",
+          "30826487",
+          "31813640",
+          "36084471",
+          "36300737",
+          "37144212",
+          "41366645",
+          "41783908",
+          "41970746",
+          "42437415"
+        ],
+        "methylprednisolone": [
+          "36474610"
+        ],
+        "metronidazole": [
+          "25880733"
+        ],
+        "ofloxacin": [
+          "2146452",
+          "9368084"
+        ],
+        "piperacillin": [
+          "1839490",
+          "2149049",
+          "2149492",
+          "30439311",
+          "30826487",
+          "32944771",
+          "33637370",
+          "37144212",
+          "41366645",
+          "8723474"
+        ],
+        "plasma protein": [
+          "1840325",
+          "33030704"
+        ],
+        "posaconazole": [
+          "37144212",
+          "39691397"
+        ],
+        "quetiapine": [
+          "43016433"
+        ],
+        "rifampin": [
+          "1361798",
+          "2533051",
+          "2959197"
+        ],
+        "sulbactam": [
+          "37144212",
+          "41366645"
+        ],
+        "tacrolimus": [
+          "24494811",
+          "41645306"
+        ],
+        "theophylline": [
+          "1462011"
+        ],
+        "trimethoprim": [
+          "30439311"
+        ],
+        "urea": [
+          "40521008",
+          "41849094"
+        ],
+        "vancomycin": [
+          "10123835",
+          "11427551",
+          "11561805",
+          "11595984",
+          "1361798",
+          "1384423",
+          "1462011",
+          "16258825",
+          "1688341",
+          "18193385",
+          "1834010",
+          "1839490",
+          "18728718",
+          "19026035",
+          "19546358",
+          "19803704",
+          "2149050",
+          "2149492",
+          "2149920",
+          "2150408",
+          "22017186",
+          "22155824",
+          "23299065",
+          "23429076",
+          "24610668",
+          "2497704",
+          "2526111",
+          "25880733",
+          "26761092",
+          "27257437",
+          "27283055",
+          "27538956",
+          "27809799",
+          "2808210",
+          "28139739",
+          "28427133",
+          "28674307",
+          "2871099",
+          "2945811",
+          "2956228",
+          "30267931",
+          "30439311",
+          "31373043",
+          "31813640",
+          "32439433",
+          "33637370",
+          "34194873",
+          "36084471",
+          "36300737",
+          "36918748",
+          "37144212",
+          "38518847",
+          "39691397",
+          "41366645",
+          "41491391",
+          "41544845",
+          "41970746",
+          "42207484",
+          "42437415",
+          "7486929",
+          "7811016",
+          "8783345",
+          "9350607",
+          "9421314"
+        ],
+        "voriconazole": [
+          "36084471",
+          "37144212",
+          "39691397",
+          "41366645"
+        ]
+      },
+      "verify_name": {}
+    },
+    "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)": {
+      "seats": [
+        "N04A-1"
+      ],
+      "needed": 2,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "A. ACUTUS ANTIVENIN 1000 TYROSINE U": {
+      "seats": [
+        "J06A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "AESCULUS HIPPOCASTANUM L EXTRACT": {
+      "seats": [
+        "C05C-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ALBUMIN TANNATE (=TANNALBIN)": {
+      "seats": [
+        "A07X-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)": {
+      "seats": [
+        "A02A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "AMINOCAPROIC ACID EPSILON-": {
+      "seats": [
+        "B02A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ANAGRELIDE HCL": {
+      "seats": [
+        "L01X-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "adenosine": [
+          "3006459"
+        ],
+        "busulfan": [
+          "31142846"
+        ],
+        "hydroxyurea": [
+          "31142846",
+          "31982039",
+          "33123978",
+          "35924546",
+          "36183610"
+        ]
+      }
+    },
+    "ANTIBIOTICS-RESISTANT LACTIC ACID BACTERIAE": {
+      "seats": [
+        "A07F-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ANTIHEMOPHILIC FACTOR (RECOMBINANT) PEGYLATED": {
+      "seats": [
+        "B02B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ANTIVENIN OF D.RUSSELLII": {
+      "seats": [
+        "J06A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ASPARTATE CALCIUM": {
+      "seats": [
+        "A12A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ASPARTATE POTASSIUM L-": {
+      "seats": [
+        "A12B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "BENZARONE": {
+      "seats": [
+        "C05C-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "benzbromarone": [
+          "3374026"
+        ]
+      },
+      "verify_name": {}
+    },
+    "BENZONATATE": {
+      "seats": [
+        "R05D-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "BETAMETHASONE SODIUM PHOSPHATE": {
+      "seats": [
+        "S01B-2"
+      ],
+      "needed": 3,
+      "held": {
+        "colchicine": [
+          "37789351"
+        ]
+      },
+      "literal": {
+        "betamethasone dipropionate": [
+          "27695531",
+          "34949936"
+        ],
+        "dexamethasone": [
+          "34949936"
+        ],
+        "prednisolone": [
+          "27695531"
+        ]
+      },
+      "verify_name": {}
+    },
+    "BETHANECHOL CHLORIDE": {
+      "seats": [
+        "N07A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "acetylcholine": [
+          "8534741"
+        ],
+        "ascorbic acid": [
+          "6131096"
+        ],
+        "quinidine": [
+          "9775343"
+        ],
+        "rifampin": [
+          "9775343"
+        ],
+        "tetracycline": [
+          "9775343"
+        ],
+        "urea": [
+          "8534741"
+        ]
+      },
+      "verify_name": {}
+    },
+    "BIFONAZOLE": {
+      "seats": [
+        "D01A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "amikacin": [
+          "31035691"
+        ],
+        "aprepitant": [
+          "31035691"
+        ],
+        "azithromycin": [
+          "31035691"
+        ],
+        "ciprofloxacin": [
+          "31035691"
+        ],
+        "cisplatin": [
+          "34801972"
+        ],
+        "clotrimazole": [
+          "30579954",
+          "31035691",
+          "34801972"
+        ],
+        "doxycycline": [
+          "31035691"
+        ],
+        "erythromycin": [
+          "31035691"
+        ],
+        "gentamicin": [
+          "31035691"
+        ],
+        "lopinavir": [
+          "31035691"
+        ],
+        "miconazole": [
+          "31035691"
+        ],
+        "rifampin": [
+          "31035691"
+        ],
+        "ritonavir": [
+          "31035691"
+        ],
+        "urea": [
+          "10907343",
+          "10940120",
+          "1386263",
+          "1532948",
+          "1840471",
+          "23586591",
+          "26472342",
+          "2975153",
+          "33088816",
+          "7591419",
+          "9487003"
+        ]
+      },
+      "verify_name": {}
+    },
+    "BOTULINUM TOXIN TYPE A": {
+      "seats": [
+        "M03A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "epinephrine": [
+          "24308152"
+        ],
+        "gabapentin": [
+          "40939013"
+        ],
+        "lidocaine": [
+          "16336883",
+          "21750460",
+          "24308152"
+        ],
+        "liraglutide": [
+          "41173332"
+        ],
+        "methylprednisolone": [
+          "10692608"
+        ],
+        "minoxidil": [
+          "39154106"
+        ],
+        "oxybutynin": [
+          "32691938"
+        ],
+        "triamcinolone": [
+          "39953344"
+        ],
+        "triamcinolone acetonide": [
+          "43039988"
+        ]
+      },
+      "verify_name": {}
+    },
+    "BROMELAIN": {
+      "seats": [
+        "M09A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "ampicillin": [
+          "3761718"
+        ],
+        "cephalexin": [
+          "3761718"
+        ],
+        "chymotrypsin": [
+          "27889883",
+          "9298178"
+        ],
+        "diclofenac": [
+          "39569246",
+          "40827177"
+        ],
+        "diclofenac sodium": [
+          "28764284"
+        ],
+        "escin": [
+          "36544851",
+          "37371797",
+          "38931445"
+        ],
+        "ibuprofen": [
+          "12466693"
+        ],
+        "levofloxacin": [
+          "27711089"
+        ],
+        "urea": [
+          "41755647"
+        ],
+        "zinc": [
+          "36011184"
+        ]
+      },
+      "verify_name": {}
+    },
+    "BROMHEXINE HCL": {
+      "seats": [
+        "R05C-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "oxytetracycline": [
+          "4617590"
+        ]
+      },
+      "verify_name": {
+        "amoxicillin": [
+          "7741782"
+        ],
+        "erythromycin": [
+          "6981522",
+          "7049878"
+        ],
+        "lidocaine": [
+          "34131945"
+        ],
+        "oxytetracycline": [
+          "34131945",
+          "4566551",
+          "4645025",
+          "4649365"
+        ],
+        "terbutaline": [
+          "22131621"
+        ]
+      }
+    },
+    "CADEXOMER IODINE": {
+      "seats": [
+        "D03A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)": {
+      "seats": [
+        "S01X-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "CEFADROXIL (MONOHYDRATE)": {
+      "seats": [
+        "J01D-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "CENTELLA": {
+      "seats": [
+        "D03A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "CENTELLA ASIATICA": {
+      "seats": [
+        "D03A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "isoniazid": [
+          "41576612"
+        ],
+        "vitamin e": [
+          "31558010"
+        ]
+      },
+      "verify_name": {}
+    },
+    "CHOLINE SALICYLATE": {
+      "seats": [
+        "A01A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "CHYMOTRYPSIN": {
+      "seats": [
+        "B06A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "aprotinin": [
+          "8858277"
+        ],
+        "bromelain": [
+          "27889883",
+          "9298178"
+        ],
+        "heparin": [
+          "1909634"
+        ]
+      },
+      "verify_name": {}
+    },
+    "COBAMAMIDE": {
+      "seats": [
+        "B03B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "COCARBOXYLASE (=THIAMINE PYROPHOSPHATE)": {
+      "seats": [
+        "A11D-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "CROTAMITON": {
+      "seats": [
+        "P03A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "ivermectin": [
+          "41502969"
+        ],
+        "lindane": [
+          "1375206"
+        ],
+        "permethrin": [
+          "1375206",
+          "2188239",
+          "24881286",
+          "31094122",
+          "41502969"
+        ]
+      },
+      "verify_name": {}
+    },
+    "DARBEPOETIN ALFA": {
+      "seats": [
+        "B03X-2"
+      ],
+      "needed": 3,
+      "held": {
+        "aspirin": [
+          "43121410"
+        ]
+      },
+      "literal": {
+        "carboplatin": [
+          "21273182"
+        ],
+        "enoxaparin": [
+          "15332224"
+        ],
+        "epoetin alfa": [
+          "14693304",
+          "15040644",
+          "15332224",
+          "15561813",
+          "16177289",
+          "16236682",
+          "16238908",
+          "16381629",
+          "16406064",
+          "16706573",
+          "16710026",
+          "17250880",
+          "17371333",
+          "17381380",
+          "18343258",
+          "18651544",
+          "19584392",
+          "21046285",
+          "21930831",
+          "22591754",
+          "23847411",
+          "35496974",
+          "40725554"
+        ],
+        "roxadustat": [
+          "32493693"
+        ]
+      },
+      "verify_name": {}
+    },
+    "DICETHIAMINE HCL": {
+      "seats": [
+        "A11D-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "DICYCLOMINE": {
+      "seats": [
+        "A03A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "ampicillin": [
+          "443241"
+        ],
+        "aspirin": [
+          "443241"
+        ],
+        "codeine": [
+          "443241"
+        ],
+        "diazepam": [
+          "443241"
+        ],
+        "insulin": [
+          "443241"
+        ],
+        "phenobarbital": [
+          "443241"
+        ],
+        "phenylephrine": [
+          "443241"
+        ],
+        "progesterone": [
+          "443241"
+        ],
+        "pyridoxine": [
+          "443241"
+        ],
+        "tetracycline": [
+          "443241"
+        ]
+      },
+      "verify_name": {}
+    },
+    "DIHYDROERGOTAMINE METHANESULPHONATE": {
+      "seats": [
+        "N02C-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "adapalene": [
+          "41129723"
+        ],
+        "adenosine": [
+          "19751370"
+        ],
+        "bromocriptine": [
+          "41129723"
+        ],
+        "dexamethasone": [
+          "16362192"
+        ],
+        "diazepam": [
+          "7200787"
+        ],
+        "dopamine": [
+          "19751370"
+        ],
+        "dutasteride": [
+          "41129723"
+        ],
+        "heparin": [
+          "2847348",
+          "4051120",
+          "6612697",
+          "7245123",
+          "758493"
+        ],
+        "hydroxyzine": [
+          "16362192"
+        ],
+        "irinotecan": [
+          "41129723"
+        ],
+        "itraconazole": [
+          "42530156"
+        ],
+        "ketoconazole": [
+          "22174351"
+        ],
+        "metoclopramide": [
+          "11903525"
+        ],
+        "netupitant": [
+          "41129723"
+        ],
+        "nilotinib": [
+          "41129723"
+        ],
+        "norepinephrine": [
+          "7030580"
+        ],
+        "plasma protein": [
+          "1815973"
+        ],
+        "rolapitant": [
+          "41129723"
+        ],
+        "sumatriptan": [
+          "10160470",
+          "1653135",
+          "8262783",
+          "8639069"
+        ],
+        "telmisartan": [
+          "41129723"
+        ],
+        "tolvaptan": [
+          "41129723"
+        ],
+        "valproate": [
+          "11903525"
+        ]
+      }
+    },
+    "DIHYDROERGOTOXINE": {
+      "seats": [
+        "C04A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "hydrochlorothiazide": [
+          "6493145"
+        ],
+        "reserpine": [
+          "6493145"
+        ]
+      },
+      "verify_name": {}
+    },
+    "DIISOPROPYLAMINE DICHLORACETATE": {
+      "seats": [
+        "A05B-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "DIMETHICONE (=DIMETHYLPOLYSILOXANE=POLYMETHYL SILOXANE)": {
+      "seats": [
+        "A03A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)": {
+      "seats": [
+        "A07B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+      "seats": [
+        "M05B-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "EFANESOCTOCOG ALFA (BIVV001)": {
+      "seats": [
+        "B02B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "EMEDASTINE (AS DIFUMARATE)": {
+      "seats": [
+        "S01G-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "EPOETIN ALFA": {
+      "seats": [
+        "B03X-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "amlodipine": [
+          "42682735"
+        ],
+        "ascorbic acid": [
+          "11276634",
+          "17687066"
+        ],
+        "calcium carbonate": [
+          "42682735"
+        ],
+        "clopidogrel": [
+          "42682735"
+        ],
+        "darbepoetin alfa": [
+          "14693304",
+          "15040644",
+          "15332224",
+          "15561813",
+          "16177289",
+          "16236682",
+          "16238908",
+          "16381629",
+          "16406064",
+          "16706573",
+          "16710026",
+          "17250880",
+          "17371333",
+          "17381380",
+          "18343258",
+          "18651544",
+          "19584392",
+          "21046285",
+          "21930831",
+          "22591754",
+          "23847411",
+          "35496974",
+          "40725554"
+        ],
+        "enoxaparin": [
+          "15332224"
+        ],
+        "folic acid": [
+          "17687066"
+        ],
+        "furosemide": [
+          "42682735"
+        ],
+        "losartan": [
+          "42682735"
+        ],
+        "roxadustat": [
+          "26846333"
+        ],
+        "stanozolol": [
+          "33837816"
+        ]
+      },
+      "verify_name": {}
+    },
+    "EPOETIN BETA (GENETICAL RECOMBINANT)": {
+      "seats": [
+        "B03X-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "ESCIN": {
+      "seats": [
+        "C05C-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "bromelain": [
+          "36544851",
+          "37371797",
+          "38931445"
+        ],
+        "heparin": [
+          "12055112"
+        ],
+        "indinavir": [
+          "15823768"
+        ],
+        "salicylate": [
+          "11531036",
+          "12055112"
+        ],
+        "telmisartan": [
+          "20185376"
+        ]
+      },
+      "verify_name": {}
+    },
+    "ETOFENAMATE": {
+      "seats": [
+        "M02A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "anastrozole": [
+          "41947789"
+        ]
+      },
+      "verify_name": {}
+    },
+    "FARICIMAB": {
+      "seats": [
+        "S01L-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "aflibercept": [
+          "40926008",
+          "41666379",
+          "42484679",
+          "42518711",
+          "42518796",
+          "43001148",
+          "43167913"
+        ],
+        "ranibizumab": [
+          "41156127",
+          "41666379"
+        ]
+      },
+      "verify_name": {}
+    },
+    "FILGRASTIM": {
+      "seats": [
+        "L03A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "bevacizumab": [
+          "27876365"
+        ],
+        "boceprevir": [
+          "24708229"
+        ],
+        "carboplatin": [
+          "10080614",
+          "10672782",
+          "10893282",
+          "11181685",
+          "15514375",
+          "17049403",
+          "17337086",
+          "30309761",
+          "8956800",
+          "9124202",
+          "9377855"
+        ],
+        "cisplatin": [
+          "12560443",
+          "12795532",
+          "12855624",
+          "17337086",
+          "30309761"
+        ],
+        "cyclophosphamide": [
+          "11181685",
+          "14565651",
+          "16129844",
+          "16883311",
+          "19920107",
+          "25910537",
+          "30309761",
+          "34034961",
+          "34498764",
+          "8956800",
+          "9124202",
+          "9213323",
+          "9377855",
+          "9516922"
+        ],
+        "cyclosporine": [
+          "24708229"
+        ],
+        "docetaxel": [
+          "10986062",
+          "12123336",
+          "12721265",
+          "16622259",
+          "20019087",
+          "9213323"
+        ],
+        "doxorubicin": [
+          "11350887",
+          "12123336",
+          "14565651",
+          "19920107",
+          "20019087",
+          "9150898"
+        ],
+        "epirubicin": [
+          "16129844",
+          "9552049"
+        ],
+        "etanercept": [
+          "16622259",
+          "27876365"
+        ],
+        "fludarabine": [
+          "18987661"
+        ],
+        "gemcitabine": [
+          "17337086"
+        ],
+        "glucagon": [
+          "27876365"
+        ],
+        "growth hormone": [
+          "27876365"
+        ],
+        "hyaluronidase": [
+          "27876365"
+        ],
+        "infliximab": [
+          "27876365"
+        ],
+        "irinotecan": [
+          "11822765",
+          "15514375"
+        ],
+        "isotretinoin": [
+          "42490004"
+        ],
+        "leucovorin": [
+          "9150898"
+        ],
+        "methotrexate": [
+          "7524607",
+          "8638531"
+        ],
+        "methylprednisolone": [
+          "12560443"
+        ],
+        "paclitaxel": [
+          "10080614",
+          "10334525",
+          "10672782",
+          "10893282",
+          "11157037",
+          "11181685",
+          "11350887",
+          "12721265",
+          "15514375",
+          "17337086",
+          "30309761",
+          "9193331",
+          "9516922",
+          "9773805"
+        ],
+        "prednisolone": [
+          "14565651"
+        ],
+        "rituximab": [
+          "27876365",
+          "30930398"
+        ],
+        "somatropin": [
+          "27876365"
+        ],
+        "tacrolimus": [
+          "24708229"
+        ],
+        "telaprevir": [
+          "24708229"
+        ],
+        "trastuzumab": [
+          "27876365"
+        ],
+        "valspodar": [
+          "11157037",
+          "11350887"
+        ]
+      },
+      "verify_name": {}
+    },
+    "FLUDIAZEPAM": {
+      "seats": [
+        "N05B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "FLUOCINONIDE": {
+      "seats": [
+        "D07A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "betamethasone 17-valerate": [
+          "374799",
+          "396316"
+        ],
+        "clobetasol propionate": [
+          "2370328"
+        ],
+        "hydrocortisone": [
+          "364458"
+        ],
+        "miconazole": [
+          "10218041"
+        ],
+        "mometasone furoate": [
+          "9377614"
+        ],
+        "neomycin": [
+          "4600041"
+        ],
+        "tazarotene": [
+          "9591815"
+        ],
+        "urea": [
+          "364458"
+        ]
+      },
+      "verify_name": {}
+    },
+    "FLUOROMETHOLONE": {
+      "seats": [
+        "S01B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "bromfenac": [
+          "19348602",
+          "23429038"
+        ],
+        "cyclosporine": [
+          "39604906"
+        ],
+        "dexamethasone": [
+          "12212061",
+          "23429038",
+          "27990365",
+          "29782196",
+          "6615752",
+          "6893544"
+        ],
+        "diclofenac": [
+          "10698027",
+          "24493163",
+          "29782196"
+        ],
+        "diclofenac sodium": [
+          "26322818"
+        ],
+        "ketorolac tromethamine": [
+          "12678152"
+        ],
+        "ketotifen": [
+          "18631332"
+        ],
+        "levofloxacin": [
+          "27990365"
+        ],
+        "nepafenac": [
+          "21855758"
+        ],
+        "prednisolone acetate": [
+          "12678152",
+          "25062336",
+          "28652697"
+        ],
+        "tacrolimus": [
+          "22821643"
+        ]
+      },
+      "verify_name": {}
+    },
+    "FUSAFUNGINE": {
+      "seats": [
+        "R02A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "GABEXATE MESILATE": {
+      "seats": [
+        "B02A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "aprotinin": [
+          "7506742"
+        ],
+        "heparin": [
+          "10499652",
+          "121458",
+          "14976449"
+        ],
+        "octreotide": [
+          "11280830"
+        ]
+      },
+      "verify_name": {
+        "octreotide": [
+          "42952646"
+        ]
+      }
+    },
+    "GEMCITABINE HYDROCHLORIDE": {
+      "seats": [
+        "L01B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "adenosine": [
+          "10561275"
+        ],
+        "aprepitant": [
+          "26087891"
+        ],
+        "busulfan": [
+          "39341929"
+        ],
+        "calcium": [
+          "41400640"
+        ],
+        "capecitabine": [
+          "14998852",
+          "20163987",
+          "21084429",
+          "24705980",
+          "27259714"
+        ],
+        "carboplatin": [
+          "17337086",
+          "18166843",
+          "21978765",
+          "29849674",
+          "40779028"
+        ],
+        "celecoxib": [
+          "15726370"
+        ],
+        "chlorambucil": [
+          "17021843",
+          "27206493"
+        ],
+        "cisplatin": [
+          "11000580",
+          "12504621",
+          "14533437",
+          "15111354",
+          "16523337",
+          "16728485",
+          "17337086",
+          "19383850",
+          "21890383",
+          "23748804",
+          "26045340",
+          "26087891",
+          "26980471",
+          "29163820",
+          "29615077",
+          "29696360",
+          "30837503",
+          "34722623",
+          "9499442",
+          "9598132"
+        ],
+        "cladribine": [
+          "21949608"
+        ],
+        "coenzyme q10": [
+          "41251181"
+        ],
+        "cyclophosphamide": [
+          "15735116",
+          "17021843",
+          "38143740"
+        ],
+        "dexamethasone": [
+          "26087891"
+        ],
+        "docetaxel": [
+          "11000580",
+          "11551423",
+          "11561784",
+          "12172503",
+          "14679126",
+          "15117993",
+          "20107799",
+          "20697775",
+          "21084429",
+          "21679005",
+          "21949608",
+          "23098625",
+          "24705980",
+          "24736579",
+          "24744161",
+          "41251181"
+        ],
+        "doxorubicin": [
+          "11000580",
+          "11252889",
+          "11899647",
+          "16721358",
+          "22205203",
+          "27259714",
+          "34722623",
+          "38143740",
+          "9935183"
+        ],
+        "epirubicin": [
+          "11000580",
+          "11252889",
+          "12123338",
+          "12621462",
+          "14710202",
+          "14734004",
+          "15735116",
+          "21679005",
+          "42675137"
+        ],
+        "filgrastim": [
+          "17337086"
+        ],
+        "fludarabine": [
+          "18766965",
+          "8632676"
+        ],
+        "fluorouracil": [
+          "11032598",
+          "15735116",
+          "21890383",
+          "40720715"
+        ],
+        "human immunoglobulin": [
+          "26980471"
+        ],
+        "hydroxyurea": [
+          "12168813",
+          "12439592"
+        ],
+        "ibuprofen": [
+          "35268736"
+        ],
+        "irinotecan": [
+          "17345085",
+          "21890383",
+          "27206493",
+          "38232341",
+          "40720715"
+        ],
+        "leucovorin": [
+          "14533437",
+          "40720715",
+          "41251181"
+        ],
+        "methotrexate": [
+          "11000580",
+          "17021843",
+          "38143740"
+        ],
+        "mitomycin c": [
+          "11172947",
+          "14676810",
+          "14734004",
+          "14998852",
+          "19171491",
+          "19657653",
+          "21949608",
+          "23510863",
+          "23933944",
+          "25682834",
+          "34722623",
+          "38143740",
+          "41216726",
+          "42675137"
+        ],
+        "olaparib": [
+          "38143740"
+        ],
+        "oxaliplatin": [
+          "17075318",
+          "17961191",
+          "19415279",
+          "24736579",
+          "38232341",
+          "40720715"
+        ],
+        "paclitaxel": [
+          "10561275",
+          "11000580",
+          "11252889",
+          "11822754",
+          "11899647",
+          "12123338",
+          "12721761",
+          "14710202",
+          "15735116",
+          "16523337",
+          "17337086",
+          "17551496",
+          "19415279",
+          "19500405",
+          "21978765",
+          "38143740",
+          "38232341",
+          "9499442",
+          "9935183"
+        ],
+        "palonosetron": [
+          "26087891"
+        ],
+        "pazopanib": [
+          "23064954"
+        ],
+        "pegylated liposomal doxorubicin": [
+          "17551496"
+        ],
+        "pertuzumab": [
+          "27259714"
+        ],
+        "plasma protein": [
+          "35268736"
+        ],
+        "prednisolone": [
+          "24736579"
+        ],
+        "rituximab": [
+          "39341929"
+        ],
+        "sorafenib": [
+          "16397036",
+          "20163987",
+          "29163820"
+        ],
+        "tacrolimus": [
+          "39341929"
+        ],
+        "temozolomide": [
+          "38143740"
+        ],
+        "thyroid": [
+          "12439592",
+          "28424962"
+        ],
+        "trastuzumab": [
+          "27259714"
+        ],
+        "warfarin": [
+          "19829753"
+        ]
+      }
+    },
+    "GESTRINONE": {
+      "seats": [
+        "G03X-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "danazol": [
+          "16580390",
+          "2124231"
+        ]
+      },
+      "verify_name": {}
+    },
+    "GUANETHIDINE SULFATE": {
+      "seats": [
+        "C02C-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "desipramine": [
+          "5630743"
+        ]
+      },
+      "verify_name": {
+        "angiotensin ii": [
+          "4295249"
+        ],
+        "clonidine": [
+          "4731486"
+        ],
+        "epinephrine": [
+          "4738786"
+        ],
+        "hydrochlorothiazide": [
+          "14473573",
+          "4887948"
+        ],
+        "norepinephrine": [
+          "13952975",
+          "5431666"
+        ],
+        "reserpine": [
+          "1078555",
+          "1150361",
+          "13875430",
+          "13946095",
+          "13952975",
+          "14473573",
+          "2269803",
+          "2520406",
+          "4376593",
+          "4731486",
+          "6863363",
+          "776441"
+        ],
+        "timolol": [
+          "2657199",
+          "3866411",
+          "6385355"
+        ]
+      }
+    },
+    "HEPARINOID (=SODIUM POLYANHYDROMANNURONIC ACID SULFATE)": {
+      "seats": [
+        "C05B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "HUMAN IMMUNOGLOBULIN": {
+      "seats": [
+        "J06B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "aflibercept": [
+          "19949018"
+        ],
+        "calcium": [
+          "19395457"
+        ],
+        "cisplatin": [
+          "26980471"
+        ],
+        "cyclophosphamide": [
+          "32827162"
+        ],
+        "dexamethasone": [
+          "32078124"
+        ],
+        "docetaxel": [
+          "32827162"
+        ],
+        "gemcitabine": [
+          "26980471"
+        ]
+      },
+      "verify_name": {}
+    },
+    "HUMAN PLASMA PROTEIN THEREOF IMMUNOGLOBULIN G≧96％ W": {
+      "seats": [
+        "J06B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "HYDRALAZINE HCL": {
+      "seats": [
+        "C02D-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "antipyrine": [
+          "10649174",
+          "13270062"
+        ],
+        "atenolol": [
+          "38061552"
+        ],
+        "azathioprine": [
+          "32401746"
+        ],
+        "captopril": [
+          "1389714",
+          "1545080",
+          "3524637",
+          "6345633"
+        ],
+        "carbamazepine": [
+          "38061552"
+        ],
+        "carvedilol": [
+          "6151343"
+        ],
+        "clonidine": [
+          "16612254",
+          "32401746"
+        ],
+        "clopidogrel": [
+          "32401746"
+        ],
+        "disulfiram": [
+          "37768997"
+        ],
+        "dopamine": [
+          "7276228"
+        ],
+        "doxorubicin": [
+          "37768997"
+        ],
+        "enalapril": [
+          "2550637",
+          "2843341",
+          "8500244"
+        ],
+        "ethambutol": [
+          "32401746"
+        ],
+        "fluconazole": [
+          "38061552"
+        ],
+        "furosemide": [
+          "129008",
+          "16612254",
+          "7105621"
+        ],
+        "gabapentin": [
+          "38061552"
+        ],
+        "griseofulvin": [
+          "32401746"
+        ],
+        "hydrochlorothiazide": [
+          "26839841",
+          "2843341",
+          "29269753",
+          "3215126",
+          "4025172",
+          "4628678",
+          "5014738",
+          "7010854",
+          "7018363",
+          "7755939"
+        ],
+        "indomethacin": [
+          "3698464",
+          "6414822"
+        ],
+        "insulin": [
+          "29269753"
+        ],
+        "isosorbide dinitrate": [
+          "11835080",
+          "16596047",
+          "17207719",
+          "17372175",
+          "17854237",
+          "18041162",
+          "22858074",
+          "24970468",
+          "28707284",
+          "3524637",
+          "35480770",
+          "3552302",
+          "6193353",
+          "7225252",
+          "7276228",
+          "7282752",
+          "7304441",
+          "7438384",
+          "8500241",
+          "8500244"
+        ],
+        "lisinopril": [
+          "2550637",
+          "2843341",
+          "38061552"
+        ],
+        "lithium": [
+          "38061552"
+        ],
+        "losartan": [
+          "38061552"
+        ],
+        "metoprolol": [
+          "3191932",
+          "3215126",
+          "38061552",
+          "6123352",
+          "7010854"
+        ],
+        "nadolol": [
+          "6123352"
+        ],
+        "nicorandil": [
+          "11835080"
+        ],
+        "nifedipine": [
+          "3671250"
+        ],
+        "nitrendipine": [
+          "2843341"
+        ],
+        "pindolol": [
+          "786690"
+        ],
+        "propranolol": [
+          "4025172",
+          "5149097",
+          "6117309",
+          "6151343",
+          "6743474",
+          "6849740",
+          "7042373",
+          "7379440",
+          "893737"
+        ],
+        "ramipril": [
+          "7755939"
+        ],
+        "reserpine": [
+          "13228421",
+          "13248943",
+          "13275730",
+          "13295957",
+          "13392090",
+          "13616941",
+          "13856546",
+          "13875430",
+          "13966884",
+          "26839841",
+          "29269753",
+          "4628678",
+          "5014738"
+        ],
+        "sulfamethoxazole": [
+          "38061552"
+        ],
+        "timolol": [
+          "7018363"
+        ],
+        "topiramate": [
+          "38061552"
+        ],
+        "trimethoprim": [
+          "38061552"
+        ],
+        "valproate": [
+          "38061552"
+        ],
+        "valsartan": [
+          "38061552"
+        ],
+        "warfarin": [
+          "38061552"
+        ]
+      }
+    },
+    "HYDROXYCHLOROQUINE SULFATE": {
+      "seats": [
+        "P01B-1"
+      ],
+      "needed": 3,
+      "held": {
+        "azithromycin": [
+          "33688374"
+        ]
+      },
+      "literal": {
+        "aspirin": [
+          "42192522"
+        ],
+        "cannabidiol": [
+          "40456820"
+        ],
+        "chloroquine": [
+          "12224986",
+          "13427154",
+          "19289751",
+          "32493494"
+        ],
+        "enoxaparin": [
+          "42192522"
+        ],
+        "hydrocortisone": [
+          "43231689"
+        ],
+        "insulin": [
+          "37836548"
+        ],
+        "raloxifene": [
+          "32493494"
+        ],
+        "sildenafil": [
+          "43231689"
+        ],
+        "tamoxifen": [
+          "32493494"
+        ],
+        "zinc": [
+          "40546545"
+        ]
+      },
+      "verify_name": {
+        "abatacept": [
+          "31165299"
+        ],
+        "aspirin": [
+          "2242059"
+        ],
+        "azathioprine": [
+          "35643786",
+          "41328587"
+        ],
+        "cabergoline": [
+          "40442814"
+        ],
+        "calcium": [
+          "32802622"
+        ],
+        "calcium carbonate": [
+          "40679004"
+        ],
+        "chloroquine": [
+          "10848718",
+          "16027300",
+          "33031797",
+          "33483756",
+          "34621417",
+          "34863267",
+          "39264960",
+          "40729153"
+        ],
+        "dextromethorphan": [
+          "10848718"
+        ],
+        "doxycycline": [
+          "32802622",
+          "39978372"
+        ],
+        "enoxaparin": [
+          "40679004"
+        ],
+        "infliximab": [
+          "32433827",
+          "35643786"
+        ],
+        "insulin": [
+          "31713476"
+        ],
+        "ivermectin": [
+          "35910820",
+          "37236443",
+          "37490870",
+          "42485859"
+        ],
+        "linezolid": [
+          "32802622"
+        ],
+        "lopinavir": [
+          "33031797",
+          "34863267"
+        ],
+        "methotrexate": [
+          "12180722",
+          "12375315",
+          "14639053",
+          "16027300",
+          "16358365",
+          "2242059",
+          "24788619",
+          "28057661",
+          "31165299",
+          "31200245",
+          "32433827",
+          "33944915",
+          "35463097",
+          "35643786",
+          "41328587"
+        ],
+        "metoprolol": [
+          "10848718"
+        ],
+        "midazolam": [
+          "32600363",
+          "38114885"
+        ],
+        "mycophenolate mofetil": [
+          "35643786"
+        ],
+        "naproxen": [
+          "31165299"
+        ],
+        "pantoprazole": [
+          "32600363",
+          "38114885"
+        ],
+        "penicillamine": [
+          "3517643"
+        ],
+        "piperacillin": [
+          "40679004"
+        ],
+        "prednisone": [
+          "16027300",
+          "31165299",
+          "32646502"
+        ],
+        "ritonavir": [
+          "33031797",
+          "34863267",
+          "35910820"
+        ],
+        "sulfasalazine": [
+          "24788619",
+          "31200245",
+          "32433827"
+        ],
+        "tacrolimus": [
+          "35643786"
+        ],
+        "tocilizumab": [
+          "31165299"
+        ],
+        "zinc": [
+          "32802622"
+        ],
+        "zinc sulfate": [
+          "34033727",
+          "35910820"
+        ]
+      }
+    },
+    "HYDROXYETHYL STARCH 70000": {
+      "seats": [
+        "B05A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "HYMECROMONE (=IMECROMONE)": {
+      "seats": [
+        "A05A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "HYOSCYAMINE": {
+      "seats": [
+        "A03B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "atropine": [
+          "30213190"
+        ],
+        "doxazosin": [
+          "9453690"
+        ],
+        "glucagon": [
+          "8273637"
+        ],
+        "olanzapine": [
+          "30213190"
+        ],
+        "oxybutynin": [
+          "12028256"
+        ],
+        "quetiapine": [
+          "30213190"
+        ],
+        "scopolamine": [
+          "14351853",
+          "30213190",
+          "30587015"
+        ],
+        "sodium nitroprusside": [
+          "30587015"
+        ]
+      },
+      "verify_name": {}
+    },
+    "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)": {
+      "seats": [
+        "S01X-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "IODINE (POVIDONE)": {
+      "seats": [
+        "D08A-1",
+        "R02A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "LACTOBACILLI": {
+      "seats": [
+        "A07F-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "arginine": [
+          "25838136"
+        ],
+        "clindamycin": [
+          "25838136"
+        ],
+        "estriol": [
+          "23347400"
+        ],
+        "metronidazole": [
+          "25838136"
+        ]
+      },
+      "verify_name": {}
+    },
+    "LACTOBACILLUS CASEI VARIETY RHAMNOSUS": {
+      "seats": [
+        "A07F-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "LENOGRASTIM(GENETICAL RECOMBINATION)": {
+      "seats": [
+        "L03A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "LERCANIDIPINE HYDROCHLORIDE": {
+      "seats": [
+        "C08C-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "atenolol": [
+          "22707819",
+          "36929845"
+        ],
+        "calcium": [
+          "41766283"
+        ]
+      },
+      "verify_name": {
+        "calcium": [
+          "15697124"
+        ],
+        "carvedilol": [
+          "31353479"
+        ],
+        "cyclosporine": [
+          "37236776"
+        ],
+        "enalapril": [
+          "17581601"
+        ],
+        "fluvastatin": [
+          "19033449"
+        ]
+      }
+    },
+    "LEUCOVORIN CALCIUM": {
+      "seats": [
+        "V03A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "calcium": [
+          "19269903"
+        ],
+        "fluorouracil": [
+          "2231760",
+          "3260621"
+        ],
+        "leucovorin": [
+          "19269903"
+        ],
+        "teicoplanin": [
+          "19269903"
+        ],
+        "zidovudine": [
+          "2231760"
+        ]
+      },
+      "verify_name": {}
+    },
+    "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)": {
+      "seats": [
+        "B02B-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "MECOBALAMIN": {
+      "seats": [
+        "B03B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "docetaxel": [
+          "40822896"
+        ],
+        "paclitaxel": [
+          "40822896"
+        ],
+        "vitamin e": [
+          "34930660"
+        ],
+        "zinc": [
+          "41565302"
+        ]
+      },
+      "verify_name": {}
+    },
+    "METHYLEPHEDRINE": {
+      "seats": [
+        "R03C-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "chlorpheniramine maleate": [
+          "15899371"
+        ],
+        "diphenhydramine": [
+          "15899371"
+        ],
+        "noscapine": [
+          "15899371"
+        ]
+      },
+      "verify_name": {}
+    },
+    "METHYLERGONOVINE MALEATE": {
+      "seats": [
+        "G02A-2"
+      ],
+      "needed": 3,
+      "held": {
+        "oxytocin": [
+          "1033698",
+          "26449959"
+        ]
+      },
+      "literal": {},
+      "verify_name": {}
+    },
+    "MIDODRINE HCL": {
+      "seats": [
+        "C01C-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "atomoxetine": [
+          "25185131",
+          "31856425"
+        ],
+        "calcium": [
+          "36420815"
+        ],
+        "colesevelam": [
+          "36420815"
+        ],
+        "doxazosin": [
+          "36420815"
+        ],
+        "indapamide": [
+          "36420815"
+        ],
+        "ivabradine": [
+          "36420815"
+        ],
+        "nicorandil": [
+          "36420815"
+        ],
+        "norepinephrine": [
+          "34276366"
+        ],
+        "octreotide": [
+          "10347109",
+          "15239086",
+          "15784036",
+          "17036177",
+          "17235705",
+          "19238094",
+          "21448389",
+          "22801062",
+          "23189227",
+          "25644760",
+          "28352627",
+          "32243349",
+          "34276366",
+          "37622521",
+          "41472624",
+          "9467537"
+        ],
+        "propranolol": [
+          "38727780"
+        ],
+        "ranolazine": [
+          "36420815"
+        ]
+      }
+    },
+    "NANDROLONE 19-PHENYLPROPIONATE": {
+      "seats": [
+        "A14A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "NIFUROXAZIDE": {
+      "seats": [
+        "A07A-2"
+      ],
+      "needed": 3,
+      "held": {
+        "mesalazine": [
+          "40620467"
+        ]
+      },
+      "literal": {
+        "albendazole": [
+          "9365765"
+        ],
+        "chloroquine": [
+          "9365765"
+        ],
+        "doxycycline": [
+          "9365765"
+        ],
+        "itraconazole": [
+          "9365765"
+        ],
+        "metronidazole": [
+          "9365765"
+        ],
+        "pyrimethamine": [
+          "9365765"
+        ]
+      },
+      "verify_name": {}
+    },
+    "NITROFURAZONE": {
+      "seats": [
+        "D08A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "amoxicillin": [
+          "31128553"
+        ],
+        "chloramphenicol": [
+          "31128553"
+        ],
+        "ciprofloxacin": [
+          "31128553"
+        ],
+        "dexamethasone": [
+          "31128553"
+        ],
+        "diclofenac": [
+          "31128553"
+        ],
+        "fluorescein": [
+          "41849902"
+        ],
+        "sulfamethoxazole": [
+          "31128553"
+        ]
+      },
+      "verify_name": {}
+    },
+    "NUSINERSEN": {
+      "seats": [
+        "M09A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "risdiplam": [
+          "36780114",
+          "37898509",
+          "37995087",
+          "38540986",
+          "38705943",
+          "38733387",
+          "40803915",
+          "41540943",
+          "41668709",
+          "42090081",
+          "42563034",
+          "42626503"
+        ]
+      },
+      "verify_name": {}
+    },
+    "NYSTATIN": {
+      "seats": [
+        "A07A-1",
+        "G01A-1"
+      ],
+      "needed": 3,
+      "held": {
+        "warfarin": [
+          "21332566",
+          "27901310",
+          "33176127"
+        ]
+      },
+      "literal": {
+        "acetazolamide": [
+          "3998150"
+        ],
+        "ampicillin": [
+          "1444292"
+        ],
+        "bumetanide": [
+          "3998150"
+        ],
+        "carboplatin": [
+          "9695205"
+        ],
+        "chloramphenicol": [
+          "5906160"
+        ],
+        "clotrimazole": [
+          "1437059",
+          "23307542",
+          "3312658",
+          "3892290",
+          "8295245"
+        ],
+        "fluconazole": [
+          "10615231",
+          "19504425",
+          "25388637",
+          "25416649",
+          "27638348",
+          "29218442",
+          "30415525",
+          "33279153",
+          "36543853",
+          "7636666",
+          "8769617",
+          "9462438",
+          "9765010"
+        ],
+        "gentamicin": [
+          "1444292"
+        ],
+        "hydrocortisone": [
+          "21794999"
+        ],
+        "itraconazole": [
+          "11418517",
+          "15762795",
+          "28431915",
+          "9617020"
+        ],
+        "ketoconazole": [
+          "1567268",
+          "2441593",
+          "25388637",
+          "6122057",
+          "6322710",
+          "8295245"
+        ],
+        "lidocaine": [
+          "21794999"
+        ],
+        "metronidazole": [
+          "12638310",
+          "30895611",
+          "8244194",
+          "9617020"
+        ],
+        "miconazole": [
+          "21332566",
+          "27416928",
+          "27901310",
+          "34727001",
+          "787858",
+          "9076817"
+        ],
+        "neomycin": [
+          "13522409"
+        ],
+        "oxytetracycline": [
+          "31969236"
+        ],
+        "posaconazole": [
+          "15762795"
+        ],
+        "tacrolimus": [
+          "23307542"
+        ],
+        "terbinafine": [
+          "35909615"
+        ],
+        "tetanus toxoid": [
+          "35679709"
+        ],
+        "tetracycline": [
+          "13425381",
+          "13425383",
+          "13666023"
+        ],
+        "thyroid": [
+          "21251218",
+          "9695205"
+        ],
+        "triamcinolone acetonide": [
+          "326494",
+          "33141477"
+        ],
+        "voriconazole": [
+          "15762795"
+        ],
+        "zinc": [
+          "8886309"
+        ]
+      },
+      "verify_name": {}
+    },
+    "OTILONIUM BROMIDE": {
+      "seats": [
+        "A03A-2"
+      ],
+      "needed": 3,
+      "held": {
+        "samryungbaekchul-san": [
+          "31569833"
+        ]
+      },
+      "literal": {
+        "atropine": [
+          "26303606"
+        ],
+        "calcium": [
+          "26303606"
+        ],
+        "carbachol": [
+          "26303606"
+        ],
+        "histamine": [
+          "30540489"
+        ]
+      },
+      "verify_name": {}
+    },
+    "PALIVIZUMAB": {
+      "seats": [
+        "J06B-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "PANAZON": {
+      "seats": [
+        "A07A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "PENICILLAMINE D-": {
+      "seats": [
+        "M01C-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "PHENAZOPYRIDINE HCL": {
+      "seats": [
+        "G04B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "calcium carbonate": [
+          "6483945"
+        ],
+        "celecoxib": [
+          "32981029"
+        ],
+        "ciprofloxacin": [
+          "17163266"
+        ],
+        "cyclosporine": [
+          "41049115"
+        ],
+        "hydroxyzine": [
+          "41049115"
+        ],
+        "lidocaine": [
+          "35580634"
+        ],
+        "oxybutynin": [
+          "32981029",
+          "41049115"
+        ]
+      }
+    },
+    "PHENPROBAMATE": {
+      "seats": [
+        "M03B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL)": {
+      "seats": [
+        "R01B-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG": {
+      "seats": [
+        "R07A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "PIMECROLIMUS": {
+      "seats": [
+        "D11A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "betamethasone 17-valerate": [
+          "15541087",
+          "19456797"
+        ],
+        "calcipotriol": [
+          "16983001"
+        ],
+        "clobetasol propionate": [
+          "15757818",
+          "21787210"
+        ],
+        "colchicine": [
+          "19060462"
+        ],
+        "histamine": [
+          "16691030"
+        ],
+        "hydrocortisone": [
+          "15204150"
+        ],
+        "ketoconazole": [
+          "18677657"
+        ],
+        "methotrexate": [
+          "35068503"
+        ],
+        "methylprednisolone": [
+          "19954391"
+        ],
+        "metronidazole": [
+          "19594764",
+          "19954391"
+        ],
+        "mycophenolate mofetil": [
+          "35068503"
+        ],
+        "plasma protein": [
+          "18524871"
+        ],
+        "tacrolimus": [
+          "15389185",
+          "15858471",
+          "16027716",
+          "17506601",
+          "17538803",
+          "18524871",
+          "19137769",
+          "19547993",
+          "19651562",
+          "20107727",
+          "23451852",
+          "23554715",
+          "24085050",
+          "31522334",
+          "35002327"
+        ],
+        "triamcinolone": [
+          "21166722"
+        ],
+        "triamcinolone acetonide": [
+          "15204150",
+          "16630073",
+          "22784292",
+          "25938083"
+        ]
+      },
+      "verify_name": {}
+    },
+    "PITOLISANT HYDROCHLORIDE": {
+      "seats": [
+        "N07X-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "histamine": [
+          "22356925",
+          "24854887",
+          "25218907",
+          "31978866"
+        ]
+      }
+    },
+    "PLASMA PROTEIN": {
+      "seats": [
+        "B05A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "aminophylline": [
+          "6322709"
+        ],
+        "ampicillin": [
+          "41519407"
+        ],
+        "aspirin": [
+          "2576330"
+        ],
+        "calcium": [
+          "33742787"
+        ],
+        "cannabidiol": [
+          "39828116"
+        ],
+        "chlorzoxazone": [
+          "25129408"
+        ],
+        "cimetidine": [
+          "3950073",
+          "6322709",
+          "7073151"
+        ],
+        "dabigatran": [
+          "19712596"
+        ],
+        "dabigatran etexilate": [
+          "19712596"
+        ],
+        "diazepam": [
+          "32565355"
+        ],
+        "diclofenac": [
+          "2576330",
+          "39828116"
+        ],
+        "doxorubicin": [
+          "11428657"
+        ],
+        "epirubicin": [
+          "11428657"
+        ],
+        "furosemide": [
+          "33742787"
+        ],
+        "gemcitabine": [
+          "35268736"
+        ],
+        "human albumin": [
+          "2268372",
+          "7856904"
+        ],
+        "ibuprofen": [
+          "32565355",
+          "35268736"
+        ],
+        "indomethacin": [
+          "2576330"
+        ],
+        "ketoconazole": [
+          "1827622"
+        ],
+        "levetiracetam": [
+          "33336359"
+        ],
+        "lidocaine": [
+          "7073151"
+        ],
+        "lithium": [
+          "2576330"
+        ],
+        "mannitol": [
+          "9434922"
+        ],
+        "methotrexate": [
+          "2328562",
+          "2576330",
+          "7788170"
+        ],
+        "mexiletine": [
+          "22571257"
+        ],
+        "naproxen": [
+          "2328562"
+        ],
+        "phenytoin": [
+          "22149258",
+          "33336359",
+          "6777108"
+        ],
+        "pimecrolimus": [
+          "18524871"
+        ],
+        "pioglitazone": [
+          "16670899"
+        ],
+        "piperacillin": [
+          "38069908"
+        ],
+        "piroxicam": [
+          "2576330",
+          "6493354",
+          "7788170"
+        ],
+        "prazosin": [
+          "1425889"
+        ],
+        "prednisolone": [
+          "1827622"
+        ],
+        "propranolol": [
+          "1425889",
+          "7073151"
+        ],
+        "ranitidine": [
+          "6322709"
+        ],
+        "rivaroxaban": [
+          "19712596"
+        ],
+        "rosuvastatin": [
+          "33742787"
+        ],
+        "sulbactam": [
+          "41519407"
+        ],
+        "tacrolimus": [
+          "18524871"
+        ],
+        "tamoxifen": [
+          "31699587"
+        ],
+        "tamsulosin": [
+          "10492056",
+          "8973992"
+        ],
+        "teicoplanin": [
+          "1840325",
+          "33030704"
+        ],
+        "theophylline": [
+          "3165968",
+          "6322709"
+        ],
+        "thiamphenicol": [
+          "25129408"
+        ],
+        "tinidazole": [
+          "6871072"
+        ],
+        "tolvaptan": [
+          "33742787"
+        ],
+        "urea": [
+          "9894687"
+        ],
+        "valproate": [
+          "6777108"
+        ]
+      },
+      "verify_name": {}
+    },
+    "POLYSTYRENE SULFONATE (CALCIUM) 9 ％": {
+      "seats": [
+        "V03A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "POTASSIUM GLUCONATE": {
+      "seats": [
+        "A12B-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "calcium": [
+          "34959951"
+        ]
+      },
+      "verify_name": {}
+    },
+    "PRAZOSIN (HCL)": {
+      "seats": [
+        "C02C-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "alprostadil": [
+          "9554347",
+          "9554354"
+        ],
+        "amlodipine": [
+          "18405787",
+          "27795624",
+          "8021054"
+        ],
+        "angiotensin ii": [
+          "1336524",
+          "18405787",
+          "8021054"
+        ],
+        "atenolol": [
+          "11229106",
+          "11233386",
+          "18405787",
+          "26566905",
+          "2913765",
+          "2913776",
+          "2939872",
+          "3280191",
+          "3511694",
+          "3890049"
+        ],
+        "calcium": [
+          "18405787",
+          "2455106",
+          "3284690",
+          "6354936",
+          "6499353"
+        ],
+        "captopril": [
+          "1922609",
+          "3513808",
+          "3550214",
+          "8223834",
+          "8247194"
+        ],
+        "carvedilol": [
+          "1317234",
+          "26566905",
+          "6151343"
+        ],
+        "clonidine": [
+          "25436222",
+          "361988",
+          "453775",
+          "6115731",
+          "6630584"
+        ],
+        "dantrolene": [
+          "28630284"
+        ],
+        "digoxin": [
+          "3371837",
+          "7317235"
+        ],
+        "dopamine": [
+          "37910185",
+          "6307216"
+        ],
+        "doxazosin": [
+          "18405787",
+          "26037245",
+          "28551590",
+          "2939870",
+          "2939872",
+          "37910185"
+        ],
+        "enalapril": [
+          "11229106",
+          "11233387",
+          "18405787",
+          "8021054",
+          "8500244"
+        ],
+        "epinephrine": [
+          "11133901",
+          "11457773",
+          "14624409",
+          "6630584"
+        ],
+        "fluvoxamine": [
+          "26712326"
+        ],
+        "furosemide": [
+          "18405787",
+          "3550214",
+          "8223834"
+        ],
+        "glucagon": [
+          "6137500"
+        ],
+        "guanfacine": [
+          "2273080",
+          "25436222"
+        ],
+        "hydrochlorothiazide": [
+          "2913779",
+          "2939872"
+        ],
+        "indomethacin": [
+          "1922609",
+          "7397054"
+        ],
+        "insulin": [
+          "11457773",
+          "6137500"
+        ],
+        "isosorbide dinitrate": [
+          "8500244"
+        ],
+        "ketanserin": [
+          "2827406",
+          "6319278"
+        ],
+        "lithium": [
+          "1336524",
+          "1405327"
+        ],
+        "methyldopa": [
+          "18405787",
+          "453775"
+        ],
+        "metoprolol": [
+          "27795624",
+          "2939872"
+        ],
+        "nadolol": [
+          "2939872"
+        ],
+        "nifedipine": [
+          "10847232",
+          "11229106",
+          "11233385",
+          "2487537",
+          "2764016",
+          "3671250",
+          "3904678",
+          "6354936",
+          "8247194"
+        ],
+        "norepinephrine": [
+          "11133901",
+          "11641355",
+          "1405327",
+          "14624409",
+          "26037245",
+          "6630584"
+        ],
+        "phenylephrine": [
+          "11133901",
+          "6109587",
+          "6274574",
+          "6630584"
+        ],
+        "plasma protein": [
+          "1425889"
+        ],
+        "propranolol": [
+          "1425889",
+          "16782692",
+          "2563311",
+          "2713217",
+          "2913770",
+          "2913779",
+          "3022750",
+          "3031718",
+          "3080882",
+          "3107546",
+          "3302040",
+          "453775",
+          "6104255",
+          "6151343",
+          "6307216",
+          "6364760",
+          "6695766",
+          "6702864",
+          "7094503",
+          "7397054",
+          "9649466"
+        ],
+        "silodosin": [
+          "37910185"
+        ],
+        "sodium nitroprusside": [
+          "413560",
+          "7280350"
+        ],
+        "tamsulosin": [
+          "37910185"
+        ],
+        "timolol": [
+          "583322",
+          "6840172"
+        ],
+        "torsemide": [
+          "18405787"
+        ],
+        "trazodone hydrochloride": [
+          "24291719"
+        ],
+        "verapamil": [
+          "1611809",
+          "2455106",
+          "3284690",
+          "6354936",
+          "6499353"
+        ],
+        "zinc": [
+          "8569270"
+        ]
+      }
+    },
+    "PROCATEROL HYDROCHLORIDE HEMIHYDRATE": {
+      "seats": [
+        "R03C-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "QUINACRINE (HCL)": {
+      "seats": [
+        "P01A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "albendazole": [
+          "42323544"
+        ],
+        "amiodarone": [
+          "32660396"
+        ],
+        "chloroquine": [
+          "10432779",
+          "16027300"
+        ],
+        "cisplatin": [
+          "33735393"
+        ],
+        "disulfiram": [
+          "32660396"
+        ],
+        "histamine": [
+          "9448043"
+        ],
+        "methotrexate": [
+          "16027300"
+        ],
+        "prednisone": [
+          "16027300"
+        ],
+        "quinine": [
+          "10432779"
+        ]
+      }
+    },
+    "RACECADOTRIL": {
+      "seats": [
+        "A07X-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "lisinopril": [
+          "17241825"
+        ],
+        "loperamide": [
+          "10646048",
+          "10646049",
+          "12126242",
+          "15770734",
+          "19902197",
+          "22661949"
+        ]
+      },
+      "verify_name": {}
+    },
+    "RADIUM-223 CHLORIDE": {
+      "seats": [
+        "V10X-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "RIBOFLAVIN (=VIT B2)": {
+      "seats": [
+        "A11H-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "RITODRINE HCL": {
+      "seats": [
+        "G02C-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "fenoterol": [
+          "7461011"
+        ],
+        "indomethacin": [
+          "2677863"
+        ],
+        "magnesium sulfate": [
+          "32385354"
+        ],
+        "progesterone": [
+          "15695987",
+          "6615742"
+        ],
+        "salbutamol": [
+          "18378197"
+        ]
+      }
+    },
+    "SEAPROSE S": {
+      "seats": [
+        "B06A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "SENNOSIDE A+B(CALCIUM)": {
+      "seats": [
+        "A06A-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "SERRAPEPTASE (=SERRATIOPEPTIDASE)": {
+      "seats": [
+        "B06A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "SOMATOSTATIN (ACETATE)": {
+      "seats": [
+        "H01C-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "SULCONAZOLE NITRATE": {
+      "seats": [
+        "D01A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "SULFADIAZINE": {
+      "seats": [
+        "J01E-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "amoxicillin": [
+          "33063209"
+        ],
+        "clindamycin": [
+          "20708269",
+          "9114194"
+        ],
+        "dexamethasone": [
+          "20708269"
+        ],
+        "fusidic acid": [
+          "39830519"
+        ],
+        "morphine": [
+          "11302598"
+        ],
+        "pravastatin": [
+          "31286354"
+        ],
+        "prednisolone": [
+          "20708269"
+        ],
+        "pyrimethamine": [
+          "1088340",
+          "20708269",
+          "29870736",
+          "31286354",
+          "33228795",
+          "9114194",
+          "9241112"
+        ],
+        "simvastatin": [
+          "31286354"
+        ],
+        "sucralfate": [
+          "29951455"
+        ],
+        "sulfamethoxazole": [
+          "332465",
+          "3731918",
+          "6990859",
+          "7377748"
+        ],
+        "tetracycline": [
+          "36805897"
+        ],
+        "trimethoprim": [
+          "12872830",
+          "19646090",
+          "33063209",
+          "332465",
+          "3557734",
+          "3595258",
+          "3709270",
+          "3731918",
+          "37508120",
+          "4595634",
+          "6990859",
+          "729608",
+          "7377748",
+          "7377749",
+          "884922"
+        ],
+        "zidovudine": [
+          "9241112"
+        ]
+      },
+      "verify_name": {}
+    },
+    "SULFADIAZINE SILVER": {
+      "seats": [
+        "D06B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+      "seats": [
+        "H01B-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "TETRABENAZINE": {
+      "seats": [
+        "N07X-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "amantadine": [
+          "21365202",
+          "24310603"
+        ],
+        "aripiprazole": [
+          "20818603"
+        ],
+        "baclofen": [
+          "39972534"
+        ],
+        "clonazepam": [
+          "11096748",
+          "22068977",
+          "24310603",
+          "39972534"
+        ],
+        "clonidine": [
+          "39972534"
+        ],
+        "desipramine": [
+          "14048552"
+        ],
+        "dextromethorphan": [
+          "26325169"
+        ],
+        "diazepam": [
+          "39972534"
+        ],
+        "dopamine": [
+          "11096748",
+          "19434587",
+          "20818603",
+          "21365202",
+          "24310603",
+          "24457996",
+          "2904118",
+          "33174440",
+          "3400500",
+          "9372267"
+        ],
+        "gabapentin": [
+          "39972534"
+        ],
+        "levetiracetam": [
+          "21365202",
+          "24310603"
+        ],
+        "lorazepam": [
+          "39972534"
+        ],
+        "midazolam": [
+          "39972534"
+        ],
+        "norepinephrine": [
+          "9372267"
+        ],
+        "paroxetine": [
+          "26325169",
+          "34491372"
+        ],
+        "piracetam": [
+          "24310603"
+        ],
+        "propranolol": [
+          "24310603"
+        ],
+        "quetiapine": [
+          "21365202"
+        ],
+        "reserpine": [
+          "11096748",
+          "13832091",
+          "14048552",
+          "14081399",
+          "19381278",
+          "21365202",
+          "2904118",
+          "3400500"
+        ],
+        "vitamin e": [
+          "11096748"
+        ]
+      },
+      "verify_name": {}
+    },
+    "THIAMPHENICOL": {
+      "seats": [
+        "J01B-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "acetylcysteine": [
+          "5612769",
+          "5630204",
+          "5737082"
+        ],
+        "amikacin": [
+          "32224200"
+        ],
+        "cefadroxil": [
+          "1781807"
+        ],
+        "cefepime": [
+          "32224200"
+        ],
+        "chloramphenicol": [
+          "1159013",
+          "2228823",
+          "32224200",
+          "6523312"
+        ],
+        "chlorzoxazone": [
+          "25129408"
+        ],
+        "ciprofloxacin": [
+          "32224200"
+        ],
+        "doxycycline": [
+          "1781807"
+        ],
+        "erythromycin": [
+          "1781807"
+        ],
+        "linezolid": [
+          "32224200"
+        ],
+        "minocycline": [
+          "32224200"
+        ],
+        "norfloxacin": [
+          "3107462"
+        ],
+        "plasma protein": [
+          "25129408"
+        ],
+        "trimethoprim": [
+          "32224200"
+        ]
+      },
+      "verify_name": {}
+    },
+    "THYROID": {
+      "seats": [
+        "H03A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {
+        "aminophylline": [
+          "6488685"
+        ],
+        "antipyrine": [
+          "6489432"
+        ],
+        "bevacizumab": [
+          "23900000"
+        ],
+        "bromocriptine": [
+          "8796136"
+        ],
+        "calcium": [
+          "11716045",
+          "13595588",
+          "28828345",
+          "41634836"
+        ],
+        "calcium acetate": [
+          "17216296"
+        ],
+        "calcium carbonate": [
+          "11716045",
+          "17216296"
+        ],
+        "carbimazole": [
+          "3583222",
+          "6488685",
+          "6489432"
+        ],
+        "carboplatin": [
+          "41350545",
+          "9695205"
+        ],
+        "ciprofloxacin": [
+          "12419756",
+          "23647409"
+        ],
+        "cisatracurium": [
+          "43253581"
+        ],
+        "coenzyme q10": [
+          "2592737"
+        ],
+        "cyclophosphamide": [
+          "12419756",
+          "41350545"
+        ],
+        "dexamethasone": [
+          "7489070"
+        ],
+        "dexmedetomidine": [
+          "27366373"
+        ],
+        "docetaxel": [
+          "12419756",
+          "41350545"
+        ],
+        "dopamine": [
+          "7489070"
+        ],
+        "doxorubicin": [
+          "41350545"
+        ],
+        "epinephrine": [
+          "9440482"
+        ],
+        "epirubicin": [
+          "12419756",
+          "41350545"
+        ],
+        "estradiol": [
+          "8416024"
+        ],
+        "flunarizine": [
+          "3503679"
+        ],
+        "fluorouracil": [
+          "23900000"
+        ],
+        "gemcitabine": [
+          "12439592",
+          "28424962"
+        ],
+        "ginkgo biloba extract": [
+          "22181338"
+        ],
+        "glimepiride": [
+          "21437090"
+        ],
+        "gonadotropin-releasing hormone": [
+          "17321426"
+        ],
+        "growth hormone": [
+          "10451949",
+          "12744480",
+          "13595588",
+          "14756384",
+          "19012473",
+          "19170715",
+          "2598470",
+          "2685007",
+          "29623516",
+          "35251796",
+          "42335808",
+          "8416024",
+          "8796136",
+          "9440482"
+        ],
+        "hydrocortisone": [
+          "8796136"
+        ],
+        "hydroxyurea": [
+          "12439592",
+          "23900000"
+        ],
+        "insulin": [
+          "20809272",
+          "21437090",
+          "2598470"
+        ],
+        "insulin glargine": [
+          "21437090"
+        ],
+        "l-carnitine": [
+          "11502782",
+          "40871722"
+        ],
+        "levothyroxine": [
+          "11716045",
+          "16146330",
+          "17216296",
+          "19052491",
+          "23647409",
+          "28081173",
+          "28828345",
+          "34155923",
+          "34289755",
+          "38554774"
+        ],
+        "lindane": [
+          "27187793",
+          "30256155"
+        ],
+        "liraglutide": [
+          "21437090"
+        ],
+        "lithium": [
+          "40319121"
+        ],
+        "lorazepam": [
+          "40319121"
+        ],
+        "metformin": [
+          "21437090"
+        ],
+        "methimazole": [
+          "12872361",
+          "17046053",
+          "40871722"
+        ],
+        "methyltestosterone": [
+          "4903799"
+        ],
+        "neomycin": [
+          "4479011"
+        ],
+        "norepinephrine": [
+          "9440482"
+        ],
+        "nystatin": [
+          "21251218",
+          "9695205"
+        ],
+        "omeprazole": [
+          "38554774"
+        ],
+        "paclitaxel": [
+          "41350545"
+        ],
+        "paroxetine": [
+          "21869688"
+        ],
+        "pazopanib": [
+          "28662033"
+        ],
+        "permethrin": [
+          "30256155"
+        ],
+        "potassium iodide": [
+          "12872361"
+        ],
+        "prednisolone": [
+          "3583222",
+          "9440482"
+        ],
+        "propranolol": [
+          "3275861"
+        ],
+        "propranolol hydrochloride": [
+          "3275861"
+        ],
+        "propylthiouracil": [
+          "1024041",
+          "16895746",
+          "923523"
+        ],
+        "remifentanil": [
+          "27366373"
+        ],
+        "rifampin": [
+          "23647409",
+          "28081173"
+        ],
+        "risperidone": [
+          "21869688",
+          "40319121"
+        ],
+        "rosiglitazone": [
+          "21437090"
+        ],
+        "somatropin": [
+          "42335808"
+        ],
+        "sorafenib": [
+          "23900000"
+        ],
+        "terbutaline": [
+          "3275861"
+        ],
+        "testosterone": [
+          "19170715"
+        ],
+        "theophylline": [
+          "6488685"
+        ],
+        "thyrotropin alfa": [
+          "21404570",
+          "34155923"
+        ],
+        "trazodone": [
+          "21869688"
+        ],
+        "valproate": [
+          "21869688",
+          "40319121"
+        ],
+        "zinc": [
+          "20809272",
+          "25758370",
+          "33409923",
+          "37513551"
+        ]
+      },
+      "verify_name": {}
+    },
+    "THYROTROPIN ALFA": {
+      "seats": [
+        "H01A-2"
+      ],
+      "needed": 3,
+      "held": {
+        "radioiodine i-131": [
+          "30740336",
+          "40182185"
+        ]
+      },
+      "literal": {
+        "levothyroxine": [
+          "34155923"
+        ],
+        "thyroid": [
+          "21404570",
+          "34155923"
+        ]
+      },
+      "verify_name": {}
+    },
+    "TINIDAZOLE": {
+      "seats": [
+        "P01A-2"
+      ],
+      "needed": 3,
+      "held": {
+        "norfloxacin": [
+          "29552066"
+        ]
+      },
+      "literal": {
+        "albendazole": [
+          "41729428"
+        ],
+        "amikacin": [
+          "2287773"
+        ],
+        "amoxicillin": [
+          "16201128",
+          "31366830",
+          "34918094",
+          "8777303"
+        ],
+        "ampicillin": [
+          "2287773"
+        ],
+        "azithromycin": [
+          "10333196",
+          "21288838",
+          "9517646"
+        ],
+        "chloroquine": [
+          "23718705"
+        ],
+        "ciprofloxacin": [
+          "16308940",
+          "17279300",
+          "30218919"
+        ],
+        "clarithromycin": [
+          "10630486",
+          "11020908",
+          "11378678",
+          "14571829",
+          "31366830",
+          "8777303",
+          "8971304",
+          "9058291",
+          "9517646",
+          "9605943",
+          "9678813",
+          "9840021"
+        ],
+        "clindamycin": [
+          "12818447"
+        ],
+        "clotrimazole": [
+          "6821552"
+        ],
+        "doxycycline": [
+          "21288838",
+          "40754174"
+        ],
+        "esomeprazole": [
+          "31251331"
+        ],
+        "fexofenadine": [
+          "26577375"
+        ],
+        "fluconazole": [
+          "19930800"
+        ],
+        "ibuprofen": [
+          "39552602"
+        ],
+        "lansoprazole": [
+          "10333196",
+          "34918094",
+          "8777303",
+          "9517646"
+        ],
+        "levofloxacin": [
+          "24061442",
+          "40754174"
+        ],
+        "linezolid": [
+          "24061442"
+        ],
+        "metronidazole": [
+          "1092424",
+          "12227192",
+          "12602792",
+          "183554",
+          "22658465",
+          "22715750",
+          "22766860",
+          "28066102",
+          "28619503",
+          "29948994",
+          "305808",
+          "30789955",
+          "31366830",
+          "35642509",
+          "38644462",
+          "3865352",
+          "39582498",
+          "4081633",
+          "41729428",
+          "4407697",
+          "4679183",
+          "541526",
+          "6487467",
+          "657994",
+          "6588485",
+          "6588486",
+          "6707160",
+          "6821552",
+          "6870221",
+          "6941457",
+          "6972572",
+          "7118776",
+          "7294765",
+          "7323109",
+          "8777303"
+        ],
+        "naproxen": [
+          "34918094"
+        ],
+        "netilmicin": [
+          "2287773"
+        ],
+        "omeprazole": [
+          "14571829",
+          "31366830",
+          "7661161",
+          "8777303",
+          "8971304",
+          "9058291",
+          "9517646",
+          "9605943",
+          "9840021"
+        ],
+        "oxytetracycline": [
+          "31251331"
+        ],
+        "pantoprazole": [
+          "10333196"
+        ],
+        "plasma protein": [
+          "6871072"
+        ],
+        "ranitidine": [
+          "10630486",
+          "11020908",
+          "9678813"
+        ],
+        "tramadol": [
+          "20166437"
+        ],
+        "urea": [
+          "657994"
+        ]
+      },
+      "verify_name": {}
+    },
+    "TOCOPHEROL NICOTINATE": {
+      "seats": [
+        "A11H-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    },
+    "TRIENTINE HCL": {
+      "seats": [
+        "A16A-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "penicillamine": [
+          "28666288",
+          "36183738",
+          "38088886",
+          "41223192"
+        ],
+        "zinc": [
+          "14713890",
+          "28666288",
+          "38982450",
+          "41933366"
+        ]
+      }
+    },
+    "TRIMETOQUINOL HCL": {
+      "seats": [
+        "R03C-3"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "salicylate": [
+          "2994786"
+        ]
+      }
+    },
+    "VINORELBINE TARTRATE": {
+      "seats": [
+        "L01C-1"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {
+        "azithromycin": [
+          "27601063"
+        ],
+        "calcium": [
+          "10442371"
+        ],
+        "capecitabine": [
+          "16303864",
+          "20712886",
+          "26217553",
+          "27259714"
+        ],
+        "carboplatin": [
+          "16988826",
+          "29849674"
+        ],
+        "cisplatin": [
+          "11598413",
+          "12140141",
+          "1336784",
+          "15090739",
+          "19331202",
+          "19615288",
+          "22057854"
+        ],
+        "clarithromycin": [
+          "19261952",
+          "27601063"
+        ],
+        "docetaxel": [
+          "11718271",
+          "12445754",
+          "12665680",
+          "12852694",
+          "15838657",
+          "15989586",
+          "16988826",
+          "21679005",
+          "9213325"
+        ],
+        "doxorubicin": [
+          "15989586",
+          "21816044",
+          "27259714"
+        ],
+        "epirubicin": [
+          "15090739",
+          "15989586",
+          "20712886",
+          "21679005"
+        ],
+        "filgrastim": [
+          "10334525",
+          "29246820",
+          "9193331"
+        ],
+        "l-carnitine": [
+          "16988826"
+        ],
+        "methotrexate": [
+          "26217553"
+        ],
+        "mitomycin c": [
+          "12140141",
+          "26217553",
+          "8932353"
+        ],
+        "paclitaxel": [
+          "10334525",
+          "10644933",
+          "15989586",
+          "16988826",
+          "20712886",
+          "27601063",
+          "9193331"
+        ],
+        "pegylated liposomal doxorubicin": [
+          "21816044"
+        ],
+        "pertuzumab": [
+          "27259714"
+        ],
+        "trastuzumab": [
+          "27259714"
+        ],
+        "urea": [
+          "16988826"
+        ],
+        "vitamin e": [
+          "12058962"
+        ]
+      }
+    },
+    "ZINC (ACETATE DIHYDRATE)": {
+      "seats": [
+        "A16A-2"
+      ],
+      "needed": 3,
+      "held": {},
+      "literal": {},
+      "verify_name": {}
+    }
+  }
+}

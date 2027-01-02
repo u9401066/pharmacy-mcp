@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Measure the gap to 414 slots](docs/atc3.md#u18). Reaching 90% requires at least 255 additional partner credits across slots, including 74 slots with no counted partner today. One study may address multiple slots. Search hits earn no credit.
+
 [Check the trazodone study population](docs/atc3.md#u17b). With `gabapentin`, the randomized add-on trial identifies trazodone hydrochloride oral solution. The separate PK study leaves the salt unspecified. The fixed-dose pain trial reports different analysis counts in its abstract and main text.
 
 [Focus archive indexing](docs/atc3.md#u16) on comparison and kinetic terms. A repeatable run across 22 ingredient names requested 281 indexed citations from 3,024 records on the selected pages. Deferred records remain searchable.

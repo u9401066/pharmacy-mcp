@@ -1,0 +1,1312 @@
+{
+  "prior_sha256": "dd1c3c73d570c8f56bf9b1a216e9d4be0f4fd9bf145f395c11384ed098c8c8e6",
+  "current_sha256": "7ac8d6024aa0ef91d29f9fee641093c932edf9197d593d4c35bdd08a9ebce4e1",
+  "scope": "term_reading_delta_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "from": "20270101-t22b",
+  "through": "20270102-u17b",
+  "counts": {
+    "unchanged": 188,
+    "removed": 0,
+    "new_to_recovery": 58,
+    "verify_changed_leads": 2
+  },
+  "removed": [],
+  "records": {
+    "11165101": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "c8f1e757020eae95cb0a7c09ac01c6e20c90f6621e30843107f80b77fbd54e32",
+        "abstract_sha256": "12926461681abc6f4afbc3913b4a24a53ce3c0077fc9a1f79e5dd7c2fba0db28"
+      },
+      "searches": [
+        "s82-clod"
+      ],
+      "before": {},
+      "after": {
+        "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+          "matched": "clodronate",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_title_pair"
+          }
+        }
+      }
+    },
+    "11382140": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "f78a9aa5e24068c1b0ea3a290ef240b740954428c45d21695a2f5aec72be8395",
+        "abstract_sha256": "d4600b17d773da1a587de05e057c0173919f85ef06e030fc3eccacc91ae3b15b"
+      },
+      "searches": [
+        "s82-clod"
+      ],
+      "before": {},
+      "after": {
+        "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+          "matched": "clodronate",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "12165396": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "03e001c505ac6846e81f7b5acc976dea5b6fe90bba6c7b6baf50cf9c6f0fbf96",
+        "abstract_sha256": "e9dbd4f9dbd8685cc295623c52d704718ee20f956ed3bac75d8308fc162433e2"
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "12967733": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "0b08d05987d2d031fc3f397d16f6a3a7adcc96e0555aed2b5ff0efed77353234",
+        "abstract_sha256": "54ae9306392277d380fe11c6a953e8476855b7c3bd86ac7bdef44754bd38bdf0"
+      },
+      "searches": [
+        "s82-clod"
+      ],
+      "before": {},
+      "after": {
+        "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+          "matched": "clodronate",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "1444035": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "b7d88ac14aa4ab4e4a3efcf3475be1f08d2280a8f222ae0b5eeda50871ddc5b4",
+        "abstract_sha256": null
+      },
+      "searches": [
+        "A11H-2"
+      ],
+      "before": {},
+      "after": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "retrieve_abstract"
+          }
+        }
+      }
+    },
+    "14759316": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "ea99d20aac856b7af834b381bb5fe762109e258a4e205986813de7be8b0d622f",
+        "abstract_sha256": "45057b94fcab7ae4b721a6d9cdf2d00e833f99fafd14f264d0a8cf3837628c00"
+      },
+      "searches": [
+        "s18-penicillamine",
+        "t13-pen2",
+        "t52-wz-1",
+        "t56-t52-wz-1-1"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "15618781": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "988aa66768b2d2339305d37ac7e8ab837ba1b1837a1322ec532add3f277d3207",
+        "abstract_sha256": "21cf5d9fc96256a9b5dfc8f9dd41d9a7b094625e115afe5b6187bfcd0e8a27aa"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "norepinephrine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "15705599": {
+      "action": "verify_changed_leads",
+      "source": {
+        "title_sha256": "5de0ab5a158640faa0b6410322e3afc5a61252f402424c0d4e4fbfaae385afba",
+        "abstract_sha256": "56a8bb28643021f7b7cfcc18cf0d6e1bbfd24e16450f28626b8616e1551dadf9"
+      },
+      "searches": [
+        "t17-bh"
+      ],
+      "before": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "vitamin e": "read_title_pair"
+          }
+        }
+      },
+      "after": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_title_pair",
+            "vitamin e": "read_title_pair"
+          }
+        }
+      }
+    },
+    "16148457": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "7a11ac17821b99042990d1eff077b78b126e15d4bfa62c63148c82848cbe2dd3",
+        "abstract_sha256": "bea2b3f9f65e5d0e26cb607cd2aa4b7813c75955b00a8e0e00cf9e4ed3422efc"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "dobutamine": "read_abstract_pair",
+            "norepinephrine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "17416215": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "394d1ebe63d7bc03669784db1efacdbc03b676f215922e581138cbe3641812a1",
+        "abstract_sha256": "c5ea2ba977ea871a3f72eaf5ffbefc5594e84c7ccda1ed3175a2d83276f968dc"
+      },
+      "searches": [
+        "s86-clod",
+        "s94-clod"
+      ],
+      "before": {},
+      "after": {
+        "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+          "matched": "clodronate",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_title_pair"
+          }
+        }
+      }
+    },
+    "17535045": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "8093cf1ac0e9a2eb599cc79f1c6eba8ad39ff700bde789bf5776cee61b8b4073",
+        "abstract_sha256": "5fab3000db0ea7af7bbb77e1e4191ad15320a04b7eb2827737ec281affc45931"
+      },
+      "searches": [
+        "t65x-prov"
+      ],
+      "before": {},
+      "after": {
+        "EMEDASTINE (AS DIFUMARATE)": {
+          "matched": "emedastine",
+          "ambiguous": false,
+          "partners": {
+            "ketotifen": "read_title_pair"
+          }
+        }
+      }
+    },
+    "17765927": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "96e692d6d0ac315ca5943c043457f64365194984747fbf7ae653a6dad3935676",
+        "abstract_sha256": "7c55ddf40c85120801bc23725faef5e60e647fc23ac91c95b2cb13186891b234"
+      },
+      "searches": [
+        "s37-dpen-chelate",
+        "t13-pen2",
+        "t52-wz-1",
+        "t56-t52-wz-1-1"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "17994470": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "93650a8caee235e9cab7e05cc22ef455c19ede18a28173a862ab800a8fac2957",
+        "abstract_sha256": "fcc5cee01fd07451f8842c65d75546ca0c85d7f179bddfffaac880ac1b6fed86"
+      },
+      "searches": [
+        "s94-pen3",
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "18027874": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "7137f573492aa9158c26e132ce8c4eca72c2453a83cfacd7ff81f2d487489fd0",
+        "abstract_sha256": "81af466e6498ffdc8e16258259672d3e0e3f055d4f37ff6e50b5f5a6b743a825"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "lithium": "read_abstract_pair",
+            "norepinephrine": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "18209591": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "c93786ab670adef71c5b44a744fd70fb94174c8839496c2e554a9ef9214ea5db",
+        "abstract_sha256": "580b89cd0637204807b0a30a443d223af583f2013be1c9e71c8042bb8cb28d3f"
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "18308741": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "cf16b10c9e98c61e49908b0f8365b628dbff8a255d6fafeb2dfa5470245ff10a",
+        "abstract_sha256": "bdb1ff5a0f6b0a321f6cf81d28ad4acf831c7902a4b90856f2390fbcf0a94d05"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "dobutamine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "19562272": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "634d06ee87b6196144fca567da77645d5c5d289869cbe9daa2f1d160ea7c7120",
+        "abstract_sha256": "9802d7d3259ca45e2febd4606616cf5101998b9b4ba6c5b9c54c18a21a1a4851"
+      },
+      "searches": [
+        "t13-pen",
+        "t13-pen2",
+        "t15-pen",
+        "t52-wz-1",
+        "t56-t52-wz-1-1"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "23599735": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "a5e8ae995b19b3763783f6fdce2b7e87ea8495934aa6777b670df69d16245795",
+        "abstract_sha256": "0dd705cbeca8da40946b0500c9eb00fac3292120d9a8f2bc7f4c4e7134a37226"
+      },
+      "searches": [
+        "t05-znp",
+        "t52-wz-1",
+        "t56-t52-wz-1-1"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "24368744": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "1c77f12d84cef77cefed975f5d4a7d3dcf7a6b13b5d888c1f9c1c732d2c3b449",
+        "abstract_sha256": "9b6d886e398ae638c2e971f533cc88d883a310e5d9e44ccd2d22e9f190ae8ff6"
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "24892424": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "97f024480c971534458bd1f35b240e5f1130ab5cf01aab1e817321822e031fcd",
+        "abstract_sha256": "dd347dd23c1850d239cb636dfebc579ac2fc5bfdc27e5e34485e898241e8c7b3"
+      },
+      "searches": [
+        "s36-penicillamine",
+        "s37-dpen-chelate",
+        "s48-pe-clinical",
+        "t13-dpen",
+        "t13-pen2",
+        "t52-wz-1",
+        "t56-t52-wz-1-1"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "2664169": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "e6d19f0a1fe1e3f6b19a512286b9f99eb43ff5ccf227a9f873cb787ecec01447",
+        "abstract_sha256": "8247c85b1b09a408a7884b6be70be00dc241ea4197f9e6b80d928a0cd09afacf"
+      },
+      "searches": [
+        "t53-human-29"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "chloroquine": "read_abstract_pair",
+            "indomethacin": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "27122662": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "685804cc3c0dd2f7f847d27eb5b2e2cdf252d172977d270740c56d994168ae5f",
+        "abstract_sha256": "7719f9e2602be08197e916f5bbf290d72828ef33dd12f201b0040ca20914dca0"
+      },
+      "searches": [
+        "s48-pe-clinical",
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "27366238": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "1c29da3533388cf1de9da42b9c4a608e0b464aad73288c39b97d5fb64741ad84",
+        "abstract_sha256": "b7a27e200b6e629e820d6bb4351abddb30b74dcb00f8113fcdb6a6177bd5a02c"
+      },
+      "searches": [
+        "t05-znp",
+        "t09-zinc2",
+        "t11-znpk"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "28564127": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "e17ff8fc2245dc237243f4cae04879fd45b5ec036bcc4e9af1879ac675c3b647",
+        "abstract_sha256": "19188ab70c074079e27bdc2cdc7b9d52c125a46edf50a748f7224260b290424d"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "norepinephrine": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "28625256": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "b3372fefc3fee25d12379df5a6ae9d836069f18047ad0d1b1f1c589d8f17a6f4",
+        "abstract_sha256": "9c95262eae16a1803d702329553319836737711409e96b12196e31deeea0e10f"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "norepinephrine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "28666288": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "20ff6fee7fbdd01fb820fe7d3a975dca4145e56f897ac738f0b1a05007010e6c",
+        "abstract_sha256": null
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "retrieve_abstract"
+          }
+        }
+      }
+    },
+    "29457214": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "8e7a5ddbb6cdbf4bf1545689183caffa77dbcfa52f6c859c86055a29074ab6ac",
+        "abstract_sha256": "07d76aea86f564c9aa603176b020eea06c890d351c6a1f3d7d38384a48297cec"
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "29971593": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "80ad0a2b65b7dc4ae0d06af9ab933461b83cea184456d11bd46d66fb3215cf67",
+        "abstract_sha256": "ac0c11dccd18d8a80eee615b8af9508537d2116837cf5f66d27059eaf33b9c9e"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "norepinephrine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "30374005": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "09b6cabdc1eeb7812b3b7dd7f1c6c0ad362cca65d675be45f345aa298d49d34b",
+        "abstract_sha256": "fb3c958bd045b635208c57a1393d8dfdea101fd47a57bc8f6976231d8df7b3b1"
+      },
+      "searches": [
+        "s94-rad"
+      ],
+      "before": {},
+      "after": {
+        "RADIUM-223 CHLORIDE": {
+          "matched": "radium-223",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_title_pair"
+          }
+        }
+      }
+    },
+    "30652764": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "56115799247f3925bd5ab2c21ac3f618f4abd54e77dc34b0691458f63f6ecc70",
+        "abstract_sha256": "16bc3405933eecf890eac4a1187c1dfbdba7cde61ab9b0da29cd1a157315d4a3"
+      },
+      "searches": [
+        "t65-pi-ant"
+      ],
+      "before": {},
+      "after": {
+        "IODINE (POVIDONE)": {
+          "matched": "povidone iodine",
+          "ambiguous": false,
+          "partners": {
+            "azithromycin": "read_title_pair"
+          }
+        }
+      }
+    },
+    "30971593": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "4a2c651e592392888ad376036d4b7a73f4f4087253235fbe08b74238a019f171",
+        "abstract_sha256": "2dd0695db64ef33fe33175b7737c891d0c4eab045035fdb69dd9def34c21e301"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "norepinephrine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "3178907": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "fdc87ca0d6982702b533649f63216c1f24dbcc06813e4ddf07705298d765a76b",
+        "abstract_sha256": "7d0ca792c30161d68072af0378dcee70860b941d1ff26f4dffb0c50ffc02cdd2"
+      },
+      "searches": [
+        "t15-pen"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "hydroxychloroquine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "3181098": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "839234dccadb9c71b272f99d938422ade4869300b9c4d846912fcfde10b2dffa",
+        "abstract_sha256": "4a771d1824a5ec3cdcf1a370bcfada173bcf62eb9a38ba13e723cdb29191266b"
+      },
+      "searches": [
+        "t17-bh"
+      ],
+      "before": {},
+      "after": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "32593295": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "e01e69b610975a83db3db7d5422dea6630e60fdf664d3edceed53028f0011ae8",
+        "abstract_sha256": "5694ebe07e66ba433822089ed1cc5ec3402644680b0845f218a8c71888001ef3"
+      },
+      "searches": [
+        "s36-penicillamine",
+        "s48-pe-clinical",
+        "t13-dpen",
+        "t13-pen",
+        "t13-pen2",
+        "t52-wz-1",
+        "t56-t52-wz-1-1"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "3280125": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "31b2a0c699d5c797f09f2eae047d517ab73ce53c1e07786aca54561cfc91db66",
+        "abstract_sha256": "6deeb5c1fb2d36da0b1c91a1027736b92e796f07cbff51592213a5db129a4d98"
+      },
+      "searches": [
+        "t17-bh"
+      ],
+      "before": {},
+      "after": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "3517643": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "e1396b6acf1af630192c221cb6ed78a79bc255051411bb26324257546d7a75e6",
+        "abstract_sha256": "b36c70a94b4c128d3ad979cb60440390b63ce313ed048f3184eabd190b41369f"
+      },
+      "searches": [
+        "t15-pen"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "hydroxychloroquine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "35255227": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "a659710db6699c542ab830ca9c3ca1b591beb1a6fdfc426e4d97d256052daa4c",
+        "abstract_sha256": "cf2cecf109f3093e0fa9d2e50086fc957b5060e2e22a812331f58917d900121c"
+      },
+      "searches": [
+        "t65-pi-gel"
+      ],
+      "before": {},
+      "after": {
+        "IODINE (POVIDONE)": {
+          "matched": "povidone iodine",
+          "ambiguous": false,
+          "partners": {
+            "lidocaine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "35996551": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "fabda5961ed4b17a46882aa3002ed6f2bc074ea64279af6fdaa11be44471798c",
+        "abstract_sha256": "4d553fb76efd7336c342f812056aafe1ea82e049ede6982a9b8a4fe326b110e1"
+      },
+      "searches": [
+        "t05-smeb"
+      ],
+      "before": {},
+      "after": {
+        "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)": {
+          "matched": "diosmectite",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "3705660": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "3db77def5ac0f8ee191643a8775ff372aad4af71d633565538371099ccae353a",
+        "abstract_sha256": "925c6a118129438d5fe6308958de4ddd94e76e220c4f19a391082f8f5c1dd69b"
+      },
+      "searches": [
+        "t13-pen",
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_title_pair",
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "38051700": {
+      "action": "verify_changed_leads",
+      "source": {
+        "title_sha256": "717a46ef82584cae5413f514df559010ce3d5316bf8900a8b4f995b5451e8a52",
+        "abstract_sha256": "27d9902da1e92b26fe17eeb919aeebecbc3e438b5393bcdb628c9484ca9ae4e3"
+      },
+      "searches": [
+        "s48-ribo-pk"
+      ],
+      "before": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "folic acid": "read_abstract_pair"
+          }
+        }
+      },
+      "after": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_abstract_pair",
+            "folic acid": "read_abstract_pair",
+            "zinc": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "38695602": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "e801b2144bd202bf383c87f6c3144ad9041ca2c154a981fa64a6fcb24fd7be66",
+        "abstract_sha256": "7032d87bf63ade9b9b9bfe951f0c83e5a8e5424af4c80a1ee141a4bc2eff06f7"
+      },
+      "searches": [
+        "t13-dpen",
+        "t13-pen",
+        "t13-pen2",
+        "t52-wz-1",
+        "t56-t52-wz-1-1"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "38982450": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "72f544616ae418a7f43ea5a638694340fa0d3f59406ef2dbffe1f7e7c5988ec6",
+        "abstract_sha256": "ed791ad120d47fd6f3279fb05ac61caea4026303ae23a52f768133cc36d58925"
+      },
+      "searches": [
+        "s36-penicillamine",
+        "t13-dpen",
+        "t13-pen",
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "42107132": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "33853dea7e2c58ddc8c074a02cab4d701b62fe3a7082b5f01fcb7bfb6f5cbe14",
+        "abstract_sha256": "88b4e922de1a3c5c54abfcf0b9527c342597389b8606a6be53d30e6520ef0d24"
+      },
+      "searches": [
+        "u02-terli"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "norepinephrine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "43214401": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "6ca1ed3dcd4c55abc97388c116fd8f7fd121bf7e81a93128540da25d8dada5d6",
+        "abstract_sha256": "4689c6b2f89fbf9911e49f65a99342b225cd753f4b7a3d11eda35a71101e3a4a"
+      },
+      "searches": [
+        "t37-new-8"
+      ],
+      "before": {},
+      "after": {
+        "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+          "matched": "terlipressin",
+          "ambiguous": false,
+          "partners": {
+            "norepinephrine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "4769338": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "bff23143115bdf536ec62402a3a1a1eb0d32eb034e960b947ad2e31c2b77c642",
+        "abstract_sha256": null
+      },
+      "searches": [
+        "t53-human-32"
+      ],
+      "before": {},
+      "after": {
+        "RIBOFLAVIN (=VIT B2)": {
+          "matched": "riboflavin",
+          "ambiguous": false,
+          "partners": {
+            "folic acid": "retrieve_abstract"
+          }
+        }
+      }
+    },
+    "6197850": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "e8167a32c4205ea09f93ffa716df394d84ce49f94cfb7ff42ab9db28d75dd354",
+        "abstract_sha256": "f8a2e143a49b6c7f227d1ca575b722aa1b9d51a89eefe581a18808b76b68688d"
+      },
+      "searches": [
+        "s36-dpen-interaction",
+        "t13-dpen",
+        "t13-pen"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_title_pair"
+          }
+        }
+      }
+    },
+    "6367750": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "1cc1917c5b066dc04fc46b5aff551de982d003e5aab01883583a254eda7bcfe3",
+        "abstract_sha256": "b1dc3ef19394664d660c87d3cec33414fa477f283bb66224206b2dab7ee1bc7a"
+      },
+      "searches": [
+        "s88-pen",
+        "t13-dpen"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "hydroxychloroquine": "read_title_pair"
+          }
+        }
+      }
+    },
+    "6435244": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "4aa179be489ae66d16d62084e1acef4688cffb2ecaa6c85a015e3baced613a3d",
+        "abstract_sha256": "d2e95559bf7ce6d3d39671723ba3ade09134c81da126976b836692bcaadeeeab"
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "6453676": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "fc136e56d9b7d928ee0cc3972f2a4bafdcb28cdcf9993156ec94677d3c787f7f",
+        "abstract_sha256": "61d8d2d311c84be0fc5d5222f3dd47cd1671ae9a83d2ecfd9c0455f4b4c841a9"
+      },
+      "searches": [
+        "s82-clod",
+        "s94-clod"
+      ],
+      "before": {},
+      "after": {
+        "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+          "matched": "clodronate",
+          "ambiguous": false,
+          "partners": {
+            "calcium": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "646842": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "9301c5f9f7fbefcd9430582f962e5602014421f3cdd20a2213898b6f5997f2bb",
+        "abstract_sha256": null
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "retrieve_abstract"
+          }
+        }
+      }
+    },
+    "6613522": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "fcf3bc044a4af1b4e5f51c38ab571373100c5bec16824298d60d13b56daafed0",
+        "abstract_sha256": "53de87de6c0d2ddf6f10998c23d5969a88243f650642029ada34ce1ec7043da2"
+      },
+      "searches": [
+        "r7-zinc",
+        "s13-penicillamine",
+        "s29-penicillamine",
+        "s36-penicillamine",
+        "s37-dpen-chelate",
+        "s37-dpen-metal",
+        "t13-znd"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "6720176": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "008e271ab030dd344a9dadd9a5e87655f94c9ff4579d6f9c262bff05589faa49",
+        "abstract_sha256": "84d7d1dbf71aaa4341f7da41ac4719305c9be7a2e9b8adc59f2f84bcc80261e7"
+      },
+      "searches": [
+        "r7-zinc-pk",
+        "s29-penicillamine",
+        "s50-pen",
+        "t13-dpen",
+        "t13-pen2",
+        "t13-znd"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "685511": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "aff55c2dfb82c4bd9d02f114c1db68305b4357a6476006381794ebb0f60941bd",
+        "abstract_sha256": "fecb71a342a99060022e351768eeff944b527cdd193ffdc899e074fc69d17114"
+      },
+      "searches": [
+        "t13-dpen",
+        "t13-pen",
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "685734": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "348eccefd4358e5415acd284cb908760d67c16b001ebc6800f9d6e2c53d0b896",
+        "abstract_sha256": "94942aaa63a1c3052a7748bc32ec01e000960d72b61cad972871af9aa6e2ff97"
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "7282103": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "61386a41dd83a504b052c7f0af099766d3289e24dcf4765a3eaa198bec847de4",
+        "abstract_sha256": "f8f50a9aac4719de501cb100e97ca95399307cf13b6f27f6f343c1f74e7776bc"
+      },
+      "searches": [
+        "r7-zinc-pk",
+        "s13-penicillamine",
+        "s18-penicillamine",
+        "t13-dpen",
+        "t13-pen",
+        "t13-pen2",
+        "t13-znd"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "7441655": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "429cc71fa7d53ea4677f26aee0f398d1818f8804d8bbe186ffb3d37c8c18f72b",
+        "abstract_sha256": "5ce3cb6288d1dfe03f8902e5e8f4d858d8a7ec61db382428a477115df7de67c0"
+      },
+      "searches": [
+        "r7-zinc-pk",
+        "s13-penicillamine",
+        "s18-penicillamine",
+        "s29-penicillamine",
+        "t13-pen2",
+        "t13-znd"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "795022": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "28b58d7584e848ecf8a7b5955f0c1428115d2a510a65dad6664bd10c9db33dc4",
+        "abstract_sha256": "c8ef95cd10b8a7c60218af713478c9c34d43aa40487dd5a82466eee16e6960f6"
+      },
+      "searches": [
+        "s36-dpen-interaction",
+        "s48-pe-clinical",
+        "s50-pen",
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    },
+    "7974638": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "dcd1b9a4ae67a3159c18fe0dc3f2c6315ac79d5682fbc58e2e52a6f006e8331a",
+        "abstract_sha256": null
+      },
+      "searches": [
+        "t53-human-9"
+      ],
+      "before": {},
+      "after": {
+        "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+          "matched": "clodronate",
+          "ambiguous": false,
+          "partners": {
+            "azathioprine": "retrieve_abstract",
+            "diltiazem": "retrieve_abstract"
+          }
+        }
+      }
+    },
+    "8609890": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "b8a77ae18e347b1ca78b9a10407266683bce7ef4c150d20cad71ec24faa778ab",
+        "abstract_sha256": "9a4cedb7000031244de279d4d01c0540b07ae4ec19cae2bc947b100148fa2911"
+      },
+      "searches": [
+        "t59-ach-b",
+        "u05-meth"
+      ],
+      "before": {},
+      "after": {
+        "PROCATEROL HYDROCHLORIDE HEMIHYDRATE": {
+          "matched": "procaterol",
+          "ambiguous": false,
+          "partners": {
+            "adenosine": "read_abstract_pair",
+            "carbachol": "read_abstract_pair"
+          }
+        }
+      }
+    },
+    "8936358": {
+      "action": "new_to_recovery",
+      "source": {
+        "title_sha256": "90730655f3eab89d6a8e7e2059e29006365f576347f4b8aa6283dcbef5a02b72",
+        "abstract_sha256": "3df9a4681ab23af22123e039fea803b589823f456f83aab844732b8a06750ac2"
+      },
+      "searches": [
+        "t13-pen2"
+      ],
+      "before": {},
+      "after": {
+        "PENICILLAMINE D-": {
+          "matched": "d-penicillamine",
+          "ambiguous": false,
+          "partners": {
+            "zinc": "read_title_pair"
+          }
+        }
+      }
+    }
+  }
+}

@@ -5221,3 +5221,21 @@ export PYTHONPATH=src
 ```sh
 PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u17b
 ```
+
+## u18
+
+[固定分母](architecture/atc3/progress-114-u17b.json) 459 席，318 席已有至少三位直接夥伴。要到 414 席，最樂觀的補法為 11 席各補一位、11 席各補兩位、另 74 席各補三位。合計 **255 筆逐席夥伴紀錄**。這是假設既有證據都能保留的下限。同一研究可以涵蓋多個夥伴，同一成分也可能占多席。
+
+[重算缺口](architecture/atc3/u18-gaps.json)時，原有夥伴、未解差異、同成分及已識別的名稱變體不當新夥伴。就算所有字面候選都成立，要達 90% 仍有 46 席需額外檢索。連未核實的名稱變體都納入樂觀情境，仍有 30 席需新增線索。這兩個情境不改實績。
+
+- 零夥伴的 119 席有 851 筆成分、候選夥伴和 PMID 組合，按 PMID 合併為 524 篇。[多個候選夥伴](architecture/atc3/u18-gaps.json)共 165 篇。例 [1781807](https://pubmed.ncbi.nlm.nih.gov/1781807/) 提及 thiamphenicol 的前期背景，實際交叉比較是 cefadroxil 與 acetylcysteine。[31366830](https://pubmed.ncbi.nlm.nih.gov/31366830/) 為酵素試驗。[42192522](https://pubmed.ncbi.nlm.nih.gov/42192522/) 為三藥回溯分析，校正後關聯未達顯著。
+- [直接詞](architecture/atc3/u18-focus.json)與[變體](architecture/atc3/u18-variants.json)均無命中的 59 席，重用[舊檢索詞](architecture/atc3/u18-terms.json)在 25 席找到 248 篇候選。[與 t23 相比](architecture/atc3/u18-term-delta.json)有 188 篇未變、58 篇新進本清單、兩篇命中不同，均非新增證據數。
+- [預查 21 頁](architecture/atc3/u18-preflight.json)後，[優先判讀九篇](architecture/atc3/u18-access.json)，另 46 篇一般閱讀，五篇缺摘要。[6367750](https://pubmed.ncbi.nlm.nih.gov/6367750/) 有兩單方和合用組，需核實組別人數、療效與製劑。[18308741](https://pubmed.ncbi.nlm.nih.gov/18308741/) 有滴定 dobutamine、norepinephrine 背景和四小時混合靜脈血氧觀察，不能推論長期效果。兩份全文回應均為存取提示。
+
+以凍結的收件與分組重播，不更動基線。以後建立新批次時，使用同一版進度、搜尋與出版狀態，並用 `--with-workload` 輸出逐席下限及待讀清單。
+
+```sh
+d=docs/architecture/atc3
+.venv/bin/python scripts/atc3_partner_gap.py "$d/progress-114-u17b.json" "$d/sweep-114-u17b.json" "$d/u17b-status.json" "$d/u18-focus.json" "$d/u18-variants.json" --with-workload
+.venv/bin/python scripts/atc3_term_delta.py "$d/t23-terms.json" "$d/u18-terms.json"
+```
