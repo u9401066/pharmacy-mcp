@@ -4868,3 +4868,33 @@ python scripts/atc3_citation_queue.py "$c" "$d/sweep-114-t97b.json" "$d/t98-sour
 改查 `lercanidipine hydrochloride`，分別指定 `enalapril`、`carvedilol`、`fluvastatin`。三組均只提供 `formulation_lead`，不能推定同一鹽型或替代。用 `python scripts/atc3_product_evidence.py study-delta --batch t99b` 核對 [C09A-2 的來源](architecture/atc3/product-114-t99b.json)，新增通名研究沒有增加台灣仿單配對。
 
 [凍結進度](architecture/atc3/progress-114-t99b.json)三位 318/459、至少一位 340/459、高風險 10/10。[圖譜](architecture/audits/ddi-20270102-t99b-queue.json)1,427 組，88 個訊號與 9 個終點待查。[出版狀態](architecture/atc3/t99b-status.json)已核 1,349 個 PMID 收件，仍留 15481 題名警示。[閱讀差異](architecture/atc3/reading-changes-t99b.json)合併四頁 24 個新 PMID，累計 3,825 頁、40,495 個 PMID、228 個版本衝突。兩筆新增方向都是鹽名和通名共同出現，待分流。
+
+## t100
+
+### 優先藥物複核
+
+[固定分母與研究索引](architecture/atc3/progress-114-t99b.json)中，三藥各達至少三位。下表的 PMID 對應直接研究，暫緩的夥伴不計入。研究設計、終點和未解變因需從各別配對查詢。未列出不能視為安全。
+
+| 健保成分 | 直接研究夥伴及 PMID | 另待核對 |
+| --- | --- | --- |
+| imatinib mesylate | acetaminophen 21219400、ketoconazole 15138710、rifampin 14605865 | simvastatin 14612892 |
+| tamsulosin HCl | finasteride 25465944、mirabegron 24755125、paroxetine 21496064 | 此快照沒有暫緩夥伴 |
+| oxytocin | calcium chloride 25935422、dexmedetomidine 35524415、ergometrine maleate 18333937、phenylephrine 19741494 | dinoprostone 11810086、17506788、19384121 及 methylergonovine maleate 1033698、26449959 |
+
+從 t91b 到 t99b，圖譜 1,413 → 1,427 組，已收件 PMID 1,335 → 1,349。至少一位 338 → 340 席，至少三位維持 318/459（69.28%）。[缺口](architecture/atc3/triage-114-t99b.json)中有 11 席缺一位、11 席缺兩位、119 席缺三位。即使前兩組全數補齊，仍要讓至少 74 個零位席次取得三位直接夥伴。保留[訊號與終點](architecture/audits/ddi-20270102-actions-t99b.json)及 228 筆跨頁版本衝突。
+
+### 從變更選出需要的收件
+
+[差異](architecture/atc3/t100-changes.json)有 1,561 個方向未變、14 個新增。先按 PMID 合併為七篇，每輪選擇涵蓋最多未處理文章的舊搜尋，同數按搜尋代號排序。[選六頁](architecture/atc3/t100-archive.json)，[預查](architecture/atc3/t100-preflight.json)含重疊歷史實讀 51 頁。審讀仍核對全部關聯收件。隔離文章只留來源與原因，清除分析方法和文字位置提示，合用提示也只保留本批未隔離文章。
+
+[分流](architecture/atc3/t100-screen.json)與[逐篇結論](architecture/atc3/t100-review.json)保留三個通名和鹽名重疊方向。37144212 同時測定多藥，佔七個方向。2287773 為共同背景治療，43039988 的預防與後續治療階段不同，8295245 比較三個單藥組及未預防組。均未補入直接夥伴。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+set -- "$d/sweep-114-t91b.json" "$d/sweep-114-t99b.json" "$d/t100-changes.json" "$c"
+python scripts/atc3_reading_batch.py "$@" --archive-pages
+python scripts/atc3_preflight.py "$c" "$d/sweep-114-t99b.json" "$d/t99b-status.json" "$d/t100-archive.json" --arm-hints
+python scripts/atc3_reading_batch.py "$@" --assay-roles "$d/t100-preflight.json" --viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context --progress "$d/progress-114-t91b.json" "$d/progress-114-t99b.json"
+python scripts/atc3_reading_batch.py "$@" --review "$d/t100-review.json"
+```

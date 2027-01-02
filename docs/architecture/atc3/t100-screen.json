@@ -1,0 +1,401 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-t99b",
+  "sweep_sha256": "e170d647dfe4fc1068b37bb46e7b51fd8550bcb9b6d42c6afe3476eda7cb5e58",
+  "delta_sha256": "29a50f69f1394adab31619fa0344dfde44c308e00c589560f0057804318bf2cb",
+  "counts": {
+    "reports": 7,
+    "pairs": 14,
+    "missing_abstract": 0,
+    "assay_reports": 0,
+    "reports_with_mention_hints": 0
+  },
+  "records": {
+    "1104667": {
+      "searches": [
+        "s92-guan"
+      ],
+      "pairs": [
+        {
+          "name": "GUANETHIDINE SULFATE",
+          "partner": "guanethidine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1498b43b6f206718684f8c01162a3bff2bd35c129d9191e1fa480ae9aa247517",
+        "abstract_sha256": "2d12f68776b92286ad422737bddb4a7e5e29038795d19a9ef2ef8046559120aa"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2287773": {
+      "searches": [
+        "s90-tin-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "netilmicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "89cb23efca8a2ad9e73137ed945d82feb31596b6c67e4838867bb142ae823d02",
+        "abstract_sha256": "faf9789523ba38c6b2bacc820894d919e3cbee817ead4ddc801e012eca6806cd"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "36929845": {
+      "searches": [
+        "s94-ler"
+      ],
+      "pairs": [
+        {
+          "name": "LERCANIDIPINE HYDROCHLORIDE",
+          "partner": "lercanidipine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cdfb0919a37a3cb36d15ea30c685f6b29faaf07d13c93fc59cf4a0170acd676f",
+        "abstract_sha256": "ef56464cec7df1ab9564e56abef8e1f19a822088e096a6aaa604e80fd6a69432"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "37144212": {
+      "searches": [
+        "t95-teipk"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "fluconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "piperacillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "posaconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "sulbactam",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "voriconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1bea4f6520710f600253ce8d3bff7d3c8d2f194591ec444e9630b3f9e30a212e",
+        "abstract_sha256": "c891b2b83a61ed364ec8474d52dd8a7cb1aa81a5384f24ff1f0c6e7a5011be0c"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "41766283": {
+      "searches": [
+        "s92-lero",
+        "s94-ler"
+      ],
+      "pairs": [
+        {
+          "name": "LERCANIDIPINE HYDROCHLORIDE",
+          "partner": "lercanidipine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "43b35376bd00f2a58c67165f04f66cf3702e11ce5a04c1291e666cb01045f00a",
+        "abstract_sha256": "19d4c18a89f35e6e67f2ec3bbbf802e69c0d04a099653fca8d7b021672d0751b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "43039988": {
+      "searches": [
+        "t95-bot2"
+      ],
+      "pairs": [
+        {
+          "name": "BOTULINUM TOXIN TYPE A",
+          "partner": "triamcinolone acetonide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "af770f0a813cae217dfbc167e99ca8d02248aed74ab6709858c6bc89a56646c9",
+        "abstract_sha256": "235cb31a44087539e5af46cdba96c426e5cea759b52b3c9bfaa7e7295346f20b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8295245": {
+      "searches": [
+        "t95-nysa"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "clotrimazole",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "NYSTATIN",
+          "partner": "ketoconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "db72ff432d2bca1f8b6d546c8d899c25cc9ae364439cddb902d7c7aa6ca36962",
+        "abstract_sha256": "9b82ed8de5d04782f7623e68d51c3c12bf9f19da1a6b63bb977347a24376b827"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "4b934048fc852805576840aa62e9cfec5e9d3edd48331fba1c83c6f623f4cf5c",
+  "arm_hints": {},
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "17d230f05f5f7688388c927912ee61377405bf64e8a9475823a71d9dd0d31c09",
+    "progress_sha256": [
+      "7997bd75151e7fcdcd2c73716665e1f9a8185ce94a1fff080041a10391d03d52",
+      "4f0d248853b96d29bca8ce3388bfa58e03e7ef385c177913991b309e3c290337"
+    ],
+    "new_terms": [
+      "butenafine hydrochloride",
+      "guanethidine",
+      "lercanidipine",
+      "netilmicin"
+    ],
+    "records": {
+      "1104667": {
+        "earlier_pages": [
+          "s92-guan"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "GUANETHIDINE SULFATE",
+            "partner": "guanethidine",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "2287773": {
+        "earlier_pages": [
+          "s90-tin-pk"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "TINIDAZOLE",
+            "partner": "netilmicin",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "36929845": {
+        "earlier_pages": [
+          "s94-ler"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "LERCANIDIPINE HYDROCHLORIDE",
+            "partner": "lercanidipine",
+            "before": null,
+            "after": "read_title_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "41766283": {
+        "earlier_pages": [
+          "s92-lero",
+          "s94-ler"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "LERCANIDIPINE HYDROCHLORIDE",
+            "partner": "lercanidipine",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      }
+    }
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [
+      {
+        "pmid": "1104667",
+        "name": "GUANETHIDINE SULFATE",
+        "partner": "guanethidine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "36929845",
+        "name": "LERCANIDIPINE HYDROCHLORIDE",
+        "partner": "lercanidipine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41766283",
+        "name": "LERCANIDIPINE HYDROCHLORIDE",
+        "partner": "lercanidipine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      }
+    ],
+    "other_leads": [
+      {
+        "pmid": "2287773",
+        "name": "TINIDAZOLE",
+        "partner": "netilmicin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37144212",
+        "name": "TEICOPLANIN",
+        "partner": "fluconazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37144212",
+        "name": "TEICOPLANIN",
+        "partner": "linezolid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37144212",
+        "name": "TEICOPLANIN",
+        "partner": "piperacillin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37144212",
+        "name": "TEICOPLANIN",
+        "partner": "posaconazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37144212",
+        "name": "TEICOPLANIN",
+        "partner": "sulbactam",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37144212",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37144212",
+        "name": "TEICOPLANIN",
+        "partner": "voriconazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "43039988",
+        "name": "BOTULINUM TOXIN TYPE A",
+        "partner": "triamcinolone acetonide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8295245",
+        "name": "NYSTATIN",
+        "partner": "clotrimazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8295245",
+        "name": "NYSTATIN",
+        "partner": "ketoconazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

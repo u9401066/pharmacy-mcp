@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[按 PMID 合併增量審讀](docs/atc3.md#t100)。1,575 個閱讀方向只有 14 個新增，合併成七篇。用 `--archive-pages` 選六頁舊收件，再驗證重疊頁與隔離狀態。
+
 [查 lercanidipine 與 enalapril](docs/atc3.md#t99b)可讀四期交叉結果。指定 `lercanidipine hydrochloride` 時僅回傳待查製劑。三項研究都未確認這個鹽型。
 
 [回查同一試驗的兩份報告](docs/atc3.md#t98)。75 人隨機分派，原研究要求四次有效紀錄而納入 62 人，重分析要求至少三次而納入 66 人。不能加總兩份報告的人數。

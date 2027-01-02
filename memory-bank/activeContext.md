@@ -2,6 +2,10 @@
 
 Updated: 2027-01-02
 
+## 2027-01-02 t100
+
+[交班與重播](../docs/atc3.md#t100)。t100 未加頁，沿用 t99bresult、t99baudit、sweep-114-t99b 和 t99b-status。下一圖譜若仍在同日，批號須排在 t99b 後，可用 u01b。先查仍缺一位的 11 席和未解夥伴，回查試驗登錄結果、盲性製劑包裝和主管機關試驗表。七篇停收原因見 t100-review。距 414 差 96 席，尚未驗收。
+
 ## 2027-01-02 t99b
 
 [交班](../docs/atc3.md#t99b)。使用 t99bresult、t99baudit、sweep-114-t99b 及 t99b-status，已併 t98、t98ref。三篇來源待核 lercanidipine 鹽型。距 414 席差 96，優先閱讀查詢詞變動及同成分名稱重疊。

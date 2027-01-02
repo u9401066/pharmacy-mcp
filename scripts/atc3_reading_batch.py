@@ -30,6 +30,26 @@ def group(prior, current, changes):
     return result
 
 
+def archive_pages(records):
+    """Select overlapping pages for preflight. bind still validates every receipt."""
+    coverage = {}
+    for pid, row in records.items():
+        pages = row["searches"]
+        if not pages or len(set(pages)) != len(pages):
+            raise ValueError("Missing or duplicate search")
+        for key in pages:
+            coverage.setdefault(key, set()).add(pid)
+    pending = set(records)
+    if not pending:
+        raise ValueError("No changed reports")
+    selected = []
+    while pending:
+        page = min(coverage, key=lambda k: (-len(coverage[k] & pending), k))
+        pending -= coverage.pop(page)
+        selected.append(page)
+    return {"reuse_searches": selected}
+
+
 # Exact role cues only. A drug might also have been administered in another arm.
 # "standared" is retained for PMID 26577375. Bare "is" is not an assay cue.
 STANDARD = r"(?:internal|analytical)\s+stand(?:ard|ared)s?"
@@ -212,6 +232,8 @@ def bind_assay_source(row, source):
         # Keep the directions and receipt links, suppress all text-derived hints.
         row["source"]["abstract_sha256"] = None
         row["assay_hints"] = []
+        if "mention_hints" in row:
+            row["mention_hints"] = []
     elif (
         source["action"] == "quarantine"
         or row["source"]["abstract_sha256"] != source["abstract_sha256"]
@@ -391,10 +413,6 @@ def batch(
         "records": records,
     }
 
-    if flag_mentions:
-        result["counts"]["reports_with_mention_hints"] = sum(
-            bool(row["mention_hints"]) for row in records.values()
-        )
     if viability_markers:
         result["viability_markers"] = True
     if assay_preflight is not None:
@@ -413,6 +431,16 @@ def batch(
             result["counts"]["publication_holds"] = held
         result["counts"]["assay_reports"] = sum(
             bool(r["assay_hints"]) for r in records.values()
+        )
+        if "arm_hints" in report:
+            result["arm_hints"] = {
+                pid: hint
+                for pid, hint in report["arm_hints"].items()
+                if pid in records and not records[pid]["holds"]
+            }
+    if flag_mentions:
+        result["counts"]["reports_with_mention_hints"] = sum(
+            bool(row["mention_hints"]) for row in records.values()
         )
     if progress:
         aliases = {} if split_aliases else None
@@ -529,7 +557,22 @@ if __name__ == "__main__":
         action="store_true",
         help="With --flag-mentions, locate exclusion, common background, rescue, tracer, binding and anatomical terms for inspection",
     )
+    parser.add_argument(
+        "--archive-pages",
+        action="store_true",
+        help="Only select existing search pages for preflight of changed reports",
+    )
     args = parser.parse_args()
+    if args.archive_pages:
+        if any(
+            value
+            for key, value in vars(args).items()
+            if key not in {"prior", "current", "changes", "cache", "archive_pages"}
+        ):
+            parser.error("--archive-pages selects pages only")
+        records = group(args.prior, M["read"](args.current), M["read"](args.changes))
+        print(json.dumps(archive_pages(records), indent=2))
+        raise SystemExit
     if args.assay_roles and (args.review or args.crosscheck):
         parser.error("--assay-roles produces reading hints only")
     notes = M["read"](args.review)["records"] if args.review else None

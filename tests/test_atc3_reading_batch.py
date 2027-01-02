@@ -548,6 +548,7 @@ def test_quarantine_suppresses_hints_but_keeps_source_validation():
         "searches": ["matched"],
         "source": {"abstract_sha256": "a"},
         "assay_hints": [{"term": "x"}],
+        "mention_hints": [{"role": "tracer"}],
     }
     source = {
         "current": ["matched"],
@@ -566,6 +567,7 @@ def test_quarantine_suppresses_hints_but_keeps_source_validation():
             fn(copy.deepcopy(row), {**source, **variant})
     fn(row, source)
     assert row["holds"] == ["prior_alert"]
+    assert not row["mention_hints"]
     assert not row["assay_hints"] and row["source"]["abstract_sha256"] is None
 
 
@@ -1064,3 +1066,59 @@ def test_t44_switches_keep_both_names_but_do_not_assume_overlap():
     }
     assert rows["28662033"]["mention_hints"][0]["role"] == "disease"
     assert rows["38069908"]["mention_hints"][0]["role"] == "binding_assay"
+
+
+def test_changed_report_selection_is_stable_and_keeps_every_source():
+    rows = {
+        "1": {"searches": ["a", "b"]},
+        "2": {"searches": ["b"]},
+        "3": {"searches": ["c", "d"]},
+    }
+    original = copy.deepcopy(rows)
+    assert M["archive_pages"](rows) == {"reuse_searches": ["b", "c"]}
+    assert rows == original
+    for bad in ({}, {"1": {"searches": []}}, {"1": {"searches": ["a", "a"]}}):
+        with pytest.raises(ValueError):
+            M["archive_pages"](bad)
+
+
+def test_t100_salt_overlaps_and_alternative_arms_stay_in_the_reading_queue():
+    read = M["M"]["read"]
+    prior = DATA / "sweep-114-t91b.json"
+    current = DATA / "sweep-114-t99b.json"
+    change = DATA / "t100-changes.json"
+    rows = M["group"](prior, read(current), read(change))
+    selection = read(DATA / "t100-archive.json")
+    assert (
+        M["archive_pages"](rows) == selection and len(selection["reuse_searches"]) == 6
+    )
+    screen = read(DATA / "t100-screen.json")
+    review = read(DATA / "t100-review.json")
+    assert len(rows) == 7 and screen["counts"]["pairs"] == 14
+    assert not screen["arm_hints"] and not review["credit"]
+    assert {i["pmid"] for i in screen["alias_review"]["check_salt_overlap"]} == {
+        "1104667",
+        "36929845",
+        "41766283",
+    }
+    assert len(review["records"]["37144212"]["pairs"]) == 7
+    assert len(review["records"]["41766283"]["searches"]) == 2
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        args = (prior, current, change, Path(folder))
+        assert M["batch"](*args, review["records"]) == review
+        assert (
+            M["batch"](
+                *args,
+                assay_preflight=DATA / "t100-preflight.json",
+                progress=[
+                    DATA / "progress-114-t91b.json",
+                    DATA / "progress-114-t99b.json",
+                ],
+                viability_markers=True,
+                split_aliases=True,
+                flag_salt_overlap=True,
+                flag_mentions=True,
+                flag_context=True,
+            )
+            == screen
+        )
