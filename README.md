@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Reconcile capped clinical trial searches](docs/atc3.md#u46). If a date range still exceeds the page limit, split it again and check each parent count before reading the results.
+
 [Check oxytocin with ketamine](docs/atc3.md#u45b). The query returns both reported means and a warning. The pair stays out of the coverage count.
 
 [Replay 1,644 literature candidates in 17 pages](docs/atc3.md#u44). Check the conflicting oxytocin means in the text and Table 2 before using that study.

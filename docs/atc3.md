@@ -5739,3 +5739,25 @@ export PYTHONPATH=src
 [後續清單](architecture/audits/ddi-20270102-actions-u45b.json) 保留 107 對訊號與 9 項終點。沒有可由數學驗算消除的來源差異。[查詢差異](architecture/atc3/reading-changes-u45b.json) 涵蓋 u44 與 u44id，累計 3,938 次搜尋、70,933 筆回傳、44,051 個 PMID、229 個版本衝突。[出版狀態](architecture/atc3/u45b-status.json) 核對 1,422/1,422 篇的收件，15481 保留警示。
 
 [固定分母](architecture/atc3/progress-114-u45b.json) 對照 u43b，三位夥伴仍為 320/459（69.72%），一位以上 343/459，另有 204 席符合台灣欄位比對且滿三位。高風險補充清單 10/10。[139 席待查](architecture/atc3/triage-114-u45b.json) 分別有 12、11、116 席差一、二、三名。目標 414 席，差 94 席。
+
+## u46
+
+先用藥名與臨床試驗類型查 19 組，再以研究者、營養配方及候選共同用藥追查 5 組。PubMed Search MCP 0.12.0 [共 35 頁收件](architecture/atc3/u46-receipts.json)，包括原查詢和分頁。每頁上限 100 筆。[日期設定](architecture/atc3/u46-splits.json)採起年含、迄年不含，依 `scripts/atc3_year_pages.py` 產生每一層查詢。
+
+| 原查詢 | 覆核結果 |
+|---|---|
+| chlorambucil | 2003 年起仍有 119 筆，再分 63、56 筆，全部區間共 349 個 PMID |
+| permethrin | 四段 242 筆，27982546 跨年重複且標題與摘要相同，去重得 241 個 PMID |
+
+合計 24 個原查詢，32 個最終頁面。[逐層核對](architecture/atc3/u46-windows.json)後有 1,125 個不重複 PMID。對照 u45b，717 個過去收過，408 個新收件，其中 189 個來自分頁補查。這只保證凍結查詢的回傳數與分頁一致。[預檢](architecture/atc3/u46-preflight.json)仍隔離兩篇撤稿與一項相關通知。以含有原始收件的本機目錄重播。
+
+```bash
+d=docs/architecture/atc3
+python scripts/atc3_trial_windows.py "$d/u46-receipts.json" "$d/u46-splits.json" "$d/u46-preflight.json" .cache/atc3
+```
+
+[51 筆判讀](architecture/atc3/u46-notes.json)含 39 筆新對照提示的全部，另有 357 筆新收件待查。下列情況均停止計分。
+
+- [8722937](https://pubmed.ncbi.nlm.nih.gov/8722937/) 比較四種口服藥，受試者分屬四組。不能由此產生六對交互作用。
+- [2506371](https://pubmed.ncbi.nlm.nih.gov/2506371/) 手術病人 60 人先隨機分為 stanozolol 或對照，再隨機分三種營養療程。單純胺基酸輸注組氮平衡改善，混合輸注組未見相同結果。未核實配方或交互作用檢定。[16837304](https://pubmed.ncbi.nlm.nih.gov/16837304/) 的 42 人營養比較及 [16829432](https://pubmed.ncbi.nlm.nih.gov/16829432/) 的 36 人禁食研究不可補成原試驗。
+- [29798120](https://pubmed.ncbi.nlm.nih.gov/29798120/) 的題名與方法分別寫 cetirizine 和 levocetirizine，待查原文及製劑。4906766、15446162、6061929、9507294 只有題名線索。維持 320/459，不從題名推定效果。

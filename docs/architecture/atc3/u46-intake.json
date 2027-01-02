@@ -1,0 +1,1201 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u46-stano": "6d1be41669df110ff9d85e38e28e25266c6133fadca970e75f4ecd295535077f",
+    "u46-dant": "cb57d91013aad1ab6fdf64ed786f2785b1cb23321b5eec46c4d0a3ae0c1c9794",
+    "u46-nosc": "c304bccde3556259efb6b522a826b40ee34d96faf214bc8a3ddc5d268210353c",
+    "u46-ris": "db0b816df63bd133cb0c890c4845c98ce3f273c5bc4f390a599200005fcf925c",
+    "u46-neo": "ae9cd2e1c6beb69f7891333fe9d2feff867dcde76e78015b57327601f7daf263",
+    "u46-lev": "b7e253b842c082f0e8c589b229fd366f0903cf0f5852f05a410d5ef8fbb4cac7",
+    "u46-traz": "a47dfc2ed578f25f7f6cc393622246017c9cfe3aa4f2876d24307e5f7a789593",
+    "u46-fusi": "6d38b571776b1275f6a878933fafc730bd373cd90c0927063c9d8d0446de7a10",
+    "u46-poly": "3ffad02cf1a83c57c48c1ca46f73dbc472323f3cf1c88285d15253349df24a6b",
+    "u46-perm": "901ae2c9140716fd9e880f6ca92cab82b4177521543df1b10d7ddab22bd2d7e5",
+    "u46-chlor": "6442da553e7355a1139e4432ef5dcb61a22fec04b0024016c80fd3ff1d6e2855",
+    "u46-cisa": "eacad44d179baefe8686697b8bb1b6221c9f6a65557460ead86ba4c7671c9793",
+    "u46-tri": "388181e27e346777542c7863c429872718a325b14e94e1493bc253d611056caa",
+    "u46-meth": "c7d76e4f1d5814b21610b48682a11be35bc5b4aa6f2a34d0654781474a3c501e",
+    "u46-but": "acb89bf973f8bfbf7ca97e512f7dcf51508a60f63c0b31fe1355d4e229a395d9",
+    "u46-dy": "6b8adb6a5b60e99b358316d8cb25fe36d228e1fecca43e913a8e682abdf82ee7",
+    "u46-dex": "51d045715b224969d1fa8c98ce101c624ade77ea0aeea7bfa9af70db8ed2e840",
+    "u46-iron": "6597d85b46e70b2bfab26d4278716634b471c7bdc6e393607365feaecdea475c",
+    "u46-lin": "a2292127eac9f0de0d04039a3f317144340f12dbfb2a983c2eecab9a553d2ad2",
+    "u46win-chlor0": "24892a50366f79367fe452e6f4af1ab6bcec5db2ee78a5c283913603ea3d3aff",
+    "u46win-chlor1": "e6bf0e5c7c764470eba666ec7d35ae8577f7ad67571dfc96dc1de5a0f5653fc2",
+    "u46win-chlor2": "ee320931bcee97c5b3ae66c4c6789f44c5ffab93289a281665789d0707368335",
+    "u46win-chlor3": "e336b852c5989afdd5558c9ab79fef76eff0caae8d8a92292d288ec7382cff06",
+    "u46win-chlor4": "3fb092b305a4c891965e862a7b19dd2838b87bb5705f51c20768755165faab66",
+    "u46win-perm0": "ff927c048aa60a7eda357da9a115c00cc5b0ac732bd8ec897d923c169388dfa4",
+    "u46win-perm1": "62cca36d3d71e80a8b57c335d982ab5528a1278b6dcbf664310a5e36a5782258",
+    "u46win-perm2": "5e184998ad55c64c39436a32b087733f696b7c1e6027008ae4ffa918187af7dd",
+    "u46win-perm3": "37ca8e6530a6c9a895231fc1d1a5614b2a4fa306c64c0a2e86a4777e78ac2ef3",
+    "u46sec-nut": "108e426cd9cc7ae37eabb7c1ecfa1b75a35a7a9f3de71c6e3e99b494b7ce671b",
+    "u46sec-han": "962d56c74de929876b746aa2bb78953686bcab8db6f178cc1110c945ad7d0c31",
+    "u46sec-nos": "7b8477254e4c244821f18f511277dd5f8e3d0b439c6dec12919d8bb1b3e922a2",
+    "u46sec-per": "d003b4a1d5aca245462daf7cf78801236d5576a89cd3fdadeb78d4bcb8b1be57",
+    "u46sec-epi": "20fb2972eed7c7d93dceeef0b2d671a7f7effd12b21f3fb7e3694c19c35e01f6",
+    "u46sub-chlor0": "f86d39b05626387549b8b9293d517e45157b65474dcf8cf67eef112e53e1ff2b",
+    "u46sub-chlor1": "a5a3279d2e6ffb3c1865f4872dbc4168dcf1cbb7d8dea9232c89c55a4e39c393"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u45b",
+    "snapshot": "d6481cf12e61c9c2c2ae1c53e2436566bdd9fc8b9d43571c48be68502b7e58c8",
+    "matches": {
+      "3333017": {
+        "abstract_sha256": "dc6ba7c8c9d336689a4691511eee0bc1dc21de40bbce540d53467e6535779ba7",
+        "arms": [
+          {
+            "pair": [
+              "calcium",
+              "stanozolol"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "calcitonin response to ten-minute calcium infusion after stanozolol",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-stano": {
+            "abstract_sha256": "dc6ba7c8c9d336689a4691511eee0bc1dc21de40bbce540d53467e6535779ba7",
+            "state": "same_abstract"
+          },
+          "u46sec-nut": {
+            "abstract_sha256": "dc6ba7c8c9d336689a4691511eee0bc1dc21de40bbce540d53467e6535779ba7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8932545": {
+        "abstract_sha256": "0187d72b1d9772967312bf2372fa4010cbdc150a40989f98960501dcd053fa67",
+        "arms": [
+          {
+            "pair": [
+              "dantrolene",
+              "metoclopramide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "oral dantrolene AUC and mean residence time after metoclopramide in spinal cord injury",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-dant": {
+            "abstract_sha256": "0187d72b1d9772967312bf2372fa4010cbdc150a40989f98960501dcd053fa67",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "4051157": {
+        "abstract_sha256": "4aa78d748cbd2e5254d08e751e588332c5bd128f33bc8313b6b2f69b2f3bb8df",
+        "arms": [
+          {
+            "pair": [
+              "dantrolene",
+              "succinylcholine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "supporting_endpoint",
+                "endpoint": "serum myoglobin rise at 20 minutes following suxamethonium",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-dant": {
+            "abstract_sha256": "4aa78d748cbd2e5254d08e751e588332c5bd128f33bc8313b6b2f69b2f3bb8df",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "4073445": {
+        "abstract_sha256": "75d0cee3652759bb91845414304984aca1aa714058c08f8692546abe5c08eac6",
+        "arms": [
+          {
+            "pair": [
+              "dantrolene",
+              "succinylcholine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "serum myoglobin at 30 minutes after succinylcholine",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-dant": {
+            "abstract_sha256": "75d0cee3652759bb91845414304984aca1aa714058c08f8692546abe5c08eac6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20668444": {
+        "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+        "arms": [
+          {
+            "pair": [
+              "losartan",
+              "noscapine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary losartan / E3174 probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "noscapine",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "plasma omeprazole / 5-hydroxyomeprazole probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-nosc": {
+            "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "30302786": {
+        "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+        "arms": [
+          {
+            "pair": [
+              "itraconazole",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "risdiplam plasma kinetics during CYP3A inhibition",
+                "direction": "undetermined",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-ris": {
+            "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "525647": {
+        "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+        "arms": [
+          {
+            "pair": [
+              "neomycin (sulfate)",
+              "spironolactone"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-neo": {
+            "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7094972": {
+        "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+        "arms": [
+          {
+            "pair": [
+              "d-thyroxine",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "primary_source",
+                "endpoint": "cholesterol reduction after addition of d-thyroxine",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-neo": {
+            "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12589354": {
+        "abstract_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30",
+        "arms": [
+          {
+            "pair": [
+              "adenosine monophosphate",
+              "desloratadine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "adenosine monophosphate",
+              "fexofenadine hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "adenosine monophosphate",
+              "levocetirizine dihydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-lev": {
+            "abstract_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor and subjective responses after oral challenge",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-traz": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "trazodone oral clearance and adverse symptoms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-traz": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7880791": {
+        "abstract_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "oxytetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "symptomatic blepharitis improvement by rosacea status in partial crossover",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-fusi": {
+            "abstract_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "42708226": {
+        "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "rifampin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "supporting_endpoint",
+                "endpoint": "modeled fusidic acid AUC over the dose interval versus day one",
+                "direction": "reported",
+                "locator": "Results / Population pharmacokinetic model for fusidic acid / p[4]"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-fusi": {
+            "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "35797300": {
+        "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "permethrin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "reported treatment efficacy at days seven and fourteen with topical antibiotic added",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-fusi": {
+            "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+            "state": "same_abstract"
+          },
+          "u46win-perm3": {
+            "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10584978": {
+        "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+        "arms": [
+          {
+            "pair": [
+              "antipyrine",
+              "fusidic acid"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "total clearance and elimination half-life of antipyrine at days 14 and 28",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-fusi": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27682068": {
+        "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "rifampin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "oral fusidic acid exposure versus expected concentrations",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-fusi": {
+            "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17691587": {
+        "abstract_sha256": "9ab8a6fc7b6dac796c44e2bfd0976e079d7d89b397174242aba40d682b6326a7",
+        "arms": [
+          {
+            "pair": [
+              "iron(iii) hydroxide polymaltose complex",
+              "tetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "supporting_endpoint",
+                "endpoint": "erythrocyte iron uptake after tetracycline hydrochloride with iron complex",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-poly": {
+            "abstract_sha256": "9ab8a6fc7b6dac796c44e2bfd0976e079d7d89b397174242aba40d682b6326a7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17691588": {
+        "abstract_sha256": "f9c5ff7aa13dede5d7259f4d344c7e381b72570e4d300f9bd01e9b18e34e0c53",
+        "arms": [
+          {
+            "pair": [
+              "iron(iii) hydroxide polymaltose complex",
+              "tetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "tetracycline absorption rate with iron complex",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-poly": {
+            "abstract_sha256": "f9c5ff7aa13dede5d7259f4d344c7e381b72570e4d300f9bd01e9b18e34e0c53",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17691589": {
+        "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+        "arms": [
+          {
+            "pair": [
+              "aluminum hydroxide",
+              "iron(iii) hydroxide polymaltose complex"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "erythrocyte uptake of iron with oral aluminium hydroxide",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-poly": {
+            "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16650232": {
+        "abstract_sha256": "b1f783aec532c940c7a76e1650a0c01bf6005eca6440949296c07c58c84d7727",
+        "arms": [
+          {
+            "pair": [
+              "albendazole",
+              "permethrin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "two-week success by albendazole schedule and permethrin use for head lice",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-perm": {
+            "abstract_sha256": "b1f783aec532c940c7a76e1650a0c01bf6005eca6440949296c07c58c84d7727",
+            "state": "same_abstract"
+          },
+          "u46win-perm1": {
+            "abstract_sha256": "b1f783aec532c940c7a76e1650a0c01bf6005eca6440949296c07c58c84d7727",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "28355112": {
+        "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "rituximab"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "event-free versus overall survival at five years in IELSG-19",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-chlor": {
+            "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d",
+            "state": "same_abstract"
+          },
+          "u46win-chlor4": {
+            "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d",
+            "state": "same_abstract"
+          },
+          "u46sub-chlor1": {
+            "abstract_sha256": "e59c4bc582148859da2953d0c306e538e49325e778a54a7a9350db1d7c88d80d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11114313": {
+        "abstract_sha256": "4f93c66bb0f124518107226b6a6478ab9983348a7e40748ede6111d338db10f4",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "fludarabine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "interim toxicity stop and overall survival in untreated CLL",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-chlor": {
+            "abstract_sha256": "4f93c66bb0f124518107226b6a6478ab9983348a7e40748ede6111d338db10f4",
+            "state": "same_abstract"
+          },
+          "u46win-chlor3": {
+            "abstract_sha256": "4f93c66bb0f124518107226b6a6478ab9983348a7e40748ede6111d338db10f4",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "23295789": {
+        "abstract_sha256": "28592e145ad8a893a504d12765e2a7421cc47cbeb3e49780e69defd4ce09ef2e",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "rituximab"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "five year event free survival in the first two IELSG 19 arms",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-chlor": {
+            "abstract_sha256": "28592e145ad8a893a504d12765e2a7421cc47cbeb3e49780e69defd4ce09ef2e",
+            "state": "same_abstract"
+          },
+          "u46win-chlor4": {
+            "abstract_sha256": "28592e145ad8a893a504d12765e2a7421cc47cbeb3e49780e69defd4ce09ef2e",
+            "state": "same_abstract"
+          },
+          "u46sub-chlor0": {
+            "abstract_sha256": "28592e145ad8a893a504d12765e2a7421cc47cbeb3e49780e69defd4ce09ef2e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10680107": {
+        "abstract_sha256": "a3f602747786a29f49d84ffb35b664cac58c263224b6c5c8f4ff2be0deba8b9a",
+        "arms": [
+          {
+            "pair": [
+              "cisatracurium besylate",
+              "isoflurane"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "duration of action during isoflurane versus propofol after succinylcholine",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-cisa": {
+            "abstract_sha256": "a3f602747786a29f49d84ffb35b664cac58c263224b6c5c8f4ff2be0deba8b9a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7352851": {
+        "abstract_sha256": "852d6e1266e200925732d7c21edf26f070d6bfa4ac62b357861229764c0a7383",
+        "arms": [
+          {
+            "pair": [
+              "chlorpromazine",
+              "trihexyphenidyl hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "steady state and two-hour chlorpromazine blood levels with trihexyphenidyl hydrochloride",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-tri": {
+            "abstract_sha256": "852d6e1266e200925732d7c21edf26f070d6bfa4ac62b357861229764c0a7383",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3391341": {
+        "abstract_sha256": "8d1b78001c1f425ebbbd3d558c46ceb61e8a4186bf6f2d03125cb80d1081d82e",
+        "arms": [
+          {
+            "pair": [
+              "insulin",
+              "methscopolamine bromide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "different_regimen",
+                "endpoint": "overnight glucose response and sleep-related growth hormone peak during insulin infusion",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-meth": {
+            "abstract_sha256": "8d1b78001c1f425ebbbd3d558c46ceb61e8a4186bf6f2d03125cb80d1081d82e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3018822": {
+        "abstract_sha256": "eb5f39c0044ba86d26cf916e411d4ea99f8e2e5db0e45e7f57b5e3542feb010a",
+        "arms": [
+          {
+            "pair": [
+              "physostigmine",
+              "scopolamine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pituitary and dopamine responses to physostigmine by antimuscarinic pretreatment",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-meth": {
+            "abstract_sha256": "eb5f39c0044ba86d26cf916e411d4ea99f8e2e5db0e45e7f57b5e3542feb010a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "395627": {
+        "abstract_sha256": "bf14cb74c224b32bb4d09b41b7b72b8f88106952e2e2c9f44892c8eb002c4a4e",
+        "arms": [
+          {
+            "pair": [
+              "15(r)-15-methyl pge2",
+              "methscopolamine bromide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "inhibition of meal-stimulated gastric acid at two prostaglandin doses",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-meth": {
+            "abstract_sha256": "bf14cb74c224b32bb4d09b41b7b72b8f88106952e2e2c9f44892c8eb002c4a4e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "323025": {
+        "abstract_sha256": "92d9ba32869d215258677924b2c618f88aa47f96d032908f79bada952bf72c9d",
+        "arms": [
+          {
+            "pair": [
+              "methscopolamine",
+              "physostigmine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "P100 amplitude during electrically evoked pain with background methscopolamine",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-meth": {
+            "abstract_sha256": "92d9ba32869d215258677924b2c618f88aa47f96d032908f79bada952bf72c9d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2972549": {
+        "abstract_sha256": "79d03c7d5909d0db0388211f4ba17c57ec1827a92555c6133d0b1c099048c02f",
+        "arms": [
+          {
+            "pair": [
+              "cetirizine dihydrochloride",
+              "histamine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "histamine-induced cutaneous wheal size under active H1 antihistamine comparison",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "dexchlorpheniramine maleate",
+              "histamine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "histamine-induced cutaneous wheal size under active H1 antihistamine comparison",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-dex": {
+            "abstract_sha256": "79d03c7d5909d0db0388211f4ba17c57ec1827a92555c6133d0b1c099048c02f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17723081": {
+        "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+        "arms": [
+          {
+            "pair": [
+              "mycophenolate mofetil",
+              "polysaccharide iron complex"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dose-standardized mycophenolic acid AUC0-12 by polysaccharide iron timing",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "mycophenolate mofetil",
+              "slow-release ferrous sulfate"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dose-standardized mycophenolic acid AUC0-12 by slow-release ferrous sulfate timing",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46-iron": {
+            "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10521069": {
+        "abstract_sha256": "62fe27264ec85aab811bef8baeddf1ea15f8015b571771ac6dff83b553003544",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "cladribine"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "different_endpoint",
+                "endpoint": "response and hematologic toxicity during combination therapy",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46win-chlor3": {
+            "abstract_sha256": "62fe27264ec85aab811bef8baeddf1ea15f8015b571771ac6dff83b553003544",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11504743": {
+        "abstract_sha256": "a3bca2705cc2c6b143d2a3de47500f9e4bb08af29c7d4311007ce63df90ab121",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "fludarabine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "supporting_endpoint",
+                "endpoint": "infection episodes during intergroup CLL follow-up",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46win-chlor3": {
+            "abstract_sha256": "a3bca2705cc2c6b143d2a3de47500f9e4bb08af29c7d4311007ce63df90ab121",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8120555": {
+        "abstract_sha256": "1753a4eac4e897eb6a3f4c8a502266675e968e18bdd61cd3f181c8a21798532f",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "cladribine"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "2-CdA clearance during combination vs other phase I protocols",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46win-chlor3": {
+            "abstract_sha256": "1753a4eac4e897eb6a3f4c8a502266675e968e18bdd61cd3f181c8a21798532f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21120481": {
+        "abstract_sha256": "b795fb4d86dfe3727659f8b7b2b0392686b44a73da86486e9db44698b5b2ef1d",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "imatinib mesylate"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "single_arm_trial",
+                "relation": "primary_source",
+                "endpoint": "phase I uncontrolled combined response and exploratory lymphocyte correlation",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46win-chlor4": {
+            "abstract_sha256": "b795fb4d86dfe3727659f8b7b2b0392686b44a73da86486e9db44698b5b2ef1d",
+            "state": "same_abstract"
+          },
+          "u46sub-chlor0": {
+            "abstract_sha256": "b795fb4d86dfe3727659f8b7b2b0392686b44a73da86486e9db44698b5b2ef1d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11230611": {
+        "abstract_sha256": "96e2cbc1e2ba1eba87db2ae769327ac7af86e65e08c32fa8adbebdc076169f38",
+        "arms": [
+          {
+            "pair": [
+              "co-trimoxazole",
+              "permethrin"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "reported head lice treatment success after two and four weeks",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46win-perm1": {
+            "abstract_sha256": "96e2cbc1e2ba1eba87db2ae769327ac7af86e65e08c32fa8adbebdc076169f38",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "35686900": {
+        "abstract_sha256": "6c8831a91396ed1b73b6ac3cba099ada2f3142f3a21fe137ee2e690fed050448",
+        "arms": [
+          {
+            "pair": [
+              "ivermectin",
+              "permethrin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "lesion and pruritus improvement over three follow-ups in scabies",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46win-perm3": {
+            "abstract_sha256": "6c8831a91396ed1b73b6ac3cba099ada2f3142f3a21fe137ee2e690fed050448",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "15370247": {
+        "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "theophylline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "nine-month remission and survival with added theophylline",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u46sub-chlor0": {
+            "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}
