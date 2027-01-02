@@ -1,0 +1,81 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-t99b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t98-ler-ref": {
+      "query": "17581601[pmid]",
+      "observed": "2027-01-02",
+      "limit": 1,
+      "pmids": [
+        "17581601"
+      ],
+      "total": 1,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17581601": {
+      "pmid": "17581601",
+      "title": "Lercanidipine, enalapril and their combination in the treatment of elderly hypertensive patients: placebo-controlled, randomized, crossover study with four ABPM.",
+      "year": "2007",
+      "doi": "10.1038/sj.jhh.1002248",
+      "abstract_sha256": "9e85e6519e9d5adb284602d5cc9174393aac4691f0a36b28ff95dbc2cec7d93c"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "lercanidipine",
+        "enalapril"
+      ],
+      "searches": [
+        "t98-ler-ref"
+      ],
+      "findings": [
+        {
+          "matched_monotherapy_mg": {
+            "lercanidipine": 10,
+            "enalapril": 20
+          },
+          "pmid": "17581601",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "mean 24 hour ambulatory systolic pressure after each four-week period versus placebo and both monotherapies",
+          "direction": "decreased",
+          "observation": "平均 24 小時收縮壓為安慰劑 144、lercanidipine 137、enalapril 133、合用 127 mmHg。作者報告合用顯著低於兩單方。安慰劑及合用各兩人因不良事件退出。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 75.0,
+            "complete_abpm_n": 62.0,
+            "period_weeks": 4.0,
+            "placebo_sbp_mmhg": 144.0,
+            "lercanidipine_sbp_mmhg": 137.0,
+            "enalapril_sbp_mmhg": 133.0,
+            "combined_sbp_mmhg": 127.0,
+            "placebo_ae_withdrawals": 2.0,
+            "combined_ae_withdrawals": 2.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "lercanidipine",
+        "enalapril"
+      ],
+      "pmid": "17581601",
+      "endpoint": "mean 24 hour ambulatory systolic pressure after each four-week period versus placebo and both monotherapies",
+      "locator": "abstract",
+      "source_sha256": "9e85e6519e9d5adb284602d5cc9174393aac4691f0a36b28ff95dbc2cec7d93c",
+      "index_drug": "enalapril",
+      "measured_entity": "physiologic_response",
+      "population": "60 至 85 歲高血壓患者，75 人隨機、62 人四期均有有效監測。雙盲四期交叉，各期四週。兩單方、相同劑量合用與安慰劑。",
+      "limits": "未核製劑鹽型、配對差區間或正式交互項。重分析 30213981 的 66 人至少有三期有效監測，與原報告重疊。不能移用另一試驗的品牌，亦不推定協同或安全。"
+    }
+  ]
+}

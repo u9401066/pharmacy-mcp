@@ -4860,3 +4860,11 @@ d=docs/architecture/atc3
 python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t97b.json" "$c"/t98epmc-{gem,vino,ler,epin,meth,hcq,tra,neo,perm,fus500,dant,risi}.json --selection "$d/t98-selection.json" --receipts "$d/t98-receipts.json" --preflight "$d/t98-preflight.json" --source-notes "$d/t98-notes.json" --reading-pages
 python scripts/atc3_citation_queue.py "$c" "$d/sweep-114-t97b.json" "$d/t98-sources.json" "$d/t98-refs.json" "$d/t98-receipts.json" --pages "$d/t98-pages.json" --receipts "$d/t98ref-receipts.json" --preflight "$d/t98ref-preflight.json" --review-plan "$d/t98ref-plan.json" --archive-preflight "$d/t98-preflight.json"
 ```
+
+## t99b
+
+查詢 `intent=interaction`、`lercanidipine` 和 `context.partner=enalapril`。兩個方向均回傳 [17581601](https://pubmed.ncbi.nlm.nih.gov/17581601/) 的共同反應。平均 24 小時收縮壓在安慰劑、兩個單方及合用下分別為 144、137、133、127 mmHg。沒有正式交互項，不能據此判定協同或安全。[對應分析集](#t98)為完成四期有效監測的 62 人，安慰劑及合用各有兩人因不良事件退出。
+
+改查 `lercanidipine hydrochloride`，分別指定 `enalapril`、`carvedilol`、`fluvastatin`。三組均只提供 `formulation_lead`，不能推定同一鹽型或替代。用 `python scripts/atc3_product_evidence.py study-delta --batch t99b` 核對 [C09A-2 的來源](architecture/atc3/product-114-t99b.json)，新增通名研究沒有增加台灣仿單配對。
+
+[凍結進度](architecture/atc3/progress-114-t99b.json)三位 318/459、至少一位 340/459、高風險 10/10。[圖譜](architecture/audits/ddi-20270102-t99b-queue.json)1,427 組，88 個訊號與 9 個終點待查。[出版狀態](architecture/atc3/t99b-status.json)已核 1,349 個 PMID 收件，仍留 15481 題名警示。[閱讀差異](architecture/atc3/reading-changes-t99b.json)合併四頁 24 個新 PMID，累計 3,825 頁、40,495 個 PMID、228 個版本衝突。兩筆新增方向都是鹽名和通名共同出現，待分流。

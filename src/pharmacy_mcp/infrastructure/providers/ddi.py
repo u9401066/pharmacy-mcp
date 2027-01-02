@@ -194,6 +194,7 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "17581601": "75 人隨機，原報告 62 人完成四期有效監測。重分析 66 人門檻為至少三期，不能相加或移用另一研究的商品名。鹽型未核。",
     "11714064": "角質層濃度來自人數未列的健康組。45 位病人的症狀和健康組局部濃度分開，不可推定全身暴露。",
     "352088": "眼用合劑和兩單方交叉比較，副作用較嚴重。單方濃度與 guanethidine 鹽型待核。",
     "1336784": "先給 vinorelbine，一小時後才給 cisplatin。AUC 不含首小時，鹽型待核，不能判定等效。",

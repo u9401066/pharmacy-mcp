@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t97b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t99b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1426 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1427 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6608,3 +6608,38 @@ async def test_t97_cream_and_unverified_salts_remain_distinct():
             study = lookup(lead["study_drug"], partner=other)
             assert set(study["research"]) == {pid}
             assert study["research"][pid]["abstract_sha256"] == lead["abstract_sha256"]
+
+
+@pytest.mark.asyncio
+async def test_t99_same_dose_controls_use_original_complete_period_population():
+    h = PharmacyHarness()
+    original = "17581601"
+    salt = "lercanidipine hydrochloride"
+    name = "lercanidipine"
+    partner = "enalapril"
+    for q, p in [(name, partner), (partner, name)]:
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {original}
+        (claim,) = page["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        (study,) = claim["studies"]
+        assert study["matched_monotherapy_mg"] == {name: 10, partner: 20}
+        m = study["measurements"]
+        assert (m["randomized_n"], m["complete_abpm_n"]) == (75, 62)
+        assert [
+            m[key + "_sbp_mmhg"] for key in ["placebo", name, partner, "combined"]
+        ] == [144, 137, 133, 127]
+        assert not study["study_condition"]["clinical_transfer"]
+        assert any("66 人" in w for w in result.warnings)
+    for drug, pid in [
+        (partner, original),
+        ("fluvastatin", "19033449"),
+        ("carvedilol", "31353479"),
+    ]:
+        lead = lookup(salt, partner=drug)
+        assert lead["formulation_lead"]["pmid"] == pid and not lead["claims"]
+    raw = json.loads(read_batch("ddi_batches/20270102-t99b.json"))
+    raw["decisions"][0]["findings"][0]["matched_monotherapy_mg"][name] = 20
+    with pytest.raises(ValueError, match="matched monotherapy"):
+        EvidenceBatch.model_validate(raw)

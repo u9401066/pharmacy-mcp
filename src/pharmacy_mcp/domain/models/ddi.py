@@ -964,6 +964,7 @@ class DDIGraph:
             ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
             ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
             ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
+            ("lercanidipine hydrochloride", "enalapril"): ("lercanidipine", "17581601"),
             ("lercanidipine hydrochloride", "fluvastatin"): (
                 "lercanidipine",
                 "19033449",

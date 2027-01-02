@@ -218,6 +218,7 @@ class SilodosinSafety(StrictRecord):
 
 # Per administration in the combination and each component control.
 MATCHED_MONOTHERAPY_MG = {
+    "17581601": {"lercanidipine": 10, "enalapril": 20},
     "31420703": {"betahistine": 8, "cinnarizine": 25},
     "3495259": {"cinnarizine": 40, "domperidone": 30},
     "21401214": {"cinnarizine": 20, "dimenhydrinate": 40},
