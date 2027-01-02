@@ -6221,3 +6221,21 @@ uv run python scripts/atc3_arm_margins.py .cache/atc3/u70 "$d" | diff - "$d/u73-
 d=docs/architecture/atc3
 uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u71b-status,u74-receipts,u74-methods,u74-notes}.json --prefix u74-method --batch-size 100 --all-novel --check-registrations --index-names | diff - "$d/u74-priority.json"
 ```
+
+## u75b
+
+2027 年 1 月 2 日以 [u71b](architecture/atc3/progress-114-u71b.json) 為前一版，[u75b](architecture/atc3/progress-114-u75b.json) 固定 459 席。G02C-1 的 AB37196100 從零增至一個直接夥伴。至少一位由 345 增至 346 席，至少三位仍為 320 席（69.72%），其中 204 席同時符合指定欄位。距 414 尚差 94 席。[待查清單](architecture/atc3/triage-114-u75b.json)有 13 席差一位、13 席差兩位、113 席差三位。
+
+[三次定向檢索](architecture/atc3/u75-receipts.json)回傳 154 筆共 129 個 PMID。[預檢](architecture/atc3/u75-preflight.json)保留 27609401 的版本衝突，另五篇缺摘要。連同 u74，[新一輪差異](architecture/atc3/reading-changes-u75b.json)新增四個閱讀方向，既有 1,820 個不變。[出版狀態](architecture/atc3/u75b-status.json)核到全部 1,452 個圖譜 PMID，15481 題名警示仍在。[圖譜差異](architecture/audits/ddi-20270102-u75b.json)增加六對與九篇，合計 1,501 對，114 組訊號與 11 個終點待核。
+
+用 `await PharmacyHarness().query("ritodrine hcl", intent="interaction", context={"partner":"magnesium sulfate"})` 或反查。依序換下列夥伴即可重播。研究中的觀察不可直接移用到台灣產品，未見差異也不能推定安全。
+
+| 查詢與原始研究 | 可回答的問題 | 停止條件 |
+| --- | --- | --- |
+| magnesium sulfate [3541613](https://pubmed.ncbi.nlm.nih.gov/3541613/)、[2222631](https://pubmed.ncbi.nlm.nih.gov/2222631/) | 前者盲性隨機比較加鎂與安慰劑，母體代謝變化相似。後者 95 人中 61 人曾停用，41 人恢復 | 只計前者。後者沒有單藥對照。另查未指明鹽型的 ritodrine，[32385354](https://pubmed.ncbi.nlm.nih.gov/32385354/) 高血鉀與低血糖分母各 3,732、4,501，不能與母體終點合併 |
+| betamethasone [23533796](https://pmc.ncbi.nlm.nih.gov/articles/PMC3603405/)、[26510662](https://pubmed.ncbi.nlm.nih.gov/26510662/)、[7095243](https://pubmed.ncbi.nlm.nih.gov/7095243/) | 無糖尿病者血糖門檻、妊娠糖尿病者胰島素需求及高血壓危象個案分列 | [原表與正文](architecture/atc3/u74-sources.json)門檻不一致。沒有可算酮酸中毒率的分母，不換算個人劑量 |
+| verapamil [18679011](https://pubmed.ncbi.nlm.nih.gov/18679011/) | 三種方案共 23 人，報告其中一組臍血微核頻率 | 無單藥組。另篇 [6119263](https://pubmed.ncbi.nlm.nih.gov/6119263/) 描述心血管反應，尚需原文核對分組與人數 |
+| indomethacin [400862](https://pubmed.ncbi.nlm.nih.gov/400862/)、hydrocortisone [6846409](https://pubmed.ncbi.nlm.nih.gov/6846409/) | HCl 查詢只給待核線索，改以 ritodrine 查隨機試驗或乳酸觀察 | 分別追方法段鹽型與實際天數、各臂人數與組間差。組內顯著性不同不等同組間有差 |
+| potassium chloride [6731517](https://pubmed.ncbi.nlm.nih.gov/6731517/) | 犬隻研究 | 不納入人體配對 |
+
+[未解問題](architecture/audits/ddi-20270102-actions-u75b.json)包含血糖、基線與其他安胎藥的分層。模擬無法補回漏列的分母或鹽型，未用推算代替原文。

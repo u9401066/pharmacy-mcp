@@ -73,6 +73,10 @@ FORMULATION_LEADS = {
 
 
 FORMULATION_LEAD_UPDATES = {
+    "20270102-u75b": {
+        ("ritodrine hcl", "indomethacin"): ("ritodrine", "400862"),
+        ("ritodrine hcl", "hydrocortisone"): ("ritodrine", "6846409"),
+    },
     "20270102-u71b": {
         ("methylergonovine maleate", "tiapamil"): ("methylergometrine", "3885699"),
         ("methylergonovine maleate", "nifedipine"): ("methylergometrine", "2035442"),

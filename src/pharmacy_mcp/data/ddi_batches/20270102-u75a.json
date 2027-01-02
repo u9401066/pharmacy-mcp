@@ -1,0 +1,504 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u75a",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u75-rito-mag": {
+      "query": "ritodrine[tiab] AND magnesium[tiab] AND (concurrent*[tiab] OR concomitant*[tiab] OR combined[tiab] OR combination[tiab] OR synerg*[tiab] OR adjunct*[tiab] OR addit*[tiab] OR supplemented[tiab] OR plus[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "8616970",
+        "6136361",
+        "36611175",
+        "10406302",
+        "8437965",
+        "6137355",
+        "33327348",
+        "15115623",
+        "6846409",
+        "35045576",
+        "15756046",
+        "34215352",
+        "7655136",
+        "31956518",
+        "21773032",
+        "32010251",
+        "9326758",
+        "12530103",
+        "3292979",
+        "21733038",
+        "1467155",
+        "31124960",
+        "29372151",
+        "3541613",
+        "2592821",
+        "35962336",
+        "32385354",
+        "6362416",
+        "2675610",
+        "42329841",
+        "25010869",
+        "6476034",
+        "1872351",
+        "36205080",
+        "7890256",
+        "15695983",
+        "3822278",
+        "40594846",
+        "20561741",
+        "18225683",
+        "41835753",
+        "40385036",
+        "6145635",
+        "8058234",
+        "2864441",
+        "3976797",
+        "39819995",
+        "2222631",
+        "1624721",
+        "38664622",
+        "3336566",
+        "3385283"
+      ],
+      "total": 52,
+      "warnings": []
+    },
+    "u75-rito-salt": {
+      "query": "(\"ritodrine hydrochloride\"[tiab] OR \"ritodrine HCl\"[tiab]) AND (concomitant[tiab] OR coadministration[tiab] OR concurrently[tiab] OR combined[tiab] OR plus[tiab] OR magnesium[tiab] OR betamethasone[tiab] OR added[tiab] OR combination[tiab] OR co-treatment[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "32282943",
+        "30626359",
+        "6624791",
+        "6731517",
+        "23533796",
+        "32929810",
+        "27642169",
+        "2886641",
+        "26510662",
+        "31320825",
+        "26027834",
+        "34409669",
+        "41720891",
+        "29239057",
+        "9351404",
+        "36611175",
+        "42443054",
+        "33743806",
+        "3966511",
+        "35962336",
+        "7990262",
+        "3541613",
+        "31956518",
+        "1530035",
+        "24966392",
+        "11561912",
+        "622889",
+        "7095243",
+        "41215681",
+        "18679011",
+        "22643291",
+        "6326162",
+        "12530103",
+        "32885550",
+        "41835753",
+        "11690",
+        "43218120",
+        "7635367",
+        "38630193",
+        "3548382",
+        "3840652",
+        "40594846",
+        "3381867",
+        "12530109",
+        "3337343",
+        "2222631",
+        "1433891",
+        "9271909",
+        "26442414",
+        "2872429",
+        "3385283"
+      ],
+      "total": 51,
+      "warnings": []
+    },
+    "u75-rito-add": {
+      "query": "ritodrine[tiab] AND (adjunct*[tiab] OR \"in combination\"[tiab] OR addition[tiab] OR combined[tiab] OR concomitant[tiab]) AND (indomethacin[tiab] OR \"calcium channel\"[tiab] OR progesterone[tiab] OR nifedipine[tiab] OR verapamil[tiab] OR metoprolol[tiab] OR corticosteroid*[tiab] OR labetalol[tiab] OR nitroglycerin[tiab] OR propranolol[tiab] OR atosiban[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "27609401",
+        "26304337",
+        "15695983",
+        "36505338",
+        "25156158",
+        "21769893",
+        "18679011",
+        "1626125",
+        "32282943",
+        "17380300",
+        "20488853",
+        "33731666",
+        "21620558",
+        "8437965",
+        "36105038",
+        "40385036",
+        "15512098",
+        "26097389",
+        "12892684",
+        "15115623",
+        "10819857",
+        "25864255",
+        "11690",
+        "2847107",
+        "20561741",
+        "203192",
+        "10367296",
+        "7457102",
+        "2645125",
+        "1672487",
+        "12269693",
+        "26097042",
+        "42329841",
+        "27838886",
+        "36205080",
+        "35962336",
+        "6141090",
+        "37987176",
+        "25010869",
+        "21733038",
+        "1976401",
+        "443864",
+        "8058234",
+        "31124960",
+        "400862",
+        "554605",
+        "15255467",
+        "7290475",
+        "7890256",
+        "6119263",
+        "2869735"
+      ],
+      "total": 51,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3541613": {
+      "pmid": "3541613",
+      "title": "Adjunctive magnesium sulfate infusion does not alter metabolic changes associated with ritodrine tocolysis.",
+      "year": "1987",
+      "doi": "10.1016/0002-9378(87)90215-8",
+      "abstract_sha256": "2f884d1a50d1f83d5daebbcda6e05acaeb09d486d4073344069cab339e8625bd"
+    },
+    "23533796": {
+      "pmid": "23533796",
+      "title": "Ritodrine Should Be Carefully Administered during Antenatal Glucocorticoid Therapy Even in Nondiabetic Pregnancies.",
+      "year": "2013",
+      "doi": "10.1155/2013/120735",
+      "abstract_sha256": "31e06244d79f58f1e33f6ce1961f9e96ea5671d63fadfedfdf3333ed39b30b6e",
+      "pmcid": "PMC3603405",
+      "xml_sha256": "764f51dcdfecc0bfcdcf6890f20cc88ccacf92ce4ba42bf18b5ae253d3805e6f"
+    },
+    "18679011": {
+      "pmid": "18679011",
+      "title": "Treatment of pregnant women with a betamimetic and verapamil increases the micronuclei frequency in umbilical cord blood lymphocytes.",
+      "year": "2008",
+      "doi": "10.1620/tjem.215.363",
+      "abstract_sha256": "564a36e113f0ea9392c5abe94bb4cf8041fe20a6d16916d751071bca090abd73"
+    },
+    "400862": {
+      "pmid": "400862",
+      "title": "A study of indomethacin combined with ritodrine in threatened preterm labor.",
+      "year": "1978",
+      "doi": "10.1016/0028-2243(78)90060-6",
+      "abstract_sha256": "7e58e7857deb30b2694f4614c9c9761d53ee2aafe57f3c3be553f436b15bb973"
+    },
+    "6846409": {
+      "pmid": "6846409",
+      "title": "Hyperlactacidemia associated with acute ritodrine infusion.",
+      "year": "1983",
+      "doi": "10.1016/0002-9378(83)90917-1",
+      "abstract_sha256": "ebf8431d5f0fe6857742e81e37237ab67332962e5732a1d319cc2c026e8f8c5c"
+    },
+    "32385354": {
+      "pmid": "32385354",
+      "title": "Synergic interaction between ritodrine and magnesium sulfate on the occurrence of critical neonatal hyperkalemia: A Japanese nationwide retrospective cohort study.",
+      "year": "2020",
+      "doi": "10.1038/s41598-020-64687-w",
+      "abstract_sha256": "d03d5954f533497cd11361a2ba5cdf2c4ea42acf0d8ba5fa555c03410507faba",
+      "pmcid": "PMC7210882"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "magnesium sulfate",
+        "ritodrine hcl"
+      ],
+      "searches": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "findings": [
+        {
+          "pmid": "3541613",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "加用硫酸鎂與安慰劑的母體代謝及血比容變化",
+          "direction": "reported",
+          "observation": "作者報告兩組的鉀、血糖、尿素氮及血比容變化相似，提出以 β 腎上腺素受體刺激為主的解釋。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "門檻定義與臨床事件不能互換，未見酮酸中毒事件分母。",
+        "next_step": "核對 120 邊界的分類及實際事件、基線和硫酸鎂分層。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "23533796": "表一以 120≤ 分組，正文用 above，摘要討論可能發生酮酸中毒。"
+        },
+        "variables": [
+          "門檻是否包含等號",
+          "血糖與臨床事件",
+          "基線與合用藥"
+        ],
+        "uncertainty": "門檻定義與臨床事件不能互換，未見酮酸中毒事件分母。"
+      },
+      "pair": [
+        "ritodrine hcl",
+        "betamethasone"
+      ],
+      "searches": [
+        "u75-rito-salt"
+      ],
+      "findings": [
+        {
+          "pmid": "23533796",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "產前類固醇後第 1 日空腹血糖達表列 120 mg/dL 門檻",
+          "direction": "reported",
+          "observation": "表一合用者 34/37、未合用者 4/8。正文 OR 11.3，95% CI 2.28–56.4。兩組血糖在基線即有差異。",
+          "pathways": [],
+          "measurements": {
+            "with_ritodrine": 37.0,
+            "without_ritodrine": 8.0,
+            "with_above_or_equal": 34.0,
+            "without_above_or_equal": 4.0,
+            "odds_ratio": 11.3,
+            "ci_low": 2.28,
+            "ci_high": 56.4
+          },
+          "locator": "floats-group / Table 1"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "ritodrine hcl"
+      ],
+      "searches": [
+        "u75-rito-add",
+        "u75-rito-salt"
+      ],
+      "findings": [
+        {
+          "pmid": "18679011",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "臍血淋巴球每千個雙核細胞的微核頻率",
+          "direction": "reported",
+          "observation": "ritodrine hydrochloride 與 verapamil 子組為 7.50 ± 3.33，未治療組為 3.30 ± 2.63。",
+          "pathways": [],
+          "measurements": {
+            "all_treated": 23.0,
+            "untreated": 30.0,
+            "subgroup_mn_per_thousand": 7.5,
+            "control_mn_per_thousand": 3.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "ritodrine"
+      ],
+      "searches": [
+        "u75-rito-add"
+      ],
+      "findings": [
+        {
+          "pmid": "400862",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "早產徵象孕婦延長妊娠的組間比較",
+          "direction": "reported",
+          "observation": "作者報告合用組延長妊娠的效果略佳，達統計顯著。",
+          "pathways": [],
+          "measurements": {
+            "add_on": 22.0,
+            "placebo": 22.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrocortisone",
+        "ritodrine"
+      ],
+      "searches": [
+        "u75-rito-mag"
+      ],
+      "findings": [
+        {
+          "pmid": "6846409",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "靜脈安胎期間母體血乳酸變化",
+          "direction": "reported",
+          "observation": "單用 ritodrine 組起始乳酸 1.0 ± 0.1，六小時 3.5 ± 0.3 mmol/L，合用組未報顯著變化。",
+          "pathways": [],
+          "measurements": {
+            "single_n": 20.0,
+            "baseline_mmol_l": 1.0,
+            "hour6_mmol_l": 3.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "ritodrine"
+      ],
+      "searches": [
+        "u75-rito-mag"
+      ],
+      "findings": [
+        {
+          "pmid": "32385354",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "合併安胎後新生兒高血鉀與低血糖",
+          "direction": "reported",
+          "observation": "合用組高血鉀 aOR 1.53，95% CI 1.09–2.15。低血糖合用組 aOR 2.59，單用 ritodrine 組 2.58，各自相對未使用者。",
+          "pathways": [],
+          "measurements": {
+            "total": 4622.0,
+            "potassium_n": 3732.0,
+            "glucose_n": 4501.0,
+            "hyperkalemia_aor": 1.53,
+            "ci_low": 1.09,
+            "ci_high": 2.15,
+            "hypoglycemia_combined_aor": 2.59,
+            "hypoglycemia_ritodrine_aor": 2.58
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "magnesium sulfate",
+        "ritodrine hcl"
+      ],
+      "pmid": "3541613",
+      "endpoint": "加用硫酸鎂與安慰劑的母體代謝及血比容變化",
+      "locator": "abstract",
+      "source_sha256": "2f884d1a50d1f83d5daebbcda6e05acaeb09d486d4073344069cab339e8625bd",
+      "index_drug": "ritodrine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "早產安胎，前瞻盲性隨機分派。ritodrine hydrochloride 背景加用硫酸鎂或安慰劑，連續量測。",
+      "limits": "摘要未列各組分母、效應量或等效界值。沒有證實等效，不能推及母體心肺或新生兒安全。"
+    },
+    {
+      "pair": [
+        "ritodrine hcl",
+        "betamethasone"
+      ],
+      "pmid": "23533796",
+      "endpoint": "產前類固醇後第 1 日空腹血糖達表列 120 mg/dL 門檻",
+      "locator": "floats-group / Table 1",
+      "source_sha256": "764f51dcdfecc0bfcdcf6890f20cc88ccacf92ce4ba42bf18b5ae253d3805e6f",
+      "index_drug": "betamethasone",
+      "measured_entity": "physiologic_response",
+      "population": "回溯觀察無糖尿病孕婦 45 人，betamethasone 肌注兩次間隔 24 小時，37 人合用靜脈 ritodrine hydrochloride，8 人未合用。",
+      "limits": "表頭含等號，正文用 above。17 人合用硫酸鎂，非隨機。血糖門檻不是酮酸中毒事件，不能據此估計因果或相乘作用。"
+    },
+    {
+      "pair": [
+        "verapamil",
+        "ritodrine hcl"
+      ],
+      "pmid": "18679011",
+      "endpoint": "臍血淋巴球每千個雙核細胞的微核頻率",
+      "locator": "abstract",
+      "source_sha256": "564a36e113f0ea9392c5abe94bb4cf8041fe20a6d16916d751071bca090abd73",
+      "index_drug": "ritodrine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "母體接受三種 β 受體促效劑之一與 verapamil 的新生兒共 23 人，未治療對照 30 人。",
+      "limits": "23 人涵蓋三種療法，摘要未列該子組人數。缺單用對照，不能歸因於加藥或推定臨床傷害。"
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "ritodrine"
+      ],
+      "pmid": "400862",
+      "endpoint": "早產徵象孕婦延長妊娠的組間比較",
+      "locator": "abstract",
+      "source_sha256": "7e58e7857deb30b2694f4614c9c9761d53ee2aafe57f3c3be553f436b15bb973",
+      "index_drug": "ritodrine",
+      "measured_entity": "physiologic_response",
+      "population": "前瞻雙盲隨機試驗，ritodrine 加 indomethacin 或安慰劑，各評估 22 人。",
+      "limits": "摘要缺各組實際天數、差值與信賴區間，未列鹽型。不可外推胎兒安全或指定至 HCl。"
+    },
+    {
+      "pair": [
+        "hydrocortisone",
+        "ritodrine"
+      ],
+      "pmid": "6846409",
+      "endpoint": "靜脈安胎期間母體血乳酸變化",
+      "locator": "abstract",
+      "source_sha256": "ebf8431d5f0fe6857742e81e37237ab67332962e5732a1d319cc2c026e8f8c5c",
+      "index_drug": "ritodrine",
+      "measured_entity": "physiologic_response",
+      "population": "前瞻研究早產孕婦，單用 ritodrine 20 人，另有合用 hydrocortisone、單用 hydrocortisone、單用硫酸鎂組。",
+      "limits": "組內顯著性不同不能推定組間差，摘要未列合用組數值與人數，未核實鹽型。"
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "ritodrine"
+      ],
+      "pmid": "32385354",
+      "endpoint": "合併安胎後新生兒高血鉀與低血糖",
+      "locator": "abstract",
+      "source_sha256": "d03d5954f533497cd11361a2ba5cdf2c4ea42acf0d8ba5fa555c03410507faba",
+      "index_drug": "ritodrine",
+      "measured_entity": "physiologic_response",
+      "population": "回溯世代 4622 名胎齡 32 至 36 週早產兒。以母體未使用兩藥為對照，高血鉀可評估 3732 人、低血糖 4501 人。",
+      "limits": "分母與母體代謝研究不同。未確認個別給藥鹽型，不能從兩個對未使用者的勝算比估計獨立加藥效應。"
+    }
+  ]
+}

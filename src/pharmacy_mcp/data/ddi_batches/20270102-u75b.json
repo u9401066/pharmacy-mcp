@@ -1,0 +1,268 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u75b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u75-rito-salt": {
+      "query": "(\"ritodrine hydrochloride\"[tiab] OR \"ritodrine HCl\"[tiab]) AND (concomitant[tiab] OR coadministration[tiab] OR concurrently[tiab] OR combined[tiab] OR plus[tiab] OR magnesium[tiab] OR betamethasone[tiab] OR added[tiab] OR combination[tiab] OR co-treatment[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "32282943",
+        "30626359",
+        "6624791",
+        "6731517",
+        "23533796",
+        "32929810",
+        "27642169",
+        "2886641",
+        "26510662",
+        "31320825",
+        "26027834",
+        "34409669",
+        "41720891",
+        "29239057",
+        "9351404",
+        "36611175",
+        "42443054",
+        "33743806",
+        "3966511",
+        "35962336",
+        "7990262",
+        "3541613",
+        "31956518",
+        "1530035",
+        "24966392",
+        "11561912",
+        "622889",
+        "7095243",
+        "41215681",
+        "18679011",
+        "22643291",
+        "6326162",
+        "12530103",
+        "32885550",
+        "41835753",
+        "11690",
+        "43218120",
+        "7635367",
+        "38630193",
+        "3548382",
+        "3840652",
+        "40594846",
+        "3381867",
+        "12530109",
+        "3337343",
+        "2222631",
+        "1433891",
+        "9271909",
+        "26442414",
+        "2872429",
+        "3385283"
+      ],
+      "total": 51,
+      "warnings": []
+    },
+    "u75-rito-mag": {
+      "query": "ritodrine[tiab] AND magnesium[tiab] AND (concurrent*[tiab] OR concomitant*[tiab] OR combined[tiab] OR combination[tiab] OR synerg*[tiab] OR adjunct*[tiab] OR addit*[tiab] OR supplemented[tiab] OR plus[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "8616970",
+        "6136361",
+        "36611175",
+        "10406302",
+        "8437965",
+        "6137355",
+        "33327348",
+        "15115623",
+        "6846409",
+        "35045576",
+        "15756046",
+        "34215352",
+        "7655136",
+        "31956518",
+        "21773032",
+        "32010251",
+        "9326758",
+        "12530103",
+        "3292979",
+        "21733038",
+        "1467155",
+        "31124960",
+        "29372151",
+        "3541613",
+        "2592821",
+        "35962336",
+        "32385354",
+        "6362416",
+        "2675610",
+        "42329841",
+        "25010869",
+        "6476034",
+        "1872351",
+        "36205080",
+        "7890256",
+        "15695983",
+        "3822278",
+        "40594846",
+        "20561741",
+        "18225683",
+        "41835753",
+        "40385036",
+        "6145635",
+        "8058234",
+        "2864441",
+        "3976797",
+        "39819995",
+        "2222631",
+        "1624721",
+        "38664622",
+        "3336566",
+        "3385283"
+      ],
+      "total": 52,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "26510662": {
+      "pmid": "26510662",
+      "title": "Time-dependent changes in insulin requirement for maternal glycemic control during antenatal corticosteroid therapy in women with gestational diabetes: a retrospective study.",
+      "year": "2016",
+      "doi": "10.1507/endocrj.EJ15-0482",
+      "abstract_sha256": "1d0f3b4a88e17fc62ed6f8dc17b75c7e3efc299048353103f430b1d8c802d7fe"
+    },
+    "7095243": {
+      "pmid": "7095243",
+      "title": "Hypertensive crisis associated with ritodrine infusion and betamethasone administration in premature labor.",
+      "year": "1982",
+      "doi": "10.1016/0028-2243(82)90022-3",
+      "abstract_sha256": "fb04d56935f57a3278292774837cdceef9db1dd3d52340c3c8477f4a66a6d124"
+    },
+    "2222631": {
+      "pmid": "2222631",
+      "title": "Safety and efficacy of combined ritodrine and magnesium sulfate for preterm labor: a method for reduction of complications.",
+      "year": "1990",
+      "doi": "10.1055/s-2007-999525",
+      "abstract_sha256": "5fc08b046bad3786e1ae8be34157681b056720fdda10afb9fd92add61a9aeef9"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "門檻定義與臨床事件不能互換，未見酮酸中毒事件分母。",
+        "next_step": "核對 120 邊界的分類及實際事件、基線和硫酸鎂分層。",
+        "scope": "signal"
+      },
+      "pair": [
+        "ritodrine hcl",
+        "betamethasone"
+      ],
+      "searches": [
+        "u75-rito-salt"
+      ],
+      "findings": [
+        {
+          "pmid": "26510662",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "產前類固醇治療後維持血糖所需的胰島素",
+          "direction": "reported",
+          "observation": "合用與未合用者胰島素需求各 130.8 ± 15.0 與 76.8 ± 15.2 單位/日，p < 0.05。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "combined": 8.0,
+            "combined_units_day": 130.8,
+            "without_units_day": 76.8
+          }
+        },
+        {
+          "pmid": "7095243",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "安胎期間高血壓危象個案",
+          "direction": "reported",
+          "observation": "個案報告記載高血壓危象，病理機制未明。",
+          "pathways": [],
+          "measurements": {
+            "cases": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "ritodrine hcl"
+      ],
+      "searches": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "findings": [
+        {
+          "pmid": "2222631",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "雙藥安胎期間因不良反應而停藥",
+          "direction": "reported",
+          "observation": "61 人因反應而停用，其中 41 人經評估後恢復，20 人未恢復。",
+          "pathways": [],
+          "measurements": {
+            "n": 95.0,
+            "interrupted": 61.0,
+            "resumed": 41.0,
+            "not_resumed": 20.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ritodrine hcl",
+        "betamethasone"
+      ],
+      "pmid": "26510662",
+      "endpoint": "產前類固醇治療後維持血糖所需的胰島素",
+      "locator": "abstract",
+      "source_sha256": "1d0f3b4a88e17fc62ed6f8dc17b75c7e3efc299048353103f430b1d8c802d7fe",
+      "index_drug": "betamethasone",
+      "measured_entity": "physiologic_response",
+      "population": "回溯 12 名妊娠糖尿病單胎孕婦，betamethasone 肌注兩次間隔 24 小時。初次注射後禁食並靜脈輸注胰島素 48 小時。8 人合用 ritodrine hydrochloride。",
+      "limits": "未隨機，樣本小，胰島素用量受控糖流程影響。不能反推個人劑量或與無糖尿病組合併計算。"
+    },
+    {
+      "pair": [
+        "ritodrine hcl",
+        "betamethasone"
+      ],
+      "pmid": "7095243",
+      "endpoint": "安胎期間高血壓危象個案",
+      "locator": "abstract",
+      "source_sha256": "fb04d56935f57a3278292774837cdceef9db1dd3d52340c3c8477f4a66a6d124",
+      "index_drug": "betamethasone",
+      "measured_entity": "physiologic_response",
+      "population": "早產治療期間靜脈 ritodrine hydrochloride 及 betamethasone。",
+      "limits": "無獨立對照，不能推論因果或事件率。"
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "ritodrine hcl"
+      ],
+      "pmid": "2222631",
+      "endpoint": "雙藥安胎期間因不良反應而停藥",
+      "locator": "abstract",
+      "source_sha256": "5fc08b046bad3786e1ae8be34157681b056720fdda10afb9fd92add61a9aeef9",
+      "index_drug": "ritodrine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "回溯 95 人同時使用 ritodrine hydrochloride 及硫酸鎂。",
+      "limits": "重啟與否受臨床選擇影響。不能把未重啟的 20 人當成全部事件，無單藥對照，無法判斷加藥風險。"
+    }
+  ]
+}

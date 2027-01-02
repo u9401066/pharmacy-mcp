@@ -1,0 +1,1366 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u71b",
+  "inputs": {
+    "sweep-114-u71b.json": "26a431ecf9159fc0988bf68d7d03954811928a6bcd3430a06de75b5cc8dbb6dd",
+    "u71b-status.json": "78be4f63697916b2969663a20f750161bdbae3e44d1f8a4f82e965e4d84387da",
+    "u75-receipts.json": "81c6eea8d2510ddacf9e715259a55353e0b4b35f4f69f05c1c71ebc6e230899e"
+  },
+  "current_sha256": {
+    "u75-rito-add": "7118972be63696adc0dccee0f32ee65212400126623d9623db173a740e2282a4",
+    "u75-rito-mag": "aa9afae842883bf690689aa1f3fa4cec42e347758ab1e77a6c10368b01724ee5",
+    "u75-rito-salt": "9e8774a3d656dc9bead3276f05a175dfdea8cdf96b0377089a0d37b6d4030dd8"
+  },
+  "counts": {
+    "new_searches": 3,
+    "historical_searches": 4128,
+    "historical_pages_read": 4,
+    "pmids": 129,
+    "repeated": 8
+  },
+  "actions": {
+    "check_species": 19,
+    "inspect_control_and_endpoint": 7,
+    "quarantine": 1,
+    "read_other": 97,
+    "retrieve_abstract": 5
+  },
+  "records": {
+    "10367296": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9bfd07f8e1f25522007320d00b224c176e8936aa5141badfff8b25fa42fb470a"
+    },
+    "10406302": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b00e55a3a0ef3829fef2739bf895b004109567693e08e2e5af55f7939e48b0d"
+    },
+    "10819857": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e763f1a14a5b70206891f284e71f17cb13698e8489269418f9c29c3e201f8d2"
+    },
+    "11561912": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "05c18a05cdcbe5c40a42c05c08fae6a4a19697c1d680cf3802451402316392a3"
+    },
+    "11690": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8c805f0d0c7fd0e424079e7fba9e5a66e9993f17eed7f33c07f761820e3039d"
+    },
+    "12269693": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e41e652382130d4123199f2192a317b8d2719367561db30162c9de14de1dab0a"
+    },
+    "12530103": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "435c7f3f862d2a86f710b7f01adb8c64cc70c6c1ad2e2a0c17e6d8c37e4ce2c4"
+    },
+    "12530109": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8124f8167dc71eac14416205749922f862f5f822613f43d266aaf95873a6fb0b"
+    },
+    "12892684": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb27c76020fa56b9dfe59b8c7117cdda45bda6cf0791bd5a08f8e3352e39a9e7"
+    },
+    "1433891": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64fc058ae127bbaecf1f833553d7c6a6cd817f99394a03b79fcaaea7c0692771"
+    },
+    "1467155": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ee9a34b07408000d7250983ced40525c4a2aa03c002ed0270db936c89ed2d17"
+    },
+    "15115623": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90379ec4a9f725a49142e4aaf715f318d6b07f06172b4385726f8365f6bc2778"
+    },
+    "15255467": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "24eaceb79ed1134fcd02e103637fad4b92f1eab8940b6d3fb37562f89723e6ea"
+    },
+    "1530035": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "965cb4cf8b0dfbbf66a737584023d0d021418bed9fe9c733f4c018cb7c396b25"
+    },
+    "15512098": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5697fd01c3a9ad718d2e535a6cfb2f6349d7df6d250cd862fda7628b367d81be"
+    },
+    "15695983": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "38716735927af0b0b85ce724beb19e5e3afa22996c5cc31e991923b9ce94b479"
+    },
+    "15756046": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "770f85602320f73047930fbadab042a9613243ab5eba5b018519dd3382a61236"
+    },
+    "1624721": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8301abdd3a0c6f0c212379ceb57a4f8520127f2e80784a3f9b150bc54c7ec3e4"
+    },
+    "1626125": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "445385c06af99146c156f46f5c81df0dabb90890ca96201617753610634310c5"
+    },
+    "1672487": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f06b1cd637d1af07ffb39ebf7108ef141c79ec4b4cc118a48f0fb81b73c7166"
+    },
+    "17380300": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "af8eb5081cef4da248a29f8086d7464339d732565c1babbeda6694e758babae9"
+    },
+    "18225683": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "93a64399ba4794069c73891cb244935caf4b708beaacf055f3818fd1e34d29a3"
+    },
+    "18679011": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "564a36e113f0ea9392c5abe94bb4cf8041fe20a6d16916d751071bca090abd73"
+    },
+    "1872351": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "088cae66e55b894ad7869ba79d3ababd68d2b889675d6d5bc476d5e62690982d"
+    },
+    "1976401": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4ac07e2865f584180f0ba868b46ff20153d1ba192cd3cde9042dd0d720fcbac9"
+    },
+    "203192": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a84ced8d65068b1b5c894a387208ea84c9bbb34af9eb7b6c1090b0612980278"
+    },
+    "20488853": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [
+        "G02C-0"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "39fe441ba29e6463f9a48b7dc12700574f4478a959ba4c60d1a0583036ca1950"
+    },
+    "20561741": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e836a569acc91659ce3eb436daf46f09194f06fc18f63896afacee8dec72661c"
+    },
+    "21620558": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9d8a15a9d70742b615d7bcef2272d060e369a1023550838b67372c5923d84aae"
+    },
+    "21733038": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a520d7026317d687653f5db6432c2a332c74d3cb850f58d68c39351442debc5c"
+    },
+    "21769893": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ad6d023d558da6eddf0fe3c0756490674f9379b3debd5813d05901fc4cfa979"
+    },
+    "21773032": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "875fe6854ced178a17c21733efeb6577ba8c943b630263fa97340cc4d3c021bc"
+    },
+    "2222631": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5fc08b046bad3786e1ae8be34157681b056720fdda10afb9fd92add61a9aeef9"
+    },
+    "22643291": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1608ac54e5853b42129879d1186ed4ed465c6fdc2ed92e81f338a4c3a8c5c703"
+    },
+    "23533796": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31e06244d79f58f1e33f6ce1961f9e96ea5671d63fadfedfdf3333ed39b30b6e"
+    },
+    "24966392": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "635cd393ed3587537f747c1f8a615013891ab4120f8a32205b012e5aefcc6db6"
+    },
+    "25010869": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5a627d44ed094ff529442d1cad1de195087343a9e4d2f061bc982f52813ab4c"
+    },
+    "25156158": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4b809229730784e5d89229406606061ee544fbc5612f74ffe4458ec5c816cfcc"
+    },
+    "25864255": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a104deb4620184413c29d3d5792d80f02152e1f77ae939a6fbb6f18a4154558"
+    },
+    "2592821": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "896d5357610811e3006dbadd553077e40e86d719c197a5685f6bdb5df486e592"
+    },
+    "26027834": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fa08952929f3157eafe2e8759f2dd14d577f7d4fb45e1a9a24f43e4209dcc98e"
+    },
+    "26097042": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0987d176be7d8c748cd41138272169c0a137df0d40de357c15bfcc1086e75ef4"
+    },
+    "26097389": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "04f52f95f05f7434444cddc30bd8dcdf7949a57a5dd898e56ed552db764f2239"
+    },
+    "26304337": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fd1f95d556182228796fe3499ea6ce8dfcc22a3e6a005e61908ee70d71a1b59b"
+    },
+    "26442414": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bd31cf6ecc4b202e692125ab031858f284a546e4222b7fb50ea0f919ecb58496"
+    },
+    "2645125": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e2262cf5f205c434c56a87e03bfa9b1da96d24df8bb017a79ff8f4fbef2cd75"
+    },
+    "26510662": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1d0f3b4a88e17fc62ed6f8dc17b75c7e3efc299048353103f430b1d8c802d7fe"
+    },
+    "2675610": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32411c54e0de9c2e9e86fff00530d7a8616510f433a26b8331a2e0fbd5b78bbf"
+    },
+    "27609401": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [
+        "C08C-1",
+        "G02C-0"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "version_conflict"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "27642169": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c69470671a7b18e01e7e25474d7001c9fc591626428cc587c5b2c76fc6a8ad57"
+    },
+    "27838886": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c8ddb45959aa0e0a9d60636cb8199d19826be87ab2750f7f0c1e3f8e6e6b3ecd"
+    },
+    "2847107": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d70238f998fc163c2a79bdf926613931d2f771f1397966e641ea0f8982a4782f"
+    },
+    "2864441": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "35051fff2bc7d5267dd2e024497b392f33be3e6bbf5e89246f8fe4302f097c3b"
+    },
+    "2869735": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f68e931bb483e5d2dd9791896e68baf8a506cd89d17a40af79400ab2edc35d4d"
+    },
+    "2872429": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "302d74f0b209d59437da197b9ae69d293383ed3e008f1fe76a5076defad24ef6"
+    },
+    "2886641": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "160c7dcf2f10f480a3826fc8be5794b7c7e1fb53b26d35ef1fdf8d78a56a432f"
+    },
+    "29239057": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6979684640d70a82b38f0211eef0a556b3a3629f481adfb563a22c9206070373"
+    },
+    "29372151": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4b87d93aca2b5384c6a91be0b4fffb1d3094141080a2e6b9cb11fedcc13bad84"
+    },
+    "30626359": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "025bc0f4b68884113ca7b9ada2df100c73537cd96ca8d3c277c00bcad8f4bac4"
+    },
+    "31124960": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "81f73358415d85848ac0ac324b8230804b4ce8d4167832eb56dea9f604e7b4ba"
+    },
+    "31320825": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [
+        "s92-rito"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ad81e55b714314fc5b71bc30d162d00255e3801fc3e271b91c0ef7a84d864cb"
+    },
+    "31956518": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "72dbad38d3ff63a18ec55ecaf1e9540cc375060f6bc0c1621dc53468af741cfb"
+    },
+    "32010251": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cbebb50668f6676240d4a112a0acc08c6f93d245826132be4c13bb2895580dae"
+    },
+    "32282943": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3d92dd25bb4f73610181f23b33475a3b171c04869bf2b8264e6b6ba5fa0ccede"
+    },
+    "32385354": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [
+        "G02C-0"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d03d5954f533497cd11361a2ba5cdf2c4ea42acf0d8ba5fa555c03410507faba"
+    },
+    "32885550": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [
+        "s92-rito"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "576eda8e19f9941c43b650dc72146c9a3db58e1ddf2837e77f61a0689cf36b04"
+    },
+    "3292979": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a7f6383ae298f42aacfec2f93aa0fcbf16b375962a023ac22b6713c3f73185b"
+    },
+    "32929810": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7cb93d2e491eb3ac18b89e2b12fef405e2e7c7d0d50d30009edeb6b9d7dee4f0"
+    },
+    "33327348": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5283cee5d778df40d2f3ce65a47c489b3aa3a2676264df208f9416a16cbe9a4"
+    },
+    "3336566": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3337343": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c7968d2d4a65d304a3eadd92c13cf1201f88321b9cd2bdb971845c8404cce24"
+    },
+    "33731666": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e9c63efe0601bf82cc6e6ff52988e67f8634c9d1f27e1eb4ed9f117b9ca2b48"
+    },
+    "33743806": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2b81d1a7d3b807ca964f28905474fa336268d3bc3af3327bc2a83d179ca87d1e"
+    },
+    "3381867": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "564a47655b28365236eab8067a433570f01fb5a439da680bf2321d50206209fd"
+    },
+    "3385283": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "34215352": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3cc972aeaf3bfc727cc8271e3955e97cf8f0505864558a2322876839526963f4"
+    },
+    "34409669": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d68f85126d21fdc8b50e8d2b3ef9224bedae0db01e03e51c505b46c6c29947ba"
+    },
+    "35045576": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b0c63dfa34a2b763b272bcdbc3bd5dcb6654c75ed75361c461fd91ae5013360d"
+    },
+    "3541613": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f884d1a50d1f83d5daebbcda6e05acaeb09d486d4073344069cab339e8625bd"
+    },
+    "3548382": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "17cde04d7c8028115b2e9a33dbaac4f0c202f473bcc3d27c51ef023e62519bc8"
+    },
+    "35962336": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca2e569ad2f792236255b98777f6bb673a752323b821f588cc51777d91886002"
+    },
+    "36105038": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c785bc5e89d91e9f1c9e4e537727ddafa0b04f14ce5a53455037675f66f9657f"
+    },
+    "36205080": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ac23d40661bc9ca7f4fb46556b3db1bf0bedd7bcf3dfe8021dd6a86d9184f11b"
+    },
+    "36505338": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8c6e5eb97018bba2cc63f4901408cb57c58797f5fe7388fd8a02c170352b2347"
+    },
+    "36611175": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c9c20402682d4e6b9c0183402665f015b29163ec582cb902a370312aea466500"
+    },
+    "37987176": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9dc0dbf4143f6f755b39825813f03c3b905ab5068fab2a831500df0ac2337466"
+    },
+    "3822278": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7566950e9094a443002ff3e2ea79b6d2edf78c5eb92d86b04559b8f55590bce4"
+    },
+    "3840652": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8fe4521516b362f61c659ed05002c0d5eecaf8fcbec5a85354598ef17b074300"
+    },
+    "38630193": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e83f43be5fd530a3b57d34e81de498084a1826aec956016f0360e80f5f934221"
+    },
+    "38664622": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0b624b1306bd3204accb56bb381008cb95c88bf2528df9ce09c90fe4b7aaf1d2"
+    },
+    "3966511": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2b3b89a3c7a45e5cfacd787c419116cb2e6be7b34d9d36ade3514d808918472e"
+    },
+    "3976797": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "39819995": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85e848596d086712c635c350ad51ea633e7b7dd06845b3ac4015e809d18518f3"
+    },
+    "400862": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e58e7857deb30b2694f4614c9c9761d53ee2aafe57f3c3be553f436b15bb973"
+    },
+    "40385036": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6fef11bf20627fbdfd3a2feb2bd79376c0ce164724107af766b498bc66bb7c62"
+    },
+    "40594846": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb1a34f7f51e34f0e77514da24f9155c3ade7fa67b91c353267b1f7a585a304e"
+    },
+    "41215681": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [
+        "s92-rito"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "758e2ad4228d0e146aaacf3d86e2aec0388a959300a1c4dad0ecba873364063d"
+    },
+    "41720891": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e144fe354a1bbc3e734be311449f3eeebaf4356c29549f9eda5bc3d16ea3fd9"
+    },
+    "41835753": {
+      "current": [
+        "u75-rito-mag",
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "10a2ff6e2fd99905b7fb6414701f943741ebb10b0401981fd16ac946adbff3c8"
+    },
+    "42329841": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "93875565de37d37b50bde0b7ea1b48728f40a2e56a3a8d779453549345f16017"
+    },
+    "42443054": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "248dc495754c3bc07d22ee251f6f398dfc11612afe0170fae6260fa183bf7e1d"
+    },
+    "43218120": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d39681d5e21bab6963ffa2e46d869d54e0e0af9bfd40f837ac2c02233c9484ac"
+    },
+    "443864": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bb27e860ecf629a6046f6fd54b6b6267ca2d0beef210edc3c35b94bd64a0dfa8"
+    },
+    "554605": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6119263": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a2ad7d54ff2bf93448ed98c21fa1f390686f4587d0135732c5e06e44e5eedb5e"
+    },
+    "6136361": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "856d331b54f3149b8a19c1f2a921560087e9e2033c2433b0402293d0fbbd3f2b"
+    },
+    "6137355": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6dd719228c57d77311e79681bf26888dbac00c7a749a7345c59317eb246d0e5c"
+    },
+    "6141090": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19406f0029dfac091c16d62202575f4bdaac59ecb011d21929109a7eb25fe8e2"
+    },
+    "6145635": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "498ec360f88f65a6c779939137b1125589e6248a55893a3feac9c54b02d2e8fd"
+    },
+    "622889": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6f2bb1ac2179bc600195901d498c3481f89280b702c9b9a6af825c319718b908"
+    },
+    "6326162": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1918dc68acf2760ec269acbf0d232fc4b04285976d9da3a29102c61f6257e3a3"
+    },
+    "6362416": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "47ab7e57763230908bd72aea12b43b709ec6003688316c7927fdc5075d8be906"
+    },
+    "6476034": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e502c06e4728078805b4690cac332313a83429d4f23616d7567cacd1c5e9c55"
+    },
+    "6624791": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b443fe9cc49a7c4446ffeb534655d23e3a63707b8d9e9c84988b1c1b4a4ea62"
+    },
+    "6731517": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e461d5a85c364f1f2faf9b18545acca36f703fc81880991524e58563b7759ded"
+    },
+    "6846409": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebf8431d5f0fe6857742e81e37237ab67332962e5732a1d319cc2c026e8f8c5c"
+    },
+    "7095243": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb04d56935f57a3278292774837cdceef9db1dd3d52340c3c8477f4a66a6d124"
+    },
+    "7290475": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7457102": {
+      "current": [
+        "u75-rito-add"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b7cc5443480cb16e7318f4838b0a257f14cbc20c926c14a56117664a7b23c9e9"
+    },
+    "7635367": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c5797f18be62f1a9564533657f2761879a72b36a57bedf45bd5651bb88911d06"
+    },
+    "7655136": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6d24b66e4b978f24bb1a89add52198177687e013f912c1d33e265c50576f4db0"
+    },
+    "7890256": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eda0f434134ab1ad098bc498673c5367b9e7f83e7cd55170607c7a7d0b9b71f3"
+    },
+    "7990262": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [
+        "s92-rito"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c27db24ab50e0708bd0aa6b44aa3c2157bdae6acdf728498d288b157e52bfdeb"
+    },
+    "8058234": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "782181a3964247f6f39543910e41ae387668489077b0005c3d7d80029c315cf6"
+    },
+    "8437965": {
+      "current": [
+        "u75-rito-add",
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b332fc512375879baa2b32c4db86f1b36efadc08b4c5e45df4a929f2d6b1f3a0"
+    },
+    "8616970": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d09defcc9ac319c9c77cb3af19e5600999546dcffc711e7a4bb020a7eb4ed6b4"
+    },
+    "9271909": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f04ac60c554ab4c4119ee78e7403396c7e470c92c78a3d5f1989e474a31e93b"
+    },
+    "9326758": {
+      "current": [
+        "u75-rito-mag"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a4469d16ea67b0e2af68273fc961ea29b3b85c1755e67b1591e0a5f259ab39e"
+    },
+    "9351404": {
+      "current": [
+        "u75-rito-salt"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f9f280ac3a869238b4f27d46eaef5eb1c5054d80cfb6ac94dc17d654dfb052c2"
+    }
+  }
+}

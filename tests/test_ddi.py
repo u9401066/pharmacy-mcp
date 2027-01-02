@@ -930,12 +930,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u71b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u75b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1495 and result["counts"] == {
+    assert result["pairs"] == 1501 and result["counts"] == {
         "endpoint": 11,
-        "signal": 113,
+        "signal": 114,
     }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
@@ -943,7 +943,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 115,
+        "search_history": 116,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -8252,3 +8252,38 @@ async def test_order_and_denominator_discrepancies_survive_agent_queries():
                 else:
                     assert measurements["39047141"]["evaluable"] == 7
                     assert measurements["39047141"]["reinduction"] == 0
+
+
+@pytest.mark.asyncio
+async def test_ritodrine_keeps_maternal_neonatal_and_threshold_evidence_separate():
+    harness = PharmacyHarness()
+    for a, b, ids, warning in [
+        ("ritodrine hcl", "magnesium sulfate", {"3541613", "2222631"}, "母體代謝"),
+        ("ritodrine", "magnesium sulfate", {"32385354"}, "新生兒觀察"),
+        (
+            "ritodrine hcl",
+            "betamethasone",
+            {"23533796", "26510662", "7095243"},
+            "不是酮酸中毒",
+        ),
+        ("ritodrine hcl", "verapamil", {"18679011"}, "三種治療"),
+    ]:
+        for q, p in [(a, b), (b, a)]:
+            reply = await harness.query(q, intent="interaction", context={"partner": p})
+            page = reply.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == ids
+            assert any(warning in msg for msg in reply.warnings)
+            (row,) = page["claims"]
+            studies = {s["pmid"]: s for s in row["studies"]}
+            if "23533796" in ids:
+                assert row["signals"][0]["kind"] == "source_discrepancy"
+                assert studies["23533796"]["measurements"]["with_above_or_equal"] == 34
+                assert studies["7095243"]["relation"] == "case_signal"
+            if "3541613" in ids:
+                assert studies["3541613"]["design"] == "randomized_trial"
+                assert studies["2222631"]["measurements"]["interrupted"] == 61
+    for partner, pid in (("indomethacin", "400862"), ("hydrocortisone", "6846409")):
+        page = lookup("ritodrine hcl", partner=partner)
+        assert page["formulation_lead"]["pmid"] == pid
+        assert not page["claims"] and not page["formulation_lead"]["clinical_transfer"]
+    assert not lookup("ritodrine hcl", partner="potassium chloride")["claims"]

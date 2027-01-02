@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate maternal trial, glucose threshold and newborn cohort](docs/atc3.md#u75b). Evidence 2027.1.2.32 adds nine papers and six pairs. Retain the threshold dispute and two unverified salt leads.
+
 - [Reconcile 872 remaining methods leads](docs/atc3.md#u74), index pending name mentions and trace ten full texts to paragraphs and tables.
 
 - [Screen all 41 selected methods reports](docs/atc3.md#u73). Check participant counts across 15 full texts and bound possible overlap without inferring concurrent treatment.
