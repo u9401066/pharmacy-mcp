@@ -1,0 +1,285 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u66b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u46sub-chlor1": {
+      "query": "(((chlorambucil[tiab]) AND clinical trial[pt]) AND (2003:2099[dp])) AND (2014:2099[dp])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "40198878",
+        "39082668",
+        "32305093",
+        "38319255",
+        "26639149",
+        "37944541",
+        "40737596",
+        "35377947",
+        "28355112",
+        "32888452",
+        "37072421",
+        "42154070",
+        "42402625",
+        "29419437",
+        "33054084",
+        "29976743",
+        "34018029",
+        "30129285",
+        "34050972",
+        "31628428",
+        "33605445",
+        "27133817",
+        "34709929",
+        "30455380",
+        "27226433",
+        "24638012",
+        "40313965",
+        "32911375",
+        "28421390",
+        "28958469",
+        "29880603",
+        "24401022",
+        "31290569",
+        "29193019",
+        "28383768",
+        "24415640",
+        "27494089",
+        "32150649",
+        "35031896",
+        "30522969",
+        "26899778",
+        "35014928",
+        "38385243",
+        "25769620",
+        "32236950",
+        "25596264",
+        "25882396",
+        "25804038",
+        "35021599",
+        "24824310",
+        "30115656",
+        "26457986",
+        "28140392",
+        "25804839",
+        "24524339",
+        "31413095"
+      ],
+      "total": 56,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "24401022": {
+      "pmid": "24401022",
+      "title": "Obinutuzumab plus chlorambucil in patients with CLL and coexisting conditions.",
+      "year": "2014",
+      "doi": "10.1056/NEJMoa1313984",
+      "abstract_sha256": "b2472eb57d5347171c9619ceccef3c4a6686e7ccdeb73e491844c51b8f5aa2fd"
+    },
+    "25882396": {
+      "pmid": "25882396",
+      "title": "Chlorambucil plus ofatumumab versus chlorambucil alone in previously untreated patients with chronic lymphocytic leukaemia (COMPLEMENT 1): a randomised, multicentre, open-label phase 3 trial.",
+      "year": "2015",
+      "doi": "10.1016/S0140-6736(15)60027-7",
+      "abstract_sha256": "4f541d7e2784cd299fd70bd475f9d81d434cfa5ce5478e143e5661e2de568b50"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "obinutuzumab",
+        "chlorambucil"
+      ],
+      "searches": [
+        "u46sub-chlor1"
+      ],
+      "findings": [
+        {
+          "pfs_registry": {
+            "nct": "NCT01010061",
+            "sha256": "f9c344b490c1728ec14a572f70b644402c18322105932033bdcafa51ab3c306d",
+            "observed": "2027-01-02",
+            "updated": "2018-09-14",
+            "study": "BO21004 (Stage 1a)",
+            "time_frame": "Randomization to clinical cutoff date of 10 Oct 2017 (median observation 62.5 months from randomization)",
+            "add_on_n": 238,
+            "control_n": 118,
+            "add_on_months": "31.1",
+            "control_months": "11.1",
+            "hazard_ratio": "0.21",
+            "hr_ci95": [
+              "0.16",
+              "0.28"
+            ],
+            "p_value": "<0.0001",
+            "shared_control_with": "NCT01998880",
+            "pool": false
+          },
+          "pmid": "24401022",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "慢性淋巴性白血病的無惡化存活期（原刊與試驗登錄）",
+          "direction": "reported",
+          "observation": "原刊報告加用 obinutuzumab 與單用 chlorambucil 的無惡化存活期中位數 26.7 與 11.1 個月，疾病惡化或死亡 HR 0.18（95% CI 0.13–0.24，p＜0.001）。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 781.0,
+            "combination_median_months": 26.7,
+            "control_median_months": 11.1,
+            "progression_or_death_hr": 0.18,
+            "hr_ci95_low": 0.13,
+            "hr_ci95_high": 0.24,
+            "p_lt": 0.001
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rituximab",
+        "chlorambucil"
+      ],
+      "searches": [
+        "u46sub-chlor1"
+      ],
+      "findings": [
+        {
+          "pfs_registry": {
+            "nct": "NCT01998880",
+            "sha256": "21779d66046d6f34c0f0205d0f3ee509f64ed8c5ffd2417f54b52755435dde9a",
+            "observed": "2027-01-02",
+            "updated": "2018-09-14",
+            "study": "BO21004 (Stage 1b)",
+            "time_frame": "Randomization to clinical cutoff (median observation 57.7 months)",
+            "add_on_n": 233,
+            "control_n": 118,
+            "add_on_months": "16.5",
+            "control_months": "11.1",
+            "hazard_ratio": "0.46",
+            "hr_ci95": [
+              "0.36",
+              "0.59"
+            ],
+            "p_value": "<0.0001",
+            "shared_control_with": "NCT01010061",
+            "pool": false
+          },
+          "pmid": "24401022",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "慢性淋巴性白血病的無惡化存活期（原刊與試驗登錄）",
+          "direction": "reported",
+          "observation": "原刊報告加用 rituximab 與單用 chlorambucil 的無惡化存活期中位數 16.3 與 11.1 個月，疾病惡化或死亡 HR 0.44（95% CI 0.34–0.57，p＜0.001）。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 781.0,
+            "combination_median_months": 16.3,
+            "control_median_months": 11.1,
+            "progression_or_death_hr": 0.44,
+            "hr_ci95_low": 0.34,
+            "hr_ci95_high": 0.57,
+            "p_lt": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "ofatumumab",
+        "chlorambucil"
+      ],
+      "searches": [
+        "u46sub-chlor1"
+      ],
+      "findings": [
+        {
+          "pfs_registry": {
+            "nct": "NCT00748189",
+            "sha256": "7aee2da6dc3c0ca5220745cdef5c4a2ab3a06031812f6e7e6a076c1bf272661d",
+            "observed": "2027-01-02",
+            "updated": "2019-06-25",
+            "study": "OMB110911",
+            "time_frame": "From randomization to the date of first documented disease progression or death due to any cause, whichever occured first, reported between day of first patient randomized up to about 49 months",
+            "add_on_n": 221,
+            "control_n": 226,
+            "add_on_months": "22.4",
+            "control_months": "13.1",
+            "hazard_ratio": "0.57",
+            "hr_ci95": [
+              "0.45",
+              "0.72"
+            ],
+            "p_value": "<0.001",
+            "pool": false
+          },
+          "pmid": "25882396",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "慢性淋巴性白血病的無惡化存活期（原刊與試驗登錄）",
+          "direction": "reported",
+          "observation": "原刊報告加用 ofatumumab 與單用 chlorambucil 的無惡化存活期中位數 22.4 與 13.1 個月，疾病惡化或死亡 HR 0.57（95% CI 0.45–0.72，p＜0.0001）。第 3 級以上不良事件分別 109 與 98 人，未以分派人數回算安全性比例。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 447.0,
+            "combination_median_months": 22.4,
+            "control_median_months": 13.1,
+            "progression_or_death_hr": 0.57,
+            "hr_ci95_low": 0.45,
+            "hr_ci95_high": 0.72,
+            "p_lt": 0.0001,
+            "add_on_grade_ge3_ae_n": 109.0,
+            "control_grade_ge3_ae_n": 98.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "obinutuzumab",
+        "chlorambucil"
+      ],
+      "pmid": "24401022",
+      "endpoint": "慢性淋巴性白血病的無惡化存活期（原刊與試驗登錄）",
+      "locator": "abstract",
+      "source_sha256": "b2472eb57d5347171c9619ceccef3c4a6686e7ccdeb73e491844c51b8f5aa2fd",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "CLL11，未治療且有共病的慢性淋巴性白血病患者。787 人收案，6 人參與安全性前導，781 人隨機分派。研究者評估。",
+      "limits": "兩組加藥分析共用 118 人對照。原刊與後續登錄追蹤時間和估計值須分開，勿合併人數或推定藥動交互作用、協同與安全。"
+    },
+    {
+      "pair": [
+        "rituximab",
+        "chlorambucil"
+      ],
+      "pmid": "24401022",
+      "endpoint": "慢性淋巴性白血病的無惡化存活期（原刊與試驗登錄）",
+      "locator": "abstract",
+      "source_sha256": "b2472eb57d5347171c9619ceccef3c4a6686e7ccdeb73e491844c51b8f5aa2fd",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "CLL11，未治療且有共病的慢性淋巴性白血病患者。787 人收案，6 人參與安全性前導，781 人隨機分派。研究者評估。",
+      "limits": "兩組加藥分析共用 118 人對照。原刊與後續登錄追蹤時間和估計值須分開，勿合併人數或推定藥動交互作用、協同與安全。"
+    },
+    {
+      "pair": [
+        "ofatumumab",
+        "chlorambucil"
+      ],
+      "pmid": "25882396",
+      "endpoint": "慢性淋巴性白血病的無惡化存活期（原刊與試驗登錄）",
+      "locator": "abstract",
+      "source_sha256": "4f541d7e2784cd299fd70bd475f9d81d434cfa5ce5478e143e5661e2de568b50",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "COMPLEMENT 1，未治療且不適合 fludarabine 治療的慢性淋巴性白血病患者。447 人隨機分派，獨立委員會評估。",
+      "limits": "原刊和登錄的中位數及 HR 相符，P 值報告門檻不同。沒有抗體單方組，不能推定藥動交互作用、協同或安全。"
+    }
+  ]
+}

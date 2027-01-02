@@ -91,7 +91,7 @@ async def test_ielsg19_correction_is_a_source_not_an_extra_trial():
         result = await h.query(q, intent="interaction", context={"partner": p})
         assert result.status == "partial"
         page = result.data["provider_results"]["ddi-evidence"]
-        assert set(page["research"]) == {"28355112", "23295789", "37801707"}
+        assert set(page["research"]) == {"28355112", "23295789", "37801707", "24401022"}
         assert any(
             "勘誤 PMID 28679103" in w and "151 更正為 152" in w for w in result.warnings
         )

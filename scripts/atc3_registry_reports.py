@@ -163,6 +163,7 @@ def outcome_slice(trial, selection, *, interval=None):
         None: ("PRIMARY", "MEAN", "Standard Deviation"),
         "response": ("PRIMARY", "NUMBER", "90% Confidence Interval"),
         "duration": ("SECONDARY", "MEDIAN", "95% Confidence Interval"),
+        "primary_duration": ("PRIMARY", "MEDIAN", "95% Confidence Interval"),
     }
     if (
         (row["type"], row["paramType"], row["dispersionType"])

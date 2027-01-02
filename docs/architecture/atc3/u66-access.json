@@ -1,0 +1,143 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "records": [
+    {
+      "pmid": "2519061",
+      "request": "https://api.crossref.org/journals/0815-9319/works?query.title=Haemodynamic+effects+of+triglycyl-lysine+vasopressin+plus+nitroglycerin+in+patients+with+HBsAg-positive+cirrhosis.&rows=3",
+      "resolved": "https://api.crossref.org/journals/0815-9319/works?query.title=Haemodynamic+effects+of+triglycyl-lysine+vasopressin+plus+nitroglycerin+in+patients+with+HBsAg-positive+cirrhosis.&rows=3",
+      "http": 200,
+      "bytes": 27083,
+      "sha256": "6c8d8f3213d6526f0f8bbf0420c4320951ba239f52a5223dc9d87293a3d25bbf",
+      "result": "other_titles"
+    },
+    {
+      "pmid": "2519061",
+      "request": "https://api.openaire.eu/search/publications?title=Haemodynamic+effects+of+triglycyl-lysine+vasopressin+plus+nitroglycerin+in+patients+with+HBsAg-positive+cirrhosis.&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?title=Haemodynamic+effects+of+triglycyl-lysine+vasopressin+plus+nitroglycerin+in+patients+with+HBsAg-positive+cirrhosis.&format=json",
+      "http": 200,
+      "bytes": 12047,
+      "sha256": "54a291d00aaf9d481a6e144e4e84a0e81d344f10ebff1725b113cf29c1d18989",
+      "result": "pubmed_link_only"
+    },
+    {
+      "pmid": "2519061",
+      "request": "https://api.openalex.org/works?filter=title.search%3AHaemodynamic+effects+of+triglycyl-lysine+vasopressin&per_page=4",
+      "resolved": "https://api.openalex.org/works?filter=title.search%3AHaemodynamic+effects+of+triglycyl-lysine+vasopressin&per_page=4",
+      "http": 429,
+      "bytes": 356,
+      "sha256": "3087a1ac0e085f21c326b6d36eb3561bc815a8ecda18322690bfa15d7c20ee07",
+      "result": "rate_limited"
+    },
+    {
+      "pmid": "2519061",
+      "request": "https://onlinelibrary.wiley.com/toc/14401746/1989/4/s1",
+      "resolved": "https://onlinelibrary.wiley.com/toc/14401746/1989/4/s1",
+      "http": 403,
+      "bytes": 5883,
+      "sha256": "318d8f50534d9de76c6833712a8594cc6fa3195061284b18abfb69834e039337",
+      "result": "publisher_denied"
+    },
+    {
+      "pmid": "24499312",
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.term=rupatadine+AND+levocetirizine+AND+%28PAF+OR+platelet%29&pageSize=20",
+      "resolved": "https://clinicaltrials.gov/api/v2/studies?query.term=rupatadine+AND+levocetirizine+AND+%28PAF+OR+platelet%29&pageSize=20",
+      "http": 200,
+      "bytes": 16,
+      "sha256": "e5660ca1fb1bc482c0112c159084af7c325461ac1624b4de41dd67edef2981b9",
+      "result": "empty_search"
+    },
+    {
+      "pmid": "24499312",
+      "request": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=rupatadine+AND+levocetirizine",
+      "resolved": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=rupatadine+AND+levocetirizine",
+      "http": 200,
+      "bytes": 18931,
+      "sha256": "1b7c0501dc0524641ebf1ce4f0fe09f272088d19c01b31a2e3b7aab97998cd61",
+      "result": "empty_search"
+    },
+    {
+      "pmid": "9360530",
+      "request": "https://doi.org/10.1210/jcem.82.11.4379",
+      "resolved": "https://academic.oup.com/jcem/article-lookup/doi/10.1210/jcem.82.11.4379",
+      "http": 403,
+      "bytes": 5962,
+      "sha256": "fe56eee70e173ab72293b8a4c23d79ceba426614752db30fe725bb8ff2ed4350",
+      "result": "publisher_denied"
+    },
+    {
+      "pmid": "9360530",
+      "request": "https://api.crossref.org/works/10.1210/jcem.82.11.4379",
+      "resolved": "https://api.crossref.org/works/10.1210/jcem.82.11.4379",
+      "http": 200,
+      "bytes": 2864,
+      "sha256": "45636f9be8b12daef7427a3d2a0aa5344843e05a288a96818cd8ec9356be8928",
+      "result": "metadata_only"
+    },
+    {
+      "pmid": "9360530",
+      "request": "https://api.openaire.eu/search/publications?doi=10.1210%2Fjcem.82.11.4379&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.1210%2Fjcem.82.11.4379&format=json",
+      "http": 200,
+      "bytes": 17338,
+      "sha256": "0b1a72b3daeabecb918dbe6af061e3c7d83c438d59378efbb54948378c9570be",
+      "result": "pdf_link_only"
+    },
+    {
+      "pmid": "9360530",
+      "request": "https://api.openalex.org/works/https://doi.org/10.1210/jcem.82.11.4379",
+      "resolved": "https://api.openalex.org/works/https://doi.org/10.1210/jcem.82.11.4379",
+      "http": 429,
+      "bytes": 356,
+      "sha256": "3087a1ac0e085f21c326b6d36eb3561bc815a8ecda18322690bfa15d7c20ee07",
+      "result": "rate_limited"
+    },
+    {
+      "pmid": "2519061",
+      "request": "https://api.crossref.org/journals/0815-9319/works?filter=from-pub-date:1989-01-01,until-pub-date:1989-12-31&rows=500&select=title,DOI,page,volume,issue",
+      "resolved": "https://api.crossref.org/journals/0815-9319/works?filter=from-pub-date:1989-01-01,until-pub-date:1989-12-31&rows=500&select=title,DOI,page,volume,issue",
+      "http": 200,
+      "bytes": 14390,
+      "sha256": "9900df3d893099ceeeac13cbc94b2fee4c729be63e5e69012c0577d6847caab4",
+      "result": "issues_1_to_6_only"
+    },
+    {
+      "pmid": "9360530",
+      "request": "https://academic.oup.com/jcem/article-pdf/82/11/3710/13134729/jcem3710.pdf",
+      "resolved": "https://academic.oup.com/jcem/article-pdf/82/11/3710/13134729/jcem3710.pdf",
+      "http": 403,
+      "bytes": 5979,
+      "sha256": "900db493ce8acf44d186d7661a65754a66dc4d1ad9a2c2f0acbccbed89b43395",
+      "result": "publisher_denied"
+    },
+    {
+      "pmid": "27079589",
+      "pmc": "PMC4833878",
+      "engine": "PubMed Search MCP 0.12.0",
+      "bytes": 61971,
+      "sha256": "ddf4c7642a47650519173d7fae90b06b58567419fe44255c3c3e6ef69aca2092",
+      "result": "observational_subgroup",
+      "locator": "Subjects and Methods / p[5], Results / Corrections and their Stability / p[1-4], Discussion / Strabismus Correction / p[5]"
+    }
+  ],
+  "review": {
+    "27079589": {
+      "notes": "55 人，總體成功比例 56%。合用子集初次、第二次平均絕對矯正量各為 15.3、15.1 稜鏡度。依起始偏斜程度調整治療，大偏斜組全部合用，小偏斜組為 63%。兩次結果不能相減作藥效。",
+      "next_step": "核實各次療程實際人數與初始偏斜程度，分開 epinephrine 共同暴露。"
+    },
+    "2519061": {
+      "notes": "1989 年第 4 卷增刊一第 224–227 頁。OpenAIRE 僅導向既有 PubMed 紀錄。Crossref 該年 85 筆只見第 1 至 6 期，未核實本篇 DOI。",
+      "next_step": "查增刊目錄或授權館藏，核對共同給藥與劑型。"
+    },
+    "24499312": {
+      "notes": "兩次登錄檢索零命中。舊文 PAF 鼻腔激發未核實 levocetirizine 鹽型。",
+      "next_step": "查西班牙原試驗計畫或製劑說明，不用其他試驗的品牌補鹽。"
+    },
+    "9360530": {
+      "notes": "摘要第二方案 3 人，未分列 GRF 刺激反應。OpenAIRE 提供出版社 PDF 連結，取得時 HTTP 403。",
+      "next_step": "查授權館藏或作者手稿的第二方案給藥與反應。"
+    }
+  }
+}

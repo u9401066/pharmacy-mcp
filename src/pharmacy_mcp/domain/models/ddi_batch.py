@@ -258,7 +258,28 @@ class RatioInterval(StrictRecord):
         return self
 
 
+class PFSRegistry(StrictRecord):
+    """A single analysis in a registered trial, distinct from the article cutoff."""
+
+    nct: Text
+    sha256: Hash
+    observed: date
+    updated: date
+    study: Text
+    time_frame: Text
+    add_on_n: int = Field(strict=True, gt=0)
+    control_n: int = Field(strict=True, gt=0)
+    add_on_months: Text
+    control_months: Text
+    hazard_ratio: Text
+    hr_ci95: tuple[Text, Text]
+    p_value: Text
+    shared_control_with: Text | None = None
+    pool: Literal[False]
+
+
 class Finding(StrictRecord):
+    pfs_registry: PFSRegistry | None = None
     comparison_basis: (
         Literal[
             "dose_normalized_formulations",
@@ -330,6 +351,39 @@ class Finding(StrictRecord):
     pathways: list[Text]
     measurements: dict[str, float] = Field(default_factory=dict)
     locator: Text = "abstract"
+
+    def check_pfs(self, pair: tuple[str, str]) -> None:
+        # These are independently reviewed article and registry estimates. The
+        # same CLL11 PMID covers two contrasts, with one shared control group.
+        reviewed = {
+            (
+                "24401022",
+                "obinutuzumab",
+            ): "4321b36d06a2cd832b380990e9f8a4ced2d32c0f24b47388451b51accf8a476c",
+            (
+                "24401022",
+                "rituximab",
+            ): "1d5e2e902399924bfb35b8701381014845e5db5e476fb918f9a26ef9a753ccce",
+            (
+                "25882396",
+                "ofatumumab",
+            ): "ab594170860eced26d5a43ce4ddda3cd6db9db02d8923c78aa427ae2111eeca3",
+        }
+        if (
+            not self.pfs_registry
+            or self.design != "randomized_add_on"
+            or self.direction != "reported"
+            or self.locator != "abstract"
+            or pair[1] != "chlorambucil"
+            or self.component_controls
+            or self.comparison_basis
+        ):
+            raise ValueError("Require the original add-on comparison")
+        payload = [self.pfs_registry.model_dump(mode="json"), self.measurements]
+        if hashlib.sha256(
+            json.dumps(payload, sort_keys=True).encode()
+        ).hexdigest() != reviewed.get((self.pmid, pair[0])):
+            raise ValueError("Check publication, registry cutoff and shared controls")
 
     def check_statin(self, pair: tuple[str, str]) -> None:
         if (
@@ -1029,6 +1083,8 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.pmid in {"24401022", "25882396"} or f.pfs_registry:
+                    f.check_pfs(decision.pair)
                 restricted_pk = {
                     "23624757": (
                         "population_pk_covariate",

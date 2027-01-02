@@ -6049,3 +6049,29 @@ export PYTHONPATH=src
 uv run python scripts/atc3_reading_batch.py "$d/sweep-114-u56b.json" "$d/sweep-114-u63b.json" "$d/reading-changes-u63b.json" "$c" --review "$d/u64-review.json" | diff - "$d/u64-review.json"
 uv run python scripts/atc3_index_roles.py "$d"/u65-{receipts,preflight,index}.json "$c/u65-medline.json" "$d/u65-links.json" "$c/u65-comments.json" "$c" --targets "$d/u65-targets.json" | diff - "$d/u65-roles.json"
 ```
+
+## u66b
+
+2027 年 1 月 2 日回查 [CLL11](https://pubmed.ncbi.nlm.nih.gov/24401022/) 與 [COMPLEMENT 1](https://pubmed.ncbi.nlm.nih.gov/25882396/)。用 `{"intent":"interaction","query":"chlorambucil","context":{"partner":"obinutuzumab"}}` 或交換順序。看 `claims[].studies[]` 的 `measurements` 原刊數字和 `pfs_registry` 登錄數字。各列依序列出加用抗體組與單用 chlorambucil 組的無惡化存活期中位數（月），以及疾病惡化或死亡的風險比。
+
+| 加用抗體 | 原刊中位數與 HR | 登錄中位數與 HR | 登錄分析人數 |
+| --- | --- | --- | --- |
+| obinutuzumab | 26.7、11.1，0.18 | [31.1、11.1，0.21](https://clinicaltrials.gov/study/NCT01010061) | 238、118 |
+| rituximab | 16.3、11.1，0.44 | [16.5、11.1，0.46](https://clinicaltrials.gov/study/NCT01998880) | 233、118 |
+| ofatumumab | 22.4、13.1，0.57 | [22.4、13.1，0.57](https://clinicaltrials.gov/study/NCT00748189) | 221、226 |
+
+CLL11 收案 787 人，6 人參加前導安全性觀察，781 人隨機分派。第一階段的 589 人包括兩組加藥者和同一組 118 名對照者。兩份登錄的追蹤中位數分別為 62.5、57.7 個月。[第二階段](https://clinicaltrials.gov/study/NCT02053610)分析含前兩組加藥者和新增 192 人，共 663 人，比較兩種含 chlorambucil 的方案。沒有兩種抗體一起給藥的證據。第二階段不能與第一階段相加。COMPLEMENT 1 由獨立委員會評估，原刊及登錄分列 p＜0.0001 和 p＜0.001，兩者都是上界。
+
+這三項加藥分析不能證實藥動交互作用、協同或合用安全。查 rituximab 時仍可讀不同疾病與分組的 IELSG-19，勿合併。兩個新藥對只回傳 `add_on_only`。chlorambucil 仍計 fludarabine、rituximab 兩位直接夥伴。
+
+[來源版本](architecture/atc3/u66-trials.json)固定 ClinicalTrials.gov 四個 API 回應。將原始 JSON 放入本機收件目錄的 `review/u66-NCT編號.json`，例如 `review/u66-NCT01010061.json`。重播時核對版本、分組、隨機人數、分析人數、追蹤時間、信賴區間和共用對照。若內容更新，保留原收件並另建差異。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src uv run python scripts/atc3_shared_controls.py "$c/review" "$d/u66-trials.json" | diff - "$d/u66-controls.json"
+```
+
+[其他查核](architecture/atc3/u66-access.json)分開記載無命中、HTTP 拒絕、限流和只有書目等狀態。2519061 刊於增刊，未見相符 DOI。27079589 原文依初始嚴重程度調整治療，55 人的成功比例不能套用到合用子集。9360530 尚未核實第二方案是否逐人接受激發。24499312 缺鹽型。均不新增直接夥伴。
+
+[圖譜差異](architecture/audits/ddi-20270102-u66b.json)新增兩對、兩篇，累計 1,492 對、1,438 篇。[固定分母](architecture/atc3/progress-114-u66b.json)至少一位為 344/459，至少三位 320/459，另有 10/10 高風險補充名稱達三位。產品欄位吻合且有三位夥伴的仍為 204 席。[閱讀差異](architecture/atc3/reading-changes-u66b.json)納入 u65 九組收件，累計 4,120 組、76,966 筆、46,817 個 PMID，229 個版本差異，1,816 項既有閱讀方向未變。

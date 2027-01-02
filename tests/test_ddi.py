@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u63b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u66b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1490 and result["counts"] == {
+    assert result["pairs"] == 1492 and result["counts"] == {
         "endpoint": 11,
         "signal": 111,
     }
@@ -7150,7 +7150,7 @@ async def test_neighbor_trials_keep_measurement_direction_and_secondary_populati
             assert study["measurements"][metric] == value
             assert study["study_condition"]["index_drug"] == b
             if pid == "37801707":
-                assert set(papers) == {"23295789", "28355112", "37801707"}
+                assert set(papers) == {"23295789", "28355112", "37801707", "24401022"}
                 assert study["relation"] == "different_endpoint"
                 assert "28355112" in study["study_condition"]["limits"]
     for left, right in [
@@ -8128,3 +8128,61 @@ def test_publisher_table_cannot_be_reassigned_or_promoted():
             finding["design"] = "randomized_add_on"
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(batch)
+
+
+@pytest.mark.asyncio
+async def test_cll_registrations_do_not_replace_published_results():
+    h = PharmacyHarness()
+    for drug, pid, nct, published, registered in [
+        ("obinutuzumab", "24401022", "NCT01010061", 26.7, "31.1"),
+        ("rituximab", "24401022", "NCT01998880", 16.3, "16.5"),
+        ("ofatumumab", "25882396", "NCT00748189", 22.4, "22.4"),
+    ]:
+        for q, p in [(drug, "chlorambucil"), ("chlorambucil", drug)]:
+            reply = await h.query(q, intent="interaction", context={"partner": p})
+            data = reply.data["provider_results"]["ddi-evidence"]
+            (claim,) = data["claims"]
+            study = next(s for s in claim["studies"] if s["pmid"] == pid)
+            assert (
+                study["design"] == "randomized_add_on"
+                and not study["study_condition"]["clinical_transfer"]
+            )
+            assert study["measurements"]["combination_median_months"] == published
+            reg = study["pfs_registry"]
+            assert (
+                reg["nct"] == nct
+                and reg["add_on_months"] == registered
+                and not reg["pool"]
+            )
+            assert any(
+                s.version == reg["sha256"] and str(s.uri).endswith(nct)
+                for s in reply.sources
+            )
+            if drug != "rituximab":
+                assert data["resolution"] == "add_on_only" and claim["joint_response"]
+            if pid == "24401022":
+                assert reg["control_n"] == 118 and {
+                    nct,
+                    reg["shared_control_with"],
+                } == {"NCT01010061", "NCT01998880"}
+                assert any("共用 118" in w for w in reply.warnings)
+            else:
+                assert (
+                    reg["p_value"] == "<0.001"
+                    and study["measurements"]["p_lt"] == 0.0001
+                )
+    assert not lookup("rituximab", partner="obinutuzumab")["claims"]
+
+
+def test_shared_control_or_pfs_drift_requires_new_review():
+    raw = read_batch("ddi_batches/20270102-u66b.json")
+    for key, value in (
+        ("pool", True),
+        ("control_n", 236),
+        ("add_on_months", "26.7"),
+        ("shared_control_with", None),
+    ):
+        packet = json.loads(raw)
+        packet["decisions"][0]["findings"][0]["pfs_registry"][key] = value
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(packet)

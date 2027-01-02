@@ -195,6 +195,8 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "24401022": "CLL11 第一階段兩項比較共用 118 名對照者。原刊與較長追蹤的登錄估計值不同，不得覆蓋或合計。",
+    "25882396": "COMPLEMENT 1 的原刊與登錄分別列 p＜0.0001、p＜0.001。兩者為上界，不能視為確切機率或不同試驗。",
     "40761046": "全文報告隨機選取，未確認隨機分派。加用組的治癒比例與總有效率是不同終點，不能推定協同或安全。",
     "1486070": "摘要分派 30 人，癒合分母合計 28 人，餘兩人去向待查。Betnesol 鹽型待核。",
     "359890": "反射性心臟刺激是血流動力終點，不能解決其他試驗的藥動差異。",
@@ -1230,6 +1232,17 @@ def trial_sources(
                 "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
                 stop["source_sha256"],
             )
+    for claim in data["claims"]:
+        for study in claim.get("studies", []):
+            if comparison := study.get("pfs_registry"):
+                yield (
+                    "ClinicalTrials.gov · "
+                    + comparison["study"]
+                    + " · "
+                    + comparison["nct"],
+                    "https://clinicaltrials.gov/study/" + comparison["nct"],
+                    comparison["sha256"],
+                )
     if "28355112" in papers:
         yield (
             "J Clin Oncol · IELSG-19 · 勘誤 PMID 28679103",

@@ -1,0 +1,153 @@
+{
+  "scope": "trial_context_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "manifest_sha256": "d9a96b53a537c09e01f0230b6efb8504d9de8af1a65e2d2f6598fa8720b15d82",
+  "cll11": {
+    "enrolled": 787,
+    "safety_run_in": 6,
+    "randomized": 781,
+    "stage_one": 589,
+    "shared_controls": 118,
+    "additional_randomized": 192,
+    "pool": false
+  },
+  "reports": {
+    "NCT01010061": {
+      "org_study": "BO21004 (Stage 1a)",
+      "pmid": "24401022",
+      "add_on": "obinutuzumab",
+      "updated": "2018-09-14",
+      "time_frame": "Randomization to clinical cutoff date of 10 Oct 2017 (median observation 62.5 months from randomization)",
+      "arms": {
+        "OG000": {
+          "arm": "Obinutuzumab + Chlorambucil (GClb)",
+          "denominator": 238,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "31.1",
+          "lowerLimit": "26.5",
+          "upperLimit": "35.6"
+        },
+        "OG001": {
+          "arm": "Chlorambucil (Clb)",
+          "denominator": 118,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "11.1",
+          "lowerLimit": "10.7",
+          "upperLimit": "11.3"
+        }
+      },
+      "analysis": {
+        "paramValue": "0.21",
+        "ciLowerLimit": "0.16",
+        "ciUpperLimit": "0.28",
+        "pValue": "<0.0001",
+        "statisticalMethod": "Log Rank, Stratified"
+      }
+    },
+    "NCT00748189": {
+      "org_study": "OMB110911",
+      "pmid": "25882396",
+      "add_on": "ofatumumab",
+      "updated": "2019-06-25",
+      "time_frame": "From randomization to the date of first documented disease progression or death due to any cause, whichever occured first, reported between day of first patient randomized up to about 49 months",
+      "arms": {
+        "OG000": {
+          "arm": "Chlorambucil",
+          "denominator": 226,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "13.1",
+          "lowerLimit": "10.6",
+          "upperLimit": "13.8"
+        },
+        "OG001": {
+          "arm": "Ofatumumab + Chlorambucil",
+          "denominator": 221,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "22.4",
+          "lowerLimit": "19.0",
+          "upperLimit": "25.2"
+        }
+      },
+      "analysis": {
+        "paramValue": "0.57",
+        "ciLowerLimit": "0.45",
+        "ciUpperLimit": "0.72",
+        "pValue": "<0.001",
+        "statisticalMethod": "Log Rank"
+      }
+    },
+    "NCT01998880": {
+      "org_study": "BO21004 (Stage 1b)",
+      "pmid": "24401022",
+      "add_on": "rituximab",
+      "updated": "2018-09-14",
+      "time_frame": "Randomization to clinical cutoff (median observation 57.7 months)",
+      "arms": {
+        "OG000": {
+          "arm": "Rituximab + Chlorambucil (RClb)",
+          "denominator": 233,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "16.5",
+          "lowerLimit": "14.3",
+          "upperLimit": "17.7"
+        },
+        "OG001": {
+          "arm": "Chlorambucil (Clb)",
+          "denominator": 118,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "11.1",
+          "lowerLimit": "10.7",
+          "upperLimit": "11.3"
+        }
+      },
+      "analysis": {
+        "paramValue": "0.46",
+        "ciLowerLimit": "0.36",
+        "ciUpperLimit": "0.59",
+        "pValue": "<0.0001",
+        "statisticalMethod": "Log Rank, Stratified"
+      }
+    },
+    "NCT02053610": {
+      "org_study": "BO21004 (Stage 2)",
+      "pmid": "24401022",
+      "add_on": null,
+      "updated": "2018-09-14",
+      "time_frame": "Randomization to clinical cutoff (median observation 59.4 months)",
+      "arms": {
+        "OG000": {
+          "arm": "Rituximab + Chlorambucil (RClb)",
+          "denominator": 330,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "15.7",
+          "lowerLimit": "14.3",
+          "upperLimit": "17.2"
+        },
+        "OG001": {
+          "arm": "Obinutuzumab + Chlorambucil (GClb)",
+          "denominator": 333,
+          "parameter": "MEDIAN",
+          "interval": "95% Confidence Interval",
+          "value": "28.9",
+          "lowerLimit": "26.1",
+          "upperLimit": "32.7"
+        }
+      },
+      "analysis": {
+        "paramValue": "0.49",
+        "ciLowerLimit": "0.41",
+        "ciUpperLimit": "0.58",
+        "pValue": "<0.0001",
+        "statisticalMethod": "Log Rank, Stratified"
+      }
+    }
+  }
+}
