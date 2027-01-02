@@ -409,6 +409,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_evidence.json",
     "pharmacy_mcp/data/ddi_case_reports.json",
     "pharmacy_mcp/data/ddi_posted.json",
+    "pharmacy_mcp/data/ddi_jstage_20270102.json",
     "pharmacy_mcp/data/ddi_registry.json",
     "pharmacy_mcp/data/ddi_scope.json",
     "pharmacy_mcp/data/ddi_batches/20261214-warfarin-inr.json",

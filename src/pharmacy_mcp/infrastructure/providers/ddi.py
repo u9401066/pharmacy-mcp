@@ -168,6 +168,13 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         != "d59477f68595605b5ea675ca7fe2dc2a1859d712f8bb4306510eef86b68b77d1"
     ):
         raise ValueError("Changed posted trial results")
+    journal_raw = read_batch("ddi_jstage_20270102.json") if through is None else None
+    if (
+        journal_raw is not None
+        and hashlib.sha256(journal_raw).hexdigest()
+        != "f15680e57732e03a39db1585ae9e03d55bc3fc6593f7e128eaf7c947fd77e5e9"
+    ):
+        raise ValueError("Changed J-STAGE evidence")
     return DDIGraph(
         merged,
         json.loads(table),
@@ -194,6 +201,7 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         trial_sha256=trial_sha256,
         posted_results=json.loads(posted_raw) if posted_raw is not None else None,
         posted_sha256=posted_sha256,
+        journal_raw=journal_raw,
         through=through,
         include_ubidecarenone_stop=through is None or through >= "20270101-t07b",
     )
@@ -2068,6 +2076,27 @@ class DDIEvidenceProvider:
                     warnings.append("此配對的研究終點或條件有未解差異，停止合併推算。")
             if lead["add_on_only"]:
                 warnings.append("該研究僅比較加藥結果，不能判定交互作用。")
+        articles = [
+            *data.get("journal_studies", []),
+            *(
+                s["journal_review"]
+                for c in data["claims"]
+                for s in c.get("studies", [])
+                if s.get("journal_review")
+            ),
+        ]
+        for article in articles:
+            warnings.append(
+                "日本人體研究，不能外推產品、臨床療效或安全。" + article["limitations"]
+            )
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title="J-STAGE · " + article["doi"] + " · " + article["locator"],
+                    uri=article["url"],
+                    version=article["pdf_sha256"],
+                )
+            )
         if posted := data.get("posted_result"):
             warnings.append(
                 "登錄分組資料未提供獨立藥對效果，不得推定交互作用、協同或安全。"
@@ -2219,6 +2248,7 @@ class DDIEvidenceProvider:
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
             if data["truncated"]
+            or data.get("journal_sha256")
             or phosphate
             or data.get("label_stops")
             or STUDY_LIMITS.keys() & data["research"].keys()

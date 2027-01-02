@@ -2,6 +2,10 @@
 
 Updated: 2027-01-02
 
+## 2027-01-02 u88
+
+[證據 2027.1.2.35](../docs/atc3.md#u88)在當前查詢加入四篇 J-STAGE 人體全文。u84b 仍可重播。期刊層單獨用 journal_sha256，計算增量時只認 direct，排除 held、formulation_only、clarification 和既有夥伴。查 ampicillin 表 5 統計差異，勿當作臨床建議。
+
 ## 2027-01-02 u87
 
 [從日本出版者全文追文獻](../docs/atc3.md#u87)。五篇已綁定來源，只有 cefotiam 登錄 PMID。下一輪掃描納入 u86、u87 收件。分開 cefmenoxime 與 ampicillin 人體研究，補圖 6 的 6 對 10 人及無顯著差異的濃度，保留舊摘要。u84b 320/459 不改寫。

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+Query `serratiopeptidase` with `cefmenoxime` or look up DOI `10.5631/jibirin.79.1745` to see [sampling windows and human controls](docs/atc3.md#u88). The ampicillin table remains disputed. PMID 3525882 now distinguishes enrollment from paired sampling.
+
 [Trace Japanese primary studies](docs/atc3.md#u87) across JaLC and J-STAGE. Five PDFs matched by DOI, volume and first page. A timed-out HTTP 200 file was excluded.
 
 [Recover capped searches by PMID](docs/atc3.md#u86). All eight searches reconciled. Of 1,361 distinct IDs beyond their first pages, 271 were already archived and 1,090 needed retrieval.

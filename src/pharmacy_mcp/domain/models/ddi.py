@@ -9,6 +9,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from pharmacy_mcp.domain.models.ddi_journal import JournalLayer
 from pharmacy_mcp.domain.models.ddi_pk import PKTables, StatinTable
 from pharmacy_mcp.domain.models.ddi_scope import EndpointScope
 
@@ -736,6 +737,7 @@ class DDIGraph:
         through: str | None = None,
         posted_results: list[Record] | None = None,
         posted_sha256: str | None = None,
+        journal_raw: bytes | None = None,
     ):
         self.snapshot = snapshot
         self.maleate_review = through is None or through >= "20270102-u71b"
@@ -820,6 +822,13 @@ class DDIGraph:
                 self.claims["pmid", pmid].append(claim)
             for doi in dois:
                 self.claims["doi", doi].append(claim)
+        if journal_raw and through is not None:
+            raise ValueError("Journal supplement is current-only")
+        self.journal = (
+            JournalLayer(journal_raw, self.claims, reports["research"])
+            if journal_raw
+            else None
+        )
         self.scope = (
             EndpointScope(scope_raw, reports["claims"])
             if scope_raw is not None
@@ -1294,6 +1303,7 @@ class DDIGraph:
                     self.case_sha256,
                     self.registry_sha256,
                     *([self.posted_sha256] if posted else []),
+                    *([self.journal.sha256] if self.journal else []),
                     *([self.trial_sha256] if self.trial_sha256 else []),
                     *([self.statin_table.sha256] if self.statin_table else []),
                     self.scope.sha256 if self.scope else None,
@@ -1345,10 +1355,20 @@ class DDIGraph:
             and (not partner or partner in pair)
             for observation in observations
         ]
+        articles = (
+            [
+                r
+                for r in self.journal.index.get(index, [])
+                if not filters.role and (not partner or partner in r["pair"])
+            ]
+            if self.journal
+            else []
+        )
         items = [
             (name, row)
             for name, group in (
                 ("claims", claims),
+                ("journal_studies", articles),
                 ("trial_reviews", trials),
                 ("registry_signals", signals),
                 ("paths", paths),
@@ -1366,11 +1386,15 @@ class DDIGraph:
             "roles": [],
             "comparisons": [],
         }
+        if articles:
+            page["journal_studies"] = []
         if trials:
             page["trial_reviews"] = []
         for name, row in items[start : start + limit]:
             page[name].append(row)
         for n, c in enumerate(page["claims"]):
+            if self.journal:
+                c = self.journal.project(c)
             if self.statin_table:
                 c = self.statin_table.attach(c)
             findings = c.get("studies", [])
@@ -1417,7 +1441,7 @@ class DDIGraph:
             page["claims"][n] = {
                 **c,
                 "research_status": "section_checked"
-                if "fulltext_section" in levels
+                if "fulltext_section" in levels or first.get("journal_review")
                 else "abstract_checked"
                 if findings
                 else "case_report_only"
@@ -1516,10 +1540,33 @@ class DDIGraph:
             lead = self.formulation_lead(q, partner) or self.formulation_lead(
                 partner, q
             )
+        for claim in page["claims"]:
+            for study in claim.get("studies", []):
+                if review := study.get("journal_review"):
+                    pid = study["pmid"]
+                    studies[pid] = {
+                        **studies[pid],
+                        "doi": review["doi"],
+                        "checked": "fulltext_section",
+                        "locator": review["locator"],
+                    }
+        has_journal = bool(
+            articles
+            or any(
+                s.get("journal_review")
+                for c in page["claims"]
+                for s in c.get("studies", [])
+            )
+        )
         more = start + limit < len(items)
         return deepcopy(
             {
                 "schema": "ddi-evidence/3",
+                **(
+                    {"journal_sha256": self.journal.sha256}
+                    if has_journal and self.journal
+                    else {}
+                ),
                 **({"name_match": matches[0]} if matches else {}),
                 **({"partner_name_match": matches[1]} if len(matches) > 1 else {}),
                 "snapshot": self.snapshot,
@@ -1538,6 +1585,11 @@ class DDIGraph:
                         if (study.get("doi") or "").casefold() == q
                     ),
                     "case_dois": [report["doi"] for report in case_reports],
+                    **(
+                        {"journal_dois": [r["doi"] for r in articles]}
+                        if articles
+                        else {}
+                    ),
                     **(
                         {
                             "registry_pmids": [
@@ -1562,6 +1614,8 @@ class DDIGraph:
                 if claims and all(add_on_only(c) for c in claims)
                 else "reported"
                 if claims
+                else "journal_only"
+                if articles
                 else "case_signal_only"
                 if signals
                 else "regulatory_only"
@@ -1571,6 +1625,7 @@ class DDIGraph:
                 else "unknown",
                 "counts": {
                     "claims": len(claims),
+                    **({"journal_studies": len(articles)} if articles else {}),
                     **({"trial_reviews": len(trials)} if trials else {}),
                     "registry_signals": len(signals),
                     "roles": len(roles),
@@ -1591,6 +1646,7 @@ class DDIGraph:
                 ),
                 "uncertainty": "unresolved"
                 if posted
+                or has_journal
                 or any(
                     s.get("statin_table")
                     for c in page["claims"]

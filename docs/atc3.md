@@ -6426,3 +6426,16 @@ B06A-2 的英文摘要未列完整分析分母。由 [J-STAGE、JaLC、Crossref�
 - JaLC 明列 DOI 10.11553/antibiotics1968b.39.761 對應 PMID 3525882。其餘四篇未列 PMID，禁止借用相鄰研究的編號。
 - DOI 10.11277/stomatology1952.25.12 與 10.11553/antibiotics1968b.33.623 為非人體資料。PMID 4436946 的書目符合 1974 年 27 卷 271 頁的 sulfobenzylpenicillin 研究，缺可判讀的人體比較，不能與 1977 年 PMID 853579 合併。
 - 10.2468/jbes.55.43 由 OpenAIRE 摘要核得 rebamipide 合用 9 例，5 例病灶消失，缺單藥對照。10.5631/jibirin.77.1021 比較兩種酵素，不能當作合用研究。後續查原文或另找單藥對照。
+
+## u88
+
+[日本原文的四筆結構化核讀](../src/pharmacy_mcp/data/ddi_jstage_20270102.json)以出版者 DOI 與 PDF 雜湊追溯。以 `intent="interaction"` 查正反向藥對。單藥分頁及 DOI 使用 `sources=["ddi-evidence"]`。例如以 `serratiopeptidase` 查 `{"partner":"cefmenoxime"}` 或以 `10.5631/jibirin.79.1745` 查 `{"system":"doi"}`。查看 `journal_studies`、`limitations` 和 `next_step`。未核得 PMID 者不填入 PubMed 研究欄。每筆均為部分證據，不能推定臨床安全、療效、可替代性或適用已註銷的 AC39719100。
+
+| 配對 | 人群與測量 | 解讀限制 |
+|---|---|---|
+| [cefotiam](https://doi.org/10.11553/antibiotics1968b.39.761) | 圖 5、6。開胸 35 人中肺癌 25 人。60–90 分鐘同步採樣，發炎肺組織與血清比為 29.1% 對 44.2%，單用 6 人、合用 10 人，P=0.0397 | 絕對濃度 38.2 對 42.6 μg/g 無顯著差異。正常肺為 6 對 9 人。PMID 3525882 以 journal_review 補充，舊版摘要保留 |
+| [cefmenoxime](https://doi.org/10.5631/jibirin.79.1745) | 圖 1、2 僅取慢性副鼻竇炎手術病人。對照、一週及兩週為 10、11、7 人。兩週與對照的上顎竇黏膜對血清濃度比在 30–45 分鐘較高 | 30–35 分鐘未達顯著，40–45 分鐘子組 5、3、3 人。時點不相加。未確認隨機分派 |
+| [ampicillin](https://doi.org/10.5631/jibirin.66.557) | 表 4 單次差異不顯著。表 5 連用組均數 2.29 對 6.52 μg/g | 表列標準差 0.68、1.02 與重算不合。暫停計入 |
+| [cefotiam hexetil hydrochloride](https://doi.org/10.11334/jibi1954.39.4_577) | 21 人口服前驅藥，測得 cefotiam，唾液腺子群 7 對 6 人 | 血清差異不顯著。相關係數不能解作濃度比，不另算新夥伴 |
+
+研究只支持特定採樣條件的分布觀察。跨組織、時點、給藥途徑或前驅藥的數據無法直接合併，未據此建立劑量模型。當前查詢以 `journal_sha256` 追溯期刊補充層，原 `snapshot` 對應既有圖譜。指定歷史批次時不套用此補充層。

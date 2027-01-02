@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Expose four Japanese full-text reviews in interaction queries](docs/atc3.md#u88), including a paired-sampling denominator correction. Preserve DOI-only citations, differences by collection time and a disputed table in evidence 2027.1.2.35.
+
 - [Verify Japanese DOI and PDF provenance offline](docs/atc3.md#u87). Record partial transfers, ambiguous identifier queries and five publisher matches.
 
 - [Reconcile large PubMed searches before requesting details](docs/atc3.md#u86). Capture complete ID sets through PubMed Search MCP, hold mismatches and fetch only missing records in batches of up to 100.

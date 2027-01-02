@@ -1,0 +1,262 @@
+[
+  {
+    "doi": "10.11553/antibiotics1968b.39.761",
+    "registered_pmid": "3525882",
+    "volume": "39",
+    "first_page": "761",
+    "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/39/3/39_761/_pdf",
+    "pdf_sha256": "b45261f731a2a65e4d17a922d2a9d352b6d9fbf3de4188e7747aaab5e9ec20dd",
+    "observed": "2027-01-02",
+    "jurisdiction": "JP",
+    "locator": "pp. 762, 764–765, 767, Fig. 5–6",
+    "pair": [
+      "serrapeptase",
+      "cefotiam"
+    ],
+    "design": "human_pk",
+    "relation": "primary_source",
+    "status": "clarification",
+    "clinical_transfer": false,
+    "population": "開胸手術 35 人，其中肺癌 25 人。作者述各院隨機分派。cefotiam 靜脈輸注，合用組術前另口服 serrapeptase 6 日。只分析 60–90 分鐘同步採血與採組織者。",
+    "endpoint": "發炎肺組織對血清的 cefotiam 濃度比",
+    "observations": [
+      {
+        "site": "inflamed_lung",
+        "measure": "tissue_serum_percent",
+        "alone_n": 6,
+        "combination_n": 10,
+        "alone": 29.1,
+        "combination": 44.2,
+        "spread": [
+          2.5,
+          6.0
+        ],
+        "p": 0.0397,
+        "direction": "increased"
+      },
+      {
+        "site": "normal_lung",
+        "measure": "tissue_serum_percent",
+        "alone_n": 6,
+        "combination_n": 9,
+        "alone": 38.1,
+        "combination": 38.1,
+        "spread": [
+          7.6,
+          3.9
+        ],
+        "direction": "no_significant_difference"
+      },
+      {
+        "site": "inflamed_lung",
+        "measure": "concentration_ug_g",
+        "alone_n": 6,
+        "combination_n": 10,
+        "alone": 38.2,
+        "combination": 42.6,
+        "spread": [
+          8.6,
+          5.2
+        ],
+        "direction": "no_significant_difference"
+      }
+    ],
+    "mechanism": "組織分布的觀察，未獨立驗證因果機制。",
+    "limitations": "圖 6 的發炎肺為 6 對 10 人，非全組 17 對 18 人。只見比值上升，組織絕對濃度未達顯著。± 定義待核，血流及病理可影響分布。",
+    "next_step": "確認離散量定義與同步採樣的選擇偏差。",
+    "abstract_sha256": "0c5e954c5bc0a4413d4bab7185194bde9fad795a2b43af4fac13ac4b51547bb5"
+  },
+  {
+    "doi": "10.5631/jibirin.79.1745",
+    "registered_pmid": null,
+    "volume": "79",
+    "first_page": "1745",
+    "url": "https://www.jstage.jst.go.jp/article/jibirin1925/79/11/79_11_1745/_pdf",
+    "pdf_sha256": "b836a93bdab67b75e27d5d296d2f30651c7571e6462e3223591c20b62371ed54",
+    "observed": "2027-01-02",
+    "jurisdiction": "JP",
+    "locator": "pp. 1745–1746, human cohort, Fig. 1–2",
+    "pair": [
+      "serrapeptase",
+      "cefmenoxime"
+    ],
+    "design": "human_pk",
+    "relation": "primary_source",
+    "status": "direct",
+    "clinical_transfer": false,
+    "population": "慢性副鼻竇炎手術病人。cefmenoxime 靜脈給藥，比較未用、術前使用 serratiopeptidase 一週或兩週。",
+    "endpoint": "上顎竇黏膜對血清的 cefmenoxime 濃度比",
+    "observations": [
+      {
+        "minutes": [
+          30,
+          45
+        ],
+        "n_by_weeks": [
+          10,
+          11,
+          7
+        ],
+        "contrast_weeks": [
+          0,
+          2
+        ],
+        "direction": "increased",
+        "p_upper_exclusive": 0.05
+      },
+      {
+        "minutes": [
+          30,
+          45
+        ],
+        "contrast_weeks": [
+          1,
+          2
+        ],
+        "direction": "trend_only",
+        "reported_level": 0.1
+      },
+      {
+        "minutes": [
+          30,
+          35
+        ],
+        "direction": "no_significant_difference"
+      },
+      {
+        "minutes": [
+          40,
+          45
+        ],
+        "n_by_weeks": [
+          5,
+          3,
+          3
+        ],
+        "contrast_weeks": [
+          0,
+          2
+        ],
+        "direction": "increased",
+        "p_upper_exclusive": 0.01
+      },
+      {
+        "minutes": [
+          40,
+          45
+        ],
+        "contrast_weeks": [
+          1,
+          2
+        ],
+        "direction": "increased",
+        "p_upper_exclusive": 0.05
+      }
+    ],
+    "mechanism": "組織分布的觀察，未獨立驗證因果機制。",
+    "limitations": "分層時點不可加總。兩週組在整體及較晚採樣比對照高，早期未達顯著。未確認隨機分派，未從圖估算絕對濃度、倍數或療效。",
+    "next_step": "核對採樣分層預設與組間基線。"
+  },
+  {
+    "doi": "10.5631/jibirin.66.557",
+    "registered_pmid": null,
+    "volume": "66",
+    "first_page": "557",
+    "url": "https://www.jstage.jst.go.jp/article/jibirin1925/66/5/66_5_557/_pdf",
+    "pdf_sha256": "d8816351efb202f2675bafd77efb43cc76cd0c3eafc7150c1686fed796aae417",
+    "observed": "2027-01-02",
+    "jurisdiction": "JP",
+    "locator": "pp. 561–563, Tables 3–5",
+    "pair": [
+      "serrapeptase",
+      "ampicillin"
+    ],
+    "design": "human_pk",
+    "relation": "primary_source",
+    "status": "held",
+    "clinical_transfer": false,
+    "population": "雙側慢性副鼻竇炎兩次手術。口服 aminobenzylpenicillin（AB-PC），比較有無 serratiopeptidase。",
+    "endpoint": "上顎竇黏膜的 AB-PC 濃度",
+    "observations": [
+      {
+        "table": 4,
+        "regimen": "single",
+        "alone_n": 7,
+        "combination_n": 9,
+        "mean_ug_g": [
+          1.34,
+          3.01
+        ],
+        "direction": "no_significant_difference"
+      },
+      {
+        "table": 5,
+        "regimen": "repeated",
+        "alone_n": 5,
+        "combination_n": 7,
+        "mean_ug_g": [
+          2.29,
+          6.52
+        ],
+        "printed_sd": [
+          0.68,
+          1.02
+        ],
+        "recalculated_sample_sd": [
+          1.7322,
+          3.496
+        ],
+        "direction": "reported_increase_disputed"
+      }
+    ],
+    "mechanism": "組織分布的觀察，未獨立驗證因果機制。",
+    "limitations": "表 5 列值可重現均數，但無法重現印出的標準差。表 3 另記給藥時程差異。兩次手術不可視為獨立受試者。",
+    "next_step": "查勘誤及統計定義。保留作者方向，暫不計夥伴。"
+  },
+  {
+    "doi": "10.11334/jibi1954.39.4_577",
+    "registered_pmid": null,
+    "volume": "39",
+    "first_page": "577",
+    "url": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_pdf",
+    "pdf_sha256": "e41a607f60ddffc8f41bf713bdd529d714dcac21a1e2cfc56235ac997e11f7e0",
+    "observed": "2027-01-02",
+    "jurisdiction": "JP",
+    "locator": "pp. 577–579, Fig. 1–2",
+    "pair": [
+      "serrapeptase",
+      "cefotiam hexetil hydrochloride"
+    ],
+    "design": "human_pk",
+    "relation": "primary_source",
+    "status": "formulation_only",
+    "clinical_transfer": false,
+    "population": "耳鼻喉科手術 21 人，口服前驅藥，合用組術前另用 serrapeptase。",
+    "endpoint": "給予 cefotiam hexetil hydrochloride 後測得之 cefotiam",
+    "observations": [
+      {
+        "site": "serum",
+        "alone_n": 11,
+        "combination_n": 10,
+        "mean_ug_ml": [
+          0.915,
+          0.36
+        ],
+        "direction": "no_significant_difference"
+      },
+      {
+        "site": "salivary_glands",
+        "alone_n": 7,
+        "combination_n": 6,
+        "serum_tissue_r": [
+          0.945,
+          -0.198
+        ],
+        "direction": "reported_higher_relative_tissue"
+      }
+    ],
+    "mechanism": "組織分布的觀察，未獨立驗證因果機制。",
+    "limitations": "血清濃度差異未達顯著。唾液腺子集的血清與組織相關係數並非濃度比。不可合併靜脈 cefotiam 或重算夥伴。",
+    "next_step": "查明子群檢定對象、組織差異及前驅藥映射。"
+  }
+]

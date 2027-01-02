@@ -8384,3 +8384,72 @@ async def test_enzyme_spelling_holds_cancellation_and_distinguishes_analgesic_ba
     assert not lookup("serrapeptase", partner="warfarin")["claims"]
     assert "1425205" in lookup("seaprose", partner="erythromycin")["research"]
     assert not lookup("seaprose s", partner="erythromycin")["claims"]
+
+
+@pytest.mark.asyncio
+async def test_jstage_direct_doi_held_and_prodrug_stay_separate():
+    harness = PharmacyHarness()
+    raw = read_batch("ddi_jstage_20270102.json")
+    bindings = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/u87-bindings.json").read_bytes()
+    )
+    for row in json.loads(raw):
+        doi = row["doi"]
+        assert all(row[k] == v for k, v in bindings[doi].items())
+        a, b = row["pair"]
+        for q, ctx in [
+            (a, {"partner": b}),
+            (b, {"partner": "serratiopeptidase"}),
+            (doi, {"system": "doi"}),
+        ]:
+            result = (
+                await harness.query(q, sources=["ddi-evidence"], context=ctx)
+                if "system" in ctx
+                else await harness.query(q, intent="interaction", context=ctx)
+            )
+            data = result.data["provider_results"]["ddi-evidence"]
+            assert result.status == "partial" and data["uncertainty"] == "unresolved"
+            assert data["journal_sha256"] == hashlib.sha256(raw).hexdigest()
+            assert row["pdf_sha256"] in {s.version for s in result.sources}
+            if row["registered_pmid"] is None:
+                assert data["journal_studies"] == [row] and not data["research"]
+                assert data["resolution"] == "journal_only"
+            else:
+                assert list(data["research"]) == ["3525882"]
+                assert data["claims"][0]["studies"][0]["journal_review"] == row
+    assert not lookup("serrapeptase", partner="cefotiam hexetil").get("journal_studies")
+    assert not lookup("ampicillin", partner="serrapeptase", system="compare").get(
+        "journal_studies"
+    )
+    assert (
+        lookup("serrapeptase", partner="ampicillin")["journal_studies"][0]["status"]
+        == "held"
+    )
+    assert (
+        lookup("serrapeptase", partner="cefmenoxime")["journal_studies"][0]["status"]
+        == "direct"
+    )
+
+
+def test_journal_subgroup_projection_and_pagination_preserve_frozen_abstract():
+    old = load_graph("20270102-u84b").lookup("3525882", DDIFilters(system="pmid"), 1)
+    assert old["claims"][0]["studies"][0]["measurements"]["alone_n"] == 17
+    assert "journal_sha256" not in old
+    current = lookup("3525882", system="pmid")
+    study = current["claims"][0]["studies"][0]
+    m = study["measurements"]
+    assert (m["alone_n"], m["combination_n"], m["p"]) == (6, 10, 0.0397)
+    assert (m["enrolled_alone_n"], m["enrolled_combination_n"]) == (17, 18)
+    assert (
+        study["journal_review"]["observations"][2]["direction"]
+        == "no_significant_difference"
+    )
+    assert current["research"]["3525882"]["checked"] == "fulltext_section"
+    seen = []
+    page = lookup("serrapeptase", limit=1)
+    while True:
+        seen.extend(r["doi"] for r in page["journal_studies"])
+        if not page["truncated"]:
+            break
+        page = lookup("serrapeptase", limit=1, cursor=page["next_cursor"])
+    assert len(set(seen)) == len(seen) == 3

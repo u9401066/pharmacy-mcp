@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+查 `serratiopeptidase` 與 `cefmenoxime` 或 DOI `10.5631/jibirin.79.1745` 查看[人體對照及採樣時點](docs/atc3.md#u88)。ampicillin 原表待釐清。PMID 3525882 已分開收案和同步採樣人數。
+
 [日本原始研究的跨站核對](docs/atc3.md#u87)用 DOI、卷、首頁及出版者連結確認五篇全文。即使 HTTP 200，逾時截斷的 PDF 仍隔離。
 
 [按 PMID 補查超過單頁上限的搜尋](docs/atc3.md#u86)。8 組原查詢逐一對帳。首批以外的 1,361 個 PMID 中，271 個已收錄，只須補取 1,090 個。
