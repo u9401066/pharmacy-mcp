@@ -1,0 +1,42 @@
+{
+  "scope": "preflight_only",
+  "species_hints": {},
+  "arm_hints": {},
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u43b",
+  "inputs": {
+    "sweep-114-u43b.json": "88476c5a20cd62b255dc8588d67af3fcf151f659d6a5c02a22ed2e9eb2b6cc83",
+    "u43b-status.json": "3128d02ab6bc5eb50cf2c23a817167bd2e6b4c9ddfe7600c50b0eb75c5384d3d",
+    "u44id-receipts.json": "6df5f87d01ca0044f6de53849746b07ff56320bf53fc70418898c62d1e2d2200"
+  },
+  "current_sha256": {
+    "u44id-check": "d5c39d46384a76c149830dbc40ee860cf9f04d88c6b14edbd24625cc417c2368"
+  },
+  "counts": {
+    "new_searches": 1,
+    "historical_searches": 3920,
+    "historical_pages_read": 1,
+    "pmids": 1,
+    "repeated": 1
+  },
+  "actions": {
+    "quarantine": 1
+  },
+  "records": {
+    "31889141": {
+      "current": [
+        "u44id-check"
+      ],
+      "previous": [
+        "M04A-1"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "version_conflict"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    }
+  }
+}

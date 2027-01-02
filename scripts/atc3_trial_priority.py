@@ -197,9 +197,12 @@ def report(
     additional_notes=(),
     check_registrations=False,
     all_novel=False,
+    batch_size=20,
     additional_receipt=(),
     abstract_notes=(),
 ):
+    if batch_size != 20 and not all_novel:
+        raise ValueError("Custom page size requires all novel records")
     inputs = (
         sweep,
         status,
@@ -222,9 +225,10 @@ def report(
     if all_novel:
         # A journal-article tag may hide a factorial trial. Retain the tags,
         # but route the complete selection through the same receipt checks.
-        pages = M["novel_pages"](source, prefix)
+        pages = M["novel_pages"](source, prefix, batch_size=batch_size)
         metadata = {
             "selection": "all_novel",
+            **({"batch_size": batch_size} if batch_size != 20 else {}),
             "publication_types": trials["groups"],
         }
         trials = {**trials, "pages": pages}
@@ -259,6 +263,12 @@ if __name__ == "__main__":
     for name in ("cache", "sweep", "status", "receipts", "methods", "notes"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--prefix", required=True)
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=20,
+        help="Match --all-novel collection page size",
+    )
     parser.add_argument(
         "--abstract-notes",
         type=Path,

@@ -358,3 +358,28 @@ def test_t87_screen_accounts_for_each_remaining_paper_without_credit():
             )
             == final
         )
+
+
+def test_bulk_priority_records_only_traced_sources_as_reviewed():
+    doc = read(D / "u44-priority.json")
+    assert sum(doc["counts"].values()) == 1644
+    assert doc["counts"]["fulltext_review"] == 15
+    assert set(doc["groups"]["fulltext_review"]) == set(read(D / "u44-notes.json"))
+    assert doc["counts"]["hold"] == 3
+    assert not doc["credit"] and not doc["clinical_transfer"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["report"](
+                Path(base),
+                D / "sweep-114-u43b.json",
+                D / "u43b-status.json",
+                D / "u44-receipts.json",
+                D / "u44-methods.json",
+                "u44-bulk",
+                D / "u44-notes.json",
+                all_novel=True,
+                batch_size=100,
+                check_registrations=True,
+            )
+            == doc
+        )

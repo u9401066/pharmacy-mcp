@@ -5711,3 +5711,17 @@ export PYTHONPATH=src
 [49 篇新增段落](architecture/atc3/u43-sources.json)與 u42 先前 13 篇合計 [62/62](architecture/atc3/u43-reading.json)。[分類](architecture/atc3/u43-groups.json)含 13 篇背景、13 篇資格條件、5 篇非人體、3 篇計畫、2 篇分組、1 篇名稱衝突、12 篇其他用途。另有 1,644 個未選取的 PMID，不能計入已審篇數。
 
 [本批差異](architecture/atc3/reading-changes-u43b.json)新增三個閱讀方向。22534709 的 azithromycin 在另一組，pyrimethamine 合併 sulfadiazine 時還有 folinic acid 與 prednisone。40195960 的 tinidazole 加用比較為回溯研究。三者均不計分。[新圖譜](architecture/audits/ddi-20270102-u43b.json)有 1,469 對與 [1,419 個已收件 PMID](architecture/atc3/u43b-status.json)，[104 對訊號、9 項終點](architecture/audits/ddi-20270102-actions-u43b.json)未解。共 [3,920 組檢索](architecture/atc3/sweep-114-u43b.json)、69,288 筆命中、42,407 個不同 PMID，228 個版本衝突。固定[達標 320/459](architecture/atc3/progress-114-u43b.json)，仍差 94 席。優先三成分的計分夥伴與 u41b 相同。
+
+## u44
+
+[方法段候選](architecture/atc3/u44-methods.json) 按 PMID 排序後，與 [u42 暫緩清單](architecture/atc3/u42-queue.json) 的 1,644 筆逐一相符。PubMed Search MCP 0.12.0 每頁從 20 筆調到上限 100 筆，查詢長度仍須在 2,048 字元內。同一清單從 83 頁減到 17 頁，減少 79.5%。這個數字只量查詢頁數。預設仍為 20，適合需要較短查詢的來源。
+
+以本機收件目錄為第一個參數執行 `scripts/atc3_method_leads.py`，接著傳入 `sweep-114-u43b.json` 與原始的 `u42epmc-*.json`，加 `--novel-prefix u44-bulk --batch-size 100` 重建分頁。使用 `scripts/atc3_trial_priority.py` 時加 `--prefix u44-bulk --all-novel --batch-size 100 --check-registrations`。對照 [收據](architecture/atc3/u44-receipts.json)、[預檢](architecture/atc3/u44-preflight.json) 與 [閱讀順序](architecture/atc3/u44-priority.json)。無法對應頁名、PMID、PMCID 或原檔雜湊即停止。23508064、28565829、32886690 撤稿隔離。63 篇有比較線索，仍需確認分組及給藥。
+
+`--experiment-context` 把 483 筆物種警示細分為 326 筆動物提示、153 筆其他實驗用語及 4 筆體外受精用語。所有警示照舊保留。[15 篇全文紀錄](architecture/atc3/u44-notes.json) 及 [逐段來源](architecture/atc3/u44-sources.json) 包含以下案例。
+
+- 29445356 的 GH 與 DHEA 四組回溯研究，與 28993395 在同一中心、時段與部分分母重疊。先追獨立性。
+- 37223287 正文第 10 段的 oxytocin 平均用量是 34.61，表 2 第 3 列是 36.61 單位。兩者均保留。
+- 34778037 的納入與分析人數不同。40169808 明列未用 risdiplam，不能依提及建立夥伴。
+
+[31889141](architecture/atc3/u44-id.json) 另用 [單篇收件](architecture/atc3/u44id-receipts.json) 核對。題名、DOI 相同，全文確認 PMC6937279。M04A-1 缺摘要，新版有 1,449 字元，[版本警示](architecture/atc3/u44id-preflight.json) 持續隔離。此次收件未改圖譜或 320/459 的分子。

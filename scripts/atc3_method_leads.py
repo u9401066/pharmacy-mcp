@@ -126,7 +126,7 @@ def join(cache, sweep, files, *, additional=()):
     }
 
 
-def novel_pages(report, prefix):
+def novel_pages(report, prefix, *, batch_size=20):
     """Partition only previously unseen, unambiguous publications in PMID order."""
     if not re.fullmatch("[a-zA-Z0-9_-]{1,78}", prefix):
         raise ValueError("Invalid page prefix")
@@ -135,7 +135,20 @@ def novel_pages(report, prefix):
         (pid for pid, row in records.items() if row["action"] == "collect_pubmed"),
         key=int,
     )
-    pages = {f"{prefix}-{i // 20 + 1}": ids[i : i + 20] for i in range(0, len(ids), 20)}
+    if type(batch_size) is not int or not 1 <= batch_size <= 100:
+        raise ValueError("Expected a batch size between 1 and 100")
+    pages = {}
+    pending = []
+    length = 0
+    for pid in ids:
+        width = len(pid) + len("[pmid]")
+        if pending and (len(pending) == batch_size or length + 4 + width > 2048):
+            pages[f"{prefix}-{len(pages) + 1}"] = pending
+            pending, length = [], 0
+        length += width + (4 if pending else 0)
+        pending.append(pid)
+    if pending:
+        pages[f"{prefix}-{len(pages) + 1}"] = pending
     known = {name for row in records.values() for name in row["receipts"]}
     if known.intersection(pages):
         raise ValueError("Page name already used")
@@ -366,7 +379,7 @@ def plan(report, selection):
         if (
             not re.fullmatch("[a-zA-Z0-9_-]{1,80}", name)
             or not isinstance(ids, list)
-            or not 1 <= len(ids) <= 20
+            or not 1 <= len(ids) <= 100
         ):
             raise ValueError("Invalid selection")
         for pid in ids:
@@ -377,10 +390,13 @@ def plan(report, selection):
             ):
                 raise ValueError("Repeated, unknown or held PMID")
             seen.add(pid)
+        query = " OR ".join(pid + "[pmid]" for pid in ids)
+        if len(query) > 2048:
+            raise ValueError("PMID query exceeds 2048 characters")
         rows.append(
             {
                 "id": name,
-                "q": " OR ".join(pid + "[pmid]" for pid in ids),
+                "q": query,
                 "limit": len(ids),
             }
         )
@@ -396,6 +412,11 @@ def reconcile(cache, report, selection, receipts, preflight):
         "inputs"
     ].get("sweep-114-" + report["through"].split("-", 1)[1] + ".json"):
         raise ValueError("Changed history")
+    if (
+        not selection.keys() <= receipts.keys()
+        or preflight["current_sha256"].keys() != receipts.keys()
+    ):
+        raise ValueError("Unexpected PubMed response pages")
     for page in plan(report, selection):
         key = page["id"]
         receipt = receipts[key]
@@ -864,7 +885,14 @@ if __name__ == "__main__":
         "--combined-prefix",
         help="Reuse trial-tagged pages, then add unseen literal title and coexposure cues",
     )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        help="PMIDs per --novel-prefix page, 1-100 (default 20)",
+    )
     args = parser.parse_args()
+    if args.batch_size is not None and args.novel_prefix is None:
+        parser.error("--batch-size needs --novel-prefix")
     if args.archive_preflight and (
         not args.source_notes
         or args.receipts
@@ -947,7 +975,11 @@ if __name__ == "__main__":
     elif args.title_prefix is not None:
         result = title_queue(result, args.files, args.title_prefix)
     elif args.novel_prefix is not None:
-        result = novel_pages(result, args.novel_prefix)
+        result = novel_pages(
+            result,
+            args.novel_prefix,
+            batch_size=20 if args.batch_size is None else args.batch_size,
+        )
     elif args.selection:
         planner = capture_plan if args.capture_plan else plan
         result = planner(result, read(args.selection))

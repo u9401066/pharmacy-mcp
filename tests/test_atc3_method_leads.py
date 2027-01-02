@@ -1266,3 +1266,96 @@ def test_u43_finish_remaining_passages_without_promoting_iron_conflicts():
             M["_article"](xml.read_bytes(), "16995871", "PMC1885162").find("body")
             is None
         )
+
+
+def test_bulk_limits_apply_to_both_pagination_and_handwritten_plans():
+    rows = {
+        str(10**11 + n): {"action": "collect_pubmed", "receipts": {}}
+        for n in range(101)
+    }
+    report = {"records": rows}
+    for size in (0, 101, True):
+        with pytest.raises(ValueError, match="batch size"):
+            M["novel_pages"](report, "pages", batch_size=size)
+    pages = M["novel_pages"](report, "pages", batch_size=100)
+    assert len(pages) == 2 and len(pages["pages-1"]) < 100
+    assert all(len(row["q"]) <= 2048 for row in M["plan"](report, pages))
+    with pytest.raises(ValueError, match="2048"):
+        M["plan"](report, {"page": list(rows)[:100]})
+    with pytest.raises(ValueError, match="Repeated"):
+        M["plan"](report, pages | {"again": list(rows)[:1]})
+
+
+def test_u44_full_deferred_set_and_id_conflict():
+    read = M["read"]
+    methods = read(D / "u44-methods.json")
+    pages = M["novel_pages"](methods, "u44-bulk", batch_size=100)
+    assert len(pages) == 17 and len(M["novel_pages"](methods, "u44-bulk")) == 83
+    assert [pid for page in pages.values() for pid in page] == read(
+        D / "u42-queue.json"
+    )["deferred"]
+    receipts = read(D / "u44-receipts.json")
+    for row in M["capture_plan"](methods, pages):
+        assert receipts[row["id"]] == receipts[row["id"]] | row
+    pre = read(D / "u44-preflight.json")
+    with pytest.raises(ValueError, match="Unexpected PubMed"):
+        M["reconcile"](D, methods, pages, receipts | {"unexpected": {}}, pre)
+    record = read(D / "u44-id.json")
+    pid = record["pmid"]
+    assert not record["credit"] and not record["clinical_transfer"]
+    assert methods["records"][pid]["action"] == "verify_pmcid"
+    assert read(D / "u44id-preflight.json")["records"][pid]["holds"] == [record["hold"]]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        import hashlib
+
+        cache = Path(folder)
+        assert (
+            M["join"](
+                cache,
+                D / "sweep-114-u43b.json",
+                [cache / n for n in methods["queries"]],
+            )
+            == methods
+        )
+        checked = M["reconcile"](cache, methods, pages, receipts, pre)
+        assert len(checked["records"]) == 1644
+        assert M["trace_sources"](cache, checked, read(D / "u44-notes.json")) == read(
+            D / "u44-sources.json"
+        )
+        old = read(D / "screen-114.json")["FEBUXOSTAT"]
+        fresh = read(D / "u44id-receipts.json")
+        cli = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        assert (
+            cli["replay_intake"](cache / "hits", read(D / "u44id-intake.json"), fresh)[
+                "ready"
+            ]
+            == 1
+        )
+        assert old["id"] == record["prior"]
+        before, after = [
+            next(
+                a
+                for a in M["T"]["verified_articles"](receipt, cache)
+                if a["pmid"] == pid
+            )
+            for receipt in (old, fresh[record["current"]])
+        ]
+        assert (
+            before["title"] == after["title"]
+            and before["doi"] == after["doi"] == record["doi"]
+        )
+        assert (
+            not before.get("pmc_id")
+            and len(before.get("abstract") or "")
+            == record["prior_abstract_length"]
+            == 0
+        )
+        assert len(after["abstract"]) == record["current_abstract_length"] == 1449
+        assert (
+            hashlib.sha256(after["abstract"].encode()).hexdigest()
+            == record["abstract_sha256"]
+        )
+        pmc = record["pmcid"]
+        xml = cache / "review" / (pmc + ".xml")
+        assert after["pmc_id"] == pmc and M["sha"](xml) == record["xml_sha256"]
+        M["_article"](xml.read_bytes(), pid, pmc)

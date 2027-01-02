@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay 1,644 literature candidates in 17 pages](docs/atc3.md#u44). Check the conflicting oxytocin means in the text and Table 2 before using that study.
+
 [Check ferrous sulfate with mycophenolate mofetil](docs/atc3.md#u43b). Inspect the measured metabolite, both control days and the study population. Keep slow-release and polysaccharide iron products separate. The studies do not establish a dosing interval.
 
 [Find primary reports missed by trial tags](docs/atc3.md#u42). Reuse 58 tagged records and fetch four additional titles. Check the role of each drug in the full text. The iron example shows why a protocol and a pooled analysis can both say 90 and refer to different populations.

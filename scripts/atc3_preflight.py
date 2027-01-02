@@ -47,6 +47,53 @@ SPECIES = re.compile(
 )
 
 
+FERTILITY = re.compile(r"\bin vitro(?:</i>)? fertili[sz]ation\b", re.I)
+
+
+def experiment_context(papers, rows):
+    """Split broad experiment flags for reading without clearing any hold."""
+    groups = defaultdict(list)
+    mentions = {}
+    for pid, row in rows.items():
+        if row["action"] != "check_species" or row["holds"]:
+            continue
+        item = papers[pid]
+        abstract = item["abstract"]
+        if (
+            not abstract
+            or hashlib.sha256(abstract.encode()).hexdigest() != row["abstract_sha256"]
+        ):
+            raise ValueError("Changed experiment abstract")
+        fields = {"title": item["title"], "abstract": abstract}
+        fertility = {}
+        remaining = []
+        for key, text in fields.items():
+            matches = list(FERTILITY.finditer(text))
+            if matches:
+                fertility[key] = [list(m.span()) for m in matches]
+            other = T["EXPERIMENT"].search(FERTILITY.sub(" ", text))
+            if other:
+                remaining.append(other.group().lower())
+        if fertility:
+            mentions[pid] = fertility
+        mesh = {x.casefold() for x in item.get("mesh_terms") or []}
+        if "animals" in mesh or any(SPECIES.search(t) for t in fields.values()):
+            group = "check_species"
+        elif remaining:
+            group = "check_experimental_context"
+        elif fertility:
+            group = "check_fertility_context"
+        else:
+            group = "check_unclassified"
+        groups[group].append(pid)
+    return {
+        "credit": False,
+        "clinical_transfer": False,
+        "groups": {k: sorted(v, key=int) for k, v in sorted(groups.items())},
+        "fertility_mentions": mentions,
+    }
+
+
 def species_hints(papers, rows):
     """Point to possible animal evidence without inferring the study population."""
     found = {}
@@ -366,6 +413,7 @@ def collect(
     compare_cases=False,
     highlight_arms=False,
     highlight_species=False,
+    highlight_experiments=False,
 ):
     report, _ = collect_with_articles(
         cache,
@@ -376,6 +424,7 @@ def collect(
         compare_cases=compare_cases,
         highlight_arms=highlight_arms,
         highlight_species=highlight_species,
+        highlight_experiments=highlight_experiments,
     )
     return report
 
@@ -390,6 +439,7 @@ def collect_with_articles(
     compare_cases=False,
     highlight_arms=False,
     highlight_species=False,
+    highlight_experiments=False,
 ):
     """Keep the selected articles local for downstream screening in the same pass."""
     queue, alerts = read(prior), read(status)
@@ -493,6 +543,11 @@ def collect_with_articles(
     species = species_hints(papers, rows) if highlight_species else {}
     report = {
         "scope": "preflight_only",
+        **(
+            {"experiment_context": experiment_context(papers, rows)}
+            if highlight_experiments
+            else {}
+        ),
         **({"species_hints": species} if highlight_species else {}),
         **(
             {"title_review": interpret_title(cache, status, fresh, rows, papers)}
@@ -560,6 +615,7 @@ def replay(cache, path):
             compare_cases="case_comparisons" in report,
             highlight_arms="arm_hints" in report,
             highlight_species="species_hints" in report,
+            highlight_experiments="experiment_context" in report,
         )
         != report
     ):
@@ -644,6 +700,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Route species mentions and animal indexing to review before ranking arm hints",
     )
+    parser.add_argument(
+        "--experiment-context",
+        action="store_true",
+        help="Separate fertility mentions within broad experiment flags without overriding species checks",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
@@ -656,6 +717,7 @@ if __name__ == "__main__":
                 compare_cases=args.compare_cases,
                 highlight_arms=args.arm_hints,
                 highlight_species=args.species_hints,
+                highlight_experiments=args.experiment_context,
             ),
             indent=2,
             ensure_ascii=False,

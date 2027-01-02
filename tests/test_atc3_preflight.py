@@ -588,3 +588,48 @@ def test_u02_screen_preserves_version_conflict_and_deduplicates_hits():
     )
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["replay"](Path(folder), path) == screen
+
+
+def test_experiment_context_preserves_animal_and_laboratory_warnings():
+    import hashlib
+
+    texts = [
+        "in vitro fertilization",
+        "<i>in vitro</i> fertilisation",
+        "in vitro fertilization in mice",
+        "in vitro fertilization and in vitro assays",
+    ]
+    papers = {str(i): {"title": "", "abstract": t} for i, t in enumerate(texts)}
+    rows = {
+        k: {
+            "action": "check_species",
+            "holds": [],
+            "abstract_sha256": hashlib.sha256(a["abstract"].encode()).hexdigest(),
+        }
+        for k, a in papers.items()
+    }
+    hints = M["experiment_context"](papers, rows)
+    assert hints["groups"] == {
+        "check_fertility_context": ["0", "1"],
+        "check_species": ["2"],
+        "check_experimental_context": ["3"],
+    }
+    assert not hints["credit"] and not hints["clinical_transfer"]
+    papers["0"]["abstract"] = "another version"
+    with pytest.raises(ValueError, match="Changed experiment"):
+        M["experiment_context"](papers, rows)
+
+
+def test_u44_species_hints_never_clear_a_hold():
+    pre = read(D / "u44-preflight.json")
+    ids = pre["experiment_context"]["groups"]["check_fertility_context"]
+    assert ids == ["28993395", "29445356", "37174760", "38283030"]
+    assert all(pre["records"][p]["action"] == "check_species" for p in ids)
+    assert {p for p, r in pre["records"].items() if r["holds"]} == {
+        "23508064",
+        "28565829",
+        "32886690",
+    }
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        for tag in ("u44", "u44id"):
+            M["replay"](Path(folder), D / f"{tag}-preflight.json")
