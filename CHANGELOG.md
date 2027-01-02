@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate neomycin sugar probes by formulation and duration](docs/atc3.md#u51b) in evidence 2027.1.2.26. Preserve contradictory enrollment counts and the independent lactulose endpoint. Coverage stays at 320/459.
+
 - [Identify review articles among trial leads](docs/atc3.md#u50). Recheck 84 missing abstracts and 37 citing records. Preserve blocked text and exclude a nonhuman Tessalon study from clinical coverage.
 
 - [Add the benzonatate cough challenge](docs/atc3.md#u49b) to evidence 2027.1.2.25. One study supports three comparisons. Slots with any direct evidence rise from 343 to 344 of 459. The three-partner count stays at 320.

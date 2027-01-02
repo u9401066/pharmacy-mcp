@@ -1,0 +1,393 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u51b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u51-index": {
+      "query": "950089[pmid]",
+      "observed": "2027-01-02",
+      "limit": 1,
+      "pmids": [
+        "950089"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "u51-nef": {
+      "query": "(neomycin sulfate[tiab] OR neomycin sulphate[tiab]) AND (absorption[tiab] OR malabsorption[tiab] OR blood levels[tiab] OR plasma levels[tiab] OR bioavailability[tiab] OR excretion[tiab] OR clearance[tiab] OR challenge[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "9270342",
+        "26562819",
+        "29922978",
+        "1154798",
+        "35506342",
+        "18440073",
+        "583222",
+        "11808864",
+        "34165196",
+        "31813401",
+        "6667431",
+        "1444590",
+        "7342686",
+        "40497655",
+        "37573922",
+        "15153904",
+        "950089",
+        "2962422",
+        "34170061",
+        "7151637",
+        "37893953",
+        "5540170",
+        "3284159",
+        "40886438",
+        "6485022",
+        "6712398",
+        "6743918",
+        "577287",
+        "30259527",
+        "525647",
+        "35615252",
+        "40946518",
+        "33831828",
+        "834115",
+        "37089558",
+        "10685883",
+        "2764615",
+        "42040456",
+        "7960498",
+        "3608955",
+        "36404771",
+        "28946076",
+        "7198477",
+        "1185581",
+        "11577732",
+        "13955976",
+        "5922625",
+        "5694535",
+        "7270226"
+      ],
+      "total": 49,
+      "warnings": []
+    },
+    "u51-neo": {
+      "query": "(Lindenbaum J[au] OR Maulitz RM[au] OR Butler VP[au]) AND (neomycin[tiab] OR neomycin[mh] OR xylose[tiab] OR D-xylose[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "7386507",
+        "4581042",
+        "950089",
+        "14314449"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "u51-xy": {
+      "query": "(neomycin[tiab] OR neomycin sulfate[tiab] OR neomycin sulphate[tiab] OR fradiomycin[tiab]) AND (xylose[tiab] OR d-xylose[tiab] OR xylosuria[tiab] OR D-xylosyl[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "26695155",
+        "23236851",
+        "950089",
+        "6103963",
+        "922555",
+        "2756616",
+        "3613997",
+        "11491356",
+        "12906045",
+        "15545483",
+        "15545448",
+        "3132737",
+        "14189005",
+        "7809530",
+        "6027099",
+        "5922625"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "u51-xym": {
+      "query": "neomycin[mh] AND (xylose[mh] OR xylose[tiab]) AND humans[mh]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "4593420",
+        "4566469",
+        "950089",
+        "4564852",
+        "5413018",
+        "14189005",
+        "4921335",
+        "6021791",
+        "4803222",
+        "5821080",
+        "7809530",
+        "5821514",
+        "5416781"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "u51-probe": {
+      "query": "neomycin[tiab] AND (mannitol[tiab] OR lactulose[tiab] OR rhamnose[tiab] OR 3-O-methylglucose[tiab] OR sorbitol[tiab] OR methylglucose[tiab] OR vitamin B12[tiab] OR folate[tiab]) AND (absorption[tiab] OR excretion[tiab] OR permeability[tiab] OR bioavailability[tiab]) AND humans[mh]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "10646019",
+        "20518580",
+        "20412036",
+        "18487349",
+        "9789728",
+        "3611949",
+        "12591062",
+        "680594",
+        "7809530",
+        "3911750",
+        "7054022",
+        "2128929",
+        "7424070",
+        "3717115"
+      ],
+      "total": 14,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "950089": {
+      "pmid": "950089",
+      "title": "Inhibition of digoxin absorption by neomycin.",
+      "year": "1976",
+      "doi": null,
+      "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a"
+    },
+    "7809530": {
+      "pmid": "7809530",
+      "title": "[Effects of neomycin on intestinal digestion, absorption and fermentation of carbohydrates in patients with liver cirrhosis: evidence for an alternative therapeutic mechanism in hepatic encephalopathy].",
+      "year": "1994",
+      "doi": null,
+      "abstract_sha256": "002f6c439012de2c8a962ec26431edaeae66e3fb8a06197358b7c27902c04d20"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "摘要沒有單列 D-xylose 組的製劑與比較條件。",
+        "next_step": "查原文方法與各組表格，核實探針組鹽型、分母、對照與測定窗。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "neomycin (sulfate)",
+        "d-xylose"
+      ],
+      "searches": [
+        "u51-index",
+        "u51-nef",
+        "u51-neo",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "findings": [
+        {
+          "pmid": "950089",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "extent of D-xylose absorption following single neomycin doses",
+          "direction": "reported",
+          "observation": "單次 neomycin 下作者未見 D-xylose 吸收程度受干擾。文中離體透析膜與膽汁實驗是針對 digoxin。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。",
+        "next_step": "取西文全文核實每組人數、製劑、療程劑量及各項變異量。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "7809530": "肝硬化 Child B 或 C，組內隨機分 neomycin 與安慰劑，治療十天前後比較。未指明鹽型。"
+        },
+        "variables": [
+          "人數",
+          "劑量",
+          "鹽型",
+          "離散度"
+        ],
+        "uncertainty": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。"
+      },
+      "pair": [
+        "neomycin",
+        "d-xylose"
+      ],
+      "searches": [
+        "u51-probe",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "findings": [
+        {
+          "pmid": "7809530",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "D-xylose plasma level at 30 minutes and five-hour urinary recovery after ten days",
+          "direction": "decreased",
+          "observation": "30 分鐘血漿 D-xylose 由 19 ± 3 降至 9 ± 2 mg/dL，五小時尿排出量由 4.9 降至 2.6 g，摘要報 P＜0.05。尿量測值的基線離散度寫作 0, 8，未校正。安慰劑前後未見顯著變化。氫氣呼氣試驗另見 d-xylose 發酵未降低。",
+          "pathways": [],
+          "measurements": {
+            "sample_min": 30.0,
+            "plasma_before_mg_dl": 19.0,
+            "plasma_after_mg_dl": 9.0,
+            "urine_window_h": 5.0,
+            "urinary_before_g": 4.9,
+            "urinary_after_g": 2.6,
+            "treatment_days": 10.0,
+            "p_upper_exclusive": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。",
+        "next_step": "取西文全文核實每組人數、製劑、療程劑量及各項變異量。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "7809530": "肝硬化 Child B 或 C，組內隨機分 neomycin 與安慰劑，治療十天前後比較。未指明鹽型。"
+        },
+        "variables": [
+          "人數",
+          "劑量",
+          "鹽型",
+          "離散度"
+        ],
+        "uncertainty": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。"
+      },
+      "pair": [
+        "neomycin",
+        "lactose"
+      ],
+      "searches": [
+        "u51-probe",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "findings": [
+        {
+          "pmid": "7809530",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "plasma glucose rise after lactose ingestion",
+          "direction": "decreased",
+          "observation": "乳糖負荷後血糖上升幅度自 38.8 降至 22 mg/dL，P＜0.05。基線的 ± 後缺數字。未直接量測乳糖血中濃度。氫氣呼氣試驗另見 lactose 發酵未降低。",
+          "pathways": [],
+          "measurements": {
+            "glucose_rise_before_mg_dl": 38.8,
+            "glucose_rise_after_mg_dl": 22.0,
+            "treatment_days": 10.0,
+            "p_upper_exclusive": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。",
+        "next_step": "查原文分母與試驗劑量。勿以發酵結果替換 PMID 7054022 的尿素代謝。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "neomycin",
+        "lactulose"
+      ],
+      "searches": [
+        "u51-probe",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "findings": [
+        {
+          "pmid": "7809530",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "hydrogen breath test for lactulose fermentation after ten days",
+          "direction": "reported",
+          "observation": "以氫氣呼氣試驗評估，lactulose 發酵未見降低。未報效量，不代表無變化。",
+          "pathways": [],
+          "measurements": {
+            "treatment_days": 10.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "neomycin (sulfate)",
+        "d-xylose"
+      ],
+      "pmid": "950089",
+      "endpoint": "extent of D-xylose absorption following single neomycin doses",
+      "locator": "abstract",
+      "source_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+      "index_drug": "d-xylose",
+      "measured_entity": "parent",
+      "population": "人體吸收研究。文首說明硫酸新黴素與 digoxin 的健康志願者交叉試驗，未單列 D-xylose 組受試者或對照設計。",
+      "limits": "D-xylose 是吸收試驗探針。該段未重列鹽型、劑量、取樣窗、效量或統計量。不可移植 digoxin 試驗條件，亦不代表等效或無風險。"
+    },
+    {
+      "pair": [
+        "neomycin",
+        "d-xylose"
+      ],
+      "pmid": "7809530",
+      "endpoint": "D-xylose plasma level at 30 minutes and five-hour urinary recovery after ten days",
+      "locator": "abstract",
+      "source_sha256": "002f6c439012de2c8a962ec26431edaeae66e3fb8a06197358b7c27902c04d20",
+      "index_drug": "d-xylose",
+      "measured_entity": "parent",
+      "population": "肝硬化 Child B 或 C，組內隨機分 neomycin 與安慰劑，治療十天前後比較。未指明鹽型。",
+      "limits": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。"
+    },
+    {
+      "pair": [
+        "neomycin",
+        "lactose"
+      ],
+      "pmid": "7809530",
+      "endpoint": "plasma glucose rise after lactose ingestion",
+      "locator": "abstract",
+      "source_sha256": "002f6c439012de2c8a962ec26431edaeae66e3fb8a06197358b7c27902c04d20",
+      "index_drug": "lactose",
+      "measured_entity": "physiologic_response",
+      "population": "肝硬化 Child B 或 C，組內隨機分 neomycin 與安慰劑，治療十天前後比較。未指明鹽型。",
+      "limits": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。"
+    },
+    {
+      "pair": [
+        "neomycin",
+        "lactulose"
+      ],
+      "pmid": "7809530",
+      "endpoint": "hydrogen breath test for lactulose fermentation after ten days",
+      "locator": "abstract",
+      "source_sha256": "002f6c439012de2c8a962ec26431edaeae66e3fb8a06197358b7c27902c04d20",
+      "index_drug": "lactulose",
+      "measured_entity": "physiologic_response",
+      "population": "肝硬化 Child B 或 C，組內隨機分 neomycin 與安慰劑，治療十天前後比較。未指明鹽型。",
+      "limits": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。"
+    }
+  ]
+}

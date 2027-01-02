@@ -5803,3 +5803,17 @@ python scripts/atc3_citation_context.py .cache/atc3/review/PMC9147304.xml 356287
 - 4009445 查得的引用 2052532 是錠劑溶離題名，不能補出原試驗六種製劑的對照。5067652 在本批沒有查到引用，仍待追原表。
 
 12 個查找起點共回傳 44 個不重複的引用文章，扣除 7 篇已收件，[另取 37 篇](architecture/atc3/u50-receipts.json)。在 `scripts/atc3_preflight.py` 加 `--review-hints` 可重播[閱讀提示](architecture/atc3/u50-preflight.json)。23 篇帶有綜述、系統性綜述或統合分析標籤，另有 23146824 的題名以 Review 開頭。4 篇對照提示全都需要先回查原始文獻。即使沒有提示仍須核對，33430841 是另一種止咳糖漿的安慰劑試驗。原有隔離與分類不變。
+
+## u51b
+
+以 `await PharmacyHarness().query("d-xylose", intent="interaction", context={"partner":"neomycin (sulfate)"})` 查單次試驗，改用 `neomycin` 查十天試驗。正反向均為 partial。[MedlinePlus](https://medlineplus.gov/lab-tests/xylose-testing/) 說明 D-xylose 作為吸收試驗探針的用法，不能代替原試驗方法。
+
+| 原始研究 | 可查結果 | 停止條件 |
+| --- | --- | --- |
+| [950089](https://pubmed.ncbi.nlm.nih.gov/950089/) | 單次 neomycin 未見干擾 D-xylose 吸收程度。離體研究測的是 digoxin | 文首描述硫酸鹽，探針組未重列製劑、對照、分母或效量。保留機制線索，不能挪用 digoxin 的 1、3 g |
+| [7809530](https://pubmed.ncbi.nlm.nih.gov/7809530/) | 肝硬化病人十天治療前後，30 分鐘血漿 D-xylose 從 19 降至 9 mg/dL，五小時尿排出量從 4.9 降至 2.6 g。乳糖負荷後血糖增幅從 38.8 降至 22 mg/dL。三者報 P＜0.05 | 鹽型未列，38 人與三組各 8 加 4 人不符。劑量、尿排出量與血糖的離散度文字有缺漏。待查原表，不估組間差 |
+| 同篇呼氣試驗 | D-xylose、lactose、lactulose 發酵未見降低 | 發酵不同於吸收。lactulose 的 [7054022](https://pubmed.ncbi.nlm.nih.gov/7054022/) 研究測尿素代謝，兩終點分列 |
+
+[七頁](architecture/atc3/u51-receipts.json) 共 94 個 PMID，[預檢](architecture/atc3/u51-preflight.json) 找到 40 個重複。u50 與 u51 [併入歷史](architecture/atc3/sweep-114-u51b.json) 後累計 4,007 次檢索，73,472 筆、45,047 個 PMID，229 個版本差異。[新增一條候選](architecture/atc3/reading-changes-u51b.json) 的 [3275861](https://pubmed.ncbi.nlm.nih.gov/3275861/) 用乳糖作安慰劑，不能當成 THYROID 合用。
+
+[圖譜差異](architecture/audits/ddi-20270102-u51b.json) 新增三組並補一組，合計 1,478 對、[1,424 篇有收件](architecture/atc3/u51b-status.json)。[109 組訊號與 11 項終點](architecture/audits/ddi-20270102-actions-u51b.json) 待查。[固定分母](architecture/atc3/progress-114-u51b.json) 仍有 320/459 席至少三位，204 席同時符合產品欄位。J01G-3 僅計 digoxin、spironolactone。

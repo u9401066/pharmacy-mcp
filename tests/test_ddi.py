@@ -930,12 +930,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u49b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u51b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1475 and result["counts"] == {
-        "endpoint": 9,
-        "signal": 107,
+    assert result["pairs"] == 1478 and result["counts"] == {
+        "endpoint": 11,
+        "signal": 109,
     }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
@@ -943,7 +943,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 107,
+        "search_history": 111,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -7874,3 +7874,55 @@ async def test_u49_three_comparisons_share_one_partially_crossed_cough_challenge
     assert product["ingredients"] == ["BENZONATATE"] and product["form"] == "軟膠囊劑"
     assert len(product["inserts"][0].split(";")) == 3
     assert not lookup("benzonatate", partner="dextromethorphan")["claims"]
+
+
+@pytest.mark.asyncio
+async def test_u51_sugar_probes_preserve_salt_duration_and_disputed_denominators():
+    harness = PharmacyHarness()
+    for drug, probe, pid, warning in (
+        ("neomycin (sulfate)", "d-xylose", "950089", "不能借用 digoxin"),
+        ("neomycin", "d-xylose", "7809530", "總數 38"),
+        ("neomycin", "lactose", "7809530", "總數 38"),
+        ("neomycin", "lactulose", "7809530", "總數 38"),
+    ):
+        for q, p in ((drug, probe), (probe, drug)):
+            response = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            assert response.status == "partial"
+            assert any(warning in w for w in response.warnings)
+            data = response.data["provider_results"]["ddi-evidence"]
+            assert set(data["research"]) == (
+                {pid, "7054022"} if probe == "lactulose" else {pid}
+            )
+            (claim,) = data["claims"]
+            (study,) = [s for s in claim["studies"] if s["pmid"] == pid]
+            assert study["study_condition"]["clinical_transfer"] is False
+            m = study["measurements"]
+            if pid == "950089":
+                assert not m and study["design"] == "human_mechanistic"
+            elif probe == "d-xylose":
+                assert [
+                    m[k]
+                    for k in (
+                        "plasma_before_mg_dl",
+                        "plasma_after_mg_dl",
+                        "urinary_before_g",
+                        "urinary_after_g",
+                    )
+                ] == [19, 9, 4.9, 2.6]
+            elif probe == "lactose":
+                assert m["glucose_rise_before_mg_dl"] == 38.8
+            else:
+                assert (
+                    m == {"treatment_days": 10}
+                    and study["relation"] == "different_endpoint"
+                )
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    before, after = [
+        json.loads((d / f"progress-114-{tag}.json").read_bytes())
+        for tag in ("u49b", "u51b")
+    ]
+    assert after["counts"] == before["counts"]
+    assert after["seats"]["J01G-3"]["after"] == 2
+    assert not lookup("neomycin (sulfate)", partner="lactulose")["claims"]

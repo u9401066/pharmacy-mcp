@@ -1,0 +1,27 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "fce25b8c1fcf95e08f819d42e6c63ecda87366406761071fdff2bd8963259e50",
+  "from": "20270102-u49b",
+  "through": "20270102-u51b",
+  "patch_sha256": "623b3bd5967c82273187b067c707efe33a6134038f621767c30aec179b3d76fe",
+  "sources_added": [
+    "u50-receipts.json",
+    "u51-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 1,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1762
+  },
+  "changes": [
+    {
+      "pmid": "3275861",
+      "name": "THYROID",
+      "partner": "lactose",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

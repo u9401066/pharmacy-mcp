@@ -1,0 +1,116 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u51-index": "6bbc9e80c6edf185cbe7e7bb6159a8f3d786e52d59afc1b0067f92dd3682b5ef",
+    "u51-xy": "42303e66da1bdd2e1c70a5f2a55b5dc119ae38ca25520991b1b6036cb57e19b2",
+    "u51-xym": "bcab72bc6ae54fdfe5fa8b8f3b699a218923cca06b85130353845e1277e0f74c",
+    "u51-xytest": "5eb49f98f335ce3dcb5c41165b16ee7617d0d7df26e570731ababef9a7545fca",
+    "u51-neo": "cdbc4599c5a3688ac861e363a94b5330fcbab556991e636ab51db2df81ff2cbc",
+    "u51-nef": "b4cb4c61852351c8d1b93572959546ab87fdfa25af406b4bde84610820b5f779",
+    "u51-probe": "6b9d85f278e01e69ded3c50fd7b30876e11fe3671c90574c09fa5c7aaa412267"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u49b",
+    "snapshot": "f0017f67daaab0ea81feb42f72463726dfe9789ce50adcf62c688fa20bc27e9b",
+    "matches": {
+      "950089": {
+        "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "absorption and cumulative urinary digoxin",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u51-index": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          },
+          "u51-xy": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          },
+          "u51-xym": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          },
+          "u51-neo": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          },
+          "u51-nef": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "525647": {
+        "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+        "arms": [
+          {
+            "pair": [
+              "neomycin (sulfate)",
+              "spironolactone"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u51-nef": {
+            "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7054022": {
+        "abstract_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8",
+        "arms": [
+          {
+            "pair": [
+              "lactulose",
+              "neomycin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urea production and degradation during controlled nitrogen intake",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u51-probe": {
+            "abstract_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}
