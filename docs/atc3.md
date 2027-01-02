@@ -5369,3 +5369,20 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py lookup N0167961
 | [24851237](https://pubmed.ncbi.nlm.nih.gov/24851237/) | 有共同熱刺激。麩胺酸是內源性量測，不可另計。 |
 
 M03A-1 由零至兩位。七篇辣椒素研究共一個未解藥對，均不計。至少一位夥伴 343/459，三位 320/459。依[逐席缺口](architecture/atc3/triage-114-u24b.json)，到 414 至少還需 12 + 11 × 2 + 71 × 3 = 247 筆，另有 45 席未涵蓋的餘裕。這個下限沒有預設每席都存在足夠證據。
+
+## u25
+
+如何讓多個缺口共用一次判讀？`atc3_challenges.py` 先以舊收件的條件重播預檢，保留當時物種及分臂提示，另存新缺口清單的版本與雜湊。預檢不同、摘要改變即停止。名稱比對忽略大小寫並限制字元邊界，不自動擴充同義字、鹽型或製劑。摘要須同時有受試者、對照、刺激及反應詞。未要求這些詞在同一句，故仍須逐案核實。只輸出 PMID、摘要雜湊及 Unicode 字元位置，左含右不含。
+
+- [指定七個名稱](architecture/atc3/u25-probes.json)回查 56 篇，22 筆名稱與 PMID 的對應合併成 19 篇。例見 [24851237](https://pubmed.ncbi.nlm.nih.gov/24851237/)，同時列於 capsaicin、glutamate，後者是量測值。
+- [改用現有 137 個缺口名稱](architecture/atc3/u25-gaps.json)重讀 t59 的 627 筆，40 篇無摘要，477 篇未通過文字篩選，19 個名稱提及 110 篇。與先前 113 篇名單重疊 39 篇，舊清單另有 74 篇保留。未量測工時、token 節省或召回率。
+- [差異與判讀](architecture/atc3/u25-limits.json)列出新清單獨有的 71 篇，本輪 9 篇已核、62 篇待核。舊批次曾讀過的藥對與摘要仍可重用。例見 [6425892](https://pubmed.ncbi.nlm.nih.gov/6425892/)，兩個實驗分開用藥。[14678375](https://pubmed.ncbi.nlm.nih.gov/14678375/) 的合用組與雙安慰劑組各自報告組內 P 值，不可當成組間檢定。未新增計分夥伴。
+
+在 repo 根目錄以封存的 PubMed Search MCP 原始收件離線重播，兩個模式分開執行。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+.venv/bin/python scripts/atc3_challenges.py "$c" "$d/sweep-114-u23b.json" "$d/u23b-status.json" "$d/u24-receipts.json" "$d/u24-preflight.json" --probes histamine acetylcholine capsaicin glutamate pilocarpine methacholine nicotine
+.venv/bin/python scripts/atc3_challenges.py "$c" "$d/sweep-114-t55b.json" "$d/t55b-status.json" "$d/t59-receipts.json" "$d/t59-preflight.json" --gaps "$d/triage-114-u24b.json"
+```

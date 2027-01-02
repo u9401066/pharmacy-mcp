@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[用新缺口回查舊摘要](docs/atc3.md#u25)。以 `--gaps` 讀取凍結清單或以 `--probes` 指定名稱，同一 PMID 只讀一次。先核對對照、量測值及鹽型。
+
 [查人體激發試驗](docs/atc3.md#u24b)。以 `botulinum toxin type a` 配 `acetylcholine` 可分辨汗率與血流反應。改查 `capsaicin` 則有七篇待釐清。
 
 [核對舊核黃素錠](docs/atc3.md#u23b)。用 `lookup N016796100` 查看註銷警示與三位研究夥伴。此映射不涵蓋核黃素磷酸鈉。

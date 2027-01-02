@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Group named terms by PMID](docs/atc3.md#u25) in archived challenge studies. Retain the original queues and species flags. Replaying 627 abstracts and records without abstracts surfaced 71 additional leads, nine checked and 62 pending.
+
 - [Keep discordant pain studies visible](docs/atc3.md#u24b). Evidence 2027.1.2.14 adds nine reports for M03A-1. Only histamine and acetylcholine count toward the research target.
 
 - [Resolve an archived riboflavin name](docs/atc3.md#u23b) against the scanned permit and WHO ATC. Evidence 2027.1.2.13 retains the iron tracer separately and flags an undefined trial arm. Coverage reaches 320 of 459 slots.

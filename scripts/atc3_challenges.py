@@ -86,7 +86,48 @@ def mixed_trial(item):
     return None
 
 
-def select(articles, gate, *, mixed=False):
+COMPARISON = re.compile(
+    r"\b(?:control(?:led|s)?|placebo|versus|compared|comparison|saline|untreated|contralateral|vs)\b",
+    re.I,
+)
+CHALLENGE = re.compile(
+    r"\b(?:induc\w*|evoked|applications?|administer\w*|prick tests?|exogenous|provok\w*|applied|received|stimulat\w*)\b",
+    re.I,
+)
+
+
+def probe_patterns(names):
+    patterns = {}
+    for value in names:
+        key = value.strip().lower()
+        if not key or not any(c.isalnum() for c in key) or key in patterns:
+            raise ValueError("Expected distinct literal probe names")
+        patterns[key] = re.compile(r"(?<!\w)" + re.escape(key) + r"(?!\w)", re.I)
+    return patterns
+
+
+def probe_spans(item, patterns):
+    """Return one reading task per abstract. No assertion of drug role or exposure."""
+    text = item["abstract"]
+    if G["T"]["EXCLUDE"].search(str(item.get("publication_types"))):
+        return None
+
+    def offsets(pat):
+        return [list(m.span()) for m in pat.finditer(text)]
+
+    names = {k: spans for k, pat in patterns.items() if (spans := offsets(pat))}
+    if not names:
+        return None
+    cues = {
+        "human": offsets(HUMAN),
+        "comparison": offsets(COMPARISON),
+        "challenge": sorted(offsets(ADMIN) + offsets(CHALLENGE)),
+        "effect": offsets(EFFECT),
+    }
+    return {"mentions": names, **cues} if all(cues.values()) else None
+
+
+def select(articles, gate, *, mixed=False, probes=()):
     if (
         gate["scope"] != "preflight_only"
         or gate["credit"] is not False
@@ -94,6 +135,10 @@ def select(articles, gate, *, mixed=False):
         or articles.keys() != gate["records"].keys()
     ):
         raise ValueError("Expected matching preflight cohort")
+    if mixed and probes:
+        raise ValueError("Choose one reading mode")
+    patterns = probe_patterns(probes)
+    by_term = {k: [] for k in patterns}
     counts = Counter()
     records = {}
     for pid, row in sorted(gate["records"].items()):
@@ -109,7 +154,18 @@ def select(articles, gate, *, mixed=False):
             != row["abstract_sha256"]
         ):
             raise ValueError("Changed abstract")
-        spans = mixed_trial(item) if mixed else locate(item)
+        if patterns:
+            spans = probe_spans(item, patterns)
+            if spans:
+                for term in spans["mentions"]:
+                    by_term[term].append(pid)
+                spans["check_species"] = pid in gate.get("species_hints", {}) or bool(
+                    G["T"]["EXPERIMENT"].search(
+                        (item.get("title") or "") + " " + item["abstract"]
+                    )
+                )
+        else:
+            spans = mixed_trial(item) if mixed else locate(item)
         if not spans:
             counts["outside_filter"] += 1
             continue
@@ -121,7 +177,10 @@ def select(articles, gate, *, mixed=False):
             **spans,
         }
     return {
-        "scope": "verify_human_arm_only" if mixed else "challenge_reading_only",
+        "scope": "literal_probe_reading_only"
+        if patterns
+        else ("verify_human_arm_only" if mixed else "challenge_reading_only"),
+        **({"by_term": by_term} if patterns else {}),
         "credit": False,
         "clinical_transfer": False,
         "through": gate["through"],
@@ -130,19 +189,58 @@ def select(articles, gate, *, mixed=False):
     }
 
 
-def report(cache, prior, status, receipts, preflight, *, mixed=False):
+def report(
+    cache, prior, status, receipts, preflight, *, mixed=False, probes=(), gaps=None
+):
     gate = read(preflight)
-    checked, articles = G["collect_with_articles"](cache, prior, status, receipts)
+    checked, articles = G["collect_with_articles"](
+        cache,
+        prior,
+        status,
+        receipts,
+        case_trials="case_trial_hints" in gate,
+        compare_cases="case_comparisons" in gate,
+        highlight_species="species_hints" in gate,
+        highlight_arms="arm_hints" in gate,
+    )
     if checked != gate:
         raise ValueError("Changed preflight")
-    return {"preflight_sha256": sha(preflight), **select(articles, gate, mixed=mixed)}
+    inputs = {"preflight_sha256": sha(preflight)}
+    if gaps is not None:
+        queue = read(gaps)
+        records = queue["records"]
+        if (
+            probes
+            or mixed
+            or queue["scope"] != "reading_leads_only"
+            or not records
+            or len(records) != queue["names"]
+            or sum(len(row["seats"]) for row in records.values()) != queue["seats"]
+            or any(row["needed"] not in (1, 2, 3) for row in records.values())
+        ):
+            raise ValueError("Expected one nonempty triage list")
+        probes = sorted(records)
+        inputs.update(gaps_sha256=sha(gaps), gaps_through=queue["through"])
+    return {**inputs, **select(articles, gate, mixed=mixed, probes=probes)}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("cache", "prior", "status", "receipts", "preflight"):
         parser.add_argument(name, type=Path)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--gaps",
+        type=Path,
+        help="Use literal names in a separate frozen triage list to revisit a prior cohort",
+    )
+    mode.add_argument(
+        "--probes",
+        nargs="+",
+        default=(),
+        help="Literal terms for one shared reading queue, never partner assignments",
+    )
+    mode.add_argument(
         "--mixed",
         action="store_true",
         help="Keep laboratory flags, locate clinical trial arms for human review",

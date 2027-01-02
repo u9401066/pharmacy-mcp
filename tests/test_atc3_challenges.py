@@ -234,3 +234,104 @@ def test_archived_mixed_trials_verify_pages_without_second_pool(monkeypatch):
             )
             == leads
         )
+
+
+def test_literal_probe_mentions_do_not_assert_exposure_or_override_holds():
+    abstract = "Six subjects received β-X (A+) vs placebo. Histamine levels decreased. Antihistamine use was recorded."
+    digest = hashlib.sha256(abstract.encode()).hexdigest()
+    row = {
+        "abstract_sha256": digest,
+        "current": ["one", "two"],
+        "holds": [],
+        "action": "read_other",
+    }
+    gate = {
+        "scope": "preflight_only",
+        "through": "sample",
+        "credit": False,
+        "clinical_transfer": False,
+        "records": {"1": row, "2": {**row, "holds": ["notice"]}, "3": row},
+    }
+    articles = {
+        "1": {"abstract": abstract},
+        "2": {"abstract": abstract},
+        "3": {"abstract": abstract, "publication_types": ["Review"]},
+    }
+    result = M["select"](articles, gate, probes=["β-X (A+)", "histamine", "insulin"])
+    assert result["counts"] == {"read": 1, "held": 1, "outside_filter": 1}
+    assert not result["credit"] and not result["clinical_transfer"]
+    assert result["by_term"] == {"β-x (a+)": ["1"], "histamine": ["1"], "insulin": []}
+    matches = result["records"]["1"]["mentions"]
+    assert [abstract[i:j] for spans in matches.values() for i, j in spans] == [
+        "β-X (A+)",
+        "Histamine",
+    ]
+    for names in ([" "], [".*"], ["Histamine", " histamine "]):
+        with pytest.raises(ValueError, match="distinct"):
+            M["select"](articles, gate, probes=names)
+    with pytest.raises(ValueError, match="one reading mode"):
+        M["select"](articles, gate, mixed=True, probes=["histamine"])
+
+
+def test_u25_probe_and_gap_lists_replay_independently_of_evidence():
+    probes = read(D / "u25-probes.json")
+    archive = read(D / "u25-gaps.json")
+    triage = D / "triage-114-u24b.json"
+    assert archive["gaps_sha256"] == M["sha"](triage)
+    assert archive["gaps_through"] == read(triage)["through"] != archive["through"]
+    assert set(archive["by_term"]) == {name.lower() for name in read(triage)["records"]}
+    assert (
+        len(set(archive["records"]) - read(D / "t59-challenges.json")["records"].keys())
+        == 71
+    )
+    for output, n, names in [(probes, 19, 22), (archive, 110, 112)]:
+        assert not output["credit"] and not output["clinical_transfer"]
+        assert len(output["records"]) == n
+        assert sum(len(v) for v in output["by_term"].values()) == names
+        assert {pid for ids in output["by_term"].values() for pid in ids} == output[
+            "records"
+        ].keys()
+    assert probes["records"]["17481662"]["check_species"]
+    assert "24851237" in probes["by_term"]["glutamate"]
+    assert probes["by_term"]["histamine"] == ["19624547"]
+    assert (
+        probes["by_term"]["capsaicin"]
+        == read(D / "progress-114-u24b.json")["evidence"]["BOTULINUM TOXIN TYPE A"][
+            "held"
+        ]["capsaicin"]
+    )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        for output, old, batch, kw in [
+            (probes, "u23b", "u24", {"probes": list(probes["by_term"])}),
+            (archive, "t55b", "t59", {"gaps": triage}),
+        ]:
+            assert (
+                M["report"](
+                    Path(folder),
+                    D / f"sweep-114-{old}.json",
+                    D / f"{old}-status.json",
+                    D / f"{batch}-receipts.json",
+                    D / f"{batch}-preflight.json",
+                    **kw,
+                )
+                == output
+            )
+
+
+def test_u25_notes_partition_the_difference_without_replacing_old_leads():
+    notes = read(D / "u25-limits.json")
+    assert not notes["credit"] and not notes["clinical_transfer"]
+    assert all(M["sha"](D / p) == digest for p, digest in notes["inputs"].items())
+    old = read(D / "t59-challenges.json")["records"]
+    queue = read(D / "u25-gaps.json")["records"]
+    assert notes["intersection"] == sorted(old.keys() & queue.keys())
+    assert notes["previous_only"] == sorted(old.keys() - queue.keys())
+    assert len(notes["reviewed"]) == 9
+    assert len(notes["unreviewed"]) == 62
+    assert notes["unreviewed"] == sorted(
+        queue.keys() - old.keys() - notes["reviewed"].keys()
+    )
+    for pid, item in notes["reviewed"].items():
+        assert pid not in old and item["next_step"] and item["reason"]
+        assert item["terms"] == sorted(queue[pid]["mentions"])
+        assert item["abstract_sha256"] == queue[pid]["abstract_sha256"]

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Revisit archived abstracts](docs/atc3.md#u25). Use `--gaps` for a frozen list or `--probes` for literal terms. Each PMID gets one reading task. Mentions may identify a control, a measurement or a different salt.
+
 [Compare human challenge outcomes](docs/atc3.md#u24b). Look up `botulinum toxin type a` with `acetylcholine` to separate sweat rate from blood flow. Seven capsaicin reports remain disputed.
 
 [Trace a historical vitamin B2 tablet](docs/atc3.md#u23b). Use `lookup N016796100` to see the permit warning and three research partners. This match excludes riboflavin phosphate sodium.
