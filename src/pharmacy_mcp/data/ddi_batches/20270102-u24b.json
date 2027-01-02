@@ -1,0 +1,274 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u24b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u24-itch": {
+      "query": "(botulinum[tiab] OR BoNT-A[tiab] OR onabotulinumtoxinA[tiab]) AND (histamine[tiab] OR capsaicin[tiab] OR bradykinin[tiab] OR serotonin[tiab] OR glutamate[tiab] OR cinnamaldehyde[tiab] OR menthol[tiab] OR mustard oil[tiab]) AND (volunteers[tiab] OR forearm[tiab] OR human skin[tiab] OR sweating[tiab] OR human subjects[tiab] OR human experimental[tiab] OR healthy subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "14557564",
+        "17481662",
+        "17194546",
+        "19624547",
+        "24851237",
+        "19004549",
+        "28440002",
+        "16677761",
+        "37584094"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "14557564": {
+      "pmid": "14557564",
+      "title": "A randomized, double-blind, placebo controlled study on analgesic effects of botulinum toxin A.",
+      "year": "2003",
+      "doi": "10.1212/01.wnl.0000086374.92906.6a",
+      "abstract_sha256": "74b32b3c748c7d182f9aa6e3cf530fa75ccf4bc3ae231b5869fde18eb407738e"
+    },
+    "17481662": {
+      "pmid": "17481662",
+      "title": "Botulinum toxin A does not alter capsaicin-induced pain perception in human skin.",
+      "year": "2007",
+      "doi": "10.1016/j.jns.2007.03.023",
+      "abstract_sha256": "10f0251d2646ddcc9c6db8d4539e9052fe79ace1ac6e5b969ad53b8f870da21f"
+    },
+    "16677761": {
+      "pmid": "16677761",
+      "title": "The effects of Botulinum Toxin type A on capsaicin-evoked pain, flare, and secondary hyperalgesia in an experimental human model of trigeminal sensitization.",
+      "year": "2006",
+      "doi": "10.1016/j.pain.2006.04.014",
+      "abstract_sha256": "545a9e62f4147d62392d6f1c5801a2da6cca01a825763ab0b5d5499d71dcb067"
+    },
+    "19004549": {
+      "pmid": "19004549",
+      "title": "Subcutaneous Botulinum toxin type A reduces capsaicin-induced trigeminal pain and vasomotor reactions in human skin.",
+      "year": "2009",
+      "doi": "10.1016/j.pain.2008.10.005",
+      "abstract_sha256": "8da5d4c2f993f6034bb2d5a2bba7e6381273838e6a75ee7f92180b6651a22465"
+    },
+    "24851237": {
+      "pmid": "24851237",
+      "title": "Blockade of glutamate release by botulinum neurotoxin type A in humans: a dermal microdialysis study.",
+      "year": "2014",
+      "doi": "10.1155/2014/410415",
+      "abstract_sha256": "b7b7662e236ff38dd904d2ab1ce80f0231500ba3464b24e91b7bae5aa799519b",
+      "pmcid": "PMC4158957"
+    },
+    "28440002": {
+      "pmid": "28440002",
+      "title": "Differential effect of Incobotulinumtoxin A on pain, neurogenic flare and hyperalgesia in human surrogate models of neurogenic pain.",
+      "year": "2017",
+      "doi": "10.1002/ejp.1031",
+      "abstract_sha256": "80a9fd0a3e7a06a9e4fe6a7fa985d90a15a48c43fd9310955015b15dca758845"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "不同刺激模型結果不一致，另有閾值方向矛盾。",
+        "next_step": "取得分組原表、量表定義與受試者重疊情形，分開核對疼痛、熱痛閾值及紅暈，不合併推論。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "14557564": "前臂紅暈面積未見差異。",
+          "17481662": "皮膚異痛試驗未見疼痛感知差異。",
+          "16677761": "前額疼痛強度面積、紅暈面積下降。",
+          "19004549": "前額疼痛下降。熱痛閾值方向在同一摘要內不一致。",
+          "24851237": "合併熱刺激的疼痛下降，無法分離辣椒素。",
+          "28440002": "大腿疼痛、紅暈與痛覺過敏未見改變。"
+        },
+        "variables": [
+          "刺激部位",
+          "製劑與途徑",
+          "共同熱刺激",
+          "測量時間",
+          "疼痛與紅暈終點"
+        ],
+        "uncertainty": "疼痛與紅暈有下降及未見差異的研究，條件不同。19004549 的熱痛閾值方向另有摘要內矛盾。"
+      },
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "searches": [
+        "u24-itch"
+      ],
+      "findings": [
+        {
+          "pmid": "14557564",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "forearm perception and axon reflex flare after capsaicin challenge",
+          "direction": "no_significant_change",
+          "observation": "作者報告感覺指標無顯著差異，辣椒素誘發的紅暈面積也未見差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0
+          }
+        },
+        {
+          "pmid": "17481662",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "perception during cutaneous allodynia assessment with capsaicin ointment",
+          "direction": "no_significant_change",
+          "observation": "研究未見各類疼痛感知差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 50.0
+          }
+        },
+        {
+          "pmid": "16677761",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "pain intensity area and flare during forehead capsaicin challenge",
+          "direction": "decreased",
+          "observation": "疼痛強度面積 9.16±0.83 對 15.41±0.83 cm×s（P=0.011），紅暈面積 29.81±0.69 對 39.71±0.69 cm²（P<0.001）。",
+          "pathways": [],
+          "measurements": {
+            "n": 32.0,
+            "pain_cm_s": 9.16,
+            "control_pain_cm_s": 15.41,
+            "pain_p": 0.011,
+            "flare_cm2": 29.81,
+            "control_flare_cm2": 39.71
+          }
+        },
+        {
+          "pmid": "19004549",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "forehead capsaicin pain and separate thermal pain threshold",
+          "direction": "mixed",
+          "observation": "辣椒素誘發疼痛強度下降（F=37.9，P<0.001），熱痛閾值在結果段為上升、結語卻稱下降。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "pain_f": 37.9,
+            "heat_threshold_f": 17.1
+          }
+        },
+        {
+          "pmid": "24851237",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "provoked pain and glutamate release under combined capsaicin and heat",
+          "direction": "decreased",
+          "observation": "疼痛強度及麩胺酸釋放均較對照低，疼痛分數變化與麩胺酸濃度未呈相關。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0
+          }
+        },
+        {
+          "pmid": "28440002",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "capsaicin pain and neurogenic flare in two thigh experiments",
+          "direction": "no_significant_change",
+          "observation": "辣椒素相關疼痛、痛覺過敏及紅暈未見改變。部分電刺激終點有差異。",
+          "pathways": [],
+          "measurements": {
+            "first_n": 16.0,
+            "second_n": 8.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "pmid": "14557564",
+      "endpoint": "forearm perception and axon reflex flare after capsaicin challenge",
+      "locator": "abstract",
+      "source_sha256": "74b32b3c748c7d182f9aa6e3cf530fa75ccf4bc3ae231b5869fde18eb407738e",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "16 名健康志願者，雙側前臂安慰劑對照，另測熱與電刺激。",
+      "limits": "未提供紅暈差值與區間。不能把其他刺激的疼痛結果套用到辣椒素。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "pmid": "17481662",
+      "endpoint": "perception during cutaneous allodynia assessment with capsaicin ointment",
+      "locator": "abstract",
+      "source_sha256": "10f0251d2646ddcc9c6db8d4539e9052fe79ace1ac6e5b969ad53b8f870da21f",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "50 人，雙盲安慰劑對照，使用辣椒素軟膏的皮膚異痛試驗，另測冷熱與電刺激。",
+      "limits": "摘要 mouse units 是單位，研究對象為人。未列個別感覺量的效應區間，不能認定等效。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "pmid": "16677761",
+      "endpoint": "pain intensity area and flare during forehead capsaicin challenge",
+      "locator": "abstract",
+      "source_sha256": "545a9e62f4147d62392d6f1c5801a2da6cca01a825763ab0b5d5499d71dcb067",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "32 名健康男性，隨機雙盲、食鹽水對照，前額辣椒素誘發三叉神經敏感反應。",
+      "limits": "摘要未釐清面積值的跨時點彙整或誤差型別，不推論偏頭痛療效。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "pmid": "19004549",
+      "endpoint": "forehead capsaicin pain and separate thermal pain threshold",
+      "locator": "abstract",
+      "source_sha256": "8da5d4c2f993f6034bb2d5a2bba7e6381273838e6a75ee7f92180b6651a22465",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "14 名健康男性，雙盲前額左右對照。測辣椒素誘發疼痛與不同感覺閾值。",
+      "limits": "熱痛閾值方向待查原表，不與誘發疼痛強度合併。與 19624547 是否同一群人未核。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "pmid": "24851237",
+      "endpoint": "provoked pain and glutamate release under combined capsaicin and heat",
+      "locator": "abstract",
+      "source_sha256": "b7b7662e236ff38dd904d2ab1ce80f0231500ba3464b24e91b7bae5aa799519b",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "12 名健康志願者，辣椒素貼片與溫熱共同刺激，測局部疼痛與麩胺酸釋放。",
+      "limits": "無法分離溫熱貢獻。麩胺酸是內源量測，不能當第三種外加藥或證明因果中介。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "pmid": "28440002",
+      "endpoint": "capsaicin pain and neurogenic flare in two thigh experiments",
+      "locator": "abstract",
+      "source_sha256": "80a9fd0a3e7a06a9e4fe6a7fa985d90a15a48c43fd9310955015b15dca758845",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "大腿皮膚兩組實驗各 16、8 名健康受試者，另有電刺激比較。",
+      "limits": "兩組是否重疊未核。電刺激與未經刺激皮膚的熱閾值結果不能移給辣椒素。"
+    }
+  ]
+}

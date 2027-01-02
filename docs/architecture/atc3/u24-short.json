@@ -1,0 +1,66 @@
+{
+  "scope": "short_page_follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "input_sha256": "c8227f6782ae7bcabb8a5c1ee2e061e037cb3b2331d0c6f45fa9f47d94fe5150",
+  "parents": {
+    "u24-skin": {
+      "summary_sha256": "16a478297c52686bee5bc051695dce34144b5956dd301010ac040c7d25db85fd",
+      "observed": "2027-01-02T03:17:31.304747+00:00",
+      "summary_only": [
+        "29083676"
+      ],
+      "retained": 25,
+      "new_pmids": [],
+      "follow_up": "u24-skin-listed"
+    }
+  },
+  "receipts": {
+    "u24-skin-listed": {
+      "id": "u24-skin-listed",
+      "name": "u24-skin-listed",
+      "engine": "sdk",
+      "q": "((botulinum[tiab] OR BoNT-A[tiab] OR onabotulinumtoxinA[tiab]) AND (acetylcholine[tiab] OR noradrenaline[tiab] OR norepinephrine[tiab] OR nitroprusside[tiab] OR phenylephrine[tiab] OR endothelin[tiab]) AND (volunteers[tiab] OR forearm[tiab] OR human skin[tiab] OR sweating[tiab] OR human subjects[tiab] OR human experimental[tiab] OR healthy subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (29083676[pmid])",
+      "limit": 100,
+      "observed": "2027-01-02",
+      "sha256": "324640952ea1d2db26b09199f3fe8e6eb3a17f34d8869326b97cbfb2f8e80047",
+      "total": 25,
+      "pmids": [
+        "37575412",
+        "32728993",
+        "32099281",
+        "18289458",
+        "11952288",
+        "34541778",
+        "37009806",
+        "28078019",
+        "19538183",
+        "38601257",
+        "30871800",
+        "27930371",
+        "17276464",
+        "16273117",
+        "19624547",
+        "15260380",
+        "7586235",
+        "17157556",
+        "16265860",
+        "11172190",
+        "37584094",
+        "12451602",
+        "18051233",
+        "23849311",
+        "220562"
+      ]
+    }
+  },
+  "book_filter": {
+    "sha256": "e2fffd3c6320e263184b8a36a718cc6b485982553546261e4405e0c9c6534e46",
+    "observed": "2027-01-02T03:17:33.075273+00:00",
+    "query": "(29083676[pmid]) AND booksdocs[filter]",
+    "matched": [
+      "29083676"
+    ],
+    "unresolved": []
+  }
+}

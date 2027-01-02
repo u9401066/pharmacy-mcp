@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u23b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u24b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1452 and result["counts"] == {"endpoint": 9, "signal": 91}
+    assert result["pairs"] == 1455 and result["counts"] == {"endpoint": 9, "signal": 92}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 91,
+        "search_history": 92,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -7179,3 +7179,43 @@ async def test_historical_name_preserves_cancellation_tracer_and_disputed_arm():
     assert lookup(term, partner=partner)["name_match"]["cancelled"] == ["已註銷"]
     for other in ("riboflavin sodium phosphate", "vit b2", "riboflavin (=vit b6)"):
         assert load_graph().reviewed_name(other) is None
+
+
+@pytest.mark.asyncio
+async def test_u24_challenge_partners_and_conflicts_are_direction_independent():
+    data = SCRIPT.parents[1] / "docs/architecture/atc3"
+    drug = "botulinum toxin type a"
+    entry = json.loads((data / "progress-114-u24b.json").read_bytes())["evidence"][
+        drug.upper()
+    ]
+    assert entry["after"] == {"acetylcholine": ["19538183"], "histamine": ["19624547"]}
+    assert set(entry["held"]["capsaicin"]) == {
+        "14557564",
+        "16677761",
+        "17194546",
+        "17481662",
+        "19004549",
+        "24851237",
+        "28440002",
+    }
+    gate = json.loads((data / "u24-preflight.json").read_bytes())["records"]
+    h = PharmacyHarness()
+    for partner, ids in (entry["after"] | entry["held"]).items():
+        for q, other in [(drug, partner), (partner, drug)]:
+            result = await h.query(q, intent="interaction", context={"partner": other})
+            page = result.data["provider_results"]["ddi-evidence"]
+            (claim,) = page["claims"]
+            assert (claim["coadministered"], claim["affected"]) == (drug, partner)
+            assert any("試驗刺激" in w for w in result.warnings)
+            studies = {s["pmid"]: s for s in claim["studies"]}
+            assert sorted(studies) == sorted(ids)
+            for pid, study in studies.items():
+                condition = study["study_condition"]
+                assert condition["clinical_transfer"] is False
+                assert condition["source_sha256"] == gate[pid]["abstract_sha256"]
+            if partner == "capsaicin":
+                assert page["uncertainty"] == "unresolved"
+                assert any("熱痛閾值" in w for w in result.warnings)
+                assert claim["signals"][0]["kind"] == "discordant_results"
+                assert studies["16677761"]["direction"] == "decreased"
+                assert studies["28440002"]["direction"] == "no_significant_change"

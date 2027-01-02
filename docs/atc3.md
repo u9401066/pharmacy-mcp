@@ -5353,3 +5353,19 @@ c=.cache/atc3
 .venv/bin/python scripts/atc3_historical_name.py .cache/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py lookup N016796100
 ```
+
+## u24b
+
+[三頁 PubMed 收件](architecture/atc3/u24-receipts.json)共 61 筆，[去重預檢](architecture/atc3/u24-preflight.json)56 篇，兩篇重見。短頁 25/26 先用 [PubMed 簡目](architecture/atc3/u24-short.json)核對，29083676 命中書籍篩選，排除此號後逐一比對原 25 筆。跨批累計 3,880 頁、68,343 筆、41,617 個 PMID，228 個版本差異仍隔離。
+
+以 `query_pharmacy` 傳入 `{"query":"botulinum toxin type a","intent":"interaction","context":{"partner":"capsaicin"}}`。反向也可查。只用 [u24b 進度](architecture/atc3/progress-114-u24b.json)結算，[第一批](../src/pharmacy_mcp/data/ddi_batches/20270102-u24a.json)建邊後須連同[第二批](../src/pharmacy_mcp/data/ddi_batches/20270102-u24b.json)差異解讀。三種刺激皆為研究情境，不推定 KC00525299 產品適用或合用安全。
+
+| 原始研究 PMID | 人類研究判讀 |
+| --- | --- |
+| [19624547](https://pubmed.ncbi.nlm.nih.gov/19624547/) | 組織胺點刺，14 人。搔癢強度及面積較對照低，不能轉推慢性搔癢療效。 |
+| [19538183](https://pubmed.ncbi.nlm.nih.gov/19538183/) | 外加乙醯膽鹼，兩方案各 8 人，重疊未知。汗率較低，皮膚血管傳導度增幅相近。 |
+| [17194546](https://pubmed.ncbi.nlm.nih.gov/17194546/)、[16677761](https://pubmed.ncbi.nlm.nih.gov/16677761/)、[19004549](https://pubmed.ncbi.nlm.nih.gov/19004549/) | 辣椒素誘發疼痛在部分區域下降，鄰區可未變。最後一篇熱痛閾值在結果與結語方向相反，待核原表。 |
+| [14557564](https://pubmed.ncbi.nlm.nih.gov/14557564/)、[17481662](https://pubmed.ncbi.nlm.nih.gov/17481662/)、[28440002](https://pubmed.ncbi.nlm.nih.gov/28440002/) | 分別有紅暈、疼痛感知或兩者未見差異。17481662 摘要提及 mouse units，核實為人體試驗，保留物種提示。 |
+| [24851237](https://pubmed.ncbi.nlm.nih.gov/24851237/) | 有共同熱刺激。麩胺酸是內源性量測，不可另計。 |
+
+M03A-1 由零至兩位。七篇辣椒素研究共一個未解藥對，均不計。至少一位夥伴 343/459，三位 320/459。依[逐席缺口](architecture/atc3/triage-114-u24b.json)，到 414 至少還需 12 + 11 × 2 + 71 × 3 = 247 筆，另有 45 席未涵蓋的餘裕。這個下限沒有預設每席都存在足夠證據。

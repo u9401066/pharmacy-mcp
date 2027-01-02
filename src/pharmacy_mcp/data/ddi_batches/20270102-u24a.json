@@ -1,0 +1,211 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u24a",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u24-itch": {
+      "query": "(botulinum[tiab] OR BoNT-A[tiab] OR onabotulinumtoxinA[tiab]) AND (histamine[tiab] OR capsaicin[tiab] OR bradykinin[tiab] OR serotonin[tiab] OR glutamate[tiab] OR cinnamaldehyde[tiab] OR menthol[tiab] OR mustard oil[tiab]) AND (volunteers[tiab] OR forearm[tiab] OR human skin[tiab] OR sweating[tiab] OR human subjects[tiab] OR human experimental[tiab] OR healthy subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "14557564",
+        "17481662",
+        "17194546",
+        "19624547",
+        "24851237",
+        "19004549",
+        "28440002",
+        "16677761",
+        "37584094"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "u24-skin-listed": {
+      "query": "((botulinum[tiab] OR BoNT-A[tiab] OR onabotulinumtoxinA[tiab]) AND (acetylcholine[tiab] OR noradrenaline[tiab] OR norepinephrine[tiab] OR nitroprusside[tiab] OR phenylephrine[tiab] OR endothelin[tiab]) AND (volunteers[tiab] OR forearm[tiab] OR human skin[tiab] OR sweating[tiab] OR human subjects[tiab] OR human experimental[tiab] OR healthy subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (29083676[pmid])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "37575412",
+        "32728993",
+        "32099281",
+        "18289458",
+        "11952288",
+        "34541778",
+        "37009806",
+        "28078019",
+        "19538183",
+        "38601257",
+        "30871800",
+        "27930371",
+        "17276464",
+        "16273117",
+        "19624547",
+        "15260380",
+        "7586235",
+        "17157556",
+        "16265860",
+        "11172190",
+        "37584094",
+        "12451602",
+        "18051233",
+        "23849311",
+        "220562"
+      ],
+      "total": 25,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "19624547": {
+      "pmid": "19624547",
+      "title": "Botulinum toxin type A reduces histamine-induced itch and vasomotor responses in human skin.",
+      "year": "2009",
+      "doi": "10.1111/j.1365-2133.2009.09305.x",
+      "abstract_sha256": "957023b82edacca56848009b81c89483adde2eed3fa67c104ee3de3799a5b2ae"
+    },
+    "19538183": {
+      "pmid": "19538183",
+      "title": "Botulinum toxin abolishes sweating via impaired sweat gland responsiveness to exogenous acetylcholine.",
+      "year": "2009",
+      "doi": "10.1111/j.1365-2133.2009.09248.x",
+      "abstract_sha256": "39fad81290274c5ba0777edf0b307162ad64916e8b3f0a3db75927adf8c291e2",
+      "pmcid": "PMC2866124"
+    },
+    "17194546": {
+      "pmid": "17194546",
+      "title": "Botulinum toxin type A reduces capsaicin-evoked pain and neurogenic vasodilatation in human skin.",
+      "year": "2007",
+      "doi": "10.1016/j.pain.2006.10.030",
+      "abstract_sha256": "149b6dc0e9ccaf96f4c9160ee3c4a2726d7e36124bd444eaffbf9897fca9253f"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "histamine"
+      ],
+      "searches": [
+        "u24-itch",
+        "u24-skin-listed"
+      ],
+      "findings": [
+        {
+          "pmid": "19624547",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "histamine prick test itch intensity and itch area vs saline",
+          "direction": "decreased",
+          "observation": "相對生理食鹽水，搔癢強度下降（F(1,39)=30.2，P<0.001），搔癢面積縮小（F(1,39)=8.8，P=0.011），紅暈面積也較小。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "itch_intensity_f": 30.2,
+            "itch_area_f": 8.8,
+            "itch_area_p": 0.011
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "acetylcholine"
+      ],
+      "searches": [
+        "u24-skin-listed"
+      ],
+      "findings": [
+        {
+          "pmid": "19538183",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "sweat rate versus vascular conductance during exogenous acetylcholine challenge",
+          "direction": "mixed",
+          "observation": "研究所列最高刺激下，兩方案汗率分別為 0.05±0.09 對 0.90±0.46、0.03±0.04 對 1.07±0.67 mg/cm²/min。皮膚血管傳導度增加程度相近。",
+          "pathways": [],
+          "measurements": {
+            "protocol_1_n": 8.0,
+            "protocol_2_n": 8.0,
+            "sweat_1_mg_cm2_min": 0.05,
+            "control_1_mg_cm2_min": 0.9,
+            "sweat_2_mg_cm2_min": 0.03,
+            "control_2_mg_cm2_min": 1.07
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "searches": [
+        "u24-itch"
+      ],
+      "findings": [
+        {
+          "pmid": "17194546",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pain and flare with topical capsaicin inside or adjacent to forearm test area",
+          "direction": "mixed",
+          "observation": "區域內疼痛、紅暈及血流反應均下降。鄰區刺激時疼痛未變，紅暈及血流差異限原區域。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "histamine"
+      ],
+      "pmid": "19624547",
+      "endpoint": "histamine prick test itch intensity and itch area vs saline",
+      "locator": "abstract",
+      "source_sha256": "957023b82edacca56848009b81c89483adde2eed3fa67c104ee3de3799a5b2ae",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "14 名健康男性雙盲自身對照。前臂組織胺點刺，基線與後續三次觀測，評估搔癢、紅暈和血流。",
+      "limits": "組織胺是試驗刺激。未提供搔癢量表的絕對組間差，不能據以預測慢性搔癢療效或給藥安全。與 19004549 人數和平均年齡相同，群體是否重疊未知。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "acetylcholine"
+      ],
+      "pmid": "19538183",
+      "endpoint": "sweat rate versus vascular conductance during exogenous acetylcholine challenge",
+      "locator": "abstract",
+      "source_sha256": "39fad81290274c5ba0777edf0b307162ad64916e8b3f0a3db75927adf8c291e2",
+      "index_drug": "acetylcholine",
+      "measured_entity": "physiologic_response",
+      "population": "健康受試者前臂皮膚局部比較。兩項方案各 8 人，第二項同測皮膚血流，對照為鄰近未處理區域。",
+      "limits": "外加乙醯膽鹼是試驗刺激，不能以內源性釋放量取代。兩組人員重疊不明，不合計為 16 人。不把汗率差異推及血流或全身反應。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "pmid": "17194546",
+      "endpoint": "pain and flare with topical capsaicin inside or adjacent to forearm test area",
+      "locator": "abstract",
+      "source_sha256": "149b6dc0e9ccaf96f4c9160ee3c4a2726d7e36124bd444eaffbf9897fca9253f",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "18 人前臂雙盲隨機自身對照。比較局部區域內與鄰近區域的辣椒素誘發反應。",
+      "limits": "未列兩方案各自人數與疼痛差值，不把位置差異解讀為製劑效力差異。"
+    }
+  ]
+}

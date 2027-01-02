@@ -152,8 +152,9 @@ PREVIOUS = {
     "u19b": "u17b",
     "u21b": "u19b",
     "u23b": "u21b",
+    "u24b": "u23b",
 }
-LATEST = "u23b"
+LATEST = "u24b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -258,6 +259,7 @@ CAPTURE_DATES = {
     "u19b": "20270102",
     "u21b": "20270102",
     "u23b": "20270102",
+    "u24b": "20270102",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)

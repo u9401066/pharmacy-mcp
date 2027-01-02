@@ -1,0 +1,15 @@
+[
+  {
+    "name": "u24-skin",
+    "id": "u24-skin",
+    "q": "(botulinum[tiab] OR BoNT-A[tiab] OR onabotulinumtoxinA[tiab]) AND (acetylcholine[tiab] OR noradrenaline[tiab] OR norepinephrine[tiab] OR nitroprusside[tiab] OR phenylephrine[tiab] OR endothelin[tiab]) AND (volunteers[tiab] OR forearm[tiab] OR human skin[tiab] OR sweating[tiab] OR human subjects[tiab] OR human experimental[tiab] OR healthy subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "limit": 100,
+    "engine": "sdk",
+    "reason": "incomplete_page",
+    "sha256": "b096a879af5436b437debcd87ba446fc83d68120cbe19be81e13865cb4627a37",
+    "observed": "2027-01-02",
+    "total": 26,
+    "returned": 25,
+    "warnings": []
+  }
+]
