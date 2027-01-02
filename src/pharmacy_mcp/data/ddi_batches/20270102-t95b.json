@@ -1,0 +1,410 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-t95b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t95-teinet": {
+      "query": "teicoplanin[tiab] AND (netilmicin[tiab] OR aminoglycoside*[tiab]) AND (volunteers[tiab] OR tubular[tiab] OR ototoxicity[tiab] OR enzyme excretion[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "11564051",
+        "2208898",
+        "10678785",
+        "2971498",
+        "9508651",
+        "2079453",
+        "37885396",
+        "19662544",
+        "2950960"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "t95-teipk": {
+      "query": "teicoplanin[tiab] AND (posaconazole[tiab] OR azoles[tiab] OR voriconazole[tiab] OR sulfobutyl*[tiab] OR cyclodextrin[tiab] OR albumin infusion[tiab] OR albumin administration[tiab]) AND (trough[tiab] OR plasma[tiab] OR protein binding[tiab] OR clearance[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "41366645",
+        "34006946",
+        "34134970",
+        "34926498",
+        "37144212",
+        "40098009",
+        "41034109",
+        "36084471",
+        "29905845",
+        "23037703",
+        "42471168",
+        "43132324"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "t95-tina": {
+      "query": "tinidazole[tiab] AND (three groups[tiab] OR four groups[tiab] OR factorial[tiab] OR alone and in combination[tiab] OR either alone[tiab]) AND (clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "12468950",
+        "20818821",
+        "7404301",
+        "15882245",
+        "10759665",
+        "12425542",
+        "6369520",
+        "11379334",
+        "19148431",
+        "12969089",
+        "23067317",
+        "11856089",
+        "6988946",
+        "14701947",
+        "9663723",
+        "6665837",
+        "42913857"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "t95-nysa": {
+      "query": "nystatin[tiab] AND (three groups[tiab] OR four groups[tiab] OR factorial[tiab] OR alone and in combination[tiab] OR either alone[tiab]) AND (clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "29178772",
+        "33363609",
+        "12134127",
+        "23438045",
+        "40855128",
+        "15966702",
+        "36764307",
+        "8295245",
+        "311410",
+        "32964512",
+        "40943119",
+        "9769890",
+        "34087468",
+        "39430772"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "t95-fila": {
+      "query": "filgrastim[ti] AND (pharmacokinetics[tiab] OR exposure[tiab] OR pharmacokinetic[tiab] OR drug interaction[tiab]) AND (alone and[tiab] OR given alone[tiab] OR alone or in combination[tiab] OR monotherapy[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "9523740",
+        "9626219",
+        "9129016",
+        "9150898",
+        "40420423"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2971498": {
+      "pmid": "2971498",
+      "title": "Tolerance of once-daily dosing of netilmicin and teicoplanin, alone or in combination, in healthy volunteers.",
+      "year": "1988",
+      "doi": "10.1038/clpt.1988.180",
+      "abstract_sha256": "24c111ba6e9d96e1c0eec15348a9ec7a3535f0b230fbe7ae3f3b1504f112a1eb"
+    },
+    "43132324": {
+      "pmid": "43132324",
+      "title": "A pharmacokinetic drug-excipient interaction between teicoplanin and sulfo-butyl ether-β-cyclodextrin.",
+      "year": "2026",
+      "doi": "10.1016/j.ejps.2026.107737",
+      "abstract_sha256": "c1501b2e38360d30f023c089798bca6b2799165da3ce4c1102d47a50ddadbdd5"
+    },
+    "6988946": {
+      "pmid": "6988946",
+      "title": "The value of the prophylactic use of doxycycline and tinidazole in elective colorectal surgery.",
+      "year": "1980",
+      "doi": null,
+      "abstract_sha256": "22730d608903ca94c1c1b94bced96d79492ba53d0ed0dd2b98a8ed24280e7859"
+    },
+    "6665837": {
+      "pmid": "6665837",
+      "title": "Treatment of non-invasive amoebiasis. A comparison between tinidazole alone and in combination with diloxanide furoate.",
+      "year": "1983",
+      "doi": "10.1016/0035-9203(83)90302-4",
+      "abstract_sha256": "e106e8286807e94d2e6b389127d0e7ce2d17ad1e84d6c2db163dd22bd67592f7"
+    },
+    "40943119": {
+      "pmid": "40943119",
+      "title": "Beneficial Effect of Olive Leaf Extract as an Adjunct to Standard Antifungal Therapy in Treating <i>Candida</i>-Related Oral Diseases.",
+      "year": "2025",
+      "doi": "10.3390/ijms26178193",
+      "abstract_sha256": "8e3bbd271a250ffa6f1acb9fa6cfd9d86b626d171f877acb6f6dddd5d26c7dc1",
+      "pmcid": "PMC12427624"
+    },
+    "9129016": {
+      "pmid": "9129016",
+      "title": "Recombinant methionyl human stem cell factor and filgrastim for peripheral blood progenitor cell mobilization and transplantation in non-Hodgkin's lymphoma patients--results of a phase I/II trial.",
+      "year": "1997",
+      "doi": null,
+      "abstract_sha256": "c1d970af0aefa081f4ae8bfc038b8f12267a4194c3b40633882d716b157878b0"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "teicoplanin",
+        "netilmicin"
+      ],
+      "searches": [
+        "t95-teinet"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "teicoplanin": "肌注單用",
+              "netilmicin": "肌注單用"
+            },
+            "combination": "兩藥合用，評估腎與耳耐受性",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "2971498",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "renal tubular and auditory tolerability of each agent and their combination over seven days",
+          "direction": "reported",
+          "observation": "Teicoplanin 單用尿酵素輕升，netilmicin 單用尿酵素增加、尿液稀釋功能改變。作者未見合用毒性更高，未檢出耳毒性。未報分子機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "days": 7.0,
+            "netilmicin_mg_per_kg": 4.5,
+            "teicoplanin_mg_per_kg": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "posaconazole",
+        "teicoplanin"
+      ],
+      "searches": [
+        "t95-teipk"
+      ],
+      "findings": [
+        {
+          "pmid": "43132324",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "total teicoplanin concentration to dose ratio by posaconazole formulation after hematopoietic stem cell transplantation",
+          "direction": "reported",
+          "observation": "靜脈製劑與較低的 teicoplanin 總濃度劑量比相關，口服對未使用的差異未達顯著。SBE-β-CD 可能影響蛋白結合，來自體外與動物研究。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tinidazole",
+        "doxycycline"
+      ],
+      "searches": [
+        "t95-tina"
+      ],
+      "findings": [
+        {
+          "pmid": "6988946",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "wound infection after elective colorectal surgery with or without added tinidazole",
+          "direction": "reported",
+          "observation": "傷口感染第二組 6 人（18.2%），第三組 2 人（8.3%）。第一組 10 人（37%），不是 tinidazole 單方。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 84.0,
+            "doxycycline_events": 6.0,
+            "doxycycline_pct": 18.2,
+            "combined_events": 2.0,
+            "combined_pct": 8.3,
+            "other_regimen_events": 10.0,
+            "other_regimen_pct": 37.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diloxanide furoate",
+        "tinidazole"
+      ],
+      "searches": [
+        "t95-tina"
+      ],
+      "findings": [
+        {
+          "pmid": "6665837",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "parasitological cure in non-invasive amoebiasis",
+          "direction": "reported",
+          "observation": "摘要報告寄生蟲學治癒率，tinidazole 單用 44%，加藥後 91%。",
+          "pathways": [],
+          "measurements": {
+            "tinidazole_days": 5.0,
+            "diloxanide_days": 10.0,
+            "tinidazole_pct": 44.0,
+            "combined_pct": 91.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "olive leaf extract",
+        "nystatin"
+      ],
+      "searches": [
+        "t95-nysa"
+      ],
+      "findings": [
+        {
+          "pmid": "40943119",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "oral signs and salivary outcomes after olive leaf extract added to antifungal treatment",
+          "direction": "reported",
+          "observation": "四組菌落數與唾液 IL-17A 未見顯著組間差異。作者另述 nystatin 合用組唾液流率增加。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 59.0,
+            "nystatin_n": 14.0,
+            "combined_n": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "recombinant methionyl human stem cell factor",
+        "filgrastim"
+      ],
+      "searches": [
+        "t95-fila"
+      ],
+      "findings": [
+        {
+          "pmid": "9129016",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "peripheral blood progenitor collection overall and after extensive prior chemotherapy",
+          "direction": "reported",
+          "observation": "整體收集指標相近。既往大量治療亞組合用 18 人、單用 5 人，CD34+ 細胞分別為 1.76、0.28 ×10⁶/kg。作者稱差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 38.0,
+            "subgroup_combined_n": 18.0,
+            "subgroup_filgrastim_n": 5.0,
+            "subgroup_combined_cd34_million_per_kg": 1.76,
+            "subgroup_filgrastim_cd34_million_per_kg": 0.28
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "teicoplanin",
+        "netilmicin"
+      ],
+      "pmid": "2971498",
+      "endpoint": "renal tubular and auditory tolerability of each agent and their combination over seven days",
+      "locator": "abstract",
+      "source_sha256": "24c111ba6e9d96e1c0eec15348a9ec7a3535f0b230fbe7ae3f3b1504f112a1eb",
+      "index_drug": "netilmicin",
+      "measured_entity": "physiologic_response",
+      "population": "30 名健康男性。每日一次肌注 7 天，研究列 netilmicin 4.5 mg/kg、teicoplanin 6 mg/kg，兩單方與合用。",
+      "limits": "摘要無各臂分母、毒性差值、區間或合用劑量逐臂明細。未檢出不等於無風險，不外推長期、腎功能異常或其他胺基糖苷。"
+    },
+    {
+      "pair": [
+        "posaconazole",
+        "teicoplanin"
+      ],
+      "pmid": "43132324",
+      "endpoint": "total teicoplanin concentration to dose ratio by posaconazole formulation after hematopoietic stem cell transplantation",
+      "locator": "abstract",
+      "source_sha256": "c1501b2e38360d30f023c089798bca6b2799165da3ce4c1102d47a50ddadbdd5",
+      "index_drug": "teicoplanin",
+      "measured_entity": "parent",
+      "population": "造血幹細胞移植病人的單中心回溯分析，線性混合模型。分別將靜脈與口服 posaconazole 對照未使用期間。",
+      "limits": "人體未確認游離暴露，摘要未列病人數、效應量或信賴區間。兩途徑各自對照未用藥，不能推定途徑間差異、賦形劑因果或調整劑量。"
+    },
+    {
+      "pair": [
+        "tinidazole",
+        "doxycycline"
+      ],
+      "pmid": "6988946",
+      "endpoint": "wound infection after elective colorectal surgery with or without added tinidazole",
+      "locator": "abstract",
+      "source_sha256": "22730d608903ca94c1c1b94bced96d79492ba53d0ed0dd2b98a8ed24280e7859",
+      "index_drug": "doxycycline",
+      "measured_entity": "physiologic_response",
+      "population": "84 人隨機三組。第二組圍手術期 doxycycline，第三組相同並術前加口服 tinidazole。第一組另用 bacitracin/neomycin。",
+      "limits": "摘要未報逐組分母、組間區間與顯著性。不能用四捨五入率還原人數，無法估計交互作用。"
+    },
+    {
+      "pair": [
+        "diloxanide furoate",
+        "tinidazole"
+      ],
+      "pmid": "6665837",
+      "endpoint": "parasitological cure in non-invasive amoebiasis",
+      "locator": "abstract",
+      "source_sha256": "e106e8286807e94d2e6b389127d0e7ce2d17ad1e84d6c2db163dd22bd67592f7",
+      "index_drug": "tinidazole",
+      "measured_entity": "physiologic_response",
+      "population": "非侵襲性阿米巴病。tinidazole 五天，合用組另加 diloxanide furoate 十天。隨機試驗依 PubMed 出版類型。",
+      "limits": "缺各組人數、隨機方法、治癒定義細節、組間區間與另一單方。不能推論協同或現行治療建議。"
+    },
+    {
+      "pair": [
+        "olive leaf extract",
+        "nystatin"
+      ],
+      "pmid": "40943119",
+      "endpoint": "oral signs and salivary outcomes after olive leaf extract added to antifungal treatment",
+      "locator": "abstract",
+      "source_sha256": "8e3bbd271a250ffa6f1acb9fa6cfd9d86b626d171f877acb6f6dddd5d26c7dc1",
+      "index_drug": "nystatin",
+      "measured_entity": "physiologic_response",
+      "population": "59 人隨機四組。nystatin 單用 14 人、加橄欖葉萃取物 15 人。其餘兩組使用 miconazole，各 15 人。",
+      "limits": "未見橄欖葉單用組，唾液流率為合用組觀察，未核直接組間差值。不能移用另一抗黴菌藥終點或視為藥動證據。"
+    },
+    {
+      "pair": [
+        "recombinant methionyl human stem cell factor",
+        "filgrastim"
+      ],
+      "pmid": "9129016",
+      "endpoint": "peripheral blood progenitor collection overall and after extensive prior chemotherapy",
+      "locator": "abstract",
+      "source_sha256": "c1d970af0aefa081f4ae8bfc038b8f12267a4194c3b40633882d716b157878b0",
+      "index_drug": "filgrastim",
+      "measured_entity": "physiologic_response",
+      "population": "38 名非何杰金氏淋巴瘤病人隨機接受 filgrastim 單用或加 r-metHuSCF。既往大量化療為補充分析。",
+      "limits": "僅亞組數值。前治療、預處置及合用劑量分層影響判讀，不能由補充分析推論整體效益或劑量反應。"
+    }
+  ]
+}

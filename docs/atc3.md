@@ -4799,3 +4799,15 @@ PYTHONPATH=src python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t91b.j
 - [39622689](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621474/) 第 7、28–30 段，6 至 14 歲咀嚼錠試驗。四週總分變化，完整分析集 147 人，合用 −1.27，單用 −1.13，P＝0.0905。依計畫分析 117 人，P＝0.1113。鼻塞分項 P 值各為 0.0341、0.0882。不能用分項取代總分，也不能把兒童咀嚼錠製劑套到成人研究。
 
 上述文獻只供補證。BC23792100 仍有兩個直接研究夥伴，固定進度 318/459。
+
+## t95b
+
+用 `python scripts/atc3_product_evidence.py lookup BC21848263` 查 J01X-1 研究缺口。在 agent 用 `intent=interaction` 查 `teicoplanin`，依序指定 `context.partner` 為 `netilmicin`、`posaconazole`。兩個方向查詢均須看研究條件和警示。不可外推至台灣特定產品。
+
+- [2971498](https://pubmed.ncbi.nlm.nih.gov/2971498/) 有兩個單用組與合用組。30 名健康男性肌注七天，作者未見合用毒性更高，未檢出耳毒性。缺逐臂分母、合用劑量明細和差值區間，追全文。只計直接比較，不推定無交互作用。
+- [43132324](https://pubmed.ncbi.nlm.nih.gov/43132324/) 移植後回溯分析，靜脈製劑與較低的 teicoplanin 總濃度劑量比相關，口服結果未達顯著。兩者各與未使用比較。賦形劑結合機制來自體外與動物，待人體游離濃度。
+- 加藥研究 6988946、6665837、40943119、9129016 保留各組結果。分別待追傷口感染分母、治癒人數、組間差值及重度治療亞組。四組均不能分離交互作用，不計分。見[逐篇條件](../src/pharmacy_mcp/data/ddi_batches/20270102-t95b.json)。
+
+[收件](architecture/atc3/t95-intake.json)保留四次查詢警示與改寫，八頁 94 個 PMID 有 46 個重複。[預查](architecture/atc3/t95-preflight.json)只重讀 53 頁歷史。2971498 曾在兩頁的普通閱讀區。合併 t93 和 t95 的[差異](architecture/atc3/reading-changes-t95b.json)增加 11 條閱讀線索，累計 3,821 頁、40,471 個 PMID、228 個版本衝突。[出版狀態](architecture/atc3/t95b-status.json)另含五頁，15481 題名警示保留。
+
+[凍結分母](architecture/atc3/progress-114-t95b.json)至少一位從 338 到 339，至少三位仍 318/459，高風險補充 10/10。[未達標](architecture/atc3/triage-114-t95b.json)中 11 席缺一位、10 席缺兩位、120 席仍零位。[仿單覆核](architecture/atc3/product-114-t95b-review.json)維持 290 個比較、27 個來源差異。 [圖譜待辦](architecture/audits/ddi-20270102-actions-t95b.json)仍有 88 個訊號及 9 個指定終點。

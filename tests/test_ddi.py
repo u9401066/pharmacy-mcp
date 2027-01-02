@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t91b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t95b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1413 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1419 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6549,3 +6549,30 @@ def test_t91_review_rejects_source_drift_partial_or_repeated_endpoints():
             reports["traces"]["capsaicin", "ivabradine"]["signals"].append({})
         with pytest.raises(ValueError, match="formulation"):
             apply_batch(reports, copy)
+
+
+@pytest.mark.asyncio
+async def test_t95_joint_tolerability_and_route_association_have_different_support():
+    harness = PharmacyHarness()
+    frozen = SCRIPT.parents[1] / "docs/architecture/atc3/progress-114-t95b.json"
+    evidence = json.loads(frozen.read_bytes())["evidence"]
+    assert evidence["TEICOPLANIN"]["after"] == {"netilmicin": ["2971498"]}
+    for partner, pmid, limit in [
+        ("netilmicin", "2971498", "未檢出耳毒性不能推定安全"),
+        ("posaconazole", "43132324", "人體游離暴露未明"),
+    ]:
+        for q, p in [("teicoplanin", partner), (partner, "teicoplanin")]:
+            result = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == {pmid}
+            assert any(limit in w for w in result.warnings)
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            assert not study["study_condition"]["clinical_transfer"]
+            if partner == "netilmicin":
+                assert claim["joint_response"] and "affected" not in claim
+                assert study["measurements"]["days"] == 7
+            else:
+                assert study["design"] == "observational"

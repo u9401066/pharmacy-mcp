@@ -1,0 +1,71 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "t95-teinet": "5d01fb3ec7385b96fa05593912e0868b947bb24a7c55a3b8046fc4dcd4fc51ac",
+    "t95-teipk": "320e7dec2b675168b2c47cb3a2460f16c41ee78edb743aa990343f24e0b24ca9",
+    "t95-bot2": "976c4181b6fb9b40afa43261cecb4d8bd17373b6335313f51cf1a405ca6a08f3",
+    "t95-tet": "5b8c8838f0c15a5e7ae4cb48cd292b1bc385d797f5a172f20ccb7c850f908703",
+    "t95-fila": "8681a9b6d9b6a44fceeb0779a06d88f44911400948702128c6877a79f4381763",
+    "t95-bota": "ab1c1172840ad78bd8ca4cddfa8344cf88edd58d5db088207cb154b5ef5a0b8c",
+    "t95-nysa": "847a36126756136327f827832181bdd8442f9c59c26e20ec1ea75cd257b5ae89",
+    "t95-tina": "28bb58044af52a9baf82f07da890802407158d175e901542c659a9d8488a6360"
+  },
+  "excluded": {
+    "t95-fil": {
+      "id": "t95-fil",
+      "q": "filgrastim[tiab] AND (pharmacokinetics[tiab] OR exposure[tiab] OR pharmacokinetic[tiab] OR drug interaction[tiab]) AND (with and without[tiab] OR alone and[tiab] OR given alone[tiab] OR without filgrastim[tiab] OR alone or in combination[tiab] OR monotherapy[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "046bf24a8dea24790818cffcfe6e0d94f4985c717cb775e10e70249ad474380a",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed ignored 'without' (stopword)."
+      ],
+      "returned": 99,
+      "total": 155,
+      "replacement": "t95-fila"
+    },
+    "t95-bot": {
+      "id": "t95-bot",
+      "q": "(botulinum toxin type A[tiab] OR botulinum toxin A[tiab] OR onabotulinumtoxinA[tiab]) AND (alone or in combination[tiab] OR alone and in combination[tiab] OR monotherapies[tiab] OR three arms[tiab] OR three-arm[tiab] OR monotherapy and combination[tiab] OR each alone[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "2c59aeb7b89198d2c6a4e91dca64e0366bb2a2b924c513e11f8392a1faf097b8",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed ignored 'each' (stopword)."
+      ],
+      "returned": 100,
+      "total": 394,
+      "replacement": "t95-bota"
+    },
+    "t95-nys": {
+      "id": "t95-nys",
+      "q": "nystatin[tiab] AND (three groups[tiab] OR four groups[tiab] OR factorial[tiab] OR each alone[tiab] OR alone and in combination[tiab] OR either alone[tiab]) AND (clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab])",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "d8ddd6046541efd340a22d2adf44ddda88d3a06dae881724ed4394e96c3ffcb4",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed ignored 'each' (stopword)."
+      ],
+      "returned": 28,
+      "total": 28,
+      "replacement": "t95-nysa"
+    },
+    "t95-tin": {
+      "id": "t95-tin",
+      "q": "tinidazole[tiab] AND (three groups[tiab] OR four groups[tiab] OR factorial[tiab] OR each alone[tiab] OR alone and in combination[tiab] OR either alone[tiab]) AND (clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab])",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "42531c01f6e166e6ecaf33d9e5a5a51a587918859e6ac42d40017580d5982e29",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed ignored 'each' (stopword)."
+      ],
+      "returned": 46,
+      "total": 46,
+      "replacement": "t95-tina"
+    }
+  }
+}
