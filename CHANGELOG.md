@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Bind publisher abstracts to Crossref](docs/atc3.md#u94). Retry the tinidazole search and keep four unresolved bromelain leads separate.
+
 - [Reconcile new intake against overlapping pages only](docs/atc3.md#u93). Keep the same graph and frozen cohort. Recover version conflicts across batches and verify the resulting queue against a separate replay.
 
 - [Show a cross-publication overlap warning](docs/atc3.md#u92) for two rhinitis reports in evidence 2027.1.2.36. Preserve the conflicting randomized totals and display analysis populations separately.

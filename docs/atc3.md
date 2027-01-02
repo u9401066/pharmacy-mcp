@@ -6513,3 +6513,15 @@ Panchal 摘要寫 279，結果文字及流程圖頂端寫 273。圖中三組各 
 d=docs/architecture/atc3
 PYTHONPATH=src python scripts/atc3_intake_delta.py "$d/sweep-114-u84b.json" "$d/progress-114-u84b.json" .cache/atc3 "$d/u86-receipts.json" "$d/u87-receipts.json" "$d/u91-receipts.json"
 ```
+
+## u94
+
+[原刊查核收件](architecture/atc3/u94-sources.json)保存請求、狀態碼、大小與雜湊。重查先前限流的 Crossref 查詢後，以 Alapati 等人 2001 年的 [原刊摘要](https://link.springer.com/article/10.2165/00044011-200121110-00006) 和 [Crossref](https://api.crossref.org/works/10.2165/00044011-200121110-00006) 核對 DOI、題名、作者姓氏順序、期刊、年份、卷、起迄頁。摘要取 HTML 解析後的 dc.description，去前後空白再以 UTF-8 計算 SHA-256。頁面本身可能變動，需另存新版，不能改寫舊收件。這一步不增加涵蓋率。
+
+以已保存的回應重建[核對結果](architecture/atc3/u94-bindings.json)。不公開原文。HTTP 失敗、修訂通知、欄位重複、來源或雜湊不符都停止。
+
+```sh
+uv run --frozen python scripts/atc3_publisher.py .cache/atc3 docs/architecture/atc3/u94-sources.json
+```
+
+Bromelain 仍缺原始數據。OpenAIRE 的 308156、4623701 只確認書目，7434888 在這輪未匹配，728330 的 Wiley 原刊回 403。下次查館藏時需確認四環素組的劑量、比較分母、痰液與血中濃度的採樣時點。

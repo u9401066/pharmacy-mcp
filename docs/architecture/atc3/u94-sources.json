@@ -1,0 +1,225 @@
+{
+  "observed": "2027-01-02",
+  "articles": {
+    "10.2165/00044011-200121110-00006": [
+      "rt",
+      "spring"
+    ]
+  },
+  "sources": {
+    "tin": {
+      "file": "u94-tin.raw",
+      "url": "https://api.crossref.org/works?query.title=tinidazole+pharmacokinetics+interaction+healthy+volunteers&filter=type%3Ajournal-article&rows=55&select=DOI%2Ctitle%2Cabstract%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 46980,
+      "sha256": "6819e4d05fb78850d28c81f3053b33d53bc74b38d1692fdcc13802ea49876714"
+    },
+    "cr308156de": {
+      "file": "u94-cr308156de.raw",
+      "url": "https://api.crossref.org/works?query.bibliographic=Sputumkonzentrationen+von+Tetracyclin-HCl+Doxycyclin+und+Tetracyclin-HCl+Bromelain+nach+oraler+Applikation+1978+1033-4&query.author=Zimmermann&rows=10&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 5856,
+      "sha256": "32c7e2927630ae9e597fe309a29eee0cbe7cf1db46f6e90dcc408540339d7e78"
+    },
+    "cr308156en": {
+      "file": "u94-cr308156en.raw",
+      "url": "https://api.crossref.org/works?query.bibliographic=%5BSputum+concentrations+of+tetracycline-HCl%2C+doxycycline+and+tetracycline-HCl+bromelain+after+oral+administration%5D.+1978+1033-4&query.author=Zimmermann&rows=10&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 17889,
+      "sha256": "a056ce08ef5965118b0f1d0eb0b2f2cf6e24845c6f69b17292ff85342f00d0e8"
+    },
+    "oa308156": {
+      "file": "u94-oa308156.raw",
+      "url": "https://api.openaire.eu/search/publications?title=tetracycline&author=Zimmermann&fromDateAccepted=1978-01-01&toDateAccepted=1978-12-31&format=json",
+      "http": 200,
+      "bytes": 10946,
+      "sha256": "beaae8012af9024051bce1fe76e3aed9cdfe63c90ac021ac0e284a8a96848315"
+    },
+    "cr4623701de": {
+      "file": "u94-cr4623701de.raw",
+      "url": "https://api.crossref.org/works?query.bibliographic=Resorption+des+Tetracyclins+bei+Anwesenheit+von+Bromelain+nach+oraler+Verabreichung+1972+410-2&query.author=Renzini&rows=10&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 187,
+      "sha256": "631741b644264a9413e700f64582f80dae531a9632b752c5fb855d0fca1a91d1"
+    },
+    "cr4623701en": {
+      "file": "u94-cr4623701en.raw",
+      "url": "https://api.crossref.org/works?query.bibliographic=%5BAbsorption+of+tetracycline+in+presence+of+bromelain+after+oral+administration%5D.+1972+410-2&query.author=Renzini&rows=10&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 12455,
+      "sha256": "6f3621c938228f95324323816cd920e79f937a6239dffe31a9b142b7276730b9"
+    },
+    "oa4623701": {
+      "file": "u94-oa4623701.raw",
+      "url": "https://api.openaire.eu/search/publications?title=tetracycline&author=Renzini&fromDateAccepted=1972-01-01&toDateAccepted=1972-12-31&format=json",
+      "http": 200,
+      "bytes": 34912,
+      "sha256": "06ac16fce25e262274b26b06481aafcdefb0b69eb65f0b53bb8c66bbc013eeaa"
+    },
+    "cr7434888de": {
+      "file": "u94-cr7434888de.raw",
+      "url": "https://api.crossref.org/works?query.bibliographic=Chronische+Infektionen+der+unteren+Atemwege+Antibiotika+Therapie+Doppelblindstudie+Tetracyclin+HCl+Monosubstanz+Bromelain+1980+807-12&query.author=Lucchi&rows=10&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 187,
+      "sha256": "631741b644264a9413e700f64582f80dae531a9632b752c5fb855d0fca1a91d1"
+    },
+    "cr7434888en": {
+      "file": "u94-cr7434888en.raw",
+      "url": "https://api.crossref.org/works?query.bibliographic=%5BChronic+infections+of+the+lower+respiratory+tract.+Antibiotic+therapy.+Results+of+a+double-blind+study%3A+tetracycline-HCl+as+a+monosubstance+versus+tetracycline+and+bromeline%5D.+1980+807-12&query.author=Lucchi&rows=10&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 75274,
+      "sha256": "76010351212958765f5cfb5c1430548118b5783e47703cd90d5f0f933e3a64db"
+    },
+    "oa7434888": {
+      "file": "u94-oa7434888.raw",
+      "url": "https://api.openaire.eu/search/publications?title=tetracycline&author=Lucchi&fromDateAccepted=1980-01-01&toDateAccepted=1980-12-31&format=json",
+      "http": 200,
+      "bytes": 567,
+      "sha256": "6f741bf185203160173a6a9b2136a2f7426bba96f9044623b728fc07ce606c5f"
+    },
+    "brom": {
+      "file": "u94-brom.raw",
+      "url": "https://api.crossref.org/works?query.title=Bromelain+Tetracyclin&rows=35&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 21617,
+      "sha256": "44c83444b672e0b346be16c3b63a74de207b7a2623b54f6cfe1e3762df17bc57"
+    },
+    "bromde": {
+      "file": "u94-bromde.raw",
+      "url": "https://api.crossref.org/works?query.title=Tetracyclin+Bromelain+Resorption&rows=35&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 21855,
+      "sha256": "abdf50f20abe4525bf93685dfdad8bcef59d99810edb9a0eb985210ae39835ed"
+    },
+    "bro": {
+      "file": "u94-bro.raw",
+      "url": "https://api.crossref.org/works?query.title=bromelain+tetracycline+concentrations+humans&rows=35&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 20773,
+      "sha256": "2a8f0fe5d0723c3f42789efeec8f3b3833b94f6fd0dec183925598467c85cdae"
+    },
+    "tinpk": {
+      "file": "u94-tinpk.raw",
+      "url": "https://api.crossref.org/works?query.title=pharmacokinetics+tinidazole+ciprofloxacin+combination&rows=35&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 46111,
+      "sha256": "fa8749e3e0a04c515adfa5f1a28fe431c02b4b789d1238ff2d7597f781f44793"
+    },
+    "tinor": {
+      "file": "u94-tinor.raw",
+      "url": "https://api.crossref.org/works?query.title=tinidazole+interaction+pharmacokinetics+norfloxacin&rows=35&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 27205,
+      "sha256": "f93b3d4b7b77070133db9b4762b030d1b56ceb3f02ad35763ad31ac7ed34ebff"
+    },
+    "tinwar": {
+      "file": "u94-tinwar.raw",
+      "url": "https://api.crossref.org/works?query.title=tinidazole+influence+drug+interactions+anticoagulants&rows=35&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 27031,
+      "sha256": "f59833f423e56d03761fdcc9d77dd6565bb6e246654fca5ed984b2fd341693de"
+    },
+    "tinf": {
+      "file": "u94-tinf.raw",
+      "url": "https://api.crossref.org/works?query.title=tinidazole+coadministration+bioavailability&rows=35&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ccontainer-title%2Cvolume%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 33248,
+      "sha256": "b5e30c8e57c3d7517542df9b1b9b09f3b7fb20c4828f5399f1188379878a1544"
+    },
+    "spring": {
+      "file": "u94-spring.raw",
+      "url": "https://link.springer.com/article/10.2165/00044011-200121110-00006",
+      "http": 200,
+      "bytes": 249829,
+      "sha256": "93635d6b04171b3c497d25c7113821c7043d5ae5b394dd91f799a660765e5f6f"
+    },
+    "oatin": {
+      "file": "u94-oatin.raw",
+      "url": "https://api.openaire.eu/search/publications?doi=10.2165/00044011-200121110-00006&format=json",
+      "http": 200,
+      "bytes": 21927,
+      "sha256": "eb07d9ba4412c1b801fdf258d0b0af86aa77f0936780cb18c3a0fd61e7b36d56"
+    },
+    "oatin2": {
+      "file": "u94-oatin2.raw",
+      "url": "https://api.openalex.org/works/https://doi.org/10.2165/00044011-200121110-00006",
+      "http": 200,
+      "bytes": 13854,
+      "sha256": "5db1d49b4418336421d25ee11211d63591adca1c40e7b945c7cbbbc2ac4be1c3"
+    },
+    "wiley": {
+      "file": "u94-wiley.raw",
+      "url": "https://bpspubs.onlinelibrary.wiley.com/doi/10.1111/j.1365-2125.1978.tb00888.x",
+      "http": 403,
+      "bytes": 5965,
+      "sha256": "6130a50cd5a098d629f3b969f05c558b446f38ba136a8b3ee4f2dab8d5104805"
+    },
+    "oabr": {
+      "file": "u94-oabr.raw",
+      "url": "https://api.openaire.eu/search/publications?doi=10.1111/j.1365-2125.1978.tb00888.x&format=json",
+      "http": 200,
+      "bytes": 24038,
+      "sha256": "2267f4299d22a07efd3f796844725bfc4d36dfbb31404767120bdb863501f4d9"
+    },
+    "rt": {
+      "file": "u95-rt.raw",
+      "url": "https://api.crossref.org/works/10.2165/00044011-200121110-00006",
+      "http": 200,
+      "bytes": 2220,
+      "sha256": "d6dcc52b441decd56e8d8f1bdaeeb0cdc01d6ba2158046f5c6b64c51462afa73"
+    }
+  },
+  "review": [
+    {
+      "pid": "308156",
+      "sources": [
+        "oa308156",
+        "cr308156en",
+        "cr308156de"
+      ],
+      "state": "bibliography_only",
+      "next": "調閱 MMW 120，1033–1034，確認痰液採樣與兩組劑量。"
+    },
+    {
+      "pid": "4623701",
+      "sources": [
+        "oa4623701",
+        "cr4623701en",
+        "cr4623701de"
+      ],
+      "state": "bibliography_only",
+      "next": "調閱 Arzneimittelforschung 22，410–412，區分吸收量與血中濃度。"
+    },
+    {
+      "pid": "7434888",
+      "sources": [
+        "oa7434888",
+        "cr7434888en",
+        "cr7434888de"
+      ],
+      "state": "unmatched",
+      "next": "查原刊雙盲試驗各組分母與終點。"
+    },
+    {
+      "pid": "728330",
+      "sources": [
+        "wiley",
+        "oabr"
+      ],
+      "state": "publisher_http_403",
+      "next": "待合法取得全文，比對四環素採樣與統計。"
+    },
+    {
+      "doi": "10.2165/00044011-200121110-00006",
+      "sources": [
+        "tin",
+        "rt",
+        "spring",
+        "oatin",
+        "oatin2"
+      ],
+      "state": "publisher_abstract",
+      "next": "Crossref 429 重取成功。待核全文、離散量與 AUC 單位。"
+    }
+  ]
+}
