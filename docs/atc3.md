@@ -5461,3 +5461,27 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_method_leads.py "$c" "$d/sweep-114-
 [閱讀增量](architecture/atc3/reading-changes-u30b.json)把 21120481 從待讀標題移入[未解追查](architecture/audits/ddi-20270102-actions-u30b.json)，尚有 1,667 個閱讀方向。併入 u29 後共 3,888 頁、68,506 筆、41,702 個 PMID、228 個版本衝突。[圖譜出版狀態](architecture/atc3/u30b-status.json)涵蓋全部 1,402 篇。1,461 對中 94 對有開放訊號，另追 9 個終點。
 
 [分席清單](architecture/atc3/triage-114-u30b.json)由凍結起點 10/459 到 u28b 和本批同為 320/459（69.72%）。至少一位 343/459，健保欄位吻合且達三位 204/459。高風險補充 10/10 分開計。尚差 94 席，依目前分布到 414 席至少需再增加 247 筆合格的席次與夥伴關係。缺證、衝突和沒有實際比較的研究不能補數。
+
+## u31b
+
+[查詢清單](architecture/atc3/u31-manifest.json)按 u30b 共用查詢的待核製劑逐一指定成分、夥伴、論文與摘要雜湊。32 篇一次反查 ClinicalTrials.gov 的 ReferencePMID，完整讀取四份有衍生論文的試驗紀錄。[結果](architecture/atc3/u31-references.json)另有 27 篇未命中，一篇 14715833 只在 NCT00181168 列為背景。未命中不能推定未登錄，背景引用不能證明受試者相同。查詢端不接受以商品名、相似字或研究編號自動補鹽型。
+
+| 原始研究及登錄 | 核對與下一步 |
+| --- | --- |
+| [21929764](https://pmc.ncbi.nlm.nih.gov/articles/PMC3334762/) · [NCT00995839](https://clinicaltrials.gov/study/NCT00995839) | 兩者互引，60 人分三組。正文第 12 段第三組是等張生理食鹽水，登錄介入和詳細說明列 terlipressin 單次注射。登錄所列更新日 2010-02-04 為估計值。歷史版本請求回傳 403，查原始計畫、修訂與實際分派。 |
+| [20718983](https://pubmed.ncbi.nlm.nih.gov/20718983/) · [NCT01152905](https://clinicaltrials.gov/study/NCT01152905) | 登錄 70 人，兩種氣體組，未核 cisatracurium 鹽型。追麻醉用藥文件。 |
+| [32945898](https://pubmed.ncbi.nlm.nih.gov/32945898/) · [NCT02782208](https://clinicaltrials.gov/study/NCT02782208) | 登錄九人，繼續或暫停 GH 替代。仍需核實際製劑與訪視排除。 |
+| [40360261](https://pubmed.ncbi.nlm.nih.gov/40360261/) · [NCT05793684](https://clinicaltrials.gov/study/NCT05793684) | 登錄 25 人，B 期列 AD816，不能由引用的文章題名確認 trazodone 鹽型，需查製劑與各期分母。 |
+
+使用 `{"intent":"interaction","query":"norepinephrine","context":{"partner":"terlipressin"}}`，再把夥伴改為 `arginine vasopressin`。[本批](../src/pharmacy_mcp/data/ddi_batches/20270102-u31b.json)在原有六小時輸注需求外加上微循環終點。論文小血管微血流指數等三組均較基線上升，但組間差異未達顯著。兩對共用第三組，均回傳 `unresolved`。不可將調量當成微循環改善、存活獲益或劑量換算。查 `terlipressin acetate` 只有待核且存在疑義的製劑線索。
+
+產生查詢網址，以及在有收件快取的環境重播本批，可分別執行下列命令。
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --through 20270102-u30b
+PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --manifest docs/architecture/atc3/u31-manifest.json --cache .cache/atc3
+```
+
+規劃下一輪時可在 `--through` 命令加 `--previous docs/architecture/atc3/u31-manifest.json`。對照指定的一批，分列新增或變動、移除及不變的 PMID。沒有變更時網址為空，若要查登錄本身是否更新，省略 `--previous`。超過 50 個 PMID 或回應超過一頁時可重複使用 `--pmid` 分批指定待查編號。新收件使用新標記。將網址的完整回應存為 `review/<tag>-trials.json`，非背景引用另按 `review/<tag>-<NCT>.raw` 及同名 `.log` 保存原回應與時間、網址、狀態、大小和雜湊。清單記錄每份來源的限制與下一步。超過單頁、缺少審閱、跨版的介入名稱或引用角色差異均停止。原圖譜與凍結檔不覆寫。
+
+[圖譜追查](architecture/audits/ddi-20270102-actions-u31b.json) 1,461 對、1,402 篇，未解訊號由 94 增至 96 對，另有 9 項終點。[固定分母](architecture/atc3/progress-114-u31b.json)逐席證據與 u30b 相同，320/459，距 414 差 94 席。本次爭議不影響三種優先藥已計分的夥伴。

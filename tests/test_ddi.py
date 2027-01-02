@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u30b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u31b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1461 and result["counts"] == {"endpoint": 9, "signal": 94}
+    assert result["pairs"] == 1461 and result["counts"] == {"endpoint": 9, "signal": 96}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 94,
+        "search_history": 96,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -6671,8 +6671,12 @@ async def test_u02_distinguish_titrated_requirement_from_flow_and_tracer_from_pr
         page = result.data["provider_results"]["ddi-evidence"]
         (claim,) = page["claims"]
         assert claim["affected"] == "norepinephrine" and claim["coadministered"] == name
-        (study,) = claim["studies"]
-        assert study["pmid"] == "21929764"
+        study, flow = claim["studies"]
+        assert page["uncertainty"] == "unresolved"
+        assert any("NCT00995839" in w and "安慰劑" in w for w in result.warnings)
+        assert flow["relation"] == "different_endpoint"
+        assert flow["pmid"] == study["pmid"] == "21929764"
+        assert not flow["study_condition"]["clinical_transfer"]
         m = study["measurements"]
         assert (m["baseline_median_mcg_kg_min"], m["at_6h_median_mcg_kg_min"]) == (
             baseline,
@@ -6705,6 +6709,7 @@ async def test_u02_distinguish_titrated_requirement_from_flow_and_tracer_from_pr
         assert (
             not page["claims"]
             and page["formulation_lead"]["status"] == "salt_unverified"
+            and page["formulation_lead"]["source_disputed"]
         )
 
 

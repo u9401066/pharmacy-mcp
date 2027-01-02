@@ -12,6 +12,65 @@ from pydantic import BaseModel, ConfigDict, Field
 from pharmacy_mcp.domain.models.ddi_pk import PKTables, StatinTable
 from pharmacy_mcp.domain.models.ddi_scope import EndpointScope
 
+# These exact combinations have studies of the named drug with no verified
+# formulation. Do not derive keys by trimming words from user input.
+FORMULATION_LEADS = {
+    ("cisatracurium besylate", "ephedrine"): ("cisatracurium", "25097735"),
+    ("cisatracurium besylate", "ketamine"): ("cisatracurium", "23115682"),
+    ("cisatracurium besylate", "esketamine"): ("cisatracurium", "40295922"),
+    ("cisatracurium besylate", "remifentanil"): ("cisatracurium", "22977750"),
+    ("cisatracurium besylate", "propofol"): ("cisatracurium", "24573971"),
+    ("levocetirizine dihydrochloride", "ciclesonide"): (
+        "levocetirizine",
+        "25729623",
+    ),
+    ("cisatracurium besylate", "nitrous oxide"): ("cisatracurium", "20718983"),
+    ("cisatracurium besylate", "dexamethasone"): ("cisatracurium", "28367286"),
+    ("pilocarpine hcl", "dapiprazole"): ("pilocarpine", "7557512"),
+    ("pilocarpine hcl", "uf-021"): ("pilocarpine", "8109466"),
+    ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
+    ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
+    ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
+    ("neomycin (sulfate)", "niacin"): ("neomycin", "6388897"),
+    ("neomycin (sulfate)", "cholestyramine"): ("neomycin", "387820"),
+    ("somatropin", "acipimox"): ("growth hormone", "32945898"),
+    ("somatropin", "prednisolone"): ("growth hormone", "9440482"),
+    ("somatropin", "hydrocortisone"): ("growth hormone", "8796136"),
+    ("somatropin", "cortisone acetate"): ("growth hormone", "14616886"),
+    ("somatropin", "testosterone"): ("growth hormone", "21239519"),
+    ("somatropin", "testosterone enanthate"): ("growth hormone", "15827107"),
+    ("somatropin", "oxandrolone"): ("growth hormone", "7350294"),
+    ("thyrotropin alfa", "iodine-123"): (
+        "recombinant human thyrotropin",
+        "16317054",
+    ),
+    ("thyrotropin alfa", "fludeoxyglucose f 18"): (
+        "recombinant human thyrotropin",
+        "14715833",
+    ),
+    ("terlipressin acetate", "norepinephrine"): ("terlipressin", "21929764"),
+    ("terlipressin-acetate (=glypressin)", "norepinephrine"): (
+        "terlipressin",
+        "21929764",
+    ),
+    ("lercanidipine hydrochloride", "enalapril"): ("lercanidipine", "17581601"),
+    ("lercanidipine hydrochloride", "fluvastatin"): (
+        "lercanidipine",
+        "19033449",
+    ),
+    ("lercanidipine hydrochloride", "carvedilol"): (
+        "lercanidipine",
+        "31353479",
+    ),
+    ("emedastine (as difumarate)", "ethanol"): ("emedastine", "11949773"),
+    ("phenylpropanolamine hcl (=dl-norephedrine hcl)", "selegiline"): (
+        "phenylpropanolamine",
+        "17554106",
+    ),
+    ("trazodone hydrochloride", "clarithromycin"): ("trazodone", "19242403"),
+    ("trazodone hydrochloride", "viloxazine"): ("trazodone", "40360261"),
+}
+
 
 class DDIFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -1008,65 +1067,7 @@ class DDIGraph:
 
     def formulation_lead(self, term: str, other: str) -> Record | None:
         """Point to a reviewed search lead without resolving a formulation or importing a claim."""
-        # These exact combinations have studies of the named drug with no verified
-        # formulation. Do not derive keys by trimming words from user input.
-        candidates = {
-            ("cisatracurium besylate", "ephedrine"): ("cisatracurium", "25097735"),
-            ("cisatracurium besylate", "ketamine"): ("cisatracurium", "23115682"),
-            ("cisatracurium besylate", "esketamine"): ("cisatracurium", "40295922"),
-            ("cisatracurium besylate", "remifentanil"): ("cisatracurium", "22977750"),
-            ("cisatracurium besylate", "propofol"): ("cisatracurium", "24573971"),
-            ("levocetirizine dihydrochloride", "ciclesonide"): (
-                "levocetirizine",
-                "25729623",
-            ),
-            ("cisatracurium besylate", "nitrous oxide"): ("cisatracurium", "20718983"),
-            ("cisatracurium besylate", "dexamethasone"): ("cisatracurium", "28367286"),
-            ("pilocarpine hcl", "dapiprazole"): ("pilocarpine", "7557512"),
-            ("pilocarpine hcl", "uf-021"): ("pilocarpine", "8109466"),
-            ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
-            ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
-            ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
-            ("neomycin (sulfate)", "niacin"): ("neomycin", "6388897"),
-            ("neomycin (sulfate)", "cholestyramine"): ("neomycin", "387820"),
-            ("somatropin", "acipimox"): ("growth hormone", "32945898"),
-            ("somatropin", "prednisolone"): ("growth hormone", "9440482"),
-            ("somatropin", "hydrocortisone"): ("growth hormone", "8796136"),
-            ("somatropin", "cortisone acetate"): ("growth hormone", "14616886"),
-            ("somatropin", "testosterone"): ("growth hormone", "21239519"),
-            ("somatropin", "testosterone enanthate"): ("growth hormone", "15827107"),
-            ("somatropin", "oxandrolone"): ("growth hormone", "7350294"),
-            ("thyrotropin alfa", "iodine-123"): (
-                "recombinant human thyrotropin",
-                "16317054",
-            ),
-            ("thyrotropin alfa", "fludeoxyglucose f 18"): (
-                "recombinant human thyrotropin",
-                "14715833",
-            ),
-            ("terlipressin acetate", "norepinephrine"): ("terlipressin", "21929764"),
-            ("terlipressin-acetate (=glypressin)", "norepinephrine"): (
-                "terlipressin",
-                "21929764",
-            ),
-            ("lercanidipine hydrochloride", "enalapril"): ("lercanidipine", "17581601"),
-            ("lercanidipine hydrochloride", "fluvastatin"): (
-                "lercanidipine",
-                "19033449",
-            ),
-            ("lercanidipine hydrochloride", "carvedilol"): (
-                "lercanidipine",
-                "31353479",
-            ),
-            ("emedastine (as difumarate)", "ethanol"): ("emedastine", "11949773"),
-            ("phenylpropanolamine hcl (=dl-norephedrine hcl)", "selegiline"): (
-                "phenylpropanolamine",
-                "17554106",
-            ),
-            ("trazodone hydrochloride", "clarithromycin"): ("trazodone", "19242403"),
-            ("trazodone hydrochloride", "viloxazine"): ("trazodone", "40360261"),
-        }
-        selected = candidates.get((term, other))
+        selected = FORMULATION_LEADS.get((term, other))
         if not selected:
             return None
         drug, pmid = selected

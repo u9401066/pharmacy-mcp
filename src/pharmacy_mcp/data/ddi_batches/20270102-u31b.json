@@ -1,0 +1,176 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u31b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u02-terli": {
+      "query": "(terlipressin[tiab] OR glypressin[tiab]) AND (norepinephrine[tiab] OR noradrenaline[tiab] OR vasopressor requirement[tiab] OR catecholamine requirement[tiab] OR phenylephrine[tiab]) AND (randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "41121365",
+        "30076614",
+        "21336777",
+        "37812332",
+        "22322237",
+        "27633962",
+        "30178092",
+        "29971593",
+        "27762512",
+        "21962618",
+        "34606933",
+        "30971593",
+        "18027874",
+        "23601499",
+        "28625256",
+        "18557715",
+        "21929764",
+        "28294557",
+        "15618781",
+        "42107132",
+        "11133595",
+        "28564127",
+        "37145232",
+        "16148457",
+        "34719443",
+        "19664253",
+        "37543161",
+        "18308741",
+        "28924736",
+        "22580654"
+      ],
+      "total": 30,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21929764": {
+      "pmid": "21929764",
+      "title": "Effects of vasopressinergic receptor agonists on sublingual microcirculation in norepinephrine-dependent septic shock.",
+      "year": "2011",
+      "doi": "10.1186/cc10453",
+      "abstract_sha256": "e55d3f920b088f52ebb6772f07f2accaa2d6cfff89c53303fb5b2f6dde5c2a6a",
+      "pmcid": "PMC3334762",
+      "xml_sha256": "1903c52aa0d3eb5448d4fe3c0671853b61547fadff0d90db06150515bce3882a"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "兩個比較共用的對照組與登錄不符。",
+        "next_step": "調閱 NCT00995839 歷次版本、原始計畫修訂及實際分派紀錄，核對勘誤及兩個終點。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "21929764": "正文 Study design 第一段為等張生理食鹽水，NCT00995839 的介入及詳細說明列 terlipressin 單次注射。"
+        },
+        "variables": [
+          "第三組介入",
+          "試驗計畫版本",
+          "微循環和升壓劑需求"
+        ],
+        "uncertainty": "登錄與論文互引且同列 60 人，但第三組介入不同。不能確認計畫變更、登錄差錯或研究範圍。"
+      },
+      "pair": [
+        "terlipressin",
+        "norepinephrine"
+      ],
+      "searches": [
+        "u02-terli"
+      ],
+      "findings": [
+        {
+          "pmid": "21929764",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "sublingual microvascular flow index at six hours with a disputed third study arm",
+          "direction": "reported",
+          "observation": "三組小血管微血流指數、灌流血管密度及比例相對基線均上升（各 P<0.05），六小時微循環絕對及相對變化未見組間顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 60.0,
+            "arm_n": 20.0,
+            "hours": 6.0
+          },
+          "locator": "Results / Microcirculatory variables / p[1]"
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "兩個比較共用的對照組與登錄不符。",
+        "next_step": "調閱 NCT00995839 歷次版本、原始計畫修訂及實際分派紀錄，核對勘誤及兩個終點。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "21929764": "正文 Study design 第一段為等張生理食鹽水，NCT00995839 的介入及詳細說明列 terlipressin 單次注射。"
+        },
+        "variables": [
+          "第三組介入",
+          "試驗計畫版本",
+          "微循環和升壓劑需求"
+        ],
+        "uncertainty": "登錄與論文互引且同列 60 人，但第三組介入不同。不能確認計畫變更、登錄差錯或研究範圍。"
+      },
+      "pair": [
+        "arginine vasopressin",
+        "norepinephrine"
+      ],
+      "searches": [
+        "u02-terli"
+      ],
+      "findings": [
+        {
+          "pmid": "21929764",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "sublingual microvascular flow index at six hours with a disputed third study arm",
+          "direction": "reported",
+          "observation": "三組小血管微血流指數、灌流血管密度及比例相對基線均上升（各 P<0.05），六小時微循環絕對及相對變化未見組間顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 60.0,
+            "arm_n": 20.0,
+            "hours": 6.0
+          },
+          "locator": "Results / Microcirculatory variables / p[1]"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "terlipressin",
+        "norepinephrine"
+      ],
+      "pmid": "21929764",
+      "endpoint": "sublingual microvascular flow index at six hours with a disputed third study arm",
+      "locator": "Results / Microcirculatory variables / p[1]",
+      "source_sha256": "1903c52aa0d3eb5448d4fe3c0671853b61547fadff0d90db06150515bce3882a",
+      "index_drug": "norepinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "NCT00995839。敗血性休克，論文報告 60 人分三組，各 20 人。以 norepinephrine 維持目標平均動脈壓，兩個藥對共用同一對照。",
+      "limits": "微血流指數是主要終點，不能用次要的 norepinephrine 輸注量變化代替。正文 Study design 為等張生理食鹽水，試驗登錄第三組為 terlipressin 單次注射，待核版本與實際分派。未達顯著不代表等效。"
+    },
+    {
+      "pair": [
+        "arginine vasopressin",
+        "norepinephrine"
+      ],
+      "pmid": "21929764",
+      "endpoint": "sublingual microvascular flow index at six hours with a disputed third study arm",
+      "locator": "Results / Microcirculatory variables / p[1]",
+      "source_sha256": "1903c52aa0d3eb5448d4fe3c0671853b61547fadff0d90db06150515bce3882a",
+      "index_drug": "norepinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "NCT00995839。敗血性休克，論文報告 60 人分三組，各 20 人。以 norepinephrine 維持目標平均動脈壓，兩個藥對共用同一對照。",
+      "limits": "微血流指數是主要終點，不能用次要的 norepinephrine 輸注量變化代替。正文 Study design 為等張生理食鹽水，試驗登錄第三組為 terlipressin 單次注射，待核版本與實際分派。未達顯著不代表等效。"
+    }
+  ]
+}

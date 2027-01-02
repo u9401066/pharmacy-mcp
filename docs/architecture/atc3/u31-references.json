@@ -1,0 +1,175 @@
+{
+  "scope": "registry_references_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "manifest_sha256": "ac588d0983d3bad9526bfd17913d64cba6019041458f39ac1a04dffbe725cee2",
+  "links": {
+    "28367286": {},
+    "25097735": {},
+    "40295922": {},
+    "23115682": {},
+    "20718983": {
+      "NCT01152905": [
+        "DERIVED"
+      ]
+    },
+    "24573971": {},
+    "22977750": {},
+    "11949773": {},
+    "352088": {},
+    "36241872": {},
+    "31353479": {},
+    "17581601": {},
+    "19033449": {},
+    "25729623": {},
+    "387820": {},
+    "6388897": {},
+    "17554106": {},
+    "7557512": {},
+    "8109466": {},
+    "32945898": {
+      "NCT02782208": [
+        "DERIVED"
+      ]
+    },
+    "14616886": {},
+    "8796136": {},
+    "7350294": {},
+    "9440482": {},
+    "21239519": {},
+    "15827107": {},
+    "21929764": {
+      "NCT00995839": [
+        "DERIVED"
+      ]
+    },
+    "14715833": {
+      "NCT00181168": [
+        "BACKGROUND"
+      ]
+    },
+    "16317054": {},
+    "19242403": {},
+    "40360261": {
+      "NCT05793684": [
+        "DERIVED"
+      ]
+    },
+    "1336784": {}
+  },
+  "reviews": {
+    "NCT00995839": {
+      "sha256": "2fe4de29cee9314bbd8e1f5273d274fb7f48ba9705e465c2c3f734eee9dd9ab8",
+      "limit": "21929764 摘要及正文第 12 段的對照為等張生理食鹽水。登錄的試驗臂、介入及詳細說明均列 terlipressin 單次注射。樣本數相同，未能確認第三組，亦無 acetate。",
+      "next_step": "查歷次計畫、實際分派與勘誤，同時保留兩個共用對照的疑義。",
+      "registered": {
+        "count": 60,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2010-02-04",
+        "type": "ESTIMATED"
+      },
+      "references": {
+        "21929764": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00995839",
+      "observed": "2027-01-02T04:01:21.357978+00:00",
+      "interventions": [
+        "continuous infusion of terlipressin",
+        "Arginine vasopressin",
+        "terlipressin bolus administration"
+      ]
+    },
+    "NCT01152905": {
+      "sha256": "555ac50ff39636082376e6fc91ee6984a74d9ae50141648d92b2c8813fc4d490",
+      "limit": "20718983 登錄描述兩組吸入氣體及麻醉方式，未提供 cisatracurium 的鹽型。",
+      "next_step": "追原始麻醉紀錄或研究用藥文件。",
+      "registered": {
+        "count": 70,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2010-06-29",
+        "type": "ESTIMATED"
+      },
+      "references": {
+        "20718983": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01152905",
+      "observed": "2027-01-02T04:01:21.139879+00:00",
+      "interventions": []
+    },
+    "NCT02782208": {
+      "sha256": "f5e9ed4334c2852d9566b10244528db4fdfd4c2df8a21b67fa3d66a8ce429ca3",
+      "limit": "32945898 登錄 GH 持續替代或暫停，未載明每人的實際製劑，不能轉入 somatropin。",
+      "next_step": "查研究期間個別製劑和既有 9 人登錄的分母差異。",
+      "registered": {
+        "count": 9,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2020-03-26",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "32945898": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02782208",
+      "observed": "2027-01-02T04:01:21.846548+00:00",
+      "interventions": [
+        "Acipimox",
+        "Placebo",
+        "GH substitution",
+        "GH pause"
+      ]
+    },
+    "NCT05793684": {
+      "sha256": "9587ce4b3c505f934b5b8308ea9474910ee690e3577ead23b731b7fdd9c557a0",
+      "limit": "40360261 登錄列 Period A、B、C，B 為 AD816，介入欄未確認 trazodone 鹽型。",
+      "next_step": "追藥品規格、25 人至 24 人的分析流程及完整各期資料。",
+      "registered": {
+        "count": 25,
+        "type": "ACTUAL"
+      },
+      "last_update": {
+        "date": "2023-11-15",
+        "type": "ACTUAL"
+      },
+      "references": {
+        "40360261": [
+          "DERIVED"
+        ]
+      },
+      "not_listed": [],
+      "flow": {
+        "state": "no_posted_results"
+      },
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05793684",
+      "observed": "2027-01-02T04:01:21.547206+00:00",
+      "interventions": [
+        "Period A",
+        "Period B",
+        "Period C"
+      ]
+    }
+  }
+}
