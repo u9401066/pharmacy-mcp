@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile large PubMed searches before requesting details](docs/atc3.md#u86). Capture complete ID sets through PubMed Search MCP, hold mismatches and fetch only missing records in batches of up to 100.
+
 - [Review 25 new reading leads and 14 remaining partial trial-ID matches](docs/atc3.md#u85). Retain missing results, duplicate reports and measurement-only mentions.
 
 - [Trace four enzyme studies and two Taiwan inserts](docs/atc3.md#u84b). Evidence 2027.1.2.34 adds two counted partners for B06A-2 and preserves a cancelled permit, a separate add-on result and an unverified Seaprose-S mapping.

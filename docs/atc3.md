@@ -6400,3 +6400,19 @@ uv run python scripts/atc3_product_evidence.py lookup AC39719100
 d=docs/architecture/atc3
 uv run python scripts/atc3_reading_batch.py "$d/sweep-114-u75b.json" "$d/sweep-114-u84b.json" "$d/reading-changes-u84b.json" .cache/atc3 --review "$d/u85-review.json" | diff - "$d/u85-review.json"
 ```
+
+## u86
+
+[八個超過 100 筆的原查詢](architecture/atc3/u83all-receipts.json)以 PubMed Search MCP 0.12.0 的 `esearch_snapshot` 重取完整編號，保留觀測時間、翻譯雜湊與查詢診斷。每個查詢只取一次編號，不寫入歷史工作階段金鑰。每組上限 9,999 筆。總數、原始查詢、首批歸屬、警示或重複編號任一異常，先隔離該組。首批以外的舊編號無完整快照，總數一致也不能排除等量增刪。
+
+[對帳](architecture/atc3/u86-index.json)共 2,194 個命中，扣除 8 組各 100 筆與跨組重複後，剩 1,361 個不同 PMID。排除 u84b 已有 271 篇，分 [11 頁](architecture/atc3/u86-receipts.json)收回 1,090 篇，每頁強制比對完整編號集合。[預檢](architecture/atc3/u86-preflight.json)未發現重複。26 篇缺摘要、1 篇隔離，判讀前不計夥伴。
+
+使用已留存的快取重播。首次擷取用獨立 SDK 環境執行相同腳本，傳入來源收件檔、新目錄與 `--fetch`。以 `--plan-only` 匯出計畫供 `scripts/ddi_update.py collect` 執行。更新時使用新批號與新目錄，分開保留變動的搜尋。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+set -- "$d/u83all-receipts.json" "$c/u86-index" --sweep "$d/sweep-114-u84b.json" --tag u86
+uv run python scripts/atc3_capped_index.py "$@" | diff - "$d/u86-index.json"
+uv run python scripts/atc3_capped_index.py "$@" --capture "$c" | diff - "$d/u86-receipts.json"
+```
