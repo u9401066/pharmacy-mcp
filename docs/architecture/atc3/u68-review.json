@@ -1,0 +1,48 @@
+{
+  "scope": "name_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "source_sha256": "0696fde5fe8e8c534cf787517be47806af174f813488fd948a7b892590f93ad0",
+  "records": {
+    "10350343": {
+      "state": "prior_therapy",
+      "basis": "43 人接受 2-CdA，10 人曾接受含 chlorambucil 等治療。",
+      "next_step": "核時序，不把過往療程當同期用藥。"
+    },
+    "18412314": {
+      "state": "equivalent_unit",
+      "basis": "題名 prednisolone，摘要按 prednisone 等效劑量記錄。",
+      "next_step": "回查實際類固醇清單，不由換算單位推藥名。"
+    },
+    "2021542": {
+      "state": "hold_identity",
+      "basis": "MOPP 題名寫 prednisolone，摘要列 prednisone。299 人隨機分派，290 人可評估。",
+      "next_step": "查原始方案與用藥表，不能由縮寫決定類固醇。"
+    },
+    "2189595": {
+      "state": "background",
+      "basis": "題名為 carboplatin，摘要以 cisplatin 討論比較背景。",
+      "next_step": "另取試驗分組，不能由引言推定共同暴露。"
+    },
+    "29798120": {
+      "state": "hold_identity",
+      "basis": "題名與目的為 cetirizine，方法段對照組卻寫 levocetirizine。",
+      "next_step": "核原刊藥品資料或試驗計畫，不能依滴劑體積換算身分。"
+    },
+    "36926434": {
+      "state": "hold_identity",
+      "basis": "題名和方法段為 epinephrine，摘要及表一、表二的 E 組註腳為 ephedrine。",
+      "next_step": "查原始登錄、藥房分組紀錄或勘誤，不以出現次數決定 E 組成分。"
+    },
+    "8208913": {
+      "state": "alternating_regimen",
+      "basis": "題名列 prednisolone，摘要提及靜脈 methylprednisolone 次群。按月交替療程。",
+      "next_step": "核口服、靜脈時序與人數，不當成同一藥或同期。"
+    },
+    "8992677": {
+      "state": "proposed_comparator",
+      "basis": "chlorambucil 只在建議未來試驗中列入。原研究十人用 cladribin。",
+      "next_step": "核實後續對照試驗，不由研究建議建立藥對。"
+    }
+  }
+}

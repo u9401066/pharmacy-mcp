@@ -1090,8 +1090,11 @@ def pack(
     decisions = [
         json.loads(line) for line in review.read_text().splitlines() if line.strip()
     ]
-    if preflight is not None:
-        gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))
+    gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))
+    if preflight is None:
+        for decision in decisions:
+            gate["check_name_holds"](decision)
+    else:
         report = gate["replay"](cache.parent, preflight)
         for decision in decisions:
             gate["check_selection"](report, decision)

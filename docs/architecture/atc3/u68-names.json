@@ -1,0 +1,193 @@
+{
+  "scope": "name_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u66b",
+  "inputs": {
+    "sweep-114-u66b.json": "b973f4db95ef0a41ebd79ce40e4b38c143f7838cb5ad9035e38f003f953b238e",
+    "u66b-status.json": "590fb11f071105949cb234fb7fd04102f9215279f600ee17cf304bd935b469bb",
+    "u68-watch.json": "e8d511b28e1b2cd6e66c228cde776318cf4aad171e3461248e3717fbe47b7aa1",
+    "u68-xml.json": "48827c83810a319b76fb3ebc9f381455382a8958120e89488d283b877bf05c7c"
+  },
+  "counts": {
+    "searches": 4120,
+    "hits": 76966,
+    "pmids": 46817,
+    "pairs": 44,
+    "flagged": 8
+  },
+  "records": {
+    "10350343": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "e8c240fbecc820790fbe0479abd86eb0ff7ff4d7ea68c2ac8dff348073252c3e": {
+          "flags": [
+            {
+              "title": "cladribine",
+              "section": "abstract",
+              "other": "chlorambucil"
+            }
+          ],
+          "searches": [
+            "u15-clad",
+            "u46-chlor",
+            "u46win-chlor3"
+          ]
+        }
+      }
+    },
+    "18412314": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "8cfcc2203a588df013734066766c586a7802e6c24930758f9232c9e39e2c30cc": {
+          "flags": [
+            {
+              "title": "prednisolone",
+              "section": "abstract",
+              "other": "prednisone"
+            }
+          ],
+          "searches": [
+            "s16-azathioprine"
+          ]
+        }
+      }
+    },
+    "2021542": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "49232de9fc8ee259806775602e600130f5e588b4b614fd71b86ba3919dd112a4": {
+          "flags": [
+            {
+              "title": "prednisolone",
+              "section": "abstract",
+              "other": "prednisone"
+            }
+          ],
+          "searches": [
+            "t11-clpred",
+            "t19-chlc"
+          ]
+        }
+      }
+    },
+    "2189595": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "9a9efc462e9f1a10bffeff239d9acbca43d2eca3d87f11174177c62dd4b82d6c": {
+          "flags": [
+            {
+              "title": "carboplatin",
+              "section": "abstract",
+              "other": "cisplatin"
+            }
+          ],
+          "searches": [
+            "t25-s90-chl-3-1",
+            "u46win-chlor2"
+          ]
+        }
+      }
+    },
+    "29798120": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "a26168a4ef9280329dcdef3d258bccb86b6a57f58cfbe75d3d959896069c4901": {
+          "flags": [
+            {
+              "title": "cetirizine",
+              "section": "methods_1",
+              "other": "levocetirizine"
+            }
+          ],
+          "searches": [
+            "u46-lev",
+            "u46sec-per"
+          ]
+        }
+      }
+    },
+    "36926434": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "86d2fcbcfa535ea1d466551b96f51fd31cd673a3ab10519e707be2a45f6b2b48": {
+          "flags": [
+            {
+              "title": "epinephrine",
+              "section": "abstract",
+              "other": "ephedrine"
+            }
+          ],
+          "searches": [
+            "t25-s58-atr-mag-2",
+            "t25-t11-cis-3"
+          ]
+        }
+      },
+      "original": {
+        "pmcid": "PMC10012019",
+        "sha256": "d02289aea279b4252b2f8f13b2e5e8691666bb579335d85cae1f8b2afa668f4b",
+        "mentions": {
+          "title": [
+            "epinephrine"
+          ],
+          "abstract": [
+            "ephedrine"
+          ],
+          "body/sec[2]/p[5]": [
+            "epinephrine"
+          ],
+          "Table 1 foot": [
+            "ephedrine"
+          ],
+          "Table 2 foot": [
+            "ephedrine"
+          ]
+        }
+      }
+    },
+    "8208913": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "6b688eb29f35d8f1a584b45e77c97496c99ed305dd9bef645b1b5054595b4ce2": {
+          "flags": [
+            {
+              "title": "prednisolone",
+              "section": "abstract",
+              "other": "methylprednisolone"
+            }
+          ],
+          "searches": [
+            "t25-s48-chl-pk-1",
+            "t69x-cl2"
+          ]
+        }
+      }
+    },
+    "8992677": {
+      "prior_version_conflict": false,
+      "publication_alert": false,
+      "versions": {
+        "654e67f83b0f73d0bd4967868171b783b9983f3697cb3073ce4c001ed57b5dee": {
+          "flags": [
+            {
+              "title": "cladribine",
+              "section": "abstract",
+              "other": "chlorambucil"
+            }
+          ],
+          "searches": [
+            "u46win-chlor3"
+          ]
+        }
+      }
+    }
+  }
+}

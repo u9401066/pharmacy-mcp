@@ -6091,3 +6091,22 @@ PYTHONPATH=src uv run python scripts/atc3_shared_controls.py "$c/review" "$d/u66
 d=docs/architecture/atc3
 PYTHONPATH=src uv run python scripts/atc3_public_retrieval.py .cache/atc3 "$d/u67-preflight.json" "$d/u67-public.json" | diff - "$d/u67-findings.json"
 ```
+
+## u68
+
+2027 年 1 月 2 日把[44 組待核藥名](architecture/atc3/u68-watch.json)套用到 u66b 凍結的 4,120 組搜尋。這份詞表供檢索稽核使用，沒有官方易混淆藥名清單的涵蓋保證。每筆先核收件雜湊與 PMID 順序，再就同一文字版本的題名、摘要與有明確標記的方法段比對完整詞。對另外指定的 PMC 原文核對 PMID、PMCID、正文方法段和表格註腳。沒有把不同版本的欄位拼成一篇，也未將同篇出現的兩個藥名直接當作併用。
+
+[重播結果](architecture/atc3/u68-names.json)覆蓋 76,966 筆收件、46,817 個 PMID。八篇觸發人工閱讀，見[逐篇理由及下一步](architecture/atc3/u68-review.json)。其中三篇保留用藥身分未解。即使省略 `--preflight`，`ddi_update.py pack` 仍會拒收這三篇的 finding。文獻可繼續作為追查線索，待核實後另存新版判讀及原始來源。這三篇尚未進入圖譜，與已建邊的 111 組未解訊號分開統計。
+
+| PMID | 需核對的差異 |
+| --- | --- |
+| [36926434](https://pmc.ncbi.nlm.nih.gov/articles/PMC10012019/) | 題名、正文方法第五段寫 epinephrine，摘要、表一和表二 E 組註腳寫 ephedrine。查原試驗登錄、分組紀錄或勘誤。 |
+| [29798120](https://pubmed.ncbi.nlm.nih.gov/29798120/) | 題名及目的寫 cetirizine，方法寫 levocetirizine。須核原製劑。 |
+| [2021542](https://pubmed.ncbi.nlm.nih.gov/2021542/) | MOPP 題名寫 prednisolone，摘要寫 prednisone。先核方案與實際用藥。 |
+
+其餘五篇分別出現既往治療、換算單位、研究背景、交替療程或未來試驗建議。保留其他收錄門檻，不自動核可。單篇衝突與 229 個跨版本差異分開追蹤。固定三夥伴涵蓋率維持 320/459。
+
+```bash
+d=docs/architecture/atc3
+PYTHONPATH=src uv run python scripts/atc3_section_names.py .cache/atc3 "$d/sweep-114-u66b.json" "$d/u66b-status.json" "$d/u68-watch.json" "$d/u68-xml.json" | diff - "$d/u68-names.json"
+```

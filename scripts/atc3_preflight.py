@@ -693,8 +693,27 @@ def linked_holds():
     )
 
 
+def check_name_holds(row):
+    """Only reviewed exposure ambiguities stop intake, never lexical hints alone."""
+    source = T["ROOT"] / "u68-names.json"
+    notes = T["ROOT"] / "u68-review.json"
+    if sha(notes) != "837b5ef809b7d9e1ca9b2219c0fe06d038feeb41ab85493e718c9fbe15f1c3d4":
+        raise ValueError("Changed name review")
+    review = read(notes)
+    if review["source_sha256"] != sha(source):
+        raise ValueError("Changed section names")
+    for finding in row["findings"]:
+        pid = str(finding["pmid"]).strip()
+        note = review["records"].get(pid)
+        if note and note["state"] == "hold_identity":
+            raise ValueError(
+                f"Unresolved intervention identity {pid}: {note['next_step']}"
+            )
+
+
 def check_selection(report, row):
     """A read priority never substitutes for review. Reject quarantined evidence."""
+    check_name_holds(row)
     for key in row["searches"]:
         if key not in report["current_sha256"]:
             raise ValueError("Search outside preflight")

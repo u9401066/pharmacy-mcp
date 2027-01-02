@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對同篇文章不同段落的藥名](docs/atc3.md#u68)。三篇研究的實際用藥仍有歧義，批次收錄會停下並列出待查項目。
+
 [判斷出版商是否真的回傳 PDF](docs/atc3.md#u67)。即使 HTTP 200，若取得摘要網頁仍保留為缺全文。
 
 查 `chlorambucil` 與 `obinutuzumab` 可[分開讀原刊和登錄追蹤數字](docs/atc3.md#u66b)。CLL11 第一階段兩項分析共用 118 人對照組，不能合計。
