@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Find primary reports missed by trial tags](docs/atc3.md#u42). Reuse 58 tagged records and fetch four additional titles. Check the role of each drug in the full text. The iron example shows why a protocol and a pooled analysis can both say 90 and refer to different populations.
+
 [Compare endpoints for levocetirizine and montelukast](docs/atc3.md#u41b). The query separates individual symptoms from total scores and flags inconsistent significance statements. Changing the order of the two drugs retains these limits.
 
 [Screen EU trial records by field](docs/atc3.md#u40). Of 147 national protocols, 29 mention the search term only in eligibility criteria. A registry match alone cannot establish coadministration.

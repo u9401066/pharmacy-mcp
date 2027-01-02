@@ -1,0 +1,96 @@
+{
+  "scope": "pooled_formulation_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "trials": {
+    "NCT05456932": {
+      "capture": {
+        "observed": "2027-01-02T05:14:38.772468+00:00",
+        "request": "https://clinicaltrials.gov/api/v2/studies/NCT05456932",
+        "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT05456932 application/json",
+        "size": 16741,
+        "sha256": "9f15d1534a5f9a6b9d5f4a0957aee6ead46bc4d86db665b05036d88502c0d712"
+      },
+      "sponsor_code": "NL79105.058.22",
+      "updated": {
+        "date": "2023-03-31",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 90,
+        "type": "ESTIMATED"
+      },
+      "arms": [
+        "Intravenous iron",
+        "Ferric maltol",
+        "Ferrous fumarate"
+      ],
+      "derived_pmids": [
+        "42261111",
+        "38296290"
+      ]
+    },
+    "NCT05581420": {
+      "capture": {
+        "observed": "2027-01-02T05:15:45.599189+00:00",
+        "request": "https://clinicaltrials.gov/api/v2/studies/NCT05581420",
+        "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT05581420 application/json",
+        "size": 15242,
+        "sha256": "0af981c4b36a6a4b5d5973f4250ab9a58fa837869b25610767f19e82389d9c6e"
+      },
+      "sponsor_code": "NL79363.058.21",
+      "updated": {
+        "date": "2022-10-14",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 152,
+        "type": "ESTIMATED"
+      },
+      "arms": [
+        "Oral iron",
+        "IV Iron"
+      ],
+      "derived_pmids": [
+        "42261111"
+      ]
+    }
+  },
+  "articles": {
+    "38296290": {
+      "pmc": "PMC10828887",
+      "xml_sha256": "d242b55e55a36edcd34cbcdf969e346a658319847983efd4f013313f9f11a634",
+      "abstract_sha256": "e034e86a00308baf87ea8ee0f9dac122f6adf65524ae43bb88cf2a0ad887054f",
+      "paragraph_sha256": {
+        "11": "1453411866e2215683f4007e9cff3de6390c4713730deeac436455a66214bb30",
+        "42": "c119559f454c7aff1c25460195fd4500567caf47d24aac4ef2ad26945b2bc084",
+        "47": "849ff52c4361913afbd76f4a26eeb8068a2f9aecd496ba3c2f57a936306ca1b9"
+      }
+    },
+    "42261111": {
+      "pmc": "PMC13309206",
+      "xml_sha256": "e3b0f0e00be868b245d6283c83eae554c4dd258c2a288015f8dacd8cada339a2",
+      "abstract_sha256": "de2f4bb7c9c83f1be236c352485da111a9d611bdf2a1f2fbbde044aff6baeb62",
+      "paragraph_sha256": {
+        "6": "170a4535aef14b0b4208ddb5909b1c3d100d538578d1322bdddfd0836efe3ab4",
+        "7": "0141b29fce48190e214cc7027a00744f7f7678f1c7c5bdf1e37199d629c90fd1",
+        "8": "2cc17262a6a85d9483e89958d2fdddca7b96421fa167fbae11c9b4c4bb5d4f3b",
+        "18": "cd891475f837d6f260bd435944ce37c5b3619bcc2c5ae1a978fb1373187a4ac9",
+        "49": "1ed0a73fa12442b1f8a3a1151d1f69341bed8205c95b7ad44688ee784ddb063d",
+        "53": "79e62d7eac409fbe10cb44d47384ccf112e7f9bca2402c991e6a19cad5fc991d"
+      }
+    }
+  },
+  "pooled": {
+    "enrolled": 90,
+    "iv": 39,
+    "ferrous_fumarate": 38,
+    "ferric_maltol": 13,
+    "lost_or_withdrew": 15,
+    "ferric_maltol_trial": "NCT05456932"
+  },
+  "hold": {
+    "reason": "方案第 42 段混用 polymaltose 與 ferric maltol。兩項試驗分析的 90 人不可視為 PRIme 單一試驗完成收案。",
+    "next_step": "核對各試驗實際分派與配藥，追方案更正。未解前不計入鐵多醣複合物或氫氧化鐵多麥芽糖複合物。"
+  }
+}

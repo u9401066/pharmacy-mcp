@@ -1,0 +1,49 @@
+{
+  "scope": "preflight_only",
+  "species_hints": {},
+  "arm_hints": {},
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u41b",
+  "inputs": {
+    "sweep-114-u41b.json": "3de0b4a3d270e8f9dbb63346fe0c248121038ea43ca9556f5f3f011752ef10af",
+    "u41b-status.json": "01137f092e06a9a60e4446ed94b306742080b45ce69eeab6cb7b4d4981c4bc8e",
+    "u42iron-receipts.json": "e18fd55f3e214b3c964e7fc4775f6de2a566e1a65dda23b958a34827f739ad58"
+  },
+  "current_sha256": {
+    "u42iron-report": "dc1338acacb2fd2fd8beeb7645d38b175abf080553013dfc86403f9925a869af"
+  },
+  "counts": {
+    "new_searches": 1,
+    "historical_searches": 3912,
+    "historical_pages_read": 0,
+    "pmids": 2,
+    "repeated": 0
+  },
+  "actions": {
+    "inspect_control_and_endpoint": 1,
+    "read_other": 1
+  },
+  "records": {
+    "38296290": {
+      "current": [
+        "u42iron-report"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e034e86a00308baf87ea8ee0f9dac122f6adf65524ae43bb88cf2a0ad887054f"
+    },
+    "42261111": {
+      "current": [
+        "u42iron-report"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "de2f4bb7c9c83f1be236c352485da111a9d611bdf2a1f2fbbde044aff6baeb62"
+    }
+  }
+}

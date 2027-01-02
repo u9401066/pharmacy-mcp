@@ -5661,3 +5661,32 @@ d=docs/architecture/atc3
 - [16331117](https://pubmed.ncbi.nlm.nih.gov/16331117/) 在 enalapril 背景下分別加用 lercanidipine 或 hydrochlorothiazide，69 人和 66 人的舒張壓變化為 −9.3 和 −7.4 mmHg。兩種加用藥分屬不同組。不能推成三藥共同使用。指定 lercanidipine hydrochloride 仍需另核鹽型。
 
 [圖譜增量](architecture/audits/ddi-20270102-u41b.json)為四篇研究、零新藥對。1,468 對、[1,418 個 PMID](architecture/atc3/u41b-status.json)，[104 對訊號與 9 項終點](architecture/audits/ddi-20270102-actions-u41b.json)待追。相較 u37b，[檢索](architecture/atc3/sweep-114-u41b.json)新增 13 組、81 筆命中、27 個相異 PMID，共 3,912 組、69,212 筆、42,339 個 PMID。228 個版本衝突全保留，[1,676 個閱讀方向未變](architecture/atc3/reading-changes-u41b.json)。[達標席次](architecture/atc3/progress-114-u41b.json)仍為 320/459，缺 94 席。三個優先成分的已計夥伴未改變。
+
+## u42
+
+### 增量收件與段落定位
+
+PubMed Search MCP 的 Europe PMC 方法段[12 組查詢](architecture/atc3/u42-methods.json)有 2,005 筆命中、1,990 個 PMID。283 個與舊收件有可核的 PMC 編號，31889141 的舊收件缺號，先隔離。1,706 個新 PMID 中，[合併清單](architecture/atc3/u42-queue.json)沿用 58 個有臨床試驗標籤的 PMID，含 9 份方案及一份獸醫資料。題名同時含查詢名稱與合用等提示的 5 篇中，37861479 已在試驗頁，只加查 4 篇。共 [4 頁、62 個 PMID](architecture/atc3/u42-receipts.json)。另有 1,644 個待選，不能視為查無證據。
+
+[全文定位](architecture/atc3/u42-locations.json)均須核對 PMID、PMCID、XML 雜湊與收件。43 篇在方法段命中，19 篇僅在其他段落或表格命中。39 篇同段出現提示詞，涵蓋 21 篇排除或資格條件、18 篇背景、15 篇比較及 4 篇分析用語，可重疊。位置為段落內合併空白、大小寫正規化後的字元區間，不把段落提示自動歸給藥名。[13 篇核對筆記](architecture/atc3/u42-sources.json)與[待讀 49 篇](architecture/atc3/u42-reading.json)分開保存。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+export PYTHONPATH=src
+.venv/bin/python scripts/atc3_method_leads.py "$c" "$d/sweep-114-u41b.json" "$c"/u42epmc-*.json --combined-prefix u42
+.venv/bin/python scripts/atc3_xml_terms.py "$c" "$d/u42-preflight.json" "$d/u42-xml-plan.json"
+.venv/bin/python scripts/atc3_eu_trials.py "$c" "$d/u42-iron-selection.json"
+```
+
+以上指令需原始本機收件。新頁選取讀取第一個指令的 pages。更換查詢或同一 PMID 的來源識別碼不符時，停止合併。重跑不可覆寫凍結頁。
+
+- 題名補查找到 [40195960](https://pmc.ncbi.nlm.nih.gov/articles/PMC11972966/)。牙周炎回溯研究，兩組同有局部 minocycline hydrochloride 與清潔。加用 tinidazole 組有效 43/47，對照 34/46，表二 P=0.024。缺 tinidazole 單用及隨機分派，不判定協同。
+- [29749718](https://pmc.ncbi.nlm.nih.gov/articles/PMC6667897/) 的 diprophylline、[22418828](https://pmc.ncbi.nlm.nih.gov/articles/PMC3419350/) 及 [35610318](https://pmc.ncbi.nlm.nih.gov/articles/PMC9283351/) 的 tinidazole 為內標。[33860411](https://pmc.ncbi.nlm.nih.gov/articles/PMC8473328/) 同一段提及 sulfadiazine，實際內標是 sulfadimidine，研究對象為土壤。
+- [34402959](https://pmc.ncbi.nlm.nih.gov/articles/PMC8369141/) 有術後建議使用 ferric hydroxide polymaltose、葉酸及 pantoprazole。未核實共同暴露及分組差異。
+
+### 鐵劑同名誤判與分母
+
+[38296290](https://pmc.ncbi.nlm.nih.gov/articles/PMC10828887/) 的 PRIme 方案正文第 42 段同時寫 polymaltose 及 ferric maltol。[荷蘭登錄](https://www.clinicaltrialsregister.eu/ctr-search/trial/2022-000894-16/NL)與 [NCT05456932](https://clinicaltrials.gov/study/NCT05456932) 的方案碼均為 NL79105.058.22。[製劑欄位](architecture/atc3/u42-iron-registrations.json)載 Feraccru、FERRIC MALTOL 30 mg。保留原文差異，追勘誤及配藥紀錄。
+
+[42261111](https://pmc.ncbi.nlm.nih.gov/articles/PMC13309206/) 第 6–8、18、49、53 段明列合併 PRIme 和 [OVI-IBD](https://clinicaltrials.gov/study/NCT05581420)。[兩份登錄](architecture/atc3/u42-iron-pool.json)預計分別 90、152 人。實際合併 90 人，靜脈鐵 39、口服 ferrous fumarate 38、口服 ferric maltol 13 人，最後一組只來自 PRIme。15 人失訪或撤回，分析採最後可得資料。不能把合併人數當作單項試驗的實收或完成數，亦不新增 polymaltose 夥伴。固定 320/459，距 414 尚差 94 席。

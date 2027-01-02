@@ -1,0 +1,154 @@
+{
+  "scope": "protocol_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "selection_sha256": "171beb8e3aa09713c028528c5af7c06f1687c2d842f2f5a6a86e32dadec56b33",
+  "searches": {
+    "2022-000894-16": {
+      "pages": [
+        {
+          "observed": "2027-01-02T05:14:38.162007+00:00",
+          "request": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=2022-000894-16",
+          "response": "200 https://www.clinicaltrialsregister.eu/ctr-search/search?query=2022-000894-16 text/html; charset=UTF-8",
+          "size": 25149,
+          "sha256": "e37951e75e5aab7870c0260f17c096e206b08577bbedfa7aceb4cf26b78d75ad"
+        }
+      ],
+      "trials": {
+        "2022-000894-16": [
+          "NL"
+        ]
+      }
+    }
+  },
+  "trials": {
+    "2022-000894-16": {
+      "nct": "NCT05456932",
+      "source": {
+        "observed": "2027-01-02T05:14:38.772468+00:00",
+        "request": "https://clinicaltrials.gov/api/v2/studies/NCT05456932",
+        "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT05456932 application/json",
+        "size": 16741,
+        "sha256": "9f15d1534a5f9a6b9d5f4a0957aee6ead46bc4d86db665b05036d88502c0d712"
+      },
+      "sponsor_code": "NL79105.058.22",
+      "explicit_eudract": true,
+      "pmids": [
+        "38296290",
+        "42261111"
+      ],
+      "protocols": {
+        "NL": {
+          "capture": {
+            "observed": "2027-01-02T05:15:00.945104+00:00",
+            "request": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2022-000894-16/NL",
+            "response": "200 https://www.clinicaltrialsregister.eu/ctr-search/trial/2022-000894-16/NL text/html; charset=UTF-8",
+            "size": 85970,
+            "sha256": "6504c66ac65991cb0bcf2e62089702ec7a388ed2c29c80fd2096807d8d8007d8"
+          },
+          "entered": "2022-03-21",
+          "authority": "Netherlands - Competent Authority",
+          "sponsor_code": "NL79105.058.22",
+          "products": [
+            {
+              "active": [
+                {
+                  "inn": "FERRIC MALTOL",
+                  "cas": "33725-54-1",
+                  "unit": "mg milligram(s)",
+                  "operator": "equal",
+                  "strength": "30"
+                }
+              ],
+              "D.1.2 and D.1.3": "Test",
+              "D.2.1.1.1": "Feraccru",
+              "D.3.4": "Capsule, hard",
+              "D.3.7": "Oral use"
+            },
+            {
+              "active": [
+                {
+                  "inn": "FERRIC CARBOXYMALTOSE",
+                  "cas": "9007-72-1",
+                  "unit": "mg/ml milligram(s)/millilitre",
+                  "operator": "equal",
+                  "strength": "50"
+                }
+              ],
+              "D.1.2 and D.1.3": "Test",
+              "D.2.1.1.1": "Ferinject",
+              "D.3.4": "Solution for infusion",
+              "D.3.7": "Intravenous use"
+            },
+            {
+              "active": [
+                {
+                  "inn": "Ferrous fumarate",
+                  "cas": "141-01-5",
+                  "unit": "mg milligram(s)",
+                  "operator": "equal",
+                  "strength": "100"
+                }
+              ],
+              "D.1.2 and D.1.3": "Test",
+              "D.2.1.1.1": "Ferrofumaraat TEVA",
+              "D.3.4": "Tablet",
+              "D.3.7": "Oral use"
+            },
+            {
+              "active": [
+                {
+                  "inn": "Ferric derisomaltose",
+                  "cas": "9004-66-04",
+                  "unit": "mg/ml milligram(s)/millilitre",
+                  "operator": "equal",
+                  "strength": "100"
+                }
+              ],
+              "D.1.2 and D.1.3": "Test",
+              "D.2.1.1.1": "Monofer",
+              "D.3.4": "Solution for infusion",
+              "D.3.7": "Intravenous use"
+            },
+            {
+              "active": [
+                {
+                  "inn": "CosmoFer",
+                  "cas": "9004-66-4",
+                  "unit": "mg/ml milligram(s)/millilitre",
+                  "operator": "equal",
+                  "strength": "50"
+                }
+              ],
+              "D.1.2 and D.1.3": "Test",
+              "D.2.1.1.1": "Cosmofer",
+              "D.3.1": "iron(III)-hydroxide dextran complex",
+              "D.3.4": "Solution for injection/infusion",
+              "D.3.7": "Intravenous use"
+            },
+            {
+              "active": [
+                {
+                  "inn": "Venofer",
+                  "cas": "8047-67-4",
+                  "unit": "mg/ml milligram(s)/millilitre",
+                  "operator": "equal",
+                  "strength": "20"
+                }
+              ],
+              "D.1.2 and D.1.3": "Test",
+              "D.2.1.1.1": "Venofer",
+              "D.3.4": "Solution for injection/infusion",
+              "D.3.7": "Intravenous use"
+            }
+          ]
+        }
+      },
+      "matching_product_fields": [
+        [
+          "NL"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,761 @@
+{
+  "scope": "methods_reading_queue",
+  "credit": false,
+  "clinical_transfer": false,
+  "counts": {
+    "read_abstract": 49,
+    "fulltext_review": 13
+  },
+  "pages": [
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-ace.json",
+      "pmids": [
+        "22343669",
+        "41568006",
+        "42796952"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-acid.json",
+      "pmids": [
+        "22594858",
+        "29893798",
+        "30563555",
+        "31206313",
+        "34965026",
+        "39284697",
+        "39968706",
+        "40826371",
+        "41021550",
+        "42521312"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-anti.json",
+      "pmids": [
+        "34414986",
+        "36735057"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-bron.json",
+      "pmids": [
+        "20169196"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-epi.json",
+      "pmids": [
+        "23085743",
+        "26692209",
+        "30188918",
+        "40160968",
+        "40704610",
+        "41715039"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-gh.json",
+      "pmids": [
+        "41638751"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-iron.json",
+      "pmids": [
+        "19500381",
+        "20190247"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-neu.json",
+      "pmids": [
+        "18547419",
+        "19538192",
+        "20584291",
+        "24606886",
+        "30753262",
+        "31961446",
+        "32022363",
+        "32702867",
+        "36816331",
+        "37861479",
+        "40626721",
+        "40830640",
+        "41017374",
+        "41734913",
+        "41822326",
+        "41871340"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-skin.json",
+      "pmids": [
+        "16042793",
+        "29543805",
+        "38253478",
+        "38929602"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-sulf.json",
+      "pmids": [
+        "31552710",
+        "33264556"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "u42epmc-thy.json",
+      "pmids": [
+        "30315668",
+        "37709342"
+      ]
+    }
+  ],
+  "records": {
+    "16042793": {
+      "pmc": "PMC1208942",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-skin.json"
+      ],
+      "abstract_sha256": "cec4791970e355f559700e0d2c487fa7f18e3b73311757bec7f035396718bc5a"
+    },
+    "18547419": {
+      "pmc": "PMC2432047",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "983c728ce24c99c3d5e261d8e63d37467d7c3c11d12419023a0bff2b04ca2eb9"
+    },
+    "19500381": {
+      "pmc": "PMC2701932",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-iron.json"
+      ],
+      "abstract_sha256": "dcb118b0ea922b9e15b8ea96e0b1777d229c50c6e919276d9efe65297cade88c"
+    },
+    "19538192": {
+      "pmc": "PMC2737751",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "fb8ba74e12b19e4f68d422036a57b33f968121f688d347e8d8d8cf905062491c"
+    },
+    "20169196": {
+      "pmc": "PMC2820543",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-bron.json"
+      ],
+      "abstract_sha256": "7d592817a3d8d3420286487e9095a57fa62259de58eda0c5f076b25bab4a0f5c"
+    },
+    "20190247": {
+      "pmc": "PMC2905444",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-iron.json"
+      ],
+      "abstract_sha256": "45ebb3fb4a1eba3a01aa683e30945575641156a0df05899f79ba3d101a3b4d12"
+    },
+    "20584291": {
+      "pmc": "PMC2911771",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "9a5501acdcf0d506d5a8083966748b9a9c1b8262c132c1c1e0e26eb68835b5c1"
+    },
+    "22343669": {
+      "pmc": "PMC3366174",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-ace.json"
+      ],
+      "abstract_sha256": "fc80e96a74e225c140769b54201eb060a713bd62d252ff65a77295ca7426995f"
+    },
+    "22418828": {
+      "pmc": "PMC3419350",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "acf46e4743ef027deba3ede9e9ec54c6b222d94c64fb755f7308a1d6ca10dcb7",
+      "xml_sha256": "2a47f3b522eff6f4bb413413ff251cbea628877be8ed743bd830fc3f5507b142"
+    },
+    "22534709": {
+      "pmc": "PMC3560626",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "1a920e72e791037b50d9b1376b101fcef19793dd0352325a7b5456533be460ad",
+      "xml_sha256": "7fb686f9866196c5fac4893bf26a378f2e708836a9254ce9bffbbcc7a28f3479"
+    },
+    "22594858": {
+      "pmc": "PMC3441257",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "ec39f212dae99f4d1928ba64e5f757db6ef60d4fca807188636c24e52f02e3df"
+    },
+    "23085743": {
+      "pmc": "PMC3682108",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-epi.json"
+      ],
+      "abstract_sha256": "d86f7f9b5fad62adf1d9108d4baf36eb20ae05c2e7a69e670d17f7c9892c4376"
+    },
+    "24606886": {
+      "pmc": "PMC3975339",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "adf0651c620173966cbe990ba4b4e3209e5b3e41030e8e1acc40cd7cd01d0a01"
+    },
+    "25300460": {
+      "pmc": "PMC4194801",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-anti.json"
+      ],
+      "abstract_sha256": "50cd63fd4b67ededeeabadcc20073af302bf335049fac69c25480f4d4747ab63",
+      "xml_sha256": "f0bffb0a88d9ec1b58adaae24f2dcef8c8fbcf7bb0f73df3d909388977169689"
+    },
+    "26692209": {
+      "pmc": "PMC4686961",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-epi.json"
+      ],
+      "abstract_sha256": "2bde49e30d08bc02e6b82ba4694887082431baae3db4cda996f525853854acc1"
+    },
+    "28856940": {
+      "pmc": "PMC5805223",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-gh.json"
+      ],
+      "abstract_sha256": "c6f25c640aa2ee9baca8199d440f3b253b6b26099ed50a5ccf864134567888b0",
+      "xml_sha256": "934b95d94ea958c2c7738aea2c819e124bf16d0117f344b4e39c792d6aa02554"
+    },
+    "29543805": {
+      "pmc": "PMC5870999",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-skin.json"
+      ],
+      "abstract_sha256": "317d3375af3f72f6d6057eb1c67bfb5e23746b5071437a769147117020f5be42"
+    },
+    "29749718": {
+      "pmc": "PMC6667897",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-bron.json"
+      ],
+      "abstract_sha256": "aaa46e91b9765f0a9ab58167a82131869ea05cecc60d0b875bb3968886efe637",
+      "xml_sha256": "47676962a1159bf427590ecb8b00a2ca2309a6337a836d427f22f1acba20a82a"
+    },
+    "29893798": {
+      "pmc": "PMC6321849",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "3668e91671997ef57e1191794507ced25a646cbb3a4cc7c7091b21e1fb8720ba"
+    },
+    "30188918": {
+      "pmc": "PMC6126860",
+      "receipt": "u42-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-epi.json"
+      ],
+      "abstract_sha256": "3cbf6fc509580f7e45a08ed7c027744ea7628a0c60b60112787d6a74f43139ff"
+    },
+    "30315668": {
+      "pmc": "PMC6271304",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-thy.json"
+      ],
+      "abstract_sha256": "c8311ee99763b481a604fc1bec5e5f102318ae82619d2c387131d7db80f4a87a"
+    },
+    "30563555": {
+      "pmc": "PMC6299644",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "81f7f0df9ed2d7e382bb3903e696cd8cc1502dad96c90998732f22e853bde4b3"
+    },
+    "30753262": {
+      "pmc": "PMC6408208",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "a2c015361cf246ae67b040a5056da6d6d68c36003f44f11b748f367b2ad4f060"
+    },
+    "31206313": {
+      "pmc": "PMC6857486",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "4be0f7a465e4679003c1eded62881ae510fa2087634bf2c1ca0ffe90faeb77bc"
+    },
+    "31552710": {
+      "pmc": "PMC6759506",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-sulf.json"
+      ],
+      "abstract_sha256": "26a6bd8a2f9027cfc07dd2fe7d7ef2207d589d9073b3a58b918d18861647e222"
+    },
+    "31961446": {
+      "pmc": "PMC7586971",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "4a552f970a43226c08a44576158afa4042df94c6933fe7e089d3b2ffd9c272bf"
+    },
+    "32022363": {
+      "pmc": "PMC7217050",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "2af1103d418bd8e4be58aec135ae01ff5a2e3b1be2c8b33edf5359412cae3e3d"
+    },
+    "32702867": {
+      "pmc": "PMC7373539",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "2cfb8c79158fdaac001bfa5f4645e19ff5a920ee178b9c76995747f401376afe"
+    },
+    "33264556": {
+      "pmc": "PMC7727327",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-sulf.json"
+      ],
+      "abstract_sha256": "bd3db94d585b4c1aaa89ffc1be7801f47cd70e15c5810c6f6dacdb17b3588dd5"
+    },
+    "33860411": {
+      "pmc": "PMC8473328",
+      "receipt": "u42-title-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "f7038dc65bf4d85e5fe1d648182971a470f6123c1a110e48eb20cebf2ce55944",
+      "xml_sha256": "21dbdf0a7d34ad066fb1113c648d3b1157d21c6fcca4aaf2f9b9be59dfb91902"
+    },
+    "34402959": {
+      "pmc": "PMC8369141",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-iron.json"
+      ],
+      "abstract_sha256": "8cd76723bec486a4d777a5bb0d1cf939912a333d750982df6478f357ed8343af",
+      "xml_sha256": "b7e5bca2de3208d3c81a7b85b0756e7e8e4b599e87425ed2c65cbc262353e7e5"
+    },
+    "34414986": {
+      "pmc": "PMC8376301",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-anti.json"
+      ],
+      "abstract_sha256": "6ea8e2b763bb910d22a50bc30ada498d3083c893d8caf87be7b35f309be89f11"
+    },
+    "34700294": {
+      "pmc": "PMC8530771",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-sulf.json"
+      ],
+      "abstract_sha256": "258134f08b1a5525703c966fcb25411f768c4faa102cc9ce71a46298cd87bb56",
+      "xml_sha256": "b94214696a81725ffedc396bdcf8141f350049919d894c342bea3bad460e77de"
+    },
+    "34804017": {
+      "pmc": "PMC8599442",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-skin.json"
+      ],
+      "abstract_sha256": "3e2656855205d334f9458efa6dfa35d8b281a5ee329fbe5b8a0b5fda23adc239",
+      "xml_sha256": "2fc526f79c7eaa2c73ed48c643fc64fcd6bdeae1984f4600ac20918e80a4f8a9"
+    },
+    "34965026": {
+      "pmc": "PMC8926494",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "980ef3155ea650c8fb7d7635406ff5583014295df8971cda41638bf73276fe1b"
+    },
+    "35610318": {
+      "pmc": "PMC9283351",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "1cd3944435d36fc6fa624ff4db124724cbe6cb441a967c303141410678175ed6",
+      "xml_sha256": "55af04aca22433fb2831896be2f615535c0da95583a07e6f8fc6bcbc10b4f297"
+    },
+    "36735057": {
+      "pmc": "PMC9897618",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-anti.json"
+      ],
+      "abstract_sha256": "60aae460168de1f169bffdf2ac748bb78a49d60f13c6de1aefa44565c6d1af9e"
+    },
+    "36816331": {
+      "pmc": "PMC9930683",
+      "receipt": "u42-title-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "76fd96fa120d5170562a7703ca90ab643b2d8443d98de58ef9dfef541d27c7f1"
+    },
+    "37709342": {
+      "pmc": "PMC10503357",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-thy.json"
+      ],
+      "abstract_sha256": "f09658139d7acf4eda22307623528e231d355cdd03a713f616296a759a07d42d"
+    },
+    "37861479": {
+      "pmc": "PMC10589588",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "1b8a6e633b485ce35d5f60a92f7b1a3e82c3234865c897107f0848c5d82f4c3b"
+    },
+    "38253478": {
+      "pmc": "PMC11103307",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-skin.json"
+      ],
+      "abstract_sha256": "bab1f8dd659b69b4b688ca48d980cdbcaf372ce623ffe7c8303ec942a3abe116"
+    },
+    "38296290": {
+      "pmc": "PMC10828887",
+      "receipt": "u42-trial-2",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-iron.json"
+      ],
+      "abstract_sha256": "e034e86a00308baf87ea8ee0f9dac122f6adf65524ae43bb88cf2a0ad887054f",
+      "xml_sha256": "d242b55e55a36edcd34cbcdf969e346a658319847983efd4f013313f9f11a634"
+    },
+    "38798063": {
+      "pmc": "PMC11128745",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-skin.json"
+      ],
+      "abstract_sha256": "29450037b1ded3dee467ad90d343991943811ab62cb4979c3ea608e330c4503d",
+      "xml_sha256": "f0c085cee18c4b895cd1ce0cf98fb86c76ab707c387aca80af64ec9c41b4a766"
+    },
+    "38929602": {
+      "pmc": "PMC11205730",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-skin.json"
+      ],
+      "abstract_sha256": "6be520cb5889f2c3c6f62fb403adc6922f7034b50ea0d51ec11f75e0f69add0f"
+    },
+    "39284697": {
+      "pmc": "PMC11409264",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "6158255389d937fafcb16dcd95cb33bdc3b658f94709ec8f8cac8c08a411ae03"
+    },
+    "39968706": {
+      "pmc": "PMC11836920",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "31f4e59b7bfaa9d1b671f1ae73cf3972df220fe852783e5dd6eae061b9f86cd3"
+    },
+    "40160968": {
+      "pmc": "PMC11952145",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-epi.json"
+      ],
+      "abstract_sha256": "2964f64af8a8853069df5cb42220f28e4876207231046b1b2bd575903264f858"
+    },
+    "40195960": {
+      "pmc": "PMC11972966",
+      "receipt": "u42-title-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "300370e2822cac54f8a6accf2834ab5d5ed07163c4a461a932bd84f90bd8e0ba",
+      "xml_sha256": "e4f54d4bc89d6cec1430f37276eb7cb819240f139037fe045f7ce6eafbfbf747"
+    },
+    "40626721": {
+      "pmc": "PMC12262125",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "2963cd4b2ecf0ef21da42b47565b7e63a46801c662ac1d6f7e3ec4b682071940"
+    },
+    "40704610": {
+      "pmc": "PMC12287809",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-epi.json"
+      ],
+      "abstract_sha256": "42d98698ccbf89d55f8c65a62c8788bd4fab46a067d93e3f689189c45c20e5e9"
+    },
+    "40826371": {
+      "pmc": "PMC12359957",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "adf9e949be4a4cc7ffdbc8e528b88aecb505e51b399aeb3bd6154e069ea302b4"
+    },
+    "40830640": {
+      "pmc": "PMC12365006",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "e7a141f2a78c166c711f7ba3cdc947009e574840dc0f5f4f90628546c57d7075"
+    },
+    "41017374": {
+      "pmc": "PMC12481524",
+      "receipt": "u42-title-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "1a1c093fc2d5356a371214c51f65cbe1017e7bcfcbe8b29544d8e38187ff6fcd"
+    },
+    "41021550": {
+      "pmc": "PMC12478911",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "30202be0b9c447bd0a35f5b63d02290e34062dea2e95a6c9b7274a941498dc48"
+    },
+    "41568006": {
+      "pmc": "PMC12818372",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-ace.json"
+      ],
+      "abstract_sha256": "56b6e5b09f8294fb378f1edc3fc0c3bde5762936293a6fdcb79333fbc6a90c30"
+    },
+    "41638751": {
+      "pmc": "PMC12878478",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-gh.json"
+      ],
+      "abstract_sha256": "8af06cd7aa6379d7366c93169bbe548ddf928b12de8069e989b674663a62da3d"
+    },
+    "41715039": {
+      "pmc": "PMC12922225",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-epi.json"
+      ],
+      "abstract_sha256": "1c898e1326890175675efd04bcc1f29cc1fd5e65821ec35a75544970b170e6ff"
+    },
+    "41734913": {
+      "pmc": "PMC12932018",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "dc786e06f214ee6d9cd4e58a0a7d9d7730c9d8b5ecc0b2d11f16b0a4b3d06e92"
+    },
+    "41822326": {
+      "pmc": "PMC12975867",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "442bc94ca51fb908894fe02e5e43eb1a2a61240e0f27803a42e923799153efef"
+    },
+    "41871340": {
+      "pmc": "PMC13054217",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-neu.json"
+      ],
+      "abstract_sha256": "67821defe4bdf3bc326d55468edeac9bf569c7ce1a83373fd109be5d1b745c4d"
+    },
+    "42521312": {
+      "pmc": "PMC13423145",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-acid.json"
+      ],
+      "abstract_sha256": "105a73f70669aea92eeca96cefa64b02f83483afc4c849bcad8fd0f0675170cf"
+    },
+    "42796952": {
+      "pmc": "PMC13610706",
+      "receipt": "u42-trial-3",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "u42epmc-ace.json"
+      ],
+      "abstract_sha256": "e860592c9457977ff09aeb04fee118b2900905de0dd2fa44b608540068ae962c"
+    }
+  }
+}

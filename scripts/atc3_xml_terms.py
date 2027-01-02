@@ -13,8 +13,29 @@ GATE = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))
 read, sha = GATE["read"], GATE["sha"]
 
 
-def locate(xml, pid, pmc, terms):
+ROLE_CUES = {
+    "check_assay": r"\b(?:internal|analytical) standards?\b",
+    "check_eligibility": r"\b(?:ineligible|exclu(?:de[ds]?|sion)|prohibited|disallowed|contraindicated)\b",
+    "check_background": r"\b(?:concomitant|background|routine|standard of care|rescue|both groups|all patients)\b",
+    "check_comparison": r"\b(?:placebo|alone|versus|monotherapy|with or without|cross[- ]?over)\b",
+}
+
+
+def role_markers(text):
+    """Index cues within the same passage. Do not assign them to a drug."""
+    return {
+        role: list(m.span())
+        for role, pattern in ROLE_CUES.items()
+        if (m := re.search(pattern, text))
+    }
+
+
+def locate(xml, pid, pmc, terms, *, markers=None):
     root = ET.fromstring(xml)
+    if root.tag == "pmc-articleset":
+        if len(root) != 1:
+            raise ValueError("Expected exactly one PMC article")
+        root = root[0]
     if root.tag != "article" or root.find("body") is None:
         raise ValueError("Expected a single article with a body")
     for key, expected in (("pmid", pid), ("pmcid", pmc)):
@@ -40,6 +61,8 @@ def locate(xml, pid, pmc, terms):
         text = " ".join(" ".join(chunks).casefold().split())
         if matches := sorted(set(terms.findall(text))):
             locations[key] = matches
+            if markers is not None and (cues := role_markers(text)):
+                markers[key] = cues
 
     for n, table in enumerate(body.iter("table-wrap"), 1):
         record(f"table/{n}", table.itertext())
@@ -87,7 +110,8 @@ def screen(cache, preflight, plan):
             if pages[code].get(pid) != pmc:
                 raise ValueError("PMCID differs from search capture")
         path = cache / "review" / (pmc + ".xml")
-        locations = locate(path.read_bytes(), pid, pmc, terms)
+        markers = {} if selected.get("role_cues") is True else None
+        locations = locate(path.read_bytes(), pid, pmc, terms, markers=markers)
         action = (
             "inspect_methods"
             if any(k.startswith("methods/") for k in locations)
@@ -99,6 +123,7 @@ def screen(cache, preflight, plan):
             "pmc": pmc,
             "xml_sha256": sha(path),
             "locations": locations,
+            **({"passage_cues": markers} if markers is not None else {}),
             "action": action,
         }
     return {

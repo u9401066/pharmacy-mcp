@@ -88,3 +88,43 @@ def test_s74_replay_table_and_receipts():
     access = review["access"]
     files = [r["file"] for rows in access.values() for r in rows]
     assert M["METHODS"]["cached_responses"](cache / "review", files) == access
+
+
+def test_article_set_requires_exactly_one_article_and_assay_is_only_a_cue():
+    xml = ARTICLE.replace(
+        b"lispro<table", b"lispro and a different internal standard<table"
+    )
+    markers = {}
+    rows = M["locate"](
+        b"<pmc-articleset>" + xml + b"</pmc-articleset>",
+        "17",
+        "PMC89",
+        terms,
+        markers=markers,
+    )
+    assert list(markers) == ["methods/1/p/1"]
+    assert "check_assay" in markers["methods/1/p/1"]
+    assert rows["methods/1/p/1"] == ["glulisine", "lispro"]
+    with pytest.raises(ValueError, match="exactly one"):
+        M["locate"](
+            b"<pmc-articleset>" + xml + xml + b"</pmc-articleset>", "17", "PMC89", terms
+        )
+
+
+def test_u42_location_cues_leave_internal_standards_and_non_exposures_uncredited():
+    x = read(D / "u42-locations.json")
+    assert not x["credit"] and not x["clinical_transfer"]
+    assert x["counts"] == {"inspect_methods": 43, "verify_population": 19}
+    assert set(x["records"]) == set(read(D / "u42-checked.json")["records"])
+    for name, digest in x["inputs"].items():
+        assert M["sha"](D / name) == digest
+    assert {
+        pid
+        for pid, v in x["records"].items()
+        if any("check_assay" in flags for flags in v["passage_cues"].values())
+    } == {"29749718", "22418828", "35610318", "33860411"}
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["screen"](Path(folder), D / "u42-preflight.json", D / "u42-xml-plan.json")
+            == x
+        )

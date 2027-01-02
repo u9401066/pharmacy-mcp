@@ -161,3 +161,69 @@ def test_u40_screen_and_correction_remain_uncredited():
             )["ready"]
             == 9
         )
+
+
+def test_u42_pooled_total_cannot_confirm_a_single_registry_enrollment():
+    report = read(D / "u42-iron-registrations.json")
+    trial = report["trials"]["2022-000894-16"]
+    assert trial["explicit_eudract"] and trial["nct"] == "NCT05456932"
+    product = trial["protocols"]["NL"]["products"][0]
+    assert product["D.2.1.1.1"] == "Feraccru"
+    assert product["active"][0]["inn"] == "FERRIC MALTOL"
+    pool = read(D / "u42-iron-pool.json")
+    assert not pool["credit"] and not pool["clinical_transfer"]
+    assert pool["hold"]["reason"] and pool["hold"]["next_step"]
+    total = pool["pooled"]
+    assert (
+        total["enrolled"]
+        == total["iv"] + total["ferrous_fumarate"] + total["ferric_maltol"]
+        == 90
+    )
+    assert total["ferric_maltol"] == 13 and total["lost_or_withdrew"] == 15
+    assert len(pool["trials"]) == 2
+    assert all("42261111" in item["derived_pmids"] for item in pool["trials"].values())
+    assert pool["trials"][trial["nct"]]["enrollment"] == {
+        "count": 90,
+        "type": "ESTIMATED",
+    }
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert M["replay"](cache, D / "u42-iron-selection.json") == report
+        pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"](
+            cache, D / "u42iron-preflight.json"
+        )
+        for nct, receipt in pool["trials"].items():
+            raw, meta = M["capture"](
+                cache,
+                "u42-" + nct,
+                "https://clinicaltrials.gov/api/v2/studies/" + nct,
+                "application/json",
+            )
+            r = raw["protocolSection"]
+            assert (
+                meta == receipt["capture"] and r["identificationModule"]["nctId"] == nct
+            )
+            assert (
+                r["identificationModule"]["orgStudyIdInfo"]["id"]
+                == receipt["sponsor_code"]
+            )
+            assert r["statusModule"]["lastUpdatePostDateStruct"] == receipt["updated"]
+            assert r["designModule"]["enrollmentInfo"] == receipt["enrollment"]
+            assert [
+                a["label"] for a in r["armsInterventionsModule"]["armGroups"]
+            ] == receipt["arms"]
+            assert [
+                a["pmid"]
+                for a in r["referencesModule"]["references"]
+                if a["type"] == "DERIVED"
+            ] == receipt["derived_pmids"]
+        article = runpy.run_path(str(ROOT / "scripts/atc3_method_leads.py"))["_article"]
+        for pid, record in pool["articles"].items():
+            pmc = record["pmc"]
+            xml = (cache / "review" / (pmc + ".xml")).read_bytes()
+            assert M["hashlib"].sha256(xml).hexdigest() == record["xml_sha256"]
+            assert pre["records"][pid]["abstract_sha256"] == record["abstract_sha256"]
+            body = article(xml, pid, pmc).findall("./body//p")
+            for k, digest in record["paragraph_sha256"].items():
+                passage = " ".join(" ".join(body[int(k) - 1].itertext()).split())
+                assert M["hashlib"].sha256(passage.encode()).hexdigest() == digest

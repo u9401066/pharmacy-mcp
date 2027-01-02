@@ -306,6 +306,53 @@ def title_queue(report, files, prefix):
     }
 
 
+def combined_queue(report, files, prefix):
+    """Reuse trial pages intact. Append only new title leads, never infer exposure."""
+    trials = trial_queue(report, files, prefix + "-trial")
+    titles = title_queue(report, files, prefix + "-title")
+    pages = dict(trials["pages"])
+    tagged = {p for ids in pages.values() for p in ids}
+    flagged = {
+        p
+        for k, ids in titles["pages"].items()
+        if titles["bands"][k] == "term_and_cue"
+        for p in ids
+    }
+    disputed = set(trials["groups"].get("conflicting_types", []))
+    fresh = sorted(flagged - tagged - disputed, key=int)
+    for i in range(0, len(fresh), 20):
+        pages[f"{prefix}-title-{i // 20 + 1}"] = fresh[i : i + 20]
+    if pages:
+        plan(report, pages)
+    selected = tagged | set(fresh)
+    return {
+        "scope": "combined_metadata_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": trials["through"],
+        "sweep_sha256": trials["sweep_sha256"],
+        "sources": trials["sources"],
+        "trial_counts": trials["counts"],
+        "title_counts": titles["counts"],
+        "trial_groups": {
+            k: v for k, v in trials["groups"].items() if k != "other_or_missing"
+        },
+        "title_terms": {p: titles["term_offsets"][p] for p in sorted(flagged, key=int)},
+        "overlap": sorted(flagged & tagged, key=int),
+        "held_title_matches": sorted(flagged & disputed, key=int),
+        "added": fresh,
+        "deferred": sorted(
+            (
+                p
+                for p, row in report["records"].items()
+                if row["action"] == "collect_pubmed" and p not in selected
+            ),
+            key=int,
+        ),
+        "pages": pages,
+    }
+
+
 def capture_plan(report, selection):
     """Use a single plan with both ddi_update collect and atc3_progress capture."""
     return [dict(row, name=row["id"], engine="sdk") for row in plan(report, selection)]
@@ -813,6 +860,10 @@ if __name__ == "__main__":
         "--trial-prefix",
         help="Batch unseen trial-tagged publications and flag protocols and veterinary records",
     )
+    source.add_argument(
+        "--combined-prefix",
+        help="Reuse trial-tagged pages, then add unseen literal title and coexposure cues",
+    )
     args = parser.parse_args()
     if args.archive_preflight and (
         not args.source_notes
@@ -889,6 +940,8 @@ if __name__ == "__main__":
             )
     elif args.cached_prefix is not None:
         result = cached_selection(args.cache, result, args.cached_prefix)
+    elif args.combined_prefix is not None:
+        result = combined_queue(result, args.files, args.combined_prefix)
     elif args.trial_prefix is not None:
         result = trial_queue(result, args.files, args.trial_prefix)
     elif args.title_prefix is not None:

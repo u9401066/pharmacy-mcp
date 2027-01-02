@@ -866,6 +866,7 @@ def test_trial_metadata_deduplicates_and_separates_protocols_and_conflicts(tmp_p
                 "pmc_id": f"PMC{j}",
                 "_source": "europe_pmc",
                 "pub_type": value,
+                "title": "test plus control",
             }
             for j, value in enumerate(types, 1)
         ]
@@ -893,6 +894,10 @@ def test_trial_metadata_deduplicates_and_separates_protocols_and_conflicts(tmp_p
         "check_population_and_arms": ["5"],
     }
     assert q["pages"] == {"t-1": ["2", "3", "5"]}
+    combined = M["combined_queue"](report, files, "t")
+    assert combined["held_title_matches"] == ["1"]
+    assert combined["pages"] == {"t-trial-1": ["2", "3", "5"], "t-title-1": ["4", "6"]}
+    assert combined["deferred"] == ["1"]
     assert not q["credit"] and (not q["clinical_transfer"])
     files[0].write_text("{}")
     with pytest.raises(ValueError, match="Changed query file"):
@@ -1164,3 +1169,38 @@ def test_u29_numeric_review_replays_five_verified_full_texts():
         notes["16721369"]["xml_sha256"] = "0" * 64
         with pytest.raises(ValueError, match="Changed full text"):
             M["trace_sources"](c, checked, notes, numbers=True)
+
+
+def test_u42_preserve_trial_pages_then_append_new_title_matches():
+    def read(tag):
+        return M["read"](D / f"u42-{tag}.json")
+
+    queue = read("queue")
+    selection = read("selection")
+    assert queue["pages"] == selection
+    assert not queue["credit"] and not queue["clinical_transfer"]
+    ids = [p for row in selection.values() for p in row]
+    assert len(ids) == len(set(ids)) == 62
+    assert queue["overlap"] == ["37861479"]
+    assert queue["added"] == selection["u42-title-1"] and len(queue["added"]) == 4
+    assert "40195960" in queue["added"]
+    assert len(queue["deferred"]) == 1644 and not set(queue["deferred"]) & set(ids)
+    report = read("methods")
+    assert {
+        p for p, row in report["records"].items() if row["action"] == "collect_pubmed"
+    } == set(ids + queue["deferred"])
+    assert report["records"]["31889141"]["action"] == "verify_pmcid"
+    assert read("reading")["counts"] == {"read_abstract": 49, "fulltext_review": 13}
+    assert set(read("sources")["records"]) == set(read("notes"))
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        files = [cache / name for name in report["queries"]]
+        assert M["join"](cache, D / "sweep-114-u41b.json", files) == report
+        assert M["combined_queue"](report, files[::-1], "u42") == queue
+        pre = read("preflight")
+        checked = M["reconcile"](cache, report, selection, read("receipts"), pre)
+        assert checked == read("checked")
+        assert M["trace_sources"](cache, checked, read("notes")) == read("sources")
+        assert M["reading_pages"](
+            cache, report, checked, pre, read("notes"), {}
+        ) == read("reading")
