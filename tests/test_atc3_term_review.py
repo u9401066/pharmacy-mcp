@@ -123,3 +123,78 @@ def test_archived_triage_reopens_only_new_papers(
     assert M["bind"](changes, M["read"](gate), notes) == frozen["records"]
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["review"](delta, gate, notes, Path(folder), files) == frozen
+
+
+def test_u20_reuses_priority_notes_and_preserves_multiple_receipts():
+    paths = [D / f"u18-{item}.json" for item in ("term-delta", "preflight", "access")]
+    review = M["read"](D / "u20-review.json")
+    queue = M["read"](D / "u20-intake.json")
+    notes, files = M["decisions"](review)
+    assert queue["inputs"] == {p.name: M["sha"](p) for p in paths}
+    assert (
+        M["bind"](M["read"](paths[0]), M["read"](paths[1]), notes) == review["records"]
+    )
+    assert len(notes) == 60 and len(files) == 18
+    assert all(note["reason"].endswith("。") for note in notes.values())
+    assert queue["counts"] == {
+        "read_abstract": 45,
+        "confirm_note": 9,
+        "other_access": 5,
+        "verify_content": 1,
+    }
+    assert not queue["credit"] and not review["clinical_transfer"]
+    assert len(queue["records"]["2664169"]["receipts"]) == 2
+    assert {p for p, r in notes.items() if r["action"] == "evaluate"} == {
+        "18308741",
+        "19562272",
+    }
+    for pid, row in queue["records"].items():
+        assert row["receipts"] == review["access"].get(pid, [])
+        if row["route"] == "other_access":
+            assert notes[pid]["action"] == "retrieve"
+    assert queue["records"]["30971593"]["route"] == "verify_content"
+    assert "31.8%" in notes["38695602"]["reason"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["intake"](*paths, Path(folder), files) == queue
+        assert M["review"](*paths[:2], notes, Path(folder), files) == review
+
+
+def test_intake_never_accepts_notice_as_text_or_reuses_stale_notes(
+    tmp_path, monkeypatch
+):
+    delta, gate, prior = [
+        D / f"u18-{item}.json" for item in ("term-delta", "preflight", "access")
+    ]
+    frozen = M["read"](gate)
+    monkeypatch.setitem(M["PRE"], "replay", lambda *_: frozen)
+    path = tmp_path / "notes.json"
+    data = M["read"](prior)
+    data["records"] = {}
+    path.write_text(json.dumps(data))
+    folder = tmp_path / "review"
+    folder.mkdir()
+    pid = "646842"
+    file = folder / f"full-{pid}.json"
+    obj = {
+        "tool": "get_fulltext",
+        "identifiers": {"pmid": pid, "requested": {"kind": "pmid", "value": pid}},
+        "content": "Not available for public API users",
+        "fulltext_available": True,
+    }
+
+    def plan():
+        return M["intake"](delta, gate, path, tmp_path)["records"][pid]
+
+    assert plan()["route"] == "request_once"
+    file.write_text(json.dumps(obj))
+    assert plan()["route"] == "other_access"
+    with pytest.raises(ValueError, match="Repeated receipt"):
+        M["intake"](delta, gate, path, tmp_path, [file.name] * 2)
+    data["records"] = M["read"](prior)["records"]
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Stale reading"):
+        plan()
+    data["preflight_sha256"] = "0" * 64
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Unrelated priority"):
+        plan()

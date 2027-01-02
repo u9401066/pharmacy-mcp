@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[取全文前先查收件](docs/atc3.md#u20)。依 PMID 整併 18 份回應為 17 組，五篇缺摘要改查館藏。存取提示不計入研究。
+
 [核對 D 型成分](docs/atc3.md#u19b)。用 `penicillamine d-` 查 `zinc`、`hydroxychloroquine` 或 `probenecid`，可取得三篇人體研究。X000210100 的藥證與給藥途徑仍待核。
 
 [估算達標還缺多少證據](docs/atc3.md#u19b)。達 414 席至少需新增 252 筆逐席計算的夥伴紀錄，至少 73 席須從目前零位夥伴補到三位。一篇研究可涉及多席，搜尋命中不計分。

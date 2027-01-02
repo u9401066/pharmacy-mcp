@@ -5260,3 +5260,27 @@ M01C-1 從零位變為三位直接研究夥伴，**318 → 319/459**，至少一
 .venv/bin/python scripts/atc3_stereochemistry.py "$PHARMACY_ATC3_MASTER" .cache/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py lookup X000210100
 ```
+
+## u20
+
+[入列清單](architecture/atc3/u20-intake.json)與[逐篇判讀](architecture/atc3/u20-review.json)對應 u18 的 58 篇新候選與兩篇改配對。檢索頁凍結於 u17b，判讀時已知道 u19b 的兩篇新收錄。圖譜維持 319/459。
+
+1. 先重播來源頁，核對摘要、既有閱讀紀錄和收件雜湊。按 PMID 分組，保留 2664169 的兩次回應。不同版本或來源暫停時停止重用。
+2. 60 篇分成 45 篇讀摘要、9 篇確認既有筆記、1 篇核對內文、5 篇換取得途徑。18 份回應涉及 17 個 PMID，9 份存取提示、8 份無內容、1 份可讀。五篇未取得摘要的 PMID 為 7974638、646842、1444035、4769338、28666288。優先查館藏，避免原條件重複送出。
+3. 逐篇記錄 17 篇背景、17 篇分組或先後用藥、16 篇待核方法、5 篇待取得、3 篇已收錄、2 篇優先評估。這些分類均不自動增加夥伴數。
+
+| 來源 | 判讀限制 |
+|---|---|
+| [18308741](https://pubmed.ncbi.nlm.nih.gov/18308741/) | DOBUPRESS 有背景升壓劑。查清四小時血氧比較的組序與滴定差異。 |
+| [19562272](https://pubmed.ncbi.nlm.nih.gov/19562272/) | 三組各 8 人。不能把各組尿銅增加的顯著性當作組間檢定。構型未確認。 |
+| [38695602](https://pubmed.ncbi.nlm.nih.gov/38695602/) 與 [17765927](https://pubmed.ncbi.nlm.nih.gov/17765927/) | 前者收案 45 人、復發 14 人、摘要列 31.8%。14/45 約為 31.1%，實際分析分母待核。後者因費用停藥，族群和終點不同，保留兩筆。 |
+| [30971593](https://pmc.ncbi.nlm.nih.gov/articles/PMC6489405/) | 方法與結果顯示每組 20 人，milrinone 負荷後加不同升壓劑，無持續單用組。兩種升壓劑互為對照。原文 SVR 一組起值 14557±311 待核，未自行改位數。 |
+
+在開發環境先列出目前收件，再重播凍結時的檔案清單。第一行會隨本機新增收件而改變。第二行只讀判讀時列明的檔案。原始回應留在本機。
+
+```sh
+export PYTHONPATH=src
+d=docs/architecture/atc3
+.venv/bin/python scripts/atc3_term_review.py --intake "$d/u18-term-delta.json" "$d/u18-preflight.json" "$d/u18-access.json" .cache/atc3
+.venv/bin/python scripts/atc3_term_review.py "$d/u18-term-delta.json" "$d/u18-preflight.json" "$d/u20-review.json" .cache/atc3
+```

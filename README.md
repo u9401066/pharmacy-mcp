@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check archived requests before fetching papers](docs/atc3.md#u20). The intake command groups 18 receipts under 17 PMIDs. Five papers still lack abstracts. Access notices stay outside the evidence graph.
+
 [Check the D isomer](docs/atc3.md#u19b). Use `penicillamine d-` with `zinc`, `hydroxychloroquine` or `probenecid`. All three return human studies. The NHI code X000210100 still has no verified permit or route match.
 
 [Measure the gap to 414 slots](docs/atc3.md#u19b). Reaching 90% requires at least 252 additional partner credits across slots, including 73 slots with no counted partner today. One study may address multiple slots. Search hits earn no credit.
