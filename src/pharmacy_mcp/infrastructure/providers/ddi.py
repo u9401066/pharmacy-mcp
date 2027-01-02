@@ -195,6 +195,10 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "23972320": "中耳積液試驗的耳鏡與鼓室圖組間結果不同。組內文字稱顯著，卻列 P＞0.05，未解前不得修正。",
+    "39622689": "PMC11621474 的日間總分在完整分析集 147 人與依計畫分析集 117 人的 P 值為 0.0905、0.1113，鼻塞分項為 0.0341、0.0882。不能用分項取代總分，缺 levocetirizine 單方。",
+    "24906174": "PMC4166043 表三的診間與居家分母為 1025、854。居家 −13.2 mmHg 是各 20 mg 合用組，不可回填 26630216 的合併估計。",
+    "16331117": "兩組均有 enalapril，lercanidipine 和 hydrochlorothiazide 分屬不同組。未達顯著不等於等效。",
     "35852267": "NCT03904446 額外用藥欄兩組皆 80，張力標為不滿意，摘要報滿意。勿反轉事件或併入 methylergonovine maleate。",
     "20203244": "NCT00487032 明列 prazosin hydrochloride。首日區間逆序，第 14 日單位和符號待核。勿自行補負號。",
     "26630216": "居家收縮壓摘要稱下降卻列 11.6 mmHg。依方案碼比對 EudraCT 2009-015988-13，跨國登錄的成分及強度不一致。勿與另一試驗的動態血壓合併。",

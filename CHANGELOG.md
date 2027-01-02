@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate symptom scores and blood pressure endpoints](docs/atc3.md#u41b). Evidence 2027.1.2.22 adds four original studies on two existing pairs. Preserve the unresolved sign of the pooled estimate and flag the conflicting within-group P values.
+
 - [Screen EU trial records by field](docs/atc3.md#u40). Preserve eligibility-only mentions, raw registry identifiers, a figure correction and the failed search alongside nine replayable searches.
 
 - [Reconcile EU trial protocols with ClinicalTrials.gov](docs/atc3.md#u39). Replay 12 searches and compare 11 country records for three studies. Preserve the conflicting product strengths and the population discrepancy in agent responses.

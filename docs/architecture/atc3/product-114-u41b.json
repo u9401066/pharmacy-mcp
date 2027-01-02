@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "19aeeea75c68a634fefdf57a601d4f96146a14c67a1a6eadce8ecf0a0e169249",
+  "snapshot": "f10e1d3afe8f0a027590c813b845b49255896dc9753092b12f4a7feccf9451b5",
+  "records": {
+    "C09A-2": {
+      "name": "ENALAPRIL",
+      "code": "AC425841G0",
+      "ingredient": "ENALAPRIL MALEATE 20 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第042584號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042584號",
+          "sha256": "5fc45f9c563ed38b2c5dcd2752963e5f7388b5cffce8b0badba5ec795a14ca48",
+          "observed": "2026-12-31T16:57:12.052111+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC042584%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "amiloride",
+              "spironolactone"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b7bf5eac8ff0242fcf42a349a774cb706ff4410e1cb1336d73fc19978578370e",
+            "3": "ff4c13c32110748158da0b423f23861cc1df816c1be6f3dd7c7d37e17577b8db",
+            "7": "c143b5705a99afbf85b5c0ba794e57fece37ff8cfffc6cc20b3cfdb7ab63b9ea",
+            "11": "3703549c2707a6c935dc39ef3b572550c8b48d9ef9886b4dc7f27621fb3bd62d"
+          },
+          "hits": [
+            "amiloride",
+            "spironolactone"
+          ]
+        }
+      ]
+    }
+  }
+}

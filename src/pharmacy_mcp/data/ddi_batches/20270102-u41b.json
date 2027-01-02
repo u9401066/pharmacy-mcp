@@ -1,0 +1,247 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u41b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u40-urt": {
+      "query": "(levocetirizine[tiab] AND tranexamic[tiab]) OR (levocetirizine[tiab] AND (montelukast[tiab] OR fluticasone[tiab]) AND children[tiab] AND randomized[tiab])",
+      "observed": "2027-01-02",
+      "limit": 90,
+      "pmids": [
+        "42182608",
+        "39622689",
+        "23972320",
+        "27696447",
+        "31012599"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "u40-ler": {
+      "query": "(lercanidipine[ti] AND enalapril[ti] AND (albuminuria[tiab] OR hydrochlorothiazide[tiab] OR combinations[tiab] OR comparison[tiab])) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 90,
+      "pmids": [
+        "28647890",
+        "17581601",
+        "27779458",
+        "24831818",
+        "24906174",
+        "26070528",
+        "16331117",
+        "26630216",
+        "27779461",
+        "21999703"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "23972320": {
+      "pmid": "23972320",
+      "title": "Effect of combination of montelukast and levocetirizine on otitis media with effusion: a prospective, placebo-controlled trial.",
+      "year": "2013",
+      "doi": "10.3109/00016489.2013.824113",
+      "abstract_sha256": "7e0dd2b60b325feba52a417b1aa084d9c9bd14d8844f3b574c530eaecd383c3b"
+    },
+    "39622689": {
+      "pmid": "39622689",
+      "title": "Efficacy and Safety of Montelukast+Levocetirizine Combination Therapy Compared to Montelukast Monotherapy for Allergic Rhinitis in Children.",
+      "year": "2024",
+      "doi": "10.4168/aair.2024.16.6.652",
+      "abstract_sha256": "93c4fc2012c69331d16eb5fcf0352c8949e68ce304d355260e3923e674149cc6",
+      "pmcid": "PMC11621474"
+    },
+    "24906174": {
+      "pmid": "24906174",
+      "title": "Effects on office and home blood pressure of the lercanidipine-enalapril combination in patients with Stage 2 hypertension: a European randomized, controlled clinical trial.",
+      "year": "2014",
+      "doi": "10.1097/HJH.0000000000000239",
+      "abstract_sha256": "1510153a6a9092ecb6e073313963102201e7fcae7655beedb5c507119b0e8ecb",
+      "pmcid": "PMC4166043"
+    },
+    "16331117": {
+      "pmid": "16331117",
+      "title": "Efficacy and safety of lercanidipine versus hydrochlorothiazide as add-on to enalapril in diabetic populations with uncontrolled hypertension.",
+      "year": "2006",
+      "doi": "10.1097/01.hjh.0000198987.34588.11",
+      "abstract_sha256": "0a3808ea4d3b54e0d88bb22ca8c165917f2a7e863d6437529b1c969219d417d1"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "組內變化顯著性未解，不能由組間結果修正。",
+        "next_step": "核對原表、勘誤、各組分母與判定門檻。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "23972320": "組內變化文字稱顯著，所列兩處 P 值均大於 0.05。"
+        },
+        "variables": [
+          "組內前後比較",
+          "耳鏡及鼓室圖終點"
+        ],
+        "uncertainty": "組內變化顯著性未解，不能由組間結果修正。"
+      },
+      "pair": [
+        "levocetirizine",
+        "montelukast"
+      ],
+      "searches": [
+        "u40-urt"
+      ],
+      "findings": [
+        {
+          "pmid": "23972320",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "bilateral otoscopy and tympanometry in childhood otitis media with effusion",
+          "direction": "reported",
+          "observation": "合用組雙耳耳鏡評分改善較其他各組大（P＜0.05），鼓室圖組間未達顯著（P＞0.05）。組內前後比較的文字稱顯著但兩處均列 P＞0.05。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 120.0,
+            "groups": 4.0,
+            "min_age_y": 2.0,
+            "max_age_y": 6.0,
+            "min_duration_months": 2.0
+          }
+        },
+        {
+          "pmid": "39622689",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "individual congestion and rhinorrhea scores after four weeks in perennial allergic rhinitis",
+          "direction": "reported",
+          "observation": "摘要分項比較，合用組日間鼻塞、流鼻水及清醒時夜間鼻塞評分降幅較大，P 值依序 0.0341、0.0469、0.0381。",
+          "pathways": [],
+          "measurements": {
+            "recruited_n": 176.0,
+            "randomized_n": 147.0,
+            "weeks": 4.0,
+            "day_congestion_p": 0.0341,
+            "day_rhinorrhea_p": 0.0469,
+            "night_congestion_p": 0.0381
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "26630216 合用收縮壓改變方向未解，24906174 的劑量分組與另一試驗的加藥比較均不能解決。",
+        "next_step": "追 26630216 居家血壓原表、分析分母及更正，不自行補負號。",
+        "scope": "signal"
+      },
+      "pair": [
+        "lercanidipine",
+        "enalapril"
+      ],
+      "searches": [
+        "u40-ler"
+      ],
+      "findings": [
+        {
+          "pmid": "24906174",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "office and home blood pressure changes at the highest combination dose in a factorial trial",
+          "direction": "reported",
+          "observation": "摘要列 lercanidipine 與 enalapril 各 20 mg 合用，坐姿診間收縮壓及舒張壓變化 −19.2 及 −15.2 mmHg，居家 −13.2 及 −7.5 mmHg。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 1039.0,
+            "weeks": 10.0,
+            "lercanidipine_mg": 20.0,
+            "enalapril_mg": 20.0,
+            "office_sbp": -19.2,
+            "office_dbp": -15.2,
+            "home_sbp": -13.2,
+            "home_dbp": -7.5
+          }
+        },
+        {
+          "pmid": "16331117",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "sitting diastolic blood pressure with alternative add on regimens in diabetes",
+          "direction": "reported",
+          "observation": "摘要列加用 lercanidipine 及加用 hydrochlorothiazide 的坐姿舒張壓平均變化 −9.3 與 −7.4 mmHg。反應率 69.6% 與 53.6%，組間 P＞0.05。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 135.0,
+            "lercanidipine_arm_n": 69.0,
+            "hydrochlorothiazide_arm_n": 66.0,
+            "weeks": 20.0,
+            "lercanidipine_arm_dbp": -9.3,
+            "hydrochlorothiazide_arm_dbp": -7.4,
+            "lercanidipine_arm_response_pct": 69.6,
+            "hydrochlorothiazide_arm_response_pct": 53.6
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "levocetirizine",
+        "montelukast"
+      ],
+      "pmid": "23972320",
+      "endpoint": "bilateral otoscopy and tympanometry in childhood otitis media with effusion",
+      "locator": "abstract",
+      "source_sha256": "7e0dd2b60b325feba52a417b1aa084d9c9bd14d8844f3b574c530eaecd383c3b",
+      "index_drug": "montelukast",
+      "measured_entity": "physiologic_response",
+      "population": "積液性中耳炎至少兩個月，2 至 6 歲兒童 120 人。雙盲隨機四組，摘要列 montelukast 4 mg 錠、levocetirizine 2.5 mg/5 mL 或安慰劑。",
+      "limits": "組內 P 值與文字矛盾。未列各組變化量、各臂實際劑量及鹽型。鼓室圖與耳鏡不同，不能推論協同或外推至鼻炎。"
+    },
+    {
+      "pair": [
+        "levocetirizine",
+        "montelukast"
+      ],
+      "pmid": "39622689",
+      "endpoint": "individual congestion and rhinorrhea scores after four weeks in perennial allergic rhinitis",
+      "locator": "abstract",
+      "source_sha256": "93c4fc2012c69331d16eb5fcf0352c8949e68ce304d355260e3923e674149cc6",
+      "index_drug": "montelukast",
+      "measured_entity": "physiologic_response",
+      "population": "6 至 14 歲兒童 176 人招募，147 人隨機分兩組。每晚固定複方各 5 mg 或 montelukast 5 mg 單方，共四週。",
+      "limits": "僅比較加用，缺 levocetirizine 單方。摘要分項不能代替日間總分，須按完整分析集與依計畫分析集分開讀取。未確認兩成分鹽型。"
+    },
+    {
+      "pair": [
+        "lercanidipine",
+        "enalapril"
+      ],
+      "pmid": "24906174",
+      "endpoint": "office and home blood pressure changes at the highest combination dose in a factorial trial",
+      "locator": "abstract",
+      "source_sha256": "1510153a6a9092ecb6e073313963102201e7fcae7655beedb5c507119b0e8ecb",
+      "index_drug": "enalapril",
+      "measured_entity": "physiologic_response",
+      "population": "第二期高血壓，七國 100 中心共隨機 1039 人，十週雙盲因子試驗，含安慰劑、兩種藥各兩劑量單方及四種組合。",
+      "limits": "全體隨機分母不是各臂分析分母。單一劑量組不可用來修正 26630216 的合併估計符號。未確認鹽型或協同作用。"
+    },
+    {
+      "pair": [
+        "lercanidipine",
+        "enalapril"
+      ],
+      "pmid": "16331117",
+      "endpoint": "sitting diastolic blood pressure with alternative add on regimens in diabetes",
+      "locator": "abstract",
+      "source_sha256": "0a3808ea4d3b54e0d88bb22ca8c165917f2a7e863d6437529b1c969219d417d1",
+      "index_drug": "enalapril",
+      "measured_entity": "physiologic_response",
+      "population": "高血壓及糖尿病，enalapril 20 mg 治療四週仍未達標的 135 人隨機加用 lercanidipine 10 mg（69 人）或 hydrochlorothiazide 12.5 mg（66 人），二十週雙盲比較。",
+      "limits": "兩組均有 enalapril，無 lercanidipine 單用組。替代加藥方案不能作兩藥同用證據，反應率差異未達顯著不代表等效。未核鹽型。"
+    }
+  ]
+}

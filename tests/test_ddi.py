@@ -930,12 +930,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u37b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u41b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
     assert result["pairs"] == 1468 and result["counts"] == {
         "endpoint": 9,
-        "signal": 103,
+        "signal": 104,
     }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
@@ -943,7 +943,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 103,
+        "search_history": 104,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -6416,7 +6416,7 @@ def test_t88_challenge_is_not_a_new_salt_or_a_unique_combination_effect():
     pair = lookup("levocetirizine", partner="montelukast")
     (claim,) = pair["claims"]
     assert claim["joint_response"] and "affected" not in claim
-    (study,) = claim["studies"]
+    study = next(s for s in claim["studies"] if s["pmid"] == "24281730")
     assert (
         study["pmid"] == "24281730"
         and study["measurements"]["combination_mean"] == 2.75
@@ -6642,7 +6642,7 @@ async def test_t99_same_dose_controls_use_original_complete_period_population():
     for q, p in [(name, partner), (partner, name)]:
         result = await h.query(q, intent="interaction", context={"partner": p})
         page = result.data["provider_results"]["ddi-evidence"]
-        assert set(page["research"]) == {original, "26630216"}
+        assert set(page["research"]) == {original, "26630216", "24906174", "16331117"}
         (claim,) = page["claims"]
         assert claim["joint_response"] and "affected" not in claim
         study = next(x for x in claim["studies"] if x["pmid"] == original)
@@ -7677,3 +7677,51 @@ async def test_u37_endpoint_polarity_and_different_salts_remain_separate():
         "35852267"
         not in lookup("oxytocin", partner="methylergonovine maleate")["research"]
     )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("drug", "other", "add_on", "comparison", "conflict", "key", "value", "limit"),
+    [
+        (
+            "levocetirizine",
+            "montelukast",
+            "39622689",
+            "23972320",
+            "23972320",
+            "day_congestion_p",
+            0.0341,
+            "0.0905、0.1113",
+        ),
+        (
+            "lercanidipine",
+            "enalapril",
+            "16331117",
+            "24906174",
+            "26630216",
+            "lercanidipine_arm_n",
+            69,
+            "不可回填",
+        ),
+    ],
+)
+async def test_u41_distinct_endpoints_keep_prior_controls_and_limits(
+    drug, other, add_on, comparison, conflict, key, value, limit
+):
+    h = PharmacyHarness()
+    for q, p in ((drug, other), (other, drug)):
+        response = await h.query(q, intent="interaction", context={"partner": p})
+        page = response.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        assert page["uncertainty"] == "unresolved" and response.status == "partial"
+        assert any(conflict in s["contexts"] for s in claim["signals"])
+        assert any(limit in w for w in response.warnings)
+        studies = {s["pmid"]: s for s in claim["studies"]}
+        added = studies[add_on]
+        assert added["design"] == "randomized_add_on"
+        assert added["measurements"][key] == value
+        assert studies[comparison]["relation"] == "different_endpoint"
+        assert not added["study_condition"]["clinical_transfer"]
+    salt = drug + (" dihydrochloride" if drug == "levocetirizine" else " hydrochloride")
+    assert not {add_on, comparison} & lookup(salt, partner=other)["research"].keys()

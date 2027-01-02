@@ -5641,3 +5641,23 @@ d=docs/architecture/atc3
 - [2018-003139-31](https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-003139-31/FR) 的合用組與單用組 levocetirizine 分別為每日 10、20 mg。另查到的 [27696447](https://pubmed.ncbi.nlm.nih.gov/27696447/) 是不同試驗，三組分別使用鼻噴劑或口服藥。不能推定合用效果。
 
 本批不新增計分夥伴。固定基線 320/459，距 414 尚差 94 席。
+
+## u41b
+
+在 `query_pharmacy` 分別傳入以下參數，也可交換 query 和 partner。查 `claims[].studies[]`、`signals` 及 `warnings`，兩組皆回傳 partial。研究的加用設計沒有提供兩個單方比較，不得從同一藥對的其他試驗借用對照組。
+
+```json
+{"intent":"interaction","query":"levocetirizine","context":{"partner":"montelukast"}}
+```
+
+- [23972320](https://pubmed.ncbi.nlm.nih.gov/23972320/) 中耳積液試驗，120 名兒童。合用組耳鏡結果比其他組改善，鼓室圖組間未達顯著。另有兩處組內變化文字稱顯著卻列 P＞0.05。保留兩種說法，追原表及勘誤。
+- [39622689](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621474/) 鼻炎試驗，完整分析集與依計畫分析集的日間總分 P 值為 0.0905、0.1113，鼻塞分項 0.0341、0.0882。摘要分項進入 measurements，正文總分以警示分開。不能據此判定協同、等效或鹽型。改查 levocetirizine dihydrochloride 不應取得上述兩篇作為已確認研究。
+
+```json
+{"intent":"interaction","query":"lercanidipine","context":{"partner":"enalapril"}}
+```
+
+- [24906174](https://pmc.ncbi.nlm.nih.gov/articles/PMC4166043/) 的各 20 mg 組坐姿診間與居家收縮壓變化為 −19.2、−13.2 mmHg。與[表三分析分母](#u38)一起讀取。[26630216](https://pubmed.ncbi.nlm.nih.gov/26630216/) 的合併估計符號仍未解。
+- [16331117](https://pubmed.ncbi.nlm.nih.gov/16331117/) 在 enalapril 背景下分別加用 lercanidipine 或 hydrochlorothiazide，69 人和 66 人的舒張壓變化為 −9.3 和 −7.4 mmHg。兩種加用藥分屬不同組。不能推成三藥共同使用。指定 lercanidipine hydrochloride 仍需另核鹽型。
+
+[圖譜增量](architecture/audits/ddi-20270102-u41b.json)為四篇研究、零新藥對。1,468 對、[1,418 個 PMID](architecture/atc3/u41b-status.json)，[104 對訊號與 9 項終點](architecture/audits/ddi-20270102-actions-u41b.json)待追。相較 u37b，[檢索](architecture/atc3/sweep-114-u41b.json)新增 13 組、81 筆命中、27 個相異 PMID，共 3,912 組、69,212 筆、42,339 個 PMID。228 個版本衝突全保留，[1,676 個閱讀方向未變](architecture/atc3/reading-changes-u41b.json)。[達標席次](architecture/atc3/progress-114-u41b.json)仍為 320/459，缺 94 席。三個優先成分的已計夥伴未改變。
