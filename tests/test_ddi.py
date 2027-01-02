@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u28b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u30b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1460 and result["counts"] == {"endpoint": 9, "signal": 93}
+    assert result["pairs"] == 1461 and result["counts"] == {"endpoint": 9, "signal": 94}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 93,
+        "search_history": 94,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -7383,3 +7383,133 @@ def test_u28_added_leads_partition_by_pmid_and_remain_uncredited():
     assert sorted(observed) == sorted(
         (v["pmid"], v["name"], v["partner"]) for v in changes if v["after"]
     )
+
+
+@pytest.mark.asyncio
+async def test_u30_imatinib_conflicting_units_are_not_a_comparative_effect():
+    h = PharmacyHarness()
+    for name, partner in (
+        ("imatinib mesylate", "chlorambucil"),
+        ("chlorambucil", "imatinib mesylate"),
+    ):
+        result = await h.query(name, intent="interaction", context={"partner": partner})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert page["uncertainty"] == "unresolved"
+        (claim,) = page["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        (study,) = claim["studies"]
+        assert (
+            study["design"] == "single_arm_trial" and study["direction"] == "reported"
+        )
+        assert study["measurements"]["participants"] == 11
+        assert not study["study_condition"]["clinical_transfer"]
+        assert any("mg/m²" in w and "mg/m³" in w for w in result.warnings)
+        assert any("單臂合用" in w for w in result.warnings)
+
+
+def test_u30_uncontrolled_combination_cannot_become_direct():
+    raw = read_batch("ddi_batches/20270102-u30b.json")
+    pairs = runpy.run_path(str(SCRIPT.with_name("atc3_progress.py")))["pairs"]
+    row = json.loads(raw)["decisions"][0]
+    credited, _ = pairs([{"pair": row["pair"], "studies": row["findings"]}])
+    assert not credited
+    for change in (
+        {"design": "human_pd"},
+        {"comparison_basis": None},
+        {"design": "human_pd", "comparison_basis": None},
+        {"direction": "increased"},
+    ):
+        doc = json.loads(raw)
+        doc["decisions"][0]["findings"][0].update(change)
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(doc)
+    doc = json.loads(raw)
+    del doc["decisions"][0]["signal"]
+    del doc["decisions"][0]["follow_up"]
+    with pytest.raises(ValueError, match="source discrepancy"):
+        EvidenceBatch.model_validate(doc)
+
+
+def test_u30_registration_is_a_candidate_not_a_published_result():
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    r = json.loads((d / "u30-registry.json").read_bytes())
+    assert not r["matched"] and not r["credit"] and not r["clinical_transfer"]
+    assert r["trial"]["registered"]["count"] == 13 and r["abstract_n"] == 11
+    assert r["trial"]["references"] == {"21120481": [], "14712290": ["BACKGROUND"]}
+    assert r["trial"]["flow"]["state"] == "no_posted_results"
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        reg = runpy.run_path(str(SCRIPT.with_name("atc3_registry_reports.py")))
+        src = c / "review" / r["file"]
+        assert reg["sha"](src) == r["sha256"]
+        data = reg["read"](src)
+        trials = {
+            t["protocolSection"]["identificationModule"]["nctId"]: t
+            for t in data["studies"]
+        }
+        assert sorted(trials) == r["returned"] and len(trials) == data["totalCount"]
+        trial = trials[r["candidate"]]
+        assert (
+            reg["inspect_trial"](trial, r["candidate"], list(r["abstract_sha256"]))
+            == r["trial"]
+        )
+        section = trial["protocolSection"]
+        assert section["designModule"]["designInfo"]["interventionModel"] == r["model"]
+        assert section["statusModule"]["whyStopped"] == r["stopped"]
+        assert (
+            r["registry_unit"]
+            in section["armsInterventionsModule"]["interventions"][0]["description"]
+        )
+        notice = c / "review" / r["fulltext"]["file"]
+        assert reg["sha"](notice) == r["fulltext"]["sha256"]
+        assert reg["read"](notice)["content"] == "Not available for public API users."
+        hits = reg["read"](c / "hits/u30-title.json")["items"]
+        for pid, digest in r["abstract_sha256"].items():
+            abstract = next(i["abstract"] for i in hits if i["pmid"] == pid)
+            assert hashlib.sha256(abstract.encode()).hexdigest() == digest
+            if pid == "21120481":
+                assert r["candidate"] not in abstract and all(
+                    u in abstract for u in r["published_units"]
+                )
+        page = runpy.run_path(str(SCRIPT.with_name("atc3_short_page.py")))
+        assert page["report"](d / "u30-incomplete.json", c, "u30") == reg["read"](
+            d / "u30-short.json"
+        )
+
+
+def test_u30_priority_studies_and_discrepancies_stay_separate():
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    progress = json.loads((d / "progress-114-u30b.json").read_bytes())
+    prior = json.loads((d / "progress-114-u28b.json").read_bytes())
+    assert progress["counts"]["seats"]["n"] == 459
+    assert progress["counts"] == prior["counts"]
+    evidence = progress["evidence"]
+    for name, expected in {
+        "IMATINIB MESYLATE": {
+            "acetaminophen": ["21219400"],
+            "ketoconazole": ["15138710"],
+            "rifampin": ["14605865"],
+        },
+        "TAMSULOSIN HCL": {
+            "finasteride": ["25465944"],
+            "mirabegron": ["24755125"],
+            "paroxetine": ["21496064"],
+        },
+        "OXYTOCIN": {
+            "calcium chloride": ["25935422"],
+            "dexmedetomidine": ["35524415"],
+            "ergometrine maleate": ["18333937"],
+            "phenylephrine": ["19741494"],
+        },
+    }.items():
+        assert evidence[name]["after"] == expected
+        assert expected.keys().isdisjoint(evidence[name]["held"])
+    assert evidence["IMATINIB MESYLATE"]["held"] == {
+        "chlorambucil": ["21120481"],
+        "simvastatin": ["14612892"],
+    }
+    assert evidence["CHLORAMBUCIL"]["held"]["imatinib mesylate"] == ["21120481"]
+    assert evidence["OXYTOCIN"]["held"] == {
+        "dinoprostone": ["11810086", "17506788", "19384121"],
+        "methylergonovine maleate": ["1033698", "26449959"],
+    }

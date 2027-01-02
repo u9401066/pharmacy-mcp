@@ -1,0 +1,42 @@
+{
+  "u30-cml-listed": {
+    "id": "u30-cml-listed",
+    "q": "((imatinib[tiab] OR STI571[tiab] OR gleevec[tiab] OR glivec[tiab] OR STI-571[tiab]) AND (chlorambucil[tiab] OR leukeran[tiab])) NOT (33232037[pmid])",
+    "limit": 100,
+    "name": "u30-cml-listed",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "8cf9f0b46d45d7ec041cef1cfb617942a0b4fb6fd8b5dc54926f97d40afa0e22",
+    "total": 13,
+    "pmids": [
+      "21982457",
+      "14712290",
+      "42504294",
+      "25137168",
+      "15755509",
+      "25774268",
+      "18555682",
+      "16082422",
+      "24148406",
+      "24667756",
+      "18974832",
+      "21120481",
+      "35111836"
+    ]
+  },
+  "u30-title": {
+    "id": "u30-title",
+    "q": "(imatinib[ti] AND chlorambucil[ti]) OR 21120481[pmid] OR 10.1007/s00280-010-1530-7[aid]",
+    "limit": 100,
+    "name": "u30-title",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "08a136cfc0470c887a9e2cab4101e067e5bffa2a8160cfe71849a7643252cce5",
+    "total": 3,
+    "pmids": [
+      "14712290",
+      "35111836",
+      "21120481"
+    ]
+  }
+}

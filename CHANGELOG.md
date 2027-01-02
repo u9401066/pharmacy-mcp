@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Keep single-arm combinations separate from direct partner counts](docs/atc3.md#u30b). Evidence 2027.1.2.17 adds PMID 21120481 with conflicting units and an unconfirmed registry link. The graph contains 1,461 pairs and 1,402 papers.
+
 - [Flag intervals and differences between medians](docs/atc3.md#u29) in verified XML with passage hashes and character offsets. Review five new papers without adding direct partners.
 
 - [Separate discretionary rescue use and combination versus no drug](docs/atc3.md#u28b) from direct partner coverage. Evidence 2027.1.2.16 includes five comparisons, 1,460 pairs and 1,401 papers. Keep the reported 105% total open for source review.

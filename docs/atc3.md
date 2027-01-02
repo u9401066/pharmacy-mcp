@@ -5441,3 +5441,23 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_method_leads.py "$c" "$d/sweep-114-
 ```
 
 只檢視已核 XML 的摘要與指定段落或表列。字元區間依空白正規化後的文字，起點包含、終點不含。限英文進展時間、無進展存活及整體存活中位數的部分寫法，以及百分比後括號內的 95% CI。比對同單位的數值集合，可能混有不同組別，未標單位的界限須回查量尺。提示不裁決正誤，不改動原值或覆蓋率。未命中不代表數值一致。
+
+## u30b
+
+[固定分母與逐篇清單](architecture/atc3/progress-114-u30b.json)。三個優先成分均有至少三位夥伴。下表列原始研究 PMID，計數按不同夥伴，不能把同一夥伴的多篇論文累加。未解項另列。
+
+| 成分 | 合格夥伴及 PMID | 未解夥伴及 PMID |
+| --- | --- | --- |
+| imatinib mesylate | acetaminophen 21219400、ketoconazole 15138710、rifampin 14605865 | simvastatin 14612892、chlorambucil 21120481 |
+| tamsulosin HCl | finasteride 25465944、mirabegron 24755125、paroxetine 21496064 | 本批無保留對，不代表排除其他交互作用 |
+| oxytocin | calcium chloride 25935422、dexmedetomidine 35524415、ergometrine maleate 18333937、phenylephrine 19741494 | dinoprostone 11810086、17506788、19384121 及 methylergonovine maleate 1033698、26449959 |
+
+以 `query_pharmacy` 傳入 `{"intent":"interaction","query":"imatinib mesylate","context":{"partner":"chlorambucil"}}`，兩藥對調亦同。核對 [2027.1.2.17](../src/pharmacy_mcp/data/ddi_batches/20270102-u30b.json) 的 `single_arm_trial`、`joint_response` 和 `unresolved`。單臂試驗有臨床觀察，沒有單方比較或因果方向。此處不使用四庫模擬填補對照或推斷給藥量。
+
+- [21120481](https://pubmed.ncbi.nlm.nih.gov/21120481/) 一期試驗 11 人，摘要報告反應率 45%，兩例未確認完全反應、三例部分反應。第 15 天淋巴球變化與體外測量的相關不能證明臨床協同。摘要的 chlorambucil 單位先後為 mg/m² 和 mg/m³。原文收件只有存取提示，保留疑義，待查[原刊](https://doi.org/10.1007/s00280-010-1530-7)與勘誤。
+- [候選登錄](https://clinicaltrials.gov/study/NCT00558961) 於 2023-03-27 更新，跨一期及二期，單組 13 人，招募不足終止，未刊登結果。登錄列 mg/m2/d，無論文互引，不能代改單位或推斷兩人退出。[14712290](https://pubmed.ncbi.nlm.nih.gov/14712290/) 僅為體外背景研究，提出 c-Abl 和 DNA 修復假說。追查試驗編號及分期人數。[來源紀錄](architecture/atc3/u30-registry.json)保留檢索失敗與未收件原因。
+- [兩頁收件](architecture/atc3/u30-receipts.json)共 16 筆、13 篇，4 篇重見。檢索識別碼 u30-cml-listed 沿用原查詢代號，研究疾病為慢性淋巴性白血病。原查詢[短頁](architecture/atc3/u30-short.json)另見 33232037，只有索引資料且未命中書籍過濾，待另核來源。不能聲稱已查盡所有勘誤。
+
+[閱讀增量](architecture/atc3/reading-changes-u30b.json)把 21120481 從待讀標題移入[未解追查](architecture/audits/ddi-20270102-actions-u30b.json)，尚有 1,667 個閱讀方向。併入 u29 後共 3,888 頁、68,506 筆、41,702 個 PMID、228 個版本衝突。[圖譜出版狀態](architecture/atc3/u30b-status.json)涵蓋全部 1,402 篇。1,461 對中 94 對有開放訊號，另追 9 個終點。
+
+[分席清單](architecture/atc3/triage-114-u30b.json)由凍結起點 10/459 到 u28b 和本批同為 320/459（69.72%）。至少一位 343/459，健保欄位吻合且達三位 204/459。高風險補充 10/10 分開計。尚差 94 席，依目前分布到 414 席至少需再增加 247 筆合格的席次與夥伴關係。缺證、衝突和沒有實際比較的研究不能補數。

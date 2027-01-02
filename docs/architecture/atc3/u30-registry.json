@@ -1,0 +1,106 @@
+{
+  "scope": "candidate_registry_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "matched": false,
+  "observed": "2027-01-02",
+  "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=imatinib+AND+chlorambucil&pageSize=100&countTotal=true",
+  "file": "u30-chlorambucil.json",
+  "sha256": "39fc6afdb8d3850ef55269c4ef4b7bd14a2925396160cd4459f4968e78fba6bb",
+  "returned": [
+    "NCT00558961",
+    "NCT02788201"
+  ],
+  "excluded": {
+    "NCT02788201": "研究對象是尿路上皮癌。不能假設檢索命中即存在同一藥對的共同暴露。"
+  },
+  "candidate": "NCT00558961",
+  "trial": {
+    "registered": {
+      "count": 13,
+      "type": "ACTUAL"
+    },
+    "last_update": {
+      "date": "2023-03-27",
+      "type": "ACTUAL"
+    },
+    "references": {
+      "21120481": [],
+      "14712290": [
+        "BACKGROUND"
+      ]
+    },
+    "not_listed": [
+      "21120481"
+    ],
+    "flow": {
+      "state": "no_posted_results"
+    }
+  },
+  "stopped": "Unsatisfactory enrollment",
+  "model": "SINGLE_GROUP",
+  "phases": [
+    "PHASE1",
+    "PHASE2"
+  ],
+  "abstract_n": 11,
+  "registry_unit": "mg/m2/d",
+  "published_units": [
+    "mg/m(2)",
+    "mg/m(3)"
+  ],
+  "limit": "登錄共 13 人，第一期摘要 11 人。研究範圍可能不同，不能推定兩人退出。登錄內容不能用來更正摘要。",
+  "next_step": "追原文、試驗編號、勘誤和分期的參與者流程。",
+  "abstract_sha256": {
+    "21120481": "b795fb4d86dfe3727659f8b7b2b0392686b44a73da86486e9db44698b5b2ef1d",
+    "14712290": "cb949e323cea00ee9b6dda7db474f73406581c9655c895ba13b717a219981b00"
+  },
+  "background": "14712290 為體外研究，只列 imatinib，提出 c-Abl 活性受抑制與 DNA 修復改變的假說。不得推定鹽型、臨床協同或人體劑量。",
+  "failed_queries": [
+    {
+      "id": "u30-doi",
+      "name": "u30-doi",
+      "q": "10.1007/s00280-010-1530-7[aid] OR 21120481[pmid] OR \"a phase I study of imatinib mesylate in combination with chlorambucil\"[title]",
+      "engine": "sdk",
+      "limit": 100,
+      "sha256": "c755f7df0fb6731095fd0844da026a7c1d56c49645bce26846a4c803392e1db3",
+      "warnings": [
+        "PubMed did not find quoted phrase \"a phase I study of imatinib mesylate in combination with chlorambucil\"[title]; that clause matched nothing."
+      ]
+    },
+    {
+      "id": "u30-study",
+      "name": "u30-study",
+      "q": "(imatinib[tiab] OR STI571[tiab] OR gleevec[tiab] OR glivec[tiab] OR STI-571[tiab]) AND (chlorambucil[tiab] OR leukeran[tiab]) NOT books[filter]",
+      "engine": "sdk",
+      "limit": 100,
+      "sha256": "ba68d796764789b192da5e8339afa415c4d8918dd1a89360abb5211c36c4f4e1",
+      "warnings": [
+        "PubMed did not find term 'books'; that clause matched nothing."
+      ]
+    },
+    {
+      "id": "u30-citation",
+      "name": "u30-citation",
+      "q": "10.1007/s00280-010-1530-7[aid] OR 21120481[pmid] OR (imatinib[title] AND chlorambucil[title]) OR NCT00558961[si] OR NCT00558961[tiab]",
+      "engine": "sdk",
+      "limit": 100,
+      "error": "ValueError",
+      "state": "not_captured"
+    },
+    {
+      "id": "u30-link",
+      "name": "u30-link",
+      "q": "NCT00558961[si] OR NCT00558961[tiab] OR 21120481[pmid]",
+      "engine": "sdk",
+      "limit": 100,
+      "error": "ValueError",
+      "state": "not_captured"
+    }
+  ],
+  "fulltext": {
+    "file": "s85-full-21120481.json",
+    "sha256": "1074ef3e07830f1ad4678d4b63e14d26abc6f2e94cde0bb9d4d6ddc461d28399",
+    "state": "notice"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "patch_sha256": "5eebefc51a5266fcac8b280a3e9db82919213f35cf0503148b2026c8d6fc4f90",
+  "snapshot": "caa6ee9ae1e5f3e4686b6fc4e514922d818ae62f6754350ce9f9413606b6e8c0",
+  "records": {
+    "L01E-1": {
+      "name": "IMATINIB MESYLATE",
+      "code": "BC24027100",
+      "ingredient": "IMATINIB MESYLATE 100 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第024027號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024027號",
+          "sha256": "0012f0fcc48f462a312a106121cb5b3c5ec6555b3c1a59a18de0eeee7b4c81da",
+          "observed": "2026-12-31T19:52:23.826001+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024027%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "acetaminophen",
+              "ketoconazole",
+              "rifampin",
+              "simvastatin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "ef824506d424cbb2a7343696ac5b52422f68568a214badb1a5e714f4f0b30fd1",
+            "3": "530547175c354b36ab64cff7f5e0a44ee064f9b27af86d9c0900766ff674204b",
+            "7": "cd7ca12075eaf1746aba919beef3bc4d78aa16f20822d609813614ef61924b3a",
+            "11": "e61e5c841878334bec49d60196ee5c24ce8ed585dc94eaaf9d23235b841887de"
+          },
+          "hits": [
+            "acetaminophen",
+            "ketoconazole",
+            "rifampin",
+            "simvastatin"
+          ]
+        }
+      ]
+    }
+  }
+}

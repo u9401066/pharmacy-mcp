@@ -1,0 +1,54 @@
+{
+  "scope": "short_page_follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "input_sha256": "ad09037c30b461d718ce952ef836bb63eb6647f4e92305c47b36eb9b67012791",
+  "parents": {
+    "u30-cml": {
+      "summary_sha256": "75e102184761afdde462d691b11e0271c9cecbc8af9e64d4247d01924a43194b",
+      "observed": "2027-01-02T03:55:45.429823+00:00",
+      "summary_only": [
+        "33232037"
+      ],
+      "retained": 13,
+      "new_pmids": [],
+      "follow_up": "u30-cml-listed"
+    }
+  },
+  "receipts": {
+    "u30-cml-listed": {
+      "id": "u30-cml-listed",
+      "name": "u30-cml-listed",
+      "engine": "sdk",
+      "q": "((imatinib[tiab] OR STI571[tiab] OR gleevec[tiab] OR glivec[tiab] OR STI-571[tiab]) AND (chlorambucil[tiab] OR leukeran[tiab])) NOT (33232037[pmid])",
+      "limit": 100,
+      "observed": "2027-01-02",
+      "sha256": "8cf9f0b46d45d7ec041cef1cfb617942a0b4fb6fd8b5dc54926f97d40afa0e22",
+      "total": 13,
+      "pmids": [
+        "21982457",
+        "14712290",
+        "42504294",
+        "25137168",
+        "15755509",
+        "25774268",
+        "18555682",
+        "16082422",
+        "24148406",
+        "24667756",
+        "18974832",
+        "21120481",
+        "35111836"
+      ]
+    }
+  },
+  "book_filter": {
+    "sha256": "15a76bf99d8654854c02e6a7e93cbe044fa64a756337da1372e95ed9c03c649b",
+    "observed": "2027-01-02T03:55:46.710523+00:00",
+    "query": "(33232037[pmid]) AND booksdocs[filter]",
+    "matched": [],
+    "unresolved": [
+      "33232037"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "c58debaafd4662fb08200d8cd5423518380dcd449ffac51855c675db63a039d4",
+  "from": "20270102-u28b",
+  "through": "20270102-u30b",
+  "patch_sha256": "5eebefc51a5266fcac8b280a3e9db82919213f35cf0503148b2026c8d6fc4f90",
+  "sources_added": [
+    "u29-receipts.json",
+    "u30-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 0,
+    "removed": 1,
+    "reclassified": 0,
+    "unchanged": 1667
+  },
+  "changes": [
+    {
+      "pmid": "21120481",
+      "name": "CHLORAMBUCIL",
+      "partner": "imatinib mesylate",
+      "before": "read_title_pair",
+      "after": null
+    }
+  ]
+}

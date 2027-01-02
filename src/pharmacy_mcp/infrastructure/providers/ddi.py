@@ -194,6 +194,7 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "21120481": "摘要的 chlorambucil 單位前後不一致（mg/m² 與 mg/m³），不可選用任一數值作為給藥依據。",
     "30768493": "對照組的滿意度百分比合計 105%，須核對原表及各項分母。",
     "9453690": "開放研究允許換用或合用，34 人不代表每臂都完成 34 人。",
     "1981126": "各組背景不同，先單用再合用，不能分離時間效應。",
@@ -2019,6 +2020,10 @@ class DDIEvidenceProvider:
         if "discretionary_rescue" in limited_comparisons:
             warnings.append(
                 "救援藥由醫師裁量，隨機分組不能證明每人都曾合用。用量差異不能換算暴露或劑量。"
+            )
+        if "uncontrolled_combination" in limited_comparisons:
+            warnings.append(
+                "單臂合用研究缺獨立對照，反應率或體外敏感性不能確立人體交互作用、協同、劑量或安全性。"
             )
         if "combination_vs_untreated" in limited_comparisons:
             warnings.append(

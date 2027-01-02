@@ -1,0 +1,117 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u30b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u30-cml-listed": {
+      "query": "((imatinib[tiab] OR STI571[tiab] OR gleevec[tiab] OR glivec[tiab] OR STI-571[tiab]) AND (chlorambucil[tiab] OR leukeran[tiab])) NOT (33232037[pmid])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "21982457",
+        "14712290",
+        "42504294",
+        "25137168",
+        "15755509",
+        "25774268",
+        "18555682",
+        "16082422",
+        "24148406",
+        "24667756",
+        "18974832",
+        "21120481",
+        "35111836"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "u30-title": {
+      "query": "(imatinib[ti] AND chlorambucil[ti]) OR 21120481[pmid] OR 10.1007/s00280-010-1530-7[aid]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "14712290",
+        "35111836",
+        "21120481"
+      ],
+      "total": 3,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21120481": {
+      "pmid": "21120481",
+      "title": "A phase I study of imatinib mesylate in combination with chlorambucil in previously treated chronic lymphocytic leukemia patients.",
+      "year": "2011",
+      "doi": "10.1007/s00280-010-1530-7",
+      "abstract_sha256": "b795fb4d86dfe3727659f8b7b2b0392686b44a73da86486e9db44698b5b2ef1d"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "摘要使用不同維度，且無獨立單方對照。",
+        "next_step": "核對原刊、勘誤與試驗編號。查候選 NCT00558961 的 13 人與論文 11 人範圍，不能以登錄代改摘要。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "21120481": "方法列 mg/m²，末段列 mg/m³，未取得可讀正文。"
+        },
+        "variables": [
+          "chlorambucil 單位",
+          "劑量層級",
+          "分析分母"
+        ],
+        "uncertainty": "摘要方法與結論的面積和體積單位不同，無法據此選定給藥量。"
+      },
+      "pair": [
+        "imatinib mesylate",
+        "chlorambucil"
+      ],
+      "searches": [
+        "u30-cml-listed",
+        "u30-title"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "uncontrolled_combination",
+          "pmid": "21120481",
+          "design": "single_arm_trial",
+          "relation": "primary_source",
+          "endpoint": "phase I uncontrolled combined response and exploratory lymphocyte correlation",
+          "direction": "reported",
+          "observation": "摘要報告反應率 45%，含兩例未確認完全反應及三例部分反應。低級別腸胃毒性隨劑量變動。作者報告體外 chlorambucil IC50 與第 15 天淋巴球減少相關，未列相關係數。",
+          "pathways": [],
+          "measurements": {
+            "participants": 11.0,
+            "imatinib_levels": 3.0,
+            "reported_response_pct": 45.0,
+            "unconfirmed_complete": 2.0,
+            "partial": 3.0,
+            "lymphocyte_assessment_day": 15.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "imatinib mesylate",
+        "chlorambucil"
+      ],
+      "pmid": "21120481",
+      "endpoint": "phase I uncontrolled combined response and exploratory lymphocyte correlation",
+      "locator": "abstract",
+      "source_sha256": "b795fb4d86dfe3727659f8b7b2b0392686b44a73da86486e9db44698b5b2ef1d",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "曾接受治療且復發的慢性淋巴性白血病 11 人。第一期三個 imatinib 劑量層級，同一週期的第 3 至 7 天兩藥重疊，無獨立單方比較。",
+      "limits": "僅據摘要。chlorambucil 單位在方法及結論分別為 mg/m² 和 mg/m³，不能選定單位或換算劑量。無臨床單方對照，無法從細胞結果、臨床反應或耐受性推論人體協同或安全性。"
+    }
+  ]
+}

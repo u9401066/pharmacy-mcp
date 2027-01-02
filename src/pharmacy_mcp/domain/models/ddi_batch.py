@@ -270,6 +270,7 @@ class Finding(StrictRecord):
             "titrated_rescue",
             "discretionary_rescue",
             "combination_vs_untreated",
+            "uncontrolled_combination",
         ]
         | None
     ) = None
@@ -303,6 +304,7 @@ class Finding(StrictRecord):
         "in_vitro_model",
         "case_report",
         "human_mechanistic",
+        "single_arm_trial",
     ]
     relation: Literal[
         "primary_source",
@@ -523,6 +525,10 @@ class Finding(StrictRecord):
                 or len({s.result for s in self.oral_auc_strata}) != 2
             ):
                 raise ValueError("Check dose-specific oral AUC observations")
+        if (self.design == "single_arm_trial") != (
+            self.comparison_basis == "uncontrolled_combination"
+        ):
+            raise ValueError("Single-arm trial requires an uncontrolled combination")
         if self.comparison_basis:
             if (
                 self.direction != "reported"
@@ -561,6 +567,11 @@ class Finding(StrictRecord):
                 )
                 if self.design != expected or self.ratio_intervals or self.isobole:
                     raise ValueError("Wrong design for a limited response comparison")
+            elif self.comparison_basis == "uncontrolled_combination":
+                if self.ratio_intervals or self.isobole:
+                    raise ValueError(
+                        "Uncontrolled combination has no comparative estimate"
+                    )
             elif self.comparison_basis == "limited_detectability":
                 if self.design != "human_pk_pd" or self.ratio_intervals:
                     raise ValueError("Limited detection cannot support exposure ratios")
@@ -1037,6 +1048,10 @@ class EvidenceBatch(StrictRecord):
                 ):
                     raise ValueError("Missing indirect PK conditions")
                 comparison = {
+                    "21120481": (
+                        "uncontrolled_combination",
+                        ("imatinib mesylate", "chlorambucil"),
+                    ),
                     "17905018": ("discretionary_rescue", ("l-hyoscyamine", "glucagon")),
                     "30768493": (
                         "combination_vs_untreated",
@@ -1049,11 +1064,18 @@ class EvidenceBatch(StrictRecord):
                 }.get(f.pmid)
                 if comparison and (f.comparison_basis, decision.pair) != comparison:
                     raise ValueError("Preserve the original study comparison")
-                if f.pmid in {"41965525", "43229610", "33688374", "30768493"} and (
+                if f.pmid in {
+                    "41965525",
+                    "43229610",
+                    "33688374",
+                    "30768493",
+                    "21120481",
+                } and (
                     f.comparison_basis
                     != {
                         "41965525": "titrated_rescue",
                         "30768493": "combination_vs_untreated",
+                        "21120481": "uncontrolled_combination",
                         "43229610": "observational_add_on",
                         "33688374": "observational_add_on",
                     }[f.pmid]
@@ -1071,6 +1093,7 @@ class EvidenceBatch(StrictRecord):
                     "titrated_rescue",
                     "discretionary_rescue",
                     "combination_vs_untreated",
+                    "uncontrolled_combination",
                 } and not any(
                     c.pmid == f.pmid
                     and c.endpoint == f.endpoint
@@ -1355,6 +1378,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.comparison_basis == "titrated_rescue"
                     else "Rescue use at clinician discretion. Individual coexposure and drug effects cannot be inferred."
                     if study.comparison_basis == "discretionary_rescue"
+                    else "Uncontrolled combination trial. No isolated drug effect or clinical synergy established."
+                    if study.comparison_basis == "uncontrolled_combination"
                     else "Combination compared with no medication. Neither component effect can be isolated."
                     if study.comparison_basis == "combination_vs_untreated"
                     else "Blood levels mostly below detection. No exposure ratio or causal effect established."
