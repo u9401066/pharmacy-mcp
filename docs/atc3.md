@@ -5874,3 +5874,18 @@ d=docs/architecture/atc3
 c=.cache/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_index_roles.py "$d"/u54-{receipts,preflight,index}.json "$c/u54-medline.json" "$d/u54-links.json" "$c/u54-comments.json" "$c" | diff - "$d/u54-roles.json"
 ```
+
+## u55
+
+[260 篇缺摘要書目](architecture/atc3/u55-recovery.json)來自 u54 的 263 個方向。依 PMID 去重，PubMed Search MCP 0.12.0 分四批查 Europe PMC。未取回新摘要。兩邊的 DOI 有 92 筆一致、154 筆皆缺，餘 14 筆於 2027 年 1 月 2 日逐筆查 Crossref。題名、出版年、ISSN 和起始頁全符合才標記書目吻合，仍需確認正文。六筆吻合、七筆待核、一筆隔離。
+
+- [6178244](https://pubmed.ncbi.nlm.nih.gov/6178244/) 是 1981 年兒科皮膚科文章。候選 [DOI 登錄](https://api.crossref.org/works/10.2340/00015555-1859) 指向 2015 年另一篇論文。兩文都從第 91 頁起，不能依起始頁合併。
+- PubMed 給出 12 個 PMC 編號。XML 核對 PMID、PMCID 後，十份不含正文，兩份有掃描文字。[4102924](https://pubmed.ncbi.nlm.nih.gov/4102924/) 的 PMC 編號只在其中一邊出現，待核。[4670729](https://pubmed.ncbi.nlm.nih.gov/4670729/) 沒有補回 DOI、摘要或引用，續按 1972 年原刊卷頁查。
+- [25115](https://pubmed.ncbi.nlm.nih.gov/25115/)、[4583705](https://pubmed.ncbi.nlm.nih.gov/4583705/)、[6160241](https://pubmed.ncbi.nlm.nih.gov/6160241/) 共 [28 筆引用](architecture/atc3/u55-references.json)。[14263095](https://pubmed.ncbi.nlm.nih.gov/14263095/) 已有題名，仍需確認 vinblastine 與 chlorambucil 是否有適當對照。扣除三筆舊文後，[另收 25 篇](architecture/atc3/u55-receipts.json)，[預檢](architecture/atc3/u55-preflight.json) 有 15 篇缺摘要。[1159627](https://pubmed.ncbi.nlm.nih.gov/1159627/) 為貓實驗，不能當人體證據。u53b 的分母與分子不變。
+
+離線重播使用本機既有原始收件。新增或續收時使用 PubMed Search MCP 0.12.0 環境並加 `--fetch`，每批至多 70 筆。新版本另用前綴，原始書目頁與 XML 只留本機。既有檔案不覆寫。比對雜湊不符時另查來源版本。
+
+```bash
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_index_recovery.py "$d"/u54-{roles,receipts}.json .cache/atc3 u55 | diff - "$d/u55-recovery.json"
+```

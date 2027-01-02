@@ -2,6 +2,10 @@
 
 Updated: 2027-01-02
 
+## 2027-01-02 u55
+
+[260 篇缺摘要](../docs/atc3.md#u55)分四批取得 Europe PMC 索引。14 個新增 DOI 已核對 Crossref，6 個欄位符合、7 個待查、1 個錯配。6178244 禁用該候選 DOI。兩篇掃描正文只作追索。三篇共 28 筆引用，扣三筆後 25 篇另收件。下次 sweep 須同時加入 u54-receipts、u55-receipts，u53b 仍是最新進度，320/459。續查 4670729、14263095、22340 的原表與 u54 的 120 個分組方向。
+
 ## 2027-01-02 u54
 
 [29 條物質查詢與分頁](../docs/atc3.md#u54)。下一輪 sweep 加入 u54-receipts。u53b 仍為主圖，320/459。u54-roles 的 120 個 inspect_arms 只代表應核分組，263 個 retrieve_original 需查原文。先查 stanozolol 的 4670729 和 noscapine 的 25115 參考資料。2807621 的 Bromhexine 是衍生物標引，18155054 屬不同組。u54-links 已新增六篇原文與三筆勘誤的暫停。

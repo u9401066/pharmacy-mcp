@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對缺摘要文章的 DOI](docs/atc3.md#u55)。即使起始頁相同，題名、年份與期刊都不同時仍須隔離。
+
 [從 MeSH 物質索引篩選研究](docs/atc3.md#u54)。先辨認衍生物、勘誤與缺摘要，再核對兩藥是否同組給予。
 
 [查 fusidic acid 與 levomethadone](docs/atc3.md#u53b)。半衰期來自 antipyrine 探針，不能據此調整替代治療。
