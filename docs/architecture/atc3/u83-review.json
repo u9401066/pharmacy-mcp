@@ -1,0 +1,103 @@
+{
+  "scope": "source_disambiguation_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "preflight_sha256": "5c4b506b401236abba243a6b905bffa2aae1e81b236247892afdcc856764baa3",
+  "notes": {
+    "35711596": {
+      "abstract_sha256": "57edbbffee44fbfa762e0865fc9d7983d17cd076c847c1e546df6d4ef2f53541",
+      "observation": "DL-methylephedrine PET。摘要記 9 人與安慰劑尾狀核佔有率 1.2%。正文第 7、15 段為 10 人參加、1 人排除、9 人分析。第 15 段與表一給 −1.2%，P=0.14。",
+      "stop": "正負號不一致，示蹤劑反映標的佔有，未核對台灣製劑。",
+      "next_step": "查勘誤、原始分析和立體化學，禁止用差值反推。",
+      "pmc": "PMC9193582",
+      "sha256": "f4e62a626121586c4a6cb77439c0a52be06a966e463c898f516642f903a1efb9",
+      "placebo_caudate_pct": {
+        "abstract": 1.2,
+        "table1": -1.2
+      },
+      "participated": 10,
+      "analysed": 9
+    },
+    "6236943": {
+      "abstract_sha256": null,
+      "observation": "1984 年雙盲試驗題名有 otilonium 及 benzodiazepine。",
+      "stop": "缺摘要，Crossref 近似結果是 1992 年開放試驗。",
+      "next_step": "追雙盲研究全文及實際成分。"
+    },
+    "1395455": {
+      "abstract_sha256": "55183e037d7b1fea08ae7db97cfb40810f80dc9c0258fad172b052859408a5f3",
+      "observation": "30 人雙盲比較 otilonium 加 diazepam 或原單方。",
+      "stop": "焦慮只在合用組出現顯著組內改變，不能推出組間差。",
+      "next_step": "追組間估計與信賴區間。"
+    },
+    "1395454": {
+      "abstract_sha256": "65ebbfd3b2cd741893a900af78864c95ea43ea2905968c820c74911029b21d64",
+      "observation": "60 人八週，固定 diazepam，改變 otilonium 劑量。",
+      "stop": "沒有單方及獨立交互作用估計。",
+      "next_step": "查原始表格與兩篇研究重疊。"
+    },
+    "20289244": {
+      "abstract_sha256": null,
+      "observation": "1946 年 mepacrine hydrochloride 吸收研究。",
+      "stop": "缺摘要，Crossref 前兩筆題名均不符。",
+      "next_step": "追期刊卷 40 第 482 至 492 頁。"
+    },
+    "32320729": {
+      "abstract_sha256": "1ddacf03a7cc25f9a28fff7e249abf817f58ff7559ef1fd5582bde86f851f482",
+      "observation": "15 人佩戴口腔裝置，樣本為牛琺瑯質。",
+      "stop": "非人體血中藥物濃度。",
+      "next_step": "追實際人體終點。"
+    },
+    "34251097": {
+      "abstract_sha256": "bd0eb6434c6e67d20c2029c6004313ada1123ae21316dc06e2265ecc4dec99a3",
+      "observation": "兩組各 76 人共用 fosfomycin，一組另給 phenazopyridine，另一組另給 drotaverin。",
+      "stop": "改變兩項介入，鹽型未確認。",
+      "next_step": "查固定背景與單方對照。"
+    }
+  },
+  "sources": {
+    "cr": {
+      "http": "200",
+      "request": "https://api.crossref.org/works?query.title=The%20effect%20of%20various%20substances%20including%20food%20on%20the%20absorption%20of%20orally%20administered%20mepacrine%20hydrochloride&query.author=Maegraith&rows=2",
+      "resolved": "https://api.crossref.org/works?query.title=The%20effect%20of%20various%20substances%20including%20food%20on%20the%20absorption%20of%20orally%20administered%20mepacrine%20hydrochloride&query.author=Maegraith&rows=2",
+      "sha256": "a8405475df4405f94c883a8bb5a24f2c60c2e056bbab14be8fcc39663dc0f32c"
+    },
+    "ot": {
+      "http": "200",
+      "request": "https://api.crossref.org/works?query.title=otilonium%20bromide%20alone%20or%20in%20combination%20with%20benzodiazepine&query.author=Tarquini&rows=2",
+      "resolved": "https://api.crossref.org/works?query.title=otilonium%20bromide%20alone%20or%20in%20combination%20with%20benzodiazepine&query.author=Tarquini&rows=2",
+      "sha256": "3d619a54326b6491725ffd587dcfa0ff10d63bef5858b84a97fe1704972da6ea"
+    },
+    "otdoi": {
+      "http": "000",
+      "request": "https://doi.org/10.1016/S0011-393X(05)80409-6",
+      "resolved": "https://linkinghub.elsevier.com/retrieve/pii/S0011393X05804096",
+      "sha256": null
+    },
+    "otsd": {
+      "http": "000",
+      "request": "https://www.sciencedirect.com/science/article/pii/S0011393X05804096",
+      "resolved": "https://www.sciencedirect.com/science/article/pii/S0011393X05804096",
+      "sha256": null
+    },
+    "otoa": {
+      "http": "200",
+      "request": "https://api.openaire.eu/search/publications?doi=10.1016%2FS0011-393X%2805%2980409-6&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.1016%2FS0011-393X%2805%2980409-6&format=json",
+      "sha256": "bae85e1f55cbb0c2587b76790f9931149128e37675bf2511a59ea0eb06d90981"
+    },
+    "otapi": {
+      "http": "000",
+      "request": "https://api.elsevier.com/content/article/PII:S0011393X05804096?httpAccept=text/xml",
+      "resolved": "https://api.elsevier.com/content/article/PII:S0011393X05804096?httpAccept=text/xml",
+      "sha256": null
+    }
+  },
+  "other_trial": {
+    "doi": "10.1016/S0011-393X(05)80409-6",
+    "participants": 121,
+    "design": "open controlled",
+    "stop": "OpenAIRE 摘要在 P 值附近截斷。三臂仍缺各組人數及比較，三個出版網址連線被拒，不能拼入 6236943。"
+  }
+}

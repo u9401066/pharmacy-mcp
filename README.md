@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Search by tissue penetration](docs/atc3.md#u83) to find human drug concentration studies missed by interaction-only wording. Check original tables for sign and denominator changes.
+
 [Trace COMPEL from abstract to subgroup](docs/atc3.md#u82). The paper names 18 topiramate starters but reports outcomes by baseline oral prevention. Keep the two populations separate.
 
 [Cross-check a registry link against the paper](docs/atc3.md#u81). Of 191 linked papers, 17 mention a partly overlapping set of trial IDs. Even an exact match needs an arm-level review.

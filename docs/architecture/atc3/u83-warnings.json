@@ -1,0 +1,115 @@
+{
+  "u83-bile": {
+    "retry": "u83r-bile",
+    "observed": "2027-01-02",
+    "q": "(hymecromone[tiab] OR hymecromon[tiab] OR 4-methylumbelliferone[tiab] OR 4-methylumbelliferon[tiab] OR himecromone[tiab] OR imecromone[tiab] OR Cholspasmin[tiab] OR Odeston[tiab]) AND (interaction*[tiab] OR potentiat*[tiab] OR interfer*[tiab] OR concomitant*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR AUC[tiab] OR alone and[tiab] OR combination with[tiab] OR in combination[tiab] OR pretreat*[tiab] OR synerg*[tiab] OR crossover[tiab] OR cross-over[tiab] OR coingestion[tiab] OR simultaneous administration[tiab] OR combined administration[tiab] OR antagoniz*[tiab] OR antagonis*[tiab] OR interaction[tiab]) AND ((patient*[tiab] OR subject*[tiab] OR human*[tiab] OR volunteer*[tiab] OR participants[tiab] OR double-blind[tiab] OR adult*[tiab] OR children[tiab] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab]) OR humans[mh])",
+    "warnings": [
+      "PubMed did not find term 'himecromone'; that clause matched nothing."
+    ],
+    "returned": 100,
+    "total": 188,
+    "sha256": "dde06a43133ad7c6ec3e9c05a8aa2ca693d8f95ce65a599e0b5ef26d8fbe0d87",
+    "removed": []
+  },
+  "u83-nif": {
+    "retry": "u83r-nif",
+    "observed": "2027-01-02",
+    "q": "(nifuroxazide[tiab] OR nifuroxazid[tiab] OR ercefuryl[tiab] OR nifuroxazida[tiab] OR nifuroxazidum[tiab]) AND (interaction*[tiab] OR potentiat*[tiab] OR interfer*[tiab] OR concomitant*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR AUC[tiab] OR alone and[tiab] OR combination with[tiab] OR in combination[tiab] OR pretreat*[tiab] OR synerg*[tiab] OR crossover[tiab] OR cross-over[tiab] OR coingestion[tiab] OR simultaneous administration[tiab] OR combined administration[tiab] OR antagoniz*[tiab] OR antagonis*[tiab] OR interaction[tiab]) AND ((patient*[tiab] OR subject*[tiab] OR human*[tiab] OR volunteer*[tiab] OR participants[tiab] OR double-blind[tiab] OR adult*[tiab] OR children[tiab] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab]) OR humans[mh])",
+    "warnings": [
+      "PubMed did not find term 'nifuroxazida'; that clause matched nothing.",
+      "PubMed did not find term 'nifuroxazidum'; that clause matched nothing."
+    ],
+    "returned": 32,
+    "total": 32,
+    "sha256": "9c3282291477a542faa1deffb4a322266ce50d8746a13e7bc01d6191668ff99a",
+    "removed": []
+  },
+  "u83-ben": {
+    "retry": "u83r-ben",
+    "observed": "2027-01-02",
+    "q": "(benzarone[tiab] OR benzaron[tiab] OR benziodarone[tiab] OR fludiazepam[tiab] OR phenprobamate[tiab] OR phenprobamat[tiab] OR dicethiamine[tiab] OR cetotiamine[tiab]) AND (interaction*[tiab] OR potentiat*[tiab] OR interfer*[tiab] OR concomitant*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR AUC[tiab] OR alone and[tiab] OR combination with[tiab] OR in combination[tiab] OR pretreat*[tiab] OR synerg*[tiab] OR crossover[tiab] OR cross-over[tiab] OR coingestion[tiab] OR simultaneous administration[tiab] OR combined administration[tiab] OR antagoniz*[tiab] OR antagonis*[tiab] OR interaction[tiab]) AND ((patient*[tiab] OR subject*[tiab] OR human*[tiab] OR volunteer*[tiab] OR participants[tiab] OR double-blind[tiab] OR adult*[tiab] OR children[tiab] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab]) OR humans[mh])",
+    "warnings": [
+      "PubMed did not find term 'phenprobamat'; that clause matched nothing.",
+      "PubMed did not find term 'cetotiamine'; that clause matched nothing."
+    ],
+    "returned": 16,
+    "total": 16,
+    "sha256": "bc951be5866e6cc5302eab310f108ee144ec2f08147bb14d2ad4b423a21b0fb0",
+    "removed": []
+  },
+  "u83-thia": {
+    "retry": "u83r-thia",
+    "observed": "2027-01-02",
+    "q": "(thiamphenicol[tiab] OR tiamphenicol[tiab] OR thiamphenicolum[tiab] OR thiophenicol[tiab] OR dextrosulfenidol[tiab]) AND (interaction*[tiab] OR potentiat*[tiab] OR interfer*[tiab] OR concomitant*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR AUC[tiab] OR alone and[tiab] OR combination with[tiab] OR in combination[tiab] OR pretreat*[tiab] OR synerg*[tiab] OR crossover[tiab] OR cross-over[tiab] OR coingestion[tiab] OR simultaneous administration[tiab] OR combined administration[tiab] OR antagoniz*[tiab] OR antagonis*[tiab] OR interaction[tiab]) AND ((patient*[tiab] OR subject*[tiab] OR human*[tiab] OR volunteer*[tiab] OR participants[tiab] OR double-blind[tiab] OR adult*[tiab] OR children[tiab] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab]) OR humans[mh])",
+    "warnings": [
+      "PubMed did not find term 'thiamphenicolum'; that clause matched nothing.",
+      "PubMed did not find term 'dextrosulfenidol'; that clause matched nothing."
+    ],
+    "returned": 43,
+    "total": 43,
+    "sha256": "59d3137faaa2b89d1ffac835ee6ebd21f64f982c8647c5e9619d139dfe5f1587",
+    "removed": []
+  },
+  "u83-analg": {
+    "retry": "u83r-analg",
+    "observed": "2027-01-02",
+    "q": "(phenazopyridine[tiab] OR Pyridium[tiab] OR phenazopyridin[tiab] OR phenylazodiaminopyridine[tiab] OR methscopolamine[tiab] OR methscopolamin[tiab] OR methylscopolamine[tiab]) AND (interaction*[tiab] OR potentiat*[tiab] OR interfer*[tiab] OR concomitant*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR AUC[tiab] OR alone and[tiab] OR combination with[tiab] OR in combination[tiab] OR pretreat*[tiab] OR synerg*[tiab] OR crossover[tiab] OR cross-over[tiab] OR coingestion[tiab] OR simultaneous administration[tiab] OR combined administration[tiab] OR antagoniz*[tiab] OR antagonis*[tiab] OR interaction[tiab]) AND ((patient*[tiab] OR subject*[tiab] OR human*[tiab] OR volunteer*[tiab] OR participants[tiab] OR double-blind[tiab] OR adult*[tiab] OR children[tiab] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab]) OR humans[mh])",
+    "warnings": [
+      "PubMed did not find term 'phenazopyridin'; that clause matched nothing.",
+      "PubMed did not find term 'methscopolamin'; that clause matched nothing."
+    ],
+    "returned": 100,
+    "total": 239,
+    "sha256": "31b38b860e6d4dc2b9a25609419b3b7f1c2d037dda08b0804cb4e05c15a5f05b",
+    "removed": []
+  },
+  "u83-cef": {
+    "retry": "u83r-cef",
+    "observed": "2027-01-02",
+    "q": "(cefadroxil monohydrate[tiab] OR cefadroxil hydrate[tiab] OR Duricef[tiab] OR cefadroxil monohydrat[tiab]) AND (interaction*[tiab] OR potentiat*[tiab] OR interfer*[tiab] OR concomitant*[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR clearance[tiab] OR AUC[tiab] OR alone and[tiab] OR combination with[tiab] OR in combination[tiab] OR pretreat*[tiab] OR synerg*[tiab] OR crossover[tiab] OR cross-over[tiab] OR coingestion[tiab] OR simultaneous administration[tiab] OR combined administration[tiab] OR antagoniz*[tiab] OR antagonis*[tiab] OR interaction[tiab]) AND ((patient*[tiab] OR subject*[tiab] OR human*[tiab] OR volunteer*[tiab] OR participants[tiab] OR double-blind[tiab] OR adult*[tiab] OR children[tiab] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab]) OR humans[mh])",
+    "warnings": [
+      "PubMed did not find term 'monohydrat'; that clause matched nothing."
+    ],
+    "returned": 3,
+    "total": 3,
+    "sha256": "b15d4c847631cbcc2f9841c80cfc6d7b1ad7cab3ea0fc5b38bfe19f186e43d5e",
+    "removed": []
+  },
+  "u83t-ser": {
+    "retry": "u83s-ser",
+    "q": "(serrapeptase[tiab] OR serratiopeptidase[tiab] OR serrapeptidase[tiab] OR serratiapeptase[tiab] OR serratio-peptidase[tiab] OR serralysin[tiab]) AND (penetration[tiab] OR distribution[tiab] OR antibiotic*[tiab] OR concentration*[tiab] OR absorption[tiab]) AND (patient*[tiab] OR humans[mh] OR volunteers[tiab])",
+    "observed": "2027-01-02",
+    "warnings": [
+      "PubMed did not find term 'serrapeptidase'; that clause matched nothing.",
+      "PubMed did not find term 'serratiapeptase'; that clause matched nothing."
+    ],
+    "returned": 28,
+    "total": 28,
+    "sha256": "7f04968a4669ad87689fc47d1d1e3900b19caa7ee4191b4ccb96341d48a0bf51",
+    "removed": []
+  },
+  "u84-dan": {
+    "retry": "u84r-dan",
+    "q": "(danzen[tiab] OR dasen[tiab] OR serrapeptase[tiab] OR serratiopeptidase[tiab] OR serratio-peptidase[tiab] OR serratia peptidase[tiab] OR serrapeptidase[tiab]) AND humans[mh]",
+    "observed": "2027-01-02",
+    "warnings": [
+      "PubMed did not find term 'serrapeptidase'; that clause matched nothing."
+    ],
+    "returned": 80,
+    "total": 80,
+    "sha256": "8be70948a68bed8404c1be2749e1b2965e0496af5005aeb1b8bed0c381c32357",
+    "removed": []
+  },
+  "u84-ser": {
+    "retry": "u84r-ser",
+    "q": "(serrapeptase[tiab] OR serratiopeptidase[tiab] OR danzen[tiab]) AND (effect*[tiab] OR with[tiab] OR plus[tiab] OR placebo[tiab] OR alone[tiab]) NOT review[pt] NOT animals[mh]",
+    "observed": "2027-01-02",
+    "warnings": [
+      "PubMed did not find term 'with'; that clause matched nothing."
+    ],
+    "returned": 36,
+    "total": 36,
+    "sha256": "f47fad2800511c582a109680269e228222dc4ba3bee0380ebd79f549345cb032",
+    "removed": []
+  }
+}

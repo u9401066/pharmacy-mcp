@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Screen 1,404 distinct citations across 29 searches](docs/atc3.md#u83), preserve nine query warnings and document a placebo sign discrepancy.
+
 - [Pin seven full texts to their original paragraphs](docs/atc3.md#u82). Resolve ORIGIN study arms and preserve a poster access gap without assigning a second drug.
 
 - [Reconcile 191 citations against registry trial IDs](docs/atc3.md#u81). Check only relevant capture pages, retain version conflicts and queue changed records separately.

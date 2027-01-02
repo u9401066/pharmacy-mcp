@@ -6352,3 +6352,14 @@ uv run python scripts/atc3_registry_links.py "$d/u79-scan.json" "$d/sweep-114-u7
 - [Obinutuzumab 模型](https://pmc.ncbi.nlm.nih.gov/articles/PMC6710522/) 第 22 段的 20.4 天屬於時間相依清除率衰減，疾病與療程同時變動，不能解讀為 chlorambucil 對消除半衰期的獨立效果。
 
 設定 `PHARMACY_ATC3_CAPTURE_DIR` 指向保留快取，暫存選測會重讀 PMC XML 的 PMID、PMCID、全文與逐段雜湊，以及三份海報相關來源。
+
+## u83
+
+從人體研究的終點回找夥伴。以組織穿透、滲出液、吸收和分泌物濃度等詞在 PubMed Search MCP [29 次收件](architecture/atc3/u83all-receipts.json)，每頁最多 100 筆。1,515 筆去重後 1,404 篇，[與 u75b 比對](architecture/atc3/u83all-preflight.json)只重讀有交集的 160 頁，363 篇已見。84 篇缺摘要、10 篇隔離。部分查詢仍有後頁，不能當成完整系統性回顧。[9 次未命中詞警示](architecture/atc3/u83-warnings.json)保留原頁，改寫後逐頁比對，原頁 PMID 均保留。
+
+[來源核對表](architecture/atc3/u83-review.json)列舉七個停止案例。[35711596](https://pmc.ncbi.nlm.nih.gov/articles/PMC9193582/) 的安慰劑尾狀核 DAT 佔有率，摘要 1.2%，正文及表一 −1.2%。10 人參加、9 人分析。保留符號差異，不推算藥對效果。[6236943](https://pubmed.ncbi.nlm.nih.gov/6236943/) 的 1984 年雙盲研究也不能借用 [1992 年 121 人開放研究](https://doi.org/10.1016/S0011-393X%2805%2980409-6)的截斷摘要。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u75b.json" "$d/u75b-status.json" "$d/u83all-receipts.json" | diff - "$d/u83all-preflight.json"
+```
