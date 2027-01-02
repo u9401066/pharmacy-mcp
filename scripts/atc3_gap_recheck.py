@@ -33,11 +33,12 @@ def split_ids(pages, parent, windows):
     return ids
 
 
-def adjudicate_new(gate, tasks, groups):
+def adjudicate_new(gate, tasks, groups, *, allow_pending=False):
     """Require one explicit disposition per new PMID and per affected code."""
     expected = {
         (code, pid) for code, task in tasks.items() for pid in task["new_pmids"]
     }
+    pending = defaultdict(list)
     seen = set()
     for label, group in groups.items():
         task = tasks.get(group["code"])
@@ -62,6 +63,13 @@ def adjudicate_new(gate, tasks, groups):
                 if not row["abstract_sha256"]
                 else "abstract_review"
             )
+            if (
+                allow_pending
+                and status == "abstract_review"
+                and group["status"] == "abstract_pending"
+            ):
+                status = "abstract_pending"
+                pending[pid].append(group["code"])
             if status != group["status"] or (status == "abstract_review") != (
                 pid in task["read_sha256"]
             ):
@@ -69,7 +77,19 @@ def adjudicate_new(gate, tasks, groups):
             task.setdefault("decisions", {})[pid] = label
     if expected != seen:
         raise ValueError("Missing new PMID")
-    return {"decisions": groups, "new_code_pmids": len(expected)}
+    result = {"decisions": groups, "new_code_pmids": len(expected)}
+    if allow_pending:
+        result["pending_by_pmid"] = {
+            pid: {
+                "codes": sorted(codes),
+                "abstract_sha256": gate["records"][pid]["abstract_sha256"],
+                "action": gate["records"][pid]["action"],
+                "check_species": pid in gate.get("species_hints", {}),
+                "check_arms": pid in gate.get("arm_hints", {}),
+            }
+            for pid, codes in sorted(pending.items())
+        }
+    return result
 
 
 def attach_archive(cache, fresh, archive_path):
@@ -114,15 +134,22 @@ def attach_archive(cache, fresh, archive_path):
 def report(cache, gaps, receipts, preflight, notes):
     source = read(gaps)
     batch = source["through"].split("-", 1)[1]
-    if source != P["ranked_gaps"](batch, 1):
-        raise ValueError("Changed one-partner queue")
+    review = read(notes)
+    needed = review.get("needed", 1)
+    if (
+        type(needed) is not int
+        or needed not in (1, 2, 3)
+        or source != P["ranked_gaps"](batch, needed)
+    ):
+        raise ValueError("Changed partner queue")
+    if "needed" in review and "decisions" not in review:
+        raise ValueError("Missing dispositions")
     gate = G["replay"](cache, preflight)
     if gate["through"] != source["through"] or gate["inputs"].get(receipts.name) != sha(
         receipts
     ):
         raise ValueError("Unbound pages")
     pages = read(receipts)
-    review = read(notes)
     jobs = review["records"]
     inputs = [gaps, receipts, preflight, notes]
     reused = {}
@@ -198,12 +225,15 @@ def report(cache, gaps, receipts, preflight, notes):
     if all_ids != gate["records"].keys():
         raise ValueError("Different study cohort")
     extra_review = (
-        adjudicate_new(gate, tasks, review["decisions"])
+        adjudicate_new(
+            gate, tasks, review["decisions"], allow_pending="needed" in review
+        )
         if "decisions" in review
         else {}
     )
     return {
         **extra_review,
+        **({"needed": needed} if "needed" in review else {}),
         "scope": "search_review_only",
         "credit": False,
         "clinical_transfer": False,

@@ -1,0 +1,32 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u05-meth": "7b680a74c7190895377ba6186043d65a0a3e856f5a47e025438953751ea81af5",
+    "u05-iron": "9d7a5417194ef2ed51a79612182dbb5c6993131cec7d0edb19754cc22ef1409f",
+    "u05-but": "a64507bffffb243b9bfaaca65754f8531ae08a4f1a32cb1757179f81bcf28f6c",
+    "u05-soma": "94663acbb7a4c046f6e3337e886fa68ca5f352710cc785fc9fc2f4ef42c93fc2",
+    "u05-teico": "4733cc0889fca3b2dadd8c1b8c49fbd0450dabd55277ff1fdbd8e4b3fdce03ce",
+    "u05-cis": "5d88bc3e424f656d7a646671a08149cdd5d98fc8a7e8ddb4167a1ea4df4eb8c0",
+    "u05-den": "c1602fd64306ffd78cc9a26b23bb53a364df11d3eb351adc98726eca53272aba",
+    "u05-tri": "da75a70717060a848518c3f3d002ef2ef7cfd0b70d05f2778d3b9da6f2971ced",
+    "u05-lin": "ccda529da959a8635e7246a0aeba15562aff897765d4f1f302f3c5958e7f398d",
+    "u05-dy": "27560da40824a560f9c007865230a85de2374347dc926cd7ee8b078078abc158",
+    "u05-dexa": "eb6b287388289b9f8ad4caf97783e920a9bc8de121b4b778ea75dc31797964c9"
+  },
+  "excluded": {
+    "u05-dex": {
+      "id": "u05-dex",
+      "q": "(dexchlorpheniramine maleate[tiab] OR dexchlorphenamine maleate[tiab] OR d-chlorpheniramine maleate[tiab] OR d-chlorphenamine maleate[tiab] OR polaramine[tiab] OR polaramin[tiab] OR chlorpheniramine dextrorotatory[tiab]) AND (ethanol[tiab] OR alcohol[tiab] OR lorazepam[tiab] OR sedation[tiab] OR driving[tiab] OR placebo[tiab] OR phenylephrine[tiab] OR pseudoephedrine[tiab] OR betamethasone[tiab] OR dexamethasone[tiab] OR chlorpheniramine[tiab] OR interaction[tiab] OR bronchoconstriction[tiab] OR methacholine[tiab] OR histamine[tiab] OR pharmacokinetics[tiab] OR adrenaline[tiab] OR epinephrine[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "75ed0f71d9ba4fb88cfbf230080b0ba3abe9db321f46f3fda2d0a46f8d5d2389",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'dexchlorphenamine'; that clause matched nothing."
+      ],
+      "returned": 100,
+      "total": 661,
+      "replacement": "u05-dexa"
+    }
+  }
+}

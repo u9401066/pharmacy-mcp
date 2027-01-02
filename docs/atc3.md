@@ -4971,3 +4971,21 @@ export PYTHONPATH=src
 d=docs/architecture/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u03-one-short.json" "$d/u03-receipts.json" "$d/u03-preflight.json" "$d/u03-notes.json" --access-tag u04
 ```
+
+## u05
+
+[按 u02b 固定的 11 席](architecture/atc3/u05-two-short.json)各有一位直接夥伴。以 `needed=2` 核對每一碼，缺席、換分母或漏列新 PMID 均停止。以後可指定 1、2、3，保留歷史單缺口批次。每筆新文章須有處置。`abstract_pending` 限有摘要且尚未讀、無隔離的文章，依 PMID 合併，保留全部健保碼、摘要雜湊、物種與分組提示。
+
+[11 個無警告的查詢](architecture/atc3/u05-receipts.json)共 489 篇，另[隔離原查詢警告](architecture/atc3/u05-intake.json)。對 u02b 已有 300 篇，新增 189 篇。[逐碼審讀](architecture/atc3/u05-recheck.json)新 25 篇、舊 10 篇。[待讀](architecture/atc3/u05-notes.json)152 篇，其中 58 篇另有物種提示。[缺摘要 12 篇](architecture/atc3/u05-access.json)全文重查得到五筆權限提示、七筆無正文，其中四筆有逾時或限流。以下均保留缺口。
+
+- [30463816](https://pubmed.ncbi.nlm.nih.gov/30463816/) 分列 Caulis、Niferex 與合用恢復率 41.6%、46.6%、58.3%。另追全文未取得。藥材身分、配方、分母、劑量與分配未核，不猜成分、不判協同。
+- [10357864](https://pubmed.ncbi.nlm.nih.gov/10357864/) 外用 butenafine hydrochloride 和茶樹油合方對安慰劑，缺兩單方。[8368456](https://pubmed.ncbi.nlm.nih.gov/8368456/) 合用 phenylephrine 的組別使用 chlorpheniramine，另一組才是 dexchlorpheniramine。
+- [2959197](https://pubmed.ncbi.nlm.nih.gov/2959197/) 與 [2956228](https://pubmed.ncbi.nlm.nih.gov/2956228/) 未在摘要分列 teicoplanin 單用與合用濃度，採血後的離體反應不能替代人體臨床結果。
+- [1619004](https://pubmed.ncbi.nlm.nih.gov/1619004/) 受試者使用 Humatrope，後續刺激是體外測量。[33074066](https://pubmed.ncbi.nlm.nih.gov/33074066/) 合併多種骨保護藥，不能推給單一成分。
+
+三位夥伴維持 318/459。以下重播另加 `--access-tag u05` 可得缺摘要的取文紀錄。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json"
+```

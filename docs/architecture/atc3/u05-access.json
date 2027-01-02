@@ -1,0 +1,200 @@
+{
+  "scope": "missing_abstract_access_only",
+  "through": "20270102-u02b",
+  "inputs": {
+    "u05-two-short.json": "09e610f800391c7b92fa56df9518b5df242ea2ee51f1641c28f79a456637741f",
+    "u05-receipts.json": "70e35b405e1c7dfb6471426f63a263d1ede4ef00e632fe628ef63c0f3eb092b5",
+    "u05-preflight.json": "8846b8c75489ce30fc7bff5e48e8bf9ebc4b00382f1dfb92b7422ef6909ebd99",
+    "u05-notes.json": "66ad3a9b8f7de998a4b718afa80ddb1dc820d487990ff75f6a411291613f3494"
+  },
+  "credit": false,
+  "clinical_transfer": false,
+  "capture_tag": "u05",
+  "code_pmids": 12,
+  "states": {
+    "notice": 5,
+    "unavailable": 7
+  },
+  "records": {
+    "14147023": {
+      "codes": [
+        "AC395971G0"
+      ],
+      "capture": {
+        "file": "u05-full-14147023.json",
+        "sha256": "9d5e455732fc0387964616eaf513ede356379f72f85690a36954531526ecc220",
+        "state": "notice",
+        "pmc": null
+      },
+      "partial": false,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "seek_authorized_copy"
+    },
+    "21002905": {
+      "codes": [
+        "NC01580100"
+      ],
+      "capture": {
+        "file": "u05-full-21002905.json",
+        "sha256": "40bd3c74c4ccf41dc8a4d5728ef9f01245cb2f2101750a2fbdf89241cee4a86a",
+        "state": "notice",
+        "pmc": null
+      },
+      "partial": false,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "seek_authorized_copy"
+    },
+    "23541567": {
+      "codes": [
+        "KC00918209"
+      ],
+      "capture": {
+        "file": "u05-full-23541567.json",
+        "sha256": "8a51554118741e919b2a9f3853ad918cbc87018217530ed8db125f2917f2d4f4",
+        "state": "unavailable",
+        "pmc": null
+      },
+      "partial": true,
+      "retryable": true,
+      "landing_page_only": true,
+      "next_step": "retry_incomplete_sources"
+    },
+    "4133873": {
+      "codes": [
+        "AC20964329"
+      ],
+      "capture": {
+        "file": "u05-full-4133873.json",
+        "sha256": "0d3f77b8324c203b497d2b611de3c2f365908a9ecce66569d9300a991ed54aaf",
+        "state": "unavailable",
+        "pmc": null
+      },
+      "partial": true,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "check_library_or_publisher"
+    },
+    "4390073": {
+      "codes": [
+        "NC01580100"
+      ],
+      "capture": {
+        "file": "u05-full-4390073.json",
+        "sha256": "5612e60bc4e59ca8cd21ba44f954075ba6681cae32f268415e28f8ca3a53e98a",
+        "state": "unavailable",
+        "pmc": null
+      },
+      "partial": true,
+      "retryable": true,
+      "landing_page_only": true,
+      "next_step": "retry_incomplete_sources"
+    },
+    "445812": {
+      "codes": [
+        "NC01580100"
+      ],
+      "capture": {
+        "file": "u05-full-445812.json",
+        "sha256": "d9a1fdab2b97250b860a569c8f42078c07d3f222fac28471cf272271cae09ad7",
+        "state": "unavailable",
+        "pmc": null
+      },
+      "partial": true,
+      "retryable": true,
+      "landing_page_only": true,
+      "next_step": "retry_incomplete_sources"
+    },
+    "4850309": {
+      "codes": [
+        "NC01580100"
+      ],
+      "capture": {
+        "file": "u05-full-4850309.json",
+        "sha256": "69d648d9e52a8d011f68167eb550aa3a3bc192caf2b65bb0e97f7c54b962074c",
+        "state": "unavailable",
+        "pmc": null
+      },
+      "partial": true,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "check_library_or_publisher"
+    },
+    "5506119": {
+      "codes": [
+        "AC395971G0"
+      ],
+      "capture": {
+        "file": "u05-full-5506119.json",
+        "sha256": "89fc75654d0702a8430247da62acb73d7c30af02cbecdfbac6849f375876a96d",
+        "state": "unavailable",
+        "pmc": "PMC1930547"
+      },
+      "partial": true,
+      "retryable": true,
+      "landing_page_only": false,
+      "next_step": "retry_incomplete_sources"
+    },
+    "6174081": {
+      "codes": [
+        "AC20964329"
+      ],
+      "capture": {
+        "file": "u05-full-6174081.json",
+        "sha256": "a72477bc2f64515c7981b9d66dbd5bb8739e5e3779aea87cf473b70f988a658b",
+        "state": "notice",
+        "pmc": null
+      },
+      "partial": false,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "seek_authorized_copy"
+    },
+    "6338143": {
+      "codes": [
+        "A027040100"
+      ],
+      "capture": {
+        "file": "u05-full-6338143.json",
+        "sha256": "80f26b2470a0212a62ebe35483ba2c2a6746883c285e5f78780e784099a7531f",
+        "state": "notice",
+        "pmc": null
+      },
+      "partial": false,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "seek_authorized_copy"
+    },
+    "6896082": {
+      "codes": [
+        "AC20964329"
+      ],
+      "capture": {
+        "file": "u05-full-6896082.json",
+        "sha256": "c27846f8ec0e2a3cfa1987d96b0dc964a2c2b3790bf2b69d983d2254cb24fbc9",
+        "state": "unavailable",
+        "pmc": null
+      },
+      "partial": true,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "check_library_or_publisher"
+    },
+    "7153295": {
+      "codes": [
+        "NC01580100"
+      ],
+      "capture": {
+        "file": "u05-full-7153295.json",
+        "sha256": "340eb4f958fe0962f787e4d0aab88513899f0a463394d64c7f697c943e8a66c3",
+        "state": "notice",
+        "pmc": null
+      },
+      "partial": false,
+      "retryable": false,
+      "landing_page_only": false,
+      "next_step": "seek_authorized_copy"
+    }
+  }
+}

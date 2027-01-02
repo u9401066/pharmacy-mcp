@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check the 11 slots two partners short](docs/atc3.md#u05). The queue groups unfinished abstracts by PMID, with all affected NHI codes. It separates 152 pending abstracts from 12 unavailable abstracts and the studies actually screened.
+
 [Replay full text requests for missing abstracts](docs/atc3.md#u04). Reuse a single response per PMID and keep access notices, incomplete retrieval and study findings separate.
 
 [Recheck all 11 slots one partner short](docs/atc3.md#u03). Reuse six prior searches alongside eight new pages. Of 422 distinct articles, 67 were new and nine lacked abstracts. No new partner qualified.

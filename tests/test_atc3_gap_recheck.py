@@ -242,3 +242,65 @@ def test_u04_nine_requests_return_no_usable_full_text():
             ),
         )
         assert M["missing_sources"](Path(folder), review, "u04") == result
+
+
+def test_pending_abstracts_remain_distinct_from_read_missing_and_held():
+    gate = {
+        "records": {
+            "1": {"action": "read_other", "abstract_sha256": "abc", "holds": []}
+        }
+    }
+    tasks = {k: {"new_pmids": ["1"], "read_sha256": {}} for k in ("a", "b")}
+    decisions = {
+        k: {
+            "code": k,
+            "pmids": ["1"],
+            "basis": "pending",
+            "next_step": "read",
+            "status": "abstract_pending",
+        }
+        for k in tasks
+    }
+    check = M["adjudicate_new"]
+    result = check(gate, tasks, decisions, allow_pending=True)
+    assert result["new_code_pmids"] == 2 and result["pending_by_pmid"]["1"][
+        "codes"
+    ] == ["a", "b"]
+    with pytest.raises(ValueError):
+        check(gate, tasks, decisions)
+    tasks["a"]["read_sha256"]["1"] = "abc"
+    with pytest.raises(ValueError):
+        check(gate, tasks, decisions, allow_pending=True)
+    tasks["a"]["read_sha256"].clear()
+    for change in ({"holds": ["version_conflict"]}, {"abstract_sha256": None}):
+        with pytest.raises(ValueError):
+            check(
+                {"records": {"1": {**gate["records"]["1"], **change}}},
+                tasks,
+                decisions,
+                allow_pending=True,
+            )
+
+
+def test_u05_two_partner_gaps_account_for_all_189_new_pmids():
+    r = read(D / "u05-recheck.json")
+    assert r["needed"] == 2 and r["distinct"] == 489 and r["new"] == 189
+    assert len(r["records"]) == 11 and not r["credit"]
+    pending = r["pending_by_pmid"]
+    assert len(pending) == 152
+    access = read(D / "u05-access.json")
+    assert access["states"] == {"notice": 5, "unavailable": 7}
+    assert not pending.keys() & access["records"].keys()
+    assert r["records"]["AC45855100"]["access"]["30463816"][0]["state"] == "unavailable"
+    done = {pid for row in r["records"].values() for pid in row["read_sha256"]}
+    assert len(done) == 35 and not done & pending.keys()
+    assert all(M["sha"](D / name) == sha for name, sha in r["inputs"].items())
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        args = [
+            D / f"u05-{tag}.json"
+            for tag in ["two-short", "receipts", "preflight", "notes"]
+        ]
+        assert M["report"](Path(folder), *args) == r
+        assert M["missing_sources"](Path(folder), r, "u05") == access
+        with pytest.raises(ValueError, match="partner queue"):
+            M["report"](Path(folder), D / "u03-one-short.json", *args[1:])

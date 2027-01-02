@@ -1,0 +1,342 @@
+{
+  "scope": "ranked_names_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "through": "20270102-u02b",
+  "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+  "inputs": {
+    "identity-114.json": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+    "progress-114.json": "1c1e9e313fcb438aec5a577cbb16e937a540969b2d36e3aa27369b662eb0c4a6",
+    "progress-114-u02b.json": "cbbb6f487bb654ff052c78ed4ba0e3602b82ba6bf96c404a19fc6673de77372e",
+    "triage-114-u02b.json": "dc658ea94efc447c7604d651e66f61131cbe5d3c7bc60a664710cc503b307a70"
+  },
+  "records": {
+    "AC19263100": {
+      "seat": "A03B-3",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "AC19263100",
+        "ranked_name": "METHSCOPOLAMINE",
+        "registered_names": [
+          "N-METHYLSCOPOLAMINE METHYLSULFATE"
+        ],
+        "status": "different_text",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "arginine": [
+          "1988776"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "check_synonyms_and_label",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC45855100": {
+      "seat": "B03A-2",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "AC45855100",
+        "ranked_name": "IRON (POLYSACCHARIDE COMPLEX)",
+        "registered_names": [
+          "IRON (POLYSACCHARIDE COMPLEX)"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "mycophenolate mofetil": [
+          "17723081"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "check_synonyms_and_label",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC44012329": {
+      "seat": "D01A-2",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "AC44012329",
+        "ranked_name": "BUTENAFINE HCL",
+        "registered_names": [
+          "BUTENAFINE HYDROCHLORIDE"
+        ],
+        "status": "different_text",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "urea": [
+          "11714064"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "check_synonyms_and_label",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "KC00932244": {
+      "seat": "H01A-1",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "KC00932244",
+        "ranked_name": "SOMATROPIN",
+        "registered_names": [
+          "SOMATROPIN (BIOSYNTHETIC HUMAN GROWTH HORMONE)"
+        ],
+        "status": "different_text",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "pioglitazone": [
+          "17479164"
+        ]
+      },
+      "held_by_name": {
+        "human insulin": [
+          "23781325"
+        ]
+      },
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "check_synonyms_and_label",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "BC21848263": {
+      "seat": "J01X-1",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "BC21848263",
+        "ranked_name": "TEICOPLANIN",
+        "registered_names": [
+          "TEICOPLANIN"
+        ],
+        "status": "literal_match",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "netilmicin": [
+          "2971498"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "BC22770221": {
+      "seat": "M03A-2",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "BC22770221",
+        "ranked_name": "CISATRACURIUM BESYLATE",
+        "registered_names": [
+          "CISATRACURIUM BESYLATE"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "isoflurane": [
+          "10680107"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "KC00918209": {
+      "seat": "M05B-1",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "KC00918209",
+        "ranked_name": "DENOSUMAB",
+        "registered_names": [
+          "DENOSUMAB"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "midazolam": [
+          "25505582"
+        ]
+      },
+      "held_by_name": {
+        "teriparatide": [
+          "23683600",
+          "25933031",
+          "27250971",
+          "28690911"
+        ]
+      },
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC395971G0": {
+      "seat": "N04A-1",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "AC395971G0",
+        "ranked_name": "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)",
+        "registered_names": [
+          "TRIHEXYPHENIDYL HCL (EQ TO BENZHEXOL HYDROCHLORIDE)"
+        ],
+        "status": "different_text",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "chlorpromazine": [
+          "7352851"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "check_synonyms_and_label",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "AC20964329": {
+      "seat": "P03A-2",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "AC20964329",
+        "ranked_name": "LINDANE",
+        "registered_names": [
+          "LINDANE"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "antipyrine": [
+          "6153210"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "NC01580100": {
+      "seat": "R03D-3",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "NC01580100",
+        "ranked_name": "DYPHYLLINE",
+        "registered_names": [
+          "DYPHYLLINE"
+        ],
+        "status": "literal_match",
+        "identity": "review",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "probenecid": [
+          "6851414"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    },
+    "A027040100": {
+      "seat": "R06A-3",
+      "snapshot": "e43e991372583f43ab78496276c8c7fbb893d5e7df25c34323f824d3d0f66094",
+      "identity": {
+        "code": "A027040100",
+        "ranked_name": "DEXCHLORPHENIRAMINE MALEATE",
+        "registered_names": [
+          "DEXCHLORPHENIRAMINE MALEATE"
+        ],
+        "status": "literal_match",
+        "identity": "concordant_fields",
+        "clinical_transfer": false
+      },
+      "direct_by_name": {
+        "histamine": [
+          "2972549"
+        ]
+      },
+      "held_by_name": {},
+      "partners_needed": 2,
+      "next": [
+        "check_product_version_route",
+        "check_synonyms_and_label",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ],
+      "product_review": "below_three_partners",
+      "clinical_transfer": false
+    }
+  }
+}
