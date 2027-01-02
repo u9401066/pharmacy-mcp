@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Search registry interventions before a PMID is known](docs/atc3.md#u34). The replay separates explicit names from search expansions and tracks new, changed or removed links. An intervention list alone cannot establish a drug pair.
+
 [Compare published and registered results](docs/atc3.md#u33b). Query epoetin alfa with lenalidomide for the trial ID conflict or denosumab with teriparatide for a dose unit discrepancy. Keep both on hold.
 
 [Review registry links for all 139 open slots](docs/atc3.md#u32). Skip unchanged captures and flag publications predating trial enrollment. A registry reference can point to an earlier study.

@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[缺少 PMID 可先從試驗介入名稱查起](docs/atc3.md#u34)。重播會分開登錄擴展詞和明列名稱，追蹤新增、改列和移除的論文連結。出現在同一份介入清單不代表合用。
+
 [核對論文與登錄的原始終點](docs/atc3.md#u33b)。查 epoetin alfa 與 lenalidomide 可看見試驗編號衝突，查 denosumab 與 teriparatide 可看見劑量單位差異。兩組都保留未解。
 
 [按 139 席缺口反查登錄](docs/atc3.md#u32)。可沿用已核收件，先讀只缺一位的成分。三篇標成結果的論文早於試驗開始，不能套用該登錄的製劑。

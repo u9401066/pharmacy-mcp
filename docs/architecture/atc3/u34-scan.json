@@ -1,0 +1,4434 @@
+{
+  "scope": "intervention_search_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "selection_sha256": "87ce2ce3ba73b45451b0e1feb00e0ccdb0f1251b7e32b7b81aaf750185712ca6",
+  "through": "20270102-u33b",
+  "pages": {
+    "chlorambucil": {
+      "name": "CHLORAMBUCIL",
+      "seats": [
+        "L01A-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22chlorambucil%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i0-trials.json",
+      "observed": "2027-01-02T04:24:03.301834+00:00",
+      "sha256": "20a5cfd10c86e0000e602df57dc7999d9387f808f0cde0391b850fbbe6f8033d",
+      "total": 30,
+      "expanded_only": [
+        "NCT00117598",
+        "NCT00875667",
+        "NCT01724346",
+        "NCT03529227"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00003421": {
+          "16314615": [
+            "RESULT"
+          ]
+        },
+        "NCT00003617": {
+          "11895791": [
+            "RESULT"
+          ],
+          "19036078": [
+            "RESULT"
+          ]
+        },
+        "NCT00004218": {
+          "17658394": [
+            "RESULT"
+          ],
+          "19016733": [
+            "RESULT"
+          ],
+          "20511662": [
+            "RESULT"
+          ],
+          "21483000": [
+            "RESULT"
+          ],
+          "21659360": [
+            "RESULT"
+          ],
+          "22168274": [
+            "RESULT"
+          ],
+          "23091097": [
+            "DERIVED"
+          ]
+        },
+        "NCT00028691": {
+          "12756499": [
+            "RESULT"
+          ]
+        },
+        "NCT00132691": {
+          "21652026": [
+            "DERIVED"
+          ],
+          "21840602": [
+            "RESULT"
+          ],
+          "21861971": [
+            "DERIVED"
+          ],
+          "22247489": [
+            "DERIVED"
+          ],
+          "22409563": [
+            "DERIVED"
+          ],
+          "23163490": [
+            "DERIVED"
+          ],
+          "25115882": [
+            "DERIVED"
+          ],
+          "26501236": [
+            "DERIVED"
+          ],
+          "26798977": [
+            "DERIVED"
+          ],
+          "28477440": [
+            "DERIVED"
+          ],
+          "32918964": [
+            "DERIVED"
+          ]
+        },
+        "NCT00210353": {
+          "23295789": [
+            "DERIVED"
+          ],
+          "37801707": [
+            "DERIVED"
+          ]
+        },
+        "NCT00262795": {
+          "19605849": [
+            "RESULT"
+          ]
+        },
+        "NCT00285389": {
+          "20220059": [
+            "DERIVED"
+          ]
+        },
+        "NCT00404833": {
+          "34778952": [
+            "DERIVED"
+          ],
+          "35224732": [
+            "DERIVED"
+          ]
+        },
+        "NCT00532129": {
+          "24638012": [
+            "DERIVED"
+          ]
+        },
+        "NCT00566332": {
+          "23065509": [
+            "DERIVED"
+          ],
+          "23233721": [
+            "DERIVED"
+          ]
+        },
+        "NCT00608374": {
+          "23065509": [
+            "DERIVED"
+          ],
+          "23233721": [
+            "DERIVED"
+          ]
+        },
+        "NCT00748189": {
+          "25103870": [
+            "DERIVED"
+          ],
+          "25882396": [
+            "DERIVED"
+          ],
+          "33054084": [
+            "DERIVED"
+          ]
+        },
+        "NCT00910910": {
+          "28140392": [
+            "RESULT"
+          ]
+        },
+        "NCT01010061": {
+          "24401022": [
+            "DERIVED"
+          ],
+          "31050355": [
+            "DERIVED"
+          ],
+          "33131249": [
+            "DERIVED"
+          ],
+          "38620092": [
+            "DERIVED"
+          ]
+        },
+        "NCT01088048": {
+          "21816833": [
+            "DERIVED"
+          ],
+          "29296805": [
+            "DERIVED"
+          ],
+          "31723767": [
+            "DERIVED"
+          ]
+        },
+        "NCT01678430": {
+          "40313965": [
+            "DERIVED"
+          ]
+        },
+        "NCT01722487": {
+          "26639149": [
+            "DERIVED"
+          ],
+          "28751558": [
+            "DERIVED"
+          ],
+          "29880603": [
+            "DERIVED"
+          ],
+          "31196847": [
+            "DERIVED"
+          ],
+          "34865212": [
+            "DERIVED"
+          ],
+          "35014928": [
+            "DERIVED"
+          ],
+          "35377947": [
+            "DERIVED"
+          ],
+          "36617990": [
+            "DERIVED"
+          ],
+          "40266025": [
+            "DERIVED"
+          ]
+        },
+        "NCT01808599": {
+          "38385243": [
+            "DERIVED"
+          ]
+        },
+        "NCT01905943": {
+          "29749403": [
+            "DERIVED"
+          ],
+          "31455851": [
+            "DERIVED"
+          ],
+          "33605445": [
+            "DERIVED"
+          ]
+        },
+        "NCT02053610": {
+          "29255066": [
+            "DERIVED"
+          ]
+        },
+        "NCT02242942": {
+          "31166681": [
+            "DERIVED"
+          ],
+          "32888452": [
+            "DERIVED"
+          ],
+          "34709929": [
+            "DERIVED"
+          ],
+          "35708885": [
+            "DERIVED"
+          ],
+          "35829925": [
+            "DERIVED"
+          ],
+          "37072421": [
+            "DERIVED"
+          ],
+          "38620092": [
+            "DERIVED"
+          ],
+          "39082668": [
+            "DERIVED"
+          ],
+          "40944848": [
+            "DERIVED"
+          ]
+        },
+        "NCT02264574": {
+          "30522969": [
+            "RESULT"
+          ],
+          "34018029": [
+            "DERIVED"
+          ],
+          "34865212": [
+            "DERIVED"
+          ],
+          "35014928": [
+            "DERIVED"
+          ],
+          "35021599": [
+            "DERIVED"
+          ],
+          "40266025": [
+            "DERIVED"
+          ]
+        },
+        "NCT02475681": {
+          "32305093": [
+            "DERIVED"
+          ],
+          "38598745": [
+            "DERIVED"
+          ],
+          "40198878": [
+            "DERIVED"
+          ]
+        },
+        "NCT03462719": {
+          "37315225": [
+            "DERIVED"
+          ],
+          "37944541": [
+            "DERIVED"
+          ],
+          "38319255": [
+            "DERIVED"
+          ]
+        },
+        "NCT04578613": {
+          "42402625": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "dantrolene": {
+      "name": "DANTROLENE",
+      "seats": [
+        "M03C-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22dantrolene%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i1-trials.json",
+      "observed": "2027-01-02T04:24:04.215122+00:00",
+      "sha256": "8420a8472844a8cee4d97d8f84c94a2c612a8cdb72f4248b0feef59752c52301",
+      "total": 7,
+      "expanded_only": [
+        "NCT03600376"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00964548": {
+          "21454813": [
+            "RESULT"
+          ]
+        },
+        "NCT01024972": {
+          "25344064": [
+            "RESULT"
+          ]
+        },
+        "NCT01950520": {
+          "29980535": [
+            "DERIVED"
+          ]
+        },
+        "NCT02829268": {
+          "34185708": [
+            "RESULT"
+          ]
+        },
+        "NCT03109288": {
+          "40371642": [
+            "DERIVED"
+          ]
+        },
+        "NCT04134845": {
+          "40894163": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "fusidic acid": {
+      "name": "FUSIDIC ACID",
+      "seats": [
+        "D06A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22fusidic+acid%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i2-trials.json",
+      "observed": "2027-01-02T04:24:05.113690+00:00",
+      "sha256": "8a91931db2140dcf0ba856976b9c73e184cd41c2321f344cf1a2c6bf029085eb",
+      "total": 9,
+      "expanded_only": [
+        "NCT04220554",
+        "NCT04488458",
+        "NCT05641298"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00948142": {
+          "21546629": [
+            "DERIVED"
+          ]
+        },
+        "NCT01756924": {
+          "27682068": [
+            "DERIVED"
+          ]
+        },
+        "NCT02123628": {
+          "25414157": [
+            "DERIVED"
+          ]
+        },
+        "NCT03173053": {
+          "29954418": [
+            "DERIVED"
+          ],
+          "36965196": [
+            "DERIVED"
+          ]
+        },
+        "NCT03378427": {
+          "14986270": [
+            "RESULT"
+          ],
+          "15329363": [
+            "RESULT"
+          ],
+          "16982292": [
+            "RESULT"
+          ],
+          "18818959": [
+            "RESULT"
+          ],
+          "20176900": [
+            "RESULT"
+          ],
+          "20675299": [
+            "RESULT"
+          ],
+          "22157324": [
+            "RESULT"
+          ],
+          "23926058": [
+            "RESULT"
+          ],
+          "23988422": [
+            "RESULT"
+          ],
+          "25135090": [
+            "RESULT"
+          ],
+          "25139552": [
+            "RESULT"
+          ],
+          "25331703": [
+            "RESULT"
+          ],
+          "25650692": [
+            "RESULT"
+          ],
+          "26232669": [
+            "RESULT"
+          ],
+          "26457865": [
+            "RESULT"
+          ],
+          "26906190": [
+            "RESULT"
+          ],
+          "27317442": [
+            "RESULT"
+          ]
+        },
+        "NCT05398679": {
+          "40024946": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "iron polymaltose": {
+      "name": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "seats": [
+        "B03A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22iron+polymaltose%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i3-trials.json",
+      "observed": "2027-01-02T04:24:05.968917+00:00",
+      "sha256": "e63e6c5eeb1d2794035e5f7a0c3e55ee33069f4e524a1d9c68063adc3207b8d1",
+      "total": 3,
+      "expanded_only": [
+        "NCT01857011",
+        "NCT03748043"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT06742528": {
+          "33946398": [
+            "RESULT"
+          ]
+        }
+      }
+    },
+    "levocetirizine": {
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "seats": [
+        "R06A-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22levocetirizine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i4-trials.json",
+      "observed": "2027-01-02T04:24:06.841651+00:00",
+      "sha256": "1122007d2344c2e516d5e0e00ed2cfad488791118107123f29b15b7265b45bf5",
+      "total": 17,
+      "expanded_only": [
+        "NCT03673384",
+        "NCT07299695"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00315523": {
+          "18814452": [
+            "DERIVED"
+          ]
+        },
+        "NCT00421109": {
+          "19860762": [
+            "RESULT"
+          ]
+        },
+        "NCT00520754": {
+          "15966463": [
+            "RESULT"
+          ]
+        },
+        "NCT00619801": {
+          "20819318": [
+            "DERIVED"
+          ]
+        },
+        "NCT00621959": {
+          "20350147": [
+            "DERIVED"
+          ],
+          "20377116": [
+            "DERIVED"
+          ]
+        },
+        "NCT00628108": {
+          "20819318": [
+            "DERIVED"
+          ]
+        },
+        "NCT00679250": {
+          "19187327": [
+            "RESULT"
+          ]
+        },
+        "NCT01586091": {
+          "23147964": [
+            "DERIVED"
+          ]
+        },
+        "NCT01622283": {
+          "27536452": [
+            "DERIVED"
+          ]
+        },
+        "NCT02507635": {
+          "26740893": [
+            "DERIVED"
+          ]
+        },
+        "NCT03371849": {
+          "32271144": [
+            "DERIVED"
+          ]
+        },
+        "NCT03545464": {
+          "31439599": [
+            "DERIVED"
+          ]
+        },
+        "NCT03590912": {
+          "38088821": [
+            "DERIVED"
+          ]
+        },
+        "NCT05348148": {
+          "10606940": [
+            "RESULT"
+          ],
+          "11707753": [
+            "RESULT"
+          ],
+          "1197147": [
+            "RESULT"
+          ],
+          "13766957": [
+            "RESULT"
+          ],
+          "15339201": [
+            "RESULT"
+          ],
+          "15878456": [
+            "RESULT"
+          ],
+          "16490466": [
+            "RESULT"
+          ],
+          "16719251": [
+            "RESULT"
+          ],
+          "19281911": [
+            "RESULT"
+          ],
+          "25629743": [
+            "RESULT"
+          ],
+          "25644617": [
+            "RESULT"
+          ],
+          "26760413": [
+            "RESULT"
+          ],
+          "27115216": [
+            "RESULT"
+          ],
+          "28602936": [
+            "RESULT"
+          ],
+          "29438602": [
+            "RESULT"
+          ],
+          "30215894": [
+            "RESULT"
+          ],
+          "30239057": [
+            "RESULT"
+          ],
+          "31179187": [
+            "RESULT"
+          ],
+          "31690374": [
+            "RESULT"
+          ],
+          "5926923": [
+            "RESULT"
+          ],
+          "8120268": [
+            "RESULT"
+          ],
+          "9031796": [
+            "RESULT"
+          ],
+          "9500748": [
+            "RESULT"
+          ]
+        },
+        "NCT05638880": {
+          "40946347": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "neomycin": {
+      "name": "NEOMYCIN (SULFATE)",
+      "seats": [
+        "J01G-3"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22neomycin%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i5-trials.json",
+      "observed": "2027-01-02T04:24:07.749926+00:00",
+      "sha256": "e6dacbe027ac976267d112ffda703606abf7ea601b93bc5a9ca93217bf0c566b",
+      "total": 22,
+      "expanded_only": [
+        "NCT00062868",
+        "NCT00308061",
+        "NCT00322049",
+        "NCT00350337",
+        "NCT00826670",
+        "NCT02582255",
+        "NCT04281667",
+        "NCT04931173",
+        "NCT06992453"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00166868": {
+          "25534776": [
+            "DERIVED"
+          ]
+        },
+        "NCT01328457": {
+          "26496648": [
+            "DERIVED"
+          ]
+        },
+        "NCT01731236": {
+          "30530985": [
+            "DERIVED"
+          ]
+        },
+        "NCT02099240": {
+          "15276398": [
+            "RESULT"
+          ],
+          "15840453": [
+            "RESULT"
+          ],
+          "19588358": [
+            "RESULT"
+          ],
+          "22530208": [
+            "RESULT"
+          ],
+          "4902833": [
+            "RESULT"
+          ],
+          "8948280": [
+            "RESULT"
+          ]
+        },
+        "NCT02154061": {
+          "34174187": [
+            "DERIVED"
+          ]
+        },
+        "NCT02472600": {
+          "30616014": [
+            "DERIVED"
+          ],
+          "31954100": [
+            "DERIVED"
+          ]
+        },
+        "NCT02604849": {
+          "27494911": [
+            "DERIVED"
+          ]
+        },
+        "NCT02652637": {
+          "31402112": [
+            "DERIVED"
+          ]
+        },
+        "NCT03006809": {
+          "35365713": [
+            "DERIVED"
+          ]
+        },
+        "NCT03042091": {
+          "36748942": [
+            "DERIVED"
+          ]
+        },
+        "NCT03593252": {
+          "38796500": [
+            "DERIVED"
+          ]
+        },
+        "NCT03663504": {
+          "36748942": [
+            "DERIVED"
+          ]
+        },
+        "NCT03856671": {
+          "36748942": [
+            "DERIVED"
+          ],
+          "37702427": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "noscapine": {
+      "name": "NOSCAPINE",
+      "seats": [
+        "R05D-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22noscapine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i6-trials.json",
+      "observed": "2027-01-02T04:24:08.584216+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "permethrin": {
+      "name": "PERMETHRIN",
+      "seats": [
+        "P03A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22permethrin%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i7-trials.json",
+      "observed": "2027-01-02T04:24:09.493174+00:00",
+      "sha256": "e6bb2835f76f73ddb3bd20b5b117a11fe085f82b7fcbf61b97086a37b2b7b725",
+      "total": 25,
+      "expanded_only": [
+        "NCT00670514",
+        "NCT01663831",
+        "NCT02288637",
+        "NCT02333799",
+        "NCT02823288",
+        "NCT02841215",
+        "NCT03177993",
+        "NCT03554616",
+        "NCT04182126",
+        "NCT05167461",
+        "NCT06332872"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00347763": {
+          "16905024": [
+            "RESULT"
+          ]
+        },
+        "NCT00963508": {
+          "17845167": [
+            "RESULT"
+          ]
+        },
+        "NCT01287663": {
+          "24305799": [
+            "DERIVED"
+          ]
+        },
+        "NCT01454414": {
+          "24745637": [
+            "RESULT"
+          ]
+        },
+        "NCT01563640": {
+          "23153360": [
+            "DERIVED"
+          ],
+          "28103255": [
+            "DERIVED"
+          ]
+        },
+        "NCT02213055": {
+          "26092045": [
+            "DERIVED"
+          ]
+        },
+        "NCT02407782": {
+          "41494769": [
+            "DERIVED"
+          ]
+        },
+        "NCT02653898": {
+          "30326952": [
+            "DERIVED"
+          ],
+          "41382293": [
+            "DERIVED"
+          ]
+        },
+        "NCT02775617": {
+          "29985978": [
+            "DERIVED"
+          ]
+        },
+        "NCT02938975": {
+          "34802455": [
+            "DERIVED"
+          ]
+        },
+        "NCT03236168": {
+          "30252856": [
+            "DERIVED"
+          ]
+        },
+        "NCT03813069": {
+          "35747196": [
+            "DERIVED"
+          ]
+        },
+        "NCT04102592": {
+          "35197060": [
+            "DERIVED"
+          ]
+        },
+        "NCT05391230": {
+          "37104305": [
+            "DERIVED"
+          ],
+          "40991921": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "risdiplam": {
+      "name": "RISDIPLAM",
+      "seats": [
+        "M09A-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22risdiplam%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i8-trials.json",
+      "observed": "2027-01-02T04:24:10.383718+00:00",
+      "sha256": "74cb1acf84c355506f5dfd00fe45b66112cb4c7a4700df3158772214d1e81165",
+      "total": 12,
+      "expanded_only": [
+        "NCT05156320",
+        "NCT05386680",
+        "NCT05852418",
+        "NCT07378943"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT02633709": {
+          "37148485": [
+            "DERIVED"
+          ]
+        },
+        "NCT02908685": {
+          "34942136": [
+            "DERIVED"
+          ],
+          "37148485": [
+            "DERIVED"
+          ]
+        },
+        "NCT02913482": {
+          "33626251": [
+            "DERIVED"
+          ],
+          "34320287": [
+            "DERIVED"
+          ],
+          "35906608": [
+            "DERIVED"
+          ],
+          "36244364": [
+            "DERIVED"
+          ],
+          "37148485": [
+            "DERIVED"
+          ],
+          "38705943": [
+            "DERIVED"
+          ],
+          "42385757": [
+            "DERIVED"
+          ]
+        },
+        "NCT03032172": {
+          "37148485": [
+            "DERIVED"
+          ]
+        },
+        "NCT03779334": {
+          "40802943": [
+            "DERIVED"
+          ]
+        },
+        "NCT03988907": {
+          "37148485": [
+            "DERIVED"
+          ]
+        },
+        "NCT04256265": {
+          "35567422": [
+            "DERIVED"
+          ]
+        },
+        "NCT06978985": {
+          "41830075": [
+            "DERIVED"
+          ],
+          "42413222": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "stanozolol": {
+      "name": "STANOZOLOL",
+      "seats": [
+        "A14A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22stanozolol%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i9-trials.json",
+      "observed": "2027-01-02T04:24:11.215856+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "trazodone": {
+      "name": "TRAZODONE HYDROCHLORIDE",
+      "seats": [
+        "N06A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22trazodone%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i10-trials.json",
+      "observed": "2027-01-02T04:24:12.115893+00:00",
+      "sha256": "5ec6853a8470d95033d2ab2737b2eec19556dd7cd90de47d555945b62d9e2664",
+      "total": 31,
+      "expanded_only": [
+        "NCT00270959",
+        "NCT04280965",
+        "NCT05071612",
+        "NCT05931965",
+        "NCT07357272"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00000179": {
+          "11087767": [
+            "RESULT"
+          ]
+        },
+        "NCT00027053": {
+          "18616688": [
+            "RESULT"
+          ]
+        },
+        "NCT00253890": {
+          "20155590": [
+            "DERIVED"
+          ]
+        },
+        "NCT00775203": {
+          "19724732": [
+            "RESULT"
+          ]
+        },
+        "NCT00791739": {
+          "20831796": [
+            "RESULT"
+          ],
+          "21575194": [
+            "DERIVED"
+          ]
+        },
+        "NCT01097980": {
+          "18978492": [
+            "RESULT"
+          ]
+        },
+        "NCT01142258": {
+          "24495406": [
+            "DERIVED"
+          ],
+          "33189083": [
+            "DERIVED"
+          ]
+        },
+        "NCT01348542": {
+          "32780015": [
+            "DERIVED"
+          ],
+          "33675113": [
+            "DERIVED"
+          ]
+        },
+        "NCT01651442": {
+          "26940892": [
+            "DERIVED"
+          ],
+          "32639561": [
+            "DERIVED"
+          ],
+          "34792177": [
+            "DERIVED"
+          ],
+          "38153735": [
+            "DERIVED"
+          ]
+        },
+        "NCT01764867": {
+          "37920522": [
+            "DERIVED"
+          ]
+        },
+        "NCT01817907": {
+          "25719754": [
+            "DERIVED"
+          ]
+        },
+        "NCT01896349": {
+          "26799332": [
+            "DERIVED"
+          ]
+        },
+        "NCT01943435": {
+          "30646197": [
+            "DERIVED"
+          ],
+          "41366694": [
+            "DERIVED"
+          ]
+        },
+        "NCT02655354": {
+          "27130272": [
+            "DERIVED"
+          ],
+          "33688908": [
+            "DERIVED"
+          ],
+          "34225296": [
+            "DERIVED"
+          ],
+          "34932440": [
+            "DERIVED"
+          ],
+          "35979039": [
+            "DERIVED"
+          ],
+          "37085877": [
+            "DERIVED"
+          ],
+          "38287923": [
+            "DERIVED"
+          ]
+        },
+        "NCT03202979": {
+          "32936427": [
+            "DERIVED"
+          ]
+        },
+        "NCT03511118": {
+          "35076931": [
+            "DERIVED"
+          ]
+        },
+        "NCT03516630": {
+          "32488885": [
+            "DERIVED"
+          ]
+        },
+        "NCT03534284": {
+          "33081705": [
+            "DERIVED"
+          ],
+          "38224591": [
+            "DERIVED"
+          ]
+        },
+        "NCT03668041": {
+          "34416369": [
+            "DERIVED"
+          ]
+        },
+        "NCT03749642": {
+          "38914876": [
+            "DERIVED"
+          ]
+        },
+        "NCT04162743": {
+          "33625584": [
+            "DERIVED"
+          ]
+        },
+        "NCT04302870": {
+          "35798516": [
+            "DERIVED"
+          ],
+          "36647114": [
+            "DERIVED"
+          ],
+          "36725099": [
+            "DERIVED"
+          ],
+          "39307154": [
+            "DERIVED"
+          ]
+        },
+        "NCT05085808": {
+          "12075033": [
+            "RESULT"
+          ],
+          "15082703": [
+            "RESULT"
+          ],
+          "15817019": [
+            "RESULT"
+          ],
+          "1593914": [
+            "RESULT"
+          ],
+          "19347026": [
+            "RESULT"
+          ],
+          "19687169": [
+            "RESULT"
+          ],
+          "19865006": [
+            "RESULT"
+          ],
+          "21926597": [
+            "RESULT"
+          ],
+          "22301509": [
+            "RESULT"
+          ],
+          "23182527": [
+            "RESULT"
+          ],
+          "23506796": [
+            "RESULT"
+          ],
+          "25348864": [
+            "RESULT"
+          ],
+          "26077062": [
+            "RESULT"
+          ],
+          "26118922": [
+            "RESULT"
+          ],
+          "6880820": [
+            "RESULT"
+          ]
+        },
+        "NCT05125146": {
+          "37192176": [
+            "DERIVED"
+          ]
+        },
+        "NCT05282550": {
+          "39422935": [
+            "DERIVED"
+          ]
+        },
+        "NCT06740188": {
+          "19151617": [
+            "RESULT"
+          ],
+          "19724732": [
+            "RESULT"
+          ],
+          "20581790": [
+            "RESULT"
+          ],
+          "21623982": [
+            "RESULT"
+          ],
+          "21734685": [
+            "RESULT"
+          ],
+          "22232986": [
+            "RESULT"
+          ]
+        }
+      }
+    },
+    "cisatracurium": {
+      "name": "CISATRACURIUM BESYLATE",
+      "seats": [
+        "M03A-2"
+      ],
+      "needed": 2,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22cisatracurium%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i11-trials.json",
+      "observed": "2027-01-02T04:24:13.035918+00:00",
+      "sha256": "8cec43a0610461f632334c69f9ee372af9a6a49a76cc626a70698833e19fac2d",
+      "total": 30,
+      "expanded_only": [
+        "NCT00451100",
+        "NCT01152905",
+        "NCT01661907",
+        "NCT02103946",
+        "NCT02329964",
+        "NCT02495038",
+        "NCT02840526",
+        "NCT02884440",
+        "NCT03129009",
+        "NCT03770130",
+        "NCT04099693",
+        "NCT04507165",
+        "NCT04629573",
+        "NCT04805775",
+        "NCT04922814",
+        "NCT04998253",
+        "NCT05550714",
+        "NCT05664386",
+        "NCT06102915",
+        "NCT06306950",
+        "NCT06785350",
+        "NCT07758803"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00299650": {
+          "20843245": [
+            "DERIVED"
+          ],
+          "27894328": [
+            "DERIVED"
+          ]
+        },
+        "NCT01785446": {
+          "24745306": [
+            "DERIVED"
+          ]
+        },
+        "NCT02462915": {
+          "28125979": [
+            "DERIVED"
+          ]
+        },
+        "NCT02483611": {
+          "11506113": [
+            "RESULT"
+          ],
+          "12229137": [
+            "RESULT"
+          ],
+          "156513": [
+            "RESULT"
+          ],
+          "17042843": [
+            "RESULT"
+          ],
+          "19468561": [
+            "RESULT"
+          ],
+          "19468625": [
+            "RESULT"
+          ],
+          "19919585": [
+            "RESULT"
+          ],
+          "21334502": [
+            "RESULT"
+          ],
+          "21574968": [
+            "RESULT"
+          ],
+          "22183158": [
+            "RESULT"
+          ],
+          "22260297": [
+            "RESULT"
+          ],
+          "22752440": [
+            "RESULT"
+          ],
+          "2275325": [
+            "RESULT"
+          ],
+          "22778886": [
+            "RESULT"
+          ],
+          "23635996": [
+            "RESULT"
+          ],
+          "25829048": [
+            "RESULT"
+          ],
+          "33773580": [
+            "DERIVED"
+          ],
+          "4315659": [
+            "RESULT"
+          ],
+          "568429": [
+            "RESULT"
+          ],
+          "7743572": [
+            "RESULT"
+          ],
+          "9301400": [
+            "RESULT"
+          ]
+        },
+        "NCT02509078": {
+          "27779896": [
+            "DERIVED"
+          ],
+          "27788018": [
+            "DERIVED"
+          ],
+          "31112383": [
+            "DERIVED"
+          ]
+        },
+        "NCT02910206": {
+          "35947398": [
+            "DERIVED"
+          ]
+        },
+        "NCT03337373": {
+          "35065599": [
+            "DERIVED"
+          ]
+        },
+        "NCT04921735": {
+          "36344924": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "teicoplanin": {
+      "name": "TEICOPLANIN",
+      "seats": [
+        "J01X-1"
+      ],
+      "needed": 2,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22teicoplanin%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i12-trials.json",
+      "observed": "2027-01-02T04:24:13.937434+00:00",
+      "sha256": "0d3ee603978b9c645517e5b4060bfa12238f661c546ae68409fa4b472fd82cea",
+      "total": 10,
+      "expanded_only": [
+        "NCT00368537",
+        "NCT01543334",
+        "NCT02581280"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00428844": {
+          "22908174": [
+            "DERIVED"
+          ]
+        },
+        "NCT01592032": {
+          "14638511": [
+            "RESULT"
+          ],
+          "16155063": [
+            "RESULT"
+          ],
+          "16641463": [
+            "RESULT"
+          ],
+          "17353249": [
+            "RESULT"
+          ],
+          "17403700": [
+            "RESULT"
+          ],
+          "17538551": [
+            "RESULT"
+          ],
+          "18349379": [
+            "RESULT"
+          ],
+          "19026506": [
+            "RESULT"
+          ],
+          "19489710": [
+            "RESULT"
+          ],
+          "19713086": [
+            "RESULT"
+          ],
+          "19882553": [
+            "RESULT"
+          ],
+          "22340450": [
+            "RESULT"
+          ],
+          "41750455": [
+            "DERIVED"
+          ]
+        },
+        "NCT01815541": {
+          "27458228": [
+            "RESULT"
+          ]
+        },
+        "NCT02018094": {
+          "35325055": [
+            "DERIVED"
+          ]
+        },
+        "NCT02456974": {
+          "26349821": [
+            "DERIVED"
+          ],
+          "27999035": [
+            "DERIVED"
+          ],
+          "33030704": [
+            "DERIVED"
+          ],
+          "35426861": [
+            "DERIVED"
+          ],
+          "40239747": [
+            "DERIVED"
+          ],
+          "42775993": [
+            "DERIVED"
+          ]
+        },
+        "NCT03378427": {
+          "14986270": [
+            "RESULT"
+          ],
+          "15329363": [
+            "RESULT"
+          ],
+          "16982292": [
+            "RESULT"
+          ],
+          "18818959": [
+            "RESULT"
+          ],
+          "20176900": [
+            "RESULT"
+          ],
+          "20675299": [
+            "RESULT"
+          ],
+          "22157324": [
+            "RESULT"
+          ],
+          "23926058": [
+            "RESULT"
+          ],
+          "23988422": [
+            "RESULT"
+          ],
+          "25135090": [
+            "RESULT"
+          ],
+          "25139552": [
+            "RESULT"
+          ],
+          "25331703": [
+            "RESULT"
+          ],
+          "25650692": [
+            "RESULT"
+          ],
+          "26232669": [
+            "RESULT"
+          ],
+          "26457865": [
+            "RESULT"
+          ],
+          "26906190": [
+            "RESULT"
+          ],
+          "27317442": [
+            "RESULT"
+          ]
+        },
+        "NCT04370145": {
+          "37678274": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "tetrabenazine": {
+      "name": "TETRABENAZINE",
+      "seats": [
+        "N07X-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22tetrabenazine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i13-trials.json",
+      "observed": "2027-01-02T04:24:14.820157+00:00",
+      "sha256": "5b93cfef1af5e3c7339d17e6bd444f22f98ce587ceccf87511101ad9647f3752",
+      "total": 7,
+      "expanded_only": [
+        "NCT01795859",
+        "NCT01897896",
+        "NCT02191358",
+        "NCT04102579"
+      ],
+      "missing_pmid": [
+        "NCT01543321"
+      ],
+      "links": {
+        "NCT00219804": {
+          "20021666": [
+            "DERIVED"
+          ],
+          "28265459": [
+            "DERIVED"
+          ]
+        },
+        "NCT02582736": {
+          "24581419": [
+            "RESULT"
+          ]
+        }
+      }
+    },
+    "pitolisant": {
+      "name": "PITOLISANT HYDROCHLORIDE",
+      "seats": [
+        "N07X-3"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22pitolisant%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i14-trials.json",
+      "observed": "2027-01-02T04:24:15.754120+00:00",
+      "sha256": "7c4950bf1934443b2330e99fd8ca932752b6a9239d4767a1a1cdb0b02bf63fbb",
+      "total": 8,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {
+        "NCT01067222": {
+          "24107292": [
+            "DERIVED"
+          ],
+          "34822113": [
+            "DERIVED"
+          ],
+          "34935103": [
+            "DERIVED"
+          ]
+        },
+        "NCT01071876": {
+          "33121980": [
+            "DERIVED"
+          ],
+          "37979718": [
+            "DERIVED"
+          ]
+        },
+        "NCT01072968": {
+          "31917607": [
+            "DERIVED"
+          ],
+          "37979718": [
+            "DERIVED"
+          ]
+        },
+        "NCT01800045": {
+          "28129985": [
+            "DERIVED"
+          ],
+          "34822113": [
+            "DERIVED"
+          ],
+          "34935103": [
+            "DERIVED"
+          ]
+        },
+        "NCT02611687": {
+          "36931805": [
+            "DERIVED"
+          ]
+        },
+        "NCT03152123": {
+          "31626696": [
+            "DERIVED"
+          ]
+        },
+        "NCT04257929": {
+          "40605372": [
+            "DERIVED"
+          ]
+        },
+        "NCT04886518": {
+          "36790141": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "racecadotril": {
+      "name": "RACECADOTRIL",
+      "seats": [
+        "A07X-1"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22racecadotril%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i15-trials.json",
+      "observed": "2027-01-02T04:24:16.640176+00:00",
+      "sha256": "d5c2acd44f31f6cf40c1118d647a2838fc9cc68b98815f73e16b6bda2786adba",
+      "total": 1,
+      "expanded_only": [
+        "NCT03005821"
+      ],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "lercanidipine": {
+      "name": "LERCANIDIPINE HYDROCHLORIDE",
+      "seats": [
+        "C08C-3"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22lercanidipine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i16-trials.json",
+      "observed": "2027-01-02T04:24:17.536859+00:00",
+      "sha256": "a65311586cf9381364ad182d501bbc597f74ef51611c49cbd3ee7873cfe88752",
+      "total": 5,
+      "expanded_only": [
+        "NCT01520285"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00741585": {
+          "27221952": [
+            "DERIVED"
+          ],
+          "31641769": [
+            "DERIVED"
+          ]
+        },
+        "NCT01093807": {
+          "26630216": [
+            "DERIVED"
+          ]
+        },
+        "NCT01928628": {
+          "26164786": [
+            "DERIVED"
+          ]
+        },
+        "NCT03195023": {
+          "38508877": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "bromhexine": {
+      "name": "BROMHEXINE HCL",
+      "seats": [
+        "R05C-3"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22bromhexine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i17-trials.json",
+      "observed": "2027-01-02T04:24:18.461515+00:00",
+      "sha256": "6127135a3b29fecf672d93b8f4fe6ede00fa92457547540da972f3fca87e9325",
+      "total": 8,
+      "expanded_only": [
+        "NCT02036775",
+        "NCT02914366",
+        "NCT02941822",
+        "NCT03950050",
+        "NCT05287503"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT04340349": {
+          "18945956": [
+            "RESULT"
+          ],
+          "25321315": [
+            "RESULT"
+          ],
+          "27183377": [
+            "RESULT"
+          ],
+          "28621712": [
+            "RESULT"
+          ],
+          "32020029": [
+            "RESULT"
+          ],
+          "32091533": [
+            "RESULT"
+          ],
+          "32094336": [
+            "RESULT"
+          ],
+          "32109013": [
+            "RESULT"
+          ],
+          "32142651": [
+            "RESULT"
+          ],
+          "32150618": [
+            "RESULT"
+          ],
+          "32167747": [
+            "RESULT"
+          ],
+          "32228809": [
+            "RESULT"
+          ],
+          "32294342": [
+            "RESULT"
+          ],
+          "32379955": [
+            "RESULT"
+          ],
+          "32475230": [
+            "RESULT"
+          ],
+          "33108255": [
+            "RESULT"
+          ],
+          "33155953": [
+            "RESULT"
+          ],
+          "33519466": [
+            "RESULT"
+          ],
+          "33558079": [
+            "RESULT"
+          ],
+          "34344672": [
+            "DERIVED"
+          ]
+        },
+        "NCT04405999": {
+          "35103059": [
+            "DERIVED"
+          ]
+        },
+        "NCT05087381": {
+          "38516100": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "noscapine hydrochloride": {
+      "name": "NOSCAPINE",
+      "seats": [
+        "R05D-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22noscapine+hydrochloride%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i18-trials.json",
+      "observed": "2027-01-02T04:24:19.416087+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "phenylpropanolamine": {
+      "name": "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL)",
+      "seats": [
+        "R01B-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22phenylpropanolamine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i19-trials.json",
+      "observed": "2027-01-02T04:24:20.436580+00:00",
+      "sha256": "c7822e5f5b95682ffa02b52e4be28b0f8d18ec9868f0cb7c2e5fc8e23b17c27f",
+      "total": 83,
+      "expanded_only": [
+        "NCT00090584",
+        "NCT00137397",
+        "NCT00143481",
+        "NCT00147654",
+        "NCT00166244",
+        "NCT00223821",
+        "NCT00224016",
+        "NCT00282932",
+        "NCT00377403",
+        "NCT00439192",
+        "NCT00444925",
+        "NCT00465894",
+        "NCT00498888",
+        "NCT00553657",
+        "NCT00611026",
+        "NCT00648310",
+        "NCT00661063",
+        "NCT00680927",
+        "NCT00689104",
+        "NCT00719420",
+        "NCT00768521",
+        "NCT00966004",
+        "NCT01011036",
+        "NCT01035671",
+        "NCT01043666",
+        "NCT01046136",
+        "NCT01114581",
+        "NCT01175382",
+        "NCT01179828",
+        "NCT01196117",
+        "NCT01202279",
+        "NCT01232920",
+        "NCT01302938",
+        "NCT01314872",
+        "NCT01425580",
+        "NCT01453036",
+        "NCT01597050",
+        "NCT01602185",
+        "NCT01604928",
+        "NCT01829295",
+        "NCT01829425",
+        "NCT01831466",
+        "NCT02060474",
+        "NCT02062710",
+        "NCT02108184",
+        "NCT02163213",
+        "NCT02374021",
+        "NCT02386072",
+        "NCT02398279",
+        "NCT02432456",
+        "NCT02541864",
+        "NCT02561130",
+        "NCT02655562",
+        "NCT02665286",
+        "NCT02763033",
+        "NCT02879981",
+        "NCT02902640",
+        "NCT02908750",
+        "NCT03076021",
+        "NCT03194945",
+        "NCT03468478",
+        "NCT03480009",
+        "NCT03492281",
+        "NCT03572231",
+        "NCT03572777",
+        "NCT03583372",
+        "NCT03725085",
+        "NCT03738917",
+        "NCT03779074",
+        "NCT03829150",
+        "NCT03952299",
+        "NCT04167670",
+        "NCT04412018",
+        "NCT05152004",
+        "NCT05362292",
+        "NCT05469997",
+        "NCT05551091",
+        "NCT05857163",
+        "NCT06076694",
+        "NCT06482086",
+        "NCT06862687",
+        "NCT07046156",
+        "NCT07312721"
+      ],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "tinidazole": {
+      "name": "TINIDAZOLE",
+      "seats": [
+        "P01A-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22tinidazole%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i20-trials.json",
+      "observed": "2027-01-02T04:24:21.329569+00:00",
+      "sha256": "bf17dd8f8e4a0e7360aecf0cb17696e85448e9a41f0d8147f41db61c9d6a7535",
+      "total": 13,
+      "expanded_only": [
+        "NCT04348786"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00003617": {
+          "11895791": [
+            "RESULT"
+          ],
+          "19036078": [
+            "RESULT"
+          ]
+        },
+        "NCT00229216": {
+          "17666604": [
+            "DERIVED"
+          ]
+        },
+        "NCT00313131": {
+          "17128343": [
+            "DERIVED"
+          ]
+        },
+        "NCT00322465": {
+          "21288838": [
+            "RESULT"
+          ]
+        },
+        "NCT00403364": {
+          "17438314": [
+            "DERIVED"
+          ]
+        },
+        "NCT00811096": {
+          "23718705": [
+            "DERIVED"
+          ]
+        },
+        "NCT01481844": {
+          "28957341": [
+            "DERIVED"
+          ]
+        },
+        "NCT02648698": {
+          "26207958": [
+            "RESULT"
+          ],
+          "33549312": [
+            "DERIVED"
+          ]
+        },
+        "NCT02711176": {
+          "30635887": [
+            "DERIVED"
+          ]
+        },
+        "NCT03412071": {
+          "31324206": [
+            "DERIVED"
+          ],
+          "39214083": [
+            "DERIVED"
+          ]
+        },
+        "NCT04370145": {
+          "37678274": [
+            "DERIVED"
+          ]
+        },
+        "NCT04652284": {
+          "11197288": [
+            "RESULT"
+          ],
+          "16441468": [
+            "RESULT"
+          ],
+          "32365359": [
+            "RESULT"
+          ],
+          "33037845": [
+            "RESULT"
+          ]
+        }
+      }
+    },
+    "midodrine": {
+      "name": "MIDODRINE HCL",
+      "seats": [
+        "C01C-1"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22midodrine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i21-trials.json",
+      "observed": "2027-01-02T04:24:22.247049+00:00",
+      "sha256": "c26f701ca2abbf186f2d56a6fa52048f9b5592ae57734218807a030dc802f9f2",
+      "total": 28,
+      "expanded_only": [
+        "NCT04881318",
+        "NCT05700708"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00108355": {
+          "10347109": [
+            "RESULT"
+          ],
+          "11772973": [
+            "RESULT"
+          ],
+          "16460491": [
+            "RESULT"
+          ],
+          "18251131": [
+            "RESULT"
+          ],
+          "18410283": [
+            "RESULT"
+          ],
+          "18492024": [
+            "RESULT"
+          ],
+          "18547224": [
+            "RESULT"
+          ],
+          "22095893": [
+            "RESULT"
+          ],
+          "22801062": [
+            "RESULT"
+          ]
+        },
+        "NCT00223691": {
+          "10662747": [
+            "RESULT"
+          ],
+          "11904109": [
+            "RESULT"
+          ],
+          "11927799": [
+            "RESULT"
+          ],
+          "12119802": [
+            "RESULT"
+          ],
+          "12832331": [
+            "RESULT"
+          ],
+          "15066944": [
+            "RESULT"
+          ],
+          "15710782": [
+            "RESULT"
+          ],
+          "15738343": [
+            "RESULT"
+          ],
+          "17515447": [
+            "RESULT"
+          ],
+          "17515448": [
+            "RESULT"
+          ],
+          "20837887": [
+            "RESULT"
+          ],
+          "22311903": [
+            "RESULT"
+          ],
+          "27271310": [
+            "DERIVED"
+          ],
+          "39727053": [
+            "DERIVED"
+          ],
+          "9727818": [
+            "RESULT"
+          ]
+        },
+        "NCT00262470": {
+          "15911704": [
+            "RESULT"
+          ],
+          "19687359": [
+            "RESULT"
+          ],
+          "24002370": [
+            "DERIVED"
+          ],
+          "24227635": [
+            "DERIVED"
+          ],
+          "24495468": [
+            "DERIVED"
+          ],
+          "24606242": [
+            "DERIVED"
+          ],
+          "24721800": [
+            "DERIVED"
+          ],
+          "32673517": [
+            "DERIVED"
+          ]
+        },
+        "NCT00426842": {
+          "20801263": [
+            "RESULT"
+          ],
+          "21762873": [
+            "RESULT"
+          ]
+        },
+        "NCT00835224": {
+          "21762873": [
+            "RESULT"
+          ]
+        },
+        "NCT00839358": {
+          "30138685": [
+            "DERIVED"
+          ]
+        },
+        "NCT01456481": {
+          "22610268": [
+            "DERIVED"
+          ],
+          "34339231": [
+            "DERIVED"
+          ]
+        },
+        "NCT01518946": {
+          "27372462": [
+            "RESULT"
+          ]
+        },
+        "NCT01531959": {
+          "28327122": [
+            "DERIVED"
+          ]
+        },
+        "NCT01822535": {
+          "25531297": [
+            "DERIVED"
+          ]
+        },
+        "NCT02173288": {
+          "27614145": [
+            "DERIVED"
+          ]
+        },
+        "NCT02307565": {
+          "32203065": [
+            "DERIVED"
+          ],
+          "33177997": [
+            "DERIVED"
+          ]
+        },
+        "NCT02308124": {
+          "28794253": [
+            "DERIVED"
+          ]
+        },
+        "NCT02919917": {
+          "35366432": [
+            "DERIVED"
+          ],
+          "38712567": [
+            "DERIVED"
+          ]
+        },
+        "NCT03455322": {
+          "34276366": [
+            "DERIVED"
+          ]
+        },
+        "NCT04396548": {
+          "35950781": [
+            "DERIVED"
+          ]
+        },
+        "NCT04440085": {
+          "23845791": [
+            "RESULT"
+          ],
+          "26492477": [
+            "RESULT"
+          ],
+          "26953217": [
+            "RESULT"
+          ],
+          "28327122": [
+            "RESULT"
+          ],
+          "29223724": [
+            "RESULT"
+          ],
+          "31107279": [
+            "RESULT"
+          ],
+          "31334462": [
+            "RESULT"
+          ],
+          "32145658": [
+            "RESULT"
+          ]
+        },
+        "NCT04455464": {
+          "39045811": [
+            "DERIVED"
+          ]
+        },
+        "NCT04489589": {
+          "39633467": [
+            "DERIVED"
+          ]
+        },
+        "NCT05058612": {
+          "35246227": [
+            "DERIVED"
+          ]
+        },
+        "NCT05240391": {
+          "24100756": [
+            "RESULT"
+          ],
+          "32274344": [
+            "RESULT"
+          ],
+          "34626828": [
+            "RESULT"
+          ]
+        },
+        "NCT05287100": {
+          "38374552": [
+            "DERIVED"
+          ]
+        },
+        "NCT05548985": {
+          "38355397": [
+            "DERIVED"
+          ]
+        },
+        "NCT05778838": {
+          "40241385": [
+            "DERIVED"
+          ]
+        },
+        "NCT05803148": {
+          "31330187": [
+            "RESULT"
+          ],
+          "34339231": [
+            "RESULT"
+          ],
+          "34896621": [
+            "RESULT"
+          ],
+          "40117099": [
+            "DERIVED"
+          ]
+        },
+        "NCT06319248": {
+          "42020133": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "somatostatin acetate": {
+      "name": "SOMATOSTATIN (ACETATE)",
+      "seats": [
+        "H01C-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22somatostatin+acetate%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i22-trials.json",
+      "observed": "2027-01-02T04:24:23.090223+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "prazosin": {
+      "name": "PRAZOSIN (HCL)",
+      "seats": [
+        "C02C-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22prazosin%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i23-trials.json",
+      "observed": "2027-01-02T04:24:23.976883+00:00",
+      "sha256": "c565c076956b70a2a4ddf27dfcc9334eaf3f542f72a4a6932561be63df8145d2",
+      "total": 43,
+      "expanded_only": [
+        "NCT00000542",
+        "NCT00006294",
+        "NCT00021814",
+        "NCT00285519",
+        "NCT00295542",
+        "NCT00535925",
+        "NCT00741585",
+        "NCT00922506",
+        "NCT01062945",
+        "NCT01379898",
+        "NCT01386177",
+        "NCT01783704",
+        "NCT01798992",
+        "NCT02308202",
+        "NCT02364089",
+        "NCT02369081",
+        "NCT02500602",
+        "NCT02901977",
+        "NCT03176693",
+        "NCT03339258",
+        "NCT04135846",
+        "NCT04280965",
+        "NCT04371757",
+        "NCT05360953",
+        "NCT06615440"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00161473": {
+          "19700947": [
+            "RESULT"
+          ]
+        },
+        "NCT00223717": {
+          "10851208": [
+            "RESULT"
+          ],
+          "11927799": [
+            "RESULT"
+          ],
+          "12119802": [
+            "RESULT"
+          ],
+          "12923400": [
+            "RESULT"
+          ],
+          "15738343": [
+            "RESULT"
+          ],
+          "16391172": [
+            "RESULT"
+          ],
+          "16533484": [
+            "RESULT"
+          ],
+          "18426998": [
+            "RESULT"
+          ],
+          "19047577": [
+            "RESULT"
+          ],
+          "19738158": [
+            "RESULT"
+          ],
+          "22801444": [
+            "RESULT"
+          ],
+          "23266540": [
+            "RESULT"
+          ],
+          "9369256": [
+            "RESULT"
+          ],
+          "9890307": [
+            "RESULT"
+          ]
+        },
+        "NCT00261729": {
+          "17069768": [
+            "RESULT"
+          ],
+          "17868655": [
+            "RESULT"
+          ]
+        },
+        "NCT00393874": {
+          "22281448": [
+            "DERIVED"
+          ]
+        },
+        "NCT00487032": {
+          "20203244": [
+            "RESULT"
+          ],
+          "22289724": [
+            "DERIVED"
+          ]
+        },
+        "NCT00532493": {
+          "29414272": [
+            "RESULT"
+          ]
+        },
+        "NCT00744055": {
+          "29461925": [
+            "DERIVED"
+          ]
+        },
+        "NCT00762710": {
+          "30153753": [
+            "DERIVED"
+          ]
+        },
+        "NCT00990106": {
+          "23846759": [
+            "RESULT"
+          ],
+          "27320368": [
+            "DERIVED"
+          ]
+        },
+        "NCT01637584": {
+          "24893322": [
+            "DERIVED"
+          ]
+        },
+        "NCT01862497": {
+          "35999520": [
+            "DERIVED"
+          ]
+        },
+        "NCT01923129": {
+          "30192326": [
+            "DERIVED"
+          ],
+          "34184246": [
+            "DERIVED"
+          ]
+        },
+        "NCT02655354": {
+          "27130272": [
+            "DERIVED"
+          ],
+          "33688908": [
+            "DERIVED"
+          ],
+          "34225296": [
+            "DERIVED"
+          ],
+          "34932440": [
+            "DERIVED"
+          ],
+          "35979039": [
+            "DERIVED"
+          ],
+          "37085877": [
+            "DERIVED"
+          ],
+          "38287923": [
+            "DERIVED"
+          ]
+        },
+        "NCT03045016": {
+          "38154074": [
+            "RESULT"
+          ]
+        },
+        "NCT03997864": {
+          "35141873": [
+            "DERIVED"
+          ],
+          "38767196": [
+            "DERIVED"
+          ]
+        },
+        "NCT04108104": {
+          "38597214": [
+            "RESULT"
+          ]
+        },
+        "NCT04467931": {
+          "33891615": [
+            "RESULT"
+          ]
+        },
+        "NCT06287905": {
+          "39953590": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "sulfadiazine": {
+      "name": "SULFADIAZINE",
+      "seats": [
+        "J01E-3"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22sulfadiazine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i24-trials.json",
+      "observed": "2027-01-02T04:24:24.839133+00:00",
+      "sha256": "8e8a5ef545d7aee26f870c00d7fe75d28e0002ab047617dbff89e05a2eae41d3",
+      "total": 17,
+      "expanded_only": [
+        "NCT00297752",
+        "NCT00332163",
+        "NCT00731367",
+        "NCT00860717",
+        "NCT01727973",
+        "NCT03791710",
+        "NCT07014722",
+        "NCT07990372"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00004317": {
+          "22499837": [
+            "DERIVED"
+          ]
+        },
+        "NCT00367081": {
+          "17517949": [
+            "RESULT"
+          ]
+        },
+        "NCT02099240": {
+          "15276398": [
+            "RESULT"
+          ],
+          "15840453": [
+            "RESULT"
+          ],
+          "19588358": [
+            "RESULT"
+          ],
+          "22530208": [
+            "RESULT"
+          ],
+          "4902833": [
+            "RESULT"
+          ],
+          "8948280": [
+            "RESULT"
+          ]
+        },
+        "NCT02108535": {
+          "34688520": [
+            "DERIVED"
+          ]
+        },
+        "NCT02109718": {
+          "25172229": [
+            "DERIVED"
+          ]
+        },
+        "NCT02116010": {
+          "30292481": [
+            "DERIVED"
+          ]
+        },
+        "NCT03162367": {
+          "24616577": [
+            "RESULT"
+          ],
+          "25426401": [
+            "RESULT"
+          ],
+          "26419871": [
+            "RESULT"
+          ],
+          "26706649": [
+            "RESULT"
+          ]
+        },
+        "NCT03592498": {
+          "31900475": [
+            "DERIVED"
+          ]
+        },
+        "NCT06872151": {
+          "42334667": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "hydralazine": {
+      "name": "HYDRALAZINE HCL",
+      "seats": [
+        "C02D-1"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22hydralazine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i25-trials.json",
+      "observed": "2027-01-02T04:24:25.740697+00:00",
+      "sha256": "d7997b3764eb4d5669b31169da2bfd2092fb66c7808b3bf15441a258a94d61e4",
+      "total": 27,
+      "expanded_only": [
+        "NCT00047775",
+        "NCT00283686",
+        "NCT00512759",
+        "NCT00582777",
+        "NCT01471834",
+        "NCT01720160",
+        "NCT02627196",
+        "NCT03147092",
+        "NCT06175663"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00000620": {
+          "18539917": [
+            "RESULT"
+          ],
+          "19898642": [
+            "DERIVED"
+          ],
+          "20061358": [
+            "DERIVED"
+          ],
+          "20061360": [
+            "DERIVED"
+          ],
+          "20215456": [
+            "DERIVED"
+          ],
+          "20228401": [
+            "DERIVED"
+          ],
+          "20228404": [
+            "DERIVED"
+          ],
+          "20427682": [
+            "DERIVED"
+          ],
+          "20571135": [
+            "DERIVED"
+          ],
+          "20587587": [
+            "DERIVED"
+          ],
+          "20594588": [
+            "DERIVED"
+          ],
+          "21366473": [
+            "DERIVED"
+          ],
+          "21663644": [
+            "DERIVED"
+          ],
+          "21958949": [
+            "DERIVED"
+          ],
+          "22019270": [
+            "DERIVED"
+          ],
+          "22049171": [
+            "DERIVED"
+          ],
+          "22179956": [
+            "DERIVED"
+          ],
+          "22374637": [
+            "DERIVED"
+          ],
+          "22432114": [
+            "DERIVED"
+          ],
+          "22450889": [
+            "DERIVED"
+          ],
+          "22515638": [
+            "DERIVED"
+          ],
+          "22619083": [
+            "DERIVED"
+          ],
+          "22646230": [
+            "DERIVED"
+          ],
+          "22723577": [
+            "DERIVED"
+          ],
+          "23033246": [
+            "DERIVED"
+          ],
+          "23238658": [
+            "DERIVED"
+          ],
+          "23412077": [
+            "DERIVED"
+          ],
+          "23990163": [
+            "DERIVED"
+          ],
+          "24170759": [
+            "DERIVED"
+          ],
+          "24296848": [
+            "DERIVED"
+          ],
+          "24493100": [
+            "DERIVED"
+          ],
+          "24595629": [
+            "DERIVED"
+          ],
+          "24779562": [
+            "DERIVED"
+          ],
+          "25088437": [
+            "DERIVED"
+          ],
+          "25127725": [
+            "DERIVED"
+          ],
+          "25159234": [
+            "DERIVED"
+          ],
+          "25172198": [
+            "DERIVED"
+          ],
+          "25193529": [
+            "DERIVED"
+          ],
+          "25229335": [
+            "DERIVED"
+          ],
+          "25267796": [
+            "DERIVED"
+          ],
+          "25652389": [
+            "DERIVED"
+          ],
+          "25666468": [
+            "DERIVED"
+          ],
+          "25887355": [
+            "DERIVED"
+          ],
+          "26261902": [
+            "DERIVED"
+          ],
+          "26459421": [
+            "DERIVED"
+          ],
+          "26464212": [
+            "DERIVED"
+          ],
+          "26476086": [
+            "DERIVED"
+          ],
+          "26822326": [
+            "DERIVED"
+          ],
+          "27161620": [
+            "DERIVED"
+          ],
+          "27289122": [
+            "DERIVED"
+          ],
+          "27766347": [
+            "DERIVED"
+          ],
+          "28030716": [
+            "DERIVED"
+          ],
+          "28832365": [
+            "DERIVED"
+          ],
+          "28939617": [
+            "DERIVED"
+          ],
+          "29183908": [
+            "DERIVED"
+          ],
+          "29212825": [
+            "DERIVED"
+          ],
+          "29685860": [
+            "DERIVED"
+          ],
+          "30262460": [
+            "DERIVED"
+          ],
+          "30554548": [
+            "DERIVED"
+          ],
+          "30571235": [
+            "DERIVED"
+          ],
+          "30715100": [
+            "DERIVED"
+          ],
+          "30857410": [
+            "DERIVED"
+          ],
+          "31066177": [
+            "DERIVED"
+          ],
+          "31519694": [
+            "DERIVED"
+          ],
+          "31548190": [
+            "DERIVED"
+          ],
+          "32138746": [
+            "DERIVED"
+          ],
+          "32213183": [
+            "DERIVED"
+          ],
+          "32223381": [
+            "DERIVED"
+          ],
+          "32732305": [
+            "DERIVED"
+          ],
+          "32905623": [
+            "DERIVED"
+          ],
+          "33144354": [
+            "DERIVED"
+          ],
+          "33367811": [
+            "DERIVED"
+          ],
+          "33952397": [
+            "DERIVED"
+          ],
+          "34326100": [
+            "DERIVED"
+          ],
+          "34421824": [
+            "DERIVED"
+          ],
+          "34518266": [
+            "DERIVED"
+          ],
+          "34610830": [
+            "DERIVED"
+          ],
+          "34764938": [
+            "DERIVED"
+          ],
+          "34777240": [
+            "DERIVED"
+          ],
+          "34785535": [
+            "DERIVED"
+          ],
+          "35105339": [
+            "DERIVED"
+          ],
+          "35106709": [
+            "DERIVED"
+          ],
+          "35144636": [
+            "DERIVED"
+          ],
+          "35346165": [
+            "DERIVED"
+          ],
+          "35399955": [
+            "DERIVED"
+          ],
+          "35584801": [
+            "DERIVED"
+          ],
+          "35668633": [
+            "DERIVED"
+          ],
+          "35834242": [
+            "DERIVED"
+          ],
+          "35999546": [
+            "DERIVED"
+          ],
+          "36034445": [
+            "DERIVED"
+          ],
+          "36353230": [
+            "DERIVED"
+          ],
+          "36398903": [
+            "DERIVED"
+          ],
+          "36528115": [
+            "DERIVED"
+          ],
+          "36546623": [
+            "DERIVED"
+          ],
+          "36905248": [
+            "DERIVED"
+          ],
+          "37646208": [
+            "DERIVED"
+          ],
+          "37715820": [
+            "DERIVED"
+          ],
+          "37922304": [
+            "DERIVED"
+          ],
+          "38179309": [
+            "DERIVED"
+          ],
+          "38513321": [
+            "DERIVED"
+          ],
+          "38904908": [
+            "DERIVED"
+          ],
+          "38984384": [
+            "DERIVED"
+          ],
+          "39396960": [
+            "DERIVED"
+          ],
+          "39920656": [
+            "DERIVED"
+          ],
+          "40065086": [
+            "DERIVED"
+          ],
+          "40226732": [
+            "DERIVED"
+          ],
+          "40577645": [
+            "DERIVED"
+          ],
+          "40628839": [
+            "DERIVED"
+          ],
+          "40685691": [
+            "DERIVED"
+          ],
+          "40845203": [
+            "DERIVED"
+          ],
+          "41127917": [
+            "DERIVED"
+          ],
+          "41216699": [
+            "DERIVED"
+          ],
+          "41408264": [
+            "DERIVED"
+          ],
+          "41459091": [
+            "DERIVED"
+          ],
+          "41903707": [
+            "DERIVED"
+          ],
+          "42312207": [
+            "DERIVED"
+          ],
+          "42504935": [
+            "DERIVED"
+          ],
+          "42693262": [
+            "DERIVED"
+          ]
+        },
+        "NCT00204984": {
+          "23537892": [
+            "RESULT"
+          ]
+        },
+        "NCT00223717": {
+          "10851208": [
+            "RESULT"
+          ],
+          "11927799": [
+            "RESULT"
+          ],
+          "12119802": [
+            "RESULT"
+          ],
+          "12923400": [
+            "RESULT"
+          ],
+          "15738343": [
+            "RESULT"
+          ],
+          "16391172": [
+            "RESULT"
+          ],
+          "16533484": [
+            "RESULT"
+          ],
+          "18426998": [
+            "RESULT"
+          ],
+          "19047577": [
+            "RESULT"
+          ],
+          "19738158": [
+            "RESULT"
+          ],
+          "22801444": [
+            "RESULT"
+          ],
+          "23266540": [
+            "RESULT"
+          ],
+          "9369256": [
+            "RESULT"
+          ],
+          "9890307": [
+            "RESULT"
+          ]
+        },
+        "NCT00226096": {
+          "18396107": [
+            "RESULT"
+          ],
+          "20823381": [
+            "DERIVED"
+          ],
+          "22678090": [
+            "DERIVED"
+          ],
+          "22744655": [
+            "DERIVED"
+          ],
+          "25503550": [
+            "DERIVED"
+          ],
+          "25589782": [
+            "DERIVED"
+          ],
+          "25657175": [
+            "DERIVED"
+          ],
+          "25712944": [
+            "DERIVED"
+          ],
+          "25823544": [
+            "DERIVED"
+          ],
+          "26746184": [
+            "DERIVED"
+          ],
+          "27165954": [
+            "DERIVED"
+          ],
+          "27178897": [
+            "DERIVED"
+          ],
+          "27919055": [
+            "DERIVED"
+          ],
+          "30890109": [
+            "DERIVED"
+          ],
+          "31085948": [
+            "DERIVED"
+          ],
+          "32640944": [
+            "DERIVED"
+          ],
+          "33598552": [
+            "DERIVED"
+          ],
+          "38018833": [
+            "DERIVED"
+          ],
+          "39945652": [
+            "DERIVED"
+          ],
+          "40541207": [
+            "DERIVED"
+          ],
+          "41855454": [
+            "DERIVED"
+          ],
+          "42848972": [
+            "DERIVED"
+          ]
+        },
+        "NCT00395655": {
+          "17183730": [
+            "DERIVED"
+          ]
+        },
+        "NCT00404508": {
+          "17761710": [
+            "DERIVED"
+          ]
+        },
+        "NCT00716079": {
+          "22129475": [
+            "DERIVED"
+          ],
+          "23713578": [
+            "DERIVED"
+          ],
+          "24149007": [
+            "DERIVED"
+          ],
+          "24530176": [
+            "DERIVED"
+          ],
+          "25497513": [
+            "DERIVED"
+          ],
+          "25503550": [
+            "DERIVED"
+          ],
+          "25589782": [
+            "DERIVED"
+          ],
+          "25657175": [
+            "DERIVED"
+          ],
+          "25677598": [
+            "DERIVED"
+          ],
+          "25712944": [
+            "DERIVED"
+          ],
+          "25801872": [
+            "DERIVED"
+          ],
+          "25823544": [
+            "DERIVED"
+          ],
+          "26044442": [
+            "DERIVED"
+          ],
+          "26202097": [
+            "DERIVED"
+          ],
+          "26265125": [
+            "DERIVED"
+          ],
+          "26746184": [
+            "DERIVED"
+          ],
+          "26810526": [
+            "DERIVED"
+          ],
+          "26814235": [
+            "DERIVED"
+          ],
+          "26846860": [
+            "DERIVED"
+          ],
+          "26859491": [
+            "DERIVED"
+          ],
+          "27009893": [
+            "DERIVED"
+          ],
+          "27073236": [
+            "DERIVED"
+          ],
+          "27143274": [
+            "DERIVED"
+          ],
+          "27165954": [
+            "DERIVED"
+          ],
+          "27178897": [
+            "DERIVED"
+          ],
+          "27831492": [
+            "DERIVED"
+          ],
+          "27919055": [
+            "DERIVED"
+          ],
+          "28235817": [
+            "DERIVED"
+          ],
+          "30418098": [
+            "DERIVED"
+          ],
+          "30890109": [
+            "DERIVED"
+          ],
+          "31085948": [
+            "DERIVED"
+          ],
+          "31136288": [
+            "DERIVED"
+          ],
+          "32640944": [
+            "DERIVED"
+          ],
+          "33423518": [
+            "DERIVED"
+          ],
+          "33598552": [
+            "DERIVED"
+          ],
+          "33647734": [
+            "DERIVED"
+          ],
+          "38018833": [
+            "DERIVED"
+          ],
+          "39895502": [
+            "DERIVED"
+          ],
+          "40541207": [
+            "DERIVED"
+          ],
+          "41855454": [
+            "DERIVED"
+          ],
+          "42848972": [
+            "DERIVED"
+          ]
+        },
+        "NCT00963976": {
+          "20536619": [
+            "DERIVED"
+          ],
+          "23391776": [
+            "DERIVED"
+          ],
+          "24692481": [
+            "DERIVED"
+          ],
+          "25147326": [
+            "DERIVED"
+          ],
+          "25700288": [
+            "DERIVED"
+          ],
+          "31131671": [
+            "DERIVED"
+          ]
+        },
+        "NCT01422616": {
+          "27161018": [
+            "RESULT"
+          ],
+          "28619989": [
+            "DERIVED"
+          ],
+          "28739832": [
+            "DERIVED"
+          ],
+          "28973174": [
+            "DERIVED"
+          ],
+          "29185557": [
+            "DERIVED"
+          ],
+          "29402064": [
+            "DERIVED"
+          ],
+          "29571842": [
+            "DERIVED"
+          ],
+          "29777016": [
+            "DERIVED"
+          ],
+          "30266885": [
+            "DERIVED"
+          ],
+          "30739745": [
+            "RESULT"
+          ],
+          "30760277": [
+            "DERIVED"
+          ],
+          "30961463": [
+            "DERIVED"
+          ],
+          "31812956": [
+            "DERIVED"
+          ],
+          "31822251": [
+            "DERIVED"
+          ],
+          "31969072": [
+            "DERIVED"
+          ],
+          "32568636": [
+            "DERIVED"
+          ],
+          "32640944": [
+            "DERIVED"
+          ],
+          "33031175": [
+            "DERIVED"
+          ],
+          "33069172": [
+            "DERIVED"
+          ],
+          "33526633": [
+            "DERIVED"
+          ],
+          "33536271": [
+            "DERIVED"
+          ],
+          "34096413": [
+            "DERIVED"
+          ],
+          "34702064": [
+            "DERIVED"
+          ],
+          "36820100": [
+            "DERIVED"
+          ],
+          "36939933": [
+            "DERIVED"
+          ],
+          "39258531": [
+            "DERIVED"
+          ],
+          "39541551": [
+            "DERIVED"
+          ],
+          "40177745": [
+            "DERIVED"
+          ],
+          "41131698": [
+            "DERIVED"
+          ],
+          "41192975": [
+            "DERIVED"
+          ],
+          "42644244": [
+            "DERIVED"
+          ]
+        },
+        "NCT01516346": {
+          "28219917": [
+            "DERIVED"
+          ],
+          "30764699": [
+            "DERIVED"
+          ]
+        },
+        "NCT01822808": {
+          "27206810": [
+            "DERIVED"
+          ],
+          "33247624": [
+            "DERIVED"
+          ]
+        },
+        "NCT02228408": {
+          "33000470": [
+            "DERIVED"
+          ]
+        },
+        "NCT02281838": {
+          "28525977": [
+            "DERIVED"
+          ]
+        },
+        "NCT03514108": {
+          "33039340": [
+            "DERIVED"
+          ]
+        },
+        "NCT04116112": {
+          "37668620": [
+            "DERIVED"
+          ],
+          "41583626": [
+            "DERIVED"
+          ]
+        },
+        "NCT04435210": {
+          "33154284": [
+            "DERIVED"
+          ]
+        },
+        "NCT04467931": {
+          "33891615": [
+            "RESULT"
+          ]
+        },
+        "NCT06218199": {
+          "35460884": [
+            "RESULT"
+          ]
+        }
+      }
+    },
+    "dicyclomine": {
+      "name": "DICYCLOMINE",
+      "seats": [
+        "A03A-3"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22dicyclomine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i26-trials.json",
+      "observed": "2027-01-02T04:24:26.592704+00:00",
+      "sha256": "6961c7b0980d15098f02655dd01575483bb6f55352f867e6e79aac1b52379671",
+      "total": 2,
+      "expanded_only": [
+        "NCT00614445",
+        "NCT04401384"
+      ],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "trientine": {
+      "name": "TRIENTINE HCL",
+      "seats": [
+        "A16A-3"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22trientine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i27-trials.json",
+      "observed": "2027-01-02T04:24:27.442127+00:00",
+      "sha256": "c3e16fda1d96ae7fdceb4f6932ebec99df890b4bb5f7b0660653b8d5dd083b14",
+      "total": 6,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {
+        "NCT01178112": {
+          "22491798": [
+            "DERIVED"
+          ]
+        },
+        "NCT01472874": {
+          "25605552": [
+            "DERIVED"
+          ]
+        },
+        "NCT02426905": {
+          "35482910": [
+            "DERIVED"
+          ],
+          "40104015": [
+            "DERIVED"
+          ]
+        },
+        "NCT03480750": {
+          "31179244": [
+            "DERIVED"
+          ]
+        },
+        "NCT03539952": {
+          "36183738": [
+            "RESULT"
+          ],
+          "39139457": [
+            "DERIVED"
+          ],
+          "41831608": [
+            "DERIVED"
+          ]
+        },
+        "NCT04706429": {
+          "37137675": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "methylergonovine": {
+      "name": "METHYLERGONOVINE MALEATE",
+      "seats": [
+        "G02A-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22methylergonovine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i28-trials.json",
+      "observed": "2027-01-02T04:24:28.297259+00:00",
+      "sha256": "6f89dcaed337b61b785601b6a1cb08429a017b52c5b847ade84bd284a75cffa6",
+      "total": 3,
+      "expanded_only": [
+        "NCT07390864"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT03584854": {
+          "33232518": [
+            "DERIVED"
+          ],
+          "39326051": [
+            "DERIVED"
+          ]
+        },
+        "NCT03904446": {
+          "35852267": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "anagrelide": {
+      "name": "ANAGRELIDE HCL",
+      "seats": [
+        "L01X-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22anagrelide%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i29-trials.json",
+      "observed": "2027-01-02T04:24:29.239388+00:00",
+      "sha256": "1da9622f456eab56d31f8d61c509f613790d0a2eb089330643bbb591e2873d20",
+      "total": 16,
+      "expanded_only": [
+        "NCT00481052",
+        "NCT00567502",
+        "NCT01192347",
+        "NCT02038036",
+        "NCT02101268",
+        "NCT02252159",
+        "NCT02577926",
+        "NCT04562870"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00202644": {
+          "30368038": [
+            "RESULT"
+          ],
+          "33123978": [
+            "DERIVED"
+          ]
+        },
+        "NCT00413634": {
+          "22943924": [
+            "DERIVED"
+          ]
+        },
+        "NCT01065038": {
+          "23315161": [
+            "DERIVED"
+          ]
+        },
+        "NCT01214915": {
+          "25160063": [
+            "RESULT"
+          ]
+        },
+        "NCT01243944": {
+          "25629741": [
+            "DERIVED"
+          ],
+          "27102499": [
+            "DERIVED"
+          ],
+          "28193568": [
+            "DERIVED"
+          ],
+          "29396713": [
+            "DERIVED"
+          ],
+          "31982039": [
+            "DERIVED"
+          ],
+          "41890273": [
+            "DERIVED"
+          ]
+        },
+        "NCT01352585": {
+          "26028965": [
+            "RESULT"
+          ]
+        },
+        "NCT01467661": {
+          "30121892": [
+            "RESULT"
+          ]
+        },
+        "NCT04285086": {
+          "35924546": [
+            "DERIVED"
+          ],
+          "41193116": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "ritodrine": {
+      "name": "RITODRINE HCL",
+      "seats": [
+        "G02C-1"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22ritodrine%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i30-trials.json",
+      "observed": "2027-01-02T04:24:30.131197+00:00",
+      "sha256": "e918979a66be1b9f5d94916d7c92c00ec05ead3fa3b63aa5212558047c7826d5",
+      "total": 4,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {
+        "NCT00290173": {
+          "16489694": [
+            "RESULT"
+          ]
+        },
+        "NCT02538718": {
+          "35947046": [
+            "DERIVED"
+          ]
+        },
+        "NCT03040752": {
+          "35947046": [
+            "DERIVED"
+          ]
+        },
+        "NCT03298191": {
+          "35947046": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "thyrotropin alfa": {
+      "name": "THYROTROPIN ALFA",
+      "seats": [
+        "H01A-2"
+      ],
+      "needed": 3,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22thyrotropin+alfa%22&query.term=%28AREA%5BReferenceType%5DRESULT+OR+AREA%5BReferenceType%5DDERIVED%29&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate&pageSize=1000&countTotal=true",
+      "path": "review/u34i31-trials.json",
+      "observed": "2027-01-02T04:24:31.080063+00:00",
+      "sha256": "cbb80011d75129402022b776cf43a01558ea1f2d7d773776e757264d401021a5",
+      "total": 36,
+      "expanded_only": [
+        "NCT00001934",
+        "NCT00117650",
+        "NCT00145366",
+        "NCT00181168",
+        "NCT00249834",
+        "NCT00275171",
+        "NCT00415233",
+        "NCT00435851",
+        "NCT00454220",
+        "NCT00553293",
+        "NCT00669786",
+        "NCT00696800",
+        "NCT00702338",
+        "NCT00702520",
+        "NCT00702845",
+        "NCT00829244",
+        "NCT00884221",
+        "NCT00970359",
+        "NCT01081626",
+        "NCT01110707",
+        "NCT01182285",
+        "NCT01319695",
+        "NCT01426386",
+        "NCT01662180",
+        "NCT01760278",
+        "NCT01837745",
+        "NCT01843062",
+        "NCT01945125",
+        "NCT02145143",
+        "NCT02244866",
+        "NCT02968914",
+        "NCT03244956",
+        "NCT03660813",
+        "NCT03857230",
+        "NCT04971473"
+      ],
+      "missing_pmid": [],
+      "links": {
+        "NCT00295763": {
+          "19850694": [
+            "DERIVED"
+          ]
+        }
+      }
+    }
+  },
+  "delta": {
+    "pmids": 715,
+    "revisit": [
+      "156513",
+      "568429",
+      "1197147",
+      "1593914",
+      "2275325",
+      "4315659",
+      "4902833",
+      "5926923",
+      "6880820",
+      "7743572",
+      "8120268",
+      "8948280",
+      "9031796",
+      "9301400",
+      "9369256",
+      "9500748",
+      "9727818",
+      "9890307",
+      "10347109",
+      "10606940",
+      "10662747",
+      "10851208",
+      "11087767",
+      "11197288",
+      "11506113",
+      "11707753",
+      "11772973",
+      "11895791",
+      "11904109",
+      "11927799",
+      "12075033",
+      "12119802",
+      "12229137",
+      "12756499",
+      "12832331",
+      "12923400",
+      "13766957",
+      "14638511",
+      "14986270",
+      "15066944",
+      "15082703",
+      "15276398",
+      "15329363",
+      "15339201",
+      "15710782",
+      "15738343",
+      "15817019",
+      "15840453",
+      "15878456",
+      "15911704",
+      "15966463",
+      "16155063",
+      "16314615",
+      "16391172",
+      "16441468",
+      "16460491",
+      "16489694",
+      "16490466",
+      "16533484",
+      "16641463",
+      "16719251",
+      "16905024",
+      "16982292",
+      "17042843",
+      "17069768",
+      "17128343",
+      "17183730",
+      "17353249",
+      "17403700",
+      "17438314",
+      "17515447",
+      "17515448",
+      "17517949",
+      "17538551",
+      "17658394",
+      "17666604",
+      "17761710",
+      "17845167",
+      "17868655",
+      "18251131",
+      "18349379",
+      "18396107",
+      "18410283",
+      "18426998",
+      "18492024",
+      "18539917",
+      "18547224",
+      "18616688",
+      "18814452",
+      "18818959",
+      "18945956",
+      "18978492",
+      "19016733",
+      "19026506",
+      "19036078",
+      "19047577",
+      "19151617",
+      "19187327",
+      "19281911",
+      "19347026",
+      "19468561",
+      "19468625",
+      "19489710",
+      "19588358",
+      "19605849",
+      "19687169",
+      "19687359",
+      "19700947",
+      "19713086",
+      "19724732",
+      "19738158",
+      "19850694",
+      "19860762",
+      "19865006",
+      "19882553",
+      "19898642",
+      "19919585",
+      "20021666",
+      "20061358",
+      "20061360",
+      "20155590",
+      "20176900",
+      "20203244",
+      "20215456",
+      "20220059",
+      "20228401",
+      "20228404",
+      "20350147",
+      "20377116",
+      "20427682",
+      "20511662",
+      "20536619",
+      "20571135",
+      "20581790",
+      "20587587",
+      "20594588",
+      "20675299",
+      "20801263",
+      "20819318",
+      "20823381",
+      "20831796",
+      "20837887",
+      "20843245",
+      "21288838",
+      "21334502",
+      "21366473",
+      "21454813",
+      "21483000",
+      "21546629",
+      "21574968",
+      "21575194",
+      "21623982",
+      "21652026",
+      "21659360",
+      "21663644",
+      "21734685",
+      "21762873",
+      "21816833",
+      "21840602",
+      "21861971",
+      "21926597",
+      "21958949",
+      "22019270",
+      "22049171",
+      "22095893",
+      "22129475",
+      "22157324",
+      "22168274",
+      "22179956",
+      "22183158",
+      "22232986",
+      "22247489",
+      "22260297",
+      "22281448",
+      "22289724",
+      "22301509",
+      "22311903",
+      "22340450",
+      "22374637",
+      "22409563",
+      "22432114",
+      "22450889",
+      "22491798",
+      "22499837",
+      "22515638",
+      "22530208",
+      "22610268",
+      "22619083",
+      "22646230",
+      "22678090",
+      "22723577",
+      "22744655",
+      "22752440",
+      "22778886",
+      "22801062",
+      "22801444",
+      "22908174",
+      "22943924",
+      "23033246",
+      "23065509",
+      "23091097",
+      "23147964",
+      "23153360",
+      "23163490",
+      "23182527",
+      "23233721",
+      "23238658",
+      "23266540",
+      "23295789",
+      "23315161",
+      "23391776",
+      "23412077",
+      "23506796",
+      "23537892",
+      "23635996",
+      "23713578",
+      "23718705",
+      "23845791",
+      "23846759",
+      "23926058",
+      "23988422",
+      "23990163",
+      "24002370",
+      "24100756",
+      "24107292",
+      "24149007",
+      "24170759",
+      "24227635",
+      "24296848",
+      "24305799",
+      "24401022",
+      "24493100",
+      "24495406",
+      "24495468",
+      "24530176",
+      "24581419",
+      "24595629",
+      "24606242",
+      "24616577",
+      "24638012",
+      "24692481",
+      "24721800",
+      "24745306",
+      "24745637",
+      "24779562",
+      "24893322",
+      "25088437",
+      "25103870",
+      "25115882",
+      "25127725",
+      "25135090",
+      "25139552",
+      "25147326",
+      "25159234",
+      "25160063",
+      "25172198",
+      "25172229",
+      "25193529",
+      "25229335",
+      "25267796",
+      "25321315",
+      "25331703",
+      "25344064",
+      "25348864",
+      "25414157",
+      "25426401",
+      "25497513",
+      "25503550",
+      "25531297",
+      "25534776",
+      "25589782",
+      "25605552",
+      "25629741",
+      "25629743",
+      "25644617",
+      "25650692",
+      "25652389",
+      "25657175",
+      "25666468",
+      "25677598",
+      "25700288",
+      "25712944",
+      "25719754",
+      "25801872",
+      "25823544",
+      "25829048",
+      "25882396",
+      "25887355",
+      "26028965",
+      "26044442",
+      "26077062",
+      "26092045",
+      "26118922",
+      "26164786",
+      "26202097",
+      "26207958",
+      "26232669",
+      "26261902",
+      "26265125",
+      "26349821",
+      "26419871",
+      "26457865",
+      "26459421",
+      "26464212",
+      "26476086",
+      "26492477",
+      "26496648",
+      "26501236",
+      "26630216",
+      "26639149",
+      "26706649",
+      "26740893",
+      "26746184",
+      "26760413",
+      "26798977",
+      "26799332",
+      "26810526",
+      "26814235",
+      "26822326",
+      "26846860",
+      "26859491",
+      "26906190",
+      "26940892",
+      "26953217",
+      "27009893",
+      "27073236",
+      "27102499",
+      "27115216",
+      "27130272",
+      "27143274",
+      "27161018",
+      "27161620",
+      "27165954",
+      "27178897",
+      "27183377",
+      "27206810",
+      "27221952",
+      "27271310",
+      "27289122",
+      "27317442",
+      "27320368",
+      "27372462",
+      "27458228",
+      "27494911",
+      "27536452",
+      "27614145",
+      "27682068",
+      "27766347",
+      "27779896",
+      "27788018",
+      "27831492",
+      "27894328",
+      "27919055",
+      "27999035",
+      "28030716",
+      "28103255",
+      "28125979",
+      "28129985",
+      "28140392",
+      "28193568",
+      "28219917",
+      "28235817",
+      "28265459",
+      "28327122",
+      "28477440",
+      "28525977",
+      "28602936",
+      "28619989",
+      "28621712",
+      "28739832",
+      "28751558",
+      "28794253",
+      "28832365",
+      "28939617",
+      "28957341",
+      "28973174",
+      "29183908",
+      "29185557",
+      "29212825",
+      "29223724",
+      "29255066",
+      "29296805",
+      "29396713",
+      "29402064",
+      "29414272",
+      "29438602",
+      "29461925",
+      "29571842",
+      "29685860",
+      "29749403",
+      "29777016",
+      "29880603",
+      "29954418",
+      "29980535",
+      "29985978",
+      "30121892",
+      "30138685",
+      "30153753",
+      "30192326",
+      "30215894",
+      "30239057",
+      "30252856",
+      "30262460",
+      "30266885",
+      "30292481",
+      "30326952",
+      "30368038",
+      "30418098",
+      "30522969",
+      "30530985",
+      "30554548",
+      "30571235",
+      "30616014",
+      "30635887",
+      "30646197",
+      "30715100",
+      "30739745",
+      "30760277",
+      "30764699",
+      "30857410",
+      "30890109",
+      "30961463",
+      "31050355",
+      "31066177",
+      "31085948",
+      "31107279",
+      "31112383",
+      "31131671",
+      "31136288",
+      "31166681",
+      "31179187",
+      "31179244",
+      "31196847",
+      "31324206",
+      "31330187",
+      "31334462",
+      "31402112",
+      "31439599",
+      "31455851",
+      "31519694",
+      "31548190",
+      "31626696",
+      "31641769",
+      "31690374",
+      "31723767",
+      "31812956",
+      "31822251",
+      "31900475",
+      "31917607",
+      "31954100",
+      "31969072",
+      "31982039",
+      "32020029",
+      "32091533",
+      "32094336",
+      "32109013",
+      "32138746",
+      "32142651",
+      "32145658",
+      "32150618",
+      "32167747",
+      "32203065",
+      "32213183",
+      "32223381",
+      "32228809",
+      "32271144",
+      "32274344",
+      "32294342",
+      "32305093",
+      "32365359",
+      "32379955",
+      "32475230",
+      "32488885",
+      "32568636",
+      "32639561",
+      "32640944",
+      "32673517",
+      "32732305",
+      "32780015",
+      "32888452",
+      "32905623",
+      "32918964",
+      "32936427",
+      "33000470",
+      "33030704",
+      "33031175",
+      "33037845",
+      "33039340",
+      "33054084",
+      "33069172",
+      "33081705",
+      "33108255",
+      "33121980",
+      "33123978",
+      "33131249",
+      "33144354",
+      "33154284",
+      "33155953",
+      "33177997",
+      "33189083",
+      "33232518",
+      "33247624",
+      "33367811",
+      "33423518",
+      "33519466",
+      "33526633",
+      "33536271",
+      "33549312",
+      "33558079",
+      "33598552",
+      "33605445",
+      "33625584",
+      "33626251",
+      "33647734",
+      "33675113",
+      "33688908",
+      "33773580",
+      "33891615",
+      "33946398",
+      "33952397",
+      "34018029",
+      "34096413",
+      "34174187",
+      "34184246",
+      "34185708",
+      "34225296",
+      "34276366",
+      "34320287",
+      "34326100",
+      "34339231",
+      "34344672",
+      "34416369",
+      "34421824",
+      "34518266",
+      "34610830",
+      "34626828",
+      "34688520",
+      "34702064",
+      "34709929",
+      "34764938",
+      "34777240",
+      "34778952",
+      "34785535",
+      "34792177",
+      "34802455",
+      "34822113",
+      "34865212",
+      "34896621",
+      "34932440",
+      "34935103",
+      "34942136",
+      "35014928",
+      "35021599",
+      "35065599",
+      "35076931",
+      "35103059",
+      "35105339",
+      "35106709",
+      "35141873",
+      "35144636",
+      "35197060",
+      "35224732",
+      "35246227",
+      "35325055",
+      "35346165",
+      "35365713",
+      "35366432",
+      "35377947",
+      "35399955",
+      "35426861",
+      "35460884",
+      "35482910",
+      "35567422",
+      "35584801",
+      "35668633",
+      "35708885",
+      "35747196",
+      "35798516",
+      "35829925",
+      "35834242",
+      "35852267",
+      "35906608",
+      "35924546",
+      "35947046",
+      "35947398",
+      "35950781",
+      "35979039",
+      "35999520",
+      "35999546",
+      "36034445",
+      "36183738",
+      "36244364",
+      "36344924",
+      "36353230",
+      "36398903",
+      "36528115",
+      "36546623",
+      "36617990",
+      "36647114",
+      "36725099",
+      "36748942",
+      "36790141",
+      "36820100",
+      "36905248",
+      "36931805",
+      "36939933",
+      "36965196",
+      "37072421",
+      "37085877",
+      "37104305",
+      "37137675",
+      "37148485",
+      "37192176",
+      "37315225",
+      "37646208",
+      "37668620",
+      "37678274",
+      "37702427",
+      "37715820",
+      "37801707",
+      "37920522",
+      "37922304",
+      "37944541",
+      "37979718",
+      "38018833",
+      "38088821",
+      "38153735",
+      "38154074",
+      "38179309",
+      "38224591",
+      "38287923",
+      "38319255",
+      "38355397",
+      "38374552",
+      "38385243",
+      "38508877",
+      "38513321",
+      "38516100",
+      "38597214",
+      "38598745",
+      "38620092",
+      "38705943",
+      "38712567",
+      "38767196",
+      "38796500",
+      "38904908",
+      "38914876",
+      "38984384",
+      "39045811",
+      "39082668",
+      "39139457",
+      "39214083",
+      "39258531",
+      "39307154",
+      "39326051",
+      "39396960",
+      "39422935",
+      "39541551",
+      "39633467",
+      "39727053",
+      "39895502",
+      "39920656",
+      "39945652",
+      "39953590",
+      "40024946",
+      "40065086",
+      "40104015",
+      "40117099",
+      "40177745",
+      "40198878",
+      "40226732",
+      "40239747",
+      "40241385",
+      "40266025",
+      "40313965",
+      "40371642",
+      "40541207",
+      "40577645",
+      "40605372",
+      "40628839",
+      "40685691",
+      "40802943",
+      "40845203",
+      "40894163",
+      "40944848",
+      "40946347",
+      "40991921",
+      "41127917",
+      "41131698",
+      "41192975",
+      "41193116",
+      "41216699",
+      "41366694",
+      "41382293",
+      "41408264",
+      "41459091",
+      "41494769",
+      "41583626",
+      "41750455",
+      "41830075",
+      "41831608",
+      "41855454",
+      "41890273",
+      "41903707",
+      "42020133",
+      "42312207",
+      "42334667",
+      "42385757",
+      "42402625",
+      "42413222",
+      "42504935",
+      "42644244",
+      "42693262",
+      "42775993",
+      "42848972"
+    ],
+    "removed": [],
+    "unchanged": 0
+  }
+}

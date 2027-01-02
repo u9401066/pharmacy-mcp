@@ -5523,3 +5523,22 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --gap-plan "$d/u3
 [差異](architecture/audits/ddi-20270102-u33b.json)由 1,461 對、1,402 篇至 1,462 對、1,407 篇。[追查](architecture/audits/ddi-20270102-actions-u33b.json)未解訊號 96 → 99 對，另有 9 項終點。[讀取差異](architecture/atc3/reading-changes-u33b.json)新增三個方向，不能以同篇出現的比較組視為共同暴露。累積 3,890 次搜尋、68,517 筆、41,707 個 PMID，保留 228 項版本衝突。[出版狀態](architecture/atc3/u33b-status.json)涵蓋全部圖譜研究，仍有 15481 題名警示。
 
 [固定席次](architecture/atc3/progress-114-u33b.json)由 u31b 至本批皆為 320/459（69.72%），343 席至少一個夥伴，204 席另有成分欄位符合。尚缺 94 席達標。[139 席清單](architecture/atc3/triage-114-u33b.json)有 12 席缺一、11 席缺二、116 席缺三。以 u32 原始登錄及收件啟用 PHARMACY_ATC3_CAPTURE_DIR，暫存選測會核對登錄 ID、組別與每個終點。缺證不代表安全。
+
+## u34
+
+從[31 席、32 個檢索詞](architecture/atc3/u34-selection.json)直接找 ClinicalTrials.gov 介入及 RESULT、DERIVED 引用，不依賴已入圖的論文。noscapine 查兩個詞。搜尋名稱不作學名或鹽型映射。[逐頁查核](architecture/atc3/u34-scan.json)保留 503 筆回傳，251 筆只命中擴展詞，1 筆無對應 PMID，另 251 筆具明列名稱及論文識別碼，涉及 25 席。806 筆詞、試驗及論文連結合併成 715 個 PMID。這些數字未去除跨詞重複試驗，亦未確認同時給藥。缺少命中不證明沒有交互作用。
+
+```sh
+d=docs/architecture/atc3
+p=.venv/bin/python
+$p scripts/atc3_intervention_scan.py "$d/triage-114-u33b.json" "$d/u34-selection.json"
+$p scripts/atc3_intervention_scan.py "$d/triage-114-u33b.json" "$d/u34-selection.json" --cache .cache/atc3 --previous "$d/u34-scan.json"
+```
+
+第一行查詢指令離線產生每個 request 及 path。第二行需本機原收件，各頁另有同名 .log 記錄 term、request、observed（含時區）和 sha256。若要更新，換 tag 另存頁面與日誌。若有下一頁或筆數不符，停止判讀。保留不同登錄及引用類型，同一 PMID 變更連結會重新排入。用原頁重播 715 個連結集合不變。新增條件或移除檢索詞也會改變差異，不能解讀為撤稿。
+
+[PubMed Search MCP 收件](architecture/atc3/u34-receipts.json)22 篇有[預檢](architecture/atc3/u34-preflight.json)，[七組登錄核對](architecture/atc3/u34-review.json)另存版本、分母及下步。
+
+- [NCT02308124](https://clinicaltrials.gov/study/NCT02308124)隨機分派 87 人，三個月血壓結果 65 人。[NCT02173288](https://clinicaltrials.gov/study/NCT02173288)組別說明各 15 人，實收 50 人。兩試驗均待確認 midodrine 鹽型。
+- [NCT00322465](https://clinicaltrials.gov/study/NCT00322465)的 azithromycin 組登錄治癒率 39%，上下限 49.3、72.0。[21288838](https://pubmed.ncbi.nlm.nih.gov/21288838/)摘要合併有無 tinidazole 的組別，不能據此修改單組數值。
+- 29980535 研究 mirabegron，24745306 按年齡分組，32271144 比較兩種合用製劑，40946347 同時有兩個背景藥。均不能由登錄清單拆成可計分的藥對。320/459 不變。

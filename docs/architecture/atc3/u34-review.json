@@ -1,0 +1,199 @@
+{
+  "scope": "intervention_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "scan_sha256": "1cf663f66b2cfe645f91fe243e7cd1d45964f4b3b29928762bd33342fb806d80",
+  "receipts_sha256": "5997ef435c10ee72df8027e22029f90e61f3898c02cfe396cb110eaf249aa8a4",
+  "reviews": {
+    "NCT02308124": {
+      "pmid": "28794253",
+      "registration": "NCT02308124",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02308124",
+      "observed": "2027-01-02T04:26:52.421983+00:00",
+      "sha256": "0dd52c450d287777fa7498b8253f59002a05be340e00027a2d6c650aa13b10a5",
+      "last_update": {
+        "date": "2021-10-19",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 87,
+        "type": "ACTUAL"
+      },
+      "reason": "神經性姿勢低血壓三臂。87 人隨機分派，登錄三個月血壓終點僅 65 人。分別為 midodrine 23、pyridostigmine 21、合用 21 人。",
+      "next_step": "追逐組失訪、完整療效比較和 midodrine 鹽型，不能稱等效。",
+      "outcomes": [
+        {
+          "selection": {
+            "measure": "Change in Orthostatic BP Drop",
+            "time": "Changes in SBP drop",
+            "unit": "mmHg"
+          },
+          "groups": {
+            "OG000": {
+              "arm": "Midodrine Only",
+              "denominator": 23,
+              "mean": "11.1",
+              "sd": "16.9"
+            },
+            "OG001": {
+              "arm": "Pyridostigmine Only",
+              "denominator": 21,
+              "mean": "13.6",
+              "sd": "20.1"
+            },
+            "OG002": {
+              "arm": "Midodrine + Pyridostigmine",
+              "denominator": 21,
+              "mean": "8.9",
+              "sd": "9.9"
+            }
+          }
+        },
+        {
+          "selection": {
+            "measure": "Change in Orthostatic BP Drop",
+            "time": "Changes in DBP drop",
+            "unit": "mmHg"
+          },
+          "groups": {
+            "OG000": {
+              "arm": "Midodrine Only",
+              "denominator": 23,
+              "mean": "7.5",
+              "sd": "15.3"
+            },
+            "OG001": {
+              "arm": "Pyridostigmine Only",
+              "denominator": 21,
+              "mean": "11.1",
+              "sd": "17.7"
+            },
+            "OG002": {
+              "arm": "Midodrine + Pyridostigmine",
+              "denominator": 21,
+              "mean": "7.4",
+              "sd": "14.2"
+            }
+          }
+        }
+      ]
+    },
+    "NCT02173288": {
+      "pmid": "27614145",
+      "registration": "NCT02173288",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02173288",
+      "observed": "2027-01-02T04:26:52.930645+00:00",
+      "sha256": "07d8842ea14a1fa56344017ae4e39d24745e8115cbad769f0b2a43d822bc8893",
+      "last_update": {
+        "date": "2017-09-19",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 50,
+        "type": "ACTUAL"
+      },
+      "reason": "肝硬化腹水四臂，各臂文字寫 15 人。登錄實收及摘要共 50 人。實際分析分開。",
+      "next_step": "追原表及各臂失訪、midodrine 劑型與鹽型，勿把計畫當實收。"
+    },
+    "NCT00322465": {
+      "pmid": "21288838",
+      "registration": "NCT00322465",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00322465",
+      "observed": "2027-01-02T04:26:53.426283+00:00",
+      "sha256": "ee2f221a5424e0936ad51530c522b50b6961d0d152de118a9de1441e7dc97c6d",
+      "last_update": {
+        "date": "2026-08-27",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 305,
+        "type": "ACTUAL"
+      },
+      "reason": "摘要合併有無 tinidazole 的組別。登錄 azithromycin 臂治癒率 39 不在 49.3–72.0 內，未指明區間種類，未取得 JATS 正文。",
+      "next_step": "追論文原表和登錄歷次修訂。不用失敗率倒推，不將兩種主要治療視為合用。",
+      "hold": {
+        "title": "Percentage of Participants Achieving Clinical Cure of Non-gonococcal Urethritis (NGU) With Doxycycline Versus Doxycycline With Tinidazole; and Azithromycin Versus Azithromycin With Tinidazole",
+        "unit": "Percentage of participants",
+        "group": "Azithromycin",
+        "denominator": {
+          "groupId": "OG002",
+          "value": "77"
+        },
+        "estimate": {
+          "groupId": "OG002",
+          "value": "39",
+          "lowerLimit": "49.3",
+          "upperLimit": "72.0"
+        }
+      }
+    },
+    "NCT01950520": {
+      "pmid": "29980535",
+      "registration": "NCT01950520",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01950520",
+      "observed": "2027-01-02T04:26:53.638811+00:00",
+      "sha256": "875588d45633d8fb2c2c7908896c445693ff7f6513957bd13e74a51d3215b125",
+      "last_update": {
+        "date": "2024-10-16",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 47,
+        "type": "ACTUAL"
+      },
+      "reason": "登錄納入 dantrolene，摘要分析 12 名健康男性接受 mirabegron 與安慰劑，無 dantrolene 藥對。",
+      "next_step": "另查第一隊列報告和實際合用時序。"
+    },
+    "NCT01785446": {
+      "pmid": "24745306",
+      "registration": "NCT01785446",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01785446",
+      "observed": "2027-01-02T04:26:54.103737+00:00",
+      "sha256": "3cafde83cba977bbeefbd21079a30f00c8d49e339ebf61b10fbf309201272f61",
+      "last_update": {
+        "date": "2013-02-07",
+        "type": "ESTIMATED"
+      },
+      "enrollment": {
+        "count": 150,
+        "type": "ESTIMATED"
+      },
+      "reason": "登錄有 dexmedetomidine 比較，論文依年齡分三組，無此合藥對照。",
+      "next_step": "追 D 與 P2 分組報告，不以年齡分組推論交互作用。"
+    },
+    "NCT03371849": {
+      "pmid": "32271144",
+      "registration": "NCT03371849",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT03371849",
+      "observed": "2027-01-02T04:26:54.297954+00:00",
+      "sha256": "51d9b7d2159a7f80fcb591f6e24ce583f7dd19589886fd985aa841999972105f",
+      "last_update": {
+        "date": "2017-12-13",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 24,
+        "type": "ACTUAL"
+      },
+      "reason": "兩期皆有 montelukast 和 levocetirizine，比較固定複方和分開給藥。",
+      "next_step": "須有單用參照及鹽型核實，劑型比較不能補成新夥伴。"
+    },
+    "NCT05638880": {
+      "pmid": "40946347",
+      "registration": "NCT05638880",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05638880",
+      "observed": "2027-01-02T04:26:53.224865+00:00",
+      "sha256": "1ce2130e0e23d2b6fb69897440d5c8cc05ce2fad4fdafbdd2225b8e3eb8f8361",
+      "last_update": {
+        "date": "2026-03-31",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 60,
+        "type": "ACTUAL"
+      },
+      "reason": "60 名糖尿病腎病患者，共同背景為 valsartan 及 empagliflozin，隨機加用 levocetirizine 三個月。",
+      "next_step": "追可分辨各背景藥作用的設計及鹽型，不拆成兩項直接交互作用。"
+    }
+  }
+}
