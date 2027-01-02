@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u31b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u33b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1461 and result["counts"] == {"endpoint": 9, "signal": 96}
+    assert result["pairs"] == 1462 and result["counts"] == {"endpoint": 9, "signal": 99}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 96,
+        "search_history": 99,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4288,9 +4288,13 @@ async def test_unverified_trial_formulations_and_conflicting_doses():
     assert response.status == "partial" and data["uncertainty"] == "unresolved"
     assert any("十倍" in w for w in response.warnings)
     (claim,) = data["claims"]
-    (signal,) = claim["signals"]
-    assert signal["kind"] == "source_discrepancy" and signal["status"] == "unresolved"
-    assert claim["studies"][0]["measurements"]["onset_median_seconds"] == 101.5
+    assert len(claim["signals"]) == 2
+    assert all(
+        signal["kind"] == "source_discrepancy" and signal["status"] == "unresolved"
+        for signal in claim["signals"]
+    )
+    older = next(s for s in claim["studies"] if s["pmid"] == "22778886")
+    assert older["measurements"]["onset_median_seconds"] == 101.5
     assert (
         "22778886"
         not in lookup("cisatracurium besylate", partner="magnesium sulfate")["research"]
@@ -4331,7 +4335,9 @@ def test_isobole_is_joint_and_distinct_from_sequential_maintenance():
         )
         assert first["measurements"]["trial_n"] == 180
         if partner == "rocuronium":
-            (other,) = rest
+            other, combined = rest
+            assert combined["pmid"] == "29517695" and "isobole" not in combined
+            assert combined["relation"] == "different_regimen"
             assert "isobole" not in other and other["relation"] == "different_regimen"
             assert other["measurements"]["total_n"] == 60
         else:
@@ -7127,7 +7133,7 @@ async def test_neighbor_trials_keep_measurement_direction_and_secondary_populati
             assert study["measurements"][metric] == value
             assert study["study_condition"]["index_drug"] == b
             if pid == "37801707":
-                assert set(papers) == {"28355112", "37801707"}
+                assert set(papers) == {"23295789", "28355112", "37801707"}
                 assert study["relation"] == "different_endpoint"
                 assert "28355112" in study["study_condition"]["limits"]
     for left, right in [
@@ -7245,7 +7251,7 @@ async def test_u26_bone_formation_is_not_a_resolution_of_ctx_or_hip_uncertainty(
         assert page["uncertainty"] == "unresolved" and result.status == "partial"
         assert all(any(k in w for w in result.warnings) for k in ("骨內膜", "全髖"))
         studies = {s["pmid"]: s for claim in page["claims"] for s in claim["studies"]}
-        assert set(studies) == expected
+        assert set(studies) == expected | {"26144908", "26964731"}
         signals = [s for claim in page["claims"] for s in claim["signals"]]
         assert any("41128757" in s["contexts"] for s in signals)
         assert any("28690911" in s["contexts"] for s in signals)
@@ -7518,3 +7524,54 @@ def test_u30_priority_studies_and_discrepancies_stay_separate():
         "dinoprostone": ["11810086", "17506788", "19384121"],
         "methylergonovine maleate": ["1033698", "26449959"],
     }
+
+
+@pytest.mark.asyncio
+async def test_u33_registry_disagreements_reach_agent_without_salt_transfer():
+    h = PharmacyHarness()
+    for left, right, pid, key, value, warning in [
+        ("cisatracurium", "lidocaine", "33773580", "active_min", 104, "三組 48 人"),
+        (
+            "magnesium sulfate",
+            "cisatracurium",
+            "33773580",
+            "active_min",
+            119,
+            "四組 64 人",
+        ),
+        ("rocuronium", "cisatracurium", "29517695", "onset_s_s", 230.7, "230.1"),
+        (
+            "epoetin alfa",
+            "lenalidomide",
+            "33439748",
+            "duration_combination_months",
+            23.8,
+            "E1912",
+        ),
+        ("teriparatide", "denosumab", "26144908", "modified_itt", 77, "20 μg"),
+        (
+            "denosumab",
+            "teriparatide",
+            "26964731",
+            "tibial_thickness_change_pct",
+            8.1,
+            "骨微結構",
+        ),
+        ("rituximab", "chlorambucil", "23295789", "efs_combined_pct", 68, "早期兩臂"),
+    ]:
+        reply = await h.query(left, intent="interaction", context={"partner": right})
+        page = reply.data["provider_results"]["ddi-evidence"]
+        assert any(warning in w for w in reply.warnings)
+        studies = [
+            s for claim in page["claims"] for s in claim["studies"] if s["pmid"] == pid
+        ]
+        assert any(s["measurements"].get(key) == value for s in studies)
+        if pid not in {"26964731", "23295789"}:
+            assert reply.status == "partial" and page["uncertainty"] == "unresolved"
+            assert any(
+                pid in sig["contexts"] for c in page["claims"] for sig in c["signals"]
+            )
+    for partner in ("lidocaine", "magnesium sulfate", "rocuronium"):
+        assert not {"33773580", "29517695"}.intersection(
+            lookup("cisatracurium besylate", partner=partner)["research"]
+        )

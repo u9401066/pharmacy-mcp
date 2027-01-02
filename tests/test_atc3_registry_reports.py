@@ -592,6 +592,22 @@ def test_posted_participant_counts_must_match_arm_ids_and_outcome_unit():
     with pytest.raises(ValueError, match="Incomplete"):
         fn(trial, request)
 
+    result.update(
+        type="SECONDARY",
+        paramType="MEDIAN",
+        dispersionType="95% Confidence Interval",
+        unitOfMeasure="months",
+    )
+    request["unit"] = "months"
+    rows[0] = {"groupId": "G", "value": "13", "lowerLimit": "2.1", "upperLimit": "NA"}
+    with pytest.raises(ValueError, match="interval"):
+        fn(trial, request, interval="duration")
+    rows[0]["comment"] = "Not estimable"
+    assert fn(trial, request, interval="duration")["G"]["upperLimit"] == "NA"
+    rows[0]["upperLimit"] = "3"
+    with pytest.raises(ValueError, match="interval"):
+        fn(trial, request, interval="duration")
+
 
 def test_t31_replays_distinct_randomized_dosed_and_posted_denominators():
     frozen = read(D / "t31-timing.json")
@@ -763,3 +779,50 @@ def test_u13_report_preserves_endpoint_and_timing_differences():
             )
             == report
         )
+
+
+def test_u33_posted_outcomes_keep_participant_sets_and_unavailable_limit():
+    frozen = read(D / "u33-outcomes.json")
+    src = D / "u32-references.json"
+    assert not frozen["credit"] and not frozen["clinical_transfer"]
+    assert M["sha"](src) == frozen["references_sha256"]
+    records = frozen["trials"]
+    response, duration = records["NCT00843882"]["outcomes"]
+    assert "ECOG-E2905" in records["NCT00843882"]["secondary_ids"]
+    assert "ECOG-E1912" in records["NCT02048813"]["secondary_ids"]
+    assert [r["denominator"] for r in response["groups"].values()] == [96, 99]
+    assert [r["denominator"] for r in duration["groups"].values()] == [11, 28]
+    assert duration["groups"]["OG001"]["upperLimit"] == "NA"
+    onset, recovery = records["NCT02495038"]["outcomes"]
+    assert onset["groups"]["OG001"]["mean"] == "230.1"
+    assert recovery["groups"]["OG000"]["sd"] == "8.4"
+    assert "20 mcg" in records["NCT00926380"]["protocol_description"]
+    assert records["NCT02483611"]["outcomes"][0]["groups"]["OG002"]["denominator"] == 15
+    for nct, entry in records.items():
+        assert entry["sha256"] == read(src)["reviews"][nct]["sha256"]
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            path, log, url = M["registry_capture"](
+                Path(folder), "u32", nct, entry["sha256"]
+            )
+            assert entry["observed"] == log["observed"] and entry["url"] == url
+            trial = read(path)
+            protocol = trial["protocolSection"]
+            assert protocol["identificationModule"]["nctId"] == nct
+            if "secondary_ids" in entry:
+                assert entry["secondary_ids"] == [
+                    r["id"]
+                    for r in protocol["identificationModule"]["secondaryIdInfos"]
+                ]
+            if "protocol_description" in entry:
+                assert [entry["protocol_description"]] == [
+                    r["description"]
+                    for r in protocol["armsInterventionsModule"]["interventions"]
+                    if r["name"] == "teriparatide"
+                ]
+            for item in entry["outcomes"]:
+                assert (
+                    M["outcome_slice"](
+                        trial, item["selection"], interval=item["interval"]
+                    )
+                    == item["groups"]
+                )

@@ -134,7 +134,7 @@ def registration_source(root, trial, pid, nct, body_ids, reviewed):
     return {"registry_check": linked}
 
 
-def outcome_slice(trial, selection):
+def outcome_slice(trial, selection, *, interval=None):
     """Read a named result and keep its analysis denominators apart from flow."""
 
     def unique(rows, title):
@@ -159,11 +159,15 @@ def outcome_slice(trial, selection):
         selection["measure"],
     )
     point = unique(row["classes"], selection["time"])
+    definitions = {
+        None: ("PRIMARY", "MEAN", "Standard Deviation"),
+        "response": ("PRIMARY", "NUMBER", "90% Confidence Interval"),
+        "duration": ("SECONDARY", "MEDIAN", "95% Confidence Interval"),
+    }
     if (
-        row["type"] != "PRIMARY"
+        (row["type"], row["paramType"], row["dispersionType"])
+        != definitions.get(interval)
         or row["reportingStatus"] != "POSTED"
-        or row["paramType"] != "MEAN"
-        or row["dispersionType"] != "Standard Deviation"
         or row["unitOfMeasure"] != selection["unit"]
         or not selection["unit"].strip()
         or len(point["categories"]) != 1
@@ -179,6 +183,44 @@ def outcome_slice(trial, selection):
     result = {}
     for group, item in groups.items():
         n = counts[group]["value"]
+        if interval:
+            values = data[group]
+            fields = ("value", "lowerLimit", "upperLimit")
+            numeric = r"[0-9]+(?:[.][0-9]+)?"
+            missing = values.get("upperLimit") == "NA"
+            if (
+                not re.fullmatch(r"[1-9][0-9]*", n)
+                or (
+                    missing
+                    and (
+                        interval != "duration" or not values.get("comment", "").strip()
+                    )
+                )
+                or any(
+                    not re.fullmatch(numeric, values.get(k, ""))
+                    for k in (fields[:2] if missing else fields)
+                )
+                or float(values["lowerLimit"]) > float(values["value"])
+                or (
+                    not missing and float(values["value"]) > float(values["upperLimit"])
+                )
+                or (
+                    interval == "response"
+                    and (
+                        selection["unit"] != "proportion of participants"
+                        or float(values["upperLimit"]) > 1
+                    )
+                )
+            ):
+                raise ValueError("Unverified interval")
+            result[group] = {
+                "arm": item["title"],
+                "denominator": int(n),
+                "parameter": row["paramType"],
+                "interval": row["dispersionType"],
+                **{k: values[k] for k in fields},
+            }
+            continue
         if not re.fullmatch(r"[1-9][0-9]*", n) or not all(
             re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", data[group].get(field, ""))
             for field in ("value", "spread")

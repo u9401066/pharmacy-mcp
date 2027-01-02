@@ -1,0 +1,92 @@
+{
+  "patch_sha256": "3a52a06077f7c96ad86aa627568fad7def59197094008fe70f1fd8508ff908e6",
+  "snapshot": "dfbd94fc4b7e75f6fa9b266c4900370a1b208cecd03b603e085bba0dc1ca758e",
+  "records": {
+    "D04A-2": {
+      "name": "LIDOCAINE",
+      "code": "AC49320382",
+      "ingredient": "LIDOCAINE 700 MG",
+      "form": "貼片劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第049320號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_023d96ae-12b1-4708-aca9-4e0f1e5be25c?c=2",
+          "sha256": "354f6f3a559d2cc388e19a8f7a4a6a1c108f5e0e99ea327ecb3db6a48a7248a0",
+          "observed": "2026-12-31T15:51:17.945114+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_023d96ae-12b1-4708-aca9-4e0f1e5be25c?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b5c59cbe-dc1e-4848-bb62-d24abf6791a5?c=2",
+          "sha256": "ab2b3cc526d86fa0e900c217c72217b610edaae5ffdb1a01cf8e56a025cb322e",
+          "observed": "2026-12-31T15:51:21.235910+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b5c59cbe-dc1e-4848-bb62-d24abf6791a5?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "H05A-1": {
+      "name": "TERIPARATIDE",
+      "code": "KC00787216",
+      "ingredient": "TERIPARATIDE 250 MCG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000787號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000787號",
+          "sha256": "a18160e703c85ed0ee06ba12862517086c925452b918c4c2b20fe41fb166daed",
+          "observed": "2026-12-31T18:29:05.675761+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000787%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin"
+            ],
+            "11": [
+              "digoxin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "95c9fd7e5a0601334a9349430911718180ac77e47f8e84c32148b539618602c2",
+            "3": "ed0b15482f1a7aa35d296cf6642dbc452322bf6e0dc8322d0ec7858b279459d8",
+            "7": "3786248019ff2821e8f4d6410be2707aadfdd9b995eedfa8f5e99111e0346e05",
+            "11": "b15cc1c486421d2036b5b89ec66a329bdb7b15e85da529570f1c9af6144ccad7"
+          },
+          "hits": [
+            "digoxin"
+          ]
+        }
+      ]
+    },
+    "N01B-1": {
+      "name": "LIDOCAINE",
+      "code": "A038279238",
+      "ingredient": "LIDOCAINE 20 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥製字第038279號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc6069fc-3312-4310-88bc-d572e46a32ca?c=2",
+          "sha256": "965cbf84096dae2e14e35ae2ed055cd2e9da90d5bc144ced161df8234c5bee43",
+          "observed": "2026-12-31T15:51:37.679974+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc6069fc-3312-4310-88bc-d572e46a32ca?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    }
+  }
+}

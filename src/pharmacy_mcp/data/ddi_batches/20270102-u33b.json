@@ -1,0 +1,492 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u33b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u32-epo-r": {
+      "query": "33439748[pmid] OR 10.1200/JCO.20.01691[aid] OR E2905[tiab] OR (lenalidomide[ti] AND epoetin[ti] AND (erratum[ti] OR correction[ti]))",
+      "observed": "2027-01-02",
+      "limit": 80,
+      "pmids": [
+        "33439748"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "u32-linked": {
+      "query": "23295789[pmid] OR 24420643[pmid] OR 26144908[pmid] OR 26964731[pmid] OR 29517695[pmid] OR 31365801[pmid] OR 33773580[pmid] OR 34865212[pmid] OR 35427411[pmid] OR 37801678[pmid]",
+      "observed": "2027-01-02",
+      "limit": 10,
+      "pmids": [
+        "26144908",
+        "31365801",
+        "35427411",
+        "26964731",
+        "24420643",
+        "23295789",
+        "34865212",
+        "29517695",
+        "37801678",
+        "33773580"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "33439748": {
+      "pmid": "33439748",
+      "title": "Lenalidomide-Epoetin Alfa Versus Lenalidomide Monotherapy in Myelodysplastic Syndromes Refractory to Recombinant Erythropoietin.",
+      "year": "2021",
+      "doi": "10.1200/JCO.20.01691",
+      "abstract_sha256": "9236ebc237574a19c507b62d05a1e10fbe482e434fab3a3f427ea37b8074746c",
+      "pmcid": "PMC8274743"
+    },
+    "33773580": {
+      "pmid": "33773580",
+      "title": "Lidocaine combined with magnesium sulfate preserved hemodynamic stability during general anesthesia without prolonging neuromuscular blockade: a randomized, double-blind, controlled trial.",
+      "year": "2021",
+      "doi": "10.1186/s12871-021-01311-y",
+      "abstract_sha256": "4f282c186c00a442ba8ce1cffe7f531992d75f9945b0335e01b798dfbe814e8c",
+      "pmcid": "PMC8004390",
+      "xml_sha256": "21fe7b4f8fd90995e74ac4cc908bd1c769888e9f4d0198f7387041f18b69b399"
+    },
+    "29517695": {
+      "pmid": "29517695",
+      "title": "Optimal dose of combined rocuronium and cisatracurium during minor surgery: A randomized trial.",
+      "year": "2018",
+      "doi": "10.1097/MD.0000000000009779",
+      "abstract_sha256": "0b578b8e94683a4044bb509f7f583d4832d332a09525862712b16e700f8f3e59",
+      "pmcid": "PMC5882426"
+    },
+    "23295789": {
+      "pmid": "23295789",
+      "title": "Addition of rituximab to chlorambucil produces superior event-free survival in the treatment of patients with extranodal marginal-zone B-cell lymphoma: 5-year analysis of the IELSG-19 Randomized Study.",
+      "year": "2013",
+      "doi": "10.1200/JCO.2011.40.6272",
+      "abstract_sha256": "28592e145ad8a893a504d12765e2a7421cc47cbeb3e49780e69defd4ce09ef2e"
+    },
+    "26964731": {
+      "pmid": "26964731",
+      "title": "Effects of Two Years of Teriparatide, Denosumab, or Both on Bone Microarchitecture and Strength (DATA-HRpQCT study).",
+      "year": "2016",
+      "doi": "10.1210/jc.2016-1160",
+      "abstract_sha256": "621b09576423cb8ad595077e2084a28da624981a1b43a41d36dfdfcb56bd3d80",
+      "pmcid": "PMC4870854"
+    },
+    "26144908": {
+      "pmid": "26144908",
+      "title": "Denosumab and teriparatide transitions in postmenopausal osteoporosis (the DATA-Switch study): extension of a randomised controlled trial.",
+      "year": "2015",
+      "doi": "10.1016/S0140-6736(15)61120-5",
+      "abstract_sha256": "178d2bc50cc0ca4957649c7e35cf34ba40bad81d9b257a9aa9983eee8b3c2024",
+      "pmcid": "PMC4620731",
+      "xml_sha256": "017dc877b86a5d1446a4975e5558268721e76447ceb163889b42d4e938c663c1"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "試驗編號與研究代碼、介入及疾病無法同時對應。",
+        "next_step": "追期刊勘誤、完整試驗報告與 E2905 計畫，查反應者及交叉分母，勿將不同試驗的病人合併。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "33439748": "摘要列 E2905 與 NCT02048813，後者為 E1912。NCT00843882 列 ECOG-E2905 且反應率與分母相符，兩登錄均引用本文。"
+        },
+        "variables": [
+          "研究代碼",
+          "登錄編號",
+          "反應持續時間分母"
+        ],
+        "uncertainty": "試驗編號與研究代碼、介入及疾病無法同時對應。"
+      },
+      "pair": [
+        "epoetin alfa",
+        "lenalidomide"
+      ],
+      "searches": [
+        "u32-epo-r"
+      ],
+      "findings": [
+        {
+          "pmid": "33439748",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "major erythroid response duration after addition of epoetin alfa with discrepant trial identifiers",
+          "direction": "reported",
+          "observation": "摘要報告主要紅血球反應持續時間中位數合用 23.8 個月、單用 13 個月。單用未反應者另有 38 人交叉加藥，10 人出現主要反應（26.3%）。",
+          "pathways": [],
+          "measurements": {
+            "evaluable": 195.0,
+            "combined_n": 99.0,
+            "alone_n": 96.0,
+            "completed_16_weeks": 136.0,
+            "duration_combination_months": 23.8,
+            "duration_alone_months": 13.0,
+            "crossover_n": 38.0,
+            "crossover_mer_n": 10.0,
+            "crossover_mer_pct": 26.3
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "登錄與論文的組別及排除原因不一致，不能確定為相同分析集。",
+        "next_step": "追方案修訂、圖一、實際分派與逐組分析分母。分開登錄平均數和論文中位數。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "33773580": "NCT02483611 登錄三組 48 人，正文四組 64 人。登錄對照一人需逆轉，正文稱手術時間過短。"
+        },
+        "variables": [
+          "介入組數",
+          "控制組排除原因",
+          "恢復時間統計量"
+        ],
+        "uncertainty": "登錄與論文的組別及排除原因不一致，不能確定為相同分析集。"
+      },
+      "pair": [
+        "lidocaine",
+        "cisatracurium"
+      ],
+      "searches": [
+        "u32-linked"
+      ],
+      "findings": [
+        {
+          "pmid": "33773580",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "time to spontaneous 90 percent train of four recovery in a four arm anesthesia trial",
+          "direction": "reported",
+          "observation": "表二完全恢復時間中位數（四分位距）為等張溶液對照 89（76–99）分鐘，lidocaine 組 104（93–107）分鐘，鎂鹽與 lidocaine 同給組 123（111–140）分鐘。四組整體 P<0.0001。作者報告鎂鹽延長恢復，未見 lidocaine 單用或加用影響阻斷。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 64.0,
+            "nominal_arm_n": 16.0,
+            "control_excluded": 1.0,
+            "control_min": 89.0,
+            "control_q1": 76.0,
+            "control_q3": 99.0,
+            "active_min": 104.0,
+            "active_q1": 93.0,
+            "active_q3": 107.0,
+            "both_min": 123.0,
+            "both_q1": 111.0,
+            "both_q3": 140.0,
+            "omnibus_p_below": 0.0001
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "登錄與論文的組別及排除原因不一致，不能確定為相同分析集。",
+        "next_step": "追方案修訂、圖一、實際分派與逐組分析分母。分開登錄平均數和論文中位數。另查 22778886 的給藥劑量、勘誤和表一。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "33773580": "NCT02483611 登錄三組 48 人，正文四組 64 人。登錄對照一人需逆轉，正文稱手術時間過短。"
+        },
+        "variables": [
+          "介入組數",
+          "控制組排除原因",
+          "恢復時間統計量"
+        ],
+        "uncertainty": "登錄與論文的組別及排除原因不一致，不能確定為相同分析集。"
+      },
+      "pair": [
+        "magnesium sulfate",
+        "cisatracurium"
+      ],
+      "searches": [
+        "u32-linked"
+      ],
+      "findings": [
+        {
+          "pmid": "33773580",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "time to spontaneous 90 percent train of four recovery in a four arm anesthesia trial",
+          "direction": "reported",
+          "observation": "表二完全恢復時間中位數（四分位距）為等張溶液對照 89（76–99）分鐘，magnesium sulfate 組 119（110–129）分鐘，鎂鹽與 lidocaine 同給組 123（111–140）分鐘。四組整體 P<0.0001。作者報告鎂鹽延長恢復，未見 lidocaine 單用或加用影響阻斷。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 64.0,
+            "nominal_arm_n": 16.0,
+            "control_excluded": 1.0,
+            "control_min": 89.0,
+            "control_q1": 76.0,
+            "control_q3": 99.0,
+            "active_min": 119.0,
+            "active_q1": 110.0,
+            "active_q3": 129.0,
+            "both_min": 123.0,
+            "both_q1": 111.0,
+            "both_q3": 140.0,
+            "omnibus_p_below": 0.0001
+          },
+          "locator": "Table 2"
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "報告值不同，不自行正規化或以另一來源替代。",
+        "next_step": "核對原表三、登錄歷次版本、未四捨五入估計與分母。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "29517695": "摘要 S 組 230.7 秒，登錄 230.1 秒。I 組持續時間 SD 分別為 8.47 和 8.4 分鐘。"
+        },
+        "variables": [
+          "S 組起效時間",
+          "I 組持續時間離散程度"
+        ],
+        "uncertainty": "報告值不同，不自行正規化或以另一來源替代。"
+      },
+      "pair": [
+        "rocuronium",
+        "cisatracurium"
+      ],
+      "searches": [
+        "u32-linked"
+      ],
+      "findings": [
+        {
+          "pmid": "29517695",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "onset and duration at 25 percent recovery across three combined regimens",
+          "direction": "reported",
+          "observation": "摘要列 I、S、L 組起效時間平均值 ± SD 依序為 212.8±56.0、230.7±60.6、399.3±147.8 秒。恢復至 25% 的時間依序為 51.3±8.47、47.9±10.7、39.4±6.8 分鐘。L 較另兩組起效晚、持續較短。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 27.0,
+            "onset_i_s": 212.8,
+            "onset_s_s": 230.7,
+            "onset_l_s": 399.3,
+            "duration_i_min": 51.3,
+            "duration_i_sd": 8.47,
+            "duration_s_min": 47.9,
+            "duration_l_min": 39.4
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "rituximab",
+        "chlorambucil"
+      ],
+      "searches": [
+        "u32-linked"
+      ],
+      "findings": [
+        {
+          "pmid": "23295789",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "five year event free survival in the first two IELSG 19 arms",
+          "direction": "reported",
+          "observation": "合用與單用的五年無事件存活率 68% 對 50%（P=0.002），完全緩解 78% 對 65%（P=0.025）。無進展存活比較 P=0.057，五年總存活均 89%。",
+          "pathways": [],
+          "measurements": {
+            "alone_n": 113.0,
+            "combined_n": 114.0,
+            "median_followup_months": 62.0,
+            "efs_combined_pct": 68.0,
+            "efs_alone_pct": 50.0,
+            "efs_p": 0.002,
+            "cr_combined_pct": 78.0,
+            "cr_alone_pct": 65.0,
+            "cr_p": 0.025,
+            "pfs_p": 0.057,
+            "os_combined_pct": 89.0,
+            "os_alone_pct": 89.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "同一藥量的單位跨來源不符，不選定劑量。既有骨內膜區間、CTX 時點及分派疑義仍未解。",
+        "next_step": "回查 26144908 原刊及勘誤，另追 41128757 組內檢定、42823542 全髖比較、28690911 排除時點和分期 CTX。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "26144908": "PubMed 摘要為 20 mg，PMC4620731 的 Methods 中 Randomization and Masking 及 NCT00926380 均為 20 μg。"
+        },
+        "variables": [
+          "teriparatide 單位",
+          "換藥順序",
+          "追蹤人數"
+        ],
+        "uncertainty": "同一藥量的單位跨來源不符，不選定劑量。既有骨內膜區間、CTX 時點及分派疑義仍未解。"
+      },
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "searches": [
+        "u32-linked"
+      ],
+      "findings": [
+        {
+          "pmid": "26964731",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "distal tibial cortical thickness after two years in DATA",
+          "direction": "reported",
+          "observation": "合用後脛骨皮質厚度增加 8.1% ± 4.3%，高於兩單方組（P<0.001）。脛骨小樑體積骨密度各組增加相近，橈骨小樑體積骨密度則合用增加較多。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 94.0,
+            "months": 24.0,
+            "tibial_thickness_change_pct": 8.1,
+            "tibial_thickness_spread": 4.3,
+            "tibial_p_below": 0.001
+          }
+        },
+        {
+          "pmid": "26144908",
+          "design": "randomized_trial",
+          "relation": "different_regimen",
+          "endpoint": "lumbar spine bone mineral density after switching treatment at month 24 in DATA Switch",
+          "direction": "reported",
+          "observation": "第 48 個月腰椎骨密度相對原基線平均改變 ± SD 依序為 +18.3±8.5%、+14.0±6.7%、+16.0±4.1%，組間差異未達顯著。denosumab 轉 teriparatide 組前六個月先降再升。",
+          "pathways": [],
+          "measurements": {
+            "initial": 94.0,
+            "eligible": 83.0,
+            "modified_itt": 77.0,
+            "all_visits": 69.0,
+            "months": 48.0,
+            "td_pct": 18.3,
+            "td_sd": 8.5,
+            "dt_pct": 14.0,
+            "dt_sd": 6.7,
+            "both_d_pct": 16.0,
+            "both_d_sd": 4.1
+          },
+          "locator": "Results / p[1-4]"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "epoetin alfa",
+        "lenalidomide"
+      ],
+      "pmid": "33439748",
+      "endpoint": "major erythroid response duration after addition of epoetin alfa with discrepant trial identifiers",
+      "locator": "abstract",
+      "source_sha256": "9236ebc237574a19c507b62d05a1e10fbe482e434fab3a3f427ea37b8074746c",
+      "index_drug": "lenalidomide",
+      "measured_entity": "physiologic_response",
+      "population": "第三期低風險非 del(5q) 骨髓增生不良症候群。195 人可評估，合用 99 人、單用 lenalidomide 96 人。16 週完成者 136 人。",
+      "limits": "僅依摘要，無 epoetin 單方組。持續時間的分母不能沿用 195 人。摘要的研究代碼與試驗編號指向不同登錄，交叉者非獨立樣本。不得推估交互作用或療效持續差。"
+    },
+    {
+      "pair": [
+        "lidocaine",
+        "cisatracurium"
+      ],
+      "pmid": "33773580",
+      "endpoint": "time to spontaneous 90 percent train of four recovery in a four arm anesthesia trial",
+      "locator": "Table 2",
+      "source_sha256": "21fe7b4f8fd90995e74ac4cc908bd1c769888e9f4d0198f7387041f18b69b399",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "全身麻醉手術患者，結果段稱 64 人隨機分四組各 16 人，皆用 cisatracurium。對照一人於收集後被排除。共同試驗另有鎂鹽與 lidocaine 同給組。",
+      "limits": "方法列招募 66 人，結果列 64 人。NCT02483611 只列三組共 48 人，無單獨 lidocaine 組。非逐組 P 值，不以中位數推論個別效果或等效。未核 cisatracurium 鹽型，不套用其他試驗劑量。"
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "cisatracurium"
+      ],
+      "pmid": "33773580",
+      "endpoint": "time to spontaneous 90 percent train of four recovery in a four arm anesthesia trial",
+      "locator": "Table 2",
+      "source_sha256": "21fe7b4f8fd90995e74ac4cc908bd1c769888e9f4d0198f7387041f18b69b399",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "全身麻醉手術患者，結果段稱 64 人隨機分四組各 16 人，皆用 cisatracurium。對照一人於收集後被排除。共同試驗另有鎂鹽與 lidocaine 同給組。",
+      "limits": "方法列招募 66 人，結果列 64 人。NCT02483611 只列三組共 48 人，無單獨 lidocaine 組。非逐組 P 值，不以中位數推論個別效果或等效。未核 cisatracurium 鹽型，不套用其他試驗劑量。"
+    },
+    {
+      "pair": [
+        "rocuronium",
+        "cisatracurium"
+      ],
+      "pmid": "29517695",
+      "endpoint": "onset and duration at 25 percent recovery across three combined regimens",
+      "locator": "abstract",
+      "source_sha256": "0b578b8e94683a4044bb509f7f583d4832d332a09525862712b16e700f8f3e59",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "NCT02495038，手術患者 81 人，I、S、L 各 27 人。三組均合用，S 與 L 同時調降兩藥，無單方對照。",
+      "limits": "登錄 S 組起效平均值與摘要不同，另有 I 組持續時間 SD 差異。僅能觀察合用方案變化，無法單獨判定協同或鹽型。不將 9849281、14693597 當成本次試驗結果。"
+    },
+    {
+      "pair": [
+        "rituximab",
+        "chlorambucil"
+      ],
+      "pmid": "23295789",
+      "endpoint": "five year event free survival in the first two IELSG 19 arms",
+      "locator": "abstract",
+      "source_sha256": "28592e145ad8a893a504d12765e2a7421cc47cbeb3e49780e69defd4ce09ef2e",
+      "index_drug": "chlorambucil",
+      "measured_entity": "physiologic_response",
+      "population": "未接受全身性抗癌治療的 MALT 淋巴瘤。IELSG-19 早期兩臂分析，chlorambucil 113 人，加 rituximab 114 人，中位追蹤 62 個月。",
+      "limits": "本報告只含原兩臂。計畫修訂後增加 rituximab 單方，不與 28355112、37801707 重複計人。兩組總存活數值相同不能證明等效或交互作用。"
+    },
+    {
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "pmid": "26964731",
+      "endpoint": "distal tibial cortical thickness after two years in DATA",
+      "locator": "abstract",
+      "source_sha256": "621b09576423cb8ad595077e2084a28da624981a1b43a41d36dfdfcb56bd3d80",
+      "index_drug": "teriparatide",
+      "measured_entity": "physiologic_response",
+      "population": "停經後骨質疏鬆女性 94 人，開放隨機，teriparatide、denosumab 或合用共兩年，以周邊定量電腦斷層評估。",
+      "limits": "摘要未核 ± 的統計定義及各部位分母。與 23683600 來自 DATA，不能重複計人。骨結構及有限元素估計不能當成骨折率或用來消除 CTX 的差異。"
+    },
+    {
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "pmid": "26144908",
+      "endpoint": "lumbar spine bone mineral density after switching treatment at month 24 in DATA Switch",
+      "locator": "Results / p[1-4]",
+      "source_sha256": "017dc877b86a5d1446a4975e5558268721e76447ceb163889b42d4e938c663c1",
+      "index_drug": "teriparatide",
+      "measured_entity": "physiologic_response",
+      "population": "DATA 預定延伸試驗。原 94 人，83 人完成前兩年，77 人有轉換後追蹤，69 人完成全部訪視。依序為 teriparatide 轉 denosumab、反向轉換及合用後續用 denosumab。",
+      "limits": "前兩年分派與轉換後療程不可混為四年合用。PubMed 摘要 teriparatide 單位為 mg，PMC 方法及登錄為微克，須核原刊，不能據此換算用量或推定臨床可替代。"
+    }
+  ]
+}

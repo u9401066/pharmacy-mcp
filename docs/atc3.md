@@ -5503,3 +5503,23 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --gap-plan "$d/u3
 ```
 
 第一行產生查詢頁面，依缺少夥伴數排序，同篇多個藥對只查一次。可重複指定 `--reuse`，只沿用有核對結果的實查頁面，跳過的項目仍需原收件。若要查登錄本身異動，移除沿用選項。第二行依本機 `review/<tag>p<頁碼>-trials.json` 和各 NCT 快取重播。缺頁、重複編號、跨頁版本不同及未審的結果連結都會中止。與 u31b 同為 320/459。
+
+## u33b
+
+[六篇原始研究](../src/pharmacy_mcp/data/ddi_batches/20270102-u33b.json)補七筆、六對。[登錄對照](architecture/atc3/u33-outcomes.json)保留五個登錄的觀測時間、版本與雜湊，其中五項結果按組別代碼比對人數、估計與單位。可用下列共用查詢重現警示。
+
+```json
+{"intent":"interaction","query":"epoetin alfa","context":{"partner":"lenalidomide"}}
+```
+
+| PMID 與藥對 | 來源差異及停止條件 |
+| --- | --- |
+| [33439748](https://pubmed.ncbi.nlm.nih.gov/33439748/) epoetin alfa、lenalidomide | 摘要列 E2905 及 NCT02048813，後者是 E1912。候選 NCT00843882 列 ECOG-E2905。單用與合用的反應分母為 96、99，持續時間為 11、28，中位 13、23.8 個月，後者 95% 區間上限無法計算。保留 NA，追勘誤與交叉分析。不合併兩個登錄。 |
+| [33773580](https://pmc.ncbi.nlm.nih.gov/articles/PMC8004390/) cisatracurium、lidocaine 或 magnesium sulfate | NCT02483611 登錄 48 人三組，完全恢復平均值分母為 16、16、15。論文結果段 64 人四組，表二報中位數。追缺少的單用 lidocaine 組和排除原因。另保留 22778886 劑量疑義。 |
+| [29517695](https://pubmed.ncbi.nlm.nih.gov/29517695/) rocuronium、cisatracurium | NCT02495038 的 S 組起效時間 230.1 秒，摘要 230.7 秒。I 組持續時間 SD 8.4 與 8.47 分鐘。三組均合用，追原表，不能判定單藥協同或轉計其他鹽型。 |
+| [26144908](https://pmc.ncbi.nlm.nih.gov/articles/PMC4620731/) 與 [26964731](https://pubmed.ncbi.nlm.nih.gov/26964731/) denosumab、teriparatide | 先後換藥與同期合用分開。前篇 PubMed 摘要 20 mg，PMC 方法及 NCT00926380 為 20 μg，待追原刊勘誤。後篇為 DATA 骨微結構終點，不推導骨折效果。 |
+| [23295789](https://pubmed.ncbi.nlm.nih.gov/23295789/) chlorambucil、rituximab | IELSG-19 早期兩臂 227 人與後續三臂、次分析人員重疊。保留五年終點，不再增加一個夥伴。 |
+
+[差異](architecture/audits/ddi-20270102-u33b.json)由 1,461 對、1,402 篇至 1,462 對、1,407 篇。[追查](architecture/audits/ddi-20270102-actions-u33b.json)未解訊號 96 → 99 對，另有 9 項終點。[讀取差異](architecture/atc3/reading-changes-u33b.json)新增三個方向，不能以同篇出現的比較組視為共同暴露。累積 3,890 次搜尋、68,517 筆、41,707 個 PMID，保留 228 項版本衝突。[出版狀態](architecture/atc3/u33b-status.json)涵蓋全部圖譜研究，仍有 15481 題名警示。
+
+[固定席次](architecture/atc3/progress-114-u33b.json)由 u31b 至本批皆為 320/459（69.72%），343 席至少一個夥伴，204 席另有成分欄位符合。尚缺 94 席達標。[139 席清單](architecture/atc3/triage-114-u33b.json)有 12 席缺一、11 席缺二、116 席缺三。以 u32 原始登錄及收件啟用 PHARMACY_ATC3_CAPTURE_DIR，暫存選測會核對登錄 ID、組別與每個終點。缺證不代表安全。

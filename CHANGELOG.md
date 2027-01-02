@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace five posted outcomes and preserve conflicting sources](docs/atc3.md#u33b). Evidence 2027.1.2.19 adds seven findings across six pairs. The interaction query warns on differing trial IDs, units, groups and estimates. Coverage remains 320/459.
+
 - [Page registry searches by remaining partner count](docs/atc3.md#u32). Reuse unchanged PubMed identifiers and abstract hashes. Flag multiple registrations and papers predating enrollment.
 
 - [Batch registry lookups for formulation leads](docs/atc3.md#u31b) and distinguish background references. Evidence 2027.1.2.18 retains the disputed comparator and the microcirculation endpoint for both pairs in PMID 21929764.

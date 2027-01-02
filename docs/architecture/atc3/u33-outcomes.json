@@ -1,0 +1,235 @@
+{
+  "scope": "source_discrepancy_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "references_sha256": "66b77fb3d802a2e136c7783a24e42e4cef9bae852431be33eed407ee22d3524b",
+  "trials": {
+    "NCT00843882": {
+      "pmid": "33439748",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00843882",
+      "sha256": "4d57f4907b32f847f7bf350aaffe20bb38e046d40a36662d5d9d07835e0376a6",
+      "observed": "2027-01-02T04:11:10.413394+00:00",
+      "last_update": {
+        "date": "2026-12-29",
+        "type": "ACTUAL"
+      },
+      "review": "E2905 候選。主要反應與持續時間分母不同，95% 區間上限 NA 表示事件不足無法計算。待核對勘誤。",
+      "outcomes": [
+        {
+          "selection": {
+            "measure": "Proportion of Patients With Major Erythroid Response (MER)",
+            "time": null,
+            "unit": "proportion of participants"
+          },
+          "interval": "response",
+          "groups": {
+            "OG000": {
+              "arm": "Arm A (Lenalidomide; Randomization)",
+              "denominator": 96,
+              "parameter": "NUMBER",
+              "interval": "90% Confidence Interval",
+              "value": "0.115",
+              "lowerLimit": "0.066",
+              "upperLimit": "0.183"
+            },
+            "OG001": {
+              "arm": "Arm B (Lenalidomide + Epoetin Alfa; Randomization)",
+              "denominator": 99,
+              "parameter": "NUMBER",
+              "interval": "90% Confidence Interval",
+              "value": "0.283",
+              "lowerLimit": "0.209",
+              "upperLimit": "0.367"
+            }
+          }
+        },
+        {
+          "selection": {
+            "measure": "Duration of Major Erythroid Response (MER)",
+            "time": null,
+            "unit": "months"
+          },
+          "interval": "duration",
+          "groups": {
+            "OG000": {
+              "arm": "Arm A (Lenalidomide; Randomization)",
+              "denominator": 11,
+              "parameter": "MEDIAN",
+              "interval": "95% Confidence Interval",
+              "value": "13",
+              "lowerLimit": "2.1",
+              "upperLimit": "75"
+            },
+            "OG001": {
+              "arm": "Arm B (Lenalidomide + Epoetin Alfa; Randomization)",
+              "denominator": 28,
+              "parameter": "MEDIAN",
+              "interval": "95% Confidence Interval",
+              "value": "23.8",
+              "lowerLimit": "8.5",
+              "upperLimit": "NA"
+            }
+          }
+        }
+      ],
+      "secondary_ids": [
+        "NCI-2009-01173",
+        "CDR0000634119",
+        "ECOG-E2905",
+        "09-0095",
+        "E2905",
+        "E2905",
+        "E2905",
+        "U10CA021115",
+        "U10CA180820",
+        "U24CA196172"
+      ]
+    },
+    "NCT02048813": {
+      "pmid": "33439748",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02048813",
+      "sha256": "599b5c6bcd27f630f9c16fae03865a961cd8c460e47a73b25bed7bdfa68731ef",
+      "observed": "2027-01-02T04:11:10.607938+00:00",
+      "last_update": {
+        "date": "2026-12-15",
+        "type": "ACTUAL"
+      },
+      "review": "摘要所列編號指向 E1912，保留識別衝突，不採用其介入或結果。",
+      "outcomes": [],
+      "secondary_ids": [
+        "NCI-2014-00118",
+        "E1912",
+        "ECOG-E1912",
+        "E1912",
+        "E1912",
+        "R01CA193541",
+        "U10CA021115",
+        "U10CA180820",
+        "U24CA196172"
+      ]
+    },
+    "NCT02483611": {
+      "pmid": "33773580",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02483611",
+      "sha256": "be3993f26de3f96326de68ecdb960df7740e9742d5114986653520e3d1298133",
+      "observed": "2027-01-02T04:11:08.894758+00:00",
+      "last_update": {
+        "date": "2016-01-15",
+        "type": "ESTIMATED"
+      },
+      "review": "登錄三組平均數，論文表二四組中位數。核對分派與排除，不假設同一分析集。",
+      "outcomes": [
+        {
+          "selection": {
+            "measure": "Spontaneous Recovery (T4/T1=90%)",
+            "time": null,
+            "unit": "minutes"
+          },
+          "interval": null,
+          "groups": {
+            "OG000": {
+              "arm": "Group M",
+              "denominator": 16,
+              "mean": "120.20",
+              "sd": "10.88"
+            },
+            "OG001": {
+              "arm": "Group ML",
+              "denominator": 16,
+              "mean": "126.70",
+              "sd": "14.19"
+            },
+            "OG002": {
+              "arm": "Group C",
+              "denominator": 15,
+              "mean": "90.03",
+              "sd": "12.78"
+            }
+          }
+        }
+      ]
+    },
+    "NCT02495038": {
+      "pmid": "29517695",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02495038",
+      "sha256": "fca18feac8c8f755d93f832eef0dfbed717c9ed6ef787e235e9a7e264191c38c",
+      "observed": "2027-01-02T04:11:08.629712+00:00",
+      "last_update": {
+        "date": "2018-03-02",
+        "type": "ACTUAL"
+      },
+      "review": "S 組起效及 I 組持續時間 SD 與摘要不同。追原表及版本。",
+      "outcomes": [
+        {
+          "selection": {
+            "measure": "Onset of Neuromuscular Blocking Agents(NMBAs)",
+            "time": null,
+            "unit": "Second"
+          },
+          "interval": null,
+          "groups": {
+            "OG000": {
+              "arm": "Intubating Dose, Group I",
+              "denominator": 27,
+              "mean": "212.8",
+              "sd": "56.0"
+            },
+            "OG001": {
+              "arm": "10% Reduction of Combination of Esmeron® and Nimbex®, Group S",
+              "denominator": 27,
+              "mean": "230.1",
+              "sd": "60.6"
+            },
+            "OG002": {
+              "arm": "20% Reduction of Combination of Esmeron® and Nimbex®, Group L",
+              "denominator": 27,
+              "mean": "399.3",
+              "sd": "147.8"
+            }
+          }
+        },
+        {
+          "selection": {
+            "measure": "Duration 25% of Neuromuscular Blocking Agents(NMBAs)",
+            "time": null,
+            "unit": "Minute"
+          },
+          "interval": null,
+          "groups": {
+            "OG000": {
+              "arm": "Intubating Dose, Group I",
+              "denominator": 27,
+              "mean": "51.3",
+              "sd": "8.4"
+            },
+            "OG001": {
+              "arm": "10% Reduction of Combination of Esmeron® and Nimbex®, Group S",
+              "denominator": 27,
+              "mean": "47.9",
+              "sd": "10.7"
+            },
+            "OG002": {
+              "arm": "20% Reduction of Combination of Esmeron® and Nimbex®, Group L",
+              "denominator": 27,
+              "mean": "39.4",
+              "sd": "6.8"
+            }
+          }
+        }
+      ]
+    },
+    "NCT00926380": {
+      "pmid": "26144908",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00926380",
+      "sha256": "e1ce4469b2dc7475ba987eb14f7f51dbe975424451399fc6cfd5d875cd6a49ff",
+      "observed": "2027-01-02T04:11:09.791112+00:00",
+      "last_update": {
+        "date": "2018-06-29",
+        "type": "ACTUAL"
+      },
+      "review": "PMC4620731 方法與登錄一致，摘要寫 mg。核對勘誤，不作劑量依據。",
+      "outcomes": [],
+      "protocol_description": "teriparatide: 20 mcg SC QD"
+    }
+  }
+}

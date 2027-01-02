@@ -1,0 +1,40 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "1d4baa343a645a4219b6a5f5e004d37f47bde7733e4060635e1700faa7670992",
+  "from": "20270102-u31b",
+  "through": "20270102-u33b",
+  "patch_sha256": "3a52a06077f7c96ad86aa627568fad7def59197094008fe70f1fd8508ff908e6",
+  "sources_added": [
+    "u32-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1667
+  },
+  "changes": [
+    {
+      "pmid": "30115656",
+      "name": "CHLORAMBUCIL",
+      "partner": "lenalidomide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "30598495",
+      "name": "CHLORAMBUCIL",
+      "partner": "lenalidomide",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "32078124",
+      "name": "HUMAN IMMUNOGLOBULIN",
+      "partner": "lenalidomide",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}
