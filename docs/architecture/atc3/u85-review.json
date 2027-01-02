@@ -1,0 +1,388 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u84b",
+  "sweep_sha256": "15e6ce9939bd4dd97f384da23c87d4611d5e38e19077b9b99923c9965a82f878",
+  "delta_sha256": "4bd0674f49b466a602b114036135aa4882a737f3c7cd01fabdd03b7ba2dc6b30",
+  "counts": {
+    "reports": 17,
+    "pairs": 25,
+    "missing_abstract": 1
+  },
+  "records": {
+    "11693609": {
+      "searches": [
+        "u83t-oct"
+      ],
+      "pairs": [
+        {
+          "name": "OTILONIUM BROMIDE",
+          "partner": "diazepam",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e6cae0327333ac2c2e6f330fe7fdc7995e5599428ac4061d2f028a181da699d8",
+        "abstract_sha256": "b65ac648f656e0e7974de68c9ec2b29e42ab8fe2241ec596119691e01d27b8b0"
+      },
+      "stop": "錠劑中兩成分的定量方法，不能代表人體共同暴露。",
+      "next_step": "另查合用及各單方人體測量。"
+    },
+    "1491334": {
+      "searches": [
+        "u83t-oct"
+      ],
+      "pairs": [
+        {
+          "name": "OTILONIUM BROMIDE",
+          "partner": "diazepam",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "559dd1ccce128b525259eabe7caceacd8ee695c74bab8e0e059a51a461e88f5b",
+        "abstract_sha256": "b5a81b959e8b945c8dfd0906bf5eec3ebd635df9edea91a52868f021642f8fc7"
+      },
+      "stop": "錠劑中兩成分的定量方法，不能代表人體共同暴露。",
+      "next_step": "另查合用及各單方人體測量。"
+    },
+    "18083074": {
+      "searches": [
+        "u83-raca"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "nevirapine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2555b1e8e1c908f30387ade79eaa9394b25fbfd7834f875f01739920258eef3e",
+        "abstract_sha256": "82452e5d9e4f08f05fe0ad8282f5b2b76f1c4007a15e89d89742c71fdb1c724b"
+      },
+      "stop": "nevirapine 是檢驗內標。",
+      "next_step": "查人體實際共同用藥與藥動分期。"
+    },
+    "21348395": {
+      "searches": [
+        "u83t-enz"
+      ],
+      "pairs": [
+        {
+          "name": "CHYMOTRYPSIN",
+          "partner": "neomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "517c61379362424b31e9ae6630049eba1b8a32d7b4f4941cf4875c002d05d1f9",
+        "abstract_sha256": "eb7e28863ceaae23773e36f7608d09dcd713977873bbb49f75e81977fbaa253a"
+      },
+      "stop": "糞便 chymotrypsin 為消化功能檢驗項目，neomycin 為多藥治療之一。",
+      "next_step": "另查外加酵素及確切鹽型。"
+    },
+    "26806189": {
+      "searches": [
+        "u83-ven"
+      ],
+      "pairs": [
+        {
+          "name": "ETOFENAMATE",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8525830682f98a73563f9a08d2e98ec00b7fe31696be3c08b45980325ba7a279",
+        "abstract_sha256": "819c264f7cb7b39c45aea0b87c97cca430f0de7e96316c65d029581ee36392d4"
+      },
+      "stop": "並列外用藥物的藥動資料，未分出同時暴露。",
+      "next_step": "查原始人體合用試驗。"
+    },
+    "28561421": {
+      "searches": [
+        "u83-ven"
+      ],
+      "pairs": [
+        {
+          "name": "ETOFENAMATE",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5ca8daa10f0825f1910c75812b05fb51733be714789a17efa024414536780931",
+        "abstract_sha256": "d425ea4576fab7f61e29386e0e3c65f1db529f37627ddf4baa23f146e8a9106a"
+      },
+      "stop": "24 人平行分組比較兩種貼片，各 12 人。",
+      "next_step": "追同一時段兩藥並用及單方參照。"
+    },
+    "2979039": {
+      "searches": [
+        "u83r-nif"
+      ],
+      "pairs": [
+        {
+          "name": "NIFUROXAZIDE",
+          "partner": "cimetidine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NIFUROXAZIDE",
+          "partner": "clindamycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NIFUROXAZIDE",
+          "partner": "doxycycline",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NIFUROXAZIDE",
+          "partner": "minocycline",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NIFUROXAZIDE",
+          "partner": "ofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NIFUROXAZIDE",
+          "partner": "ranitidine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "62c7421beeb273c543450c59410f619924350f6e7850cb81b6720a2e80302ca8",
+        "abstract_sha256": "6de819c6cd66b384a9dd8c020abc96df17685506154fc08d2a6a1bd6fe362b22"
+      },
+      "stop": "各藥物與清除結果列於不同療程，不能從共同提及推論六種配對合用。",
+      "next_step": "依各療程原表查給藥時序。"
+    },
+    "31602365": {
+      "searches": [
+        "u83r-bile"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "amiodarone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f25285d242d3150fce2c5a77f0b64faff18160b2dee79f54ff312d2c505e4058",
+        "abstract_sha256": "38020533ad4c2b162bb256d4911bc37642875121ee17244ce0a133b8b8495620"
+      },
+      "stop": "thyroid 是甲狀腺疾病脈絡，沒有指向甲狀腺製劑。",
+      "next_step": "查具名藥物與製劑資料。"
+    },
+    "32945323": {
+      "searches": [
+        "u83t-bro"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "calcium",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "326381f564ebc219681e0b4da21a65581ba1cccb28879c550509848d32602d1b",
+        "abstract_sha256": "a756e1488ba4674058ac4678198bf1f2448d659af02cb2087a4d6a5204d852d5"
+      },
+      "stop": "豆蛋白水解物的鈣結合研究，非人體同時給藥。",
+      "next_step": "查人體吸收資料。"
+    },
+    "33508308": {
+      "searches": [
+        "u83-ven"
+      ],
+      "pairs": [
+        {
+          "name": "ETOFENAMATE",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "44b56394ffe7f83d85099943effc18f8d471bd86222f821e3a64426fb798c75a",
+        "abstract_sha256": "81d3cf062c7b108fc2fc7d04266ac65ffb47c818d9bb68dd28dade71772f200f"
+      },
+      "stop": "人體離體皮膚試驗，非同一人的合用效果。",
+      "next_step": "追現場人體藥動及對照。"
+    },
+    "34623968": {
+      "searches": [
+        "u83-estro"
+      ],
+      "pairs": [
+        {
+          "name": "GESTRINONE",
+          "partner": "piroxicam",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3af468f2c76cd90f7f7ef047d6f2da72319140b80dda8ad1e1f44bc799f81569",
+        "abstract_sha256": "43ec9b68d2b48117febbc10178b2cf6ef59e9d1bb1a820dbbf85a41d3fcc8bf9"
+      },
+      "stop": "製劑相容性研究不能確認人體交互作用。",
+      "next_step": "查實際途徑與共同用藥。"
+    },
+    "34699950": {
+      "searches": [
+        "u83t-mes"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "zinc",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e0ed882d975eea00bd3b7440acbaba014e9a45807aa538e8def054b2f7b3ea47",
+        "abstract_sha256": "fd197dde100a8214bc4b11dddc290f1a287bbfb603aa12a9c2be209aeeba667b"
+      },
+      "stop": "敷料的氧化鋅奈米粒子與固定化酵素，不能視為人體 zinc 合用。",
+      "next_step": "追材質、人體對照及獨立成分效果。"
+    },
+    "40070373": {
+      "searches": [
+        "u83r-ben"
+      ],
+      "pairs": [
+        {
+          "name": "PHENPROBAMATE",
+          "partner": "arginine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8f045a25f36321bedc08c2e7e45b72edaa267095c24d3aa45f8573b1998a8d7c",
+        "abstract_sha256": "9ba3bb2004613d7af1b3748e3c7c1f280fa13459e088d9ce1392191f6dac950e"
+      },
+      "stop": "兩個名稱均為腦脊髓液診斷候選物。",
+      "next_step": "先核對檢測鑑定與實際給藥史。"
+    },
+    "728330": {
+      "searches": [
+        "u84-bro"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "tetracycline",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "b52bd8ee0256d79f8e8366d0871e752888f2d6d882b4ca812aa3049dc2a5b858",
+        "abstract_sha256": null
+      },
+      "stop": "題名吻合，沒有摘要，PMC 只有掃描版索引，無法得知方向。",
+      "next_step": "追 1978 年原表、分組及採血時間。"
+    },
+    "8468679": {
+      "searches": [
+        "u83t-oct"
+      ],
+      "pairs": [
+        {
+          "name": "OTILONIUM BROMIDE",
+          "partner": "diazepam",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "43ed86ba403e704c98f220b7a58f2cddda10dc69746a72b586be75ae5f623d76",
+        "abstract_sha256": "c8b317a41b4def3dacd05276ac5d3bb5ac10c076ae42d056e7c59cd16bdf0218"
+      },
+      "stop": "錠劑中兩成分的定量方法，不能代表人體共同暴露。",
+      "next_step": "另查合用及各單方人體測量。"
+    },
+    "9055137": {
+      "searches": [
+        "u83-air"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLEPHEDRINE",
+          "partner": "ephedrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3b932e9c2eda7495999ccb40300dd0e1c750ecfeb1e723837e6a77c8ed7c6745",
+        "abstract_sha256": "3d5344126257771bda2a094bcc9bec69d71eb1478470c22d0d87b90a6d94dbf2"
+      },
+      "stop": "12 人接受含多種生物鹼的麻黃製劑。",
+      "next_step": "追各單方與合用，勿按混合物推算。"
+    },
+    "9755891": {
+      "searches": [
+        "u83-enz",
+        "u83t-bro",
+        "u84-bro"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "chymotrypsin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "BROMELAIN",
+          "partner": "fluorescein",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHYMOTRYPSIN",
+          "partner": "bromelain",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "CHYMOTRYPSIN",
+          "partner": "fluorescein",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ba61207a47a4e3ec0ebf09bc8eceb08d4dc83c9ead0c189327124739f634315d",
+        "abstract_sha256": "b4163f81b2f99652a465f8e4fdd9981a415a7bfd1eddffdd3b83dfffac20f401"
+      },
+      "stop": "細胞單層與通透性標記，未證明人體交互作用。",
+      "next_step": "另追人體暴露對照。"
+    }
+  }
+}

@@ -79,3 +79,57 @@ def test_u84_two_confirmed_partners_and_no_product_credit():
         "sulbenicillin": ["853579"],
     }
     assert "B06A-1" not in patch["seats"]
+
+
+def test_u85_delta_links_terms_to_studies_without_extrapolating_from_metadata():
+    import hashlib
+    import xml.etree.ElementTree as ET
+
+    report = read(D / "u85-review.json")
+    prior = D / "sweep-114-u75b.json"
+    sweep = D / "sweep-114-u84b.json"
+    delta = D / "reading-changes-u84b.json"
+    batch = runpy.run_path(str(ROOT / "scripts/atc3_reading_batch.py"))
+    assert report["counts"] == {"reports": 17, "pairs": 25, "missing_abstract": 1}
+    assert batch["archive_pages"](
+        batch["group"](prior, read(sweep), read(delta))
+    ) == read(D / "u85-archive.json")
+    assert all(n["stop"] and n["next_step"] for n in report["records"].values())
+    follow = read(D / "u85-followup.json")
+    assert not follow["credit"] and not follow["clinical_transfer"]
+    assert follow["links_sha256"] == sha(D / "u81-links.json")
+    assert follow["prior"] == sha(D / "u82-review.json")
+    links = read(D / "u81-links.json")["records"]
+    expected = {p for p, r in links.items() if r["check"] == "overlap_only"}
+    rows = follow["records"]
+    assert rows.keys() == expected - read(D / "u82-review.json")["reviews"].keys()
+    assert len(rows) == 14 and sum(v["level"] == "body" for v in rows.values()) == 9
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(base)
+        assert batch["batch"](prior, sweep, delta, c, report["records"]) == report
+        G["replay"](c, D / "u85-preflight.json")
+        m = runpy.run_path(str(ROOT / "scripts/atc3_method_leads.py"))
+        for pid, r in rows.items():
+            assert r["versions"] == links[pid]["versions"]
+            if "pmc" not in r:
+                continue
+            f = c / "review" / (r["pmc"] + ".xml")
+            assert r["sha256"] == sha(f)
+            ps = m["_article"](f.read_bytes(), pid, r["pmc"]).findall("./body//p")
+            assert bool(ps) == bool(r["paragraphs"])
+            for index, digest in r["paragraphs"].items():
+                assert (
+                    hashlib.sha256(
+                        " ".join(
+                            " ".join(ps[int(index) - 1].itertext()).split()
+                        ).encode()
+                    ).hexdigest()
+                    == digest
+                )
+        gap = follow["access"]
+        raw = c / "review/u85-PMC1429694.xml"
+        assert sha(raw) == gap["xml_sha256"]
+        assert ET.parse(raw).find(".//body") is None
+        assert not report["records"][gap["pmid"]]["source"]["abstract_sha256"]
+        for key, v in gap["sources"].items():
+            assert sha(c / f"u85-{key}.raw") == v["sha256"]

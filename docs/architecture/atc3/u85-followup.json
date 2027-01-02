@@ -1,0 +1,239 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "links_sha256": "b839ee35ac768886931e15c1e9addd938363145a6a16b4a706e62ed9fc86c894",
+  "prior": "5b0b9c5db0d680c9295319430a434d14b86109ab63cc58252803967d8d1d0826",
+  "records": {
+    "29255066": {
+      "versions": {
+        "84e7b441ddfc89a3a40160649f13e058a0521c50120cccd3616920c792d7d1f1": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "微小殘存疾病作為替代終點的分析。",
+      "next_step": "按療程拆分預測與直接實測。",
+      "level": "abstract"
+    },
+    "29296805": {
+      "versions": {
+        "e27424d8d56c742350622f6017b616b2a6ba952e60bcc8710d0cf4898d5a9c41": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "摘要著重 idelalisib 方案，XML 不含正文。",
+      "next_step": "另查 chlorambucil 實際使用。",
+      "level": "abstract_and_xml_metadata",
+      "pmc": "PMC5737161",
+      "sha256": "bc8f04d305b9f89527e7d745353838d4b950620077865d3723a7a99d947e31d0",
+      "paragraphs": {}
+    },
+    "31196847": {
+      "versions": {
+        "4b45515d2b2f66025568b24803a70d9afd6af3937737c04f64a3221d5d3eb700": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "長期單藥安全資料，XML 不含正文。",
+      "next_step": "追原試驗比較與換藥。",
+      "level": "abstract_and_xml_metadata",
+      "pmc": "PMC6595265",
+      "sha256": "6c10c88cf0eae44276d9b92aef2d86b3cbf2466663e128d570fac612105817c4",
+      "paragraphs": {}
+    },
+    "32884828": {
+      "versions": {
+        "832c805d63af12642cae73f0ef801d546c798cd53e99c1b02297411442961a50": [
+          "u79r-registry-1"
+        ]
+      },
+      "stop": "單一產品研究，登錄重疊不能證明第二藥。",
+      "next_step": "追實際合併用藥與對照。",
+      "level": "body",
+      "pmc": "PMC7457764",
+      "sha256": "b8490447c38d97f11d4947e00eccd9f3142f3453a003954c119f2b562235eda5",
+      "paragraphs": {
+        "3": "5151942a2f6c4378861c6f0a406874361ceea19b1cf7b83f53fb0fe444e52dd7"
+      }
+    },
+    "34865212": {
+      "versions": {
+        "32ddb571f4566385fd8f2f2f713eb3360ea7c9ef6543729031ee78803651c36d": [
+          "u32-linked"
+        ]
+      },
+      "stop": "ibrutinib 和 chlorambucil 為替代療程。",
+      "next_step": "追換藥前後的暴露重疊。",
+      "level": "body",
+      "pmc": "PMC9299890",
+      "sha256": "03b3370d46ee52332f23412d9d95bf48592291b7374bf1314e3eba0553980e78",
+      "paragraphs": {
+        "4": "60c8ab64c9f0a7a4ffabd69cdbb6a87157c5c97811a9502549a1413994c193e6"
+      }
+    },
+    "35377947": {
+      "versions": {
+        "43e0b85520c5256476e26caf5ec9304b92e4528238aec7c3a11a1fb5ecc9f493": [
+          "t73-trial-10",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "stop": "RESONATE-2 追蹤為單藥對照。",
+      "next_step": "另查同時給藥設計。",
+      "level": "body",
+      "pmc": "PMC9198904",
+      "sha256": "3aa589a8eeb7ab39f4258901dddb44b44a5aba3219b3e558920dda1f3d158cb4",
+      "paragraphs": {
+        "1": "96adb51fd89c07aee026abbfaebc472700c6bc1149f053f82bf956eb51258793",
+        "2": "cc88e4f0384b6b7cbc0ee16a67caef32d2c80f781ce1803cc2aa9b02ceb8b510"
+      }
+    },
+    "36617990": {
+      "versions": {
+        "5b772e319aec80dbc99523404c156a3747a45129d0128737e44f15bfe59bd778": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "RESONATE-2 八年報告的白話摘要，不能重計。",
+      "next_step": "回到原研究 35377947。",
+      "level": "abstract"
+    },
+    "37085877": {
+      "versions": {
+        "ef990b8a503709423e8215608cb1e70813a33c04181ee8fdbee27df980f54854": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "研究介入為創傷中心篩檢及訓練。正文段落無 trazodone 字樣。",
+      "next_step": "查方案中的實際給藥。",
+      "level": "body",
+      "pmc": "PMC10122352",
+      "sha256": "8edf38841d0f47c779ab50311eb404fa29700f2efd65052d3de044ba70601946",
+      "paragraphs": {
+        "9": "3a6c3830179e2af6f76602e9dac6e3d509fddabdcbe85a52a971a293ea3529fc",
+        "11": "6a345fcd5a1833be180f220503edf555e05d45eacff424a0a391748f62665e78"
+      }
+    },
+    "37315225": {
+      "versions": {
+        "26e1589ec36fdb879dc4e8917b5164798965ff3fa0d56aaee6e862861de05447": [
+          "t73-trial-11"
+        ]
+      },
+      "stop": "24 人檢體分析包含兩套雙藥療程。",
+      "next_step": "追丟失檢體與同一背景比較。",
+      "level": "body",
+      "pmc": "PMC10506056",
+      "sha256": "d3a0b9721fb114b818b9f3f17a59d96ea69cec4d6eddbe3cb428e6ec188ad619",
+      "paragraphs": {
+        "6": "522e1b57d9728110d4abf872a3a7dfa2ca9b0c6dec07b0d1724b793792b3acb8",
+        "9": "00176ae9388d6563ec296fc4399745fdeabe234fab35736470b3d698ee201a3f"
+      }
+    },
+    "38598745": {
+      "versions": {
+        "32398c15969e7ed6e664da4fd9573707640d1dd5e717a382121dfff41473f6df": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "chlorambucil 加 obinutuzumab 是間接比較的既有療程。",
+      "next_step": "追直接比較的兩單方對照。",
+      "level": "body",
+      "pmc": "PMC11176945",
+      "sha256": "5ed9e5ec864f85e5764778ba4a628cec4e30f2b4f01aca177312d4b5703b6e0f",
+      "paragraphs": {
+        "1": "30ee55300286613284f6b18403f0b25684d05f6dbe6d8ea92d7c8663e32af84f"
+      }
+    },
+    "38620092": {
+      "versions": {
+        "2c0ff9b73bf226295b0ec8dcea5dbd62a54951b0bb0597ff88979d05b530e1d0": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "CLL 預後指標分析按標靶及免疫化療分類。",
+      "next_step": "追具名用藥與獨立估計。",
+      "level": "abstract"
+    },
+    "38705943": {
+      "versions": {
+        "668c4a838fb88e9a4cd9a16d741a88790378a173dc219b12cb69c03779eb2728": [
+          "s70-ris-names",
+          "t03-riz",
+          "t11-ris"
+        ]
+      },
+      "stop": "跨試驗比較 risdiplam 與 nusinersen。",
+      "next_step": "查是否實際重疊及換藥間隔。",
+      "level": "body",
+      "pmc": "PMC11133132",
+      "sha256": "b832ec8a6457d22ca59476261c7b8badf01b9447b579e8b424ef31d642bcf256",
+      "paragraphs": {
+        "1": "350b8ad4a60ffd23b00aef4ca780cea7b22aba4f6fc79d3c73b78619f076c2ee"
+      }
+    },
+    "40266025": {
+      "versions": {
+        "9c897ad2cc0f1373231765ebe4f60e091a1b4077f2a51856c278ba4c8a5394a2": [
+          "t73-trial-13"
+        ]
+      },
+      "stop": "合併研究中 RESONATE-2 使用兩單方對照。",
+      "next_step": "追各 statin 藥名、劑量與分層結果。",
+      "level": "body",
+      "pmc": "PMC12275193",
+      "sha256": "32c1ec05e899cc485b566e33c638f1f3838d0235bd13d256227d9bbe516007fc",
+      "paragraphs": {
+        "5": "3c86528cf8379991f96bfbd59b758e6a3d01869917340e8d891f33cb72701f34",
+        "7": "a96fd9b2b1e7ca30c9744f5ab12d00f7da01229cf9407882b934e19c922c9618"
+      }
+    },
+    "40944848": {
+      "versions": {
+        "021bde002d04db8004899d487ef6ad5314c64c4b466eb283f756b2520dbd9637": [
+          "u36-registry-2"
+        ]
+      },
+      "stop": "間接比較納入多個不同療程的對照。",
+      "next_step": "回到各試驗共同對照及分組。",
+      "level": "body",
+      "pmc": "PMC12647441",
+      "sha256": "dfb6a6d314d517ce912778a37e22c4b84eb4b9b2eccafb0c3da1af2d6a34f2ae",
+      "paragraphs": {
+        "6": "a97bfa43d9d043bddd6d1a1f51014059b4218293a48f6062878647933f1a198b",
+        "53": "d176f4e73cbe27bcd6506a46393f01030de49a11c25af64eea0b66e4535a802b"
+      }
+    }
+  },
+  "access": {
+    "pmid": "728330",
+    "pmc": "PMC1429694",
+    "xml_sha256": "dbe1bb037cb782a0501b947ce134e7ae0dd925d6e85cafec238336190f067ace",
+    "download": "PMC、Europe PMC 與 OpenAIRE 所列 Europe PMC PDF 連結經 SDK 均未取得檔案。",
+    "sources": {
+      "wiley": {
+        "http": "403",
+        "url": "https://bpspubs.onlinelibrary.wiley.com/doi/pdf/10.1111/j.1365-2125.1978.tb00888.x",
+        "sha256": "e1020ad76f052f55491c0fb101c6e61ca988b1165b74197284ca63944a4daf5b"
+      },
+      "wtext": {
+        "http": "403",
+        "url": "https://bpspubs.onlinelibrary.wiley.com/doi/10.1111/j.1365-2125.1978.tb00888.x",
+        "sha256": "78e41ffd75e17c5ac914bae65118d3f31305d4d415027fdbea3fe245d604838d"
+      },
+      "oa": {
+        "http": "200",
+        "url": "https://api.openaire.eu/search/publications?doi=10.1111%2Fj.1365-2125.1978.tb00888.x&format=json",
+        "sha256": "2267f4299d22a07efd3f796844725bfc4d36dfbb31404767120bdb863501f4d9"
+      },
+      "cr": {
+        "http": "200",
+        "url": "https://api.crossref.org/works/10.1111/j.1365-2125.1978.tb00888.x",
+        "sha256": "2781e003cb37a7265300d5b09cd926b6eb1a19d11032fee1c3a2a0fffdefb35b"
+      }
+    }
+  }
+}

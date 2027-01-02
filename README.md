@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Review the latest 25 reading leads as 17 papers](docs/atc3.md#u85). One title points to a human absorption trial with no accessible results. Keep its direction unknown.
+
 Query `serratiopeptidase` with `cefotiam` to see [tissue exposure and historical Taiwan labeling](docs/atc3.md#u84b). The Taiwan permit is cancelled. Two partners qualify for this ingredient, bringing the one-partner count to 347/459.
 
 [Search by tissue penetration](docs/atc3.md#u83) to find human drug concentration studies missed by interaction-only wording. Check original tables for sign and denominator changes.

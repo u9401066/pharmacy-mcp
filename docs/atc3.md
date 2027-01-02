@@ -6387,3 +6387,16 @@ uv run python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u75b.json" "$d
 uv run python scripts/atc3_product_evidence.py ranked-gaps --batch u84b --needed 1
 uv run python scripts/atc3_product_evidence.py lookup AC39719100
 ```
+
+## u85
+
+[25 個新增方向](architecture/atc3/reading-changes-u84b.json)按 PMID 合併為 [17 篇判讀](architecture/atc3/u85-review.json)，摘要與題名分開保留。[舊頁重讀](architecture/atc3/u85-archive.json)與[出版警示預檢](architecture/atc3/u85-preflight.json)沿用 u84b。17 篇均保留停止理由與下一步。例如 [18083074](https://pubmed.ncbi.nlm.nih.gov/18083074/) 的 nevirapine 為分析內標，[28561421](https://pubmed.ncbi.nlm.nih.gov/28561421/) 比較兩組各 12 人的貼片，[9055137](https://pubmed.ncbi.nlm.nih.gov/9055137/) 量測麻黃混合物。這些研究均不能證明個別藥對效果。
+
+[728330](https://doi.org/10.1111/j.1365-2125.1978.tb00888.x) 題名涉及口服 tetracycline 吸收與 bromelain，沒有摘要。[PMC1429694](https://pmc.ncbi.nlm.nih.gov/articles/PMC1429694/) 的 XML 是掃描索引，PubMed Search MCP 未成功取得 PMC、Europe PMC 或 OpenAIRE 所列的 PDF。Wiley 兩頁回傳 403，OpenAIRE 和 Crossref 只有書目可核。保留取得限制，方向未知。
+
+[登錄後續查核](architecture/atc3/u85-followup.json)另涵蓋 u81 中試驗編號部分重合的 17 篇，扣除 u82 已核的 3 篇後共 14 篇。9 篇有正文段落定位，2 篇的 XML 沒有正文，3 篇只有摘要。逐筆列出下一步。三位夥伴涵蓋率仍為 320/459。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_reading_batch.py "$d/sweep-114-u75b.json" "$d/sweep-114-u84b.json" "$d/reading-changes-u84b.json" .cache/atc3 --review "$d/u85-review.json" | diff - "$d/u85-review.json"
+```
