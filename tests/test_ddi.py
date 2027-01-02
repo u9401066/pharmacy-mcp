@@ -930,17 +930,20 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u35b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u37b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1464 and result["counts"] == {"endpoint": 9, "signal": 99}
+    assert result["pairs"] == 1468 and result["counts"] == {
+        "endpoint": 9,
+        "signal": 103,
+    }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 99,
+        "search_history": 103,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -6639,10 +6642,10 @@ async def test_t99_same_dose_controls_use_original_complete_period_population():
     for q, p in [(name, partner), (partner, name)]:
         result = await h.query(q, intent="interaction", context={"partner": p})
         page = result.data["provider_results"]["ddi-evidence"]
-        assert set(page["research"]) == {original}
+        assert set(page["research"]) == {original, "26630216"}
         (claim,) = page["claims"]
         assert claim["joint_response"] and "affected" not in claim
-        (study,) = claim["studies"]
+        study = next(x for x in claim["studies"] if x["pmid"] == original)
         assert study["matched_monotherapy_mg"] == {name: 10, partner: 20}
         m = study["measurements"]
         assert (m["randomized_n"], m["complete_abpm_n"]) == (75, 62)
@@ -7611,4 +7614,62 @@ async def test_u35_midodrine_results_do_not_establish_hydrochloride_exposure():
     assert set(existing["research"]) == {"40415064"}
     assert (
         existing["resolution"] == "add_on_only" and "formulation_lead" not in existing
+    )
+
+
+@pytest.mark.asyncio
+async def test_u37_endpoint_polarity_and_different_salts_remain_separate():
+    h = PharmacyHarness()
+    for drug, partner, pid, key, value, warning in [
+        (
+            "oxytocin",
+            "methylergonovine",
+            "35852267",
+            "satisfactory_combined_pct",
+            80,
+            "不滿意",
+        ),
+        ("prazosin (hcl)", "oxymetazoline", "20203244", "day14_change", 7.9, "逆序"),
+        (
+            "enalapril",
+            "lercanidipine",
+            "26630216",
+            "combined_sbp_as_printed",
+            11.6,
+            "居家收縮壓",
+        ),
+        ("valsartan", "lercanidipine", "26164786", "randomized_n", 497, "449 人"),
+        (
+            "hydralazine",
+            "isosorbide dinitrate",
+            "28219917",
+            "randomized_n",
+            44,
+            "13、14、15",
+        ),
+    ]:
+        response = await h.query(
+            drug, intent="interaction", context={"partner": partner}
+        )
+        page = response.data["provider_results"]["ddi-evidence"]
+        assert any(warning in w for w in response.warnings)
+        (claim,) = page["claims"]
+        study = next(s for s in claim["studies"] if s["pmid"] == pid)
+        assert study["measurements"][key] == value
+        if pid == "28219917":
+            assert page["resolution"] == "add_on_only"
+        else:
+            assert page["uncertainty"] == "unresolved" and response.status == "partial"
+            assert any(pid in signal["contexts"] for signal in claim["signals"])
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    current = json.loads((d / "progress-114-u37b.json").read_bytes())
+    prior = json.loads((d / "progress-114-u35b.json").read_bytes())
+    for name in ("IMATINIB MESYLATE", "TAMSULOSIN HCL", "OXYTOCIN"):
+        assert current["evidence"][name]["after"] == prior["evidence"][name]["after"]
+    held = current["evidence"]["OXYTOCIN"]["held"]
+    assert held["methylergonovine"] == ["35852267"]
+    assert held["methylergonovine maleate"] == ["1033698", "26449959"]
+    assert (
+        "35852267"
+        not in lookup("oxytocin", partner="methylergonovine maleate")["research"]
     )

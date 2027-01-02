@@ -1,0 +1,600 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u37b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u36-registry-6": {
+      "query": "35999546[pmid] OR 35999520[pmid] OR 35950781[pmid] OR 35947046[pmid] OR 35852267[pmid] OR 35834242[pmid] OR 35668633[pmid] OR 35584801[pmid] OR 35399955[pmid] OR 35366432[pmid] OR 35346165[pmid] OR 35246227[pmid] OR 35144636[pmid] OR 35141873[pmid] OR 35106709[pmid] OR 35105339[pmid] OR 34935103[pmid] OR 34822113[pmid] OR 34785535[pmid] OR 34777240[pmid] OR 34764938[pmid] OR 34702064[pmid] OR 34688520[pmid] OR 34610830[pmid] OR 34518266[pmid] OR 34421824[pmid] OR 34344672[pmid] OR 34326100[pmid] OR 34184246[pmid] OR 34096413[pmid] OR 33952397[pmid] OR 33647734[pmid] OR 33598552[pmid] OR 33549312[pmid] OR 33536271[pmid] OR 33526633[pmid] OR 33423518[pmid] OR 33367811[pmid] OR 33247624[pmid] OR 33232518[pmid] OR 33177997[pmid] OR 33154284[pmid] OR 33144354[pmid] OR 33121980[pmid] OR 33069172[pmid] OR 33031175[pmid] OR 33000470[pmid] OR 32905623[pmid] OR 32732305[pmid] OR 32673517[pmid] OR 32640944[pmid] OR 32568636[pmid] OR 32223381[pmid] OR 32213183[pmid] OR 32203065[pmid] OR 32138746[pmid] OR 31969072[pmid] OR 31917607[pmid] OR 31900475[pmid] OR 31822251[pmid] OR 31812956[pmid] OR 31641769[pmid] OR 31548190[pmid] OR 31519694[pmid] OR 31324206[pmid] OR 31179244[pmid] OR 31136288[pmid] OR 31131671[pmid] OR 31085948[pmid] OR 31066177[pmid] OR 30961463[pmid] OR 30890109[pmid] OR 30857410[pmid] OR 30764699[pmid] OR 30760277[pmid]",
+      "observed": "2027-01-02",
+      "limit": 75,
+      "pmids": [
+        "30890109",
+        "32905623",
+        "35346165",
+        "33232518",
+        "31085948",
+        "31066177",
+        "31900475",
+        "32568636",
+        "30857410",
+        "32673517",
+        "33000470",
+        "35141873",
+        "35366432",
+        "33536271",
+        "32732305",
+        "31131671",
+        "32223381",
+        "31822251",
+        "35106709",
+        "33144354",
+        "33031175",
+        "34764938",
+        "31812956",
+        "33423518",
+        "33526633",
+        "35399955",
+        "31917607",
+        "33121980",
+        "35105339",
+        "32138746",
+        "33154284",
+        "34421824",
+        "30764699",
+        "31519694",
+        "34785535",
+        "31548190",
+        "33069172",
+        "30961463",
+        "34096413",
+        "33598552",
+        "33647734",
+        "32213183",
+        "35852267",
+        "32640944",
+        "31969072",
+        "30760277",
+        "34702064",
+        "35999546",
+        "33247624",
+        "33177997",
+        "35834242",
+        "32203065",
+        "34935103",
+        "31324206",
+        "33952397",
+        "34518266",
+        "35947046",
+        "35999520",
+        "34822113",
+        "34610830",
+        "35144636",
+        "34777240",
+        "35584801",
+        "31179244",
+        "34344672",
+        "33549312",
+        "35950781",
+        "34326100",
+        "35246227",
+        "31136288",
+        "34688520",
+        "35668633",
+        "34184246",
+        "33367811",
+        "31641769"
+      ],
+      "total": 75,
+      "warnings": []
+    },
+    "u36-registry-4": {
+      "query": "27788018[pmid] OR 27779896[pmid] OR 26349821[pmid] OR 38597214[pmid] OR 38154074[pmid] OR 35460884[pmid] OR 34896621[pmid] OR 34626828[pmid] OR 34339231[pmid] OR 33891615[pmid] OR 33558079[pmid] OR 33519466[pmid] OR 33155953[pmid] OR 33108255[pmid] OR 33037845[pmid] OR 32475230[pmid] OR 32379955[pmid] OR 32365359[pmid] OR 32294342[pmid] OR 32274344[pmid] OR 32228809[pmid] OR 32167747[pmid] OR 32150618[pmid] OR 32145658[pmid] OR 32142651[pmid] OR 32109013[pmid] OR 32094336[pmid] OR 32091533[pmid] OR 32020029[pmid] OR 31330187[pmid] OR 31107279[pmid] OR 30739745[pmid] OR 30368038[pmid] OR 30121892[pmid] OR 29414272[pmid] OR 29223724[pmid] OR 28621712[pmid] OR 28327122[pmid] OR 27183377[pmid] OR 27161018[pmid] OR 26953217[pmid] OR 26706649[pmid] OR 26419871[pmid] OR 26207958[pmid] OR 26028965[pmid] OR 25426401[pmid] OR 25321315[pmid] OR 25160063[pmid] OR 24616577[pmid] OR 24581419[pmid] OR 24100756[pmid] OR 23846759[pmid] OR 23845791[pmid] OR 23266540[pmid] OR 22801444[pmid] OR 22095893[pmid] OR 20837887[pmid] OR 20203244[pmid] OR 19738158[pmid] OR 19700947[pmid] OR 19687359[pmid] OR 19047577[pmid] OR 18945956[pmid] OR 18539917[pmid] OR 18426998[pmid] OR 18396107[pmid] OR 17868655[pmid] OR 17517949[pmid] OR 17515448[pmid] OR 17515447[pmid] OR 17069768[pmid] OR 16533484[pmid] OR 16489694[pmid] OR 16441468[pmid] OR 16391172[pmid]",
+      "observed": "2027-01-02",
+      "limit": 75,
+      "pmids": [
+        "32365359",
+        "22095893",
+        "32142651",
+        "32145658",
+        "25426401",
+        "29414272",
+        "29223724",
+        "25160063",
+        "33037845",
+        "34626828",
+        "32094336",
+        "32274344",
+        "30121892",
+        "33108255",
+        "32228809",
+        "24616577",
+        "32379955",
+        "16441468",
+        "34339231",
+        "32167747",
+        "22801444",
+        "26706649",
+        "30368038",
+        "33891615",
+        "26953217",
+        "32475230",
+        "28621712",
+        "16489694",
+        "34896621",
+        "26349821",
+        "32150618",
+        "26419871",
+        "24581419",
+        "18426998",
+        "17515448",
+        "16391172",
+        "17069768",
+        "19687359",
+        "23266540",
+        "23845791",
+        "28327122",
+        "31107279",
+        "33519466",
+        "20837887",
+        "23846759",
+        "35460884",
+        "17517949",
+        "19700947",
+        "27779896",
+        "27183377",
+        "19738158",
+        "17868655",
+        "26028965",
+        "27788018",
+        "31330187",
+        "38154074",
+        "38597214",
+        "32109013",
+        "30739745",
+        "32294342",
+        "18539917",
+        "27161018",
+        "33155953",
+        "24100756",
+        "18945956",
+        "16533484",
+        "17515447",
+        "19047577",
+        "25321315",
+        "26207958",
+        "32020029",
+        "33558079",
+        "20203244",
+        "18396107",
+        "32091533"
+      ],
+      "total": 75,
+      "warnings": []
+    },
+    "u36-registry-7": {
+      "query": "30715100[pmid] OR 30635887[pmid] OR 30571235[pmid] OR 30554548[pmid] OR 30418098[pmid] OR 30292481[pmid] OR 30266885[pmid] OR 30262460[pmid] OR 30192326[pmid] OR 29777016[pmid] OR 29685860[pmid] OR 29571842[pmid] OR 29461925[pmid] OR 29402064[pmid] OR 29212825[pmid] OR 29185557[pmid] OR 29183908[pmid] OR 28973174[pmid] OR 28957341[pmid] OR 28939617[pmid] OR 28832365[pmid] OR 28739832[pmid] OR 28619989[pmid] OR 28525977[pmid] OR 28235817[pmid] OR 28219917[pmid] OR 28129985[pmid] OR 28030716[pmid] OR 27919055[pmid] OR 27831492[pmid] OR 27766347[pmid] OR 27320368[pmid] OR 27289122[pmid] OR 27271310[pmid] OR 27221952[pmid] OR 27206810[pmid] OR 27178897[pmid] OR 27165954[pmid] OR 27161620[pmid] OR 27143274[pmid] OR 27102499[pmid] OR 27073236[pmid] OR 27009893[pmid] OR 26859491[pmid] OR 26846860[pmid] OR 26822326[pmid] OR 26814235[pmid] OR 26810526[pmid] OR 26746184[pmid] OR 26630216[pmid] OR 26476086[pmid] OR 26464212[pmid] OR 26459421[pmid] OR 26265125[pmid] OR 26261902[pmid] OR 26202097[pmid] OR 26164786[pmid] OR 26044442[pmid] OR 25887355[pmid] OR 25823544[pmid] OR 25801872[pmid] OR 25712944[pmid] OR 25700288[pmid] OR 25677598[pmid] OR 25666468[pmid] OR 25657175[pmid] OR 25652389[pmid] OR 25629741[pmid] OR 25605552[pmid] OR 25589782[pmid] OR 25531297[pmid] OR 25503550[pmid] OR 25497513[pmid] OR 25267796[pmid] OR 25229335[pmid]",
+      "observed": "2027-01-02",
+      "limit": 75,
+      "pmids": [
+        "27102499",
+        "25652389",
+        "30266885",
+        "26630216",
+        "27766347",
+        "26164786",
+        "27009893",
+        "26810526",
+        "26202097",
+        "25589782",
+        "28030716",
+        "25700288",
+        "26044442",
+        "29185557",
+        "28619989",
+        "25497513",
+        "25605552",
+        "27271310",
+        "25503550",
+        "30192326",
+        "27919055",
+        "27206810",
+        "26822326",
+        "26476086",
+        "25229335",
+        "28739832",
+        "27161620",
+        "28525977",
+        "29685860",
+        "29183908",
+        "30262460",
+        "30418098",
+        "30715100",
+        "29571842",
+        "25666468",
+        "30571235",
+        "25887355",
+        "25629741",
+        "29461925",
+        "26265125",
+        "25823544",
+        "25677598",
+        "27165954",
+        "27221952",
+        "25801872",
+        "25712944",
+        "29777016",
+        "28973174",
+        "28129985",
+        "28832365",
+        "28235817",
+        "28957341",
+        "29402064",
+        "27289122",
+        "26459421",
+        "27320368",
+        "30554548",
+        "25267796",
+        "27178897",
+        "25657175",
+        "28939617",
+        "30635887",
+        "27143274",
+        "27073236",
+        "29212825",
+        "30292481",
+        "26859491",
+        "28219917",
+        "26261902",
+        "26464212",
+        "27831492",
+        "26846860",
+        "26814235",
+        "26746184",
+        "25531297"
+      ],
+      "total": 75,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "35852267": {
+      "pmid": "35852267",
+      "title": "Prophylactic Methylergonovine and Oxytocin Compared With Oxytocin Alone in Patients Undergoing Intrapartum Cesarean Birth: A Randomized Controlled Trial.",
+      "year": "2022",
+      "doi": "10.1097/AOG.0000000000004857",
+      "abstract_sha256": "334dbb3075c40f85254020486574d642b439c712070299afff6e135cda13e911"
+    },
+    "20203244": {
+      "pmid": "20203244",
+      "title": "Fluticasone reverses oxymetazoline-induced tachyphylaxis of response and rebound congestion.",
+      "year": "2010",
+      "doi": "10.1164/rccm.200911-1701OC",
+      "abstract_sha256": "d3df7365d6a6fa0a5863b70b31768beb63dbedb13783f2f78eebe7448613d91f"
+    },
+    "26630216": {
+      "pmid": "26630216",
+      "title": "Effects of the lercanidipine-enalapril combination vs. the corresponding monotherapies on home blood pressure in hypertension: evidence from a large database.",
+      "year": "2016",
+      "doi": "10.1097/HJH.0000000000000767",
+      "abstract_sha256": "19d7422e85cbb2bb8096f63ddf8ac14233ed586315ea1c442200cb92f6ae9d9f"
+    },
+    "26164786": {
+      "pmid": "26164786",
+      "title": "Evaluation of the Efficacy and Safety of the Lercanidipine/Valsartan Combination in Korean Patients With Essential Hypertension Not Adequately Controlled With Lercanidipine Monotherapy: A Randomized, Multicenter, Parallel Design, Phase III Clinical Trial.",
+      "year": "2015",
+      "doi": "10.1016/j.clinthera.2015.05.512",
+      "abstract_sha256": "c455c22675e1d4f910b045348f4e67d55f7aa609fa143aee0aa0df0449338d31"
+    },
+    "28219917": {
+      "pmid": "28219917",
+      "title": "Isosorbide Dinitrate, With or Without Hydralazine, Does Not Reduce Wave Reflections, Left Ventricular Hypertrophy, or Myocardial Fibrosis in Patients With Heart Failure With Preserved Ejection Fraction.",
+      "year": "2017",
+      "doi": "10.1161/JAHA.116.004262",
+      "abstract_sha256": "3bd91cbe75d4a8971805ff40eadc0ea53d6b3582cf1dfada37c821fee5919491",
+      "pmcid": "PMC5523746"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "登錄主要終點數值與組別總人數相同，張力評價標題與摘要方向不一致。",
+        "next_step": "核對登錄歷版及論文結果表的事件編碼與時間窗。禁止自行改用互補百分比。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "35852267": "NCT03904446 額外用藥欄兩組各 80，張力不滿意 64 和 33。摘要報額外用藥 20% 和 55%，張力滿意 80% 和 41%。"
+        },
+        "variables": [
+          "終點分子與分母",
+          "子宮張力評價方向"
+        ],
+        "uncertainty": "登錄主要終點數值與組別總人數相同，張力評價標題與摘要方向不一致。"
+      },
+      "pair": [
+        "methylergonovine",
+        "oxytocin"
+      ],
+      "searches": [
+        "u36-registry-6"
+      ],
+      "findings": [
+        {
+          "pmid": "35852267",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "additional uterotonic use during intrapartum cesarean birth",
+          "direction": "reported",
+          "observation": "摘要報告合用及對照需要額外子宮收縮劑分別 20% 和 55%（RR 0.4，95% CI 0.2–0.6），子宮張力滿意 80% 和 41%，平均定量失血 967 和 1315 mL。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 160.0,
+            "arm_n": 80.0,
+            "additional_combined_pct": 20.0,
+            "additional_control_pct": 55.0,
+            "rr": 0.4,
+            "ci95_lower": 0.2,
+            "ci95_upper": 0.6,
+            "satisfactory_combined_pct": 80.0,
+            "satisfactory_control_pct": 41.0,
+            "loss_combined_ml": 967.0,
+            "loss_control_ml": 1315.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "端點次序與單位待核，不假定信賴區間對稱。",
+        "next_step": "追原圖表與更正資料，核對原始流量單位和差值方向。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "20203244": "摘要第 1 日區間 −19.2 至 −86，第 14 日寫 7.9，區間 −41.3 至 25.5，單位寫 L x in(-1)。"
+        },
+        "variables": [
+          "第 14 日符號",
+          "單位",
+          "區間端點順序"
+        ],
+        "uncertainty": "端點次序與單位待核，不假定信賴區間對稱。"
+      },
+      "pair": [
+        "prazosin (hcl)",
+        "oxymetazoline"
+      ],
+      "searches": [
+        "u36-registry-4"
+      ],
+      "findings": [
+        {
+          "pmid": "20203244",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "nasal inspiratory flow after an oral alpha one antagonist challenge",
+          "direction": "reported",
+          "observation": "摘要列第 1 日 prazosin 相對基線改變 −52.6 L/min（端點依所載次序為 −19.2、−86），第 14 日列 7.9（−41.3 至 25.5），作者稱先前反應消失。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "post_hours": 2.0,
+            "day1_change": -52.6,
+            "day1_first": -19.2,
+            "day1_second": -86.0,
+            "day14_change": 7.9,
+            "day14_first": -41.3,
+            "day14_second": 25.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "合用收縮壓改變方向未解，不能套用其他研究的下降數值。",
+        "next_step": "追居家血壓原表、分析分母及更正，不自行補負號。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "26630216": "摘要單用 −8.8，合用 11.6 mmHg，文字卻稱降幅較大。"
+        },
+        "variables": [
+          "收縮壓改變符號",
+          "分析集"
+        ],
+        "uncertainty": "合用收縮壓改變方向未解，不能套用其他研究的下降數值。"
+      },
+      "pair": [
+        "lercanidipine",
+        "enalapril"
+      ],
+      "searches": [
+        "u36-registry-7"
+      ],
+      "findings": [
+        {
+          "pmid": "26630216",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "home blood pressure after ten weeks of combination or single therapy",
+          "direction": "reported",
+          "observation": "摘要列收縮壓與舒張壓校正變化，安慰劑 −1.8/−1.6、單藥 −8.8/−5.9、合用 11.6/−7.6 mmHg。文字稱合用降幅較大。",
+          "pathways": [],
+          "measurements": {
+            "valid_home_n": 854.0,
+            "weeks": 10.0,
+            "placebo_sbp": -1.8,
+            "placebo_dbp": -1.6,
+            "mono_sbp": -8.8,
+            "mono_dbp": -5.9,
+            "combined_sbp_as_printed": 11.6,
+            "combined_dbp": -7.6
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "實收與隨機人數無法核合，不推定為失訪。",
+        "next_step": "核對篩選、分派、分析及延伸期人數與登錄版本。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "26164786": "摘要三組合計 497 人，NCT01928628 登錄實收 449 人。"
+        },
+        "variables": [
+          "隨機人數",
+          "實收人數"
+        ],
+        "uncertainty": "實收與隨機人數無法核合，不推定為失訪。"
+      },
+      "pair": [
+        "valsartan",
+        "lercanidipine"
+      ],
+      "searches": [
+        "u36-registry-7"
+      ],
+      "findings": [
+        {
+          "pmid": "26164786",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "sitting diastolic blood pressure after eight weeks of randomized add on treatment",
+          "direction": "reported",
+          "observation": "第八週坐姿舒張壓相較基線平均變化，單用 −2.0，低、高劑量加用 −6.7、−8.1 mmHg。相對單用校正平均差 −4.6（95% CI −6.5 至 −2.6）、−5.9（−7.9 至 −4.0）mmHg。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 497.0,
+            "mono_n": 166.0,
+            "low_n": 168.0,
+            "high_n": 163.0,
+            "week": 8.0,
+            "mono_dbp": -2.0,
+            "low_dbp": -6.7,
+            "high_dbp": -8.1,
+            "low_difference": -4.6,
+            "high_difference": -5.9,
+            "extension_n": 74.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydralazine",
+        "isosorbide dinitrate"
+      ],
+      "searches": [
+        "u36-registry-7"
+      ],
+      "findings": [
+        {
+          "pmid": "28219917",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "arterial wave reflection magnitude with and without hydralazine",
+          "direction": "reported",
+          "observation": "摘要合用組反射幅度平均值於基線、三個月、六個月為 0.39、0.31、0.44，P=0.03。單用組 P=0.64。合用組六分鐘步行距離由 343.3 至 277.0 公尺。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 44.0,
+            "alone_n": 13.0,
+            "combined_n": 15.0,
+            "placebo_n": 16.0,
+            "combined_baseline": 0.39,
+            "combined_month3": 0.31,
+            "combined_month6": 0.44,
+            "combined_p": 0.03,
+            "alone_p": 0.64,
+            "walk_baseline_m": 343.3,
+            "walk_month6_m": 277.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "methylergonovine",
+        "oxytocin"
+      ],
+      "pmid": "35852267",
+      "endpoint": "additional uterotonic use during intrapartum cesarean birth",
+      "locator": "abstract",
+      "source_sha256": "334dbb3075c40f85254020486574d642b439c712070299afff6e135cda13e911",
+      "index_drug": "oxytocin",
+      "measured_entity": "physiologic_response",
+      "population": "單中心、隨機、安慰劑對照。產程中剖腹產者均給靜脈 oxytocin，肌肉加用 methylergonovine 或生理食鹽水，各 80 人。",
+      "limits": "NCT03904446 的主要終點列兩組均 80，張力欄標不滿意 64 和 33，方向及定義待核。無 methylergonovine 單藥組，不確認 maleate 鹽型，不換算摘要輸注速度。"
+    },
+    {
+      "pair": [
+        "prazosin (hcl)",
+        "oxymetazoline"
+      ],
+      "pmid": "20203244",
+      "endpoint": "nasal inspiratory flow after an oral alpha one antagonist challenge",
+      "locator": "abstract",
+      "source_sha256": "d3df7365d6a6fa0a5863b70b31768beb63dbedb13783f2f78eebe7448613d91f",
+      "index_drug": "oxymetazoline",
+      "measured_entity": "physiologic_response",
+      "population": "19 名健康受試者，隨機雙盲交叉。連續鼻用 oxymetazoline，第 1、14、17 日接受口服 prazosin 或安慰劑，測量前後兩小時的鼻吸氣流量。第 14 日後另加鼻用 fluticasone。NCT00487032 介入列 Prazosin hydrochloride。",
+      "limits": "首日區間端點逆序，第 14 日單位及點估計與區間中心有疑義。不可自行補負號。非兩藥的單獨組間效應，不以挑戰推定一般臨床交互作用。"
+    },
+    {
+      "pair": [
+        "lercanidipine",
+        "enalapril"
+      ],
+      "pmid": "26630216",
+      "endpoint": "home blood pressure after ten weeks of combination or single therapy",
+      "locator": "abstract",
+      "source_sha256": "19d7422e85cbb2bb8096f63ddf8ac14233ed586315ea1c442200cb92f6ae9d9f",
+      "index_drug": "enalapril",
+      "measured_entity": "physiologic_response",
+      "population": "雙盲隨機試驗。854 名基線及治療後有有效居家血壓紀錄者，安慰劑、兩藥各兩個單方用量與四個合用組。追蹤十週。",
+      "limits": "摘要合用收縮壓數值未見負號，與文字方向有疑義。NCT01093807 登錄共 1039 人，不等於 854 名居家測量分析者。非另一篇動態血壓試驗，未核鹽型。"
+    },
+    {
+      "pair": [
+        "valsartan",
+        "lercanidipine"
+      ],
+      "pmid": "26164786",
+      "endpoint": "sitting diastolic blood pressure after eight weeks of randomized add on treatment",
+      "locator": "abstract",
+      "source_sha256": "c455c22675e1d4f910b045348f4e67d55f7aa609fa143aee0aa0df0449338d31",
+      "index_drug": "lercanidipine",
+      "measured_entity": "physiologic_response",
+      "population": "高血壓單用 lercanidipine 後未達標。摘要列 497 人隨機分三組，單用 166 人，加用 valsartan 兩個劑量分別 168 及 163 人。",
+      "limits": "NCT01928628 實收 449 人與摘要不符。無 valsartan 單方對照，不推論協同，未核 lercanidipine 鹽型。第二期 74 人不另計。"
+    },
+    {
+      "pair": [
+        "hydralazine",
+        "isosorbide dinitrate"
+      ],
+      "pmid": "28219917",
+      "endpoint": "arterial wave reflection magnitude with and without hydralazine",
+      "locator": "abstract",
+      "source_sha256": "3bd91cbe75d4a8971805ff40eadc0ea53d6b3582cf1dfada37c821fee5919491",
+      "index_drug": "isosorbide dinitrate",
+      "measured_entity": "physiologic_response",
+      "population": "射出分率保留的心衰竭患者，雙盲隨機 44 人。isosorbide dinitrate 單用 13 人、加 hydralazine 15 人、安慰劑 16 人。",
+      "limits": "組內時間變化非組間效果。NCT01516346 二十四週反射幅度分母為 13、14、15，非原分派人數。沒有 hydralazine 單用組，未確認鹽型。"
+    }
+  ]
+}

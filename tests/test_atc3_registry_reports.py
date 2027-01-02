@@ -826,3 +826,56 @@ def test_u33_posted_outcomes_keep_participant_sets_and_unavailable_limit():
                     )
                     == item["groups"]
                 )
+
+
+def test_u37_registry_outcomes_keep_the_posted_polarity_and_group_identity():
+    audit = read(D / "u37-comparisons.json")
+    assert not audit["credit"] and not audit["clinical_transfer"]
+    assert audit["scan_sha256"] == M["sha"](D / "u34-scan.json")
+    assert audit["receipts_sha256"] == M["sha"](D / "u36-receipts.json")
+    records = audit["reviews"]
+    assert len(records) == 7
+    need, loss, tone, transfusion = records["NCT03904446"]["outcomes"]
+    assert "Unsatisfactory" in tone["title"]
+    for item, values in [
+        (need, ["80", "80"]),
+        (loss, ["967", "1315"]),
+        (tone, ["64", "33"]),
+        (transfusion, ["4", "18"]),
+    ]:
+        observed = item["classes"][0]["categories"][0]["measurements"]
+        assert {v["groupId"]: v["value"] for v in observed} == dict(
+            zip(("OG000", "OG001"), values, strict=True)
+        )
+    assert records["NCT00487032"]["salt_intervention"] == "Prazosin hydrochloride"
+    assert records["NCT01928628"]["enrollment"]["count"] == 449
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        for nct, row in records.items():
+            p, log, url = M["registry_capture"](Path(folder), "u36", nct, row["sha256"])
+            trial = read(p)
+            assert (log["observed"], url) == (row["observed"], row["url"])
+            protocol = trial["protocolSection"]
+            assert protocol["identificationModule"]["nctId"] == nct
+            assert protocol["designModule"]["enrollmentInfo"] == row["enrollment"]
+            assert any(
+                ref.get("pmid") == row["pmid"] and ref["type"] in {"RESULT", "DERIVED"}
+                for ref in protocol["referencesModule"]["references"]
+            )
+            if "salt_intervention" in row:
+                assert row["salt_intervention"] in {
+                    i["name"]
+                    for i in protocol["armsInterventionsModule"]["interventions"]
+                }
+            for endpoint in row["outcomes"]:
+                measures = trial["resultsSection"]["outcomeMeasuresModule"][
+                    "outcomeMeasures"
+                ]
+                (measure,) = [m for m in measures if m["title"] == endpoint["title"]]
+                assert measure["reportingStatus"] == "POSTED"
+                for key, value in endpoint.items():
+                    if key == "groups":
+                        assert [
+                            {"id": g["id"], "title": g["title"]} for g in measure[key]
+                        ] == value
+                    else:
+                        assert measure[key] == value

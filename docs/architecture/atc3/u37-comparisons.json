@@ -1,0 +1,403 @@
+{
+  "scope": "intervention_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "scan_sha256": "1cf663f66b2cfe645f91fe243e7cd1d45964f4b3b29928762bd33342fb806d80",
+  "receipts_sha256": "46b4a78a2996c3286a58a29b6fb6705e25175d8b872731b415a2cba46715e80a",
+  "reviews": {
+    "NCT03904446": {
+      "pmid": "35852267",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT03904446",
+      "observed": "2027-01-02T04:35:33.422228+00:00",
+      "sha256": "14a0fd55558d9243129032c582e7c22e12ccb4d3170d59e9fc47a64913efd476",
+      "last_update": {
+        "date": "2022-08-01",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 160,
+        "type": "ACTUAL"
+      },
+      "reason": "登錄主要終點兩組各 80，無法分辨事件數。子宮張力不滿意 64 與 33，論文滿意比例為 80% 與 41%。平均定量失血則一致。",
+      "next_step": "追原文及登錄歷次版本。不可自行翻轉事件方向，不推導 maleate。",
+      "outcomes": [
+        {
+          "title": "Number of Participants With Need for Additional Uterotonics (Methylergonovine, Carboprost, Misoprostol)",
+          "type": "PRIMARY",
+          "paramType": "COUNT_OF_PARTICIPANTS",
+          "unitOfMeasure": "Participants",
+          "timeFrame": "Assessed from the time of cesarean section until 24 hours postdelivery",
+          "denoms": [
+            {
+              "units": "Participants",
+              "counts": [
+                {
+                  "groupId": "OG000",
+                  "value": "80"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "80"
+                }
+              ]
+            }
+          ],
+          "classes": [
+            {
+              "categories": [
+                {
+                  "measurements": [
+                    {
+                      "groupId": "OG000",
+                      "value": "80"
+                    },
+                    {
+                      "groupId": "OG001",
+                      "value": "80"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "OG000",
+              "title": "Methylergonovine 0.2 mg"
+            },
+            {
+              "id": "OG001",
+              "title": "Placebo (Normal Saline)"
+            }
+          ]
+        },
+        {
+          "title": "Quantitative Blood Loss",
+          "type": "SECONDARY",
+          "paramType": "MEAN",
+          "unitOfMeasure": "mL",
+          "timeFrame": "Quantitative Blood Loss is measured at the completion of the cesarean delivery, an average of 2 hours",
+          "denoms": [
+            {
+              "units": "Participants",
+              "counts": [
+                {
+                  "groupId": "OG000",
+                  "value": "80"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "80"
+                }
+              ]
+            }
+          ],
+          "classes": [
+            {
+              "categories": [
+                {
+                  "measurements": [
+                    {
+                      "groupId": "OG000",
+                      "value": "967",
+                      "spread": "429"
+                    },
+                    {
+                      "groupId": "OG001",
+                      "value": "1315",
+                      "spread": "915"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "dispersionType": "Standard Deviation",
+          "groups": [
+            {
+              "id": "OG000",
+              "title": "Methylergonovine 0.2 mg"
+            },
+            {
+              "id": "OG001",
+              "title": "Placebo (Normal Saline)"
+            }
+          ]
+        },
+        {
+          "title": "Number of Patients With Unsatisfactory Uterine Tone 4 Min Following Delivery as Assessed by the Obstetrician",
+          "type": "SECONDARY",
+          "paramType": "COUNT_OF_PARTICIPANTS",
+          "unitOfMeasure": "Participants",
+          "timeFrame": "Obstetricians will assess the uterine tone 4 minutes following delivery of the infant",
+          "denoms": [
+            {
+              "units": "Participants",
+              "counts": [
+                {
+                  "groupId": "OG000",
+                  "value": "80"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "80"
+                }
+              ]
+            }
+          ],
+          "classes": [
+            {
+              "categories": [
+                {
+                  "measurements": [
+                    {
+                      "groupId": "OG000",
+                      "value": "64"
+                    },
+                    {
+                      "groupId": "OG001",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "OG000",
+              "title": "Methylergonovine 0.2 mg"
+            },
+            {
+              "id": "OG001",
+              "title": "Placebo (Normal Saline)"
+            }
+          ]
+        },
+        {
+          "title": "The Number of Patients Who Required a Blood Transfusion During the Delivery Hospitalization",
+          "type": "SECONDARY",
+          "paramType": "COUNT_OF_PARTICIPANTS",
+          "unitOfMeasure": "Participants",
+          "timeFrame": "The need for a blood transfusion during the cesarean section up until hospital discharge (which is typically postpartum day number 3 for patients undergoing cesarean delivery)",
+          "denoms": [
+            {
+              "units": "Participants",
+              "counts": [
+                {
+                  "groupId": "OG000",
+                  "value": "80"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "80"
+                }
+              ]
+            }
+          ],
+          "classes": [
+            {
+              "categories": [
+                {
+                  "measurements": [
+                    {
+                      "groupId": "OG000",
+                      "value": "4"
+                    },
+                    {
+                      "groupId": "OG001",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "OG000",
+              "title": "Methylergonovine 0.2 mg"
+            },
+            {
+              "id": "OG001",
+              "title": "Placebo (Normal Saline)"
+            }
+          ]
+        }
+      ]
+    },
+    "NCT00487032": {
+      "pmid": "20203244",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00487032",
+      "observed": "2027-01-02T04:35:34.697775+00:00",
+      "sha256": "8a37ee12855a163a427457a1d6393fbfa57a708abdad6a3cafebac8bdf55bd75",
+      "last_update": {
+        "date": "2019-04-12",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 19,
+        "type": "ACTUAL"
+      },
+      "reason": "登錄介入明列 Prazosin hydrochloride，摘要對應試驗識別碼和 19 人。首日區間逆序，第十四日單位和符號待核。",
+      "next_step": "追原圖表。不可依區間中心改正點估計。",
+      "outcomes": [],
+      "salt_intervention": "Prazosin hydrochloride"
+    },
+    "NCT01093807": {
+      "pmid": "26630216",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01093807",
+      "observed": "2027-01-02T04:35:33.733456+00:00",
+      "sha256": "e50787fd2e81c9c7bbdc759777b082056b10bfe363b615608d6f405137b7f370",
+      "last_update": {
+        "date": "2011-04-29",
+        "type": "ESTIMATED"
+      },
+      "enrollment": {
+        "count": 1039,
+        "type": "ACTUAL"
+      },
+      "reason": "登錄實收 1039 人。摘要居家血壓分析 854 人，文字下降而合用收縮壓數值未見負號。",
+      "next_step": "回查各組原始表及測量時段。",
+      "outcomes": []
+    },
+    "NCT01928628": {
+      "pmid": "26164786",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01928628",
+      "observed": "2027-01-02T04:35:34.001716+00:00",
+      "sha256": "9d4a575152911bbe09db6bddb3bfd42fc749629a35669045331b6759368f031f",
+      "last_update": {
+        "date": "2013-08-28",
+        "type": "ESTIMATED"
+      },
+      "enrollment": {
+        "count": 449,
+        "type": "ACTUAL"
+      },
+      "reason": "登錄實收 449 人，摘要隨機分派 497 人，延伸期不屬獨立試驗。",
+      "next_step": "回查原始分派及分析集，保留鹽型未解。",
+      "outcomes": []
+    },
+    "NCT01516346": {
+      "pmid": "28219917",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01516346",
+      "observed": "2027-01-02T04:35:34.327931+00:00",
+      "sha256": "0932f23497fb1ef39e668231413396d5a2d4f7f920b4656a8ce05385a7007a96",
+      "last_update": {
+        "date": "2022-06-21",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 44,
+        "type": "ACTUAL"
+      },
+      "reason": "登錄主要終點取 24 週。分母 13、14、15 與分派 13、15、16 分列。",
+      "next_step": "追缺失值處理，無 hydralazine 單用組，不推論協同。",
+      "outcomes": [
+        {
+          "title": "Wave Reflection Magnitude",
+          "type": "PRIMARY",
+          "paramType": "MEAN",
+          "unitOfMeasure": "dimensionless ratio",
+          "timeFrame": "24 weeks",
+          "denoms": [
+            {
+              "units": "Participants",
+              "counts": [
+                {
+                  "groupId": "OG000",
+                  "value": "13"
+                },
+                {
+                  "groupId": "OG001",
+                  "value": "14"
+                },
+                {
+                  "groupId": "OG002",
+                  "value": "15"
+                }
+              ]
+            }
+          ],
+          "classes": [
+            {
+              "categories": [
+                {
+                  "measurements": [
+                    {
+                      "groupId": "OG000",
+                      "value": "0.38",
+                      "lowerLimit": "0.33",
+                      "upperLimit": "0.43"
+                    },
+                    {
+                      "groupId": "OG001",
+                      "value": "0.44",
+                      "lowerLimit": "0.37",
+                      "upperLimit": "0.51"
+                    },
+                    {
+                      "groupId": "OG002",
+                      "value": "0.37",
+                      "lowerLimit": "0.31",
+                      "upperLimit": "0.43"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "dispersionType": "95% Confidence Interval",
+          "groups": [
+            {
+              "id": "OG000",
+              "title": "Isosorbide Dinitrate"
+            },
+            {
+              "id": "OG001",
+              "title": "Isosorbide Dinitrate + Hydralazine"
+            },
+            {
+              "id": "OG002",
+              "title": "Placebo"
+            }
+          ]
+        }
+      ]
+    },
+    "NCT04108104": {
+      "pmid": "38597214",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT04108104",
+      "observed": "2027-01-02T04:35:35.052936+00:00",
+      "sha256": "46f05f005ecf176f4fb5b86a84e4dcb7b73cf87879c15a5ef7d02f5820d0fb10",
+      "last_update": {
+        "date": "2024-04-15",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 154,
+        "type": "ACTUAL"
+      },
+      "reason": "低、高劑量同時調整 prazosin 和 cyproheptadine，另為安慰劑。",
+      "next_step": "缺單方對照，追可獨立區分單藥效應的試驗。",
+      "outcomes": []
+    },
+    "NCT00223691": {
+      "pmid": "27271310",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00223691",
+      "observed": "2027-01-02T04:35:35.423584+00:00",
+      "sha256": "871b72a940fc7c9a802285e7769c96fe2a987ab6a6f05579d108e4d65e32b604",
+      "last_update": {
+        "date": "2017-01-18",
+        "type": "ESTIMATED"
+      },
+      "enrollment": {
+        "count": 389,
+        "type": "ACTUAL"
+      },
+      "reason": "單篇比較使用加壓裝置，不能由登錄中的其他藥品建立新夥伴。",
+      "next_step": "回查各項藥品試驗與不同時序的報告。",
+      "outcomes": []
+    }
+  }
+}

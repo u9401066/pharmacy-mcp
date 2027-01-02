@@ -195,6 +195,11 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "35852267": "NCT03904446 額外用藥欄兩組皆 80，張力標為不滿意，摘要報滿意。勿反轉事件或併入 methylergonovine maleate。",
+    "20203244": "NCT00487032 明列 prazosin hydrochloride。首日區間逆序，第 14 日單位和符號待核。勿自行補負號。",
+    "26630216": "居家收縮壓摘要稱下降卻列 11.6 mmHg。保留符號差異，勿與另一試驗的動態血壓合併。",
+    "26164786": "NCT01928628 登錄 449 人，摘要分派 497 人。無 valsartan 單用組，未確認 lercanidipine 鹽型。",
+    "28219917": "NCT01516346 的 24 週反射幅度分母 13、14、15 與分派人數分列。僅有加用對照，未核 hydralazine 鹽型。",
     "28794253": "NCT02308124 隨機分派 87 人，三個月血壓終點 65 人。組內改善不能證明合用較佳或等效。未核 midodrine 鹽型。",
     "27614145": "NCT02173288 四組說明各 15 人，實收共 50 人。一個月與三個月的比較對象不同。未核 midodrine 鹽型。",
     "26144908": "DATA-Switch 換藥研究。摘要 20 mg 與 PMC4620731 方法及 NCT00926380 的 20 μg 不一致，禁止據此決定劑量。",

@@ -1,0 +1,61 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "ebcc4f2ac04225088efa09392be7a06e65f3d863b316067b5d56002be19c060f",
+  "from": "20270102-u35b",
+  "through": "20270102-u37b",
+  "patch_sha256": "b544703c733b8f82a47411495d933b2606ff7eecea3d9417ba965aea0ae7e58e",
+  "sources_added": [
+    "u36-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 6,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1670
+  },
+  "changes": [
+    {
+      "pmid": "17517949",
+      "name": "SULFADIAZINE",
+      "partner": "pyrimethamine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17517949",
+      "name": "SULFADIAZINE",
+      "partner": "sulfamethoxazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17517949",
+      "name": "SULFADIAZINE",
+      "partner": "trimethoprim",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "21546629",
+      "name": "FUSIDIC ACID",
+      "partner": "linezolid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27999035",
+      "name": "PLASMA PROTEIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "28140392",
+      "name": "CHLORAMBUCIL",
+      "partner": "lenalidomide",
+      "before": null,
+      "after": "retrieve_abstract"
+    }
+  ]
+}

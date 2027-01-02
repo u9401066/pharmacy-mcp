@@ -1,0 +1,110 @@
+{
+  "patch_sha256": "b544703c733b8f82a47411495d933b2606ff7eecea3d9417ba965aea0ae7e58e",
+  "snapshot": "ed82f06f29f8fa3346eb23a791d76b8c169cae3e304d390ec303d4d987bef514",
+  "records": {
+    "C09A-2": {
+      "name": "ENALAPRIL",
+      "code": "AC425841G0",
+      "ingredient": "ENALAPRIL MALEATE 20 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第042584號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042584號",
+          "sha256": "5fc45f9c563ed38b2c5dcd2752963e5f7388b5cffce8b0badba5ec795a14ca48",
+          "observed": "2026-12-31T16:57:12.052111+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC042584%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "amiloride",
+              "spironolactone"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b7bf5eac8ff0242fcf42a349a774cb706ff4410e1cb1336d73fc19978578370e",
+            "3": "ff4c13c32110748158da0b423f23861cc1df816c1be6f3dd7c7d37e17577b8db",
+            "7": "c143b5705a99afbf85b5c0ba794e57fece37ff8cfffc6cc20b3cfdb7ab63b9ea",
+            "11": "3703549c2707a6c935dc39ef3b572550c8b48d9ef9886b4dc7f27621fb3bd62d"
+          },
+          "hits": [
+            "amiloride",
+            "spironolactone"
+          ]
+        }
+      ]
+    },
+    "C09C-1": {
+      "name": "VALSARTAN",
+      "code": "BC23374100",
+      "ingredient": "VALSARTAN 160 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023374號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023374號",
+          "sha256": "b0fd90628f8514369653b9c115451c29defcde391b78bb54b9618e7295c75c54",
+          "observed": "2026-12-31T15:58:41.212763+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023374%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "aliskiren",
+              "furosemide",
+              "hydrochlorothiazide"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6c98554dd2807912b106f71cddb265617d4e7fa911b23f3cad8b9e076f5f62f9",
+            "3": "adb147312e9ada717476dd1a4e12da4bc5fc7d941fb6957d96a82dc939e7089c",
+            "7": "4fce47a5f0131703ad8ebfaaac00223421373d3a7f15790e70fd4257cab8de71",
+            "11": "44efe6ba6e6fd3d4e5b92e7bcc351a269a4f2f56c8e577af02021d062e539888"
+          },
+          "hits": [
+            "aliskiren",
+            "furosemide",
+            "hydrochlorothiazide"
+          ]
+        }
+      ]
+    },
+    "H01B-2": {
+      "name": "OXYTOCIN",
+      "code": "AC33873229",
+      "ingredient": "OXYTOCIN 10 IU/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第033873號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cab4fd5c-15d8-4c16-8a1c-0720fda28ab6?c=2",
+          "sha256": "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3",
+          "observed": "2026-12-31T19:52:49.164075+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cab4fd5c-15d8-4c16-8a1c-0720fda28ab6?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f35d00bc-1d49-44a6-83c5-a4619fa04810?c=2",
+          "sha256": "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e",
+          "observed": "2026-12-31T19:52:53.042703+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f35d00bc-1d49-44a6-83c5-a4619fa04810?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        }
+      ]
+    }
+  }
+}

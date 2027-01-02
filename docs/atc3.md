@@ -5570,3 +5570,25 @@ d=docs/architecture/atc3
 移除 `--plan-only` 可重播完整分流。產生新計畫時改用未使用的批號，用 PubMed Search MCP 0.12.0 環境執行 `scripts/ddi_update.py collect`，凍結原始回應與 [receipts](architecture/atc3/u36-receipts.json)。暫存選測比對每頁要求與實際返回的 PMID 集合，再重播 [intake](architecture/atc3/u36-intake.json) 和 [preflight](architecture/atc3/u36-preflight.json)。
 
 八頁收件皆完整，16 筆缺摘要，18 筆先查物種，101 筆優先核對對照和終點，456 筆待讀，另有一篇 [30857410](https://pubmed.ncbi.nlm.nih.gov/30857410/) 被 PubMed 標為 Retracted Publication 而隔離。以上合計 592，沒有增加任何達標席次。先追額外子宮收縮劑、血壓與鼻吸氣流量等原始終點。僅靠自動分流可能漏掉原始研究。
+
+## u37b
+
+```json
+{"intent":"interaction","query":"oxytocin","context":{"partner":"methylergonovine"}}
+```
+
+[PubMed 35852267](https://pubmed.ncbi.nlm.nih.gov/35852267/) 兩組都使用 oxytocin，各 80 人。摘要列需要額外子宮收縮劑的比例為加藥 20%、對照 55%，[NCT03904446](https://clinicaltrials.gov/study/NCT03904446)主要終點兩欄皆 80，恰與人數相同。論文列張力滿意 80%、41%，登錄的「不滿意」項下為 64、33 人。平均失血量 967 與 1315 mL 則可對上。追原始事件表、四分鐘評估及分母，勿倒算百分比或推估個人用藥。另查 `methylergonovine maleate` 保留 1033698 和 26449959，不能拿新文獻解決該鹽型的差異。
+
+[七份登錄對照](architecture/atc3/u37-comparisons.json)及[五篇入圖](../src/pharmacy_mcp/data/ddi_batches/20270102-u37b.json)保留各自的計量方式。
+
+| 研究 | 判讀與下一步 |
+| --- | --- |
+| [20203244](https://pubmed.ncbi.nlm.nih.gov/20203244/) | NCT00487032 明列 prazosin hydrochloride，19 人接受鼻用 oxymetazoline 及口服挑戰。首日區間逆序，第十四日單位及符號可疑，追圖表，不用區間中心修正點估計。 |
+| [26630216](https://pubmed.ncbi.nlm.nih.gov/26630216/) | 854 人居家血壓分析文字稱降低，合用收縮壓變化列 11.6。保留原值，追原表。另案 17581601 的動態血壓不能填補符號。 |
+| [26164786](https://pubmed.ncbi.nlm.nih.gov/26164786/) | lercanidipine 加用 valsartan，摘要三組 497 人，NCT01928628 登錄實收 449 人，核對分派及分析流程。 |
+| [28219917](https://pubmed.ncbi.nlm.nih.gov/28219917/) | isosorbide dinitrate 加用 hydralazine。分派 13、15、16 人，24 週主要終點分母 13、14、15。追失訪原因，組內變化不能當組間差。 |
+| 38597214、27271310 | 前者同時調整兩藥用量，後者比較加壓裝置。均不能由登錄的介入清單拆出獨立藥對。 |
+
+[閱讀差異](architecture/atc3/reading-changes-u37b.json)新增六個方向。17517949 中 sulfadiazine 搭配 pyrimethamine 另有 folinic acid，無單藥對照，trimethoprim 與 sulfamethoxazole 屬另一療程。21546629 比較 fusidic acid 和 linezolid，沒有共同暴露證據。27999035 的 plasma protein 指結合現象，不能推定使用血漿製劑。28140392 題名是 lenalidomide 對 chlorambucil，收件無摘要，需回查正文。上述均不增加夥伴。
+
+[圖譜差異](architecture/audits/ddi-20270102-u37b.json)由 1,464 對、1,409 篇至 1,468 對、1,414 篇。[待追](architecture/audits/ddi-20270102-actions-u37b.json)訊號由 99 增至 103 對，另 9 項終點。[出版狀態](architecture/atc3/u37b-status.json)涵蓋全部圖譜研究，15481 仍有題名警示。累積 3,899 次搜尋、69,131 筆、42,312 個 PMID、228 項版本衝突。[固定分母](architecture/atc3/progress-114-u37b.json)與 u35b 同為 320/459（69.72%），343 席至少一位夥伴，204 席另有成分欄位符合。imatinib mesylate、tamsulosin HCl、oxytocin 保持 3、3、4 位。[未解清單](architecture/atc3/triage-114-u37b.json)139 席，距離達標還差 94 席。
