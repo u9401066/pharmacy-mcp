@@ -1,5 +1,9 @@
 # Progress (Updated: 2027-01-02)
 
+## 2027-01-02 u89
+
+[合併差異](../docs/atc3.md#u89)以 progress-114.json 還原 u84b，依研究夥伴去重。PMID 320/459，合併 DOI 321/459，差 93。B06A-2 只增加 cefmenoxime。ampicillin 表 5 核算不符，停算。下一批以新 progress patch 重跑 atc3_journal_delta.py，避免重算。u86、u87 收件仍待加入下次 PMID sweep。依 u89-delta 的 needs_partners 選題，先查 13 個僅差一位的成分在日文出版物的異名，保留鹽型及劑型限制。
+
 ## 2027-01-02 u88
 
 [證據 2027.1.2.35](../docs/atc3.md#u88)在當前查詢加入四篇 J-STAGE 人體全文。u84b 仍可重播。期刊層單獨用 journal_sha256，計算增量時只認 direct，排除 held、formulation_only、clarification 和既有夥伴。查 ampicillin 表 5 統計差異，勿當作臨床建議。

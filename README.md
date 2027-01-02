@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Combined ingredient coverage](docs/atc3.md#u89) reaches **321/459** with three research partners. The frozen PMID series remains at 320. The additional seat uses a directly controlled human tissue study indexed by DOI. There are 93 seats to go to reach 414.
+
 Query `serratiopeptidase` with `cefmenoxime` or look up DOI `10.5631/jibirin.79.1745` to see [sampling windows and human controls](docs/atc3.md#u88). The ampicillin table remains disputed. PMID 3525882 now distinguishes enrollment from paired sampling.
 
 [Trace Japanese primary studies](docs/atc3.md#u87) across JaLC and J-STAGE. Five PDFs matched by DOI, volume and first page. A timed-out HTTP 200 file was excluded.
@@ -532,7 +534,7 @@ Check [Taiwan label warnings and adverse events](docs/atc3.md#s48-warnings) alon
 
 Use the [trial arm comparison](docs/atc3.md#s47-arms) to check the same endpoint in a registry and a paper. The six-week mean event counts for naltrexone and placebo appear under opposite arms. This finding remains unresolved.
 
-The [latest research batch](docs/architecture/atc3/progress-114-u84b.json) brings coverage to **320/459** by ingredient name. Query `alectinib hcl` with `rifampin` for [opposite parent and metabolite changes](docs/atc3.md#s57b). Query `inactivated rabies virus` with `human rabies immunoglobulin` for [the matched vaccine arms](docs/atc3.md#s55b). Use `lookup BC27080100` to see why [three methylphenidate studies](docs/atc3.md#s54b) cannot resolve a Taiwanese permit. For [aflibercept](docs/atc3.md#s53b), three partners come from intravenous oncology trials. Use `lookup KC00936248` to see why none applies directly to the intravitreal product.
+The [PMID research series](docs/architecture/atc3/progress-114-u84b.json) brings coverage to **320/459** by ingredient name. Query `alectinib hcl` with `rifampin` for [opposite parent and metabolite changes](docs/atc3.md#s57b). Query `inactivated rabies virus` with `human rabies immunoglobulin` for [the matched vaccine arms](docs/atc3.md#s55b). Use `lookup BC27080100` to see why [three methylphenidate studies](docs/atc3.md#s54b) cannot resolve a Taiwanese permit. For [aflibercept](docs/atc3.md#s53b), three partners come from intravenous oncology trials. Use `lookup KC00936248` to see why none applies directly to the intravitreal product.
 
 Query cinnarizine with betahistine, domperidone or dimenhydrinate to inspect [both matched monotherapy controls](docs/atc3.md#s52b). The combined response does not establish synergy or causal direction.
 

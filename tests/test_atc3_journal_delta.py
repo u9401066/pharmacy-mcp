@@ -1,0 +1,38 @@
+"""Direct DOI evidence may add a partner once, never by alias or by counting an arm."""
+
+import json
+import runpy
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+M = runpy.run_path(str(ROOT / "scripts/atc3_journal_delta.py"))
+D = M["D"]
+
+
+def test_partner_deduplication_and_conflicting_sources():
+    rows = json.loads(M["BATCH"].read_bytes())
+    add = M["additional"]
+    cef = next(r for r in rows if r["status"] == "direct")
+    partner = "cefmenoxime"
+    drug = "serrapeptase"
+    assert add({}, {}, rows + [cef], drug) == {partner: [cef["doi"]]}
+    assert not add({partner: ["1"]}, {}, rows, drug)
+    assert not add({}, {partner: ["2"]}, rows, drug)
+    assert not add({}, {}, rows + [cef | {"status": "held"}], drug)
+    assert not add({}, {}, [cef | {"design": "case_report"}], drug)
+    assert not add({}, {}, rows, "serrapeptase phosphate")
+    with pytest.raises(ValueError, match="dispute"):
+        add({"ampicillin": ["3"]}, {}, rows, drug)
+    with pytest.raises(ValueError, match="Table 5"):
+        M["table_check"]([r | {"status": "direct"} for r in rows])
+
+
+def test_replay_verified_cohort_with_journal_increment():
+    report = M["report"](D / "progress-114-u84b.json")
+    assert report == json.loads((D / "u89-delta.json").read_bytes())
+    assert (report["prior"], report["combined"]) == (320, 321)
+    assert list(report["changes"]) == ["B06A-2"]
+    assert [len(v) for v in report["needs_partners"].values()] == [13, 13, 112]
+    assert not report["clinical_transfer"]

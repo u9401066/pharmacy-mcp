@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Replay the DOI increment against all 459 seats](docs/atc3.md#u89). One additional seat meets the research threshold. Quarantine Table 5 after reproducing both means and finding different standard deviations.
+
 - [Expose four Japanese full-text reviews in interaction queries](docs/atc3.md#u88), including a paired-sampling denominator correction. Preserve DOI-only citations, differences by collection time and a disputed table in evidence 2027.1.2.35.
 
 - [Verify Japanese DOI and PDF provenance offline](docs/atc3.md#u87). Record partial transfers, ambiguous identifier queries and five publisher matches.

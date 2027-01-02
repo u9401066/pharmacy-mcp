@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[合併原文去重後](docs/atc3.md#u89)，**321/459 席**有三位研究夥伴。原 PMID 系列維持 320 席，另 1 席來自 DOI 人體對照。距 414 席差 93 席，不能視為台灣產品驗證。
+
 查 `serratiopeptidase` 與 `cefmenoxime` 或 DOI `10.5631/jibirin.79.1745` 查看[人體對照及採樣時點](docs/atc3.md#u88)。ampicillin 原表待釐清。PMID 3525882 已分開收案和同步採樣人數。
 
 [日本原始研究的跨站核對](docs/atc3.md#u87)用 DOI、卷、首頁及出版者連結確認五篇全文。即使 HTTP 200，逾時截斷的 PDF 仍隔離。
@@ -530,7 +532,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [試驗分組核對](docs/atc3.md#s47-arms)比對同一終點的登錄和論文。Naltrexone 與安慰劑組的六週平均不良事件數對調，暫不判定方向。
 
-[最新文獻追蹤](docs/architecture/atc3/progress-114-u84b.json)按成分名稱達 **320/459 席**。查 `alectinib hcl` 與 `rifampin` 可見[原藥與代謝物的相反變化](docs/atc3.md#s57b)。查 `inactivated rabies virus` 與 `human rabies immunoglobulin` 可核對[同一疫苗的兩組抗體反應](docs/atc3.md#s55b)。用 `lookup BC27080100` 查看[三份 methylphenidate 研究](docs/atc3.md#s54b)與台灣藥證待核原因。[Aflibercept](docs/atc3.md#s53b) 的三個夥伴來自腫瘤靜脈療程。用 `lookup KC00936248` 可見這些資料均不能直接套用到玻璃體內注射。
+[PMID 系列追蹤](docs/architecture/atc3/progress-114-u84b.json)按成分名稱達 **320/459 席**。查 `alectinib hcl` 與 `rifampin` 可見[原藥與代謝物的相反變化](docs/atc3.md#s57b)。查 `inactivated rabies virus` 與 `human rabies immunoglobulin` 可核對[同一疫苗的兩組抗體反應](docs/atc3.md#s55b)。用 `lookup BC27080100` 查看[三份 methylphenidate 研究](docs/atc3.md#s54b)與台灣藥證待核原因。[Aflibercept](docs/atc3.md#s53b) 的三個夥伴來自腫瘤靜脈療程。用 `lookup KC00936248` 可見這些資料均不能直接套用到玻璃體內注射。
 
 查 cinnarizine 搭配 betahistine、domperidone 或 dimenhydrinate，可核對[合用與兩個單藥組的劑量](docs/atc3.md#s52b)。聯合反應未確立協同或因果方向。
 
