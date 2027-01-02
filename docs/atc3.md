@@ -6619,3 +6619,16 @@ uv run --frozen python scripts/atc3_deposit_queue.py .cache/atc3 docs/architectu
 ```
 
 在指令末端加 `--plan` 列出有 DOI 的請求，加 `--missing` 只列缺 DOI 的書目搜尋 URL。兩者不連網。重播需指定原搜尋及 Crossref 回應的保存位置。回傳 HTTP 失敗保留 retry，來源或 DOI 不一致時停止。找到摘要應依 u97 另核作者與頁次，不能以排名第一筆代替。
+
+## v01
+
+依 u99 的 `--missing` 結果完成 [47 次查詢](architecture/atc3/v01-sources.json)，每筆最多五項。[逐篇清單](architecture/atc3/v01-queue.json)保留排名與未符合的欄位。235 筆結果中，41 組未見候選，5 組有一個部分符合的候選，1 組有三個候選。保留 47 個 DOI 缺口。即使全欄符合也要另核識別碼。
+
+- 13975961 命中同年同首頁的作者索引，不能連結。2261122 需核作者與末頁，326284 的 ISSN 和頁次不合。
+- 4209332 的候選摘要為玉米餐加抗壞血酸，沒有確認 iron polymaltose。4951469 有三筆候選，須核副標與原表。7169121 待釐清題名、卷及出版年。
+
+使用原搜尋與 Crossref 本機回應重播，變更收件、查詢或版本衝突時停止。
+
+```sh
+uv run --frozen python scripts/atc3_bibliography.py .cache/atc3 docs/architecture/atc3/v01-sources.json
+```
