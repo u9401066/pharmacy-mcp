@@ -1,0 +1,264 @@
+[
+  {
+    "nct": "NCT05071612",
+    "pair": [
+      "atomoxetine hydrochloride",
+      "trazodone hydrochloride"
+    ],
+    "credit": false,
+    "clinical_transfer": false,
+    "status": "unresolved",
+    "design": "randomized_parallel",
+    "observed": "2027-01-02T08:58:38.605640+00:00",
+    "last_update": {
+      "date": "2026-08-12",
+      "type": "ACTUAL"
+    },
+    "enrolled": 294,
+    "outcomes": [
+      {
+        "endpoint": "Change in Apnea-Hypopnea Index (AHI4) From Baseline: Combined AD504 Arms vs. Placebo",
+        "rank": "SECONDARY",
+        "time": "Baseline (mean of PSG Visits 2 and 3) to Day 21 and Day 28 (PSG Visits 5 and 6)",
+        "measure": "LEAST_SQUARES_MEAN",
+        "dispersion": "95% Confidence Interval",
+        "unit": "events/hr",
+        "arms": {
+          "AD504 Combined Dose Arms": {
+            "n": 76,
+            "value": "-8.02",
+            "lowerLimit": "-9.98",
+            "upperLimit": "-6.05"
+          },
+          "AD504 75/100mg": {
+            "n": 38,
+            "value": "-8.53",
+            "lowerLimit": "-11.31",
+            "upperLimit": "-5.74"
+          },
+          "AD504 75/50mg": {
+            "n": 38,
+            "value": "-7.50",
+            "lowerLimit": "-10.29",
+            "upperLimit": "-4.72"
+          },
+          "Placebo": {
+            "n": 62,
+            "value": "-0.33",
+            "lowerLimit": "-2.52",
+            "upperLimit": "1.86"
+          }
+        },
+        "analyses": [
+          {
+            "groups": [
+              "AD504 Combined Dose Arms",
+              "Placebo"
+            ],
+            "paramType": "Least Squares Mean Difference",
+            "paramValue": "-7.68",
+            "ciLowerLimit": "-10.63",
+            "ciUpperLimit": "-4.73",
+            "pValue": "<0.0001",
+            "statisticalMethod": "Mixed Models Analysis"
+          }
+        ]
+      },
+      {
+        "endpoint": "Change in Apnea-Hypopnea Index (AHI4) From Baseline: Atomoxetine vs. Placebo",
+        "rank": "SECONDARY",
+        "time": "Baseline (mean of PSG Visits 2 and 3) to Day 21 and Day 28 (PSG Visits 5 and 6)",
+        "measure": "LEAST_SQUARES_MEAN",
+        "dispersion": "95% Confidence Interval",
+        "unit": "events/hr",
+        "arms": {
+          "Atomoxetine 75mg": {
+            "n": 50,
+            "value": "-5.40",
+            "lowerLimit": "-7.93",
+            "upperLimit": "-2.87"
+          },
+          "Placebo": {
+            "n": 62,
+            "value": "-0.21",
+            "lowerLimit": "-2.49",
+            "upperLimit": "2.07"
+          }
+        },
+        "analyses": [
+          {
+            "groups": [
+              "Atomoxetine 75mg",
+              "Placebo"
+            ],
+            "paramType": "Least Squares Mean Difference",
+            "paramValue": "-5.19",
+            "ciLowerLimit": "-8.59",
+            "ciUpperLimit": "-1.78",
+            "pValue": "0.003",
+            "statisticalMethod": "Mixed Models Analysis"
+          }
+        ]
+      }
+    ],
+    "summary": "睡眠呼吸中止試驗計畫書第 21 頁明列兩種鹽酸鹽。次要終點 AHI4 變化，AD504 兩組合併對安慰劑的最小平方法平均差為 −7.68 次/小時。",
+    "limitations": "76 人包含兩組各 38 人。單方另與安慰劑比較，兩項分析的安慰劑估計不同，不能相減或加總人數。PMID 37812772 第六段明列 AD504 另報，未提供本複方的結果。",
+    "next_step": "追 AD504 對原單方的直接比較、共同對照及獨立報告，不用 AD109 資料替代。",
+    "sources": [
+      {
+        "title": "ClinicalTrials.gov · NCT05071612",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT05071612",
+        "sha256": "ac4b4f1f155bad51d5ab43590a9cc6c20445cd9a207a43dcb4df9e70f0926204"
+      },
+      {
+        "title": "APC-005 v2.0 · p.21",
+        "url": "https://cdn.clinicaltrials.gov/large-docs/12/NCT05071612/Prot_000.pdf",
+        "sha256": "3681051cfce85e044e4fa9d1a059f212e53b83603fb5f14cf2767e70068aa9a6"
+      },
+      {
+        "title": "PMID 37812772 · 僅核對報告範圍",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765395/",
+        "sha256": "f57546fc4a9dc4edea25cfcd55afae068d5665a8c7c0f61007f019bfe20560f6"
+      }
+    ]
+  },
+  {
+    "nct": "NCT00718315",
+    "pair": [
+      "erlotinib",
+      "fusidic acid"
+    ],
+    "credit": false,
+    "clinical_transfer": false,
+    "status": "unresolved",
+    "design": "randomized_parallel",
+    "observed": "2027-01-02T08:58:40.005439+00:00",
+    "last_update": {
+      "date": "2015-01-15",
+      "type": "ESTIMATED"
+    },
+    "enrolled": 201,
+    "outcomes": [
+      {
+        "endpoint": "Percentage of Participants Who Develop Skin Rash",
+        "rank": "PRIMARY",
+        "time": "30 Days",
+        "measure": "NUMBER",
+        "dispersion": "95% Confidence Interval",
+        "unit": "percentage of participants",
+        "arms": {
+          "Fisiogel": {
+            "n": 65,
+            "value": "60.0",
+            "lowerLimit": "47.1",
+            "upperLimit": "72.0"
+          },
+          "Stiemicyn": {
+            "n": 65,
+            "value": "69.2",
+            "lowerLimit": "56.6",
+            "upperLimit": "80.1"
+          },
+          "Verutex": {
+            "n": 67,
+            "value": "73.1",
+            "lowerLimit": "60.9",
+            "upperLimit": "83.2"
+          }
+        },
+        "analyses": [
+          {
+            "groups": [
+              "Fisiogel"
+            ],
+            "pValue": "0.481",
+            "pValueComment": "Test for Binomial Ratio, where H0: P \\>=61%; Ha: P \\< 61% (One-tailed Test)",
+            "statisticalMethod": "t-test, 1 sided"
+          },
+          {
+            "groups": [
+              "Stiemicyn"
+            ],
+            "pValue": "0.933",
+            "pValueComment": "Test for Binomial Ratio, where H0: P \\>=61%; Ha: P \\< 61% (One-tailed Test)",
+            "statisticalMethod": "t-test, 1 sided"
+          },
+          {
+            "groups": [
+              "Verutex"
+            ],
+            "pValue": "0.986",
+            "pValueComment": "Test for Binomial Ratio, where H0: P \\>=61%; Ha: P \\< 61% (One-tailed Test)",
+            "statisticalMethod": "t-test, 1 sided"
+          }
+        ],
+        "test_scope": "within_arm_against_61_percent"
+      }
+    ],
+    "summary": "三組均口服 erlotinib，另用不同外用製劑。Verutex 組 67 人，30 日皮疹比例 73.1%。",
+    "limitations": "各組 P 值為相對 61% 門檻的單側檢定，不是組間比較。計畫組名 Eritex 與結果 Stiemicyn 不同。不能推定全身性 fusidic acid 作用。",
+    "next_step": "查 ML21450 原報告、外用製劑及各組對照定義。",
+    "sources": [
+      {
+        "title": "ClinicalTrials.gov · NCT00718315",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT00718315",
+        "sha256": "d18317b69c6187398456051ba5e6723a99fda3eecbd9709bfd8e41b61a2cc907"
+      }
+    ]
+  },
+  {
+    "nct": "NCT00945334",
+    "pair": [
+      "neomycin",
+      "rifaximin"
+    ],
+    "credit": false,
+    "clinical_transfer": false,
+    "status": "unresolved",
+    "design": "randomized_parallel",
+    "observed": "2027-01-02T08:58:39.138985+00:00",
+    "last_update": {
+      "date": "2015-08-10",
+      "type": "ESTIMATED"
+    },
+    "enrolled": 37,
+    "outcomes": [
+      {
+        "endpoint": "Severity of Constipation in Each Arm at Week 1 After Completion of Therapy",
+        "rank": "PRIMARY",
+        "time": "1 year",
+        "measure": "MEAN",
+        "dispersion": "Standard Deviation",
+        "unit": "units on a scale",
+        "arms": {
+          "Group 1": {
+            "n": 16,
+            "value": "61.2",
+            "spread": "24.1"
+          },
+          "Group 2": {
+            "n": 15,
+            "value": "28.6",
+            "spread": "30.8"
+          }
+        },
+        "analyses": []
+      }
+    ],
+    "summary": "兩組均給 neomycin。加安慰劑 16 人、加 rifaximin 15 人，便祕嚴重度量表平均值各 61.2、28.6 分。",
+    "limitations": "收案 37 人，分析 31 人。標題為療程後第一週，時間欄為一年。PMID 24788320 數值相符但登錄未明列連結。未核實 neomycin 鹽型。",
+    "next_step": "追試驗識別碼、六人差額、量測時點與製劑，勿推定硫酸鹽或協同作用。",
+    "sources": [
+      {
+        "title": "ClinicalTrials.gov · NCT00945334",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT00945334",
+        "sha256": "7c9ee1e99d1a10fbd19b0028e66a171494c2ef7b28e3870e4dbf8a03c88a3aa0"
+      },
+      {
+        "title": "PMID 24788320 · 僅比對摘要",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24788320/",
+        "sha256": "729d636d997d194806048f55fbc10f926e10461606f5ef8f26ad76fb3986deca"
+      }
+    ]
+  }
+]

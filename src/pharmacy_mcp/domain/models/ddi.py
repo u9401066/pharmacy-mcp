@@ -715,6 +715,8 @@ class DDIGraph:
         trial_sha256: str | None = None,
         include_ubidecarenone_stop: bool = False,
         through: str | None = None,
+        posted_results: list[Record] | None = None,
+        posted_sha256: str | None = None,
     ):
         self.snapshot = snapshot
         self.maleate_review = through is None or through >= "20270102-u71b"
@@ -726,6 +728,25 @@ class DDIGraph:
         self.statin_table = statin_table
         self.trial_reviews = trial_reviews or {}
         self.trial_sha256 = trial_sha256
+        self.posted_sha256 = posted_sha256
+        self.posted_results: dict[tuple[str, ...], Record] = {}
+        for item in posted_results or []:
+            pair = tuple(sorted(key(drug) for drug in item["pair"]))
+            if (
+                through is not None
+                or not posted_sha256
+                or len(pair) != 2
+                or not pair[0]
+                or pair[0] == pair[1]
+                or pair in self.posted_results
+                or item["status"] != "unresolved"
+                or item["credit"] is not False
+                or item["clinical_transfer"] is not False
+                or not item["sources"]
+                or not re.fullmatch(r"NCT[0-9]{8}", item["nct"])
+            ):
+                raise ValueError("Invalid posted trial result")
+            self.posted_results[pair] = item
         self.registry_sha256 = registry_sha256
         self.registry: dict[tuple[str, str], list[Record]] = defaultdict(list)
         for signal in registry or []:
@@ -1238,6 +1259,11 @@ class DDIGraph:
             q = text.strip().casefold()
             if filters.role or not re.fullmatch(r"10\.[0-9]{4,9}/\S+", q):
                 raise ValueError("Invalid DOI")
+        posted = (
+            self.posted_results.get(tuple(sorted((q, partner))))
+            if filters.system == "drug" and partner and not matches and not filters.role
+            else None
+        )
         token = hashlib.sha256(
             json.dumps(
                 [
@@ -1246,6 +1272,7 @@ class DDIGraph:
                     self.pk_sha256,
                     self.case_sha256,
                     self.registry_sha256,
+                    *([self.posted_sha256] if posted else []),
                     *([self.trial_sha256] if self.trial_sha256 else []),
                     *([self.statin_table.sha256] if self.statin_table else []),
                     self.scope.sha256 if self.scope else None,
@@ -1536,8 +1563,14 @@ class DDIGraph:
                 "open_questions": list(open_questions.values()),
                 **({"label_stops": stops} if stops else {}),
                 **({"formulation_lead": lead} if lead else {}),
+                **(
+                    {"posted_result": posted, "posted_sha256": self.posted_sha256}
+                    if posted and not start
+                    else {}
+                ),
                 "uncertainty": "unresolved"
-                if any(
+                if posted
+                or any(
                     s.get("statin_table")
                     for c in page["claims"]
                     for s in c.get("studies", [])

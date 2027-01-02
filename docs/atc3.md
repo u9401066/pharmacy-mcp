@@ -6310,3 +6310,21 @@ d=docs/architecture/atc3
 uv run python scripts/atc3_intervention_scan.py "$d/triage-114-u75b.json" "$d/u79-selection.json" --cache .cache/atc3 | diff - "$d/u79-scan.json"
 uv run python scripts/atc3_intervention_queue.py "$d/u79-scan.json" "$d/sweep-114-u75b.json" .cache/atc3 u79r --size 100 | diff - "$d/u79-queue.json"
 ```
+
+## u80
+
+2027 年 1 月 2 日把 [u79 的登錄與計畫書](architecture/atc3/u79-review.json)整理成[可查詢的分組觀察值](../src/pharmacy_mcp/data/ddi_posted.json)。在共用查詢使用 `intent="interaction"`，以表中左欄作為 query，右欄放在 `context.partner`，兩者可對調。只在第一頁 `provider_results["ddi-evidence"].posted_result` 提供。未指定另藥、經別名轉換或使用 compare 時均不展開。
+
+|query|partner|可核實的觀察與停止條件|
+|---|---|---|
+|atomoxetine hydrochloride|trazodone hydrochloride|[NCT05071612](https://clinicaltrials.gov/study/NCT05071612) 的 AD504 合併組 76 人已含兩組各 38 人。與安慰劑的 AHI4 差 −7.68 次/小時，單方另對安慰劑 −5.19。兩個模型的安慰劑估計各為 −0.33、−0.21。不能相減。PMID 37812772 明載另報，須追直接比較。|
+|erlotinib|fusidic acid|[NCT00718315](https://clinicaltrials.gov/study/NCT00718315) 收案 201，30 日皮疹終點共 197。外用 Verutex 組 67 人中 73.1% 有皮疹。各組單側檢定對 61% 門檻。計畫 Eritex 與結果 Stiemicyn 名稱有別，須追 ML21450。|
+|neomycin|rifaximin|[NCT00945334](https://clinicaltrials.gov/study/NCT00945334) 收案 37，分析 16 與 15 人。便祕量表標題指療程後一週，時間欄記一年。PMID 24788320 摘要數值相符，仍缺明確連結、六人差額及鹽型核對。|
+
+逐終點依組別識別碼連接人數、測量及分析，不跨終點合併。回傳 `partial`，每筆保留來源版本雜湊、更新日、觀測時間和追查步驟。`credit=false`、`clinical_transfer=false`，不列為交互作用主張、通報訊號或安全證據。沿用 u75b，至少一個夥伴 346/459，三個以上 320/459（69.72%），距 414 尚差 94。
+
+使用保留的 u79 登錄、計畫書和 PMC 全文快取重播，缺檔或來源有變即停止。
+
+```sh
+uv run python scripts/atc3_posted_results.py .cache/atc3 | diff - src/pharmacy_mcp/data/ddi_posted.json
+```

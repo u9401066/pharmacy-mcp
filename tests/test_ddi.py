@@ -8287,3 +8287,55 @@ async def test_ritodrine_keeps_maternal_neonatal_and_threshold_evidence_separate
         assert page["formulation_lead"]["pmid"] == pid
         assert not page["claims"] and not page["formulation_lead"]["clinical_transfer"]
     assert not lookup("ritodrine hcl", partner="potassium chloride")["claims"]
+
+
+@pytest.mark.asyncio
+async def test_posted_arms_require_exact_pair_without_clinical_credit():
+    raw = read_batch("ddi_posted.json")
+    harness = PharmacyHarness()
+    for row in json.loads(raw):
+        assert row["credit"] is False and row["clinical_transfer"] is False
+        a, b = row["pair"]
+        for q, other in [(a, b), (b, a)]:
+            result = await harness.query(
+                q, intent="interaction", context={"partner": other}
+            )
+            data = result.data["provider_results"]["ddi-evidence"]
+            assert result.status == "partial" and data["uncertainty"] == "unresolved"
+            assert data["posted_result"] == row
+            assert data["posted_sha256"] == hashlib.sha256(raw).hexdigest()
+            assert not data["claims"] and not data["registry_signals"]
+            assert any(row["limitations"] in w for w in result.warnings)
+            assert {s["sha256"] for s in row["sources"]} <= {
+                s.version for s in result.sources
+            }
+        assert "posted_result" not in lookup(a)
+        assert "posted_result" not in lookup(a, partner=b, system="compare")
+    for q, p in [
+        ("neomycin (sulfate)", "rifaximin"),
+        ("atomoxetine", "trazodone hydrochloride"),
+        ("erlotinib", "sodium fusidate"),
+    ]:
+        assert "posted_result" not in lookup(q, partner=p)
+
+
+def test_posted_group_integrity_and_replay():
+    m = runpy.run_path(str(SCRIPT.with_name("atc3_posted_results.py")))
+    rows = json.loads(read_batch("ddi_posted.json"))
+    ad, fus, neo = rows
+    combined, alone = ad["outcomes"]
+    assert combined["arms"]["AD504 Combined Dose Arms"]["n"] == 76
+    assert combined["arms"]["Placebo"] != alone["arms"]["Placebo"]
+    tests = fus["outcomes"][0]["analyses"]
+    assert len(tests) == 3 and all(
+        len(t["groups"]) == 1 and "61%" in t["pValueComment"] for t in tests
+    )
+    assert (
+        neo["enrolled"] == 37
+        and sum(a["n"] for a in neo["outcomes"][0]["arms"].values()) == 31
+    )
+    assert neo["outcomes"][0]["time"] == "1 year"
+    with pytest.raises(ValueError, match="duplicate"):
+        m["by_id"]([{"id": "OG000"}] * 2, "id")
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert m["build"](Path(base)) == rows

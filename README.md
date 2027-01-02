@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+Try `erlotinib` with `fusidic acid` for [posted trial arms](docs/atc3.md#u80). The agent returns the topical regimen and explains why each P value tests a threshold. The drug interaction remains unresolved.
+
 [Find trials with posted results even without a linked paper](docs/atc3.md#u79). Across 13 intervention searches, 305 of 478 registry records lacked a RESULT or DERIVED PMID. Check the actual treatment arms before citing an outcome.
 
 [Check oxytocin trial tables against the abstract](docs/atc3.md#u78). Group C had five reports of nausea. The rescue medication count remains unknown.

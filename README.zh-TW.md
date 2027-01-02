@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+查 `erlotinib` 與 `fusidic acid` 可看[試驗各組結果](docs/atc3.md#u80)。此例為外用製劑，各組 P 值只檢定固定門檻，兩藥交互作用仍未解。
+
 [從已公布結果的試驗找缺少索引的研究](docs/atc3.md#u79)。13 個名稱命中 478 筆登錄，其中 305 筆未列 RESULT 或 DERIVED 類型的 PMID。引用前須回查實際分組。
 
 [核對 oxytocin 試驗的表格與摘要](docs/atc3.md#u78)。C 組有五人噁心，救援用藥人數未知。

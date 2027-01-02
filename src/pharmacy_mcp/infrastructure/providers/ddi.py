@@ -158,6 +158,16 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
             raise ValueError("Overlapping FDA trial batches")
         trials.update(added)
         trial_sha256 = hashlib.sha256(content + supplement).hexdigest()
+    posted_raw = read_batch("ddi_posted.json") if through is None else None
+    posted_sha256 = (
+        hashlib.sha256(posted_raw).hexdigest() if posted_raw is not None else None
+    )
+    if (
+        posted_sha256
+        and posted_sha256
+        != "d59477f68595605b5ea675ca7fe2dc2a1859d712f8bb4306510eef86b68b77d1"
+    ):
+        raise ValueError("Changed posted trial results")
     return DDIGraph(
         merged,
         json.loads(table),
@@ -182,6 +192,8 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         else None,
         trial_reviews=trials,
         trial_sha256=trial_sha256,
+        posted_results=json.loads(posted_raw) if posted_raw is not None else None,
+        posted_sha256=posted_sha256,
         through=through,
         include_ubidecarenone_stop=through is None or through >= "20270101-t07b",
     )
@@ -2035,7 +2047,21 @@ class DDIEvidenceProvider:
                     warnings.append("此配對的研究終點或條件有未解差異，停止合併推算。")
             if lead["add_on_only"]:
                 warnings.append("該研究僅比較加藥結果，不能判定交互作用。")
-        if data["resolution"] == "unknown":
+        if posted := data.get("posted_result"):
+            warnings.append(
+                "登錄分組資料未提供獨立藥對效果，不得推定交互作用、協同或安全。"
+                + posted["limitations"]
+            )
+            for proof in posted["sources"]:
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=proof["title"],
+                        uri=proof["url"],
+                        version=proof["sha256"],
+                    )
+                )
+        elif data["resolution"] == "unknown":
             warnings.append(UNKNOWN_WARNING)
         has_add_on = any(
             study["design"] == "randomized_add_on"
