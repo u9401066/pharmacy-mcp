@@ -1,0 +1,414 @@
+{
+  "observed": "2027-01-02",
+  "sources": {
+    "stanozolol": {
+      "file": "u95-stanozolol.raw",
+      "url": "https://api.crossref.org/works?query.title=stanozolol+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 27236,
+      "sha256": "cd1d6ccf3d89e6436f00a03ad48c0220b6e70d4cd50b34b2de7fd4cac935668d",
+      "term": "stanozolol"
+    },
+    "iron": {
+      "file": "u95-iron.raw",
+      "url": "https://api.crossref.org/works?query.title=iron+polymaltose+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 82897,
+      "sha256": "0fce2969aa15e05a85222b2c579b55c6771586dd90602264e6ebe8a2aafac7d2",
+      "term": "iron polymaltose"
+    },
+    "fusidic": {
+      "file": "u95-fusidic.raw",
+      "url": "https://api.crossref.org/works?query.title=fusidic+acid+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 26851,
+      "sha256": "2e7233c94387535d74dbbbce285799497f6903256cda70e0001670c10b003333",
+      "term": "fusidic acid"
+    },
+    "neomycin": {
+      "file": "u95-neomycin.raw",
+      "url": "https://api.crossref.org/works?query.title=neomycin+sulfate+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 34488,
+      "sha256": "4f26b09864ad38f45740efd459e5686322a2c91bea3a9ea36994cb0685f7f4da",
+      "term": "neomycin sulfate"
+    },
+    "chlorambucil": {
+      "file": "u95-chlorambucil.raw",
+      "url": "https://api.crossref.org/works?query.title=chlorambucil+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 18658,
+      "sha256": "82cfe0e71826b9a9f052bb5cd943232384b360d2bc73ebb3830a7c775dabd6fe",
+      "term": "chlorambucil"
+    },
+    "dantrolene": {
+      "file": "u95-dantrolene.raw",
+      "url": "https://api.crossref.org/works?query.title=dantrolene+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 15804,
+      "sha256": "e5e299baf0423bcbf7f25f527eebd9866aae0e972d840f9d2f2cfea24a99965c",
+      "term": "dantrolene"
+    },
+    "risdiplam": {
+      "file": "u95-risdiplam.raw",
+      "url": "https://api.crossref.org/works?query.title=risdiplam+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 35070,
+      "sha256": "888531a138277d8dd16dfcc419d5e83e88edf687a69a20d3cd96d74fcf4f4cc1",
+      "term": "risdiplam"
+    },
+    "trazodone": {
+      "file": "u95-trazodone.raw",
+      "url": "https://api.crossref.org/works?query.title=trazodone+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 45196,
+      "sha256": "0d4fcf4ba0c21f9c2330aa98a685fb8726794e1bdba35ff90560b2ee76db18f6",
+      "term": "trazodone hydrochloride"
+    },
+    "permethrin": {
+      "file": "u95-permethrin.raw",
+      "url": "https://api.crossref.org/works?query.title=permethrin+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 33931,
+      "sha256": "6c4d29b52654f96f813a5b41e24f1503e4b486e96a5b64374485e2e3166bf3ac",
+      "term": "permethrin"
+    },
+    "noscapine": {
+      "file": "u95-noscapine.raw",
+      "url": "https://api.crossref.org/works?query.title=noscapine+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 43226,
+      "sha256": "db87f29e099516682181700090db1ff40212200cb1a5553592d56bb02747b2d1",
+      "term": "noscapine"
+    },
+    "benzonatate": {
+      "file": "u95-benzonatate.raw",
+      "url": "https://api.crossref.org/works?query.title=benzonatate+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 48374,
+      "sha256": "8ea43e63e3cedb62a4ec6d9d174f2246eb1f6bb3071d5997ef4eeedcc468359d",
+      "term": "benzonatate"
+    },
+    "levocetirizine": {
+      "file": "u95-levocetirizine.raw",
+      "url": "https://api.crossref.org/works?query.title=levocetirizine+dihydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 48025,
+      "sha256": "50fa35977fb4f5d046d8adc02bd2f1d9dd6c14cb51a6dc37bf2b7a6ceab92d97",
+      "term": "levocetirizine dihydrochloride"
+    },
+    "methscopolamine": {
+      "file": "u95-methscopolamine.raw",
+      "url": "https://api.crossref.org/works?query.title=methscopolamine+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 55492,
+      "sha256": "df5a87cc1ab5080fd679942cda9aac9fe2985da5af39ba27bf2309b35f4af2d0",
+      "term": "methscopolamine"
+    },
+    "polysaccharide": {
+      "file": "u95-polysaccharide.raw",
+      "url": "https://api.crossref.org/works?query.title=polysaccharide+iron+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 42051,
+      "sha256": "d9abe564578a76646451f398822db4c1d75b6dbed1b15025bd459f440c0888f5",
+      "term": "polysaccharide iron"
+    },
+    "butenafine": {
+      "file": "u95-butenafine.raw",
+      "url": "https://api.crossref.org/works?query.title=butenafine+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 59714,
+      "sha256": "49496a4b2205201b3b8562313c2e8987a694ceb8d1a5f6624b395091769cc0ea",
+      "term": "butenafine"
+    },
+    "methylergonovine": {
+      "file": "u95-methylergonovine.raw",
+      "url": "https://api.crossref.org/works?query.title=methylergonovine+maleate+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 44013,
+      "sha256": "85ab7898c2842bc573aefdff0d8ac89ee4fd8e9ad533de1f01f725ccb5efb41a",
+      "term": "methylergonovine maleate"
+    },
+    "ritodrine": {
+      "file": "u95-ritodrine.raw",
+      "url": "https://api.crossref.org/works?query.title=ritodrine+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 25723,
+      "sha256": "7652a1f777d4b4a8ce1ca05ebf33207c1b7277840efb2ff75c90ae4afd456f8c",
+      "term": "ritodrine hydrochloride"
+    },
+    "somatropin": {
+      "file": "u95-somatropin.raw",
+      "url": "https://api.crossref.org/works?query.title=somatropin+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 12712,
+      "sha256": "517ff273fdc2fc0ec1322e21c818c5c8d18b9ec29845d2b90ccb524a0493464a",
+      "term": "somatropin"
+    },
+    "teicoplanin": {
+      "file": "u95-teicoplanin.raw",
+      "url": "https://api.crossref.org/works?query.title=teicoplanin+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 46843,
+      "sha256": "d75dc41fc6dbe29fba9d3d620e61b6fb66925b7da16c988b793571d646e280f5",
+      "term": "teicoplanin"
+    },
+    "cisatracurium": {
+      "file": "u95-cisatracurium.raw",
+      "url": "https://api.crossref.org/works?query.title=cisatracurium+besylate+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 53983,
+      "sha256": "663e919d3f3a23f0904765813fd608a6041d71c679abc73bec055b1d7285eb1b",
+      "term": "cisatracurium besylate"
+    },
+    "denosumab": {
+      "file": "u95-denosumab.raw",
+      "url": "https://api.crossref.org/works?query.title=denosumab+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 19730,
+      "sha256": "5da91de4098b856127122c9a393c8120b9958e95c0984c548f3a1d0ed430b22f",
+      "term": "denosumab"
+    },
+    "trihexyphenidyl": {
+      "file": "u95-trihexyphenidyl.raw",
+      "url": "https://api.crossref.org/works?query.title=trihexyphenidyl+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 31408,
+      "sha256": "b32ab9aac88a5c37bff6cefda0fd35baf67fc4e3d417874cd71e8d97dcc42fe2",
+      "term": "trihexyphenidyl hydrochloride"
+    },
+    "lindane": {
+      "file": "u95-lindane.raw",
+      "url": "https://api.crossref.org/works?query.title=lindane+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 23285,
+      "sha256": "8405772cb99352464774273f208a74caeaa918076652a883d74a3c7f8b9e491c",
+      "term": "lindane"
+    },
+    "dyphylline": {
+      "file": "u95-dyphylline.raw",
+      "url": "https://api.crossref.org/works?query.title=dyphylline+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 47862,
+      "sha256": "d7cb4d045b470c301298f703a7eff0b6e2fc191459a261f0a5d8714a0df028cb",
+      "term": "dyphylline"
+    },
+    "dexchlorpheniramine": {
+      "file": "u95-dexchlorpheniramine.raw",
+      "url": "https://api.crossref.org/works?query.title=dexchlorpheniramine+maleate+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 44089,
+      "sha256": "ddbdce0a5b54a9851082c89ff3295e1b389afebaacac4debd30cf6d217b5efdb",
+      "term": "dexchlorpheniramine maleate"
+    },
+    "pitolisant": {
+      "file": "u95-pitolisant.raw",
+      "url": "https://api.crossref.org/works?query.title=pitolisant+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 40656,
+      "sha256": "279d8af89b68764f787474091824eebefc5a9eaac89fbaa309d0316836785a2e",
+      "term": "pitolisant"
+    },
+    "prazosin": {
+      "file": "u95-prazosin.raw",
+      "url": "https://api.crossref.org/works?query.title=prazosin+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 27896,
+      "sha256": "c009aded1c4f84c9c4a56c1f1705051e0a171a4c2e2c37634a696c1d8c9a1f0e",
+      "term": "prazosin hydrochloride"
+    },
+    "lercanidipine": {
+      "file": "u95-lercanidipine.raw",
+      "url": "https://api.crossref.org/works?query.title=lercanidipine+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 41741,
+      "sha256": "17ee2425135c558f0361927e4ebf749af133ecd2b93817e2ac3b4fbc63d4a398",
+      "term": "lercanidipine hydrochloride"
+    },
+    "gemcitabine": {
+      "file": "u95-gemcitabine.raw",
+      "url": "https://api.crossref.org/works?query.title=gemcitabine+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 56411,
+      "sha256": "318b04f8091064638a5b19ba169aa61afea665d78e576e4cbef3e44be1c6d54d",
+      "term": "gemcitabine hydrochloride"
+    },
+    "midodrine": {
+      "file": "u95-midodrine.raw",
+      "url": "https://api.crossref.org/works?query.title=midodrine+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 24970,
+      "sha256": "2b46257d8f213b3d00a731f72c96d0dc8a71c8280c6e1ee1d8a97daa2df52873",
+      "term": "midodrine hydrochloride"
+    },
+    "bromhexine": {
+      "file": "u95-bromhexine.raw",
+      "url": "https://api.crossref.org/works?query.title=bromhexine+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 46890,
+      "sha256": "25ffebf0a12ef693fb0e576bf32f7ee160cb00ec26c18c1d2ac384ad641beb02",
+      "term": "bromhexine hydrochloride"
+    },
+    "tetrabenazine": {
+      "file": "u95-tetrabenazine.raw",
+      "url": "https://api.crossref.org/works?query.title=tetrabenazine+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 17002,
+      "sha256": "454b6bd06ca374b7804a4a342adf5c96eddfab43817dc9669eb740a66232809e",
+      "term": "tetrabenazine"
+    },
+    "trientine": {
+      "file": "u95-trientine.raw",
+      "url": "https://api.crossref.org/works?query.title=trientine+hydrochloride+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 35052,
+      "sha256": "cde8bf127225283b98213ad6acc7548a867512ea8f9cd77bdb1ffcf17d596299",
+      "term": "trientine hydrochloride"
+    },
+    "tinidazole": {
+      "file": "u95-tinidazole.raw",
+      "url": "https://api.crossref.org/works?query.title=tinidazole+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 32582,
+      "sha256": "1aaaabfe3bdd96f64adc8844500a9f085d9fd6e1a2974d63409f6d4498871736",
+      "term": "tinidazole"
+    },
+    "bromelain": {
+      "file": "u95-bromelain.raw",
+      "url": "https://api.crossref.org/works?query.title=bromelain+interaction+pharmacokinetics&filter=type%3Ajournal-article&rows=80&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 45403,
+      "sha256": "ea7d998abb0b67ed4bdb6f679c3a0ff51f5d3b07cb1bd26062a5d9672fb7d369",
+      "term": "bromelain"
+    },
+    "tei": {
+      "file": "u96-tei.raw",
+      "url": "https://api.openaire.eu/search/publications?doi=10.1093/jac/32.1.101&format=json",
+      "http": 200,
+      "bytes": 21687,
+      "sha256": "cdfba02bbdc1ce3e4140c8ecb5f780db0000ce48f1473bf079f2afbb9b73f8ec"
+    },
+    "tei2": {
+      "file": "u96-tei2.raw",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1093/jac/32.1.101",
+      "http": 429,
+      "bytes": 356,
+      "sha256": "3087a1ac0e085f21c326b6d36eb3561bc815a8ecda18322690bfa15d7c20ee07"
+    },
+    "tei3": {
+      "file": "u96-tei3.raw",
+      "url": "https://doi.org/10.1093/jac/32.1.101",
+      "http": 403,
+      "bytes": 5942,
+      "sha256": "b4ed581ddbf94549518759d2de474b60c1cc201ce4159149cf287319cef3779c"
+    },
+    "dan": {
+      "file": "u96-dan.raw",
+      "url": "https://api.openaire.eu/search/publications?doi=10.1097/00000542-198409001-00011&format=json",
+      "http": 200,
+      "bytes": 12424,
+      "sha256": "e414f6687b23b7c10d8c54770450511aa5ced53426bfd73b6c189146c859230e"
+    },
+    "dan2": {
+      "file": "u96-dan2.raw",
+      "url": "https://doi.org/10.1097/00000542-198409001-00011",
+      "http": 402,
+      "bytes": 55,
+      "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664"
+    },
+    "pra": {
+      "file": "u96-pra.raw",
+      "url": "https://doi.org/10.1042/cs055259s",
+      "http": 403,
+      "bytes": 6103,
+      "sha256": "459ddb2a9e47b0e18d5fb0ba3d69f9d723daad43fee0598c35e2e5ee2cbd166c"
+    },
+    "lev1": {
+      "file": "u96-lev1.raw",
+      "url": "https://doi.org/10.17265/2328-2150/2017.03.002",
+      "http": 200,
+      "bytes": 43386,
+      "sha256": "dc7fa133bf26f2028849b746a118301ceb33a2cace523b556b3f455848ce6e03"
+    },
+    "lev2": {
+      "file": "u96-lev2.raw",
+      "url": "https://link.springer.com/article/10.1007/s00044-009-9252-2",
+      "http": 200,
+      "bytes": 277625,
+      "sha256": "0d6781c3845170313c2ebc44c87eca169d6c9dfcd452b69d67521a9190e71e24"
+    },
+    "ler": {
+      "file": "u96-ler.raw",
+      "url": "https://doi.org/10.1055/s-0031-1299873",
+      "http": 200,
+      "bytes": 4975,
+      "sha256": "6ee4fd2b90afe78766e61eeed74feb5ef74e8b805deae88dd890022ce8f72c28"
+    },
+    "dex": {
+      "file": "u96-dex.raw",
+      "url": "https://doi.org/10.5694/j.1326-5377.1978.tb141938.x",
+      "http": 403,
+      "bytes": 5974,
+      "sha256": "d32e570b3db7db196dafc3e22b9b64e116ac7d0a892760c1b1338effb93cc0b4"
+    }
+  },
+  "review": {
+    "10.1093/jac/32.1.101": {
+      "sources": [
+        "tei",
+        "tei2",
+        "tei3"
+      ],
+      "state": "animal",
+      "reason": "OpenAIRE 摘要為大鼠。不要把 morphine、phenobarbital 計為 teicoplanin 人體夥伴。OpenAlex 429，原刊 403。"
+    },
+    "10.1097/00000542-198409001-00011": {
+      "sources": [
+        "dan",
+        "dan2"
+      ],
+      "state": "unverified",
+      "reason": "會議增刊未核實受試者和資料表，出版頁 402。續查原表及物種。"
+    },
+    "10.1042/cs055259s": {
+      "sources": [
+        "pra"
+      ],
+      "state": "animal",
+      "reason": "Crossref 原刊摘要是大鼠與貓。出版頁 403，不能外推至人體。"
+    },
+    "10.17265/2328-2150/2017.03.002": {
+      "sources": [
+        "lev1"
+      ],
+      "state": "dissolution",
+      "reason": "不同酸鹼條件的體外溶離，不能轉入人體。"
+    },
+    "10.1007/s00044-009-9252-2": {
+      "sources": [
+        "lev2"
+      ],
+      "state": "in_vitro",
+      "reason": "原刊摘要為體外試驗，不能轉入人體。"
+    },
+    "10.1055/s-0031-1299873": {
+      "sources": [
+        "ler"
+      ],
+      "state": "unavailable",
+      "reason": "HTTP 200 但只有 Please wait，須另找原刊。"
+    },
+    "10.5694/j.1326-5377.1978.tb141938.x": {
+      "sources": [
+        "dex"
+      ],
+      "state": "unverified",
+      "reason": "題名近似 PMID 351355。摘要未指明 maleate，出版頁 403，需核製劑。"
+    },
+    "10.2165/00044011-200121110-00006": {
+      "sources": [],
+      "state": "already_reviewed",
+      "reason": "見 u94、u95，不能因多次收件再算。"
+    }
+  }
+}

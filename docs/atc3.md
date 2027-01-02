@@ -6551,3 +6551,18 @@ uv run --frozen python scripts/atc3_journal_delta.py docs/architecture/atc3/prog
 ```
 
 [固定分母差異](architecture/atc3/u95-delta.json)由 u89 的 347 席至少一位增為 348/459。P01A-2 從零增為一位，J04A-3 已有三位以上。差一、二、三位的席次各為 13、14、111。達三位維持 321/459，距 414 席還差 93。未變更台灣仿單或產品核對結果。
+
+## u96
+
+[35 次 Crossref 搜尋及後續查核](architecture/atc3/u96-sources.json)各取前 80 筆，並非完整文獻母體。以 DOI 去重 2,800 筆成 2,297 個，再與 u93 的 50,185 個 PMID 和三份原刊補充資料一次比對。題名做 Unicode NFKC、大小寫與標點整理，這項整理不套用到成分名。重播需有本機保存的搜尋及 Crossref 原件。
+
+```sh
+uv run --frozen python scripts/atc3_crossref.py docs/architecture/atc3/sweep-114-u93.json docs/architecture/atc3/u96-sources.json .cache/atc3
+```
+
+[摘要與須查版本清單](architecture/atc3/u96-crossref.json)可加 `--details` 逐 DOI 查看對應。272 個 DOI 與題名均相符，另 1 個為 u95 已收錄原刊。119 個只有題名相符，40 個有版本、識別碼或題名疑義，1,865 個在這次索引未匹配。版本疑義不代表臨床結果衝突。不得從任何分流結果自動建立證據。
+
+- [Dexchlorpheniramine](https://doi.org/10.5694/j.1326-5377.1978.tb141938.x) 僅由題名連到 351355。摘要的 13 人交叉研究未確定鹽型，出版頁回 403。暫不轉入 maleate。
+- [Teicoplanin](https://doi.org/10.1093/jac/32.1.101) 的 morphine 和 phenobarbital 試驗用大鼠。[Prazosin 與 clonidine](https://doi.org/10.1042/cs055259s) 使用大鼠和貓。兩者都不轉入人體。
+- Levocetirizine 和 [atenolol](https://doi.org/10.17265/2328-2150/2017.03.002) 是溶離試驗，和 [gliquidone](https://doi.org/10.1007/s00044-009-9252-2) 是體外研究。不能據此補足第三位人體夥伴。
+- Dantrolene 的會議增刊回 402，lercanidipine 的 HTTP 200 只有等待頁。仍待取得原表。u95 達標數不變。
