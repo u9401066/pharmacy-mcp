@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Screen grouped search terms against MEDLINE](docs/atc3.md#u65). Of 164 unique records, 81 already had captures. The other 83 were checked for indexing and publication links without assigning clinical credit.
+
 Query `acetylcysteine` with `diphylline` to [check the comparator and both outcome definitions](docs/atc3.md#u63b). The source points to the publisher PDF and its digest. Random selection does not establish random assignment.
 
 [Find historical terms for uncovered ingredients](docs/atc3.md#u61). Search suggestions remain separate from confirmed ingredient identities. A spelling shared by a drug and a mineral illustrates why review matters.

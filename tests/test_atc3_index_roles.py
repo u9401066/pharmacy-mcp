@@ -101,3 +101,76 @@ def test_replay_index_roles_and_nested_windows():
             )["ready"]
             == 49
         )
+
+
+def test_probe_terms_must_match_first_positive_clause_and_every_page():
+    bind = M["probe_targets"]
+    pages = {"a": {"id": "a", "q": "(salt[tiab] OR brand[tiab]) AND (response[tiab])"}}
+    row = {"index_term": "Parent", "pages": ["a"], "terms": ["salt", "brand"]}
+    assert bind(pages, [row]) == {"a": "Parent"}
+    for case in [
+        [],
+        [row, row],
+        [dict(row, terms=["salt"])],
+        [dict(row, terms=["response"])],
+        [dict(row, pages=["b"])],
+        [dict(row, terms=["salt", "brand[tiab]"])],
+        [dict(row, credit=True)],
+    ]:
+        with pytest.raises(ValueError):
+            bind(pages, case)
+    with pytest.raises(ValueError):
+        bind({"a": {"id": "a", "q": "NOT " + pages["a"]["q"]}}, [row])
+
+
+def test_probe_replay_retains_generic_index_and_control_uncertainty():
+    result = read(D / "u65-roles.json")
+    assert (
+        result["index_terms_only"]
+        and not result["clinical_transfer"]
+        and not result["credit"]
+    )
+    assert (
+        result["directions"] == result["pmids"] == sum(result["counts"].values()) == 83
+    )
+    groups = result["groups"]
+    label = "Botulinum Toxins, Type A"
+    assert groups["check_index_name"][label]["9100185"] == []
+    assert groups["check_partner_role"][label]["16793901"] == []
+    assert groups["check_spelling_or_role"][label]["27079589"] == ["Bupivacaine"]
+    assert groups["check_target_role"]["Somatostatin"]["6134603"] == []
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        receipts = D / "u65-receipts.json"
+        assert (
+            M["audit"](
+                receipts,
+                D / "u65-preflight.json",
+                D / "u65-index.json",
+                c / "u65-medline.json",
+                D / "u65-links.json",
+                c / "u65-comments.json",
+                c,
+                targets=D / "u65-targets.json",
+            )
+            == result
+        )
+        cli = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        assert (
+            cli["replay_intake"](
+                c / "hits", read(D / "u65-intake.json"), read(receipts)
+            )["ready"]
+            == 9
+        )
+        batch = runpy.run_path(str(ROOT / "scripts/atc3_reading_batch.py"))
+        review = read(D / "u64-review.json")
+        assert (
+            batch["batch"](
+                D / "sweep-114-u56b.json",
+                D / "sweep-114-u63b.json",
+                D / "reading-changes-u63b.json",
+                c,
+                review["records"],
+            )
+            == review
+        )

@@ -1,0 +1,167 @@
+{
+  "probe_targets_sha256": "42470c4d6b730ce38854af6ad2cfd37245b0f021cd1dd81164b91410045ba5ad",
+  "index_terms_only": true,
+  "scope": "indexed_roles_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "u65-receipts.json": "938039768c53e3d38b44f226fd13016f35db5608ca0c54eced186266c9620a2f",
+    "u65-preflight.json": "84e076ad4320fe04697d4812143172953af571b214125ba375741b045a8fd6cd",
+    "u65-index.json": "ebd18dc4042fae9f6935a1e820a854e8a3c326b2538c5b98aa0d990b36ab26ff",
+    "u65-medline.json": "b10563a2e19352bd101039d258c291619d84b465363385a0b2fc70fc15c1b76a",
+    "u65-links.json": "31c4576c0b2cc5a1ed11eba279500381c92dee53581b6c245cccd2427baf743b",
+    "u65-comments.json": "9932aa2e9528514cfa5b8df9d03df36746929c6a43688e59d85dce17fda1f520"
+  },
+  "through": "20270102-u63b",
+  "pmids": 83,
+  "directions": 83,
+  "counts": {
+    "check_derivative": 1,
+    "check_design": 8,
+    "check_index_name": 42,
+    "check_partner_role": 8,
+    "check_species": 8,
+    "check_spelling_or_role": 1,
+    "check_target_role": 12,
+    "review_version_or_link": 3
+  },
+  "groups": {
+    "check_derivative": {
+      "Thiamphenicol": {
+        "39431819": []
+      }
+    },
+    "check_design": {
+      "Terlipressin": {
+        "17537358": [],
+        "18604141": [],
+        "19155616": [],
+        "3497079": [],
+        "8357224": []
+      },
+      "Botulinum Toxins, Type A": {
+        "35217275": [],
+        "37584071": [],
+        "40590589": []
+      }
+    },
+    "check_index_name": {
+      "Thiamphenicol": {
+        "1096949": [],
+        "20654325": [],
+        "28527697": [],
+        "29387955": [],
+        "29717024": [],
+        "30488565": [],
+        "34314962": [],
+        "35231705": [],
+        "37110535": [],
+        "38103782": [],
+        "41653144": [],
+        "42502616": []
+      },
+      "Botulinum Toxins, Type A": {
+        "16082427": [],
+        "18047257": [],
+        "18201470": [],
+        "18495810": [],
+        "18560631": [],
+        "19438140": [],
+        "20082997": [],
+        "20309583": [],
+        "21980715": [],
+        "25008379": [],
+        "26603293": [],
+        "28062435": [],
+        "29152423": [],
+        "29520252": [],
+        "30873373": [],
+        "31209407": [],
+        "32529726": [],
+        "34847126": [],
+        "39050323": [],
+        "40391523": [],
+        "40957057": [],
+        "41103821": [],
+        "42266125": [],
+        "42340589": [],
+        "43115370": [],
+        "43141022": [],
+        "8429843": [],
+        "9100185": [],
+        "9121352": [],
+        "970375": []
+      }
+    },
+    "check_partner_role": {
+      "Somatostatin": {
+        "11709520": []
+      },
+      "Botulinum Toxins, Type A": {
+        "15523352": [],
+        "16793901": [],
+        "25370343": [],
+        "34144245": [],
+        "41596750": []
+      },
+      "Terlipressin": {
+        "29996332": []
+      },
+      "Thiamphenicol": {
+        "6644156": []
+      }
+    },
+    "check_species": {
+      "Thiamphenicol": {
+        "20417050": [],
+        "26028009": [],
+        "323015": [],
+        "3549307": []
+      },
+      "Botulinum Toxins, Type A": {
+        "29570628": [],
+        "30658871": [],
+        "37505930": []
+      },
+      "Terlipressin": {
+        "3360920": []
+      }
+    },
+    "check_spelling_or_role": {
+      "Botulinum Toxins, Type A": {
+        "27079589": [
+          "Bupivacaine"
+        ]
+      }
+    },
+    "check_target_role": {
+      "Terlipressin": {
+        "10374112": [],
+        "15803052": [],
+        "2086166": [],
+        "2519061": [],
+        "3621870": [],
+        "3788547": [],
+        "8738818": [],
+        "9375705": []
+      },
+      "Botulinum Toxins, Type A": {
+        "32167549": [],
+        "38157199": []
+      },
+      "Somatostatin": {
+        "6134603": [],
+        "7593445": []
+      }
+    },
+    "review_version_or_link": {
+      "Botulinum Toxins, Type A": {
+        "18777602": []
+      },
+      "Terlipressin": {
+        "7929525": [],
+        "8408173": []
+      }
+    }
+  }
+}

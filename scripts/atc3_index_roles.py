@@ -69,7 +69,47 @@ def classify(name, index, article, registry, held):
     return "inspect_arms", others
 
 
-def audit(receipts, gate, index, capture, links, relations, cache):
+def probe_targets(pages, selection):
+    """Bind each initial positive OR clause to a curated index term for triage only."""
+    targets = {}
+    for row in selection:
+        if not isinstance(row, dict) or set(row) != {"pages", "terms", "index_term"}:
+            raise ValueError("Unexpected target fields")
+        label, terms, keys = row["index_term"], row["terms"], row["pages"]
+        if (
+            not isinstance(label, str)
+            or not label.strip()
+            or label != label.strip()
+            or not isinstance(terms, list)
+            or not terms
+            or not all(
+                isinstance(t, str)
+                and re.fullmatch(r"[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*", t)
+                and not {"AND", "OR", "NOT"}.intersection(t.upper().split())
+                for t in terms
+            )
+            or len({t.casefold() for t in terms}) != len(terms)
+            or not isinstance(keys, list)
+            or not keys
+            or not all(isinstance(k, str) for k in keys)
+        ):
+            raise ValueError("Invalid probe terms")
+        clause = "(" + " OR ".join(t + "[tiab]" for t in terms) + ") AND ("
+        for key in keys:
+            if (
+                key in targets
+                or key not in pages
+                or pages[key]["id"] != key
+                or not pages[key]["q"].startswith(clause)
+            ):
+                raise ValueError("Changed or repeated probe page")
+            targets[key] = label
+    if targets.keys() != pages.keys():
+        raise ValueError("Missing probe page")
+    return targets
+
+
+def audit(receipts, gate, index, capture, links, relations, cache, *, targets=None):
     if LINKS["audit"](gate, index, capture, relations) != read(links):
         raise ValueError("Changed links")
     pages = read(receipts)
@@ -78,12 +118,15 @@ def audit(receipts, gate, index, capture, links, relations, cache):
         pre["current_sha256"]
     ):
         raise ValueError("Unbound search selection")
-    names = {}
-    for key, page in pages.items():
-        targets = re.findall(r'"([^"]+)"\[nm\]', page["q"])
-        if len(targets) != 1 or key != page["id"]:
-            raise ValueError("Expected one quoted substance per page")
-        names[key] = targets[0]
+    if targets is not None:
+        names = probe_targets(pages, read(targets))
+    else:
+        names = {}
+        for key, page in pages.items():
+            quoted = re.findall(r'"([^"]+)"\[nm\]', page["q"])
+            if len(quoted) != 1 or key != page["id"]:
+                raise ValueError("Expected one quoted substance per page")
+            names[key] = quoted[0]
     records = read(index)["records"]
     articles = {}
     for page in pages.values():
@@ -104,6 +147,11 @@ def audit(receipts, gate, index, capture, links, relations, cache):
             groups[status][name][pid] = others
             counts[status] += 1
     return {
+        **(
+            {"probe_targets_sha256": sha(targets), "index_terms_only": True}
+            if targets is not None
+            else {}
+        ),
         "scope": "indexed_roles_only",
         "credit": False,
         "clinical_transfer": False,
@@ -122,4 +170,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("receipts", "gate", "index", "capture", "links", "relations", "cache"):
         parser.add_argument(key, type=Path)
+    parser.add_argument(
+        "--targets",
+        type=Path,
+        help="Bind reviewed [tiab] probe pages without asserting ingredient identity",
+    )
     print(json.dumps(audit(**vars(parser.parse_args())), indent=2, ensure_ascii=False))

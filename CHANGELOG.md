@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Replay multi-term search pages](docs/atc3.md#u65) and require complete reviewed term groups. Preserve all 14 reading decisions, including cross-arm pairs, assay standards and missing abstracts.
+
 - [Bind the pediatric add-on comparison to the publisher tables](docs/atc3.md#u63b) in evidence 2027.1.2.29. Preserve keratitis analysis denominators and separate hemodynamic findings from pharmacokinetic discrepancies.
 
 - [Screen 87 ingredient names for additional PubMed searches](docs/atc3.md#u61). Constrain retries to failed OR terms and preserve four missing responses. Capture 353 new MEDLINE records for review.

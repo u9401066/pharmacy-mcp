@@ -1,0 +1,75 @@
+{
+  "scope": "index_links_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "inputs": {
+    "u65-preflight.json": "84e076ad4320fe04697d4812143172953af571b214125ba375741b045a8fd6cd",
+    "u65-index.json": "ebd18dc4042fae9f6935a1e820a854e8a3c326b2538c5b98aa0d990b36ab26ff",
+    "u65-medline.json": "b10563a2e19352bd101039d258c291619d84b465363385a0b2fc70fc15c1b76a",
+    "u65-comments.json": "9932aa2e9528514cfa5b8df9d03df36746929c6a43688e59d85dce17fda1f520"
+  },
+  "observed": "2027-01-02",
+  "sdk": "0.12.0",
+  "types": {
+    "CommentOn": 2,
+    "CommentIn": 1
+  },
+  "states": {
+    "reciprocal": 3
+  },
+  "held": [],
+  "records": {
+    "18461648": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "18777602",
+          "state": "reciprocal",
+          "source": "World J Gastroenterol. 2008 Sep 7;14(33):5226-7. doi: 10.3748/wjg.14.5226."
+        }
+      ],
+      "hold": false
+    },
+    "18777602": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "18461648",
+          "state": "reciprocal",
+          "source": "World J Gastroenterol. 2008 May 7;14(17):2631-8. doi: 10.3748/wjg.14.2631."
+        }
+      ],
+      "hold": false
+    },
+    "7929525": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8408173",
+          "state": "reciprocal",
+          "source": "J Burn Care Rehabil. 1993 Jul-Aug;14(4):458-60. doi: 10.1097/00004630-199307000-00011."
+        }
+      ],
+      "hold": false
+    },
+    "8408173": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "7929525",
+          "state": "reciprocal",
+          "source": "J Burn Care Rehabil. 1994 Jul-Aug;15(4):392."
+        }
+      ],
+      "hold": false
+    }
+  }
+}

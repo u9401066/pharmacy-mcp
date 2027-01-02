@@ -6023,3 +6023,29 @@ uv run python scripts/atc3_synonym_queries.py audit "$d/u61-terms.json" "$d/u61-
 [取得紀錄](architecture/atc3/u63-access.json)含 HTTP 拒絕與下一步。PDF 僅供本機查核。重建時把同一版本放在收件目錄上一層的 `review/40761046.pdf`，將[批次](../src/pharmacy_mcp/data/ddi_batches/20270102-u63b.json)中的 `papers["40761046"].publisher_pdf` 帶入該篇 finding，再用 `ddi_update.py pack`。檔案、表格值、對照或來源版本不符就停止。[分母與差異](architecture/audits/ddi-20270102-actions-u63b.json)保留 111 組訊號、11 組終點。新增兩對與三篇研究，現有 1,490 對、1,436 篇。出版狀態仍需追查 15481。
 
 [閱讀差異](architecture/atc3/reading-changes-u63b.json)整合 u61、u62 共 27 組有效收件，累計 4,111 組、76,801 筆、46,734 個 PMID，229 筆版本差異沒有新增。新增 14 個閱讀方向可能包含舊文。[固定分母](architecture/atc3/progress-114-u63b.json)至少一位夥伴維持 344/459，至少三位由凍結時 10/459 增至 320/459，本批持平。產品欄位也吻合的有 204 席。尚差一、二、三位的各有 13、11、115 席。
+
+## u65
+
+2027 年 1 月 2 日從[七頁收件](architecture/atc3/u64-archive.json)重播 14 個新增方向。[判讀表](architecture/atc3/u64-review.json)逐筆保留題名及摘要雜湊、分組、停止理由與下一步。三篇只有題名。[23716800](https://pubmed.ncbi.nlm.nih.gov/23716800/) 的兩款複方分別含 halometasone 與 fusidic acid、betamethasone 與 neomycin sulfate。跨組不能連邊。[27695531](https://pubmed.ncbi.nlm.nih.gov/27695531/) 的 prednisolone 是檢驗內標。
+
+[九組新檢索](architecture/atc3/u65-receipts.json)由 PubMed Search MCP 0.12.0 收到 165 筆，去重成 164 個 PMID。與 4,111 組舊收件交叉核對，重播 117 頁，81 篇已有紀錄。僅為另外 83 篇取得[索引](architecture/atc3/u65-index.json)，[三筆評論關聯](architecture/atc3/u65-links.json)雙向相符。收件待下版合併。固定 459 席仍有 320 席達三位夥伴。
+
+`atc3_index_roles.py --targets` 接受[人工指定的查詢詞組](architecture/atc3/u65-targets.json)。每頁起始的正向標題摘要詞組須逐詞吻合，缺頁、重複或順序改變即停。索引名只用來[排列查核順序](architecture/atc3/u65-roles.json)，不能當成別名或確認成分。42 篇須核索引名稱。餘下也沒有可自動認列的結果。
+
+| 原始研究 | 停止理由與追查 |
+| --- | --- |
+| [27079589](https://pubmed.ncbi.nlm.nih.gov/27079589/) | 55 名成人，部分合用，27 人接受第二次處置。摘要的 56% 是總體成功比例。查分組、追加處置與原始偏斜程度。 |
+| [9100185](https://pubmed.ncbi.nlm.nih.gov/9100185/) | 一位病人兩次麻醉，與 24 人比較。單一病例與泛稱索引不能證實特定產品的交互作用。 |
+| [16793901](https://pubmed.ncbi.nlm.nih.gov/16793901/) | isoproterenol 用來匹配皮膚血流。原始刺激為下半身負壓，不能歸因於單一藥物。 |
+| [6134603](https://pubmed.ncbi.nlm.nih.gov/6134603/) | 觀察葡萄糖負荷後的內源性免疫反應，未確認外加 somatostatin acetate。 |
+| [2519061](https://pubmed.ncbi.nlm.nih.gov/2519061/) | 僅有題名及索引，查原刊的製劑、對照、時序和數值後再議。 |
+
+在本機收件目錄保留 u65-medline.json、u65-comments.json 及原始查詢回應，依序重播。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+export PYTHONPATH=src
+uv run python scripts/atc3_reading_batch.py "$d/sweep-114-u56b.json" "$d/sweep-114-u63b.json" "$d/reading-changes-u63b.json" "$c" --review "$d/u64-review.json" | diff - "$d/u64-review.json"
+uv run python scripts/atc3_index_roles.py "$d"/u65-{receipts,preflight,index}.json "$c/u65-medline.json" "$d/u65-links.json" "$c/u65-comments.json" "$c" --targets "$d/u65-targets.json" | diff - "$d/u65-roles.json"
+```

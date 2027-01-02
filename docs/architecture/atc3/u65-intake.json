@@ -1,0 +1,75 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u65-skin": "b429347455036fd17d986b0823f8dc3da09788cf2ea7724044b4a956bce33a25",
+    "u65-block": "a79bfaf3fa63860bc3d7626e653cce8a552779145a7b01b5688662a6bcf5c1f9",
+    "u65-axon": "f099f0486a948894815ce7895f75683dc63936c7edb1eeb50069ead4bb899248",
+    "u65-infil": "0d1305a0cf02a238fd066f537e90ea53ad65ea85c89afbd33c54f0db2e3d2a36",
+    "u65-dan": "2b99047eafb573403edbf18fb0c1da27cf2c12540144b940f96261e0ca55b15b",
+    "u65-ter": "5d5d345f1ce487bad77f0f98f7c2997483ddb3f39812dc97c68b1bb6ac2ebacb",
+    "u65-thi": "5c5f1f588dde5cb0b72fda559d9c14f93c4f40300af9fd587bf401eb89674579",
+    "u65-pra": "774acee0e0a8a70c16387b6cb0478300235bbf38cf93674ca307e00730e6f25d",
+    "u65-som": "a0f200b6d3a114d57d6bfebe30a6e24d572a478c9e4d486f8852f05c5eeed51d"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u63b",
+    "snapshot": "7f586d6b2f3fbf8c8168e35b71d488dcbbe7fd946bf384282d8e0c367b5c8f5a",
+    "matches": {
+      "4051157": {
+        "abstract_sha256": "4aa78d748cbd2e5254d08e751e588332c5bd128f33bc8313b6b2f69b2f3bb8df",
+        "arms": [
+          {
+            "pair": [
+              "dantrolene",
+              "succinylcholine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "supporting_endpoint",
+                "endpoint": "serum myoglobin rise at 20 minutes following suxamethonium",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u65-dan": {
+            "abstract_sha256": "4aa78d748cbd2e5254d08e751e588332c5bd128f33bc8313b6b2f69b2f3bb8df",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "1426824": {
+        "abstract_sha256": "9f22e18d1897af88b9816e9f3c248363c854dc9632c441de39241cfe94331964",
+        "arms": [
+          {
+            "pair": [
+              "nitroglycerin",
+              "terlipressin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "systemic and portal hemodynamics one hour after terlipressin",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u65-ter": {
+            "abstract_sha256": "9f22e18d1897af88b9816e9f3c248363c854dc9632c441de39241cfe94331964",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

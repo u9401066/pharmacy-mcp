@@ -1,0 +1,307 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u63b",
+  "sweep_sha256": "cdae52cd7358846087827d1967e266ea682d475c6dd4471d7a0f901594cbbe1a",
+  "delta_sha256": "174e5d8f11d2bde41f075d85d0212cb3b52deaac5e95f1018a1c3facbfea453f",
+  "counts": {
+    "reports": 14,
+    "pairs": 14,
+    "missing_abstract": 3
+  },
+  "records": {
+    "15638973": {
+      "searches": [
+        "u62-18"
+      ],
+      "pairs": [
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "mometasone furoate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7c1c03be2d8ac8869325b3f6355547ff27028df63fe29f7403d8034cf0a13901",
+        "abstract_sha256": "ca1922177cde5019970021b8f7035aabfd83ac3d47087a3a715437985d13ec8c"
+      },
+      "stop": "48 人隨機分組，Betnesol 與 Nasonex 供比較。鼻用產品不能替 1486070 眼用產品核鹽。",
+      "next_step": "查當年眼用配方及實際給藥紀錄。"
+    },
+    "16983001": {
+      "searches": [
+        "s43-calci-irrit",
+        "t19-pimch",
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a5c89cdb3baf7a4de4fa89a1133326b8fe77060c26234e14d61289c781b4de5c",
+        "abstract_sha256": "7b2d2e05daa99bb7ebf8229c9b3f0f1c3508cf2485d8317e228292055200467d"
+      },
+      "stop": "80 人分四組接受 pimecrolimus、calcipotriol、betamethasone 或基劑。",
+      "next_step": "另找同部位合用及兩單方組。"
+    },
+    "1888407": {
+      "searches": [
+        "u61-4r"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c917b18a109029858acc5a980818e18e02135b10568fe2d853295e5443b20e2c",
+        "abstract_sha256": "4a1169901c80364302f44055933ab914c7dda2ba92698a98e2959e1112b09959"
+      },
+      "stop": "300 人分用 Fucithalmic 或 chloramphenicol，問卷回應率 70.3%。",
+      "next_step": "查眼用同時給藥試驗，不把依從性列成暴露量。"
+    },
+    "19143752": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "79cf854704ef5e16be97f51e1abb1a4e2559b2c8e99ae1bc7a310301c45f631b",
+        "abstract_sha256": "0c64b1fd3b02641c10b09a26556e230694ab666061d3c8c0fa2544136ea7c4a9"
+      },
+      "stop": "70 人隨機分組，兩種乳膏各 35 人。",
+      "next_step": "查雙藥共同給藥的另案。"
+    },
+    "22142306": {
+      "searches": [
+        "t19-pimcomb"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bdd2b042ff678cc7fb58c5c34226310c74f5714ef25498da6caf4ba06b923575",
+        "abstract_sha256": "3118847bce88f442679d813ee5001dff25557296c8bd6ac6e3bf5ae7abb5b2e6"
+      },
+      "stop": "皮損樣本取自使用其一藥品後，基因表現比較不足以認定合用。",
+      "next_step": "查同一病灶給藥時序及合用對照。"
+    },
+    "22154197": {
+      "searches": [
+        "s92-betam"
+      ],
+      "pairs": [
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3da09cea5a89b546005d40155e9e4e80d20b7e446e139edc3ed066f8b3188fd6",
+        "abstract_sha256": "89ce211c8f226246c02b57c9df26cfb889b692686e256fa771a9ff2dc35512a8"
+      },
+      "stop": "雙效懸液含兩種 betamethasone 酯，測定本體和酯類。",
+      "next_step": "查外加另一藥物的對照，不計同一母體。"
+    },
+    "23716800": {
+      "searches": [
+        "s52-neom-inh",
+        "s80-fus",
+        "s80-neo",
+        "s94-neot",
+        "s96-neo",
+        "s98-neo",
+        "t03-fuc",
+        "t17-fus",
+        "t19-fuc2",
+        "t19-neos",
+        "t25-s92-fus2-2",
+        "t25-s94-neot-2",
+        "u53-fconr",
+        "u53-fcq"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3baf108f1d442041e99ef5cb2185379cedc32507c894e99f3ca559f959b14c78",
+        "abstract_sha256": "66f050ebf5763d504b706bed35c3f190108e740f700b3bb3769024a984a73c8f"
+      },
+      "stop": "兩款複方跨組比較。fusidic acid 與 halometasone 同組，betamethasone 與 neomycin sulfate 同組。",
+      "next_step": "分別查每款複方與其各單方，不跨組配對。"
+    },
+    "27121235": {
+      "searches": [
+        "s92-fus2",
+        "t19-fuc2",
+        "t25-s92-fus2-3",
+        "u46-fusi"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "97476071a6f4893ea4b8c857e05652523f1ff9c8583af7bd3520a1278245477e",
+        "abstract_sha256": "29da2530609658c980138f90e50037dc766eddeffbfe0b0a4fb6d48329f7db5f"
+      },
+      "stop": "脂質乳膏介紹未列出可核實的比較組和效量。",
+      "next_step": "追查引用的原試驗、製劑與單方對照。"
+    },
+    "27695531": {
+      "searches": [
+        "s92-betam"
+      ],
+      "pairs": [
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "549afff86448653fabda768220e245848fd2c26c677d9a1acfe6b85990542b9c",
+        "abstract_sha256": "3900526e637d6627d3574856881ae3494cbe5b8a0cf669f85768d2afdd7497f0"
+      },
+      "stop": "同一母體的酯和代謝物。prednisolone 及 beclomethasone dipropionate 用作內標。",
+      "next_step": "核給藥清單，不把檢測內標列為共同暴露。"
+    },
+    "34665470": {
+      "searches": [
+        "s92-betam"
+      ],
+      "pairs": [
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a1dab9c4bc1b04c087a4742b0b7d7d15b9678a9f716398aea008e2f407717333",
+        "abstract_sha256": "0c3e0a08b41cc8cb9ec12701e88df0cd00399a321acf6e708d874615c56a37b9"
+      },
+      "stop": "26 名孕婦使用兩種酯，按胎數及絨毛膜分組，非另一藥物效應。",
+      "next_step": "核對伴隨藥分組，不推定劑量調整。"
+    },
+    "3741731": {
+      "searches": [
+        "s80-fus",
+        "u46-fusi"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "b36eb78ab0f8f8ecd7c15937ad78890d522881f6f1f738dd5df2f565688d7a76",
+        "abstract_sha256": null
+      },
+      "stop": "只有題名提示兩款複方，無摘要，組別與實際配方待查。",
+      "next_step": "查合法原文及各組成分、分母和分派。"
+    },
+    "3903779": {
+      "searches": [
+        "s88-fus",
+        "t17-fus",
+        "t19-fuc2",
+        "t25-s92-fus2-0",
+        "t80y-fu",
+        "t93-fucid",
+        "u46-fusi",
+        "u53-fconr"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "82f4a0885d04d807e422043f89e54803d0aa12331e43bd9132816bb86c20abbd",
+        "abstract_sha256": "a528f003f2773726b5a925e76640f0fba0f846a3d7d2df4cbcfaf807169e8f38"
+      },
+      "stop": "81 人一週左右側比較，合用與單用類固醇的原有細菌清除比例為 67% 與 51%，非患者治癒率。",
+      "next_step": "核酯型、左右側分派、菌數分母與單用 fusidic acid 組。"
+    },
+    "4591248": {
+      "searches": [
+        "t13-flu"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOCINONIDE",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "d8ddf37512573364b39bffc386442460042de2e8dc6a1fd63a31518a5f569290",
+        "abstract_sha256": null
+      },
+      "stop": "只有題名，雙盲比較不足以認定同時使用。",
+      "next_step": "取原文釐清分組、同側併用及研究是否重複。"
+    },
+    "4947904": {
+      "searches": [
+        "t13-flu"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOCINONIDE",
+          "partner": "betamethasone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "12de43fba0e4dc9917fba0882799746c60fc7bd700e07cac92808193b2990279",
+        "abstract_sha256": null
+      },
+      "stop": "只有題名，雙盲比較不足以認定同時使用。",
+      "next_step": "取原文釐清分組、同側併用及研究是否重複。"
+    }
+  }
+}
