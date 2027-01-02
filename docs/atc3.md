@@ -5969,3 +5969,19 @@ uv run python scripts/atc3_reading_followup.py "$d/u58-review.json" "$d/u58-pref
 ```bash
 uv run python scripts/atc3_table_totals.py docs/architecture/atc3/u59-table.json
 ```
+
+## u60
+
+[十篇原始試驗](architecture/atc3/u60-plan.json)分別涉及 gemcitabine、midodrine 及 prazosin。台灣清單要求核實鹽酸鹽。本次從凍結圖譜取 DOI 查 [OpenAIRE](architecture/atc3/u60-meta.json)。2027 年 1 月 2 日取得十筆，其中九筆 DOI、PMID 及題名一致。開放取用三筆、關閉五筆、受限及未知各一筆。另記[十次期刊與九次典藏等來源取文](architecture/atc3/u60-access.json)，其中三次為訂閱預覽，三次沒有取回 HTTP 回應，餘十三次未取得文章。
+
+| 研究 | 這次能確認的範圍 | 仍需的證據 |
+| --- | --- | --- |
+| [19383850](https://doi.org/10.1158/1535-7163.MCT-08-0700) | OpenAIRE 標為開放，出版頁及機構連結未取得原表 | 核對 cisplatin 背景下的 gemcitabine 製劑及各組分母 |
+| [17075318](https://doi.org/10.1097/01.cad.0000236303.97467.49) | 典藏回應逾時 | 查原文劑量單位與實際製劑，不補寫摘要單位 |
+| [9467537](https://doi.org/10.1210/jcem.83.2.4534) | OpenAIRE 缺 PMID，題名末尾多 1。[Crossref](https://api.crossref.org/works/10.1210/jcem.83.2.4534) 也有尾碼，作者姓氏、ISSN、年、卷期與起始頁相符 | 保留人工核對，查標題註腳與 midodrine 鹽型 |
+
+書目吻合只供追索。未核實試驗藥品，不轉計鹽型，固定分母仍為 320/459。預設離線讀取原回應。另用新目錄加 `--fetch` 可按 DOI 逐筆查缺並重算。工具不會開啟回應內的外部連結。回傳多篇、空頁或凍結批次改變時停止。
+
+```bash
+uv run python scripts/atc3_repository_access.py docs/architecture/atc3/u60-plan.json .cache/atc3/u60meta
+```
