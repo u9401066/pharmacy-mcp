@@ -408,9 +408,13 @@ def plan(report, selection):
 def reconcile(cache, report, selection, receipts, preflight):
     """Fail closed if a valid-looking response substitutes a different study."""
     checks = {}
-    if report["through"] != preflight["through"] or report["sweep_sha256"] != preflight[
-        "inputs"
-    ].get("sweep-114-" + report["through"].split("-", 1)[1] + ".json"):
+    # Receipt-only updates can advance the reading sweep without changing the graph.
+    sweeps = [
+        digest
+        for name, digest in preflight["inputs"].items()
+        if re.fullmatch(r"sweep-114-[a-z0-9]+\.json", name)
+    ]
+    if report["through"] != preflight["through"] or sweeps != [report["sweep_sha256"]]:
         raise ValueError("Changed history")
     if (
         not selection.keys() <= receipts.keys()

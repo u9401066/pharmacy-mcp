@@ -1,0 +1,29 @@
+{
+  "scope": "reading_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "parent_sha256": "41fee5e49ff77f8d36cc23bd4ebc155234c723ad933131655d413a7830a89fe3",
+  "added_receipts": {
+    "v03-receipts.json": "df6a01edfa25d1ff6cae39d8f8f583cc88b46b09aff1cf7f04eedd8078141ad4"
+  },
+  "added_searches": 2,
+  "old_pages_reopened": 0,
+  "touched": 99,
+  "already_known": 0,
+  "new_pmids": 99,
+  "new_conflicts": [],
+  "new_candidates": [
+    {
+      "pmid": "29988925",
+      "searches": [
+        "v03-new-1"
+      ],
+      "needed": 3,
+      "pairs": {
+        "FLUOROMETHOLONE": {
+          "betamethasone": "read_title_pair"
+        }
+      }
+    }
+  ]
+}

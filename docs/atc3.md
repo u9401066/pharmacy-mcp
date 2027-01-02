@@ -6644,3 +6644,18 @@ uv run --frozen python scripts/atc3_bibliography.py .cache/atc3 docs/architectur
 ```sh
 uv run --frozen python scripts/atc3_openaire.py .cache/atc3 docs/architecture/atc3/v02-sources.json
 ```
+
+## v03
+
+[13 組方法段或題名摘要查詢](architecture/atc3/v03-methods.json)由 PubMed Search MCP 執行。168 個 PMID 內，69 個已有收件。其餘 99 個分成 50 和 49 筆取回，兩頁均無警示。[識別碼對帳](architecture/atc3/v03-checked.json)逐筆確認 PMID 與 PMC 配對。[依研究類型分流](architecture/atc3/v03-trials.json)優先查 35 篇，5 篇屬方案，59 篇其他或資料不足。藥名出現在方法段可能只是背景麻醉或對照組，不能視為交互作用。
+
+[追加結果](architecture/atc3/v03-intake.json)由 50,185 增為 50,284 個 PMID，搜尋 4,199 頁共 81,057 筆，保留 229 組版本差異。[出版狀態](architecture/atc3/v03-status.json)另列 104 筆警示。新增的題名配對 [29988925](https://pubmed.ncbi.nlm.nih.gov/29988925/) 為近視手術後 150 人、300 眼的三組試驗，各組只用一種眼藥，不能據此建立 fluorometholone 與 betamethasone 合用關係。
+
+原對帳程式依圖譜版本拼出閱讀佇列檔名，導致只追加搜尋的 u93 無法驗收。改為要求預檢只有一份符合命名規則的佇列，雜湊須與收件相同，並獨立確認圖譜版本。多份佇列、不同雜湊或圖譜版本改變仍停止。以下以 u93 原始收件重播。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+uv run --frozen python scripts/atc3_method_leads.py "$c" "$d/sweep-114-u93.json" "$c"/v03epmc-*.json --selection "$d/v03-selection.json" --receipts "$d/v03-receipts.json" --preflight "$d/v03-preflight.json"
+uv run --frozen python scripts/atc3_intake_delta.py "$d/sweep-114-u93.json" "$d/progress-114-u84b.json" "$c" "$d/v03-receipts.json"
+```

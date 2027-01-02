@@ -1359,3 +1359,38 @@ def test_u44_full_deferred_set_and_id_conflict():
         xml = cache / "review" / (pmc + ".xml")
         assert after["pmc_id"] == pmc and M["sha"](xml) == record["xml_sha256"]
         M["_article"](xml.read_bytes(), pid, pmc)
+
+
+def test_v03_methods_against_receipt_only_history():
+    def read_v03(suffix):
+        return M["read"](D / f"v03-{suffix}.json")
+
+    report = read_v03("methods")
+    selection = read_v03("selection")
+    receipts = read_v03("receipts")
+    pre = read_v03("preflight")
+    expected = read_v03("checked")
+    assert len(expected["records"]) == 99 and not expected["credit"]
+    assert report["through"] == "20270102-u84b"
+    assert report["sweep_sha256"] == pre["inputs"]["sweep-114-u93.json"]
+    for patch in [
+        {"through": "20270102-u93"},
+        {"inputs": pre["inputs"] | {"sweep-114-u93.json": "another"}},
+        {"inputs": pre["inputs"] | {"sweep-114-u84b.json": report["sweep_sha256"]}},
+    ]:
+        with pytest.raises(ValueError, match="Changed history"):
+            M["reconcile"](D, report, selection, receipts, pre | patch)
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(base)
+        files = [c / k for k in report["queries"]]
+        assert M["join"](c, D / "sweep-114-u93.json", files) == report
+        assert M["trial_queue"](report, files, "v03-trial") == read_v03("trials")
+        assert M["reconcile"](c, report, selection, receipts, pre) == expected
+        inc = runpy.run_path(str(ROOT / "scripts/atc3_intake_delta.py"))
+        assert inc["extend"](
+            D / "sweep-114-u93.json",
+            D / "progress-114-u84b.json",
+            c,
+            [D / "v03-receipts.json"],
+        ) == (M["read"](D / "sweep-114-v03.json"), read_v03("intake"))
+    assert M["sha"](D / "sweep-114-v03.json") == read_v03("status")["sweep_sha256"]
