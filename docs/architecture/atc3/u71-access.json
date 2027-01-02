@@ -1,0 +1,105 @@
+{
+  "observed": "2027-01-02",
+  "credit": false,
+  "clinical_transfer": false,
+  "sources": {
+    "hcq": {
+      "file": "u70-hcq.raw",
+      "http": 403,
+      "url": "https://bpspubs.onlinelibrary.wiley.com/doi/full/10.1046/j.1365-2125.2000.00197.x",
+      "sha256": "9e79c33df3fc264c2b02796a54c016d7c9e4ff5e39c1cdd17c5959293049deec"
+    },
+    "hcqoa": {
+      "file": "u70-hcqoa.raw",
+      "http": 200,
+      "url": "https://api.openaire.eu/search/publications?doi=10.1046%2Fj.1365-2125.2000.00197.x&format=json",
+      "sha256": "2abe6667878e72cd76056d24dd8517789de357d607adcc9d2872a10c78201f38"
+    },
+    "hcqu": {
+      "file": "u70-hcqu.raw",
+      "http": 403,
+      "url": "https://researchportal.helsinki.fi/en/publications/influence-of-hydroxychloroquine-on-the-bioavailability-of-oral-met",
+      "sha256": "1faffc832e3030e4b2dad7008aaf13a9389b9eed590fd9894f66dacc13ea2b6e"
+    },
+    "hcqcr": {
+      "file": "u70-hcqcr.raw",
+      "http": 200,
+      "url": "https://api.crossref.org/works/10.1046/j.1365-2125.2000.00197.x",
+      "sha256": "995facdb19b73f91e48d484ccc52afe287019fd5e9dec59ad7091157623df983"
+    },
+    "hcqpdf": {
+      "file": "u70b-hcqpdf.raw",
+      "http": 403,
+      "url": "https://bpspubs.onlinelibrary.wiley.com/doi/pdfdirect/10.1046/j.1365-2125.2000.00197.x",
+      "sha256": "635350548cc50ac0ed78b36774b6d1cb791cee5fb122c875549e7025c60ce92e"
+    },
+    "nct": {
+      "file": "u70n-nct.raw",
+      "http": 200,
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05507775",
+      "sha256": "2bf6caec6188293dbdb53aedc2e0c82220acc41a7c9f92c5d5a1e0c524736844"
+    },
+    "plos": {
+      "file": "u70n-plos.raw",
+      "http": 200,
+      "url": "https://api.crossref.org/works/10.1371/journal.pone.0167609",
+      "sha256": "6b2f7ffb161c89199e8635698a297c700bd238cc23357a1a46100c648603783a"
+    },
+    "etj": {
+      "file": "u70n-etj.raw",
+      "http": 200,
+      "url": "https://api.crossref.org/works/10.1530/ETJ-24-0153",
+      "sha256": "ad5655de629f01b2acab09aaa5847c05ff34ef7f4b9df17e9041e91a54474863"
+    }
+  },
+  "retry": {
+    "original": "u71-bend.json",
+    "q": "(Bendectin[tiab] OR (dicyclomine[tiab] AND doxylamine[tiab])) AND (factorial[tiab] OR \"8-way\"[tiab] OR eight-way[tiab] OR RIAT[tiab] OR 28052111[tiab])",
+    "warnings": [
+      "PubMed did not find term '28052111'; that clause matched nothing."
+    ],
+    "sha256": "62a43d10bad5672232eec93b63425cfbb605338da4af1139fcd56cec8c9ea63e",
+    "corrected": "u71-bend-b"
+  },
+  "records": {
+    "10848718": {
+      "keys": [
+        "hcq",
+        "hcqoa",
+        "hcqu",
+        "hcqcr",
+        "hcqpdf"
+      ],
+      "status": "missing_methods",
+      "reason": "OpenAIRE 指向出版商 PDF，PDF、出版頁及機構頁均 403。書目不足以釐清日本審查與摘要的樣本及頻率差異。",
+      "next_step": "查授權全文的給藥與分析集，不補入硫酸鹽。"
+    },
+    "28052111": {
+      "keys": [
+        "plos"
+      ],
+      "status": "hold_identity",
+      "reason": "Crossref 未提供能釐清組別的修正內容。保留 u70 對照。",
+      "next_step": "查原始分組碼與藥袋。"
+    },
+    "39047141": {
+      "keys": [
+        "etj",
+        "nct"
+      ],
+      "status": "unresolved",
+      "id": "NCT05507775",
+      "updated": "2024-04-11",
+      "planned": 10,
+      "enrolled": 8,
+      "evaluable": 7,
+      "reason": "原文第 5 段指向登錄，登錄未回列此 PMID。登錄首日三次，第 6 段起始每日一次，日序和單位有疑義。",
+      "next_step": "查首日實際紀錄及掃描時間。"
+    },
+    "1282182": {
+      "status": "hold_identity",
+      "reason": "原摘要將 Methergin 與 ergometrine 並列，不能自動改成 methylergometrine maleate。",
+      "next_step": "核對原試驗配方與藥名。"
+    }
+  }
+}

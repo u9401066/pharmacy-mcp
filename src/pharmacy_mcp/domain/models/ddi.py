@@ -73,6 +73,12 @@ FORMULATION_LEADS = {
 
 
 FORMULATION_LEAD_UPDATES = {
+    "20270102-u71b": {
+        ("methylergonovine maleate", "tiapamil"): ("methylergometrine", "3885699"),
+        ("methylergonovine maleate", "nifedipine"): ("methylergometrine", "2035442"),
+        ("methylergonovine maleate", "molsidomine"): ("methylergometrine", "2035442"),
+        ("methylergonovine maleate", "diltiazem"): ("methylergonovine", "8561443"),
+    },
     "20270102-u35b": {
         ("midodrine hcl", "octreotide"): ("midodrine", "9467537"),
         ("midodrine hcl", "tolvaptan"): ("midodrine", "27614145"),
@@ -234,6 +240,19 @@ CETUXIMAB_NAME = {
     "xml_sha256": "6c7ade7f0589a7644bce7da6d0c34f253ec35a092f44c38d41cf264744a2ad34",
 }
 
+
+# Literal names of one registered salt, restricted to the reviewed studies.
+MALEATE_STUDIES = {
+    "estradiol 17beta": (
+        "16412806",
+        "b53214e1020255961b61929477201a35ade1e6c0588dfe3cde74ee6c4db65446",
+    ),
+    "nitroglycerin": (
+        "107881",
+        "5a49bdbe587c192bf2c5b52f5986dfe53d668a1116015d0fda7ae62a93a3f921",
+    ),
+}
+MALEATE_SOURCE = "373cea9d48f70dc4934f640390eb3ce6cd8e7dee5596092eac8e9be0bd995c5d"
 
 # Pair-specific spelling bridge. Never infer a salt by stripping a suffix.
 PROTOCOL_NAMES = {
@@ -694,6 +713,7 @@ class DDIGraph:
         through: str | None = None,
     ):
         self.snapshot = snapshot
+        self.maleate_review = through is None or through >= "20270102-u71b"
         self.formulation_leads = FORMULATION_LEADS.copy()
         for start, leads in sorted(FORMULATION_LEAD_UPDATES.items()):
             if through is None or through >= start:
@@ -1000,6 +1020,43 @@ class DDIGraph:
             or tuple(sorted((term, other))) in self.trial_reviews
         ):
             return None
+        if (
+            self.maleate_review
+            and term == "methylergonovine maleate"
+            and other in MALEATE_STUDIES
+        ):
+            target = "methylergometrine maleate"
+            pid, digest = MALEATE_STUDIES[other]
+            claims = [
+                row
+                for row in self.claims.get(("drug", target), ())
+                if other in row["pair"]
+            ]
+            if len(claims) != 1 or claims[0].get("signals"):
+                return None
+            studies = claims[0].get("studies", [])
+            if (
+                len(studies) != 1
+                or studies[0]["pmid"] != pid
+                or studies[0].get("study_condition", {}).get("source_sha256") != digest
+                or self.reports["research"].get(pid, {}).get("abstract_sha256")
+                != digest
+            ):
+                return None
+            return {
+                "basis": "same_salt",
+                "term": term,
+                "target": target,
+                "permit": "衛署藥製字第021893號",
+                "unii": "IR84JPZ1RK",
+                "cid": 5281072,
+                "pmid": pid,
+                "abstract_sha256": digest,
+                "source_sha256": MALEATE_SOURCE,
+                "scope": "rescue_denominator_unknown"
+                if pid == "107881"
+                else "coronary_challenge_only",
+            }
         candidates = []
         for row in self.claims.get(("drug", other), ()):
             studies = row.get("studies", ())

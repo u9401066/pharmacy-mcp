@@ -1,0 +1,251 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u71a",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u71-meth-b": {
+      "query": "(methylergometrine[tiab] OR methylergonovine[tiab] OR methergine[tiab] OR methergin[tiab]) AND (nitroglycerin[tiab] OR diltiazem[tiab] OR verapamil[tiab] OR nifedipine[tiab] OR isosorbide[tiab] OR nicorandil[tiab]) AND (coronary[tiab] OR provocation[tiab])",
+      "observed": "2027-01-02",
+      "limit": 95,
+      "pmids": [
+        "30197243",
+        "7193168",
+        "37069508",
+        "8370368",
+        "21876778",
+        "8561443",
+        "1279295",
+        "11350093",
+        "8349378",
+        "1282182",
+        "3563163",
+        "19486791",
+        "23924938",
+        "6407434",
+        "2035442",
+        "6782980",
+        "19574962",
+        "3885699",
+        "7465358",
+        "7457402",
+        "7015819",
+        "2292263",
+        "21564412",
+        "2494972",
+        "1530434",
+        "7955245",
+        "3102072",
+        "1424002",
+        "7110965"
+      ],
+      "total": 29,
+      "warnings": []
+    },
+    "u71-dig": {
+      "query": "(digoxin[tiab] AND (redifferentiation[tiab] OR reinduce[tiab] OR radioiodine[tiab]) AND (carcinoma[tiab] OR thyroid[tiab]))",
+      "observed": "2027-01-02",
+      "limit": 95,
+      "pmids": [
+        "10447021",
+        "39047141",
+        "31967967",
+        "41858589",
+        "33534128",
+        "1726906",
+        "8790212"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "u71-seq": {
+      "query": "(\"sequential\"[tiab] AND \"spasm provocation\"[tiab] AND (ergonovine[tiab] OR ergometrine[tiab] OR acetylcholine[tiab])) OR 25974266[pmid]",
+      "observed": "2027-01-02",
+      "limit": 95,
+      "pmids": [
+        "26175183",
+        "31969938",
+        "32350639",
+        "38396350",
+        "25974266",
+        "12966266",
+        "32461535",
+        "38522651",
+        "10952150"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3885699": {
+      "pmid": "3885699",
+      "title": "Prophylactic effect of intravenous tiapamil on methylergometrine-induced coronary artery spasm in patients with variant angina: randomized double-blind trial.",
+      "year": "1985",
+      "doi": "10.1016/0002-8703(85)90636-2",
+      "abstract_sha256": "bb8e32203c5f0c13a12cca0686a3bd729fa02f8a33c640812e209db4d0a80b16"
+    },
+    "39047141": {
+      "pmid": "39047141",
+      "title": "Digoxin treatment does not reinduce radioiodine uptake in radioiodine refractory non-medullary thyroid carcinoma.",
+      "year": "2024",
+      "doi": "10.1530/ETJ-24-0153",
+      "abstract_sha256": "15e2797db8b5774a825bc5eddf9e16f6238a9eda7c6bc7af7c417a2abd37102a",
+      "pmcid": "PMC11378125"
+    },
+    "10952150": {
+      "pmid": "10952150",
+      "title": "New combined spasm provocation test in patients with rest angina: intracoronary injection of acetylcholine after intracoronary administration of ergonovine.",
+      "year": "2000",
+      "doi": "10.1253/jcj.64.559",
+      "abstract_sha256": "6994eb12dd4919fd5e66b3754fa5e7a5ff637cca491ed199662c3876af8d6103"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "tiapamil",
+        "methylergometrine"
+      ],
+      "searches": [
+        "u71-meth-b"
+      ],
+      "findings": [
+        {
+          "pmid": "3885699",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "心電圖判定的冠脈激發試驗陽性人數",
+          "direction": "reported",
+          "observation": "tiapamil 後 3 人陽性、8 人陰性。安慰劑後 10 人陽性，另 1 人因心室二聯律接受救援，在分析中歸為陰性。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 11.0,
+            "positive_tiapamil": 3.0,
+            "negative_tiapamil": 8.0,
+            "positive_placebo": 10.0,
+            "rescue_classified_negative": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "第 1、2 日刺激被記為先於第 0 日掃描。首日給藥與濃度單位未釐清。",
+        "next_step": "核原始給藥紀錄、實驗室報告和掃描日序，勿換算劑量或自行補日序負號。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "39047141": "NCT05507775 首日列三次，PMC11378125 第 6 段記起始每日一次。第 6 段以 ng/L 記門檻，第 15 段以 µg/L 記實測濃度。"
+        },
+        "variables": [
+          "首日給藥次數",
+          "濃度單位",
+          "檢查與刺激日序"
+        ],
+        "uncertainty": "第 1、2 日刺激被記為先於第 0 日掃描。首日給藥與濃度單位未釐清。"
+      },
+      "pair": [
+        "digoxin",
+        "sodium iodide i-123"
+      ],
+      "searches": [
+        "u71-dig"
+      ],
+      "findings": [
+        {
+          "pmid": "39047141",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "三週後轉移灶重新出現具臨床意義的放射碘攝取",
+          "direction": "reported",
+          "observation": "七人均未恢復有臨床意義的攝取。此小型人體研究未重現前臨床假說。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 8.0,
+            "evaluable": 7.0,
+            "reinduction": 0.0,
+            "weeks": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ergonovine",
+        "acetylcholine"
+      ],
+      "searches": [
+        "u71-seq"
+      ],
+      "findings": [
+        {
+          "pmid": "10952150",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "先後兩次陰性後再激發的冠脈痙攣",
+          "direction": "reported",
+          "observation": "靜息心絞痛組中 12 人兩次皆陰性，追加時 11 人有痙攣，當中 10 人為瀰漫型。非典型胸痛組追加後 2 人有痙攣。",
+          "pathways": [],
+          "measurements": {
+            "rest_angina": 40.0,
+            "atypical": 24.0,
+            "rest_both_negative": 12.0,
+            "rest_added_positive": 11.0,
+            "diffuse": 10.0,
+            "atypical_added_positive": 2.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "tiapamil",
+        "methylergometrine"
+      ],
+      "pmid": "3885699",
+      "endpoint": "心電圖判定的冠脈激發試驗陽性人數",
+      "locator": "abstract",
+      "source_sha256": "bb8e32203c5f0c13a12cca0686a3bd729fa02f8a33c640812e209db4d0a80b16",
+      "index_drug": "methylergometrine",
+      "measured_entity": "physiologic_response",
+      "population": "11 名有血管痙攣性心絞痛的病人。隨機雙盲交叉，tiapamil 或安慰劑輸注後接受 methylergometrine 激發。",
+      "limits": "摘要於 250 字截斷，未見配對統計，不能推算預防效果或推定安全。未核實 maleate，不把救援藥當成獨立夥伴。"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "sodium iodide i-123"
+      ],
+      "pmid": "39047141",
+      "endpoint": "三週後轉移灶重新出現具臨床意義的放射碘攝取",
+      "locator": "abstract",
+      "source_sha256": "15e2797db8b5774a825bc5eddf9e16f6238a9eda7c6bc7af7c417a2abd37102a",
+      "index_drug": "sodium iodide i-123",
+      "measured_entity": "physiologic_response",
+      "population": "前瞻單中心開放單組，放射碘難治的非髓質甲狀腺癌。八人納入，七人完成三週 digoxin 並可評估前後的碘化鈉 I-123 掃描。",
+      "limits": "兩次掃描均有 Thyrogen 背景。無平行對照，不能推及碘 131 治療、劑量或一般安全性。正文與登錄給藥細節待核。"
+    },
+    {
+      "pair": [
+        "ergonovine",
+        "acetylcholine"
+      ],
+      "pmid": "10952150",
+      "endpoint": "先後兩次陰性後再激發的冠脈痙攣",
+      "locator": "abstract",
+      "source_sha256": "6994eb12dd4919fd5e66b3754fa5e7a5ff637cca491ed199662c3876af8d6103",
+      "index_drug": "acetylcholine",
+      "measured_entity": "physiologic_response",
+      "population": "靜息心絞痛 40 人、無缺血的非典型胸痛 24 人。先後接受 acetylcholine、ergonovine，均陰性才再用 acetylcholine。",
+      "limits": "依先前結果選人，不能分離重測、順序及殘餘效應。不可推論協同、常規併用安全性或甲基衍生物的反應。"
+    }
+  ]
+}

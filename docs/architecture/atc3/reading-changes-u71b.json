@@ -1,0 +1,48 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "b973f4db95ef0a41ebd79ce40e4b38c143f7838cb5ad9035e38f003f953b238e",
+  "from": "20270102-u66b",
+  "through": "20270102-u71b",
+  "patch_sha256": "0e580b26cfb4f5186bb2666dae0de28f7a2e0b4b9f678d8f8f9bc2fc75c643ba",
+  "sources_added": [
+    "u70-receipts.json",
+    "u71-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1816
+  },
+  "changes": [
+    {
+      "pmid": "28052111",
+      "name": "DICYCLOMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "32729888",
+      "name": "FARICIMAB",
+      "partner": "ranibizumab",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "32729897",
+      "name": "FARICIMAB",
+      "partner": "ranibizumab",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39047141",
+      "name": "THYROID",
+      "partner": "digoxin",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}

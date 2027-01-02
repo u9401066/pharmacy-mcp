@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+查 `methylergonovine maleate` 與 `estradiol 17beta` 可見[同一鹽型的兩個名稱與冠脈激發研究](docs/atc3.md#u71b)。改查 `tiapamil` 則只見待核鹽型的線索。固定 459 席中，345 席至少一位夥伴，320 席至少三位。
+
 [八組試驗核對](docs/atc3.md#u70)可重算各組分派、排除及分析人數。即使總數一致，遇到組別或鹽型衝突仍暫停建邊。
 
 [從試驗編號查重](docs/atc3.md#u69)。差一位夥伴的 13 席共找到 40 篇帶有編號的報告，可追查同一試驗的方案、不同終點及樣本重疊。
@@ -228,7 +230,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [重播八篇混合摘要](docs/atc3.md#t68)。預檢與分流共用已驗證的文獻，逐篇區分人體給藥、內源性指標及共同處置。
 
-[批次查 459 個凍結健保代表碼](docs/atc3.md#t67)。未達標的 139 席可查 `ranked_gap`，分開顯示直接夥伴與未解差異。用 `python scripts/atc3_product_evidence.py ranked-gaps --batch u66b --needed 1` 匯出差一位的 13 席。
+[批次查 459 個凍結健保代表碼](docs/atc3.md#t67)。未達標的 139 席可查 `ranked_gap`，分開顯示直接夥伴與未解差異。用 `python scripts/atc3_product_evidence.py ranked-gaps --batch u71b --needed 1` 匯出差一位的 13 席。
 
 [比較三種抗組織胺的 AMP 激發試驗](docs/atc3.md#t66b)。三臂共用 16 人。眼科研究另分人數、預計注射數與實際注射數。
 
@@ -486,7 +488,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [回查摘要、結果與原表](docs/atc3.md#s51-tables)可辨識同一終點不同的標準差和 P 值表達。
 
-[核對出版狀態](docs/atc3.md#s50-status)時先看收件時間。現有 1,438 篇圖譜研究都有 PubMed 收件，其中 [15481 的題名](docs/atc3.md#t49b)命中一項警示。後續撤稿和另刊的勘誤仍需追查。
+[核對出版狀態](docs/atc3.md#s50-status)時先看收件時間。現有 1,443 篇圖譜研究都有 PubMed 收件，其中 [15481 的題名](docs/atc3.md#t49b)命中一項警示。後續撤稿和另刊的勘誤仍需追查。
 
 先把新增與改分類的配對[按 PMID 彙整](docs/atc3.md#s49-reading)。41 筆有方向的候選對應 22 篇報告，其中一篇只有題名。
 
@@ -496,20 +498,20 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [試驗分組核對](docs/atc3.md#s47-arms)比對同一終點的登錄和論文。Naltrexone 與安慰劑組的六週平均不良事件數對調，暫不判定方向。
 
-[最新文獻追蹤](docs/architecture/atc3/progress-114-u66b.json)按成分名稱達 **320/459 席**。查 `alectinib hcl` 與 `rifampin` 可見[原藥與代謝物的相反變化](docs/atc3.md#s57b)。查 `inactivated rabies virus` 與 `human rabies immunoglobulin` 可核對[同一疫苗的兩組抗體反應](docs/atc3.md#s55b)。用 `lookup BC27080100` 查看[三份 methylphenidate 研究](docs/atc3.md#s54b)與台灣藥證待核原因。[Aflibercept](docs/atc3.md#s53b) 的三個夥伴來自腫瘤靜脈療程。用 `lookup KC00936248` 可見這些資料均不能直接套用到玻璃體內注射。
+[最新文獻追蹤](docs/architecture/atc3/progress-114-u71b.json)按成分名稱達 **320/459 席**。查 `alectinib hcl` 與 `rifampin` 可見[原藥與代謝物的相反變化](docs/atc3.md#s57b)。查 `inactivated rabies virus` 與 `human rabies immunoglobulin` 可核對[同一疫苗的兩組抗體反應](docs/atc3.md#s55b)。用 `lookup BC27080100` 查看[三份 methylphenidate 研究](docs/atc3.md#s54b)與台灣藥證待核原因。[Aflibercept](docs/atc3.md#s53b) 的三個夥伴來自腫瘤靜脈療程。用 `lookup KC00936248` 可見這些資料均不能直接套用到玻璃體內注射。
 
 查 cinnarizine 搭配 betahistine、domperidone 或 dimenhydrinate，可核對[合用與兩個單藥組的劑量](docs/atc3.md#s52b)。聯合反應未確立協同或因果方向。
 
 分別查 trichlormethiazide 與 lisinopril、tolvaptan，[比較血鉀觀察與原表爭議](docs/atc3.md#s51b)。查 betahistine 時可指定 selegiline 看暴露量，或指定 olanzapine 看增重幅度。
 
 前批新增 [torsemide 與 tranexamic acid](docs/atc3.md#s49b)。分別查 torsemide 與 irbesartan、losartan，核對各組前後差異。用 `lookup NC15392100` 查看靜脈試驗與口服膠囊的途徑差異。前批可查 [hydroxyurea 與 didanosine 的胰臟炎差異和台灣警語](docs/atc3.md#s48b)。同研究另一組 zidovudine 分開呈現。前批新增 [atracurium besylate 和 neostigmine methylsulfate](docs/atc3.md#s47b)。靜脈給藥研究不能直接套用到眼藥水。前批提供 [silodosin 與 mirabegron 的分組不良反應](docs/atc3.md#s46b)。區分男性子群和全體分析分母。與 sildenafil 或 tadalafil 配對時，保留台灣仿單與摘要人數差異。前批為 [atomoxetine (hydrochloride)](docs/atc3.md#s45b) 補上第三位夥伴。與 dextroamphetamine 配對可查研究、方法段及美國仿單。台灣仿單兩項命中仍待核。前批新增[adapalene 與 acitretin](docs/atc3.md#s44b)。用 acitretin 查 methotrexate 可同時看到台灣仿單禁忌與回溯研究，查 tetracycline 僅有仿單依據。前批涵蓋[benoxinate、calcipotriol 與 tazarotene](docs/atc3.md#s43b)。用 oxybuprocaine 查 fluorescein 可追眼部探針研究。口服 tazarotene 資料不外推至乳膏。前批涵蓋[riluzole 與 ranibizumab](docs/atc3.md#s42b)。用 ranibizumab 查 acetazolamide 可看注射後立即與三十分鐘眼壓，查 riluzole 和 oxaliplatin 可看化療後四週與十二週的差異。前批涵蓋[entecavir 與 griseofulvin](docs/atc3.md#s41b)。用 entecavir 查 vebicorvir 可看各週分母，查 bepirovirsen 可看歷史對照。開發環境用 `trial-visits` 重播試驗登錄。前批涵蓋[pramipexole、dinoprostone 與 levamisole](docs/atc3.md#s39b)。查 PGE2 與 histamine 可看時相差異，與 methacholine 可查未解結果。研究夥伴含激發物與疫苗抗原。用[跨批差異](docs/architecture/atc3/reading-changes-s53b.json)查看新增待讀組別。前期包括[抗體反應與加藥研究](docs/atc3.md#s38b)。用 `tetanus toxoid` 查 fingolimod 可比較第三週及第六週。批次收錄用 `intake --receipts` 可同步輸出驗證過的檢索收據。前一批為[L-carnitine 三對、四篇](docs/atc3.md#s37b)。用 `CARNITINE L-` 查 insulin 可看靜脈輸注的血漿總肉鹼，不能套用咀嚼錠。另見[hCG 激發與三項差異](docs/atc3.md#s36b)。另有[同一篇皮膚激發試驗的五對研究](docs/atc3.md#s35b)。查 pancreatin 與 omeprazole 可分開[兩個劑量下的結果](docs/atc3.md#s34b)。查 cefixime 與 irinotecan 可看[耐受量與暴露差異](docs/atc3.md#s33b)。查 insulin glargine 與 insulin lispro 可分開[血清峰值和血糖鉗夾時序](docs/atc3.md#s32b)，不可據此混合注射。用 pyridostigmine bromide 分別查 pirenzepine 與 ranitidine，可看[同篇兩組腎清除率比較](docs/atc3.md#s31b)。查 carbimazole 與 theophylline 可見[病況變化及解讀限制](docs/atc3.md#s30b)，有本機原始收件可用 `replay-intake` 重播。查 cyanocobalamin 與 omeprazole 可分開蛋白結合型及游離型，查 sodium cromoglycate 與 histamine 可看[給藥順序及終點](docs/atc3.md#s29b)，兩者均不得轉用點眼液。查 mosapride 與 omeprazole 可看摘要與正文數值差異。Imatinib mesylate、tamsulosin HCl、oxytocin 分別有三、三、四位研究夥伴。另查 imatinib mesylate 與 simvastatin 可見同篇摘要與正文 AUC 倍數差異，這一對暫不計分。436 個不同名稱中 419 個有檢索線索，299 個有至少三位研究夥伴，對應 459 席中的 320 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
-[逐席待查清單](docs/architecture/atc3/triage-114-u66b.json)涵蓋其餘 139 席，另[逐一回查上批十二個只差一位夥伴的成分](docs/architecture/atc3/last-partner-s42b.json)，依當時缺口保留缺證原因與下一步。清單區分可讀摘要、待取摘要、待查成分名稱及其他來源。[跨批閱讀清單](docs/architecture/atc3/sweep-114-u66b.json)以 PMID、藥對及摘要雜湊區分已讀資料，保留同篇其他組別。[批次收錄](docs/atc3.md#s27b)加上 `--study-details` 可查已讀試驗組的設計、終點、方向與爭議。候選文獻不計入研究涵蓋率。
+[逐席待查清單](docs/architecture/atc3/triage-114-u71b.json)涵蓋其餘 139 席，另[逐一回查上批十二個只差一位夥伴的成分](docs/architecture/atc3/last-partner-s42b.json)，依當時缺口保留缺證原因與下一步。清單區分可讀摘要、待取摘要、待查成分名稱及其他來源。[跨批閱讀清單](docs/architecture/atc3/sweep-114-u71b.json)以 PMID、藥對及摘要雜湊區分已讀資料，保留同篇其他組別。[批次收錄](docs/atc3.md#s27b)加上 `--study-details` 可查已讀試驗組的設計、終點、方向與爭議。候選文獻不計入研究涵蓋率。
 
 執行 `python scripts/atc3_product_evidence.py names` 可重播 [459 席名稱稽核](docs/architecture/atc3/name-audit-114.json)。用 `lookup AC13985209` 可查 testosterone 與肌注酯型的差異。成分文字相同也無法證明臨床可替代。
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b.json)新增一筆唯一通關對照，合計 441/459。用 `python scripts/atc3_product_evidence.py lookup BR00091223` 查含 R 的識別碼，或 `lookup BC26421100` 查同名 oxycodone 膠囊。候選仿單的 17 組提及不計入產品對照或研究涵蓋率。
 
-開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。用 `python scripts/atc3_product_evidence.py study-delta --batch u66b` 逐一列出變動的研究組別及所有對應健保碼。同一次查多碼可用 `lookup-many N004564321 AC56316100 BC21914100`，只驗證一次歷次資料。可用 `python scripts/atc3_product_evidence.py retry-plan` 查剩餘下載工作，加 `--batch s76b` 重播原先 56 席的逾時清單。[61 個網址均已取得回應](docs/atc3.md#s77)，含一份夾帶 HTML 的 PDF，已隔離。另有已註銷軟膏 N004564321 缺仿單連結，鼻內及吸入研究僅供成分檢索。用 `lookup AA10654277` 可查同證三份附件與先前逾時紀錄。本次審核 320 席，260 份仿單收件（其中 17 份 PDF 無文字、9 份未能從文字核實證號）、290 項對照。`lookup KC00735209` 可依用途分辨 glucagon 的注射途徑。`lookup AC47473421` 可見五篇血管內給藥研究與 atropine 點眼液的途徑差異。`lookup BC27086100` 可區分複方註腳與獨立藥動試驗。`lookup AC46989100` 可查 cimetidine 和 ketoconazole 的兩組未解差異。`lookup BC248774FK` 可查鼻噴劑暫停採用肺部吸入研究的原因。排除 27 項未解來源差異後，38 席有至少三項對照。`lookup BC23986100` 可查新研究使既有配對重新列為待查的原因。`lookup BC22712221` 可查化療輸注順序與 verapamil 的途徑差異。`lookup AB47516100` 可查兩藥相隔兩小時、先後順序卻相反的實例。`lookup BC25289209` 可查注射劑已核對與暫停的研究，`lookup BB26414100` 可查死亡事件歸因差異。`lookup A024390100` 可查已註銷藥證的停止理由。`lookup BC26536100` 可查跨兩節的五項研究，`lookup BC25021100` 可查製劑未確認的停止理由。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
+開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。用 `python scripts/atc3_product_evidence.py study-delta --batch u71b` 逐一列出變動的研究組別及所有對應健保碼。同一次查多碼可用 `lookup-many N004564321 AC56316100 BC21914100`，只驗證一次歷次資料。可用 `python scripts/atc3_product_evidence.py retry-plan` 查剩餘下載工作，加 `--batch s76b` 重播原先 56 席的逾時清單。[61 個網址均已取得回應](docs/atc3.md#s77)，含一份夾帶 HTML 的 PDF，已隔離。另有已註銷軟膏 N004564321 缺仿單連結，鼻內及吸入研究僅供成分檢索。用 `lookup AA10654277` 可查同證三份附件與先前逾時紀錄。本次審核 320 席，260 份仿單收件（其中 17 份 PDF 無文字、9 份未能從文字核實證號）、290 項對照。`lookup KC00735209` 可依用途分辨 glucagon 的注射途徑。`lookup AC47473421` 可見五篇血管內給藥研究與 atropine 點眼液的途徑差異。`lookup BC27086100` 可區分複方註腳與獨立藥動試驗。`lookup AC46989100` 可查 cimetidine 和 ketoconazole 的兩組未解差異。`lookup BC248774FK` 可查鼻噴劑暫停採用肺部吸入研究的原因。排除 27 項未解來源差異後，38 席有至少三項對照。`lookup BC23986100` 可查新研究使既有配對重新列為待查的原因。`lookup BC22712221` 可查化療輸注順序與 verapamil 的途徑差異。`lookup AB47516100` 可查兩藥相隔兩小時、先後順序卻相反的實例。`lookup BC25289209` 可查注射劑已核對與暫停的研究，`lookup BB26414100` 可查死亡事件歸因差異。`lookup A024390100` 可查已註銷藥證的停止理由。`lookup BC26536100` 可查跨兩節的五項研究，`lookup BC25021100` 可查製劑未確認的停止理由。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
 
 [證據與模擬交班](docs/simulation-handoff.md)示範如何從原始研究回答交互作用問題，以及何時才需要重播合成模型或引用 Lean 4 定理。宿主已平行執行兩筆合成 PK 查詢，8 個濃度值均在工程容差內。另提供離線重播與反例。
 

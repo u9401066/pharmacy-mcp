@@ -1,0 +1,49 @@
+{
+  "patch_sha256": "0e580b26cfb4f5186bb2666dae0de28f7a2e0b4b9f678d8f8f9bc2fc75c643ba",
+  "snapshot": "3fbed50e4bc75e86ab8140f1be4b7c04bbfa8d21c9f6dee47a0f0fb66b2e6516",
+  "records": {
+    "C01A-1": {
+      "name": "DIGOXIN",
+      "code": "BC09554100",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第009554號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+          "observed": "2026-12-31T14:56:36.580485+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "acarbose",
+            "amiodarone",
+            "atorvastatin",
+            "carvedilol",
+            "diltiazem",
+            "erythromycin",
+            "gentamicin",
+            "indomethacin",
+            "itraconazole",
+            "metoclopramide",
+            "mirabegron",
+            "nefazodone",
+            "nifedipine",
+            "propafenone",
+            "quinidine",
+            "ritonavir",
+            "spironolactone",
+            "telmisartan",
+            "tolvaptan",
+            "trimethoprim",
+            "vandetanib",
+            "verapamil"
+          ]
+        }
+      ]
+    }
+  }
+}

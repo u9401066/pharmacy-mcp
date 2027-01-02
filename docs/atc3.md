@@ -6147,3 +6147,41 @@ c=.cache/atc3
 PYTHONPATH=src uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-u66b.json" "$c"/u70epmc-*.json | diff - "$d/u70-methods.json"
 PYTHONPATH=src uv run python scripts/atc3_factorial.py "$c" "$d" | diff - "$d/u70-factorial.json"
 ```
+
+## u71b
+
+2027 年 1 月 2 日。開發資料 2027.1.2.31。[新舊差異](architecture/audits/ddi-20270102-u71b.json)保留 1,485 組舊文獻連結，新增 3 對及 5 篇原始研究，共 1,495 對、1,443 篇。所有圖譜 PMID 均有[收件](architecture/atc3/u71b-status.json)，15481 保留警示。[待查清單](architecture/audits/ddi-20270102-actions-u71b.json)包括 113 組訊號和 11 項終點。
+
+| 固定 459 席 | u66b | u71b |
+| --- | ---: | ---: |
+| 零位夥伴 | 115 | 114 |
+| 一位 | 11 | 12 |
+| 兩位 | 13 | 13 |
+| 三位以上 | 320 | 320 |
+
+[進度](architecture/atc3/progress-114-u71b.json)中至少一位由 344 升至 345。三位門檻為 69.72%，距 414 席仍差 94。即使補完一位和兩位的 25 席，仍需至少 69 個零夥伴席次達標。逐席見[缺口](architecture/atc3/triage-114-u71b.json)。
+
+### G02A-2 異名與救援分母
+
+[物質核對](architecture/atc3/u72-salt.json)與[收件雜湊](architecture/atc3/u72-access.json)保留 NCATS GSRS 第 24 版、PubChem 和 TFDA 代表品。AC21893209 的登記成分 methylergonovine maleate 和研究的 methylergometrine maleate 同列 [UNII IR84JPZ1RK](https://gsrs.ncats.nih.gov/api/v1/substances(d84891fd-fa2b-4759-a0b2-7c923636299e)/names)，兩種名稱各自查得 [CID 5281072](https://pubchem.ncbi.nlm.nih.gov/compound/5281072) 及同一立體結構鍵。排除游離分子 8226 及 ergonovine maleate 6437065。僅限兩篇指定研究，在單一藥對雙向查詢中使用。既有直接藥對優先，若研究增加、雜湊變動或發現衝突則停止映射。這項核對不證明產品、強度、途徑或臨床可替代性。
+
+```json
+{"intent":"interaction","query":"methylergonovine maleate","context":{"partner":"estradiol 17beta"}}
+```
+
+- [16412806](https://pubmed.ncbi.nlm.nih.gov/16412806/) 的 16 人冠脈激發試驗，最大刺激時直徑和面積反應有差異，較低刺激未見顯著差異。只計此夥伴。換成 `nitroglycerin` 可見 [107881](https://pubmed.ncbi.nlm.nih.gov/107881/) 的救援觀察，誘發者 16 人不能當救援分母，故保留在 held。另查 `oxytocin` 仍有原始衝突。
+- 改查 `tiapamil`、`nifedipine`、`molsidomine` 或 `diltiazem` 只給未核實鹽型的線索。用 `methylergometrine` 與 `tiapamil` 可看[11 人交叉試驗](https://pubmed.ncbi.nlm.nih.gov/3885699/)，陽性分別為 tiapamil 後 3 人與安慰劑後 10 人，安慰劑期有一人因心室二聯律接受救援，原作者歸為陰性。未見完整配對統計，不能據此推定安全。
+
+### 次序和分母
+
+- 查 `acetylcholine` 與 `ergonovine`。[10952150](https://pubmed.ncbi.nlm.nih.gov/10952150/) 的靜息心絞痛患者有 12 人前兩次陰性，其中 11 人追加後陽性。[25974266](https://pubmed.ncbi.nlm.nih.gov/25974266/) 在 240 人次群寫 48 人及 10.4%，48/240 是 20%，48/461 約 10.4%。保留原值和分母疑義。[38396350](https://pubmed.ncbi.nlm.nih.gov/38396350/) 追加藥不同，3 人心因性休克。勿合併人數或推論協同。
+- 查 `digoxin` 與 `sodium iodide i-123`。[39047141](https://pmc.ncbi.nlm.nih.gov/articles/PMC11378125/) 與 [NCT05507775](https://clinicaltrials.gov/study/NCT05507775) 計畫 10 人、實收 8 人、可評估 7 人，三週後 0 人恢復具臨床意義的攝取。原文第 6 段與登錄的首日給藥次數不同。刺激日序、第 6 與 15 段濃度單位亦待核。不得用作給藥依據。
+
+[五組檢索](architecture/atc3/u71-receipts.json)去重 50 篇，相對 u66b 有 20 篇重複。與 u70 合計實增 69 篇。[其他查核與檢索警示](architecture/atc3/u71-access.json)保留 10848718 未得原文及原查詢的一個未命中詞。[重播](architecture/atc3/sweep-114-u71b.json)共 4,128 組、77,058 筆、46,886 個 PMID、229 個跨版本差異。重跑 u68 跨段落檢測，八篇記錄均未變。[四項新增閱讀線索](architecture/atc3/reading-changes-u71b.json)中 28052111 仍攔截，39047141 的 thyroid 是疾病用語，[32729888](https://pubmed.ncbi.nlm.nih.gov/32729888/) 第五臂先 ranibizumab 再換 faricimab，[32729897](https://pubmed.ncbi.nlm.nih.gov/32729897/) 為分臂比較。均不計為題名藥對的共同暴露。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+uv run python scripts/atc3_salt_identity.py "$c" | diff - "$d/u72-salt.json"
+PYTHONPATH=src uv run python scripts/atc3_preflight.py "$c" "$d/sweep-114-u66b.json" "$d/u66b-status.json" "$d/u71-receipts.json" | diff - "$d/u71-preflight.json"
+```

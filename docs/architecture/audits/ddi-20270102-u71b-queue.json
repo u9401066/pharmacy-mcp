@@ -1,0 +1,3235 @@
+{
+  "snapshot": "3fbed50e4bc75e86ab8140f1be4b7c04bbfa8d21c9f6dee47a0f0fb66b2e6516",
+  "pairs": 1495,
+  "counts": {
+    "endpoint": 11,
+    "signal": 113
+  },
+  "pending": [
+    {
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "reason": "已查得當晨或持續 apixaban 加術中 UFH 的術後出血及 30 日重大出血，兩研究均無未加 UFH 對照，無法判定重疊期事件數或額外風險。",
+      "next_step": "查事件時間、UFH 停用或逆轉時間、重疊期暴露分母與可比的未加 UFH 組。分開術前停藥、序貫換藥、檢驗指標及未明示肝素類型的研究。",
+      "scope": "endpoint",
+      "observed": "2026-12-14",
+      "batch": "20261214-z02-ufh",
+      "search_ids": [
+        "af",
+        "overlap",
+        "ablationUFH",
+        "priorLead"
+      ],
+      "linked_pmids": [
+        "28735423",
+        "29579168",
+        "31104262",
+        "32528566",
+        "36983237",
+        "38803134"
+      ],
+      "excluded_or_uncertain_leads": [
+        "29021846",
+        "28846806",
+        "28130378",
+        "31624510",
+        "34196416"
+      ],
+      "relations": [
+        "different_endpoint",
+        "supporting_endpoint"
+      ],
+      "signals": []
+    },
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "reason": "再查 3 筆。PMID 42432791 為藥師知識問卷。另兩篇為食物或藥物交互作用綜述，均缺同組 apixaban 暴露值。",
+      "next_step": "查明 Hypericum 製劑、hyperforin 含量、誘導時程與 apixaban 專屬人體 PK 對照。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "apix"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "42432791",
+        "34445237",
+        "20584229"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "reason": "再查 3 筆。statin 綜述、非人體藥動學試驗及試驗彙編未提供兩藥共同暴露的原始人體結果。",
+      "next_step": "追 Victrelis 同組原試驗與 simvastatin acid 終點。其他 statin 不可代填。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "boce"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "23703578",
+        "25561795",
+        "18193114"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "reason": "藥名與 YM087 再查 2 筆。心衰治療文章與乳癌研究均未提供兩藥併用的 digoxin 採血條件。",
+      "next_step": "核對 Vaprisol 048 的 Cmin、血清採樣定義與製劑途徑。勿把口服研究套至靜脈製劑。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "coni"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "39585882",
+        "24223323"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "reason": "再查 9 筆，PMID 12901036 仍無摘要，藥物動力學概述與候選藥物研究不能還原處方轉換設計。",
+      "next_step": "追合法全文，核對處方轉換前後採樣、劑量與檢體。ACIPHEX 健康成人資料分列。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "rabe"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "12901036",
+        "12369444",
+        "40589842"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "reason": "再查 7 筆，包含 ranolazine 藥動學概述與心律轉復比較。PubMed 未辨識兩個 CVT 試驗編號詞組，無可核實的同試驗血清終點。",
+      "next_step": "追 CVT 3011 及 3021 原報告的檢體及穩態採樣。不可直接套用血漿 AUC 或峰值。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "rano"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "16640453",
+        "38324103"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "reason": "再查 10 筆。INT 4880 詞組未命中。模型、肺纖維化通報及其他藥物的出血關聯均不能補足同組肌病分母。",
+      "next_step": "查 INT 4880 的分臂暴露及併用兩藥的肌病原始計數。母藥與酸型分開。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "dron"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "36683488",
+        "42260802",
+        "38962834"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "reason": "再查 6 筆。PMID 39585167 摘要的 simvastatin 橫紋肌溶解組合是 fluconazole，26502771 為反方向的肝炎病例。原 DOI 病例沒有發生率分母。",
+      "next_step": "追同組 simvastatin 母藥與酸型暴露、肌病事件和分母。勿引用 atorvastatin 的採樣點倍數。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "vori"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "39585167",
+        "26502771",
+        "17655375"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "teicoplanin",
+        "warfarin"
+      ],
+      "reason": "PMID 9407741 個案來函題名提示抗性，無摘要。無法比對 PT-INR 時序或確認方向衝突。",
+      "next_step": "取來函原文、抗凝劑調量與停藥數據，核對感染嚴重度及其他抗生素。",
+      "scope": "endpoint",
+      "observed": "2027-01-01",
+      "batch": "20270101-s50b",
+      "search_ids": [
+        "s50-teic-inr"
+      ],
+      "linked_pmids": [
+        "28674307"
+      ],
+      "excluded_or_uncertain_leads": [
+        "9407741"
+      ],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": []
+    },
+    {
+      "pair": [
+        "d-xylose",
+        "neomycin (sulfate)"
+      ],
+      "reason": "摘要沒有單列 D-xylose 組的製劑與比較條件。",
+      "next_step": "查原文方法與各組表格，核實探針組鹽型、分母、對照與測定窗。",
+      "scope": "endpoint",
+      "observed": "2027-01-02",
+      "batch": "20270102-u51b",
+      "search_ids": [
+        "u51-index",
+        "u51-nef",
+        "u51-neo",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "linked_pmids": [
+        "950089"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": []
+    },
+    {
+      "pair": [
+        "lactulose",
+        "neomycin"
+      ],
+      "reason": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。",
+      "next_step": "查原文分母與試驗劑量。勿以發酵結果替換 PMID 7054022 的尿素代謝。",
+      "scope": "endpoint",
+      "observed": "2027-01-02",
+      "batch": "20270102-u51b",
+      "search_ids": [
+        "u51-probe",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "linked_pmids": [
+        "7054022",
+        "7809530"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": []
+    },
+    {
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "reason": "新增雙盲試驗和開放研究及 NYHA II 男性資料。血清濃度上升仍與其他研究不一致，腎功能與病情分層不足以合併。",
+      "next_step": "查病情分層及腎功能配對的 PK 資料。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "capt"
+      ],
+      "linked_pmids": [
+        "11471775",
+        "1711623",
+        "2562844",
+        "3524169",
+        "7971502"
+      ],
+      "excluded_or_uncertain_leads": [
+        "2645147"
+      ],
+      "relations": [
+        "contrasting_result",
+        "different_endpoint",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "chlorzoxazone",
+        "midazolam"
+      ],
+      "reason": "PMID 31222796 摘要概述與表 4 的觀察期間 AUC 倍數不同。另一篇兩小時代謝物比值不能裁定差異。",
+      "next_step": "查 PMID 31222796 作者澄清、勘誤或統計分析計畫，核對摘要所指積分時窗與概述精度。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-z05-cocktail",
+      "search_ids": [
+        "cyp",
+        "papers"
+      ],
+      "linked_pmids": [
+        "11736864",
+        "31222796"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "reason": "PMID 9296239 為腎功能不全個案。12362931 測靜脈 digoxin 的腎清除，12848773 另有口服暴露及非腎絲球腎清除結果，途徑與清除定義不能直接合併。",
+      "next_step": "按腎功能分層，核對相同途徑、採樣區間、腎絲球過濾與非腎絲球清除的原始測量。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-recheck",
+      "search_ids": [
+        "dig"
+      ],
+      "linked_pmids": [
+        "12362931",
+        "12848773",
+        "20724802",
+        "9296239"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "contrasting_result",
+        "supporting_endpoint",
+        "supporting_mechanism"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "reason": "新增 CYP2C19 分層、VASP-PRI 與 LTA 研究，未見顯著組間差異不代表等效。既有相異結果保留，對照與抗血小板方案不一。",
+      "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "esom"
+      ],
+      "linked_pmids": [
+        "21696537",
+        "22093203",
+        "23474843",
+        "25891840",
+        "26549402",
+        "31660706"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "different_regimen",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "reason": "再查命中 PMID 12362931 的靜脈研究，無法用總腎清除變化排除口服後腸菌還原途徑。病例與健康志願者也缺乏相同基線。",
+      "next_step": "查相同受試者的口服及靜脈對照，並依還原產物排出狀態、腎功能和抗生素暴露分層。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-recheck",
+      "search_ids": [
+        "dig"
+      ],
+      "linked_pmids": [
+        "12362931",
+        "20724802",
+        "2800579",
+        "7266632"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "contrasting_result",
+        "different_regimen",
+        "supporting_mechanism"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "reason": "以 PMID、成分與更正或微劑量限定詞再查無命中。不能由零命中排除勘誤，原始估計量差異未解。",
+      "next_step": "查勘誤、估計量及分析集，未釐清前不補比值。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "edox"
+      ],
+      "linked_pmids": [
+        "34273071"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "reason": "新增健康人調整至穩態後的交叉試驗。起始 INR、族群與觀察時窗仍異，不能直接換算臨床出血風險。",
+      "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "rosu"
+      ],
+      "linked_pmids": [
+        "16027403",
+        "16133549",
+        "22149769",
+        "32533893"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "association",
+        "contrasting_result",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "acarbose",
+        "digoxin"
+      ],
+      "reason": "峰值方向不同，摘要濃度單位與模擬穩態需分開核對。",
+      "next_step": "取兩篇全文的原始採血表及單位，依預處理、劑量與間隔分層。未取得前不可合併峰值或外推穩態。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-glycemia-review",
+      "search_ids": [
+        "A10B-2",
+        "acarbose-pk"
+      ],
+      "linked_pmids": [
+        "12389338",
+        "9702852"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "acetaminophen",
+        "chloramphenicol"
+      ],
+      "reason": "不同年齡、感染狀態、途徑與比較設計，無法確認同一條件下效應。",
+      "next_step": "核對兒科劑型、游離濃度、代謝物測量和採血時間，另追原始靜脈病例。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r7b",
+      "search_ids": [
+        "r7-chloramphenicol"
+      ],
+      "linked_pmids": [
+        "2713219",
+        "3789791",
+        "4009329"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "isosorbide dinitrate"
+      ],
+      "reason": "靜脈與緩釋療程的運動至心絞痛時間結果不同，不能將心電圖或心衰竭血流動力結果互換。",
+      "next_step": "查兩試驗的運動方案、負荷量及耐受判定時間，分開心衰竭試驗。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s13b",
+      "search_ids": [
+        "s13-acetylcysteine"
+      ],
+      "linked_pmids": [
+        "1714011",
+        "1728443",
+        "8205670"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "allopurinol",
+        "benzbromarone"
+      ],
+      "reason": "母藥結果相似，代謝物在兩種時程結果不同。",
+      "next_step": "核對單次試驗合用組分母與兩篇的尿排除率及採樣時間。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s13b",
+      "search_ids": [
+        "s13-benzbromarone"
+      ],
+      "linked_pmids": [
+        "3780828",
+        "7094977"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "amiloride",
+        "enalapril"
+      ],
+      "reason": "背景利尿劑不同且血鉀平均值變化不能代替嚴重高血鉀發生率。未證實可將兩研究合併。",
+      "next_step": "取得兩研究分組人數、腎功能、飲食與補鉀、追蹤間隔及高血鉀事件定義，保留仿單警示。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s11c",
+      "search_ids": [
+        "s11-route-enalapril"
+      ],
+      "linked_pmids": [
+        "2824540",
+        "2831788"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "amiloride",
+        "lithium"
+      ],
+      "reason": "低鹽條件與容量狀態未對齊，無法確定微小變化的方向或臨床意義。",
+      "next_step": "查兩研究的尿鈉、劑量及清除率區間，另查長期接受鋰治療者。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s10b",
+      "search_ids": [
+        "r10-amiloride"
+      ],
+      "linked_pmids": [
+        "3138131",
+        "3690979"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "amoxicillin",
+        "ranitidine"
+      ],
+      "reason": "單次低劑量的峰值降低不能推出總暴露或治療失敗。兩研究的劑量、測量方法與終點不同。",
+      "next_step": "查兩篇原表的 Cmax、AUC 與用藥順序，另查感染患者暴露。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r9b",
+      "search_ids": [
+        "r8-doxycycline",
+        "r9-amoxicillin"
+      ],
+      "linked_pmids": [
+        "2610502",
+        "35609024",
+        "8540720"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "aprepitant",
+        "cyclophosphamide"
+      ],
+      "reason": "不同化療與採樣條件下顯著性不同，無法判斷差異是否超過變異範圍。",
+      "next_step": "取得兩組母藥及各代謝物 AUC 區間，核對合併誘導劑及採樣。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s10b",
+      "search_ids": [
+        "r10-cyclophosphamide"
+      ],
+      "linked_pmids": [
+        "21415280",
+        "22245954"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "aspirin",
+        "methotrexate"
+      ],
+      "reason": "低劑量 methotrexate 清除率的全體結果不一致，排除一名患者後顯著性改變。",
+      "next_step": "取得兩篇原表，確認 ASA 實際製劑、清除率估計、排除規則與腎功能。分開母藥及代謝物，勿推定低劑量 aspirin 的風險。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r1b",
+      "search_ids": [
+        "r1-aspirin"
+      ],
+      "linked_pmids": [
+        "1747136",
+        "2273459"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "bumetanide",
+        "metolazone"
+      ],
+      "reason": "加成基準、鈉狀態和殘餘利尿效應可能改變結論。",
+      "next_step": "追查原表的同時窗排鈉量、清洗期及超加成計算公式。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r5b",
+      "search_ids": [
+        "C03B-1",
+        "C03C-1"
+      ],
+      "linked_pmids": [
+        "3981464",
+        "4031114"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "bumetanide",
+        "probenecid"
+      ],
+      "reason": "給藥次序和穩態不同，利尿反應方向未能統一。",
+      "next_step": "核對兩篇尿量與排鈉原表、腎功能及利尿劑腎小管分泌。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r5b",
+      "search_ids": [
+        "C03C-1"
+      ],
+      "linked_pmids": [
+        "6641097",
+        "7338575"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "propafenone"
+      ],
+      "reason": "腎清除率是否下降尚有差異。血中濃度、尿排出量及總清除率無法個別判定腎臟機制。",
+      "next_step": "核對各研究腎功能基線、尿液採集區間及腎外清除，追查相同途徑的穩態對照。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r8",
+      "search_ids": [
+        "r8-propafenone"
+      ],
+      "linked_pmids": [
+        "2708548",
+        "2911842",
+        "3732716"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "docetaxel",
+        "ketoconazole"
+      ],
+      "reason": "七人交叉試驗重現仿單報告的降幅，仍有其他劑量遞增研究未見一致方向。",
+      "next_step": "核對仿單引文、癌別、抑制劑濃度、體表面積劑量與個人清除率，保留先前差異。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r7c",
+      "search_ids": [
+        "r7-recheck-doc"
+      ],
+      "linked_pmids": [
+        "14584067",
+        "15116057",
+        "16775418",
+        "17256132",
+        "17909805",
+        "20399458",
+        "20430905"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "doxazosin",
+        "tadalafil"
+      ],
+      "reason": "劑量及達穩態時序不同，不能據平均值排除少數低血壓。",
+      "next_step": "核對相同劑量的站姿最低值、症狀與量測時間。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r8b",
+      "search_ids": [
+        "r8-doxazosin"
+      ],
+      "linked_pmids": [
+        "15540759",
+        "17906163"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "doxorubicin",
+        "verapamil"
+      ],
+      "reason": "兩篇研究清除率結果不同。五人研究使用口服 verapamil，另一篇摘要未載其途徑，無法由仿單描述反推原研究給藥。",
+      "next_step": "追查兩篇原始劑量與途徑、AUC 及峰值原表，核對仿單所引兩項研究及統計方法。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r9c",
+      "search_ids": [
+        "r9-verapamil-doxo"
+      ],
+      "linked_pmids": [
+        "3026675",
+        "7819028"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "famotidine",
+        "theophylline"
+      ],
+      "reason": "相異結果無法以 famotidine 日劑量單獨解釋。",
+      "next_step": "核對清除率原表、疾病嚴重度及同劑量對照。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r8b",
+      "search_ids": [
+        "r8-famotidine"
+      ],
+      "linked_pmids": [
+        "3168576",
+        "7657856",
+        "8462230"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "fluorouracil",
+        "oxaliplatin"
+      ],
+      "reason": "當次暴露與延後清除率不同，不能由短期觀察排除後效。",
+      "next_step": "查相同週次及固定劑量下的清除率與暴露原表。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s11b",
+      "search_ids": [
+        "s11-fu-clearance"
+      ],
+      "linked_pmids": [
+        "11935216",
+        "15229463"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "folic acid",
+        "phenytoin"
+      ],
+      "reason": "補充前葉酸狀態、治療期間及達穩態程度未對齊。",
+      "next_step": "核對基線葉酸與劑型，追查穩態總量與游離濃度的個人變化。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s11b",
+      "search_ids": [
+        "s11-folic-acid"
+      ],
+      "linked_pmids": [
+        "6659012",
+        "7860949"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "gemcitabine",
+        "paclitaxel"
+      ],
+      "reason": "劑量、輸注長度與單用週次不同，細胞內及血漿終點不能互換。",
+      "next_step": "比對兩研究的同週次個人清除率及血漿濃度原表，另查細胞內三磷酸物。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s10b",
+      "search_ids": [
+        "r10-paclitaxel"
+      ],
+      "linked_pmids": [
+        "10561275",
+        "12721761"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "imatinib mesylate",
+        "simvastatin"
+      ],
+      "reason": "摘要結果與正文討論的倍數不同。",
+      "next_step": "查原分析方法、個人比值及勘誤。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s20b",
+      "search_ids": [
+        "s20-imatinib-mesylate"
+      ],
+      "linked_pmids": [
+        "14612892"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "torsemide"
+      ],
+      "reason": "鈉攝取與給藥條件未對齊，腎素反應無法代替實際排鈉。",
+      "next_step": "查原文鈉平衡、尿液採樣窗口及同劑量對照。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-s13b",
+      "search_ids": [
+        "s13-torasemide"
+      ],
+      "linked_pmids": [
+        "2703968",
+        "3536531"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "theophylline"
+      ],
+      "reason": "第三藥、疾病與急性治療影響不能分開。",
+      "next_step": "查含與不含 clarithromycin 的穩態比較及疾病時序。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r8b",
+      "search_ids": [
+        "r8-levofloxacin"
+      ],
+      "linked_pmids": [
+        "11408986",
+        "9378847"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "warfarin"
+      ],
+      "reason": "病例缺少感染對照，無法確定原因或發生率。",
+      "next_step": "查維持治療同感染對照及併藥時間軸。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r8b",
+      "search_ids": [
+        "r8-levofloxacin"
+      ],
+      "linked_pmids": [
+        "12243605",
+        "8973996"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "metronidazole",
+        "phenytoin"
+      ],
+      "reason": "靜脈與口服試驗的清除率結果有別，不能忽略吸收與給藥時序。",
+      "next_step": "核對原表清除率算法、蛋白結合和併用持續時間，另查穩態人體資料。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r5b",
+      "search_ids": [
+        "J01X-1"
+      ],
+      "linked_pmids": [
+        "3360972",
+        "3979002"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "otilonium bromide",
+        "samryungbaekchul-san"
+      ],
+      "reason": "試驗配方描述和分母有差異，保留原值。",
+      "next_step": "查訪視層級缺值、原始病例流向與批次處方規格，勿將計畫另算研究。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20270101-t22a",
+      "search_ids": [
+        "A03A-1-follow"
+      ],
+      "linked_pmids": [
+        "31569833"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "sucralfate"
+      ],
+      "reason": "兩項單次 AUC 下降與穩態血中濃度未見顯著差異並存。",
+      "next_step": "核對三份原文的製劑、服藥間隔及採血時點，另查穩態 AUC。",
+      "scope": "signal",
+      "observed": "2026-12-31",
+      "batch": "20261231-r1b",
+      "search_ids": [
+        "r1-phenytoin2"
+      ],
+      "linked_pmids": [
+        "2489199",
+        "3755676",
+        "3840029"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "abatacept",
+        "tetanus toxoid"
+      ],
+      "reason": "摘要報 115 人，分組 71 加 34。正文母試驗 112 人，免疫分析 105 人。",
+      "next_step": "取 Table 4 核對各組基線、追加後採血及失訪人數。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s38b",
+      "search_ids": [
+        "s38-tt-immune"
+      ],
+      "linked_pmids": [
+        "17425783",
+        "23962535"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "nitroglycerin"
+      ],
+      "reason": "局部與靜脈 NAC 的血流反應不同，48 小時輸注的耐受反應也不一致。",
+      "next_step": "比對相同血管床、給藥途徑與時程的原表，分開血流、血壓和運動耐受。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s24b",
+      "search_ids": [
+        "s24-acetylcysteine",
+        "s24-acetylcysteine-vaso"
+      ],
+      "linked_pmids": [
+        "11153725",
+        "2127226",
+        "2511910",
+        "3127076",
+        "8277075",
+        "9024731",
+        "9676716"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "reason": "脂解、酵素活性與胰島素敏感性不是同一終點。32945898 的論文及登錄主要終點不一致。",
+      "next_step": "查原始方案、製劑、訪視與受試者重疊，各組單位及脂肪酸時間序列。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270102-u14b",
+      "search_ids": [
+        "s76-lip"
+      ],
+      "linked_pmids": [
+        "11574412",
+        "15191347",
+        "17132823",
+        "19567515",
+        "32084431",
+        "32945898"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "different_endpoint",
+        "different_regimen",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "aspirin",
+        "darbepoetin alfa"
+      ],
+      "reason": "需區分 aspirin 自身反應、ESA 效應修飾及臨床血栓。",
+      "next_step": "追 V3/V4 同人分母、未四捨五入 P 值與單用 aspirin 對照。核對摘要範圍及停藥時序。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t84b",
+      "search_ids": [
+        "t84-15"
+      ],
+      "linked_pmids": [
+        "43121410"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "azithromycin",
+        "hydroxychloroquine sulfate"
+      ],
+      "reason": "起始用藥與結果人數不合，基線因子的 P 值差十倍。",
+      "next_step": "追原始分組、停藥者歸屬、基線調整及更正。分開用藥組比較和風險因子分析。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t41b",
+      "search_ids": [
+        "t40-new-1"
+      ],
+      "linked_pmids": [
+        "33688374"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "betamethasone sodium phosphate",
+        "colchicine"
+      ],
+      "reason": "三臂結果與組內改善分開，摘要顯著性及正文人數待核。",
+      "next_step": "查勘誤、隨機與完成者分析、各臂漱口暴露及組間效應區間。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t74b",
+      "search_ids": [
+        "t73-trial-11"
+      ],
+      "linked_pmids": [
+        "37789351"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "bromhexine",
+        "erythromycin"
+      ],
+      "reason": "不同檢體及分母不能直接比較，不能確定通用方向。",
+      "next_step": "核分泌物與血中原始濃度、採樣時間、抗生素製劑與受試者重疊。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s94b",
+      "search_ids": [
+        "s94-brom3"
+      ],
+      "linked_pmids": [
+        "4066084",
+        "6981522",
+        "7049878"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "bromocriptine",
+        "gonadotropin chorionic"
+      ],
+      "reason": "峰值與組間趨勢缺少相同對照。",
+      "next_step": "核對三組峰值、給藥時間及個別估計。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s36b",
+      "search_ids": [
+        "s36-hcg-dopamine-response"
+      ],
+      "linked_pmids": [
+        "1899397",
+        "7074975"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "calcium gluconate",
+        "verapamil"
+      ],
+      "reason": "新研究的 31 人與 34 次給藥不能對應，短期心律不整和長期高血壓仍有差異。",
+      "next_step": "核對重複收案、給藥次序及分族群的心電圖和血壓時間序列。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s24b",
+      "search_ids": [
+        "s24-calcium-gluconate"
+      ],
+      "linked_pmids": [
+        "3438222",
+        "3615342",
+        "3662276",
+        "6642762"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "capecitabine",
+        "urea"
+      ],
+      "reason": "任一級與重症都有差異。",
+      "next_step": "核實自評與醫師分級、療程窗口、退出及更正，保留各版本。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t19a",
+      "search_ids": [
+        "t19-uret"
+      ],
+      "linked_pmids": [
+        "39962445"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "celecoxib",
+        "escitalopram (as oxalate)"
+      ],
+      "reason": "不能用校正值取代未校正差。",
+      "next_step": "核對分析集、缺值處理、統計輸出和原刊勘誤。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t35b",
+      "search_ids": [
+        "t29-new-5"
+      ],
+      "linked_pmids": [
+        "43229610"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "chloroquine",
+        "inactivated rabies virus"
+      ],
+      "reason": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。",
+      "next_step": "查原表相對接種時點、分母及門檻。不可用組平均反推個人達標率。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s38",
+      "search_ids": [
+        "s38-rabies-antimalarial"
+      ],
+      "linked_pmids": [
+        "31743394"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "ciclesonide",
+        "levocetirizine"
+      ],
+      "reason": "方法段列組數不一致。",
+      "next_step": "比對 NCT01430260、分派紀錄與分析集。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t15a",
+      "search_ids": [
+        "t15-lep2"
+      ],
+      "linked_pmids": [
+        "25729623"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "dexamethasone"
+      ],
+      "reason": "未解組別分母與排除偏差。",
+      "next_step": "追查原始分派、圖一與勘誤，不重算合併效果。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t11a",
+      "search_ids": [
+        "t11-cis"
+      ],
+      "linked_pmids": [
+        "28367286"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "ephedrine"
+      ],
+      "reason": "絕對時間與時間差的文字歧義。",
+      "next_step": "核實圖二、原始計時及作者更正，保留組別均值。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t15a",
+      "search_ids": [
+        "t15-cis2"
+      ],
+      "linked_pmids": [
+        "25097735"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "esketamine"
+      ],
+      "reason": "文字缺組別標示。",
+      "next_step": "核對圖三 B、正式試驗數據和組別順序。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t15b",
+      "search_ids": [
+        "t15-cis2"
+      ],
+      "linked_pmids": [
+        "40295922"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "remifentanil"
+      ],
+      "reason": "背景麻醉劑單位不同。",
+      "next_step": "查原始方案與勘誤，不換算給藥建議。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t15b",
+      "search_ids": [
+        "t15-cis2"
+      ],
+      "linked_pmids": [
+        "22977750"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "co-trimoxazole",
+        "permethrin"
+      ],
+      "reason": "成功事件判準與複治後的分母待核。",
+      "next_step": "查原始判定表、電話追蹤與各組複治人數。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s90b",
+      "search_ids": [
+        "s88-perc"
+      ],
+      "linked_pmids": [
+        "11230611"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "fenofibrate"
+      ],
+      "reason": "摘要及原文離散值不同，動態監測人數少於完成數。",
+      "next_step": "逐欄核對表四、各組人數、離散值定義及勘誤。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t05b",
+      "search_ids": [
+        "t05-fen"
+      ],
+      "linked_pmids": [
+        "12732401",
+        "18487480"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "warfarin"
+      ],
+      "reason": "病例和調劑後平均劑量回答不同問題。",
+      "next_step": "查劑量時序、INR、產品型態、飲食及共同用藥，保留兩種研究設計。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t05a",
+      "search_ids": [
+        "t05-war"
+      ],
+      "linked_pmids": [
+        "12772396",
+        "9621803"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "d-penicillamine"
+      ],
+      "reason": "同人重複量測與表註秩和檢定之配對處理未明。",
+      "next_step": "查原始讀數及分析程式，核實配對方法與缺失分母。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t46a",
+      "search_ids": [
+        "s50-trie-int"
+      ],
+      "linked_pmids": [
+        "38088886"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "trientine tetrahydrochloride"
+      ],
+      "reason": "同人重複量測與表註秩和檢定之配對處理未明。",
+      "next_step": "查原始讀數及分析程式，核實配對方法與缺失分母。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t46a",
+      "search_ids": [
+        "s50-trie-int"
+      ],
+      "linked_pmids": [
+        "38088886"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "zinc acetate"
+      ],
+      "reason": "每日一次組摘要與表二的基線標準差 9.9 與 9.0，治療後平均與標準差 17.4±7.5 與 17.8±10.3。",
+      "next_step": "查原始各組 PET 讀數、統計輸出與勘誤，分開追溯給藥頻次。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t51a",
+      "search_ids": [
+        "t09-zinc2"
+      ],
+      "linked_pmids": [
+        "36038585"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "zinc gluconate"
+      ],
+      "reason": "每日三次組基線標準差在摘要為 9.0，表二為 4.4。",
+      "next_step": "查原始各組 PET 讀數、統計輸出與勘誤，分開追溯給藥頻次。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t51a",
+      "search_ids": [
+        "t09-zinc2"
+      ],
+      "linked_pmids": [
+        "36038585"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "didanosine",
+        "hydroxyurea"
+      ],
+      "reason": "兩來源結論不同，分組暴露與定義待核。",
+      "next_step": "追查各組人年、病例定義、劑量與基線風險，保留台灣警語和多藥原組別。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s48b",
+      "search_ids": [
+        "s48-hy-tox"
+      ],
+      "linked_pmids": [
+        "10716503",
+        "11316999",
+        "11322264",
+        "15905731",
+        "18184078"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "association",
+        "contrasting_result",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "fusidic acid"
+      ],
+      "reason": "原文與公開紀錄的時序有差異。",
+      "next_step": "向原刊追原始登錄、計畫與修訂歷程，另查單藥對照。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t26ab",
+      "search_ids": [
+        "s88-fus"
+      ],
+      "linked_pmids": [
+        "43150982"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "lysine acetylsalicylate"
+      ],
+      "reason": "敘述與閾值方向待查。",
+      "next_step": "取得第一階段原表、劑量定義及變化計算基準。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s39b",
+      "search_ids": [
+        "s39-pge-lys"
+      ],
+      "linked_pmids": [
+        "8564099",
+        "8564100"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "methacholine"
+      ],
+      "reason": "不同時點及背景反應不一致。",
+      "next_step": "追各組基線與逐時 PD20，分開過敏原激發與單獨刺激。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s39b",
+      "search_ids": [
+        "s39-pge-inhaled"
+      ],
+      "linked_pmids": [
+        "1948791",
+        "6753224",
+        "9872814"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "oxytocin"
+      ],
+      "reason": "製劑、胎膜狀態、對照與觀察窗不同。",
+      "next_step": "取得試驗製劑、輸注單位、移除時點及過度刺激定義，另核對台灣核准版本。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s78b",
+      "search_ids": [
+        "s78-oxy-pge"
+      ],
+      "linked_pmids": [
+        "11810086",
+        "17506788",
+        "19384121"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "doxycycline",
+        "inactivated rabies virus"
+      ],
+      "reason": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。",
+      "next_step": "查原表相對接種時點、分母及門檻。不可用組平均反推個人達標率。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s38",
+      "search_ids": [
+        "s38-rabies-antimalarial"
+      ],
+      "linked_pmids": [
+        "31743394"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "ephedrine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "reason": "登錄與論文門檻不一致。",
+      "next_step": "追原始計畫、修訂歷程、實際採用門檻及接受救援人數。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t35ab",
+      "search_ids": [
+        "t29-new-4"
+      ],
+      "linked_pmids": [
+        "41965525"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "rifampin"
+      ],
+      "reason": "三篇的分析物、用藥時序、背景及參照不一致。",
+      "next_step": "追預期暴露來源、清除率單位及原藥與代謝物分組資料，核實時間相依性。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t26a",
+      "search_ids": [
+        "t25-t07-fus-3"
+      ],
+      "linked_pmids": [
+        "27682068",
+        "27813241",
+        "42708226"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "association",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "sulpiride"
+      ],
+      "reason": "不同療程、基線與積分反應不能合併。",
+      "next_step": "取各時點血中濃度與原始統計模型，核對納入者是否重疊。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s36b",
+      "search_ids": [
+        "s36-hcg-dopamine-response"
+      ],
+      "linked_pmids": [
+        "3182393",
+        "6643949",
+        "7074975",
+        "956353"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "testolactone"
+      ],
+      "reason": "同為男性 hCG 刺激，睪固酮反應方向未能核對。",
+      "next_step": "追兩篇全文的製劑、採樣、基線調整與直接對照。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s36b",
+      "search_ids": [
+        "s36-hcg-arom"
+      ],
+      "linked_pmids": [
+        "3922804",
+        "3923019"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "hepatitis b vaccine",
+        "levamisole"
+      ],
+      "reason": "抗體濃度與達標比例不能直接合併。",
+      "next_step": "取各組分母、分析時間及抗體濃度表，區分既往未反應者與初次接種。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s39b",
+      "search_ids": [
+        "s39-leva-antigen"
+      ],
+      "linked_pmids": [
+        "12072104",
+        "18518938",
+        "21876312",
+        "28732435"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "human albumin",
+        "phenylephrine"
+      ],
+      "reason": "保留總量原值，不能從兩種策略分離人白蛋白效果。",
+      "next_step": "查修訂版計畫、晶體液給藥記錄及總劑量原始單位，勿自動換算。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t26b",
+      "search_ids": [
+        "t25-method"
+      ],
+      "linked_pmids": [
+        "41814182"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "human insulin",
+        "somatropin"
+      ],
+      "reason": "血糖條件與同批試驗報告待查。",
+      "next_step": "查圖 3D、勘誤與引文 20 的原始方案及血糖時間序列。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s76a",
+      "search_ids": [
+        "s76-endo"
+      ],
+      "linked_pmids": [
+        "23781325"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "ketorolac tromethamine",
+        "prednisolone acetate"
+      ],
+      "reason": "同一摘要兩行改善的人數不一致，公開原文回應只有權限通知。",
+      "next_step": "查期刊原表、勘誤與各訪視的有效分析人數。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s84a",
+      "search_ids": [
+        "s84-pa-ket"
+      ],
+      "linked_pmids": [
+        "11054327"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "nifuroxazide"
+      ],
+      "reason": "反應率計數、表註與 P 值待核。",
+      "next_step": "索取列聯表、遺失處理與統計設定，不以重算覆寫作者結果。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t46b",
+      "search_ids": [
+        "t45-focus-1"
+      ],
+      "linked_pmids": [
+        "40620467"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "methyl aminolevulinate",
+        "urea"
+      ],
+      "reason": "摘要與正文不一致，且預處理有多種成分。",
+      "next_step": "核對頭皮試驗原表、配對檢定及更正。臉部 10% 製劑分開判讀。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t19b",
+      "search_ids": [
+        "t19-urek"
+      ],
+      "linked_pmids": [
+        "41187222",
+        "41910629"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "methylergonovine maleate",
+        "oxytocin"
+      ],
+      "reason": "個案不能釐清 26449959 的出血方向。",
+      "next_step": "核對原表、組別與輸液輸血紀錄，另查個案給藥時序和其他原因。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s78b",
+      "search_ids": [
+        "s78-ergot"
+      ],
+      "linked_pmids": [
+        "1033698",
+        "26449959"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "methyltestosterone",
+        "venlafaxine"
+      ],
+      "reason": "第 3 組 CGI 顯著性有疑義。",
+      "next_step": "核原表、顯著水準、各臂分析分母與勘誤。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s98b",
+      "search_ids": [
+        "s98-meth"
+      ],
+      "linked_pmids": [
+        "16645534"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "mitomycin c",
+        "sodium bicarbonate"
+      ],
+      "reason": "原藥濃度與 pH 為不同終點。",
+      "next_step": "核對表三、表四、個別檢體時間及實際納入人數，暫不計算 pH 組間差。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t17b",
+      "search_ids": [
+        "t17-cyt"
+      ],
+      "linked_pmids": [
+        "29221191"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "mitomycin c",
+        "triamcinolone"
+      ],
+      "reason": "分析單位與分派未明。",
+      "next_step": "核對原始方案、患者分派表及雙眼校正，再評估比較。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t17b",
+      "search_ids": [
+        "t17-mmc3"
+      ],
+      "linked_pmids": [
+        "38721511"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "mosapride",
+        "omeprazole"
+      ],
+      "reason": "同篇原文與摘要數字相反。",
+      "next_step": "查圖一、勘誤及逐人資料。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s22b",
+      "search_ids": [
+        "s22-mosapride"
+      ],
+      "linked_pmids": [
+        "22448810",
+        "24957863"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "norfloxacin",
+        "tinidazole"
+      ],
+      "reason": "未取得完整統計方法與原表。",
+      "next_step": "核 PMC5843319 原表、對數轉換、配對檢定、P 值和勘誤。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s90b",
+      "search_ids": [
+        "s88-tin"
+      ],
+      "linked_pmids": [
+        "29552066"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "nystatin",
+        "warfarin"
+      ],
+      "reason": "回溯病例系列和處方連結研究的 INR 結果不一致。",
+      "next_step": "核對個別用藥與調量時間、選樣、共同用藥、檢驗窗及兩個資料庫重疊。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t03b",
+      "search_ids": [
+        "t03-inr"
+      ],
+      "linked_pmids": [
+        "21332566",
+        "27901310",
+        "33176127"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "radioiodine i-131",
+        "thyrotropin alfa"
+      ],
+      "reason": "40182185 年齡描述相反，重複療程及亞組分母不同。30740336 外部量測方向不同，不能消解原文差異。",
+      "next_step": "追年齡更正和分期調整，依病人、轉移情形、測距、活度和時窗比對。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t42a",
+      "search_ids": [
+        "s53-thyr-iod"
+      ],
+      "linked_pmids": [
+        "30740336",
+        "40182185"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "retinyl palmitate",
+        "riboflavin"
+      ],
+      "reason": "FR 的對應組別與分派方法待核。",
+      "next_step": "追原表、交替分派方式與各組排除原因，不補寫縮寫或推定協同。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270102-u23b",
+      "search_ids": [
+        "s48-ribo-pk",
+        "t17-bh"
+      ],
+      "linked_pmids": [
+        "12495257"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "tolvaptan"
+      ],
+      "reason": "分開看同步給藥的實測值與序貫測試。",
+      "next_step": "查分析標準品、試驗紀錄及勘誤，核對代謝物代號與採樣日。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t63b",
+      "search_ids": [
+        "C03X-0"
+      ],
+      "linked_pmids": [
+        "33742787"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "sodium chloride",
+        "telmisartan"
+      ],
+      "reason": "表三保留各層降幅，摘要與正文對應的比較待核。",
+      "next_step": "追勘誤、低鹽組內預設比較與週期效應，分開檢查加利尿劑前後。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t76b",
+      "search_ids": [
+        "t73-trial-1"
+      ],
+      "linked_pmids": [
+        "19549737"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "sorafenib",
+        "urea"
+      ],
+      "reason": "加用乳膏的結果依條件而異。",
+      "next_step": "取得同時點同分級的風險集與基劑配方，區分事件後處置。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-t19a",
+      "search_ids": [
+        "t19-uret"
+      ],
+      "linked_pmids": [
+        "25667293",
+        "33039810",
+        "34910380"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "tolvaptan",
+        "trichlormethiazide"
+      ],
+      "reason": "正文、表格與摘要的標準差和 P 值表達不同。",
+      "next_step": "查勘誤及原始分析表，核對各期降壓藥調整、劑量及測量時點。",
+      "scope": "signal",
+      "observed": "2027-01-01",
+      "batch": "20270101-s51b",
+      "search_ids": [
+        "s51-tri-aqua"
+      ],
+      "linked_pmids": [
+        "34480075"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "acetylcholine",
+        "ergonovine"
+      ],
+      "reason": "48/461 約 10.4%，48/240 為 20%。未確認摘要百分比採用何者，不能把兩種比例當同一個估計量。",
+      "next_step": "查分組流程與百分比定義，分開記錄兩種追加方向、事前陰性分母及不良事件。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u71b",
+      "search_ids": [
+        "u71-seq"
+      ],
+      "linked_pmids": [
+        "10952150",
+        "25974266",
+        "38396350"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "acyclovir",
+        "betamethasone"
+      ],
+      "reason": "兩人未列入癒合分母，原因未明，不視為未癒或失訪。",
+      "next_step": "核對原刊第 711–713 頁分組、排除及追蹤人數。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u63b",
+      "search_ids": [
+        "u62-18"
+      ],
+      "linked_pmids": [
+        "1486070"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "arginine vasopressin",
+        "norepinephrine"
+      ],
+      "reason": "兩個比較共用的對照組與登錄不符。",
+      "next_step": "調閱 NCT00995839 歷次版本、原始計畫修訂及實際分派紀錄，核對勘誤及兩個終點。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u31b",
+      "search_ids": [
+        "u02-terli"
+      ],
+      "linked_pmids": [
+        "21929764"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "capsaicin"
+      ],
+      "reason": "不同刺激模型結果不一致，另有閾值方向矛盾。",
+      "next_step": "取得分組原表、量表定義與受試者重疊情形，分開核對疼痛、熱痛閾值及紅暈，不合併推論。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u24b",
+      "search_ids": [
+        "u24-itch"
+      ],
+      "linked_pmids": [
+        "14557564",
+        "16677761",
+        "17194546",
+        "17481662",
+        "19004549",
+        "24851237",
+        "28440002"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "reason": "不同細胞來源、濃度組合及先後次序不能合併。",
+      "next_step": "核對濃度矩陣、實驗順序、細胞敏感度與協同算法。另查相同輸注時程的臨床對照。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u15b",
+      "search_ids": [
+        "u15-clad"
+      ],
+      "linked_pmids": [
+        "10194131",
+        "10521069",
+        "8120555",
+        "8946937",
+        "9793266"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source",
+        "supporting_mechanism"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "imatinib mesylate"
+      ],
+      "reason": "摘要使用不同維度，且無獨立單方對照。",
+      "next_step": "核對原刊、勘誤與試驗編號。查候選 NCT00558961 的 13 人與論文 11 人範圍，不能以登錄代改摘要。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u30b",
+      "search_ids": [
+        "u30-cml-listed",
+        "u30-title"
+      ],
+      "linked_pmids": [
+        "21120481"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "lidocaine"
+      ],
+      "reason": "登錄與論文的組別及排除原因不一致，不能確定為相同分析集。",
+      "next_step": "追方案修訂、圖一、實際分派與逐組分析分母。分開登錄平均數和論文中位數。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u33b",
+      "search_ids": [
+        "u32-linked"
+      ],
+      "linked_pmids": [
+        "33773580"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "magnesium sulfate"
+      ],
+      "reason": "登錄與論文的組別及排除原因不一致，不能確定為相同分析集。",
+      "next_step": "追方案修訂、圖一、實際分派與逐組分析分母。分開登錄平均數和論文中位數。另查 22778886 的給藥劑量、勘誤和表一。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u33b",
+      "search_ids": [
+        "u32-linked"
+      ],
+      "linked_pmids": [
+        "22778886",
+        "33773580"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "rocuronium"
+      ],
+      "reason": "報告值不同，不自行正規化或以另一來源替代。",
+      "next_step": "核對原表三、登錄歷次版本、未四捨五入估計與分母。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u33b",
+      "search_ids": [
+        "u32-linked"
+      ],
+      "linked_pmids": [
+        "14693597",
+        "29517695",
+        "9849281"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "d-xylose",
+        "neomycin"
+      ],
+      "reason": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。",
+      "next_step": "取西文全文核實每組人數、製劑、療程劑量及各項變異量。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u51b",
+      "search_ids": [
+        "u51-probe",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "linked_pmids": [
+        "7809530"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "dehydroepiandrosterone",
+        "growth hormone"
+      ],
+      "reason": "P 值下界有誤，不能自行補正或當成零。",
+      "next_step": "查勘誤與未四捨五入的調整模型，核對兩種 GH 製劑及病例重疊。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u45b",
+      "search_ids": [
+        "u44-bulk-4"
+      ],
+      "linked_pmids": [
+        "29445356"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "reason": "同一藥量的單位跨來源不符，不選定劑量。既有骨內膜區間、CTX 時點及分派疑義仍未解。",
+      "next_step": "回查 26144908 原刊及勘誤，另追 41128757 組內檢定、42823542 全髖比較、28690911 排除時點和分期 CTX。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u33b",
+      "search_ids": [
+        "u32-linked"
+      ],
+      "linked_pmids": [
+        "23683600",
+        "25933031",
+        "26144908",
+        "26964731",
+        "27250971",
+        "28690911",
+        "41128757",
+        "42823542"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference",
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "sodium iodide i-123"
+      ],
+      "reason": "第 1、2 日刺激被記為先於第 0 日掃描。首日給藥與濃度單位未釐清。",
+      "next_step": "核原始給藥紀錄、實驗室報告和掃描日序，勿換算劑量或自行補日序負號。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u71a",
+      "search_ids": [
+        "u71-dig"
+      ],
+      "linked_pmids": [
+        "39047141"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "enalapril",
+        "lercanidipine"
+      ],
+      "reason": "26630216 合用收縮壓改變方向未解，24906174 的劑量分組與另一試驗的加藥比較均不能解決。",
+      "next_step": "追 26630216 居家血壓原表、分析分母及更正，不自行補負號。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u41b",
+      "search_ids": [
+        "u40-ler"
+      ],
+      "linked_pmids": [
+        "16331117",
+        "17581601",
+        "24906174",
+        "26630216"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "epoetin alfa",
+        "lenalidomide"
+      ],
+      "reason": "試驗編號與研究代碼、介入及疾病無法同時對應。",
+      "next_step": "追期刊勘誤、完整試驗報告與 E2905 計畫，查反應者及交叉分母，勿將不同試驗的病人合併。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u33b",
+      "search_ids": [
+        "u32-epo-r"
+      ],
+      "linked_pmids": [
+        "33439748"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "levomethadone"
+      ],
+      "reason": "病例與試驗的替代治療條件及劑量未對齊，兩文有共同作者，人群重疊不明。症狀未列獨立組間比較。",
+      "next_step": "追兩文受試者時段、症狀分組、製劑與濃度表，另核第三例原文拼寫。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u53b",
+      "search_ids": [
+        "u53-fmesh",
+        "u53-fpk",
+        "u53-fucr",
+        "u53-fuoldr",
+        "u53-fus",
+        "u53-fusme",
+        "u53-levor",
+        "u53-sp"
+      ],
+      "linked_pmids": [
+        "10584978",
+        "2016843"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "primary_source"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "gabapentin",
+        "trazodone"
+      ],
+      "reason": "摘要和正文 m-ITT 分母不同。",
+      "next_step": "查統計分析計畫及勘誤，核對缺失值處理和每次訪視分母，保留六週與八週之別。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u17b",
+      "search_ids": [
+        "u17-ct",
+        "u17-tg"
+      ],
+      "linked_pmids": [
+        "33040841",
+        "38914876"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "hydralazine",
+        "propranolol"
+      ],
+      "reason": "未釐清劑型和劑量各自影響，心率、反射性心臟刺激與藥動終點不同。",
+      "next_step": "核對一般製劑、各期劑量、受試者編號與個別暴露，另查反射性刺激分組與時序。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u63b",
+      "search_ids": [
+        "u62-45r"
+      ],
+      "linked_pmids": [
+        "359890",
+        "6743474",
+        "6849740",
+        "7379440"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "different_regimen",
+        "primary_source",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "ketamine",
+        "oxytocin"
+      ],
+      "reason": "同一組報告不同平均用量，不做合併或自行換算。",
+      "next_step": "查原始統計表、勘誤及安瓿單位，核對追加用藥和分項不良反應。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u45b",
+      "search_ids": [
+        "u44-bulk-11"
+      ],
+      "linked_pmids": [
+        "37223287"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "lactose",
+        "neomycin"
+      ],
+      "reason": "摘要稱 38 人，但三組各 8 加 4 人合計 36 人。劑量寫為 2/g/day，不推定劑量。未提供組間差的檢定。不能外推到硫酸鹽產品或肝性腦病療效。",
+      "next_step": "取西文全文核實每組人數、製劑、療程劑量及各項變異量。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u51b",
+      "search_ids": [
+        "u51-probe",
+        "u51-xy",
+        "u51-xym"
+      ],
+      "linked_pmids": [
+        "7809530"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "lercanidipine",
+        "valsartan"
+      ],
+      "reason": "實收與隨機人數無法核合，不推定為失訪。",
+      "next_step": "核對篩選、分派、分析及延伸期人數與登錄版本。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u37b",
+      "search_ids": [
+        "u36-registry-7"
+      ],
+      "linked_pmids": [
+        "26164786"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "levocetirizine",
+        "montelukast"
+      ],
+      "reason": "組內變化顯著性未解，不能由組間結果修正。",
+      "next_step": "核對原表、勘誤、各組分母與判定門檻。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u41b",
+      "search_ids": [
+        "u40-urt"
+      ],
+      "linked_pmids": [
+        "23972320",
+        "24281730",
+        "39622689"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "methylergonovine",
+        "oxytocin"
+      ],
+      "reason": "登錄主要終點數值與組別總人數相同，張力評價標題與摘要方向不一致。",
+      "next_step": "核對登錄歷版及論文結果表的事件編碼與時間窗。禁止自行改用互補百分比。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u37b",
+      "search_ids": [
+        "u36-registry-6"
+      ],
+      "linked_pmids": [
+        "35852267"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "norepinephrine",
+        "terlipressin"
+      ],
+      "reason": "兩個比較共用的對照組與登錄不符。",
+      "next_step": "調閱 NCT00995839 歷次版本、原始計畫修訂及實際分派紀錄，核對勘誤及兩個終點。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u31b",
+      "search_ids": [
+        "u02-terli"
+      ],
+      "linked_pmids": [
+        "21929764"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "otilonium bromide",
+        "simethicone"
+      ],
+      "reason": "滿意度對照組百分比合計 105%，且缺單方對照。",
+      "next_step": "取得原表、勘誤及評分分母，另查有兩種單方組的研究。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u28b",
+      "search_ids": [
+        "u28-motility-r"
+      ],
+      "linked_pmids": [
+        "30768493"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "oxymetazoline",
+        "prazosin (hcl)"
+      ],
+      "reason": "端點次序與單位待核，不假定信賴區間對稱。",
+      "next_step": "追原圖表與更正資料，核對原始流量單位和差值方向。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u37b",
+      "search_ids": [
+        "u36-registry-4"
+      ],
+      "linked_pmids": [
+        "20203244"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "recombinant human thrombopoietin",
+        "stanozolol"
+      ],
+      "reason": "入組與分析分母未統一，不推定失訪不影響結果。",
+      "next_step": "核對 NCT04324060 分派、原始分母與退出處理。",
+      "scope": "signal",
+      "observed": "2027-01-02",
+      "batch": "20270102-u45b",
+      "search_ids": [
+        "u44-bulk-8"
+      ],
+      "linked_pmids": [
+        "34778037"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    }
+  ]
+}

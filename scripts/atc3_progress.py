@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270102-u66b"
+AFTER = "20270102-u71b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -383,6 +383,40 @@ def report(receipts, through, follow=None):
                 held[name][partner] = held[root][partner]
             else:
                 raise ValueError("Missing reviewed study")
+            pair_matches.setdefault(name, {})[partner] = link
+    if through >= "20270102-u71b":
+        from pharmacy_mcp.domain.models.ddi import MALEATE_SOURCE, MALEATE_STUDIES
+
+        path = ROOT / "u72-salt.json"
+        verified = read(path)
+        seat = groups["G02A"]["top"][1]
+        name = seat["name"]
+        if (
+            sha(path) != MALEATE_SOURCE
+            or sha(ROOT / "u72-access.json") != verified["access_sha256"]
+            or verified["identity_sha256"] != sha(ROOT / "identity-114.json")
+            or verified["code"] != seat["example_code"]
+            or verified["term"] != name.lower()
+        ):
+            raise ValueError("Changed G02A-2 substance")
+        for partner, (pid, digest) in MALEATE_STUDIES.items():
+            link = latest.protocol_name(verified["term"], partner)
+            if (
+                not link
+                or any(
+                    link[k] != verified[k]
+                    for k in ("term", "target", "unii", "cid", "permit")
+                )
+                or link["pmid"] != pid
+                or link["abstract_sha256"] != digest
+                or after[link["target"].upper()].get(partner) != [pid]
+                or partner in held[name]
+                or partner in after[name]
+            ):
+                raise ValueError("Unverified maleate study")
+            # The reversal report does not enumerate those treated.
+            bucket = held if link["scope"] == "rescue_denominator_unknown" else after
+            bucket[name][partner] = [pid]
             pair_matches.setdefault(name, {})[partner] = link
     names = {x["name"] for v in groups.values() for x in v["top"]}
     supp = {}

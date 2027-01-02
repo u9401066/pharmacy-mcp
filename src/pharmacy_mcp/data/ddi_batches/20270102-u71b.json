@@ -1,0 +1,132 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u71b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u71-seq": {
+      "query": "(\"sequential\"[tiab] AND \"spasm provocation\"[tiab] AND (ergonovine[tiab] OR ergometrine[tiab] OR acetylcholine[tiab])) OR 25974266[pmid]",
+      "observed": "2027-01-02",
+      "limit": 95,
+      "pmids": [
+        "26175183",
+        "31969938",
+        "32350639",
+        "38396350",
+        "25974266",
+        "12966266",
+        "32461535",
+        "38522651",
+        "10952150"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "25974266": {
+      "pmid": "25974266",
+      "title": "Sequential spasm provocation tests might overcome a limitation of the standard spasm provocation tests.",
+      "year": "2015",
+      "doi": "10.1097/MCA.0000000000000267",
+      "abstract_sha256": "5ef411b2e467f23ffa994059cab01af11794eb9557fc76686d94856bf37d7731"
+    },
+    "38396350": {
+      "pmid": "38396350",
+      "title": "Safety and potential usefulness of sequential intracoronary acetylcholine and ergonovine administration for spasm provocation testing.",
+      "year": "2024",
+      "doi": "10.1177/17539447241233168",
+      "abstract_sha256": "30e8c018fb06b4e23b08eef265727d97e2f7d6a8a8d170c8eeda16c06ab98464",
+      "pmcid": "PMC10894506"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "48/461 約 10.4%，48/240 為 20%。未確認摘要百分比採用何者，不能把兩種比例當同一個估計量。",
+        "next_step": "查分組流程與百分比定義，分開記錄兩種追加方向、事前陰性分母及不良事件。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "25974266": "摘要在 240 人次群記載 48 人及 10.4%。"
+        },
+        "variables": [
+          "比例所用分母",
+          "先前激發結果",
+          "追加藥物次序"
+        ],
+        "uncertainty": "48/461 約 10.4%，48/240 為 20%。未確認摘要百分比採用何者，不能把兩種比例當同一個估計量。"
+      },
+      "pair": [
+        "ergonovine",
+        "acetylcholine"
+      ],
+      "searches": [
+        "u71-seq"
+      ],
+      "findings": [
+        {
+          "pmid": "25974266",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "序列激發中首次兩項皆陰性後的新增陽性",
+          "direction": "reported",
+          "observation": "追加後 48 人出現痙攣，摘要列 10.4%。",
+          "pathways": [],
+          "measurements": {
+            "total": 461.0,
+            "eligible": 240.0,
+            "additional_positive": 48.0,
+            "reported_pct": 10.4
+          }
+        },
+        {
+          "pmid": "38396350",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "不同激發次序的右冠脈新增陽性與不良事件",
+          "direction": "reported",
+          "observation": "左冠脈兩項及右冠脈 acetylcholine 陰性後，右冠脈追加 ergonovine 的陽性為 33/235。左冠脈試驗時有 3 人心因性休克。",
+          "pathways": [],
+          "measurements": {
+            "total": 235.0,
+            "additional_positive": 33.0,
+            "shock": 3.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ergonovine",
+        "acetylcholine"
+      ],
+      "pmid": "25974266",
+      "endpoint": "序列激發中首次兩項皆陰性後的新增陽性",
+      "locator": "abstract",
+      "source_sha256": "5ef411b2e467f23ffa994059cab01af11794eb9557fc76686d94856bf37d7731",
+      "index_drug": "acetylcholine",
+      "measured_entity": "physiologic_response",
+      "population": "461 人接受兩項試驗，其中 240 人在兩項陰性後接受追加 acetylcholine。",
+      "limits": "該百分比符合全體分母，與 240 人次群的比例不同。研究對象可能與其他報告重疊，不能加總。"
+    },
+    {
+      "pair": [
+        "ergonovine",
+        "acetylcholine"
+      ],
+      "pmid": "38396350",
+      "endpoint": "不同激發次序的右冠脈新增陽性與不良事件",
+      "locator": "abstract",
+      "source_sha256": "30e8c018fb06b4e23b08eef265727d97e2f7d6a8a8d170c8eeda16c06ab98464",
+      "index_drug": "acetylcholine",
+      "measured_entity": "physiologic_response",
+      "population": "235 名試驗陽性受試者。左冠脈先 acetylcholine 再 ergonovine，右冠脈同序。",
+      "limits": "235 是原文整體分母，不能視為前段陰性的實際人數。與追加 acetylcholine 次序相反，不合併安全性結論。"
+    }
+  ]
+}

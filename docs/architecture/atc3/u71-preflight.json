@@ -1,0 +1,580 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u66b",
+  "inputs": {
+    "sweep-114-u66b.json": "b973f4db95ef0a41ebd79ce40e4b38c143f7838cb5ad9035e38f003f953b238e",
+    "u66b-status.json": "590fb11f071105949cb234fb7fd04102f9215279f600ee17cf304bd935b469bb",
+    "u71-receipts.json": "3bd7aa99afddd0078c43e9b4e16678952726126cc0b65d88ff5297e8ae627e92"
+  },
+  "current_sha256": {
+    "u71-bend-b": "c3f251fd90eef4608a09e51ffc2f0cc0f9d67bacda6cddd7f62c329048d03a91",
+    "u71-dig": "73eb18df003ead9b08ea0a5624209a355839d1a60b28fb2bb88c4a4d92ccfa9c",
+    "u71-meth-a": "a0176f67e6674e8e3868218e8f6a1637c2c3fac9116424b04470bd46aece9926",
+    "u71-meth-b": "f2e55032a88f6d51763eabb5dae61aab2e08486413c7c526427e0e04c5aa621c",
+    "u71-seq": "9fb7ab21f1724c7c4d1317458dd86a0286ce0a94f62724b5b6c7eb647573cbcf"
+  },
+  "counts": {
+    "new_searches": 5,
+    "historical_searches": 4120,
+    "historical_pages_read": 5,
+    "pmids": 50,
+    "repeated": 20
+  },
+  "actions": {
+    "check_species": 4,
+    "inspect_control_and_endpoint": 2,
+    "read_other": 43,
+    "retrieve_abstract": 1
+  },
+  "records": {
+    "10447021": {
+      "current": [
+        "u71-dig"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "162b0fca954298ddf35044aefac0bc23204c84da51c806c63a76762c31dee2e5"
+    },
+    "10952150": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6994eb12dd4919fd5e66b3754fa5e7a5ff637cca491ed199662c3876af8d6103"
+    },
+    "11350093": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s92-mm",
+        "s94-drug-hyd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67ecd7392fd9c6f2fd035d62425635f3e08c287881a66873703c2e77884dfe7b"
+    },
+    "1279295": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce6943fc4c57cbf4412556b7eb0de68f14769032a0ff18a913fb52ae17df42c8"
+    },
+    "1282182": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s78-coronary"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4dbc4d90735b52f555348fa79bb4215307ebae2fdcaeb165c111f28411ab90d8"
+    },
+    "12966266": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da18186975b1b41348941a469987dd690baf88be83fb5c7a84cadaf5e186adf4"
+    },
+    "1424002": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "58f6baf7e626233a6e25f3791bce972e5c4a4fa6b99a9088b2bdb16c56c222f6"
+    },
+    "1530434": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4b4e46bce3e22c73a2f38a0a3f094e304333475f5da34c4abd910aa8dbd7b589"
+    },
+    "1726906": {
+      "current": [
+        "u71-dig"
+      ],
+      "previous": [
+        "s24-ptu-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "09c320a359a18f98304b2cadbf74b3933b21c6aefba8faded7602c28c967d2e1"
+    },
+    "19486791": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-drug-hyd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2251afaf83a6f560b80cd6f532ae9dafdf06f1370b8f28ae3d6c98491f6eb75d"
+    },
+    "19574962": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s92-mm",
+        "s94-drug-hyd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5475b0047a5fd98fdad4fb2beb906c4830e094610474d0729d18908298f29a7b"
+    },
+    "2035442": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19fd101ca9edc36d9c7cacf73c3d645719ffbd033e10a5f03d34788d5257cc8e"
+    },
+    "21564412": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bb8b3c88b3010af8abf9fb46fc15d4ad9d011ef9f43c1ce5c7a75495c06d9f3"
+    },
+    "21876778": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f315b726c04176f57fe86e43bb64790ece86b3e3970181a436950710d731a85"
+    },
+    "2292263": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b523789313ad5b0874b19cf53ccc3b0a2b1d71279d13db602509e923dffb89ef"
+    },
+    "23924938": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-drug-hyd"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2526eb20c1faa35171e1b07682b0ab8f30b2696c10a43122b2a174c6507377fe"
+    },
+    "2494972": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fc96a91c4a888f5d6cbb4d359c8eef7e072f611a473deeb866efcef503d71b99"
+    },
+    "25974266": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5ef411b2e467f23ffa994059cab01af11794eb9557fc76686d94856bf37d7731"
+    },
+    "26175183": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f874567fa2bba8c5b4dc50b652f5275b9ffc95c48495aac78abb17cbf6471699"
+    },
+    "28052111": {
+      "current": [
+        "u71-bend-b"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f1e2041b4da789fe75866a7bb71de6a13c9e8832242c71b9fd0f9c99ccfa1be7"
+    },
+    "30197243": {
+      "current": [
+        "u71-meth-a",
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad63c20c51d180ab3ce089c56b20db8e8c9245717443cfc9ca639e9ec4282a8c"
+    },
+    "3102072": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ee31da847c7fc0ceda59d34b378f7919430111a8be3883f871ff849db5d7cedd"
+    },
+    "31967967": {
+      "current": [
+        "u71-dig"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae62e1886cd9cb3ea7c9f1a2ceb2538e6d7ad0cdbd3889bf52f618a2a276d21b"
+    },
+    "31969938": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "183b1c03bd1c0effea38ed8aef9f7583567fbdf8137ee24d332e9ef6747f14e9"
+    },
+    "32350639": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a025fa848c517a6fa9e7f2af8b0fb78ba8c660a70f145a95da4286b36f891e5a"
+    },
+    "32461535": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "33534128": {
+      "current": [
+        "u71-dig"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0383eac8aebb52d7fd4c0370b99a1d84c921a249274b32ad2d7e401df9e8f56"
+    },
+    "3563163": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-drug-hyd",
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9bceaf3597542bfb69380a1d83b09ae43e64c2e66519bbbfcfbd3ff535c1ee7c"
+    },
+    "37069508": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s78-coronary",
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "051bb981ceb95b2bf7d96ff259bcf737ca323a48651d65235493343fea275a0f"
+    },
+    "37891058": {
+      "current": [
+        "u71-meth-a"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff70404fcd737b501ecbfc70f45fa2a2c27845ed77590e6e2d26cba7f236f703"
+    },
+    "38396350": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "30e8c018fb06b4e23b08eef265727d97e2f7d6a8a8d170c8eeda16c06ab98464"
+    },
+    "38522651": {
+      "current": [
+        "u71-seq"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "585e907f4386c805047c7742430792ef0829426e46baa3aabd38edfefcaf9836"
+    },
+    "3885699": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bb8e32203c5f0c13a12cca0686a3bd729fa02f8a33c640812e209db4d0a80b16"
+    },
+    "39047141": {
+      "current": [
+        "u71-dig"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "15e2797db8b5774a825bc5eddf9e16f6238a9eda7c6bc7af7c417a2abd37102a"
+    },
+    "41858589": {
+      "current": [
+        "u71-dig"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "43bb28d09aebae087e4a47679d14205266746a5d24a68c037d81ad2cb6dc2772"
+    },
+    "43061649": {
+      "current": [
+        "u71-meth-a"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2aba2cada6b9f0e1d8630fa0d826c994026aa587961bbe06bae32bc2a6009a95"
+    },
+    "6407434": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "907a3cd8199981a02dc9bb82f252e217815cdbe8d380fda1d98c81f56872fc08"
+    },
+    "6782980": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ba916082d2c4ea4ececabea753d863418d0f27571bdde17fb12d31d2252e2744"
+    },
+    "7015819": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a9c84e8c4e42ea88d1672761df60215e88175da40a524f6df185304988960c3"
+    },
+    "7110965": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85363f960a39c939ba2444032bc353a73380b0e32d4a1e0453ba066d82212c1c"
+    },
+    "7193168": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s78-coronary",
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e26ecd2b04c2841ddbb1f3d9339e839c8db704c79eadb82f12bc95b15c76f10d"
+    },
+    "7457402": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "790072b0b4f6acf8946201a886d4332f47d6cb939a34a2332c6d023a961446fb"
+    },
+    "7465358": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-drug-hyd",
+        "s94-methyl"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e027586e4986b21b79fcbc3cdf77bb0f08034f8dcccc8394b978e66065306507"
+    },
+    "7803424": {
+      "current": [
+        "u71-meth-a"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7d33dcf7658d54cd18d479406cc0b84102c2e9c84e9bc655f50d61849ffd2820"
+    },
+    "7955245": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd8f3cab698a805a12618bf88da9abca9aef13ef7671dd64532d1fd7b352ffb1"
+    },
+    "8349378": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc3266b09365b5d2d342d42dc42e85896c5be7293bb5dc73ffb4b592a513f7e4"
+    },
+    "8370368": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d025652e4ccee6406e3d566d5d2a4b9f9539f16eb54f59f8c6a6c6dbc49818ae"
+    },
+    "8510317": {
+      "current": [
+        "u71-meth-a"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91f9203650dda48d2c8f7136fd510d4e98aa36ec25a9beaefa562b68e3f76b7f"
+    },
+    "8561443": {
+      "current": [
+        "u71-meth-b"
+      ],
+      "previous": [
+        "s94-methyl"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb14b4b6d1fe711d2a379c08698b75c1052ed7287f49fe00cd9396f8881cbf12"
+    },
+    "8790212": {
+      "current": [
+        "u71-dig"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf62cda7dfafd1ffcfbd4eec283e3f6d976800cc5ac2159832b4dc7a0dd7f585"
+    }
+  }
+}

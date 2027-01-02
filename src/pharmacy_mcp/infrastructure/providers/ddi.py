@@ -360,6 +360,12 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
             warnings.append(
                 "N016796100 藥證已註銷。僅用歷史仿單核對核黃素名稱，不能推定供應、產品適用性、磷酸酯或鈉鹽等效。"
             )
+        if match.get("basis") == "same_salt":
+            warnings.append(
+                "僅核對兩種馬來酸鹽名稱。冠脈激發資料不能外推至產科、產品替代或劑量。"
+            )
+            if match["scope"] == "rescue_denominator_unknown":
+                warnings.append("實際救援人數不明，未計入有證據夥伴。")
         if match.get("basis") == "reviewed_pair":
             warnings.append(
                 f"僅此研究配對將 {match['term']} 對照至 {match['target']}。未確認使用者產品、強度或途徑，不可按鹽型換算劑量。"
@@ -1754,6 +1760,15 @@ class DDIEvidenceProvider:
                             version=match["pdf_sha256"],
                         ),
                     ]
+                )
+            elif match.get("basis") == "same_salt":
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title="G02A-2 · GSRS IR84JPZ1RK · PubChem CID 5281072 · 僅核對馬來酸鹽異名",
+                        uri="https://github.com/u9401066/pharmacy-mcp/blob/main/docs/architecture/atc3/u72-salt.json",
+                        version=match["source_sha256"],
+                    )
                 )
             elif match.get("basis") == "registry_spelling":
                 sources.append(

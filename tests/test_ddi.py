@@ -930,12 +930,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u66b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u71b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1492 and result["counts"] == {
+    assert result["pairs"] == 1495 and result["counts"] == {
         "endpoint": 11,
-        "signal": 111,
+        "signal": 113,
     }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
@@ -943,7 +943,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 113,
+        "search_history": 115,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -8186,3 +8186,69 @@ def test_shared_control_or_pfs_drift_requires_new_review():
         packet["decisions"][0]["findings"][0]["pfs_registry"][key] = value
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(packet)
+
+
+@pytest.mark.asyncio
+async def test_maleate_name_match_is_pair_bound_and_separate_from_rescue():
+    harness = PharmacyHarness()
+    salt = "methylergonovine maleate"
+    old = load_graph("20270102-u66b")
+    for partner, pmid in (
+        ("estradiol 17beta", "16412806"),
+        ("nitroglycerin", "107881"),
+    ):
+        assert old.protocol_name(salt, partner) is None
+        for q, p in [(salt, partner), (partner, salt)]:
+            result = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            match = page["name_match"]
+            assert match["basis"] == "same_salt" and match["unii"] == "IR84JPZ1RK"
+            assert not match["clinical_transfer"] and set(page["research"]) == {pmid}
+            assert any(s.version == match["source_sha256"] for s in result.sources)
+            assert any("不能外推至產科" in w for w in result.warnings)
+            assert any("實際救援人數" in w for w in result.warnings) == (
+                pmid == "107881"
+            )
+    for partner in ("tiapamil", "nifedipine", "molsidomine", "diltiazem"):
+        page = lookup(salt, partner=partner)
+        assert page["formulation_lead"]["status"] == "salt_unverified"
+        assert not page["claims"] and "name_match" not in page
+    for other in (
+        "methylergonovine",
+        "ergonovine maleate",
+        "ergometrine maleate",
+        "methergine",
+    ):
+        assert not lookup(other, partner="estradiol 17beta")["claims"]
+    assert "name_match" not in lookup(salt, partner="oxytocin")
+    assert lookup(salt, partner="oxytocin")["claims"][0]["signals"]
+
+
+@pytest.mark.asyncio
+async def test_order_and_denominator_discrepancies_survive_agent_queries():
+    harness = PharmacyHarness()
+    for a, b, ids in [
+        ("acetylcholine", "ergonovine", {"25974266", "10952150", "38396350"}),
+        ("digoxin", "sodium iodide i-123", {"39047141"}),
+        ("methylergometrine", "tiapamil", {"3885699"}),
+    ]:
+        for q, p in [(a, b), (b, a)]:
+            result = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            data = result.data["provider_results"]["ddi-evidence"]
+            (claim,) = data["claims"]
+            assert set(data["research"]) == ids
+            measurements = {s["pmid"]: s["measurements"] for s in claim["studies"]}
+            if "3885699" in ids:
+                assert measurements["3885699"]["rescue_classified_negative"] == 1
+            else:
+                assert claim["signals"][0]["kind"] == "source_discrepancy"
+                if "25974266" in ids:
+                    assert measurements["25974266"]["eligible"] == 240
+                    assert measurements["38396350"]["shock"] == 3
+                else:
+                    assert measurements["39047141"]["evaluable"] == 7
+                    assert measurements["39047141"]["reinduction"] == 0

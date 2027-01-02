@@ -1,0 +1,113 @@
+{
+  "u71-meth-a": {
+    "id": "u71-meth-a",
+    "name": "u71-meth-a",
+    "q": "(methylergometrine[tiab] OR methylergonovine[tiab] OR methylergonovine[mesh]) AND acetylcholine[tiab] AND (coronary[tiab] OR spasm[tiab])",
+    "engine": "sdk",
+    "limit": 95,
+    "observed": "2027-01-02",
+    "sha256": "a0176f67e6674e8e3868218e8f6a1637c2c3fac9116424b04470bd46aece9926",
+    "total": 5,
+    "pmids": [
+      "30197243",
+      "7803424",
+      "43061649",
+      "8510317",
+      "37891058"
+    ]
+  },
+  "u71-meth-b": {
+    "id": "u71-meth-b",
+    "name": "u71-meth-b",
+    "q": "(methylergometrine[tiab] OR methylergonovine[tiab] OR methergine[tiab] OR methergin[tiab]) AND (nitroglycerin[tiab] OR diltiazem[tiab] OR verapamil[tiab] OR nifedipine[tiab] OR isosorbide[tiab] OR nicorandil[tiab]) AND (coronary[tiab] OR provocation[tiab])",
+    "engine": "sdk",
+    "limit": 95,
+    "observed": "2027-01-02",
+    "sha256": "f2e55032a88f6d51763eabb5dae61aab2e08486413c7c526427e0e04c5aa621c",
+    "total": 29,
+    "pmids": [
+      "30197243",
+      "7193168",
+      "37069508",
+      "8370368",
+      "21876778",
+      "8561443",
+      "1279295",
+      "11350093",
+      "8349378",
+      "1282182",
+      "3563163",
+      "19486791",
+      "23924938",
+      "6407434",
+      "2035442",
+      "6782980",
+      "19574962",
+      "3885699",
+      "7465358",
+      "7457402",
+      "7015819",
+      "2292263",
+      "21564412",
+      "2494972",
+      "1530434",
+      "7955245",
+      "3102072",
+      "1424002",
+      "7110965"
+    ]
+  },
+  "u71-seq": {
+    "id": "u71-seq",
+    "name": "u71-seq",
+    "q": "(\"sequential\"[tiab] AND \"spasm provocation\"[tiab] AND (ergonovine[tiab] OR ergometrine[tiab] OR acetylcholine[tiab])) OR 25974266[pmid]",
+    "engine": "sdk",
+    "limit": 95,
+    "observed": "2027-01-02",
+    "sha256": "9fb7ab21f1724c7c4d1317458dd86a0286ce0a94f62724b5b6c7eb647573cbcf",
+    "total": 9,
+    "pmids": [
+      "26175183",
+      "31969938",
+      "32350639",
+      "38396350",
+      "25974266",
+      "12966266",
+      "32461535",
+      "38522651",
+      "10952150"
+    ]
+  },
+  "u71-dig": {
+    "id": "u71-dig",
+    "name": "u71-dig",
+    "q": "(digoxin[tiab] AND (redifferentiation[tiab] OR reinduce[tiab] OR radioiodine[tiab]) AND (carcinoma[tiab] OR thyroid[tiab]))",
+    "engine": "sdk",
+    "limit": 95,
+    "observed": "2027-01-02",
+    "sha256": "73eb18df003ead9b08ea0a5624209a355839d1a60b28fb2bb88c4a4d92ccfa9c",
+    "total": 7,
+    "pmids": [
+      "10447021",
+      "39047141",
+      "31967967",
+      "41858589",
+      "33534128",
+      "1726906",
+      "8790212"
+    ]
+  },
+  "u71-bend-b": {
+    "id": "u71-bend-b",
+    "name": "u71-bend-b",
+    "q": "(Bendectin[tiab] OR (dicyclomine[tiab] AND doxylamine[tiab])) AND (factorial[tiab] OR \"8-way\"[tiab] OR eight-way[tiab] OR RIAT[tiab])",
+    "engine": "sdk",
+    "limit": 95,
+    "observed": "2027-01-02",
+    "sha256": "c3f251fd90eef4608a09e51ffc2f0cc0f9d67bacda6cddd7f62c329048d03a91",
+    "total": 1,
+    "pmids": [
+      "28052111"
+    ]
+  }
+}

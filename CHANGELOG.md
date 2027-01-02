@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Link both names for one maleate salt](docs/atc3.md#u71b) to two specified reports and withhold the rescue observation. Evidence 2027.1.2.31 adds three pairs and five papers. Keep conflicting denominators, dosing schedules and scan timing visible.
+
 - [Verify complete factorial tables](docs/atc3.md#u70) and stop ingestion of PMID 28052111 pending resolution of arm identities. Trace seven full texts from 13 methods searches.
 
 - [Group 40 reports by 37 trial identifiers](docs/atc3.md#u69). Keep local and nonstandard identifiers separate from verified registry entries and preserve all access failures.

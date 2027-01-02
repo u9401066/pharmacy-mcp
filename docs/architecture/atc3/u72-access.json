@@ -1,0 +1,54 @@
+{
+  "observed": "2027-01-02",
+  "sources": {
+    "us": {
+      "file": "u72-us.raw",
+      "http": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methylergonovine%20maleate/property/InChIKey,MolecularFormula,IsomericSMILES/JSON",
+      "sha256": "6be7ffbf3f6a2caa853567e000baaa375b368948a460bb0ff9ce454428f61867"
+    },
+    "uk": {
+      "file": "u72-uk.raw",
+      "http": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methylergometrine%20maleate/property/InChIKey,MolecularFormula,IsomericSMILES/JSON",
+      "sha256": "6be7ffbf3f6a2caa853567e000baaa375b368948a460bb0ff9ce454428f61867"
+    },
+    "ref": {
+      "file": "u72-ref.raw",
+      "http": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ergonovine%20maleate/property/InChIKey,MolecularFormula,IsomericSMILES/JSON",
+      "sha256": "8ddfcaa7dd3ea8713cc6845216e862306b010eae71dec1aee082773c025ec8ea"
+    },
+    "free": {
+      "file": "u72-free.raw",
+      "http": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methylergonovine/property/InChIKey,MolecularFormula,IsomericSMILES/JSON",
+      "sha256": "97b56dc9d365505639d6a0a0e4d3a532d8423e0ff0fd7fe3fd991aa6a07a225e"
+    },
+    "salt": {
+      "file": "u72-salt.raw",
+      "http": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methylergonovine%20maleate/synonyms/JSON",
+      "sha256": "dca6f5bc2e2d3c23db9b082b30462e515e502de3a50cfaeb0c727ba32300e705"
+    },
+    "gsrs": {
+      "file": "u72-gsrs.raw",
+      "http": 200,
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances/search?q=%22methylergonovine%20maleate%22",
+      "sha256": "8f374ffa671fdcb89912d49ea51d2d66fe5a6a8261feda565a0680b09e6eb822"
+    },
+    "fda": {
+      "file": "u72-fda.raw",
+      "http": 404,
+      "url": "https://api.fda.gov/other/substance.json?search=names.name:%22METHYLERGONOVINE%20MALEATE%22&limit=1",
+      "sha256": "418bb4534c2f73f24b6ec4977cd7cbb54c9f11e08927a4d52eef53403c937d5d"
+    },
+    "names": {
+      "file": "u72b-names.raw",
+      "http": 200,
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances(d84891fd-fa2b-4759-a0b2-7c923636299e)/names",
+      "sha256": "0657255e37e8ac575f8e6618ea5844d77f15180d76a3bde5881b36f3b1faea3d"
+    }
+  },
+  "limits": "openFDA 查詢回傳 404，未作肯定或否定證據。GSRS 的 approved 是物質紀錄狀態。"
+}
