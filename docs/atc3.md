@@ -6659,3 +6659,22 @@ d=docs/architecture/atc3
 uv run --frozen python scripts/atc3_method_leads.py "$c" "$d/sweep-114-u93.json" "$c"/v03epmc-*.json --selection "$d/v03-selection.json" --receipts "$d/v03-receipts.json" --preflight "$d/v03-preflight.json"
 uv run --frozen python scripts/atc3_intake_delta.py "$d/sweep-114-u93.json" "$d/progress-114-u84b.json" "$c" "$d/v03-receipts.json"
 ```
+
+## v04
+
+[35 篇逐篇核讀](architecture/atc3/v04-notes.json)以 [PMC、段落及表列雜湊](architecture/atc3/v04-trace.json)重播。不保存全文。18 篇列出 cisatracurium 鹽型的麻醉方案，未提供對肌鬆反應的獨立兩藥比較。另有眼用賦形劑、不同單方組、排除條件及可選預處理。這些研究不新增交互作用夥伴。
+
+[32881359](https://pmc.ncbi.nlm.nih.gov/articles/PMC7719397/) 表三與 [NCT04273763](https://clinicaltrials.gov/study/NCT04273763) 同為 18 人，登錄最後更新為 2020-05-01，未貼結果。方案列 arbidol 可選。論文表三另列 interferon，抗病毒藥註腳列出 arbidol hydrochloride 和 hydroxychloroquine sulfate。下表區分實際可知的數量。
+
+| 原文表三 | Bromhexine HCl 組 | 對照組 |
+|---|---:|---:|
+| 收案 | 12 | 6 |
+| 抗病毒藥類別 | 12 | 6 |
+| Interferon | 10 | 4 |
+| Arbidol、hydroxychloroquine 各別及重疊人數 | 未知 | 未知 |
+
+[分組核對](architecture/atc3/v04-exposure.json)未估交互作用，需實際用藥交叉表及分層終點。重播時若組別倒置、登錄變動、出現新結果或表內人數超過分母，需另行核讀。
+
+```sh
+uv run --frozen python scripts/atc3_trial_exposure.py .cache/atc3
+```
