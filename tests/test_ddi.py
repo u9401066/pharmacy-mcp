@@ -6886,6 +6886,14 @@ async def test_u14_neomycin_comparators_and_unconfirmed_sulfate_do_not_merge():
                 assert findings["2935163"]["measurements"]["combined_lpa_pct"] == -45
             else:
                 assert set(findings) == {"387820", "7134802", "3887883"}
+                assert any(
+                    "2583" in w and "2602" in w and "差 19 mg/日" in w
+                    for w in reply.warnings
+                )
+                assert findings["387820"]["measurements"] == {
+                    "single_drop_pct": 25,
+                    "overall_drop_pct": 38,
+                }
                 assert (
                     findings["3887883"]["measurements"]["additional_total_mg_dl"] == -20
                 )

@@ -5949,3 +5949,23 @@ export PYTHONPATH=src
 uv run python scripts/atc3_reading_batch.py "$d/sweep-114-u53b.json" "$d/sweep-114-u56b.json" "$d/reading-changes-u56b.json" "$c" --review "$d/u58-review.json"
 uv run python scripts/atc3_reading_followup.py "$d/u58-review.json" "$d/u58-preflight.json" "$d/u54-preflight.json" "$d/u54-roles.json" "$d/u55-recovery.json" "$d/u54-links.json" --probes 20668444 --cache "$c"
 ```
+
+## u59
+
+用 `{"intent":"interaction","query":"neomycin","context":{"partner":"cholestyramine"}}` 或反向查詢可見原表警語。指定 `neomycin (sulfate)` 則仍停在製劑待核，不能認定 AC11518100 的第三位夥伴。
+
+2027 年 1 月 2 日經 PubMed Search MCP 0.12.0 核對四篇缺正文的 XML，Europe PMC 與 PMC 均未取回 PDF。387820 另從 [JCI 出版社公開 PDF](https://content-assets.jci.org/manuscripts/109000/109607/JCI79109607.pdf) 取得九頁原文，核對 [DOI](https://doi.org/10.1172/JCI109607)、題名及卷頁。第 1486 頁研究共 17 人，第 1490 頁表三只涉及 9 人。下表列出糞便類固醇均值及標準誤，單位為 mg/日。
+
+| 時期 | 酸性 | 中性 | 原表總量 | 分量均值加總減原表總量 |
+| --- | --- | --- | --- | --- |
+| 對照 | 203 ± 20 | 635 ± 68 | 838 ± 83 | 0 |
+| cholestyramine | 1,497 ± 170 | 708 ± 103 | 2,205 ± 230 | 0 |
+| 加 neomycin | 1,641 ± 261 | 961 ± 96 | 2,583 ± 307 | +19 |
+
+若各欄為同一分母與權重下的算術均值，且都四捨五入至整數，兩項與總量的捨入誤差上限合計 1.5 mg/日。表註記有多次採集。須查各欄權重及勘誤，不能自行修正任一欄或加總標準誤。這項差異不改寫血清膽固醇終點，也不計入文獻版本差異。[7134802](https://pubmed.ncbi.nlm.nih.gov/7134802/) 是否重複收案仍待核。
+
+[人工核讀資料及來源雜湊](architecture/atc3/u59-table.json)與[可重播計算](architecture/atc3/u59-result.json)分存。下列指令僅重算表內差額。原文及逐人資料未入庫。6849740、7397054、10848718 尚待方法段，禁止由藥名補推鹽型。
+
+```bash
+uv run python scripts/atc3_table_totals.py docs/architecture/atc3/u59-table.json
+```

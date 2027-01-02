@@ -1,0 +1,143 @@
+{
+  "observed": "2027-01-02",
+  "pmid": "387820",
+  "doi": "10.1172/JCI109607",
+  "pair": [
+    "neomycin",
+    "cholestyramine"
+  ],
+  "other_pmid": "7134802",
+  "screen_sha256": "043391a875926c86138dab3bca2818006b4fed491b5e16ef94bf7a718cf8f6de",
+  "public_sources": [
+    {
+      "url": "https://www.jci.org/articles/view/109607",
+      "status": 503,
+      "file": "u59-jci.raw",
+      "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6"
+    },
+    {
+      "url": "https://www.jci.org/articles/view/109607/files/pdf",
+      "status": 503,
+      "file": "u59-jcipdf.raw",
+      "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6"
+    },
+    {
+      "url": "https://content-assets.jci.org/manuscripts/109000/109607/JCI79109607.pdf",
+      "status": 200,
+      "file": "u59-jciasset.raw",
+      "sha256": "73da87f9ee4310c334ca300e2e0c562bcb69b671bcd03b4b87d3baa68f8f616a"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1172/JCI109607",
+      "status": 200,
+      "file": "u59-jciwork.raw",
+      "sha256": "9f7a1f6a5ffeb0a7f82daf135fbe03094c3fd4463e659625462a81df10682110"
+    }
+  ],
+  "xml_checks": {
+    "387820": {
+      "drug": "neomycin",
+      "pmc": "PMC371298",
+      "xml": {
+        "file": "t48-PMC371298.xml",
+        "sha256": "270006782fe03b65e5acd5221b6128e0a2f9db97cbb166a6132be932a0ce172f",
+        "scanned": true,
+        "body_text": false
+      },
+      "sdk": "PubMed Search MCP 0.12.0",
+      "failed_pdf": [
+        "EUROPE_PMC",
+        "PMC"
+      ],
+      "next_step": "查原始給藥記錄的鹽型。"
+    },
+    "6849740": {
+      "drug": "hydralazine",
+      "pmc": "PMC1427818",
+      "xml": {
+        "file": "u59-PMC1427818.xml",
+        "sha256": "444a891766877c0f0361f3a12fefea5e5fd656995bec4d777c8710a951524865",
+        "scanned": true,
+        "body_text": false
+      },
+      "sdk": "PubMed Search MCP 0.12.0",
+      "failed_pdf": [
+        "EUROPE_PMC",
+        "PMC"
+      ],
+      "next_step": "追出版商或機構典藏方法段，無原文不轉計鹽型。"
+    },
+    "7397054": {
+      "drug": "prazosin",
+      "pmc": "PMC1430018",
+      "xml": {
+        "file": "u24-PMC1430018.xml",
+        "sha256": "42a6d3eb0478efe544b2dfa1d4d6a0c6b792a34b983c49b093e4c82d56e8cd2e",
+        "scanned": true,
+        "body_text": false
+      },
+      "sdk": "PubMed Search MCP 0.12.0",
+      "failed_pdf": [
+        "EUROPE_PMC",
+        "PMC"
+      ],
+      "next_step": "追出版商或機構典藏方法段，無原文不轉計鹽型。"
+    },
+    "10848718": {
+      "drug": "hydroxychloroquine",
+      "pmc": "PMC2015042",
+      "xml": {
+        "file": "u24-PMC2015042.xml",
+        "sha256": "5b063634217df2a991bd7a832bedc69bef09991bfa236bea76b5fe2c8c5e5969",
+        "scanned": false,
+        "body_text": false
+      },
+      "sdk": "PubMed Search MCP 0.12.0",
+      "failed_pdf": [
+        "EUROPE_PMC",
+        "PMC"
+      ],
+      "next_step": "追出版商或機構典藏方法段，無原文不轉計鹽型。"
+    }
+  },
+  "pdf_sha256": "73da87f9ee4310c334ca300e2e0c562bcb69b671bcd03b4b87d3baa68f8f616a",
+  "locator": "J Clin Invest 1979, 64, p. 1486 Methods and p. 1490 Table III, PDF pages 2 and 6",
+  "extraction": "人工核對原表均值及標準誤。",
+  "unit": "mg/day",
+  "measure": "arithmetic_mean",
+  "subjects_in_table": 9,
+  "subjects_in_study": 17,
+  "rows": [
+    {
+      "phase": "control",
+      "acidic": 203,
+      "acidic_se": 20,
+      "neutral": 635,
+      "neutral_se": 68,
+      "total": 838,
+      "total_se": 83
+    },
+    {
+      "phase": "cholestyramine",
+      "acidic": 1497,
+      "acidic_se": 170,
+      "neutral": 708,
+      "neutral_se": 103,
+      "total": 2205,
+      "total_se": 230
+    },
+    {
+      "phase": "combination",
+      "acidic": 1641,
+      "acidic_se": 261,
+      "neutral": 961,
+      "neutral_se": 96,
+      "total": 2583,
+      "total_se": 307
+    }
+  ],
+  "schedule": "Cholestyramine 先用 10 至 35 日，併用期 10 至 72 日，個別受試者有重複採集。",
+  "salt": "unverified",
+  "limitations": "只有分量與總量以相同分母和權重彙整時才可直接相加。表列均值及標準誤原樣保留，未合併標準誤，未核實與 7134802 的樣本重疊或 neomycin 鹽型。",
+  "next_step": "查原始分母、重複收集的權重、表格勘誤與製劑資料。不可用加總值覆蓋表列總量。"
+}

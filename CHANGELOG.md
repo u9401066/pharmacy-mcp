@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Flag an unresolved 19 mg/day difference in Table III](docs/atc3.md#u59) in both query directions. Preserve the published means and their standard errors without changing the cholesterol endpoint.
+
 - [Trace 21 new reading directions to 16 articles](docs/atc3.md#u58). Reuse four unchanged metadata checks, retrieve linked notices in resumable batches and preserve publication holds.
 
 - [Separate growth hormone and prolactin responses](docs/atc3.md#u56b) in evidence 2027.1.2.28. Add seven pairs from six publications, preserve treatment sequence and reconcile 55 detailed records with one summary-only PMID.

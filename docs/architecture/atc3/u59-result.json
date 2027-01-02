@@ -1,0 +1,27 @@
+{
+  "scope": "reported_means_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "pmid": "387820",
+  "rows": {
+    "control": {
+      "component_sum": 838,
+      "sum_minus_reported": 0,
+      "rounding_bound": 1.5,
+      "state": "matches"
+    },
+    "cholestyramine": {
+      "component_sum": 2205,
+      "sum_minus_reported": 0,
+      "rounding_bound": 1.5,
+      "state": "matches"
+    },
+    "combination": {
+      "component_sum": 2602,
+      "sum_minus_reported": 19,
+      "rounding_bound": 1.5,
+      "state": "unresolved"
+    }
+  },
+  "source_sha256": "ef4da918f3a53e6bd308a18327d020d9e5649b1f4a72f9ce95f5a6f3beb372eb"
+}
