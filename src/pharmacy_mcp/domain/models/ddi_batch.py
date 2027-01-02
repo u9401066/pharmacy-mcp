@@ -811,6 +811,79 @@ class AddOnReview(StrictRecord):
         )
 
 
+class ProtocolSource(StrictRecord):
+    title: Text
+    url: str = Field(pattern=r"^https://[^\s]+$", max_length=500)
+    sha256: Hash
+    observed: datetime
+
+
+class ProtocolEndpoint(StrictRecord):
+    batch: Text
+    locator: Text
+    endpoint: Text
+
+
+class ProtocolReview(StrictRecord):
+    """Revisit a whole pair without duplicating papers, searches or endpoints."""
+
+    target: Text
+    partner: Text
+    term: Text
+    permit: Text
+    section_sha256: Hash
+    pmid: PMID
+    abstract_sha256: Hash
+    source_sha256: Hash
+    endpoints: list[ProtocolEndpoint] = Field(min_length=1)
+    trial: Text
+    sources: list[ProtocolSource] = Field(min_length=2)
+    limits: Text
+    clinical_transfer: Literal[False] = False
+
+    def attach(self, reports: Record, batch_id: str) -> None:
+        pair = tuple(sorted((self.target, self.partner)))
+        trace = reports["traces"].get(pair, {})
+        paper = reports["research"].get(self.pmid, {})
+        findings = trace.get("findings", [])
+        expected = {(e.batch, e.endpoint, e.locator) for e in self.endpoints}
+        if (
+            len({self.target, self.partner, self.term}) != 3
+            or any(t.casefold() != t for t in (*pair, self.term))
+            or trace.get("signals")
+            or len(expected) != len(self.endpoints)
+            or len(findings) != len(expected)
+            or paper.get("abstract_sha256") != self.abstract_sha256
+            or len({s.url for s in self.sources}) != len(self.sources)
+            or not any(self.permit in s.title for s in self.sources)
+        ):
+            raise ValueError("Ineligible formulation review")
+        for finding in findings:
+            condition = finding.get("study_condition", {})
+            key = (condition.get("batch"), finding["endpoint"], finding["locator"])
+            digest = (
+                "abstract_sha256" if finding["locator"] == "abstract" else "xml_sha256"
+            )
+            if (
+                key not in expected
+                or key[0] >= batch_id
+                or finding["pmid"] != self.pmid
+                or condition.get("source_sha256") != self.source_sha256
+                or paper.get(digest) != self.source_sha256
+                or "formulation_review" in condition
+            ):
+                raise ValueError("Changed formulation endpoint or source")
+            expected.remove(key)
+        for finding in findings:
+            condition = finding["study_condition"]
+            condition["formulation_review"] = dict(
+                self.model_dump(mode="json", exclude={"endpoints", "limits"}),
+                batch=batch_id,
+                prior_limits=condition["limits"],
+            )
+            condition["limits"] = self.limits
+
+
 class EvidenceBatch(StrictRecord):
     version: Literal["ddi-batch/1"]
     batch_id: str = Field(pattern=r"^[0-9]{8}-[a-z0-9-]{1,60}$")
@@ -818,14 +891,31 @@ class EvidenceBatch(StrictRecord):
     engine: Text
     searches: dict[str, Search]
     papers: dict[PMID, Paper]
-    decisions: list[Decision] = Field(min_length=1)
+    decisions: list[Decision]
+    protocol_reviews: list[ProtocolReview] = Field(default_factory=list)
     conditions: list[StudyCondition] = Field(default_factory=list)
     add_on_reviews: list[AddOnReview] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_links(self) -> Self:
-        if not self.searches or self.observed != max(
-            r.observed for r in self.searches.values()
+        if self.protocol_reviews:
+            if (
+                self.decisions
+                or self.conditions
+                or self.add_on_reviews
+                or self.papers
+                or self.searches
+                or self.observed
+                != max(
+                    s.observed.date() for r in self.protocol_reviews for s in r.sources
+                )
+            ):
+                raise ValueError("Formulation reviews require a separate dated batch")
+            return self
+        if (
+            not self.decisions
+            or not self.searches
+            or self.observed != max(r.observed for r in self.searches.values())
         ):
             raise ValueError("Batch must use the last search date")
         seen = set()
@@ -1129,6 +1219,8 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
     """Merge into a private build copy. A later gap never erases earlier studies."""
     pairs = {tuple(sorted(c["pair"])) for c in reports["claims"]}
     status = reports.setdefault("traces", {})
+    for protocol in batch.protocol_reviews:
+        protocol.attach(reports, batch.batch_id)
     for review in batch.add_on_reviews:
         review.apply(reports, batch.batch_id)
     for pmid, paper in batch.papers.items():

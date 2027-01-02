@@ -930,7 +930,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t89b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t91b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
     assert result["pairs"] == 1413 and result["counts"] == {"endpoint": 9, "signal": 88}
@@ -4308,8 +4308,8 @@ async def test_unverified_trial_formulations_and_conflicting_doses():
         assert pid in page["research"]
         assert page["claims"] == lookup(partner, partner="ivabradine")["claims"]
         assert (
-            pid not in lookup("ivabradine hydrochloride", partner=partner)["research"]
-        )
+            pid in lookup("ivabradine hydrochloride", partner=partner)["research"]
+        ) == (pid == "16988209")
         assert page["claims"][0]["affected"] == "ivabradine"
         assert not page["claims"][0]["studies"][0]["study_condition"][
             "clinical_transfer"
@@ -5009,7 +5009,6 @@ async def test_unverified_salts_offer_reading_only_without_resolving_the_pair():
         ("pilocarpine hcl", "dapiprazole", "7557512"),
         ("pilocarpine hcl", "uf-021", "8109466"),
         ("trazodone hydrochloride", "viloxazine", "40360261"),
-        ("ivabradine hydrochloride", "capsaicin", "36241872"),
     ]:
         for left, right in [(salt, partner), (partner, salt)]:
             reply = await h.query(
@@ -6474,3 +6473,79 @@ async def test_t89_two_histamine_challenges_give_one_partner_not_two():
         assert "2.5 mg" in by_id["11284803"]["study_condition"]["limits"]
     for other in ("cetirizine", "dextrocetirizine", "montelukast"):
         assert not lookup(drug, partner=other)["claims"]
+
+
+@pytest.mark.asyncio
+async def test_t91_pair_review_keeps_endpoints_and_rejects_other_products():
+    harness = PharmacyHarness()
+    salt = "ivabradine hydrochloride"
+    prior = load_graph("20270101-t89b")
+    assert prior.formulation_lead(salt, "capsaicin")["status"] == "salt_unverified"
+    label = json.loads(
+        (
+            SCRIPT.parents[1] / "docs/architecture/atc3/product-114-t91b.json"
+        ).read_bytes()
+    )["records"]["C01E-2"]["captures"][0]
+    for partner in ("omeprazole", "lansoprazole", "capsaicin"):
+        assert not prior.protocol_name(salt, partner)
+        pain = partner == "capsaicin"
+        for q, p in [(salt, partner), (partner, salt)]:
+            result = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert page["name_match"]["section_sha256"] == label["section_sha256"]["1"]
+            assert (
+                not page["name_match"]["clinical_transfer"]
+                and "formulation_lead" not in page
+            )
+            assert set(page["research"]) == {"36241872" if pain else "16988209"}
+            (claim,) = page["claims"]
+            assert len(claim["studies"]) == (2 if pain else 1)
+            for study in claim["studies"]:
+                condition = study["study_condition"]
+                review = condition["formulation_review"]
+                assert review["trial"] == ("UMIN000023022" if pain else "PKH-16257-009")
+                assert review["partner"] == partner and not review["clinical_transfer"]
+                assert "鹽型" in review["prior_limits"]
+                assert condition["limits"] in result.warnings
+                for source in review["sources"]:
+                    assert (
+                        sum(s.version == source["sha256"] for s in result.sources) == 1
+                    )
+            assert any("EMA" in s.title for s in result.sources) == pain
+            assert any("PMDA" in s.title for s in result.sources) != pain
+    for other in (
+        "phenylephrine",
+        "sodium nitroprusside",
+        "carbamazepine",
+        "phenytoin",
+    ):
+        assert "name_match" not in lookup(salt, partner=other)
+
+
+def test_t91_review_rejects_source_drift_partial_or_repeated_endpoints():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.ddi_batch import apply_batch
+
+    batch = EvidenceBatch.model_validate_json(
+        read_batch("ddi_batches/20270102-t91b.json")
+    )
+    prior = load_graph("20270101-t89b").reports
+    for key in ("locator", "source", "missing", "duplicate", "signal"):
+        copy = batch.model_copy(deep=True)
+        r = copy.protocol_reviews[-1]
+        reports = deepcopy(prior)
+        if key == "locator":
+            r.endpoints[1].locator = "abstract"
+        elif key == "source":
+            r.source_sha256 = "0" * 64
+        elif key == "missing":
+            r.endpoints.pop()
+        elif key == "duplicate":
+            r.endpoints[1] = r.endpoints[0]
+        else:
+            reports["traces"]["capsaicin", "ivabradine"]["signals"].append({})
+        with pytest.raises(ValueError, match="formulation"):
+            apply_batch(reports, copy)

@@ -1,6 +1,10 @@
 # Active Context
 
-Updated: 2027-01-01
+Updated: 2027-01-02
+
+## 2027-01-02 t91b
+
+[交班](../docs/atc3.md#t91b)。續用 t91b 進度、sweep、出版狀態及本機 t91bresult.json、t91baudit.json，下次 sweep 仍含 t89 收件。11 席差一位、9 席差兩位、121 席未計分。新增覆核只限特定夥伴，勿替換舊研究或整批去鹽。
 
 ## 2027-01-01 t90
 

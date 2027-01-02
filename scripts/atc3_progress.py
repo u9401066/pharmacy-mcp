@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270101-t89b"
+AFTER = "20270102-t91b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -286,6 +286,26 @@ def report(receipts, through, follow=None):
             ("cimetidine", "omeprazole"),
             "16120067",
             "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+        ),
+        (
+            "20270102-t91b",
+            "C01E",
+            2,
+            "BC26097100",
+            "ivabradine",
+            ("omeprazole", "lansoprazole"),
+            "16988209",
+            "a69405f02cc66aa1d73c5ab144e438b1a2e4e2697564ebef39afd7ff76ed24de",
+        ),
+        (
+            "20270102-t91b",
+            "C01E",
+            2,
+            "BC26097100",
+            "ivabradine",
+            ("capsaicin",),
+            "36241872",
+            "2ed39949f1cefa659d242707157566d2506294a378226217662a7aa2f12e1000",
         ),
     ):
         if through < start:

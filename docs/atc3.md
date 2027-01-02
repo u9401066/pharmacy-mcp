@@ -4739,3 +4739,15 @@ PYTHONPATH=src python scripts/atc3_product_evidence.py ranked-gaps --batch t89b 
 新版本另建檔。先確認原文的成分、劑量、比較組、分母與時點，再指定 PDF 實體頁序（從 1 起算）及各頁應有的字詞或數值。文件雜湊、回應網址、摘要、藥對、終點、頁面或指定內容不符即停止。數字不得落在另一數值中，例如 2.5 mg 不能通過 5 mg 的檢查。此步只能確認指定內容仍存在，無法判讀表格欄位、證實等效或自動計分。
 
 [11 席](architecture/atc3/t90-one-short.json)各已有兩位直接研究夥伴。即使這 11 席全部補齊，距 414 席仍差 86 席，須同時擴及其餘名單。下一輪先分開製劑待核、缺單用對照及研究間未解差異。凍結原始收件與缺口，不以同一夥伴多篇研究重複計數。
+
+## t91b
+
+[固定 459 席](architecture/atc3/progress-114-t91b.json)從 317 到 318 席有至少三個直接研究夥伴（69.28%），至少一位從 337 到 338。436 個名稱中 297 個達三位。距 414 還差 96 席，額外高風險維持 10/10。[未達 141 席](architecture/atc3/triage-114-t91b.json)有 11 席缺一位、9 席缺兩位、121 席零位。研究夥伴可包括刺激試驗及未見顯著影響的對照，不代表三項有害交互作用。
+
+`{"intent":"interaction","query":"ivabradine hydrochloride","context":{"partner":"omeprazole"}}` 可反查。另試 `lansoprazole` 和 `capsaicin`。[製劑覆核批次](../src/pharmacy_mcp/data/ddi_batches/20270102-t91b.json)綁舊版、摘要或全文雜湊、夥伴與每個終點，保留舊限制。缺一終點、來源改動或有爭議即停止。後續若加入未核實的新研究，停用該對名稱連結。新批次不重送搜尋、不新增論文。[差異](architecture/audits/ddi-20270102-t91b.json)仍有 1,413 對、1,335 篇。
+
+- [16988209](https://pubmed.ncbi.nlm.nih.gov/16988209/) 的兩個抑酸劑組與 PMDA PKH-16257-009 表 2.7.2.2-47 原藥 Cmax、AUC 及標準差逐項相符。表 2.7.6.12-1 印刷頁 279–280 明列鹽酸鹽錠（原藥 10 mg），公表文獻欄為無，依設計和結果交叉核對。抑酸劑分別為 40 與 60 mg，末日併用。摘要描述五日後第六日，AUC 單位缺時間或未列。CTD 列 D2–6、D15–19，AUCinf 用 ng·h/mL。CTD 用非房室分析，日版仿單第 16.7.11 節另提 PPK，不能以摘要反推模型。
+- [36241872](https://pubmed.ncbi.nlm.nih.gov/36241872/) 方法段載許可 36011 與歐洲核准進口 Procoralan 兩規格。EMA §2 確認 5 及 7.5 mg 皆用鹽酸鹽。UMIN000023022 登錄兩日 5–15 mg，論文列三次共 20 mg。前臂 0.5% capsaicin 刺激，主要自發痛未見顯著差異，次要動態機械觸誘發痛面積 24.5 對 40 cm²。不可推論臨床鎮痛或台灣產品相同。
+- [台灣衛部藥輸字第026097號](architecture/atc3/product-114-t91b.json) 第 7 節列兩種抑酸劑。[品項覆核](architecture/atc3/product-114-t91b-review.json)只對照方向，不換算劑量。318 席累計 259 份收件，290 項對照中 27 項來源差異，另外 38 項暫停。44 席有至少三項對照，排除差異剩 38 席。
+
+[閱讀差異](architecture/atc3/reading-changes-t91b.json)新增四個 tinidazole 線索、移出兩個 ivabradine 線索，合計 1,561 項。3,809 頁、40,402 個 PMID 及 228 個版本衝突不變。用 `python scripts/atc3_product_evidence.py ranked-gaps --batch t91b --needed 1` 匯出下一輪。追 NCT00865917 與 26764413 的登錄範圍及膠囊製劑，另核 10848718 分析分母及劑量。兩者均未增加鹽型夥伴。

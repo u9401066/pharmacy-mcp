@@ -375,7 +375,7 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         )
     if "36241872" in pmids:
         warnings.append(
-            "20 人交叉，主要自發痛與次要刷觸誘發痛面積結果不同。未核鹽型或台灣產品，不推論臨床鎮痛。"
+            "20 人交叉，主要自發痛與次要刷觸誘發痛面積結果不同。不能套用至台灣產品或推論臨床鎮痛。"
         )
     if "30740336" in pmids:
         warnings.append(
@@ -1008,9 +1008,20 @@ def protocol_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
     keys: dict[str, None] = {}
+    seen = set()
     for claim in data["claims"]:
         for study in claim.get("studies", []):
-            batch = (study.get("study_condition") or {}).get("batch")
+            condition = study.get("study_condition") or {}
+            if review := condition.get("formulation_review"):
+                for source in review["sources"]:
+                    item = source["title"], source["url"], source["sha256"]
+                    if item not in seen:
+                        seen.add(item)
+                        yield item
+                if condition["limits"] not in warnings:
+                    warnings.append(condition["limits"])
+                continue
+            batch = condition.get("batch")
             if study["pmid"] == "12123338" and set(claim["pair"]) == {
                 "epirubicin",
                 "paclitaxel",
@@ -1196,7 +1207,7 @@ def trial_sources(
         warnings.append(
             "Cisatracurium 劑量在摘要與方法段相差十倍，未確認實際給藥量。不可換算或推定劑量。"
         )
-    if papers & {"9849281", "14693597", "22778886", "16988209", "22765768", "21366652"}:
+    if papers & {"9849281", "14693597", "22778886", "22765768", "21366652"}:
         warnings.append("僅核對研究成分，鹽型及試驗製劑待查，不能套用到特定台灣產品。")
     if "38041752" in papers:
         warnings.append(

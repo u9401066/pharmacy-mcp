@@ -1,0 +1,57 @@
+{
+  "index_sha256": "8d39d736e4112a923899b01f7c39cc1f19659c3b524c0f9e0d63480b5a6d3ff4",
+  "prior_sha256": "1f2920328995cdb5e680432ca24e0a6be78ff62426009071d0fb565b4f476de6",
+  "seats": {
+    "C01E-2": {
+      "code": "BC26097100",
+      "permit": "衛部藥輸字第026097號",
+      "form": "膜衣錠",
+      "ingredient": "IVABRADINE HYDROCHLORIDE 5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280",
+      "section_sha256": "7fffd76bfb89c8993e9fd3f5c47adf0890abd59bb75395a8bf40ff334774a056",
+      "pairs": {
+        "omeprazole": {
+          "pmid": "16988209",
+          "pmids": [
+            "16988209"
+          ],
+          "status": "direction_only",
+          "limits": "台灣第 7 節未見具臨床意義的影響。僅對照單次 10 mg 藥動，信賴區間跨一。摘要與試驗表列時序、AUC 單位不能混用，不推定長期等效。",
+          "locator": "7",
+          "section_sha256": "7fffd76bfb89c8993e9fd3f5c47adf0890abd59bb75395a8bf40ff334774a056"
+        },
+        "lansoprazole": {
+          "pmid": "16988209",
+          "pmids": [
+            "16988209"
+          ],
+          "status": "direction_only",
+          "limits": "台灣第 7 節未見具臨床意義的影響。僅對照單次 10 mg 藥動，信賴區間跨一。摘要與試驗表列時序、AUC 單位不能混用，不推定長期等效。",
+          "locator": "7",
+          "section_sha256": "7fffd76bfb89c8993e9fd3f5c47adf0890abd59bb75395a8bf40ff334774a056"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "C01E-2": {
+      "code": "BC26097100",
+      "source_sha256s": [
+        "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280"
+      ],
+      "studies": {
+        "16988209": {
+          "route": "oral",
+          "basis": "PMDA PKH-16257-009 表 2.7.6.12-1 第 280 頁，口服鹽酸鹽錠 10 mg。"
+        },
+        "36241872": {
+          "route": "oral",
+          "basis": "原文方法口服進口 Procoralan 5 與 7.5 mg，外用的是 capsaicin。"
+        }
+      }
+    }
+  }
+}

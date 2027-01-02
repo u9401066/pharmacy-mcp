@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "7997bd75151e7fcdcd2c73716665e1f9a8185ce94a1fff080041a10391d03d52",
+  "snapshot": "ae1a2d6ba6e2b6e0503f2be072928068174e2559d7a6d77dc1ec04ffcbd4a763",
+  "records": {
+    "C01E-2": {
+      "name": "IVABRADINE HYDROCHLORIDE",
+      "code": "BC26097100",
+      "ingredient": "IVABRADINE HYDROCHLORIDE 5 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第026097號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026097號",
+          "sha256": "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280",
+          "observed": "2027-01-01T08:58:01.459249+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026097%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "lansoprazole",
+              "omeprazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "28736042898317216b25e5cd7bc49d6cf85b4bd5a971d33f12cab34eaf6ec42a",
+            "3": "30f3afd75480e8d35e3db8294ad73e328b9e45369b844dc7d301e3143c8cc00c",
+            "7": "7fffd76bfb89c8993e9fd3f5c47adf0890abd59bb75395a8bf40ff334774a056",
+            "11": "bf2762618df88f116f5f7b2949174a1535149fa1b5a6017f0cea8163145a19af"
+          },
+          "hits": [
+            "lansoprazole",
+            "omeprazole"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -850,6 +850,46 @@ class DDIGraph:
         ):
             return None
         candidates = []
+        for row in self.claims.get(("drug", other), ()):
+            studies = row.get("studies", ())
+            if not studies or row.get("signals"):
+                continue
+            reviews = [
+                s.get("study_condition", {}).get("formulation_review") for s in studies
+            ]
+            review = reviews[0]
+            if (
+                review
+                and review["term"] == term
+                and review["partner"] == other
+                and review["target"] in row["pair"]
+                and self.reports["research"][review["pmid"]].get("abstract_sha256")
+                == review["abstract_sha256"]
+                and all(
+                    r
+                    and r["batch"] == review["batch"]
+                    and r["term"] == term
+                    and s["pmid"] == review["pmid"]
+                    and s["study_condition"]["source_sha256"] == review["source_sha256"]
+                    for r, s in zip(reviews, studies, strict=True)
+                )
+            ):
+                candidates.append(
+                    {
+                        "basis": "reviewed_pair",
+                        **{
+                            k: review[k]
+                            for k in (
+                                "term",
+                                "target",
+                                "permit",
+                                "section_sha256",
+                                "pmid",
+                                "abstract_sha256",
+                            )
+                        },
+                    }
+                )
         for target, record in PROTOCOL_NAMES.items():
             if term not in record["terms"] or target == other:
                 continue
