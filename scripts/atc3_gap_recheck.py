@@ -2,7 +2,9 @@
 
 import argparse
 import json
+import re
 import runpy
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -223,8 +225,80 @@ def report(cache, gaps, receipts, preflight, notes):
     }
 
 
+def missing_sources(cache, review, tag):
+    """Bind one get_fulltext receipt per missing PMID across all reviewed codes."""
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,40}", tag):
+        raise ValueError("Invalid capture tag")
+    codes = defaultdict(set)
+    for code, task in review["records"].items():
+        for pid, label in task.get("decisions", {}).items():
+            decision = review["decisions"][label]
+            if decision["status"] != "retrieve_text":
+                continue
+            if (
+                decision["code"] != code
+                or pid not in decision["pmids"]
+                or pid in task["held"]
+                or pid in task["read_sha256"]
+                or pid not in task["new_pmids"]
+            ):
+                raise ValueError("Unexpected missing source")
+            codes[pid].add(code)
+    if not codes:
+        raise ValueError("No missing sources")
+    folder = cache / "review"
+    captures = M["cached_responses"](
+        folder, [f"{tag}-full-{pid}.json" for pid in codes]
+    )
+    records = {}
+    for pid in sorted(codes):
+        (capture,) = captures[pid]
+        response = read(folder / capture["file"])
+        errors = {entry.get("code") for entry in response.get("source_errors") or []}
+        state = capture["state"]
+        retry = bool({"rate_limited", "timeout"} & errors)
+        records[pid] = {
+            "codes": sorted(codes[pid]),
+            "capture": capture,
+            "partial": response.get("status") == "partial",
+            "retryable": retry,
+            "landing_page_only": bool(response.get("pdf_links"))
+            and all(
+                link.get("type") == "landing_page" for link in response["pdf_links"]
+            ),
+            "next_step": "verify_body_and_identity"
+            if state == "preview"
+            else "seek_authorized_copy"
+            if state == "notice"
+            else "retry_incomplete_sources"
+            if retry
+            else "check_library_or_publisher",
+        }
+    return {
+        "scope": "missing_abstract_access_only",
+        "through": review["through"],
+        "inputs": review["inputs"],
+        "credit": False,
+        "clinical_transfer": False,
+        "capture_tag": tag,
+        "code_pmids": sum(map(len, codes.values())),
+        "states": dict(
+            sorted(Counter(r["capture"]["state"] for r in records.values()).items())
+        ),
+        "records": records,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("cache", "gaps", "receipts", "preflight", "notes"):
         parser.add_argument(arg, type=Path)
-    print(json.dumps(report(**vars(parser.parse_args())), ensure_ascii=False, indent=2))
+    parser.add_argument(
+        "--access-tag", help="Replay one get_fulltext response per missing PMID"
+    )
+    args = vars(parser.parse_args())
+    tag = args.pop("access_tag")
+    result = report(**args)
+    if tag is not None:
+        result = missing_sources(args["cache"], result, tag)
+    print(json.dumps(result, ensure_ascii=False, indent=2))

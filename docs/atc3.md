@@ -4954,3 +4954,20 @@ d=docs/architecture/atc3
 export PYTHONPATH=src
 .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u03-one-short.json" "$d/u03-receipts.json" "$d/u03-preflight.json" "$d/u03-notes.json"
 ```
+
+## u04
+
+按 [u03 缺摘要的九篇](architecture/atc3/u03-recheck.json)呼叫 PubMed Search MCP `get_fulltext`，按 PMID 取一次並回連所有相關健保碼。重播前先核對舊基線、新舊頁、缺摘要決策和隔離狀態。[收件雜湊與下一步](architecture/atc3/u04-access.json)不含原文。可讀預覽仍須查正文、製劑與獨立對照。
+
+| PMID | 本次狀態 | 下一步 |
+|---|---|---|
+| 10809890、1375206、35188996、8712847 | 工具回報完整，實際只收到公開 API 的權限提示 | 另找可授權的副本 |
+| 35385179、37339092、37844694 | 部分來源逾時或限流，回傳連結只到出版商入口 | 另存下次結果，檢查是否取得正文 |
+| 11362602、91446 | 回應不完整，未取得正文 | 依書目查期刊或圖書館 |
+
+此批無法確認 permethrin 的新夥伴，三位門檻維持 318/459。用本機原始收件重播，`--access-tag` 指向 `review/u04-full-<PMID>.json`。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u03-one-short.json" "$d/u03-receipts.json" "$d/u03-preflight.json" "$d/u03-notes.json" --access-tag u04
+```

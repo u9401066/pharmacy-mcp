@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay full text requests for missing abstracts](docs/atc3.md#u04). Reuse a single response per PMID and keep access notices, incomplete retrieval and study findings separate.
+
 [Recheck all 11 slots one partner short](docs/atc3.md#u03). Reuse six prior searches alongside eight new pages. Of 422 distinct articles, 67 were new and nine lacked abstracts. No new partner qualified.
 
 [Distinguish tracer uptake from treatment outcomes](docs/atc3.md#u02b). Look up `recombinant human thyrotropin` with `iodine-123`. Specifying `thyrotropin alfa` returns only a study lead when the product is unverified.

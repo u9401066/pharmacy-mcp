@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace missing abstracts by PMID across representative codes](docs/atc3.md#u04). Record access notices, partial responses and retries without awarding evidence credit.
+
 - [Reuse archived searches in a new gap review](docs/atc3.md#u03). Reject mismatched baselines, overlapping PMIDs and unaccounted new articles.
 
 - [Add four pairs from five studies](docs/atc3.md#u02b) in evidence 2027.1.2.5. Separate adjusted vasopressor requirements from microcirculation, and flag unverified biologic products independently of salts.

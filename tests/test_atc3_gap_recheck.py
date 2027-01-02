@@ -168,3 +168,77 @@ def test_reject_shared_pmids_and_stale_archive_baselines(monkeypatch):
                 {**fresh, "inputs": {**fresh["inputs"], key: "different"}},
                 D / "archive.json",
             )
+
+
+def test_missing_source_fetched_once_and_not_credited(tmp_path):
+    data = {
+        "tool": "get_fulltext",
+        "identifiers": {"requested": {"kind": "pmid", "value": "33"}, "pmid": "33"},
+        "content": "Not available for public API users.",
+        "fulltext_available": True,
+        "status": "complete",
+        "pdf_links": [{"type": "landing_page"}],
+    }
+    directory = tmp_path / "review"
+    directory.mkdir()
+    path = directory / "check-full-33.json"
+    path.write_text(M["json"].dumps(data))
+    review = {"through": "test", "inputs": {}, "records": {}, "decisions": {}}
+    for key in ("A", "B"):
+        review["records"][key] = {
+            "decisions": {"33": key},
+            "held": [],
+            "read_sha256": {},
+            "new_pmids": ["33"],
+        }
+        review["decisions"][key] = {
+            "status": "retrieve_text",
+            "pmids": ["33"],
+            "code": key,
+        }
+    lookup = M["missing_sources"]
+    result = lookup(tmp_path, review, "check")
+    assert result["states"] == {"notice": 1} and result["code_pmids"] == 2
+    assert result["records"]["33"]["codes"] == ["A", "B"]
+    assert result["records"]["33"]["landing_page_only"]
+    assert not result["credit"] and not result["clinical_transfer"]
+    with pytest.raises(ValueError, match="capture tag"):
+        lookup(tmp_path, review, "../check")
+    data.update(
+        status="partial",
+        fulltext_available=False,
+        content="",
+        source_errors=[{"code": "timeout"}],
+    )
+    path.write_text(M["json"].dumps(data))
+    assert (
+        lookup(tmp_path, review, "check")["records"]["33"]["next_step"]
+        == "retry_incomplete_sources"
+    )
+    data["identifiers"]["pmid"] = "34"
+    path.write_text(M["json"].dumps(data))
+    with pytest.raises(ValueError, match="Wrong study"):
+        lookup(tmp_path, review, "check")
+    review["records"]["B"]["held"] = ["33"]
+    with pytest.raises(ValueError, match="Unexpected missing"):
+        lookup(tmp_path, review, "check")
+
+
+def test_u04_nine_requests_return_no_usable_full_text():
+    result = read(D / "u04-access.json")
+    assert result["states"] == {"notice": 4, "unavailable": 5}
+    assert result["code_pmids"] == 9
+    assert set(result["records"]) == set(
+        read(D / "u03-recheck.json")["decisions"]["missing"]["pmids"]
+    )
+    assert sum(r["retryable"] for r in result["records"].values()) == 3
+    assert all(M["sha"](D / name) == sha for name, sha in result["inputs"].items())
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        review = M["report"](
+            Path(folder),
+            *(
+                D / f"u03-{tag}.json"
+                for tag in ["one-short", "receipts", "preflight", "notes"]
+            ),
+        )
+        assert M["missing_sources"](Path(folder), review, "u04") == result

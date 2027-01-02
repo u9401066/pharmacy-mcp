@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播缺摘要文獻的全文追查](docs/atc3.md#u04)。同一 PMID 只取一次，保留各健保碼及未取得正文的原因。
+
 [重查還差一位夥伴的 11 席](docs/atc3.md#u03)。重用六頁，新增八頁。422 篇中有 67 篇新收件，九篇缺摘要，均未新增可計分夥伴。
 
 [查示蹤劑攝取的時間差](docs/atc3.md#u02b)。用 `recombinant human thyrotropin` 搭配 `iodine-123`。若指定 `thyrotropin alfa` 且製劑待核，只回傳文獻線索。
