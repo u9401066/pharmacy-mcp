@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check the trial formulation by country](docs/atc3.md#u39). The European register confirms trazodone hydrochloride in two distinct protocols. It also reports 236 participants in the modified analysis and 240 in the safety population for the fixed combination.
+
 [Compare the registry, paper and table populations](docs/atc3.md#u38). For hydralazine and isosorbide dinitrate, the final visit in Table 2 has different group sizes from the six-month results in the text. The query keeps all three denominators visible.
 
 [Check oxytocin with methylergonovine](docs/atc3.md#u37b). The paper reports satisfactory uterine tone and the trial registry labels an outcome unsatisfactory. Keep the conflicting definitions visible and the maleate records separate.

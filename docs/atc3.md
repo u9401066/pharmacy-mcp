@@ -5603,3 +5603,21 @@ d=docs/architecture/atc3
 - [PMC5523746 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC5523746/#jah32008-tbl-0002)是混合效應模型估得的邊際平均。依 isosorbide dinitrate、合用 hydralazine、安慰劑的順序，分派 13、15、16 人，登錄反射幅度分析分母 13、14、15，正文六個月中央動脈血流動力學資料為 7、9、11，表二末次為 7、5、10。三個月正文為 9、9、12，表二為 8、7、11。未核各終點缺測原因，不能把所有分母視為完成追蹤人數。
 
 以上補充來源核對，沒有新藥對或計分變動。[凍結進度](architecture/atc3/progress-114-u37b.json)仍為 320/459。
+
+## u39
+
+從 [12 個檢索詞](architecture/atc3/u39-selection.json)查歐盟 [Clinical Trials Register](https://www.clinicaltrialsregister.eu/ctr-search/search)。涵蓋 11 個缺一位夥伴的名稱，另加 lercanidipine。13 頁共 152 個試驗，chlorambucil 兩頁共 38 個，stanozolol 未命中。查不到不排除有研究。[三試驗逐國對照](architecture/atc3/u39-registrations.json)保留 11 份方案首次登錄日、原始成分名、濃度、單位、結果版本、觀測時間及雜湊。
+
+```sh
+.venv/bin/python scripts/atc3_eu_trials.py .cache/atc3 docs/architecture/atc3/u39-selection.json
+```
+
+僅從本機收件重播。每一國分開解析 D.IMP 產品段落，不用表格順序認定跨國產品相同。按角色、劑型、途徑、成分及強度欄位分組。頁數不全、登錄識別衝突、藥品欄位錯位或分析集人數超過收案人數都需停止。完整欄位相符也不代表實際給藥相同。
+
+| 查詢與來源 | 核對結果 |
+| --- | --- |
+| trazodone hydrochloride、gabapentin · [NCT03202979](https://clinicaltrials.gov/study/NCT03202979) · [2016-002772-27](https://www.clinicaltrialsregister.eu/ctr-search/trial/2016-002772-27/results) | 捷克、匈牙利、波蘭方案均列 60 mg/ml 鹽酸鹽口服液。歐盟結果頁美國編號為空標記，反向由美國登錄的 EudraCT 及方案碼對照。安全性 142、ITT 141、PP 96。32936427 仍是加用比較。 |
+| trazodone、gabapentin · [NCT03749642](https://clinicaltrials.gov/study/NCT03749642) · [2018-000133-12](https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-000133-12/results) | 捷克、英國、波蘭均列三組固定複方的 trazodone hydrochloride 和 gabapentin。結果頁 v1 列 m-ITT 236、PP 201、安全性 240。支持 38914876 正文，保留摘要的 240。不能將此製劑轉套至 33040841 的健康人藥動試驗。 |
+| lercanidipine、enalapril · [NCT01093807](https://clinicaltrials.gov/study/NCT01093807) · [2009-015988-13](https://www.clinicaltrialsregister.eu/ctr-search/trial/2009-015988-13/results) | 美國登錄未列歐盟編號，以方案碼去空格比對，限候選。[波蘭第六項](https://www.clinicaltrialsregister.eu/ctr-search/trial/2009-015988-13/PL)名稱列 20/20 mg，成分欄列 10/20 mg。義大利部分名稱拼法及鹽型未明，德國劑型與其他紀錄不同。待核原始藥品清單及修訂，不按多數決填補。 |
+
+以上證據補充製劑與分析集警示，保留原始衝突。未新計夥伴，[固定分母](architecture/atc3/progress-114-u37b.json)維持 320/459。

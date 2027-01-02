@@ -6654,6 +6654,7 @@ async def test_t99_same_dose_controls_use_original_complete_period_population():
         ] == [144, 137, 133, 127]
         assert not study["study_condition"]["clinical_transfer"]
         assert any("66 人" in w for w in result.warnings)
+        assert any("2009-015988-13" in w for w in result.warnings)
     for drug, pid in [
         (partner, original),
         ("fluvastatin", "19033449"),
@@ -6991,7 +6992,7 @@ async def test_u17_trazodone_pk_salt_and_study_denominators_are_not_interchangea
         page = answer.data["provider_results"]["ddi-evidence"]
         (claim,) = page["claims"]
         assert claim["signals"] and any(
-            "236" in w and "240" in w for w in answer.warnings
+            "236" in w and "240" in w and "2018-000133-12" in w for w in answer.warnings
         )
         papers = {s["pmid"]: s for s in claim["studies"]}
         assert papers["33040841"]["measurements"]["completed_n"] == 29
@@ -7005,7 +7006,9 @@ async def test_u17_trazodone_pk_salt_and_study_denominators_are_not_interchangea
         result = addon.data["provider_results"]["ddi-evidence"]
         assert result["resolution"] == "add_on_only"
         assert set(result["research"]) == {"32936427"}
-        assert any("141" in w and "142" in w for w in addon.warnings)
+        assert any(
+            "141" in w and "142" in w and "2016-002772-27" in w for w in addon.warnings
+        )
     for drug, direction in (
         ("trazodone", "increased"),
         ("zolpidem", "no_significant_change"),

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile EU trial protocols with ClinicalTrials.gov](docs/atc3.md#u39). Replay 12 searches and compare 11 country records for three studies. Preserve the conflicting product strengths and the population discrepancy in agent responses.
+
 - [Replay split tables and grouped column headers](docs/atc3.md#u38). The hydralazine query distinguishes posted analysis counts from visit counts. Retain the original PubMed query warning and the corrected search separately.
 
 - [Retain contradictory outcome labels in the oxytocin query](docs/atc3.md#u37b). Evidence 2027.1.2.21 adds five studies, four pairs and four unresolved signals. Separate trial enrollment from endpoint denominators and preserve reported signs.
