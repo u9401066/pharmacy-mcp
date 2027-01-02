@@ -1,0 +1,91 @@
+{
+  "scope": "reading_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "parent_sha256": "15e6ce9939bd4dd97f384da23c87d4611d5e38e19077b9b99923c9965a82f878",
+  "added_receipts": {
+    "u86-receipts.json": "27d5d11605d2161d4862ca84ff00aa13e87e1cf9e8f8e4857b5db12cd9ddadb4",
+    "u87-receipts.json": "796bce8d288046b708e833841460ce0452e021c48b208d7bd8af64d5a3d70466",
+    "u91-receipts.json": "bb0fd6cc3bec58b38dfc4d50b15cca9806ee05658ef8776296af907651367d2b"
+  },
+  "added_searches": 22,
+  "old_pages_reopened": 31,
+  "touched": 1206,
+  "already_known": 51,
+  "new_pmids": 1155,
+  "new_conflicts": [],
+  "new_candidates": [
+    {
+      "pmid": "27667096",
+      "searches": [
+        "u86-index-6"
+      ],
+      "needed": 3,
+      "pairs": {
+        "PLASMA PROTEIN": {
+          "thiamine": "read_title_pair"
+        }
+      }
+    },
+    {
+      "pmid": "28548677",
+      "searches": [
+        "u86-index-7"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BROMELAIN": {
+          "human insulin": "read_title_pair"
+        }
+      }
+    },
+    {
+      "pmid": "308156",
+      "searches": [
+        "u86-index-1"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BROMELAIN": {
+          "doxycycline": "retrieve_abstract"
+        }
+      }
+    },
+    {
+      "pmid": "31679953",
+      "searches": [
+        "u86-index-7"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BROMELAIN": {
+          "acetylcysteine": "read_title_pair"
+        }
+      }
+    },
+    {
+      "pmid": "39581434",
+      "searches": [
+        "u86-index-10"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BROMELAIN": {
+          "riboflavin": "read_title_pair"
+        }
+      }
+    },
+    {
+      "pmid": "4623701",
+      "searches": [
+        "u86-index-1"
+      ],
+      "needed": 3,
+      "pairs": {
+        "BROMELAIN": {
+          "tetracycline": "retrieve_abstract"
+        }
+      }
+    }
+  ]
+}

@@ -6490,3 +6490,26 @@ python scripts/atc3_short_index.py "$d/u91-partial.json" "$c" "$c/u91-index" --v
 Panchal 摘要寫 279，結果文字及流程圖頂端寫 273。圖中三組各 93，合計 279，完成 263 人，退出 16 人。意向治療共 274、依計畫共 248。可重播分組算術，仍需試驗方案與勘誤確認。相符數值只提示可能共用資料，不能確定兩篇為同一試驗。獨立試驗數及合併人數均回傳 null。不得據此推定協同作用或改變固定分母進度。
 
 [89 份取件紀錄](architecture/atc3/u92-sources.json)包括 Crossref 的 33 頁有限搜尋結果，共 2,220 筆，依 DOI 去重後 1,843 筆，僅篩選部分候選核讀。初始請求含不支援的欄位，移除後重試，tinidazole 仍遇 HTTP 429。沒有把轉向網頁的四個 PDF 連結當作正文。ClinicalTrials.gov 的兩個印度或廠商條件未命中，尚須查印度試驗登錄及收案日期。另一研究 [NCT01430260](https://clinicaltrials.gov/study/NCT01430260) 登錄 349 人，與 PMID 25729623 篩選數相符，隨機分派為 260 人。該研究是 ciclesonide 的比較，不能借用其商品名為本組核對鹽型。
+
+## u93
+
+[追加差異](architecture/atc3/u93-intake.json)將 u86、u87、u91 併入 [PMID 閱讀佇列](architecture/atc3/sweep-114-u93.json)。固定圖譜與名單，先核對全部收件索引的雜湊、筆數及查詢識別碼。新頁和舊頁一旦共用 PMID，重讀涉及的舊頁並核對題名、摘要、文獻類別及主題詞。不同版本的文章移入隔離，不保留原本的閱讀提示。切換圖譜、變更基線或重複使用查詢識別碼時停止增量處理。
+
+| 收件指標 | 原 u84b | 追加後 |
+|---|---:|---:|
+| 搜尋頁 | 4,175 | 4,197 |
+| 命中 | 79,722 | 80,958 |
+| 去重 PMID | 49,030 | 50,185 |
+| 跨頁版本差異 | 229 | 229 |
+
+增量只重開 31 個有交集的舊搜尋頁。新頁涉及 1,206 個 PMID，其中 51 個已有收件。[出版狀態](architecture/atc3/u93-status.json)另行重建。新增六個題名線索均不提升涵蓋率。
+
+- 27667096 的 plasma protein 是檢測描述。28548677 是蛋白纖維研究，39581434 為牙本質研究。均未核得兩藥人體交互作用。
+- 31679953 為合用 bromelain 與 acetylcysteine 的初步觀察，缺可分離兩者的單方比較。
+- 308156 和 4623701 缺摘要，須另查原刊的實際分組、採樣時點和劑型。不能由 doxycycline 出現在題名就推定與 bromelain 合用。
+
+在有原始收件的開發環境執行下列指令。追加 `--sweep` 可輸出佇列，另存新檔。
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_intake_delta.py "$d/sweep-114-u84b.json" "$d/progress-114-u84b.json" .cache/atc3 "$d/u86-receipts.json" "$d/u87-receipts.json" "$d/u91-receipts.json"
+```
