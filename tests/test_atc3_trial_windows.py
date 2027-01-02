@@ -98,3 +98,53 @@ def test_review_covers_new_comparison_cues_without_inventing_pairs():
                         hashlib.sha256(text.encode()).hexdigest()
                         == note["source_sha256"]
                     )
+
+
+def test_u48_cough_response_is_a_single_article_even_with_four_search_routes():
+    receipts = D / "u48-receipts.json"
+    gate = D / "u48-preflight.json"
+    doc = read(D / "u48-windows.json")
+    assert doc["branches"]["u48-tin"]["unique"] == 177
+    assert doc["counts"]["new"] == 482
+    item = read(gate)
+    assert len(item["records"]["19121573"]["current"]) == 4
+    assert item["arm_hints"]["19121573"]["reason"] == "single_and_joint"
+    assert not item["arm_hints"]["19121573"]["credit"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        cli = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        info = cli["replay_intake"](
+            c / "hits", read(D / "u48-intake.json"), read(receipts)
+        )
+        assert info["ready"] == 25 and info["replaced"] == 2
+        runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"](c, gate)
+        assert M["audit"](receipts, D / "u48-splits.json", gate, c) == doc
+
+
+def test_three_benzonatate_artworks_do_not_verify_effective_date_or_study_product():
+    doc = read(D / "u49-attachment.json")
+    assert (
+        not doc["credit"]
+        and not doc["clinical_transfer"]
+        and doc["effective_date"] is None
+    )
+    for name, digest in doc["inputs"].items():
+        assert M["sha"](D / name) == digest
+    key = doc["seat"]
+    first = read(D / "insert-review-114.json")["zero_follow_up"][key]
+    second = read(D / "s59-labels.json")["records"][key]
+    assert first["permit"] == second["permit"] == doc["permit"]
+    assert doc["code"] == first["example_code"] == second["code"]
+    assert len({a["sha256"] for a in doc["attachments"]}) == 3
+    for a, b, art in zip(
+        first["captures"], second["captures"], doc["attachments"], strict=True
+    ):
+        assert art["observed"] == [a["observed"], b["observed"]]
+        for field in ("sha256", "source"):
+            assert a[field] == b[field] == art[field]
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            for source in ("labels", "s59labels"):
+                assert (
+                    M["sha"](Path(folder) / source / f"{key}-{art['index']}.raw")
+                    == art["sha256"]
+                )

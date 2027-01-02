@@ -5775,3 +5775,21 @@ python scripts/atc3_trial_windows.py "$d/u46-receipts.json" "$d/u46-splits.json"
 ```bash
 python scripts/atc3_citation_context.py .cache/atc3/review/PMC9147304.xml 35628700 PMC9147304 29798120 10.13201/j.issn.1001-1781.2017.21.007
 ```
+
+## u49b
+
+[PMID 19121573](https://pubmed.ncbi.nlm.nih.gov/19121573/) 在 [u48 收據](architecture/atc3/u48-receipts.json) 四條路徑出現，[預檢](architecture/atc3/u48-preflight.json) 的單用與合用提示指向同一份摘要。30 名急性上呼吸道感染的不吸菸成人接受隨機雙盲比較。七日內三次，每人只接受四種條件中的三種。口服一小時後測量誘發至少五次咳嗽所需的辣椒素濃度 C5。
+
+| 共用查詢的 query 與 partner | 誘發試驗結果 |
+|---|---|
+| benzonatate、guaifenesin | 合用抑制誘發咳嗽較兩單方強。對 benzonatate 單方 P＜0.001，對 guaifenesin 單方 P=0.008 |
+| benzonatate、capsaicin | 對安慰劑的 log C5 比較未顯著，原文 P=NS，無精確值 |
+| guaifenesin、capsaicin | 對安慰劑的 log C5 比較有較強抑制，P=0.01 |
+
+用 `await PharmacyHarness().query("benzonatate", intent="interaction", context={"partner":"guaifenesin"})`，依表換藥名或對調。六個方向都應回傳 partial。辣椒素是試驗刺激物。三個比較共用一篇研究，缺各對照分母與絕對變化，作用機制未明。不能推定協同、對自發性咳嗽的效果、臨床替代性或安全性。
+
+[AC58202100 附件判讀](architecture/atc3/u49-attachment.json)分開記錄衛部藥製字第058202號三份標仿與瓶貼。兩輪收件的各檔雜湊相符。第一頁均顯示咳治得軟膠囊每粒 benzonatate 100 mg，第二份的委託者地址及標記與其餘兩份不同。現行版次及獨立交互作用章節待核。不得由校稿日期認定核准日期或由研究劑量換算台灣用法。
+
+[批次核對](architecture/atc3/u48-windows.json)共 25 頁、742 個 PMID，較 u45b 新增 482 個。兩頁有詞彙警告，[保留後重新檢索](architecture/atc3/u48-intake.json)。tinidazole 分年 178 筆，28984385 重疊，實為 177 篇。另查 [4009445](https://pubmed.ncbi.nlm.nih.gov/4009445/) 的 [舊判讀](architecture/atc3/u16-access.json)，本次 DOI 連至出版社時連線回應 403，仍不能把六種製劑間的差異歸給 guaifenesin。5067652 只有題名，待查原表。
+
+[圖譜](architecture/audits/ddi-20270102-u49b.json)共 1,475 對、[1,423 篇收件](architecture/atc3/u49b-status.json)，107 對訊號、9 項終點待查。[增量](architecture/atc3/reading-changes-u49b.json)涵蓋 u46、u47、u48，總計 3,999 次搜尋、73,332 筆回傳、44,956 個 PMID、229 個版本衝突。[前後涵蓋](architecture/atc3/progress-114-u49b.json)從 u45b 的至少一位 343/459 增至 344/459，滿三位維持 320/459（69.72%），差 94 席。符合台灣欄位且達三位仍 204 席，補充清單 10/10。[未達標](architecture/atc3/triage-114-u49b.json)各缺一、二、三位的席次分別為 13、11、115。

@@ -1,0 +1,153 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u48-rac": "722e711dede602b96ad01cd7924f6983d488623645b9a9e3846e4352ecc2deea",
+    "u48-rac2": "a835f340550712220be13f9a1df9a700e0cedee825ae62e33af1a63bc0de69a3",
+    "u48-rac3": "1ff3fd0a154df901460f0a40d0a836ab58484a0d30972a3a6531b42c5f04e4fd",
+    "u48-esc": "11926d8b55f332f5c0ec66ef35488826672ea8ca9d09f7d25b9d7f0480e97e3a",
+    "u48-toc": "a3e1bbcb87929ad227df516d8e01f54d787596f3457fee016862723526558371",
+    "u48-quin": "b49d7c2bc7b1facaf159df230787ce3bd6807149db230b4669fdef5c6f3df4ad",
+    "u48-co": "70c8c4cfa3e8a7f352b87ff90c61c70fec7304befdb254acd5ce9214b9c0c5e0",
+    "u48-pens": "ecedbec1bad2f5c2b600a319d3222cea52c85b199d8a3612edb6859f3faac6b5",
+    "u48-thy": "9ac482a4034031b728e9a689dc9cdb7babd87f7775bd726440210b293502ba0e",
+    "u48-sulf": "4719a65fb1cfdfa6f33a0c5c6869330be53c65157b7633fa3d78cbdcdfe3f963",
+    "u48-tin": "fd40dec63f4060043005ebbaf951a70e982413785569df6554335c2db03c6b8d",
+    "u48-ben": "b86775842af53272cc522fb5d67f3a7820312990b58ab16bc50fc30162c15f9d",
+    "u48-hyd": "75f7b28660ea1ff638b2e8645d92340303534b73095686b605b638b9e47344aa",
+    "u48-bro": "7f13939c22245b9f6383e0c14e9291d65e5effde3641a3519b78879d6c10f180",
+    "u48-senr": "a14105647969b1f9d7ed69dcc1a25edeac512e2ddf038f8e7fb55e28f182e946",
+    "u48tin-0": "020163a5807d3ed710555df06e1e6461fbdc84955b71f6d4eb88b67a15f635fb",
+    "u48tin-1": "f1b8e33a532441ab55ad47045a1f9529e5e1896a3abcfb4b1e2fca3a9bcf300d",
+    "u48tin-2": "fc0bd47424a44f46ebb73e3b1e343b6f01afe8e1780b59994f17bfa4cd3ef58c",
+    "u48tin-3": "bf21bdba2422e5adb8154ef86cc8e8799fb06b7aeac7a710d2f8a988238ad305",
+    "u48tin-4": "ddc15b841e6c59031d42e854db54e351a7d3cbd94efa31ed8363557efe3ec04e",
+    "u48-dyor": "ff454f9db3bdc2d58714b4ca9a2b4b0aaab24af745c2ac7efca8bd161192cb7a",
+    "u48new-benall": "a723d2a0244c865b50f5218e4c5f45ce5ce03d3841aa40b670c78b1c584f5922",
+    "u48new-benmesh": "47077046061397a025da73975dcf3e03ee2f85a0ae140ba9f05cb058982e1b37",
+    "u48new-benacid": "1f858567aca2372bdb4aad750a273f5b1c36cb37ad5395ffe273890ce3889702",
+    "u48new-dypgg": "e51a313679f7c25ac0b7939f5876c00b424f6d785c85e11e753ed381c874958f"
+  },
+  "excluded": {
+    "u48-sen": {
+      "id": "u48-sen",
+      "q": "(calcium sennosides[tiab] OR sennosides calcium[tiab] OR sennosides A and B[tiab] OR sennoside calcium[tiab] OR pursennid[tiab] OR pursenide[tiab] OR senokot[tiab]) AND (docusate[tiab] OR lactulose[tiab] OR bisacodyl[tiab] OR polyethylene glycol[tiab] OR macrogol[tiab] OR magnesium[tiab] OR morphine[tiab] OR codeine[tiab] OR interaction[tiab] OR combination[tiab] OR combined[tiab] OR alone[tiab]) AND ((patients[tiab] OR subjects[tiab] OR healthy[tiab] OR volunteers[tiab] OR participants[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR adults[tiab] OR placebo[tiab] OR crossover[tiab] OR cross-over[tiab]) OR humans[mh] OR clinical trial[pt]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "f47991c4703dcefbdd6c69f3eff493a3a343beeb3fea53325994cda986947819",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'pursenide'; that clause matched nothing."
+      ],
+      "returned": 12,
+      "total": 12,
+      "replacement": "u48-senr"
+    },
+    "u48-dyo": {
+      "id": "u48-dyo",
+      "q": "(diprophylline[tiab] OR dyphylline[tiab] OR dihydroxypropyltheophylline[tiab] OR diprofillina[tiab] OR diprofilina[tiab] OR diprofilline[tiab] OR diprophyllin[tiab] OR dyphyllin[tiab]) AND (salbutamol[tiab] OR terbutaline[tiab] OR adrenaline[tiab] OR epinephrine[tiab] OR bronchodilator[tiab] OR combination[tiab] OR combined[tiab] OR interaction[tiab] OR coadminist*[tiab] OR excretion[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR probenecid[tiab] OR infusion[tiab]) AND ((patients[tiab] OR subjects[tiab] OR healthy[tiab] OR volunteers[tiab] OR participants[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR adults[tiab] OR placebo[tiab] OR crossover[tiab] OR cross-over[tiab]) OR humans[mh] OR clinical trial[pt]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "e16e7555b797181a9ba23c018041879d8926724b1ee9c57cdfe037a8cacddc49",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'dyphyllin'; that clause matched nothing."
+      ],
+      "returned": 44,
+      "total": 44,
+      "replacement": "u48-dyor"
+    }
+  },
+  "prior_studies": {
+    "through": "20270102-u45b",
+    "snapshot": "d6481cf12e61c9c2c2ae1c53e2436566bdd9fc8b9d43571c48be68502b7e58c8",
+    "matches": {
+      "29552066": {
+        "abstract_sha256": "6d57bd14e1cc895ba49632c3bc1b3d08c68cc271e0136899e1e7c4d917f6357b",
+        "arms": [
+          {
+            "pair": [
+              "norfloxacin",
+              "tinidazole"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "geometric mean ratios of norfloxacin AUC and Cmax for fixed combination vs monotherapy",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u48-tin": {
+            "abstract_sha256": "6d57bd14e1cc895ba49632c3bc1b3d08c68cc271e0136899e1e7c4d917f6357b",
+            "state": "same_abstract"
+          },
+          "u48tin-2": {
+            "abstract_sha256": "6d57bd14e1cc895ba49632c3bc1b3d08c68cc271e0136899e1e7c4d917f6357b",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26325640": {
+        "abstract_sha256": "1a4954a1a04fb5e9c3182eb9d7aa57178fe1b00f191a915c318ab06e769d9f7e",
+        "arms": [
+          {
+            "pair": [
+              "hydralazine hcl",
+              "lidocaine with epinephrine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "soft tissue sensation recovery with local hydralazine versus sham after dental block",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u48-hyd": {
+            "abstract_sha256": "1a4954a1a04fb5e9c3182eb9d7aa57178fe1b00f191a915c318ab06e769d9f7e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6851414": {
+        "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474",
+        "arms": [
+          {
+            "pair": [
+              "dyphylline",
+              "probenecid"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dyphylline total body clearance",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u48-dyor": {
+            "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

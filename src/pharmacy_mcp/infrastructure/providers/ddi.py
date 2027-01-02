@@ -195,6 +195,7 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "19121573": "同一篇 30 名成人的誘發咳嗽研究，每人只接受四種條件中的三種。辣椒素是試驗刺激物。不可將三項比較當成三次驗證，或從 log C5 推定自發性咳嗽療效、協同作用與安全性。",
     "37223287": "剖腹產試驗的 ketamine 組 oxytocin 用量在摘要與正文為 34.61，表 2 卻為 36.61 單位。不得合併、換算或據此推定出血量降低。",
     "34778037": "低風險 MDS 加用研究的摘要列 35 人，正文納入 40 人後對照組退出 5 人。早期血小板反應不能分離 stanozolol 的交互作用。",
     "29445356": "回溯 IVF 研究的調整分析列 P＜0.000，無法解讀。GH 與 DHEA 療程由病人和醫師選擇，不能證明協同或等效。",

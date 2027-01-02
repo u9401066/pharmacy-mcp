@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u45b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u49b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1472 and result["counts"] == {
+    assert result["pairs"] == 1475 and result["counts"] == {
         "endpoint": 9,
         "signal": 107,
     }
@@ -7818,3 +7818,59 @@ async def test_u45_add_on_and_selection_bias_with_conflicting_sources_never_clos
         for tag in ("u43b", "u45b")
     ]
     assert before["counts"] == after["counts"]
+
+
+@pytest.mark.asyncio
+async def test_u49_three_comparisons_share_one_partially_crossed_cough_challenge():
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    harness = PharmacyHarness()
+    for a, b in (
+        ("benzonatate", "guaifenesin"),
+        ("guaifenesin", "capsaicin"),
+        ("benzonatate", "capsaicin"),
+    ):
+        for q, p in ((a, b), (b, a)):
+            response = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            assert response.status == "partial"
+            assert any("辣椒素是試驗刺激物" in w for w in response.warnings)
+            data = response.data["provider_results"]["ddi-evidence"]
+            assert set(data["research"]) == {"19121573"}
+            (claim,) = data["claims"]
+            (study,) = claim["studies"]
+            assert not study["study_condition"]["clinical_transfer"]
+            values = study["measurements"]
+            assert [
+                values[k]
+                for k in (
+                    "participants",
+                    "conditions",
+                    "conditions_per_subject",
+                    "cough_threshold",
+                )
+            ] == [30, 4, 3, 5]
+            if b == "guaifenesin":
+                assert claim["joint_response"] and "affected" not in claim
+                assert set(study["component_controls"]["monotherapy"]) == {a, b}
+                assert values["vs_benzonatate_p_upper_exclusive"] == 0.001
+                assert values["vs_guaifenesin_p"] == 0.008
+            elif a == "guaifenesin":
+                assert values["vs_placebo_p"] == 0.01
+            else:
+                assert "vs_placebo_p" not in values
+                assert "P=NS" in study["observation"]
+    ledger = json.loads((d / "progress-114-u49b.json").read_bytes())
+    assert ledger["evidence"]["BENZONATATE"]["after"] == {
+        "guaifenesin": ["19121573"],
+        "capsaicin": ["19121573"],
+    }
+    assert ledger["counts"]["seats"]["after"] == {"at_least_1": 344, "at_least_3": 320}
+    seat = ledger["seats"]["R05D-3"]
+    assert seat["after"] == 2 and seat["example_code"] == "AC58202100"
+    product = json.loads((d / "identity-114.json").read_bytes())["exemplars"][
+        seat["example_code"]
+    ]
+    assert product["ingredients"] == ["BENZONATATE"] and product["form"] == "軟膠囊劑"
+    assert len(product["inserts"][0].split(";")) == 3
+    assert not lookup("benzonatate", partner="dextromethorphan")["claims"]

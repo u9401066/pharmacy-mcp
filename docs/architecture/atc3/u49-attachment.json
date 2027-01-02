@@ -1,0 +1,61 @@
+{
+  "scope": "visual_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "reviewed": "2027-01-02",
+  "jurisdiction": "TW",
+  "seat": "R05D-3",
+  "code": "AC58202100",
+  "permit": "衛部藥製字第058202號",
+  "form": "軟膠囊劑",
+  "name": "BENZONATATE",
+  "strength_mg_per_capsule": 100,
+  "trade_name": "咳治得",
+  "route": "oral",
+  "inputs": {
+    "insert-review-114.json": "716bcb9ca3459dfab6b7c8d8987e1621e6b67713ca087bf9cb2ed78f5ec30805",
+    "insert-decisions-114.json": "891aa69854601c48eae154ae1402b0aa96e95097e9fa40d3a8452246ce9b6ca4",
+    "s59-labels.json": "65d7471d910df464ada5e94cdece3f0aee525cb37b211b0d389819ac1e49302b",
+    "identity-114.json": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+  },
+  "locations": "各檔第一頁。左上核對成分及藥證，中上核對注意事項，右上核對過量段，左下核對處理段續文，右下核對瓶貼標記。",
+  "attachments": [
+    {
+      "index": 1,
+      "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_78393f64-2d75-40e7-bba3-a43e55ecfa37?c=2",
+      "sha256": "35bf91ff063fe132f124199822389f964518b518714a09544323a206780a7788",
+      "observed": [
+        "2026-12-31T14:45:14.435182+00:00",
+        "2027-01-01T09:08:27.307380+00:00"
+      ],
+      "artwork": "20180417",
+      "address_group": "大安區"
+    },
+    {
+      "index": 2,
+      "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c4d115fe-ef50-4833-a210-86703551c249?c=2",
+      "sha256": "73cd58ab3f13bd36602ef120c9a8df58691a124883ca0aecaee139b8b344aded",
+      "observed": [
+        "2026-12-31T14:45:20.011672+00:00",
+        "2027-01-01T09:08:34.134437+00:00"
+      ],
+      "artwork": "ARTDB017073L",
+      "address_group": "信義區"
+    },
+    {
+      "index": 3,
+      "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fb06f70d-b63c-4c28-a4b0-6bf82d401a6a?c=2",
+      "sha256": "56a3489a8cd98558895197f6f750c2dfde17b2c0c4c4788502993a51c584cf4c",
+      "observed": [
+        "2026-12-31T14:45:23.834147+00:00",
+        "2027-01-01T09:08:38.035042+00:00"
+      ],
+      "artwork": "20180417",
+      "address_group": "大安區"
+    }
+  ],
+  "findings": "三份標仿與瓶貼版面均列每粒 benzonatate 100 mg，軟膠囊，整粒吞服。版面可見過量處理及類似藥物敘述，未辨識獨立交互作用段落。不得將中毒處理、結構類似或未提及推定為直接藥物夥伴或安全。",
+  "limitations": "附件 1、3 與 2 的委託者地址、瓶貼標記不同。校稿標記、藥證異動與實際生效日期分開。未確認現行版本，未確認 PMID 19121573 製劑與台灣品項相同。",
+  "effective_date": null,
+  "next_step": "核對主管機關核准的現行版本、獨立交互作用章節和研究產品。"
+}

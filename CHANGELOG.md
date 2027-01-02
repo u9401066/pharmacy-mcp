@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add the benzonatate cough challenge](docs/atc3.md#u49b) to evidence 2027.1.2.25. One study supports three comparisons. Slots with any direct evidence rise from 343 to 344 of 459. The three-partner count stays at 320.
+
 - [Trace explicit JATS citations](docs/atc3.md#u47) and keep missing text, failed requests and conflicting drug names separate. Added 15 PubMed receipts and four DOI candidates.
 
 - [Reconcile nested publication date ranges](docs/atc3.md#u46). Recover 189 additional new PMIDs, preserve three holds and record 51 reading decisions without adding partners.

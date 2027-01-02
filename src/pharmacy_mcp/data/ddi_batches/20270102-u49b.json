@@ -1,0 +1,344 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u49b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u48-ben": {
+      "query": "(benzonatate[tiab] OR tessalon[tiab] OR benzononatine[tiab]) AND (capsaicin[tiab] OR citric acid[tiab] OR cough sensitivity[tiab] OR guaifenesin[tiab] OR dextromethorphan[tiab] OR induced cough[tiab] OR antitussive[tiab] OR tussive[tiab]) AND ((patients[tiab] OR subjects[tiab] OR healthy[tiab] OR volunteers[tiab] OR participants[tiab] OR men[tiab] OR women[tiab] OR children[tiab] OR adults[tiab] OR placebo[tiab] OR crossover[tiab] OR cross-over[tiab]) OR humans[mh] OR clinical trial[pt]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "29704989",
+        "35790679",
+        "36377394",
+        "23258970",
+        "40511470",
+        "19121573",
+        "33605444",
+        "31048669",
+        "31129533",
+        "35923051",
+        "37834931",
+        "41031721",
+        "34179887",
+        "40681786",
+        "9865240",
+        "19892505",
+        "33748931",
+        "13928673",
+        "25981022",
+        "9616460"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "u48new-benacid": {
+      "query": "(benzonatate[tw] OR tessalon[tw] OR benzononatine[tw] OR benzonaTATE[nm]) AND (citric acid[tw] OR tartaric acid[tw] OR ammonia[tw] OR sensitivity[tw] OR capsicum[tw] OR stimulation[tw] OR cough threshold[tw] OR sulfur dioxide[tw] OR sulphur dioxide[tw] OR histamine[tw] OR induced[tw])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "26386152",
+        "30033829",
+        "35790679",
+        "29704989",
+        "19121573",
+        "7223452",
+        "9865240",
+        "21304443",
+        "31048669",
+        "3395395",
+        "7308898",
+        "7784102",
+        "19892505",
+        "2344812",
+        "7274838",
+        "26928103",
+        "21673569"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "u48new-benall": {
+      "query": "(benzonatate[tiab] OR tessalon[tiab] OR benzononatine[tiab] OR benzononatin[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "37043508",
+        "36377394",
+        "26386152",
+        "29704989",
+        "35790679",
+        "23307543",
+        "9865240",
+        "31048669",
+        "30033829",
+        "28334901",
+        "7223452",
+        "33041720",
+        "32964590",
+        "23258970",
+        "20490746",
+        "40511470",
+        "33605444",
+        "1562332",
+        "42426991",
+        "35806956",
+        "19121573",
+        "43100119",
+        "13672794",
+        "34179887",
+        "40681786",
+        "41031721",
+        "13556996",
+        "35923051",
+        "38378674",
+        "26928103",
+        "19892505",
+        "25981022",
+        "9616460",
+        "37834931",
+        "15445814",
+        "29516953",
+        "13311426",
+        "13494277",
+        "6063066",
+        "31129533",
+        "27076751",
+        "2344812",
+        "5625840",
+        "3395395",
+        "13808447",
+        "5356234",
+        "7146645",
+        "33748931",
+        "5836945",
+        "13570124",
+        "13892067",
+        "13311425",
+        "13428201",
+        "13629069",
+        "5356240",
+        "7274838",
+        "3788039",
+        "9128450",
+        "7308898",
+        "38394445",
+        "36721815",
+        "18440768",
+        "21673569",
+        "13928673"
+      ],
+      "total": 64,
+      "warnings": []
+    },
+    "u48new-benmesh": {
+      "query": "(benzonatate[nm] OR tessalon[tiab] OR benzonatate[tiab]) AND (humans[mh] OR clinical trial[pt]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "36377394",
+        "35790679",
+        "23307543",
+        "31048669",
+        "9865240",
+        "32964590",
+        "28334901",
+        "20490746",
+        "29704989",
+        "40511470",
+        "1562332",
+        "9128450",
+        "19892505",
+        "41031721",
+        "19121573",
+        "26928103",
+        "9616460",
+        "25981022",
+        "31129533",
+        "29516953",
+        "13808447",
+        "38378674",
+        "3788039",
+        "2344812",
+        "38394445",
+        "5836945",
+        "13629069",
+        "13928673",
+        "30623587",
+        "15445814",
+        "18440768",
+        "21673569",
+        "13428201"
+      ],
+      "total": 33,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "19121573": {
+      "pmid": "19121573",
+      "title": "Inhibition of cough-reflex sensitivity by benzonatate and guaifenesin in acute viral cough.",
+      "year": "2009",
+      "doi": "10.1016/j.rmed.2008.12.008",
+      "abstract_sha256": "bb08e1785bbe45aa21263916cf9ee0e8fa0c18b9e9c0b89056ac6a4a695c3a36"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "benzonatate",
+        "guaifenesin"
+      ],
+      "searches": [
+        "u48-ben",
+        "u48new-benacid",
+        "u48new-benall",
+        "u48new-benmesh"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "benzonatate": "benzonatate 200 mg 單用",
+              "guaifenesin": "guaifenesin 600 mg 單用"
+            },
+            "combination": "B 加 G，摘要未重列合用時每一成分的實際劑量",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "19121573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "combination versus each single agent on capsaicin-induced cough sensitivity (log C5)",
+          "direction": "reported",
+          "observation": "benzonatate 200 mg 與 guaifenesin 600 mg 合用的誘發咳嗽抑制較兩單方強，對 benzonatate 單方 P＜0.001，對 guaifenesin 單方 P=0.008。機制未明。",
+          "pathways": [],
+          "measurements": {
+            "participants": 30.0,
+            "conditions": 4.0,
+            "conditions_per_subject": 3.0,
+            "study_window_days": 7.0,
+            "challenge_after_h": 1.0,
+            "cough_threshold": 5.0,
+            "benzonatate_mg": 200.0,
+            "guaifenesin_mg": 600.0,
+            "vs_benzonatate_p_upper_exclusive": 0.001,
+            "vs_guaifenesin_p": 0.008
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "benzonatate",
+        "capsaicin"
+      ],
+      "searches": [
+        "u48-ben",
+        "u48new-benacid",
+        "u48new-benall",
+        "u48new-benmesh"
+      ],
+      "findings": [
+        {
+          "pmid": "19121573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "benzonatate versus placebo on inhaled capsaicin cough challenge (log C5)",
+          "direction": "reported",
+          "observation": "benzonatate 200 mg 單用與安慰劑比較，對吸入 capsaicin 的咳嗽反射敏感度（log C5）抑制未達顯著，原文 P=NS，未提供精確 P 值。",
+          "pathways": [],
+          "measurements": {
+            "participants": 30.0,
+            "conditions": 4.0,
+            "conditions_per_subject": 3.0,
+            "study_window_days": 7.0,
+            "challenge_after_h": 1.0,
+            "cough_threshold": 5.0,
+            "benzonatate_mg": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "guaifenesin",
+        "capsaicin"
+      ],
+      "searches": [
+        "u48-ben",
+        "u48new-benacid",
+        "u48new-benall",
+        "u48new-benmesh"
+      ],
+      "findings": [
+        {
+          "pmid": "19121573",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "guaifenesin versus placebo on inhaled capsaicin cough challenge (log C5)",
+          "direction": "reported",
+          "observation": "guaifenesin 600 mg 單用與安慰劑比較，對吸入 capsaicin 的咳嗽反射敏感度（log C5）有較強的抑制，P=0.01。",
+          "pathways": [],
+          "measurements": {
+            "participants": 30.0,
+            "conditions": 4.0,
+            "conditions_per_subject": 3.0,
+            "study_window_days": 7.0,
+            "challenge_after_h": 1.0,
+            "cough_threshold": 5.0,
+            "guaifenesin_mg": 600.0,
+            "vs_placebo_p": 0.01
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "benzonatate",
+        "guaifenesin"
+      ],
+      "pmid": "19121573",
+      "endpoint": "combination versus each single agent on capsaicin-induced cough sensitivity (log C5)",
+      "locator": "abstract",
+      "source_sha256": "bb08e1785bbe45aa21263916cf9ee0e8fa0c18b9e9c0b89056ac6a4a695c3a36",
+      "index_drug": "guaifenesin",
+      "measured_entity": "physiologic_response",
+      "population": "急性上呼吸道感染的 30 名不吸菸成人。雙盲隨機，七日內分三天，每人接受四種條件中的三種。口服後一小時測吸入 capsaicin 誘發至少五次咳嗽的濃度 C5。",
+      "limits": "每人未完成全部四種條件。摘要未列各比較實際分母、絕對 log C5 或信賴區間。capsaicin 是誘發試驗刺激物，不外推到自發性咳嗽、長期療效或台灣特定製劑。不能由兩項單方比較推定藥理協同或自行指定配方。"
+    },
+    {
+      "pair": [
+        "benzonatate",
+        "capsaicin"
+      ],
+      "pmid": "19121573",
+      "endpoint": "benzonatate versus placebo on inhaled capsaicin cough challenge (log C5)",
+      "locator": "abstract",
+      "source_sha256": "bb08e1785bbe45aa21263916cf9ee0e8fa0c18b9e9c0b89056ac6a4a695c3a36",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "急性上呼吸道感染的 30 名不吸菸成人。雙盲隨機，七日內分三天，每人接受四種條件中的三種。口服後一小時測吸入 capsaicin 誘發至少五次咳嗽的濃度 C5。",
+      "limits": "每人未完成全部四種條件。摘要未列各比較實際分母、絕對 log C5 或信賴區間。capsaicin 是誘發試驗刺激物，不外推到自發性咳嗽、長期療效或台灣特定製劑。不能據此推定併藥安全性。"
+    },
+    {
+      "pair": [
+        "guaifenesin",
+        "capsaicin"
+      ],
+      "pmid": "19121573",
+      "endpoint": "guaifenesin versus placebo on inhaled capsaicin cough challenge (log C5)",
+      "locator": "abstract",
+      "source_sha256": "bb08e1785bbe45aa21263916cf9ee0e8fa0c18b9e9c0b89056ac6a4a695c3a36",
+      "index_drug": "capsaicin",
+      "measured_entity": "physiologic_response",
+      "population": "急性上呼吸道感染的 30 名不吸菸成人。雙盲隨機，七日內分三天，每人接受四種條件中的三種。口服後一小時測吸入 capsaicin 誘發至少五次咳嗽的濃度 C5。",
+      "limits": "每人未完成全部四種條件。摘要未列各比較實際分母、絕對 log C5 或信賴區間。capsaicin 是誘發試驗刺激物，不外推到自發性咳嗽、長期療效或台灣特定製劑。不能據此推定併藥安全性。"
+    }
+  ]
+}
