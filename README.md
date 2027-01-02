@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check linked publication notices](docs/atc3.md#u22). PubMed links a reader letter to the permethrin trial. A separate article on lice management has an expression of concern. The trial outcome remains disputed.
+
 [Follow the evidence from 11 incomplete slots](docs/atc3.md#u21b). Query `ritonavir` with `cetirizine` for a measured 42% increase in cetirizine exposure. Neither levocetirizine nor low-dose boosting was tested in this comparison.
 
 [Check archived requests before fetching papers](docs/atc3.md#u20). The intake command groups 18 receipts under 17 PMIDs. Five papers still lack abstracts. Access notices stay outside the evidence graph.

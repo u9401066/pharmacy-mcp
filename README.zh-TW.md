@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對期刊公告](docs/atc3.md#u22)。Permethrin 試驗有讀者來函，另篇頭蝨管理文章收到期刊關切聲明。兩者分開處理，原試驗的成功判準仍待查。
+
 [從差一位的 11 席追查引文](docs/atc3.md#u21b)。查 `ritonavir` 配 `cetirizine` 可看後者暴露量增加 42% 的研究。此比較不適用於 levocetirizine 或低劑量增強療法。
 
 [取全文前先查收件](docs/atc3.md#u20)。依 PMID 整併 18 份回應為 17 組，五篇缺摘要改查館藏。存取提示不計入研究。

@@ -567,13 +567,25 @@ def replay(cache, path):
     return report
 
 
+def linked_holds():
+    # An erratum may be immaterial. Require review before importing its original
+    # or treating the notice itself as evidence. Comments alone are not errata.
+    path = T["ROOT"] / "u22-links.json"
+    if sha(path) != "58720ed0b6dbee299a918f9142c9a01f51356ca92d815fa7c4bbf8b7f7fc0014":
+        raise ValueError("Changed publication notice ledger")
+    return frozenset(read(path)["held"])
+
+
 def check_selection(report, row):
     """A read priority never substitutes for review. Reject quarantined evidence."""
     for key in row["searches"]:
         if key not in report["current_sha256"]:
             raise ValueError("Search outside preflight")
+    held = linked_holds()
     for finding in row["findings"]:
         pid = finding["pmid"]
+        if pid in held:
+            raise ValueError(f"Unresolved publication notice {pid}")
         item = report["records"].get(pid)
         review = report.get("title_review")
         if review and pid == review["publication"]:

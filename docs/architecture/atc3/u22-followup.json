@@ -1,0 +1,183 @@
+{
+  "scope": "missing_source_followup",
+  "clinical_transfer": false,
+  "credit": false,
+  "observed": "2027-01-02",
+  "inputs": {
+    "u22-index.json": "e8b7e1a5ce88482880c71270744d683dc7fc7c78d6d33b1c3c77ddf93a99590a",
+    "u22-links.json": "58720ed0b6dbee299a918f9142c9a01f51356ca92d815fa7c4bbf8b7f7fc0014"
+  },
+  "records": {
+    "11731678": {
+      "reason": "來函與 11230611 的連結雙向相符，內容未得，不能推定支持或反對。",
+      "next_step": "查 Pediatrics 第 108 卷 1393 頁及無 PMID 的 ACP J Club 評述，對照僅餘卵與再治療判準。",
+      "captures": [
+        {
+          "file": "u22-full-11731678.json",
+          "sha256": "2ce4e2187f74b20f680ac94a2d42d9d8638b90eb43bf9edfb143c8c070b42a37",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "4617921": {
+      "reason": "肝硬化試驗索引列 stanozolol、DNA 和 RNA。",
+      "next_step": "查其他實際給藥、對照及測量時間。",
+      "captures": [
+        {
+          "file": "u22-full-4617921.json",
+          "sha256": "6ad78aa1a4f03238593b93d72c9d58134e130cadb192f6a69e45761b7ceaa60c",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "757420": {
+      "reason": "標題 Dantrium，索引 dantrolene。",
+      "next_step": "追研究藥鹽型、併用與痙攣終點。",
+      "captures": [
+        {
+          "file": "u22-full-757420.json",
+          "sha256": "1755d77aff1a9be71912658ea0e78a908c296cd263b121f42bc9b82625913220",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "13919455": {
+      "reason": "第二篇 narcotine 藥理研究索引 noscapine。",
+      "next_step": "核第一篇與第二篇的研究對象、共同用藥和重疊。",
+      "captures": [
+        {
+          "file": "u22-full-13919455.json",
+          "sha256": "dd8a1f4953e8d193405110a253da7be22f704bc9be93866b289b40596ff274ee",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "13919454": {
+      "reason": "第一篇 narcotine 藥理研究索引 noscapine。",
+      "next_step": "核物種、實際給藥與 13919455 的重疊。",
+      "captures": [
+        {
+          "file": "u22-full-13919454.json",
+          "sha256": "5882c329c7253c9d8baa2569e732873fbd1821445a4ddeaf412f860993f32193",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "5631087": {
+      "reason": "動物索引含 noscapine、neostigmine 和 pilocarpine。",
+      "next_step": "核物種與探針，不轉用為人體研究。",
+      "captures": [
+        {
+          "file": "u22-full-5631087.json",
+          "sha256": "03d99fcd9700862e88021db395e54b8828408e83d5c5a48a7a2537f9f54585ba",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "14163490": {
+      "reason": "Stanozolol 骨病研究索引有鈣同位素。",
+      "next_step": "核示蹤用途，不把標記當成治療夥伴。",
+      "captures": [
+        {
+          "file": "u22-full-14163490.json",
+          "sha256": "9745ac3e9f30223e61e1038a717747125fa7f009a5adbe9ed5d5e6b6accf17cd",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "4284792": {
+      "reason": "兒童 stanozolol 研究含血紅素與白蛋白索引。",
+      "next_step": "核營養介入與量測值，不能推論輸注白蛋白。",
+      "captures": [
+        {
+          "file": "u22-full-4284792.json",
+          "sha256": "da63a95df22ae8fe7e128bc32b438c2b6d2c11ae19dfa4de4bf73795db0a9092",
+          "state": "notice",
+          "pmc": null
+        }
+      ]
+    },
+    "5878561": {
+      "reason": "骨病治療僅查得 stanozolol 成分索引。",
+      "next_step": "查製劑及與 14163490 的受試者重疊。",
+      "captures": [
+        {
+          "file": "u22-full-5878561.json",
+          "sha256": "7f7e4f616cf90daa553db7b71dd9f6d22ec00878fd7d3889af651e28f58b9690",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "11446915": {
+      "reason": "permethrin 抗藥性個案來函。",
+      "next_step": "核是否只測蟲體敏感性及是否有共同給藥。",
+      "captures": [
+        {
+          "file": "u22-full-11446915.json",
+          "sha256": "2df0655221eb1570c06ad3b42cd84d64c179276254733e1e93ea14ec02b78689",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    },
+    "12038667": {
+      "reason": "鐵複合物缺鐵性貧血個案有兩封評論 12164437 和 12240876。",
+      "next_step": "查其他藥物及持續缺鐵原因，不推論單一機制。",
+      "captures": [
+        {
+          "file": "u22-full-12038667.json",
+          "sha256": "fc99e74473d74f7bc1b76053d41c17d8b50ea9941e7595992af959e658825645",
+          "state": "unavailable",
+          "pmc": null
+        }
+      ]
+    }
+  },
+  "unrequested": [
+    "12207639",
+    "12771080",
+    "12851991",
+    "14200047",
+    "16279634",
+    "19436525",
+    "19588676",
+    "19675856",
+    "19753682",
+    "24244157",
+    "2780640",
+    "29283030",
+    "3139156",
+    "33214367",
+    "34544108",
+    "350556",
+    "35620592",
+    "3671923",
+    "38091577",
+    "38546661",
+    "40534511",
+    "41307133",
+    "4581042",
+    "466599",
+    "4719902",
+    "4748756",
+    "506267",
+    "580051",
+    "5922625",
+    "6455736",
+    "7428668",
+    "7567295",
+    "7957548",
+    "8537796",
+    "9008683",
+    "9637906",
+    "9802639"
+  ]
+}

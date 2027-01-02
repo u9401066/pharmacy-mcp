@@ -5309,3 +5309,26 @@ d=docs/architecture/atc3
 .venv/bin/python scripts/atc3_neighbors.py "$d/sweep-114-u19b.json" "$d/progress-114-u19b.json" .cache/atc3 u21 11230611 20668444 34347881 8932545 10584978 3333017 17691589 12589354 12723462 28355112 950089 --receipts "$d/u21-receipts.json"
 .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u21b
 ```
+
+## u22
+
+[553 篇索引](architecture/atc3/u22-index.json)有 45 篇帶關聯。PubMed Search MCP 讀回 96 筆相異紀錄，用 NLM 原始關係名稱、方向、版本和對方 PMID [雙向核對](architecture/atc3/u22-links.json)。原 45 篇共列 61 項，含 39 個 CommentIn、3 個 CommentOn、16 個 ErratumIn、2 個 UpdateOf 和 1 個 ExpressionOfConcernIn。其中 51 項找到反向紀錄，10 項只有卷頁等書目資料。未遞迴擴展其他關聯。
+
+| 來源 | 判讀及下一步 |
+|---|---|
+| [11230611](https://pubmed.ncbi.nlm.nih.gov/11230611/) 與 [11731678](https://pubmed.ncbi.nlm.nih.gov/11731678/) | 原試驗與來函雙向相符，另有一筆 ACP J Club 連結未列 PMID。未取得信件內文。核對原文如何處理只有蟲卵和再次治療的個案，維持判準差異。 |
+| [27529073](https://pubmed.ncbi.nlm.nih.gov/27529073/) 與 [42231610](https://pubmed.ncbi.nlm.nih.gov/42231610/) | 關切聲明指向另一篇人蝨管理文章。原文與聲明均暫停，不推定撤稿，不能轉給 11230611。 |
+| [37801707](https://pubmed.ncbi.nlm.nih.gov/37801707/) 與 [38300612](https://pubmed.ncbi.nlm.nih.gov/38300612/) | 淋巴瘤次級分析連到評論。保留替代終點及母試驗重疊限制。 |
+| [20233197](https://pubmed.ncbi.nlm.nih.gov/20233197/) | Ritonavir 與 quinine 藥動研究列勘誤，缺勘誤 PMID。須依卷頁核查受影響的數值。 |
+
+執行 `ddi_update.py pack --preflight` 時，`check_selection` 會讀取凍結的公告清單。索引中 19 篇及延伸核對的 10 篇含勘誤、版本更新或關切等非評論連結，均停止採用，待確認內容和版本。單有評論不會自動撤銷研究，也不解除既有衝突。此檢查只涵蓋已鎖定的清單，新批次需建立新紀錄並審查差異。
+
+[缺摘要追查](architecture/atc3/u22-followup.json)選查 48 篇中的 11 篇，四筆僅存取提示、七筆無內容，另 37 篇列明尚未請求。索引詞或來函不能證明合用、交互作用或安全性。圖譜維持 319/459。
+
+```sh
+d=docs/architecture/atc3
+c=.cache/atc3
+.venv/bin/python scripts/atc3_index_links.py "$d/u21-preflight.json" "$d/u22-index.json" "$c/u22raw.json" "$c/u22links.json"
+```
+
+重播需要原始本機收件。新批次在鎖定 PubMed Search MCP 0.12.0 的獨立環境使用 `--fetch` 和新檔名。若回傳 ID 缺漏、重複、版本改變或關係型別與紀錄數量不同，停止產出。
