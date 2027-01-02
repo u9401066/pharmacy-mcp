@@ -5542,3 +5542,18 @@ $p scripts/atc3_intervention_scan.py "$d/triage-114-u33b.json" "$d/u34-selection
 - [NCT02308124](https://clinicaltrials.gov/study/NCT02308124)隨機分派 87 人，三個月血壓結果 65 人。[NCT02173288](https://clinicaltrials.gov/study/NCT02173288)組別說明各 15 人，實收 50 人。兩試驗均待確認 midodrine 鹽型。
 - [NCT00322465](https://clinicaltrials.gov/study/NCT00322465)的 azithromycin 組登錄治癒率 39%，上下限 49.3、72.0。[21288838](https://pubmed.ncbi.nlm.nih.gov/21288838/)摘要合併有無 tinidazole 的組別，不能據此修改單組數值。
 - 29980535 研究 mirabegron，24745306 按年齡分組，32271144 比較兩種合用製劑，40946347 同時有兩個背景藥。均不能由登錄清單拆成可計分的藥對。320/459 不變。
+
+## u35b
+
+[新收兩篇](../src/pharmacy_mcp/data/ddi_batches/20270102-u35b.json)原始研究，使用同一查詢比較學名和待核鹽型。
+
+```json
+{"intent":"interaction","query":"midodrine","context":{"partner":"pyridostigmine"}}
+```
+
+- [28794253](https://pubmed.ncbi.nlm.nih.gov/28794253/) 開放隨機試驗有兩個單用組與合用組。87 人隨機分派，[三個月收縮壓和舒張壓](architecture/atc3/u34-review.json)僅有 23、21、21 人。各組較基線改善與症狀排名不能證明合用更好或等效。
+- 改查 `tolvaptan` 可見 [27614145](https://pubmed.ncbi.nlm.nih.gov/27614145/)。四組登錄說明各列 15 人，實收及摘要為 50 人。常規治療背景下，合用於一個月與加 midodrine 比，三個月則與常規治療比。保留時點及對照差異。
+- 查 `midodrine hcl` 搭配上述任一藥或 `octreotide`（[9467537](https://pubmed.ncbi.nlm.nih.gov/9467537/)），僅回傳 `formulation_lead` 待核線索。三篇尚未確認 HCl，C01C-1 不計分。另查 `cisatracurium besylate` 搭配 `rocuronium` 會見到 u33b 來源差異。搭配 `lidocaine` 仍只見已核對的加用試驗 40415064，不能由 33773580 補定鹽型。
+- 重播 `PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --through 20270102-u35b --previous docs/architecture/atc3/u31-manifest.json`，舊 32 篇不變，僅四篇新製劑線索。以 u33b 重播不出現這四項。
+
+[圖譜差異](architecture/audits/ddi-20270102-u35b.json)由 1,462 對、1,407 篇至 1,464 對、1,409 篇。[出版狀態](architecture/atc3/u35b-status.json)逐篇有收件。[閱讀差異](architecture/atc3/reading-changes-u35b.json)保留 1,670 個原有方向。累積 3,891 次搜尋、68,539 筆、41,720 個 PMID，228 項版本衝突。[待追](architecture/audits/ddi-20270102-actions-u35b.json)仍有 99 對訊號及 9 項終點。[覆蓋率](architecture/atc3/progress-114-u35b.json)與 u33b 同為 320/459，缺一、二、三位夥伴各為 12、11、116 席。沒有找到對應鹽型不能判定安全。

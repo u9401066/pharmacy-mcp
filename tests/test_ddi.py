@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u33b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u35b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1462 and result["counts"] == {"endpoint": 9, "signal": 99}
+    assert result["pairs"] == 1464 and result["counts"] == {"endpoint": 9, "signal": 99}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -7575,3 +7575,40 @@ async def test_u33_registry_disagreements_reach_agent_without_salt_transfer():
         assert not {"33773580", "29517695"}.intersection(
             lookup("cisatracurium besylate", partner=partner)["research"]
         )
+
+
+@pytest.mark.asyncio
+async def test_u35_midodrine_results_do_not_establish_hydrochloride_exposure():
+    h = PharmacyHarness()
+    for partner, pid, n, warning in [
+        ("pyridostigmine", "28794253", 87, "65 人"),
+        ("tolvaptan", "27614145", 50, "各 15 人"),
+    ]:
+        result = await h.query(
+            "midodrine", intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert any(warning in w for w in result.warnings)
+        (claim,) = page["claims"]
+        (study,) = claim["studies"]
+        assert study["pmid"] == pid and study["measurements"]["randomized_n"] == n
+        assert not study["study_condition"]["clinical_transfer"]
+        assert page["claims"] == lookup(partner, partner="midodrine")["claims"]
+    for salt, partner, pid, disputed in [
+        ("midodrine hcl", "octreotide", "9467537", False),
+        ("midodrine hcl", "tolvaptan", "27614145", False),
+        ("midodrine hcl", "pyridostigmine", "28794253", False),
+        ("cisatracurium besylate", "rocuronium", "29517695", True),
+    ]:
+        for a, b in [(salt, partner), (partner, salt)]:
+            result = await h.query(a, intent="interaction", context={"partner": b})
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert not page["claims"] and not page["research"]
+            lead = page["formulation_lead"]
+            assert lead["status"] == "salt_unverified" and lead["pmid"] == pid
+            assert not lead["clinical_transfer"] and lead["source_disputed"] == disputed
+    existing = lookup("cisatracurium besylate", partner="lidocaine")
+    assert set(existing["research"]) == {"40415064"}
+    assert (
+        existing["resolution"] == "add_on_only" and "formulation_lead" not in existing
+    )

@@ -45,12 +45,11 @@ def delta(targets, prior):
 
 
 def plan(through, *, previous=None, pmids=None):
-    from pharmacy_mcp.domain.models.ddi import FORMULATION_LEADS
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
     graph = load_graph(through)
     targets = {}
-    for term, partner in sorted(FORMULATION_LEADS):
+    for term, partner in sorted(graph.formulation_leads):
         lead = graph.formulation_lead(term, partner)
         if not lead:
             raise ValueError("Missing reviewed lead in this snapshot")

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate two midodrine trials from the hydrochloride lookup](docs/atc3.md#u35b). Evidence 2027.1.2.20 adds two drug pairs. Four formulation leads are versioned to keep earlier search manifests reproducible.
+
 - [Start a trial search with an intervention name](docs/atc3.md#u34). Replay 32 queries, deduplicate 806 trial reference links to 715 PMIDs, and retain the seven reviewed records separately from search results.
 
 - [Trace five posted outcomes and preserve conflicting sources](docs/atc3.md#u33b). Evidence 2027.1.2.19 adds seven findings across six pairs. The interaction query warns on differing trial IDs, units, groups and estimates. Coverage remains 320/459.

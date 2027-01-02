@@ -72,6 +72,16 @@ FORMULATION_LEADS = {
 }
 
 
+FORMULATION_LEAD_UPDATES = {
+    "20270102-u35b": {
+        ("midodrine hcl", "octreotide"): ("midodrine", "9467537"),
+        ("midodrine hcl", "tolvaptan"): ("midodrine", "27614145"),
+        ("midodrine hcl", "pyridostigmine"): ("midodrine", "28794253"),
+        ("cisatracurium besylate", "rocuronium"): ("cisatracurium", "29517695"),
+    },
+}
+
+
 class DDIFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
     system: Literal["drug", "pathway", "pmid", "doi", "signal", "compare"] = "drug"
@@ -681,8 +691,13 @@ class DDIGraph:
         trial_reviews: dict[tuple[str, ...], list[Record]] | None = None,
         trial_sha256: str | None = None,
         include_ubidecarenone_stop: bool = False,
+        through: str | None = None,
     ):
         self.snapshot = snapshot
+        self.formulation_leads = FORMULATION_LEADS.copy()
+        for start, leads in sorted(FORMULATION_LEAD_UPDATES.items()):
+            if through is None or through >= start:
+                self.formulation_leads.update(leads)
         self.include_ubidecarenone_stop = include_ubidecarenone_stop
         self.statin_table = statin_table
         self.trial_reviews = trial_reviews or {}
@@ -1067,7 +1082,7 @@ class DDIGraph:
 
     def formulation_lead(self, term: str, other: str) -> Record | None:
         """Point to a reviewed search lead without resolving a formulation or importing a claim."""
-        selected = FORMULATION_LEADS.get((term, other))
+        selected = self.formulation_leads.get((term, other))
         if not selected:
             return None
         drug, pmid = selected

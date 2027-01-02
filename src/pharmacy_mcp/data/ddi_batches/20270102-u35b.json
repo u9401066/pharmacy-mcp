@@ -1,0 +1,145 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u35b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u34-result": {
+      "query": "29980535[pmid] OR 17666604[pmid] OR 40946347[pmid] OR 39045811[pmid] OR 23718705[pmid] OR 21288838[pmid] OR 28794253[pmid] OR 24745306[pmid] OR 32271144[pmid] OR 21575194[pmid] OR 20831796[pmid] OR 30530985[pmid] OR 26740893[pmid] OR 38516100[pmid] OR 35065599[pmid] OR 23537892[pmid] OR 34174187[pmid] OR 27614145[pmid] OR 21762873[pmid] OR 30138685[pmid] OR 29985978[pmid] OR 42644244[pmid]",
+      "observed": "2027-01-02",
+      "limit": 22,
+      "pmids": [
+        "34174187",
+        "30530985",
+        "40946347",
+        "29985978",
+        "21288838",
+        "29980535",
+        "27614145",
+        "30138685",
+        "17666604",
+        "23537892",
+        "26740893",
+        "35065599",
+        "24745306",
+        "32271144",
+        "21762873",
+        "21575194",
+        "23718705",
+        "38516100",
+        "39045811",
+        "42644244",
+        "28794253",
+        "20831796"
+      ],
+      "total": 22,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "28794253": {
+      "pmid": "28794253",
+      "title": "Efficacy of single or combined midodrine and pyridostigmine in orthostatic hypotension.",
+      "year": "2017",
+      "doi": "10.1212/WNL.0000000000004340",
+      "abstract_sha256": "92ecebbfb93d027e1728596ec011a9c0001f2d3c954799ec29dd8cf3804b0b31"
+    },
+    "27614145": {
+      "pmid": "27614145",
+      "title": "Midodrine and tolvaptan in patients with cirrhosis and refractory or recurrent ascites: a randomised pilot study.",
+      "year": "2017",
+      "doi": "10.1111/liv.13250",
+      "abstract_sha256": "2af45b20014390d1833abcd8cfbfc595fb51d71c629cab972fea909525c7198b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "pyridostigmine",
+        "midodrine"
+      ],
+      "searches": [
+        "u34-result"
+      ],
+      "findings": [
+        {
+          "pmid": "28794253",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "three month change in orthostatic blood pressure drop on single or joint treatment",
+          "direction": "reported",
+          "observation": "三個月時各組姿勢性收縮壓及舒張壓下降幅度均較治療前改善。摘要列症狀嚴重程度由低至高為 midodrine 單用、合用、pyridostigmine 單用。全體輕至中度不良事件 11.5%。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 87.0,
+            "groups": 3.0,
+            "followup_months": 3.0,
+            "mild_to_moderate_ae_pct": 11.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tolvaptan",
+        "midodrine"
+      ],
+      "searches": [
+        "u34-result"
+      ],
+      "findings": [
+        {
+          "pmid": "27614145",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "ascites control at one and three months with background medical therapy",
+          "direction": "reported",
+          "observation": "摘要報告一個月時合用控制腹水優於加 midodrine。三個月時加 midodrine 或兩藥均優於僅常規治療（P<0.05），未報告加 tolvaptan 單藥優於常規治療。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 50.0,
+            "midodrine_n": 13.0,
+            "tolvaptan_n": 12.0,
+            "both_n": 13.0,
+            "standard_n": 12.0,
+            "early_month": 1.0,
+            "late_month": 3.0,
+            "late_vs_standard_p_below": 0.05
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "pyridostigmine",
+        "midodrine"
+      ],
+      "pmid": "28794253",
+      "endpoint": "three month change in orthostatic blood pressure drop on single or joint treatment",
+      "locator": "abstract",
+      "source_sha256": "92ecebbfb93d027e1728596ec011a9c0001f2d3c954799ec29dd8cf3804b0b31",
+      "index_drug": "midodrine",
+      "measured_entity": "physiologic_response",
+      "population": "神經性姿勢性低血壓伴症狀，87 人隨機分派至 midodrine 單用、pyridostigmine 單用或合用。開放標籤，追蹤一個月和三個月。",
+      "limits": "摘要標示第四級證據。NCT02308124 三個月主要終點 65 人，22 人缺訪。組內改善不等於合用較好或三組等效。不以症狀排名推估血壓效應，未確認 midodrine 鹽型。"
+    },
+    {
+      "pair": [
+        "tolvaptan",
+        "midodrine"
+      ],
+      "pmid": "27614145",
+      "endpoint": "ascites control at one and three months with background medical therapy",
+      "locator": "abstract",
+      "source_sha256": "2af45b20014390d1833abcd8cfbfc595fb51d71c629cab972fea909525c7198b",
+      "index_drug": "midodrine",
+      "measured_entity": "physiologic_response",
+      "population": "50 名肝硬化合併難治性或復發性腹水患者的隨機先導試驗。常規治療上分別加 midodrine 13 人、tolvaptan 12 人、兩藥 13 人，僅常規治療 12 人。",
+      "limits": "不同時點與對照不能互換。摘要無組間效果量，不推論協同或長期獲益。NCT02173288 組別文字各 15 人，登錄實收及摘要共 50 人。未確認 midodrine 鹽型。"
+    }
+  ]
+}

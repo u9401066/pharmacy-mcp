@@ -182,6 +182,7 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         else None,
         trial_reviews=trials,
         trial_sha256=trial_sha256,
+        through=through,
         include_ubidecarenone_stop=through is None or through >= "20270101-t07b",
     )
 
@@ -194,6 +195,8 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "28794253": "NCT02308124 隨機分派 87 人，三個月血壓終點 65 人。組內改善不能證明合用較佳或等效。未核 midodrine 鹽型。",
+    "27614145": "NCT02173288 四組說明各 15 人，實收共 50 人。一個月與三個月的比較對象不同。未核 midodrine 鹽型。",
     "26144908": "DATA-Switch 換藥研究。摘要 20 mg 與 PMC4620731 方法及 NCT00926380 的 20 μg 不一致，禁止據此決定劑量。",
     "26964731": "DATA 骨微結構屬同一試驗的不同終點，不代表獨立重複驗證或骨折風險。",
     "23295789": "IELSG-19 的早期兩臂比較，與後續三臂及次分析重疊，不重複計算參與者。",

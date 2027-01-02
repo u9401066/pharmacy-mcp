@@ -168,3 +168,17 @@ def test_u32_gap_pages_reconcile_all_references_and_trial_versions():
         assert [r["pmid"] for r in M["read"](original)["items"]] == [
             r["pmid"] for r in M["read"](c / "hits/u32-epo-r.json")["items"]
         ]
+
+
+def test_u35_formulation_leads_are_available_only_from_reviewed_snapshot():
+    prior = D / "u31-manifest.json"
+    assert M["plan"]("20270102-u33b", previous=prior)["url"] is None
+    latest = M["plan"]("20270102-u35b", previous=prior)
+    assert set(latest["targets"]) == {
+        "9467537",
+        "27614145",
+        "28794253",
+        "29517695",
+    }
+    assert len(latest["delta"]["unchanged"]) == 32
+    assert latest["targets"]["28794253"][0]["requested"] == "midodrine hcl"

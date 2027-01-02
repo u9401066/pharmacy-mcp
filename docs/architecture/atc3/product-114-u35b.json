@@ -1,0 +1,44 @@
+{
+  "patch_sha256": "54df26d006d52b525fcc7a36610c2000d84f804d47d804f001629d0260cd5493",
+  "snapshot": "1224a5173105df6102d38f758348f51d120b498645495e8cd7e77e49946ab6ff",
+  "records": {
+    "C03X-1": {
+      "name": "TOLVAPTAN",
+      "code": "BC27342100",
+      "ingredient": "TOLVAPTAN 30 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第027342號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027342號",
+          "sha256": "03707862a178569aed9b6addcdf7bac63d6be119a014a6007832b80febbe0033",
+          "observed": "2026-12-31T14:56:42.527989+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027342%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "furosemide",
+              "rosuvastatin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "05836bb63e790e58151d0243252cdfa5463e5fe294c2779a724390accfc44baf",
+            "3": "95045fb66083ee0c87687b4778c90942d38fa257d9b5a74f5174752c9c024258",
+            "7": "0876f9c796a1456161ca311e72fc1bf2a5bb1ea0eb95ccb3aa557e7cbbe9f74e",
+            "11": "5c8ae9829c99b44576e3b2c52b8a65e7986d8980fdac7f665c8b7108783ebf87"
+          },
+          "hits": [
+            "digoxin",
+            "furosemide",
+            "rosuvastatin"
+          ]
+        }
+      ]
+    }
+  }
+}
