@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Screen 87 ingredient names for additional PubMed searches](docs/atc3.md#u61). Constrain retries to failed OR terms and preserve four missing responses. Capture 353 new MEDLINE records for review.
+
 - [Check OpenAIRE records against ten frozen trial sources](docs/atc3.md#u60). Record the 19 publisher and repository attempts separately, keeping one title discrepancy for manual review.
 
 - [Flag an unresolved 19 mg/day difference in Table III](docs/atc3.md#u59) in both query directions. Preserve the published means and their standard errors without changing the cholesterol endpoint.

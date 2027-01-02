@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[用舊藥名補查文獻](docs/atc3.md#u61)。候選詞只供檢索，不能自動認定藥品身分。同一拼法可能命中礦物或另一成分。
+
 [查試驗方法段的取得狀態](docs/atc3.md#u60)。三筆書目標記開放取用，這次仍未取到原方法段，不能據此認定台灣製劑。
 
 查 `neomycin` 與 `cholestyramine` 可見[原表差額](docs/atc3.md#u59)。合用期糞便類固醇均值與分量均值加總相差 19 mg/日，未確認 neomycin 鹽型。

@@ -5985,3 +5985,29 @@ uv run python scripts/atc3_table_totals.py docs/architecture/atc3/u59-table.json
 ```bash
 uv run python scripts/atc3_repository_access.py docs/architecture/atc3/u60-plan.json .cache/atc3/u60meta
 ```
+
+## u61
+
+2027 年 1 月 2 日用 [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) 補查[87 個名稱](architecture/atc3/u61-selection.json)，對應 88 席。包含差一位的 11 個名稱、差兩位的 8 個名稱和零夥伴的 68 個名稱。查詢文字含人工選定的鹽型拼法，不能作為身分映射。
+
+[發現清單](architecture/atc3/u61-terms.json)保留 78 個單一 CID、6 個多重 CID 與 3 個查無 CID 的結果。只從單一 CID 擷取 5 至 22 個英文字母的單詞，扣除 u56b 全部 4,084 個檢索式出現過的字，得到 957 個候選詞。未選取的 50 個名稱仍列在 not_selected。PubChem 收錄的化學別名、品牌、拼寫差異等不保證是同一臨床製劑。
+
+| 檢索批次 | 初選詞數 | 取得有效頁 | 有警告另查 | 缺收件 | 未見於前次檢索的 PMID |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [u61](architecture/atc3/u61-query.json) | 78 | 8 | 6 | 3 | [175](architecture/atc3/u61-index.json) |
+| [u62](architecture/atc3/u62-query.json) | 126 | 19 | 14 | 1 | [178](architecture/atc3/u62-index.json) |
+
+PubMed Search MCP 僅對明列查無結果的正向 OR 詞項重建查詢，保留其他條件。原警告與重查頁都要保存，缺收件不計零命中。[u62 的七個雙向書目關係](architecture/atc3/u62-links.json)為評論。不得把新索引筆數換算為藥品覆蓋率。
+
+- [35744428](https://pubmed.ncbi.nlm.nih.gov/35744428/) 的 Ye’elimite 是水泥礦物。[3396620](https://pubmed.ncbi.nlm.nih.gov/3396620/) 的 terodiline 也不能套給 bethanechol chloride。
+- [3906995](https://pubmed.ncbi.nlm.nih.gov/3906995/) 比較不同治療，不能由題名推定 chlorbutin 與其他三種藥同時給予。[18476419](https://pubmed.ncbi.nlm.nih.gov/18476419/) 有多重介入，未隔離 stanozolol 夥伴。
+- [131917](https://pubmed.ncbi.nlm.nih.gov/131917/) 的 tetrabenazine 加 pimozide 起初改善，83 週期間未維持，未取得分組原表。[4564565](https://pubmed.ncbi.nlm.nih.gov/4564565/) 僅有題名與索引，人體與動物須分開，glyphylline 未核實。
+- [1015115](https://pubmed.ncbi.nlm.nih.gov/1015115/) 的 42 人接受不同單方和合用療程，須核 cyclodol 鹽型、伴隨藥及次群分母。[9343478](https://pubmed.ncbi.nlm.nih.gov/9343478/) 療程按症狀調整，不可把整組改善歸給其中兩藥。
+
+本機重播使用凍結目錄。新批次另設目錄，將 `--observed` 設成實際取得日期，加入 `--fetch` 查缺。CID 回應混亂、來源變更、其他警告或移除後無剩餘詞項皆停止。下列第二條指令可將標籤換為 u62。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_pubchem_terms.py "$d/u61-selection.json" "$d/triage-114-u56b.json" "$d/sweep-114-u56b.json" .cache/atc3/u61 --observed 2027-01-02
+uv run python scripts/atc3_synonym_queries.py audit "$d/u61-terms.json" "$d/u61-intake.json" "$d/u61-receipts.json"
+```

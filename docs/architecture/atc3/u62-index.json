@@ -1,0 +1,3796 @@
+{
+  "scope": "indexed_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "e50f88e1fa0cfdcb59de2c36c8acb6f5ee3bb4054aa687ad0a5d2347b5705317",
+  "capture_sha256": "a622e1b7771a435dd8855ee05338f906cb01ea718dbb53017263eb93fb80f230",
+  "observed": "2027-01-02",
+  "total": 199,
+  "selected": 178,
+  "actions": {
+    "check_species": 20,
+    "read_kinetics": 9,
+    "read_other": 72,
+    "recheck_source": 6,
+    "seek_original": 71
+  },
+  "records": {
+    "1004372": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Choline",
+        "Salicylates"
+      ],
+      "qualifiers": {
+        "Salicylates": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "10051992": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "5caf04c8fb465f604089c90058164cc9373ad32bb09b6f27a51d813daee30a46",
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Betamethasone",
+        "betamethasone sodium phosphate"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "Betamethasone": [
+          "administration & dosage",
+          "adverse effects",
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1015115": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": "7c2ca49f4c7bacb793f5c1af88abd3ad0b7ee2d45a59544fc5714d9c8ba36ab0",
+      "substances": [
+        "Acetylcholine",
+        "Amantadine",
+        "Antiparkinson Agents",
+        "Cholinesterases",
+        "Levodopa",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Acetylcholine": [
+          "blood"
+        ],
+        "Amantadine": [
+          "administration & dosage"
+        ],
+        "Antiparkinson Agents": [
+          "administration & dosage"
+        ],
+        "Cholinesterases": [
+          "blood"
+        ],
+        "Levodopa": [
+          "administration & dosage"
+        ],
+        "Trihexyphenidyl": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "10590696": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "66d26e30fbf6d7f50507e7200c9a0823e9b14adb5947fe54488dea15bc34d1d8",
+      "substances": [
+        "Actihaemyl",
+        "Anti-Inflammatory Agents, Non-Steroidal",
+        "Choline",
+        "Drug Combinations",
+        "Gels",
+        "Ointments",
+        "Salicylates",
+        "choline salicylate"
+      ],
+      "qualifiers": {
+        "Actihaemyl": [
+          "therapeutic use"
+        ],
+        "Anti-Inflammatory Agents, Non-Steroidal": [
+          "therapeutic use"
+        ],
+        "Choline": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Salicylates": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1070807": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "2d538443ce8a2458a3bf7610a0e8e6d32dc5b6ae1ab1f789d30fa058ace8dfa9",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1076162": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "beff5980fc7323321c403afd249110d82fa8053f2e816100bc2b24f9fa1dda19",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1082580": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "3538470029737126e64fd8964c4d22e3e7d6fb30d315facf889d13b119b9b0a7",
+      "substances": [
+        "Anti-Inflammatory Agents, Non-Steroidal",
+        "Choline",
+        "Salicylates"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents, Non-Steroidal": [
+          "therapeutic use"
+        ],
+        "Choline": [
+          "therapeutic use"
+        ],
+        "Salicylates": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1088500": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "3c65d88f9ebedb532acb170970118fef9b52305d96247340b78df4c45906a04f",
+      "substances": [
+        "Betamethasone",
+        "Delayed-Action Preparations"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "10932895": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "6f2d32f54cbc210dcb422fcddeb02bf14d9544c61e22bb9d1b1e10a68df767c2",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1126278": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Propanolamines",
+        "Ritodrine"
+      ],
+      "qualifiers": {
+        "Propanolamines": [
+          "therapeutic use"
+        ],
+        "Ritodrine": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11438047": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Doxycycline",
+        "Fluorometholone",
+        "Glucocorticoids",
+        "Matrix Metalloproteinase Inhibitors",
+        "Methylprednisolone",
+        "Prednisolone",
+        "prednisolone acetate"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "therapeutic use"
+        ],
+        "Doxycycline": [
+          "therapeutic use"
+        ],
+        "Fluorometholone": [
+          "therapeutic use"
+        ],
+        "Methylprednisolone": [
+          "therapeutic use"
+        ],
+        "Prednisolone": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11485769": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cyclosporine",
+        "Fluorometholone"
+      ],
+      "qualifiers": {
+        "Cyclosporine": [
+          "therapeutic use"
+        ],
+        "Fluorometholone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "11835800": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Glucocorticoids",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Glucocorticoids": [
+          "administration & dosage",
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1206923": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "ced9a4f640f4d6f63e1cdd0a869ecee4226c8b1aea688dc1d7bb46306eb23702",
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Antibodies",
+        "Fluorometholone",
+        "Glucocorticoids",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "therapeutic use"
+        ],
+        "Antibodies": [
+          "administration & dosage"
+        ],
+        "Fluorometholone": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1241675": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": "f9c9eaeb897c516073ea2a0bf7457cf4b02f8abf0fe376601bb31f27b74262d4",
+      "substances": [
+        "Antiparkinson Agents",
+        "Arecoline",
+        "Benactyzine",
+        "Chlorpromazine",
+        "Droperidol",
+        "Haloperidol",
+        "Perphenazine",
+        "Receptors, Cholinergic",
+        "Sympatholytics",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Antiparkinson Agents": [
+          "pharmacology"
+        ],
+        "Arecoline": [
+          "pharmacology"
+        ],
+        "Benactyzine": [
+          "pharmacology"
+        ],
+        "Chlorpromazine": [
+          "pharmacology"
+        ],
+        "Droperidol": [
+          "pharmacology"
+        ],
+        "Haloperidol": [
+          "pharmacology"
+        ],
+        "Perphenazine": [
+          "pharmacology"
+        ],
+        "Receptors, Cholinergic": [
+          "drug effects"
+        ],
+        "Sympatholytics": [
+          "pharmacology"
+        ],
+        "Tranquilizing Agents": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "131917": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Pimozide",
+        "Placebos",
+        "Tetrabenazine"
+      ],
+      "qualifiers": {
+        "Pimozide": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Tetrabenazine": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13700164": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tranquilizing Agents": [
+          "therapy"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1370730": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "16733688422c334023eca94884005907bea13309881f19df0601fa53a6306eb0",
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Calcium Channel Blockers": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13712989": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tranquilizing Agents": [
+          "therapy"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13738619": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Iproniazid",
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Iproniazid": [
+          "pharmacology"
+        ],
+        "Tranquilizing Agents": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13746739": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amines",
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tranquilizing Agents": [
+          "therapy"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13768129": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tranquilizing Agents": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13834739": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tranquilizing Agents": [
+          "therapy"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13882851": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tranquilizing Agents": [
+          "therapy"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1390529": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "Cefuroxime",
+        "betamethasone sodium phosphate"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage",
+          "analogs & derivatives",
+          "pharmacology"
+        ],
+        "Cefuroxime": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "13935892": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14066233": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fluorometholone"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1409259": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Calcium",
+        "Calcium Channel Blockers",
+        "Ketanserin",
+        "Serotonin",
+        "Serotonin Antagonists"
+      ],
+      "qualifiers": {
+        "Calcium": [
+          "metabolism"
+        ],
+        "Calcium Channel Blockers": [
+          "pharmacology"
+        ],
+        "Ketanserin": [
+          "metabolism"
+        ],
+        "Serotonin": [
+          "pharmacology"
+        ],
+        "Serotonin Antagonists": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1413133": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "8cefbfc8679834bdcbea066e9b683e16002f5698ea679b665204af18a9cbe094",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1413214": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "49f52cf17198db430897326c8b18cccfa7bb9367deb7f581552366a2e3c8b2f9",
+      "substances": [
+        "Butylamines",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14165883": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Fluorometholone"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14167468": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fluorometholone"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14201281": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetates",
+        "Fluorometholone"
+      ],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1431525": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "betamethasone sodium phosphate"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "adverse effects",
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14416111": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Hypnotics and Sedatives",
+        "Reserpine"
+      ],
+      "qualifiers": {
+        "Hypnotics and Sedatives": [
+          "pharmacology"
+        ],
+        "Reserpine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "14453631": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tranquilizing Agents": [
+          "therapy"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1486070": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acyclovir",
+        "Betamethasone",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Acyclovir": [
+          "administration & dosage"
+        ],
+        "Betamethasone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "15256991": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Inflammatory Agents, Non-Steroidal",
+        "Fluorometholone",
+        "Glucocorticoids",
+        "Indomethacin",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents, Non-Steroidal": [
+          "administration & dosage"
+        ],
+        "Fluorometholone": [
+          "administration & dosage"
+        ],
+        "Glucocorticoids": [
+          "administration & dosage"
+        ],
+        "Indomethacin": [
+          "administration & dosage"
+        ],
+        "Ophthalmic Solutions": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "15334012": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Infective Agents",
+        "Dexamethasone",
+        "Fluoroquinolones",
+        "Glucocorticoids",
+        "Prednisolone",
+        "prednisolone acetate"
+      ],
+      "qualifiers": {
+        "Anti-Infective Agents": [
+          "administration & dosage"
+        ],
+        "Dexamethasone": [
+          "administration & dosage"
+        ],
+        "Fluoroquinolones": [
+          "administration & dosage"
+        ],
+        "Glucocorticoids": [
+          "administration & dosage"
+        ],
+        "Prednisolone": [
+          "administration & dosage",
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1552962": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "16733688422c334023eca94884005907bea13309881f19df0601fa53a6306eb0",
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "Parasympatholytics",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Calcium Channel Blockers": [
+          "adverse effects"
+        ],
+        "Parasympatholytics": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "15638973": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Allergic Agents",
+        "Anti-Inflammatory Agents",
+        "Betamethasone",
+        "Hydrocortisone",
+        "Mometasone Furoate",
+        "Pregnadienediols",
+        "betamethasone sodium phosphate"
+      ],
+      "qualifiers": {
+        "Anti-Allergic Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Anti-Inflammatory Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Betamethasone": [
+          "adverse effects",
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Hydrocortisone": [
+          "analysis",
+          "blood"
+        ],
+        "Pregnadienediols": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "15724690": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1611269": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "c5cbbf06d69b2c68640db4e6f102056226ec94a2e46731db3ae7f83496b77b70",
+      "substances": [
+        "Hydralazine",
+        "Isosorbide Dinitrate",
+        "Nifedipine"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Isosorbide Dinitrate": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Nifedipine": [
+          "pharmacology",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "16616262": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Flavonoids",
+        "Flavonols",
+        "Plant Extracts",
+        "Sesquiterpenes, Guaiane",
+        "centaureidin"
+      ],
+      "qualifiers": {
+        "Flavonoids": [
+          "chemistry",
+          "isolation & purification",
+          "pharmacology"
+        ],
+        "Flavonols": [
+          "chemistry",
+          "isolation & purification",
+          "pharmacology"
+        ],
+        "Plant Extracts": [
+          "chemistry",
+          "isolation & purification",
+          "pharmacology"
+        ],
+        "Sesquiterpenes, Guaiane": [
+          "chemistry",
+          "isolation & purification",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "16955767": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "betamethasone sodium phosphate"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage",
+          "analogs & derivatives",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17220028": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antihypertensive Agents",
+        "Calcium Channel Blockers",
+        "Dihydropyridines",
+        "lercanidipine"
+      ],
+      "qualifiers": {
+        "Antihypertensive Agents": [
+          "therapeutic use"
+        ],
+        "Calcium Channel Blockers": [
+          "therapeutic use"
+        ],
+        "Dihydropyridines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17484019": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Azathioprine",
+        "Glucocorticoids",
+        "Immunosuppressive Agents",
+        "Indocyanine Green",
+        "Methylprednisolone"
+      ],
+      "qualifiers": {
+        "Azathioprine": [
+          "therapeutic use"
+        ],
+        "Glucocorticoids": [
+          "therapeutic use"
+        ],
+        "Immunosuppressive Agents": [
+          "therapeutic use"
+        ],
+        "Methylprednisolone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17702125": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "5c733b99fe69002924f16021ed222b85579fa16345b8252caf9b0b5f396ebd5b",
+      "substances": [
+        "Fibrinolytic Agents",
+        "Platelet Aggregation Inhibitors",
+        "Quinazolines",
+        "anagrelide"
+      ],
+      "qualifiers": {
+        "Fibrinolytic Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Platelet Aggregation Inhibitors": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "17982459": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antigens, Differentiation",
+        "Receptors, Immunologic",
+        "SIRPA protein, human"
+      ],
+      "qualifiers": {
+        "Antigens, Differentiation": [
+          "genetics",
+          "physiology"
+        ],
+        "Receptors, Immunologic": [
+          "genetics",
+          "physiology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "18290949": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Doxycycline",
+        "Enzyme Inhibitors",
+        "Fluorometholone",
+        "Glucocorticoids",
+        "Metalloproteases"
+      ],
+      "qualifiers": {
+        "Doxycycline": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Enzyme Inhibitors": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Fluorometholone": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Glucocorticoids": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Metalloproteases": [
+          "antagonists & inhibitors"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "18485255": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Bacterial Agents",
+        "Dexamethasone",
+        "Drug Combinations",
+        "Framycetin",
+        "Gentamicins",
+        "Gramicidin",
+        "Hydrocortisone",
+        "Neomycin",
+        "Otomize",
+        "Sofradex",
+        "gentisone HC"
+      ],
+      "qualifiers": {
+        "Anti-Bacterial Agents": [
+          "administration & dosage"
+        ],
+        "Dexamethasone": [
+          "administration & dosage"
+        ],
+        "Framycetin": [
+          "administration & dosage"
+        ],
+        "Gentamicins": [
+          "administration & dosage"
+        ],
+        "Gramicidin": [
+          "administration & dosage"
+        ],
+        "Hydrocortisone": [
+          "administration & dosage"
+        ],
+        "Neomycin": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "18668737": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1872353": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Ritodrine"
+      ],
+      "qualifiers": {
+        "Ritodrine": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "1943354": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "fefccff841eb72a986b24050d65b2a0c1a37ccb3ce09f1d1e6b974e4849dd24d",
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "Parasympatholytics",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "adverse effects"
+        ],
+        "Calcium Channel Blockers": [
+          "adverse effects"
+        ],
+        "Parasympatholytics": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "19996507": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antiparkinson Agents",
+        "Histamine H1 Antagonists",
+        "Promethazine",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Antiparkinson Agents": [
+          "economics",
+          "metabolism"
+        ],
+        "Histamine H1 Antagonists": [
+          "economics",
+          "metabolism"
+        ],
+        "Promethazine": [
+          "economics",
+          "metabolism"
+        ],
+        "Trihexyphenidyl": [
+          "economics",
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "20017445": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "f206d11ca6110ff782038b326a070df3deafe8c9f9f9c4a5c9e4bb1a33f75a55",
+      "substances": [
+        "Platelet Aggregation Inhibitors",
+        "Quinazolines",
+        "anagrelide"
+      ],
+      "qualifiers": {
+        "Platelet Aggregation Inhibitors": [
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2008130": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "05f56a1db1f3190cfe9cbb9c82ddb7fb274540ec0c307b4e5cd555ba840fc537",
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Calcium Channel Blockers": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "20681462": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "d3b214c082162815413e835c05f31face67b4ad176a38514009f5150752beade",
+      "substances": [
+        "Platelet Aggregation Inhibitors",
+        "Quinazolines",
+        "anagrelide"
+      ],
+      "qualifiers": {
+        "Platelet Aggregation Inhibitors": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2130580": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "5f188f6443d24222bfa4ef0a9c0e50aaf2941947046edf30ec4d505b5dc74d81",
+      "substances": [
+        "Benzbromarone",
+        "Fibrinolytic Agents",
+        "benzarone"
+      ],
+      "qualifiers": {
+        "Benzbromarone": [
+          "adverse effects",
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Fibrinolytic Agents": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2255693": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "e278df12b7c2cc0c5a6c81d2fd6d0198bff3b3eae38e1a778ec27f20d186e10b",
+      "substances": [
+        "Hydralazine",
+        "Vasodilator Agents"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "therapeutic use"
+        ],
+        "Vasodilator Agents": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2274829": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "b01c7b5dbd6f74ed655967d3116525cfdeb7064d2185114a086117298a3baf48",
+      "substances": [
+        "Antitubercular Agents",
+        "Hydralazine",
+        "Vasodilator Agents"
+      ],
+      "qualifiers": {
+        "Antitubercular Agents": [
+          "therapeutic use"
+        ],
+        "Hydralazine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "23808749": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "25bc6d34622d4de2ea9c1125c3334d40438b83913f1b09f6d0f4f42eba6f2b3f",
+      "substances": [
+        "Fibrinolytic Agents",
+        "Quinazolines",
+        "anagrelide"
+      ],
+      "qualifiers": {
+        "Fibrinolytic Agents": [
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "24510367": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "9-acetoxy-3-O-methyl-iso-seco-tanapartholide",
+        "Antineoplastic Agents, Phytogenic",
+        "Hydralazine",
+        "Oleanolic Acid",
+        "Plant Extracts",
+        "Propionates",
+        "Sesquiterpenes, Guaiane",
+        "sintenin"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents, Phytogenic": [
+          "chemistry",
+          "isolation & purification",
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Hydralazine": [
+          "chemistry",
+          "isolation & purification"
+        ],
+        "Oleanolic Acid": [
+          "chemistry",
+          "isolation & purification"
+        ],
+        "Plant Extracts": [
+          "chemistry",
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Propionates": [
+          "chemistry",
+          "isolation & purification"
+        ],
+        "Sesquiterpenes, Guaiane": [
+          "chemistry",
+          "isolation & purification",
+          "pharmacology",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "245152": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "8bdf49fa9b933be251d7f6f75eb9b9c762278449f5710ba2fe4c5d6c0161325b",
+      "substances": [
+        "Prazosin",
+        "Quinazolines"
+      ],
+      "qualifiers": {
+        "Prazosin": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "25158563": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adrenergic beta-Agonists",
+        "Receptors, Adrenergic, beta",
+        "Ritodrine"
+      ],
+      "qualifiers": {
+        "Adrenergic beta-Agonists": [
+          "adverse effects"
+        ],
+        "Receptors, Adrenergic, beta": [
+          "drug effects"
+        ],
+        "Ritodrine": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "25389097": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": "c50443fc66f2c8f77b9560912e003196fa4067afd13cbd8bbdb57d50a9d835df",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "25799211": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Inflammatory Agents, Non-Steroidal",
+        "Ketorolac"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents, Non-Steroidal": [
+          "therapeutic use"
+        ],
+        "Ketorolac": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2609629": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "688f81e21d7751ea6474866cb4df32379787f5ab6b92eebf5bfe5c2f18e9aea8",
+      "substances": [
+        "Antihypertensive Agents"
+      ],
+      "qualifiers": {
+        "Antihypertensive Agents": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2617339": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "1394309c6d402ec781966441ef69a243b9a26649732f185e8257afaf16fe3890",
+      "substances": [
+        "Digoxin",
+        "Nitrates"
+      ],
+      "qualifiers": {
+        "Digoxin": [
+          "administration & dosage"
+        ],
+        "Nitrates": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "26557176": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "266440": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "f12d2f8c80fbafe57a4cebdaebf19d7b2c5e05a2c6ab7c5e422de699f30e2cf6",
+      "substances": [
+        "Cetrimonium Compounds",
+        "Choline",
+        "Drug Combinations",
+        "Glycerol",
+        "Menthol",
+        "Quaternary Ammonium Compounds"
+      ],
+      "qualifiers": {
+        "Cetrimonium Compounds": [
+          "therapeutic use"
+        ],
+        "Choline": [
+          "therapeutic use"
+        ],
+        "Glycerol": [
+          "therapeutic use"
+        ],
+        "Menthol": [
+          "therapeutic use"
+        ],
+        "Quaternary Ammonium Compounds": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2674379": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "therapeutic use"
+        ],
+        "Calcium Channel Blockers": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "27223419": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "0512aa12f99dbd5fa02e67d5cd1ad7843ccf2996698398d21cfb04bacf621dda",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "272592": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "73d99feb95e16064b2a59e296f1c6e9d68c17c297c70a1487d52ede8d9d63913",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2753067": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Butylamines",
+        "Parasympatholytics",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "adverse effects",
+          "pharmacokinetics",
+          "pharmacology"
+        ],
+        "Parasympatholytics": [
+          "adverse effects",
+          "pharmacokinetics",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "27751427": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Colony-Stimulating Factors",
+        "Ritodrine",
+        "Tocolytic Agents"
+      ],
+      "qualifiers": {
+        "Colony-Stimulating Factors": [
+          "pharmacology"
+        ],
+        "Ritodrine": [
+          "adverse effects"
+        ],
+        "Tocolytic Agents": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "28199744": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adhesives"
+      ],
+      "qualifiers": {
+        "Adhesives": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2861285": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Anxiety Agents",
+        "Antidepressive Agents",
+        "Benzodiazepinones"
+      ],
+      "qualifiers": {
+        "Anti-Anxiety Agents": [
+          "chemical synthesis",
+          "pharmacology"
+        ],
+        "Antidepressive Agents": [
+          "chemical synthesis",
+          "pharmacology"
+        ],
+        "Benzodiazepinones": [
+          "chemical synthesis",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "29667946": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adrenergic Uptake Inhibitors",
+        "SLC18A2 protein, human",
+        "Tetrabenazine",
+        "Vesicular Monoamine Transport Proteins",
+        "deutetrabenazine"
+      ],
+      "qualifiers": {
+        "Adrenergic Uptake Inhibitors": [
+          "administration & dosage",
+          "adverse effects",
+          "economics"
+        ],
+        "Tetrabenazine": [
+          "administration & dosage",
+          "adverse effects",
+          "analogs & derivatives",
+          "economics"
+        ],
+        "Vesicular Monoamine Transport Proteins": [
+          "antagonists & inhibitors",
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "2991758": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "NAD+ Nucleosidase",
+        "Niacinamide",
+        "Poly(ADP-ribose) Polymerase Inhibitors",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "pharmacology"
+        ],
+        "NAD+ Nucleosidase": [
+          "antagonists & inhibitors"
+        ],
+        "Niacinamide": [
+          "pharmacology"
+        ],
+        "Theophylline": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "30615888": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "AIF1 protein, human",
+        "Calcium-Binding Proteins",
+        "GPX1 protein, human",
+        "Glutathione Peroxidase",
+        "Glutathione Peroxidase GPX1",
+        "Microfilament Proteins",
+        "P2ry12 protein, mouse",
+        "Receptors, Purinergic P2Y12"
+      ],
+      "qualifiers": {
+        "Calcium-Binding Proteins": [
+          "metabolism"
+        ],
+        "Glutathione Peroxidase": [
+          "metabolism"
+        ],
+        "Microfilament Proteins": [
+          "metabolism"
+        ],
+        "Receptors, Purinergic P2Y12": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3090731": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "567d64e7a92bfa515577759e7922bbf6d531f3453415469b20d743649aaf099d",
+      "substances": [
+        "Delayed-Action Preparations",
+        "Hydralazine",
+        "Nitroglycerin",
+        "Vasodilator Agents"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "administration & dosage"
+        ],
+        "Nitroglycerin": [
+          "administration & dosage"
+        ],
+        "Vasodilator Agents": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3097814": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": "71bcc5afeca0276f8ce343aff331f028992d474238ab3ebd2c2b1ac8d9f5332e",
+      "substances": [
+        "Cromolyn Sodium"
+      ],
+      "qualifiers": {
+        "Cromolyn Sodium": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3212565": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "90b9c88d95c553e1e3e98fe93734e2ea1c7ce5f0e847bc690cabbdbf44fe56eb",
+      "substances": [
+        "Hydralazine",
+        "Vasodilator Agents"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "therapeutic use"
+        ],
+        "Vasodilator Agents": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3291041": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "therapeutic use"
+        ],
+        "Calcium Channel Blockers": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "33376110": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "334488": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "26f299a9448646851133a1e21e4e19189d704b17ccb3e352218b2cd1b4a66cd9",
+      "substances": [
+        "Anti-Inflammatory Agents"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "33927149": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3395665": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Blood Proteins",
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Blood Proteins": [
+          "metabolism"
+        ],
+        "Butylamines": [
+          "metabolism",
+          "pharmacokinetics"
+        ],
+        "Calcium Channel Blockers": [
+          "metabolism",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3396620": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Calcium Channel Blockers": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "35186608": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3547254": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "Clobetasol",
+        "Fluorometholone",
+        "betamethasone sodium phosphate",
+        "clobetasone butyrate"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Clobetasol": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Fluorometholone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3576836": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "df75b24fbcaa23c5fa78b38a9a455526ae3bee5a3b1eabbd5d32df7dfb7c9b79",
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "adverse effects",
+          "metabolism",
+          "pharmacology"
+        ],
+        "Calcium Channel Blockers": [
+          "adverse effects",
+          "metabolism",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "359890": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "deb021c942e3ca53a9635da28c4ce29946386601c6c95eaaefc3413f2b3cf4cb",
+      "substances": [
+        "Hydralazine",
+        "Propranolol"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "therapeutic use"
+        ],
+        "Propranolol": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "364764": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "e89598596479f9cf3db80f19f41e9768a151c00c1f3b6a644ded130f385bded4",
+      "substances": [
+        "Prazosin",
+        "Quinazolines"
+      ],
+      "qualifiers": {
+        "Prazosin": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3668867": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antidepressive Agents",
+        "Dopamine",
+        "Imipramine",
+        "Monoamine Oxidase Inhibitors",
+        "Norepinephrine",
+        "Pyrazoles",
+        "Reserpine",
+        "Serotonin",
+        "Tetrabenazine",
+        "fezolamine"
+      ],
+      "qualifiers": {
+        "Antidepressive Agents": [
+          "pharmacology"
+        ],
+        "Dopamine": [
+          "metabolism"
+        ],
+        "Imipramine": [
+          "pharmacology"
+        ],
+        "Monoamine Oxidase Inhibitors": [
+          "pharmacology"
+        ],
+        "Norepinephrine": [
+          "metabolism"
+        ],
+        "Pyrazoles": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Reserpine": [
+          "toxicity"
+        ],
+        "Serotonin": [
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "36788666": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adrenal Cortex Hormones",
+        "Betamethasone",
+        "Glucocorticoids"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "adverse effects"
+        ],
+        "Glucocorticoids": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "3697438": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Amitriptyline",
+        "Dopamine",
+        "Norepinephrine",
+        "Serotonin",
+        "Tetrabenazine"
+      ],
+      "qualifiers": {
+        "Amitriptyline": [
+          "pharmacology"
+        ],
+        "Dopamine": [
+          "metabolism"
+        ],
+        "Norepinephrine": [
+          "metabolism"
+        ],
+        "Serotonin": [
+          "metabolism"
+        ],
+        "Tetrabenazine": [
+          "antagonists & inhibitors",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "371918": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "5119e2dd5c0a236891ee69d7523906903115a78768a25fa2501c39eb0c81599f",
+      "substances": [
+        "Anti-Inflammatory Agents, Non-Steroidal",
+        "Choline",
+        "Drug Combinations",
+        "Gels",
+        "Quaternary Ammonium Compounds",
+        "Salicylates",
+        "Solutions",
+        "choline salicylate"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents, Non-Steroidal": [
+          "administration & dosage"
+        ],
+        "Choline": [
+          "administration & dosage",
+          "analogs & derivatives"
+        ],
+        "Quaternary Ammonium Compounds": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3764766": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "ad71271811f42bf996f4c4919d1838696098386caa09297bd7d5c0b779073a69",
+      "substances": [
+        "Antihypertensive Agents",
+        "Carboxylic Ester Hydrolases",
+        "Isoenzymes"
+      ],
+      "qualifiers": {
+        "Antihypertensive Agents": [
+          "therapeutic use"
+        ],
+        "Carboxylic Ester Hydrolases": [
+          "urine"
+        ],
+        "Isoenzymes": [
+          "urine"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "378733": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Delayed-Action Preparations",
+        "Phenylpropanolamine",
+        "Placebos",
+        "Tablets"
+      ],
+      "qualifiers": {
+        "Phenylpropanolamine": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "379240": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3810279": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "2dd329481e5a908bcc19f2d47be5262b01bb5ee7705e847f185c8e9a917d01bc",
+      "substances": [
+        "Digoxin",
+        "Ferricyanides",
+        "Hydralazine",
+        "Nitroprusside"
+      ],
+      "qualifiers": {
+        "Digoxin": [
+          "therapeutic use"
+        ],
+        "Ferricyanides": [
+          "therapeutic use"
+        ],
+        "Hydralazine": [
+          "therapeutic use"
+        ],
+        "Nitroprusside": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3881125": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Betamethasone",
+        "Dexamethasone",
+        "Prednisolone",
+        "Pyrroles",
+        "Tolmetin",
+        "dexamethasone 21-phosphate",
+        "prednisolone phosphate"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "therapeutic use"
+        ],
+        "Betamethasone": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Dexamethasone": [
+          "analogs & derivatives"
+        ],
+        "Prednisolone": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Pyrroles": [
+          "therapeutic use"
+        ],
+        "Tolmetin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "3981857": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "0ef7d4cb6504a9c8bc7248609a0f1916ee5deebe45de1ee9e138efe3e4a0b8c7",
+      "substances": [
+        "Hydralazine",
+        "Hydrochlorothiazide",
+        "Prazosin",
+        "Quinazolines"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Hydrochlorothiazide": [
+          "therapeutic use"
+        ],
+        "Prazosin": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "39928018": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Glucocorticoids"
+      ],
+      "qualifiers": {
+        "Glucocorticoids": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "399811": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Theophylline": [
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4072122": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "fdd2b15685821f6d61679a7eab3bca46f88878b2092ed1ed83a69b02b82605c5",
+      "substances": [
+        "Acetylcholine",
+        "Antidepressive Agents",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Acetylcholine": [
+          "blood"
+        ],
+        "Antidepressive Agents": [
+          "therapeutic use"
+        ],
+        "Trihexyphenidyl": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "40761046": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Acetylcysteine",
+        "Bronchodilator Agents"
+      ],
+      "qualifiers": {
+        "Acetylcysteine": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Bronchodilator Agents": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4155546": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "062774367e21ba44fb2ce41c986f3a45b4cdac7d06e0a818f994161c80df01c0",
+      "substances": [
+        "Adrenergic beta-Agonists",
+        "Phenethylamines",
+        "Phenols",
+        "Propanolamines"
+      ],
+      "qualifiers": {
+        "Adrenergic beta-Agonists": [
+          "therapeutic use"
+        ],
+        "Phenethylamines": [
+          "therapeutic use"
+        ],
+        "Phenols": [
+          "therapeutic use"
+        ],
+        "Propanolamines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4243357": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Benzofurans",
+        "Coloring Agents",
+        "Serum Albumin, Bovine"
+      ],
+      "qualifiers": {
+        "Benzofurans": [
+          "pharmacology",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4246984": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine",
+        "Tranquilizing Agents"
+      ],
+      "qualifiers": {
+        "Tetrabenazine": [
+          "therapeutic use"
+        ],
+        "Tranquilizing Agents": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "43264897": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4564565": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Aerosols",
+        "Bronchodilator Agents",
+        "Isoproterenol",
+        "Propylene Glycols",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Bronchodilator Agents": [
+          "adverse effects"
+        ],
+        "Isoproterenol": [
+          "adverse effects",
+          "pharmacology",
+          "therapeutic use",
+          "toxicity"
+        ],
+        "Propylene Glycols": [
+          "pharmacology"
+        ],
+        "Theophylline": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4618804": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "463ddf6a4dd0b038f3f8fb53e7ba97e405d255d58aa7f96bbc2fe7698f767c10",
+      "substances": [
+        "Hydralazine"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4884063": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antineoplastic Agents",
+        "Fluorometholone",
+        "Medroxyprogesterone",
+        "Testolactone"
+      ],
+      "qualifiers": {
+        "Antineoplastic Agents": [
+          "therapeutic use"
+        ],
+        "Fluorometholone": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Medroxyprogesterone": [
+          "therapeutic use"
+        ],
+        "Testolactone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4913221": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "e564c360f4f081f3f249227c4b2384bab944a4417a1c80e60e878d8c4db7e860",
+      "substances": [
+        "Chloroquine",
+        "Cortisone",
+        "Mouthwashes",
+        "Ointments",
+        "Placebos",
+        "Tetracycline"
+      ],
+      "qualifiers": {
+        "Chloroquine": [
+          "administration & dosage"
+        ],
+        "Cortisone": [
+          "therapeutic use"
+        ],
+        "Tetracycline": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "4924116": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Benzofurans",
+        "Tablets"
+      ],
+      "qualifiers": {
+        "Benzofurans": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5303128": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Alkaline Phosphatase",
+        "Aspartate Aminotransferases",
+        "Benzofurans"
+      ],
+      "qualifiers": {
+        "Alkaline Phosphatase": [
+          "blood"
+        ],
+        "Aspartate Aminotransferases": [
+          "blood"
+        ],
+        "Benzofurans": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5310684": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Benzofurans"
+      ],
+      "qualifiers": {
+        "Benzofurans": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5323389": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Bethanechol Compounds",
+        "Gastrins",
+        "Histamine",
+        "Parasympathomimetics",
+        "Pyrazoles"
+      ],
+      "qualifiers": {
+        "Bethanechol Compounds": [
+          "pharmacology"
+        ],
+        "Gastrins": [
+          "pharmacology"
+        ],
+        "Histamine": [
+          "pharmacology"
+        ],
+        "Parasympathomimetics": [
+          "pharmacology"
+        ],
+        "Pyrazoles": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5360825": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Benzofurans",
+        "Iodine Isotopes",
+        "Serum Albumin, Bovine"
+      ],
+      "qualifiers": {
+        "Benzofurans": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5439292": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "f8d389a552ee25ef8a36dd3c599733e22e7de3994a5d9b973bccdd78076899c2",
+      "substances": [
+        "Betamethasone",
+        "Ointments"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5583430": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Catecholamines",
+        "Receptors, Drug",
+        "Reserpine",
+        "Tetrabenazine",
+        "Tritium"
+      ],
+      "qualifiers": {
+        "Reserpine": [
+          "metabolism"
+        ],
+        "Tetrabenazine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5646015": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Iproniazid",
+        "Reserpine",
+        "Serotonin",
+        "Tetrabenazine"
+      ],
+      "qualifiers": {
+        "Iproniazid": [
+          "pharmacology"
+        ],
+        "Reserpine": [
+          "pharmacology"
+        ],
+        "Serotonin": [
+          "metabolism"
+        ],
+        "Tetrabenazine": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5783006": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dihydroxyphenylalanine",
+        "Morphine",
+        "Serotonin",
+        "Tetrabenazine"
+      ],
+      "qualifiers": {
+        "Dihydroxyphenylalanine": [
+          "pharmacology"
+        ],
+        "Morphine": [
+          "pharmacology"
+        ],
+        "Serotonin": [
+          "pharmacology"
+        ],
+        "Tetrabenazine": [
+          "antagonists & inhibitors",
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5798630": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Bilirubin",
+        "Serum Albumin",
+        "Serum Albumin, Bovine",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Bilirubin": [
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "580676": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Caffeine",
+        "Indicators and Reagents",
+        "Theobromine",
+        "Theophylline",
+        "Xanthines"
+      ],
+      "qualifiers": {
+        "Caffeine": [
+          "blood"
+        ],
+        "Theobromine": [
+          "blood"
+        ],
+        "Theophylline": [
+          "blood"
+        ],
+        "Xanthines": [
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "582986": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "eaf244194e04de1a09975e1ddfaf492c120e2584830445d607b86d928e2b6d62",
+      "substances": [
+        "Benzofurans"
+      ],
+      "qualifiers": {
+        "Benzofurans": [
+          "analysis",
+          "blood",
+          "urine"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5842186": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "48d5e4fadf40befa070cacea28f9fd8ed5dee6dce22829eca699e4f5ef2d90c0",
+      "substances": [
+        "Betamethasone"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5878688": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "74785f9908d49f9a86004a077d8433dd30a2988caae4894672a5b438837ad52c",
+      "substances": [
+        "Betamethasone",
+        "Phosphates"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5894586": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "Ointments"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "5926604": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "54d1ab1ad159fd684b95a552b97625971b98387c0a0e9a681861c5f08a0fd220",
+      "substances": [
+        "Bronchodilator Agents",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Bronchodilator Agents": [
+          "therapeutic use"
+        ],
+        "Theophylline": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6007393": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "Neomycin",
+        "Ointments"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6008805": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6225292": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine"
+      ],
+      "qualifiers": {
+        "Tetrabenazine": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6343737": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "2e03f4dfb3819b9e06c6c5b4403bcd8a17ea089202c8469e741b1aaddd2fc5d8",
+      "substances": [
+        "Cyclohexanecarboxylic Acids",
+        "Dicyclomine"
+      ],
+      "qualifiers": {
+        "Cyclohexanecarboxylic Acids": [
+          "therapeutic use"
+        ],
+        "Dicyclomine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6356236": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "4a12e8d64a189609f4912ada2a8deca54d50d98d3897256fbba2f9c944a9df57",
+      "substances": [
+        "Delayed-Action Preparations",
+        "Dyphylline",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Dyphylline": [
+          "administration & dosage"
+        ],
+        "Theophylline": [
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6410232": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Caffeine",
+        "Cytarabine",
+        "Mitomycin",
+        "Mitomycins",
+        "Mutagens",
+        "Xanthines",
+        "methylxanthine"
+      ],
+      "qualifiers": {
+        "Caffeine": [
+          "toxicity"
+        ],
+        "Cytarabine": [
+          "toxicity"
+        ],
+        "Mitomycins": [
+          "toxicity"
+        ],
+        "Xanthines": [
+          "toxicity"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6488770": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Benzbromarone",
+        "Benzofurans",
+        "benzarone"
+      ],
+      "qualifiers": {
+        "Benzbromarone": [
+          "adverse effects",
+          "analogs & derivatives"
+        ],
+        "Benzofurans": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6489405": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Tetrabenazine"
+      ],
+      "qualifiers": {
+        "Tetrabenazine": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6529428": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cyclophosphamide",
+        "Cytarabine",
+        "Xanthines",
+        "methylxanthine"
+      ],
+      "qualifiers": {
+        "Cyclophosphamide": [
+          "pharmacology"
+        ],
+        "Cytarabine": [
+          "pharmacology"
+        ],
+        "Xanthines": [
+          "pharmacology"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6639899": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adrenal Cortex Hormones",
+        "Propanolamines",
+        "Ritodrine"
+      ],
+      "qualifiers": {
+        "Adrenal Cortex Hormones": [
+          "therapeutic use"
+        ],
+        "Propanolamines": [
+          "therapeutic use"
+        ],
+        "Ritodrine": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6728735": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Propanolamines",
+        "Ritodrine"
+      ],
+      "qualifiers": {
+        "Propanolamines": [
+          "administration & dosage"
+        ],
+        "Ritodrine": [
+          "administration & dosage",
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6894188": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "bce3a7dca2ecbefcf015a539348dd4497b655e72d75a99389cefe6d0a79a8d52",
+      "substances": [
+        "Betamethasone",
+        "betamethasone sodium phosphate"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "6952380": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "79ed036a4725d49d4b806469b1acd2f9d8b43f211bcfc6fc3d85872e0413eaaa",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7068356": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Delayed-Action Preparations",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Theophylline": [
+          "administration & dosage",
+          "adverse effects",
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7148909": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Propanolamines",
+        "Ritodrine"
+      ],
+      "qualifiers": {
+        "Propanolamines": [
+          "adverse effects"
+        ],
+        "Ritodrine": [
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7191171": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "84547444213714fa4ee32fba378b306a87d350bb778bc586e6360d2cdd48b30a",
+      "substances": [
+        "Anti-Infective Agents, Urinary"
+      ],
+      "qualifiers": {
+        "Anti-Infective Agents, Urinary": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7191264": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Antidepressive Agents",
+        "Indoles",
+        "Tetrabenazine",
+        "binedaline"
+      ],
+      "qualifiers": {
+        "Antidepressive Agents": [
+          "chemical synthesis",
+          "toxicity"
+        ],
+        "Indoles": [
+          "chemical synthesis",
+          "pharmacology",
+          "toxicity"
+        ],
+        "Tetrabenazine": [
+          "antagonists & inhibitors"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7193000": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": "43848107f052902afd5333a229f941d743e6a93481d16244af4c17c4d68b97c0",
+      "substances": [
+        "Anticholesteremic Agents",
+        "Benzbromarone",
+        "Benzofurans",
+        "Cholesterol",
+        "benzarone"
+      ],
+      "qualifiers": {
+        "Anticholesteremic Agents": [
+          "therapeutic use"
+        ],
+        "Benzbromarone": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Benzofurans": [
+          "therapeutic use"
+        ],
+        "Cholesterol": [
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7230593": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "564bdb9774e35fe86cd255c6d2a8730f1dc35c281570c79e745a2d8496a3e533",
+      "substances": [
+        "Hydralazine",
+        "Propranolol"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "therapeutic use"
+        ],
+        "Propranolol": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "725752": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "c289b092bb90cdcbb172c0e7cce201d878f7eba765f88d002b2ce2bc15e719fe",
+      "substances": [
+        "Hydralazine",
+        "Propranolol",
+        "Vasodilator Agents"
+      ],
+      "qualifiers": {
+        "Hydralazine": [
+          "administration & dosage"
+        ],
+        "Propranolol": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7336409": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "bd3d191824ed818ada7ea819674caa32e7f20693c756c162b317e7a868fd791d",
+      "substances": [
+        "Prazosin",
+        "Quinazolines"
+      ],
+      "qualifiers": {
+        "Prazosin": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7344562": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Bromhexine",
+        "Leucomycins"
+      ],
+      "qualifiers": {
+        "Bromhexine": [
+          "administration & dosage",
+          "pharmacology"
+        ],
+        "Leucomycins": [
+          "administration & dosage",
+          "blood",
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7368398": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "3b9b5509c15af5ec99ac7a6df019f0d7b3cd1ad9a75cb32c9d62cad03d894f36",
+      "substances": [
+        "Tetrabenazine"
+      ],
+      "qualifiers": {
+        "Tetrabenazine": [
+          "administration & dosage",
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7602658": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Ophthalmic Solutions": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "7617541": {
+      "action": "read_kinetics",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Butylamines",
+        "Calcium Channel Blockers",
+        "terodiline"
+      ],
+      "qualifiers": {
+        "Butylamines": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ],
+        "Calcium Channel Blockers": [
+          "administration & dosage",
+          "adverse effects",
+          "pharmacokinetics"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8090459": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Fluorometholone",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Fluorometholone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8119423": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8297626": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": "d5cd3d3541aafc9c2aa06f33609b2bf92f903fc3faaa61c7598008453931d5dc",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "8321455": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Adrenal Cortex Hormones",
+        "Betamethasone",
+        "Prednisolone"
+      ],
+      "qualifiers": {
+        "Adrenal Cortex Hormones": [
+          "administration & dosage",
+          "adverse effects"
+        ],
+        "Betamethasone": [
+          "adverse effects"
+        ],
+        "Prednisolone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "844182": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Ethylenediamines",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Ethylenediamines": [
+          "analysis",
+          "blood"
+        ],
+        "Theophylline": [
+          "analogs & derivatives",
+          "analysis",
+          "blood"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8449700": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": "b44648a895199d91c91d0b124e11a96f101005c4caec3b618d40a316c4d9e0d1",
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Glucocorticoids"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "administration & dosage",
+          "adverse effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 1
+    },
+    "847695": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "679ecb1c642649c392b8bc53d5fe92c5e41512f40e12ff19912dc3f70378f1ae",
+      "substances": [
+        "Prazosin",
+        "Quinazolines"
+      ],
+      "qualifiers": {
+        "Prazosin": [
+          "metabolism",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8499355": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Dexamethasone",
+        "Fluorometholone",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Dexamethasone": [
+          "administration & dosage"
+        ],
+        "Fluorometholone": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8509691": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "Drug Combinations",
+        "Neomycin",
+        "betamethasone, neomycin drug combination"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "analogs & derivatives",
+          "therapeutic use"
+        ],
+        "Neomycin": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "855465": {
+      "action": "seek_original",
+      "version": "1",
+      "vernacular_sha256": "d5e80c0b43c94a144edac9d58668519f56d00af4dea19de4014af263bb9ee265",
+      "substances": [
+        "Cyclizine",
+        "Parasympatholytics",
+        "Trihexyphenidyl"
+      ],
+      "qualifiers": {
+        "Cyclizine": [
+          "administration & dosage"
+        ],
+        "Parasympatholytics": [
+          "administration & dosage"
+        ],
+        "Trihexyphenidyl": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8653501": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "869738": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "e2f9fcc7522878ce120ed59fd0fc378c9d740998365d096ebe85afe3aff6279e",
+      "substances": [],
+      "qualifiers": {},
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "8704639": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": "d6de860ba8a68f8d25c376369774805b99b63b2d7f5a4e4299d502340860eb9c",
+      "substances": [
+        "Antidotes",
+        "Carbamates",
+        "Cholinergic Antagonists",
+        "Cholinesterase Inhibitors",
+        "Galantamine",
+        "Pyridines",
+        "Pyridostigmine Bromide",
+        "Receptors, Cholinergic",
+        "Receptors, Dopamine",
+        "aminostigmine"
+      ],
+      "qualifiers": {
+        "Antidotes": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Cholinergic Antagonists": [
+          "poisoning"
+        ],
+        "Cholinesterase Inhibitors": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Galantamine": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Pyridostigmine Bromide": [
+          "analogs & derivatives"
+        ],
+        "Receptors, Cholinergic": [
+          "drug effects",
+          "metabolism"
+        ],
+        "Receptors, Dopamine": [
+          "drug effects",
+          "metabolism"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9286795": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Anti-Inflammatory Agents",
+        "Fluorometholone",
+        "Glucocorticoids",
+        "Ophthalmic Solutions"
+      ],
+      "qualifiers": {
+        "Anti-Inflammatory Agents": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Fluorometholone": [
+          "administration & dosage",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "93368": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Cyclic AMP",
+        "Cyclic GMP",
+        "Ethylenediamines",
+        "Hydroxyurea",
+        "Methotrexate",
+        "Phosphodiesterase Inhibitors",
+        "Theophylline"
+      ],
+      "qualifiers": {
+        "Cyclic AMP": [
+          "metabolism"
+        ],
+        "Cyclic GMP": [
+          "metabolism"
+        ],
+        "Ethylenediamines": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Hydroxyurea": [
+          "therapeutic use"
+        ],
+        "Methotrexate": [
+          "therapeutic use"
+        ],
+        "Phosphodiesterase Inhibitors": [
+          "administration & dosage",
+          "therapeutic use"
+        ],
+        "Theophylline": [
+          "administration & dosage",
+          "analogs & derivatives",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9343478": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "4a4f41f87dcf0d124eda9adaacac294191e692e27c394e33901ec5ee2cac4bbe",
+      "substances": [
+        "Amitriptyline",
+        "Antidepressive Agents, Tricyclic",
+        "Imipramine"
+      ],
+      "qualifiers": {
+        "Amitriptyline": [
+          "administration & dosage"
+        ],
+        "Antidepressive Agents, Tricyclic": [
+          "administration & dosage"
+        ],
+        "Imipramine": [
+          "administration & dosage"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9472211": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Betamethasone",
+        "betamethasone sodium phosphate"
+      ],
+      "qualifiers": {
+        "Betamethasone": [
+          "administration & dosage",
+          "adverse effects",
+          "analogs & derivatives"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9580816": {
+      "action": "recheck_source",
+      "version": "1",
+      "vernacular_sha256": null,
+      "substances": [
+        "Platelet Aggregation Inhibitors",
+        "Quinazolines",
+        "anagrelide"
+      ],
+      "qualifiers": {
+        "Platelet Aggregation Inhibitors": [
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 2
+    },
+    "9854621": {
+      "action": "check_species",
+      "version": "1",
+      "vernacular_sha256": "25be67c5d10d0e5630209416a095f7ee0cd8a003ec8c1151c167358716fd3952",
+      "substances": [
+        "Antiparkinson Agents",
+        "Dopamine Antagonists",
+        "Haloperidol",
+        "Muscarinic Antagonists",
+        "Receptors, Muscarinic"
+      ],
+      "qualifiers": {
+        "Antiparkinson Agents": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Muscarinic Antagonists": [
+          "pharmacology",
+          "therapeutic use"
+        ],
+        "Receptors, Muscarinic": [
+          "classification",
+          "drug effects"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    },
+    "9857387": {
+      "action": "read_other",
+      "version": "1",
+      "vernacular_sha256": "c4866347e02627c382fc28dc71719be9372c55c2096a0d983f9eaf84bb93fc27",
+      "substances": [
+        "Platelet Aggregation Inhibitors",
+        "Quinazolines",
+        "anagrelide"
+      ],
+      "qualifiers": {
+        "Platelet Aggregation Inhibitors": [
+          "adverse effects",
+          "therapeutic use"
+        ],
+        "Quinazolines": [
+          "adverse effects",
+          "therapeutic use"
+        ]
+      },
+      "abstract_matches": true,
+      "linked_records": 0
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "scope": "index_links_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "inputs": {
+    "u62-preflight.json": "e50f88e1fa0cfdcb59de2c36c8acb6f5ee3bb4054aa687ad0a5d2347b5705317",
+    "u62-index.json": "88690243f7548ddd8fd6b24147ae2e091b962e054b60d7d53d9cc76d05a9d96b",
+    "u62-medline.json": "a622e1b7771a435dd8855ee05338f906cb01ea718dbb53017263eb93fb80f230",
+    "u62-comments.json": "5f3428a14b0a9cfdc995c9ec7ad93ff4ac8d6023f26535b7050ded24b91c9ca2"
+  },
+  "observed": "2027-01-02",
+  "sdk": "0.12.0",
+  "types": {
+    "CommentIn": 7
+  },
+  "states": {
+    "reciprocal": 7
+  },
+  "held": [],
+  "records": {
+    "10215806": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "9580816",
+          "state": "reciprocal",
+          "source": "Br J Dermatol. 1998 Mar;138(3):533-5. doi: 10.1046/j.1365-2133.1998.02141.x."
+        }
+      ],
+      "hold": false
+    },
+    "10417546": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "9580816",
+          "state": "reciprocal",
+          "source": "Br J Dermatol. 1998 Mar;138(3):533-5. doi: 10.1046/j.1365-2133.1998.02141.x."
+        }
+      ],
+      "hold": false
+    },
+    "17982459": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "18026079",
+          "state": "reciprocal",
+          "source": "Nat Immunol. 2007 Dec;8(12):1287-9. doi: 10.1038/ni1207-1287."
+        }
+      ],
+      "hold": false
+    },
+    "18026079": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "17982459",
+          "state": "reciprocal",
+          "source": "Nat Immunol. 2007 Dec;8(12):1313-23. doi: 10.1038/ni1527."
+        }
+      ],
+      "hold": false
+    },
+    "36788666": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "37265447",
+          "state": "reciprocal",
+          "source": "J Pediatr Endocrinol Metab. 2023 Jun 05;36(7):697-699. doi: 10.1515/jpem-2023-0217."
+        }
+      ],
+      "hold": false
+    },
+    "37265447": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "36788666",
+          "state": "reciprocal",
+          "source": "J Pediatr Endocrinol Metab. 2023 Feb 16;36(4):414-417. doi: 10.1515/jpem-2022-0415."
+        }
+      ],
+      "hold": false
+    },
+    "7893515": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8297626",
+          "state": "reciprocal",
+          "source": "Neurologia. 1993 Nov;8(9):317-9."
+        }
+      ],
+      "hold": false
+    },
+    "8175354": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8449700",
+          "state": "reciprocal",
+          "source": "Hautarzt. 1993 Feb;44(2):91-5."
+        }
+      ],
+      "hold": false
+    },
+    "8255565": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8321455",
+          "state": "reciprocal",
+          "source": "N Z Med J. 1993 Jul 14;106(959):294."
+        }
+      ],
+      "hold": false
+    },
+    "8297626": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "7893515",
+          "state": "reciprocal",
+          "source": "Neurologia. 1995 Jan;10(1):56-7."
+        }
+      ],
+      "hold": false
+    },
+    "8321455": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "8255565",
+          "state": "reciprocal",
+          "source": "N Z Med J. 1993 Aug 25;106(962):368."
+        }
+      ],
+      "hold": false
+    },
+    "8449700": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "8175354",
+          "state": "reciprocal",
+          "source": "Hautarzt. 1994 Mar;45(3):196."
+        }
+      ],
+      "hold": false
+    },
+    "9580816": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "10215806",
+          "state": "reciprocal",
+          "source": "Br J Dermatol. 1999 Jan;140(1):188-9. doi: 10.1046/j.1365-2133.1999.02644.x."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "10417546",
+          "state": "reciprocal",
+          "source": "Br J Dermatol. 1999 Jul;141(1):171-2. doi: 10.1046/j.1365-2133.1999.02956.x."
+        }
+      ],
+      "hold": false
+    }
+  }
+}

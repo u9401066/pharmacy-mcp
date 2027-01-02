@@ -1,0 +1,175 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u61-3": "fc8769d18cc5e92c4cd2ae71f8c5ad1b41cd2b112cfade339d8ae2d4358cb90f",
+    "u61-7": "93ebae9544124cd1682329f9e51cb34a4201dfb0039a4187f43e264923cd4e52",
+    "u61-0r": "4f83a7e9e1ca1413a57ab9846fdc290ee119e7f42af6a5327d273f6b6ff26910",
+    "u61-2r": "e61cf2cd107d0ba6c3bae4cae74bd4bd5ba8ec5f5e74efebb8c1276a8f53bdee",
+    "u61-4r": "cd4e9cb6a2cceda9f392d14f42bc3e0277c9a67de7933b8985b1f3351644fb05",
+    "u61-6r": "cf96d1ae99474c204fea60335b2c4f6f671f87ae6c5554b1ba03594537797841",
+    "u61-9r": "f52b275be7bfa84c6b96d03ff97d9aed5a11d803935cef9f847244d42cd284a9",
+    "u61-10r": "7492a22bc65105e99ca67a9da337dcf6a423f448d6458d85f9a8bd39c4483fb3"
+  },
+  "excluded": {
+    "u61-0": {
+      "id": "u61-0",
+      "q": "(tusscapine[tiab] OR coscopin[tiab] OR nipaxon[tiab] OR narcotin[tiab] OR noscapin[tiab] OR narcotinum[tiab] OR capval[tiab] OR narkotin[tiab] OR noscapina[tiab] OR noscopine[tiab] OR noskapin[tiab] OR noscapinum[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "94e9a30fe9ffc0a4965ffa5d7943e299e89cd11aa1469ca984147eeade02fdf0",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'tusscapine'; that clause matched nothing.",
+        "PubMed did not find term 'coscopin'; that clause matched nothing.",
+        "PubMed did not find term 'nipaxon'; that clause matched nothing.",
+        "PubMed did not find term 'noscapin'; that clause matched nothing.",
+        "PubMed did not find term 'narcotinum'; that clause matched nothing.",
+        "PubMed did not find term 'capval'; that clause matched nothing.",
+        "PubMed did not find term 'narkotin'; that clause matched nothing.",
+        "PubMed did not find term 'noscapina'; that clause matched nothing.",
+        "PubMed did not find term 'noscopine'; that clause matched nothing.",
+        "PubMed did not find term 'noskapin'; that clause matched nothing.",
+        "PubMed did not find term 'noscapinum'; that clause matched nothing."
+      ],
+      "returned": 5,
+      "total": 5,
+      "replacement": "u61-0r"
+    },
+    "u61-1": {
+      "id": "u61-1",
+      "q": "(benzonatatum[tiab] OR benzonatato[tiab] OR zonatuss[tiab] OR tessalin[tiab] OR tesalon[tiab] OR ventussin[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "missing_capture"
+    },
+    "u61-2": {
+      "id": "u61-2",
+      "q": "(chloroambucil[tiab] OR chloraminophen[tiab] OR chlorbutin[tiab] OR chloraminophene[tiab] OR chlorobutine[tiab] OR chlorbutine[tiab] OR chlorobutin[tiab] OR leukersan[tiab] OR leukoran[tiab] OR clorambucil[tiab] OR clorambucilo[tiab] OR clorambucile[tiab] OR chlorambucilum[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "8ebe5eb7bd82acc58db6fe09ea93bb4e94bd3e4efa6db27c62a8457c09481140",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'chlorobutin'; that clause matched nothing."
+      ],
+      "returned": 66,
+      "total": 66,
+      "replacement": "u61-2r"
+    },
+    "u61-4": {
+      "id": "u61-4",
+      "q": "(ramycin[tiab] OR fucithalmic[tiab] OR taksta[tiab] OR fusidine[tiab] OR flucidin[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "317fb8ee2e18fed4f9aa268ee0b5d78f5c2334d3c6d7cad46a21172f8e341583",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'taksta'; that clause matched nothing."
+      ],
+      "returned": 22,
+      "total": 22,
+      "replacement": "u61-4r"
+    },
+    "u61-5": {
+      "id": "u61-5",
+      "q": "(xyzall[tiab] OR xusal[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "missing_capture"
+    },
+    "u61-6": {
+      "id": "u61-6",
+      "q": "(neobiotic[tiab] OR bykomycin[tiab] OR myciguent[tiab] OR neomix[tiab] OR endomixin[tiab] OR neosulf[tiab] OR cicatrene[tiab] OR neobacrin[tiab] OR neoplex[tiab] OR neosol[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "5e797e21e90a04e1cfc5803f64cd65e0892ab93abdc25955a756dde820eb0587",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'myciguent'; that clause matched nothing.",
+        "PubMed did not find term 'endomixin'; that clause matched nothing.",
+        "PubMed did not find term 'neosulf'; that clause matched nothing.",
+        "PubMed did not find term 'cicatrene'; that clause matched nothing."
+      ],
+      "returned": 34,
+      "total": 34,
+      "replacement": "u61-6r"
+    },
+    "u61-8": {
+      "id": "u61-8",
+      "q": "(risdiplamum[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "missing_capture"
+    },
+    "u61-9": {
+      "id": "u61-9",
+      "q": "(androstanazole[tiab] OR androstanazol[tiab] OR tevabolin[tiab] OR strombaject[tiab] OR estazol[tiab] OR winstroid[tiab] OR stanozololum[tiab] OR methylstanazol[tiab] OR stanozololo[tiab] OR stanozolo[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "84668d9e021c9c166f7e09a36670a2ef44377b0b5c30fefadaba45293a3bb148",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'tevabolin'; that clause matched nothing.",
+        "PubMed did not find term 'estazol'; that clause matched nothing.",
+        "PubMed did not find term 'winstroid'; that clause matched nothing.",
+        "PubMed did not find term 'methylstanazol'; that clause matched nothing.",
+        "PubMed did not find term 'stanozololo'; that clause matched nothing.",
+        "PubMed did not find term 'stanozolo'; that clause matched nothing."
+      ],
+      "returned": 12,
+      "total": 12,
+      "replacement": "u61-9r"
+    },
+    "u61-10": {
+      "id": "u61-10",
+      "q": "(trialodine[tiab] OR raldesy[tiab] OR trazamine[tiab] OR bimaran[tiab] OR thombran[tiab] OR devidon[tiab] OR pragmazone[tiab] OR tombran[tiab] OR tritico[tiab] OR azona[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "8adf9fdaaf4b6734dcac9f48f25e19651dec6b8f84c0902ec1e459aa7df8f355",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'trialodine'; that clause matched nothing.",
+        "PubMed did not find term 'raldesy'; that clause matched nothing.",
+        "PubMed did not find term 'trazamine'; that clause matched nothing.",
+        "PubMed did not find term 'bimaran'; that clause matched nothing.",
+        "PubMed did not find term 'thombran'; that clause matched nothing.",
+        "PubMed did not find term 'devidon'; that clause matched nothing.",
+        "PubMed did not find term 'pragmazone'; that clause matched nothing.",
+        "PubMed did not find term 'tritico'; that clause matched nothing."
+      ],
+      "returned": 5,
+      "total": 5,
+      "replacement": "u61-10r"
+    }
+  },
+  "prior_studies": {
+    "through": "20270102-u56b",
+    "snapshot": "8e667fa3b671f850e6ef88a4fa206f9d63ea541c9683aae97bacd750c8da5b64",
+    "matches": {
+      "7880791": {
+        "abstract_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "oxytetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "symptomatic blepharitis improvement by rosacea status in partial crossover",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u61-4r": {
+            "abstract_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

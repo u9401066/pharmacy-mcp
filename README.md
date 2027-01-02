@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Find historical terms for uncovered ingredients](docs/atc3.md#u61). Search suggestions remain separate from confirmed ingredient identities. A spelling shared by a drug and a mineral illustrates why review matters.
+
 [Check trial availability](docs/atc3.md#u60) before inferring a salt form. Three records labeled open did not yield the original methods in this retrieval.
 
 Query `neomycin` with `cholestyramine` to [inspect a discrepancy in Table III](docs/atc3.md#u59). The published mean differs from the sum of the component means by 19 mg/day. The salt remains unverified.

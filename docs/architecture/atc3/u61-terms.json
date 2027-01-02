@@ -1,0 +1,2299 @@
+{
+  "scope": "term_discovery_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "identity_transfer": false,
+  "observed": "2027-01-02",
+  "inputs": {
+    "u61-selection.json": "dea33947a181d5284fd6b6ce71cb72e4994be4d5728e84e16845073599bd581b",
+    "triage-114-u56b.json": "794bf2400898e1c0ada04098ba1de86c48ac45301c9a6a5c121ce3337f0e9be4",
+    "sweep-114-u56b.json": "a0a0ee963b1113b18eb78fc429cf8423770f3a8ef349e60a670544c270104dac"
+  },
+  "counts": {
+    "search_only": 78,
+    "no_cid": 3,
+    "multiple_cids": 6
+  },
+  "names": 87,
+  "seats": 88,
+  "words": 957,
+  "shared_terms": {},
+  "not_selected": [
+    "A. ACUTUS ANTIVENIN 1000 TYROSINE U",
+    "AESCULUS HIPPOCASTANUM L EXTRACT",
+    "ANTIBIOTICS-RESISTANT LACTIC ACID BACTERIAE",
+    "ANTIHEMOPHILIC FACTOR (RECOMBINANT) PEGYLATED",
+    "ANTIVENIN OF D.RUSSELLII",
+    "BOTULINUM TOXIN TYPE A",
+    "BROMELAIN",
+    "CADEXOMER IODINE",
+    "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)",
+    "CENTELLA",
+    "CENTELLA ASIATICA",
+    "CHYMOTRYPSIN",
+    "DARBEPOETIN ALFA",
+    "DENOSUMAB",
+    "DIHYDROERGOTOXINE",
+    "DIMETHICONE (=DIMETHYLPOLYSILOXANE=POLYMETHYL SILOXANE)",
+    "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)",
+    "EFANESOCTOCOG ALFA (BIVV001)",
+    "EPOETIN ALFA",
+    "EPOETIN BETA (GENETICAL RECOMBINANT)",
+    "ESCIN",
+    "FARICIMAB",
+    "FILGRASTIM",
+    "FUSAFUNGINE",
+    "HEPARINOID (=SODIUM POLYANHYDROMANNURONIC ACID SULFATE)",
+    "HUMAN IMMUNOGLOBULIN",
+    "HUMAN PLASMA PROTEIN THEREOF IMMUNOGLOBULIN G≧96％ W",
+    "HYDROXYETHYL STARCH 70000",
+    "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)",
+    "IODINE (POVIDONE)",
+    "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+    "IRON (POLYSACCHARIDE COMPLEX)",
+    "LACTOBACILLI",
+    "LACTOBACILLUS CASEI VARIETY RHAMNOSUS",
+    "LENOGRASTIM(GENETICAL RECOMBINATION)",
+    "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)",
+    "NUSINERSEN",
+    "PALIVIZUMAB",
+    "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG",
+    "PLASMA PROTEIN",
+    "POLYSTYRENE SULFONATE (CALCIUM) 9 ％",
+    "RADIUM-223 CHLORIDE",
+    "SEAPROSE S",
+    "SENNOSIDE A+B(CALCIUM)",
+    "SERRAPEPTASE (=SERRATIOPEPTIDASE)",
+    "SOMATOSTATIN (ACETATE)",
+    "SOMATROPIN",
+    "TERLIPRESSIN-ACETATE (=GLYPRESSIN)",
+    "THYROID",
+    "THYROTROPIN ALFA"
+  ],
+  "records": {
+    "NOSCAPINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/noscapine/synonyms/JSON",
+      "sha256": "920ab0e5326663a4d049a1d9e4b649b438accd58e844f401879b12764f91ff4b",
+      "state": "search_only",
+      "cids": [
+        275196
+      ],
+      "terms": [
+        "alphagnoscopine",
+        "alphanarcotine",
+        "betanarcotine",
+        "capval",
+        "coscopin",
+        "coscotabs",
+        "dlnarcotine",
+        "lalphanarcotine",
+        "longactin",
+        "longatin",
+        "lyobex",
+        "methoxyhydrastine",
+        "narcompren",
+        "narcosine",
+        "narcotin",
+        "narcotinealkaloid",
+        "narcotinum",
+        "narcotussin",
+        "narkotin",
+        "nectadon",
+        "nicolane",
+        "nipaxon",
+        "noscapal",
+        "noscapalin",
+        "noscapin",
+        "noscapina",
+        "noscapinum",
+        "noscopine",
+        "noskapin",
+        "omethylnarcotoline",
+        "opian",
+        "opianin",
+        "opianine",
+        "terbenol",
+        "tusscapine",
+        "vadebex"
+      ],
+      "needed": 1,
+      "seats": [
+        "R05D-2"
+      ]
+    },
+    "BENZONATATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/benzonatate/synonyms/JSON",
+      "sha256": "d5d1a8166d0c03fc779b08bbd3ac3f0a5883fe89d2a0bb31c85c353511eec140",
+      "state": "search_only",
+      "cids": [
+        7699
+      ],
+      "terms": [
+        "benzonatato",
+        "benzonatatum",
+        "benzononantin",
+        "exangit",
+        "tesalon",
+        "tessalin",
+        "ventussin",
+        "zonatuss"
+      ],
+      "needed": 1,
+      "seats": [
+        "R05D-3"
+      ]
+    },
+    "CHLORAMBUCIL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chlorambucil/synonyms/JSON",
+      "sha256": "3582bf549eba13884999431f9ece53296149752932d5b002c72f0e33e6d2ec0e",
+      "state": "search_only",
+      "cids": [
+        2708
+      ],
+      "terms": [
+        "ambochlorin",
+        "amboclorin",
+        "chlocambucil",
+        "chloorambucol",
+        "chlorambucilddv",
+        "chlorambucilum",
+        "chloraminophen",
+        "chloraminophene",
+        "chlorbutin",
+        "chlorbutine",
+        "chlorbutinum",
+        "chloroambucil",
+        "chlorobutin",
+        "chlorobutine",
+        "clorambucil",
+        "clorambucile",
+        "clorambucilo",
+        "ecloril",
+        "elcoril",
+        "elcorin",
+        "leukersan",
+        "leukoran",
+        "linfolizin",
+        "linfolysin",
+        "lympholysin"
+      ],
+      "needed": 1,
+      "seats": [
+        "L01A-2"
+      ]
+    },
+    "DANTROLENE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dantrolene/synonyms/JSON",
+      "sha256": "13292dcb11e7c76d9d35989d802e390ac690fc1ef9f3ef60cc6583d9d044b5e6",
+      "state": "search_only",
+      "cids": [
+        6914273
+      ],
+      "terms": [
+        "agilus",
+        "dantroleno",
+        "dantrolenum"
+      ],
+      "needed": 1,
+      "seats": [
+        "M03C-1"
+      ]
+    },
+    "FUSIDIC ACID": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/fusidic%20acid/synonyms/JSON",
+      "sha256": "e0e127bac9ccd3e09df0458a53f4838f8dbbeef01a09c1b3accccb3beb35a775",
+      "state": "search_only",
+      "cids": [
+        3000226
+      ],
+      "terms": [
+        "flucidin",
+        "fucithalmic",
+        "fusidine",
+        "ramycin",
+        "taksta"
+      ],
+      "needed": 1,
+      "seats": [
+        "D06A-1"
+      ]
+    },
+    "LEVOCETIRIZINE DIHYDROCHLORIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/levocetirizine%20dihydrochloride/synonyms/JSON",
+      "sha256": "caa9f87225f6ccf99c3e67f47fa98139c4803ed4d029fcf2890a011ac32007d2",
+      "state": "search_only",
+      "cids": [
+        9955977
+      ],
+      "terms": [
+        "xusal",
+        "xyzall"
+      ],
+      "needed": 1,
+      "seats": [
+        "R06A-2"
+      ]
+    },
+    "NEOMYCIN (SULFATE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/neomycin%20sulfate/synonyms/JSON",
+      "sha256": "b5b68e7c52b3854ad2c143d58a9cc0f898667829af7d0e37cb4cf3ada0cc89a8",
+      "state": "search_only",
+      "cids": [
+        197162
+      ],
+      "terms": [
+        "bykomycin",
+        "cicatrene",
+        "endomixin",
+        "fraquinol",
+        "graneodin",
+        "myacine",
+        "myciguent",
+        "neobacrin",
+        "neobiotic",
+        "neomix",
+        "neoplex",
+        "neosol",
+        "neosulf",
+        "neovet",
+        "tuttomycin",
+        "vitacilina"
+      ],
+      "needed": 1,
+      "seats": [
+        "J01G-3"
+      ]
+    },
+    "PERMETHRIN": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/permethrin/synonyms/JSON",
+      "sha256": "7e626771892cd250799f9edb43473bda260c0fbea82af4244a993ff891daa014",
+      "state": "search_only",
+      "cids": [
+        40326
+      ],
+      "terms": [
+        "acticin",
+        "ambush",
+        "ambushfog",
+        "chinetrin",
+        "coopex",
+        "corsair",
+        "cosair",
+        "dragnet",
+        "ecsumin",
+        "ectiban",
+        "efmethrin",
+        "eksmin",
+        "elimite",
+        "exmin",
+        "expar",
+        "exsmin",
+        "imperator",
+        "indothrin",
+        "ipitox",
+        "kafil",
+        "kaleait",
+        "kavil",
+        "kestrel",
+        "kudos",
+        "lyclear",
+        "lythrin",
+        "outflank",
+        "perigen",
+        "permasect",
+        "permethrinum",
+        "permetrin",
+        "permetrina",
+        "permitrene",
+        "perthrine",
+        "picket",
+        "pounce",
+        "pramex",
+        "quamlin",
+        "stomoxi",
+        "stomoxin",
+        "stomozan"
+      ],
+      "needed": 1,
+      "seats": [
+        "P03A-1"
+      ]
+    },
+    "RISDIPLAM": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/risdiplam/synonyms/JSON",
+      "sha256": "eed81f2cd767f9a26962e8d33fc1d9ae04072db5adbd390609c2d043e549e93b",
+      "state": "search_only",
+      "cids": [
+        118513932
+      ],
+      "terms": [
+        "risdiplamum"
+      ],
+      "needed": 1,
+      "seats": [
+        "M09A-2"
+      ]
+    },
+    "STANOZOLOL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/stanozolol/synonyms/JSON",
+      "sha256": "fc501b118d6eb0d5ad3ea42b79dc0753a4b5166472407e43a59d164ee81bdd04",
+      "state": "search_only",
+      "cids": [
+        25249
+      ],
+      "terms": [
+        "anabol",
+        "androstanazol",
+        "androstanazole",
+        "androstanazolestanazol",
+        "estazol",
+        "methylstanazol",
+        "stanozolo",
+        "stanozololo",
+        "stanozololum",
+        "strombaject",
+        "tevabolin",
+        "winstroid"
+      ],
+      "needed": 1,
+      "seats": [
+        "A14A-1"
+      ]
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/trazodone%20hydrochloride/synonyms/JSON",
+      "sha256": "f9290f7a4d64ccea1a779850a7c6a55e1e687ad6c87f44ef47f8bec427e4cbec",
+      "state": "search_only",
+      "cids": [
+        62935
+      ],
+      "terms": [
+        "azona",
+        "bimaran",
+        "devidon",
+        "pragmazone",
+        "raldesy",
+        "thombran",
+        "tombran",
+        "trazamine",
+        "trialodine",
+        "tritico",
+        "triticum"
+      ],
+      "needed": 1,
+      "seats": [
+        "N06A-1"
+      ]
+    },
+    "ALBUMIN TANNATE (=TANNALBIN)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/albumin%20tannate/synonyms/JSON",
+      "sha256": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+      "state": "no_cid",
+      "cids": [],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A07X-2"
+      ]
+    },
+    "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aluminum%20dihydroxyallantoinate/synonyms/JSON",
+      "sha256": "1dcefdbaea06b221bcb6b5ece0efe0555b550a26572e7d3c09d2b116ed9a9f43",
+      "state": "search_only",
+      "cids": [
+        18502873
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A02A-2"
+      ]
+    },
+    "AMINOCAPROIC ACID EPSILON-": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/epsilon%20aminocaproic%20acid/synonyms/JSON",
+      "sha256": "41b44f5d8502bee95f195ad6fb329983455c3e82d21404598ea9f456e085d679",
+      "state": "search_only",
+      "cids": [
+        564
+      ],
+      "terms": [
+        "acepramin",
+        "acepramine",
+        "acideaminocaproique",
+        "acideaminocaproque",
+        "acidoaminocaproico",
+        "acidumaminocaproicum",
+        "acikaprin",
+        "afibrin",
+        "amicar",
+        "amikar",
+        "aminocaproate",
+        "aminocaproicacid",
+        "aminocaproicacids",
+        "aminocapronsaure",
+        "aminohexanoicacid",
+        "aminokapron",
+        "atsemin",
+        "caplamin",
+        "capracid",
+        "capralense",
+        "capramol",
+        "capranol",
+        "caproamin",
+        "caprocid",
+        "caprolisin",
+        "eaminocaproate",
+        "eaminocaproicacid",
+        "eaminocaproicacidusp",
+        "eaminohexanoate",
+        "eaminohexanoicacid",
+        "epsamon",
+        "epsicaprom",
+        "epsicapron",
+        "epsikapron",
+        "epsilcapramin",
+        "epsilcapramine",
+        "hemocaprol",
+        "hemopar",
+        "hepin",
+        "ipsilon",
+        "respramin"
+      ],
+      "needed": 3,
+      "seats": [
+        "B02A-3"
+      ]
+    },
+    "ANAGRELIDE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/anagrelide%20hydrochloride/synonyms/JSON",
+      "sha256": "391009d80c3fec63f4c9d4b9783246103c626d05f315c6d18624db843b8e1f93",
+      "state": "search_only",
+      "cids": [
+        135413494
+      ],
+      "terms": [
+        "agrelin",
+        "thromboreductin"
+      ],
+      "needed": 3,
+      "seats": [
+        "L01X-2"
+      ]
+    },
+    "ASPARTATE CALCIUM": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/calcium%20aspartate/synonyms/JSON",
+      "sha256": "d1f62a6537dfd133c056cc70a216e4ffcd43206b228f37faaf5ddb9a6e46b409",
+      "state": "search_only",
+      "cids": [
+        30465
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A12A-1"
+      ]
+    },
+    "ASPARTATE POTASSIUM L-": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/potassium%20L-aspartate/synonyms/JSON",
+      "sha256": "4c434c42d96ccb58c7b840c9a6a496f74886abc9140bc90f4c61254973e7186c",
+      "state": "search_only",
+      "cids": [
+        86593468
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A12B-3"
+      ]
+    },
+    "BENZARONE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/benzarone/synonyms/JSON",
+      "sha256": "d154901dfb21087f4a2ad253c5750d7f8952e4767fd2cac4a6b68586bdd76a5d",
+      "state": "search_only",
+      "cids": [
+        255968
+      ],
+      "terms": [
+        "benzaron",
+        "benzarona",
+        "benzaronum",
+        "fagivil",
+        "fragivil",
+        "fragivix",
+        "vasoc",
+        "venagil"
+      ],
+      "needed": 3,
+      "seats": [
+        "C05C-3"
+      ]
+    },
+    "BETAMETHASONE SODIUM PHOSPHATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/betamethasone%20sodium%20phosphate/synonyms/JSON",
+      "sha256": "8cfa656681722e2bdfa3ad63aa54dbd52c0fb0eb88f669b6f68432dff0dda2a6",
+      "state": "search_only",
+      "cids": [
+        65478
+      ],
+      "terms": [
+        "bentelan",
+        "betnesol",
+        "vistamethasone"
+      ],
+      "needed": 3,
+      "seats": [
+        "S01B-2"
+      ]
+    },
+    "BETHANECHOL CHLORIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/bethanechol%20chloride/synonyms/JSON",
+      "sha256": "ca61078a5fa7619db48975ad5697dc9d1df743f1ed26f1a056ca617d0a34fe69",
+      "state": "search_only",
+      "cids": [
+        11548
+      ],
+      "terms": [
+        "duvoid",
+        "mechotane",
+        "mechothane",
+        "mecothane",
+        "mictone",
+        "mictrol",
+        "muscaran",
+        "myocholine",
+        "myotonachol"
+      ],
+      "needed": 3,
+      "seats": [
+        "N07A-1"
+      ]
+    },
+    "BIFONAZOLE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/bifonazole/synonyms/JSON",
+      "sha256": "e9efcddf82dd8c24a65068497ad680ad3ea0dea27a87e98469120710c0901b6c",
+      "state": "search_only",
+      "cids": [
+        2378
+      ],
+      "terms": [
+        "amycor",
+        "azolmen",
+        "bayerbrandofbifonazole",
+        "bedriol",
+        "bifonazol",
+        "bifonazolo",
+        "bifonazolum",
+        "canestenextrabifonazol",
+        "mycospor",
+        "mycosporan",
+        "trifonazole"
+      ],
+      "needed": 3,
+      "seats": [
+        "D01A-1"
+      ]
+    },
+    "BROMHEXINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/bromhexine%20hydrochloride/synonyms/JSON",
+      "sha256": "e62c1305dbcfe959e0892821fa181a3aec530eb7b2d8c6d44c859cecd1d87613",
+      "state": "search_only",
+      "cids": [
+        5702220
+      ],
+      "terms": [
+        "auxit",
+        "brombenzonium",
+        "bromessina",
+        "broncokin",
+        "lisomucin",
+        "ophtolsol",
+        "quentan",
+        "viscolyt"
+      ],
+      "needed": 3,
+      "seats": [
+        "R05C-3"
+      ]
+    },
+    "BUTENAFINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/butenafine%20hydrochloride/synonyms/JSON",
+      "sha256": "77f863fef9961f0dbb4fd462bf6274acf1e7dc3d1fd8f6827525401cfa5da163",
+      "state": "search_only",
+      "cids": [
+        443867
+      ],
+      "terms": [
+        "scorba",
+        "volley"
+      ],
+      "needed": 2,
+      "seats": [
+        "D01A-2"
+      ]
+    },
+    "CEFADROXIL (MONOHYDRATE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/cefadroxil%20monohydrate/synonyms/JSON",
+      "sha256": "fece78e35fbf6837deb5aa2e87352427362c290c02d8e01c463f6ca11e2b515b",
+      "state": "search_only",
+      "cids": [
+        47964
+      ],
+      "terms": [
+        "bidocef",
+        "bidocel"
+      ],
+      "needed": 3,
+      "seats": [
+        "J01D-3"
+      ]
+    },
+    "CHOLINE SALICYLATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/choline%20salicylate/synonyms/JSON",
+      "sha256": "57caa53be7ceb4506f96c809e27874f4d6f3c974a54efde936e15bae954ff8a4",
+      "state": "search_only",
+      "cids": [
+        54686350
+      ],
+      "terms": [
+        "actasal",
+        "arthropan",
+        "artrobione",
+        "cholinesalicylate",
+        "dinnefords",
+        "mundasal",
+        "mundisal",
+        "salicol",
+        "satibon",
+        "syrap"
+      ],
+      "needed": 3,
+      "seats": [
+        "A01A-3"
+      ]
+    },
+    "CISATRACURIUM BESYLATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/cisatracurium%20besylate/synonyms/JSON",
+      "sha256": "c570fbbf8ada1b95559711f7fc6cd2e5735222c21d60d74744f4f321a02ebeae",
+      "state": "search_only",
+      "cids": [
+        62886
+      ],
+      "terms": [
+        "nimbium"
+      ],
+      "needed": 2,
+      "seats": [
+        "M03A-2"
+      ]
+    },
+    "COBAMAMIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/cobamamide/synonyms/JSON",
+      "sha256": "6706be91daebdd1f8c43313d858d64bdfd5bfb7d3042e0dc10b740407919dd8d",
+      "state": "multiple_cids",
+      "cids": [
+        6436143,
+        6474320,
+        20055083,
+        24892716,
+        25199905,
+        50919618,
+        60148401,
+        70678541,
+        71308568,
+        91820207,
+        129893563,
+        131635025,
+        139033579,
+        146157058,
+        146678993,
+        168314713,
+        168432540,
+        177746972
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "B03B-3"
+      ]
+    },
+    "COCARBOXYLASE (=THIAMINE PYROPHOSPHATE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/cocarboxylase/synonyms/JSON",
+      "sha256": "218354561218ffee2cc8e13e102eb1f702a0dfabba597f8db48e2e6ad6b76574",
+      "state": "search_only",
+      "cids": [
+        9068
+      ],
+      "terms": [
+        "berolase",
+        "biosyth",
+        "bioxilasi",
+        "bioxylasi",
+        "bivitasi",
+        "cocarbina",
+        "cocarboxil",
+        "cocarboxilasa",
+        "cocarboxylasum",
+        "cocarvit",
+        "coenbione",
+        "coneurina",
+        "cothiamine",
+        "coxylase",
+        "diphosphothiamin",
+        "diphosphothiamine",
+        "farmaneurina",
+        "magnesiocarbina",
+        "metabolase",
+        "nutrase",
+        "pyrolase",
+        "pyruvodehydrase",
+        "stadion",
+        "thiaminediphosphate",
+        "thiaminepyrophosphate",
+        "thiaminpyrophosphate",
+        "tiaxin"
+      ],
+      "needed": 3,
+      "seats": [
+        "A11D-3"
+      ]
+    },
+    "CROTAMITON": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/crotamiton/synonyms/JSON",
+      "sha256": "d25c6f0cc2db4cc8eb4033ed2c40b87daaf696b210cbc72984b95b0c492cc220",
+      "state": "search_only",
+      "cids": [
+        2883
+      ],
+      "terms": [
+        "crotaglin",
+        "crotalgin",
+        "crotamitone",
+        "crotamitonum",
+        "crotan",
+        "eurax"
+      ],
+      "needed": 3,
+      "seats": [
+        "P03A-3"
+      ]
+    },
+    "DEXCHLORPHENIRAMINE MALEATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dexchlorpheniramine%20maleate/synonyms/JSON",
+      "sha256": "f30e3d234669ecb57dfbcb59d73d59cff4bde4ccb019fd141bfe8c258251a1e3",
+      "state": "search_only",
+      "cids": [
+        5281070
+      ],
+      "terms": [
+        "mylaramine",
+        "polmon",
+        "ryclora"
+      ],
+      "needed": 2,
+      "seats": [
+        "R06A-3"
+      ]
+    },
+    "DICETHIAMINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dicethiamine%20hydrochloride/synonyms/JSON",
+      "sha256": "9640c31334bcd33f94fc45b8e095d67180ade3259156e5f20c31daf24dd84b9c",
+      "state": "search_only",
+      "cids": [
+        3035267
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A11D-2"
+      ]
+    },
+    "DICYCLOMINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dicyclomine/synonyms/JSON",
+      "sha256": "ccfd88ec7995d5b3f477cb0f1a24d9486bd1db1b8a352481b188a3266837088c",
+      "state": "search_only",
+      "cids": [
+        3042
+      ],
+      "terms": [
+        "atumin",
+        "bentomine",
+        "byclomine",
+        "dicicloverina",
+        "dicycloverin",
+        "dicycloverinum",
+        "dicymine",
+        "diocyl",
+        "dyspas",
+        "kolantyl",
+        "mamiesan",
+        "procyclomin",
+        "sawamin"
+      ],
+      "needed": 3,
+      "seats": [
+        "A03A-3"
+      ]
+    },
+    "DIHYDROERGOTAMINE METHANESULPHONATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dihydroergotamine%20methanesulphonate/synonyms/JSON",
+      "sha256": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+      "state": "no_cid",
+      "cids": [],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "N02C-1"
+      ]
+    },
+    "DIISOPROPYLAMINE DICHLORACETATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/diisopropylamine%20dichloracetate/synonyms/JSON",
+      "sha256": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+      "state": "no_cid",
+      "cids": [],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A05B-2"
+      ]
+    },
+    "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/disodium%20clodronate%20tetrahydrate/synonyms/JSON",
+      "sha256": "f7de6bcf8897c1ff7879baa56b1ffd00c4b5df3c361c96af6797dec3e96ad6f4",
+      "state": "search_only",
+      "cids": [
+        23724874
+      ],
+      "terms": [
+        "bonefos",
+        "difosfonal"
+      ],
+      "needed": 3,
+      "seats": [
+        "M05B-2"
+      ]
+    },
+    "DYPHYLLINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dyphylline/synonyms/JSON",
+      "sha256": "6812378a0b0fc181e5b7974350a47c3156ddbb52f09824aa8f6e9848548cfcd8",
+      "state": "search_only",
+      "cids": [
+        3182
+      ],
+      "terms": [
+        "afiphyllin",
+        "aristophyllin",
+        "asthmolysin",
+        "astmamasit",
+        "astmophysine",
+        "astrophyllin",
+        "athmolysin",
+        "circain",
+        "circair",
+        "coronal",
+        "coronarin",
+        "corphyllin",
+        "cortheophylline",
+        "diphylline",
+        "diprofillin",
+        "diprophyllinum",
+        "dipropylline",
+        "droxine",
+        "dyflex",
+        "dyphyllyne",
+        "glyfyllin",
+        "glyphyllin",
+        "glyphylline",
+        "glyphyllinum",
+        "hidroxiteofillina",
+        "hiphyllin",
+        "hyphylline",
+        "iphyllin",
+        "isophyllen",
+        "liactemin",
+        "lufyllin",
+        "neophyl",
+        "neophyllin",
+        "neophylline",
+        "neostenovasan",
+        "neothyllin",
+        "neothylline",
+        "neotilina",
+        "neufil",
+        "neutrafil",
+        "neutrafillina",
+        "neutraphyllin",
+        "neutraphylline",
+        "neutroxantina",
+        "prophyllen",
+        "propyphyllin",
+        "protheophylline",
+        "purifilin",
+        "silbephyllin",
+        "silbephylline",
+        "solufilin",
+        "solufyllin",
+        "soluphyllin",
+        "synthophylline",
+        "tefilan",
+        "teofen",
+        "tesfen",
+        "theal",
+        "thefulan",
+        "thefylan"
+      ],
+      "needed": 2,
+      "seats": [
+        "R03D-3"
+      ]
+    },
+    "EMEDASTINE (AS DIFUMARATE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/emedastine%20difumarate/synonyms/JSON",
+      "sha256": "c58797f1081c7bcce27db8819abcfe10a78633a8ae3840db93033851f572373d",
+      "state": "search_only",
+      "cids": [
+        5282485
+      ],
+      "terms": [
+        "rapimine",
+        "remicut"
+      ],
+      "needed": 3,
+      "seats": [
+        "S01G-3"
+      ]
+    },
+    "ETOFENAMATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/etofenamate/synonyms/JSON",
+      "sha256": "dc1df96ed47d7967d374976617e40771ff69eaa558f627f8c1c3c5bb3097c2f9",
+      "state": "search_only",
+      "cids": [
+        35375
+      ],
+      "terms": [
+        "bayro",
+        "bayrogel",
+        "ethofenamate",
+        "etofenamateetofenamate",
+        "etofenamato",
+        "etofenamatum",
+        "rheumon",
+        "traumon"
+      ],
+      "needed": 3,
+      "seats": [
+        "M02A-2"
+      ]
+    },
+    "FLUDIAZEPAM": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/fludiazepam/synonyms/JSON",
+      "sha256": "c703f3a85a61d285716d077a665ecfb746a5638d61dffd2a0aa96923fce4c35c",
+      "state": "search_only",
+      "cids": [
+        3369
+      ],
+      "terms": [
+        "erispan",
+        "fludiazepamum",
+        "fludiazepan"
+      ],
+      "needed": 3,
+      "seats": [
+        "N05B-3"
+      ]
+    },
+    "FLUOCINONIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/fluocinonide/synonyms/JSON",
+      "sha256": "8e01263d8adfd66969141cbe4206632bf16a170b5ac359047d81b52960136a55",
+      "state": "search_only",
+      "cids": [
+        9642
+      ],
+      "terms": [
+        "fluocinolide",
+        "fluocinomide",
+        "fluocinonida",
+        "fluocinonido",
+        "fluocinonidum",
+        "fluonex",
+        "lidemol",
+        "lidex",
+        "lyderm",
+        "tiamol",
+        "vanos"
+      ],
+      "needed": 3,
+      "seats": [
+        "D07A-3"
+      ]
+    },
+    "FLUOROMETHOLONE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/fluorometholone/synonyms/JSON",
+      "sha256": "a223aa06316126d3976f326fc26954ea552fb61bf13e7564898fcd96b110df70",
+      "state": "search_only",
+      "cids": [
+        9878
+      ],
+      "terms": [
+        "cortilet",
+        "delmeson",
+        "fluaton",
+        "flumetholon",
+        "fluormetholon",
+        "fluormetholone",
+        "fluormetholonum",
+        "fluoromethalone",
+        "fluorometholon",
+        "fluorometholonum",
+        "fluorometolona",
+        "fluorometolone",
+        "oxylone",
+        "trilcin"
+      ],
+      "needed": 3,
+      "seats": [
+        "S01B-1"
+      ]
+    },
+    "GABEXATE MESILATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/gabexate%20mesilate/synonyms/JSON",
+      "sha256": "a9f7c12aae5013982856461ddd79dfb628f38625850547fcbc38b615f9c94adb",
+      "state": "search_only",
+      "cids": [
+        6604561
+      ],
+      "terms": [
+        "arodate"
+      ],
+      "needed": 3,
+      "seats": [
+        "B02A-2"
+      ]
+    },
+    "GEMCITABINE HYDROCHLORIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/gemcitabine%20hydrochloride/synonyms/JSON",
+      "sha256": "862c3dad7604d9b56dd4b178e4acf6e785391579dceb37cf4da4a81bbebefc96",
+      "state": "search_only",
+      "cids": [
+        60749
+      ],
+      "terms": [
+        "avgemsi",
+        "infugem",
+        "inlexzo"
+      ],
+      "needed": 3,
+      "seats": [
+        "L01B-3"
+      ]
+    },
+    "GESTRINONE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/gestrinone/synonyms/JSON",
+      "sha256": "6150115806d9ad37b9d7215d2d3ba185db24202c368dda6d481b23fbf2d7934a",
+      "state": "search_only",
+      "cids": [
+        27812
+      ],
+      "terms": [
+        "dimetriose",
+        "dimetrose",
+        "ethylnorgestrienone",
+        "gestrigone",
+        "gestrinona",
+        "gestrinonum",
+        "nemestran",
+        "tridomose"
+      ],
+      "needed": 3,
+      "seats": [
+        "G03X-3"
+      ]
+    },
+    "GUANETHIDINE SULFATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/guanethidine%20sulfate/synonyms/JSON",
+      "sha256": "0a3a7cbf3cb6cfc9f3ec03140b1cbc375c8088d6e3919c7c0582513d52cdadce",
+      "state": "search_only",
+      "cids": [
+        65328
+      ],
+      "terms": [
+        "guanethidinesulfate",
+        "iporal",
+        "isobarin"
+      ],
+      "needed": 3,
+      "seats": [
+        "C02C-3"
+      ]
+    },
+    "HYDRALAZINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hydralazine%20hydrochloride/synonyms/JSON",
+      "sha256": "aa06bac56b5c2ada4dfdbf425f83593c9c159e3ab199f3ce1cb6285941f80b01",
+      "state": "search_only",
+      "cids": [
+        9351
+      ],
+      "terms": [
+        "aiselazine",
+        "apresine",
+        "apressin",
+        "apressinum",
+        "dralzine",
+        "hipoftalin",
+        "hydralazinhydrochlorid",
+        "hyperazin",
+        "hyperex",
+        "lopress",
+        "rolazine"
+      ],
+      "needed": 3,
+      "seats": [
+        "C02D-1"
+      ]
+    },
+    "HYDROXYCHLOROQUINE SULFATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hydroxychloroquine%20sulfate/synonyms/JSON",
+      "sha256": "622a20b308f162536f0a71c543cb9c0e98f4c9610852dfecff599dcb01148c8f",
+      "state": "search_only",
+      "cids": [
+        12947
+      ],
+      "terms": [
+        "ercoquin",
+        "oxiklorin",
+        "plaquinol",
+        "quensyl",
+        "quinoric",
+        "sovuna",
+        "toremonil"
+      ],
+      "needed": 3,
+      "seats": [
+        "P01B-1"
+      ]
+    },
+    "HYMECROMONE (=IMECROMONE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hymecromone/synonyms/JSON",
+      "sha256": "2ea5bee1288720d9aac17861e6e7cebfd5cebe0a527e09ab1b88efe8467bd379",
+      "state": "search_only",
+      "cids": [
+        5280567
+      ],
+      "terms": [
+        "bilcolic",
+        "bilicante",
+        "cantabilin",
+        "cantabiline",
+        "cholestil",
+        "cholonerton",
+        "cholspasmin",
+        "crodimon",
+        "eurogae",
+        "eurogale",
+        "himecol",
+        "himecromona",
+        "hymechrome",
+        "hymechromone",
+        "hymecromon",
+        "hymecromonum",
+        "imechromone",
+        "medilla",
+        "mendiaxon",
+        "resocyanine"
+      ],
+      "needed": 3,
+      "seats": [
+        "A05A-2"
+      ]
+    },
+    "HYOSCYAMINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hyoscyamine/synonyms/JSON",
+      "sha256": "dc4eb29e7f72d28f3e3b737fb16159ba62147ad7c5e61d43da3ad01e7977e63b",
+      "state": "multiple_cids",
+      "cids": [
+        3661,
+        64692,
+        154417,
+        174174,
+        637577,
+        5318386,
+        78358485
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A03B-1"
+      ]
+    },
+    "LERCANIDIPINE HYDROCHLORIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/lercanidipine%20hydrochloride/synonyms/JSON",
+      "sha256": "4c7eec4b279a19ffb81c1e5ca3ef63997ff81421f85330f42a9025da7837e093",
+      "state": "search_only",
+      "cids": [
+        157917
+      ],
+      "terms": [
+        "cardiovasc",
+        "carmen",
+        "corifeo",
+        "lercadip",
+        "lercan",
+        "lercanidipinehcl",
+        "lercapin",
+        "lercaton",
+        "lerkamen",
+        "lerzam",
+        "renovia",
+        "vasodip",
+        "zandip",
+        "zanedip",
+        "zanicor"
+      ],
+      "needed": 3,
+      "seats": [
+        "C08C-3"
+      ]
+    },
+    "LEUCOVORIN CALCIUM": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/leucovorin%20calcium/synonyms/JSON",
+      "sha256": "b2789921ae1477dd053f532afa15ebf8230874d9550d4d4f511f5951b3dd5ab3",
+      "state": "search_only",
+      "cids": [
+        135403647
+      ],
+      "terms": [
+        "adinepar",
+        "calcifolin",
+        "calciumfolinate",
+        "calfolex",
+        "calinat",
+        "cehafolin",
+        "citofolin",
+        "citrec",
+        "dalisol",
+        "disintox",
+        "divical",
+        "ecofol",
+        "emovis",
+        "folacal",
+        "folaren",
+        "folaxin",
+        "foliben",
+        "folidan",
+        "folidar",
+        "folinac",
+        "folinoral",
+        "folinvit",
+        "foliplus",
+        "folix",
+        "lederfolat",
+        "lederfolin",
+        "lederfoline",
+        "leucosar",
+        "rescufolin",
+        "rescuvolin",
+        "tonofolin",
+        "vykoura",
+        "wellcovorin"
+      ],
+      "needed": 3,
+      "seats": [
+        "V03A-3"
+      ]
+    },
+    "LINDANE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/lindane/synonyms/JSON",
+      "sha256": "e8d007211df8b6705c23f8a9fdf1c868dc546bd5c9981fef305d47573ef6467f",
+      "state": "search_only",
+      "cids": [
+        727
+      ],
+      "terms": [
+        "aalindan",
+        "aficide",
+        "agrocide",
+        "agronexit",
+        "ameisenatod",
+        "ameisentod",
+        "aparasin",
+        "aphtiria",
+        "aphtitria",
+        "aplidal",
+        "arbitex",
+        "benhexachlor",
+        "benhexol",
+        "benzanex",
+        "benzex",
+        "bexol",
+        "celanex",
+        "chloresene",
+        "codechine",
+        "devoran",
+        "dolmix",
+        "entomoxan",
+        "esoderm",
+        "exagama",
+        "forlin",
+        "gallogama",
+        "gamacarbatox",
+        "gamacid",
+        "gamacide",
+        "gamaphex",
+        "gamene",
+        "gamiso",
+        "gammahexa",
+        "gammahexane",
+        "gammalin",
+        "gammallin",
+        "gammaterr",
+        "gammaxene",
+        "gammex",
+        "gammopaz",
+        "gamtox",
+        "geobilan",
+        "gexane",
+        "gyben",
+        "heclotox",
+        "hecoltox",
+        "hexablanc",
+        "hexachlor",
+        "hexachloran",
+        "hexachlorane",
+        "hexachlorcyclohexan",
+        "hexachlorocyclohexanes",
+        "hexachlorzyklohexan",
+        "hexamul",
+        "hexapoudre",
+        "hexatox",
+        "hexaverm",
+        "hexcidum",
+        "hexicide",
+        "hexyclan",
+        "hilbeech",
+        "hortex",
+        "inexit",
+        "isatox",
+        "isotox",
+        "jacutin",
+        "kanodane",
+        "kokotine",
+        "lasochron",
+        "lendine",
+        "lentox",
+        "lidenal",
+        "lindafor",
+        "lindagam",
+        "lindagrain",
+        "lindagranox",
+        "lindalo",
+        "lindamul",
+        "lindan",
+        "lindano",
+        "lindanum",
+        "lindapoudre",
+        "lindaterra",
+        "lindatox",
+        "lindex",
+        "lindosep",
+        "lintox",
+        "linvur",
+        "lorexane",
+        "mszycol",
+        "nexit",
+        "nicochloran",
+        "novigam",
+        "novigan",
+        "omnitox",
+        "ovadziak",
+        "owadziak",
+        "pedraczak",
+        "pflanzol",
+        "quellada",
+        "scabecid",
+        "scabene",
+        "silvanol",
+        "spritzlindane",
+        "spruehpflanzol",
+        "streunex",
+        "submar",
+        "viton"
+      ],
+      "needed": 2,
+      "seats": [
+        "P03A-2"
+      ]
+    },
+    "MECOBALAMIN": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/mecobalamin/synonyms/JSON",
+      "sha256": "a2ee69812f69e7d6e7f13714df45da44012bd73c7b1b4a7daeb9c6d5a835c32a",
+      "state": "multiple_cids",
+      "cids": [
+        6436232,
+        6474318,
+        10898559,
+        15575651,
+        16686083,
+        46783729,
+        60196341,
+        71306319,
+        71749922,
+        72784645,
+        73415798,
+        73995014,
+        91972121,
+        131724228,
+        139033638,
+        145705915,
+        156599003,
+        168314612,
+        177746970,
+        179449326
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "B03B-1"
+      ]
+    },
+    "METHSCOPOLAMINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methscopolamine/synonyms/JSON",
+      "sha256": "45852583ffca3b9d9166d7a772758e15687c71dd904c4025a29a187164fd5d5a",
+      "state": "multiple_cids",
+      "cids": [
+        71183,
+        5459110
+      ],
+      "terms": [],
+      "needed": 2,
+      "seats": [
+        "A03B-3"
+      ]
+    },
+    "METHYLEPHEDRINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methylephedrine/synonyms/JSON",
+      "sha256": "89dd57f36bb4ee6d805fba83875cd6ceb55f7e54db97b306df66d04ff0307882",
+      "state": "search_only",
+      "cids": [
+        64782
+      ],
+      "terms": [
+        "tybraine"
+      ],
+      "needed": 3,
+      "seats": [
+        "R03C-2"
+      ]
+    },
+    "METHYLERGONOVINE MALEATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methylergonovine%20maleate/synonyms/JSON",
+      "sha256": "dca6f5bc2e2d3c23db9b082b30462e515e502de3a50cfaeb0c727ba32300e705",
+      "state": "search_only",
+      "cids": [
+        5281072
+      ],
+      "terms": [
+        "erezingen"
+      ],
+      "needed": 3,
+      "seats": [
+        "G02A-2"
+      ]
+    },
+    "MIDODRINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/midodrine%20hydrochloride/synonyms/JSON",
+      "sha256": "4356bae0bf434ecf25a7a0e750ec8f1b4a7161283940249dd742b022434bd1b6",
+      "state": "search_only",
+      "cids": [
+        18340
+      ],
+      "terms": [
+        "amatine",
+        "bramox",
+        "hipertan",
+        "metligene",
+        "metligine",
+        "midamine",
+        "midodrinehydrochloride",
+        "orvaten",
+        "proamantine"
+      ],
+      "needed": 3,
+      "seats": [
+        "C01C-1"
+      ]
+    },
+    "NANDROLONE 19-PHENYLPROPIONATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/nandrolone%20phenylpropionate/synonyms/JSON",
+      "sha256": "4b14837da8263cb63c3a88317005060a0c6f6fede55f1fa53887fa4a0c880628",
+      "state": "search_only",
+      "cids": [
+        229455
+      ],
+      "terms": [
+        "activin",
+        "activine",
+        "anabosan",
+        "anticatabolin",
+        "durabolin",
+        "equibolin",
+        "fenobolin",
+        "hybolin",
+        "nandrobolic",
+        "nandrolin",
+        "nerobil",
+        "nerobolil",
+        "nerobolyl",
+        "norandrol",
+        "phenobolin",
+        "sintabolin",
+        "strabolene",
+        "superanabolon"
+      ],
+      "needed": 3,
+      "seats": [
+        "A14A-2"
+      ]
+    },
+    "NIFUROXAZIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/nifuroxazide/synonyms/JSON",
+      "sha256": "a45ad7cf64647db5c3ebe32e3f6f7f6c99a231efc7f5ea62398d8be8ba27e862",
+      "state": "search_only",
+      "cids": [
+        5337997
+      ],
+      "terms": [
+        "diarlidan",
+        "diaryl",
+        "dicoferin",
+        "ercefurol",
+        "ercefuryl",
+        "nifuroxazid",
+        "nifuroxazida",
+        "nifuroxazidum",
+        "pentofuryl"
+      ],
+      "needed": 3,
+      "seats": [
+        "A07A-2"
+      ]
+    },
+    "NITROFURAZONE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/nitrofurazone/synonyms/JSON",
+      "sha256": "2e663e47b2521d816ec43a2e375e95b788936d65d97322e03e0799d015ab6477",
+      "state": "search_only",
+      "cids": [
+        5447130
+      ],
+      "terms": [
+        "acutol",
+        "aldomycin",
+        "alfucin",
+        "amifur",
+        "babrocid",
+        "becafurazone",
+        "biofuracina",
+        "biofurea",
+        "chemofuran",
+        "chixin",
+        "cocafurin",
+        "coxistat",
+        "dermofural",
+        "dymazone",
+        "dynazone",
+        "eldezol",
+        "fedacin",
+        "flavazone",
+        "fracine",
+        "furacilin",
+        "furacilinum",
+        "furacillin",
+        "furacin",
+        "furacine",
+        "furacinetten",
+        "furacinsolubledressing",
+        "furacoccid",
+        "furacort",
+        "furacycline",
+        "furaderm",
+        "furagent",
+        "furalcyn",
+        "furaldon",
+        "furalone",
+        "furametral",
+        "furanofteno",
+        "furaplast",
+        "furaseptyl",
+        "furaskin",
+        "furatsilin",
+        "furaziline",
+        "furazin",
+        "furazina",
+        "furazolw",
+        "furazone",
+        "furazyme",
+        "furesol",
+        "furosem",
+        "fuvacillin",
+        "hemofuran",
+        "ibiofural",
+        "mammex",
+        "mastofuran",
+        "monafuracin",
+        "monafuracis",
+        "monofuracin",
+        "nefco",
+        "nifucin",
+        "nifurid",
+        "nifuzon",
+        "nitrofural",
+        "nitrofuralum",
+        "nitrofuran",
+        "nitrofurane",
+        "nitrofurazan",
+        "nitrofurazonum",
+        "nitrofurol",
+        "nitrozone",
+        "otofural",
+        "otofuran",
+        "rivafurazon",
+        "sanfuran",
+        "vabrocid",
+        "vadrocid",
+        "yatrocin"
+      ],
+      "needed": 3,
+      "seats": [
+        "D08A-2"
+      ]
+    },
+    "NYSTATIN": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/nystatin/synonyms/JSON",
+      "sha256": "7b3f22a40dfdf8381177dce2b2936890621564c251b22a92f242e7c9bc8049aa",
+      "state": "multiple_cids",
+      "cids": [
+        4568,
+        14960,
+        443663,
+        5311331,
+        5702099,
+        6420032,
+        6433272,
+        6708468,
+        11286230,
+        16219709,
+        24840667,
+        44424838,
+        60196358,
+        71308475,
+        73952271,
+        118989704,
+        129627734,
+        133124921,
+        138403272,
+        146156144,
+        154731068,
+        162343947,
+        168315377,
+        177746969,
+        177833644
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A07A-1",
+        "G01A-1"
+      ]
+    },
+    "OTILONIUM BROMIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/otilonium%20bromide/synonyms/JSON",
+      "sha256": "9a01a0a76b550850985bad5dba62c55f283c01dc61310134808b939bac54a9b1",
+      "state": "search_only",
+      "cids": [
+        72092
+      ],
+      "terms": [
+        "doralin",
+        "octyloniumbromide",
+        "otiloniumbromide"
+      ],
+      "needed": 3,
+      "seats": [
+        "A03A-2"
+      ]
+    },
+    "PANAZON": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/panazon/synonyms/JSON",
+      "sha256": "50d644f457ae09ba9bf40a7183f19239a97a2d1a869d1f7385f56634707ecfc8",
+      "state": "search_only",
+      "cids": [
+        107975
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A07A-3"
+      ]
+    },
+    "PHENAZOPYRIDINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/phenazopyridine%20hydrochloride/synonyms/JSON",
+      "sha256": "2280fc4d6bb833b36b43773476465334979a06299d5aa35bbafe8cbcb45e35dc",
+      "state": "search_only",
+      "cids": [
+        8691
+      ],
+      "terms": [
+        "azodyne",
+        "azomine",
+        "azosulfisox",
+        "bisteril",
+        "diridone",
+        "mallofeen",
+        "mallophene",
+        "nefrecil",
+        "phenazodine",
+        "pirid",
+        "pyrazodine",
+        "pyridacil",
+        "pyridene",
+        "pyridivite",
+        "pyripyridium",
+        "pyrizin",
+        "sedural",
+        "suladyne",
+        "urazium",
+        "uridinal",
+        "uriplex",
+        "urodine"
+      ],
+      "needed": 3,
+      "seats": [
+        "G04B-3"
+      ]
+    },
+    "PHENPROBAMATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/phenprobamate/synonyms/JSON",
+      "sha256": "0a66f904357ce8bf4e259545d17474bf31495fd97f2c5003c8ff4cb1c3ff19fd",
+      "state": "search_only",
+      "cids": [
+        4770
+      ],
+      "terms": [
+        "actiphan",
+        "actozine",
+        "ansepron",
+        "eirenal",
+        "extacol",
+        "fenprobamato",
+        "gamaquil",
+        "nelaxan",
+        "palmita",
+        "phenoprobamate",
+        "phenprobamat",
+        "phenprobamatum",
+        "proformiphen",
+        "quamaquil",
+        "qumamquil",
+        "spantol"
+      ],
+      "needed": 3,
+      "seats": [
+        "M03B-3"
+      ]
+    },
+    "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/phenylpropanolamine%20hydrochloride/synonyms/JSON",
+      "sha256": "77d3cbf0a1cf3b0bac8deff2550a259bc326818f62623abc7bbb8bd03c9aa6ec",
+      "state": "search_only",
+      "cids": [
+        62943
+      ],
+      "terms": [
+        "decolgen",
+        "hydriatine",
+        "monydrin",
+        "mucorama",
+        "mydriatine",
+        "nobese",
+        "obestat"
+      ],
+      "needed": 3,
+      "seats": [
+        "R01B-2"
+      ]
+    },
+    "PIMECROLIMUS": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/pimecrolimus/synonyms/JSON",
+      "sha256": "9d3ab8ec5f26cd9cec346547290e0558bb7e64cbd4a0582726255f49d790526d",
+      "state": "search_only",
+      "cids": [
+        6509979
+      ],
+      "terms": [
+        "elidel",
+        "pimecrolimusum"
+      ],
+      "needed": 3,
+      "seats": [
+        "D11A-1"
+      ]
+    },
+    "PITOLISANT HYDROCHLORIDE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/pitolisant%20hydrochloride/synonyms/JSON",
+      "sha256": "59d831ccdb3c224bdc016072393aede89ba31b119b85071d85560dd450109bf2",
+      "state": "search_only",
+      "cids": [
+        11551689
+      ],
+      "terms": [
+        "ciproxidine"
+      ],
+      "needed": 3,
+      "seats": [
+        "N07X-3"
+      ]
+    },
+    "POTASSIUM GLUCONATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/potassium%20gluconate/synonyms/JSON",
+      "sha256": "3c81caecda7b28a9ba3d92c7100c7a09e91e5965c6a9aeaf75e95a6f647b05f7",
+      "state": "search_only",
+      "cids": [
+        16760467
+      ],
+      "terms": [
+        "gluconsan",
+        "katorin",
+        "potalium",
+        "potasoral",
+        "potassuril",
+        "sirokal"
+      ],
+      "needed": 3,
+      "seats": [
+        "A12B-2"
+      ]
+    },
+    "PRAZOSIN (HCL)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/prazosin%20hydrochloride/synonyms/JSON",
+      "sha256": "bc8c7bbce2c2f3f65bff26f80b295b540daffcadc12afd54987d3b80d263b9ec",
+      "state": "search_only",
+      "cids": [
+        68546
+      ],
+      "terms": [
+        "deprazolin",
+        "duramipress",
+        "hypovasole",
+        "kentovace",
+        "peripress",
+        "prazosinhydrochloride",
+        "sinetens",
+        "vasoflex"
+      ],
+      "needed": 3,
+      "seats": [
+        "C02C-2"
+      ]
+    },
+    "PROCATEROL HYDROCHLORIDE HEMIHYDRATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/procaterol%20hydrochloride%20hemihydrate/synonyms/JSON",
+      "sha256": "16648fb76c97301c9bdfedaa2d14d8e066fdeb2866ec7b03a176d8272ce5eafb",
+      "state": "search_only",
+      "cids": [
+        23724982
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "R03C-1"
+      ]
+    },
+    "QUINACRINE (HCL)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/quinacrine%20hydrochloride/synonyms/JSON",
+      "sha256": "98102d0c0ec279c14b81d0b64125e71f4725bd78307dbdb71d2cc85550506677",
+      "state": "multiple_cids",
+      "cids": [
+        237,
+        6239,
+        2725002,
+        5351141
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "P01A-3"
+      ]
+    },
+    "RACECADOTRIL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/racecadotril/synonyms/JSON",
+      "sha256": "443d968c87d9db10432ac67cf0e72d9cd04eb1a94b276aa386360a5d58dfdb01",
+      "state": "search_only",
+      "cids": [
+        107751
+      ],
+      "terms": [
+        "hidrasec",
+        "racecadotrilo",
+        "racecadotrilum",
+        "tiorfix"
+      ],
+      "needed": 3,
+      "seats": [
+        "A07X-1"
+      ]
+    },
+    "RITODRINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ritodrine%20hydrochloride/synonyms/JSON",
+      "sha256": "9a2f918d31bac66d79cc9f909d7e8bb035ddf9cd0d690be95337e57b0bc9edb3",
+      "state": "search_only",
+      "cids": [
+        3040551
+      ],
+      "terms": [
+        "luteonin",
+        "prepar",
+        "utopar",
+        "yutopar"
+      ],
+      "needed": 3,
+      "seats": [
+        "G02C-1"
+      ]
+    },
+    "SULCONAZOLE NITRATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sulconazole%20nitrate/synonyms/JSON",
+      "sha256": "e7788c08f16de29efb55ae0521ca48804444bfe6afd3550f63d6d38bed55bbc5",
+      "state": "search_only",
+      "cids": [
+        65495
+      ],
+      "terms": [
+        "sulconazolenitrate",
+        "sulcosyn"
+      ],
+      "needed": 3,
+      "seats": [
+        "D01A-3"
+      ]
+    },
+    "SULFADIAZINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sulfadiazine/synonyms/JSON",
+      "sha256": "a05ebbc6977a66437fbd9790349954e313830798c45280a096d4aae79e5a8dd1",
+      "state": "search_only",
+      "cids": [
+        5215
+      ],
+      "terms": [
+        "adiazin",
+        "adiazine",
+        "cocodiazine",
+        "codiazine",
+        "cremodiazine",
+        "cremotres",
+        "debenal",
+        "deltazina",
+        "diazin",
+        "diazine",
+        "diazolone",
+        "diazomul",
+        "diazovit",
+        "eskadiazine",
+        "honeydiazine",
+        "lipodiazine",
+        "liquadiazine",
+        "methameridiazine",
+        "microsulfon",
+        "neazine",
+        "neotrizine",
+        "palatrize",
+        "pectadiazine",
+        "piridisir",
+        "pirimal",
+        "pyrimal",
+        "quadetts",
+        "quadramoid",
+        "sanodiazine",
+        "solfadiazina",
+        "spofadrizine",
+        "sterazine",
+        "sulfacombin",
+        "sulfadiazene",
+        "sulfadiazin",
+        "sulfadiazina",
+        "sulfadiazinum",
+        "sulfapirimidin",
+        "sulfapyrimidin",
+        "sulfapyrimidine",
+        "sulfatryl",
+        "sulfazine",
+        "sulfolex",
+        "sulfonsol",
+        "sulfose",
+        "terfonyl",
+        "theradiazine",
+        "trifonamide",
+        "trisem",
+        "truozine",
+        "ulfadiazine"
+      ],
+      "needed": 3,
+      "seats": [
+        "J01E-3"
+      ]
+    },
+    "SULFADIAZINE SILVER": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/silver%20sulfadiazine/synonyms/JSON",
+      "sha256": "6d4ccb21810a2aa43ef4cdd43967ee999fbd957da37720751cf275635c3e88e5",
+      "state": "search_only",
+      "cids": [
+        441244
+      ],
+      "terms": [
+        "dermazin",
+        "dermazine",
+        "flamazine",
+        "flammazine",
+        "geben",
+        "sicazine",
+        "silbertone",
+        "sildaflo",
+        "silvadene",
+        "silvazine",
+        "silversulfadiazine",
+        "sliverex",
+        "thermazene"
+      ],
+      "needed": 3,
+      "seats": [
+        "D06B-1"
+      ]
+    },
+    "TEICOPLANIN": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/teicoplanin/synonyms/JSON",
+      "sha256": "3781ea7aec0bf4da9a6b2b104e4f5caa87216fd7f6e71852190dadc3b9e3ce58",
+      "state": "search_only",
+      "cids": [
+        133065662
+      ],
+      "terms": [
+        "tagocid",
+        "targosid",
+        "tecoplanina",
+        "tecoplanine",
+        "tecoplaninum",
+        "teichomycin",
+        "teicoplanina",
+        "teicoplanine",
+        "teicoplaninum",
+        "teikoplanin",
+        "ticocin"
+      ],
+      "needed": 2,
+      "seats": [
+        "J01X-1"
+      ]
+    },
+    "TETRABENAZINE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/tetrabenazine/synonyms/JSON",
+      "sha256": "d116b36b66ae11246eefb7bf0c7776306d5f30484bda34a877d838570cb340a1",
+      "state": "search_only",
+      "cids": [
+        6018
+      ],
+      "terms": [
+        "apotetrabenazine",
+        "nitoman",
+        "nitomanxenazine",
+        "pmstetrabenazine",
+        "revocon",
+        "rubigen",
+        "tetmodis",
+        "tetrabenazin",
+        "tetrabenazina",
+        "tetrabenazinetablets",
+        "tetrabenazinum",
+        "tetrabenzaine",
+        "tetrabenzine"
+      ],
+      "needed": 3,
+      "seats": [
+        "N07X-2"
+      ]
+    },
+    "THIAMPHENICOL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/thiamphenicol/synonyms/JSON",
+      "sha256": "43c8e1ac6a0553d7dd584c3e6e98f911e7e3f5d3f0596599b1c236876598faeb",
+      "state": "search_only",
+      "cids": [
+        27200
+      ],
+      "terms": [
+        "armai",
+        "descocin",
+        "dexawin",
+        "dextrosulfenidol",
+        "dextrosulphenidol",
+        "efnicol",
+        "hyrazin",
+        "igralin",
+        "macphenicol",
+        "masatirin",
+        "neomyson",
+        "rincrol",
+        "thiamcol",
+        "thiamphenicolum",
+        "thiocymetin",
+        "thiophenicol",
+        "tiamfenicol",
+        "tiamfenicolo",
+        "tianfenicol",
+        "urfamicina",
+        "urfamycine"
+      ],
+      "needed": 3,
+      "seats": [
+        "J01B-1"
+      ]
+    },
+    "TINIDAZOLE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/tinidazole/synonyms/JSON",
+      "sha256": "a5980cb2df783af627257fcfd0bfeb7666071afe259daa61d9e890e913b0f34d",
+      "state": "search_only",
+      "cids": [
+        5479
+      ],
+      "terms": [
+        "amtiba",
+        "bioshik",
+        "fasigin",
+        "fasigyne",
+        "fasygin",
+        "glongyn",
+        "haisigyn",
+        "pletil",
+        "simplotan",
+        "sorquetan",
+        "symplotan",
+        "timidazole",
+        "tindamax",
+        "tindazole",
+        "tinidazol",
+        "tinidazolo",
+        "tinidazolum",
+        "tricolam",
+        "trimonase"
+      ],
+      "needed": 3,
+      "seats": [
+        "P01A-2"
+      ]
+    },
+    "TOCOPHEROL NICOTINATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/tocopherol%20nicotinate/synonyms/JSON",
+      "sha256": "64abf1a012ef2436e7924f3f920e592f6a0a7d7e6fc4e2534a951f11aa2b7fa6",
+      "state": "search_only",
+      "cids": [
+        27990
+      ],
+      "terms": [
+        "kentons",
+        "renascin"
+      ],
+      "needed": 3,
+      "seats": [
+        "A11H-2"
+      ]
+    },
+    "TRIENTINE HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/trientine%20hydrochloride/synonyms/JSON",
+      "sha256": "a60c803de1d64305ac704c9c28dda66590a38249cdb6346b62d1e4ba40a88f4b",
+      "state": "search_only",
+      "cids": [
+        71433
+      ],
+      "terms": [
+        "clovique",
+        "cuprid",
+        "laszarin",
+        "metalite"
+      ],
+      "needed": 3,
+      "seats": [
+        "A16A-3"
+      ]
+    },
+    "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/trihexyphenidyl%20hydrochloride/synonyms/JSON",
+      "sha256": "da6e2faa9ed43e24a51bd0d7133b5148d2b0adfd51ae7ac404136718efc65893",
+      "state": "search_only",
+      "cids": [
+        66007
+      ],
+      "terms": [
+        "agitane",
+        "aparkane",
+        "bentex",
+        "broflex",
+        "cyclodol",
+        "cyclodolum",
+        "paralest",
+        "parcopane",
+        "parkopan",
+        "peragit",
+        "pipanol",
+        "romparkin",
+        "sedrina",
+        "tremin",
+        "triexifenidila",
+        "triphedinon",
+        "tsiklodol"
+      ],
+      "needed": 2,
+      "seats": [
+        "N04A-1"
+      ]
+    },
+    "TRIMETOQUINOL HCL": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/trimetoquinol%20hydrochloride/synonyms/JSON",
+      "sha256": "16beb4ba9129944a19e906c4a85c5c1e8423365ade0c31f37a82bb36883ad2a2",
+      "state": "search_only",
+      "cids": [
+        23724963
+      ],
+      "terms": [
+        "inolin"
+      ],
+      "needed": 3,
+      "seats": [
+        "R03C-3"
+      ]
+    },
+    "VINORELBINE TARTRATE": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/vinorelbine%20tartrate/synonyms/JSON",
+      "sha256": "eb9493a6a29c375046ae2d9fb7cf1d45b594e2724a61a288b971af65b69edfaa",
+      "state": "search_only",
+      "cids": [
+        11607738
+      ],
+      "terms": [
+        "biovelbin",
+        "eunades"
+      ],
+      "needed": 3,
+      "seats": [
+        "L01C-1"
+      ]
+    },
+    "ZINC (ACETATE DIHYDRATE)": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/zinc%20acetate%20dihydrate/synonyms/JSON",
+      "sha256": "a2ee63646fc8549eedff2364d50bfd1584c6786fcaa03457052db1056b51d06b",
+      "state": "search_only",
+      "cids": [
+        24212194
+      ],
+      "terms": [],
+      "needed": 3,
+      "seats": [
+        "A16A-2"
+      ]
+    }
+  }
+}

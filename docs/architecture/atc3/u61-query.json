@@ -1,0 +1,222 @@
+{
+  "scope": "synonym_queries_only",
+  "credit": false,
+  "identity_transfer": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "u61-terms.json": "f4a1e9ebdfe678206056a9671ea0bd9048f15b8d4dea73249eaded6b9c9670b3",
+    "u61-intake.json": "c58996779e25ac21cef3e498ba613af9dc494ba907715f019dbe64a7a2d1016d",
+    "u61-receipts.json": "c819ef2e94bf6dc99206054de90cfa2dec6561aaa2ab2c71dd8fc1e5bfb06920"
+  },
+  "records": {
+    "u61-0": {
+      "name": "NOSCAPINE",
+      "terms": [
+        "tusscapine",
+        "coscopin",
+        "nipaxon",
+        "narcotin",
+        "noscapin",
+        "narcotinum",
+        "capval",
+        "narkotin",
+        "noscapina",
+        "noscopine",
+        "noskapin",
+        "noscapinum"
+      ],
+      "status": "query_warning"
+    },
+    "u61-0r": {
+      "name": "NOSCAPINE",
+      "terms": [
+        "narcotin"
+      ],
+      "status": "ready"
+    },
+    "u61-1": {
+      "name": "BENZONATATE",
+      "terms": [
+        "benzonatatum",
+        "benzonatato",
+        "zonatuss",
+        "tessalin",
+        "tesalon",
+        "ventussin"
+      ],
+      "status": "missing_capture"
+    },
+    "u61-10": {
+      "name": "TRAZODONE HYDROCHLORIDE",
+      "terms": [
+        "trialodine",
+        "raldesy",
+        "trazamine",
+        "bimaran",
+        "thombran",
+        "devidon",
+        "pragmazone",
+        "tombran",
+        "tritico",
+        "azona"
+      ],
+      "status": "query_warning"
+    },
+    "u61-10r": {
+      "name": "TRAZODONE HYDROCHLORIDE",
+      "terms": [
+        "tombran",
+        "azona"
+      ],
+      "status": "ready"
+    },
+    "u61-2": {
+      "name": "CHLORAMBUCIL",
+      "terms": [
+        "chloroambucil",
+        "chloraminophen",
+        "chlorbutin",
+        "chloraminophene",
+        "chlorobutine",
+        "chlorbutine",
+        "chlorobutin",
+        "leukersan",
+        "leukoran",
+        "clorambucil",
+        "clorambucilo",
+        "clorambucile",
+        "chlorambucilum"
+      ],
+      "status": "query_warning"
+    },
+    "u61-2r": {
+      "name": "CHLORAMBUCIL",
+      "terms": [
+        "chloroambucil",
+        "chloraminophen",
+        "chlorbutin",
+        "chloraminophene",
+        "chlorobutine",
+        "chlorbutine",
+        "leukersan",
+        "leukoran",
+        "clorambucil",
+        "clorambucilo",
+        "clorambucile",
+        "chlorambucilum"
+      ],
+      "status": "ready"
+    },
+    "u61-3": {
+      "name": "DANTROLENE",
+      "terms": [
+        "dantroleno",
+        "dantrolenum",
+        "agilus"
+      ],
+      "status": "ready"
+    },
+    "u61-4": {
+      "name": "FUSIDIC ACID",
+      "terms": [
+        "ramycin",
+        "fucithalmic",
+        "taksta",
+        "fusidine",
+        "flucidin"
+      ],
+      "status": "query_warning"
+    },
+    "u61-4r": {
+      "name": "FUSIDIC ACID",
+      "terms": [
+        "ramycin",
+        "fucithalmic",
+        "fusidine",
+        "flucidin"
+      ],
+      "status": "ready"
+    },
+    "u61-5": {
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "terms": [
+        "xyzall",
+        "xusal"
+      ],
+      "status": "missing_capture"
+    },
+    "u61-6": {
+      "name": "NEOMYCIN (SULFATE)",
+      "terms": [
+        "neobiotic",
+        "bykomycin",
+        "myciguent",
+        "neomix",
+        "endomixin",
+        "neosulf",
+        "cicatrene",
+        "neobacrin",
+        "neoplex",
+        "neosol"
+      ],
+      "status": "query_warning"
+    },
+    "u61-6r": {
+      "name": "NEOMYCIN (SULFATE)",
+      "terms": [
+        "neobiotic",
+        "bykomycin",
+        "neomix",
+        "neobacrin",
+        "neoplex",
+        "neosol"
+      ],
+      "status": "ready"
+    },
+    "u61-7": {
+      "name": "PERMETHRIN",
+      "terms": [
+        "elimite",
+        "permetrina",
+        "permethrinum",
+        "acticin",
+        "lyclear",
+        "permetrin"
+      ],
+      "status": "ready"
+    },
+    "u61-8": {
+      "name": "RISDIPLAM",
+      "terms": [
+        "risdiplamum"
+      ],
+      "status": "missing_capture"
+    },
+    "u61-9": {
+      "name": "STANOZOLOL",
+      "terms": [
+        "androstanazole",
+        "androstanazol",
+        "tevabolin",
+        "strombaject",
+        "estazol",
+        "winstroid",
+        "stanozololum",
+        "methylstanazol",
+        "stanozololo",
+        "stanozolo"
+      ],
+      "status": "query_warning"
+    },
+    "u61-9r": {
+      "name": "STANOZOLOL",
+      "terms": [
+        "androstanazole",
+        "androstanazol",
+        "strombaject",
+        "stanozololum"
+      ],
+      "status": "ready"
+    }
+  }
+}

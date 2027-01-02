@@ -1,0 +1,310 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u62-14": "dfea142d9981960eb5843d36a28f727f4ee579d777b2cbf7e02b5f271f48e4fe",
+    "u62-18": "dcc83ee7819fd006e7f05ebe436a89b4e8e5295761006dca10e246c1a5b5ab65",
+    "u62-35": "b6bc2906cc9b345c5c7613b735453e0fa9eb9c24da1811c2d19f371a77a34d65",
+    "u62-73": "b79d9cefb187b1670b494c05e678a8afb2d8002685d4df57ddeb86d3cb45debd",
+    "u62-78": "4aea68b0dc426dbb26364539663b7d5f70a5c3aee778d497d2036f11ca2a60ae",
+    "u62-17r": "695344e3a53ac4930bf60cb15117614f901b6c41f56176233f4c430a1220ecf2",
+    "u62-19r": "d78bf131e356d54ad19e90db01b6f180b164a86fccf09711c9cf07a7a1bd93c9",
+    "u62-21r": "5343abdb6d941d8f37f6b1e14106f03b724d514967f3b04811567f02d11541b7",
+    "u62-23r": "cace16b65e04e5efb277a8c823d8b0384fb31b1931bdadbe55a67678b6518106",
+    "u62-24r": "7c249b1ce0f73fb8e74a6782dbca970badb9057d25501bbaa44adb90463f3bcd",
+    "u62-31r": "4f515e30885f9469b2b7be11acf4f12dc80434a2034a15df15968f2c4619822f",
+    "u62-40r": "3b68b2f2e7c234de6b41272c5e875787f0e8f2d687e569d7dc6fdf1aa4cb78d8",
+    "u62-45r": "87382961ea065e66774e43f1a378d4a96e9537562c2a9c1800c7a1b7a4d8da6a",
+    "u62-46r": "681c670da18ba334a5c7332e62c6ddaf54199f8d49d4a6659ef7fa3fa62fe56f",
+    "u62-49r": "88cfa3d81ce75d9683e7d7e97d564f70b25bdb5f8432c11a5b31aef0e2b376ab",
+    "u62-56r": "d0cdcd74d5da0c65f1c495f3e2a35da2b0899c08c20020c4f65a88d8041de086",
+    "u62-65r": "e5bcbaf5e4c62f84ba098387dcae10a4eb4f3ce1ac0c4e5f909f040bb7691499",
+    "u62-69r": "3bd56feb7e8e6b64793191febdefe05a0a6ef93559b15aba06775a372c621639",
+    "u62-83r": "78cab25b5a1e527a12a8204ac6aed95c039b8e7e7770504762afa4ad6958bd62"
+  },
+  "excluded": {
+    "u62-17": {
+      "id": "u62-17",
+      "q": "(benzaron[tiab] OR benzarona[tiab] OR fragivix[tiab] OR fagivil[tiab] OR fragivil[tiab] OR venagil[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "1e1143c9d01d948e024adc1e4147b24c027c980057dac4fb376abee624912a27",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'benzarona'; that clause matched nothing.",
+        "PubMed did not find term 'fagivil'; that clause matched nothing.",
+        "PubMed did not find term 'fragivil'; that clause matched nothing.",
+        "PubMed did not find term 'venagil'; that clause matched nothing."
+      ],
+      "returned": 9,
+      "total": 9,
+      "replacement": "u62-17r"
+    },
+    "u62-19": {
+      "id": "u62-19",
+      "q": "(myotonachol[tiab] OR duvoid[tiab] OR mechothane[tiab] OR mictrol[tiab] OR mechotane[tiab] OR mecothane[tiab] OR myocholine[tiab] OR mictone[tiab] OR muscaran[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "dc26d69b3341f4694a88413299ce2b2326fbbb7c334a4bec8007a5bb30de6a20",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'myotonachol'; that clause matched nothing.",
+        "PubMed did not find term 'duvoid'; that clause matched nothing.",
+        "PubMed did not find term 'mechotane'; that clause matched nothing.",
+        "PubMed did not find term 'mictone'; that clause matched nothing.",
+        "PubMed did not find term 'muscaran'; that clause matched nothing."
+      ],
+      "returned": 15,
+      "total": 15,
+      "replacement": "u62-19r"
+    },
+    "u62-21": {
+      "id": "u62-21",
+      "q": "(auxit[tiab] OR broncokin[tiab] OR viscolyt[tiab] OR quentan[tiab] OR bromessina[tiab] OR lisomucin[tiab] OR ophtolsol[tiab] OR brombenzonium[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "e325e5e3c0cdea94521ce25bda0520fdd53b1df59d6a716a7b25cc96e17b6770",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'broncokin'; that clause matched nothing.",
+        "PubMed did not find term 'viscolyt'; that clause matched nothing.",
+        "PubMed did not find term 'bromessina'; that clause matched nothing.",
+        "PubMed did not find term 'lisomucin'; that clause matched nothing.",
+        "PubMed did not find term 'ophtolsol'; that clause matched nothing.",
+        "PubMed did not find term 'brombenzonium'; that clause matched nothing."
+      ],
+      "returned": 1,
+      "total": 1,
+      "replacement": "u62-21r"
+    },
+    "u62-23": {
+      "id": "u62-23",
+      "q": "(bidocel[tiab] OR bidocef[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "dcadc251454775de264232b174e93787503438f7dd2187c98e5a30184b14e6c1",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'bidocel'; that clause matched nothing."
+      ],
+      "returned": 3,
+      "total": 3,
+      "replacement": "u62-23r"
+    },
+    "u62-24": {
+      "id": "u62-24",
+      "q": "(mundasal[tiab] OR arthropan[tiab] OR actasal[tiab] OR artrobione[tiab] OR mundisal[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "b5efdcc0e38bf60f7f20133498c92d081a51f5273881abcf4fc818cc25b3e160",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'mundasal'; that clause matched nothing.",
+        "PubMed did not find term 'actasal'; that clause matched nothing.",
+        "PubMed did not find term 'artrobione'; that clause matched nothing."
+      ],
+      "returned": 7,
+      "total": 7,
+      "replacement": "u62-24r"
+    },
+    "u62-31": {
+      "id": "u62-31",
+      "q": "(dicycloverin[tiab] OR dicicloverina[tiab] OR dicycloverinum[tiab] OR dicymine[tiab] OR procyclomin[tiab] OR bentomine[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "41543e36c1884996e9399f0ddeacbd8e7a87d51174d61a75632ef639189b6556",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'dicymine'; that clause matched nothing.",
+        "PubMed did not find term 'procyclomin'; that clause matched nothing.",
+        "PubMed did not find term 'bentomine'; that clause matched nothing."
+      ],
+      "returned": 1,
+      "total": 1,
+      "replacement": "u62-31r"
+    },
+    "u62-36": {
+      "id": "u62-36",
+      "q": "(rapimine[tiab] OR remicut[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "missing_capture"
+    },
+    "u62-40": {
+      "id": "u62-40",
+      "q": "(oxylone[tiab] OR fluorometolona[tiab] OR fluorometolone[tiab] OR fluaton[tiab] OR flumetholon[tiab] OR fluoromethalone[tiab] OR fluormetholone[tiab] OR fluormetholon[tiab] OR fluorometholon[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "c4145e01ce146e4f35ec70af81f3d33ce1578f2e5e779ab1f4a58f70391eb67e",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'fluaton'; that clause matched nothing.",
+        "PubMed did not find term 'fluormetholon'; that clause matched nothing."
+      ],
+      "returned": 26,
+      "total": 26,
+      "replacement": "u62-40r"
+    },
+    "u62-45": {
+      "id": "u62-45",
+      "q": "(dralzine[tiab] OR apressinum[tiab] OR apressin[tiab] OR apresine[tiab] OR hydralazinhydrochlorid[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "afffed64208abd7b49bca4c5aa609e464f253f97eea32182d5a790c4dcd761dc",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'dralzine'; that clause matched nothing.",
+        "PubMed did not find term 'apressinum'; that clause matched nothing.",
+        "PubMed did not find term 'apresine'; that clause matched nothing.",
+        "PubMed did not find term 'hydralazinhydrochlorid'; that clause matched nothing."
+      ],
+      "returned": 17,
+      "total": 17,
+      "replacement": "u62-45r"
+    },
+    "u62-46": {
+      "id": "u62-46",
+      "q": "(ercoquin[tiab] OR oxiklorin[tiab] OR quensyl[tiab] OR quinoric[tiab] OR sovuna[tiab] OR plaquinol[tiab] OR toremonil[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "1a017ab5bc214b1b1c9722b598cd147c66e0559d571eee58b99f542271b6d49c",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'oxiklorin'; that clause matched nothing.",
+        "PubMed did not find term 'sovuna'; that clause matched nothing.",
+        "PubMed did not find term 'plaquinol'; that clause matched nothing.",
+        "PubMed did not find term 'toremonil'; that clause matched nothing."
+      ],
+      "returned": 2,
+      "total": 2,
+      "replacement": "u62-46r"
+    },
+    "u62-49": {
+      "id": "u62-49",
+      "q": "(corifeo[tiab] OR lerzam[tiab] OR lercapin[tiab] OR lercaton[tiab] OR lerkamen[tiab] OR lercan[tiab] OR vasodip[tiab] OR zandip[tiab] OR zanicor[tiab] OR lercadip[tiab] OR zanedip[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "0aef8626febc6e92c1aff0fa1cd9d4a7999656b0d0b0925a7bae9560e5471a95",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'corifeo'; that clause matched nothing.",
+        "PubMed did not find term 'lerzam'; that clause matched nothing.",
+        "PubMed did not find term 'lercapin'; that clause matched nothing.",
+        "PubMed did not find term 'lercaton'; that clause matched nothing.",
+        "PubMed did not find term 'lerkamen'; that clause matched nothing.",
+        "PubMed did not find term 'lercan'; that clause matched nothing.",
+        "PubMed did not find term 'zandip'; that clause matched nothing.",
+        "PubMed did not find term 'zanicor'; that clause matched nothing.",
+        "PubMed did not find term 'lercadip'; that clause matched nothing.",
+        "PubMed did not find term 'zanedip'; that clause matched nothing."
+      ],
+      "returned": 1,
+      "total": 1,
+      "replacement": "u62-49r"
+    },
+    "u62-56": {
+      "id": "u62-56",
+      "q": "(amatine[tiab] OR hipertan[tiab] OR orvaten[tiab] OR midamine[tiab] OR metligine[tiab] OR bramox[tiab] OR proamantine[tiab] OR metligene[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "13050f963d2cc5acfe8412eb16b4abc558f27009a596b4ba01442ab34ca60f73",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'amatine'; that clause matched nothing.",
+        "PubMed did not find term 'hipertan'; that clause matched nothing.",
+        "PubMed did not find term 'orvaten'; that clause matched nothing.",
+        "PubMed did not find term 'midamine'; that clause matched nothing.",
+        "PubMed did not find term 'proamantine'; that clause matched nothing.",
+        "PubMed did not find term 'metligene'; that clause matched nothing."
+      ],
+      "returned": 1,
+      "total": 1,
+      "replacement": "u62-56r"
+    },
+    "u62-65": {
+      "id": "u62-65",
+      "q": "(obestat[tiab] OR hydriatine[tiab] OR mucorama[tiab] OR nobese[tiab] OR decolgen[tiab] OR monydrin[tiab] OR mydriatine[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "2626a8f8d85e39781e0940be7002835d31d410b2b05890c13479dfa39450ff63",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'obestat'; that clause matched nothing.",
+        "PubMed did not find term 'hydriatine'; that clause matched nothing.",
+        "PubMed did not find term 'mucorama'; that clause matched nothing.",
+        "PubMed did not find term 'decolgen'; that clause matched nothing.",
+        "PubMed did not find term 'mydriatine'; that clause matched nothing."
+      ],
+      "returned": 4,
+      "total": 4,
+      "replacement": "u62-65r"
+    },
+    "u62-69": {
+      "id": "u62-69",
+      "q": "(peripress[tiab] OR sinetens[tiab] OR duramipress[tiab] OR kentovace[tiab] OR vasoflex[tiab] OR deprazolin[tiab] OR hypovasole[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "73051e968408285015cba03e83ac82567b288fada5098338adc682eb93532b67",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'sinetens'; that clause matched nothing.",
+        "PubMed did not find term 'duramipress'; that clause matched nothing.",
+        "PubMed did not find term 'kentovace'; that clause matched nothing.",
+        "PubMed did not find term 'vasoflex'; that clause matched nothing.",
+        "PubMed did not find term 'hypovasole'; that clause matched nothing."
+      ],
+      "returned": 12,
+      "total": 12,
+      "replacement": "u62-69r"
+    },
+    "u62-83": {
+      "id": "u62-83",
+      "q": "(cyclodol[tiab] OR parcopane[tiab] OR romparkin[tiab] OR cyclodolum[tiab] OR aparkane[tiab] OR triphedinon[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "94c45853f72ae93a2cc1ca4b043ad9304dd6a2acdffb7b719a985985f329a1fb",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'parcopane'; that clause matched nothing.",
+        "PubMed did not find term 'romparkin'; that clause matched nothing.",
+        "PubMed did not find term 'cyclodolum'; that clause matched nothing.",
+        "PubMed did not find term 'aparkane'; that clause matched nothing.",
+        "PubMed did not find term 'triphedinon'; that clause matched nothing."
+      ],
+      "returned": 9,
+      "total": 9,
+      "replacement": "u62-83r"
+    }
+  },
+  "prior_studies": {
+    "through": "20270102-u56b",
+    "snapshot": "8e667fa3b671f850e6ef88a4fa206f9d63ea541c9683aae97bacd750c8da5b64",
+    "matches": {
+      "1781807": {
+        "abstract_sha256": "6276269fcda892ab414320c08775d32cefbed8cf2cdc74a88c0193f455835c71",
+        "arms": [
+          {
+            "pair": [
+              "acetylcysteine",
+              "cefadroxil"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "single dose cefadroxil oral bioavailability",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u62-23r": {
+            "abstract_sha256": "6276269fcda892ab414320c08775d32cefbed8cf2cdc74a88c0193f455835c71",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}
