@@ -1,0 +1,66 @@
+{
+  "scope": "registry_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "sha256": {
+    "hits/u40-cough.json": "0555a46497241608008e22a129911d7901990ae1ff0f5f1e3b61a6c7271dbea6",
+    "u40plan.log": "d077f14ea81f0514ee5754d55186e1e71b4b9ebf154ab52babc05be9fa5ec2c7",
+    "review/PMC4425399.xml": "6241e06922afdd9a6a9b6e9cf0c17970aa10b2ea628d6bdc671c180d53b31aad",
+    "review/PMC4521935.xml": "3e9e784ceb1748af1fd9d63eda258744cc57d1593a5bb3a7a7b62bd571176f1d"
+  },
+  "failures": {
+    "u40-neo": {
+      "q": "(neomycin[tiab] AND colistin[tiab] AND (fecal[tiab] OR faecal[tiab]) AND (randomized[tiab] OR randomised[tiab])) OR (neomycin[tiab] AND dichromate[tiab] AND bioequivalence[tiab]) OR NCT02472600[si]",
+      "failure": "ValueError",
+      "followup": "u40-neox",
+      "equivalent": false
+    },
+    "u40-cough": {
+      "q": "(noscapine[tiab] AND (bioavailability[tiab] OR formulations[tiab] OR nipaxon[tiab] OR capval[tiab])) NOT review[pt]",
+      "warnings": [
+        "PubMed did not find term 'nipaxon'; that clause matched nothing.",
+        "PubMed did not find term 'capval'; that clause matched nothing."
+      ],
+      "followup": "u40-cough-r",
+      "same_pmids": true
+    }
+  },
+  "leads": {
+    "2012-005292-14": {
+      "pmids": [
+        "25955245",
+        "26230682"
+      ],
+      "link": "review_lead",
+      "reason": "原文 6 人使用不同 β 阻斷劑，腎上腺素比較為細胞結果。更正公告明列原文與圖 2、圖說。",
+      "next": "重讀更正圖與各人背景用藥，另找同一具名夥伴之獨立比較。"
+    },
+    "2018-003139-31": {
+      "pmids": [],
+      "link": "not_matched",
+      "reason": "levocetirizine 劑量隨組別改變，缺 tranexamic acid 單用組。",
+      "next": "追結果表及等劑量單方比較。"
+    },
+    "2009-017481-23": {
+      "pmids": [],
+      "link": "not_matched",
+      "reason": "neomycin sulfate 與 potassium dichromate 分別比較載體，未證實同時暴露。",
+      "next": "查個別試驗部位與載體對照。"
+    },
+    "2014-003727-22": {
+      "pmids": [
+        "30616014"
+      ],
+      "link": "NCT02472600",
+      "reason": "口服 neomycin 與 colistin 硫酸鹽後另有移植處置，對照無介入。ITT 第 35–48 天陰性 9/22 vs 5/17，OR 1.7，95% CI 0.4–6.4。",
+      "next": "另找能分離兩藥及後續處置的比較。"
+    },
+    "2007-001517-41": {
+      "pmids": [],
+      "link": "not_matched",
+      "reason": "鐵劑與葉酸複方的比較無法分離葉酸效應。",
+      "next": "核對個別鐵鹽及單方組。"
+    }
+  }
+}

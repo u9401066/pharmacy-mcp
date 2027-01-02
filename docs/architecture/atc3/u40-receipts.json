@@ -1,0 +1,182 @@
+{
+  "u40-txa": {
+    "id": "u40-txa",
+    "q": "(levocetirizine[tiab] AND tranexamic[tiab] AND urticaria[tiab]) OR (levocetirizine[tiab] AND visualization[tiab] AND nasal[tiab])",
+    "limit": 90,
+    "name": "u40-txa",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "33f660bb42be5fba3ad9d344d3e39d859163595c4cefda9f1ad50362291defd1",
+    "total": 1,
+    "pmids": [
+      "23620638"
+    ]
+  },
+  "u40-dant": {
+    "id": "u40-dant",
+    "q": "(dantrolene[tiab] AND (CPVT[tiab] OR catecholaminergic[tiab]) AND (patients[tiab] OR clinical[tiab] OR volunteers[tiab])) NOT review[pt]",
+    "limit": 90,
+    "name": "u40-dant",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "639c9f735fc861a4a46065dbd08d8a3c80ed01a8c0c40710b17a2a8f227902fe",
+    "total": 7,
+    "pmids": [
+      "34162222",
+      "32931925",
+      "28687594",
+      "22174035",
+      "25955245",
+      "34955889",
+      "26230682"
+    ]
+  },
+  "u40-iron": {
+    "id": "u40-iron",
+    "q": "(iron polymaltose[tiab] AND folic acid[tiab] AND (randomized[tiab] OR randomised[tiab] OR pharmacokinetic*[tiab]))",
+    "limit": 90,
+    "name": "u40-iron",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "93dd4ecb23e0b604b8a77fc59f27be0917b6cd3c18d9a99440cb37ff35127c8d",
+    "total": 0,
+    "pmids": []
+  },
+  "u40-ler": {
+    "id": "u40-ler",
+    "q": "(lercanidipine[ti] AND enalapril[ti] AND (albuminuria[tiab] OR hydrochlorothiazide[tiab] OR combinations[tiab] OR comparison[tiab])) NOT review[pt]",
+    "limit": 90,
+    "name": "u40-ler",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "430f7d43c60a10abfc00f4fdccc7028ca4232c3780f32e7c54a6ba86287c8b75",
+    "total": 10,
+    "pmids": [
+      "28647890",
+      "17581601",
+      "27779458",
+      "24831818",
+      "24906174",
+      "26070528",
+      "16331117",
+      "26630216",
+      "27779461",
+      "21999703"
+    ]
+  },
+  "u40-traz": {
+    "id": "u40-traz",
+    "q": "(trazodone[tiab] AND lormetazepam[tiab] AND insomnia[tiab]) OR (trazodone[tiab] AND insomnia[tiab] AND (serotonin sensitivity[tiab] OR 5HT2 blockade[tiab]))",
+    "limit": 90,
+    "name": "u40-traz",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "08f3c19cc730024d61a175ea539dce20dce4549dcdd78dfa53a9c69b5f27daa3",
+    "total": 4,
+    "pmids": [
+      "30194544",
+      "21715413",
+      "11586054",
+      "11817501"
+    ]
+  },
+  "u40-neox": {
+    "id": "u40-neox",
+    "q": "(neomycin[tiab] AND colistin[tiab] AND (decolonization[tiab] OR decolonisation[tiab] OR transplantation[tiab]))",
+    "limit": 90,
+    "name": "u40-neox",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "cb3b2f86279442893f23e71efd68359b8dd1ab7804ace3ea8e502c63fd50e245",
+    "total": 7,
+    "pmids": [
+      "32585945",
+      "23719234",
+      "30616014",
+      "40104188",
+      "33359562",
+      "1403068",
+      "27494911"
+    ]
+  },
+  "u40-ironx": {
+    "id": "u40-ironx",
+    "q": "(polymaltose[tiab] AND (folate[tiab] OR folic[tiab])) NOT review[pt]",
+    "limit": 90,
+    "name": "u40-ironx",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "54eea33a872ad5d22d68399ed3a3cdbf9a26d628457b710af97f54183282f7d7",
+    "total": 5,
+    "pmids": [
+      "27612899",
+      "19527380",
+      "22153683",
+      "11478761",
+      "22640719"
+    ]
+  },
+  "u40-urt": {
+    "id": "u40-urt",
+    "q": "(levocetirizine[tiab] AND tranexamic[tiab]) OR (levocetirizine[tiab] AND (montelukast[tiab] OR fluticasone[tiab]) AND children[tiab] AND randomized[tiab])",
+    "limit": 90,
+    "name": "u40-urt",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "c1a159645ddf09df1083b35ccef0b66841efc27aa69f3a50a09ae19ce5d6f3db",
+    "total": 5,
+    "pmids": [
+      "42182608",
+      "39622689",
+      "23972320",
+      "27696447",
+      "31012599"
+    ]
+  },
+  "u40-cough-r": {
+    "id": "u40-cough-r",
+    "q": "(noscapine[tiab] AND (bioavailability[tiab] OR formulations[tiab])) NOT review[pt]",
+    "limit": 90,
+    "name": "u40-cough-r",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "d8b7b767a0ef3fd5396e23a26669fc9188b4aedbd413784a3dfcd8c5a8beada4",
+    "total": 34,
+    "pmids": [
+      "36524011",
+      "26026989",
+      "39152150",
+      "2257866",
+      "17285314",
+      "7128665",
+      "25124704",
+      "24218989",
+      "25350222",
+      "21047537",
+      "26757437",
+      "24642711",
+      "36546908",
+      "37924792",
+      "27177721",
+      "38932720",
+      "39060827",
+      "3792437",
+      "24731057",
+      "1781914",
+      "38809387",
+      "15652374",
+      "22540277",
+      "19597818",
+      "25364252",
+      "41937243",
+      "1294188",
+      "25622047",
+      "39758414",
+      "41396694",
+      "23502046",
+      "32880879",
+      "20957217",
+      "20042361"
+    ]
+  }
+}

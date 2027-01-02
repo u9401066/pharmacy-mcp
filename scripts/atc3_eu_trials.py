@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -294,9 +295,84 @@ def replay(cache, selection):
     }
 
 
+def screen_fields(root, code, term):
+    """Literal mentions only. Nested translations can occur inside a value cell."""
+    table = rows(root)
+    if field(table, "A.2") != code:
+        raise ValueError("Trial identifier mismatch")
+    pattern = re.compile(r"(?<!\w)" + re.escape(term) + r"(?!\w)", re.I)
+    fields = set()
+    ids = []
+    for row in root.xpath("//tr[td]"):
+        cells = row.xpath("./td")
+        if len(cells) != 3:
+            continue
+        key = text(cells[0])
+        if not re.fullmatch(r"[A-Z](?:\.\d+)+", key):
+            continue
+        value = " ".join(" ".join(cells[-1].itertext()).split())
+        if key == "A.5.2" and value:
+            ids.append(value)
+        if pattern.search(value):
+            fields.add(key)
+    if "D.3.8" in fields:
+        match = "inn"
+    elif fields & {"D.2.1.1.1", "D.3.1", "D.3.2", "D.3.9.3"}:
+        match = "product_name"
+    elif fields == {"E.4"}:
+        match = "exclusion_only"
+    elif fields and fields <= {"E.3", "E.4"}:
+        match = "eligibility_only"
+    elif fields:
+        match = "other_fields"
+    else:
+        match = "no_literal_match"
+    return {
+        "entered": field(table, ENTRY),
+        "authority": field(table, "A.1"),
+        "registry_ids_raw": ids,
+        "fields": sorted(fields),
+        "match": match,
+    }
+
+
+def screen(cache, selection):
+    parent = replay(cache, selection)
+    tag = read(selection)["tag"]
+    records = {}
+    for term, search in parent["searches"].items():
+        for code, links in search["trials"].items():
+            if code in records:
+                raise ValueError("Overlapping trial terms require separate review")
+            countries = [k for k in links if re.fullmatch("[A-Z]{2}", k)]
+            record = {"term": term}
+            records[code] = record
+            if code in parent["trials"]:
+                record["match"] = "already_reviewed"
+                continue
+            if not countries:
+                record["match"] = "no_national_link"
+                continue
+            site = next((s for s in ("GB", "IE") if s in countries), countries[0])
+            root, meta = capture(
+                cache, f"{tag}imp-{code}-{site}", BASE + "trial/" + code + "/" + site
+            )
+            record.update(country=site, capture=meta, **screen_fields(root, code, term))
+    return {
+        "scope": "one_national_record_per_unreviewed_trial",
+        "credit": False,
+        "clinical_transfer": False,
+        "selection_sha256": parent["selection_sha256"],
+        "counts": dict(Counter(v["match"] for v in records.values())),
+        "records": records,
+    }
+
+
 if __name__ == "__main__":
     cmd = argparse.ArgumentParser(description=__doc__)
     cmd.add_argument("cache", type=Path)
     cmd.add_argument("selection", type=Path)
+    cmd.add_argument("--screen", action="store_true")
     args = cmd.parse_args()
-    print(json.dumps(replay(args.cache, args.selection), ensure_ascii=False, indent=2))
+    action = screen if args.screen else replay
+    print(json.dumps(action(args.cache, args.selection), ensure_ascii=False, indent=2))

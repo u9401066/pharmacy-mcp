@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Screen EU trial records by field](docs/atc3.md#u40). Preserve eligibility-only mentions, raw registry identifiers, a figure correction and the failed search alongside nine replayable searches.
+
 - [Reconcile EU trial protocols with ClinicalTrials.gov](docs/atc3.md#u39). Replay 12 searches and compare 11 country records for three studies. Preserve the conflicting product strengths and the population discrepancy in agent responses.
 
 - [Replay split tables and grouped column headers](docs/atc3.md#u38). The hydralazine query distinguishes posted analysis counts from visit counts. Retain the original PubMed query warning and the corrected search separately.

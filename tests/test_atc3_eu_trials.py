@@ -106,3 +106,58 @@ def test_u39_registry_protocols_and_results_stay_separate():
     assert "20mg" in disputed["D.3.1"] and disputed["active"][0]["strength"] == "10"
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["replay"](Path(folder), path) == record
+
+
+def test_screen_retains_nested_criteria_without_imputing_exposure():
+    code = "2014-003727-22"
+
+    def parse(key, value):
+        root = M[
+            "html"
+        ].fromstring(f"""<table><tr><td>{M["ENTRY"]}</td><td>date</td></tr>
+        <tr><td>A.2</td><td>{code}</td></tr><tr><td>A.1</td><td>site</td></tr>
+        <tr><td>{key}</td><td>label</td><td><table><tr><td>{value}</td></tr></table></td></tr></table>""")
+        return M["screen_fields"](root, code, "neomycin")["match"]
+
+    assert parse("E.4", "Neomycin sulfate") == "exclusion_only"
+    assert parse("E.3", "neomycin") == "eligibility_only"
+    assert parse("D.3.8", "NeomycinLike") == "no_literal_match"
+    assert parse("D.3.8", "NEOMYCIN SULFATE") == "inn"
+
+
+def test_u40_screen_and_correction_remain_uncredited():
+    result = read(D / "u40-screen.json")
+    audit = read(D / "u40-audit.json")
+    assert all(not r["credit"] and not r["clinical_transfer"] for r in (audit, result))
+    records = result["records"]
+    assert len(records) == sum(result["counts"].values()) == 152
+    assert result["counts"]["eligibility_only"] == 29
+    assert sum("capture" in v for v in records.values()) == 147
+    assert result["counts"]["inn"] == 84
+    assert records["2017-003670-14"]["registry_ids_raw"] == ["NCT00000000"]
+    assert records["2014-003727-22"]["registry_ids_raw"] == ["NCT02472600"]
+    pre = read(D / "u40-preflight.json")
+    assert pre["counts"]["pmids"] == 73 and pre["counts"]["repeated"] == 48
+    assert "correction" in pre["records"]["26230682"]["holds"]
+    assert "check_related_notice" in pre["records"]["25955245"]["holds"]
+    for code, v in audit["leads"].items():
+        assert records[code]["capture"] and v["reason"] and v["next"]
+        assert set(v["pmids"]) <= pre["records"].keys()
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert M["screen"](cache, D / "u39-selection.json") == result
+        for path, digest in audit["sha256"].items():
+            assert (
+                M["hashlib"].sha256((cache / path).read_bytes()).hexdigest() == digest
+            )
+        replay = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"]
+        assert replay(cache, D / "u40-preflight.json") == pre
+        intake = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))["replay_intake"]
+        assert (
+            intake(
+                cache / "hits",
+                read(D / "u40-intake.json"),
+                read(D / "u40-receipts.json"),
+            )["ready"]
+            == 9
+        )

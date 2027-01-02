@@ -1,0 +1,79 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u40-txa": "33f660bb42be5fba3ad9d344d3e39d859163595c4cefda9f1ad50362291defd1",
+    "u40-dant": "639c9f735fc861a4a46065dbd08d8a3c80ed01a8c0c40710b17a2a8f227902fe",
+    "u40-iron": "93dd4ecb23e0b604b8a77fc59f27be0917b6cd3c18d9a99440cb37ff35127c8d",
+    "u40-ler": "430f7d43c60a10abfc00f4fdccc7028ca4232c3780f32e7c54a6ba86287c8b75",
+    "u40-traz": "08f3c19cc730024d61a175ea539dce20dce4549dcdd78dfa53a9c69b5f27daa3",
+    "u40-neox": "cb3b2f86279442893f23e71efd68359b8dd1ab7804ace3ea8e502c63fd50e245",
+    "u40-ironx": "54eea33a872ad5d22d68399ed3a3cdbf9a26d628457b710af97f54183282f7d7",
+    "u40-urt": "c1a159645ddf09df1083b35ccef0b66841efc27aa69f3a50a09ae19ce5d6f3db",
+    "u40-cough-r": "d8b7b767a0ef3fd5396e23a26669fc9188b4aedbd413784a3dfcd8c5a8beada4"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u37b",
+    "snapshot": "ed82f06f29f8fa3346eb23a791d76b8c169cae3e304d390ec303d4d987bef514",
+    "matches": {
+      "17581601": {
+        "abstract_sha256": "9e85e6519e9d5adb284602d5cc9174393aac4691f0a36b28ff95dbc2cec7d93c",
+        "arms": [
+          {
+            "pair": [
+              "enalapril",
+              "lercanidipine"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "mean 24 hour ambulatory systolic pressure after each four-week period versus placebo and both monotherapies",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u40-ler": {
+            "abstract_sha256": "9e85e6519e9d5adb284602d5cc9174393aac4691f0a36b28ff95dbc2cec7d93c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26630216": {
+        "abstract_sha256": "19d7422e85cbb2bb8096f63ddf8ac14233ed586315ea1c442200cb92f6ae9d9f",
+        "arms": [
+          {
+            "pair": [
+              "enalapril",
+              "lercanidipine"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "different_endpoint",
+                "endpoint": "home blood pressure after ten weeks of combination or single therapy",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u40-ler": {
+            "abstract_sha256": "19d7422e85cbb2bb8096f63ddf8ac14233ed586315ea1c442200cb92f6ae9d9f",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

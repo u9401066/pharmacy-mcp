@@ -5621,3 +5621,23 @@ d=docs/architecture/atc3
 | lercanidipine、enalapril · [NCT01093807](https://clinicaltrials.gov/study/NCT01093807) · [2009-015988-13](https://www.clinicaltrialsregister.eu/ctr-search/trial/2009-015988-13/results) | 美國登錄未列歐盟編號，以方案碼去空格比對，限候選。[波蘭第六項](https://www.clinicaltrialsregister.eu/ctr-search/trial/2009-015988-13/PL)名稱列 20/20 mg，成分欄列 10/20 mg。義大利部分名稱拼法及鹽型未明，德國劑型與其他紀錄不同。待核原始藥品清單及修訂，不按多數決填補。 |
 
 以上證據補充製劑與分析集警示，保留原始衝突。未新計夥伴，[固定分母](architecture/atc3/progress-114-u37b.json)維持 320/459。
+
+## u40
+
+### 用欄位縮小閱讀範圍
+
+[分流結果](architecture/atc3/u40-screen.json)依 u39 的 152 個試驗編號逐一記錄。略過已跨國核對的 3 項，2 項只有第三國連結。其餘依 GB、IE、第一個可用國別的順序，各讀一份。研究用藥成分欄 D.3.8 有 84 份命中，另 11 份在產品名稱、代碼或其他描述名命中。29 份僅在 E.3 或 E.4 出現，16 份在其他欄位，7 份未命中字面詞。分類保留全部命中欄位。國別、譯名與鹽型會影響命中，不能據此判定未用藥。背景用藥、比較組或實際暴露仍須按臂讀原文。A.5.2 原樣保留，包括疑似占位的 NCT00000000，禁止僅憑格式自動合併。
+
+```sh
+.venv/bin/python scripts/atc3_eu_trials.py .cache/atc3 docs/architecture/atc3/u39-selection.json --screen
+```
+
+### 逐案核對
+
+[九組收件](architecture/atc3/u40-receipts.json)合併為 73 個 PMID，[與 u37b 比對](architecture/atc3/u40-preflight.json)有 48 個重複。另存[未成功搜尋、原文雜湊與五案下一步](architecture/atc3/u40-audit.json)。過濾兩個查無索引的商品名後 noscapine 同樣取得 34 篇。neomycin 首查失敗，改查所得 7 篇不能替代原查詢。
+
+- [2014-003727-22](https://www.clinicaltrialsregister.eu/ctr-search/trial/2014-003727-22/NL)、[NCT02472600](https://clinicaltrials.gov/study/NCT02472600) 與 [30616014](https://pubmed.ncbi.nlm.nih.gov/30616014/) 對上。口服兩種抗生素後還有移植，無介入對照不能分離 neomycin sulfate 和 colistin sulfate 的效應。第 35–48 天陰性 9/22 與 5/17，OR 1.7（95% CI 0.4–6.4），不能用作兩藥機制或安全結論。
+- [25955245](https://pmc.ncbi.nlm.nih.gov/articles/PMC4425399/) 只有六名受試者，背景 β 阻斷劑不同。[26230682](https://pmc.ncbi.nlm.nih.gov/articles/PMC4521935/) 明指更正圖 2 和圖說。保留兩篇警示，不能把細胞中的比較套用到人。
+- [2018-003139-31](https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-003139-31/FR) 的合用組與單用組 levocetirizine 分別為每日 10、20 mg。另查到的 [27696447](https://pubmed.ncbi.nlm.nih.gov/27696447/) 是不同試驗，三組分別使用鼻噴劑或口服藥。不能推定合用效果。
+
+本批不新增計分夥伴。固定基線 320/459，距 414 尚差 94 席。

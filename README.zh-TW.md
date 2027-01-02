@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[按欄位初篩歐盟試驗](docs/atc3.md#u40)。147 份國別方案有 29 份只在納入或排除條件命中。查 neomycin sulfate 的範例可見，登錄和原文一致也未必能分離兩藥效應。
+
 [按國別核對試驗製劑](docs/atc3.md#u39)。兩項試驗都明列 trazodone hydrochloride，分別為口服液與固定複方。複方試驗的修正分析集 236 人，安全性分析集 240 人。
 
 [比對登錄、正文與表格分母](docs/atc3.md#u38)。查 hydralazine 與 isosorbide dinitrate，可看見表二末次訪視、正文六個月及登錄分析人數各不相同。
