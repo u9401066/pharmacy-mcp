@@ -1,0 +1,142 @@
+{
+  "scope": "partial_response_excluded",
+  "credit": false,
+  "clinical_transfer": false,
+  "verified_remainders": true,
+  "rows": {
+    "u91-hcl": {
+      "parent": {
+        "id": "u91-hcl",
+        "name": "u91-hcl",
+        "q": "(levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])",
+        "engine": "sdk",
+        "limit": 100,
+        "sha256": "7784b4c61d9c953a9faff766b399c86f80a4992ec4d78ca3d54ce1229e95a5ef",
+        "observed": "2027-01-02",
+        "total": 22,
+        "pmids": [
+          "40152721",
+          "25115316",
+          "31169808",
+          "33848281",
+          "33848282",
+          "40152722",
+          "23282334",
+          "17614812",
+          "23071928",
+          "18360569",
+          "18387222",
+          "22185740",
+          "20819318",
+          "20713756",
+          "40154822",
+          "12911418",
+          "36943358",
+          "20112841",
+          "23816814",
+          "16650054",
+          "42076096"
+        ]
+      },
+      "snapshot_sha256": "39bd3b4f59dcbf04cd00ec1e23b2c7a4a3ba269ab36a4efd69b6b72ccfa08eba",
+      "observed": "2027-01-02T10:08:22.525059+00:00",
+      "missing": [
+        "30000658"
+      ],
+      "replacement": "u91-hcl-rest",
+      "replacement_sha256": "f236d81f3d9d194df32b6759a1f57ea36a1c830ceac7bebc4c8b4193ab44695f"
+    },
+    "u91-pre": {
+      "parent": {
+        "name": "u91-pre",
+        "id": "u91-pre",
+        "q": "((levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])) AND 1900:2015[dp]",
+        "engine": "sdk",
+        "limit": 100,
+        "sha256": "726fa52bc5ee7672cb39750d701deec1caecf09670da984234512fee8964c104",
+        "observed": "2027-01-02",
+        "total": 14,
+        "pmids": [
+          "25115316",
+          "23282334",
+          "17614812",
+          "23071928",
+          "18360569",
+          "18387222",
+          "22185740",
+          "12911418",
+          "20112841",
+          "20713756",
+          "23816814",
+          "16650054",
+          "20819318"
+        ]
+      },
+      "snapshot_sha256": "d8799131d6764a85e9822c992fcb79f866ae617b048fc3745d219a91ab8d588d",
+      "observed": "2027-01-02T10:08:23.496163+00:00",
+      "missing": [
+        "30000658"
+      ],
+      "replacement": "u91-pre-rest",
+      "replacement_sha256": "7662fed35ee6bcf3c9c825fc76774683cc06038b839ba82a0af570294c0b69f2"
+    },
+    "u91-post": {
+      "parent": {
+        "name": "u91-post",
+        "id": "u91-post",
+        "q": "((levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])) AND 2016:2027[dp]",
+        "engine": "sdk",
+        "limit": 100,
+        "sha256": "efea64c0313fbb3d7bd2b9c25399fd98dbb1e987e0bac1bcfd4365c15318f9f3",
+        "observed": "2027-01-02",
+        "total": 9,
+        "pmids": [
+          "40152721",
+          "31169808",
+          "33848281",
+          "33848282",
+          "40152722",
+          "36943358",
+          "40154822",
+          "42076096"
+        ]
+      },
+      "snapshot_sha256": "10733235d5cb8ba775c1d28d922545058cb043edf8db4c7779b96c071425798b",
+      "observed": "2027-01-02T10:08:24.555229+00:00",
+      "missing": [
+        "30000658"
+      ],
+      "replacement": "u91-post-rest",
+      "replacement_sha256": "e61dd5a24345a474b29c68a6e9af6226d05327f87dc84723e046bc265fb96a3b"
+    }
+  },
+  "unique_missing": [
+    "30000658"
+  ],
+  "detail_queries": [
+    "30000658[pmid]"
+  ],
+  "replacements": [
+    {
+      "id": "u91-hcl-rest",
+      "name": "u91-hcl-rest",
+      "engine": "sdk",
+      "q": "((levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])) NOT 30000658[pmid]",
+      "limit": 100
+    },
+    {
+      "id": "u91-pre-rest",
+      "name": "u91-pre-rest",
+      "engine": "sdk",
+      "q": "(((levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])) AND 1900:2015[dp]) NOT 30000658[pmid]",
+      "limit": 100
+    },
+    {
+      "id": "u91-post-rest",
+      "name": "u91-post-rest",
+      "engine": "sdk",
+      "q": "(((levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])) AND 2016:2027[dp]) NOT 30000658[pmid]",
+      "limit": 100
+    }
+  ]
+}

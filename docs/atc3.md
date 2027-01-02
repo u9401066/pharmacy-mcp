@@ -6462,3 +6462,17 @@ B06A-2 既有 cefotiam、sulbenicillin，加上 [cefmenoxime](https://doi.org/10
 - trazodone 加用與 clomipramine 給藥途徑改變同時發生。dantrolene 的拮抗研究及 hydrocortisone 配合研究均非人體比較。保留其他待查條件，未提升 321/459。
 
 重播指令為 `python scripts/atc3_jstage_index.py .cache/atc3 docs/architecture/atc3/u90-japan.json`。需相同本機收件，僅追溯公開出處與雜湊，無法以資料庫題名或 DOI 認定試驗結果。
+
+## u91
+
+R06A-2 的 [三個原頁](architecture/atc3/u91-partial.json)分別回傳 21/22、13/14、8/9。PubMed Search MCP 0.12.0 以原查詢核對完整編號，[三次均缺 30000658](architecture/atc3/u91-recovery.json)。年段搜尋也可能有重疊，逐年筆數不可直接相加。單一 PMID 取明細未成功，quick_fetch_summary 僅取得 [Levocetirizine. 的書目](architecture/atc3/u91-held.json)，缺 DOI 和研究內文，保持隔離。每組另查原條件排除該編號，完整結果和原頁已得的編號逐一相同。即使總數一樣，換掉一篇也停止。
+
+[六組有效查詢](architecture/atc3/u91-receipts.json)包含三組替代頁和三組延伸搜尋。[與 u84b 比對](architecture/atc3/u91-preflight.json)，58 篇有 50 篇重複。新增八篇中，12068317、12187365 的睡眠研究沒有可核的兩藥合用對照。36213484 比較 25 人手術與 25 人接受三種藥物，不能分離單一成分。21121394、39171880、39394937、40664175、41170705 為綜述或統合分析，僅追原始文獻。
+
+```sh
+d=docs/architecture/atc3
+c=.cache/atc3
+python scripts/atc3_short_index.py "$d/u91-partial.json" "$c" "$c/u91-index" --verify
+```
+
+新批次先用 collect 收件，只有無警示、總數未超出頁面上限且至少有一筆的少回頁可進此路徑。以獨立 SDK 環境對新目錄使用 `--fetch` 取得編號，再用 `--plan-only` 輸出替代查詢交 collect。原頁及缺失識別碼各自保留，不將補查視為陰性。明細查詢按唯一缺件每百篇一組列在 `detail_queries`，須另行查核。

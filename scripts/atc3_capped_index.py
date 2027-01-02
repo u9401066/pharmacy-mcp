@@ -44,6 +44,10 @@ def parents(receipts):
 
 
 async def fetch(receipts, directory):
+    await fetch_indices(parents(receipts), directory)
+
+
+async def fetch_indices(rows, directory):
     """Keep query diagnostics and IDs only. Do not persist history keys or credentials."""
     if version("pubmed-search-mcp") != SDK:
         raise ValueError("Check PubMed Search MCP version")
@@ -55,7 +59,7 @@ async def fetch(receipts, directory):
     )
     directory.mkdir(exist_ok=True, parents=True)
     async with PubMedSearchClient(cfg) as client:
-        for key, row in parents(receipts).items():
+        for key, row in rows.items():
             path = directory / (key + ".json")
             if path.exists():
                 if read(path)["parent"] != row["sha256"]:

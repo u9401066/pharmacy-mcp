@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recover short PubMed responses](docs/atc3.md#u91) by comparing the full PMID set. Three partial pages lacked the same identifier. All three replacements match their expected sets.
+
 [Replay the bilingual Japanese literature screen](docs/atc3.md#u90). All 13 seats one partner short were searched. Seven responses lacked usable counts and one PDF request returned a subscription page.
 
 [Combined ingredient coverage](docs/atc3.md#u89) reaches **321/459** with three research partners. The frozen PMID series remains at 320. The additional seat uses a directly controlled human tissue study indexed by DOI. There are 93 seats to go to reach 414.

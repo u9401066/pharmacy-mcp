@@ -1,0 +1,23 @@
+[
+  {
+    "id": "u91-hcl",
+    "name": "u91-hcl",
+    "q": "(levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])",
+    "engine": "sdk",
+    "limit": 100
+  },
+  {
+    "name": "u91-pre",
+    "id": "u91-pre",
+    "q": "((levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])) AND 1900:2015[dp]",
+    "engine": "sdk",
+    "limit": 100
+  },
+  {
+    "name": "u91-post",
+    "id": "u91-post",
+    "q": "((levocetirizine dihydrochloride[tiab] OR Xyzal[tiab]) AND (pranlukast[tiab] OR ciclesonide[tiab] OR montelukast[tiab] OR antihistamine*[tiab]) AND (rhinitis[tiab] OR combination[tiab])) AND 2016:2027[dp]",
+    "engine": "sdk",
+    "limit": 100
+  }
+]
