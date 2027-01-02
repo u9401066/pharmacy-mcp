@@ -571,3 +571,74 @@ def test_u77_reattaches_only_unread_records_to_original_pages():
             )
             == out
         )
+
+
+def test_u78_oxytocin_tone_is_not_an_observed_rescue_count():
+    out = read(D / "u78-priority.json")
+    previous = read(D / "u77-priority.json")
+    rows = out["screen_batches"]["u78-plan.json"]["records"]
+    assert len(rows) == 25 and all(
+        row["state"] == "fulltext_review" for row in rows.values()
+    )
+    assert len(out["remaining_pmids"]) == 688
+    assert set(previous["remaining_pmids"]) - rows.keys() == set(out["remaining_pmids"])
+    entry = read(D / "u78-oxytocin.json")
+    record = rows[entry["pmid"]]
+    assert record["abstract_sha256"] == entry["abstract_sha256"]
+    assert record["review"]["xml_sha256"] == entry["xml_sha256"]
+    assert (
+        entry["rescue"]["by_arm"] is None and not entry["rescue"]["inference_allowed"]
+    )
+    assert not entry["credit"] and not entry["clinical_transfer"]
+    assert entry["status"] == "unresolved"
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        assert (
+            M["report"](
+                cache,
+                D / "sweep-114-u71b.json",
+                D / "u71b-status.json",
+                D / "u74-receipts.json",
+                D / "u74-methods.json",
+                "u74-method",
+                D / "u74-notes.json",
+                all_novel=True,
+                batch_size=100,
+                index_names=True,
+                emit_pending_pages=True,
+                check_registrations=True,
+                screen_plan=[D / f"u{x}-plan.json" for x in (76, 77, 78)],
+            )
+            == out
+        )
+        raw = (cache / "review" / (entry["pmc"] + ".xml")).read_bytes()
+        xml = M["M"]["_article"](raw, entry["pmid"], entry["pmc"])
+        tables = {
+            t.findtext("label"): t.findall(".//tr")
+            for t in xml.findall("./body//table-wrap")
+        }
+
+        def cells(table, i):
+            return [
+                " ".join("".join(e.itertext()).split()) for e in tables[table][i - 1]
+            ]
+
+        assert cells("Table 1", 1)[1:4] == ["Group " + k for k in entry["arm_order"]]
+        assert [int(s) for s in cells("Table 1", 10)[1:4]] == entry[
+            "adequate_tone_2_min"
+        ]
+        loss = entry["blood_loss_ml"]
+        assert [float(s.split("±")[0]) for s in cells("Table 1", 11)[1:4]] == loss[
+            "table_1"
+        ]
+        prose = " ".join(xml.findall("./body//p")[6].itertext())
+        assert all(str(n) in prose for n in loss["body_7"])
+        assert loss["table_1"][1] != loss["body_7"][1] and loss["conflict"] == ["B"]
+        nausea = entry["nausea"]
+        assert cells("Table 2", 2)[0] == "Nausea"
+        assert [int(cells("Table 2", i)[1]) for i in (3, 4, 5)] == nausea["table_2"]
+        assert sum(nausea["table_2"]) == nausea["body_7_total"] == 15
+        assert nausea["table_2"][2] == 5 and nausea["conflict"] == ["C"]
+        assert "absent side effects" in " ".join(
+            xml.find("./front/article-meta/abstract").itertext()
+        )

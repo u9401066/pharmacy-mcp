@@ -1,0 +1,67 @@
+{
+  "scope": "dose_trial_only",
+  "pmid": "33487681",
+  "pmc": "PMC7815013",
+  "registration_mention": "CTRI/2019/03/018249",
+  "abstract_sha256": "3dac5381948cfa279b6b25144be4d933c0c7a6f04940c99e56b9769ed8f4a2cb",
+  "xml_sha256": "457c564c37ebf2eeba0d5d54fee80d9f8be1abb99c2f2dbd7b6eaae662c2fe86",
+  "credit": false,
+  "clinical_transfer": false,
+  "randomized": "oxytocin_bolus",
+  "arm_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "n": [
+    30,
+    30,
+    30
+  ],
+  "bolus_units": [
+    1,
+    2,
+    3
+  ],
+  "adequate_tone_2_min": [
+    20,
+    25,
+    30
+  ],
+  "blood_loss_ml": {
+    "table_1": [
+      1030.9,
+      770.6,
+      608.6
+    ],
+    "body_7": [
+      1030.9,
+      770.1,
+      608.6
+    ],
+    "conflict": [
+      "B"
+    ]
+  },
+  "nausea": {
+    "table_2": [
+      4,
+      6,
+      5
+    ],
+    "body_7_total": 15,
+    "abstract_absent_side_effects_arm": "C",
+    "conflict": [
+      "C"
+    ]
+  },
+  "rescue": {
+    "reported_name": "Methergine",
+    "randomized": false,
+    "by_arm": null,
+    "p_value": 0.002,
+    "inference_allowed": false
+  },
+  "status": "unresolved",
+  "next_step": "查 CTRI/2019/03/018249、試驗流程及更正，追逐組救援、失血與副作用定義。"
+}

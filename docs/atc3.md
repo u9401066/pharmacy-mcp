@@ -6275,3 +6275,18 @@ uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u7
 d=docs/architecture/atc3
 uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u71b-status,u74-receipts,u74-methods,u74-notes}.json --prefix u74-method --batch-size 100 --all-novel --check-registrations --index-names --emit-pending-pages --screen-plan "$d/u76-plan.json" --screen-plan "$d/u77-plan.json" | diff - "$d/u77-priority.json"
 ```
+
+## u78
+
+2027 年 1 月 2 日再查優先成分 oxytocin。[33487681 全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7815013/)為 90 人剖腹產試驗，隨機分派的是 oxytocin 的三種劑量，每組 30 人。[結構化結果](architecture/atc3/u78-oxytocin.json)保留以下差異。
+
+| 指標 | A | B | C |
+| --- | ---: | ---: | ---: |
+| 兩分鐘時子宮張力足夠人數 | 20 | 25 | 30 |
+| 表一失血量平均值 mL | 1030.9 | 770.6 | 608.6 |
+| 正文第七段失血量平均值 mL | 1030.9 | 770.1 | 608.6 |
+| 表二噁心人數 | 4 | 6 | 5 |
+
+正文合計 15 人噁心，摘要卻稱第三組未見副作用。B 組平均失血量及 C 組副作用均需查核。研究允許張力不足時用 Methergine 救援，正文給出 P=0.002，不能以張力足夠人數的補數填入救援人數。未合併到其他 oxytocin 研究，未推定安全。
+
+[本批讀 25 篇全文](architecture/atc3/u78-plan.json)，[累計](architecture/atc3/u78-priority.json)在原 872 篇中核 70 篇全文、114 篇初篩、688 篇待讀。包括用藥排除條件、固定複方或其他試驗回顧，均不因名稱命中計分。以 u77 指令在管線前加 `--screen-plan "$d/u78-plan.json"` 並比對 `u78-priority.json`。
