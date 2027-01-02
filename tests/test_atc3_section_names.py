@@ -88,3 +88,17 @@ def test_only_reviewed_ambiguities_block_pack_even_without_preflight(tmp_path):
         assert not output.exists()
     for pid in ["10350343", "18412314", "2189595", "8208913", "8992677"]:
         P["check_name_holds"]({"findings": [{"pmid": pid}]})
+
+
+def test_shared_scan_rejects_changed_ledger_before_visiting(tmp_path, monkeypatch):
+    sweep = tmp_path / "sweep.json"
+    status = tmp_path / "status.json"
+    page = tmp_path / "page.json"
+    page.write_text("{}")
+    sweep.write_text('{"receipts":{"page.json":"changed"}}')
+    status.write_text('{"sweep_sha256":"' + M["sha"](sweep) + '"}')
+    monkeypatch.setitem(M["M"], "saved_scope_invalid", lambda *_: False)
+    with pytest.raises(ValueError, match="Changed search ledger"):
+        M["scan"](
+            tmp_path, sweep, status, lambda *_: pytest.fail("read before verification")
+        )

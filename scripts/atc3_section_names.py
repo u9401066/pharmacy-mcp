@@ -101,16 +101,13 @@ def xml_names(path, pmid, pmcid, terms):
     return {"pmcid": pmcid, "sha256": sha(path), "mentions": out}
 
 
-def audit(cache, sweep, status, watch, xml):
+def scan(cache, sweep, status, visit):
     frozen, alerts = read(sweep), read(status)
     if M["saved_scope_invalid"](frozen, alerts) or sha(sweep) != alerts["sweep_sha256"]:
         raise ValueError("Mixed search snapshots")
-    pairs = read(watch)
-    mapping = watchlist(pairs)
     pages = {}
     seen = set()
     hits = 0
-    rows = {}
     for name, digest in sorted(frozen["receipts"].items()):
         path = sweep.parent / name
         if name != path.name or sha(path) != digest:
@@ -126,24 +123,38 @@ def audit(cache, sweep, status, watch, xml):
                 hits += 1
                 pid = item["pmid"]
                 seen.add(pid)
-                if not (found := compare(item, mapping)):
-                    continue
-                row = rows.setdefault(
-                    pid,
-                    {
-                        "prior_version_conflict": pid in frozen["conflicts"],
-                        "publication_alert": pid in alerts["pending"],
-                        "versions": {},
-                    },
-                )
-                version = M["fingerprint"]([item["title"], item["abstract"]])
-                batch = row["versions"].setdefault(
-                    version, {"flags": found, "searches": []}
-                )
-                batch["searches"].append(code)
+                visit(code, item)
     counts = {"searches": len(pages), "hits": hits, "pmids": len(seen)}
     if any(frozen["counts"][k] != v for k, v in counts.items()):
         raise ValueError("Changed search denominator")
+    return frozen, alerts, counts
+
+
+def audit(cache, sweep, status, watch, xml):
+    pairs = read(watch)
+    mapping = watchlist(pairs)
+    rows = {}
+
+    def visit(code, item):
+        pid = item["pmid"]
+        if not (found := compare(item, mapping)):
+            return
+        row = rows.setdefault(
+            pid,
+            {
+                "prior_version_conflict": False,
+                "publication_alert": False,
+                "versions": {},
+            },
+        )
+        version = M["fingerprint"]([item["title"], item["abstract"]])
+        batch = row["versions"].setdefault(version, {"flags": found, "searches": []})
+        batch["searches"].append(code)
+
+    frozen, alerts, counts = scan(cache, sweep, status, visit)
+    for pid, row in rows.items():
+        row["prior_version_conflict"] = pid in frozen["conflicts"]
+        row["publication_alert"] = pid in alerts["pending"]
     for pid, pmc in read(xml).items():
         if pid not in rows or not re.fullmatch("PMC[0-9]+", pmc):
             raise ValueError("Unselected or invalid article")

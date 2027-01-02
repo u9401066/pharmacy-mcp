@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Group 40 reports by 37 trial identifiers](docs/atc3.md#u69). Keep local and nonstandard identifiers separate from verified registry entries and preserve all access failures.
+
 - [Compare drug names in titles, abstracts, methods and table notes](docs/atc3.md#u68). Review eight leads and stop three unresolved intervention records during packing.
 
 - [Replay 41 public retrieval records for ten papers](docs/atc3.md#u67) with separate transport, format and bibliographic checks. Keep conflicting journal identifiers and years visible.

@@ -1,0 +1,542 @@
+{
+  "observed": "2027-01-02",
+  "scope": "abstract_screen_and_selected_registry_checks",
+  "credit": false,
+  "clinical_transfer": false,
+  "mentions_sha256": "a835d918e2fd69c50e1a9157a4582bd68a7e15a551c31fd4cdd9d3a9db3a5bbf",
+  "review_and_next": {
+    "24502231": "注射後團體或個別復健比較。查研究期間實際用藥表。",
+    "26650152": "社區分別接受常規處置、permethrin 或 ivermectin。查各臂偏離方案與併用時序。",
+    "30956111": "禁用 ivermectin 者改用 permethrin。須找同時暴露的獨立比較。",
+    "29258541": "產後靜脈補鐵與輸血比較方案。核實結果與其他補鐵處置。",
+    "29858405": "茶樹油外用試驗方案。取實際分組及結果，勿把前臨床背景列為合用。",
+    "34857020": "血透補鐵策略試驗方案。查結果報告有無第二藥的獨立比較。",
+    "41698304": "不同口服鐵劑比較。查兩者同時給藥紀錄。",
+    "31078139": "登錄字串前綴異常。先核原登錄，勿自動改作 ACTRN。",
+    "30658660": "雙模擬研究，一組使用另一組的安慰劑。查各臂有效成分。",
+    "40247116": "注射前後代謝體研究。須另查合用對照。",
+    "35535901": "磁刺激頻率並非第二藥。查其他合用藥分組。",
+    "41607028": "對照含 desonide、表皮生長因子與 fusidic acid。須拆分多成分對照。",
+    "41333784": "半臉對照含光照治療。須有第二藥暴露。",
+    "28656910": "合用與單用的 levocetirizine 分別 5、10 mg。追同劑量對照及鹽型。",
+    "36452711": "712 人，diethylcarbamazine 對 montelukast 加 levocetirizine。追各單藥對照。",
+    "42766782": "兒童疥瘡兩種療法比較。分查救援給藥與同時暴露。",
+    "38809387": "兩款 noscapine 交叉試驗。查 20668444 的原始探針表，不移用本試驗。",
+    "31510998": "三種除蝨製劑分組比較。查各組處方組成。",
+    "42909039": "兩組都含 trazodone 等支持療法。缺個別藥物效應及鹽型，追方案附錄。",
+    "40313965": "RIAltO 治療前樣本。另核 NCT01678430、2011-000919-22 及各臂原報。",
+    "18783606": "除蝨用品分臂。核實製劑組成及獨立給藥。",
+    "30104047": "防蚊網介入。區分環境處置與個人用藥。",
+    "25873089": "防蚊網試驗方案。對照同號結果報告，不重計。",
+    "25927378": "防蚊網介入。另查和 ISRCTN21853394 的關聯，勿依題名合併。",
+    "19605849": "老年 CLL 一線療法兩臂比較。查分臂用藥表。",
+    "41895312": "防蠅帽和捕蠅器屬多重公衛介入。追個人用藥資料。",
+    "24004959": "兩種外用除蝨產品比較。查對照組實際成分。",
+    "18947418": "BoTULS 方案。與同號報告核對復健內容。",
+    "20515600": "BoTULS 含肢體治療，沒有確認第二藥獨立對照。查基線用藥。",
+    "28129772": "口服鐵與安慰劑比較。查額外藥物分組。",
+    "23548062": "dimeticone 對 permethrin。查實際共同暴露。",
+    "19343362": "除蝨噴霧對 permethrin。查實際共同暴露。",
+    "26938214": "CREAM 分別用有效口服或外用抗生素加另一劑型安慰劑。查背景外用藥分層。",
+    "16314615": "多藥方案與交替療程。須有成分獨立比較。",
+    "40601920": "救援用藥量作終點。須核實暴露時序與分組。",
+    "29395965": "雙模擬，貼劑與錠劑分組。查有效製劑的同時給藥。",
+    "42495190": "置管症狀試驗比較 levocetirizine 與安慰劑。查伴隨用藥分組及鹽型。",
+    "37095427": "荷蘭研究編號，療效追蹤方案。須核登錄與受試者重疊。",
+    "40028690": "nusinersen 或 risdiplam 治療前後。須核與同號方案的樣本關係。",
+    "31490841": "制約試驗的 histamine 已有夥伴紀錄。查原始介入時點與鹽型。"
+  },
+  "retrieval": [
+    {
+      "key": "eu",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=noscapine",
+      "final": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=noscapine",
+      "http": 200,
+      "file": "u69-eu.raw",
+      "sha256": "15a21de4334763cbcdcbb091f53b6b158ebca2e87745a462fc517e2de4d18c3d"
+    },
+    {
+      "key": "eug",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=glucosamine+noscapine",
+      "final": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=glucosamine+noscapine",
+      "http": 200,
+      "file": "u69-eug.raw",
+      "sha256": "4ecc8b741107ae0adae344314204adf349a8a1cd113d2d59833b50cfef1e2eb3"
+    },
+    {
+      "key": "ct",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=noscapine%20AND%20glucosamine",
+      "final": "https://clinicaltrials.gov/api/v2/studies?query.term=noscapine%20AND%20glucosamine",
+      "http": 200,
+      "file": "u69-ct.raw",
+      "sha256": "e5660ca1fb1bc482c0112c159084af7c325461ac1624b4de41dd67edef2981b9"
+    },
+    {
+      "key": "swe",
+      "url": "https://swepub.kb.se/bib/swepub?q=noscapine+Rosenborg&format=json",
+      "final": "https://swepub.kb.se/bib/swepub?q=noscapine+Rosenborg&format=json",
+      "http": 404,
+      "file": "u69-swe.raw",
+      "sha256": "a954d75a24abab5dbead9b2cf1c4d0e452bd5764b39ab321ce02a8f6ed3e1dd2"
+    },
+    {
+      "key": "diva",
+      "url": "https://www.diva-portal.org/smash/resultList.jsf?searchType=SIMPLE&query=noscapine+Rosenborg",
+      "final": "https://www.diva-portal.org/smash/resultList.jsf?searchType=SIMPLE&query=noscapine+Rosenborg",
+      "http": 403,
+      "file": "u69-diva.raw",
+      "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864"
+    },
+    {
+      "key": "ki",
+      "url": "https://api.figshare.com/v2/articles?institution=1078&resource_doi=10.1038%2Fclpt.2010.107",
+      "final": "https://api.figshare.com/v2/articles?institution=1078&resource_doi=10.1038%2Fclpt.2010.107",
+      "http": 200,
+      "file": "u69-ki.raw",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "key": "eud",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=dantrolene",
+      "final": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=dantrolene",
+      "http": 200,
+      "file": "u69-eud.raw",
+      "sha256": "ab3a1719b69ee7c015dc5f07fc878b89632ca7f0d80c536540577487d0bbfc17"
+    },
+    {
+      "key": "eur",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=risdiplam",
+      "final": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=risdiplam",
+      "http": 200,
+      "file": "u69-eur.raw",
+      "sha256": "04e9c46a7ae0d3213ae8c26ba00d09d2e91c598abe7a547ea9890aade74e94c0"
+    },
+    {
+      "key": "ISRCTN09988575",
+      "url": "https://www.isrctn.com/ISRCTN09988575",
+      "final": "https://www.isrctn.com/ISRCTN09988575",
+      "http": 404,
+      "file": "u69b-ISRCTN09988575.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN15117709",
+      "url": "https://www.isrctn.com/ISRCTN15117709",
+      "final": "https://www.isrctn.com/ISRCTN15117709",
+      "http": 404,
+      "file": "u69b-ISRCTN15117709.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN21853394",
+      "url": "https://www.isrctn.com/ISRCTN21853394",
+      "final": "https://www.isrctn.com/ISRCTN21853394",
+      "http": 404,
+      "file": "u69b-ISRCTN21853394.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN30634670",
+      "url": "https://www.isrctn.com/ISRCTN30634670",
+      "final": "https://www.isrctn.com/ISRCTN30634670",
+      "http": 404,
+      "file": "u69b-ISRCTN30634670.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN36294212",
+      "url": "https://www.isrctn.com/ISRCTN36294212",
+      "final": "https://www.isrctn.com/ISRCTN36294212",
+      "http": 404,
+      "file": "u69b-ISRCTN36294212.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN40760473",
+      "url": "https://www.isrctn.com/ISRCTN40760473",
+      "final": "https://www.isrctn.com/ISRCTN40760473",
+      "http": 404,
+      "file": "u69b-ISRCTN40760473.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN45553737",
+      "url": "https://www.isrctn.com/ISRCTN45553737",
+      "final": "https://www.isrctn.com/ISRCTN45553737",
+      "http": 404,
+      "file": "u69b-ISRCTN45553737.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN78533119",
+      "url": "https://www.isrctn.com/ISRCTN78533119",
+      "final": "https://www.isrctn.com/ISRCTN78533119",
+      "http": 404,
+      "file": "u69b-ISRCTN78533119.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN83091970",
+      "url": "https://www.isrctn.com/ISRCTN83091970",
+      "final": "https://www.isrctn.com/ISRCTN83091970",
+      "http": 404,
+      "file": "u69b-ISRCTN83091970.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN88144046",
+      "url": "https://www.isrctn.com/ISRCTN88144046",
+      "final": "https://www.isrctn.com/ISRCTN88144046",
+      "http": 404,
+      "file": "u69b-ISRCTN88144046.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN96469780",
+      "url": "https://www.isrctn.com/ISRCTN96469780",
+      "final": "https://www.isrctn.com/ISRCTN96469780",
+      "http": 404,
+      "file": "u69b-ISRCTN96469780.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN96705420",
+      "url": "https://www.isrctn.com/ISRCTN96705420",
+      "final": "https://www.isrctn.com/ISRCTN96705420",
+      "http": 404,
+      "file": "u69b-ISRCTN96705420.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN97144519",
+      "url": "https://www.isrctn.com/ISRCTN97144519",
+      "final": "https://www.isrctn.com/ISRCTN97144519",
+      "http": 404,
+      "file": "u69b-ISRCTN97144519.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "DRKS00017760",
+      "url": "https://drks.de/search/en/trial/DRKS00017760",
+      "final": "https://drks.de/search/en/trial/DRKS00017760",
+      "http": 200,
+      "file": "u69b-DRKS00017760.raw",
+      "sha256": "6cfd36f8c8ba44dfd8d5dd42a9855714acb194e20213c8d89bbdec6522fbf2fe"
+    },
+    {
+      "key": "ISRCTN09988575",
+      "url": "https://doi.org/10.1186/ISRCTN09988575",
+      "final": "http://www.isrctn.com/ISRCTN09988575",
+      "http": 404,
+      "file": "u69c-ISRCTN09988575.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN15117709",
+      "url": "https://doi.org/10.1186/ISRCTN15117709",
+      "final": "http://www.isrctn.com/ISRCTN15117709",
+      "http": 404,
+      "file": "u69c-ISRCTN15117709.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN21853394",
+      "url": "https://doi.org/10.1186/ISRCTN21853394",
+      "final": "http://www.isrctn.com/ISRCTN21853394",
+      "http": 404,
+      "file": "u69c-ISRCTN21853394.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN30634670",
+      "url": "https://doi.org/10.1186/ISRCTN30634670",
+      "final": "http://www.isrctn.com/ISRCTN30634670",
+      "http": 404,
+      "file": "u69c-ISRCTN30634670.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN36294212",
+      "url": "https://doi.org/10.1186/ISRCTN36294212",
+      "final": "http://www.isrctn.com/ISRCTN36294212",
+      "http": 404,
+      "file": "u69c-ISRCTN36294212.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN40760473",
+      "url": "https://doi.org/10.1186/ISRCTN40760473",
+      "final": "http://www.isrctn.com/ISRCTN40760473",
+      "http": 404,
+      "file": "u69c-ISRCTN40760473.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN45553737",
+      "url": "https://doi.org/10.1186/ISRCTN45553737",
+      "final": "http://www.isrctn.com/ISRCTN45553737",
+      "http": 404,
+      "file": "u69c-ISRCTN45553737.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN78533119",
+      "url": "https://doi.org/10.1186/ISRCTN78533119",
+      "final": "http://www.isrctn.com/ISRCTN78533119",
+      "http": 404,
+      "file": "u69c-ISRCTN78533119.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN83091970",
+      "url": "https://doi.org/10.1186/ISRCTN83091970",
+      "final": "http://www.isrctn.com/ISRCTN83091970",
+      "http": 404,
+      "file": "u69c-ISRCTN83091970.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN88144046",
+      "url": "https://doi.org/10.1186/ISRCTN88144046",
+      "final": "http://www.isrctn.com/ISRCTN88144046",
+      "http": 404,
+      "file": "u69c-ISRCTN88144046.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN96469780",
+      "url": "https://doi.org/10.1186/ISRCTN96469780",
+      "final": "http://www.isrctn.com/ISRCTN96469780",
+      "http": 404,
+      "file": "u69c-ISRCTN96469780.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN96705420",
+      "url": "https://doi.org/10.1186/ISRCTN96705420",
+      "final": "http://www.isrctn.com/ISRCTN96705420",
+      "http": 404,
+      "file": "u69c-ISRCTN96705420.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN97144519",
+      "url": "https://doi.org/10.1186/ISRCTN97144519",
+      "final": "http://www.isrctn.com/ISRCTN97144519",
+      "http": 404,
+      "file": "u69c-ISRCTN97144519.raw",
+      "sha256": "7b7f4751059e183bddcb37f7b4d50a16b3bd6b962947d40064bd1b79b1d4738b",
+      "reason": "Application Unavailable"
+    },
+    {
+      "key": "ISRCTN09988575",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN09988575",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN09988575",
+      "http": 200,
+      "file": "u69d-ISRCTN09988575.raw",
+      "sha256": "c5fc31cdb665a7470547d6be25c001e474fff58cca0e49db52df0259ae41aec6",
+      "doi": "10.1186/isrctn09988575",
+      "indexed": "2025-05-09T15:37:43Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN15117709",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN15117709",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN15117709",
+      "http": 200,
+      "file": "u69d-ISRCTN15117709.raw",
+      "sha256": "7596f2858c6a7914f9a1ef3d0ca7e7b3ad1c373c96465d57aacaeca9a047c865",
+      "doi": "10.1186/isrctn15117709",
+      "indexed": "2025-05-09T15:35:18Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN21853394",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN21853394",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN21853394",
+      "http": 200,
+      "file": "u69d-ISRCTN21853394.raw",
+      "sha256": "54f7de64ac57f243c9607d32f5001eac905600bffb96c0e836b71a4c9e456a11",
+      "doi": "10.1186/isrctn21853394",
+      "indexed": "2025-05-09T15:53:37Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN30634670",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN30634670",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN30634670",
+      "http": 200,
+      "file": "u69d-ISRCTN30634670.raw",
+      "sha256": "24b00441cd22766e8d669342ec1b949ff77e39a166e1b8a9c78c47e8ea049256",
+      "doi": "10.1186/isrctn30634670",
+      "indexed": "2025-05-09T15:53:11Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN36294212",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN36294212",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN36294212",
+      "http": 200,
+      "file": "u69d-ISRCTN36294212.raw",
+      "sha256": "53ded5d0690153ed281701b506459c2a6851fd0388ddc4ef8706f8e43ddbe7be",
+      "doi": "10.1186/isrctn36294212",
+      "indexed": "2025-05-09T15:39:27Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN40760473",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN40760473",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN40760473",
+      "http": 200,
+      "file": "u69d-ISRCTN40760473.raw",
+      "sha256": "b7a7689bcb9216e1aa6194f98791ac7e74cd4fba3b240678fdf187099cfbe598",
+      "doi": "10.1186/isrctn40760473",
+      "indexed": "2025-05-09T15:44:08Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN45553737",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN45553737",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN45553737",
+      "http": 200,
+      "file": "u69d-ISRCTN45553737.raw",
+      "sha256": "5f27e9028e8eeebce8032377b2116eaaf61539e2288760522ff9564760cf9e2a",
+      "doi": "10.1186/isrctn45553737",
+      "indexed": "2025-05-09T15:35:25Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN78533119",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN78533119",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN78533119",
+      "http": 200,
+      "file": "u69d-ISRCTN78533119.raw",
+      "sha256": "f69911da968b36113fe55167909c41d749a02be050515e092fb13444725a9b66",
+      "doi": "10.1186/isrctn78533119",
+      "indexed": "2025-05-09T15:45:55Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN83091970",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN83091970",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN83091970",
+      "http": 200,
+      "file": "u69d-ISRCTN83091970.raw",
+      "sha256": "e73967e433801e209999366d8c0a98e65a69c293feabd9d0c936bf7ea9fbbd51",
+      "doi": "10.1186/isrctn83091970",
+      "indexed": "2025-05-09T15:37:49Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN88144046",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN88144046",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN88144046",
+      "http": 200,
+      "file": "u69d-ISRCTN88144046.raw",
+      "sha256": "20dd85c14caefa144f0d1f26b449bff4f9f246cd7bc11230445544cf0d22f3a5",
+      "doi": "10.1186/isrctn88144046",
+      "indexed": "2025-05-09T15:31:53Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN96469780",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN96469780",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN96469780",
+      "http": 200,
+      "file": "u69d-ISRCTN96469780.raw",
+      "sha256": "db05b8a30351010f88e28b0c4581af5d25509acc51acbcb1084b29d722d0f02e",
+      "doi": "10.1186/isrctn96469780",
+      "indexed": "2025-05-09T15:38:03Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN96705420",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN96705420",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN96705420",
+      "http": 200,
+      "file": "u69d-ISRCTN96705420.raw",
+      "sha256": "c6875d320ecac87ba01b76c8c1f5ba5e4a85f821e85140819c1cf15c27428c0f",
+      "doi": "10.1186/isrctn96705420",
+      "indexed": "2025-05-09T15:32:36Z",
+      "evidence": "metadata_only"
+    },
+    {
+      "key": "ISRCTN97144519",
+      "url": "https://api.crossref.org/works/10.1186/ISRCTN97144519",
+      "final": "https://api.crossref.org/works/10.1186/ISRCTN97144519",
+      "http": 200,
+      "file": "u69d-ISRCTN97144519.raw",
+      "sha256": "a5ed1b0ad5f2663fa06158279445c88a174f61c428c2555178cfb2f302520cb3",
+      "doi": "10.1186/isrctn97144519",
+      "indexed": "2025-05-09T15:37:46Z",
+      "evidence": "metadata_only"
+    }
+  ],
+  "drks": {
+    "id": "DRKS00017760",
+    "pmid": "38809387",
+    "eu": "2019-002012-12",
+    "registered": "2021-12-02",
+    "updated": "2025-04-10",
+    "target": 96,
+    "actual": 48,
+    "dose_mg_each": 50,
+    "oral_suspensions_mg_ml": [
+      5,
+      5
+    ],
+    "washout_days": [
+      6,
+      14
+    ],
+    "study": "same_ingredient_crossover",
+    "test_reference_ratio_94.12pct_CI": {
+      "Cmax": [
+        0.784,
+        0.662,
+        0.929
+      ],
+      "AUC": [
+        0.827,
+        0.762,
+        0.925
+      ]
+    },
+    "limits": "基因型及製劑差異不能當成另一個用藥夥伴，排除條件中的例外也不能當成實際暴露。"
+  },
+  "access_notes": {
+    "eu": "兩個 noscapine 試驗，依 DRKS 記錄的 EudraCT 碼定位。",
+    "eug": "與 glucosamine 成組查詢，未取得探針表。",
+    "ct": "成組查詢回傳空 studies。",
+    "ki": "依機構參數與 DOI 查詢回傳空陣列。",
+    "diva": "存取受限。",
+    "swe": "未取得書目。",
+    "eud": "dantrolene 歐盟搜尋頁，僅存查詢紀錄。",
+    "eur": "risdiplam 歐盟搜尋頁，僅存查詢紀錄。"
+  }
+}

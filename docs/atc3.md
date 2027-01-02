@@ -6110,3 +6110,21 @@ PYTHONPATH=src uv run python scripts/atc3_public_retrieval.py .cache/atc3 "$d/u6
 d=docs/architecture/atc3
 PYTHONPATH=src uv run python scripts/atc3_section_names.py .cache/atc3 "$d/sweep-114-u66b.json" "$d/u66b-status.json" "$d/u68-watch.json" "$d/u68-xml.json" | diff - "$d/u68-names.json"
 ```
+
+## u69
+
+2027 年 1 月 2 日從 [u66b 缺口清單](architecture/atc3/triage-114-u66b.json)選取僅差一位的 13 席。進度差異檔只列有變動的席次，直接從差異檔篩選會遺漏 R05D-2 noscapine。沿用 4,120 組查詢的 76,966 筆回應與 46,817 個 PMID，逐版找題名或摘要明列的登錄編號，補充既有美國及歐盟索引。收錄範圍限程式中列出的格式及搜尋詞，無法代表所有地區或同義詞。
+
+[37 個編號與 40 篇報告](architecture/atc3/u69-mentions.json)涵蓋九席。35 個是格式相符的候選。另保留 ANZCTRN12617001603303 原字串及荷蘭計畫號 NL72562.041.20 待核。後者對應 37095427、40028690，需先確認樣本重疊。ISRCTN78533119、ISRCTN21853394 也各有兩篇，分開保留研究方案和結果。Benzonatate、dantrolene、neomycin sulfate、stanozolol 未命中，應續查原文用藥表。
+
+[逐篇判讀、下一步及 48 份公開回應雜湊](architecture/atc3/u69-review.json)包含 13 個 ISRCTN 網頁與 13 個 DOI 轉址回應，均為 404 並顯示服務暫停。改查 Crossref 後，13 個 DOI 皆與預期編號相符，無法從書目確定實際給藥。另核德國登錄及八次公開查詢。以下案例說明何時停止。
+
+- [DRKS00017760](https://drks.de/search/en/trial/DRKS00017760) 連到 [2019-002012-12](https://www.clinicaltrialsregister.eu/ctr-search/trial/2019-002012-12/DE)。計畫 96 人、實收 48 人，與[原刊](https://pubmed.ncbi.nlm.nih.gov/38809387/)人數一致。兩款 5 mg/mL 懸液各給 50 mg，洗脫 6 至 14 日。試驗與對照製劑的 Cmax 比值 0.784、AUC 比值 0.827，原刊 94.12% 信賴區間分別為 0.662–0.929 和 0.762–0.925。不可用製劑或基因型差異補入 noscapine 的第三位夥伴。
+- [CREAM](https://pubmed.ncbi.nlm.nih.gov/26938214/) 有效口服與有效外用抗生素分屬不同組，各搭配另一劑型的安慰劑。[36452711](https://pubmed.ncbi.nlm.nih.gov/36452711/) 比較單藥與兩藥合併，沒有合併組各成分的單藥對照。
+
+本批未增加直接夥伴。固定 320/459，距 414 席仍差 94。以下命令需保留原始本機快取。缺頁、雜湊不合或快照混用時停止。
+
+```bash
+d=docs/architecture/atc3
+PYTHONPATH=src uv run python scripts/atc3_trial_mentions.py .cache/atc3 "$d/sweep-114-u66b.json" "$d/u66b-status.json" "$d/triage-114-u66b.json" | diff - "$d/u69-mentions.json"
+```

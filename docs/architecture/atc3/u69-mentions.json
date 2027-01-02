@@ -1,0 +1,894 @@
+{
+  "scope": "registration_mentions_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u66b",
+  "inputs": {
+    "sweep-114-u66b.json": "b973f4db95ef0a41ebd79ce40e4b38c143f7838cb5ad9035e38f003f953b238e",
+    "u66b-status.json": "590fb11f071105949cb234fb7fd04102f9215279f600ee17cf304bd935b469bb",
+    "triage-114-u66b.json": "5cb43805afeb14246673a449bd17b324ef05178bd8df4af99de4380545162348"
+  },
+  "counts": {
+    "searches": 4120,
+    "hits": 76966,
+    "pmids": 46817,
+    "seats": 13,
+    "mentions_pmids": 40,
+    "keys": 37
+  },
+  "targets": {
+    "BENZONATATE": {
+      "seats": [
+        "R05D-3"
+      ],
+      "word": "benzonatate",
+      "matching_pmids": 53,
+      "linked": []
+    },
+    "BOTULINUM TOXIN TYPE A": {
+      "seats": [
+        "M03A-1"
+      ],
+      "word": "botulinum",
+      "matching_pmids": 544,
+      "linked": [
+        "18947418",
+        "20515600",
+        "24502231",
+        "31078139",
+        "35535901",
+        "40247116",
+        "41333784"
+      ]
+    },
+    "CHLORAMBUCIL": {
+      "seats": [
+        "L01A-2"
+      ],
+      "word": "chlorambucil",
+      "matching_pmids": 907,
+      "linked": [
+        "16314615",
+        "19605849",
+        "40313965"
+      ]
+    },
+    "DANTROLENE": {
+      "seats": [
+        "M03C-1"
+      ],
+      "word": "dantrolene",
+      "matching_pmids": 724,
+      "linked": []
+    },
+    "FUSIDIC ACID": {
+      "seats": [
+        "D06A-1"
+      ],
+      "word": "fusidic acid",
+      "matching_pmids": 703,
+      "linked": [
+        "26938214",
+        "41607028"
+      ]
+    },
+    "IRON (HYDROXIDE POLYMALTOSE COMPLEX)": {
+      "seats": [
+        "B03A-1"
+      ],
+      "word": "polymaltose",
+      "matching_pmids": 129,
+      "linked": [
+        "28129772",
+        "29258541",
+        "34857020",
+        "41698304"
+      ]
+    },
+    "LEVOCETIRIZINE DIHYDROCHLORIDE": {
+      "seats": [
+        "R06A-2"
+      ],
+      "word": "levocetirizine",
+      "matching_pmids": 241,
+      "linked": [
+        "28656910",
+        "29395965",
+        "30658660",
+        "31490841",
+        "36452711",
+        "40601920",
+        "42495190"
+      ]
+    },
+    "NEOMYCIN (SULFATE)": {
+      "seats": [
+        "J01G-3"
+      ],
+      "word": "neomycin",
+      "matching_pmids": 682,
+      "linked": []
+    },
+    "NOSCAPINE": {
+      "seats": [
+        "R05D-2"
+      ],
+      "word": "noscapine",
+      "matching_pmids": 382,
+      "linked": [
+        "38809387"
+      ]
+    },
+    "PERMETHRIN": {
+      "seats": [
+        "P03A-1"
+      ],
+      "word": "permethrin",
+      "matching_pmids": 605,
+      "linked": [
+        "18783606",
+        "19343362",
+        "23548062",
+        "24004959",
+        "25873089",
+        "25927378",
+        "26650152",
+        "29858405",
+        "30104047",
+        "30956111",
+        "31510998",
+        "41895312",
+        "42766782"
+      ]
+    },
+    "RISDIPLAM": {
+      "seats": [
+        "M09A-2"
+      ],
+      "word": "risdiplam",
+      "matching_pmids": 146,
+      "linked": [
+        "37095427",
+        "40028690"
+      ]
+    },
+    "STANOZOLOL": {
+      "seats": [
+        "A14A-1"
+      ],
+      "word": "stanozolol",
+      "matching_pmids": 237,
+      "linked": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "seats": [
+        "N06A-1"
+      ],
+      "word": "trazodone",
+      "matching_pmids": 494,
+      "linked": [
+        "42909039"
+      ]
+    }
+  },
+  "conflicts": [],
+  "publication_alerts": [],
+  "records": {
+    "ACTRN12611000454976": {
+      "24502231": {
+        "75d60efb7b353e25fb77907d26604f1bb7cd008a17fecfaf13063003325f37b4": {
+          "kind": "candidate",
+          "names": [
+            "BOTULINUM TOXIN TYPE A"
+          ],
+          "raw": [
+            "ACTRN12611000454976"
+          ],
+          "searches": [
+            "t15-toxin"
+          ]
+        }
+      }
+    },
+    "ACTRN12613000474752": {
+      "26650152": {
+        "47d069169632ca6b0b2597f126704a6fc277528293ce56405ae7754f3aba4532": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ACTRN12613000474752"
+          ],
+          "searches": [
+            "t01-per",
+            "u03-per",
+            "u03-per1",
+            "u46-perm",
+            "u46win-perm2"
+          ]
+        }
+      }
+    },
+    "ACTRN12615001199505": {
+      "30956111": {
+        "9bed743ce7154430699e1ee89e7e42f87ca2fceaefdf46b48f9a5a703ef71325": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ACTRN12615001199505"
+          ],
+          "searches": [
+            "s15-ivermectin",
+            "s16-ivermectin-pk",
+            "P02C-0",
+            "t01-per",
+            "t25-s90-perc-2",
+            "t80y-pe",
+            "u03-per",
+            "u03-per4",
+            "u46win-perm3"
+          ]
+        }
+      }
+    },
+    "ACTRN12615001370594": {
+      "29258541": {
+        "01230fe485bbc9c796ad62fbf36866245f02edb1a1c3fae6fdc4f3dc5eebfbc6": {
+          "kind": "candidate",
+          "names": [
+            "IRON (HYDROXIDE POLYMALTOSE COMPLEX)"
+          ],
+          "raw": [
+            "ACTRN12615001370594"
+          ],
+          "searches": [
+            "u44-bulk-4",
+            "u46-poly"
+          ]
+        }
+      }
+    },
+    "ACTRN12617000902392": {
+      "29858405": {
+        "388b8cc5672600214c3785414844cf0901f9cbbb6c89242bb9536645bc687306": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ACTRN12617000902392"
+          ],
+          "searches": [
+            "t01-per",
+            "u03-per",
+            "u03-per4"
+          ]
+        }
+      }
+    },
+    "ACTRN12620000705987": {
+      "34857020": {
+        "4e7f2ad913a80e5de3f487726fb9fd9471368007b990928da07b27f54087b0e4": {
+          "kind": "candidate",
+          "names": [
+            "IRON (HYDROXIDE POLYMALTOSE COMPLEX)"
+          ],
+          "raw": [
+            "ACTRN12620000705987"
+          ],
+          "searches": [
+            "t09-iron"
+          ]
+        }
+      }
+    },
+    "ACTRN12623000529640": {
+      "41698304": {
+        "aefefdb4e696a088f104851c185ff009098b67339faee51d14c4bb42143f7e1f": {
+          "kind": "candidate",
+          "names": [
+            "IRON (HYDROXIDE POLYMALTOSE COMPLEX)"
+          ],
+          "raw": [
+            "ACTRN12623000529640"
+          ],
+          "searches": [
+            "t17-fe",
+            "t19-ipcb",
+            "t69-pol",
+            "t80-fe",
+            "u46-poly"
+          ]
+        }
+      }
+    },
+    "ANZCTRN12617001603303": {
+      "31078139": {
+        "c2dfc7867c6613883271e1ebe186d7fc7c16069c5a10818936c98dd30873f8fd": {
+          "kind": "unverified",
+          "names": [
+            "BOTULINUM TOXIN TYPE A"
+          ],
+          "raw": [
+            "ANZCTRN12617001603303"
+          ],
+          "searches": [
+            "t77-trial-1"
+          ]
+        }
+      }
+    },
+    "CHICTR-IPR-17010970": {
+      "30658660": {
+        "a629ad5f2fde97ee65a2ae22fae7c2635c2ba738a7a1fe51ecf97388d4cb8a07": {
+          "kind": "candidate",
+          "names": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ],
+          "raw": [
+            "ChiCTR-IPR-17010970"
+          ],
+          "searches": [
+            "t15-lep2"
+          ]
+        }
+      }
+    },
+    "CHICTR2000033800": {
+      "40247116": {
+        "4fa92d38d52b51baaebfb423f8c8480af606c12ade2947c21bfb0ebdc42f713b": {
+          "kind": "candidate",
+          "names": [
+            "BOTULINUM TOXIN TYPE A"
+          ],
+          "raw": [
+            "ChiCTR2000033800"
+          ],
+          "searches": [
+            "t15-dial"
+          ]
+        }
+      }
+    },
+    "CHICTR2100052180": {
+      "35535901": {
+        "17dc9e7255089ff09ea7b8fa03da66b4a2cef4c0b19eed55e1f11ed089c9409c": {
+          "kind": "candidate",
+          "names": [
+            "BOTULINUM TOXIN TYPE A"
+          ],
+          "raw": [
+            "ChiCTR2100052180"
+          ],
+          "searches": [
+            "s88-btx"
+          ]
+        }
+      }
+    },
+    "CHICTR2200063765": {
+      "41607028": {
+        "77c3daa93c70cf28e19486794657112e34a3d0f0c43a94e9878b3e07226411ab": {
+          "kind": "candidate",
+          "names": [
+            "FUSIDIC ACID"
+          ],
+          "raw": [
+            "ChiCTR2200063765"
+          ],
+          "searches": [
+            "u46-fusi",
+            "u53-fconr",
+            "u53-fcq"
+          ]
+        }
+      }
+    },
+    "CHICTR2500098527": {
+      "41333784": {
+        "a249d88bcbcca71af22ca663d1fad866751b5b1ddafecab5a876aa8f0e571d4b": {
+          "kind": "candidate",
+          "names": [
+            "BOTULINUM TOXIN TYPE A"
+          ],
+          "raw": [
+            "ChiCTR2500098527"
+          ],
+          "searches": [
+            "s92-bot"
+          ]
+        }
+      }
+    },
+    "CTRI/2014/12/005261": {
+      "28656910": {
+        "b45b685336bd59f4fa7d937d210ee6f8b564ac60d3cc77e604e71cd197e2b322": {
+          "kind": "candidate",
+          "names": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ],
+          "raw": [
+            "CTRI/2014/12/005261"
+          ],
+          "searches": [
+            "t13-carb",
+            "t15-lep2"
+          ]
+        }
+      }
+    },
+    "CTRI/2020/03/024145": {
+      "36452711": {
+        "b6a419a2f018111dd2e0fdb350568eec4c23e5fc64e2db89b7c2b592c9090887": {
+          "kind": "candidate",
+          "names": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ],
+          "raw": [
+            "CTRI/2020/03/024145"
+          ],
+          "searches": [
+            "t15-lep2",
+            "u56-levo"
+          ]
+        }
+      }
+    },
+    "CTRI/2023/07/055910": {
+      "42766782": {
+        "c3a840b8ec9d1972182ea4a53a151e880cb6087157f3050df06b2146afdb7f1d": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "CTRI/2023/07/055910"
+          ],
+          "searches": [
+            "t17-perm",
+            "u03-per",
+            "u03-per4",
+            "u46-perm",
+            "u46win-perm3"
+          ]
+        }
+      }
+    },
+    "DRKS00017760": {
+      "38809387": {
+        "732591a772f00b206bbb730def45a3d931e5449dcf8cdc7725c8d70e63a27739": {
+          "kind": "candidate",
+          "names": [
+            "NOSCAPINE"
+          ],
+          "raw": [
+            "DRKS00017760"
+          ],
+          "searches": [
+            "s17-noscapine-kinetics",
+            "s19-noscapine",
+            "s26-noscapine",
+            "s30-noscapine",
+            "s34-noscapine",
+            "s40-follow-nosca",
+            "s42-follow-nosca",
+            "s46-nosc-pheno",
+            "s51-nos-chal",
+            "s70-nos-cocktail",
+            "s70-nos-pk",
+            "s80-nosc",
+            "s90-nosc-3",
+            "s96-nos",
+            "s98-nos",
+            "t09-nose",
+            "t11-no",
+            "t17-nos",
+            "t19-nosc",
+            "t22-s20-noscapine",
+            "t22-s21-noscapine",
+            "t24-nos",
+            "t25-t11-no-2",
+            "u03-nos",
+            "u40-cough-r",
+            "u46-nosc",
+            "u54-nos",
+            "u54-nos-2"
+          ]
+        }
+      }
+    },
+    "IRCT2016041627408N1": {
+      "31510998": {
+        "f6f0685937bd614c65a9b1facde775a081b3c635aaec75ede2882d156ff7b671": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "IRCT2016041627408N1"
+          ],
+          "searches": [
+            "u21-neighbors-4",
+            "u46-perm",
+            "u46win-perm3"
+          ]
+        }
+      }
+    },
+    "IRCT20250123064499N1": {
+      "42909039": {
+        "c68aa3fee4665ee8e231bf23343eb056fd1ec559abc971af438d1706598bf3f4": {
+          "kind": "candidate",
+          "names": [
+            "TRAZODONE HYDROCHLORIDE"
+          ],
+          "raw": [
+            "IRCT20250123064499N1"
+          ],
+          "searches": [
+            "u17-tg"
+          ]
+        }
+      }
+    },
+    "ISRCTN09988575": {
+      "40313965": {
+        "d3f93066ea0d15439de1c5c39aa8fe36a96c0788fd624e2af6d00c5c0f4ba80d": {
+          "kind": "candidate",
+          "names": [
+            "CHLORAMBUCIL"
+          ],
+          "raw": [
+            "ISRCTN09988575"
+          ],
+          "searches": [
+            "u36-registry-2",
+            "u46-chlor",
+            "u46win-chlor4",
+            "u46sub-chlor1"
+          ]
+        }
+      }
+    },
+    "ISRCTN15117709": {
+      "18783606": {
+        "30798fd1aa844c2e39036624490078d774e593abf28685c194b483f5f2fdf46f": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN15117709"
+          ],
+          "searches": [
+            "u46-perm",
+            "u46win-perm2"
+          ]
+        }
+      }
+    },
+    "ISRCTN21853394": {
+      "30104047": {
+        "198d18ef800b9299b9faebf8aaa304b215809c3addea7bc91932ab8c684d4e2c": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN21853394"
+          ],
+          "searches": [
+            "t19-perm3",
+            "u46-perm",
+            "u46win-perm3"
+          ]
+        }
+      },
+      "25873089": {
+        "5cce6fcdb831ce2b8467657142e3ec528530e937ff3a775f747f285f8df32ffb": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN21853394"
+          ],
+          "searches": [
+            "t98-trial-1",
+            "u46win-perm2"
+          ]
+        }
+      }
+    },
+    "ISRCTN30634670": {
+      "25927378": {
+        "e0f81cb60d5f62b3e6a56b2835feb487754b7361f9d6c03eaeef06d10df540b2": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN30634670"
+          ],
+          "searches": [
+            "t98-trial-1",
+            "u46-perm",
+            "u46win-perm2"
+          ]
+        }
+      }
+    },
+    "ISRCTN36294212": {
+      "19605849": {
+        "382500072a8389327ad21a11e9278b687975f7d4dd88eb2475283df156766fac": {
+          "kind": "candidate",
+          "names": [
+            "CHLORAMBUCIL"
+          ],
+          "raw": [
+            "ISRCTN 36294212"
+          ],
+          "searches": [
+            "s90-chl-3",
+            "t25-s90-chl-3-2",
+            "u46-chlor",
+            "u46win-chlor4",
+            "u46sub-chlor0"
+          ]
+        }
+      }
+    },
+    "ISRCTN40760473": {
+      "41895312": {
+        "272bc33482bc78e67a9615247963586a26fe374e3831766105d1926c2b710f06": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN40760473"
+          ],
+          "searches": [
+            "u46-perm",
+            "u46win-perm3"
+          ]
+        }
+      }
+    },
+    "ISRCTN45553737": {
+      "24004959": {
+        "972d39026d158ee747439094b463e320db2f2ab71e64b0084102b267fe4013c9": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN45553737"
+          ],
+          "searches": [
+            "u21-neighbors-4",
+            "u46win-perm2"
+          ]
+        }
+      }
+    },
+    "ISRCTN78533119": {
+      "18947418": {
+        "01c1205da09add0af1a356c7335a83795a27bd573339312ae65a1f61c5cedeb1": {
+          "kind": "candidate",
+          "names": [
+            "BOTULINUM TOXIN TYPE A"
+          ],
+          "raw": [
+            "ISRCTN78533119"
+          ],
+          "searches": [
+            "s88-btx"
+          ]
+        }
+      },
+      "20515600": {
+        "dff68064def835651da5edccbe9fa67faa64459791bc97d9a6837083de1a7a55": {
+          "kind": "candidate",
+          "names": [
+            "BOTULINUM TOXIN TYPE A"
+          ],
+          "raw": [
+            "ISRCTN78533119"
+          ],
+          "searches": [
+            "s88-btx"
+          ]
+        }
+      }
+    },
+    "ISRCTN83091970": {
+      "28129772": {
+        "833639469ab1ad8eded8e10e9d3d9a4e1b1e82c06193b9a71d32383baefb3e34": {
+          "kind": "candidate",
+          "names": [
+            "IRON (HYDROXIDE POLYMALTOSE COMPLEX)"
+          ],
+          "raw": [
+            "ISRCTN 83091970"
+          ],
+          "searches": [
+            "t09-iron",
+            "t11-ipc",
+            "u46-poly"
+          ]
+        }
+      }
+    },
+    "ISRCTN88144046": {
+      "23548062": {
+        "33cbf4414243d37c9ca49b0b51814a86da1c29162a3f62687d557d7c1ec66974": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN88144046"
+          ],
+          "searches": [
+            "t05-dima",
+            "u46win-perm2"
+          ]
+        }
+      }
+    },
+    "ISRCTN96469780": {
+      "19343362": {
+        "142d4da3084ef6a36f1ad0d8bceb24019ed7b3d5a793a772a75189d63ae32c97": {
+          "kind": "candidate",
+          "names": [
+            "PERMETHRIN"
+          ],
+          "raw": [
+            "ISRCTN96469780"
+          ],
+          "searches": [
+            "u46-perm",
+            "u46win-perm2"
+          ]
+        }
+      }
+    },
+    "ISRCTN96705420": {
+      "26938214": {
+        "0139e4262a1274c1974f4b8b5b13d0ebdd5b1f97e0e5bae501f361a2f5a95ede": {
+          "kind": "candidate",
+          "names": [
+            "FUSIDIC ACID"
+          ],
+          "raw": [
+            "ISRCTN96705420"
+          ],
+          "searches": [
+            "t03-fuc",
+            "u46-fusi"
+          ]
+        }
+      }
+    },
+    "ISRCTN97144519": {
+      "16314615": {
+        "efd3988c19c62cb9f3ab3527ba7a7a5091770b4032bd144acfa8998b69f3449c": {
+          "kind": "candidate",
+          "names": [
+            "CHLORAMBUCIL"
+          ],
+          "raw": [
+            "ISRCTN97144519"
+          ],
+          "searches": [
+            "u36-registry-1",
+            "u46win-chlor4",
+            "u46sub-chlor0"
+          ]
+        }
+      }
+    },
+    "ITMCTR2024000724": {
+      "40601920": {
+        "04d1f5bab68b0d47e067ec614bd282a89d6bbde544b4b9c9d1d12e8398ad6504": {
+          "kind": "candidate",
+          "names": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ],
+          "raw": [
+            "ITMCTR2024000724"
+          ],
+          "searches": [
+            "s92-cic",
+            "t09-urea",
+            "t15-lep2"
+          ]
+        }
+      }
+    },
+    "JAPICCTI-153092": {
+      "29395965": {
+        "9c76196aecea393b9246232f8ed22f29c9bbc23d86d0bae704489e62ea8ce125": {
+          "kind": "candidate",
+          "names": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ],
+          "raw": [
+            "JapicCTI-153092"
+          ],
+          "searches": [
+            "t15-lep2",
+            "u46-lev"
+          ]
+        }
+      }
+    },
+    "LBCTR2025075754": {
+      "42495190": {
+        "6c8c081af90160ca24983b16a32c986db5b67d97b0c4f1587157eec35cb239c2": {
+          "kind": "candidate",
+          "names": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ],
+          "raw": [
+            "LBCTR2025075754"
+          ],
+          "searches": [
+            "t15-lep2"
+          ]
+        }
+      }
+    },
+    "NL72562.041.20": {
+      "37095427": {
+        "1f1636b9777c4cb9871e7f52473750fe7ffbad3b212d1ab03892b613f1aed874": {
+          "kind": "unverified",
+          "names": [
+            "RISDIPLAM"
+          ],
+          "raw": [
+            "NL72562.041.20"
+          ],
+          "searches": [
+            "u44-bulk-11",
+            "u54-ris"
+          ]
+        }
+      },
+      "40028690": {
+        "d3d8871da0f0b1768d83d892697c48fc9308cb7c606cdf4d9f9857e1a95538c1": {
+          "kind": "unverified",
+          "names": [
+            "RISDIPLAM"
+          ],
+          "raw": [
+            "NL72562.041.20"
+          ],
+          "searches": [
+            "u54-ris"
+          ]
+        }
+      }
+    },
+    "NTR5544": {
+      "31490841": {
+        "ca0632056ee9ca3f8bcee4f64847c3501ef1ac5a7ef4364179775f0c2040dcd6": {
+          "kind": "candidate",
+          "names": [
+            "LEVOCETIRIZINE DIHYDROCHLORIDE"
+          ],
+          "raw": [
+            "NTR5544"
+          ],
+          "searches": [
+            "t15-lep2"
+          ]
+        }
+      }
+    }
+  }
+}
