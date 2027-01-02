@@ -6239,3 +6239,21 @@ uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u7
 | potassium chloride [6731517](https://pubmed.ncbi.nlm.nih.gov/6731517/) | 犬隻研究 | 不納入人體配對 |
 
 [未解問題](architecture/audits/ddi-20270102-actions-u75b.json)包含血糖、基線與其他安胎藥的分層。模擬無法補回漏列的分母或鹽型，未用推算代替原文。
+
+## u76
+
+2027 年 1 月 2 日以 [u74 索引](architecture/atc3/u74-priority.json)命中的 91 篇做首個[追加批次](architecture/atc3/u76-plan.json)。[結果](architecture/atc3/u76-priority.json)含 10 篇原文及 81 篇初篩。加上原先 10 篇全文，872 篇中 101 篇有判讀，771 篇保留。批次不改圖譜或計分。
+
+| 原始研究 | 判讀 |
+| --- | --- |
+| [39250120](https://pmc.ncbi.nlm.nih.gov/articles/PMC11385661/) | 第 5、9 段，54 人各一眼由 aflibercept 換成 faricimab |
+| [41010841](https://pmc.ncbi.nlm.nih.gov/articles/PMC12470574/)、[41081892](https://pmc.ncbi.nlm.nih.gov/articles/PMC12906574/)、[42005909](https://pmc.ncbi.nlm.nih.gov/articles/PMC13084404/) | 分別看第 6、6、10 段。每一研究分用兩種藥。[四個新增閱讀方向](architecture/atc3/reading-changes-u75b.json)均未建立合用對照 |
+| [27247780](https://pmc.ncbi.nlm.nih.gov/articles/PMC4884440/) | 表五 acetaminophen 使用為 14/41 對 22/41，p=0.07。第 12 段允許依疼痛自行救援。隨機的是 bromelain 與安慰劑，不能證實兩藥交互作用或等效 |
+| [39767869](https://pmc.ncbi.nlm.nih.gov/articles/PMC11675012/) | 第九段確認 fluticasone 與高張鹽水背景。回溯加用 bromelain，無單藥組，不能從討論中的協同假設直接建立藥對 |
+
+追加批次綁定原收件雜湊，逐一核對是否未讀、是否重複分派、全文身分、段落與表格。原始分組維持不變，續讀請用 `remaining_pmids`。在同一指令後追加另一個 `--screen-plan`，保留先前批次順序。來源版本變更需另開新收件。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u71b-status,u74-receipts,u74-methods,u74-notes}.json --prefix u74-method --batch-size 100 --all-novel --check-registrations --index-names --screen-plan "$d/u76-plan.json" | diff - "$d/u76-priority.json"
+```

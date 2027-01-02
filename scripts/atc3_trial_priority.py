@@ -219,6 +219,22 @@ def name_index(source, articles, pending):
     }
 
 
+def apply_screen(cache, checked, gate, pending, plan, receipt_digest):
+    """Check a manually selected sub-batch against its exact receipt and open ledger."""
+    if plan["receipts_sha256"] != receipt_digest:
+        raise ValueError("Changed screening receipts")
+    selected = set(plan["notes"])
+    for group in plan["groups"].values():
+        selected.update(group["pmids"])
+    if not selected or not selected <= pending:
+        raise ValueError("Not a pending selection")
+    subset = {
+        **checked,
+        "records": {pid: checked["records"][pid] for pid in sorted(selected, key=int)},
+    }
+    return M["screen_sources"](cache, subset, gate, plan)
+
+
 def report(
     cache,
     sweep,
@@ -231,6 +247,7 @@ def report(
     additional_notes=(),
     check_registrations=False,
     index_names=False,
+    screen_plan=(),
     all_novel=False,
     batch_size=20,
     additional_receipt=(),
@@ -247,6 +264,7 @@ def report(
         *additional_notes,
         *additional_receipt,
         *abstract_notes,
+        *screen_plan,
     )
     if len({path.name for path in inputs}) != len(inputs):
         raise ValueError("Repeated source filename")
@@ -271,12 +289,23 @@ def report(
     checked = M["reconcile"](cache, source, trials["pages"], read(receipts), gate)
     reading = M["reading_pages"](cache, source, checked, gate, reviewed, {})
     priorities = partition(articles, trials, reading, all_novel=all_novel)
-    if abstract_notes or index_names:
+    if abstract_notes or index_names or screen_plan:
         progress = screen_progress(reading, merge_reviews(abstract_notes))
         if abstract_notes:
             metadata["abstract_progress"] = progress
+        pending = set(progress["pending"])
+        if screen_plan:
+            batches = {}
+            for path in screen_plan:
+                result = apply_screen(
+                    cache, checked, gate, pending, read(path), sha(receipts)
+                )
+                batches[path.name] = result
+                pending.difference_update(result["records"])
+            metadata["screen_batches"] = batches
+            metadata["remaining_pmids"] = sorted(pending, key=int)
         if index_names:
-            metadata["method_names"] = name_index(source, articles, progress["pending"])
+            metadata["method_names"] = name_index(source, articles, pending)
     return {
         "inputs": {p.name: sha(p) for p in inputs},
         "through": source["through"],
@@ -296,6 +325,13 @@ if __name__ == "__main__":
     for name in ("cache", "sweep", "status", "receipts", "methods", "notes"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--prefix", required=True)
+    parser.add_argument(
+        "--screen-plan",
+        type=Path,
+        action="append",
+        default=[],
+        help="Apply a disjoint manual review of pending abstracts and XML to the original reading queue. Use remaining_pmids for the next batch.",
+    )
     parser.add_argument(
         "--index-names",
         action="store_true",

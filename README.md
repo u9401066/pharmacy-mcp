@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Resume a partial literature review](docs/atc3.md#u76) with repeated `--screen-plan` arguments. The next batch uses `remaining_pmids`. Switching treatments or comparing arms does not establish concurrent exposure.
+
 Query `ritodrine hcl` with `magnesium sulfate` for the [maternal trial](docs/atc3.md#u75b). The neonatal cohort is under `ritodrine` without confirmed salt. The glucose threshold in the betamethasone report does not measure ketoacidosis incidence.
 
 [Find exact query terms in pending papers](docs/atc3.md#u74). Nine PubMed pages cover 872 new records. A name match helps order reading and never proves exposure.

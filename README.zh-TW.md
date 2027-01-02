@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[分批續讀同一批文獻](docs/atc3.md#u76)可重複指定 `--screen-plan`，以 `remaining_pmids` 接續。換藥或兩組分用不能證明合用。
+
 查 `ritodrine hcl` 與 `magnesium sulfate` 看[母體隨機研究](docs/atc3.md#u75b)。新生兒世代研究未確認鹽型，另列於 `ritodrine`。合用 betamethasone 的血糖門檻不可當成酮酸中毒發生率。
 
 [在待讀文獻定位方法段檢索詞](docs/atc3.md#u74)。9 批收齊 872 篇，保留所有未命中者。藥名出現只能協助排序。

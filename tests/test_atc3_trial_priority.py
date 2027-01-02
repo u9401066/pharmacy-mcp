@@ -450,3 +450,62 @@ def test_u74_all_remaining_methods_are_reconciled_once():
         assert M["M"]["trace_sources"](
             cache, read(D / "u74-checked.json"), read(D / "u74-notes.json")
         ) == read(D / "u74-sources.json")
+
+
+def test_manual_batch_rejects_stale_or_processed_studies(tmp_path):
+    fn = M["apply_screen"]
+    plan = {
+        "receipts_sha256": "old",
+        "notes": {},
+        "groups": {
+            "switch": {"pmids": ["1"], "basis": "switch", "next_step": "verify"}
+        },
+    }
+    with pytest.raises(ValueError, match="Changed screening receipts"):
+        fn(tmp_path, {}, {}, {"1"}, plan, "new")
+    for pending in (set(), {"2"}):
+        with pytest.raises(ValueError, match="Not a pending selection"):
+            fn(tmp_path, {}, {}, pending, plan, "old")
+    checked = {
+        "scope": "selected_methods_only",
+        "records": {"1": {"receipt": "r", "holds": [], "pmc": "PMC1"}},
+    }
+    gate = {"records": {"1": {"current": ["r"], "holds": [], "abstract_sha256": "h"}}}
+    plan["groups"]["switch"]["pmids"].append("1")
+    with pytest.raises(ValueError, match="previously assigned"):
+        fn(tmp_path, checked, gate, {"1"}, plan, "old")
+
+
+def test_u76_delta_has_source_locations_and_preserves_unmatched_abstracts():
+    before = read(D / "u74-priority.json")["method_names"]
+    out = read(D / "u76-priority.json")
+    screened = out["screen_batches"]["u76-plan.json"]
+    assert not screened["credit"] and not screened["clinical_transfer"]
+    assert screened["counts"] == {"fulltext_review": 10, "abstract_screen": 81}
+    assert screened["records"].keys() == before["first_mentions"].keys()
+    assert out["remaining_pmids"] == before["no_literal_match"]
+    assert not out["method_names"]["first_mentions"]
+    changes = read(D / "reading-changes-u75b.json")["changes"]
+    assert len(changes) == 4
+    for change in changes:
+        item = screened["records"][change["pmid"]]
+        assert item["state"] == "fulltext_review"
+        assert item["review"]["text_sha256"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["report"](
+                Path(base),
+                D / "sweep-114-u71b.json",
+                D / "u71b-status.json",
+                D / "u74-receipts.json",
+                D / "u74-methods.json",
+                "u74-method",
+                D / "u74-notes.json",
+                all_novel=True,
+                batch_size=100,
+                index_names=True,
+                check_registrations=True,
+                screen_plan=[D / "u76-plan.json"],
+            )
+            == out
+        )
