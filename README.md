@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Trace a trial across two reports](docs/atc3.md#t98). The elderly crossover study randomized 75 people. The original analysis included 62 with four valid recordings. A reanalysis included 66 with at least three. Count the study once.
+
 [Check the drug, formulation and route](docs/atc3.md#t97b) with `lookup-many AC44012329 A020892343 AC00480209`. A skin concentration study used 20% urea ointment. The Taiwan representative is a 10% cream. A glaucoma trial stays separate from the epinephrine injection warning.
 
 [Locate possible single and combined arms](docs/atc3.md#t96) using `--arm-hints`. Replay eight archived pages and start with ten of 63 other abstracts. The offsets support reading only.

@@ -1,0 +1,153 @@
+{
+  "scope": "fulltext_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "records": {
+    "20955600": {
+      "xml_sha256": "e265207e7dec07ecda8c9f6291a95768c17372693e24f5cbadc882ccb1ed926f",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          8
+        ]
+      },
+      "basis": "宮縮乏力時列 oxytocin、methergine、misoprostol 與其他處置。",
+      "limit": "無法由選項清單確認每位患者用藥及其順序。",
+      "next_step": "追各中心實際配對與同期對照。",
+      "pmc": "PMC2966449",
+      "receipt": "t98-trial-1",
+      "text_sha256": {
+        "body[8]": "3892bab84fccd26c25023a179a1a277cf1dc4ba560f7a42c38fc50adf1a66946"
+      }
+    },
+    "30213981": {
+      "xml_sha256": "7a6732433c37c8eea8b43fb9833e1b7146c9bc1cf4a28952cab976bdd27c7d04",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          2,
+          10,
+          26,
+          28,
+          29
+        ]
+      },
+      "basis": "第一項研究 64 人，單方列 Zanidip 與 Renitec。第二項老年研究四期交叉，75 人隨機，重分析含至少三期有效紀錄的 66 人。",
+      "limit": "第二項研究未在該段確認相同品牌。不能跨試驗轉用鹽名，亦不能與原始四期完整組 62 人相加。",
+      "next_step": "按第 20 筆引文核對 17581601，追第二項研究的實際製劑和盲性包裝。",
+      "pmc": "PMC6137177",
+      "receipt": "t98-ler",
+      "text_sha256": {
+        "body[2]": "e12a751459d407b528fe18e2c29a54d960c736c1274e564605f6e2ea74926548",
+        "body[10]": "718542a296ea7066ce937962b5fef70a3d26a5710c12dca23aec909add614d85",
+        "body[26]": "1b3e0534dabb96fd036831b49a0b08e06cead631802c88b15ca76d67f165f318",
+        "body[28]": "a757f3093c7589e14112884c593149dd4ab9d8c4f80ef8255b053507a0bde417",
+        "body[29]": "1701b264fe08fa6dcc1b112f820ac1d07a04f27163cc5440b96c8e291f3c0c63"
+      }
+    },
+    "33335388": {
+      "xml_sha256": "d33cd0547cdb7b9764ca25640247e3465b588ca9e450954c4c81d403a1724fec",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          11
+        ]
+      },
+      "basis": "兩次 oxytocin 救援後仍不足，才考慮含 methylergonovine maleate 的替代清單。",
+      "limit": "缺實際用藥對照，前序無反應造成選擇偏差。",
+      "next_step": "查救援分母與實際分藥結果。",
+      "pmc": "PMC7737550",
+      "receipt": "t98-trial-1",
+      "text_sha256": {
+        "body[11]": "f9cfe0af58f5839efa71b7aecbf2fc111b67dad72d7dd78e6bc1432b4345aaed"
+      }
+    },
+    "35287618": {
+      "xml_sha256": "da53818cea3ec46a0ec475c1505619d165850ab5c2cf2a8a119018c2935863e4",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          24
+        ]
+      },
+      "basis": "原文將 ergometrine 與 Methergine 並列，所有參與者接受相同背景處置。",
+      "limit": "通名與商品名對應待核。不能逕改為 methylergonovine maleate，缺少分離效果的對照。",
+      "next_step": "查試驗所在地製劑、方案與勘誤，兩個名稱原樣保留。",
+      "pmc": "PMC8919531",
+      "receipt": "t98-trial-1",
+      "text_sha256": {
+        "body[24]": "1d1f2572f5e20a55a33c120a022253579fada29747f27e4eaa778faaab6a7a6a"
+      }
+    },
+    "36837424": {
+      "xml_sha256": "a0ca71b948172f54d0ad986bfcefe17a2c825a7226623ad27e758172834884da",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          14
+        ]
+      },
+      "basis": "出血過多時追加 oxytocin 與 methylergonovine maleate，由術者判斷。",
+      "limit": "出血先於追加，途徑敘述同時出現 IV 與 IM，不能倒推成因。",
+      "next_step": "查給藥紀錄、途徑與追加前後分時終點。",
+      "pmc": "PMC9967335",
+      "receipt": "t98-trial-1",
+      "text_sha256": {
+        "body[14]": "1c04d919ec0ccb8185ac6f982367ba97f93574907b1ce06053e56d0f981f5914"
+      }
+    },
+    "38279808": {
+      "xml_sha256": "13e643849154243fd6aeb5d182ae8736fb531964bbb50d5817522afbae2de1cd",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          15
+        ]
+      },
+      "basis": "出血處理列 oxytocin、methylergometrine maleate 等選項。",
+      "limit": "不能假設同一人合用，或以追加藥物整體次數當成特定配對。",
+      "next_step": "查實際暴露分組、救援規則與出血終點時間。",
+      "pmc": "PMC10822094",
+      "receipt": "t98-trial-1",
+      "text_sha256": {
+        "body[15]": "be0b05194835177395715fcf184f78d5170b9fd82038ec0235dacaef54ec336d"
+      }
+    },
+    "42082941": {
+      "xml_sha256": "3fb65e15e4e5540e55d20c09214fab78fa3a7741353dc5635aa94e0754332e00",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          25,
+          28
+        ]
+      },
+      "basis": "術中 oxytocin 和術後 Methergine 分屬流程不同時段。",
+      "limit": "比較介入為手術處置，未分離術後用藥效應。",
+      "next_step": "查實際給藥及各時段結果，核實試驗製劑。",
+      "pmc": "PMC13141410",
+      "receipt": "t98-trial-2",
+      "text_sha256": {
+        "body[25]": "69bd0aceafa6fe785a851c6e9364c07692bdd251c256f130c71bd3d1e05d0691",
+        "body[28]": "676dd2dd14a8daf3ec0aa655ff68a5944915ffe94ef36e2b190fd219592e0417"
+      }
+    },
+    "43094989": {
+      "xml_sha256": "e339d11d5010d18003ed29636368ecee9e73cc5c7627c81157b436b64a630d76",
+      "observed": "2027-01-02",
+      "locations": {
+        "body": [
+          10
+        ]
+      },
+      "basis": "初始反應不足後，列 methylergonovine maleate 為後續處置選項之一。",
+      "limit": "選項不代表實際暴露，反應本身決定追加。",
+      "next_step": "查個別追加人次、先後次序與用前反應。",
+      "pmc": "PMC13796474",
+      "receipt": "t98-trial-2",
+      "text_sha256": {
+        "body[10]": "2ca8ad63ba69c92a88e278c79948ed427db83d69ed8e898452c87b7ad9176d6d"
+      }
+    }
+  }
+}

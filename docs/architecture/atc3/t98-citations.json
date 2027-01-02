@@ -1,0 +1,34 @@
+{
+  "scope": "citation_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "sweep-114-t97b.json": "d7683e34b93109c9c715c699e2ee4375fe13df3c1664d51a83520a8088bbea92",
+    "t98-sources.json": "2c22584568b2619f01c73255848cc17be14e2821b851ec4a558bfc1579a01d30",
+    "t98-refs.json": "580386ec19a02d31a6e2cb752913b9db785b0a2b2dca15c4a00a521034ace84d",
+    "t98-receipts.json": "3f465cd72872b1e176f64f1fcc6777b7cb8a36d782dc156a69697aec3d8f3945"
+  },
+  "references": {
+    "30213981/20": {
+      "pmids": [
+        "17581601"
+      ],
+      "dois": [
+        "10.1038/sj.jhh.1002248"
+      ],
+      "state": "check_receipts"
+    }
+  },
+  "records": {
+    "17581601": {
+      "references": [
+        "30213981/20"
+      ],
+      "dois": [
+        "10.1038/sj.jhh.1002248"
+      ],
+      "receipts": {},
+      "action": "collect_pubmed"
+    }
+  }
+}

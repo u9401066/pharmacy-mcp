@@ -1006,3 +1006,64 @@ def test_cached_pages_require_a_single_matching_full_text(tmp_path):
         first.write_text(invalid)
         with pytest.raises(ValueError):
             pick(tmp_path, report, "page")
+
+
+def test_t98_sources_keep_rescue_options_retractions_and_distinct_study_populations():
+    read = M["read"]
+    report = read(D / "t98-methods.json")
+    trials = read(D / "t98-queue.json")
+    selection = read(D / "t98-selection.json")
+    checked = read(D / "t98-checked.json")
+    notes = read(D / "t98-notes.json")
+    sources = read(D / "t98-sources.json")
+    pages = read(D / "t98-reading.json")
+    assert len(report["records"]) == 742
+    assert selection == {**trials["pages"], "t98-ler": ["30213981"]}
+    assert pages["counts"] == {"fulltext_review": 8, "hold": 2, "read_abstract": 13}
+    for pid in ("27567670", "37308871"):
+        assert pages["records"][pid]["holds"] == ["retracted"]
+        with pytest.raises(ValueError, match="Unverified study"):
+            M["trace_sources"](D, checked, {pid: notes["36837424"]})
+    assert not sources["credit"] and not pages["clinical_transfer"]
+    assert "ergometrine" in notes["35287618"]["basis"]
+    assert set(sources["records"]["30213981"]["text_sha256"]) == {
+        f"body[{i}]" for i in (2, 10, 26, 28, 29)
+    }
+    ref = read(D / "t98ref-review.json")
+    assert (
+        not ref["credit"] and ref["records"]["17581601"]["state"] == "abstract_screen"
+    )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        files = [c / name for name in report["queries"]]
+        sweep = D / "sweep-114-t97b.json"
+        assert M["join"](c, sweep, files) == report
+        assert M["trial_queue"](report, files, "t98-trial") == trials
+        gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"]
+        pre = gate(c, D / "t98-preflight.json")
+        assert (
+            M["reconcile"](c, report, selection, read(D / "t98-receipts.json"), pre)
+            == checked
+        )
+        assert M["trace_sources"](c, checked, notes) == sources
+        assert M["reading_pages"](c, report, checked, pre, notes, {}) == pages
+        citations = runpy.run_path(str(ROOT / "scripts/atc3_citation_queue.py"))
+        queue = citations["queue"](
+            c,
+            sweep,
+            D / "t98-sources.json",
+            D / "t98-refs.json",
+            [D / "t98-receipts.json"],
+        )
+        assert queue == read(D / "t98-citations.json")
+        review = gate(c, D / "t98ref-preflight.json")
+        matches = citations["reconcile"](
+            c, queue, read(D / "t98-pages.json"), D / "t98ref-receipts.json", review
+        )
+        assert matches == read(D / "t98ref-checked.json")
+        assert (
+            citations["screen"](
+                c, queue, matches, review, pre, read(D / "t98ref-plan.json")
+            )
+            == ref
+        )

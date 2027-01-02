@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Replay twelve methods searches and eight full texts](docs/atc3.md#t98). Quarantine two retracted trials and separate rescue options from exposure. Verify the original crossover report by citation and DOI.
+
 - [Review seven studies from six archived searches](docs/atc3.md#t97b). Evidence 2027.1.2.3 links butenafine HCl to its registered ingredient, withholds six salt-specific claims and prevents transfer of an ophthalmic trial to an injection.
 
 - [Add optional single and combined arm cues to preflight](docs/atc3.md#t96). Preserve quarantine, reading categories and all 94 article records on replay.

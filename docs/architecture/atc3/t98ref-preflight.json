@@ -1,0 +1,37 @@
+{
+  "scope": "preflight_only",
+  "arm_hints": {},
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-t97b",
+  "inputs": {
+    "sweep-114-t97b.json": "d7683e34b93109c9c715c699e2ee4375fe13df3c1664d51a83520a8088bbea92",
+    "t97b-status.json": "ad9cfa5b82152119388cdb87259f16ed1c82b3af783db39c5c2007f328f079ae",
+    "t98ref-receipts.json": "207950808e5e9451b8e67487c733e033e96a032520cf87808f73e32ccbe97e93"
+  },
+  "current_sha256": {
+    "t98-ler-ref": "a0cb13890aaa52339a451fe2159edfb292bd64a1051c63817720145b1e56f710"
+  },
+  "counts": {
+    "new_searches": 1,
+    "historical_searches": 3821,
+    "historical_pages_read": 0,
+    "pmids": 1,
+    "repeated": 0
+  },
+  "actions": {
+    "inspect_control_and_endpoint": 1
+  },
+  "records": {
+    "17581601": {
+      "current": [
+        "t98-ler-ref"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e85e6519e9d5adb284602d5cc9174393aac4691f0a36b28ff95dbc2cec7d93c"
+    }
+  }
+}

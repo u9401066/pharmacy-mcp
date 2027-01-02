@@ -4842,3 +4842,21 @@ python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t95b.json" "$d/t95b-s
 - 另查 1336784 給藥順序、11949773 第五日酒精暴露、17554106 升壓反應。以上與 352088、兩篇 lercanidipine 合計六組需再核指定鹽型，不能轉成代表藥的直接夥伴。
 
 [固定分母](architecture/atc3/progress-114-t97b.json)至少一位 339 → 340，至少三位 318/459，補充 10/10。[141 席未達標](architecture/atc3/triage-114-t97b.json)中 11 席有兩位、11 席有一位、119 席零位。[閱讀差異](architecture/atc3/reading-changes-t97b.json)新增 1104667 名稱共現，須排除同成分異名，不能列為夥伴。[出版狀態](architecture/atc3/t97b-status.json)圖譜 1,348 篇均可追溯，15481 警示仍在，跨頁版本衝突 228 筆留存。
+
+## t98
+
+以 PubMed Search MCP 的 Europe PMC 來源檢索[十二組全文方法段](architecture/atc3/t98-methods.json)，包含商品名及鹽名。Fusidic acid 初頁上限 200，擴到 500 後才採用 303 筆完整結果。742 個相異 PMID 中，134 個有舊收件，608 個待取。[試驗標籤](architecture/atc3/t98-queue.json)選出 22 個，其中兩個明列獸醫類型，另加一篇血壓重分析。586 個未帶試驗標籤的候選仍待篩，不能當作陰性。
+
+[23 個 PMID 與 PMCID 均可對帳](architecture/atc3/t98-checked.json)。[閱讀分流](architecture/atc3/t98-reading.json)保留 13 篇待讀，兩篇撤稿 37308871、27567670 隔離。八篇[逐段核對](architecture/atc3/t98-sources.json)保留全文與段落雜湊，不保存原文。
+
+- 43094989、38279808、33335388、20955600 列可能追加的子宮收縮劑。36837424 於出血後追加，給藥途徑敘述待核。42082941 術中與術後處置的時段不同。35287618 全組背景用藥將 ergometrine 與 Methergine 並列，原始製劑未明。不可把救援選項當作實際合用，亦不能以救援前的出血推論合用效果。
+- 30213981 第 26 段的品牌屬第一項單藥研究。第二項老年試驗的[第 20 筆引文](architecture/atc3/t98-citations.json)對應 [17581601](https://doi.org/10.1038/sj.jhh.1002248)。[原研究摘要](architecture/atc3/t98ref-review.json)報告 75 人隨機、62 人四期均有效。重分析 66 人至少三期有效。不能跨試驗搬移品牌、以人數差判定資料衝突或加總樣本。
+
+以本機原收件重播，先比對分析集和製劑，再決定是否可進圖譜。
+
+```bash
+c=.cache/atc3
+d=docs/architecture/atc3
+python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t97b.json" "$c"/t98epmc-{gem,vino,ler,epin,meth,hcq,tra,neo,perm,fus500,dant,risi}.json --selection "$d/t98-selection.json" --receipts "$d/t98-receipts.json" --preflight "$d/t98-preflight.json" --source-notes "$d/t98-notes.json" --reading-pages
+python scripts/atc3_citation_queue.py "$c" "$d/sweep-114-t97b.json" "$d/t98-sources.json" "$d/t98-refs.json" "$d/t98-receipts.json" --pages "$d/t98-pages.json" --receipts "$d/t98ref-receipts.json" --preflight "$d/t98ref-preflight.json" --review-plan "$d/t98ref-plan.json" --archive-preflight "$d/t98-preflight.json"
+```

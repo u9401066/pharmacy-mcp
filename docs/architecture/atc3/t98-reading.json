@@ -1,0 +1,287 @@
+{
+  "scope": "methods_reading_queue",
+  "credit": false,
+  "clinical_transfer": false,
+  "counts": {
+    "fulltext_review": 8,
+    "read_abstract": 13,
+    "hold": 2
+  },
+  "pages": [
+    {
+      "action": "read_abstract",
+      "query": "t98epmc-fus500.json",
+      "pmids": [
+        "30992295",
+        "31311598",
+        "34987147",
+        "35522900"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "t98epmc-perm.json",
+      "pmids": [
+        "25873089",
+        "25927378",
+        "26795064",
+        "27991415",
+        "30898148",
+        "32176703",
+        "32431275",
+        "37481894"
+      ]
+    },
+    {
+      "action": "read_abstract",
+      "query": "t98epmc-risi.json",
+      "pmids": [
+        "39804575"
+      ]
+    }
+  ],
+  "records": {
+    "20955600": {
+      "pmc": "PMC2966449",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": "c3d4ca7bfec2f747c247c5ff667a3e4a9d52efa79f68cc7c61ba837b02b20b80",
+      "xml_sha256": "e265207e7dec07ecda8c9f6291a95768c17372693e24f5cbadc882ccb1ed926f"
+    },
+    "25873089": {
+      "pmc": "PMC4377002",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "d651d5f2f0ff0eec8d3b9ec36267e0977365ffe1b2fbe046f08bb20a53065e07"
+    },
+    "25927378": {
+      "pmc": "PMC4423132",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "f81879422f5240a161dc5b1ba0d24baafc22604d45f9f55418f66e2dc0fc37bc"
+    },
+    "26795064": {
+      "pmc": "PMC4722230",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "e1b3728f724a55d84623b24fc4284bfeda1bfb3338c20d09c7cd55d86f46ff33"
+    },
+    "27567670": {
+      "pmc": "PMC5002172",
+      "receipt": "t98-trial-1",
+      "holds": [
+        "retracted"
+      ],
+      "action": "hold",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": null
+    },
+    "27991415": {
+      "pmc": "PMC5178383",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "916d863f2ab10ab3ddc0f89f2391227bf2e7912faff62ee4a6b52590ef553e61"
+    },
+    "30213981": {
+      "pmc": "PMC6137177",
+      "receipt": "t98-ler",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-ler.json"
+      ],
+      "abstract_sha256": "05820634d94bc290b38a4666ab8a2fd09c55438ce035b591472bccdf945f299d",
+      "xml_sha256": "7a6732433c37c8eea8b43fb9833e1b7146c9bc1cf4a28952cab976bdd27c7d04"
+    },
+    "30898148": {
+      "pmc": "PMC6429772",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "9d437334451d096c3e6e51fc23bc034261d018621d7355ec1db95f9b454137a4"
+    },
+    "30992295": {
+      "pmc": "PMC6691865",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-fus500.json"
+      ],
+      "abstract_sha256": "bce1e68261c201f5a81224054a9c46627e353e31aa726a058803006894b3bf3a"
+    },
+    "31311598": {
+      "pmc": "PMC6636143",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-fus500.json"
+      ],
+      "abstract_sha256": "c5d5f7b50b2c77248339e2faf2ff384d6811ae58f6778b9ebac051612d7734d6"
+    },
+    "32176703": {
+      "pmc": "PMC7098623",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "ee4b9f08333ca0d51dbdd9f66b18f5c325f6e75764dc68aeb95f42ef55478131"
+    },
+    "32431275": {
+      "pmc": "PMC7356406",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "24e59ecaee97d71d6ac9c05b39c5ff19321ab6f091b4e652ac9b735cfac140b3"
+    },
+    "33335388": {
+      "pmc": "PMC7737550",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": "0ddcc83fb988a8445afe1a08add134285c40f3abdf06ebbdb34805e064c23226",
+      "xml_sha256": "d33cd0547cdb7b9764ca25640247e3465b588ca9e450954c4c81d403a1724fec"
+    },
+    "34987147": {
+      "pmc": "PMC8750656",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-fus500.json"
+      ],
+      "abstract_sha256": "3eaef1b5ae6956f5b34f8fb959af870e8b1a755d5ff5ae23c2a971b00c48638b"
+    },
+    "35287618": {
+      "pmc": "PMC8919531",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": "b8dd9e6d1ea50ad239d3d2be0ed553ae31aca468d029197e88c8fcf620f99f8c",
+      "xml_sha256": "da53818cea3ec46a0ec475c1505619d165850ab5c2cf2a8a119018c2935863e4"
+    },
+    "35522900": {
+      "pmc": "PMC9076020",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-fus500.json"
+      ],
+      "abstract_sha256": "f108f3d8f289dd1337ee7ff8a108bde1ad5c1fefa2a0211b897c5f0010c960e2"
+    },
+    "36837424": {
+      "pmc": "PMC9967335",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": "c5790bc6a124d0a6d6c315a79c8df09393a34414b6c96aade8407f0f563a1a6c",
+      "xml_sha256": "a0ca71b948172f54d0ad986bfcefe17a2c825a7226623ad27e758172834884da"
+    },
+    "37308871": {
+      "pmc": "PMC10259003",
+      "receipt": "t98-trial-1",
+      "holds": [
+        "retracted"
+      ],
+      "action": "hold",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": null
+    },
+    "37481894": {
+      "pmc": "PMC10391654",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-perm.json"
+      ],
+      "abstract_sha256": "e5460b9f634b08fbc7a4ab8e7e29d9a46f453e9a15fa5aac97927cb84df2d5f1"
+    },
+    "38279808": {
+      "pmc": "PMC10822094",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": "db74cb71545d16424b05cbdc6134473c2f7b562c7b3231788f7056705592fa16",
+      "xml_sha256": "13e643849154243fd6aeb5d182ae8736fb531964bbb50d5817522afbae2de1cd"
+    },
+    "39804575": {
+      "pmc": "PMC11694182",
+      "receipt": "t98-trial-1",
+      "holds": [],
+      "action": "read_abstract",
+      "queries": [
+        "t98epmc-risi.json"
+      ],
+      "abstract_sha256": "a8f57002fc8e059fdfbf48f943b583e99628d0381770ecfa8664dc791cc18041"
+    },
+    "42082941": {
+      "pmc": "PMC13141410",
+      "receipt": "t98-trial-2",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": "f315d898d67e32c1e6f6b2ea9c29850f86020b598b963e1dc841c009e2de448e",
+      "xml_sha256": "3fb65e15e4e5540e55d20c09214fab78fa3a7741353dc5635aa94e0754332e00"
+    },
+    "43094989": {
+      "pmc": "PMC13796474",
+      "receipt": "t98-trial-2",
+      "holds": [],
+      "action": "fulltext_review",
+      "queries": [
+        "t98epmc-meth.json"
+      ],
+      "abstract_sha256": "0d1e02efafae9160693f55457d705b0ee80d5ca38095a9566c6574d3a367cf28",
+      "xml_sha256": "e339d11d5010d18003ed29636368ecee9e73cc5c7627c81157b436b64a630d76"
+    }
+  }
+}
