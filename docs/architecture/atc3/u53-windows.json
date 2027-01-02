@@ -1,0 +1,110 @@
+{
+  "scope": "trial_window_reconciliation_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "u53-receipts.json": "20e155c05d2d2949c9bc5cc72a1f0e02eb53a3e244e835e6c58934d21bf4e3a3",
+    "u53-splits.json": "97a880621a5610557265042294ec470a0070f8abf49868822ddaffa0d62c5faa",
+    "u53-preflight.json": "5c7bce075c0111b156dfa6f0926fcab0efcad4160c08532ac83738bcd22632bc"
+  },
+  "roots": [
+    "u53-fconr",
+    "u53-fcq",
+    "u53-fmesh",
+    "u53-fpk",
+    "u53-fucr",
+    "u53-fuoldr",
+    "u53-fus",
+    "u53-fusme",
+    "u53-lev",
+    "u53-levor",
+    "u53-ll",
+    "u53-sp",
+    "u53-teitr",
+    "u53-traz"
+  ],
+  "branches": {
+    "u53-teitr": {
+      "leaves": [
+        "u53tei-0",
+        "u53tei-1",
+        "u53tei-2",
+        "u53tei-3"
+      ],
+      "hits": 142,
+      "unique": 141,
+      "additional_pmids": [
+        "12713078",
+        "12771540",
+        "1421051",
+        "14711840",
+        "15535042",
+        "16554146",
+        "17687008",
+        "1774255",
+        "17825421",
+        "18193385",
+        "19180724",
+        "20353745",
+        "2149149",
+        "2151064",
+        "21543038",
+        "22613912",
+        "2525081",
+        "28407303",
+        "2949981",
+        "2957955",
+        "2973284",
+        "30714672",
+        "32334950",
+        "36748688",
+        "37546521",
+        "37749762",
+        "38675160",
+        "38763761",
+        "39846780",
+        "40145829",
+        "40265953",
+        "40928063",
+        "41344572",
+        "42471168",
+        "42661715",
+        "43132324",
+        "8576842",
+        "9040170",
+        "9096188",
+        "9182111",
+        "9636789"
+      ],
+      "overlap": {
+        "39237002": {
+          "pages": [
+            "u53tei-2",
+            "u53tei-3"
+          ],
+          "version_sha256": "a337cf729a5ffb733c71bd4945f863c50cd70452ec9a9f2bd31ab62a6d8707ae"
+        }
+      }
+    }
+  },
+  "counts": {
+    "pages": 18,
+    "root_queries": 14,
+    "leaf_pages": 17,
+    "unique": 358,
+    "additional_after_split": 41,
+    "new": 130,
+    "new_after_split": 22
+  },
+  "new_actions": {
+    "check_species": 12,
+    "inspect_control_and_endpoint": 1,
+    "read_other": 109,
+    "retrieve_abstract": 8
+  },
+  "holds": {
+    "33478218": [
+      "version_conflict"
+    ]
+  }
+}

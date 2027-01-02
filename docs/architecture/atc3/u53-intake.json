@@ -1,0 +1,501 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u53-fus": "35c258b7ead5e38374afcb6709b52d6ca7b473d2637157544ce3fa991779fe78",
+    "u53-fmesh": "24cb011e4a977f5a8676af54aadc2fcc2eec443c6dcdac8eaa8a0f600c00f092",
+    "u53-fpk": "caa8d29c9d1a9632fa0dfdaa5c14478ce491f0c93472ec7829f93893b357b312",
+    "u53-traz": "c54c76c60afd0ae185282d3988834bc009a922e4096477cb05a123f27a3aa774",
+    "u53-lev": "2e5576e30745e33183f9a103acc27486b2c5f0d33ed153581532214b90b0fdd2",
+    "u53-fconr": "6a3a4c36789f9d105fde6cc46b972a21c793d1514d61106b046fa46be63bccd2",
+    "u53-teitr": "7b9fb8647dc94c5dbdefcfe5deeb0f749d6631435473cd9392a908103aadea17",
+    "u53-fusme": "e9be84deab10570b0a740e8776a970b938a9253cd3aabd11784828eee96a37bc",
+    "u53tei-0": "71682fc1a4df41d85dcc0d3554d31ece4940781d43a8a85e4c7e815cd4685e82",
+    "u53tei-1": "7372dd591ef1f746be1e8f1abda1ec0eef3f9c70439217a1ae97cb195e928f8e",
+    "u53tei-2": "abc0af092adc35ee4738c618b880a65e96234d217358f7b63afb2b0801b838a6",
+    "u53tei-3": "a8f3c3610d62e420c3e7ec391d8e7c21b5f830f879d1a1ab56bcb32e5ad864c9",
+    "u53-fuoldr": "47f14ee7f689dd87fb7afe278a172d9b60eae77db99f2683cdbcc5916f72f04a",
+    "u53-fucr": "8e22a34dd45717492eb6cfe93f4a1f02859427282f782167ed914ac527af4f65",
+    "u53-levor": "6bdc0d9ecc8f256b104a352ad05e554cbd7c49607aebbd816005a587a0a661af",
+    "u53-ll": "cf8503e8517d8256684d8167142ec35131da9570acefe83ca1bdef3ecb39ec72",
+    "u53-sp": "1dbf4940e51dcc8011ffee092a6566f6c94fefd444e32d8071d87cc6f4e4e1ad",
+    "u53-fcq": "fdce89b2488f07051741e61fbc8dae52980193b5f36a2784bacb7f773743bd47"
+  },
+  "excluded": {
+    "u53-fcon": {
+      "id": "u53-fcon",
+      "q": "(fusidic acid[tiab] OR fusidate[tiab] OR fucidin[tiab]) AND (monotherapy[tiab] OR topical combination[tiab] OR each component[tiab] OR factorial[tiab] OR combination cream[tiab] OR combination ointment[tiab] OR combination of topical[tiab] OR alone or combined[tiab] OR alone and in combination[tiab] OR either agent[tiab] OR compared with the combination[tiab] OR and their combination[tiab] OR alone versus[tiab] OR alone and combined[tiab] OR versus combined[tiab] OR compared with combined[tiab] OR combination compared[tiab] OR each alone[tiab] OR in combination or alone[tiab] OR single agent[tiab] OR alone and together[tiab]) AND (patients[tiab] OR humans[mh]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "555e4d3bb9b5ac1e2a8b74c66e23617dc41925f280855a7c3ad3d3d64d541b78",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed ignored 'with' (stopword).",
+        "PubMed ignored 'and' (stopword).",
+        "PubMed ignored 'each' (stopword).",
+        "PubMed ignored 'in' (stopword)."
+      ],
+      "returned": 100,
+      "total": 271,
+      "replacement": "u53-fconr"
+    },
+    "u53-teit": {
+      "id": "u53-teit",
+      "q": "(teicoplanin[tiab] OR targocid[tiab]) AND (AUC ratio[tiab] OR pharmacokinetic interaction[tiab] OR effect on the pharmacokinetics[tiab] OR impact on the pharmacokinetics[tiab] OR effect of coadministration[tiab] OR effect of concomitant[tiab] OR mutual influence[tiab] OR PK interaction[tiab] OR increased the clearance[tiab] OR reduced the clearance[tiab] OR affect the clearance[tiab] OR interaction study[tiab] OR influence on the disposition[tiab] OR influence on the pharmacokinetics[tiab] OR renal tubular secretion[tiab] OR concomitant drugs[tiab] OR concomitant drug[tiab] OR drug-drug interactions[tiab] OR inotropic agents[tiab] OR diuretic use[tiab] OR concomitant use of[tiab] OR concomitant medication[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "95fede575c4ed733d2a092125544cb0e570de8605993c097c006900c4170ffaf",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed ignored 'on' (stopword).",
+        "PubMed ignored 'of' (stopword)."
+      ],
+      "returned": 55,
+      "total": 55,
+      "replacement": "u53-teitr"
+    },
+    "u53-fuold": {
+      "id": "u53-fuold",
+      "q": "(fucidic acid[tiab] OR fucidate[tiab] OR sodium fucidate[tiab] OR fuzidic acid[tiab] OR fusidinic acid[tiab] OR fusidic-acid[tiab] OR fusidate[tiab] OR fucidin[tiab]) AND (levomethadon[tiab] OR levomethadone[tiab] OR methadon[tiab] OR methadone[tiab] OR drug addicts[tiab] OR drug abusers[tiab] OR substitution therapy[tiab] OR underdosage[tiab] OR underdosing[tiab] OR under-dosage[tiab] OR antipyrine[tiab] OR antipyrin[tiab] OR levo-methadone[tiab] OR l-methadon[tiab] OR L-polamidon[tiab])",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "9acc48d5073f80e3cca45b8399de5ee5395f402bb6083a77b2c28bf90486532a",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'fuzidic'; that clause matched nothing.",
+        "PubMed did not find term 'l-methadon'; that clause matched nothing."
+      ],
+      "returned": 100,
+      "total": 1028,
+      "replacement": "u53-fuoldr"
+    },
+    "u53-fuc": {
+      "id": "u53-fuc",
+      "q": "(fucidic acid[tiab] OR fucidate[tiab] OR sodium fucidate[tiab] OR fuzidic acid[tiab] OR fusidinic acid[tiab]) AND (plasma[tiab] OR interaction[tiab] OR interactions[tiab] OR coadministered[tiab] OR concomitant[tiab] OR levels[tiab] OR absorption[tiab] OR clearance[tiab] OR half-life[tiab] OR bioavailability[tiab] OR combination[tiab] OR synergy[tiab] OR synergistic[tiab] OR alone[tiab] OR inhibition[tiab] OR pharmacokinetic*[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "7189ca3878336ccd8d4d5a90d2921fe7f9ca9412177960f1b6ef2ffeb2e370e4",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'fuzidic'; that clause matched nothing."
+      ],
+      "returned": 100,
+      "total": 831929,
+      "replacement": "u53-fucr"
+    },
+    "u53-levo": {
+      "id": "u53-levo",
+      "q": "(levomethadon[tiab] OR levomethadone[tiab] OR l-methadone[tiab] OR l-methadon[tiab] OR polamidon[tiab]) AND (antimicrobial*[tiab] OR antibiotic*[tiab] OR antiviral*[tiab] OR rifampin[tiab] OR rifampicin[tiab] OR zidovudine[tiab] OR enzyme induction[tiab] OR antipyrine[tiab] OR clearance[tiab] OR withdrawal symptoms[tiab] OR CYP450[tiab]) NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "a5559114115e09b3f4c5e625b8c3a243aa6b5b89bc891232969caf3968f290ac",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'l-methadon'; that clause matched nothing."
+      ],
+      "returned": 14,
+      "total": 14,
+      "replacement": "u53-levor"
+    }
+  },
+  "prior_studies": {
+    "through": "20270102-u51b",
+    "snapshot": "262c0f6a995999bbb90b0591dc4d7eddcdb33b92245c8054871bc448eb224a07",
+    "matches": {
+      "10584978": {
+        "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+        "arms": [
+          {
+            "pair": [
+              "antipyrine",
+              "fusidic acid"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "total clearance and elimination half-life of antipyrine at days 14 and 28",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-fus": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          },
+          "u53-fmesh": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          },
+          "u53-fpk": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          },
+          "u53-fusme": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          },
+          "u53-fuoldr": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          },
+          "u53-levor": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor and subjective responses after oral challenge",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-traz": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12723462": {
+        "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "trazodone oral clearance and adverse symptoms",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-traz": {
+            "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12589354": {
+        "abstract_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30",
+        "arms": [
+          {
+            "pair": [
+              "adenosine monophosphate",
+              "desloratadine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "adenosine monophosphate",
+              "fexofenadine hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "adenosine monophosphate",
+              "levocetirizine dihydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-lev": {
+            "abstract_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "35797300": {
+        "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "permethrin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "reported treatment efficacy at days seven and fourteen with topical antibiotic added",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-fconr": {
+            "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+            "state": "same_abstract"
+          },
+          "u53-fcq": {
+            "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27682068": {
+        "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "rifampin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "oral fusidic acid exposure versus expected concentrations",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-fconr": {
+            "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+            "state": "same_abstract"
+          },
+          "u53-fusme": {
+            "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+            "state": "same_abstract"
+          },
+          "u53-fcq": {
+            "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "42708226": {
+        "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "rifampin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "supporting_endpoint",
+                "endpoint": "modeled fusidic acid AUC over the dose interval versus day one",
+                "direction": "reported",
+                "locator": "Results / Population pharmacokinetic model for fusidic acid / p[4]"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-fconr": {
+            "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+            "state": "same_abstract"
+          },
+          "u53-fusme": {
+            "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+            "state": "same_abstract"
+          },
+          "u53-fcq": {
+            "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "28674307": {
+        "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0",
+        "arms": [
+          {
+            "pair": [
+              "teicoplanin",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "PT INR change during antibiotic exposure",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "vancomycin",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "PT INR change during antibiotic exposure",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-teitr": {
+            "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0",
+            "state": "same_abstract"
+          },
+          "u53tei-1": {
+            "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "43132324": {
+        "abstract_sha256": "c1501b2e38360d30f023c089798bca6b2799165da3ce4c1102d47a50ddadbdd5",
+        "arms": [
+          {
+            "pair": [
+              "posaconazole",
+              "teicoplanin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "total teicoplanin concentration to dose ratio by posaconazole formulation after hematopoietic stem cell transplantation",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53tei-3": {
+            "abstract_sha256": "c1501b2e38360d30f023c089798bca6b2799165da3ce4c1102d47a50ddadbdd5",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7880791": {
+        "abstract_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "oxytetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "symptomatic blepharitis improvement by rosacea status in partial crossover",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-fcq": {
+            "abstract_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "43150982": {
+        "abstract_sha256": "445ce255568d1d012cb65f9b622189ac8336f0a4839f19bd8bc1fe48de405055",
+        "arms": [
+          {
+            "pair": [
+              "diltiazem",
+              "fusidic acid"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "day three REEDA wound healing score after sequential topical treatment",
+                "direction": "decreased",
+                "locator": "Results / REEDA wound-healing scores / p[1]"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u53-fcq": {
+            "abstract_sha256": "445ce255568d1d012cb65f9b622189ac8336f0a4839f19bd8bc1fe48de405055",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

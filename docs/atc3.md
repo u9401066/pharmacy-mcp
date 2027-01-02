@@ -5838,3 +5838,16 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_secondary_index.py "$c" "$d/progres
 python scripts/atc3_index_terms.py "$out/u52-preflight.json" "$c/u52-medline.json" --archive --focus "$out/u52-focus.json" --fetch > "$out/u52-index.json"
 python scripts/atc3_index_links.py "$out/u52-preflight.json" "$out/u52-index.json" "$c/u52-medline.json" "$c/u52-comments.json" --focus "$out/u52-focus.json" --fetch > "$out/u52-links.json"
 ```
+
+## u53b
+
+`await PharmacyHarness().query("fusidic acid", intent="interaction", context={"partner":"levomethadone"})` 和反向查詢均保留未解訊號。[1999 年隨機研究](https://pubmed.ncbi.nlm.nih.gov/10584978/) 共 30 人，部分人出現替代治療效果不足的徵象，未列各組人數。量測的是 antipyrine。[1991 年病例](https://pubmed.ncbi.nlm.nih.gov/2016843/) 的四人中僅第三例與摘要所寫 fucidic acid 有關，MeSH 標引為 Fusidic Acid。其 antipyrine 半衰期由 12.2 降至 8.6 小時。兩文有共同作者，受試者是否重疊待核。不能推算 levomethadone 清除率，也不套用到台灣 AC49339321 乳膏。
+
+- [15916866](https://pubmed.ncbi.nlm.nih.gov/15916866/) 使用 L-methadone 和 levomethadone 指稱左旋組。分層數 15 與 43 無法對上完整資料 68 人，僅用於辨名，不採換算。
+- [6286317](https://pubmed.ncbi.nlm.nih.gov/6286317/) 使用消旋鹽酸鹽。查 `dl-methadone hydrochloride` 與 `sodium bicarbonate`。五人交叉比較氯化銨與碳酸氫鈉前處理，β 相半衰期 19.5 及 42.1 小時。沒有未處理組。
+- [38763761](https://pubmed.ncbi.nlm.nih.gov/38763761/) 查 `teicoplanin` 與 `piperacillin and tazobactam`。176 人回溯世代，配對後急性腎損傷 OR 2.133（95% CI 0.503–9.043），不能排除風險或分拆複方。
+- [1350404](https://pubmed.ncbi.nlm.nih.gov/1350404/) 三人合用鋅與口服、外用 fusidic acid，缺對照。[9069545](https://pubmed.ncbi.nlm.nih.gov/9069545/) 的 ofloxacin 在另一組。[26017400](https://pubmed.ncbi.nlm.nih.gov/26017400/) 屬理論推算。均不增加夥伴。
+
+[收件](architecture/atc3/u53-intake.json) 保留五條警告與替代查詢。被忽略停用詞的 u53-fcon 原頁只含 100/271 筆，已排除，改寫查詢的 98 筆不代表補完原集合。對可用的 u53-teitr [按年份分四頁](architecture/atc3/u53-windows.json)，142 筆去重為 141，新增 41 個首頁以外的 PMID。[18 頁](architecture/atc3/u53-receipts.json) 共有 358 個 PMID，130 個新收件，33478218 因版本差異隔離。
+
+[本期增量](architecture/audits/ddi-20270102-u53b.json) 三對，圖譜 1,481 對、[1,427 篇有收件](architecture/atc3/u53b-status.json)。[110 組訊號與 11 項終點](architecture/audits/ddi-20270102-actions-u53b.json) 待查。[最新進度](architecture/atc3/progress-114-u53b.json) 仍為 320/459，至少一位 344 席，產品欄位吻合且有三位 204 席。[閱讀差異](architecture/atc3/reading-changes-u53b.json) 新增 18 條，共 11 篇。

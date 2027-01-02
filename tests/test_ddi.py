@@ -930,12 +930,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u51b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u53b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1478 and result["counts"] == {
+    assert result["pairs"] == 1481 and result["counts"] == {
         "endpoint": 11,
-        "signal": 109,
+        "signal": 110,
     }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
@@ -943,7 +943,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 111,
+        "search_history": 112,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -7926,3 +7926,64 @@ async def test_u51_sugar_probes_preserve_salt_duration_and_disputed_denominators
     assert after["counts"] == before["counts"]
     assert after["seats"]["J01G-3"]["after"] == 2
     assert not lookup("neomycin (sulfate)", partner="lactulose")["claims"]
+
+
+@pytest.mark.asyncio
+async def test_u53_distinguish_measured_probe_enantiomer_and_combination():
+    h = PharmacyHarness()
+    for a, b, pid, warning in [
+        ("fusidic acid", "levomethadone", "10584978", "只有第三例"),
+        (
+            "teicoplanin",
+            "piperacillin and tazobactam",
+            "38763761",
+            "不能排除風險或分拆複方",
+        ),
+        (
+            "sodium bicarbonate",
+            "dl-methadone hydrochloride",
+            "6286317",
+            "兩種主動前處理",
+        ),
+    ]:
+        for q, p in [(a, b), (b, a)]:
+            reply = await h.query(q, intent="interaction", context={"partner": p})
+            assert reply.status == "partial" and any(
+                warning in w for w in reply.warnings
+            )
+            data = reply.data["provider_results"]["ddi-evidence"]
+            (claim,) = data["claims"]
+            studies = {s["pmid"]: s for s in claim["studies"]}
+            s = studies[pid]
+            assert not s["study_condition"]["clinical_transfer"]
+            m = s["measurements"]
+            if pid == "10584978":
+                assert data["uncertainty"] == "unresolved"
+                assert studies["2016843"]["relation"] == "case_signal"
+                assert studies["2016843"]["measurements"]["antipyrine_after_h"] == 8.6
+                assert m["trial_n"] == 30 and "clearance" not in m
+            elif pid == "38763761":
+                assert s["design"] == "observational"
+                assert (
+                    m["without_before_n"] + m["with_before_n"] == m["included"] == 176
+                )
+                assert m["matched_ci95_low"] < 1 < m["matched_ci95_high"]
+            else:
+                assert [
+                    m[k]
+                    for k in ("acidic_beta_half_life_h", "alkaline_beta_half_life_h")
+                ] == [19.5, 42.1]
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    ledger = json.loads((d / "progress-114-u53b.json").read_bytes())
+    assert ledger["counts"]["seats"]["after"] == {"at_least_1": 344, "at_least_3": 320}
+    assert ledger["seats"]["D06A-1"]["after"] == 2
+    assert ledger["evidence"]["FUSIDIC ACID"]["held"]["levomethadone"] == [
+        "10584978",
+        "2016843",
+    ]
+    for q, p in (
+        ("teicoplanin", "piperacillin"),
+        ("fusidic acid", "dl-methadone hydrochloride"),
+        ("sodium bicarbonate", "levomethadone"),
+    ):
+        assert not lookup(q, partner=p)["claims"]

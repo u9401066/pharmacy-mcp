@@ -1,0 +1,446 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u53b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u53-fmesh": {
+      "query": "(Fusidic Acid[mh] AND Methadone[mh]) OR (Fusidic Acid[mh] AND (Narcotics[mh] OR Analgesics, Opioid[mh]) AND humans[mh])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "10584978",
+        "2016843"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "u53-fpk": {
+      "query": "(fusidic acid[tiab] OR fusidate[tiab] OR fucidin[tiab]) AND (naloxone[tiab] OR buprenorphine[tiab] OR pethidine[tiab] OR opioids[tiab] OR analgesics[tiab] OR diazepam[tiab] OR dextromethorphan[tiab] OR metabolic probe[tiab] OR phenotyping[tiab] OR testosterone metabolism[tiab] OR endogenous marker[tiab] OR renal clearance[tiab] OR phenazone[tiab] OR liver microsomal[tiab] OR theophylline[tiab] OR mephenytoin[tiab] OR metabolic ratio[tiab] OR aminopyrine[tiab] OR antipyrine[tiab] OR indocyanine green[tiab] OR galactose elimination[tiab] OR hepatic clearance[tiab] OR lignocaine[tiab] OR midazolam[tiab] OR propofol[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "32183790",
+        "26888941",
+        "29027845",
+        "30154685",
+        "32527501",
+        "4090962",
+        "41510215",
+        "8368308",
+        "33478218",
+        "10584978",
+        "20479195",
+        "10418024"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "u53-fucr": {
+      "query": "(fucidic acid[tiab] OR fucidate[tiab] OR sodium fucidate[tiab] OR fusidinic acid[tiab]) AND (plasma[tiab] OR interaction[tiab] OR interactions[tiab] OR coadministered[tiab] OR concomitant[tiab] OR levels[tiab] OR absorption[tiab] OR clearance[tiab] OR half-life[tiab] OR bioavailability[tiab] OR combination[tiab] OR synergy[tiab] OR synergistic[tiab] OR alone[tiab] OR inhibition[tiab] OR pharmacokinetic*[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "20661718",
+        "35355473",
+        "36240873",
+        "9137379",
+        "15856380",
+        "22471899",
+        "40125954",
+        "12685973",
+        "8739519",
+        "38534671",
+        "8378281",
+        "19000857",
+        "2016843"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "u53-fuoldr": {
+      "query": "(fucidic acid[tiab] OR fucidate[tiab] OR sodium fucidate[tiab] OR fusidinic acid[tiab] OR fusidic-acid[tiab] OR fusidate[tiab] OR fucidin[tiab]) AND (levomethadon[tiab] OR levomethadone[tiab] OR methadon[tiab] OR methadone[tiab] OR drug addicts[tiab] OR drug abusers[tiab] OR substitution therapy[tiab] OR underdosage[tiab] OR underdosing[tiab] OR under-dosage[tiab] OR antipyrine[tiab] OR antipyrin[tiab] OR levo-methadone[tiab] OR L-polamidon[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "6589754",
+        "6552151",
+        "10584978",
+        "2016843"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "u53-fus": {
+      "query": "(fusidic acid[tiab] OR fusidate[tiab] OR fucidin[tiab] OR fusidin[tiab]) AND (methadone[tiab] OR levomethadone[tiab] OR levo-methadone[tiab] OR polamidon[tiab] OR opiate withdrawal[tiab] OR opioid withdrawal[tiab] OR opioid substitution[tiab])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "10584978"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "u53-fusme": {
+      "query": "(Fusidic Acid[majr] AND (Drug Interactions[mh] OR Cytochrome P-450 Enzyme System[mh] OR Antipyrine[mh] OR Drug Synergism[mh]) AND humans[mh]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "5136455",
+        "27228193",
+        "29027845",
+        "18644925",
+        "10584978",
+        "21125037",
+        "25987639",
+        "2112466",
+        "27571049",
+        "4911777",
+        "27458210",
+        "33435417",
+        "20877368",
+        "8904376",
+        "20888103",
+        "28406539",
+        "27280598",
+        "30624656",
+        "41395869",
+        "520762",
+        "1589410",
+        "20159376",
+        "27682068",
+        "21343445",
+        "7515781",
+        "25108628",
+        "26472060",
+        "18477279",
+        "12885276",
+        "5950906",
+        "10886126",
+        "42708226",
+        "40125954",
+        "3054737",
+        "11818715",
+        "20546290",
+        "23588554"
+      ],
+      "total": 37,
+      "warnings": []
+    },
+    "u53-levor": {
+      "query": "(levomethadon[tiab] OR levomethadone[tiab] OR l-methadone[tiab] OR polamidon[tiab]) AND (antimicrobial*[tiab] OR antibiotic*[tiab] OR antiviral*[tiab] OR rifampin[tiab] OR rifampicin[tiab] OR zidovudine[tiab] OR enzyme induction[tiab] OR antipyrine[tiab] OR clearance[tiab] OR withdrawal symptoms[tiab] OR CYP450[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "37651587",
+        "24885218",
+        "12893491",
+        "27723910",
+        "15916866",
+        "8956350",
+        "6286317",
+        "38308508",
+        "33423953",
+        "33978252",
+        "10584978",
+        "1441552",
+        "20220551",
+        "2016843"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "u53-sp": {
+      "query": "(Fusidic Acid[mh] AND (fucidic acid[tiab] OR fucidate[tiab]) AND humans[mh]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "19000857",
+        "40125954",
+        "8378281",
+        "9137379",
+        "10492409",
+        "8828727",
+        "11952486",
+        "15856380",
+        "2016843",
+        "6926464",
+        "4844128",
+        "22471899",
+        "8333258",
+        "14714041",
+        "10412852",
+        "4129354",
+        "17027419",
+        "12148265",
+        "17687186",
+        "485206",
+        "14703203"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "u53tei-2": {
+      "query": "((teicoplanin[tiab] OR targocid[tiab]) AND (AUC ratio[tiab] OR pharmacokinetic interaction[tiab] OR coadministration[tiab] OR mutual influence[tiab] OR PK interaction[tiab] OR clearance[tiab] OR interaction study[tiab] OR renal tubular secretion[tiab] OR concomitant drugs[tiab] OR concomitant drug[tiab] OR drug-drug interactions[tiab] OR inotropic agents[tiab] OR diuretic use[tiab] OR concomitant use[tiab] OR concomitant medication[tiab]) AND (humans[mh] OR subjects[tiab] OR patients[tiab]) NOT review[pt]) AND (2021:2024[dp])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "34006946",
+        "36398253",
+        "37634293",
+        "36506535",
+        "34250964",
+        "37481244",
+        "33527208",
+        "39545249",
+        "37109716",
+        "35350761",
+        "37188268",
+        "36310410",
+        "33675235",
+        "34629445",
+        "33152760",
+        "35633105",
+        "39237002",
+        "35456676",
+        "39207798",
+        "37546521",
+        "37749762",
+        "38763761",
+        "36748688",
+        "38675160"
+      ],
+      "total": 24,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10584978": {
+      "pmid": "10584978",
+      "title": "Effect of fusidic acid on the hepatic cytochrome P450 enzyme system.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36"
+    },
+    "2016843": {
+      "pmid": "2016843",
+      "title": "Pharmacokinetic interaction of antimicrobial agents with levomethadon in drug-addicted AIDS patients.",
+      "year": "1991",
+      "doi": "10.1007/BF01649050",
+      "abstract_sha256": "7c08cec6972c54caa3632296b69b736a974fb8c8aa4cc991dbb18b0052a2cbd4"
+    },
+    "38763761": {
+      "pmid": "38763761",
+      "title": "Risk Factors for Teicoplanin-Associated Acute Kidney Injury in Patients with Hematological Malignancies: Focusing on Concomitant Use of Tazobactam/Piperacillin.",
+      "year": "2024",
+      "doi": "10.1248/bpb.b23-00848",
+      "abstract_sha256": "d75f0eed2e385bc0907cd04792acf7e6fb6f6599b4351e4881cb6697e70ddd59"
+    },
+    "6286317": {
+      "pmid": "6286317",
+      "title": "Effect of urinary pH on the disposition of methadone in man.",
+      "year": "1982",
+      "doi": "10.1007/BF00548403",
+      "abstract_sha256": "3e842703a3778867d077e0a42fbc90893a02407b4de92d6f2502603f7711bb73"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "病例與試驗的替代治療條件及劑量未對齊，兩文有共同作者，人群重疊不明。症狀未列獨立組間比較。",
+        "next_step": "追兩文受試者時段、症狀分組、製劑與濃度表，另核第三例原文拼寫。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "10584978": "HIV 感染且接受 L-methadone 替代治療的 30 人隨機三組，fusidic acid 每日 500 mg 共 14 或 28 天，或維持替代治療。",
+          "2016843": "44 名接受 levomethadon 維持治療者中報告四例，僅第三例列 fucidic acid，PubMed 主題標引為 Fusidic Acid。"
+        },
+        "variables": [
+          "試驗與病例",
+          "併用藥",
+          "療程",
+          "族群重疊",
+          "探針與臨床症狀"
+        ],
+        "uncertainty": "病例與試驗的替代治療條件及劑量未對齊，兩文有共同作者，人群重疊不明。症狀未列獨立組間比較。"
+      },
+      "pair": [
+        "fusidic acid",
+        "levomethadone"
+      ],
+      "searches": [
+        "u53-fmesh",
+        "u53-fpk",
+        "u53-fucr",
+        "u53-fuoldr",
+        "u53-fus",
+        "u53-fusme",
+        "u53-levor",
+        "u53-sp"
+      ],
+      "findings": [
+        {
+          "pmid": "10584978",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "clinical signs of L-methadone underdosage during an antipyrine probe trial",
+          "direction": "reported",
+          "observation": "作者提及部分病人出現 L-methadone 作用不足的徵象。28 天組的清除率增加是 antipyrine 的量測，酵素活化是作者提出的解釋。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 30.0,
+            "fusidic_acid_mg_day": 500.0,
+            "short_arm_days": 14.0,
+            "long_arm_days": 28.0
+          }
+        },
+        {
+          "pmid": "2016843",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "reported loss of substitution effect in the third case",
+          "direction": "reported",
+          "observation": "報告描述原替代治療作用減弱。第三例 antipyrine 半衰期從 12.2 降至 8.6 小時，沒有列出 levomethadon 半衰期。",
+          "pathways": [],
+          "measurements": {
+            "exposed_cases_described": 1.0,
+            "antipyrine_before_h": 12.2,
+            "antipyrine_after_h": 8.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "piperacillin and tazobactam",
+        "teicoplanin"
+      ],
+      "searches": [
+        "u53tei-2"
+      ],
+      "findings": [
+        {
+          "pmid": "38763761",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "acute kidney injury before and after propensity score matching",
+          "direction": "reported",
+          "observation": "未合用與合用的 AKI 比例配對前為 9.3% 與 10.3%，配對後為 5.9% 與 11.8%。組間差異均未達顯著，配對後 OR 2.133（95% CI 0.503–9.043）。",
+          "pathways": [],
+          "measurements": {
+            "screened": 203.0,
+            "included": 176.0,
+            "without_before_n": 118.0,
+            "with_before_n": 58.0,
+            "without_before_pct": 9.3,
+            "with_before_pct": 10.3,
+            "without_matched_pct": 5.9,
+            "with_matched_pct": 11.8,
+            "before_or": 1.122,
+            "before_ci95_low": 0.393,
+            "before_ci95_high": 3.202,
+            "before_p": 0.829,
+            "matched_or": 2.133,
+            "matched_ci95_low": 0.503,
+            "matched_ci95_high": 9.043,
+            "matched_p": 0.244
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium bicarbonate",
+        "dl-methadone hydrochloride"
+      ],
+      "searches": [
+        "u53-levor"
+      ],
+      "findings": [
+        {
+          "pmid": "6286317",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma beta-phase half-life and body clearance with alkaline versus acidic urine",
+          "direction": "reported",
+          "observation": "酸性期與鹼性期的尿 pH 約 5.2、7.8，血漿 β 相半衰期 19.5、42.1 小時（P＜0.001），全身清除率 134、91.9 mL/min（P＜0.01），分布容積 3.51、5.24 L/kg（P＜0.01）。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "acidic_urine_ph_approx": 5.2,
+            "alkaline_urine_ph_approx": 7.8,
+            "acidic_beta_half_life_h": 19.5,
+            "alkaline_beta_half_life_h": 42.1,
+            "acidic_clearance_ml_min": 134.0,
+            "alkaline_clearance_ml_min": 91.9,
+            "acidic_volume_l_kg": 3.51,
+            "alkaline_volume_l_kg": 5.24
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "fusidic acid",
+        "levomethadone"
+      ],
+      "pmid": "10584978",
+      "endpoint": "clinical signs of L-methadone underdosage during an antipyrine probe trial",
+      "locator": "abstract",
+      "source_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+      "index_drug": "levomethadone",
+      "measured_entity": "physiologic_response",
+      "population": "HIV 感染且接受 L-methadone 替代治療的 30 人隨機三組，fusidic acid 每日 500 mg 共 14 或 28 天，或維持替代治療。",
+      "limits": "摘要未列症狀逐組人數、評分、劑量調整或 L-methadone 的濃度，不能分離因果。不可推算機轉強度、劑量或套用外用乳膏。"
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "levomethadone"
+      ],
+      "pmid": "2016843",
+      "endpoint": "reported loss of substitution effect in the third case",
+      "locator": "abstract",
+      "source_sha256": "7c08cec6972c54caa3632296b69b736a974fb8c8aa4cc991dbb18b0052a2cbd4",
+      "index_drug": "levomethadone",
+      "measured_entity": "physiologic_response",
+      "population": "44 名接受 levomethadon 維持治療者中報告四例，僅第三例列 fucidic acid，PubMed 主題標引為 Fusidic Acid。",
+      "limits": "作者提到酵素誘導，不能證實特定酵素或取代濃度測量。另三例涉及 rifampin 或 zidovudine。四例不能共用同一暴露分母。"
+    },
+    {
+      "pair": [
+        "piperacillin and tazobactam",
+        "teicoplanin"
+      ],
+      "pmid": "38763761",
+      "endpoint": "acute kidney injury before and after propensity score matching",
+      "locator": "abstract",
+      "source_sha256": "d75f0eed2e385bc0907cd04792acf7e6fb6f6599b4351e4881cb6697e70ddd59",
+      "index_drug": "teicoplanin",
+      "measured_entity": "physiologic_response",
+      "population": "血液惡性腫瘤單中心回溯研究，203 人用 teicoplanin，176 人納入。以 48 小時內血清肌酸酐增加至少 0.3 mg/dL 或比基線增加至少 50% 界定 AKI。",
+      "limits": "摘要未列配對後各組分母，信賴區間寬。不能排除風險、判定因果或分拆 piperacillin 和 tazobactam。"
+    },
+    {
+      "pair": [
+        "sodium bicarbonate",
+        "dl-methadone hydrochloride"
+      ],
+      "pmid": "6286317",
+      "endpoint": "plasma beta-phase half-life and body clearance with alkaline versus acidic urine",
+      "locator": "abstract",
+      "source_sha256": "3e842703a3778867d077e0a42fbc90893a02407b4de92d6f2502603f7711bb73",
+      "index_drug": "dl-methadone hydrochloride",
+      "measured_entity": "parent",
+      "population": "5 名健康志願者交叉試驗，兩期均肌注 d,l-methadone HCl 10 mg。先用氯化銨酸化，另期用碳酸氫鈉鹼化。",
+      "limits": "僅限兩個主動前處理期比較，無未處理基線。唾液不反映血漿動態。不可拆解單一前處理效果或推及左旋單方、口服治療或調量。"
+    }
+  ]
+}

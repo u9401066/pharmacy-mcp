@@ -148,3 +148,33 @@ def test_three_benzonatate_artworks_do_not_verify_effective_date_or_study_produc
                     M["sha"](Path(folder) / source / f"{key}-{art['index']}.raw")
                     == art["sha256"]
                 )
+
+
+def test_u53_recover_case_by_index_without_promoting_warned_queries():
+    receipts = D / "u53-receipts.json"
+    gate = D / "u53-preflight.json"
+    doc = read(D / "u53-windows.json")
+    index = read(receipts)
+    assert doc["branches"]["u53-teitr"]["unique"] == 141
+    assert doc["counts"]["additional_after_split"] == 41
+    assert doc["holds"]["33478218"] == ["version_conflict"]
+    assert (
+        "2016843" in index["u53-fmesh"]["pmids"]
+        and "2016843" not in index["u53-fus"]["pmids"]
+    )
+    intake = read(D / "u53-intake.json")
+    assert index.keys().isdisjoint(intake["excluded"])
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        cli = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        info = cli["replay_intake"](c / "hits", intake, index)
+        assert info["ready"] == 18 and info["replaced"] == 5
+        runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"](c, gate)
+        assert M["audit"](receipts, D / "u53-splits.json", gate, c) == doc
+        hit = next(
+            i
+            for i in read(c / "hits/u53-fmesh.json")["items"]
+            if i["pmid"] == "2016843"
+        )
+        assert "fucidic acid" in hit["abstract"] and "Fusidic Acid" in hit["mesh_terms"]
+        assert "Case Reports" in hit["publication_types"]
