@@ -5181,3 +5181,22 @@ d=docs/architecture/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u14b.json" "$d/u14b-status.json" "$d/u15all-receipts.json" --arm-hints --species-hints
 PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py ranked-gaps --batch u15b --needed 1
 ```
+
+## u16
+
+固定 459 席中 11 席缺一位、11 席缺兩位。[22 個名稱](architecture/atc3/u16-plan.json)以製劑用語及比較線索掃過 3,867 頁。此處 `partners` 欄位只供搜尋方法用語，未指認任何合用藥物。[3,551 次命中](architecture/atc3/u16-queue.json)合併成 884 篇。[分流](architecture/atc3/u16-focus.json)先處理版本或已有全文請求的 40 篇，再去除已入圖 11 篇、已查索引 22 篇。餘下有比較用語或至少三個不同提示者 281 篇，另 530 篇延後。此排序可能漏掉措辭簡短的早期試驗，保留延後清單供下一輪反查。
+
+[選取 99 頁](architecture/atc3/u16-archive.json)後完整[預查 3,024 篇](architecture/atc3/u16-preflight.json)。[索引](architecture/atc3/u16-index.json)只向 PubMed Search MCP SDK 要求 281 篇，比全頁篇數少 90.7%，未量測 token、耗時或召回率。64 篇有藥動索引、140 篇需核物種或缺人類索引、69 篇其他、八篇需核來源。見[四篇判讀與存取狀態](architecture/atc3/u16-access.json)。研究條件與鹽型查核仍需原文。此處不計入席次，仍為 318/459。
+
+以本機收件重播，輸出寫入新目錄。若需新收件，最後一步改用安裝 PubMed Search MCP 0.12.0 的環境並指定新的擷取檔及 `--fetch`。舊收件與舊頁面保留。
+
+```sh
+d=docs/architecture/atc3
+c=.cache/atc3
+out=$(mktemp -d)
+export PYTHONPATH=src
+.venv/bin/python scripts/atc3_methods.py "$d/sweep-114-u15b.json" "$d/u16-plan.json" "$c" "$out/queue.json" --replay "$d/u16-queue.json"
+.venv/bin/python scripts/atc3_index_focus.py "$d/sweep-114-u15b.json" "$d/u16-queue.json" "$out/focus.json" "$out/archive.json" --prior "$d/t50-index.json" "$d/t53-index.json" "$d/u12-index.json"
+.venv/bin/python scripts/atc3_preflight.py "$c" "$d/sweep-114-u15b.json" "$d/u15b-status.json" "$d/u16-archive.json" > "$out/preflight.json"
+.venv/bin/python scripts/atc3_index_terms.py "$out/preflight.json" "$c/u16-index.json" --archive --focus "$out/focus.json" > "$out/index.json"
+```

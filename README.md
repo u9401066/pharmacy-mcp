@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Focus archive indexing](docs/atc3.md#u16) on comparison and kinetic terms. A repeatable run across 22 ingredient names requested 281 indexed citations from 3,024 records on the selected pages. Deferred records remain searchable.
+
 [Check the PK comparator](docs/atc3.md#u15b). Ask about `stanozolol` with `cyclosporine` for a population model covariate, or `chlorambucil` with `cladribine` for a historical control with different infusion schedules. Both queries retain uncertainty in either order.
 
 [Check the comparator and denominator](docs/atc3.md#u14b). Query `neomycin` with `niacin`. The add-on analysis includes 14 of 25 patients. Check HDL separately from total cholesterol when switching the partner to `cholestyramine`.

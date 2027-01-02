@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Focus PubMed indexing](docs/atc3.md#u16) on a traceable subset of frozen search pages. Reject held identifiers and mismatched captures.
+
 - [Add two indirect PK comparisons and seven studies](docs/atc3.md#u15b) in evidence 2027.1.2.9. Preserve the differing cell studies and reject relabeling of either indirect comparison as direct PK.
 
 - [Add five study reports](docs/atc3.md#u14b) in evidence 2027.1.2.8. Preserve the add-on scope across mechanistic follow-up. Surface study-specific source discrepancies on unresolved formulation queries.

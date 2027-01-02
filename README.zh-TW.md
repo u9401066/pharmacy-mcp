@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[批次補查文獻索引](docs/atc3.md#u16)按 22 個成分的比較與藥動用語篩選。選定頁面共 3,024 篇，這次只需補取 281 篇索引，延後閱讀的文獻仍保留。
+
 [核對藥動對照](docs/atc3.md#u15b)。查 `stanozolol` 加 `cyclosporine` 看群體模型共變項，查 `chlorambucil` 加 `cladribine` 看不同輸注時程的歷史對照。交換查詢順序仍會提示限制。
 
 [核對分母與對照](docs/atc3.md#u14b)。查 `neomycin` 加 `niacin`，25 人只有 14 人持續合用。換查 `cholestyramine` 時核對總膽固醇、HDL 和 LDL 的變化。
