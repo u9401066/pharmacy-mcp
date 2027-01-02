@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u19b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u21b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1447 and result["counts"] == {"endpoint": 9, "signal": 90}
+    assert result["pairs"] == 1450 and result["counts"] == {"endpoint": 9, "signal": 90}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -7100,3 +7100,37 @@ async def test_inverted_stereochemical_name_is_specific_to_d_penicillamine():
     ]
     assert not lookup("penicillamine d-", partner="zinc sulfate")["claims"]
     assert load_graph("20270102-u17b").reviewed_name("penicillamine d-") is None
+
+
+@pytest.mark.asyncio
+async def test_neighbor_trials_keep_measurement_direction_and_secondary_population():
+    harness = PharmacyHarness()
+    for a, b, pid, metric, value in (
+        ("cilostazol", "metoclopramide", "31702486", "auc_inf_increase_percent", 27),
+        ("butorphanol", "metoclopramide", "9505990", "nasal_butorphanol_mg", 1),
+        ("ritonavir", "cetirizine", "15889300", "auc_increase_percent", 42),
+        ("rituximab", "chlorambucil", "37801707", "analysis_n", 401),
+    ):
+        for q, p in [(a, b), (b, a)]:
+            result = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            (claim,) = page["claims"]
+            papers = {s["pmid"]: s for s in claim["studies"]}
+            study = papers[pid]
+            assert study["measurements"][metric] == value
+            assert study["study_condition"]["index_drug"] == b
+            if pid == "37801707":
+                assert set(papers) == {"28355112", "37801707"}
+                assert study["relation"] == "different_endpoint"
+                assert "28355112" in study["study_condition"]["limits"]
+    for left, right in [
+        ("levocetirizine dihydrochloride", "ritonavir"),
+        ("dantrolene", "cilostazol"),
+    ]:
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert not page.get("claims")

@@ -1,0 +1,1312 @@
+{
+  "from": "859d958a4fa57665b6a2f745c0927bde07d20ec251309122874a77b3922b36ec",
+  "to": "09646c77d8846a8085a796c371e1e7db7b745277be3d12f6dbe37f308be8853d",
+  "fixed_pairs": 1447,
+  "linked_before": 1440,
+  "linked_after_on_baseline": 1440,
+  "added_pairs": [
+    [
+      "butorphanol",
+      "metoclopramide"
+    ],
+    [
+      "cetirizine",
+      "ritonavir"
+    ],
+    [
+      "cilostazol",
+      "metoclopramide"
+    ]
+  ],
+  "added_pmids": [
+    "15889300",
+    "31702486",
+    "37801707",
+    "9505990"
+  ],
+  "unlinked": [
+    [
+      "apixaban",
+      "st. john's wort"
+    ],
+    [
+      "boceprevir",
+      "simvastatin"
+    ],
+    [
+      "conivaptan",
+      "digoxin"
+    ],
+    [
+      "digoxin",
+      "rabeprazole"
+    ],
+    [
+      "digoxin",
+      "ranolazine"
+    ],
+    [
+      "dronedarone",
+      "simvastatin"
+    ],
+    [
+      "simvastatin",
+      "voriconazole"
+    ]
+  ],
+  "open": [
+    {
+      "pair": [
+        "abatacept",
+        "tetanus toxoid"
+      ],
+      "reason": "摘要報 115 人，分組 71 加 34。正文母試驗 112 人，免疫分析 105 人。",
+      "next_step": "取 Table 4 核對各組基線、追加後採血及失訪人數。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "acarbose",
+        "digoxin"
+      ],
+      "reason": "峰值方向不同，摘要濃度單位與模擬穩態需分開核對。",
+      "next_step": "取兩篇全文的原始採血表及單位，依預處理、劑量與間隔分層。未取得前不可合併峰值或外推穩態。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "acetaminophen",
+        "chloramphenicol"
+      ],
+      "reason": "不同年齡、感染狀態、途徑與比較設計，無法確認同一條件下效應。",
+      "next_step": "核對兒科劑型、游離濃度、代謝物測量和採血時間，另追原始靜脈病例。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "isosorbide dinitrate"
+      ],
+      "reason": "靜脈與緩釋療程的運動至心絞痛時間結果不同，不能將心電圖或心衰竭血流動力結果互換。",
+      "next_step": "查兩試驗的運動方案、負荷量及耐受判定時間，分開心衰竭試驗。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "nitroglycerin"
+      ],
+      "reason": "局部與靜脈 NAC 的血流反應不同，48 小時輸注的耐受反應也不一致。",
+      "next_step": "比對相同血管床、給藥途徑與時程的原表，分開血流、血壓和運動耐受。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "reason": "脂解、酵素活性與胰島素敏感性不是同一終點。32945898 的論文及登錄主要終點不一致。",
+      "next_step": "查原始方案、製劑、訪視與受試者重疊，各組單位及脂肪酸時間序列。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "allopurinol",
+        "benzbromarone"
+      ],
+      "reason": "母藥結果相似，代謝物在兩種時程結果不同。",
+      "next_step": "核對單次試驗合用組分母與兩篇的尿排除率及採樣時間。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "amiloride",
+        "enalapril"
+      ],
+      "reason": "背景利尿劑不同且血鉀平均值變化不能代替嚴重高血鉀發生率。未證實可將兩研究合併。",
+      "next_step": "取得兩研究分組人數、腎功能、飲食與補鉀、追蹤間隔及高血鉀事件定義，保留仿單警示。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "amiloride",
+        "lithium"
+      ],
+      "reason": "低鹽條件與容量狀態未對齊，無法確定微小變化的方向或臨床意義。",
+      "next_step": "查兩研究的尿鈉、劑量及清除率區間，另查長期接受鋰治療者。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "amoxicillin",
+        "ranitidine"
+      ],
+      "reason": "單次低劑量的峰值降低不能推出總暴露或治療失敗。兩研究的劑量、測量方法與終點不同。",
+      "next_step": "查兩篇原表的 Cmax、AUC 與用藥順序，另查感染患者暴露。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "reason": "已查得當晨或持續 apixaban 加術中 UFH 的術後出血及 30 日重大出血，兩研究均無未加 UFH 對照，無法判定重疊期事件數或額外風險。",
+      "next_step": "查事件時間、UFH 停用或逆轉時間、重疊期暴露分母與可比的未加 UFH 組。分開術前停藥、序貫換藥、檢驗指標及未明示肝素類型的研究。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "reason": "再查 3 筆。PMID 42432791 為藥師知識問卷。另兩篇為食物或藥物交互作用綜述，均缺同組 apixaban 暴露值。",
+      "next_step": "查明 Hypericum 製劑、hyperforin 含量、誘導時程與 apixaban 專屬人體 PK 對照。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "aprepitant",
+        "cyclophosphamide"
+      ],
+      "reason": "不同化療與採樣條件下顯著性不同，無法判斷差異是否超過變異範圍。",
+      "next_step": "取得兩組母藥及各代謝物 AUC 區間，核對合併誘導劑及採樣。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "aspirin",
+        "darbepoetin alfa"
+      ],
+      "reason": "需區分 aspirin 自身反應、ESA 效應修飾及臨床血栓。",
+      "next_step": "追 V3/V4 同人分母、未四捨五入 P 值與單用 aspirin 對照。核對摘要範圍及停藥時序。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "aspirin",
+        "methotrexate"
+      ],
+      "reason": "低劑量 methotrexate 清除率的全體結果不一致，排除一名患者後顯著性改變。",
+      "next_step": "取得兩篇原表，確認 ASA 實際製劑、清除率估計、排除規則與腎功能。分開母藥及代謝物，勿推定低劑量 aspirin 的風險。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "azithromycin",
+        "hydroxychloroquine sulfate"
+      ],
+      "reason": "起始用藥與結果人數不合，基線因子的 P 值差十倍。",
+      "next_step": "追原始分組、停藥者歸屬、基線調整及更正。分開用藥組比較和風險因子分析。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "betamethasone sodium phosphate",
+        "colchicine"
+      ],
+      "reason": "三臂結果與組內改善分開，摘要顯著性及正文人數待核。",
+      "next_step": "查勘誤、隨機與完成者分析、各臂漱口暴露及組間效應區間。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "reason": "再查 3 筆。statin 綜述、非人體藥動學試驗及試驗彙編未提供兩藥共同暴露的原始人體結果。",
+      "next_step": "追 Victrelis 同組原試驗與 simvastatin acid 終點。其他 statin 不可代填。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "bromhexine",
+        "erythromycin"
+      ],
+      "reason": "不同檢體及分母不能直接比較，不能確定通用方向。",
+      "next_step": "核分泌物與血中原始濃度、採樣時間、抗生素製劑與受試者重疊。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "bromocriptine",
+        "gonadotropin chorionic"
+      ],
+      "reason": "峰值與組間趨勢缺少相同對照。",
+      "next_step": "核對三組峰值、給藥時間及個別估計。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "bumetanide",
+        "metolazone"
+      ],
+      "reason": "加成基準、鈉狀態和殘餘利尿效應可能改變結論。",
+      "next_step": "追查原表的同時窗排鈉量、清洗期及超加成計算公式。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "bumetanide",
+        "probenecid"
+      ],
+      "reason": "給藥次序和穩態不同，利尿反應方向未能統一。",
+      "next_step": "核對兩篇尿量與排鈉原表、腎功能及利尿劑腎小管分泌。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "calcium gluconate",
+        "verapamil"
+      ],
+      "reason": "新研究的 31 人與 34 次給藥不能對應，短期心律不整和長期高血壓仍有差異。",
+      "next_step": "核對重複收案、給藥次序及分族群的心電圖和血壓時間序列。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "capecitabine",
+        "urea"
+      ],
+      "reason": "任一級與重症都有差異。",
+      "next_step": "核實自評與醫師分級、療程窗口、退出及更正，保留各版本。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "reason": "新增雙盲試驗和開放研究及 NYHA II 男性資料。血清濃度上升仍與其他研究不一致，腎功能與病情分層不足以合併。",
+      "next_step": "查病情分層及腎功能配對的 PK 資料。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "celecoxib",
+        "escitalopram (as oxalate)"
+      ],
+      "reason": "不能用校正值取代未校正差。",
+      "next_step": "核對分析集、缺值處理、統計輸出和原刊勘誤。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "chlorambucil",
+        "cladribine"
+      ],
+      "reason": "不同細胞來源、濃度組合及先後次序不能合併。",
+      "next_step": "核對濃度矩陣、實驗順序、細胞敏感度與協同算法。另查相同輸注時程的臨床對照。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "chloroquine",
+        "inactivated rabies virus"
+      ],
+      "reason": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。",
+      "next_step": "查原表相對接種時點、分母及門檻。不可用組平均反推個人達標率。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "chlorzoxazone",
+        "midazolam"
+      ],
+      "reason": "PMID 31222796 摘要概述與表 4 的觀察期間 AUC 倍數不同。另一篇兩小時代謝物比值不能裁定差異。",
+      "next_step": "查 PMID 31222796 作者澄清、勘誤或統計分析計畫，核對摘要所指積分時窗與概述精度。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "ciclesonide",
+        "levocetirizine"
+      ],
+      "reason": "方法段列組數不一致。",
+      "next_step": "比對 NCT01430260、分派紀錄與分析集。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "dexamethasone"
+      ],
+      "reason": "未解組別分母與排除偏差。",
+      "next_step": "追查原始分派、圖一與勘誤，不重算合併效果。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "ephedrine"
+      ],
+      "reason": "絕對時間與時間差的文字歧義。",
+      "next_step": "核實圖二、原始計時及作者更正，保留組別均值。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "esketamine"
+      ],
+      "reason": "文字缺組別標示。",
+      "next_step": "核對圖三 B、正式試驗數據和組別順序。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "magnesium sulfate"
+      ],
+      "reason": "原文摘要與方法段不符。",
+      "next_step": "追勘誤、表一原圖及研究給藥紀錄。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "remifentanil"
+      ],
+      "reason": "背景麻醉劑單位不同。",
+      "next_step": "查原始方案與勘誤，不換算給藥建議。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "reason": "PMID 9296239 為腎功能不全個案。12362931 測靜脈 digoxin 的腎清除，12848773 另有口服暴露及非腎絲球腎清除結果，途徑與清除定義不能直接合併。",
+      "next_step": "按腎功能分層，核對相同途徑、採樣區間、腎絲球過濾與非腎絲球清除的原始測量。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "reason": "新增 CYP2C19 分層、VASP-PRI 與 LTA 研究，未見顯著組間差異不代表等效。既有相異結果保留，對照與抗血小板方案不一。",
+      "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "co-trimoxazole",
+        "permethrin"
+      ],
+      "reason": "成功事件判準與複治後的分母待核。",
+      "next_step": "查原始判定表、電話追蹤與各組複治人數。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "fenofibrate"
+      ],
+      "reason": "摘要及原文離散值不同，動態監測人數少於完成數。",
+      "next_step": "逐欄核對表四、各組人數、離散值定義及勘誤。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "coenzyme q10",
+        "warfarin"
+      ],
+      "reason": "病例和調劑後平均劑量回答不同問題。",
+      "next_step": "查劑量時序、INR、產品型態、飲食及共同用藥，保留兩種研究設計。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "reason": "藥名與 YM087 再查 2 筆。心衰治療文章與乳癌研究均未提供兩藥併用的 digoxin 採血條件。",
+      "next_step": "核對 Vaprisol 048 的 Cmin、血清採樣定義與製劑途徑。勿把口服研究套至靜脈製劑。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "d-penicillamine"
+      ],
+      "reason": "同人重複量測與表註秩和檢定之配對處理未明。",
+      "next_step": "查原始讀數及分析程式，核實配對方法與缺失分母。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "trientine tetrahydrochloride"
+      ],
+      "reason": "同人重複量測與表註秩和檢定之配對處理未明。",
+      "next_step": "查原始讀數及分析程式，核實配對方法與缺失分母。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "zinc acetate"
+      ],
+      "reason": "每日一次組摘要與表二的基線標準差 9.9 與 9.0，治療後平均與標準差 17.4±7.5 與 17.8±10.3。",
+      "next_step": "查原始各組 PET 讀數、統計輸出與勘誤，分開追溯給藥頻次。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "zinc gluconate"
+      ],
+      "reason": "每日三次組基線標準差在摘要為 9.0，表二為 4.4。",
+      "next_step": "查原始各組 PET 讀數、統計輸出與勘誤，分開追溯給藥頻次。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "reason": "急性刺激與長期加藥的 CTX 方向不同。新增研究分派分母待核。",
+      "next_step": "核對各組分母、抽血距注射時間及劑量，再找同條件的骨吸收結果。另追原始分派與排除時序。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "didanosine",
+        "hydroxyurea"
+      ],
+      "reason": "兩來源結論不同，分組暴露與定義待核。",
+      "next_step": "追查各組人年、病例定義、劑量與基線風險，保留台灣警語和多藥原組別。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "reason": "再查命中 PMID 12362931 的靜脈研究，無法用總腎清除變化排除口服後腸菌還原途徑。病例與健康志願者也缺乏相同基線。",
+      "next_step": "查相同受試者的口服及靜脈對照，並依還原產物排出狀態、腎功能和抗生素暴露分層。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "propafenone"
+      ],
+      "reason": "腎清除率是否下降尚有差異。血中濃度、尿排出量及總清除率無法個別判定腎臟機制。",
+      "next_step": "核對各研究腎功能基線、尿液採集區間及腎外清除，追查相同途徑的穩態對照。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "reason": "再查 9 筆，PMID 12901036 仍無摘要，藥物動力學概述與候選藥物研究不能還原處方轉換設計。",
+      "next_step": "追合法全文，核對處方轉換前後採樣、劑量與檢體。ACIPHEX 健康成人資料分列。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "reason": "再查 7 筆，包含 ranolazine 藥動學概述與心律轉復比較。PubMed 未辨識兩個 CVT 試驗編號詞組，無可核實的同試驗血清終點。",
+      "next_step": "追 CVT 3011 及 3021 原報告的檢體及穩態採樣。不可直接套用血漿 AUC 或峰值。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "fusidic acid"
+      ],
+      "reason": "原文與公開紀錄的時序有差異。",
+      "next_step": "向原刊追原始登錄、計畫與修訂歷程，另查單藥對照。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "lysine acetylsalicylate"
+      ],
+      "reason": "敘述與閾值方向待查。",
+      "next_step": "取得第一階段原表、劑量定義及變化計算基準。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "methacholine"
+      ],
+      "reason": "不同時點及背景反應不一致。",
+      "next_step": "追各組基線與逐時 PD20，分開過敏原激發與單獨刺激。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "dinoprostone",
+        "oxytocin"
+      ],
+      "reason": "製劑、胎膜狀態、對照與觀察窗不同。",
+      "next_step": "取得試驗製劑、輸注單位、移除時點及過度刺激定義，另核對台灣核准版本。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "docetaxel",
+        "ketoconazole"
+      ],
+      "reason": "七人交叉試驗重現仿單報告的降幅，仍有其他劑量遞增研究未見一致方向。",
+      "next_step": "核對仿單引文、癌別、抑制劑濃度、體表面積劑量與個人清除率，保留先前差異。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "doxazosin",
+        "tadalafil"
+      ],
+      "reason": "劑量及達穩態時序不同，不能據平均值排除少數低血壓。",
+      "next_step": "核對相同劑量的站姿最低值、症狀與量測時間。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "doxorubicin",
+        "verapamil"
+      ],
+      "reason": "兩篇研究清除率結果不同。五人研究使用口服 verapamil，另一篇摘要未載其途徑，無法由仿單描述反推原研究給藥。",
+      "next_step": "追查兩篇原始劑量與途徑、AUC 及峰值原表，核對仿單所引兩項研究及統計方法。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "doxycycline",
+        "inactivated rabies virus"
+      ],
+      "reason": "論文稱第二劑後均達標，NCT02564471 第三劑前四組 GMT 為 0.11 至 0.17 IU/mL。",
+      "next_step": "查原表相對接種時點、分母及門檻。不可用組平均反推個人達標率。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "reason": "再查 10 筆。INT 4880 詞組未命中。模型、肺纖維化通報及其他藥物的出血關聯均不能補足同組肌病分母。",
+      "next_step": "查 INT 4880 的分臂暴露及併用兩藥的肌病原始計數。母藥與酸型分開。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "reason": "以 PMID、成分與更正或微劑量限定詞再查無命中。不能由零命中排除勘誤，原始估計量差異未解。",
+      "next_step": "查勘誤、估計量及分析集，未釐清前不補比值。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "ephedrine",
+        "norepinephrine (as bitartrate)"
+      ],
+      "reason": "登錄與論文門檻不一致。",
+      "next_step": "追原始計畫、修訂歷程、實際採用門檻及接受救援人數。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "famotidine",
+        "theophylline"
+      ],
+      "reason": "相異結果無法以 famotidine 日劑量單獨解釋。",
+      "next_step": "核對清除率原表、疾病嚴重度及同劑量對照。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "fluorouracil",
+        "oxaliplatin"
+      ],
+      "reason": "當次暴露與延後清除率不同，不能由短期觀察排除後效。",
+      "next_step": "查相同週次及固定劑量下的清除率與暴露原表。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "folic acid",
+        "phenytoin"
+      ],
+      "reason": "補充前葉酸狀態、治療期間及達穩態程度未對齊。",
+      "next_step": "核對基線葉酸與劑型，追查穩態總量與游離濃度的個人變化。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "rifampin"
+      ],
+      "reason": "三篇的分析物、用藥時序、背景及參照不一致。",
+      "next_step": "追預期暴露來源、清除率單位及原藥與代謝物分組資料，核實時間相依性。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "gabapentin",
+        "trazodone"
+      ],
+      "reason": "摘要和正文 m-ITT 分母不同。",
+      "next_step": "查統計分析計畫及勘誤，核對缺失值處理和每次訪視分母，保留六週與八週之別。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "gemcitabine",
+        "paclitaxel"
+      ],
+      "reason": "劑量、輸注長度與單用週次不同，細胞內及血漿終點不能互換。",
+      "next_step": "比對兩研究的同週次個人清除率及血漿濃度原表，另查細胞內三磷酸物。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "sulpiride"
+      ],
+      "reason": "不同療程、基線與積分反應不能合併。",
+      "next_step": "取各時點血中濃度與原始統計模型，核對納入者是否重疊。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "gonadotropin chorionic",
+        "testolactone"
+      ],
+      "reason": "同為男性 hCG 刺激，睪固酮反應方向未能核對。",
+      "next_step": "追兩篇全文的製劑、採樣、基線調整與直接對照。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "hepatitis b vaccine",
+        "levamisole"
+      ],
+      "reason": "抗體濃度與達標比例不能直接合併。",
+      "next_step": "取各組分母、分析時間及抗體濃度表，區分既往未反應者與初次接種。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "human albumin",
+        "phenylephrine"
+      ],
+      "reason": "保留總量原值，不能從兩種策略分離人白蛋白效果。",
+      "next_step": "查修訂版計畫、晶體液給藥記錄及總劑量原始單位，勿自動換算。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "human insulin",
+        "somatropin"
+      ],
+      "reason": "血糖條件與同批試驗報告待查。",
+      "next_step": "查圖 3D、勘誤與引文 20 的原始方案及血糖時間序列。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "hydralazine",
+        "propranolol"
+      ],
+      "reason": "未釐清劑型和劑量各自影響，心率反應與藥動終點亦不同。",
+      "next_step": "核對一般製劑、各期劑量、受試者編號與個別暴露。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "imatinib mesylate",
+        "simvastatin"
+      ],
+      "reason": "摘要結果與正文討論的倍數不同。",
+      "next_step": "查原分析方法、個人比值及勘誤。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "torsemide"
+      ],
+      "reason": "鈉攝取與給藥條件未對齊，腎素反應無法代替實際排鈉。",
+      "next_step": "查原文鈉平衡、尿液採樣窗口及同劑量對照。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "ketorolac tromethamine",
+        "prednisolone acetate"
+      ],
+      "reason": "同一摘要兩行改善的人數不一致，公開原文回應只有權限通知。",
+      "next_step": "查期刊原表、勘誤與各訪視的有效分析人數。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "theophylline"
+      ],
+      "reason": "第三藥、疾病與急性治療影響不能分開。",
+      "next_step": "查含與不含 clarithromycin 的穩態比較及疾病時序。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "warfarin"
+      ],
+      "reason": "病例缺少感染對照，無法確定原因或發生率。",
+      "next_step": "查維持治療同感染對照及併藥時間軸。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "nifuroxazide"
+      ],
+      "reason": "反應率計數、表註與 P 值待核。",
+      "next_step": "索取列聯表、遺失處理與統計設定，不以重算覆寫作者結果。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "methyl aminolevulinate",
+        "urea"
+      ],
+      "reason": "摘要與正文不一致，且預處理有多種成分。",
+      "next_step": "核對頭皮試驗原表、配對檢定及更正。臉部 10% 製劑分開判讀。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "methylergonovine maleate",
+        "oxytocin"
+      ],
+      "reason": "個案不能釐清 26449959 的出血方向。",
+      "next_step": "核對原表、組別與輸液輸血紀錄，另查個案給藥時序和其他原因。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "methyltestosterone",
+        "venlafaxine"
+      ],
+      "reason": "第 3 組 CGI 顯著性有疑義。",
+      "next_step": "核原表、顯著水準、各臂分析分母與勘誤。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "metronidazole",
+        "phenytoin"
+      ],
+      "reason": "靜脈與口服試驗的清除率結果有別，不能忽略吸收與給藥時序。",
+      "next_step": "核對原表清除率算法、蛋白結合和併用持續時間，另查穩態人體資料。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "mitomycin c",
+        "sodium bicarbonate"
+      ],
+      "reason": "原藥濃度與 pH 為不同終點。",
+      "next_step": "核對表三、表四、個別檢體時間及實際納入人數，暫不計算 pH 組間差。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "mitomycin c",
+        "triamcinolone"
+      ],
+      "reason": "分析單位與分派未明。",
+      "next_step": "核對原始方案、患者分派表及雙眼校正，再評估比較。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "mosapride",
+        "omeprazole"
+      ],
+      "reason": "同篇原文與摘要數字相反。",
+      "next_step": "查圖一、勘誤及逐人資料。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "norfloxacin",
+        "tinidazole"
+      ],
+      "reason": "未取得完整統計方法與原表。",
+      "next_step": "核 PMC5843319 原表、對數轉換、配對檢定、P 值和勘誤。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "nystatin",
+        "warfarin"
+      ],
+      "reason": "回溯病例系列和處方連結研究的 INR 結果不一致。",
+      "next_step": "核對個別用藥與調量時間、選樣、共同用藥、檢驗窗及兩個資料庫重疊。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "otilonium bromide",
+        "samryungbaekchul-san"
+      ],
+      "reason": "試驗配方描述和分母有差異，保留原值。",
+      "next_step": "查訪視層級缺值、原始病例流向與批次處方規格，勿將計畫另算研究。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "sucralfate"
+      ],
+      "reason": "兩項單次 AUC 下降與穩態血中濃度未見顯著差異並存。",
+      "next_step": "核對三份原文的製劑、服藥間隔及採血時點，另查穩態 AUC。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "radioiodine i-131",
+        "thyrotropin alfa"
+      ],
+      "reason": "40182185 年齡描述相反，重複療程及亞組分母不同。30740336 外部量測方向不同，不能消解原文差異。",
+      "next_step": "追年齡更正和分期調整，依病人、轉移情形、測距、活度和時窗比對。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "tolvaptan"
+      ],
+      "reason": "分開看同步給藥的實測值與序貫測試。",
+      "next_step": "查分析標準品、試驗紀錄及勘誤，核對代謝物代號與採樣日。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "reason": "新增健康人調整至穩態後的交叉試驗。起始 INR、族群與觀察時窗仍異，不能直接換算臨床出血風險。",
+      "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "reason": "再查 6 筆。PMID 39585167 摘要的 simvastatin 橫紋肌溶解組合是 fluconazole，26502771 為反方向的肝炎病例。原 DOI 病例沒有發生率分母。",
+      "next_step": "追同組 simvastatin 母藥與酸型暴露、肌病事件和分母。勿引用 atorvastatin 的採樣點倍數。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "sodium chloride",
+        "telmisartan"
+      ],
+      "reason": "表三保留各層降幅，摘要與正文對應的比較待核。",
+      "next_step": "追勘誤、低鹽組內預設比較與週期效應，分開檢查加利尿劑前後。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "sorafenib",
+        "urea"
+      ],
+      "reason": "加用乳膏的結果依條件而異。",
+      "next_step": "取得同時點同分級的風險集與基劑配方，區分事件後處置。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "teicoplanin",
+        "warfarin"
+      ],
+      "reason": "PMID 9407741 個案來函題名提示抗性，無摘要。無法比對 PT-INR 時序或確認方向衝突。",
+      "next_step": "取來函原文、抗凝劑調量與停藥數據，核對感染嚴重度及其他抗生素。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "tolvaptan",
+        "trichlormethiazide"
+      ],
+      "reason": "正文、表格與摘要的標準差和 P 值表達不同。",
+      "next_step": "查勘誤及原始分析表，核對各期降壓藥調整、劑量及測量時點。",
+      "scope": "signal"
+    }
+  ],
+  "signals": [
+    [
+      "abatacept",
+      "tetanus toxoid"
+    ],
+    [
+      "acarbose",
+      "digoxin"
+    ],
+    [
+      "acetaminophen",
+      "chloramphenicol"
+    ],
+    [
+      "acetylcysteine",
+      "isosorbide dinitrate"
+    ],
+    [
+      "acetylcysteine",
+      "nitroglycerin"
+    ],
+    [
+      "acipimox",
+      "growth hormone"
+    ],
+    [
+      "allopurinol",
+      "benzbromarone"
+    ],
+    [
+      "amiloride",
+      "enalapril"
+    ],
+    [
+      "amiloride",
+      "lithium"
+    ],
+    [
+      "amoxicillin",
+      "ranitidine"
+    ],
+    [
+      "aprepitant",
+      "cyclophosphamide"
+    ],
+    [
+      "aspirin",
+      "darbepoetin alfa"
+    ],
+    [
+      "aspirin",
+      "methotrexate"
+    ],
+    [
+      "azithromycin",
+      "hydroxychloroquine sulfate"
+    ],
+    [
+      "betamethasone sodium phosphate",
+      "colchicine"
+    ],
+    [
+      "bromhexine",
+      "erythromycin"
+    ],
+    [
+      "bromocriptine",
+      "gonadotropin chorionic"
+    ],
+    [
+      "bumetanide",
+      "metolazone"
+    ],
+    [
+      "bumetanide",
+      "probenecid"
+    ],
+    [
+      "calcium gluconate",
+      "verapamil"
+    ],
+    [
+      "capecitabine",
+      "urea"
+    ],
+    [
+      "captopril",
+      "digoxin"
+    ],
+    [
+      "celecoxib",
+      "escitalopram (as oxalate)"
+    ],
+    [
+      "chlorambucil",
+      "cladribine"
+    ],
+    [
+      "chloroquine",
+      "inactivated rabies virus"
+    ],
+    [
+      "chlorzoxazone",
+      "midazolam"
+    ],
+    [
+      "ciclesonide",
+      "levocetirizine"
+    ],
+    [
+      "cisatracurium",
+      "dexamethasone"
+    ],
+    [
+      "cisatracurium",
+      "ephedrine"
+    ],
+    [
+      "cisatracurium",
+      "esketamine"
+    ],
+    [
+      "cisatracurium",
+      "magnesium sulfate"
+    ],
+    [
+      "cisatracurium",
+      "remifentanil"
+    ],
+    [
+      "clarithromycin",
+      "digoxin"
+    ],
+    [
+      "clopidogrel",
+      "esomeprazole"
+    ],
+    [
+      "co-trimoxazole",
+      "permethrin"
+    ],
+    [
+      "coenzyme q10",
+      "fenofibrate"
+    ],
+    [
+      "coenzyme q10",
+      "warfarin"
+    ],
+    [
+      "copper-64 chloride",
+      "d-penicillamine"
+    ],
+    [
+      "copper-64 chloride",
+      "trientine tetrahydrochloride"
+    ],
+    [
+      "copper-64 chloride",
+      "zinc acetate"
+    ],
+    [
+      "copper-64 chloride",
+      "zinc gluconate"
+    ],
+    [
+      "denosumab",
+      "teriparatide"
+    ],
+    [
+      "didanosine",
+      "hydroxyurea"
+    ],
+    [
+      "digoxin",
+      "erythromycin"
+    ],
+    [
+      "digoxin",
+      "propafenone"
+    ],
+    [
+      "diltiazem",
+      "fusidic acid"
+    ],
+    [
+      "dinoprostone",
+      "lysine acetylsalicylate"
+    ],
+    [
+      "dinoprostone",
+      "methacholine"
+    ],
+    [
+      "dinoprostone",
+      "oxytocin"
+    ],
+    [
+      "docetaxel",
+      "ketoconazole"
+    ],
+    [
+      "doxazosin",
+      "tadalafil"
+    ],
+    [
+      "doxorubicin",
+      "verapamil"
+    ],
+    [
+      "doxycycline",
+      "inactivated rabies virus"
+    ],
+    [
+      "edoxaban",
+      "itraconazole"
+    ],
+    [
+      "ephedrine",
+      "norepinephrine (as bitartrate)"
+    ],
+    [
+      "famotidine",
+      "theophylline"
+    ],
+    [
+      "fluorouracil",
+      "oxaliplatin"
+    ],
+    [
+      "folic acid",
+      "phenytoin"
+    ],
+    [
+      "fusidic acid",
+      "rifampin"
+    ],
+    [
+      "gabapentin",
+      "trazodone"
+    ],
+    [
+      "gemcitabine",
+      "paclitaxel"
+    ],
+    [
+      "gonadotropin chorionic",
+      "sulpiride"
+    ],
+    [
+      "gonadotropin chorionic",
+      "testolactone"
+    ],
+    [
+      "hepatitis b vaccine",
+      "levamisole"
+    ],
+    [
+      "human albumin",
+      "phenylephrine"
+    ],
+    [
+      "human insulin",
+      "somatropin"
+    ],
+    [
+      "hydralazine",
+      "propranolol"
+    ],
+    [
+      "imatinib mesylate",
+      "simvastatin"
+    ],
+    [
+      "indomethacin",
+      "torsemide"
+    ],
+    [
+      "ketorolac tromethamine",
+      "prednisolone acetate"
+    ],
+    [
+      "levofloxacin",
+      "theophylline"
+    ],
+    [
+      "levofloxacin",
+      "warfarin"
+    ],
+    [
+      "mesalazine",
+      "nifuroxazide"
+    ],
+    [
+      "methyl aminolevulinate",
+      "urea"
+    ],
+    [
+      "methylergonovine maleate",
+      "oxytocin"
+    ],
+    [
+      "methyltestosterone",
+      "venlafaxine"
+    ],
+    [
+      "metronidazole",
+      "phenytoin"
+    ],
+    [
+      "mitomycin c",
+      "sodium bicarbonate"
+    ],
+    [
+      "mitomycin c",
+      "triamcinolone"
+    ],
+    [
+      "mosapride",
+      "omeprazole"
+    ],
+    [
+      "norfloxacin",
+      "tinidazole"
+    ],
+    [
+      "nystatin",
+      "warfarin"
+    ],
+    [
+      "otilonium bromide",
+      "samryungbaekchul-san"
+    ],
+    [
+      "phenytoin",
+      "sucralfate"
+    ],
+    [
+      "radioiodine i-131",
+      "thyrotropin alfa"
+    ],
+    [
+      "rosuvastatin",
+      "tolvaptan"
+    ],
+    [
+      "rosuvastatin",
+      "warfarin"
+    ],
+    [
+      "sodium chloride",
+      "telmisartan"
+    ],
+    [
+      "sorafenib",
+      "urea"
+    ],
+    [
+      "tolvaptan",
+      "trichlormethiazide"
+    ]
+  ]
+}

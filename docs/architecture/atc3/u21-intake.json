@@ -1,0 +1,98 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u21-neighbors-1": "981db4572cf131982dc8647cd8c10b10d856599575062ece792954bb5b990033",
+    "u21-neighbors-2": "6fba03900d67c91b2f5de6fbd7af593184c96a65668a58af4eb58a440f11102e",
+    "u21-neighbors-3": "021f0eea2a33124fd3a0fea9d763812c643d45c526b9a61775d60125f846fce7",
+    "u21-neighbors-4": "6d1c05ec82b3154f02002085f7db60a9dff94e59f2556e3da4e7c3128fe30854",
+    "u21-neighbors-5": "7888b525fb7699dde60f58bed2510715ed9ff2393c3a456c0c1b7b0cc037f6fe",
+    "u21-neighbors-6": "1fd218b3fab63728665e2cd210141a11478454eb8dad94ada0206db2475e9c5d",
+    "u21-neighbors-7": "3f6fb3b18d451beb4c031f829f506fbd91e11316aa2026a9bd0274094eb7eec4"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u19b",
+    "snapshot": "859d958a4fa57665b6a2f745c0927bde07d20ec251309122874a77b3922b36ec",
+    "matches": {
+      "20197013": {
+        "abstract_sha256": "e19fe4a5cfc8265560e21db205e30b08774c9f6077cb01c36a3bf10966db0008",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "saquinavir"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "different_regimen",
+                "endpoint": "digoxin Cmax and AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              },
+              {
+                "design": "human_pk",
+                "relation": "different_regimen",
+                "endpoint": "digoxin Cmax and AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u21-neighbors-3": {
+            "abstract_sha256": "e19fe4a5cfc8265560e21db205e30b08774c9f6077cb01c36a3bf10966db0008",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7266632": {
+        "abstract_sha256": "d8d59355fc024799e7086441e4953fb4f9f9030432ea0e08295116e76d8348cb",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "erythromycin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "different_regimen",
+                "endpoint": "digoxin reduction products and serum concentration",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "digoxin",
+              "tetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "different_regimen",
+                "endpoint": "digoxin reduction products and serum concentration",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u21-neighbors-7": {
+            "abstract_sha256": "d8d59355fc024799e7086441e4953fb4f9f9030432ea0e08295116e76d8348cb",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

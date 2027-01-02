@@ -5284,3 +5284,28 @@ d=docs/architecture/atc3
 .venv/bin/python scripts/atc3_term_review.py --intake "$d/u18-term-delta.json" "$d/u18-preflight.json" "$d/u18-access.json" .cache/atc3
 .venv/bin/python scripts/atc3_term_review.py "$d/u18-term-delta.json" "$d/u18-preflight.json" "$d/u20-review.json" .cache/atc3
 ```
+
+## u21b
+
+[11 個差一位的席次](architecture/atc3/u21-limits.json)各選一篇出發，保留 11230611 判準不明的暫停狀態。用 PubMed Search MCP 0.12.0 的 `find_citing_articles` 與 `find_related_articles` 各取最多 50 筆。兩種關係分開記錄，相關排序沒有引用方向。[22 頁索引](architecture/atc3/u21-neighbors.json)含 695 筆，686 個 PMID，扣除 133 個既有收件，剩 553 個交給 7 次批次查詢。原 10801241 有不同版本，沒有覆蓋或解除。比起按命中逐筆查，減少的是收件請求，未量測 token 或工時。
+
+[收件](architecture/atc3/u21-receipts.json)按每頁至多 80 個 PMID 查詢。逐頁比對查詢、命中數及回傳 ID 集合。[入列](architecture/atc3/u21-intake.json)另發現兩篇在圖譜有紀錄，搜尋庫新命中不表示首次收錄。[初篩](architecture/atc3/u21-preflight.json)的 73 篇先核對照及終點、99 篇先核物種、48 篇缺摘要、333 篇其他。這是待讀分流。每個起點的片段匹配只用來選讀，可能漏掉異名或全文記載。六次全文查詢為三份提示與三份無內容，以下依原研究摘要記錄。
+
+| 原研究 | 查詢與證據範圍 |
+|---|---|
+| [31702486](https://pubmed.ncbi.nlm.nih.gov/31702486/) | 查 cilostazol 與 metoclopramide。12 人交叉，後者達峰延後、峰值增加 6%、AUC 增加 27%。摘要稱隨機但方法敘述呈固定順序，半衰期 0.79% 待核。 |
+| [9505990](https://pubmed.ncbi.nlm.nih.gov/9505990/) | 查 butorphanol 與 metoclopramide。24 名健康女性，鼻噴與口服。同用時後者達峰延後，前者各列藥動參數未見顯著差異。 |
+| [15889300](https://pubmed.ncbi.nlm.nih.gov/15889300/) | 查 ritonavir 與 cetirizine。17 人收案、16 人完成。後者 AUC 增加 42%，比值 90% CI 為 128–158%。峰值使用不同界限。不可推至 levocetirizine。 |
+| [37801707](https://pubmed.ncbi.nlm.nih.gov/37801707/) | 查 rituximab 與 chlorambucil。[原試驗](https://pubmed.ncbi.nlm.nih.gov/28355112/)的次級分析，401 人，24 個月內完全反應 264 人，其中 222 人第 24 個月仍完全反應。反應與總存活分列。 |
+| [38040488](https://pubmed.ncbi.nlm.nih.gov/38040488/) | [新舊差異](architecture/atc3/reading-changes-u21b.json)的兩個新增方向指同一篇。14 人從 nusinersen 轉至 risdiplam，78.6% 認同換藥決定。不能視為合用或比較療效。 |
+
+[圖譜增量](../src/pharmacy_mcp/data/ddi_batches/20270102-u21b.json)由 1,447 增到 1,450 對，[出版核對](architecture/atc3/u21b-status.json)為 1,383/1,383，15481 警示保留。[彙整](architecture/atc3/sweep-114-u21b.json)為 41,563 個 PMID、228 項版本差異。[三夥伴](architecture/atc3/progress-114-u21b.json)仍為 319/459，距 414 席差 95。產品欄位相符且達三位仍為 204 席。補充清單 10/10。新研究未增加仿單對照。
+
+在開發環境以當時的本機收件重播。查詢新批次時用新標籤，保存兩類工具各自的回應到 `.cache/atc3/review/<標籤>-<citing 或 related>-<PMID>.txt`。先產出 plan，取回標準 SDK 收件後再帶 `--receipts` 比對。空頁、回應格式變更、排名缺號和 PMID 不一致均停止。原文與原始收件不隨套件發行。
+
+```sh
+export PYTHONPATH=src
+d=docs/architecture/atc3
+.venv/bin/python scripts/atc3_neighbors.py "$d/sweep-114-u19b.json" "$d/progress-114-u19b.json" .cache/atc3 u21 11230611 20668444 34347881 8932545 10584978 3333017 17691589 12589354 12723462 28355112 950089 --receipts "$d/u21-receipts.json"
+.venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u21b
+```

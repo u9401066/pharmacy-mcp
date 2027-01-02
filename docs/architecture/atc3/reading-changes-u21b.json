@@ -1,0 +1,33 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "1f5e4fc2e941ef7d5f85ccef0e649dcee2ec4c40f43867b222a71961c8ffe04a",
+  "from": "20270102-u19b",
+  "through": "20270102-u21b",
+  "patch_sha256": "8c5f3d72ae86ce22c2aebbccd1bfbb147cdb03946cad23aad120b3e65d295e03",
+  "sources_added": [
+    "u21-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1659
+  },
+  "changes": [
+    {
+      "pmid": "38040488",
+      "name": "NUSINERSEN",
+      "partner": "risdiplam",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38040488",
+      "name": "RISDIPLAM",
+      "partner": "nusinersen",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}
