@@ -596,7 +596,16 @@ class Finding(StrictRecord):
         return self
 
 
+class PublisherPDF(StrictRecord):
+    """Pinned public publisher copy for the two-arm pediatric report."""
+
+    sha256: Literal["72d526ae1cac56fd706ee38b80ea87d7bf719ac186c4dc3dcd828422f8266365"]
+    url: Literal["https://pjps.pk/uploads/2025/07/1752905276.pdf"]
+    observed: date
+
+
 class Paper(StrictRecord):
+    publisher_pdf: PublisherPDF | None = None
     pmid: PMID
     title: Text
     year: str
@@ -763,10 +772,13 @@ class StudyCondition(StrictRecord):
         ]
         source = reports["research"].get(self.pmid, {})
         digest = "abstract_sha256" if self.locator == "abstract" else "xml_sha256"
+        expected = source.get(digest)
+        if self.locator != "abstract" and source.get("publisher_pdf"):
+            expected = source["publisher_pdf"]["sha256"]
         if (
             len(matches) != 1
             or "study_condition" in matches[0]
-            or self.source_sha256 != source.get(digest)
+            or self.source_sha256 != expected
         ):
             raise ValueError(
                 "Study condition needs one unannotated observation and matching source"
@@ -1280,7 +1292,42 @@ class EvidenceBatch(StrictRecord):
                     or paper.doi != "10.1016/j.drugalcdep.2011.07.006"
                 ):
                     raise ValueError("Wrong psychomotor study or pair")
-                if f.oral_auc_strata or paper.html_sha256:
+                if paper.publisher_pdf or f.pmid == "40761046":
+                    if (
+                        not paper.publisher_pdf
+                        or paper.publisher_pdf.observed != date(2027, 1, 2)
+                        or f.pmid != "40761046"
+                        or paper.doi != "10.36721/PJPS.2025.38.4.REG.13415.1"
+                        or paper.xml_sha256
+                        or paper.html_sha256
+                        or decision.pair != ("acetylcysteine", "diphylline")
+                        or f.comparison_basis != "observational_add_on"
+                        or f.locator != "Methods pp. 1117–1118, Tables 2–3 p. 1120"
+                        or f.measurements
+                        != {
+                            "control_n": 45,
+                            "add_on_n": 45,
+                            "days": 7,
+                            "control_cured_n": 18,
+                            "add_on_cured_n": 28,
+                            "cured_p": 0.035,
+                            "control_effective_pct": 86.67,
+                            "add_on_effective_pct": 93.33,
+                            "effective_p": 0.292,
+                            "control_adverse_pct": 11.11,
+                            "add_on_adverse_pct": 15.56,
+                            "adverse_p": 0.535,
+                        }
+                        or not any(
+                            c.pmid == f.pmid
+                            and c.source_sha256 == paper.publisher_pdf.sha256
+                            for c in self.conditions
+                        )
+                    ):
+                        raise ValueError(
+                            "Preserve publisher PDF, add-on groups and Tables 2–3"
+                        )
+                elif f.oral_auc_strata or paper.html_sha256:
                     if not (
                         paper.html_sha256
                         and paper.pmcid
@@ -1310,11 +1357,11 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
     for review in batch.add_on_reviews:
         review.apply(reports, batch.batch_id)
     for pmid, paper in batch.papers.items():
-        record = paper.model_dump(exclude_none=True)
+        record = paper.model_dump(mode="json", exclude_none=True)
         record.update(
             url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
             checked="fulltext_section"
-            if paper.xml_sha256 or paper.html_sha256
+            if paper.xml_sha256 or paper.html_sha256 or paper.publisher_pdf
             else "abstract",
         )
         other = reports["research"].get(pmid)
@@ -1333,7 +1380,14 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             record["url"] = f"https://pmc.ncbi.nlm.nih.gov/articles/{paper.pmcid}/"
             if other and other.get("html_sha256") not in (None, paper.html_sha256):
                 raise ValueError("Changed article HTML requires review")
-        if not other or paper.xml_sha256 or paper.html_sha256:
+        if paper.publisher_pdf:
+            record["url"] = paper.publisher_pdf.url
+            if other and other.get("publisher_pdf") not in (
+                None,
+                record["publisher_pdf"],
+            ):
+                raise ValueError("Changed publisher PDF requires review")
+        if not other or paper.xml_sha256 or paper.html_sha256 or paper.publisher_pdf:
             reports["research"][pmid] = record
     for d in batch.decisions:
         pair = tuple(sorted(d.pair))

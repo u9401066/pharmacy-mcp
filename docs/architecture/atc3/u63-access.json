@@ -1,0 +1,95 @@
+{
+  "observed": "2027-01-02",
+  "records": [
+    {
+      "pmid": "4564565",
+      "request": "https://doi.org/10.3109/02770907209105656",
+      "resolved": "https://www.tandfonline.com/doi/full/10.3109/02770907209105656",
+      "http": 403,
+      "result": "blocked",
+      "size": 5925,
+      "sha256": "45eb1256135638333dbdf39dd3d0fd164a53a7a88d8de4a463bd7ba341c60fc1"
+    },
+    {
+      "pmid": "4564565",
+      "request": "https://api.crossref.org/works/10.3109/02770907209105656",
+      "resolved": "https://api.crossref.org/works/10.3109/02770907209105656",
+      "http": 200,
+      "result": "metadata",
+      "size": 3738,
+      "sha256": "f5b4f5de18ef83d5c00540bd49a211cd42cbbf3f586e8c688e4299f22e4a4194"
+    },
+    {
+      "pmid": "40761046",
+      "request": "https://doi.org/10.36721/PJPS.2025.38.4.REG.13415.1",
+      "resolved": "https://pjps.pk/single-article?id=7449",
+      "http": 200,
+      "result": "metadata",
+      "size": 353211,
+      "sha256": "8868c8b92d6ccffe77a00b05dadc61d3746bc4b2dc74b3af830f0d3868144735"
+    },
+    {
+      "pmid": "40761046",
+      "request": "https://api.crossref.org/works/10.36721/PJPS.2025.38.4.REG.13415.1",
+      "resolved": "https://api.crossref.org/works/10.36721/PJPS.2025.38.4.REG.13415.1",
+      "http": 200,
+      "result": "metadata",
+      "size": 9200,
+      "sha256": "587e0112b4693e3060e0f690dcf2d987576ba9c72849af9679f6084fa3ee78de"
+    },
+    {
+      "pmid": "4246984",
+      "request": "https://doi.org/10.1111/j.1600-0404.1970.tb05621.x",
+      "resolved": "https://onlinelibrary.wiley.com/doi/10.1111/j.1600-0404.1970.tb05621.x",
+      "http": 403,
+      "result": "blocked",
+      "size": 5945,
+      "sha256": "aef749953660f3e39f41bae623394fc823f4d269ee461765c7038c321206c58c"
+    },
+    {
+      "pmid": "4564565",
+      "request": "https://api.openaire.eu/search/publications?doi=10.3109%2F02770907209105656&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.3109%2F02770907209105656&format=json",
+      "http": 200,
+      "result": "metadata",
+      "size": 21162,
+      "sha256": "6b3e0cf90ee3f99b0f87c529e7cc6ec07147c8cc9ddfb89ed9cf2d932a8658fb"
+    },
+    {
+      "pmid": "40761046",
+      "request": "https://pjps.pk/uploads/2025/07/1752905276.pdf",
+      "resolved": "https://pjps.pk/uploads/2025/07/1752905276.pdf",
+      "http": 200,
+      "result": "methods_tables_2_3",
+      "size": 834311,
+      "sha256": "72d526ae1cac56fd706ee38b80ea87d7bf719ac186c4dc3dcd828422f8266365"
+    },
+    {
+      "pmid": "1486070",
+      "request": "https://bjo.bmj.com/content/bjophthalmol/76/12/711.full.pdf",
+      "resolved": "https://bjo.bmj.com/content/76/12/711",
+      "http": 200,
+      "result": "abstract_page",
+      "size": 119316,
+      "sha256": "7409c86e58bb014a0d81b498911a6b814565c310c8bea91e89d198fc721e2a3a"
+    },
+    {
+      "pmid": "1486070",
+      "pmcid": "PMC504388",
+      "engine": "PubMed Search MCP 0.12.0",
+      "result": "xml_without_body",
+      "pdf_failed": [
+        "EUROPE_PMC",
+        "PMC"
+      ],
+      "size": 5605,
+      "sha256": "a7b7c65bed348b04847bc2ab9e1d94f5ff4790e36e066dc4174d20022b946b0c"
+    }
+  ],
+  "next_steps": {
+    "1486070": "核對原刊分組及分母差額，藥品鹽型仍待查。",
+    "4564565": "查合法典藏全文，書目無法確定給藥組別。",
+    "4246984": "查合法館藏或作者手稿，無摘要時不以標題建邊。",
+    "40761046": "確認 H20046691 成分與當時中國產品資料。"
+  }
+}

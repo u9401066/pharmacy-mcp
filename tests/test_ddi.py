@@ -930,12 +930,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u56b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u63b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1488 and result["counts"] == {
+    assert result["pairs"] == 1490 and result["counts"] == {
         "endpoint": 11,
-        "signal": 110,
+        "signal": 111,
     }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
@@ -943,7 +943,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 112,
+        "search_history": 113,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4628,7 +4628,7 @@ def test_s92_abstract_precision_and_phenylpropanolamine_arms():
 async def test_s94_comparator_and_specimen_differences_are_bidirectional():
     harness = PharmacyHarness()
     for left, right, pmids in [
-        ("hydralazine", "propranolol", {"7379440", "6743474", "6849740"}),
+        ("hydralazine", "propranolol", {"7379440", "6743474", "6849740", "359890"}),
         ("bromhexine", "erythromycin", {"4066084", "6981522", "7049878"}),
     ]:
         for drug, partner in ((left, right), (right, left)):
@@ -8064,3 +8064,67 @@ async def test_u56_separate_endocrine_endpoints_and_treatment_backgrounds():
         ("prazosin hydrochloride", "desipramine"),
     ]:
         assert not lookup(name, partner=partner)["claims"]
+
+
+@pytest.mark.asyncio
+async def test_historical_search_terms_preserve_control_and_source():
+    h = PharmacyHarness()
+    for a, b, pid, warning in [
+        ("acetylcysteine", "diphylline", "40761046", "隨機選取"),
+        ("betamethasone", "acyclovir", "1486070", "癒合分母"),
+        ("hydralazine", "propranolol", "359890", "血流動力終點"),
+    ]:
+        for q, p in [(a, b), (b, a)]:
+            reply = await h.query(q, intent="interaction", context={"partner": p})
+            assert reply.status == "partial" and any(
+                warning in w for w in reply.warnings
+            )
+            data = reply.data["provider_results"]["ddi-evidence"]
+            (claim,) = data["claims"]
+            study = next(s for s in claim["studies"] if s["pmid"] == pid)
+            cond = study["study_condition"]
+            assert not cond["clinical_transfer"]
+            m = study["measurements"]
+            if pid == "359890":
+                assert study["relation"] == "different_endpoint" and m["total_n"] == 44
+                continue
+            assert claim["joint_response"] and "affected" not in claim
+            if pid == "1486070":
+                assert m["randomized_n"] == 30 and m["control_n"] + m["add_on_n"] == 28
+                continue
+            paper = data["research"][pid]
+            pdf = paper["publisher_pdf"]
+            assert pdf["sha256"] == cond["source_sha256"] != paper["abstract_sha256"]
+            assert any(
+                s.version == pdf["sha256"] and str(s.uri) == pdf["url"]
+                for s in reply.sources
+            )
+            assert m["cured_p"] == 0.035 and m["effective_p"] == 0.292
+            assert study["comparison_basis"] == "observational_add_on"
+    for q, p in [
+        ("dyphylline", "acetylcysteine"),
+        ("betamethasone sodium phosphate", "acyclovir"),
+    ]:
+        assert not lookup(q, partner=p)["claims"]
+
+
+def test_publisher_table_cannot_be_reassigned_or_promoted():
+    raw = read_batch("ddi_batches/20270102-u63b.json")
+    for change in ("source", "digest", "comparison", "value", "pair"):
+        batch = json.loads(raw)
+        paper = batch["papers"]["40761046"]
+        decision = batch["decisions"][0]
+        finding = decision["findings"][0]
+        if change == "source":
+            paper["publisher_pdf"]["url"] = "https://example.org/study.pdf"
+        elif change == "digest":
+            batch["conditions"][0]["source_sha256"] = paper["abstract_sha256"]
+        elif change == "value":
+            finding["measurements"]["effective_p"] = 0.035
+        elif change == "pair":
+            decision["pair"][1] = "dyphylline"
+        else:
+            del finding["comparison_basis"]
+            finding["design"] = "randomized_add_on"
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(batch)

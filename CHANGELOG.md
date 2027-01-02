@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Bind the pediatric add-on comparison to the publisher tables](docs/atc3.md#u63b) in evidence 2027.1.2.29. Preserve keratitis analysis denominators and separate hemodynamic findings from pharmacokinetic discrepancies.
+
 - [Screen 87 ingredient names for additional PubMed searches](docs/atc3.md#u61). Constrain retries to failed OR terms and preserve four missing responses. Capture 353 new MEDLINE records for review.
 
 - [Check OpenAIRE records against ten frozen trial sources](docs/atc3.md#u60). Record the 19 publisher and repository attempts separately, keeping one title discrepancy for manual review.

@@ -6011,3 +6011,15 @@ d=docs/architecture/atc3
 uv run python scripts/atc3_pubchem_terms.py "$d/u61-selection.json" "$d/triage-114-u56b.json" "$d/sweep-114-u56b.json" .cache/atc3/u61 --observed 2027-01-02
 uv run python scripts/atc3_synonym_queries.py audit "$d/u61-terms.json" "$d/u61-intake.json" "$d/u61-receipts.json"
 ```
+
+## u63b
+
+2027 年 1 月 2 日回查三篇原始研究。用 `{"intent":"interaction","query":"acetylcysteine","context":{"partner":"diphylline"}}` 或對調兩藥。回傳共同反應，不能指定哪一種藥改變另一種藥的血中濃度。
+
+* [40761046](https://pubmed.ncbi.nlm.nih.gov/40761046/) 摘要未寫清對照用藥。[出版社全文](https://pjps.pk/uploads/2025/07/1752905276.pdf) 第 1117–1118 頁說明兩組各 45 名支氣管肺炎兒童，均用靜脈 diphylline，研究組加用霧化 acetylcysteine。隨機選取無法確認隨機分派。第 1120 頁表 2 對照與加用組治癒分別 18 與 28 人（p＝0.035），總有效率 86.67% 與 93.33%（p＝0.292）。表 3 不良反應率 11.11% 與 15.56%（p＝0.535），不能推定安全。查核中國產品 H20046691 前不計入台灣 dyphylline。
+* [1486070](https://doi.org/10.1136/bjo.76.12.711) 使用 acyclovir 眼膏並加用 betamethasone 或安慰劑。摘要稱隨機分派 30 人，癒合結果 14/15 與 8/13。出版社回傳網頁，PMC 僅取到無正文 XML。兩人去向、當時 Betnesol 鹽型仍待核。
+* [359890](https://pubmed.ncbi.nlm.nih.gov/359890/) 報告 44 名高血壓患者，區分加用與預先使用 Obsidan。藥名依索引及 [6732937](https://pubmed.ncbi.nlm.nih.gov/6732937/) 的 Apressine 與 Obsidan 對照。後者只供核名。血流動力資料不能解決 hydralazine 與 propranolol 的劑型和暴露差異。
+
+[取得紀錄](architecture/atc3/u63-access.json)含 HTTP 拒絕與下一步。PDF 僅供本機查核。重建時把同一版本放在收件目錄上一層的 `review/40761046.pdf`，將[批次](../src/pharmacy_mcp/data/ddi_batches/20270102-u63b.json)中的 `papers["40761046"].publisher_pdf` 帶入該篇 finding，再用 `ddi_update.py pack`。檔案、表格值、對照或來源版本不符就停止。[分母與差異](architecture/audits/ddi-20270102-actions-u63b.json)保留 111 組訊號、11 組終點。新增兩對與三篇研究，現有 1,490 對、1,436 篇。出版狀態仍需追查 15481。
+
+[閱讀差異](architecture/atc3/reading-changes-u63b.json)整合 u61、u62 共 27 組有效收件，累計 4,111 組、76,801 筆、46,734 個 PMID，229 筆版本差異沒有新增。新增 14 個閱讀方向可能包含舊文。[固定分母](architecture/atc3/progress-114-u63b.json)至少一位夥伴維持 344/459，至少三位由凍結時 10/459 增至 320/459，本批持平。產品欄位也吻合的有 204 席。尚差一、二、三位的各有 13、11、115 席。

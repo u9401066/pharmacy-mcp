@@ -1164,7 +1164,14 @@ def pack(
                 verify_statin(cache.parent / "PMC10213937.json", statin)
             if context := f.get("psychomotor_context"):
                 verify_psychomotor(cache.parent / "PMC3240720.json", context)
-            if proof := f.get("silodosin_safety"):
+            if source_pdf := f.pop("publisher_pdf", None):
+                if not re.fullmatch(r"[0-9]+", pmid):
+                    raise ValueError("Invalid publisher PDF identifier")
+                pdf = (cache.parent / "review" / f"{pmid}.pdf").read_bytes()
+                if not pdf.startswith(b"%PDF") or sha(pdf) != source_pdf["sha256"]:
+                    raise ValueError("Changed publisher PDF")
+                papers[pmid]["publisher_pdf"] = source_pdf
+            elif proof := f.get("silodosin_safety"):
                 pdf = (cache.parent / "review" / "s46-38041752.pdf").read_bytes()
                 if not pdf.startswith(b"%PDF") or sha(pdf) != proof["sha256"]:
                     raise ValueError("Changed publisher PDF")

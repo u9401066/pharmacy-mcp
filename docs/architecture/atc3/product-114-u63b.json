@@ -1,0 +1,106 @@
+{
+  "patch_sha256": "5f9168c0ab8e1fa6bc2e3623ec626be4d1522c1825dff4541db8db38f9130877",
+  "snapshot": "7f586d6b2f3fbf8c8168e35b71d488dcbbe7fd946bf384282d8e0c367b5c8f5a",
+  "records": {
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "code": "AB091021G0",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009102號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009102號",
+          "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+          "observed": "2026-12-31T15:58:31.615397+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009102%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "epinephrine",
+              "reserpine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "da871c217bdb52f3156eb93a916451640087907bc754d6134d7c25bc9d772a05",
+            "3": "2c0c688cf5501a698a3defe2049f0f2eeddba43bd59ab5329761fb285f3970c5",
+            "7": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+            "11": "6460dbb0357e210130795c8e8408e7a786593c4208ad9fbf490e6aab2b2b155a"
+          },
+          "hits": [
+            "epinephrine",
+            "reserpine"
+          ]
+        }
+      ]
+    },
+    "D06B-3": {
+      "name": "ACYCLOVIR",
+      "code": "AC35391321",
+      "ingredient": "ACYCLOVIR 50 MG/GM",
+      "form": "乳膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第035391號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035391號",
+          "sha256": "2eed23cca25ec8d87bdc052a1e4cf5c1c7fa5592b5fce2f74d486fc6a8cf3efb",
+          "observed": "2026-12-31T16:34:27.695512+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC035391%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "4ec82da29ef2e8821eeb81ada111dfa6cabfd7f4565865689c7f8330aec5bd28",
+            "3": "5ad553a124c5469294cda07cbfdb76f54fa7594168144afa317d75fc335e33e7",
+            "7": "362a202e0948ec97149327e85dcda0518164a6b84d2e3ee1e6be868f7874012f",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J05A-3": {
+      "name": "ACYCLOVIR",
+      "code": "AC39315100",
+      "ingredient": "ACYCLOVIR 400 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第039315號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039315號",
+          "sha256": "9545b58e23e1880c2a88ea2edf87b9e14c881700ef961bca43e0738c524864d1",
+          "observed": "2026-12-31T16:34:39.003304+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC039315%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "59d71f6fc05c6784be6ed2462d082e41184af081059a8e8ef3a2f16507d44f19",
+            "3": "9c60e12d087eb1faea3b1a7ded999deb046a5195fba0e82b8a1fcf17da5d4219",
+            "7": "b7ccbf637e65721c2b502ce1464187ff8a6386005e3f93c000413490ae6f2246",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "probenecid"
+          ]
+        }
+      ]
+    }
+  }
+}

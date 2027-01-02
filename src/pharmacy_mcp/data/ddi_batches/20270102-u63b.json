@@ -1,0 +1,286 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u63b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u62-35": {
+      "query": "(diphylline[tiab] OR corphyllin[tiab] OR glyphylline[tiab] OR glyphyllin[tiab] OR astrophyllin[tiab] OR neutraphylline[tiab] OR protheophylline[tiab] OR synthophylline[tiab] OR glyfyllin[tiab] OR hyphylline[tiab] OR lufyllin[tiab] OR diprophyllinum[tiab] OR diprofillin[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "40761046",
+        "7068356",
+        "6410232",
+        "399811",
+        "6529428",
+        "580676",
+        "379240",
+        "2991758",
+        "93368",
+        "6356236",
+        "5798630",
+        "5926604",
+        "14010383",
+        "844182",
+        "4564565",
+        "14438520"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "u62-18": {
+      "query": "(vistamethasone[tiab] OR bentelan[tiab] OR betnesol[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "39928018",
+        "30036352",
+        "17484019",
+        "18485255",
+        "36788666",
+        "1390529",
+        "9472211",
+        "8509691",
+        "8449700",
+        "16955767",
+        "1486070",
+        "3097814",
+        "1431525",
+        "8119423",
+        "3881125",
+        "6008805",
+        "5878688",
+        "5842186",
+        "15638973",
+        "18560873",
+        "8321455",
+        "10051992",
+        "3547254",
+        "1088500",
+        "5439292",
+        "6007393",
+        "5894586",
+        "6894188"
+      ],
+      "total": 28,
+      "warnings": []
+    },
+    "u62-45r": {
+      "query": "(apressin[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "24510367",
+        "3981857",
+        "16616262",
+        "7230593",
+        "2255693",
+        "4618804",
+        "3090731",
+        "3212565",
+        "2274829",
+        "2609629",
+        "2617339",
+        "3764766",
+        "6732937",
+        "1611269",
+        "359890",
+        "3810279",
+        "725752"
+      ],
+      "total": 17,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "40761046": {
+      "publisher_pdf": {
+        "sha256": "72d526ae1cac56fd706ee38b80ea87d7bf719ac186c4dc3dcd828422f8266365",
+        "url": "https://pjps.pk/uploads/2025/07/1752905276.pdf",
+        "observed": "2027-01-02"
+      },
+      "pmid": "40761046",
+      "title": "To observe the effect of acetylcysteine combined with diphylline on pulmonary function and inflammatory response in children with bronchopneumonia.",
+      "year": "2025",
+      "doi": "10.36721/PJPS.2025.38.4.REG.13415.1",
+      "abstract_sha256": "394f5c0a2c6556f9acc5a67dbfc4c52c83c93241a572dcad763a0757c64f7840"
+    },
+    "1486070": {
+      "pmid": "1486070",
+      "title": "Acyclovir ointment plus topical betamethasone or placebo in first episode disciform keratitis.",
+      "year": "1992",
+      "doi": "10.1136/bjo.76.12.711",
+      "abstract_sha256": "d3b561bf28366a8404859e16a5103e2b712a949f8cc282c2d3904ca6b111a96c",
+      "pmcid": "PMC504388"
+    },
+    "359890": {
+      "pmid": "359890",
+      "title": "[Effect of apressin and its combination with obzidan on central hemodynamic indices in the treatment of hypertension].",
+      "year": "1978",
+      "doi": null,
+      "abstract_sha256": "7f626087876f86a035b3cb327c0226d1917ecab7baa75522bd70e47dc22c9b75"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "acetylcysteine",
+        "diphylline"
+      ],
+      "searches": [
+        "u62-35"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "observational_add_on",
+          "pmid": "40761046",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "七天療程的臨床分類與不良反應",
+          "direction": "reported",
+          "observation": "表 2 對照與加用組治癒 18/45 與 28/45（p＝0.035），總有效率 86.67% 與 93.33%（p＝0.292）。表 3 不良反應率 11.11% 與 15.56%（p＝0.535）。",
+          "pathways": [],
+          "measurements": {
+            "control_n": 45.0,
+            "add_on_n": 45.0,
+            "days": 7.0,
+            "control_cured_n": 18.0,
+            "add_on_cured_n": 28.0,
+            "cured_p": 0.035,
+            "control_effective_pct": 86.67,
+            "add_on_effective_pct": 93.33,
+            "effective_p": 0.292,
+            "control_adverse_pct": 11.11,
+            "add_on_adverse_pct": 15.56,
+            "adverse_p": 0.535
+          },
+          "locator": "Methods pp. 1117–1118, Tables 2–3 p. 1120"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "兩人未列入癒合分母，原因未明，不視為未癒或失訪。",
+        "next_step": "核對原刊第 711–713 頁分組、排除及追蹤人數。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "1486070": "摘要報告分派 30 人，癒合只列 15 與 13 人。"
+        },
+        "variables": [
+          "隨機分派人數",
+          "癒合分析分母"
+        ],
+        "uncertainty": "兩人未列入癒合分母，原因未明，不視為未癒或失訪。"
+      },
+      "pair": [
+        "betamethasone",
+        "acyclovir"
+      ],
+      "searches": [
+        "u62-18"
+      ],
+      "findings": [
+        {
+          "pmid": "1486070",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "初次盤狀角膜炎的癒合時間及比例",
+          "direction": "reported",
+          "observation": "加用組 14/15 癒合，平均 21.8 天。安慰劑組 8/13 癒合，平均 34.5 天（平均時間比較 p＜0.05）。加用組累積癒合較快（p＜0.001）。兩組各兩人短暫點狀上皮病變。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 30.0,
+            "add_on_n": 15.0,
+            "control_n": 13.0,
+            "add_on_healed_n": 14.0,
+            "control_healed_n": 8.0,
+            "add_on_mean_days": 21.8,
+            "control_mean_days": 34.5,
+            "mean_time_p_lt": 0.05,
+            "cumulative_p_lt": 0.001,
+            "add_on_epitheliopathy_n": 2.0,
+            "control_epitheliopathy_n": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "未釐清劑型和劑量各自影響，心率、反射性心臟刺激與藥動終點不同。",
+        "next_step": "核對一般製劑、各期劑量、受試者編號與個別暴露，另查反射性刺激分組與時序。",
+        "scope": "signal"
+      },
+      "pair": [
+        "hydralazine",
+        "propranolol"
+      ],
+      "searches": [
+        "u62-45r"
+      ],
+      "findings": [
+        {
+          "pmid": "359890",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "高血壓治療中的反射性心臟刺激",
+          "direction": "reported",
+          "observation": "低動力循環患者使用 Apressine 後血壓降低，同時出現心搏過速與心輸出量增加。作者報告加用 Obsidan 後反射性心臟刺激改善，預先使用時未出現該反應。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 44.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "acetylcysteine",
+        "diphylline"
+      ],
+      "pmid": "40761046",
+      "endpoint": "七天療程的臨床分類與不良反應",
+      "locator": "Methods pp. 1117–1118, Tables 2–3 p. 1120",
+      "source_sha256": "72d526ae1cac56fd706ee38b80ea87d7bf719ac186c4dc3dcd828422f8266365",
+      "index_drug": "diphylline",
+      "measured_entity": "physiologic_response",
+      "population": "2022 年 3 月至 2024 年 1 月利辛縣人民醫院支氣管肺炎兒童。兩組均靜脈使用 diphylline，研究組另加霧化 acetylcysteine，各 45 人。",
+      "limits": "摘要對照組描述不清，依全文方法。隨機選取未證實隨機分派，無單用 acetylcysteine 組。不能推定交互作用因果、協同或安全。原文 H20046691 身分待查，不自動轉接台灣 dyphylline。"
+    },
+    {
+      "pair": [
+        "betamethasone",
+        "acyclovir"
+      ],
+      "pmid": "1486070",
+      "endpoint": "初次盤狀角膜炎的癒合時間及比例",
+      "locator": "abstract",
+      "source_sha256": "d3b561bf28366a8404859e16a5103e2b712a949f8cc282c2d3904ca6b111a96c",
+      "index_drug": "acyclovir",
+      "measured_entity": "physiologic_response",
+      "population": "未曾使用類固醇者，雙盲隨機分派。兩組使用 3% acyclovir 眼膏，另加 0.1% betamethasone（Betnesol）滴眼液或安慰劑。",
+      "limits": "摘要分派 30 人，癒合分母合計 28 人，原因待查。未設類固醇單用組，不能推定協同、藥動交互作用或安全。原製劑鹽型待核，不轉接特定磷酸鈉鹽。"
+    },
+    {
+      "pair": [
+        "hydralazine",
+        "propranolol"
+      ],
+      "pmid": "359890",
+      "endpoint": "高血壓治療中的反射性心臟刺激",
+      "locator": "abstract",
+      "source_sha256": "7f626087876f86a035b3cb327c0226d1917ecab7baa75522bd70e47dc22c9b75",
+      "index_drug": "hydralazine",
+      "measured_entity": "physiologic_response",
+      "population": "44 名高血壓病人，多為 IIB 期。摘要以 Apressine 和 Obsidan 描述單用、合用與預先給藥。",
+      "limits": "藥名依該篇索引及 PMID 6732937 用名對照。分組人數、劑型、劑量及效量未明。此為血流動力終點，不能解決其他試驗的暴露量差異或證明長期安全。"
+    }
+  ]
+}

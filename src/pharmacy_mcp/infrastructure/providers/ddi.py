@@ -195,6 +195,9 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "40761046": "全文報告隨機選取，未確認隨機分派。加用組的治癒比例與總有效率是不同終點，不能推定協同或安全。",
+    "1486070": "摘要分派 30 人，癒合分母合計 28 人，餘兩人去向待查。Betnesol 鹽型待核。",
+    "359890": "反射性心臟刺激是血流動力終點，不能解決其他試驗的藥動差異。",
     "3031717": "泌乳素與生長激素是不同終點，兩篇受試者可能重疊。不可合計樣本或推定臨床療效。",
     "3031716": "健康男性靜脈激發試驗，不能外推至長期口服治療，也不能由未達顯著推定等效。",
     "1671008": "p＝0.465 比較自主神經阻斷前後的劑量比，不能用來否定 prazosin 的阻斷作用。",
@@ -1853,7 +1856,8 @@ class DDIEvidenceProvider:
                     provider=self.descriptor.id,
                     title=study["title"],
                     uri=study["url"],
-                    version=study.get("html_sha256")
+                    version=study.get("publisher_pdf", {}).get("sha256")
+                    or study.get("html_sha256")
                     or study.get("xml_sha256")
                     or study["abstract_sha256"],
                 )

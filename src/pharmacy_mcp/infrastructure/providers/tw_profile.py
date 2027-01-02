@@ -1284,7 +1284,8 @@ class TaiwanProfileProvider:
                 cite(
                     study["title"],
                     study["url"],
-                    study.get("html_sha256")
+                    study.get("publisher_pdf", {}).get("sha256")
+                    or study.get("html_sha256")
                     or study.get("xml_sha256")
                     or study["abstract_sha256"],
                 )
