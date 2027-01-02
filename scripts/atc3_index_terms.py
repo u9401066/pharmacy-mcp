@@ -22,7 +22,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def select(gate, *, archive=False):
+def select(gate, *, archive=False, focus=None):
     if gate["scope"] != "preflight_only" or gate["credit"] or gate["clinical_transfer"]:
         raise ValueError("Expected preflight")
     if archive:
@@ -50,15 +50,34 @@ def select(gate, *, archive=False):
             or r["action"] == "quarantine"
         ):
             ids.append(pid)
+    if focus is not None:
+        plan = read(focus)
+        disposition = plan["disposition"]
+        wanted = {p for p, v in disposition.items() if v == "preflight"}
+        if (
+            not archive
+            or plan["scope"] != "index_focus_only"
+            or plan["credit"] is not False
+            or plan["clinical_transfer"] is not False
+            or plan["through"] != gate["through"]
+            or plan["sweep_sha256"] not in gate["inputs"].values()
+            or dict(Counter(disposition.values())) != plan["counts"]
+            or not wanted
+            or not wanted.issubset(ids)
+        ):
+            raise ValueError("Unbound or withheld focus records")
+        return sorted(wanted)
     return sorted(ids)
 
 
-async def fetch(gate, path, *, archive=False):
+async def fetch(gate, path, *, archive=False, focus=None):
     from pubmed_search.api import PubMedSearchClient, PubMedSearchConfig
 
     if version("pubmed-search-mcp") != "0.12.0" or path.exists():
         raise ValueError("Require pinned SDK and fresh capture path")
-    ids = select(read(gate), archive=archive)
+    ids = select(read(gate), archive=archive, focus=focus)
+    source = sha(gate)
+    subset = sha(focus) if focus else None
     config = PubMedSearchConfig(
         email=os.getenv("NCBI_EMAIL", PubMedSearchConfig().email),
         api_key=os.getenv("NCBI_API_KEY"),
@@ -79,13 +98,16 @@ async def fetch(gate, path, *, archive=False):
                 }
     if set(records) != set(ids):
         raise ValueError("Incomplete citations")
+    if sha(gate) != source or (focus and sha(focus) != subset):
+        raise ValueError("Index inputs changed during retrieval")
     with path.open("x") as out:
         json.dump(
             {
                 "engine": ENGINE,
                 **({"archive": True} if archive else {}),
                 "observed": date.today().isoformat(),
-                "gate_sha256": sha(gate),
+                "gate_sha256": source,
+                **({"focus_sha256": subset} if focus else {}),
                 "records": records,
             },
             out,
@@ -154,14 +176,15 @@ def summarize(pid, capture, row, *, archive=False):
     }
 
 
-def audit(gate, path, *, archive=False):
+def audit(gate, path, *, archive=False, focus=None):
     pre = read(gate)
-    ids = select(pre, archive=archive)
+    ids = select(pre, archive=archive, focus=focus)
     data = read(path)
     if (
         data["engine"] != ENGINE
         or data.get("archive", False) is not archive
         or data["gate_sha256"] != sha(gate)
+        or data.get("focus_sha256") != (sha(focus) if focus else None)
         or set(ids) != data["records"].keys()
     ):
         raise ValueError("Changed preflight or incomplete index")
@@ -175,6 +198,7 @@ def audit(gate, path, *, archive=False):
         "credit": False,
         "clinical_transfer": False,
         "preflight_sha256": sha(gate),
+        **({"focus_sha256": sha(focus)} if focus else {}),
         "capture_sha256": sha(path),
         "observed": data["observed"],
         "total": len(pre["records"]),
@@ -194,12 +218,19 @@ if __name__ == "__main__":
         action="store_true",
         help="Include previously seen PMIDs only on a pure archived preflight. No exposure credit.",
     )
+    parser.add_argument(
+        "--focus",
+        type=Path,
+        help="Select only cleared PMIDs from an archive focus report",
+    )
     args = parser.parse_args()
     if args.fetch:
-        asyncio.run(fetch(args.gate, args.capture, archive=args.archive))
+        asyncio.run(
+            fetch(args.gate, args.capture, archive=args.archive, focus=args.focus)
+        )
     print(
         json.dumps(
-            audit(args.gate, args.capture, archive=args.archive),
+            audit(args.gate, args.capture, archive=args.archive, focus=args.focus),
             indent=2,
             ensure_ascii=False,
         )

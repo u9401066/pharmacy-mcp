@@ -234,3 +234,80 @@ def test_archive_mode_cannot_bypass_holds_or_mix_captures(tmp_path):
     )
     with pytest.raises(ValueError, match="Changed preflight"):
         M["audit"](path, fixture, archive=True)
+
+
+def test_focused_index_replays_from_the_graph_without_reindexing_other_page_hits():
+    focus = runpy.run_path(str(ROOT / "scripts/atc3_index_focus.py"))["focus"]
+    queue = D / "u16-queue.json"
+    plan = D / "u16-focus.json"
+    path = D / "u16-preflight.json"
+    archive = D / "u16-archive.json"
+    prior = [D / f"{tag}-index.json" for tag in ("t50", "t53", "u12")]
+    assert focus(D / "sweep-114-u15b.json", queue, prior) == (read(plan), read(archive))
+    assert read(queue)["plan_sha256"] == M["sha"](D / "u16-plan.json")
+    gate = read(path)
+    assert gate["inputs"][archive.name] == M["sha"](archive)
+    assert len(gate["current_sha256"]) == 99
+    report = read(D / "u16-index.json")
+    assert report["selected"] == 281 and report["total"] == 3024
+    assert report["preflight_sha256"] == M["sha"](path)
+    assert report["focus_sha256"] == M["sha"](plan)
+    assert set(M["select"](gate, archive=True, focus=plan)) == report["records"].keys()
+    assert all(
+        not read(old)["records"].keys() & report["records"].keys() for old in prior
+    )
+    assert report["records"]["19242403"]["action"] == "read_kinetics"
+    assert report["records"]["31695330"]["linked_pmids"] == ["31806934"]
+    access = read(D / "u16-access.json")
+    assert access["preflight_sha256"] == M["sha"](path)
+    for pid, r in access["records"].items():
+        assert r["capture"]["state"] == "notice"
+        assert r["abstract_sha256"] == gate["records"][pid]["abstract_sha256"]
+        assert r["pages"] == gate["records"][pid]["current"] and r["next_step"]
+        assert report["records"][pid]["abstract_matches"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["audit"](path, cache / "u16-index.json", archive=True, focus=plan)
+            == report
+        )
+        assert (
+            runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"](
+                cache, path
+            )
+            == gate
+        )
+
+
+def test_focus_never_weakens_archive_holds_or_accepts_a_different_selection(tmp_path):
+    path = D / "u16-preflight.json"
+    gate = read(path)
+    plan = D / "u16-focus.json"
+    with pytest.raises(ValueError):
+        M["select"](gate, focus=plan)
+    gate["records"]["19242403"]["holds"] = ["notice"]
+    with pytest.raises(ValueError, match="withheld"):
+        M["select"](gate, archive=True, focus=plan)
+    for field, value in (
+        ("clinical_transfer", True),
+        ("credit", True),
+        ("through", "old"),
+        ("sweep_sha256", "0" * 64),
+    ):
+        altered = tmp_path / field
+        altered.write_text(json.dumps({**read(plan), field: value}))
+        with pytest.raises(ValueError, match="Unbound"):
+            M["select"](read(path), archive=True, focus=altered)
+    fake = tmp_path / "capture.json"
+    fake.write_text(
+        json.dumps(
+            {
+                "archive": True,
+                "engine": M["ENGINE"],
+                "gate_sha256": M["sha"](path),
+                "records": read(D / "u16-index.json")["records"],
+            }
+        )
+    )
+    with pytest.raises(ValueError, match="Changed preflight"):
+        M["audit"](path, fake, archive=True, focus=plan)

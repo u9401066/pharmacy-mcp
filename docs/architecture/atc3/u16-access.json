@@ -1,0 +1,64 @@
+{
+  "scope": "source_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "d29d85a71d494c5944b7d3dff2444c4bc08074cb72b98c8f282be343457107bd",
+  "records": {
+    "33040841": {
+      "pages": [
+        "t11-tdd"
+      ],
+      "abstract_sha256": "86f83522ef9c65c161f2cfdf2e604ca9a43d9b2fd756e59abbcbfcbe8e6baa31",
+      "basis": "三十名健康人中二十九人完成，固定比例五期試驗。摘要以生體相等性準則比較 10/100 mg 合用與單方。",
+      "next_step": "需試驗製劑、個別幾何平均比與區間，不能套用疼痛試驗的鹽型。",
+      "capture": {
+        "file": "u16-full-33040841.json",
+        "sha256": "5485a3f4a06a3b6f5e2198f2574e596ca6c32397724b73e9b70355f747f26067",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "19242403": {
+      "pages": [
+        "t11-tt"
+      ],
+      "abstract_sha256": "8ed572ee95213adb804fe60453206b82aeeb2a839e1855e216b144722eb7dbb1",
+      "basis": "十人五條件，clarithromycin 增加 trazodone 濃度及鎮靜，zolpidem 結果不同。",
+      "next_step": "查原始製劑、兩藥各自的暴露量及區間，不把未達顯著解讀為等效。",
+      "capture": {
+        "file": "u16-full-19242403.json",
+        "sha256": "5674541f466961208453eaed8cb92ebfe6bc849a30d83fbc7fc14e5f03081337",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "351355": {
+      "pages": [
+        "R06A-2-follow"
+      ],
+      "abstract_sha256": "507f38ca060676aa55bcad19f38763c935bb78475448a95efc9ca66475d5e519",
+      "basis": "十三人雙盲交叉，酒精合用 dexchlorpheniramine 後恢復較慢，並非每項測驗都呈協同。",
+      "next_step": "核對 maleate 鹽型、各測驗與單方資料，不外推其他抗組織胺。",
+      "capture": {
+        "file": "u16-full-351355.json",
+        "sha256": "d138f0b8254c3575cb2fc924b57479234d5a74e76285c07091596558ff123aff",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "4009445": {
+      "pages": [
+        "u05-dy"
+      ],
+      "abstract_sha256": "3a5b50259c66da4b478850a0fef591e931c93240c36e8dc4b8b2e4236bd66fb9",
+      "basis": "十二人六期交叉，三種單方與三種含 guaifenesin 的產品，Cmax 差異 29%，AUC 差異小於 8%。",
+      "next_step": "數值屬六產品差異，不能分離製劑效應與 guaifenesin 效應。核對同基質對照。",
+      "capture": {
+        "file": "u16-full-4009445.json",
+        "sha256": "92443a00989292d25c74bc0e012605eb690302a6059fe10c71b10a6547b07e50",
+        "state": "notice",
+        "pmc": null
+      }
+    }
+  }
+}
