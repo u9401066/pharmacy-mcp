@@ -6607,3 +6607,15 @@ uv run --frozen python scripts/atc3_journal_delta.py docs/architecture/atc3/prog
 | 尚無直接夥伴 | 111 | 111 |
 
 後續需核對全文及另一報告受試者重疊。缺少組別數據時不以模擬推補。
+
+## u99
+
+用 [30 個詞及收件](architecture/atc3/u99-sources.json)篩 u93 的題名，保留尚無摘要且帶有合用、影響或抑制等線索的文獻。排除版本衝突與題名明示的部分非人體或綜述線索。iron 等寬詞不能直接對應成分。這是選讀範圍，不能當作查全率。
+
+[91 筆清單](architecture/atc3/u99-queue.json)包含 42 筆可直接以 DOI 查詢者。三筆首次限流，重試後均為 200，全部缺 Crossref 摘要。另 47 筆無 DOI，需依題名、期刊、年卷頁找原刊。728330 沿用 u94，29271368 為來函。無新增涵蓋，不推論安全。
+
+```sh
+uv run --frozen python scripts/atc3_deposit_queue.py .cache/atc3 docs/architecture/atc3/u99-sources.json
+```
+
+在指令末端加 `--plan` 列出有 DOI 的請求，加 `--missing` 只列缺 DOI 的書目搜尋 URL。兩者不連網。重播需指定原搜尋及 Crossref 回應的保存位置。回傳 HTTP 失敗保留 retry，來源或 DOI 不一致時停止。找到摘要應依 u97 另核作者與頁次，不能以排名第一筆代替。

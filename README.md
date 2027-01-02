@@ -30,6 +30,8 @@ Query `pasireotide` with `metformin` to compare [the published glucose response 
 
 **322/459** slots have three or more research partners. At least one partner is documented for 348 slots. [Query stanozolol and phenformin](docs/atc3.md#u98) by either ingredient, PMID 4555715 or DOI. A nonsignificant difference between active arms does not establish equivalence.
 
+[Rebuild the missing-abstract queue](docs/atc3.md#u99) by DOI or bibliographic fields. The queue preserves empty results and rate-limit retries.
+
 [Match a missing abstract](docs/atc3.md#u97) using journal identifiers, authors and page ranges. Two very similar 1972 titles belong to different reports.
 
 [Screen incoming DOI lists](docs/atc3.md#u96) against archived searches and journal supplements. Inspect ambiguous matches separately before reviewing study design.
