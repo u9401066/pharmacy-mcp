@@ -4824,3 +4824,21 @@ python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t95b.json" "$d/t95b-s
 預查讀取 61 頁含重疊歷史，無新網路請求。94 篇的 records 與 t95 相同。16 篇先核物種，15 篇已有對照與終點提示。在其餘 63 篇中，先看有單用與合用語句的六篇，另四篇有分組和合用詞。這是閱讀順序，尚未估計召回率，餘下 53 篇仍保留。
 
 `field` 指原收件的 title 或 abstract，`cue` 和 `joint` 為 Unicode 字元位置，從零起算且不含右界。2971498 有兩個單方對照，6665837 只有一個單方，9523740 使用另一篇研究的歷史對照，32812129 含雷射介入。標記不保證為雙藥比較、等劑量或同一試驗。遇到隔離、摘要不符、動物索引或綜述不產生提示，原本收件雜湊與衝突檢查照常執行。
+
+## t97b
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many AC44012329 A020892343 AC00480209
+python scripts/atc3_product_evidence.py study-delta --batch t97b
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t95b.json" "$d/t95b-status.json" "$d/t97-archive.json" --arm-hints
+```
+
+[預查](architecture/atc3/t97-preflight.json)取六頁 165 篇，含交疊共讀 54 頁。五篇來自比較組提示，另兩篇來自 lercanidipine 既有搜尋。[七篇原研究](../src/pharmacy_mcp/data/ddi_batches/20270102-t97b.json)均以摘要雜湊約束。收件觀測日至 2027-01-01，整理日 2027-01-02。
+
+- [11714064](https://pubmed.ncbi.nlm.nih.gov/11714064/) 與 D01A-2 登記成分均明列 butenafine hydrochloride。用 agent 查 `butenafine hcl` 配 `urea`，健康組角質層濃度由單用約 100 至合用約 70 ng/mg。健康組無人數，足癬病人 45 人另列。D02A-1 雖同為皮膚給藥，研究用 20% 軟膏，本地為 100 mg/g 乳膏。
+- [352088](https://pubmed.ncbi.nlm.nih.gov/352088/) 青光眼交叉試驗的眼壓與副作用不回答台灣 epinephrine 注射後的降壓作用減弱、高血壓和心律不整警示。[產品差異](architecture/atc3/product-114-t97b-review.json)中保留 propranolol 原比較，guanethidine 等待相同途徑的研究。仿單比較 290 個，其中 27 個來源差異，另有 39 個暫緩連結。
+- [19033449](https://pubmed.ncbi.nlm.nih.gov/19033449/) 的兩種 lercanidipine 對映體與 [31353479](https://pubmed.ncbi.nlm.nih.gov/31353479/) 的腎功能分層分開。用 `lercanidipine hydrochloride` 查 `carvedilol` 只給來源線索，改查未限定鹽型的成分才讀研究。R 型 carvedilol 的合用變化與 S 型的組間差異不可混用。
+- 另查 1336784 給藥順序、11949773 第五日酒精暴露、17554106 升壓反應。以上與 352088、兩篇 lercanidipine 合計六組需再核指定鹽型，不能轉成代表藥的直接夥伴。
+
+[固定分母](architecture/atc3/progress-114-t97b.json)至少一位 339 → 340，至少三位 318/459，補充 10/10。[141 席未達標](architecture/atc3/triage-114-t97b.json)中 11 席有兩位、11 席有一位、119 席零位。[閱讀差異](architecture/atc3/reading-changes-t97b.json)新增 1104667 名稱共現，須排除同成分異名，不能列為夥伴。[出版狀態](architecture/atc3/t97b-status.json)圖譜 1,348 篇均可追溯，15481 警示仍在，跨頁版本衝突 228 筆留存。

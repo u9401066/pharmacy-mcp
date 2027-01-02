@@ -1,0 +1,55 @@
+{
+  "index_sha256": "8d133f19ab764bd49b0de3cf6d7114a2a9f74f974e750d0a54cb56a269dc6435",
+  "prior_sha256": "b424ae53caa2856821721c5ca2c6e1d17b1a071b00c4bbc68d79db78e3c4b5cd",
+  "seats": {
+    "C01C-3": {
+      "code": "AC00480209",
+      "permit": "衛署藥製字第000480號",
+      "form": "注射劑",
+      "ingredient": "EPINEPHRINE (=ADRENALIN=EPIRENAMINE) 1 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "21871a16bb162074240aaca1afaf59054ba1898ec3e29bdad9cc50ad63269105",
+      "section_sha256": "cb86afdbdd330924fc34cc0fe9aca99f0ca7291aa5e4167807bff6a38cf05adc",
+      "pairs": {},
+      "administration_sha256": "a063a6265c25caf7f4cdbbfc7126231852f5c0bd3cc52700362f413749d65b99",
+      "composition_sha256": "97148cb1ff49d8609c7ee9dca13348e12ae8cf61f90cf5d8c26336e25bceb00a",
+      "withheld": {
+        "guanethidine": {
+          "status": "route_mismatch",
+          "pmids": [
+            "352088"
+          ],
+          "study_route": "ophthalmic",
+          "abstract_sha256": "80cf5387c79ee4c7a901c0368230d010d586a462a257357b9537846f21a15df9",
+          "section_sha256": "cb86afdbdd330924fc34cc0fe9aca99f0ca7291aa5e4167807bff6a38cf05adc",
+          "reason": "第 7 節警示降壓作用減弱及高血壓、心律不整風險。研究為青光眼眼用合劑及兩單方，眼壓與副作用不能代替注射後的全身終點。",
+          "next_step": "追查注射劑仿單引文、給藥時序及全身血壓與心律終點。"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "D02A-1": {
+      "code": "A020892343",
+      "source_sha256s": [
+        "d132dd40e42f5a6b106c02f192fcb1ea56391378460ca5ebb19cd48971ad7d6c"
+      ],
+      "studies": {
+        "38626661": {
+          "route": "cutaneous",
+          "basis": "手足皮膚反應先導試驗以外用尿素乳膏對照安慰乳膏，未確認本品。"
+        },
+        "6689446": {
+          "route": "ophthalmic",
+          "basis": "人體眼部 2–10% 尿素溶液，各自評估縮瞳及散瞳。兩對共用同一研究，均不得外推至皮膚乳膏。"
+        },
+        "11714064": {
+          "route": "cutaneous",
+          "basis": "研究用 20% 尿素軟膏。台灣代表為 100 mg/g 乳膏，基劑與濃度不同，不能由角質層濃度外推。"
+        }
+      }
+    }
+  }
+}

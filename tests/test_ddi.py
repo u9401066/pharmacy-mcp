@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t95b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-t97b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1419 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1426 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6576,3 +6576,35 @@ async def test_t95_joint_tolerability_and_route_association_have_different_suppo
                 assert study["measurements"]["days"] == 7
             else:
                 assert study["design"] == "observational"
+
+
+@pytest.mark.asyncio
+async def test_t97_cream_and_unverified_salts_remain_distinct():
+    harness = PharmacyHarness()
+    assert not load_graph("20270102-t95b").reviewed_name("butenafine hcl")
+    for q, p in [("butenafine hcl", "urea"), ("urea", "butenafine hcl")]:
+        reply = await harness.query(q, intent="interaction", context={"partner": p})
+        page = reply.data["provider_results"]["ddi-evidence"]
+        assert page["name_match"]["target"] == "butenafine hydrochloride"
+        assert not page["name_match"]["clinical_transfer"]
+        (claim,) = page["claims"]
+        assert claim["affected"] == "butenafine hydrochloride"
+        assert claim["studies"][0]["measurements"]["combined_approx_ng_mg"] == 70
+        assert any("健康組" in w for w in reply.warnings)
+    assert not lookup("butenafine", partner="urea")["claims"]
+    for salt, other, pid in [
+        ("guanethidine sulfate", "epinephrine", "352088"),
+        ("vinorelbine tartrate", "cisplatin", "1336784"),
+        ("lercanidipine hydrochloride", "fluvastatin", "19033449"),
+        ("lercanidipine hydrochloride", "carvedilol", "31353479"),
+        ("emedastine (as difumarate)", "ethanol", "11949773"),
+        ("phenylpropanolamine hcl (=dl-norephedrine hcl)", "selegiline", "17554106"),
+    ]:
+        for q, p in [(salt, other), (other, salt)]:
+            page = lookup(q, partner=p)
+            lead = page["formulation_lead"]
+            assert lead["pmid"] == pid and not lead["clinical_transfer"]
+            assert not page["claims"] and not page["research"]
+            study = lookup(lead["study_drug"], partner=other)
+            assert set(study["research"]) == {pid}
+            assert study["research"][pid]["abstract_sha256"] == lead["abstract_sha256"]

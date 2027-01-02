@@ -141,8 +141,9 @@ PREVIOUS = {
     "t89b": "t88b",
     "t91b": "t89b",
     "t95b": "t91b",
+    "t97b": "t95b",
 }
-LATEST = "t95b"
+LATEST = "t97b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -236,6 +237,7 @@ CAPTURE_DATES = {
     "t89b": "20270101",
     "t91b": "20270102",
     "t95b": "20270102",
+    "t97b": "20270102",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1292,12 +1294,38 @@ def adjudicate(document, cache=None):
     return index, notes
 
 
+def verify_eye_trial_stop(row, case, partners):
+    """Bind the reviewed ophthalmic trial to a stop on the injection label."""
+    stop = case.get("withheld", {}).get("guanethidine", {})
+    (capture,) = row["captures"]
+    if (
+        row["permit"] != "衛署藥製字第000480號"
+        or case["route"] != "injection"
+        or case["locator"] != "7"
+        or "guanethidine" not in capture["section_hits"]["7"]
+        or stop.get("status") != "route_mismatch"
+        or stop.get("study_route") != "ophthalmic"
+        or stop.get("pmids") != ["352088"]
+        or partners.get("guanethidine") != stop["pmids"]
+        or stop.get("section_sha256") != capture["section_sha256"]["7"]
+        or stop.get("abstract_sha256")
+        != "80cf5387c79ee4c7a901c0368230d010d586a462a257357b9537846f21a15df9"
+        or not stop.get("reason")
+        or not stop.get("next_step")
+    ):
+        raise ValueError("Unbound ophthalmic trial on injection label")
+
+
 def verify_current_links(review, evidence):
     """Stop inherited links if later research changes their evidence status."""
     for partner, link in review["pairs"].items():
         if link["pmid"] not in evidence["after"].get(partner, []):
             raise ValueError("Prior product link needs renewed review")
     for partner, stop in review["withheld"].items():
+        if stop["status"] == "route_mismatch" and stop["pmids"] != evidence[
+            "after"
+        ].get(partner):
+            raise ValueError("Route mismatch needs renewed review")
         if stop["status"] == "prodrug_unverified" and stop["pmids"] != evidence[
             "after"
         ].get(partner):
@@ -2071,7 +2099,13 @@ def _extend_review(document, cache, batch, replay):
                     raise ValueError("Unbound unresolved study")
             notes["seats"][k] = {**case, "withheld": stops}
             continue
+        # An earlier injection label can acquire a new hit from an eye-drop trial.
+        # Keep the valid older comparisons, but never accept this hit as a new link.
+        if row["code"] == "AC00480209" and "guanethidine" in hits - known:
+            verify_eye_trial_stop(row, case, studies[row["name"]]["after"])
         for partner, stop in stops.items():
+            if row["code"] == "AC00480209" and partner == "guanethidine":
+                continue
             if stop.get("status") == "background_regimen":
                 if (
                     not stop.get("reason")

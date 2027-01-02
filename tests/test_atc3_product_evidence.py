@@ -2704,3 +2704,37 @@ def test_t91_ingredient_challenge_never_becomes_a_taiwan_insert_claim():
     assert set(row["pairs"]) == {"omeprazole", "lansoprazole"}
     assert all(x["status"] == "direction_only" for x in row["pairs"].values())
     assert row["route_screen"]["studies"]["36241872"]["route"] == "oral"
+
+
+def test_t97_ophthalmic_trial_cannot_be_promoted_to_injection_evidence():
+    epi = _frozen_product("AC00480209")
+    assert set(epi["pairs"]) == {"propranolol"}
+    hold = epi["withheld"]["guanethidine"]
+    assert hold["status"] == "route_mismatch" and hold["study_route"] == "ophthalmic"
+    graph = load_graph("20270102-t97b")
+    assert (
+        hold["abstract_sha256"]
+        == graph.reports["research"]["352088"]["abstract_sha256"]
+    )
+    _, idx, doc = M["locations"]("t97b")
+    row = M["read"](idx)["records"]["C01C-3"]
+    note = M["read"](doc)["seats"]["C01C-3"]
+    verify = M["verify_eye_trial_stop"]
+    for edit in (
+        {"study_route": "injection"},
+        {"abstract_sha256": ""},
+        {"pmids": ["1842159"]},
+    ):
+        altered = deepcopy(note)
+        altered["withheld"]["guanethidine"].update(edit)
+        with pytest.raises(ValueError, match="ophthalmic"):
+            verify(row, altered, epi["ranked_evidence"]["direct_by_name"])
+    with pytest.raises(ValueError, match="ophthalmic"):
+        verify(row, {**note, "withheld": {}}, epi["ranked_evidence"]["direct_by_name"])
+    cream = _frozen_product("A020892343")
+    assert "20%" in cream["route_screen"]["studies"]["11714064"]["basis"]
+    assert not cream["pairs"]
+    gap = _frozen_product("AC44012329")["ranked_gap"]
+    assert (
+        gap["direct_by_name"] == {"urea": ["11714064"]} and gap["partners_needed"] == 2
+    )

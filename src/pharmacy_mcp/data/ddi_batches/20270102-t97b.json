@@ -1,0 +1,581 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-t97b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s92-buta": {
+      "query": "(butenafine-hydrochloride[tiab] OR bifonazole[tiab]) AND (monotherap*[tiab] OR alone[tiab] OR individually[tiab] OR groups[tiab] OR arms[tiab] OR three[tiab] OR four[tiab] OR placebo[tiab] OR factorial[tiab] OR component*[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR combination*[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combined[tiab] OR plus[tiab] OR additi*[tiab] OR interaction*[tiab] OR adjunct*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "32068525",
+        "31509851",
+        "30579954",
+        "22051155",
+        "10907343",
+        "11714064",
+        "29319904",
+        "38139767",
+        "21587620",
+        "17607804",
+        "34801972",
+        "31244810",
+        "19391293",
+        "9476493",
+        "33756505",
+        "12061875",
+        "41976112",
+        "1550967",
+        "9071624",
+        "34832877",
+        "10903961",
+        "20536263",
+        "23295779",
+        "6683554",
+        "40377977",
+        "28766821",
+        "23586591",
+        "12000506",
+        "41400362",
+        "8280952",
+        "6683553",
+        "1532948",
+        "2939634",
+        "2956774"
+      ],
+      "total": 34,
+      "warnings": []
+    },
+    "t13-ald": {
+      "query": "(reserpine[ti] OR guanethidine[ti]) AND (norepinephrine[tiab] OR tyramine[tiab] OR sympathomimetic*[tiab] OR interaction*[tiab] OR ephedrine[tiab] OR amphetamine[tiab] OR adrenaline[tiab] OR pressor[tiab] OR phenylephrine[tiab] OR noradrenaline[tiab]) AND (humans[mh]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 90,
+      "pmids": [
+        "36063969",
+        "37532013",
+        "5431666",
+        "39800144",
+        "13807780",
+        "33801475",
+        "7193876",
+        "570058",
+        "13832087",
+        "495792",
+        "6781010",
+        "501905",
+        "3343596",
+        "2520406",
+        "934535",
+        "7216625",
+        "7193333",
+        "799557",
+        "13952975",
+        "10513554",
+        "39326134",
+        "350265",
+        "7249916",
+        "6134530",
+        "14025626",
+        "7249915",
+        "14139993",
+        "5781738",
+        "3866411",
+        "7438992",
+        "367432",
+        "7004478",
+        "7039667",
+        "331994",
+        "6905683",
+        "13376290",
+        "14422109",
+        "14076851",
+        "6905682",
+        "14132166",
+        "5762045",
+        "13977833",
+        "5848708",
+        "5676026",
+        "619795",
+        "339413",
+        "6427823",
+        "5290737",
+        "375150",
+        "4463557",
+        "6385355",
+        "4735415",
+        "14065879",
+        "1052150",
+        "1241367",
+        "13989647",
+        "14005722",
+        "1167909",
+        "13735640",
+        "4295249",
+        "13936847",
+        "6903108",
+        "1722376",
+        "14118082",
+        "6700375",
+        "14081399",
+        "1172306",
+        "14081666",
+        "3507410",
+        "14058786",
+        "13548127",
+        "14308743",
+        "4695380",
+        "13884062",
+        "13967453",
+        "14296639",
+        "393300",
+        "13609025",
+        "339412",
+        "4856059",
+        "43095741",
+        "14345228",
+        "2657199",
+        "14449829",
+        "13821944",
+        "4579958",
+        "1070852",
+        "6860180",
+        "352088",
+        "3688391"
+      ],
+      "total": 101,
+      "warnings": []
+    },
+    "L01C-0": {
+      "query": "\"vinorelbine\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "15883009",
+        "15446782",
+        "27601063",
+        "19417029",
+        "25368259",
+        "19261952",
+        "22082325",
+        "28542137",
+        "12058962",
+        "20467784",
+        "33235319",
+        "22305971",
+        "12191568",
+        "20673484",
+        "1336784"
+      ],
+      "total": 58,
+      "warnings": []
+    },
+    "C08C-2-alternate": {
+      "query": "\"lercanidipine\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "37236776",
+        "31353479",
+        "19033449",
+        "31817163",
+        "33771646",
+        "22294059",
+        "30773033",
+        "15697124"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "S01G-2": {
+      "query": "\"emedastine\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "11396749",
+        "11408768",
+        "11949773"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "R01B-0": {
+      "query": "\"pseudoephedrine\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "31170609",
+        "25515692",
+        "8527687",
+        "19203562",
+        "7608314",
+        "15522982",
+        "11361053",
+        "20356918",
+        "19476015",
+        "12785122",
+        "16381471",
+        "1804647",
+        "17554106",
+        "5046107",
+        "8930779"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11714064": {
+      "pmid": "11714064",
+      "title": "Butenafine hydrochloride (Mentax) cream for the treatment of hyperkeratotic type tinea pedis and its transfer into the horny layer, with or without concomitant application of 20% urea ointment (Keratinamin).",
+      "year": "2001",
+      "doi": "10.1046/j.0933-7407.2001.00653.x",
+      "abstract_sha256": "900c55b20c4b0d53880d1e95ee51d4193986428863f0f3e5598144841be975d1"
+    },
+    "352088": {
+      "pmid": "352088",
+      "title": "A double-blind clinical trial of a guanethidine/adrenaline combination, compared with the two separate components, in glaucoma.",
+      "year": "1978",
+      "doi": "10.1111/j.1755-3768.1978.tb01345.x",
+      "abstract_sha256": "80cf5387c79ee4c7a901c0368230d010d586a462a257357b9537846f21a15df9"
+    },
+    "1336784": {
+      "pmid": "1336784",
+      "title": "Clinical pharmacokinetics of vinorelbine alone and combined with cisplatin.",
+      "year": "1992",
+      "doi": null,
+      "abstract_sha256": "756b5a94c0b9f494ad614487038ea6913eb48743a22c33c5bd7844e9f3581a3f"
+    },
+    "19033449": {
+      "pmid": "19033449",
+      "title": "Enantioselectivity in the pharmacokinetic interaction between fluvastatin and lercanidipine in healthy volunteers.",
+      "year": "2009",
+      "doi": "10.1177/0091270008327536",
+      "abstract_sha256": "e1802718f8673af0f2f83ad489f07a6c315b6b96876206c553f1dd5dba9c8325"
+    },
+    "31353479": {
+      "pmid": "31353479",
+      "title": "Effect of Lercanidipine on the Pharmacokinetics-Pharmacodynamics of Carvedilol Enantiomers in Patients With Chronic Kidney Disease.",
+      "year": "2020",
+      "doi": "10.1002/jcph.1485",
+      "abstract_sha256": "95c9013dc3494f999da0eb50adcb61f6d1ee46462e222bb855d02a3110872a3d"
+    },
+    "11949773": {
+      "pmid": "11949773",
+      "title": "Effects of emedastine and cetirizine, alone and with alcohol, on actual driving of males and females.",
+      "year": "2002",
+      "doi": "10.1177/026988110201600104",
+      "abstract_sha256": "80c42a9dbf82c5783bf0032d1033167c34fa875b46d1a7d8c5a2387a7ebafd1c"
+    },
+    "17554106": {
+      "pmid": "17554106",
+      "title": "Evaluation of the potential for pharmacodynamic and pharmacokinetic drug interactions between selegiline transdermal system and two sympathomimetic agents (pseudoephedrine and phenylpropanolamine) in healthy volunteers.",
+      "year": "2007",
+      "doi": "10.1177/0091270007302950",
+      "abstract_sha256": "5ceb2a51d92ee5cb3356230a616979c9efb54018e18e5a30e3a5830d453ab473"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "urea",
+        "butenafine hydrochloride"
+      ],
+      "searches": [
+        "s92-buta"
+      ],
+      "findings": [
+        {
+          "pmid": "11714064",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "approximate butenafine concentration in healthy stratum corneum after two weeks with or without topical urea",
+          "direction": "decreased",
+          "observation": "健康受試者角質層濃度合用約 70、單用約 100 ng/mg。病灶部分反應者也有較低趨勢。作者另述合用組皮膚症狀較早改善。局部濃度與症狀不能互推。",
+          "pathways": [],
+          "measurements": {
+            "urea_pct": 20.0,
+            "weeks": 2.0,
+            "combined_approx_ng_mg": 70.0,
+            "alone_approx_ng_mg": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "guanethidine",
+        "epinephrine"
+      ],
+      "searches": [
+        "t13-ald"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "guanethidine": "眼用單方",
+              "epinephrine": "眼用單方，文中稱 adrenaline"
+            },
+            "combination": "兩者眼用合劑",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "352088",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "intraocular pressure lowering and adverse effects of the ophthalmic combination versus either component",
+          "direction": "reported",
+          "observation": "合用眼壓下降效果優於任一單方（P < 0.01），副作用較嚴重。未分離機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 63.0,
+            "combination_guanethidine_pct": 5.0,
+            "combination_epinephrine_pct": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cisplatin",
+        "vinorelbine"
+      ],
+      "searches": [
+        "L01C-0"
+      ],
+      "findings": [
+        {
+          "pmid": "1336784",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum vinorelbine AUC from 1 to 72 hours with delayed cisplatin",
+          "direction": "reported",
+          "observation": "自開始 cisplatin 的時點計，vinorelbine 平均 AUC 單用 414（SD 94）、合用 407.1（SD 32.9）ng·h/mL，作者描述濃度相近。",
+          "pathways": [],
+          "measurements": {
+            "alone_n": 5.0,
+            "combined_n": 4.0,
+            "start_h": 1.0,
+            "end_h": 72.0,
+            "alone_auc_ng_h_ml": 414.0,
+            "alone_sd": 94.0,
+            "combined_auc_ng_h_ml": 407.1,
+            "combined_sd": 32.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluvastatin",
+        "lercanidipine"
+      ],
+      "searches": [
+        "C08C-2-alternate"
+      ],
+      "findings": [
+        {
+          "pmid": "19033449",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma AUC of lercanidipine enantiomers with fluvastatin",
+          "direction": "decreased",
+          "observation": "合用時 S、R 兩型 lercanidipine AUC 中位數均顯著下降，分別由 13.90 至 8.06、11.88 至 6.76 ng·h/mL。反方向 (+)-3R,5S-fluvastatin 的 AUC 數值較高。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "s_alone_auc_ng_h_ml": 13.9,
+            "s_combined_auc_ng_h_ml": 8.06,
+            "r_alone_auc_ng_h_ml": 11.88,
+            "r_combined_auc_ng_h_ml": 6.76
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lercanidipine",
+        "carvedilol"
+      ],
+      "searches": [
+        "C08C-2-alternate"
+      ],
+      "findings": [
+        {
+          "pmid": "31353479",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma exposure of R carvedilol by kidney function with lercanidipine",
+          "direction": "mixed",
+          "observation": "R 型 carvedilol 的 AUC 中位數在腎病組由 190.6 升至 242.2，對照組為 103.5 與 98.7 ng·h/mL。作者未見 carvedilol 影響 lercanidipine 藥動。",
+          "pathways": [],
+          "measurements": {
+            "ckd_n": 8.0,
+            "control_n": 8.0,
+            "ckd_r_alone_auc_ng_h_ml": 190.6,
+            "ckd_r_combined_auc_ng_h_ml": 242.2,
+            "control_r_alone_auc_ng_h_ml": 103.5,
+            "control_r_combined_auc_ng_h_ml": 98.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ethanol",
+        "emedastine"
+      ],
+      "searches": [
+        "S01G-2"
+      ],
+      "findings": [
+        {
+          "pmid": "11949773",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "driving performance during repeated oral emedastine with alcohol on day five",
+          "direction": "reported",
+          "observation": "兩劑量 emedastine 在每次測試均顯著降低駕駛表現。各條件下酒精使受損程度相似地增加。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "periods": 4.0,
+            "alcohol_day": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "selegiline",
+        "phenylpropanolamine"
+      ],
+      "searches": [
+        "R01B-0"
+      ],
+      "findings": [
+        {
+          "pmid": "17554106",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "isolated protocol-defined minimal pressor responses with transdermal selegiline",
+          "direction": "reported",
+          "observation": "四人各一次符合方案的輕微升壓反應，單用一人、合用三人，未伴隨其他不良反應。作者仍提醒避免合用。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "alone_events": 1.0,
+            "combined_events": 3.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "urea",
+        "butenafine hydrochloride"
+      ],
+      "pmid": "11714064",
+      "endpoint": "approximate butenafine concentration in healthy stratum corneum after two weeks with or without topical urea",
+      "locator": "abstract",
+      "source_sha256": "900c55b20c4b0d53880d1e95ee51d4193986428863f0f3e5598144841be975d1",
+      "index_drug": "butenafine hydrochloride",
+      "measured_entity": "parent",
+      "population": "健康志願者外用 Mentax 乳膏，單用或合用 Keratinamin 20% 尿素軟膏。兩週達穩態。另有 45 名角化型足癬病人分兩組。",
+      "limits": "健康受試者人數、分配、離散程度和顯著性不明。病人 23 與 22 人不是健康組分母。未核機制、全身暴露或其他乳膏等效性。"
+    },
+    {
+      "pair": [
+        "guanethidine",
+        "epinephrine"
+      ],
+      "pmid": "352088",
+      "endpoint": "intraocular pressure lowering and adverse effects of the ophthalmic combination versus either component",
+      "locator": "abstract",
+      "source_sha256": "80cf5387c79ee4c7a901c0368230d010d586a462a257357b9537846f21a15df9",
+      "index_drug": "epinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "63 名青光眼病人，雙盲交叉，三組隨機順序，guanethidine 5% 與 adrenaline 1% 複方和兩個單方。",
+      "limits": "單方濃度、洗除、絕對眼壓差與副作用分母未列。未指明 guanethidine 鹽型。不可外推全身給藥或判定協同。"
+    },
+    {
+      "pair": [
+        "cisplatin",
+        "vinorelbine"
+      ],
+      "pmid": "1336784",
+      "endpoint": "serum vinorelbine AUC from 1 to 72 hours with delayed cisplatin",
+      "locator": "abstract",
+      "source_sha256": "756b5a94c0b9f494ad614487038ea6913eb48743a22c33c5bd7844e9f3581a3f",
+      "index_drug": "vinorelbine",
+      "measured_entity": "parent",
+      "population": "未治療、無法手術的非小細胞肺癌。五人靜脈單用 vinorelbine 30 mg/m²，四人在同量輸注一小時後加 cisplatin 80 mg/m²。",
+      "limits": "缺首小時暴露、隨機分派資訊、差值區間和鹽型。樣本小，不能證明等效、反向順序或臨床療效機制。"
+    },
+    {
+      "pair": [
+        "fluvastatin",
+        "lercanidipine"
+      ],
+      "pmid": "19033449",
+      "endpoint": "plasma AUC of lercanidipine enantiomers with fluvastatin",
+      "locator": "abstract",
+      "source_sha256": "e1802718f8673af0f2f83ad489f07a6c315b6b96876206c553f1dd5dba9c8325",
+      "index_drug": "lercanidipine",
+      "measured_entity": "parent",
+      "population": "八名健康志願者隨機三期交叉，單次口服消旋 lercanidipine 20 mg、fluvastatin 40 mg 或合用，採血 24 小時。",
+      "limits": "未確認兩藥鹽型、機制或臨床結果。兩型 AUC 分開報告，勿以消旋總量代替；反方向未給配對差異區間。"
+    },
+    {
+      "pair": [
+        "lercanidipine",
+        "carvedilol"
+      ],
+      "pmid": "31353479",
+      "endpoint": "plasma exposure of R carvedilol by kidney function with lercanidipine",
+      "locator": "abstract",
+      "source_sha256": "95c9013dc3494f999da0eb50adcb61f6d1ee46462e222bb855d02a3110872a3d",
+      "index_drug": "carvedilol",
+      "measured_entity": "parent",
+      "population": "高血壓患者，腎功能正常八人、慢性腎病 G3b 至 G5 八人。消旋 carvedilol 25 mg 與 lercanidipine 20 mg 單次口服各單用和合用，追蹤至 32 小時。",
+      "limits": "未核鹽型、機制或正式組別交互項。S 型暴露與心率結果為腎功能組間比較，不能當作合用效應或用於劑量換算。"
+    },
+    {
+      "pair": [
+        "ethanol",
+        "emedastine"
+      ],
+      "pmid": "11949773",
+      "endpoint": "driving performance during repeated oral emedastine with alcohol on day five",
+      "locator": "abstract",
+      "source_sha256": "80c42a9dbf82c5783bf0032d1033167c34fa875b46d1a7d8c5a2387a7ebafd1c",
+      "index_drug": "emedastine",
+      "measured_entity": "physiologic_response",
+      "population": "19 名健康成人雙盲四期交叉，含兩種口服 emedastine 劑量、cetirizine 與安慰劑。每期第 1、4、5 日測駕駛，第 5 日測前另給酒精。",
+      "limits": "未核鹽型、差值及正式交互項。酒精固定在第五日，不推定特異性協同、可安全駕駛或適用眼用製劑。"
+    },
+    {
+      "pair": [
+        "selegiline",
+        "phenylpropanolamine"
+      ],
+      "pmid": "17554106",
+      "endpoint": "isolated protocol-defined minimal pressor responses with transdermal selegiline",
+      "locator": "abstract",
+      "source_sha256": "5ceb2a51d92ee5cb3356230a616979c9efb54018e18e5a30e3a5830d453ab473",
+      "index_drug": "phenylpropanolamine",
+      "measured_entity": "physiologic_response",
+      "population": "兩項研究共 25 位健康受試者。只取 phenylpropanolamine 的 12 人試驗，單用或合併 selegiline 經皮系統。",
+      "limits": "摘要 systolic heart rate 用語待核，未報正式風險差或鹽型。不要混入 pseudoephedrine 組、推定安全或由個案數量推斷因果機制。"
+    }
+  ]
+}

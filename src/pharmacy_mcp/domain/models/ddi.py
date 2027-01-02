@@ -481,6 +481,20 @@ REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]
         },
         {"C01E-1": ("AC40042100", "衛署藥製字第040042號", "糖衣錠")},
     ),
+    (
+        "20270102-t97b",
+        {
+            "basis": "registry_spelling",
+            "term": "butenafine hcl",
+            "registered": "BUTENAFINE HYDROCHLORIDE",
+            "target": "butenafine hydrochloride",
+            "pmid": "11714064",
+            "abstract_sha256": "900c55b20c4b0d53880d1e95ee51d4193986428863f0f3e5598144841be975d1",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+            "abstract_term": "butenafine hydrochloride",
+        },
+        {"D01A-2": ("AC44012329", "衛署藥製字第044012號", "乳膏劑")},
+    ),
 ]
 
 
@@ -948,6 +962,21 @@ class DDIGraph:
             ("pilocarpine hcl", "dapiprazole"): ("pilocarpine", "7557512"),
             ("pilocarpine hcl", "uf-021"): ("pilocarpine", "8109466"),
             ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
+            ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
+            ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
+            ("lercanidipine hydrochloride", "fluvastatin"): (
+                "lercanidipine",
+                "19033449",
+            ),
+            ("lercanidipine hydrochloride", "carvedilol"): (
+                "lercanidipine",
+                "31353479",
+            ),
+            ("emedastine (as difumarate)", "ethanol"): ("emedastine", "11949773"),
+            ("phenylpropanolamine hcl (=dl-norephedrine hcl)", "selegiline"): (
+                "phenylpropanolamine",
+                "17554106",
+            ),
             ("trazodone hydrochloride", "viloxazine"): ("trazodone", "40360261"),
         }
         selected = candidates.get((term, other))

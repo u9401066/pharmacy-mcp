@@ -1,0 +1,63 @@
+{
+  "patch_sha256": "6754bd895c2c94343bf198ca3fb06239136a4525e5d2f0774bdce330c9306c6e",
+  "snapshot": "32269cff43f3bbb816b2fedba6c89d10a464158b272906e0201afc9a40be4adb",
+  "records": {
+    "C01C-3": {
+      "name": "EPINEPHRINE",
+      "code": "AC00480209",
+      "ingredient": "EPINEPHRINE (=ADRENALIN=EPIRENAMINE) 1 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥製字第000480號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第000480號",
+          "sha256": "21871a16bb162074240aaca1afaf59054ba1898ec3e29bdad9cc50ad63269105",
+          "observed": "2026-12-31T17:29:07.174777+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC000480%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "guanethidine",
+              "propranolol"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "97148cb1ff49d8609c7ee9dca13348e12ae8cf61f90cf5d8c26336e25bceb00a",
+            "3": "a063a6265c25caf7f4cdbbfc7126231852f5c0bd3cc52700362f413749d65b99",
+            "7": "cb86afdbdd330924fc34cc0fe9aca99f0ca7291aa5e4167807bff6a38cf05adc",
+            "11": "853132d27df36f39e6538f5c4b1315aa8a772d27339210efc6abf8fa7d80b437"
+          },
+          "hits": [
+            "guanethidine",
+            "propranolol"
+          ]
+        }
+      ]
+    },
+    "D02A-1": {
+      "name": "UREA",
+      "code": "A020892343",
+      "ingredient": "UREA 100 MG/GM",
+      "form": "乳膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第020892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第020892號",
+          "sha256": "d132dd40e42f5a6b106c02f192fcb1ea56391378460ca5ebb19cd48971ad7d6c",
+          "observed": "2027-01-01T09:04:39.573413+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC020892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    }
+  }
+}
