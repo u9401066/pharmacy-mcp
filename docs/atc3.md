@@ -6688,3 +6688,18 @@ await PharmacyHarness().query("bromhexine hcl", intent="interaction", context={"
 ```
 
 查看 ddi-evidence 的 exposure_review。回應 partial，保留未知的實際合用人數和作用量，列出兩個來源版本。反向查詢相同，未指明鹽型、只列兩個抗病毒藥或使用 compare 均不套用。這個提示不建立交互作用邊。不得推論無風險。
+
+## v05
+
+2027-01-02 補查日本期刊。從 20 席發出 43 個題名檢索，40 個成功，收到 799 筆，按 DOI 或無 DOI 時的期刊網址去重為 682 筆。比對 u90 的 242 筆，重見 1 筆，新增 681 筆，合計 923 筆。這是書目識別碼數，不能當作獨立試驗數。[收件及逐篇理由](architecture/atc3/v05-japan.json)保留首輪失敗和重試的雜湊、來源網址與下一步。[索引](architecture/atc3/v05-index.json)保留每筆命中哪些檢索。R06A-3 的兩次檢索及 A05A-1 的英文檢索為 ERR_001，不能解讀成無文獻。
+
+有原始收件的環境可離線重播。以 `--prior` 多次指定舊批次，可比對舊識別碼的聯集。遇到缺頁、頁次錯置、重複文章或總數變化就停止合併。Cefadroxil 的 100 筆與續頁 27 筆均核對成功。合刊號只在數字間接受逗號。
+
+```sh
+python scripts/atc3_jstage_index.py .cache/atc3 docs/architecture/atc3/v05-japan.json --prior docs/architecture/atc3/u90-japan.json
+```
+
+核對 11 份 PDF 及 1 篇動物研究摘要，未變更 322/459。以下兩個例子說明為何仍需追查。
+
+- [第 709 頁摘要 238](https://doi.org/10.15036/arerugi.33.709_2)比較 9 人口服 procaterol、aminophylline 及合用。另一次分析為 14 人共 20 次合用，不能當作 20 位獨立受試者。未確認半水合形式，也沒有足以重算交互作用的各組效量。
+- [第 423 頁](https://doi.org/10.3999/jscpt.28.423)的 20 人比較沒有洗出期。加 trihexyphenidyl 前後的 bromperidol 平均濃度為 7.3 和 7.2 ng/mL。差異未達顯著，不能推定等效或安全，HCl 仍待確認。

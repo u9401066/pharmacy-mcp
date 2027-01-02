@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlsplit
 JSTAGE = runpy.run_path(str(Path(__file__).with_name("atc3_jstage.py")))
 
 
-def page(raw, url):
+def page(raw, url, *, start=1, partial=False):
     if b"<!DOCTYPE" in raw.upper() or len(raw) > 4_000_000:
         raise ValueError("Unexpected XML")
     root = ET.fromstring(raw)
@@ -36,9 +36,10 @@ def page(raw, url):
     total = int(field("totalResults"))
     entries = root.findall("{*}entry")
     if (
-        field("startIndex") != "1"
+        field("startIndex") != str(start)
         or int(field("itemsPerPage")) != len(entries)
-        or total != len(entries)
+        or (not partial and total != len(entries))
+        or total < start - 1 + len(entries)
     ):
         return {"held": "incomplete_page", "total": total}, []
     links = {}
@@ -51,7 +52,8 @@ def page(raw, url):
         )
         link = link.split("_article")[0] + "_article"
         if not re.fullmatch(
-            r"https://www\.jstage\.jst\.go\.jp/article/[\w./-]+/_article", link
+            r"https://www\.jstage\.jst\.go\.jp/article/(?:[\w./-]|(?<=\d),(?=\d))+/_article",
+            link,
         ):
             raise ValueError("Unusable article identifier")
         key = doi or link
@@ -59,6 +61,32 @@ def page(raw, url):
             raise ValueError("Duplicate article on page")
         links[key] = link
     return {"total": total}, list(links.items())
+
+
+def collect_pages(key, tails, sources, raw):
+    """Credit no title hits until every contiguous page is accounted for."""
+    url = sources[key]["url"]
+    if "start" in parse_qs(urlsplit(url).query):
+        raise ValueError("Unexpected first page")
+    info, rows = page(raw(key), url, partial=bool(tails))
+    if not tails:
+        return info, rows
+    if "held" in info or not rows:
+        raise ValueError("Invalid initial page")
+    for tail in tails:
+        start = len(rows) + 1
+        expected = f"{url}&start={start}"
+        if sources[tail]["url"] != expected:
+            raise ValueError("Non-contiguous request")
+        next_info, more = page(raw(tail), expected, start=start, partial=True)
+        if next_info != info or not more:
+            raise ValueError("Inconsistent continuation")
+        rows.extend(more)
+    if len(rows) != info["total"] or any(
+        len(set(column)) != len(rows) for column in zip(*rows, strict=True)
+    ):
+        raise ValueError("Incomplete or overlapping pages")
+    return {**info, "pages": 1 + len(tails)}, rows
 
 
 def reconcile(cache, manifest):
@@ -76,10 +104,13 @@ def reconcile(cache, manifest):
     hits = defaultdict(list)
     urls = {}
     pages = {}
+    continuations = manifest.get("continuations", {})
+    if continuations.keys() - set(manifest["queries"]):
+        raise ValueError("Orphan continuation")
     for key in manifest["queries"]:
         if key in pages:
             raise ValueError("Duplicate query")
-        pages[key], rows = page(raw(key), sources[key]["url"])
+        pages[key], rows = collect_pages(key, continuations.get(key, []), sources, raw)
         for ident, url in rows:
             if urls.setdefault(ident, url) != url:
                 raise ValueError("Conflicting article locators")
@@ -119,14 +150,36 @@ def reconcile(cache, manifest):
     }
 
 
+def incremental(cache, manifest, prior):
+    """Replay each batch before comparing DOI or publisher keys, never clinical effects."""
+    report = reconcile(cache, manifest)
+    seen = set()
+    for earlier in prior:
+        seen.update(reconcile(cache, earlier)["hits"])
+    if prior:
+        hits = report["hits"].keys()
+        report["delta"] = {
+            "prior_distinct": len(seen),
+            "new_distinct": len(hits - seen),
+            "repeated": sorted(hits & seen),
+            "combined_distinct": len(hits | seen),
+        }
+    return report
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache", type=Path)
     p.add_argument("manifest", type=Path)
+    p.add_argument("--prior", type=Path, action="append", default=[])
     args = p.parse_args()
     print(
         json.dumps(
-            reconcile(args.cache, json.loads(args.manifest.read_bytes())),
+            incremental(
+                args.cache,
+                json.loads(args.manifest.read_bytes()),
+                [json.loads(f.read_bytes()) for f in args.prior],
+            ),
             ensure_ascii=False,
             indent=2,
         )
