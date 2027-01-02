@@ -319,16 +319,84 @@ def missing_sources(cache, review, tag):
     }
 
 
+def advance(report, batches):
+    """Replay independent, PMID-keyed readings against the original pending queue."""
+    pending = report.get("pending_by_pmid")
+    if not batches or not pending:
+        raise ValueError("Expected a pending queue and reading batches")
+    remaining = dict(pending)
+    inputs = dict(report["inputs"])
+    changes = []
+    for path in batches:
+        batch = read(path)
+        if path.name in inputs or batch.get("inputs") != report["inputs"]:
+            raise ValueError("Duplicate batch or different source inputs")
+        entries = batch.get("readings")
+        if not isinstance(entries, list) or not entries:
+            raise ValueError("Missing readings")
+        before = len(remaining)
+        for row in entries:
+            if not isinstance(row, dict) or set(row) != {
+                "pmid",
+                "codes",
+                "abstract_sha256",
+                "basis",
+                "next_step",
+            }:
+                raise ValueError("Expected reading only")
+            pid = row["pmid"]
+            original = remaining.get(pid) if isinstance(pid, str) else None
+            if (
+                not original
+                or row["codes"] != original["codes"]
+                or row["abstract_sha256"] != original["abstract_sha256"]
+                or any(
+                    not isinstance(row[key], str) or not row[key].strip()
+                    for key in ("basis", "next_step")
+                )
+            ):
+                raise ValueError("Stale, duplicate or incomplete pending reading")
+            del remaining[pid]
+        inputs[path.name] = sha(path)
+        changes.append(
+            {
+                "file": path.name,
+                "before": before,
+                "after": len(remaining),
+                "reviewed": [row["pmid"] for row in entries],
+            }
+        )
+    return {
+        "scope": "abstract_reading_only",
+        "through": report["through"],
+        "inputs": inputs,
+        "credit": False,
+        "clinical_transfer": False,
+        "changes": changes,
+        "remaining_by_pmid": remaining,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("cache", "gaps", "receipts", "preflight", "notes"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--advance",
+        type=Path,
+        action="append",
+        help="Replay one incremental reading batch, repeat in order",
+    )
+    mode.add_argument(
         "--access-tag", help="Replay one get_fulltext response per missing PMID"
     )
     args = vars(parser.parse_args())
     tag = args.pop("access_tag")
+    batches = args.pop("advance")
     result = report(**args)
+    if batches:
+        result = advance(result, batches)
     if tag is not None:
         result = missing_sources(args["cache"], result, tag)
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -1,0 +1,226 @@
+{
+  "inputs": {
+    "u05-two-short.json": "09e610f800391c7b92fa56df9518b5df242ea2ee51f1641c28f79a456637741f",
+    "u05-receipts.json": "70e35b405e1c7dfb6471426f63a263d1ede4ef00e632fe628ef63c0f3eb092b5",
+    "u05-preflight.json": "8846b8c75489ce30fc7bff5e48e8bf9ebc4b00382f1dfb92b7422ef6909ebd99",
+    "u05-notes.json": "66ad3a9b8f7de998a4b718afa80ddb1dc820d487990ff75f6a411291613f3494"
+  },
+  "readings": [
+    {
+      "pmid": "15864944",
+      "codes": [
+        "AC45855100"
+      ],
+      "abstract_sha256": "2bcc7963e0526a6efdeeae294ba7878916986c8c347a83835e6c7c0d15d6216a",
+      "basis": "婦科手術後 33 人合用 r-HuEPO 與口服 polysaccharide-iron，輸血 3 人、失訪 1 人排除。29 人 20 天內血紅素升幅中位數 1.9 g/dL。無可拆分單方。",
+      "next_step": "另查兩單方與合用，保留輸血及失訪分母。"
+    },
+    {
+      "pmid": "8876611",
+      "codes": [
+        "AC45855100"
+      ],
+      "abstract_sha256": "e6080ed0cf0602f2215266c68896f53f784b2570d91428355b08b63021baa5c8",
+      "basis": "21 人使用非口服 dextran 或 polysaccharide-iron oxide，鉻標記用於測量。",
+      "next_step": "核對口服複合物及具名合用藥。"
+    },
+    {
+      "pmid": "24342196",
+      "codes": [
+        "AC45855100"
+      ],
+      "abstract_sha256": "f8f3f5c7fc434874fd581b56a0e9e81237951458cb4c704a4f3dc9c1f4fe282d",
+      "basis": "早產兒 60 人隨機分兩組各 30 人，各用不同鐵劑。",
+      "next_step": "追兩藥同期暴露的原始研究。"
+    },
+    {
+      "pmid": "41112662",
+      "codes": [
+        "AC45855100"
+      ],
+      "abstract_sha256": "0fde7d4eb4e21396272c7513f6eb25b6abea202333f84139404f5c7261030906",
+      "basis": "四種鐵劑的成本效果和預算分析。",
+      "next_step": "回查引文的人體合用分組。"
+    },
+    {
+      "pmid": "8686917",
+      "codes": [
+        "KC00932244"
+      ],
+      "abstract_sha256": "d13f2dfb7e3fbfb82400c54e1f6be72e6d9577ca8e1d71cc60a1ffa4ef2bd6f5",
+      "basis": "以碳同位素比辨別生長激素製劑，提及 testosterone 的檢測策略。",
+      "next_step": "追具名製劑實際給藥的比較。"
+    },
+    {
+      "pmid": "1462011",
+      "codes": [
+        "BC21848263"
+      ],
+      "abstract_sha256": "ba2343b04db9cb40fc6bf3c0cda53110837cab269b10ea3bc632ce188fd3453f",
+      "basis": "血液過濾與體外肺支持期間藥量預測，teicoplanin 是被預測藥物之一。",
+      "next_step": "追同一支持條件下單一夥伴對暴露的影響。"
+    },
+    {
+      "pmid": "10078292",
+      "codes": [
+        "BC21848263"
+      ],
+      "abstract_sha256": "4742f5876e66fd49108ba616c0c652eacc014e374545c22d210800ba94fe855c",
+      "basis": "血液過濾與體外肺支持期間藥量預測，teicoplanin 是被預測藥物之一。",
+      "next_step": "追同一支持條件下單一夥伴對暴露的影響。"
+    },
+    {
+      "pmid": "2146452",
+      "codes": [
+        "BC21848263"
+      ],
+      "abstract_sha256": "7d9afd9ff27630d86a530d1ea646427988c127f7aef12bf03f16f87cec1b71aa",
+      "basis": "三種抗生素分別用於劑量模型，未見可分離的人體配對。",
+      "next_step": "查具名合用的人體比較。"
+    },
+    {
+      "pmid": "16614499",
+      "codes": [
+        "BC21848263"
+      ],
+      "abstract_sha256": "dcdf3ee0e29f3415b3a866efb1d75f5386d63e45aa8d4c625e0bd5cbcaa8f055",
+      "basis": "體外活性研究，無人體給藥。",
+      "next_step": "另追人體配對。"
+    },
+    {
+      "pmid": "987911",
+      "codes": [
+        "AC19263100"
+      ],
+      "abstract_sha256": "54cc1d231924b8729914f33365743cd07eaed216de7806d64be2842e009b8af6",
+      "basis": "大鼠運動反應，非人體比較。",
+      "next_step": "另追人體、鹽型與劑量。"
+    },
+    {
+      "pmid": "1581439",
+      "codes": [
+        "AC19263100"
+      ],
+      "abstract_sha256": "8d5e4755d290a8614dae4f2653a74059dc92e9f0586ed73b827c65accd9a9e60",
+      "basis": "皮下注射 scopolamine 或 methscopolamine nitrate 比較，鹽型與分組均不符。",
+      "next_step": "查實際登記 methylsulfate 及合用。"
+    },
+    {
+      "pmid": "1778098",
+      "codes": [
+        "AC19263100"
+      ],
+      "abstract_sha256": "c7cdb3d672435782c3dccc0048f3636e69d442bff5d078cdbedda01acf1769e9",
+      "basis": "15 人肌注誘發口乾，咀嚼測試未確立第二個藥物。",
+      "next_step": "查指定鹽型及獨立藥物對照。"
+    },
+    {
+      "pmid": "3256293",
+      "codes": [
+        "AC19263100"
+      ],
+      "abstract_sha256": "f390c54a0bc5b3e5c11bf9147227c563dee184ef0eda17cc4a9164b5120c609c",
+      "basis": "18 人用 methylscopolamine nitrate 誘發口乾觀察葡萄糖清除。",
+      "next_step": "查指定 methylsulfate，不能移用 nitrate。"
+    },
+    {
+      "pmid": "7418951",
+      "codes": [
+        "AC395971G0"
+      ],
+      "abstract_sha256": "c8b27a2cae0c1f38a174a4b3cb2fc612c30fbf6c168a99ff26e24509740bbcbd",
+      "basis": "Biperiden 與 benzhexol 分組比較，未見神經阻斷劑個別比較。",
+      "next_step": "查具名誘發藥與對照。"
+    },
+    {
+      "pmid": "225216",
+      "codes": [
+        "NC01580100"
+      ],
+      "abstract_sha256": "6ac2c4d7029f76f45bdd8f6c4c3b79f20388351db7481b599b467c31b71a6e42",
+      "basis": "15 人使用黃嘌呤衍生物，摘要未拆出 dyphylline 和 aminophylline 的合用及單用反應。",
+      "next_step": "查原始給藥組別及分母。"
+    },
+    {
+      "pmid": "41253009",
+      "codes": [
+        "KC00918209"
+      ],
+      "abstract_sha256": "510ab0bc12611d7527863340c189748af8870cb0c458e7fc95b9f00f72306ba9",
+      "basis": "67 人用 zoledronic acid 或 denosumab，各 25、42 人。鈣是測量值。",
+      "next_step": "追具名鈣劑的實際給藥與單用期。"
+    },
+    {
+      "pmid": "92062",
+      "codes": [
+        "AC20964329"
+      ],
+      "abstract_sha256": "d78e523984e193457cf5e977fb1ec2ac2063ff9a744a7726034320837f5045f5",
+      "basis": "Piperonyl butoxide 與 pyrethrins 在同組，lindane 為另一組。",
+      "next_step": "追同組給藥並核實製劑。"
+    },
+    {
+      "pmid": "6199884",
+      "codes": [
+        "AC20964329"
+      ],
+      "abstract_sha256": "28d589837d1fe96ce32440730c8541c08fcb5b5643cde29ed5f249b36c555946",
+      "basis": "六例混合溶劑中毒，無可分離的對照。",
+      "next_step": "保留中毒訊號，不外推至外用療程。"
+    },
+    {
+      "pmid": "24805102",
+      "codes": [
+        "AC20964329"
+      ],
+      "abstract_sha256": "3e4a98854d8ac420041ca26b19b9043da01ce3e66b4ef5c5b534d55bfcdcd105",
+      "basis": "過量中毒個案毒物動力學，缺單一夥伴的受控比較。",
+      "next_step": "追同途徑及有對照的人體暴露。"
+    },
+    {
+      "pmid": "8092425",
+      "codes": [
+        "A027040100"
+      ],
+      "abstract_sha256": "b9c457f3b3cd2875b400487ac612b1024011113619a5cd8da57836ee341cd527",
+      "basis": "減敏組和安慰劑組比較其他藥物用量。未證實 dexchlorpheniramine 的獨立配對，研究群體可能重疊。",
+      "next_step": "核受試者是否重複及實際給藥。"
+    },
+    {
+      "pmid": "8357473",
+      "codes": [
+        "A027040100"
+      ],
+      "abstract_sha256": "1e51fe5df684909ebeb8050f5ed12dbd34121f9cb1e3fdbc8eec43b8cd04787f",
+      "basis": "減敏組和安慰劑組比較其他藥物用量。未證實 dexchlorpheniramine 的獨立配對，研究群體可能重疊。",
+      "next_step": "核受試者是否重複及實際給藥。"
+    },
+    {
+      "pmid": "11237379",
+      "codes": [
+        "A027040100"
+      ],
+      "abstract_sha256": "60f01ef73500b2bf260dbecd6b6dd95a012d6b8281d8526922baecb557cd0485",
+      "basis": "Paclitaxel 前給 dexamethasone 及 dexchlorpheniramine，無獨立前處理對照。",
+      "next_step": "追分開前處理及 maleate 鹽型。"
+    },
+    {
+      "pmid": "23283047",
+      "codes": [
+        "AC44012329"
+      ],
+      "abstract_sha256": "83d9df3753de517de3e109ffa5f9f3521ca15166ecfa85ce267e810fc0795218",
+      "basis": "Butenafine 與 bifonazole 為不同治療。",
+      "next_step": "查同時使用及單方對照。"
+    },
+    {
+      "pmid": "24347774",
+      "codes": [
+        "AC44012329"
+      ],
+      "abstract_sha256": "f1f1547288325c1bfb5ad0e2580606c62bc9a63f8589a46d19d2bc3c76234aff",
+      "basis": "Whitfield 軟膏與口服 fluconazole 同組，外用 butenafine 在對照組。",
+      "next_step": "追確有 butenafine 合用的研究。"
+    }
+  ]
+}

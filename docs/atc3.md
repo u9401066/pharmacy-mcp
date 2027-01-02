@@ -5051,3 +5051,18 @@ d=docs/architecture/atc3
 .venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u06b.json" "$d/u06b-status.json" "$d/u08-archive.json" --arm-hints --species-hints
 .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u08b
 ```
+
+## u09
+
+[第一批 24 篇](architecture/atc3/u09-readings.json)依 [u05 固定分母](architecture/atc3/u05-recheck.json)逐篇核對。[差異與剩餘清單](architecture/atc3/u09-delta.json)中 189 個新增 PMID 已讀 25 → 49、待讀 152 → 128、缺摘要 12。另有 10 篇舊文重讀，不列入新增。研究核對不能直接增加夥伴。
+
+- [15864944](https://pubmed.ncbi.nlm.nih.gov/15864944/) 的 33 人同用 r-HuEPO 和口服多醣鐵，排除輸血 3 人及失訪 1 人。29 人的血紅素升幅中位數 1.9 g/dL，無法分辨單方作用。
+- [24347774](https://pubmed.ncbi.nlm.nih.gov/24347774/) 合用的是 Whitfield 軟膏與口服 fluconazole。外用 butenafine 為另一組。
+- [41253009](https://pubmed.ncbi.nlm.nih.gov/41253009/) 比較 25 人用 zoledronic acid 和 42 人用 denosumab，血鈣為測量值。
+
+重播時沿用 u05 的原收件及預檢版本。每個新檔保留相同的 `inputs`，`readings` 各項從待讀清單複製 PMID、全部代碼和摘要雜湊，附核對理由與下一步。依序追加 `--advance 檔案`。跨批重複、摘要異動、漏碼、缺文或已讀均會停止。輸出以 u05 所用的 u02b 為資料基準，獨立於後續圖譜版本。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json" --advance "$d/u09-readings.json"
+```

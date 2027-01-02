@@ -304,3 +304,77 @@ def test_u05_two_partner_gaps_account_for_all_189_new_pmids():
         assert M["missing_sources"](Path(folder), r, "u05") == access
         with pytest.raises(ValueError, match="partner queue"):
             M["report"](Path(folder), D / "u03-one-short.json", *args[1:])
+
+
+def test_u09_advance_is_bound_to_pending_abstract_and_all_codes(tmp_path):
+    import json
+
+    original = read(D / "u05-recheck.json")
+    first = D / "u09-readings.json"
+    expected = read(D / "u09-delta.json")
+    assert M["advance"](original, [first]) == expected
+    assert len(expected["remaining_by_pmid"]) == 128 and not expected["credit"]
+    assert len(original["pending_by_pmid"]) == 152
+    assert len(expected["changes"][0]["reviewed"]) == 24
+    assert "15864944" not in expected["remaining_by_pmid"]
+    other = tmp_path / "second.json"
+
+    def save(row):
+        other.write_text(json.dumps({"inputs": original["inputs"], "readings": [row]}))
+
+    example = read(first)["readings"][0]
+    save(example)
+    with pytest.raises(ValueError, match="duplicate"):
+        M["advance"](original, [first, other])
+    for bad in [
+        {"codes": []},
+        {"abstract_sha256": "0" * 64},
+        {"basis": " "},
+        {"next_step": None},
+        {"pmid": "23541567"},
+        {"pmid": "30463816"},
+        {"credit": True},
+    ]:
+        save({**example, **bad})
+        with pytest.raises(ValueError):
+            M["advance"](original, [other])
+    with pytest.raises(ValueError, match="different source"):
+        M["advance"]({**original, "inputs": {}}, [first])
+
+
+def test_advance_two_batches_preserves_shared_codes(tmp_path):
+    import json
+
+    report = {
+        "through": "snapshot",
+        "inputs": {},
+        "pending_by_pmid": {
+            pid: {"abstract_sha256": pid * 64, "codes": ["a", "b"]}
+            for pid in ("1", "2")
+        },
+    }
+    files = []
+    for pid, row in report["pending_by_pmid"].items():
+        path = tmp_path / f"{pid}.json"
+        path.write_text(
+            json.dumps(
+                {
+                    "inputs": {},
+                    "readings": [
+                        {
+                            "pmid": pid,
+                            "basis": "reviewed",
+                            "next_step": "follow up",
+                            **row,
+                        }
+                    ],
+                }
+            )
+        )
+        files.append(path)
+    result = M["advance"](report, files)
+    assert [change["after"] for change in result["changes"]] == [1, 0]
+    assert not result["remaining_by_pmid"] and not result["clinical_transfer"]
+    report["pending_by_pmid"]["2"]["codes"] = ["a"]
+    with pytest.raises(ValueError, match="incomplete"):
+        M["advance"](report, files)
