@@ -5793,3 +5793,13 @@ python scripts/atc3_citation_context.py .cache/atc3/review/PMC9147304.xml 356287
 [批次核對](architecture/atc3/u48-windows.json)共 25 頁、742 個 PMID，較 u45b 新增 482 個。兩頁有詞彙警告，[保留後重新檢索](architecture/atc3/u48-intake.json)。tinidazole 分年 178 筆，28984385 重疊，實為 177 篇。另查 [4009445](https://pubmed.ncbi.nlm.nih.gov/4009445/) 的 [舊判讀](architecture/atc3/u16-access.json)，本次 DOI 連至出版社時連線回應 403，仍不能把六種製劑間的差異歸給 guaifenesin。5067652 只有題名，待查原表。
 
 [圖譜](architecture/audits/ddi-20270102-u49b.json)共 1,475 對、[1,423 篇收件](architecture/atc3/u49b-status.json)，107 對訊號、9 項終點待查。[增量](architecture/atc3/reading-changes-u49b.json)涵蓋 u46、u47、u48，總計 3,999 次搜尋、73,332 筆回傳、44,956 個 PMID、229 個版本衝突。[前後涵蓋](architecture/atc3/progress-114-u49b.json)從 u45b 的至少一位 343/459 增至 344/459，滿三位維持 320/459（69.72%），差 94 席。符合台灣欄位且達三位仍 204 席，補充清單 10/10。[未達標](architecture/atc3/triage-114-u49b.json)各缺一、二、三位的席次分別為 13、11、115。
+
+## u50
+
+[逐筆存取紀錄](architecture/atc3/u50-access.json)延續 u48 的 84 個新缺摘要 PMID。Europe PMC 均未補到摘要。另連同三篇既有研究核對 87 個識別碼。以下結果均不增加人體藥物夥伴。
+
+- [13928673](https://link.springer.com/article/10.1007/BF00259328) 由 Europe PMC 補到 DOI，Crossref 有德文題名編碼問題，Springer 對到第 245 卷第 427–439 頁，公開摘要明列犬與貓。
+- [13629069](https://www.bmj.com/content/1/5122/622) 和 [3567779](https://www.cmaj.ca/content/136/11/1179) 的 PMC XML 都只有書目。前者 PDF 連結回傳 HTTP 200，內容為 HTML 登入頁，後者出版社回應 403。保留缺文狀態。
+- 4009445 查得的引用 2052532 是錠劑溶離題名，不能補出原試驗六種製劑的對照。5067652 在本批沒有查到引用，仍待追原表。
+
+12 個查找起點共回傳 44 個不重複的引用文章，扣除 7 篇已收件，[另取 37 篇](architecture/atc3/u50-receipts.json)。在 `scripts/atc3_preflight.py` 加 `--review-hints` 可重播[閱讀提示](architecture/atc3/u50-preflight.json)。23 篇帶有綜述、系統性綜述或統合分析標籤，另有 23146824 的題名以 Review 開頭。4 篇對照提示全都需要先回查原始文獻。即使沒有提示仍須核對，33430841 是另一種止咳糖漿的安慰劑試驗。原有隔離與分類不變。

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Filter review articles during intake](docs/atc3.md#u50) with `--review-hints`. Follow their references and verify the original study before adding a partner.
+
 [Compare benzonatate with guaifenesin](docs/atc3.md#u49b). One study reports the combination and both single agents during a capsaicin cough challenge. The three comparisons share a single PMID.
 
 [Trace a citation back to its paragraph](docs/atc3.md#u47). Check PMID, DOI and the inline pointer before using a citation to resolve a drug name.

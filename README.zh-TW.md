@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+批次預檢可加 `--review-hints` [辨認綜述與統合分析](docs/atc3.md#u50)，循引用回查原始試驗後再決定能否收錄。
+
 [查 benzonatate 與 guaifenesin](docs/atc3.md#u49b)。同一篇研究比較合用與兩個單方對辣椒素誘發咳嗽的反應。可一併核對台灣咳治得的三份附件。
 
 [從參考文獻回查正文段落](docs/atc3.md#u47)。確認 PMID、DOI 與引文位置，再判斷該段是否支持原藥名。

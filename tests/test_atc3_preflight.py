@@ -633,3 +633,38 @@ def test_u44_species_hints_never_clear_a_hold():
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         for tag in ("u44", "u44id"):
             M["replay"](Path(folder), D / f"{tag}-preflight.json")
+
+
+def test_review_hints_keep_original_holds_and_avoid_infix_keywords():
+    papers = {
+        "1": {
+            "title": "Review: cough challenge",
+            "publication_types": ["Journal Article"],
+        },
+        "2": {"title": "Retrospective review of patient charts"},
+        "3": {"publication_types": ["Comparative Study", "Review"]},
+        "4": {"publication_types": ["Systematic Review"]},
+    }
+    rows = {key: {"action": "read_other", "holds": []} for key in papers}
+    rows["4"]["holds"].append("version_conflict")
+    hints = M["review_hints"](papers, rows)
+    assert hints.keys() == {"1", "3"}
+    assert hints["1"]["title_prefix"] and not hints["1"]["types"]
+    assert hints["3"]["types"] == ["Review"]
+    assert all(not v["credit"] and not v["clinical_transfer"] for v in hints.values())
+    assert rows["4"]["holds"] == ["version_conflict"]
+
+
+def test_u50_review_hints_resolve_all_four_control_cues_to_reading_only():
+    doc = read(D / "u50-preflight.json")
+    assert len(doc["review_hints"]) == 24
+    controls = {
+        pid
+        for pid, row in doc["records"].items()
+        if row["action"] == "inspect_control_and_endpoint"
+    }
+    assert len(controls) == 4 and controls <= doc["review_hints"].keys()
+    assert doc["review_hints"]["23146824"]["title_prefix"]
+    assert "33430841" not in doc["review_hints"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        M["replay"](Path(folder), D / "u50-preflight.json")

@@ -124,6 +124,46 @@ def species_hints(papers, rows):
     return found
 
 
+def review_hints(papers, rows):
+    """Keep evidence syntheses as routes to sources even when trial language matches."""
+    found = {}
+    for pid, row in rows.items():
+        if row["holds"] or row["action"] == "quarantine":
+            continue
+        tags = papers[pid].get("publication_types") or []
+        evidence_types = sorted(
+            {
+                tag
+                for tag in tags
+                if tag.casefold()
+                in {
+                    "review",
+                    "systematic review",
+                    "meta-analysis",
+                    "scoping review",
+                    "network meta-analysis",
+                }
+            }
+        )
+        title = papers[pid].get("title") or ""
+        title_hint = bool(
+            re.match(
+                r"^\s*(?:(?:systematic|scoping) review|review|meta-analysis)\s*[:–—-]",
+                title,
+                re.I,
+            )
+        )
+        if evidence_types or title_hint:
+            found[pid] = {
+                "types": evidence_types,
+                "title_prefix": title_hint,
+                "next": "check_references",
+                "credit": False,
+                "clinical_transfer": False,
+            }
+    return found
+
+
 def arm_hints(papers, rows):
     """Return offsets into the original receipt, never extracted trial arms."""
     found = {}
@@ -414,6 +454,7 @@ def collect(
     highlight_arms=False,
     highlight_species=False,
     highlight_experiments=False,
+    highlight_reviews=False,
 ):
     report, _ = collect_with_articles(
         cache,
@@ -425,6 +466,7 @@ def collect(
         highlight_arms=highlight_arms,
         highlight_species=highlight_species,
         highlight_experiments=highlight_experiments,
+        highlight_reviews=highlight_reviews,
     )
     return report
 
@@ -440,6 +482,7 @@ def collect_with_articles(
     highlight_arms=False,
     highlight_species=False,
     highlight_experiments=False,
+    highlight_reviews=False,
 ):
     """Keep the selected articles local for downstream screening in the same pass."""
     queue, alerts = read(prior), read(status)
@@ -548,6 +591,7 @@ def collect_with_articles(
             if highlight_experiments
             else {}
         ),
+        **({"review_hints": review_hints(papers, rows)} if highlight_reviews else {}),
         **({"species_hints": species} if highlight_species else {}),
         **(
             {"title_review": interpret_title(cache, status, fresh, rows, papers)}
@@ -616,6 +660,7 @@ def replay(cache, path):
             highlight_arms="arm_hints" in report,
             highlight_species="species_hints" in report,
             highlight_experiments="experiment_context" in report,
+            highlight_reviews="review_hints" in report,
         )
         != report
     ):
@@ -705,6 +750,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Separate fertility mentions within broad experiment flags without overriding species checks",
     )
+    parser.add_argument(
+        "--review-hints",
+        action="store_true",
+        help="Identify review and meta-analysis tags without overriding holds or source actions",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
@@ -718,6 +768,7 @@ if __name__ == "__main__":
                 highlight_arms=args.arm_hints,
                 highlight_species=args.species_hints,
                 highlight_experiments=args.experiment_context,
+                highlight_reviews=args.review_hints,
             ),
             indent=2,
             ensure_ascii=False,

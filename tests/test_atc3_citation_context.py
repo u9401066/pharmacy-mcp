@@ -131,3 +131,64 @@ def test_incoming_references_and_discrepant_citation_context():
         )
         == audit["context"]
     )
+
+
+def test_u50_publisher_animal_abstract_and_login_page_are_not_human_evidence():
+    audit = read(D / "u50-access.json")
+    assert not audit["credit"] and not audit["clinical_transfer"]
+    for name, digest in audit["inputs"].items():
+        assert M["sha"](D / name) == digest
+    cites = audit["references"]
+    assert len(cites["collect"]) == 37 and len(cites["archived"]) == 7
+    receipts = read(D / "u50-receipts.json")
+    assert sorted(receipts["u50-cited"]["pmids"], key=int) == cites["collect"]
+    if not (folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    c = Path(folder)
+    cli = runpy.run_path(str(S / "ddi_update.py"))
+    assert (
+        cli["replay_intake"](c / "hits", read(D / "u50-intake.json"), receipts)["ready"]
+        == 1
+    )
+    history = runpy.run_path(str(S / "atc3_page_extension.py"))["archive"](
+        D / "sweep-114-u49b.json"
+    )
+    known = {p for r in history.values() for p in r["pmids"]}
+    gate = read(D / "u48-preflight.json")
+    assert (
+        M["citation_batch"](
+            c, gate, {pid: o["file"] for pid, o in cites["sources"].items()}, known
+        )
+        == cites
+    )
+
+    def check(data):
+        path = c / data["file"]
+        assert M["sha"](path) == data["sha256"]
+        return path
+
+    ep = audit["europe_pmc"]
+    assert set(ep["missing"]) == {
+        p
+        for p, r in gate["records"].items()
+        if not r["previous"] and r["action"] == "retrieve_abstract"
+    }
+    records = read(check(ep))
+    sources = {a["id"]: a for a in records["results"]}
+    assert len(sources) == records["hit_count"] == 87 and len(ep["missing"]) == 84
+    assert set(sources) == set(ep["missing"] + ep["additional"])
+    assert all(not sources[p].get("abstractText") for p in ep["missing"])
+    review = audit["reviews"]
+    for pid, pmc in (("13629069", "PMC1992693"), ("3567779", "PMC1492164")):
+        check(review[pid]["publisher"])
+        raw = check(review[pid]["xml"]).read_bytes()
+        assert M["Q"]["M"]["_article"](raw, pid, pmc).find("./body") is None
+    html = check(review["13629069"]["pdf_attempt"]).read_bytes()
+    assert not html.startswith(b"%PDF-") and b"Log in through your institution" in html
+    entry = review["13928673"]
+    meta = read(check(entry["crossref"]))
+    assert meta["DOI"].lower() == sources["13928673"]["doi"].lower() == entry["doi"]
+    publisher = check(entry["publisher"]).read_text()
+    assert "studied in dogs and cats" in publisher
+    assert 'citation_firstpage" content="427"' in publisher
+    assert 'citation_lastpage" content="439"' in publisher
