@@ -1,0 +1,4450 @@
+{
+  "scope": "registry_text_crosscheck_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u75b",
+  "inputs": {
+    "u79-scan.json": "f1dddab3a9f1271bf5a2c814fc8936559aad4753af874b959694e5b307c5480e",
+    "sweep-114-u75b.json": "9c615870a63350f8b093797a3ba7e2ce78dcfa962828885a4d306c22d22b06d3",
+    "u79-queue.json": "164e048b5ef7dfc753201f94afd84bf3228111840f51ac14034dbb3ace85a933",
+    "u79-receipts.json": "1c5efbded6b7d3b87f6514eee4d938e18c3c4171f0c64e4428e7f486e66bca07",
+    "u79-preflight.json": "ea7e5f7c93fb98a15958274e38e50e10358b6ddc8528222f24b97646b9be0302",
+    "u75b-status.json": "0022568fdd64014714eb3f7f78fe05069c1831e75604cff9cddd5c1d1913b0c6"
+  },
+  "prior_sha256": null,
+  "counts": {
+    "no_nct_in_text": 57,
+    "same_ids": 115,
+    "need_abstract": 2,
+    "overlap_only": 17
+  },
+  "revisit": [
+    "15985582",
+    "17105455",
+    "17845167",
+    "19724732",
+    "20155590",
+    "20350147",
+    "20359934",
+    "20377116",
+    "20396496",
+    "20487038",
+    "20819318",
+    "21134045",
+    "21174051",
+    "21454813",
+    "21652026",
+    "21791356",
+    "21798658",
+    "21816833",
+    "21840602",
+    "21861971",
+    "21883197",
+    "22021883",
+    "22247489",
+    "22409563",
+    "22464310",
+    "22503020",
+    "22673486",
+    "22965657",
+    "23064478",
+    "23098762",
+    "23147964",
+    "23163490",
+    "23190342",
+    "23295789",
+    "23379292",
+    "23604344",
+    "23608668",
+    "23892704",
+    "24401022",
+    "24638012",
+    "24745637",
+    "24754838",
+    "24910934",
+    "25080874",
+    "25103870",
+    "25115882",
+    "25288099",
+    "25324317",
+    "25344064",
+    "25500317",
+    "25719754",
+    "25882396",
+    "26030192",
+    "26092045",
+    "26133547",
+    "26231052",
+    "26244563",
+    "26318836",
+    "26501236",
+    "26509943",
+    "26639149",
+    "26798977",
+    "26940892",
+    "27130272",
+    "27653448",
+    "28140392",
+    "28477440",
+    "28625615",
+    "28634000",
+    "28751558",
+    "29093068",
+    "29255066",
+    "29296805",
+    "29330071",
+    "29404713",
+    "29749403",
+    "29753118",
+    "29781237",
+    "29877131",
+    "29880603",
+    "29933562",
+    "29980535",
+    "29985978",
+    "30204515",
+    "30252856",
+    "30522969",
+    "30630956",
+    "30646197",
+    "30845917",
+    "30918101",
+    "31050355",
+    "31061021",
+    "31112399",
+    "31166681",
+    "31196847",
+    "31455851",
+    "31529136",
+    "31559634",
+    "31609787",
+    "31723767",
+    "31794936",
+    "32108436",
+    "32305093",
+    "32639561",
+    "32665528",
+    "32741133",
+    "32779096",
+    "32780015",
+    "32884828",
+    "32888452",
+    "32918964",
+    "32985341",
+    "33026630",
+    "33026631",
+    "33054084",
+    "33081705",
+    "33131249",
+    "33206382",
+    "33211907",
+    "33419261",
+    "33524060",
+    "33605445",
+    "33626251",
+    "33675113",
+    "33688908",
+    "33955921",
+    "34018029",
+    "34039905",
+    "34078259",
+    "34092664",
+    "34174187",
+    "34185708",
+    "34225296",
+    "34320287",
+    "34339951",
+    "34341153",
+    "34384301",
+    "34709929",
+    "34792177",
+    "34865212",
+    "34932440",
+    "34942136",
+    "34957963",
+    "34976286",
+    "35014928",
+    "35021599",
+    "35166150",
+    "35330880",
+    "35377947",
+    "35400537",
+    "35588104",
+    "35708885",
+    "35829925",
+    "35906608",
+    "35979039",
+    "36136523",
+    "36206385",
+    "36244364",
+    "36617990",
+    "37072421",
+    "37085877",
+    "37148485",
+    "37160401",
+    "37315225",
+    "37801707",
+    "37944541",
+    "38153735",
+    "38224591",
+    "38228287",
+    "38287923",
+    "38319255",
+    "38598745",
+    "38620092",
+    "38640068",
+    "38705943",
+    "39082668",
+    "39475143",
+    "39953376",
+    "40198878",
+    "40266025",
+    "40329224",
+    "40704633",
+    "40802943",
+    "40894163",
+    "40944848",
+    "40968493",
+    "41366694",
+    "41393002",
+    "41933889",
+    "42385757",
+    "42931526"
+  ],
+  "removed": [],
+  "records": {
+    "15985582": {
+      "references": {
+        "NCT01700387": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "0956ff697233d454e051c267af4d55ec1e53516bdf5f4f6d46a11c78ac0a0398": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "17105455": {
+      "references": {
+        "NCT01700387": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "76e0b295aac1ca4d0765b680feee5eb08d65164399af57d954fd875824aa538e": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "17845167": {
+      "references": {
+        "NCT00963508": {
+          "permethrin": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "9c22b9147acb5b81cf6136306c1687962ebde6add17d80edfae26f8cb86b525d": [
+          "t17-perm",
+          "t22-s90-perc-2",
+          "u03-per1",
+          "u46win-perm1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "19724732": {
+      "references": {
+        "NCT00775203": {
+          "trazodone": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "fae7df790e9d74c18cdd6d4516e7c80cf79ee34455501b0e61490613f0032fb0": [
+          "u36-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "20155590": {
+      "references": {
+        "NCT00253890": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "4481831f5143238aa416bf4af97f2cc36bf386cf2c8a6cfec6ba04ba1679480c": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "20350147": {
+      "references": {
+        "NCT00621959": {
+          "levocetirizine": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "876bc2d5f845eeabf42ebaae3bb57e6580cf0c93009a0716cef071f4599cb02c": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00621959"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "20359934": {
+      "references": {
+        "NCT00257660": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        },
+        "NCT00288509": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "88de38ab4cd7b2c166da628265459cebcd1bf4ccd34260d83eaa056f7f7eefc4": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "20377116": {
+      "references": {
+        "NCT00621959": {
+          "levocetirizine": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7c7645d55d1f6e40fe08c5b26ea3365e110a157121c111d31c0b4fb46eb2e3c8": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "20396496": {
+      "references": {
+        "NCT01700387": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "22b8cad9c9085080b3b18d482acbabe6abaf19445f9e179f397951f2970ddec8": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "20487038": {
+      "references": {
+        "NCT00156910": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "8b361755ee6b1b2cbf8a2a371e137f3fdbc6c9d55b1241125ec2a53b5949e80d": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00156910",
+        "NCT00168428"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "20819318": {
+      "references": {
+        "NCT00619801": {
+          "levocetirizine": [
+            "DERIVED"
+          ]
+        },
+        "NCT00628108": {
+          "levocetirizine": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "b684c7a8a08fe539715b4a42daa6c2057fae99d6045a1ffa0d10978fc8e07825": [
+          "u36-registry-3",
+          "u46-lev"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "21134045": {
+      "references": {
+        "NCT00777803": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "a3c504ce988770929669afe24a143a74b8864a600ce6b27bb99226e4a988b97c": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "21174051": {
+      "references": {
+        "NCT00549783": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "cd6ad70394603dd071354b56a5db5a790e5a95387504cad50d4ae9a7d5898b5c": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "21454813": {
+      "references": {
+        "NCT00964548": {
+          "dantrolene": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "e3a5b6ebae38ea689656b44aa08c35d79ee414d96d269042a057bc0cec22b5a9": [
+          "t19-danmus",
+          "u02-dan",
+          "u46-dant"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00964548"
+      ],
+      "cues": []
+    },
+    "21652026": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "07da632cf13fa6c993d5c375156afc3064ff67939cd18565b9507194c4bbda07": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "21791356": {
+      "references": {
+        "NCT00451191": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "25241aebd1d328665b91a9073541d32bb647884c2dde5d3beb0c2e16f72a19f8": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "21798658": {
+      "references": {
+        "NCT00461292": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "994c7c820df79d2cb2659e417b6743c601be0cf6c4a0c71a86b51bce97bdb5f4": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00461292"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "21816833": {
+      "references": {
+        "NCT01088048": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "5d79c629e6a51fdbbba0fb85492dda49d81a3cac59374337427a98cb23536f02": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "21840602": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "9862b7bb6caf3d13e908fafde6533001aaf764da7991fb0718018a451fdcf907": [
+          "u36-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "21861971": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "a719d21ed558019c807c7abe2bc53fa73e7cab7c475cab9df357a12bda11d335": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "21883197": {
+      "references": {
+        "NCT00156910": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "777e3561a522957d281782cb0cbe43945a03d802baaceb054d3bbf5aa3a60b11": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "22021883": {
+      "references": {
+        "NCT00447772": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "d64b0429f936b272bf6d43f003cd291eb3765dad533f5f3afd26c782117fb06d": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00447772"
+      ],
+      "cues": []
+    },
+    "22247489": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "67632980ea5f0f0ed7e2bcc9d6fe105e72cc9cca978a827f22e1138b99ee87fc": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00132691"
+      ],
+      "cues": []
+    },
+    "22409563": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2b5ac66e8c6ec770b1a3bddc1a32d5aea20d2ab1941793acdfcdafaf5dff6cc0": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "22464310": {
+      "references": {
+        "NCT00168454": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "6e0f17885e8448647c67d47a6fe8b354531bc94978ff3b6326b07ce36a35172b": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00168454"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "22503020": {
+      "references": {
+        "NCT00311376": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7301f846e8b368eea074ac188a60c2e842540d045a1d2f703b5553f2bbf0bba9": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "22673486": {
+      "references": {
+        "NCT00447876": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "3a50dbe40e928061650f7b915ceaef1834c8dd9429e74bb0dec6fc3ee87a34a8": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "22965657": {
+      "references": {
+        "NCT00461292": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "e5a7b834c71f9d2510c667f5f89ea6784ea6af13c370ae8662fdcca3277bb3f3": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "23064478": {
+      "references": {
+        "NCT00661089": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "6c7c096c7c2b93791b4997fd7e0fe56c43bcee29599c9b4cd4fae25d0d838ad0": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "23098762": {
+      "references": {
+        "NCT00284518": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "0747db67be7ae8aa1de77e8577bc0c93041cfd231d86e488c7907937602f1dd1": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00284518"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "23147964": {
+      "references": {
+        "NCT01586091": {
+          "levocetirizine": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "12b94d16d11ad24dc6d146604cdbf213944f0f23a4daae636771a7f8cd19a297": [
+          "s19-levocetirizine-arm",
+          "s58-levo-anti"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "23163490": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "9acb20b09f6311b89633351f20eac2e683dec142c8a082722aa51e277fb8713b": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "23190342": {
+      "references": {
+        "NCT00512135": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "b180d9c48bb2189baf3ff4680b7d79a6d7840a8ea7f485c63d1df99a7735e599": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "23295789": {
+      "references": {
+        "NCT00210353": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "a90a2c8fb5eb73244af3e65adcea0a0600c23a5788b44f1d76894b44fdd8405c": [
+          "t22-s86-chl",
+          "u32-linked",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor0"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "23379292": {
+      "references": {
+        "NCT00770029": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "01be5c67037e3cc847e9edf6e21af5c0cbc4184be942bca175a1856b40f7db17": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "23604344": {
+      "references": {
+        "NCT00447772": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "5fedf57c3ba0099f2dd260582438b4132873368b08874593150fc0d18345daae": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "joint"
+      ]
+    },
+    "23608668": {
+      "references": {
+        "NCT00910520": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "3fc394f24de509157366d237d8d9268ae405c98e5a1b6f32a5b75cee96e6322f": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00910520"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "23892704": {
+      "references": {
+        "NCT00311376": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "9cb9596a06bbe5947da6986255d1c06d34966a20011b047ae8c36ae4933e52b7": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00311376"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "24401022": {
+      "references": {
+        "NCT01010061": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "54a33722b5494330f755aff886081ad7e33e2687e9c2b55bd6a0161dc1850f53": [
+          "s84-chl",
+          "s86-chl",
+          "s90-chl",
+          "s96-chlor2",
+          "t01-chl",
+          "t11-chltri",
+          "t17-chlor",
+          "t22-s86-chl",
+          "t22-s90-chl",
+          "t25-s48-chl-pk-2",
+          "t25-s90-chl-3-3",
+          "t69-cl",
+          "t80x-cl",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01010061"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "24638012": {
+      "references": {
+        "NCT00532129": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "dd022189e28c2b5c13925470bb48a566f92921851dc5f0c198d7e43b5e1e1407": [
+          "s86-chl",
+          "t11-chltri",
+          "t22-s86-chl",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "joint"
+      ]
+    },
+    "24745637": {
+      "references": {
+        "NCT01454414": {
+          "permethrin": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "cfa3f1e4923937ecfe4670e76e552018b7754fdb5d31a28e518a7ea024fb3737": [
+          "u36-registry-1",
+          "u46win-perm2"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "24754838": {
+      "references": {
+        "NCT00910520": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00910845": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "16150596960e1dee2249fd613a390f4417288b433b9853e7406a206a4a6361a0": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00910520",
+        "NCT00910845"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "24910934": {
+      "references": {
+        "NCT01392963": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "9af9e9f89dcb8f3d28274ef6089e2f3b167436893ace32afba8776c840d61230": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01392963"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "25080874": {
+      "references": {
+        "NCT00156910": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "bfbd17a25c9f396a482bd308e60fd1a6249b110bb0ad86eb3f44e945e6af3597": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00156910",
+        "NCT00168428"
+      ],
+      "cues": []
+    },
+    "25103870": {
+      "references": {
+        "NCT00748189": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "fba33c90e11aee67e6c88835d686bd6e205e845090d3fb1a126e5de7d4725c8b": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "25115882": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2a4e07097761a238891d8866e16093d8dc7961450936ea9eb9c99eb9c1c4acb2": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "25288099": {
+      "references": {
+        "NCT00311376": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00461292": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "372256544cd63de263a34fbee89aead326b35b80b012d80e76d7e95f4a7a1cc9": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00311376",
+        "NCT00461292"
+      ],
+      "cues": []
+    },
+    "25324317": {
+      "references": {
+        "NCT00257660": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00288509": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "70382cbec1473feea60343d0ad3d2c4c7124da86854bc63208a0b083a4d0ab3d": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00257660",
+        "NCT00288509"
+      ],
+      "cues": []
+    },
+    "25344064": {
+      "references": {
+        "NCT01024972": {
+          "dantrolene": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "afe4f51c142433f13542c75a58578160772e8678ea822cda5a0e5dd109be0e9d": [
+          "u02-dan",
+          "u46-dant"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01024972"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "25500317": {
+      "references": {
+        "NCT00156910": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "c569a4ccd7fc48618980573ce1b52b15429614852028cb271eac6fdf6fdba2bc": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00156910",
+        "NCT00168428"
+      ],
+      "cues": []
+    },
+    "25719754": {
+      "references": {
+        "NCT01817907": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "a65c525e9e4f281636a04bb8be99536b97a8ab73383d762d1653722a775a15bd": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "25882396": {
+      "references": {
+        "NCT00748189": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ab3985ec459142a47d225642af9cddc25c751cbfbf431b02e21b3a8665445883": [
+          "s86-chl",
+          "s96-chlor",
+          "t22-s86-chl",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00748189"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "26030192": {
+      "references": {
+        "NCT01313767": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "a01e8d4bd2e67ff072ba54de5dee51a3e9ec6e7a9ef96ced4c74a796e778938a": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01313767"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "26092045": {
+      "references": {
+        "NCT02213055": {
+          "permethrin": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "126975349d543a3d33bb79f4bf9d72c6349a373a7a357466e54459f4b90621d5": [
+          "t05-dimb"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02213055"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "26133547": {
+      "references": {
+        "NCT01516892": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "e15f2cd60dcf4922a62584f3a468041125ab577a48e8ff0a0b04bd61680c4a25": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01516892"
+      ],
+      "cues": []
+    },
+    "26231052": {
+      "references": {
+        "NCT00910520": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00910845": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "90669ef10d97138584a90505fea41b7fd819494d84a3d163eac7ad755d0c4d0d": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00910520",
+        "NCT00910845"
+      ],
+      "cues": []
+    },
+    "26244563": {
+      "references": {
+        "NCT00971620": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "096a1278e5e8a1d76d708bb57212064d7f1369a3cfa63a5b5457e2321369f069": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00971620"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "26318836": {
+      "references": {
+        "NCT01313299": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "54bbc477692a9707ff63a3420917dbae6f1cb1e39c0de0ed49f391be965d99b5": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01313299"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "26501236": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "75beadc567112563b15bb90fa0464d01f722aef0c770d38b9dae446fd7a921d2": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00132691"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "26509943": {
+      "references": {
+        "NCT02096081": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "c693f785accc2b3a7c134a6eeb0dd649fb8f04f5dd23a57e77f0a26931e3f0d0": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "26639149": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "575bb1393101376aff398e76a8d844e03c2732864134e8fc19a687bc41e593c1": [
+          "u36-registry-3",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01722487"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "26798977": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7a621cc720549274d0e01cddda9fba7734d865bfb8582ac37be4d7850ecbfb2b": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "26940892": {
+      "references": {
+        "NCT01651442": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "9fd6025b0a1d7045f563b28d9b76561e8050bb6df4991dbd2e8241a09f1c8b8c": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01651442"
+      ],
+      "cues": []
+    },
+    "27130272": {
+      "references": {
+        "NCT02655354": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "222af18da996e0abd42883eadb2b1cae608d4e7c3510211acc38022e02c70e44": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02655354"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "27653448": {
+      "references": {
+        "NCT01261611": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2dc33896f8008c8d7cf06dc327c95bd53d60a15e275a68073bff78493cfbd4c3": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "28140392": {
+      "references": {
+        "NCT00910910": {
+          "chlorambucil": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "a8ed79fcabe0fbd34a6f920a31026b92727cea8819b7796ec018df9abc0a514b": [
+          "u36-registry-1",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "need_abstract",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "28477440": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "3574a1306888b95504b99f869c221c16d4aa80b7d90a2b067a584da10cf7fa6d": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00132691"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "28625615": {
+      "references": {
+        "NCT01313299": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "1c5e4f440a5d8991df7dc0b2695c624a65c16fb04ec65e63d6c4845ad1259318": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01313299"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "28634000": {
+      "references": {
+        "NCT01313299": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "4f5113928b06688f27f19a1c8bc366379420d0056c5795cf5c549ce98ec499fb": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01313299"
+      ],
+      "cues": []
+    },
+    "28751558": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "26f936a5dc3d149f8ca759914ffa4b4f3b06881ab9c16284b0f76d73a2b1c1ec": [
+          "u36-registry-3"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "29093068": {
+      "references": {
+        "NCT01249404": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT01251367": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "d15027587facc6c1a193c06de175aafc010b524e4429375ade20cb15f118781d": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01249404",
+        "NCT01251367"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "29255066": {
+      "references": {
+        "NCT02053610": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "84e7b441ddfc89a3a40160649f13e058a0521c50120cccd3616920c792d7d1f1": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT00281918",
+        "NCT00769522",
+        "NCT02053610"
+      ],
+      "cues": []
+    },
+    "29296805": {
+      "references": {
+        "NCT01088048": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "e27424d8d56c742350622f6017b616b2a6ba952e60bcc8710d0cf4898d5a9c41": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01088048",
+        "NCT01090414"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "29330071": {
+      "references": {
+        "NCT01575054": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "fbe6eeeec546896839f0129882ea7efaa8d81dfb7cad6c18993da9fc9a59d6c4": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01575054"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "29404713": {
+      "references": {
+        "NCT01516892": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "abf27f7bd813ab3f6d715e2e4957947ebcf43c585729d7b4037e8cfd1f6604cb": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01516892"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "29749403": {
+      "references": {
+        "NCT01905943": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "65c5624c359e2e17e645401aa49d07339c5408d137396fd0c179659d38fb63f8": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01905943"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "29753118": {
+      "references": {
+        "NCT02230956": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "88c77ad103bcba8598ad76469992919268dc4d6c4735235fd077c4f0a169292a": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02230956"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "29781237": {
+      "references": {
+        "NCT01313299": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT01313312": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "b1e075cc87674561edfad4a132cff1f02b61459df666f7302821be8e0db69b8e": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01313299",
+        "NCT01313312"
+      ],
+      "cues": []
+    },
+    "29877131": {
+      "references": {
+        "NCT01662492": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "cefe460958afd17494591a3e5026cf51ca60661b05d0c61f024b1a42b4198966": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "29880603": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "479a0ffebb6fc65b0c13a39fef93df3a65649c451f89a56ca2169589b22dfc10": [
+          "u36-registry-2",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "29933562": {
+      "references": {
+        "NCT02321436": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7f255525c314f0d32dc9ff73245894e55875b56375f3acea31138b0b7179c38b": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02321436"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "29980535": {
+      "references": {
+        "NCT01950520": {
+          "dantrolene": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "1d3a2fd102445e9a0119b374a8c7d99ba6504f48dd9815d87ec5e56fb384acda": [
+          "u34-result"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "29985978": {
+      "references": {
+        "NCT02775617": {
+          "permethrin": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "4b421ad2df0f9f6c26010f8ee9edfd8a9fccb67573efcf121c7fe9e603808827": [
+          "t73-trial-5",
+          "u34-result"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02775617"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "30204515": {
+      "references": {
+        "NCT02106351": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "f37f3374105a01dc6381055631a67cda181edffa4a2adf79281493007f2fbe15": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02106351"
+      ],
+      "cues": []
+    },
+    "30252856": {
+      "references": {
+        "NCT03236168": {
+          "permethrin": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "6354fab9f8ef57e82ab16a8a4403aa9a577fef0536316e56075a801ef6c35567": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03236168"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "30522969": {
+      "references": {
+        "NCT02264574": {
+          "chlorambucil": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "bcc87eb01170bc03866d4d468b15e1bcb0b9276ed777be0634e0f858abe7e287": [
+          "s84-chl",
+          "s86-chl",
+          "s90-chl-3",
+          "s96-chlor",
+          "t11-chltri",
+          "t17-chlor",
+          "t19-chlr",
+          "t22-s86-chl",
+          "t25-s90-chl-3-3",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02264574"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "30630956": {
+      "references": {
+        "NCT01516892": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "174f55717eeecf28e7672b7865db659f8a4bbdc44c9d5096d96ab5ce3f38d939": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01516892"
+      ],
+      "cues": []
+    },
+    "30646197": {
+      "references": {
+        "NCT01943435": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "af4bd19aff1ec1550305fc9eda15e9e84cb957a5589137394b4bd2c67e9fdc39": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01943435"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "30845917": {
+      "references": {
+        "NCT01686581": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "a1a1c64e77eae061925c4a1a7ee64fad5ab097564b3957cd2410f97b4486efcf": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01686581"
+      ],
+      "cues": []
+    },
+    "30918101": {
+      "references": {
+        "NCT02091739": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "72c5c7de48ee78b864469c1d92bf9fa72dbf42e72cd27eefbb6e9034bb0449b3": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02091739"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "31050355": {
+      "references": {
+        "NCT01010061": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "374e71266c698c13b70a433bfba94937660936cf119c16390252fe39500e8482": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "joint",
+        "exposure"
+      ]
+    },
+    "31061021": {
+      "references": {
+        "NCT01682148": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2d940f275fb000133f3a3233e0a3d5095f4f5c2a8a50fb894b949d3414af964c": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01682148"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "31112399": {
+      "references": {
+        "NCT00156910": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "6fa6932c9a44fb1452f504685f327a4b33e90cacbdac442e43cffeb9fb62bc57": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00156910",
+        "NCT00168428"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "31166681": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ad8ad46dd4e640b019347f6f9a6bd9cfd74db87f5402c005af2435fd5a1c236b": [
+          "s90-chl",
+          "t01-chl",
+          "t11-clpk",
+          "t22-s90-chl",
+          "t69-cl",
+          "t80x-cl"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02242942"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "31196847": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "4b45515d2b2f66025568b24803a70d9afd6af3937737c04f64a3221d5d3eb700": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01105247",
+        "NCT01109069",
+        "NCT01578707",
+        "NCT01722487",
+        "NCT01724346"
+      ],
+      "cues": []
+    },
+    "31455851": {
+      "references": {
+        "NCT01905943": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "d2d6cc084cb66b4d27b63474fa03c4d6743520c9a31cd9285c45786e533de95b": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01905943"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "31529136": {
+      "references": {
+        "NCT01251367": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "794b39937ca1c18ef7403465fdf4ec7339bf9788625b8f32c284d1e66b9955fe": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01251367"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "31559634": {
+      "references": {
+        "NCT02191579": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "b82a2dcf26f320c8083b8604f84740b2623b0c0a6451dd10317a6d424f343817": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02191579"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "31609787": {
+      "references": {
+        "NCT02116361": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "697716ad12a3f5774650bcfcc0cd75eba2b24ddbcab1050a8c78fac3651f302c": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02116361"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "31723767": {
+      "references": {
+        "NCT01088048": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "e178e1c2c4495061ab7c5b17b884f72cdc004b8670b67ca899d28fa07f03ece7": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01088048"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "31794936": {
+      "references": {
+        "NCT02091739": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2b269da80264fa11de47a6498f22f9e42007c398c10575307103af13c46d48da": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02091739"
+      ],
+      "cues": []
+    },
+    "32108436": {
+      "references": {
+        "NCT01249404": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT01251367": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "26bd6e113d952b39de7e2f51132a89326ddaf2eccd5c3a510ad14f7cb0a2ed0b": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "32305093": {
+      "references": {
+        "NCT02475681": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "e0f75ce03e839b2d96d5b621fe7007a98a236e40030d0f2a24e7d6b59c69215a": [
+          "s34-chlorambucil-arms",
+          "s84-chl",
+          "s86-chl",
+          "s90-chl",
+          "s90-chl-3",
+          "s96-chlor",
+          "s96-chlor2",
+          "t01-probe3one",
+          "t01-chl",
+          "t09-chl",
+          "t11-clpk",
+          "t11-chltri",
+          "t17-chlor",
+          "t22-s86-chl",
+          "t22-s90-chl",
+          "t25-s90-chl-3-3",
+          "t69-cl",
+          "t80x-cl",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02475681"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "32639561": {
+      "references": {
+        "NCT01651442": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "631d88047906e1950c5b3702e0313c94995391751754faae39ece9ce0e77aa67": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01651442"
+      ],
+      "cues": []
+    },
+    "32665528": {
+      "references": {
+        "NCT00910845": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT01945489": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7cccd1a9992c43ce7c2dd18213787c5fa53196465e78c9b88b755d4edb5b677a": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "32741133": {
+      "references": {
+        "NCT01249404": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT01251367": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "541ac09f22ff82e1c9d0e88803e72cd34203f3d6b5772a7ff661f9675aab0081": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01249404",
+        "NCT01251367"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "32779096": {
+      "references": {
+        "NCT01896895": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7b5fb760d6c10c5910142a789860bd7a317319242b7a6bb0cff3e54031843a1f": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01896895"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "32780015": {
+      "references": {
+        "NCT01348542": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7703e5b4e9e28cd0e8cdee4373fe12068a911f7dfe5cbe8a49e184ee867cc66b": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01348542"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "32884828": {
+      "references": {
+        "NCT01753336": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "832c805d63af12642cae73f0ef801d546c798cd53e99c1b02297411442961a50": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01753310",
+        "NCT01753336"
+      ],
+      "cues": []
+    },
+    "32888452": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "fbf22df5a563e80e27f394bf0f899616213c86414793817eec9d7eb7046a5957": [
+          "s90-chl",
+          "s96-chlor",
+          "s96-chlor2",
+          "t01-chl",
+          "t11-clpk",
+          "t17-chlor",
+          "t22-s90-chl",
+          "t69-cl",
+          "t80x-cl",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02242942"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "32918964": {
+      "references": {
+        "NCT00132691": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "da25b7290a4aedf6cd67482315b009d41ffb35f6544941a78ee57d3420cfa024": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "32985341": {
+      "references": {
+        "NCT02191579": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "4276befaefedf506e3ed1febe810dde5e7945c33fb60a4843691f2e8d507cadd": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02191579"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33026630": {
+      "references": {
+        "NCT00156910": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "d1ba8770cc1c4a355c5dcdd23c560498855e7e413846eb6644f57dc04eb031c0": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00156910",
+        "NCT00168428"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33026631": {
+      "references": {
+        "NCT00156910": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "69e45d13932d5d1019aeec64b8bb7eafa48c7dba654e28dc3883bb4b74e6cab8": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00156910",
+        "NCT00168428"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33054084": {
+      "references": {
+        "NCT00748189": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "499844cbf6ed6118f62857df982c64f68ed359eb842b454f3378dc7855fc1af8": [
+          "u36-registry-2",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00748189"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33081705": {
+      "references": {
+        "NCT03534284": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "cacf2cbe8e254fe4c011ff39901afef904248939a616049bc8dafb2e32dcc833": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03534284"
+      ],
+      "cues": []
+    },
+    "33131249": {
+      "references": {
+        "NCT01010061": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "980552759821e066e047a3cd9da8bdbc4e5dd68f8d0457b2c1b3f54fc58a3773": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33206382": {
+      "references": {
+        "NCT02106351": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "0443e4c7c535900801b5cc2636f6714b1a31fb884a8fb96da658dc7073d94bc7": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02106351"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "33211907": {
+      "references": {
+        "NCT01896895": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ff299a72e26d148c24db96f2fdf3c7cc85af46a03ffad08c91913e6743239a81": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33419261": {
+      "references": {
+        "NCT02207946": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "ed4deb2e28e7b6293ef9db0a930d9526995133f93834d8c5f5b3ccad67e36895": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02207946"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33524060": {
+      "references": {
+        "NCT01753310": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "9080a4015242b8b7929f44caad4f9ec93aec54f5a781aeebb5f1dd6f81b77db0": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01753310"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33605445": {
+      "references": {
+        "NCT01905943": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "4545b0b9dee3ae71ecedc8ceeb21a80e10451ac8e395ba1fc9d122c46a190d02": [
+          "t09-chl",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01905943"
+      ],
+      "cues": []
+    },
+    "33626251": {
+      "references": {
+        "NCT02913482": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "048f7fc6d7743eb89e7fcbac2f74fe9c52ee2881278d3e449693b821d85d986e": [
+          "s35-risdi-pk",
+          "s96-ris",
+          "s98-risa",
+          "t09-ris",
+          "t11-ris",
+          "t80x-ri",
+          "u46-ris",
+          "u54-ris"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02913482"
+      ],
+      "cues": [
+        "exposure"
+      ]
+    },
+    "33675113": {
+      "references": {
+        "NCT01348542": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "37c41d25d6fb0e7ca0edd88d7ff23290380555ae769d5c9a7adb92a6607e620e": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01348542"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33688908": {
+      "references": {
+        "NCT02655354": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "67c1384a7ae20b061f06a3587f846bd12ea4a5024d49b6b423fe56a070c01881": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02655354"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "33955921": {
+      "references": {
+        "NCT03052764": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "5f9f08281599c01f47e3c0cb605eadef2f335d70b32f49c19ff4ac610962a91c": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "need_abstract",
+      "mentioned": [],
+      "cues": []
+    },
+    "34018029": {
+      "references": {
+        "NCT02264574": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "1e992ed7d857386a2df874ceb3e56f6a4f9196411814539aedcf13b2d2f63dd3": [
+          "t45-focus-1",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02264574"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34039905": {
+      "references": {
+        "NCT02969356": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "3483e7d3effde09246e7ba887afe6736a695fcb7824057ca6a22e36e096db8ed": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02969356"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "34078259": {
+      "references": {
+        "NCT01686581": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "414348c02dd2b62a83a64f99bc877de915e71b96feafd04386ec045411825bc8": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01686581"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34092664": {
+      "references": {
+        "NCT01893411": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "3a1cfa9e976a5865c5ab49e205285f51ac70f82c228c0f9197366fd81c30150f": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "34174187": {
+      "references": {
+        "NCT02154061": {
+          "neomycin": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "991dcd5a20bbd2b6008c142ded8f9424fe2f40238a946d2d555adc8255ded49d": [
+          "u34-result"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "34185708": {
+      "references": {
+        "NCT02829268": {
+          "dantrolene": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "78df3fdca7ca1f2cee53321fa630aafd6cd3440ac32881fe08e393364637f16a": [
+          "s96-dant",
+          "t03-dant2",
+          "t22-s96-dant",
+          "u46-dant",
+          "u54-dan"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "34225296": {
+      "references": {
+        "NCT02655354": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ef83b8528ae8b8cbbafe7dbb1555205236a2a65acbc3192bf5c78d72897d8177": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02655354"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34320287": {
+      "references": {
+        "NCT02913482": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2afb3eb404d518104d1f23ba8ddce60b34ac79078eeb4af7d718b38fe8297a22": [
+          "t11-ris",
+          "u54-ris"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02913482"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34339951": {
+      "references": {
+        "NCT02002884": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "0e0368fc14535bfea4258656dd2aebcab28066ebc86de8e1e32e083bab3a3b75": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02002884"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34341153": {
+      "references": {
+        "NCT02270736": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "f8f2d8f01e2bf6913ef13ebe1d1a16482d17f633694dae4279200060da939388": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02270736"
+      ],
+      "cues": []
+    },
+    "34384301": {
+      "references": {
+        "NCT01896895": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "04a1ac9e9f90cf035262a3fadb3c426124215293f338b9eeac1b1a820946544c": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01896895"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34709929": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2cd31cf0dfcb99fb84d6759a53123d6bb5f304717cdc711c0749eb6a278ee7d2": [
+          "u36-registry-2",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34792177": {
+      "references": {
+        "NCT01651442": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "b6c5914eeac9181c0ae9e60e8e00e38b2e96effd151d3867a4abff49beaff144": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01651442"
+      ],
+      "cues": []
+    },
+    "34865212": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        },
+        "NCT02264574": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "32ddb571f4566385fd8f2f2f713eb3360ea7c9ef6543729031ee78803651c36d": [
+          "u32-linked"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01500733",
+        "NCT01722487",
+        "NCT02048813",
+        "NCT02264574"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "34932440": {
+      "references": {
+        "NCT02655354": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2b6893810fcf70108a4d2556d62b6a8201a8e107dc259220a02a90f7a43bb325": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02655354"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34942136": {
+      "references": {
+        "NCT02908685": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "479faf809ebfdd4b87182843ba79e862c68dae3341c3b732406e1dac5d22c8c4": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02908685"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "34957963": {
+      "references": {
+        "NCT01905683": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ad7783fb9d82f753fcc8f04d493b7a8ad18ed0561d6175eb795c5d7adc87d011": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "34976286": {
+      "references": {
+        "NCT02195687": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "65df88022201d229af0d15f8ebc894c0bbbb1e4c28c5213e4e4f9afeb2c28d90": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02195687"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "35014928": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        },
+        "NCT02264574": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "f12a0b217e2ee13c579cc68471132d33ae16061d4910e7803aeeb1fcb7465e0c": [
+          "u36-registry-2",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01722487",
+        "NCT02264574"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "35021599": {
+      "references": {
+        "NCT02264574": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "f1bf81943a1b1cb68a8eefd7011c4cd6f397b85ab94a3ab86b449c0ac33c9bda": [
+          "t17-chlor",
+          "t19-chlr",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02264574"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "35166150": {
+      "references": {
+        "NCT03543254": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "403783bf17e1c87c5920358d09fa28daf7877f4decb86f632fddb941eba5e35e": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03543254"
+      ],
+      "cues": []
+    },
+    "35330880": {
+      "references": {
+        "NCT01486264": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "b269343e4529906e76a26ff7395b54962d64fc8de327b848b55e22f059959e91": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01486264"
+      ],
+      "cues": []
+    },
+    "35377947": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "43e0b85520c5256476e26caf5ec9304b92e4528238aec7c3a11a1fb5ecc9f493": [
+          "t73-trial-10",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01722487",
+        "NCT01724346"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "35400537": {
+      "references": {
+        "NCT02660138": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT02660359": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2a071de7928bef2f9213d8b56d17ef835b3d0adada0fd72c06b432543dd7b92f": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02660138",
+        "NCT02660359"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "35588104": {
+      "references": {
+        "NCT01392963": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "529c68ef4739b8f6a400a8f9b99a806868336ee15b3a00c36f60d6d1d58a2892": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "35708885": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "b4457d4322c98bd0be69856bc37b0d93de6c4277d927fd1b34daa81c086e2de8": [
+          "t40-new-1"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT02242942",
+        "NCT02339181"
+      ],
+      "cues": [
+        "joint",
+        "exposure"
+      ]
+    },
+    "35829925": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7fb5cd7a3bda10f3153eb80b7ee24d9afb506f9f53d2fd059c3f712938daa2c6": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01682616",
+        "NCT02005471",
+        "NCT02203773",
+        "NCT02242942",
+        "NCT02287233",
+        "NCT02993523",
+        "NCT03069352"
+      ],
+      "cues": [
+        "exposure"
+      ]
+    },
+    "35906608": {
+      "references": {
+        "NCT02913482": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "52a7ca7d197c24efb762b4c8c38fa56e505bf07347d5b5b5b5add32891571a83": [
+          "t11-ris"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02913482"
+      ],
+      "cues": []
+    },
+    "35979039": {
+      "references": {
+        "NCT02655354": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "e7f068f0ef388126c8603c821bcac2457745c37b6f80a004216b80c80a03b256": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02655354"
+      ],
+      "cues": []
+    },
+    "36136523": {
+      "references": {
+        "NCT01893411": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT01905683": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT02002884": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT02270736": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "1699423d60e2cbb36b00ea0c0aeb10570758308926a723be651826a77b9be2a8": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "36206385": {
+      "references": {
+        "NCT02353871": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT02493946": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "b675681328c46496d27df491dae634c517223a7bcede2139bf4133adf64f7168": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "36244364": {
+      "references": {
+        "NCT02913482": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "1a179196f619eba00e294cfa2387ee3b9653836c5e59d2cbe6840b1fb5d51b35": [
+          "s35-risdi-pk",
+          "s37-follow-risdi",
+          "s96-ris",
+          "s98-risa",
+          "t09-ris",
+          "t11-ris",
+          "t80x-ri",
+          "u46-ris",
+          "u54-ris"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02913482"
+      ],
+      "cues": [
+        "comparator",
+        "exposure"
+      ]
+    },
+    "36617990": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "5b772e319aec80dbc99523404c156a3747a45129d0128737e44f15bfe59bd778": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01722487",
+        "NCT01724346"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "37072421": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "f50c2e69b408d9102699a341b9673b60364dcb88276873b08e3e3b688997826c": [
+          "s96-chlor",
+          "s96-chlor2",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02242942"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "37085877": {
+      "references": {
+        "NCT02655354": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ef990b8a503709423e8215608cb1e70813a33c04181ee8fdbee27df980f54854": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT00607620",
+        "NCT02655354"
+      ],
+      "cues": []
+    },
+    "37148485": {
+      "references": {
+        "NCT02908685": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        },
+        "NCT02913482": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        },
+        "NCT03032172": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        },
+        "NCT03988907": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "981294b4faa8a413a6449104a60b621fa0639e6595d4c0f7ba26138719b29b4b": [
+          "r10-risdiplam",
+          "s13-risdiplam",
+          "s17-risdiplam-transport",
+          "s20-risdiplam",
+          "s21-risdiplam",
+          "s22-risdiplam",
+          "s23-risdiplam",
+          "s25-risdiplam",
+          "s26-risdiplam",
+          "s30-risdiplam",
+          "s35-risdi-pk",
+          "s36-follow-risdi",
+          "s37-follow-risdi",
+          "s40-follow-risdi",
+          "s42-follow-risdi",
+          "s49-ris-ss",
+          "s51-ris-int",
+          "s90-ris",
+          "s96-ris",
+          "s98-risa",
+          "M09A-1",
+          "t03-riz",
+          "t03-ris",
+          "t09-ris",
+          "t11-ris",
+          "t19-ris",
+          "t50-alt-ris",
+          "t69-rsp",
+          "t80x-ri",
+          "u03-ri",
+          "u54-ris"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT02633709",
+        "NCT02908685",
+        "NCT02913482",
+        "NCT03032172",
+        "NCT03988907"
+      ],
+      "cues": [
+        "comparator",
+        "exposure"
+      ]
+    },
+    "37160401": {
+      "references": {
+        "NCT01767519": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "148d000d000cd4ddf3a8196b753b783f6215f62037c8d8f91e0625d193cf3470": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "37315225": {
+      "references": {
+        "NCT03462719": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "26e1589ec36fdb879dc4e8917b5164798965ff3fa0d56aaee6e862861de05447": [
+          "t73-trial-11"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT02910583",
+        "NCT03462719"
+      ],
+      "cues": [
+        "joint"
+      ]
+    },
+    "37801707": {
+      "references": {
+        "NCT00210353": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "72feddc36dcf45b82b8bdf9afe2f2325cf4de97a8f71c5bdb984f22958fb3a46": [
+          "u21-neighbors-5"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT00210353"
+      ],
+      "cues": []
+    },
+    "37944541": {
+      "references": {
+        "NCT03462719": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "58e441948bae74ff7fac27280929e7e4a9e52bf2c05c6b795b5d34ed6488a4cb": [
+          "s90-chl",
+          "s96-chlor",
+          "s96-chlor2",
+          "t01-chl",
+          "t11-clpk",
+          "t19-chlr",
+          "t22-s90-chl",
+          "t69-cl",
+          "t80x-cl",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03462719"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "38153735": {
+      "references": {
+        "NCT01651442": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "4737bdd80c96e2878ee5204da82b42fec5558e773511ad9ec20f7112a5a6c6c0": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01651442"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "38224591": {
+      "references": {
+        "NCT03534284": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "aef1ad3e5496140f820bf488cdd9843d9009cff1bbe565aca221bcaa5679b732": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03534284"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "38228287": {
+      "references": {
+        "NCT03223298": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "fc7fd4ee62d5efab43f581d3138b36e2baa036f550063c986f2a12a995b7637e": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": []
+    },
+    "38287923": {
+      "references": {
+        "NCT02655354": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ffdbefd5bff310f608cc720491f6f9a6709ec89459b4a3bd92c815bad5bfbcb5": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02655354"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "38319255": {
+      "references": {
+        "NCT03462719": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "6e11093c85807f70a4cd8d409f51a4d8d3229d12cf170284663322284af70937": [
+          "s90-chl",
+          "t01-chl",
+          "t11-clpk",
+          "t22-s90-chl",
+          "t69-cl",
+          "t80x-cl",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03462719"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "38598745": {
+      "references": {
+        "NCT02475681": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "32398c15969e7ed6e664da4fd9573707640d1dd5e717a382121dfff41473f6df": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT02475681",
+        "NCT03336333"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "38620092": {
+      "references": {
+        "NCT01010061": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        },
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "2c0ff9b73bf226295b0ec8dcea5dbd62a54951b0bb0597ff88979d05b530e1d0": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT00262782",
+        "NCT00281918",
+        "NCT01010061",
+        "NCT02242942",
+        "NCT02345863",
+        "NCT02401503",
+        "NCT02445131",
+        "NCT02689141",
+        "NCT02758665",
+        "NCT02950051"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "38640068": {
+      "references": {
+        "NCT03915067": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "69e2ae0d1081d621fef1123c3a8c0c3d26aa5c7b0ef2305efa267405e89fa885": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "no_nct_in_text",
+      "mentioned": [],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "38705943": {
+      "references": {
+        "NCT02913482": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "668c4a838fb88e9a4cd9a16d741a88790378a173dc219b12cb69c03779eb2728": [
+          "s70-ris-names",
+          "t03-riz",
+          "t11-ris"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT02193074",
+        "NCT02594124",
+        "NCT02913482"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "39082668": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "50085e55900919437d4eb337e2aeafb277ad392d392a22febbfa6d6085734963": [
+          "u36-registry-2",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02242942"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "39475143": {
+      "references": {
+        "NCT04594213": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT04622254": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7bd9fed6b60be646c2a080d8d12e07d52a6537a5a42788951c58a031e075cd2f": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT04594213",
+        "NCT04622254"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "39953376": {
+      "references": {
+        "NCT03598777": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "ee47c760ceee3f69cc7a297648f719caf9090d065df99ea780c3df0ae9dd417e": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03598777"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "40198878": {
+      "references": {
+        "NCT02475681": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "64ba265fdfe68a8de5e49e0e6fc16a236721f7ee8ef4550b6c6431c5723b0906": [
+          "t09-chl",
+          "t11-chltri",
+          "u46-chlor",
+          "u46win-chlor4",
+          "u46sub-chlor1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02475681"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "40266025": {
+      "references": {
+        "NCT01722487": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        },
+        "NCT02264574": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "9c897ad2cc0f1373231765ebe4f60e091a1b4077f2a51856c278ba4c8a5394a2": [
+          "t73-trial-13"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT01578707",
+        "NCT01611090",
+        "NCT01722487",
+        "NCT02264574"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "40329224": {
+      "references": {
+        "NCT01686581": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "e622adac0eaf9abb49641d72e60792fd61aac47fb20025754058d9c9125620e4": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01686581"
+      ],
+      "cues": []
+    },
+    "40704633": {
+      "references": {
+        "NCT03915067": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "a6cdd85dafb592e5e2d06f784864388dce712fde7c0d42ac238a8e3adcba6272": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03915067"
+      ],
+      "cues": []
+    },
+    "40802943": {
+      "references": {
+        "NCT03779334": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "0c6461251b46386678cdfd1817339114271fbd8fe2c93e34484950da7fc03cd0": [
+          "u36-registry-2",
+          "u46-ris",
+          "u54-ris"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03779334"
+      ],
+      "cues": []
+    },
+    "40894163": {
+      "references": {
+        "NCT04134845": {
+          "dantrolene": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7b9489ce0f21762c0585ddfb95bc8d468ea4d5d618f627dd3bfd4911301232a4": [
+          "s90-dant",
+          "s96-dant",
+          "s98-dan",
+          "t19-danmus",
+          "t19-dant",
+          "t22-s96-dant",
+          "t80x-da"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT04134845"
+      ],
+      "cues": []
+    },
+    "40944848": {
+      "references": {
+        "NCT02242942": {
+          "chlorambucil": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "021bde002d04db8004899d487ef6ad5314c64c4b466eb283f756b2520dbd9637": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "overlap_only",
+      "mentioned": [
+        "NCT02242942",
+        "NCT03336333"
+      ],
+      "cues": [
+        "joint",
+        "comparator"
+      ]
+    },
+    "40968493": {
+      "references": {
+        "NCT04594213": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        },
+        "NCT04622254": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "a197083de6625502f5cd73b8485d7a571080ce009563384ffef3245ff97a7781": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT04594213",
+        "NCT04622254"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "41366694": {
+      "references": {
+        "NCT01943435": {
+          "trazodone": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "97085afbcf5998502815bd80fc7c9f9f13578613eebbceb058b11f397718c32d": [
+          "u36-registry-2"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01943435"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "41393002": {
+      "references": {
+        "NCT01516892": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "efe614c0540b7617498c2286a7729e12c11b4d7c05cc8dc33f4012f90f39125b": [
+          "t15-toxin"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT01516892"
+      ],
+      "cues": []
+    },
+    "41933889": {
+      "references": {
+        "NCT03915067": {
+          "botulinum toxin type a": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "6f2b00502f067778a06de190fdee9ca1188bf7b35f2b8869b97ac71dcb2d4eae": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT03915067"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    },
+    "42385757": {
+      "references": {
+        "NCT02913482": {
+          "risdiplam": [
+            "DERIVED"
+          ]
+        }
+      },
+      "versions": {
+        "7dcf00cb5397c54870f2ef3cad7dbae886355d3fb798254ac8bad406d27fdc43": [
+          "s35-risdi-pk",
+          "s96-ris",
+          "s98-risa",
+          "t09-ris",
+          "t11-ris",
+          "t80x-ri",
+          "u46-ris",
+          "u54-ris"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT02913482"
+      ],
+      "cues": [
+        "exposure"
+      ]
+    },
+    "42931526": {
+      "references": {
+        "NCT04766723": {
+          "botulinum toxin type a": [
+            "RESULT"
+          ]
+        }
+      },
+      "versions": {
+        "89c718a397ced2f480c28912aa55865a5fd73e0f17a11dfebc5bcc0e260cc721": [
+          "u79r-registry-1"
+        ]
+      },
+      "check": "same_ids",
+      "mentioned": [
+        "NCT04766723"
+      ],
+      "cues": [
+        "comparator"
+      ]
+    }
+  }
+}

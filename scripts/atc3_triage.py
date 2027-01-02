@@ -227,7 +227,7 @@ def queue(patch_path, cache):
     }
 
 
-def pooled_articles(paths, cache):
+def pooled_articles(paths, cache, *, only_pmids=None):
     """Read each distinct search after verifying its capture hash. Never merge different versions of a PMID."""
     articles = {}
     sources = defaultdict(lambda: defaultdict(list))
@@ -235,6 +235,8 @@ def pooled_articles(paths, cache):
     count = 0
     for path in sorted(paths):
         for receipt in read(path).values():
+            if only_pmids is not None and only_pmids.isdisjoint(receipt["pmids"]):
+                continue
             code = receipt["id"]
             if code in seen:
                 if receipt != {**seen[code], "name": receipt["name"]}:
@@ -242,6 +244,8 @@ def pooled_articles(paths, cache):
                 continue
             seen[code] = receipt
             for article in verified_articles(receipt, cache):
+                if only_pmids is not None and article["pmid"] not in only_pmids:
+                    continue
                 count += 1
                 pid = article["pmid"]
                 material = [

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Cross-check a registry link against the paper](docs/atc3.md#u81). Of 191 linked papers, 17 mention a partly overlapping set of trial IDs. Even an exact match needs an arm-level review.
+
 Try `erlotinib` with `fusidic acid` for [posted trial arms](docs/atc3.md#u80). The agent returns the topical regimen and explains why each P value tests a threshold. The drug interaction remains unresolved.
 
 [Find trials with posted results even without a linked paper](docs/atc3.md#u79). Across 13 intervention searches, 305 of 478 registry records lacked a RESULT or DERIVED PMID. Check the actual treatment arms before citing an outcome.

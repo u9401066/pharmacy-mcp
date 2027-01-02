@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile 191 citations against registry trial IDs](docs/atc3.md#u81). Check only relevant capture pages, retain version conflicts and queue changed records separately.
+
 - [Expose three unresolved arm-level reports](docs/atc3.md#u80) in both query directions with source hashes and stopping conditions. Evidence 2027.1.2.33 keeps all three outside pair counts.
 
 - [Track posted results independently of publication links](docs/atc3.md#u79). Replay all 13 near-threshold searches, track NCT changes and retrieve 91 missing PMIDs in one batch.

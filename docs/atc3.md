@@ -6328,3 +6328,16 @@ uv run python scripts/atc3_intervention_queue.py "$d/u79-scan.json" "$d/sweep-11
 ```sh
 uv run python scripts/atc3_posted_results.py .cache/atc3 | diff - src/pharmacy_mcp/data/ddi_posted.json
 ```
+
+## u81
+
+[登錄文獻分流](architecture/atc3/u81-links.json)整合原有 100 篇與 u79 補取的 91 篇。依 PMID 索引只讀有關聯的 91 份搜尋結果，每份仍按收件雜湊和完整 PMID 順序查核。文獻有多版本或出版警示即保留待查。重跑可帶 `--previous`，分列需要再讀與已移除的 PMID，不能用移除表示研究被撤回。
+
+191 篇中 28 篇連到多個登錄號。逐篇比對題名與摘要中明列的 NCT 號，115 篇與本批登錄集合相同，17 篇部分重合，57 篇未見編號，2 篇缺摘要（[28140392](https://pubmed.ncbi.nlm.nih.gov/28140392/)、[33955921](https://pubmed.ncbi.nlm.nih.gov/33955921/)）。此比對無法確認研究分組。
+
+[10 篇摘要複核](architecture/atc3/u81-notes.json)涵蓋全部 7 篇藥動學用語命中。例見 [37148485](https://pubmed.ncbi.nlm.nih.gov/37148485/)，本批連到四個登錄，摘要列五個。525 人的資料用於建模，不能當成兒童藥對實測。另外核對同時治療[上下肢](https://pubmed.ncbi.nlm.nih.gov/31529136/)、[居家運動](https://pubmed.ncbi.nlm.nih.gov/33206382/)與 [COMPEL](https://pubmed.ncbi.nlm.nih.gov/29404713/) 的口服預防用藥分組。前兩篇的 plus 沒有指向第二種藥，後者須找個別藥物及合用分期。未增加夥伴，三位門檻仍為 320/459。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_registry_links.py "$d/u79-scan.json" "$d/sweep-114-u75b.json" .cache/atc3 "$d"/u79-{queue,receipts,preflight}.json "$d/u75b-status.json" | diff - "$d/u81-links.json"
+```
