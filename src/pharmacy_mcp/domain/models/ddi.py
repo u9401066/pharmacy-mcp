@@ -252,6 +252,23 @@ D_PENICILLAMINE_NAME = {
     "abstract_sha256": "c8ef95cd10b8a7c60218af713478c9c34d43aa40487dd5a82466eee16e6960f6",
 }
 
+# A cancelled registration supplies a historical spelling only. Keep the exact
+# NHI and TFDA names distinct from phosphate derivatives and clinical products.
+RIBOFLAVIN_NAME: Record = {
+    "basis": "historical_insert",
+    "term": "riboflavin (=vit b2)",
+    "registered": "RIBOFLAVIN (VIT B2)",
+    "target": "riboflavin",
+    "seat": "A11H-3",
+    "code": "N016796100",
+    "permit": "內衛藥製字第016796號",
+    "cancelled": ["已註銷"],
+    "source_sha256": "74de76644bfaa027a595d5d24b5fba534d4819a437e3bbca74837debca47db37",
+    "pdf_sha256": "52eac7e9f0455292f88c48a2f25eb6261baf9c038a7a7331ec0369a9d4494956",
+    "pmid": "16391577",
+    "abstract_sha256": "c10e7e1c155adafb91fe34302f13aede81dae64196fbf6a1f4b009e6d3036935",
+}
+
 STUDY_SPELLINGS = [
     {
         "term": "oxybuprocaine",
@@ -819,7 +836,7 @@ class DDIGraph:
                         )
         return paths
 
-    def reviewed_name(self, term: str) -> dict[str, str] | None:
+    def reviewed_name(self, term: str) -> Record | None:
         """Only apply a unique alias backed by an indexed study in this snapshot."""
         if not term or any(
             idx.get(("drug", term)) for idx in (self.claims, self.roles, self.registry)
@@ -832,6 +849,7 @@ class DDIGraph:
                 *(link for _, link, _ in REGISTRY_NAMES),
                 *NHI_STUDY_NAMES,
                 D_PENICILLAMINE_NAME,
+                RIBOFLAVIN_NAME,
                 *STUDY_SPELLINGS,
             )
             if term in (row["term"], row.get("registered", "").casefold())
@@ -841,6 +859,14 @@ class DDIGraph:
             return None
         match = matches[0]
         pid = match["pmid"]
+        # The historical mapping was reviewed with this batch. Do not surface it
+        # in earlier snapshots that only contain the folic acid study.
+        if (
+            match.get("basis") == "historical_insert"
+            and self.reports["research"].get("1590670", {}).get("abstract_sha256")
+            != "37ea5a3aa9b81812bbbad4f09654793cd5768cae28ac0a70d0877c8f5904ab55"
+        ):
+            return None
         if phrase := match.get("abstract_term"):
             # The reviewed abstract is hash-bound below. This spelling change
             # applies to that literal only and never strips salts from a query.
@@ -852,7 +878,11 @@ class DDIGraph:
                 != match["target"]
             ):
                 return None
-        elif match.get("basis") in {"registry_spelling", "nhi_stereochemistry"}:
+        elif match.get("basis") in {
+            "registry_spelling",
+            "nhi_stereochemistry",
+            "historical_insert",
+        }:
             title = key(self.reports["research"].get(pid, {}).get("title", ""))
             target = match["target"]
             if not re.search(r"(?<!\w)" + re.escape(target) + r"(?!\w)", title):
@@ -881,7 +911,7 @@ class DDIGraph:
             for study in row.get("studies", [])
         ):
             return None
-        return {**match, "term": term}
+        return {**deepcopy(match), "term": term}
 
     def protocol_name(self, term: str, other: str) -> Record | None:
         """Resolve only an unambiguous, reviewed pair in the active graph."""

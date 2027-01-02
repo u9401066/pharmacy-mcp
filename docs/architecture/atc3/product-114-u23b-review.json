@@ -1,0 +1,33 @@
+{
+  "index_sha256": "075357a75ce9836f07332b9d9c6f54677ec57e2babc7bc9bc6efbe631487ae4f",
+  "prior_sha256": "2f39407a8fde8be55c789bb25b450ce2867edffa9aac454f3d71b98adab19e9e",
+  "seats": {
+    "A11H-3": {
+      "route": "oral",
+      "next_step": "已註銷。掃描仿單第一頁列每錠 Riboflavin 10 mg，無具名交互作用。另查註銷日期與申報期間，不推定產品有效或安全。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A11H-3": {
+      "code": "N016796100",
+      "source_sha256s": [
+        "52eac7e9f0455292f88c48a2f25eb6261baf9c038a7a7331ec0369a9d4494956"
+      ],
+      "studies": {
+        "16391577": {
+          "route": "unknown",
+          "basis": "摘要列雙盲每日補充，未明示給藥途徑。"
+        },
+        "18806105": {
+          "route": "unknown",
+          "basis": "摘要列共同營養補充背景，途徑待核。"
+        },
+        "9098843": {
+          "route": "oral",
+          "basis": "核黃素錠與胃排空研究，同服及提前給藥，釋放型態有別。"
+        }
+      }
+    }
+  }
+}

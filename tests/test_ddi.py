@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u21b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u23b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1450 and result["counts"] == {"endpoint": 9, "signal": 90}
+    assert result["pairs"] == 1452 and result["counts"] == {"endpoint": 9, "signal": 91}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 90,
+        "search_history": 91,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5737,7 +5737,7 @@ def test_t55_no_unverified_transfer_to_salts_enantiomer_or_registration():
         ("prazosin (hcl)", "verapamil", "6499353"),
         ("d-penicillamine", "chloroquine", "2664169"),
         ("gemcitabine hydrochloride", "bortezomib", "19383850"),
-        ("riboflavin (=vit b2)", "triethanolamine myristate", "9098843"),
+        ("riboflavin phosphate sodium", "triethanolamine myristate", "9098843"),
     ]:
         assert pid not in lookup(drug, partner=partner)["research"]
 
@@ -7134,3 +7134,48 @@ async def test_neighbor_trials_keep_measurement_direction_and_secondary_populati
         )
         page = result.data["provider_results"]["ddi-evidence"]
         assert not page.get("claims")
+
+
+@pytest.mark.asyncio
+async def test_historical_name_preserves_cancellation_tracer_and_disputed_arm():
+    harness = PharmacyHarness()
+    for spelling in ("riboflavin (=vit b2)", "RIBOFLAVIN (VIT B2)"):
+        for q, p in [(spelling, "folic acid"), ("folic acid", spelling)]:
+            result = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert result.status == "partial" and "16391577" in page["research"]
+            link = page["name_match"]
+            assert not link["clinical_transfer"] and link["cancelled"] == ["已註銷"]
+            assert {link["pdf_sha256"], link["source_sha256"]} <= {
+                s.version for s in result.sources
+            }
+            assert any("已註銷" in w for w in result.warnings)
+    for partner, pid, key in [
+        ("iron-58", "1590670", "示蹤物"),
+        ("retinyl palmitate", "12495257", "FR"),
+    ]:
+        result = await harness.query(
+            "riboflavin (=vit b2)", intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert pid in page["research"] and any(key in w for w in result.warnings)
+        if pid == "12495257":
+            assert page["uncertainty"] == "unresolved"
+    term = "riboflavin (=vit b2)"
+    partner = "triethanolamine myristate"
+    for prior in ("20270101-t55b", "20270102-u21b"):
+        graph = load_graph(prior)
+        assert graph.reviewed_name(term) is None
+        assert (
+            "9098843"
+            not in graph.lookup(term, DDIFilters(partner=partner), 10)["research"]
+        )
+    current = lookup(term, partner=partner)
+    assert "9098843" in current["research"]
+    assert current["name_match"]["clinical_transfer"] is False
+    current["name_match"]["cancelled"].clear()
+    assert lookup(term, partner=partner)["name_match"]["cancelled"] == ["已註銷"]
+    for other in ("riboflavin sodium phosphate", "vit b2", "riboflavin (=vit b6)"):
+        assert load_graph().reviewed_name(other) is None

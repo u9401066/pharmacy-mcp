@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Resolve an archived riboflavin name](docs/atc3.md#u23b) against the scanned permit and WHO ATC. Evidence 2027.1.2.13 retains the iron tracer separately and flags an undefined trial arm. Coverage reaches 320 of 459 slots.
+
 - [Check both directions of 51 PubMed links](docs/atc3.md#u22) and preserve ten links without a PMID. Preflight selection pauses 29 records with unresolved notices or updates.
 
 - [Trace references from eleven ranked slots](docs/atc3.md#u21b). Evidence 2027.1.2.12 adds three pharmacokinetic pairs and links a secondary outcome to IELSG-19. Check exact PMID sets across 22 discovery pages and seven retrieval batches.

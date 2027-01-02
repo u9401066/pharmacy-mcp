@@ -2678,7 +2678,7 @@ def test_ranked_evidence_keeps_methotrexate_studies_separate_from_holds():
     assert (
         queue["reviewed_codes"]
         == sum("ranked_evidence" in row for row in products.values())
-        == 319
+        == 320
     )
     assert queue["clinical_transfer"] is False
 
@@ -2780,3 +2780,12 @@ def test_trolovol_has_name_only_evidence_and_no_borrowed_permit():
         "6481720",
     }
     assert not item.get("sources")
+
+
+def test_cancelled_tablet_has_research_but_no_approved_comparison():
+    row = _frozen_product("N016796100")
+    assert row["registry_warnings"] == ["已註銷"]
+    assert not row["clinical_transfer"] and not row["pairs"]
+    assert row["name_match"]["basis"] == "historical_insert"
+    assert len(row["ranked_evidence"]["direct_by_name"]) == 3
+    assert row["ranked_holds"]["held_by_name"] == {"retinyl palmitate": ["12495257"]}

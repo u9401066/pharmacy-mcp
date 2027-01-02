@@ -151,8 +151,9 @@ PREVIOUS = {
     "u17b": "u15b",
     "u19b": "u17b",
     "u21b": "u19b",
+    "u23b": "u21b",
 }
-LATEST = "u21b"
+LATEST = "u23b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -256,6 +257,7 @@ CAPTURE_DATES = {
     "u17b": "20270102",
     "u19b": "20270102",
     "u21b": "20270102",
+    "u23b": "20270102",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -2303,6 +2305,25 @@ def _extend_review(document, cache, batch, replay):
         ):
             raise ValueError("Unbound NHI stereochemistry")
         notes["seats"][seat]["name_match"] = dict(stereo, clinical_transfer=False)
+    if BATCHES.index(batch) >= BATCHES.index("u23b"):
+        from pharmacy_mcp.domain.models.ddi import RIBOFLAVIN_NAME as historic
+
+        seat = historic["seat"]
+        row = records[seat]
+        product = identities[historic["code"]]
+        if (
+            row["code"] != historic["code"]
+            or row["permit"] != historic["permit"]
+            or product["cancelled"] != historic["cancelled"]
+            or product["ingredients"] != [historic["registered"]]
+            or [c["sha256"] for c in row["captures"]] != [historic["pdf_sha256"]]
+            or row["name"].casefold() != historic["term"]
+            or studies[row["name"]].get("name_match") != historic
+            or SHA(ROOT / "u23-name.json") != historic["source_sha256"]
+            or notes["seats"][seat]["pairs"]
+        ):
+            raise ValueError("Unbound historical insert")
+        notes["seats"][seat]["name_match"] = dict(historic, clinical_transfer=False)
     screens = document.get("route_screens", {})
     if not screens.keys() <= records.keys():
         raise ValueError("Unknown route screen")

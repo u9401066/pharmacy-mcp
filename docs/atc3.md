@@ -5332,3 +5332,24 @@ c=.cache/atc3
 ```
 
 重播需要原始本機收件。新批次在鎖定 PubMed Search MCP 0.12.0 的獨立環境使用 `--fetch` 和新檔名。若回傳 ID 缺漏、重複、版本改變或關係型別與紀錄數量不同，停止產出。
+
+## u23b
+
+[固定分母](architecture/atc3/progress-114-u23b.json)中至少一位研究夥伴由 341 增至 342 席，三位由 319 增至 320 席（69.72%）。[缺口](architecture/atc3/triage-114-u23b.json)中 11 席缺一位、11 席缺兩位、117 席缺三位。到 414 席至少要再補 11 + 22 + 72 × 3 = 249 筆逐席夥伴紀錄，並非 249 篇論文。TFDA 欄位相符且有三位的仍為 204 席。
+
+[歷史身分](architecture/atc3/u23-name.json)依 [TFDA 掃描仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_6454f139-55db-4ac4-9af0-92396f7bcb91?c=2)第 1 頁目視核對內衛藥製字第016796號、英文品名和每錠 riboflavin 10 mg。[WHO A11HA04](https://atcddd.fhi.no/atc_ddd_index/?code=A11HA04) 與 PubChem CID 493570 支持兩種括號拼法。不得擴及磷酸鈉鹽。A11H-3 共 15 個健保碼，5 mg 五個、10 mg 十個，均標示已註銷。2016/09/07 是異動欄，無法確認註銷日或仿單版本日期。掃描檔仍計在 17 份無文字 PDF 中，未據此認定產品適用或仍有供貨。
+
+| 原始研究 PMID | 條件與限制 | 計入夥伴 |
+| --- | --- | --- |
+| [16391577](https://pubmed.ncbi.nlm.nih.gov/16391577/) | 32 位日本男性、四組兩週，葉酸與合併組的總同半胱胺酸及血清葉酸變化無顯著組間差異 | 葉酸 |
+| [18806105](https://pubmed.ncbi.nlm.nih.gov/18806105/) | 中國 366 位貧血孕婦，合併組相較共同鐵與葉酸背景，血紅素多增 5.4 ± 1.1 g/L，未確認兩種加藥的獨立差異 | retinol |
+| [9098843](https://pubmed.ncbi.nlm.nih.gov/9098843/) | 快慢溶出錠，提前 30 分鐘或同服，條件間無顯著差異，單用對照未確認 | triethanolamine myristate |
+| [1590670](https://pubmed.ncbi.nlm.nih.gov/1590670/) | 甘比亞男性以 3.38 mg 鐵-58 測吸收，屬示蹤機制研究 | 不計 |
+| [12495257](https://pubmed.ncbi.nlm.nih.gov/12495257/) | 印尼 103 位孕婦、排除 19 位，60 天。索引列隨機分派，摘要寫交替分派，FR 未對應已定義組別，需查方法和表格 | 不計 |
+
+前三項來自既有研究，後兩項為[新增判讀](../src/pharmacy_mcp/data/ddi_batches/20270102-u23b.json)。計入表示有人體合用研究，不能據以認定有害、無害或可替代。用原收件重播身分並查凍結代表碼。
+
+```sh
+.venv/bin/python scripts/atc3_historical_name.py .cache/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py lookup N016796100
+```

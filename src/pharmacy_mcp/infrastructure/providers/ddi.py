@@ -194,6 +194,8 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "12495257": "分派方法與 FR 組別待核，不能把 IFR、IFA 兩組間的差異推給合用組。",
+    "1590670": "鐵-58 是示蹤物。未測得吸收改變不能推論治療性鐵劑或等效。",
     "795022": "66 人為整體樣本。摘要未列分組人數、交互項或鋅鹽。不能由類風濕性關節炎結果推論 Wilson 病或特定產品。",
     "6367750": "未報組間效應值或顯著性，不能判定拮抗。Hydroxychloroquine 鹽型未核實。",
     "19242403": "同一批十人分期比較。Trazodone 暴露與鎮靜增加，zolpidem 未達顯著。未核實鹽型，不推論等效或替代。",
@@ -300,6 +302,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         if match.get("basis") == "nhi_stereochemistry":
             warnings.append(
                 "只核對健保成分名稱的 D 型。X000210100 藥證未定位，不套用同席產品或未指定構型的研究。"
+            )
+        if match.get("basis") == "historical_insert":
+            warnings.append(
+                "N016796100 藥證已註銷。僅用歷史仿單核對核黃素名稱，不能推定供應、產品適用性、磷酸酯或鈉鹽等效。"
             )
         if match.get("basis") == "reviewed_pair":
             warnings.append(
@@ -1662,6 +1668,23 @@ class DDIEvidenceProvider:
                         version=match["source_sha256"],
                     )
                 )
+            elif match.get("basis") == "historical_insert":
+                sources.extend(
+                    [
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title="A11H-3 歷史成分對照及 WHO ATC A11HA04",
+                            uri="https://github.com/u9401066/pharmacy-mcp/blob/main/docs/architecture/atc3/u23-name.json",
+                            version=match["source_sha256"],
+                        ),
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title="內衛藥製字第016796號（已註銷）· 仿單第 1 頁組成",
+                            uri="https://mcp.fda.gov.tw/insert/pdfcasefile/i_6454f139-55db-4ac4-9af0-92396f7bcb91?c=2",
+                            version=match["pdf_sha256"],
+                        ),
+                    ]
+                )
             elif match.get("basis") == "registry_spelling":
                 sources.append(
                     SourceReference(
@@ -2068,7 +2091,8 @@ class DDIEvidenceProvider:
             or limited_comparisons
             or any(
                 (data.get(k) or {}).get("abstract_term")
-                or (data.get(k) or {}).get("basis") == "nhi_stereochemistry"
+                or (data.get(k) or {}).get("basis")
+                in {"nhi_stereochemistry", "historical_insert"}
                 for k in ("name_match", "partner_name_match")
             )
             or COQ_STUDIES.intersection(data["research"])

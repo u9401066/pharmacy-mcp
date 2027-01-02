@@ -1,0 +1,99 @@
+{
+  "scope": "historical_spelling_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "volume-114.json": "3aca7241dc7457a76b40e1b1423db2402981b27104ef368d0771a8352f6ab88f",
+    "identity-114.json": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+    "t54-members.json": "a96f77c1b3df5495f69d19229468590f658ef341b711b1a3eb7f2c65639d5005"
+  },
+  "seat": "A11H-3",
+  "code": "N016796100",
+  "term": "RIBOFLAVIN (=VIT B2)",
+  "registered": "RIBOFLAVIN (VIT B2)",
+  "target": "riboflavin",
+  "atc": "A11HA04",
+  "who": {
+    "source": "https://atcddd.fhi.no/atc_ddd_index/?code=A11HA04",
+    "sha256": "8f986a6f6529ecca996f5fe6539fd8dd332c3a91e1b42dead2d7307f6651ae5b",
+    "observed": "2027-01-02T03:03:11.306100+00:00",
+    "code": 200,
+    "url": "https://atcddd.fhi.no/atc_ddd_index/?code=A11HA04",
+    "updated": "2026-12-23"
+  },
+  "tfda": {
+    "jurisdiction": "TW",
+    "permit": "內衛藥製字第016796號",
+    "cancelled": [
+      "已註銷"
+    ],
+    "modified": [
+      "2016/09/07"
+    ],
+    "capture": {
+      "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6454f139-55db-4ac4-9af0-92396f7bcb91?c=2",
+      "sha256": "52eac7e9f0455292f88c48a2f25eb6261baf9c038a7a7331ec0369a9d4494956",
+      "observed": "2027-01-02T03:03:09.112709+00:00",
+      "code": "200",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6454f139-55db-4ac4-9af0-92396f7bcb91?c=2",
+      "mime": "application/pdf"
+    },
+    "page": 1,
+    "method": "visual",
+    "locator": "右上證號、英文品名、組成欄",
+    "ingredient": "Riboflavin",
+    "mg_per_tablet": 10,
+    "limits": "掃描頁未列具名合用藥，無法判定仿單生效日期、批次或實際供應狀態。"
+  },
+  "codes": {
+    "A002759100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "A003440100": "RIBOFLAVIN (=VIT B2) 5 MG",
+    "A005021100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "A014928100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "A018511100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "A021737100": "RIBOFLAVIN (=VIT B2) 5 MG",
+    "A024466100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "A025509100": "RIBOFLAVIN (=VIT B2) 5 MG",
+    "N000168100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "N001943100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "N004310100": "RIBOFLAVIN (=VIT B2) 5 MG",
+    "N005234100": "RIBOFLAVIN (=VIT B2) 5 MG",
+    "N009034100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "N012737100": "RIBOFLAVIN (=VIT B2) 10 MG",
+    "N016796100": "RIBOFLAVIN (=VIT B2) 10 MG"
+  },
+  "pubchem": {
+    "rib": {
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/riboflavin/property/MolecularFormula,InChIKey,IUPACName/JSON",
+      "sha256": "1b787608f5b850069131279529d0a20891e3c96ad03986012962af7a721f3424",
+      "observed": "2027-01-02T03:03:14.574986+00:00",
+      "code": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/riboflavin/property/MolecularFormula,InChIKey,IUPACName/JSON",
+      "cid": 493570,
+      "key": "AUNGANRZJHBGPY-SCRDCRAPSA-N"
+    },
+    "b2": {
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/vitamin%20B2/property/MolecularFormula,InChIKey,IUPACName/JSON",
+      "sha256": "1b787608f5b850069131279529d0a20891e3c96ad03986012962af7a721f3424",
+      "observed": "2027-01-02T03:03:13.581973+00:00",
+      "code": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/vitamin%20B2/property/MolecularFormula,InChIKey,IUPACName/JSON",
+      "cid": 493570,
+      "key": "AUNGANRZJHBGPY-SCRDCRAPSA-N"
+    },
+    "sod": {
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/riboflavin%205-phosphate%20sodium/property/MolecularFormula,InChIKey,IUPACName/JSON",
+      "sha256": "d7fde6d8be8847c9905298493e0c7e85c338a33ab6848c016b63b13ad371d3f0",
+      "observed": "2027-01-02T03:03:16.531685+00:00",
+      "code": 200,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/riboflavin%205-phosphate%20sodium/property/MolecularFormula,InChIKey,IUPACName/JSON",
+      "cid": 60148431,
+      "key": "OHSHFZJLPYLRIP-LQDWTQKMSA-N"
+    }
+  },
+  "unavailable": {
+    "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/": 403,
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/riboflavin%205-phosphate/property/MolecularFormula,InChIKey,IUPACName/JSON": 404
+  },
+  "next_step": "查註銷時間、給付申報期間及原始版本。不得將磷酸酯、鈉鹽或其他品項套入。"
+}

@@ -1,0 +1,254 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u23b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t17-bh": {
+      "query": "(riboflavin[ti]) AND (ascorbic-acid[tiab] OR folate[tiab] OR folic-acid[tiab] OR vitamin-A[tiab] OR retinol[tiab] OR pyridoxine[tiab] OR thiamine[tiab] OR iron[tiab]) AND (factorial[tiab] OR combination[tiab] OR three-groups[tiab] OR alone[tiab] OR plus[tiab] OR groups[tiab] OR supplementation[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 80,
+      "pmids": [
+        "1403385",
+        "32334045",
+        "28295328",
+        "36047917",
+        "2387675",
+        "43085581",
+        "31010085",
+        "15454103",
+        "30248270",
+        "16479177",
+        "9808973",
+        "1501354",
+        "12209373",
+        "2344882",
+        "42016079",
+        "9585005",
+        "12495257",
+        "6996113",
+        "35534778",
+        "18779918",
+        "36811572",
+        "1225212",
+        "3503405",
+        "33172445",
+        "17490976",
+        "6612529",
+        "7822982",
+        "7085195",
+        "42967759",
+        "40683474",
+        "28339160",
+        "12145019",
+        "3570863",
+        "1590670",
+        "40902538",
+        "19323801",
+        "19211833",
+        "36745841",
+        "3774855",
+        "4019262",
+        "7424809",
+        "17932361",
+        "23105845",
+        "16391577",
+        "18806105",
+        "7986790",
+        "36342407",
+        "22077283",
+        "38876027",
+        "15777680",
+        "19927606",
+        "11273851",
+        "8892175",
+        "8480684",
+        "15705599",
+        "6668226",
+        "3280125",
+        "16563724",
+        "10926884",
+        "1160636",
+        "21525198",
+        "3181098",
+        "36512435",
+        "14502375",
+        "41889417",
+        "10776615",
+        "13172238",
+        "43119538",
+        "2631092",
+        "38814883",
+        "12560354",
+        "42030351",
+        "40258084",
+        "12881464",
+        "38672799",
+        "40307958",
+        "42243242",
+        "8293700",
+        "23053489",
+        "38909560"
+      ],
+      "total": 89,
+      "warnings": []
+    },
+    "s48-ribo-pk": {
+      "query": "(riboflavin[tiab] OR vitamin-b2[tiab]) AND (probenecid[tiab] OR tetracycline[tiab] OR ethanol[tiab] OR chlorpromazine[tiab] OR amitriptyline[tiab] OR sulfasalazine[tiab] OR phenobarbital[tiab] OR metoclopramide[tiab] OR iron[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR absorption[tiab] OR exposure[tiab] OR clearance[tiab] OR distribution[tiab] OR bioavailability[tiab] OR metabolism[tiab] OR concentration*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "39218000",
+        "28367977",
+        "29094796",
+        "18584481",
+        "31615158",
+        "41833252",
+        "38051700",
+        "30074549",
+        "20721984",
+        "41453945",
+        "9107220",
+        "41196434",
+        "40610956",
+        "22937900",
+        "32843016",
+        "12495257",
+        "32828737",
+        "40930463",
+        "8730605",
+        "31601200",
+        "21525198",
+        "30661686",
+        "23133691",
+        "681647"
+      ],
+      "total": 211,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1590670": {
+      "pmid": "1590670",
+      "title": "Riboflavin deficiency and iron absorption in adult Gambian men.",
+      "year": "1992",
+      "doi": "10.1159/000177696",
+      "abstract_sha256": "37ea5a3aa9b81812bbbad4f09654793cd5768cae28ac0a70d0877c8f5904ab55"
+    },
+    "12495257": {
+      "pmid": "12495257",
+      "title": "Effect of low-dosage vitamin A and riboflavin on iron-folate supplementation in anaemic pregnant women.",
+      "year": "2002",
+      "doi": "10.1046/j.1440-6047.2002.00310.x",
+      "abstract_sha256": "e8aa198ff02b4832b63e92986b96daca16221e5b53805a292cf848a86fe94eb3"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "riboflavin",
+        "iron-58"
+      ],
+      "searches": [
+        "t17-bh"
+      ],
+      "findings": [
+        {
+          "pmid": "1590670",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "absorption of a 3.38 mg iron-58 tracer before and after riboflavin supplementation",
+          "direction": "reported",
+          "observation": "個體內及個體間吸收率差異大，未測得核黃素補充改變鐵吸收。補充組核黃素狀態與血紅素增加，安慰劑組未見相同變化。",
+          "pathways": [],
+          "measurements": {
+            "tracer_mg": 3.38,
+            "hb_below_g_dl": 11.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "FR 的對應組別與分派方法待核。",
+        "next_step": "追原表、交替分派方式與各組排除原因，不補寫縮寫或推定協同。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "12495257": "摘要稱交替分派，索引為隨機對照。分析組是 IF、IFR、IFA、IFRA，結果另列 FR。"
+        },
+        "variables": [
+          "分派方法",
+          "FR 組別",
+          "分析分母"
+        ],
+        "uncertainty": "FR 未在四個分析組別內定義，無法指定增幅最大的組別。"
+      },
+      "pair": [
+        "retinyl palmitate",
+        "riboflavin"
+      ],
+      "searches": [
+        "s48-ribo-pk",
+        "t17-bh"
+      ],
+      "findings": [
+        {
+          "pmid": "12495257",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hemoglobin response on a common iron and folic acid background with uncertain group label",
+          "direction": "reported",
+          "observation": "作者報告多重比較僅 IFR 與 IFA 兩組間有顯著差異（P<0.05），未證實合用優於個別補充。最大增幅的 FR 組別未定。",
+          "pathways": [],
+          "measurements": {
+            "allocated": 103.0,
+            "excluded": 19.0,
+            "analysed": 84.0,
+            "IF_n": 25.0,
+            "IFR_n": 22.0,
+            "IFA_n": 18.0,
+            "IFRA_n": 19.0,
+            "days": 60.0,
+            "retinyl_palmitate_mg": 2.75,
+            "riboflavin_mg": 5.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "riboflavin",
+        "iron-58"
+      ],
+      "pmid": "1590670",
+      "endpoint": "absorption of a 3.38 mg iron-58 tracer before and after riboflavin supplementation",
+      "locator": "abstract",
+      "source_sha256": "37ea5a3aa9b81812bbbad4f09654793cd5768cae28ac0a70d0877c8f5904ab55",
+      "index_drug": "iron-58",
+      "measured_entity": "physiologic_response",
+      "population": "甘比亞成年男性，核黃素缺乏且血紅素低於 11.5 g/dL。以 3.38 mg 鐵-58 測口服核黃素治療前後的鐵吸收，與未補核黃素組比較。",
+      "limits": "摘要未列人數、核黃素劑量、時距及組間效應量。鐵-58 是示蹤物，不能當作治療鐵劑夥伴或推定吸收等效。"
+    },
+    {
+      "pair": [
+        "retinyl palmitate",
+        "riboflavin"
+      ],
+      "pmid": "12495257",
+      "endpoint": "hemoglobin response on a common iron and folic acid background with uncertain group label",
+      "locator": "abstract",
+      "source_sha256": "e8aa198ff02b4832b63e92986b96daca16221e5b53805a292cf848a86fe94eb3",
+      "index_drug": "riboflavin",
+      "measured_entity": "physiologic_response",
+      "population": "印尼貧血孕婦，雙盲安慰劑對照 60 天。共同使用硫酸亞鐵 200 mg 及葉酸 250 μg。另分葡萄糖、核黃素 5 mg、棕櫚酸視黃酯 2.75 mg 或後兩者合用。103 人分組，排除 19 人，分析 84 人。",
+      "limits": "摘要寫交替分派，PubMed 分類含隨機對照，待核實。FR 不對應所列四組。試驗與 retinol 研究不同，不能合併劑量、方向或受試者。"
+    }
+  ]
+}

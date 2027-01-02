@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270102-u21b"
+AFTER = "20270102-u23b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -282,6 +282,30 @@ def report(receipts, through, follow=None):
         ):
             raise ValueError("Unverified D-penicillamine spelling")
         aliases[name] = stereo
+        after[name] = after[target]
+        held[name] = held.get(target, {})
+    if through >= "20270102-u23b":
+        from pharmacy_mcp.domain.models.ddi import RIBOFLAVIN_NAME as historic
+
+        name = historic["term"].upper()
+        target = historic["target"].upper()
+        seat = groups["A11H"]["top"][2]
+        product = ident["exemplars"][historic["code"]]
+        if (
+            sha(ROOT / "u23-name.json") != historic["source_sha256"]
+            or seat["name"] != name
+            or seat["example_code"] != historic["code"]
+            or seat["atc"] != ["A11HA04"]
+            or product["cancelled"] != historic["cancelled"]
+            or product["permit"] != historic["permit"]
+            or product["ingredients"] != [historic["registered"]]
+            or latest.reviewed_name(historic["term"]) != historic
+            or after.get(name)
+            or held.get(name)
+            or not after.get(target)
+        ):
+            raise ValueError("Unverified historical spelling")
+        aliases[name] = historic
         after[name] = after[target]
         held[name] = held.get(target, {})
     pair_matches = {}
