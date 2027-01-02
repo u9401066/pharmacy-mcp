@@ -1,0 +1,79 @@
+{
+  "scope": "new_reading_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "reading-changes-u28b.json": "5728688496edfac02ffc7e92284da6c98ed107742ea9b080e25379284c19ce41",
+    "u28-preflight.json": "d22bc7cf2d0abffa083e0caae37756a4fbb43bdd9a71539e5b500ebd7c20a42e"
+  },
+  "records": {
+    "14979693": {
+      "arms": [
+        [
+          "HYOSCYAMINE",
+          "atropine"
+        ]
+      ],
+      "status": "assay",
+      "reason": "多實驗室的商品成分液相層析分析。",
+      "abstract_sha256": "14aeaa036b6013eae0bac66d8bbd8137d268a517485191a90601a478a2b16995"
+    },
+    "15759719": {
+      "arms": [
+        [
+          "HYOSCYAMINE",
+          "atropine"
+        ]
+      ],
+      "status": "assay",
+      "reason": "左右旋異構物的分析與區別，不能互換兩種名稱。",
+      "abstract_sha256": "923de6c702a3c41a9d1c1108b6e03ab5ffab83eb72c7c51bf5619371293e86fc"
+    },
+    "15890349": {
+      "arms": [
+        [
+          "HYOSCYAMINE",
+          "phenylpropanolamine"
+        ],
+        [
+          "HYOSCYAMINE",
+          "ranitidine"
+        ]
+      ],
+      "status": "assay",
+      "reason": "電導滴定測定不同藥品，未報人體共同暴露。",
+      "abstract_sha256": "3086137f6cec4600bd5316ee3ce9b8bc846dc2351c981c9ca9b02f362e302fd9"
+    },
+    "24905867": {
+      "arms": [
+        [
+          "HYOSCYAMINE",
+          "codeine"
+        ],
+        [
+          "HYOSCYAMINE",
+          "morphine"
+        ],
+        [
+          "HYOSCYAMINE",
+          "scopolamine"
+        ]
+      ],
+      "status": "model",
+      "reason": "依既有參數估算歷史複方，無受試者共同用藥量測。",
+      "abstract_sha256": "3242c55defc34c97c8bb290b4fab658455a18a5ab6682e7ff06a5d14b6e86537"
+    },
+    "33883992": {
+      "arms": [
+        [
+          "DICYCLOMINE",
+          "carbachol"
+        ]
+      ],
+      "status": "nonclinical",
+      "reason": "離體天竺鼠氣管實驗，並非人體藥對。",
+      "abstract_sha256": "8eca0fd1ca65553574c269066704d0bf8f23aec7fcf064d96e353eeeb48dab1c"
+    }
+  },
+  "next_step": "另尋具相同成分、實際共同暴露、單方對照與量化終點的人體研究。"
+}

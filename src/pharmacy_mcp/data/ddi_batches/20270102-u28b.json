@@ -1,0 +1,394 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u28b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u28-bladder-r": {
+      "query": "(hyoscyamine[tiab] OR laevohyoscyamine[tiab] OR levsin[tiab] OR hyoscyamin[tiab] OR dicyclomine[tiab] OR dicycloverine[tiab] OR bentyl[tiab] OR bentylol[tiab]) AND (glucagon[tiab] OR doxazosin[tiab] OR terazosin[tiab] OR prazosin[tiab] OR phenoxybenzamine[tiab] OR bunazosin[tiab] OR oxybutynin[tiab] OR tamsulosin[tiab] OR silodosin[tiab] OR bethanechol[tiab] OR neostigmine[tiab] OR propantheline[tiab] OR pyridostigmine[tiab] OR pethidine[tiab] OR midazolam[tiab] OR diazepam[tiab] OR nitroglycerin[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "10343216",
+        "443241",
+        "605356",
+        "9283863",
+        "17905018",
+        "8273637",
+        "11117074",
+        "9453690",
+        "12028256",
+        "8661572",
+        "18510583",
+        "7629956",
+        "12397274",
+        "10397381",
+        "6123379",
+        "16699970",
+        "24046803",
+        "2746764",
+        "18439051",
+        "1612300",
+        "2867179",
+        "1959806",
+        "3915547"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "u28-motility-r": {
+      "query": "(otilonium[tiab] OR octylonium[tiab] OR spasmomen[tiab] OR pinaverium bromide[tiab] OR dicycloverine[tiab] OR hyoscyamine[tiab] OR methscopolamine[tiab]) AND (simethicone[tiab] OR simeticone[tiab] OR dimethicone[tiab] OR activated charcoal[tiab] OR alprazolam[tiab] OR trimebutine[tiab] OR paracetamol[tiab] OR acetaminophen[tiab] OR mefenamic[tiab] OR chlordiazepoxide[tiab] OR clonazepam[tiab] OR mebeverine[tiab] OR acetylcysteine[tiab] OR paroxetine[tiab] OR amitriptyline[tiab] OR nortriptyline[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "30448301",
+        "25738989",
+        "31385885",
+        "32324172",
+        "25258162",
+        "30768493",
+        "11096567",
+        "42795257",
+        "23375823",
+        "39912839",
+        "26432092",
+        "32324174",
+        "40672632",
+        "22148110",
+        "3960945",
+        "18510583",
+        "3714757",
+        "18818187",
+        "39912842",
+        "41415084",
+        "7629956",
+        "42018979",
+        "6329247",
+        "39912840"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "u28-urinary-r-listed": {
+      "query": "((bethanechol chloride[tiab] OR bethanecol chloride[tiab] OR urecholine[tiab] OR besacholine[tiab] OR myotonine[tiab] OR bethanecol[tiab] OR bethanechol[tiab]) AND (doxazosin[tiab] OR terazosin[tiab] OR prazosin[tiab] OR phenoxybenzamine[tiab] OR bunazosin[tiab] OR dantrolene[tiab] OR baclofen[tiab] OR tamsulosin[tiab] OR distigmine[tiab] OR pyridostigmine[tiab] OR silodosin[tiab] OR urapidil[tiab] OR phenylpropanolamine[tiab] OR propranolol[tiab] OR pudendal block[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))) NOT (30844190[pmid])",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "26109957",
+        "14706012",
+        "1979900",
+        "36252953",
+        "25531193",
+        "456843",
+        "21464333",
+        "236615",
+        "24563276",
+        "6123379",
+        "18987553",
+        "19926555",
+        "12913765",
+        "14757154",
+        "6281815",
+        "507993",
+        "1167189",
+        "9788290",
+        "1981126",
+        "671609",
+        "8206111",
+        "6136159",
+        "6137400",
+        "516211"
+      ],
+      "total": 24,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "17905018": {
+      "pmid": "17905018",
+      "title": "Sublingual L-hyoscyamine for duodenal antimotility during ERCP: a prospective randomized double-blinded study.",
+      "year": "2007",
+      "doi": "10.1016/j.gie.2007.02.052",
+      "abstract_sha256": "ef5401b6054c149969a6c7e3e08a28256b4c1f525ff60d2065a9ac1875e69e43"
+    },
+    "30768493": {
+      "pmid": "30768493",
+      "title": "Preprocedural Administration of Simethicone and Otilonium Bromide Improves the Quality of Endoscopic Retrograde Cholangiopancreatography: A Prospective Randomized Trial.",
+      "year": "2019",
+      "doi": "10.1097/SLE.0000000000000646",
+      "abstract_sha256": "097e5e33587dc7034f25829ab18b765b0c2698c5b0f6672a4de41642f8742faf"
+    },
+    "40672632": {
+      "pmid": "40672632",
+      "title": "Combination therapy with otilonium bromide and trimebutine maleate demonstrates significant clinical advantages in irritable bowel syndrome patients.",
+      "year": "2025",
+      "doi": "10.62347/JFCI2618",
+      "abstract_sha256": "9dbf6c9c15c3faad03fd1abb446aeff192d3847a09220ace14616c49d8d55e94",
+      "pmcid": "PMC12261174"
+    },
+    "9453690": {
+      "pmid": "9453690",
+      "title": "Prospective study comparing hyoscyamine, doxazosin, and combination therapy for the treatment of urgency and frequency in women.",
+      "year": "1998",
+      "doi": "10.1002/(sici)1520-6777(1998)17:1<31::aid-nau6>3.0.co;2-e",
+      "abstract_sha256": "a9d19df1203737591bae7746cb0b69e327acbb55397fc826344edb4a7de990a8"
+    },
+    "1981126": {
+      "pmid": "1981126",
+      "title": "[Efficacy of combination of Ea-0643 (bunazosin hydrochloride) and bethanechol chloride in patients with neurogenic bladder].",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "806342dee99d00eae0875d50d1d998e4c47ed679fcb02321e0e10fa974bc2bc5"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "l-hyoscyamine",
+        "glucagon"
+      ],
+      "searches": [
+        "u28-bladder-r"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "discretionary_rescue",
+          "pmid": "17905018",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "clinician-directed rescue glucagon use during ERCP",
+          "direction": "reported",
+          "observation": "預先使用組的 glucagon 補用量較少，差異未達顯著。程序難度、成功率及併發症未見組間差異。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 200.0,
+            "active_n": 101.0,
+            "placebo_n": 99.0,
+            "premedication_mg": 0.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "滿意度對照組百分比合計 105%，且缺單方對照。",
+        "next_step": "取得原表、勘誤及評分分母，另查有兩種單方組的研究。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "30768493": "未用藥組的好、中、差依序為 15%、65%、25%，合用組為 82%、15%、3%。"
+        },
+        "variables": [
+          "滿意度百分比",
+          "分母",
+          "分類是否互斥"
+        ],
+        "uncertainty": "對照組三項百分比合計 105%，原因不明，不補寫個案數或更改原值。"
+      },
+      "pair": [
+        "otilonium bromide",
+        "simethicone"
+      ],
+      "searches": [
+        "u28-motility-r"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "combination_vs_untreated",
+          "pmid": "30768493",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "ERCP duodenal motility and endoscopist satisfaction for combination versus no drug",
+          "direction": "reported",
+          "observation": "十二指腸蠕動分數 2.1±0.7 對 4.3±0.9。作者稱合用組泡沫較少、程序較短。內視鏡醫師滿意度好、中、差分別為 82%、15%、3%，對照 15%、65%、25%。",
+          "pathways": [],
+          "measurements": {
+            "combination_n": 60.0,
+            "untreated_n": 60.0,
+            "motility_combination": 2.1,
+            "motility_untreated": 4.3,
+            "combo_good_pct": 82.0,
+            "combo_moderate_pct": 15.0,
+            "combo_poor_pct": 3.0,
+            "untreated_good_pct": 15.0,
+            "untreated_moderate_pct": 65.0,
+            "untreated_poor_pct": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "otilonium bromide",
+        "trimebutine maleate"
+      ],
+      "searches": [
+        "u28-motility-r"
+      ],
+      "findings": [
+        {
+          "comparison_basis": "observational_add_on",
+          "pmid": "40672632",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "retrospective IBS responses and adverse reactions after adding trimebutine maleate",
+          "direction": "reported",
+          "observation": "合用組療效與生活品質改善較多（P<0.05）。不良反應 7.27% 對 6.00%（P>0.05）。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 105.0,
+            "mono_n": 50.0,
+            "combined_n": 55.0,
+            "adverse_combined_pct": 7.27,
+            "adverse_mono_pct": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hyoscyamine",
+        "doxazosin"
+      ],
+      "searches": [
+        "u28-bladder-r"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "hyoscyamine": "緩釋 0.375 mg 每日兩次",
+              "doxazosin": "2 mg 睡前"
+            },
+            "combination": "換藥及／或合用，各期分母待核",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "9453690",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "expanded AUA symptom score across two monotherapies and optional combination",
+          "direction": "reported",
+          "observation": "三種治療後 AUA 擴充症狀分數均降低。作者報告 doxazosin 的副作用較另外兩種治療少。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 34.0,
+            "min_age": 28.0,
+            "max_age": 91.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bethanechol chloride",
+        "bunazosin hydrochloride"
+      ],
+      "searches": [
+        "u28-urinary-r-listed"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "bethanechol chloride": "第一組先單用兩週",
+              "bunazosin hydrochloride": "另一組先單用兩週"
+            },
+            "combination": "兩組再合用兩週",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "1981126",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "sequential monotherapy and combination in neurogenic bladder",
+          "direction": "reported",
+          "observation": "作者報告合用階段的主觀及客觀反應良好，也明言兩組患者背景有顯著差異，難以比較單藥。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 28.0,
+            "mono_weeks": 2.0,
+            "combined_weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "l-hyoscyamine",
+        "glucagon"
+      ],
+      "pmid": "17905018",
+      "endpoint": "clinician-directed rescue glucagon use during ERCP",
+      "locator": "abstract",
+      "source_sha256": "ef5401b6054c149969a6c7e3e08a28256b4c1f525ff60d2065a9ac1875e69e43",
+      "index_drug": "glucagon",
+      "measured_entity": "physiologic_response",
+      "population": "200 名 ERCP 受試者，雙盲隨機分配術前舌下 L-hyoscyamine 0.5 mg 101 人或安慰劑 99 人，內視鏡醫師自行判定是否補用 glucagon。",
+      "limits": "摘要未列實際接受救援的人數、劑量差或信賴區間。隨機分派限前置用藥，不能認定等效、合用安全或推算個人用量。"
+    },
+    {
+      "pair": [
+        "otilonium bromide",
+        "simethicone"
+      ],
+      "pmid": "30768493",
+      "endpoint": "ERCP duodenal motility and endoscopist satisfaction for combination versus no drug",
+      "locator": "abstract",
+      "source_sha256": "097e5e33587dc7034f25829ab18b765b0c2698c5b0f6672a4de41642f8742faf",
+      "index_drug": "simethicone",
+      "measured_entity": "physiologic_response",
+      "population": "前瞻隨機 120 人。ERCP 前合用 otilonium bromide 和 simethicone 與未用藥對照各 60 人。",
+      "limits": "對照組滿意度百分比合計 105%，未正規化。未核對原表、分母、蠕動量表及誤差定義。缺兩個單方組，不可歸因於個別藥物或推定協同。"
+    },
+    {
+      "pair": [
+        "otilonium bromide",
+        "trimebutine maleate"
+      ],
+      "pmid": "40672632",
+      "endpoint": "retrospective IBS responses and adverse reactions after adding trimebutine maleate",
+      "locator": "abstract",
+      "source_sha256": "9dbf6c9c15c3faad03fd1abb446aeff192d3847a09220ace14616c49d8d55e94",
+      "index_drug": "trimebutine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "單院腸躁症病歷回溯分析 105 人，50 人單用 otilonium bromide、55 人另加 trimebutine maleate。",
+      "limits": "未核劑量、觀察時間、選藥原因及校正變項。無 trimebutine maleate 單方對照，摘要的安全結論不能代替等效性檢定。"
+    },
+    {
+      "pair": [
+        "hyoscyamine",
+        "doxazosin"
+      ],
+      "pmid": "9453690",
+      "endpoint": "expanded AUA symptom score across two monotherapies and optional combination",
+      "locator": "abstract",
+      "source_sha256": "a9d19df1203737591bae7746cb0b69e327acbb55397fc826344edb4a7de990a8",
+      "index_drug": "doxazosin",
+      "measured_entity": "physiologic_response",
+      "population": "34 名女性開放前瞻比較，年齡 28 至 91 歲。先使用緩釋 hyoscyamine 或 doxazosin，再換用另一種及／或合用。",
+      "limits": "未報隨機分派。各期人數、合用劑量、洗除及組間差值未核，未確認所有人皆接受三種治療，不能推定因果方向。"
+    },
+    {
+      "pair": [
+        "bethanechol chloride",
+        "bunazosin hydrochloride"
+      ],
+      "pmid": "1981126",
+      "endpoint": "sequential monotherapy and combination in neurogenic bladder",
+      "locator": "abstract",
+      "source_sha256": "806342dee99d00eae0875d50d1d998e4c47ed679fcb02321e0e10fa974bc2bc5",
+      "index_drug": "bunazosin hydrochloride",
+      "measured_entity": "physiologic_response",
+      "population": "28 名周邊神經病變相關神經性膀胱患者。先口服其中一種藥兩週，後兩週合用。",
+      "limits": "未列分組人數、劑量與各期量化變化，未核實隨機分派。兩組均先單方後合用，不能分開時間與殘留效果。"
+    }
+  ]
+}

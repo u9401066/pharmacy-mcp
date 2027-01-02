@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270102-u26b"
+AFTER = "20270102-u28b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -158,6 +158,12 @@ def pairs(claims):
             if (
                 s["relation"] in ("primary_source", "supporting_endpoint")
                 and s["design"] in DIRECT
+                and s.get("comparison_basis")
+                not in {
+                    "combination_vs_untreated",
+                    "discretionary_rescue",
+                    "titrated_rescue",
+                }
             ):
                 refs[key].add(s["pmid"])
     for key in disputed:

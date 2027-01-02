@@ -1,0 +1,65 @@
+{
+  "scope": "short_page_follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "input_sha256": "2a0e86889baa5ad6f0b58d80cc6623597f546efffad71f9b61a3ab07f66ad3d3",
+  "parents": {
+    "u28-urinary-r": {
+      "summary_sha256": "2e6067c2a8aa452b2ae0283efa0a3b2aea8b095bb7b38218b8440f35eeb766f5",
+      "observed": "2027-01-02T03:37:36.434182+00:00",
+      "summary_only": [
+        "30844190"
+      ],
+      "retained": 24,
+      "new_pmids": [],
+      "follow_up": "u28-urinary-r-listed"
+    }
+  },
+  "receipts": {
+    "u28-urinary-r-listed": {
+      "id": "u28-urinary-r-listed",
+      "name": "u28-urinary-r-listed",
+      "engine": "sdk",
+      "q": "((bethanechol chloride[tiab] OR bethanecol chloride[tiab] OR urecholine[tiab] OR besacholine[tiab] OR myotonine[tiab] OR bethanecol[tiab] OR bethanechol[tiab]) AND (doxazosin[tiab] OR terazosin[tiab] OR prazosin[tiab] OR phenoxybenzamine[tiab] OR bunazosin[tiab] OR dantrolene[tiab] OR baclofen[tiab] OR tamsulosin[tiab] OR distigmine[tiab] OR pyridostigmine[tiab] OR silodosin[tiab] OR urapidil[tiab] OR phenylpropanolamine[tiab] OR propranolol[tiab] OR pudendal block[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))) NOT (30844190[pmid])",
+      "limit": 100,
+      "observed": "2027-01-02",
+      "sha256": "e0df5f118900d6748512c597a37943d883e752b6eaddddcc0591a019c60aefe2",
+      "total": 24,
+      "pmids": [
+        "26109957",
+        "14706012",
+        "1979900",
+        "36252953",
+        "25531193",
+        "456843",
+        "21464333",
+        "236615",
+        "24563276",
+        "6123379",
+        "18987553",
+        "19926555",
+        "12913765",
+        "14757154",
+        "6281815",
+        "507993",
+        "1167189",
+        "9788290",
+        "1981126",
+        "671609",
+        "8206111",
+        "6136159",
+        "6137400",
+        "516211"
+      ]
+    }
+  },
+  "book_filter": {
+    "sha256": "2520c25a62e5bb0a9e8a6577cc9ece79084916031cfdd8c65b3c0bb8179ef597",
+    "observed": "2027-01-02T03:37:38.277260+00:00",
+    "query": "(30844190[pmid]) AND booksdocs[filter]",
+    "matched": [
+      "30844190"
+    ],
+    "unresolved": []
+  }
+}

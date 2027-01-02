@@ -1,0 +1,82 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "219a5f7f5544c4467d265bd2257d998f7688deba1d161b42afdb8b39531a9259",
+  "from": "20270102-u26b",
+  "through": "20270102-u28b",
+  "patch_sha256": "086b1cfd9d4c0ebcb9fe3c715b59fd703661652c2bfaf5847ad2ba06e25b20d4",
+  "sources_added": [
+    "u28-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 8,
+    "removed": 1,
+    "reclassified": 0,
+    "unchanged": 1660
+  },
+  "changes": [
+    {
+      "pmid": "14979693",
+      "name": "HYOSCYAMINE",
+      "partner": "atropine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15759719",
+      "name": "HYOSCYAMINE",
+      "partner": "atropine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15890349",
+      "name": "HYOSCYAMINE",
+      "partner": "phenylpropanolamine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15890349",
+      "name": "HYOSCYAMINE",
+      "partner": "ranitidine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24905867",
+      "name": "HYOSCYAMINE",
+      "partner": "codeine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "24905867",
+      "name": "HYOSCYAMINE",
+      "partner": "morphine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "24905867",
+      "name": "HYOSCYAMINE",
+      "partner": "scopolamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "33883992",
+      "name": "DICYCLOMINE",
+      "partner": "carbachol",
+      "before": null,
+      "after": "read_challenge_pair"
+    },
+    {
+      "pmid": "9453690",
+      "name": "HYOSCYAMINE",
+      "partner": "doxazosin",
+      "before": "read_title_pair",
+      "after": null
+    }
+  ]
+}

@@ -5407,3 +5407,19 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_probe_review.py "$d/u25-gaps.json" 
 ```
 
 新批次末參數可改用以 PMID 為鍵的判讀檔，每列包含 `abstract_sha256`、`terms`、`status`、`reason`。以新檔名保存結果，保留上批輸入。此步只重播摘要初篩與圖譜連結，不能證明全文取得或臨床適用。
+
+## u28b
+
+[五次收件](architecture/atc3/u28-receipts.json) 142 筆，[預檢](architecture/atc3/u28-preflight.json) 128 篇，71 篇為新收件。四次原查詢有未識別詞，去除後逐頁比對 PMID。[短頁](architecture/atc3/u28-short.json)的缺號 30844190 命中書籍索引，排除後核對原 24 筆。跨批 3,885 頁、68,485 筆、41,688 個 PMID，仍有 228 個版本差異。原始研究只採已取得的摘要。[12 次取文](architecture/atc3/u28-access.json)有六份存取提示、六份無內容，PMC12261174 另取 XML 無正文段落。不能以 API 的可取得旗標判定已讀全文。
+
+以 `query_pharmacy` 傳入 `{"query":"otilonium bromide","intent":"interaction","context":{"partner":"simethicone"}}` 或反查。[新增五對](../src/pharmacy_mcp/data/ddi_batches/20270102-u28b.json)均保留比較限制，不賦予因果方向。共同反應不等於交互作用，五對皆未計入直接夥伴。
+
+| 查詢藥對 | 研究條件與停止點 |
+| --- | --- |
+| otilonium bromide 和 simethicone | [30768493](https://pubmed.ncbi.nlm.nih.gov/30768493/) 每組 60 人，合用對未用藥，無單方對照。滿意度對照組 15%、65%、25% 合計 105%，暫停並追原表。 |
+| l-hyoscyamine 和 glucagon | [17905018](https://pubmed.ncbi.nlm.nih.gov/17905018/) 隨機分派的是術前給藥或安慰劑。救援由醫師裁量，補用量的差異不顯著，不能推定所有人均接受或效果等同。 |
+| otilonium bromide 和 trimebutine maleate | [40672632](https://pubmed.ncbi.nlm.nih.gov/40672632/) 105 人回溯加藥比較，合用與單方不良反應為 7.27% 及 6%，未能推定安全。 |
+| hyoscyamine 和 doxazosin | [9453690](https://pubmed.ncbi.nlm.nih.gov/9453690/) 34 人開放研究，可換用或合用，各臂完成數未核。 |
+| bethanechol chloride 和 bunazosin hydrochloride | [1981126](https://pubmed.ncbi.nlm.nih.gov/1981126/) 28 人先單方後合用，分組背景不同，無法分離時序和藥物效果。 |
+
+[新舊閱讀差異](architecture/atc3/reading-changes-u28b.json)移出已建檔的 9453690，另有八條新方向。[逐項初篩](architecture/atc3/u28-leads.json)合併為五篇，屬分析方法、歷史配方估算或非人體試驗。[進度](architecture/atc3/progress-114-u28b.json)仍為 320/459，距 414 席尚差 94 席。

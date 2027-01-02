@@ -268,6 +268,8 @@ class Finding(StrictRecord):
             "population_pk_covariate",
             "historical_pk_control",
             "titrated_rescue",
+            "discretionary_rescue",
+            "combination_vs_untreated",
         ]
         | None
     ) = None
@@ -544,10 +546,17 @@ class Finding(StrictRecord):
                 "population_pk_covariate",
                 "historical_pk_control",
                 "titrated_rescue",
+                "discretionary_rescue",
+                "combination_vs_untreated",
             }:
                 expected = (
                     "observational"
-                    if self.comparison_basis != "titrated_rescue"
+                    if self.comparison_basis
+                    not in {
+                        "titrated_rescue",
+                        "discretionary_rescue",
+                        "combination_vs_untreated",
+                    }
                     else "randomized_trial"
                 )
                 if self.design != expected or self.ratio_intervals or self.isobole:
@@ -1027,10 +1036,24 @@ class EvidenceBatch(StrictRecord):
                     for c in self.conditions
                 ):
                     raise ValueError("Missing indirect PK conditions")
-                if f.pmid in {"41965525", "43229610", "33688374"} and (
+                comparison = {
+                    "17905018": ("discretionary_rescue", ("l-hyoscyamine", "glucagon")),
+                    "30768493": (
+                        "combination_vs_untreated",
+                        ("otilonium bromide", "simethicone"),
+                    ),
+                    "40672632": (
+                        "observational_add_on",
+                        ("otilonium bromide", "trimebutine maleate"),
+                    ),
+                }.get(f.pmid)
+                if comparison and (f.comparison_basis, decision.pair) != comparison:
+                    raise ValueError("Preserve the original study comparison")
+                if f.pmid in {"41965525", "43229610", "33688374", "30768493"} and (
                     f.comparison_basis
                     != {
                         "41965525": "titrated_rescue",
+                        "30768493": "combination_vs_untreated",
                         "43229610": "observational_add_on",
                         "33688374": "observational_add_on",
                     }[f.pmid]
@@ -1046,6 +1069,8 @@ class EvidenceBatch(StrictRecord):
                 if f.comparison_basis in {
                     "observational_add_on",
                     "titrated_rescue",
+                    "discretionary_rescue",
+                    "combination_vs_untreated",
                 } and not any(
                     c.pmid == f.pmid
                     and c.endpoint == f.endpoint
@@ -1328,6 +1353,10 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     if study.comparison_basis == "observational_add_on"
                     else "Protocol-titrated rescue use. No exposure ratio or isolated drug effect established."
                     if study.comparison_basis == "titrated_rescue"
+                    else "Rescue use at clinician discretion. Individual coexposure and drug effects cannot be inferred."
+                    if study.comparison_basis == "discretionary_rescue"
+                    else "Combination compared with no medication. Neither component effect can be isolated."
+                    if study.comparison_basis == "combination_vs_untreated"
                     else "Blood levels mostly below detection. No exposure ratio or causal effect established."
                     if study.comparison_basis == "limited_detectability"
                     else "Both monotherapy arms observed. Component doses may differ. No interaction coefficient, causal direction or synergy established."

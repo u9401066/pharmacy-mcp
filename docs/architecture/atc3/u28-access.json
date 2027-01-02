@@ -1,0 +1,117 @@
+{
+  "scope": "retrieval_only",
+  "engine": "PubMed Search MCP 0.12.0",
+  "observed": "2027-01-02",
+  "credit": false,
+  "clinical_transfer": false,
+  "warnings": {
+    "u28-bladder": {
+      "query": "(hyoscyamine[tiab] OR laevohyoscyamine[tiab] OR levsin[tiab] OR cystospaz[tiab] OR hyoscyamin[tiab] OR dicyclomine[tiab] OR dicycloverine[tiab] OR bentyl[tiab] OR bentylol[tiab]) AND (glucagon[tiab] OR doxazosin[tiab] OR terazosin[tiab] OR prazosin[tiab] OR phenoxybenzamine[tiab] OR bunazosin[tiab] OR oxybutynin[tiab] OR tamsulosin[tiab] OR silodosin[tiab] OR bethanechol[tiab] OR neostigmine[tiab] OR propantheline[tiab] OR pyridostigmine[tiab] OR pethidine[tiab] OR midazolam[tiab] OR diazepam[tiab] OR nitroglycerin[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))",
+      "sha256": "cb6e8aa9980e848004f622f6e9252482a8d4a6a3640a0410dff7391c199a39e1",
+      "warnings": [
+        "PubMed did not find term 'cystospaz'; that clause matched nothing."
+      ],
+      "retry": "u28-bladder-r",
+      "retry_sha256": "7a5e06fe6fdca541a0adb4008a6c9353f72e9be568a7ed95c5b97614b4278fa3",
+      "same_pmids": true
+    },
+    "u28-emesis": {
+      "query": "(bethanechol chloride[tiab] OR urecholine[tiab] OR duvoid[tiab] OR besacholine[tiab] OR myotonine[tiab] OR bethanecol[tiab]) AND (metoclopramide[tiab] OR cisapride[tiab] OR domperidone[tiab] OR mosapride[tiab] OR cimetidine[tiab] OR ranitidine[tiab] OR omeprazole[tiab] OR famotidine[tiab] OR pentagastrin[tiab] OR histamine[tiab] OR gastrin[tiab] OR prostaglandin[tiab] OR simethicone[tiab] OR atropine[tiab] OR glycopyrrolate[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))",
+      "sha256": "2f22e3eda4e3b2d9b67d9eda0a9d7c22264a25d331b627ecb5a48ef126e38435",
+      "warnings": [
+        "PubMed did not find term 'duvoid'; that clause matched nothing."
+      ],
+      "retry": "u28-emesis-r",
+      "retry_sha256": "58b0f04e34feb9773392ce7593c0fa7a6fa71aea30a5d68b6823174357c5d4b9",
+      "same_pmids": true
+    },
+    "u28-motility": {
+      "query": "(otilonium[tiab] OR octylonium[tiab] OR spasmomen[tiab] OR otilonio[tiab] OR pinaverium bromide[tiab] OR dicycloverine[tiab] OR hyoscyamine[tiab] OR methscopolamine[tiab]) AND (simethicone[tiab] OR simeticone[tiab] OR dimethicone[tiab] OR activated charcoal[tiab] OR alprazolam[tiab] OR trimebutine[tiab] OR paracetamol[tiab] OR acetaminophen[tiab] OR mefenamic[tiab] OR chlordiazepoxide[tiab] OR clonazepam[tiab] OR mebeverine[tiab] OR acetylcysteine[tiab] OR paroxetine[tiab] OR amitriptyline[tiab] OR nortriptyline[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))",
+      "sha256": "8e454415ee690e1061afbf1996fe672e2ee39e91a11fabb63c389cb546f721cc",
+      "warnings": [
+        "PubMed did not find term 'otilonio'; that clause matched nothing."
+      ],
+      "retry": "u28-motility-r",
+      "retry_sha256": "2663690f8dd71d9e523c1d649b4d65f39cff74b45d9ffa05ab8676aa0417ae5c",
+      "same_pmids": true
+    },
+    "u28-urinary": {
+      "query": "(bethanechol chloride[tiab] OR bethanecol chloride[tiab] OR urecholine[tiab] OR duvoid[tiab] OR besacholine[tiab] OR myotonine[tiab] OR bethanecol[tiab] OR bethanechol[tiab]) AND (doxazosin[tiab] OR terazosin[tiab] OR prazosin[tiab] OR phenoxybenzamine[tiab] OR bunazosin[tiab] OR dantrolene[tiab] OR baclofen[tiab] OR tamsulosin[tiab] OR distigmine[tiab] OR pyridostigmine[tiab] OR silodosin[tiab] OR urapidil[tiab] OR phenylpropanolamine[tiab] OR propranolol[tiab] OR pudendal block[tiab]) NOT (review[pt] OR meta-analysis[pt] OR case reports[pt] OR (animals[mh] NOT humans[mh]))",
+      "sha256": "6d149e8576c7452b3b8d280aadc147d7e64c673fd7c8bf12f19f6bc3f012ab46",
+      "warnings": [
+        "PubMed did not find term 'duvoid'; that clause matched nothing."
+      ],
+      "retry": "u28-urinary-r",
+      "retry_sha256": "d6333213187e7b99fc5e44e8650b7d9d80aa35f69a134ddde0fcda2146ab5849",
+      "same_pmids": true
+    }
+  },
+  "fulltext": {
+    "17905018": {
+      "sha256": "9c8541c9cae7c37585680a3c16818cfc6bab881ea42ceea5c19743003e73b06e",
+      "state": "notice",
+      "next_step": "查實際補藥分母、用量差與信賴區間。"
+    },
+    "2860770": {
+      "sha256": "cad00e936c48f0e39065f1920727eb36cc7385e9e7e0b3c002640cddf1de16d5",
+      "state": "unavailable",
+      "next_step": "查藥名、實際併用與胃食道反應。"
+    },
+    "30768493": {
+      "sha256": "26d3f9a51eeb4bb6b1fe495b0efcc81ff2e84ad21f8fe046c0151b72a200f0eb",
+      "state": "notice",
+      "next_step": "核對滿意度分母與原表，缺兩個單方組。"
+    },
+    "40672632": {
+      "sha256": "118cfed6c4b3431b413062c985f1250b65dbd6cc6b8d70a36b920e80b530d1e1",
+      "state": "unavailable",
+      "next_step": "補查原表、時間、劑量和混雜校正。"
+    },
+    "4914163": {
+      "sha256": "2d617f7f398a090effed9a3ef423fab42b814b1b1543677ccd5a724261a2d45c",
+      "state": "notice",
+      "next_step": "查原文確認 pentagastrin 刺激的分臂與胃酸變化。"
+    },
+    "5429875": {
+      "sha256": "0706c252b84bb74249e0d1d4f6af81cd0f81e408435fc20f615524330871f732",
+      "state": "unavailable",
+      "next_step": "確認是否與 4914163 群體重疊、給藥臂及各自效應。"
+    },
+    "6136159": {
+      "sha256": "a213da7100277bac61f37fcbd3e67f8be278cabe4ebc6f9f3c07acc59af11b2b",
+      "state": "unavailable",
+      "next_step": "釐清序列或同時合用，核對原始報告。"
+    },
+    "671609": {
+      "sha256": "b1cd221f51c5252613f18c0bd0102424ef187d634f7648ac9ac6d52dd7940957",
+      "state": "notice",
+      "next_step": "找併用 dantrolene sodium 的實際人數、尿道壓及對照。"
+    },
+    "6734920": {
+      "sha256": "1664e72287af44edb80b81621e68dba5af8d74148e39748f9f2c2df1a1f0767d",
+      "state": "unavailable",
+      "next_step": "追制酸劑實際成分，未確認前不連結。"
+    },
+    "7084609": {
+      "sha256": "d46f6c9957b2e6fc0171ae77b35b12e26c90a1fd40ba026a985fdfce3adc5205",
+      "state": "notice",
+      "next_step": "找同時暴露與胃分泌量的具名對照。"
+    },
+    "8827744": {
+      "sha256": "49522722194a19a54bd4c4e5d309ff2da2b954d52293552ec1688a5ce6882f0d",
+      "state": "notice",
+      "next_step": "找救援病例時序，不視為隨機合用。"
+    },
+    "9453690": {
+      "sha256": "fc6d9517d21a29f348c81e5c1c75614e6c0c18670dda3dc3c90e527398b94476",
+      "state": "unavailable",
+      "next_step": "查各期合用人數及每臂症狀分數。"
+    }
+  },
+  "pmc": {
+    "pmid": "40672632",
+    "pmcid": "PMC12261174",
+    "sha256": "090e36441a98cf7cd6a9869310d44d0c7175316ace9a24bbf7b15beb6a58eb55",
+    "body_paragraphs": 0
+  }
+}

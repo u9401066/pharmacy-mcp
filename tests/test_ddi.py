@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u26b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u28b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1455 and result["counts"] == {"endpoint": 9, "signal": 92}
+    assert result["pairs"] == 1460 and result["counts"] == {"endpoint": 9, "signal": 93}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 92,
+        "search_history": 93,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -7274,3 +7274,112 @@ async def test_u26_bone_formation_is_not_a_resolution_of_ctx_or_hip_uncertainty(
             )
             == batch["papers"]["41128757"]["xml_sha256"]
         )
+
+
+@pytest.mark.asyncio
+async def test_u28_limited_comparisons_have_no_assigned_causal_direction():
+    h = PharmacyHarness()
+    doc = json.loads(read_batch("ddi_batches/20270102-u28b.json"))
+    expected = {
+        "17905018": "醫師裁量",
+        "30768493": "105%",
+        "40672632": "觀察性加藥",
+        "1981126": "時間效應",
+        "9453690": "34 人",
+    }
+    assert set(doc["papers"]) == expected.keys()
+    for row in doc["decisions"]:
+        pid = row["findings"][0]["pmid"]
+        left, right = row["pair"]
+        for name, partner in [(left, right), (right, left)]:
+            result = await h.query(
+                name, intent="interaction", context={"partner": partner}
+            )
+            page = result.data["provider_results"]["ddi-evidence"]
+            (claim,) = page["claims"]
+            assert claim["joint_response"] and "affected" not in claim
+            assert any(expected[pid] in w for w in result.warnings)
+            (study,) = claim["studies"]
+            assert study["pmid"] == pid and study["direction"] == "reported"
+            assert not study["study_condition"]["clinical_transfer"]
+            if pid == "30768493":
+                m = study["measurements"]
+                assert (
+                    sum(m[f"untreated_{k}_pct"] for k in ("good", "moderate", "poor"))
+                    == 105
+                )
+                assert page["uncertainty"] == "unresolved"
+
+
+def test_u28_neither_discretionary_rescue_nor_combination_vs_none_is_direct():
+    doc = json.loads(read_batch("ddi_batches/20270102-u28b.json"))
+    pairs = runpy.run_path(str(SCRIPT.with_name("atc3_progress.py")))["pairs"]
+    for row in doc["decisions"]:
+        finding = row["findings"][0]
+        if finding.get("comparison_basis"):
+            test = json.loads(json.dumps(doc))
+            target = next(d for d in test["decisions"] if d["pair"] == row["pair"])
+            del target["findings"][0]["comparison_basis"]
+            with pytest.raises(ValueError):
+                EvidenceBatch.model_validate(test)
+        credited, _ = pairs([{"pair": row["pair"], "studies": [finding]}])
+        assert not credited
+    target = next(d for d in doc["decisions"] if d["findings"][0]["pmid"] == "30768493")
+    del target["signal"]
+    del target["follow_up"]
+    with pytest.raises(ValueError, match="source discrepancy"):
+        EvidenceBatch.model_validate(doc)
+
+
+def test_u28_retrieval_notices_are_not_full_text():
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    report = json.loads((d / "u28-access.json").read_bytes())
+    assert len(report["fulltext"]) == 12 and not report["credit"]
+    assert report["pmc"]["body_paragraphs"] == 0
+    assert set(report["warnings"]) == {
+        "u28-urinary",
+        "u28-bladder",
+        "u28-emesis",
+        "u28-motility",
+    }
+    assert all(v["same_pmids"] for v in report["warnings"].values())
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        root = Path(folder)
+        for pid, meta in report["fulltext"].items():
+            raw = (root / "review" / f"u28-full-{pid}.json").read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == meta["sha256"]
+            data = json.loads(raw)
+            assert data["identifiers"]["pmid"] == pid
+            assert data["content"] in (None, "", "Not available for public API users.")
+            assert meta["state"] == ("notice" if data["content"] else "unavailable")
+        for name, record in report["warnings"].items():
+            old, new = [
+                (root / "hits" / (key + ".json")).read_bytes()
+                for key in (name, record["retry"])
+            ]
+            assert hashlib.sha256(old).hexdigest() == record["sha256"]
+            assert hashlib.sha256(new).hexdigest() == record["retry_sha256"]
+            assert sorted(i["pmid"] for i in json.loads(old)["items"]) == sorted(
+                i["pmid"] for i in json.loads(new)["items"]
+            )
+
+
+def test_u28_added_leads_partition_by_pmid_and_remain_uncredited():
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    report = json.loads((d / "u28-leads.json").read_bytes())
+    assert not report["credit"] and not report["clinical_transfer"]
+    assert all(
+        hashlib.sha256((d / k).read_bytes()).hexdigest() == sha
+        for k, sha in report["inputs"].items()
+    )
+    changes = json.loads((d / "reading-changes-u28b.json").read_bytes())["changes"]
+    gate = json.loads((d / "u28-preflight.json").read_bytes())["records"]
+    observed = []
+    for pid, row in report["records"].items():
+        assert gate[pid]["abstract_sha256"] == row["abstract_sha256"]
+        assert row["status"] in {"model", "assay", "nonclinical"}
+        observed.extend((pid, *arm) for arm in row["arms"])
+    assert len(observed) == 8 and len(report["records"]) == 5
+    assert sorted(observed) == sorted(
+        (v["pmid"], v["name"], v["partner"]) for v in changes if v["after"]
+    )

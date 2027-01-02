@@ -1,0 +1,44 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u28-stomach": "b6a948655bc15f82fd652d6e2533e6d0c759a80a728f288d40af97eb5557d56a",
+    "u28-bladder-r": "7a5e06fe6fdca541a0adb4008a6c9353f72e9be568a7ed95c5b97614b4278fa3",
+    "u28-motility-r": "2663690f8dd71d9e523c1d649b4d65f39cff74b45d9ffa05ab8676aa0417ae5c",
+    "u28-emesis-r": "58b0f04e34feb9773392ce7593c0fa7a6fa71aea30a5d68b6823174357c5d4b9",
+    "u28-urinary-r-listed": "e0df5f118900d6748512c597a37943d883e752b6eaddddcc0591a019c60aefe2"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u26b",
+    "snapshot": "d143210a2d4917fb51191d9db46068ae6af15f3189c5eacb3e41fcb85321343c",
+    "matches": {
+      "395627": {
+        "abstract_sha256": "bf14cb74c224b32bb4d09b41b7b72b8f88106952e2e2c9f44892c8eb002c4a4e",
+        "arms": [
+          {
+            "pair": [
+              "15(r)-15-methyl pge2",
+              "methscopolamine bromide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "inhibition of meal-stimulated gastric acid at two prostaglandin doses",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u28-stomach": {
+            "abstract_sha256": "bf14cb74c224b32bb4d09b41b7b72b8f88106952e2e2c9f44892c8eb002c4a4e",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}
