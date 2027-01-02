@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Verify complete factorial tables](docs/atc3.md#u70) and stop ingestion of PMID 28052111 pending resolution of arm identities. Trace seven full texts from 13 methods searches.
+
 - [Group 40 reports by 37 trial identifiers](docs/atc3.md#u69). Keep local and nonstandard identifiers separate from verified registry entries and preserve all access failures.
 
 - [Compare drug names in titles, abstracts, methods and table notes](docs/atc3.md#u68). Review eight leads and stop three unresolved intervention records during packing.

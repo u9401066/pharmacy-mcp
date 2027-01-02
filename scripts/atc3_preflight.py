@@ -702,9 +702,18 @@ def check_name_holds(row):
     review = read(notes)
     if review["source_sha256"] != sha(source):
         raise ValueError("Changed section names")
+    factorial = T["ROOT"] / "u70-factorial.json"
+    if (
+        sha(factorial)
+        != "fd05d0dd78f10139c2a60391b743be1f51a318421f344b1a829ffb717f4d0690"
+    ):
+        raise ValueError("Changed factorial review")
+    entry = read(factorial)
+    if entry["sources_sha256"] != sha(T["ROOT"] / "u70-sources.json"):
+        raise ValueError("Changed factorial sources")
     for finding in row["findings"]:
         pid = str(finding["pmid"]).strip()
-        note = review["records"].get(pid)
+        note = entry if pid == entry["pmid"] else review["records"].get(pid)
         if note and note["state"] == "hold_identity":
             raise ValueError(
                 f"Unresolved intervention identity {pid}: {note['next_step']}"

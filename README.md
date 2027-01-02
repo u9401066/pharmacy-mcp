@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Audit an eight-arm trial](docs/atc3.md#u70) before packing. Balanced counts do not resolve conflicting treatment labels or missing participant data.
+
 [Trace trial numbers in 40 reports](docs/atc3.md#u69) across the 13 seats missing one partner. Shared numbers flag possible cohort overlap. Registrations alone do not establish a drug interaction.
 
 [Check drug names across article sections](docs/atc3.md#u68). Three reviewed reports have unresolved intervention names. Evidence packing stops for those findings even without an optional preflight file.

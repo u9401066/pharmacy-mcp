@@ -6128,3 +6128,22 @@ PYTHONPATH=src uv run python scripts/atc3_section_names.py .cache/atc3 "$d/sweep
 d=docs/architecture/atc3
 PYTHONPATH=src uv run python scripts/atc3_trial_mentions.py .cache/atc3 "$d/sweep-114-u66b.json" "$d/u66b-status.json" "$d/triage-114-u66b.json" | diff - "$d/u69-mentions.json"
 ```
+
+## u70
+
+2027 年 1 月 2 日從缺三位夥伴的藥名出發，用 PubMed Search MCP 的 Europe PMC 來源查[13 組方法段](architecture/atc3/u70-methods.json)。1,231 筆合併為 1,222 個 PMID，309 篇已有收件，913 篇新線索。[試驗類型篩選](architecture/atc3/u70-trials.json)選出 36 篇，含兩篇方案。另人工選五篇追查製劑與實際分組。[三頁新收件](architecture/atc3/u70-receipts.json)共 41 篇，經[預檢](architecture/atc3/u70-preflight.json)及 [PMCID 對帳](architecture/atc3/u70-checked.json)後取七篇 PMC 全文。[閱讀清單](architecture/atc3/u70-reading.json)保留 34 篇待讀摘要，方法段其餘 872 篇尚未轉取。搜尋詞、試驗索引或同篇共現均不計分。
+
+[七篇位置與下一步](architecture/atc3/u70-sources.json)以正文段落及表列雜湊重播。重點如下。
+
+- [八組試驗](https://pmc.ncbi.nlm.nih.gov/articles/PMC5215753/)表四可核回分派 2,308 人、估計排除或缺失 709 人及分析 1,599 人。[逐組結果](architecture/atc3/u70-factorial.json)保留摘要與表四的兩處拼字差異。摘要第 3 個有效療程寫 dicylomine/pyridoxine，另列 dicyclomine/pyridoxine，表四另有 dicyclomine/doxylamine。方法第 11 段對 pyridoxine 並列兩種鹽。原報作者亦指出資料品質疑慮，表四是各組對安慰劑，不能從比例差斷言交互作用。pack 攔截此 PMID，連同 u68 共四篇待核實用藥身分。
+- [22577544](https://pubmed.ncbi.nlm.nih.gov/22577544/) 的兩組均使用 dicyclomine。[37800559](https://pubmed.ncbi.nlm.nih.gov/37800559/) 和 [43144193](https://pubmed.ncbi.nlm.nih.gov/43144193/) 的 betamethasone 是複方，無法分離磷酸鹽的作用。[35201475](https://pubmed.ncbi.nlm.nih.gov/35201475/) 的 32 個治療期不能視為 32 人。
+- [37895453](https://pubmed.ncbi.nlm.nih.gov/37895453/) 僅部分人接受 methylergometrine maleate，表二序列激發分母待查。[39047141](https://pubmed.ncbi.nlm.nih.gov/39047141/) 兩次檢查均用 Thyrogen，無獨立刺激對照。
+
+固定 320/459。重播須用此批從 PubMed Search MCP 取得的 PMC XML，存放在專屬子目錄，避免混用匯出版次。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-u66b.json" "$c"/u70epmc-*.json | diff - "$d/u70-methods.json"
+PYTHONPATH=src uv run python scripts/atc3_factorial.py "$c" "$d" | diff - "$d/u70-factorial.json"
+```

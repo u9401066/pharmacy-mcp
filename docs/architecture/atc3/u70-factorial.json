@@ -1,0 +1,71 @@
+{
+  "scope": "factorial_arm_review",
+  "credit": false,
+  "clinical_transfer": false,
+  "pmid": "28052111",
+  "sources_sha256": "05c99f69efa42264a9122130683978220622c215b22ba251e8227963e7843638",
+  "receipt_sha256": "7fd46d05b680f0bf449e66a1fe53a212ca30e3561cee4bd0bab76f498fec046f",
+  "table": "Table 4",
+  "comparison": "each_arm_vs_placebo",
+  "allocated_excluded_analyzed": [
+    2308,
+    709,
+    1599
+  ],
+  "arms": {
+    "doxylamine/pyridoxine/dicyclomine": [
+      288,
+      99,
+      189
+    ],
+    "doxylamine/pyridoxine": [
+      284,
+      71,
+      213
+    ],
+    "dicyclomine/doxylamine": [
+      301,
+      83,
+      218
+    ],
+    "doxylamine": [
+      287,
+      78,
+      209
+    ],
+    "dicyclomine/pyridoxine": [
+      286,
+      91,
+      195
+    ],
+    "pyridoxine": [
+      290,
+      99,
+      191
+    ],
+    "dicyclomine": [
+      286,
+      83,
+      203
+    ],
+    "placebo": [
+      286,
+      105,
+      181
+    ]
+  },
+  "abstract_only_spellings": [
+    "dicylomine/pyridoxine",
+    "doxylamine/pyridoxine/dicylcomine"
+  ],
+  "table_only_spellings": [
+    "dicyclomine/doxylamine",
+    "doxylamine/pyridoxine/dicyclomine"
+  ],
+  "pyridoxine_salt_mentions": [
+    "hydrochloride",
+    "succinate"
+  ],
+  "state": "hold_identity",
+  "next_step": "取得原始分組碼、藥品紀錄、遺漏與排除資料前，暫停使用該研究建邊。"
+}
