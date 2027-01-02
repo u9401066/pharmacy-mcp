@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile 120 search directions with 119 arm reviews](docs/atc3.md#u56). Bind each review to its abstract and verify the identifiers and body status of eight PMC files.
+
 - [Reconcile 260 title-only reports](docs/atc3.md#u55) in four resumable batches. Isolate a mislinked DOI, check 12 XML files and trace 25 new references without adding clinical credit.
 
 - [Prioritize indexed substances](docs/atc3.md#u54) across 1,053 new records. Separate derivative matches, review 58 publication links and quarantine six originals with corrections.

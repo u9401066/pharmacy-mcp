@@ -1,0 +1,1026 @@
+{
+  "scope": "arm_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "u54-roles.json": "12d07e7a1510ed2ee6be3201d3011443572d129e8382544890f00684158dc8bd",
+    "u56-notes.json": "5b26715f0d1634c74504fe29147f81ae8085f9d00c61ce0cd51193ccd623d21b",
+    "u54-receipts.json": "97c21f100b65a550df79f850476bdf1741e7af5febc3b57a3442c78347e3383c",
+    "u54-preflight.json": "d2d87e9534ca698fe202ed463a5939d086c73b41c26d3dbb3b6f86d716370802"
+  },
+  "directions": 120,
+  "pmids": 119,
+  "extract": [
+    "1671008",
+    "21798674",
+    "3031716",
+    "3031717",
+    "3560617",
+    "705227"
+  ],
+  "xml": {
+    "21798674": {
+      "file": "PMC3214692.xml",
+      "sha256": "ade4b44c654263c474b02ef2bbe3745566b3459ad9ef63fe94211297622d838b",
+      "scanned": false,
+      "body_text": true
+    },
+    "28615428": {
+      "file": "PMC5513820.xml",
+      "sha256": "10e601a1f730876af9f8c78860df45cbed2787db6c2b555a66a2a4386d36678d",
+      "scanned": false,
+      "body_text": false
+    },
+    "29370836": {
+      "file": "PMC5785857.xml",
+      "sha256": "ed77966f2b1488a51573ecbe390b6182ee40c72a4a87325f1d4bf6baba0a59d6",
+      "scanned": false,
+      "body_text": true
+    },
+    "41550": {
+      "file": "PMC1429833.xml",
+      "sha256": "fd40a434bd105b460bd0a1262043acdd5cc260961c39cea286f346559e05b034",
+      "scanned": true,
+      "body_text": false
+    },
+    "6360815": {
+      "file": "PMC1432238.xml",
+      "sha256": "4207056f8fe6fa28e75388bb21ea35b5fd9998f4c787bba2a08e89fc4ec89474",
+      "scanned": true,
+      "body_text": false
+    },
+    "7066169": {
+      "file": "PMC1402042.xml",
+      "sha256": "c3138386c7095ebefa8ace9efb52ae66149bdf60cade9f84643321f2ac474fb8",
+      "scanned": true,
+      "body_text": false
+    },
+    "7378215": {
+      "file": "PMC482340.xml",
+      "sha256": "f37c47f4590f3e74aecbab770b29ff9a7d9cd88bdf9484ca56155777503114a6",
+      "scanned": true,
+      "body_text": false
+    },
+    "7726612": {
+      "file": "PMC1030089.xml",
+      "sha256": "6609562e97e91343357e3daf3e1b927c2a5d54380a03fa2cedccd7a03d14940b",
+      "scanned": true,
+      "body_text": false
+    }
+  },
+  "records": {
+    "10472778": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "d1afd2e43e4165fbb7f2c2ce52fd5251ff598aa932da5ef5f8e66da80dc6ad8a",
+      "pmc_id": ""
+    },
+    "10812288": {
+      "targets": [
+        "Trazodone"
+      ],
+      "group": 4,
+      "abstract_sha256": "e8b2a8b5ab2f64aa8b49f4ca9056eadccc5f609d685871dcdd52a6c377c71b82",
+      "pmc_id": ""
+    },
+    "11282266": {
+      "targets": [
+        "Teicoplanin"
+      ],
+      "group": 9,
+      "abstract_sha256": "d626ef0b7b49106e995e3be6ccdcbb5545c0eed2315265d11c25785f5ed832b9",
+      "pmc_id": ""
+    },
+    "12420856": {
+      "targets": [
+        "Teicoplanin"
+      ],
+      "group": 10,
+      "abstract_sha256": "df3852d582403fcccf609be45f3a3b227e789c819caeb7ba0879437b743f2b9c",
+      "pmc_id": ""
+    },
+    "12969091": {
+      "targets": [
+        "Tinidazole"
+      ],
+      "group": 11,
+      "abstract_sha256": "a523f9afc82bc76d95a5650ce34bd00cfb466345d9dbeec490e38ee1b0f2cb7c",
+      "pmc_id": ""
+    },
+    "1421445": {
+      "targets": [
+        "Tinidazole"
+      ],
+      "group": 11,
+      "abstract_sha256": "dcfa3c3e5bafd750b939fddbec08c356a85a9c53029158160fa6a9952d7374aa",
+      "pmc_id": ""
+    },
+    "14748259": {
+      "targets": [
+        "Teicoplanin"
+      ],
+      "group": 9,
+      "abstract_sha256": "36fe51660ec7427a00b3f7491714212a4e625334c67fd1ebad795f350436d58f",
+      "pmc_id": ""
+    },
+    "15625028": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 12,
+      "abstract_sha256": "f213e9bb6329b7a8071e744d31132bcf06f84cf38e4518fda2886cc47fde1795",
+      "pmc_id": ""
+    },
+    "1632399": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 14,
+      "abstract_sha256": "c25adfb681c198e6f25ddfdf48e4d14faca193edee2a6ec392eef166ce37b82a",
+      "pmc_id": ""
+    },
+    "1655353": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "bac035993fe92322b18c967f45ca7d6f0a6e06ca29c28ccffe7bd4eac5f534d3",
+      "pmc_id": ""
+    },
+    "16595065": {
+      "targets": [
+        "Nystatin"
+      ],
+      "group": 16,
+      "abstract_sha256": "b913799ad6093cc9f10fc6ab6183e5b06ed76fc3c46c9143eca8b13206677988",
+      "pmc_id": ""
+    },
+    "1671008": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 1,
+      "abstract_sha256": "a5c824fa561d2b7e9a9b97344a75d11da99295b4659af7ac2d15c7c663377c2d",
+      "pmc_id": ""
+    },
+    "1754858": {
+      "targets": [
+        "Tinidazole"
+      ],
+      "group": 11,
+      "abstract_sha256": "2b9936ce7747e25852657d0243124bee3f7c4cbadcf42fc37bba58e05e339d41",
+      "pmc_id": ""
+    },
+    "17893170": {
+      "targets": [
+        "Nystatin"
+      ],
+      "group": 9,
+      "abstract_sha256": "4472f95889ef241acf0534c853b83da409b036fa0e88cd3e2900a11af7f65bf0",
+      "pmc_id": ""
+    },
+    "17897191": {
+      "targets": [
+        "Nystatin"
+      ],
+      "group": 9,
+      "abstract_sha256": "ef9823480c411458d2dea970e7eaead8062ab5c290afe31ee148ebd25aed997c",
+      "pmc_id": ""
+    },
+    "1792612": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 22,
+      "abstract_sha256": "8b9f03e29648a2af7b3b9309f30786d284f78bd1573fbc639bb7bbd49cc79a92",
+      "pmc_id": ""
+    },
+    "1792613": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 22,
+      "abstract_sha256": "705a0c4d6af6f9928c9e4f922b34f365969967d6bf7ee57a295758094f1fadd8",
+      "pmc_id": ""
+    },
+    "18155054": {
+      "targets": [
+        "Neomycin"
+      ],
+      "group": 5,
+      "abstract_sha256": "0872e421b35a677b18d83a72e5fc13eeab3c899242998d37123b378ec43a803e",
+      "pmc_id": ""
+    },
+    "18718729": {
+      "targets": [
+        "Teicoplanin"
+      ],
+      "group": 10,
+      "abstract_sha256": "51f60b1c818aebd8fbb733ce65729daef6da41bd5966861ffc606bbb945c4e3c",
+      "pmc_id": ""
+    },
+    "19017494": {
+      "targets": [
+        "Dyphylline"
+      ],
+      "group": 8,
+      "abstract_sha256": "24578f264d1f824850d3a3551bcd3b5d18e2532b7b3eaf8c7e99bbecb16b00cd",
+      "pmc_id": ""
+    },
+    "20097644": {
+      "targets": [
+        "Nystatin"
+      ],
+      "group": 16,
+      "abstract_sha256": "88278f100c45d2c8d983ff44f2f7c8084c613001c05dbec9005b7e5421c19187",
+      "pmc_id": ""
+    },
+    "2023700": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 6,
+      "abstract_sha256": "b80df16d10a7b109980fed84e8308585e73377e2db0022e63106bc1275587534",
+      "pmc_id": ""
+    },
+    "20464112": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 7,
+      "abstract_sha256": "65fdccfb56589fe5995669e86c25e164a70cf7c806bd016a20c117139457447b",
+      "pmc_id": ""
+    },
+    "20470303": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 7,
+      "abstract_sha256": "d25c48df1bb940dac585a3f1e878733bf6991d50d1113666ce100e3184f8bb07",
+      "pmc_id": ""
+    },
+    "2164651": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 6,
+      "abstract_sha256": "d1e0f8dab436c3b5ee1de9300eaba1d0c104322bde177b8f26c458aee682581f",
+      "pmc_id": ""
+    },
+    "21798674": {
+      "targets": [
+        "Trazodone"
+      ],
+      "group": 3,
+      "abstract_sha256": "fe5c786f63ca9ed4b3b8259a6f8fb26f97b98aad5e21a2c38d4149e80b1a88e4",
+      "pmc_id": "PMC3214692"
+    },
+    "22145229": {
+      "targets": [
+        "Fusidic Acid"
+      ],
+      "group": 9,
+      "abstract_sha256": "729c80c6056078a5921af780ec22f59db61c419c0ce812ed71a477f2c9a72507",
+      "pmc_id": ""
+    },
+    "2221511": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "981aea27773c35c2eb1f57ea712f1e8ca476939147a48be50319283fbf9c604c",
+      "pmc_id": ""
+    },
+    "2245422": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "9021227e07a4885c6a7ec0583c33483b4cfc13005368e975658539ca4b46ef82",
+      "pmc_id": ""
+    },
+    "23010827": {
+      "targets": [
+        "Neomycin"
+      ],
+      "group": 5,
+      "abstract_sha256": "b0fe1a2e48b1ef78fc75d597a5239705856a10a423d85e971d81406cdb7fa2d4",
+      "pmc_id": ""
+    },
+    "2314519": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 6,
+      "abstract_sha256": "bed2ee02603a39584857ffaea0fb921e048bc79fa9500f7c9c0cac1e379d836a",
+      "pmc_id": ""
+    },
+    "23450804": {
+      "targets": [
+        "Trazodone"
+      ],
+      "group": 4,
+      "abstract_sha256": "ed437ec22fbd06e27c1429979bdbe39910393338121cc69208647b02deaf4ff7",
+      "pmc_id": ""
+    },
+    "2551395": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "c2a6edc064d1154d7ea142258be9cfaa4b7579a0fe5bb04452b82302a3f6cdb2",
+      "pmc_id": ""
+    },
+    "25561369": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "868fde88368ffb4e75caca2835b1ebc2b5ad3d437c258a75655584fed9902c49",
+      "pmc_id": ""
+    },
+    "25980655": {
+      "targets": [
+        "Noscapine"
+      ],
+      "group": 8,
+      "abstract_sha256": "c7fc5858cedccf6e17294d817a990141bc21480af8dac94cf49c7f29d0514841",
+      "pmc_id": ""
+    },
+    "2643865": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "8128ec3b1aab9fb7228e682db9b480e7d477f6226d8f695ab614337ce3e7b53d",
+      "pmc_id": ""
+    },
+    "2675400": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "b0354f42fae4c88ac236dca448cb3c72c781e4a62c8a8b21e177d7e86e79e694",
+      "pmc_id": ""
+    },
+    "2687423": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "8575ee022545bcf8339ea713a99f0478e6b28937664d524dc8d94db8d8b1304c",
+      "pmc_id": ""
+    },
+    "26924167": {
+      "targets": [
+        "Trihexyphenidyl"
+      ],
+      "group": 18,
+      "abstract_sha256": "f005497886fd41b760ec9c9c147c73a14c7cbd72574042871972ef9a1a2f4a01",
+      "pmc_id": ""
+    },
+    "2723026": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 14,
+      "abstract_sha256": "36a4759449e7f0d3ee5b6f1b9fca2affea48381926c8b606dd0358a0d909bc44",
+      "pmc_id": ""
+    },
+    "2741669": {
+      "targets": [
+        "Trazodone"
+      ],
+      "group": 4,
+      "abstract_sha256": "8aa72570a28a465e2d7f52af4f12e976107b73f9feae31c38073d94a22aeac85",
+      "pmc_id": ""
+    },
+    "27499389": {
+      "targets": [
+        "Nystatin"
+      ],
+      "group": 16,
+      "abstract_sha256": "fe28387ae1ba63ddee08e2d790732903f0a49ad713d8e1a48315809d1a6a48f3",
+      "pmc_id": ""
+    },
+    "2822055": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 8,
+      "abstract_sha256": "948f6197339ed381d8057beb1ad7ee85ed596eac0352ae11b6fe6bba730786cd",
+      "pmc_id": ""
+    },
+    "2827944": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "e6b3d31b59afc0ef0273a03a2d71cdbeb32224515236d55b3e95abfea54631bc",
+      "pmc_id": ""
+    },
+    "28615428": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 15,
+      "abstract_sha256": "00c2133c07a3b8cef0813493f224940b79169c37f4557a8bdc25b8cf7504a3bd",
+      "pmc_id": "PMC5513820"
+    },
+    "2867666": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "5901cce02218c1f7e0328a7eaf51d78374e171d7b2fbd6c04934b3e744b54b1e",
+      "pmc_id": ""
+    },
+    "2868456": {
+      "targets": [
+        "Fusidic Acid"
+      ],
+      "group": 8,
+      "abstract_sha256": "389de08a7a5129d88b781a99641c3955b63da8de0c0818c9ff8557bbadfdf969",
+      "pmc_id": ""
+    },
+    "2887519": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "972bb605066b2f9745e7321f2dc6169c57e9d1f5d4efc74186b1ce74ee7033ad",
+      "pmc_id": ""
+    },
+    "2913775": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "b3e7a6cdaa7c28c65743d9220a8c96317609cb7dfc0616de36c09b989b00f243",
+      "pmc_id": ""
+    },
+    "29370836": {
+      "targets": [
+        "Fusidic Acid"
+      ],
+      "group": 10,
+      "abstract_sha256": "dfbaf495d85e8d25dc094de2e55240fe785a9851215a34f045e5fb11c24b60d1",
+      "pmc_id": "PMC5785857"
+    },
+    "2949585": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "ec494e62bcb29c08ee6e218d3051c67a7f93429708c45cde0330ca390a2cfc42",
+      "pmc_id": ""
+    },
+    "2987484": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "97167451930e0515c4883b6e4d19e88b37f68b87b1be6e79d2b1e87fdcf092d4",
+      "pmc_id": ""
+    },
+    "3031716": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 0,
+      "abstract_sha256": "0a0202a115c5125ce78d8c0af6f6161907b2846046d39cc066fa8656062ca85c",
+      "pmc_id": ""
+    },
+    "3031717": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 0,
+      "abstract_sha256": "d538f90666a87e6d0fd8ec6939296bad2bab32f99ac22d031a2432360b2c1efa",
+      "pmc_id": ""
+    },
+    "30389637": {
+      "targets": [
+        "Teicoplanin"
+      ],
+      "group": 9,
+      "abstract_sha256": "45ecb46c0c932fae1f6ed1d81af69d35180c78bb524f9e62e5df7a7e94c505bf",
+      "pmc_id": ""
+    },
+    "30948360": {
+      "targets": [
+        "Trihexyphenidyl"
+      ],
+      "group": 18,
+      "abstract_sha256": "7b17b266c07daebbb60472762bf9186406079acef1818a4647e349c1db9d4dbd",
+      "pmc_id": ""
+    },
+    "31423829": {
+      "targets": [
+        "Tinidazole"
+      ],
+      "group": 11,
+      "abstract_sha256": "f81d0bc60ea37a6f858d7bf7139add17626a9a4ea83bccf8c6292b7f26bf0fb0",
+      "pmc_id": ""
+    },
+    "3255892": {
+      "targets": [
+        "Trihexyphenidyl"
+      ],
+      "group": 18,
+      "abstract_sha256": "a00c0945c30ec2e860cfe08422a57c1dfca0dcca786667dd3ef33b48146a08ab",
+      "pmc_id": ""
+    },
+    "3277475": {
+      "targets": [
+        "Nystatin"
+      ],
+      "group": 17,
+      "abstract_sha256": "dd71e14ba3ef9b388dd28345503411e56e16cf4ecb41d1f67ab926afbaacd09c",
+      "pmc_id": ""
+    },
+    "3427970": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "b40412870cd2cd6b7829c6c7f225e1c83af63cf5f374b8f760883eb15d505c07",
+      "pmc_id": ""
+    },
+    "3443139": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "f4ad382c46f4c3e9ae4926ec50cf86651b39b1a6f7b7fc60f2d1ddfb02df7057",
+      "pmc_id": ""
+    },
+    "3511693": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "e47855bc2e12a6ef91e7483aa5de70be8b4c8a53c3b54ca528232bcd71a216d1",
+      "pmc_id": ""
+    },
+    "3520265": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "b159adc397ebcac4578f9356c68f9b8e8b5a4e649519adcecf9e7b89874a5ea0",
+      "pmc_id": ""
+    },
+    "3520384": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "9d8ca00552764345f8747e943002276be5d7d8ce5160d345b609bbd6f72a17f2",
+      "pmc_id": ""
+    },
+    "3560617": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 2,
+      "abstract_sha256": "4cd8e9e1662c201a8f505e8afaa132ea83b4a19d58e6157fb9a633049a669374",
+      "pmc_id": ""
+    },
+    "3589636": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 7,
+      "abstract_sha256": "2481a732062defe11b5b4a8684c8773a69368557195de2b8b1b659be2287a7a5",
+      "pmc_id": ""
+    },
+    "3729199": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 14,
+      "abstract_sha256": "852943f87699b28d427a511c6e5666620f95abc546c8322fb52621f0b445925f",
+      "pmc_id": ""
+    },
+    "3970039": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 7,
+      "abstract_sha256": "9e6662547e2a0e586a89abe631c22a46b81ec542dd69dc6281c041c33f0782f4",
+      "pmc_id": ""
+    },
+    "399320": {
+      "targets": [
+        "Trazodone"
+      ],
+      "group": 4,
+      "abstract_sha256": "f26dacf519acba8818cb58a6c5894c33c427785bb53b2c3f37e8434e5dc5f083",
+      "pmc_id": ""
+    },
+    "40265982": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 8,
+      "abstract_sha256": "5851a66b83e0f96e400caa4f75129d05776cce9318fd8ed1f03012976eee4315",
+      "pmc_id": ""
+    },
+    "41035301": {
+      "targets": [
+        "Fusidic Acid",
+        "Teicoplanin"
+      ],
+      "group": 10,
+      "abstract_sha256": "7a8392dfbc1f028b85c552e55ec81d9b736aedae491d1a801cd623452baec64e",
+      "pmc_id": ""
+    },
+    "41550": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "44c3f0be85b3f73fba8c7b6d6a21affa86064fa78d4426739b9e6bb5b6d0dfc6",
+      "pmc_id": "PMC1429833"
+    },
+    "549783": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 22,
+      "abstract_sha256": "a768ba5e80a1156e58184b3132fb898f84c3c6bdb9408b88ec5c88cc37433ceb",
+      "pmc_id": ""
+    },
+    "590023": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "57b768d5d6aa079650b72e3554fdaba5b109a42ef381b3050660d67335f3af91",
+      "pmc_id": ""
+    },
+    "6100732": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "ef4c8ccde74efb290d01bed08e8c796563a4db655e8a5fe4b3c56956153e907f",
+      "pmc_id": ""
+    },
+    "6124209": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "5afa2523db874444f317420cb340d5d1cd335cd1c3bb8761835e403381f52359",
+      "pmc_id": ""
+    },
+    "6137925": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "69d6f0694803add89d70d0ba4b606c80ff46b2c9ec1f9be293354bbf68626fea",
+      "pmc_id": ""
+    },
+    "6142878": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "e71b6f609411ef4b95f21b98e6acdeb3ea0e7629c404467189488363547412bd",
+      "pmc_id": ""
+    },
+    "6177963": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 25,
+      "abstract_sha256": "795439bd476276324dc0fa3401d1cfc18848dd6c50d4d0ee6dedccbd86960fc0",
+      "pmc_id": ""
+    },
+    "6317467": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 24,
+      "abstract_sha256": "b500597b2bd1f6913937f9749d7773618304ebc449bf2cd7b7edf3acc53a6374",
+      "pmc_id": ""
+    },
+    "6318159": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "a594dab72cc908ab8571d2bfcecb372f5ec08ac6c5da0cfba3dadc342d2496b5",
+      "pmc_id": ""
+    },
+    "6320622": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "9cd9ad8af9947f363598bd2e1b07f0700f89d94b3c3126d5ebf4e3ebcf4655e2",
+      "pmc_id": ""
+    },
+    "6329788": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "aaeab7ab6cb8907a242240c56e93b24d6c0cfa1ec1c1609ef20a3e8863131cd6",
+      "pmc_id": ""
+    },
+    "6360815": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "56c280ed85aac8be25d2970f91960933d57709af4562e5d805cba9d8119d8e49",
+      "pmc_id": "PMC1432238"
+    },
+    "6367445": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 22,
+      "abstract_sha256": "7b6ab9383a9b49691d5f667f6ce5f4e1dd275be6d61341b3c331d343c143b174",
+      "pmc_id": ""
+    },
+    "6369095": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "54a312ee3a49add447fa833f355e98aecac8f1cd8b5a11a1b3e61695a97c730c",
+      "pmc_id": ""
+    },
+    "6378464": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "8769a5017ed2866a148f5830b347e35e7b0b3e47adfebd73c76a3f1a33e3a165",
+      "pmc_id": ""
+    },
+    "6695764": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "44de444ba3369efb5bedc8dd5302f18613cbbd6a98279e526306233a14a0870a",
+      "pmc_id": ""
+    },
+    "6702866": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "674016f8aa2aae28ce348fc3c2f06a967602d610e7cea7ae1cf26dadf260cd68",
+      "pmc_id": ""
+    },
+    "6760680": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "b0cc474c6db7950a00e176c7e4bd17f20c540818ae4b826e8dbbc7880b8c6f95",
+      "pmc_id": ""
+    },
+    "705227": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 2,
+      "abstract_sha256": "308c39a530ee00eb223a73c471d22d6e05421df27686acc6d2dc37405c42c7ff",
+      "pmc_id": ""
+    },
+    "7066169": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "7f2ebfb92cbd7f3352c438d5b10403285355acc28f9465065139738845afba59",
+      "pmc_id": "PMC1402042"
+    },
+    "7180452": {
+      "targets": [
+        "Fusidic Acid"
+      ],
+      "group": 10,
+      "abstract_sha256": "3606308206ceb0be43fccf7486ba680837a0d0f648f05249327031a423d67c64",
+      "pmc_id": ""
+    },
+    "7269720": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 7,
+      "abstract_sha256": "820a4e5af45522e6113ec63bf31b150d5e00e4cdafbda92a5a7f63e3e534fe86",
+      "pmc_id": ""
+    },
+    "7359264": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "23470b3f577f34bede5eba8493c1823b7545e8647171ce35225a26870e5ef00f",
+      "pmc_id": ""
+    },
+    "7378215": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "403657547502666abc023c22c88a87703bdf07281c6e1411205d23d246e023ae",
+      "pmc_id": "PMC482340"
+    },
+    "7518516": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 6,
+      "abstract_sha256": "c5691aa499f93108f1d734775f737356b19beaa381ee9e217946e5937f950af5",
+      "pmc_id": ""
+    },
+    "7615018": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "8d23c0b8b8677b4075c09181750ca478633e33610407bc2b61a8cad7dda115e0",
+      "pmc_id": ""
+    },
+    "7618053": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "1937a4bc8ec2cc9e53ee1fa0185710e10a6e8003067269cee5de5151568be6b1",
+      "pmc_id": ""
+    },
+    "7638950": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "fe4f5f7dc984018356775b124a5d5b3ec3bca561cab0dca833530f7fef4e1403",
+      "pmc_id": ""
+    },
+    "7713120": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "805e7fc6d7db2a17b1a352768a3a119fabccdad0222f406d8e01f3b306dd6cff",
+      "pmc_id": ""
+    },
+    "7726612": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 7,
+      "abstract_sha256": "4a0bef20327116b83a6457bad285c845576d9d8f220ec4f7cb5c6c4a249b2637",
+      "pmc_id": "PMC1030089"
+    },
+    "7775186": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "e997899039583b84fa41e9df2f4d9721ecb73a65d40a579ebe9a8c1c6871d983",
+      "pmc_id": ""
+    },
+    "7843777": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "fac9c6e1a464326a98935889ffa00dc9fb1bd1d1dfd62b6a626256514196b017",
+      "pmc_id": ""
+    },
+    "7843951": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "c0fe7ff88a03c8d1b737582635bc51c2d1a62e943c1085a997b56d24e12d6bb7",
+      "pmc_id": ""
+    },
+    "799569": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 23,
+      "abstract_sha256": "797a1a145e24cf687dbf0c3ac84fe0cce9c3ab6dcfa66c23a70a32d519532d11",
+      "pmc_id": ""
+    },
+    "8200788": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "ccb30e2c1c56cb559ce428aa8a5f68b7dacc9e2e5c9f8fb5fb9f6f935b8b4cb5",
+      "pmc_id": ""
+    },
+    "8294195": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "116a4a52db54456f072d38dad845e8b5bb85a8459967f185899f4f59f6310035",
+      "pmc_id": ""
+    },
+    "8380786": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 6,
+      "abstract_sha256": "6611879ad97ea7c52a5cce29894723f40366f4f114c1d8893cd0cb8224656638",
+      "pmc_id": ""
+    },
+    "8746103": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 13,
+      "abstract_sha256": "9159d01c62d18b03494ce24320539889521d3c73d97816ff340716de5c5e9f88",
+      "pmc_id": ""
+    },
+    "90341": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 8,
+      "abstract_sha256": "838eb9d533a858cc0aea9c31b1c84b3f8e8916eb5cdcc6a554772845cd54d037",
+      "pmc_id": ""
+    },
+    "9116922": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 20,
+      "abstract_sha256": "fbfe03decf0aa5affff4ecba6771c79341b148bd6a8b2026a6454d71f831797e",
+      "pmc_id": ""
+    },
+    "9232667": {
+      "targets": [
+        "Bromhexine"
+      ],
+      "group": 19,
+      "abstract_sha256": "c669454f6a8067c2113fcb4a3ed7aecf9c16e4427517d93a4673ebd459b07fd8",
+      "pmc_id": ""
+    },
+    "934533": {
+      "targets": [
+        "Dihydroergotamine"
+      ],
+      "group": 14,
+      "abstract_sha256": "9b98b66951a785cb44b9fc14546e170b7a24cb116fa68c5b3aa8eee1f509766a",
+      "pmc_id": ""
+    },
+    "94637": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "3d7be26408ee1ca21b95bd2cdb0d358c50b0ef879a1dc2dc39b2eb49f8f96b02",
+      "pmc_id": ""
+    },
+    "94638": {
+      "targets": [
+        "Prazosin"
+      ],
+      "group": 21,
+      "abstract_sha256": "f7ec64f97887f6f45ead30346d5e74dca5a827e54eaea161f5c1dbb9cbeb56d0",
+      "pmc_id": ""
+    },
+    "9625119": {
+      "targets": [
+        "Tinidazole"
+      ],
+      "group": 11,
+      "abstract_sha256": "8cf0b4c03ca369028d4a236c207f09a3095ad415e1d3d2d838432f4f70f51ddb",
+      "pmc_id": ""
+    },
+    "9700530": {
+      "targets": [
+        "Fusidic Acid"
+      ],
+      "group": 9,
+      "abstract_sha256": "b7743f0b91bcc4155a4f8df47b19cbd4f31a4b6cb16db3d05c7d17f8cb5476aa",
+      "pmc_id": ""
+    },
+    "99800": {
+      "targets": [
+        "Chlorambucil"
+      ],
+      "group": 6,
+      "abstract_sha256": "e448bbbeb1aebd5a984d1647ce7a46d58aa9266339c33c4ee02ebd5bc1bb5568",
+      "pmc_id": ""
+    }
+  }
+}

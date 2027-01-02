@@ -5889,3 +5889,16 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_index_roles.py "$d"/u54-{receipts,p
 d=docs/architecture/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_index_recovery.py "$d"/u54-{roles,receipts}.json .cache/atc3 u55 | diff - "$d/u55-recovery.json"
 ```
+
+## u56
+
+[分組索引](architecture/atc3/u56-arms.json)以 PMID 對應[審查理由和下一步](architecture/atc3/u56-notes.json)的陣列位置，從 0 起算。u54 共 120 個雙方皆出現在摘要的方向。41035301 同時涉及 teicoplanin 和 fusidic acid，只讀一次，兩個方向都保留。119 篇中 6 篇進入擷取，113 篇保留待查。這一層不授予席次。
+
+[6177963](https://pubmed.ncbi.nlm.nih.gov/6177963/) 兩期各八週，中間洗脫四至六週，不能把換藥後血脂變化解作兩藥合用。[705227](https://pubmed.ncbi.nlm.nih.gov/705227/) 才有加藥前後的容積量測。兩篇都涉及相同成分，僅字詞共現無法判斷設計。
+
+2027 年 1 月 2 日由 PubMed Search MCP 取得八份 XML。只有 21798674、29370836 含正文，餘六份保留書目與檔案雜湊。重播需原始收件及本機 review 目錄。下列指令輸出供比對，不覆寫凍結檔。缺漏、重複、其他批次的 PMID 或正文識別碼不合即停止。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_index_arms.py "$d/u54-roles.json" "$d/u56-notes.json" "$d/u54-receipts.json" "$d/u54-preflight.json" .cache/atc3
+```
