@@ -4898,3 +4898,19 @@ python scripts/atc3_preflight.py "$c" "$d/sweep-114-t99b.json" "$d/t99b-status.j
 python scripts/atc3_reading_batch.py "$@" --assay-roles "$d/t100-preflight.json" --viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context --progress "$d/progress-114-t91b.json" "$d/progress-114-t99b.json"
 python scripts/atc3_reading_batch.py "$@" --review "$d/t100-review.json"
 ```
+
+## u01
+
+[方法段檢索](architecture/atc3/u01-methods.json) 12 組共 178 篇，29 篇已有收件。從新文章選三篇有試驗索引者及另外 48 篇，分四頁核對。[預查](architecture/atc3/u01-preflight.json)保留全部 51 篇的原始分類，無隔離。開啟物種提示時，含動物索引或命中詞的十篇先查研究對象，含 25794276 仔豬及 39023205 犬。字元位置以原始字串從零起算，右端不含。背景敘述也可能命中，人工須區分混合研究。無命中不代表人體研究。
+
+[十篇新全文](architecture/atc3/u01-notes.json)及[段落雜湊](architecture/atc3/u01-sources.json)區分固定背景、替換治療、僅列商品名作搜尋詞、示蹤劑改變與實際有無刺激。[41 篇](architecture/atc3/u01-reading.json)仍待摘要審讀。[舊頁重查](architecture/atc3/u01-archive-sources.json)另含 [41121365](https://pmc.ncbi.nlm.nih.gov/articles/PMC12538821/)，第 19 段 5/66 與 15.6%、3/64 與 9.4% 不符。第 26 段 22.7% 對 9.4% 的粗比與報告 RR 1.53 不同，追估計方法和勘誤。不得把合併兒茶酚胺終點拆成個別配對。[原值和下一步](architecture/atc3/u01-archive-notes.json)保留。三夥伴仍為 318/459。
+
+有原始收件、方法段查詢回應及 XML 時可離線重播。移除最後的 `--reading-pages` 可得全文定位。舊頁以 `u01-archive.json` 代收件清單，另傳 `--archive-preflight` 與 `--source-notes` 核對。
+
+```sh
+d=docs/architecture/atc3
+c=.cache/atc3
+export PYTHONPATH=src
+.venv/bin/python scripts/atc3_preflight.py "$c" "$d/sweep-114-t99b.json" "$d/t99b-status.json" "$d/u01-receipts.json" --species-hints --arm-hints
+.venv/bin/python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t99b.json" "$c"/u01epmc-*.json --selection "$d/u01-selection.json" --receipts "$d/u01-receipts.json" --preflight "$d/u01-preflight.json" --source-notes "$d/u01-notes.json" --reading-pages
+```

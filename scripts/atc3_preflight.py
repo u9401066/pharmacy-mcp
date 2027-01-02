@@ -40,6 +40,43 @@ HUMAN = re.compile(
 MULTI = re.compile(r"\b(?:(?:[34]|three|four)[ -](?:arms?|groups?)|factorial)\b", re.I)
 
 
+SPECIES = re.compile(
+    r"\b(?:dogs?|canine|beagles?|cats?|feline|piglets?|pigs?|porcine|swine|"
+    r"mice|mouse|murine|rats?|rabbits?|sheep|ovine|monkeys?|macaques?)\b",
+    re.I,
+)
+
+
+def species_hints(papers, rows):
+    """Point to possible animal evidence without inferring the study population."""
+    found = {}
+    for pid, row in rows.items():
+        if row["holds"] or row["action"] == "quarantine":
+            continue
+        item = papers[pid]
+        abstract = item.get("abstract")
+        if (
+            not abstract
+            or hashlib.sha256(abstract.encode()).hexdigest() != row["abstract_sha256"]
+        ):
+            continue
+        mesh = {term.casefold() for term in item.get("mesh_terms") or []}
+        fields = {"title": item.get("title") or "", "abstract": abstract}
+        offsets = {
+            field: list(hit.span())
+            for field, text in fields.items()
+            if (hit := SPECIES.search(text))
+        }
+        if offsets or "animals" in mesh:
+            found[pid] = {
+                "mentions": offsets,
+                "animal_index": "animals" in mesh,
+                "human_index": "humans" in mesh,
+                "credit": False,
+            }
+    return found
+
+
 def arm_hints(papers, rows):
     """Return offsets into the original receipt, never extracted trial arms."""
     found = {}
@@ -328,6 +365,7 @@ def collect(
     case_trials=False,
     compare_cases=False,
     highlight_arms=False,
+    highlight_species=False,
 ):
     report, _ = collect_with_articles(
         cache,
@@ -337,6 +375,7 @@ def collect(
         case_trials=case_trials,
         compare_cases=compare_cases,
         highlight_arms=highlight_arms,
+        highlight_species=highlight_species,
     )
     return report
 
@@ -350,6 +389,7 @@ def collect_with_articles(
     case_trials=False,
     compare_cases=False,
     highlight_arms=False,
+    highlight_species=False,
 ):
     """Keep the selected articles local for downstream screening in the same pass."""
     queue, alerts = read(prior), read(status)
@@ -450,8 +490,10 @@ def collect_with_articles(
                 "credit": False,
                 "holds": reasons,
             }
+    species = species_hints(papers, rows) if highlight_species else {}
     report = {
         "scope": "preflight_only",
+        **({"species_hints": species} if highlight_species else {}),
         **(
             {"title_review": interpret_title(cache, status, fresh, rows, papers)}
             if review
@@ -462,7 +504,17 @@ def collect_with_articles(
             if compare_cases
             else {}
         ),
-        **({"arm_hints": arm_hints(papers, rows)} if highlight_arms else {}),
+        **(
+            {
+                "arm_hints": {
+                    pid: hint
+                    for pid, hint in arm_hints(papers, rows).items()
+                    if pid not in species
+                }
+            }
+            if highlight_arms
+            else {}
+        ),
         **({"case_trial_hints": hints} if case_trials else {}),
         "credit": False,
         "clinical_transfer": False,
@@ -507,6 +559,7 @@ def replay(cache, path):
             case_trials="case_trial_hints" in report,
             compare_cases="case_comparisons" in report,
             highlight_arms="arm_hints" in report,
+            highlight_species="species_hints" in report,
         )
         != report
     ):
@@ -574,6 +627,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Locate possible separate and joint study arms among other reading leads",
     )
+    parser.add_argument(
+        "--species-hints",
+        action="store_true",
+        help="Route species mentions and animal indexing to review before ranking arm hints",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
@@ -585,6 +643,7 @@ if __name__ == "__main__":
                 case_trials=args.case_trials,
                 compare_cases=args.compare_cases,
                 highlight_arms=args.arm_hints,
+                highlight_species=args.species_hints,
             ),
             indent=2,
             ensure_ascii=False,

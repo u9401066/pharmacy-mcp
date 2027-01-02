@@ -538,3 +538,39 @@ def test_t96_locates_tolerability_study_without_upgrading_weak_controls():
         assert not hint["credit"] and report["records"][pid]["action"] == "read_other"
     if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["replay"](Path(base), path) == report
+
+
+def test_species_mentions_route_mixed_populations_without_clinical_inference():
+    text = "Patients received agents alone or in combination after piglet studies."
+    row = {
+        "action": "read_other",
+        "holds": [],
+        "abstract_sha256": M["hashlib"].sha256(text.encode()).hexdigest(),
+    }
+    article = {"title": "Dog studies", "abstract": text, "mesh_terms": ["Humans"]}
+    hints = M["species_hints"]
+    mixed = hints({"1": article}, {"1": row})["1"]
+    assert mixed["human_index"] and not mixed["animal_index"] and not mixed["credit"]
+    assert mixed["mentions"]["title"] == [0, 3]
+    assert text[slice(*mixed["mentions"]["abstract"])] == "piglet"
+    for change in (
+        {"holds": ["conflict"]},
+        {"action": "quarantine"},
+        {"abstract_sha256": None},
+    ):
+        assert not hints({"1": article}, {"1": {**row, **change}})
+    for abstract in ("Subjects in a trial", "Participants in a category"):
+        current = {
+            **row,
+            "abstract_sha256": M["hashlib"].sha256(abstract.encode()).hexdigest(),
+        }
+        assert not hints({"1": {"abstract": abstract}}, {"1": current})
+        indexed = hints(
+            {"1": {"abstract": abstract, "mesh_terms": ["Animals", "Humans"]}},
+            {"1": current},
+        )["1"]
+        assert (
+            indexed["human_index"]
+            and indexed["animal_index"]
+            and not indexed["mentions"]
+        )

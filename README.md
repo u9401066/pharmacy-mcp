@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check study species before comparing trial arms](docs/atc3.md#u01). Use `--species-hints --arm-hints` to route mixed or animal leads to manual review. No change to evidence credit.
+
 [Review changed pairs once per PMID](docs/atc3.md#t100). From 1,575 reading leads, 14 new directions required seven articles. Use `--archive-pages` to select six archived searches, then check the overlapping receipts before reading.
 
 [Compare lercanidipine with enalapril](docs/atc3.md#t99b) to see four study periods. Specifying `lercanidipine hydrochloride` returns a formulation lead only. None of the three partner studies verified that salt.

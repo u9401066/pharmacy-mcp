@@ -1067,3 +1067,48 @@ def test_t98_sources_keep_rescue_options_retractions_and_distinct_study_populati
             )
             == ref
         )
+
+
+def test_u01_species_hints_keep_background_and_switches_out_of_evidence():
+    read = M["read"]
+    report = read(D / "u01-methods.json")
+    trials = read(D / "u01-queue.json")
+    selection = read(D / "u01-selection.json")
+    checked = read(D / "u01-checked.json")
+    notes = read(D / "u01-notes.json")
+    sources = read(D / "u01-sources.json")
+    pages = read(D / "u01-reading.json")
+    assert len(report["records"]) == 178
+    assert pages["counts"] == {"fulltext_review": 10, "read_abstract": 41}
+    assert not sources["credit"] and not pages["clinical_transfer"]
+    archive = read(D / "u01-archive-sources.json")
+    assert (
+        not archive["credit"]
+        and "5/66" in read(D / "u01-archive-notes.json")["41121365"]["limit"]
+    )
+    pre = read(D / "u01-preflight.json")
+    assert len(pre["species_hints"]) == 10
+    assert {"25794276", "39023205"} <= pre["species_hints"].keys()
+    assert pre["records"]["25794276"]["action"] == "read_other"
+    assert not pre["species_hints"].keys() & pre["arm_hints"].keys()
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        files = [c / name for name in report["queries"]]
+        sweep = D / "sweep-114-t99b.json"
+        assert M["join"](c, sweep, files) == report
+        assert M["trial_queue"](report, files, "u01-trial") == trials
+        gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))["replay"]
+        pre = gate(c, D / "u01-preflight.json")
+        assert (
+            M["reconcile"](c, report, selection, read(D / "u01-receipts.json"), pre)
+            == checked
+        )
+        assert M["trace_sources"](c, checked, notes) == sources
+        assert M["reading_pages"](c, report, checked, pre, notes, {}) == pages
+        old = gate(c, D / "u01-archive-preflight.json")
+        assert (
+            M["trace_archive"](
+                c, sweep, report, old, read(D / "u01-archive-notes.json")
+            )
+            == archive
+        )
