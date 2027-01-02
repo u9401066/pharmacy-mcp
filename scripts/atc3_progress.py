@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270102-u17b"
+AFTER = "20270102-u19b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -263,6 +263,27 @@ def report(receipts, through, follow=None):
             aliases.update(
                 align_registration(latest, groups, ident, after, held, link, exemplars)
             )
+    if through >= "20270102-u19b":
+        from pharmacy_mcp.domain.models.ddi import D_PENICILLAMINE_NAME as stereo
+
+        name = stereo["term"].upper()
+        target = stereo["target"].upper()
+        seat = groups["M01C"]["top"][0]
+        ledger = ROOT / "u19-stereo.json"
+        if (
+            sha(ledger) != stereo["source_sha256"]
+            or seat["name"] != name
+            or seat["example_code"] != stereo["code"]
+            or ident["exemplars"][stereo["code"]]["status"] != stereo["permit_status"]
+            or latest.reviewed_name(stereo["term"]) != stereo
+            or after.get(name)
+            or held.get(name)
+            or not after.get(target)
+        ):
+            raise ValueError("Unverified D-penicillamine spelling")
+        aliases[name] = stereo
+        after[name] = after[target]
+        held[name] = held.get(target, {})
     pair_matches = {}
     # Only these individually checked protocols can contribute to a salt.
     # Keep historical snapshots stable, even when the same PMID covers two trials.

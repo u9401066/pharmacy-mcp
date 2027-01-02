@@ -2678,7 +2678,7 @@ def test_ranked_evidence_keeps_methotrexate_studies_separate_from_holds():
     assert (
         queue["reviewed_codes"]
         == sum("ranked_evidence" in row for row in products.values())
-        == 318
+        == 319
     )
     assert queue["clinical_transfer"] is False
 
@@ -2763,3 +2763,20 @@ def test_u06_testosterone_has_two_routes_neither_matches_the_representative_inje
         changed["studies"]["21239519"]["route"] = route
         with pytest.raises(ValueError, match="both testosterone routes"):
             M["screen_routes"](product, "injection", partners, changed)
+
+
+def test_trolovol_has_name_only_evidence_and_no_borrowed_permit():
+    item = _frozen_product("X000210100")
+    assert not item["clinical_transfer"] and not item["permit"] and not item["pairs"]
+    assert item["route_screen"]["scope"] == "identity_unresolved"
+    assert item["ranked_evidence"]["direct_by_name"] == {
+        "probenecid": ["6481720"],
+        "zinc": ["795022"],
+        "hydroxychloroquine": ["6367750"],
+    }
+    assert set(item["ranked_evidence"]["pending_routes"]) == {
+        "795022",
+        "6367750",
+        "6481720",
+    }
+    assert not item.get("sources")

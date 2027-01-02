@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u17b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u19b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1445 and result["counts"] == {"endpoint": 9, "signal": 90}
+    assert result["pairs"] == 1447 and result["counts"] == {"endpoint": 9, "signal": 90}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -7053,3 +7053,50 @@ def test_u17_registry_reports_retain_actual_enrolment_and_article_analysis_sets(
             xml = ElementTree.parse(review / info["file"])
             para = xml.findall(".//body//p")[info["body_paragraph_zero_based"]]
             assert str(sum(info["analysis"])) in "".join(para.itertext())
+
+
+@pytest.mark.asyncio
+async def test_inverted_stereochemical_name_is_specific_to_d_penicillamine():
+    h = PharmacyHarness()
+    for partner, pid in (
+        ("zinc", "795022"),
+        ("hydroxychloroquine", "6367750"),
+        ("probenecid", "6481720"),
+    ):
+        for q, p in (("PENICILLAMINE D-", partner), (partner, "PENICILLAMINE D-")):
+            answer = await h.query(q, intent="interaction", context={"partner": p})
+            page = answer.data["provider_results"]["ddi-evidence"]
+            link = page["name_match"]
+            assert (
+                link["target"] == "d-penicillamine"
+                and link["clinical_transfer"] is False
+            )
+            assert answer.status == "partial" and any(
+                "X000210100" in w for w in answer.warnings
+            )
+            assert any(s.version == link["source_sha256"] for s in answer.sources)
+            assert set(page["research"]) == {pid}
+            (claim,) = page["claims"]
+            if pid != "6481720":
+                assert claim["joint_response"] and "affected" not in claim
+                (finding,) = claim["studies"]
+                assert set(finding["component_controls"]["monotherapy"]) == {
+                    partner,
+                    "d-penicillamine",
+                }
+                assert finding["direction"] == "reported"
+    for form in [
+        "penicillamine",
+        "penicillamine l-",
+        "l-penicillamine",
+        "dl-penicillamine",
+        "penicillamine d",
+        "trolovol",
+    ]:
+        page = lookup(form, partner="zinc")
+        assert "795022" not in page["research"] and not page.get("name_match")
+    assert not lookup("penicillamine d-", partner="hydroxychloroquine sulfate")[
+        "claims"
+    ]
+    assert not lookup("penicillamine d-", partner="zinc sulfate")["claims"]
+    assert load_graph("20270102-u17b").reviewed_name("penicillamine d-") is None

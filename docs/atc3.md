@@ -5239,3 +5239,24 @@ d=docs/architecture/atc3
 .venv/bin/python scripts/atc3_partner_gap.py "$d/progress-114-u17b.json" "$d/sweep-114-u17b.json" "$d/u17b-status.json" "$d/u18-focus.json" "$d/u18-variants.json" --with-workload
 .venv/bin/python scripts/atc3_term_delta.py "$d/t23-terms.json" "$d/u18-terms.json"
 ```
+
+## u19b
+
+M01C-1 從零位變為三位直接研究夥伴，**318 → 319/459**，至少一位由 340 增至 341。共 436 個名稱，其中 298 個有至少三位夥伴。達到 414 席還需 95 席。缺一位與兩位各 11 席，零位有 118 席，最少還需 11 + 22 + 73 × 3 = 252 筆逐席夥伴紀錄。另列高風險 10/10。藥證欄位相符且三位以上仍為 204 席。
+
+用 `{"intent":"interaction","query":"PENICILLAMINE D-","context":{"partner":"zinc"}}` 或交換順序。查 `name_match`、`component_controls` 和 `study_condition`。D 型拼法僅適用於成分。L 型、DL、未指定構型、商品名、不同鋅鹽與 hydroxychloroquine sulfate 均不由此規則轉接。
+
+| 原始資料 | 核實與停止條件 |
+|---|---|
+| [健保 23715](https://data.gov.tw/dataset/23715) · [同席三碼](architecture/atc3/t54-members.json) | X000268100 英文品名含 D-PENICILLAMINE 300MG，同列成分為 PENICILLAMINE D- 300 MG。代表碼 X000210100 的成分及強度相同，品名 TROLOVOL。不能借用已註銷的 BC17283100 藥證。 |
+| [結構與來源雜湊](architecture/atc3/u19-stereo.json) | PubChem 分別查 Trolovol、D-penicillamine 都對應 [CID 5852](https://pubchem.ncbi.nlm.nih.gov/compound/5852)。L 型 CID 92863、DL 查詢 CID 4727 的 InChIKey 不同。保留反序查詢 404 及同義詞混有其他構型的限制，不做通用字串移位。 |
+| [795022](https://pubmed.ncbi.nlm.nih.gov/795022/) | 66 人，三個 penicillamine 劑量含安慰劑，每組另分鋅或安慰劑。作者報告補鋅削弱臨床效果，未避免副作用。摘要未列交互項、分組數及鋅鹽。不能推論吸收機制或 Wilson 病效果。 |
+| [6367750](https://pubmed.ncbi.nlm.nih.gov/6367750/) | 兩年雙盲對照。兩單方和合用皆有，合用未及 D-penicillamine 單方，後者效果隨時間下降。未報組間差、顯著性、樣本數和 hydroxychloroquine 鹽型。兩篇試驗均依 PubMed 出版類型標為隨機，隨機化方法待原文核對。 |
+| [6481720](https://pubmed.ncbi.nlm.nih.gov/6481720/) | 沿用已核讀的 probenecid 研究，保留尿中胱胺酸與二硫化物的不同方向。[38088886](https://pubmed.ncbi.nlm.nih.gov/38088886/) 的示蹤資料仍暫停。 |
+
+見[研究增量](../src/pharmacy_mcp/data/ddi_batches/20270102-u19b.json)、[差異](architecture/audits/ddi-20270102-u19b.json)、[來源盤點](architecture/atc3/u19b-status.json)、[進度](architecture/atc3/progress-114-u19b.json)與[剩餘 140 席](architecture/atc3/triage-114-u19b.json)。圖譜 1,445 → 1,447 對，1,377 → 1,379 篇。保留 228 處版本衝突、27 項仿單差異及 39 項暫停。[代表品項](architecture/atc3/product-114-u19b-review.json)維持藥證未定位，三篇均未核途徑。舊文獻已在凍結檢索頁中，沒有把重讀計成新增 PubMed 命中。
+
+```sh
+.venv/bin/python scripts/atc3_stereochemistry.py "$PHARMACY_ATC3_MASTER" .cache/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py lookup X000210100
+```

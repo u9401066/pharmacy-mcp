@@ -194,6 +194,8 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "795022": "66 人為整體樣本。摘要未列分組人數、交互項或鋅鹽。不能由類風濕性關節炎結果推論 Wilson 病或特定產品。",
+    "6367750": "未報組間效應值或顯著性，不能判定拮抗。Hydroxychloroquine 鹽型未核實。",
     "19242403": "同一批十人分期比較。Trazodone 暴露與鎮靜增加，zolpidem 未達顯著。未核實鹽型，不推論等效或替代。",
     "33040841": "健康人空腹單次藥動比較，未核實 trazodone 鹽型及比值區間。不可沿用 NCT03202979 的口服液身分。",
     "32936427": "NCT03202979 登錄為 6% 鹽酸鹽口服液。142 人隨機，141 人納入 ITT。各組均有 gabapentin，無法分離交互作用。另有未核實鹽型的健康人藥動試驗 PMID 33040841。",
@@ -295,6 +297,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
     for field in ("name_match", "partner_name_match"):
         match = page.get(field) or {}
+        if match.get("basis") == "nhi_stereochemistry":
+            warnings.append(
+                "只核對健保成分名稱的 D 型。X000210100 藥證未定位，不套用同席產品或未指定構型的研究。"
+            )
         if match.get("basis") == "reviewed_pair":
             warnings.append(
                 f"僅此研究配對將 {match['term']} 對照至 {match['target']}。未確認使用者產品、強度或途徑，不可按鹽型換算劑量。"
@@ -1647,7 +1653,16 @@ class DDIEvidenceProvider:
         for field in ("name_match", "partner_name_match"):
             if not (match := data.get(field)):
                 continue
-            if match.get("basis") == "registry_spelling":
+            if match.get("basis") == "nhi_stereochemistry":
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title="健保 114 年成分與英文品名核對 · D-penicillamine",
+                        uri="https://github.com/u9401066/pharmacy-mcp/blob/main/docs/architecture/atc3/u19-stereo.json",
+                        version=match["source_sha256"],
+                    )
+                )
+            elif match.get("basis") == "registry_spelling":
                 sources.append(
                     SourceReference(
                         provider=self.descriptor.id,
@@ -2053,6 +2068,7 @@ class DDIEvidenceProvider:
             or limited_comparisons
             or any(
                 (data.get(k) or {}).get("abstract_term")
+                or (data.get(k) or {}).get("basis") == "nhi_stereochemistry"
                 for k in ("name_match", "partner_name_match")
             )
             or COQ_STUDIES.intersection(data["research"])

@@ -1,0 +1,287 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u19b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t13-pen2": {
+      "query": "(penicillamine[ti] OR D-penicillamine[ti]) AND (zinc[tiab] OR iron[tiab] OR antacid*[tiab] OR probenecid[tiab] OR pyridoxine[tiab] OR vitamin-B6[tiab] OR magnesium[tiab] OR aluminium[tiab] OR aluminum[tiab] OR ferrous-sulfate[tiab]) AND (humans[mh]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "32593295",
+        "20185936",
+        "646842",
+        "9311362",
+        "24892424",
+        "7401315",
+        "38982450",
+        "2309890",
+        "24356057",
+        "685734",
+        "17765927",
+        "6435244",
+        "795022",
+        "24447648",
+        "27122662",
+        "73880",
+        "17346443",
+        "22350045",
+        "375881",
+        "38695602",
+        "8936358",
+        "14759316",
+        "32809015",
+        "7441655",
+        "6481720",
+        "24368744",
+        "28389407",
+        "7185852",
+        "6129465",
+        "18209591",
+        "35102516",
+        "1022870",
+        "512660",
+        "6508861",
+        "24142730",
+        "4965262",
+        "6720176",
+        "35191669",
+        "19562272",
+        "28666288",
+        "17994470",
+        "29457214",
+        "632576",
+        "685511",
+        "4026361",
+        "43005414",
+        "7282103",
+        "12165396",
+        "1593220",
+        "9949235",
+        "3705660",
+        "2045766",
+        "15216551",
+        "4226749",
+        "5460772"
+      ],
+      "total": 99,
+      "warnings": []
+    },
+    "t13-dpen": {
+      "query": "(D-penicillamine[ti]) AND (absorption[tiab] OR excretion[tiab] OR clearance[tiab] OR combination[tiab] OR interaction*[tiab] OR coadministration[tiab]) AND (humans[mh] AND (iron[tiab] OR probenecid[tiab] OR zinc[tiab] OR gold[tiab] OR penicillamine[tiab])) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 90,
+      "pmids": [
+        "32593295",
+        "9726738",
+        "24892424",
+        "35191669",
+        "38982450",
+        "2291879",
+        "3136089",
+        "2175662",
+        "12187774",
+        "6720176",
+        "28091784",
+        "22151785",
+        "6481720",
+        "22169274",
+        "28389407",
+        "911360",
+        "34313939",
+        "6367750",
+        "870369",
+        "22076732",
+        "37397696",
+        "6508861",
+        "25801007",
+        "6842492",
+        "9599337",
+        "685511",
+        "26727705",
+        "38695602",
+        "21950558",
+        "34988586",
+        "6197850",
+        "19338486",
+        "6183898",
+        "22063001",
+        "1276095",
+        "39657550",
+        "7282103",
+        "6315067",
+        "2880632",
+        "2901303",
+        "3300834",
+        "4026361",
+        "8588126",
+        "3712602",
+        "12175101",
+        "8702240",
+        "7237933",
+        "383333",
+        "2772562",
+        "1676628",
+        "24998998",
+        "41515408",
+        "834991",
+        "6939886",
+        "16753063",
+        "4415712",
+        "11959100",
+        "14263760",
+        "8138822",
+        "38757240",
+        "1925397",
+        "6535556",
+        "6723129",
+        "7033789",
+        "40080078",
+        "3460315",
+        "1143693",
+        "7075029",
+        "122666",
+        "1214430",
+        "7099755",
+        "15764033",
+        "3602943",
+        "633451",
+        "5783807",
+        "4026417",
+        "3376495",
+        "908992",
+        "5695072",
+        "6767559",
+        "7184667",
+        "39504865",
+        "5022002",
+        "3776591",
+        "7346962",
+        "6894055",
+        "10381063",
+        "3426856",
+        "1169612",
+        "8221705"
+      ],
+      "total": 92,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "795022": {
+      "pmid": "795022",
+      "title": "Controlled trial of D-penicillamine in rheumatoid arthritis. Dose effect and the role of zinc.",
+      "year": "1976",
+      "doi": "10.3109/03009747609099913",
+      "abstract_sha256": "c8ef95cd10b8a7c60218af713478c9c34d43aa40487dd5a82466eee16e6960f6"
+    },
+    "6367750": {
+      "pmid": "6367750",
+      "title": "Controlled trial of hydroxychloroquine and D-penicillamine singly and in combination in the treatment of rheumatoid arthritis.",
+      "year": "1984",
+      "doi": "10.1002/art.1780270304",
+      "abstract_sha256": "b1dc3ef19394664d660c87d3cec33414fa477f283bb66224206b2dab7ee1bc7a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "zinc",
+        "d-penicillamine"
+      ],
+      "searches": [
+        "t13-pen2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "d-penicillamine": "0.50 或 1 g/日加鋅安慰劑",
+              "zinc": "Penicillamine 安慰劑加鋅 5 mg/日"
+            },
+            "combination": "兩個活性劑量各配鋅 5 mg/日，另有雙安慰劑",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "795022",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "clinical response and adverse effects by zinc supplementation in rheumatoid arthritis",
+          "direction": "reported",
+          "observation": "作者報告補鋅抑制 penicillamine 的臨床效果，但沒有預防副作用。兩個活性劑量的療效相近，較低劑量的副作用較少。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 66.0,
+            "planned_months": 4.0,
+            "low_g_day": 0.5,
+            "high_g_day": 1.0,
+            "zinc_mg_day": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydroxychloroquine",
+        "d-penicillamine"
+      ],
+      "searches": [
+        "t13-dpen"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "d-penicillamine": "D-penicillamine 單用，劑量待查",
+              "hydroxychloroquine": "Hydroxychloroquine 單用，鹽型與劑量待查"
+            },
+            "combination": "兩者合用，未提供等劑量核對",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "6367750",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "two-year clinical response to single and combined therapy in progressive rheumatoid arthritis",
+          "direction": "reported",
+          "observation": "作者描述 D-penicillamine 單用組改善最多，效果隨時間下降。合用表現未及 D-penicillamine 單用，部分 hydroxychloroquine 單用患者獲益持續。",
+          "pathways": [],
+          "measurements": {
+            "years": 2.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "zinc",
+        "d-penicillamine"
+      ],
+      "pmid": "795022",
+      "endpoint": "clinical response and adverse effects by zinc supplementation in rheumatoid arthritis",
+      "locator": "abstract",
+      "source_sha256": "c8ef95cd10b8a7c60218af713478c9c34d43aa40487dd5a82466eee16e6960f6",
+      "index_drug": "d-penicillamine",
+      "measured_entity": "physiologic_response",
+      "population": "66 名類風濕性關節炎患者。D-penicillamine 每日 0（安慰劑）、0.50 或 1 g，各分有無每日 5 mg 鋅補充，計畫雙盲四個月。PubMed 列為隨機對照試驗。",
+      "limits": "D 型由題名確認。摘要未報各組人數、效應量、交互項、鋅鹽或完成盲法情況。不能據此推論吸收機制、特定鋅製劑或 Wilson 病效果。"
+    },
+    {
+      "pair": [
+        "hydroxychloroquine",
+        "d-penicillamine"
+      ],
+      "pmid": "6367750",
+      "endpoint": "two-year clinical response to single and combined therapy in progressive rheumatoid arthritis",
+      "locator": "abstract",
+      "source_sha256": "b1dc3ef19394664d660c87d3cec33414fa477f283bb66224206b2dab7ee1bc7a",
+      "index_drug": "d-penicillamine",
+      "measured_entity": "physiologic_response",
+      "population": "進行性類風濕性關節炎，兩年雙盲對照試驗。PubMed 列為隨機對照試驗。比較兩種單方與合用。",
+      "limits": "摘要未列樣本數、組間差值、顯著性、各組用量或 hydroxychloroquine 鹽型。不確定是否存在拮抗或個人差異，不能以另一兒童研究補分母。"
+    }
+  ]
+}

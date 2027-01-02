@@ -1,0 +1,103 @@
+{
+  "scope": "ingredient_spelling_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "observed": "2027-01-02",
+  "nhi": "https://data.gov.tw/dataset/23715",
+  "master_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+  "volume_sha256": "3aca7241dc7457a76b40e1b1423db2402981b27104ef368d0771a8352f6ab88f",
+  "members_sha256": "a96f77c1b3df5495f69d19229468590f658ef341b711b1a3eb7f2c65639d5005",
+  "seat": "M01C-1",
+  "term": "PENICILLAMINE D-",
+  "target": "d-penicillamine",
+  "source_ingredient": "PENICILLAMINE D- 300 MG",
+  "representative": "X000210100",
+  "permit_status": "no_locator",
+  "products": {
+    "BC17283100": {
+      "periods": [
+        [
+          1040201,
+          1140131
+        ],
+        [
+          1140201,
+          9991231
+        ]
+      ],
+      "name": "METALCAPTASE 300"
+    },
+    "X000210100": {
+      "periods": [
+        [
+          1130315,
+          9991231
+        ]
+      ],
+      "name": "TROLOVOL 300MG FILM-COATED TABLET"
+    },
+    "X000268100": {
+      "periods": [
+        [
+          1130614,
+          1140613
+        ],
+        [
+          1140614,
+          1150613
+        ]
+      ],
+      "name": "METALCAPTASE 300MG(D-PENICILLAMINE 300MG) ENTERIC COATED TABLETS"
+    }
+  },
+  "cancelled": [
+    "BC17283100"
+  ],
+  "lookups": {
+    "D-penicillamine": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/D-penicillamine/synonyms/JSON",
+      "sha256": "be0a63dbc57b08037a5cde532ed7732b6436a02a42a558321611531e5ceafbd7",
+      "cid": 5852
+    },
+    "L-penicillamine": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/L-penicillamine/synonyms/JSON",
+      "sha256": "96a24a1483f9b3a9966d0736f142b6c1b11fb768251ddaac424a1c2970267aa4",
+      "cid": 92863
+    },
+    "Trolovol": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Trolovol/synonyms/JSON",
+      "sha256": "be0a63dbc57b08037a5cde532ed7732b6436a02a42a558321611531e5ceafbd7",
+      "cid": 5852
+    },
+    "DL-penicillamine": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/DL-penicillamine/synonyms/JSON",
+      "sha256": "36130a20737c9c99b131239046bae12608155497a35554a242b13c0eddff0d5c",
+      "cid": 4727
+    }
+  },
+  "properties": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/4727,5852,92863/property/MolecularFormula,InChIKey,IUPACName/JSON",
+    "sha256": "f296d3a42fc81adeceb90fe4302435a35478dd9626c9847229b5b94f1a716aaf",
+    "rows": [
+      {
+        "CID": 4727,
+        "MolecularFormula": "C5H11NO2S",
+        "InChIKey": "VVNCNSJFMMFHPL-UHFFFAOYSA-N",
+        "IUPACName": "2-amino-3-methyl-3-sulfanylbutanoic acid"
+      },
+      {
+        "CID": 5852,
+        "MolecularFormula": "C5H11NO2S",
+        "InChIKey": "VVNCNSJFMMFHPL-VKHMYHEASA-N",
+        "IUPACName": "(2S)-2-amino-3-methyl-3-sulfanylbutanoic acid"
+      },
+      {
+        "CID": 92863,
+        "MolecularFormula": "C5H11NO2S",
+        "InChIKey": "VVNCNSJFMMFHPL-GSVOUGTGSA-N",
+        "IUPACName": "(2R)-2-amino-3-methyl-3-sulfanylbutanoic acid"
+      }
+    ]
+  },
+  "limits": "PubChem 反序查詢 penicillamine D- 回傳 HTTP 404。同義詞集合混有其他構型，僅憑名稱不足。健保同碼兩欄明列 D 型，另以代表商品與結構核對。未取得代表碼藥證，不移用同席品項的藥證、劑型或產品適用性。"
+}

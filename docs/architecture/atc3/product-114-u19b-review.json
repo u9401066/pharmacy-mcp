@@ -1,0 +1,32 @@
+{
+  "index_sha256": "48a98e043433741237cdcaafad8143e016be599ed3a30502e5b5c1592035e628",
+  "prior_sha256": "a7e3e8644b76d5655af4ac6abfd873e7f3f22ad6b671ee67f6336b2a200b6bea",
+  "seats": {
+    "M01C-1": {
+      "route": "identity_unresolved",
+      "next_step": "X000210100 六位連結未定位。查專案輸入文件與原始仿單，不能以同席代碼替代。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "M01C-1": {
+      "code": "X000210100",
+      "source_sha256s": [],
+      "studies": {
+        "6481720": {
+          "route": "unknown",
+          "basis": "摘要未明示 D-penicillamine 途徑。"
+        },
+        "795022": {
+          "route": "unknown",
+          "basis": "每日劑量不證明途徑或製劑。"
+        },
+        "6367750": {
+          "route": "unknown",
+          "basis": "兩年試驗未列途徑與劑量。"
+        }
+      },
+      "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+    }
+  }
+}

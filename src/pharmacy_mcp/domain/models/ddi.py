@@ -238,6 +238,20 @@ PROTOCOL_NAMES = {
 
 # These exact study spellings are backed by the publication alone.
 # Never remove salts or punctuation from an arbitrary query.
+# The English name and ingredient field on the same NHI row preserve D.
+# This never resolves unspecified penicillamine, L, DL, or a TFDA product.
+D_PENICILLAMINE_NAME = {
+    "basis": "nhi_stereochemistry",
+    "term": "penicillamine d-",
+    "target": "d-penicillamine",
+    "seat": "M01C-1",
+    "code": "X000210100",
+    "permit_status": "no_locator",
+    "source_sha256": "eaad844b75f01eef35b916441e01436a259538f89c122e3b1d90494c2d82a19b",
+    "pmid": "795022",
+    "abstract_sha256": "c8ef95cd10b8a7c60218af713478c9c34d43aa40487dd5a82466eee16e6960f6",
+}
+
 STUDY_SPELLINGS = [
     {
         "term": "oxybuprocaine",
@@ -817,6 +831,7 @@ class DDIGraph:
                 CETUXIMAB_NAME,
                 *(link for _, link, _ in REGISTRY_NAMES),
                 *NHI_STUDY_NAMES,
+                D_PENICILLAMINE_NAME,
                 *STUDY_SPELLINGS,
             )
             if term in (row["term"], row.get("registered", "").casefold())
@@ -837,7 +852,7 @@ class DDIGraph:
                 != match["target"]
             ):
                 return None
-        elif match.get("basis") == "registry_spelling":
+        elif match.get("basis") in {"registry_spelling", "nhi_stereochemistry"}:
             title = key(self.reports["research"].get(pid, {}).get("title", ""))
             target = match["target"]
             if not re.search(r"(?<!\w)" + re.escape(target) + r"(?!\w)", title):

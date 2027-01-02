@@ -149,8 +149,9 @@ PREVIOUS = {
     "u14b": "u08b",
     "u15b": "u14b",
     "u17b": "u15b",
+    "u19b": "u17b",
 }
-LATEST = "u17b"
+LATEST = "u19b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -252,6 +253,7 @@ CAPTURE_DATES = {
     "u14b": "20270102",
     "u15b": "20270102",
     "u17b": "20270102",
+    "u19b": "20270102",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -2283,6 +2285,22 @@ def _extend_review(document, cache, batch, replay):
             ):
                 raise ValueError("Unbound ingredient registration")
             notes["seats"][seat]["name_match"] = dict(link, clinical_transfer=False)
+    if BATCHES.index(batch) >= BATCHES.index("u19b"):
+        from pharmacy_mcp.domain.models.ddi import D_PENICILLAMINE_NAME as stereo
+
+        seat = stereo["seat"]
+        row = records[seat]
+        if (
+            row["code"] != stereo["code"]
+            or row["permit"]
+            or row["captures"]
+            or row["identity"] != stereo["permit_status"]
+            or row["name"].casefold() != stereo["term"]
+            or studies[row["name"]].get("name_match") != stereo
+            or SHA(ROOT / "u19-stereo.json") != stereo["source_sha256"]
+        ):
+            raise ValueError("Unbound NHI stereochemistry")
+        notes["seats"][seat]["name_match"] = dict(stereo, clinical_transfer=False)
     screens = document.get("route_screens", {})
     if not screens.keys() <= records.keys():
         raise ValueError("Unknown route screen")

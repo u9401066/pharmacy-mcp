@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add two controlled rheumatoid arthritis studies](docs/atc3.md#u19b) and a source-bound D-penicillamine spelling in evidence 2027.1.2.11. Ingredient coverage reaches 319/459. Product identity remains pending.
+
 - [Calculate the minimum workload for the frozen 90% target](docs/atc3.md#u18). Group literal partner leads across zero-coverage slots by PMID and retain 60 changed reports for review.
 
 - [Separate trazodone trial populations and formulations](docs/atc3.md#u17b) in evidence 2027.1.2.10. Add four pairs and four studies. Flag the 240 vs 236 analysis population discrepancy.
