@@ -235,6 +235,36 @@ def apply_screen(cache, checked, gate, pending, plan, receipt_digest):
     return M["screen_sources"](cache, subset, gate, plan)
 
 
+def pending_pages(reading, pending):
+    """Keep original query/page boundaries when handing off unfinished reviews."""
+    pages = []
+    seen = set()
+    for number, page in enumerate(reading["pages"], 1):
+        if page["action"] != "read_abstract":
+            continue
+        remaining = {}
+        for pid in page["pmids"]:
+            if pid not in pending:
+                continue
+            item = reading["records"][pid]
+            if (
+                pid in seen
+                or item["holds"]
+                or item["action"] != "read_abstract"
+                or page["query"] not in item["queries"]
+            ):
+                raise ValueError("Invalid pending assignment")
+            seen.add(pid)
+            remaining[pid] = item["pmc"]
+        if remaining:
+            pages.append(
+                {"original_page": number, "query": page["query"], "studies": remaining}
+            )
+    if seen != pending:
+        raise ValueError("Unassigned pending receipt")
+    return pages
+
+
 def report(
     cache,
     sweep,
@@ -247,6 +277,7 @@ def report(
     additional_notes=(),
     check_registrations=False,
     index_names=False,
+    emit_pending_pages=False,
     screen_plan=(),
     all_novel=False,
     batch_size=20,
@@ -289,7 +320,7 @@ def report(
     checked = M["reconcile"](cache, source, trials["pages"], read(receipts), gate)
     reading = M["reading_pages"](cache, source, checked, gate, reviewed, {})
     priorities = partition(articles, trials, reading, all_novel=all_novel)
-    if abstract_notes or index_names or screen_plan:
+    if abstract_notes or index_names or screen_plan or emit_pending_pages:
         progress = screen_progress(reading, merge_reviews(abstract_notes))
         if abstract_notes:
             metadata["abstract_progress"] = progress
@@ -304,6 +335,8 @@ def report(
                 pending.difference_update(result["records"])
             metadata["screen_batches"] = batches
             metadata["remaining_pmids"] = sorted(pending, key=int)
+        if emit_pending_pages:
+            metadata["pending_pages"] = pending_pages(reading, pending)
         if index_names:
             metadata["method_names"] = name_index(source, articles, pending)
     return {
@@ -325,6 +358,11 @@ if __name__ == "__main__":
     for name in ("cache", "sweep", "status", "receipts", "methods", "notes"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--prefix", required=True)
+    parser.add_argument(
+        "--emit-pending-pages",
+        action="store_true",
+        help="Keep only open PMID/PMCID pairs under their original numbered reading pages.",
+    )
     parser.add_argument(
         "--screen-plan",
         type=Path,

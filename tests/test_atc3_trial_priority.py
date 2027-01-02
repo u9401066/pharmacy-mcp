@@ -509,3 +509,65 @@ def test_u76_delta_has_source_locations_and_preserves_unmatched_abstracts():
             )
             == out
         )
+
+
+def test_pending_pages_reject_duplicate_missing_and_held_receipts():
+    row = {"action": "read_abstract", "holds": [], "pmc": "PMC2", "queries": ["name"]}
+    page = {"action": "read_abstract", "pmids": ["2"], "query": "name"}
+    fn = M["pending_pages"]
+    for pages in ([], [page, page], [dict(page, query="other")]):
+        with pytest.raises(ValueError, match="pending"):
+            fn({"records": {"2": row}, "pages": pages}, {"2"})
+    row["holds"] = ["version_conflict"]
+    with pytest.raises(ValueError, match="pending"):
+        fn({"records": {"2": row}, "pages": [page]}, {"2"})
+
+
+def test_u77_reattaches_only_unread_records_to_original_pages():
+    previous = read(D / "u76-priority.json")
+    out = read(D / "u77-priority.json")
+    original = read(D / "u74-reading.json")
+    done = out["screen_batches"]["u77-plan.json"]
+    assert done["counts"] == {"fulltext_review": 25, "abstract_screen": 33}
+    assert (
+        out["screen_batches"]["u76-plan.json"]
+        == previous["screen_batches"]["u76-plan.json"]
+    )
+    assert done["records"].keys() == set(previous["remaining_pmids"]) & set(
+        previous["groups"]["compare_arms"] + previous["groups"]["check_exposure"]
+    )
+    assert "Table 3.[3]" in done["records"]["33134417"]["review"]["text_sha256"]
+    assert "Table 1.[21]" in done["records"]["29090085"]["review"]["text_sha256"]
+    pending = []
+    for page in out["pending_pages"]:
+        origin = original["pages"][page["original_page"] - 1]
+        assert page["query"] == origin["query"]
+        assert page["studies"].keys() <= set(origin["pmids"])
+        for pid, pmc in page["studies"].items():
+            assert original["records"][pid]["pmc"] == pmc
+            pending.append(pid)
+    assert len(pending) == len(set(pending)) == 713
+    assert (
+        set(pending)
+        == set(out["remaining_pmids"])
+        == set(previous["remaining_pmids"]) - done["records"].keys()
+    )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["report"](
+                Path(base),
+                D / "sweep-114-u71b.json",
+                D / "u71b-status.json",
+                D / "u74-receipts.json",
+                D / "u74-methods.json",
+                "u74-method",
+                D / "u74-notes.json",
+                all_novel=True,
+                batch_size=100,
+                index_names=True,
+                emit_pending_pages=True,
+                check_registrations=True,
+                screen_plan=[D / "u76-plan.json", D / "u77-plan.json"],
+            )
+            == out
+        )

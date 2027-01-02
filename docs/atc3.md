@@ -6257,3 +6257,21 @@ uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u7
 d=docs/architecture/atc3
 uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u71b-status,u74-receipts,u74-methods,u74-notes}.json --prefix u74-method --batch-size 100 --all-novel --check-registrations --index-names --screen-plan "$d/u76-plan.json" | diff - "$d/u76-priority.json"
 ```
+
+## u77
+
+2027 年 1 月 2 日在 u76 未讀清單中核完 27 篇有分組字樣及 31 篇有暴露字樣的候選。[本批](architecture/atc3/u77-plan.json) 25 篇核到原文、33 篇初篩。872 篇累計 45 篇全文、114 篇初篩、713 篇未讀。這些是候選處理數，未新增直接夥伴。[目前圖譜](architecture/atc3/progress-114-u75b.json)的 imatinib mesylate、tamsulosin HCl、oxytocin 仍分別有 3、3、4 位直接夥伴，另有 2、0、4 位待釐清，不納入直接計數。
+
+| 來源 | 可確認內容與缺口 |
+| --- | --- |
+| [33134417](https://pmc.ncbi.nlm.nih.gov/articles/PMC7543602/) | 第 9 段為 hydroxychloroquine sulfate 與 calcium citrate 安慰劑。第 33 段 QTc 平均變化為 16 與 2.1 ms。表三 azithromycin 13/67 與 17/61、ceftriaxone 19/67 與 12/61 是使用人數。未報各合用子組的 QTc，不能推算加藥效應 |
+| [23372432](https://pmc.ncbi.nlm.nih.gov/articles/PMC3558714/)、[24204905](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810263/)、[41464622](https://pmc.ncbi.nlm.nih.gov/articles/PMC12733685/) | Methergin 冠脈激發前後的 nitroglycerin 有參照及終止試驗角色，待查鹽型、實際逆轉人數及世代重疊 |
+| [30128946](https://pmc.ncbi.nlm.nih.gov/articles/PMC6102162/)、[40375814](https://pmc.ncbi.nlm.nih.gov/articles/PMC12082268/) | 枕神經阻斷確實合用 betamethasone sodium phosphate 與 xylocaine。缺成分單用對照，不能分離各自貢獻 |
+| [29090085](https://pmc.ncbi.nlm.nih.gov/articles/PMC5638173/)、[34982784](https://pmc.ncbi.nlm.nih.gov/articles/PMC8726487/) | 前者表一為不同藥物分數，後者第 13 段為分裝檢體加藥。均無法證明病人合用 |
+
+[未讀頁](architecture/atc3/u77-priority.json)的 `pending_pages` 沿用 u74-reading 頁次（從 1 起算），只保留未處理的 PMID 與 PMCID。48 頁不可重新連號，否則無法回查原分頁。已有處置的記錄從待讀清單移除，保留原分組。相同 PMID 若在不同頁重複分派、原查詢不相符或有暫停原因，需先釐清。工具不會自行下載或依檢索詞判定交互作用。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u71b-status,u74-receipts,u74-methods,u74-notes}.json --prefix u74-method --batch-size 100 --all-novel --check-registrations --index-names --emit-pending-pages --screen-plan "$d/u76-plan.json" --screen-plan "$d/u77-plan.json" | diff - "$d/u77-priority.json"
+```

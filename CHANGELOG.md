@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Export pending PMID and PMCID pairs by original page](docs/atc3.md#u77). Check a second batch of 58 reports, including 25 full texts, and retain the 713 outstanding records.
+
 - [Replay disjoint review batches](docs/atc3.md#u76) against the original receipts. Trace four new ophthalmology leads to switches or parallel arms and keep 771 reports pending.
 
 - [Separate maternal trial, glucose threshold and newborn cohort](docs/atc3.md#u75b). Evidence 2027.1.2.32 adds nine papers and six pairs. Retain the threshold dispute and two unverified salt leads.
