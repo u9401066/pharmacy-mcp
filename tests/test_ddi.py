@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u41b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u43b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1468 and result["counts"] == {
+    assert result["pairs"] == 1469 and result["counts"] == {
         "endpoint": 9,
         "signal": 104,
     }
@@ -4842,7 +4842,10 @@ async def test_t03_taiwan_iron_names_preserve_analytes_formulations_and_denomina
             s["measurements"]["control"] == control
             and s["measurements"]["delayed"] == delayed
         )
-    assert not lookup("ferrous sulfate", partner=mmf)["claims"]
+    assert not load_graph("20270102-u41b").lookup(
+        "ferrous sulfate", DDIFilters(partner=mmf), 10
+    )["claims"]
+    assert "17723081" not in lookup("ferrous sulfate", partner=mmf)["research"]
 
 
 def test_t03_salt_requires_an_exact_reviewed_source_and_conflicts_remain_open():
@@ -7725,3 +7728,48 @@ async def test_u41_distinct_endpoints_keep_prior_controls_and_limits(
         assert not added["study_condition"]["clinical_transfer"]
     salt = drug + (" dihydrochloride" if drug == "levocetirizine" else " hydrochloride")
     assert not {add_on, comparison} & lookup(salt, partner=other)["research"].keys()
+
+
+@pytest.mark.asyncio
+async def test_u43_iron_release_form_does_not_transfer_timing_or_metabolite_exposure():
+    harness = PharmacyHarness()
+    drug = "mycophenolate mofetil"
+    salt = "ferrous sulfate"
+    for q, p in ((drug, salt), (salt, drug)):
+        response = await harness.query(q, intent="interaction", context={"partner": p})
+        page = response.data["provider_results"]["ddi-evidence"]
+        assert response.status == "partial"
+        assert any("不合併估計" in warning for warning in response.warnings)
+        assert set(page["research"]) == {"15168391"}
+        (study,) = page["claims"][0]["studies"]
+        condition = study["study_condition"]
+        assert condition["metabolite"] == "mycophenolic acid"
+        assert condition["index_drug"] == drug and not condition["clinical_transfer"]
+        assert [
+            study["measurements"][k]
+            for k in (
+                "n",
+                "control_a",
+                "control_b",
+                "concurrent",
+                "delayed",
+                "delay_hours",
+            )
+        ] == [10, 89.5, 87.6, 91.9, 96, 4]
+    for partner in (
+        "slow-release ferrous sulfate",
+        "iron (polysaccharide complex)",
+        "iron (hydroxide polymaltose complex)",
+    ):
+        assert "15168391" not in lookup(drug, partner=partner)["research"]
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    before = json.loads((d / "progress-114-u41b.json").read_bytes())
+    after = json.loads((d / "progress-114-u43b.json").read_bytes())
+    assert before["counts"] == after["counts"]
+    for name, count in [
+        ("IMATINIB MESYLATE", 3),
+        ("TAMSULOSIN HCL", 3),
+        ("OXYTOCIN", 4),
+    ]:
+        values = after["evidence"][name]["after"]
+        assert len(values) == count and values == before["evidence"][name]["after"]

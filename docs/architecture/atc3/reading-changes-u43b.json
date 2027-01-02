@@ -1,0 +1,43 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "3de0b4a3d270e8f9dbb63346fe0c248121038ea43ca9556f5f3f011752ef10af",
+  "from": "20270102-u41b",
+  "through": "20270102-u43b",
+  "patch_sha256": "8e4a6bdda23f0244d41d4cc44f0c981271b9d9c08ef4a49abe5df5b299c2cc8f",
+  "sources_added": [
+    "u42-receipts.json",
+    "u42iron-receipts.json",
+    "u43-receipts.json",
+    "u43mmf-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1676
+  },
+  "changes": [
+    {
+      "pmid": "22534709",
+      "name": "SULFADIAZINE",
+      "partner": "azithromycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22534709",
+      "name": "SULFADIAZINE",
+      "partner": "pyrimethamine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "40195960",
+      "name": "TINIDAZOLE",
+      "partner": "minocycline",
+      "before": null,
+      "after": "read_title_pair"
+    }
+  ]
+}

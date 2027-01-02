@@ -1,0 +1,196 @@
+{
+  "scope": "separate_iron_formulations",
+  "credit": false,
+  "clinical_transfer": false,
+  "warning": {
+    "q": "(polymaltose[tiab] OR Ferrosig[tiab]) AND (transplant[tiab] OR transplantation[tiab])",
+    "sha256": "db9dbb09d6d0aec6735346d083266bd8673385f00751ae20a046290ef36b7d41",
+    "warnings": [
+      "PubMed did not find term 'Ferrosig'; that clause matched nothing."
+    ],
+    "observed": "2027-01-02",
+    "followup": "u43-iron-r",
+    "same_pmids": true
+  },
+  "access": {
+    "14742982": [
+      {
+        "file": "u43-full-14742982.json",
+        "sha256": "3b3bd40223fe04af744cfc46778826d1fdb37998203acf74ef359e8911114a1a",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "22290270": [
+      {
+        "file": "u43-full-22290270.json",
+        "sha256": "2e5b6f4ba014ab53a48a6ab105ecb51d26e13bfb4c4c94f1ae3488e998ef7d3f",
+        "state": "notice",
+        "pmc": null
+      }
+    ]
+  },
+  "metadata_only": {
+    "PMC1885162": {
+      "pmid": "16995871",
+      "sha256": "f98b4b859f3f8be77a408012248b3db80356283b4d0db265102018e1bb3ace15",
+      "has_body": false
+    }
+  },
+  "records": {
+    "19500381": {
+      "abstract_sha256": "dcb118b0ea922b9e15b8ea96e0b1777d229c50c6e919276d9efe65297cade88c",
+      "source": "u43",
+      "design": "protocol",
+      "observation": "研究假說為 ferrous gluconate，方法為 iron polymaltose。",
+      "next_step": "追原始方案與配藥版本。",
+      "measurements": {}
+    },
+    "22290270": {
+      "abstract_sha256": "cc0d33d8b2511191c078b59f1aa0b16b48a201e09852578ee1b9a16727891d35",
+      "source": "u43",
+      "design": "randomized_parallel",
+      "observation": "104 人，靜脈 iron polymaltose 與口服 ferrous sulfate 分屬兩組。貧血改善時間中位數 12 及 21 日，未達顯著。作者、主題及療程符合方案線索。",
+      "next_step": "無共同試驗碼，不鎖定同一群體，不把劑型比較列為合用。",
+      "measurements": {
+        "n": 104,
+        "iv_days": 12,
+        "oral_days": 21,
+        "hr": 1.22,
+        "ci95": [
+          0.82,
+          1.83
+        ],
+        "p": 0.32
+      }
+    },
+    "11180021": {
+      "abstract_sha256": "b6179b0e0080c14144219024a58301a7a34e801e4a02195739f0b3fc30fcf5da",
+      "source": "u43mmf",
+      "design": "crossover",
+      "observation": "志願者 MMF 單用與同服鐵劑。摘要文字稱同服後降低，原文數值依刊載順序保留。",
+      "next_step": "追鐵劑型態、組序及原表，勿移至特定鐵鹽。",
+      "measurements": {
+        "mpa_auc_0_12_as_printed": [
+          32.9,
+          2.92
+        ],
+        "mpa_cmax_as_printed": [
+          20.1,
+          1.3
+        ],
+        "p_below": 0.001
+      }
+    },
+    "16995871": {
+      "abstract_sha256": "98b17a95957ceccb7bb5f08873366c19d83a210bfea5fa3b51082d92c0de7942",
+      "source": "u43mmf",
+      "design": "crossover",
+      "observation": "空腹健康男性。摘要報 MPA 0–24 小時 AUC，未見明顯變化。",
+      "next_step": "核鐵劑與採樣窗，不能直接合併 0–12 小時研究。",
+      "measurements": {
+        "n": 16,
+        "mpa_auc_0_24": [
+          42.5,
+          44.7
+        ],
+        "relative_bioavailability_ci90": [
+          0.92,
+          1.19
+        ]
+      }
+    },
+    "14742982": {
+      "abstract_sha256": "911030ce914b810392a8461a1298ebf85a1fc5ea276aa4fa78f193260d6c4f66",
+      "source": "u43mmf",
+      "design": "randomized_parallel",
+      "observation": "新腎移植患者，第五天 MPA AUC。依無鐵劑、同服、延後四小時順序，未達顯著。",
+      "next_step": "摘要未明確指名鐵鹽，先查原表及配方。",
+      "measurements": {
+        "completers": 40,
+        "arm_n": [
+          13,
+          14,
+          13
+        ],
+        "mpa_auc_day5": [
+          34.5,
+          33.7,
+          32.1
+        ],
+        "p": 0.82
+      }
+    },
+    "15168391": {
+      "abstract_sha256": "7bdff666ada9a49277b63a6d77a605d89d626aba054f0b978aba1a07d5ebd6bc",
+      "source": "u43mmf",
+      "design": "crossover",
+      "observation": "長期腎移植，ferrous sulfate，兩次對照、同服及晚四小時的 MPA AUC。",
+      "next_step": "不能向緩釋或多醣製劑轉用，未證明安全或間隔。",
+      "measurements": {
+        "n": 10,
+        "mpa_auc_0_12": [
+          89.5,
+          87.6,
+          91.9,
+          96.0
+        ]
+      }
+    },
+    "17723081": {
+      "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+      "source": "u43mmf",
+      "design": "crossover",
+      "observation": "已入圖，兩製劑共 12 人。劑量標準化 MPA AUC 按單用、合用、延後兩小時，兩製劑各有對照。",
+      "next_step": "回查各臂分母與原表單位，不重算夥伴。",
+      "measurements": {
+        "study_total": 12,
+        "polysaccharide": [
+          43.8,
+          48.46,
+          53.41
+        ],
+        "slow_release": [
+          39.66,
+          37.56,
+          32.84
+        ]
+      }
+    },
+    "25366315": {
+      "abstract_sha256": "29de158248133ce55dc1ed7d08b135e7f240dfa16b86ffdccc7d8bda65b3ccd1",
+      "source": "u43mmf",
+      "design": "spectroscopy",
+      "observation": "光譜研究不能代表人體吸收或臨床機制。",
+      "next_step": "另查人體暴露及作用機制。",
+      "measurements": {}
+    },
+    "42037816": {
+      "abstract_sha256": "208121c9b7c5aa31b4d71e99bfcca3b8c395b8ffeb4f699dd51b53a8d6ea07da",
+      "source": "u43mmf",
+      "design": "other",
+      "observation": "鐵負荷病例不構成具名口服鐵劑合用對照。",
+      "next_step": "另查配方及比較組。",
+      "measurements": {}
+    }
+  },
+  "unresolved": {
+    "pmids": [
+      "11180021",
+      "16995871",
+      "14742982",
+      "15168391",
+      "17723081"
+    ],
+    "variables": [
+      "製劑與鹽型",
+      "是否空腹",
+      "移植階段",
+      "穩態",
+      "劑量校正",
+      "取樣窗",
+      "同時或錯開"
+    ],
+    "next_step": "按製劑及研究族群分層，追全文與共同給藥次序。不能由差異推定最佳間隔或安全。"
+  }
+}

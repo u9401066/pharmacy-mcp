@@ -1,0 +1,56 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u43mmf-trials": "e040f11336544ae711beb3b7c8fae1cb9b7f47bc5e23500362707b1db2765389"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u41b",
+    "snapshot": "f10e1d3afe8f0a027590c813b845b49255896dc9753092b12f4a7feccf9451b5",
+    "matches": {
+      "17723081": {
+        "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+        "arms": [
+          {
+            "pair": [
+              "mycophenolate mofetil",
+              "polysaccharide iron complex"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dose-standardized mycophenolic acid AUC0-12 by polysaccharide iron timing",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "mycophenolate mofetil",
+              "slow-release ferrous sulfate"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dose-standardized mycophenolic acid AUC0-12 by slow-release ferrous sulfate timing",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u43mmf-trials": {
+            "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

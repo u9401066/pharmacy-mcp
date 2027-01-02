@@ -1,0 +1,86 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u43b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u43mmf-trials": {
+      "query": "(mycophenolate[tiab] AND (iron[ti] OR ferrous[ti]) AND (absorption[tiab] OR AUC[tiab] OR pharmacokinetic*[tiab])) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 65,
+      "pmids": [
+        "17723081",
+        "11180021",
+        "16995871",
+        "15168391",
+        "25366315",
+        "14742982",
+        "42037816"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "15168391": {
+      "pmid": "15168391",
+      "title": "Ferrous sulfate does not affect mycophenolic acid pharmacokinetics in kidney transplant patients.",
+      "year": "2004",
+      "doi": "10.1053/j.ajkd.2004.03.021",
+      "abstract_sha256": "7bdff666ada9a49277b63a6d77a605d89d626aba054f0b978aba1a07d5ebd6bc"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ferrous sulfate",
+        "mycophenolate mofetil"
+      ],
+      "searches": [
+        "u43mmf-trials"
+      ],
+      "findings": [
+        {
+          "pmid": "15168391",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state mycophenolic acid exposure over twelve hours by ferrous sulfate timing",
+          "direction": "reported",
+          "observation": "血漿 mycophenolic acid 的 0–12 小時 AUC，兩個對照日 89.5±27.8、87.6±39.1，同時及延後給鐵為 91.9±30.4、96.0±31.7 mg·h/L。作者未報告生體可用率受影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "window_hours": 12.0,
+            "delay_hours": 4.0,
+            "control_a": 89.5,
+            "control_b": 87.6,
+            "concurrent": 91.9,
+            "delayed": 96.0,
+            "control_a_sd": 27.8,
+            "control_b_sd": 39.1,
+            "concurrent_sd": 30.4,
+            "delayed_sd": 31.7
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ferrous sulfate",
+        "mycophenolate mofetil"
+      ],
+      "pmid": "15168391",
+      "endpoint": "steady state mycophenolic acid exposure over twelve hours by ferrous sulfate timing",
+      "locator": "abstract",
+      "source_sha256": "7bdff666ada9a49277b63a6d77a605d89d626aba054f0b978aba1a07d5ebd6bc",
+      "index_drug": "mycophenolate mofetil",
+      "measured_entity": "metabolite",
+      "metabolite": "mycophenolic acid",
+      "population": "長期腎移植且缺鐵的 10 人，開放隨機交叉。MMF 1000 mg 單用兩個對照日，另有 ferrous sulfate 105 mg 同時或於四小時後給予。",
+      "limits": "摘要未列等效界限或差異區間。僅觀察活性代謝物，未核釋放形式。不可套用至緩釋、多醣鐵或其他族群。未確立機制、安全性或建議間隔。"
+    }
+  ]
+}

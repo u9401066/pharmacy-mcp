@@ -1,0 +1,107 @@
+{
+  "scope": "preflight_only",
+  "species_hints": {},
+  "arm_hints": {},
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u41b",
+  "inputs": {
+    "sweep-114-u41b.json": "3de0b4a3d270e8f9dbb63346fe0c248121038ea43ca9556f5f3f011752ef10af",
+    "u41b-status.json": "01137f092e06a9a60e4446ed94b306742080b45ce69eeab6cb7b4d4981c4bc8e",
+    "u43mmf-receipts.json": "84306d5a0eaa9e0165d265d58dd9fcf6e80b28edaa8411dcd91d3dac28bafcc1"
+  },
+  "current_sha256": {
+    "u43mmf-trials": "e040f11336544ae711beb3b7c8fae1cb9b7f47bc5e23500362707b1db2765389"
+  },
+  "counts": {
+    "new_searches": 1,
+    "historical_searches": 3912,
+    "historical_pages_read": 6,
+    "pmids": 7,
+    "repeated": 2
+  },
+  "actions": {
+    "inspect_control_and_endpoint": 5,
+    "read_other": 2
+  },
+  "records": {
+    "11180021": {
+      "current": [
+        "u43mmf-trials"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6179b0e0080c14144219024a58301a7a34e801e4a02195739f0b3fc30fcf5da"
+    },
+    "14742982": {
+      "current": [
+        "u43mmf-trials"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "911030ce914b810392a8461a1298ebf85a1fc5ea276aa4fa78f193260d6c4f66"
+    },
+    "15168391": {
+      "current": [
+        "u43mmf-trials"
+      ],
+      "previous": [
+        "B03A-2"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7bdff666ada9a49277b63a6d77a605d89d626aba054f0b978aba1a07d5ebd6bc"
+    },
+    "16995871": {
+      "current": [
+        "u43mmf-trials"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "98b17a95957ceccb7bb5f08873366c19d83a210bfea5fa3b51082d92c0de7942"
+    },
+    "17723081": {
+      "current": [
+        "u43mmf-trials"
+      ],
+      "previous": [
+        "B03A-1-follow",
+        "s94-pol",
+        "t03-iron",
+        "t03-pic-r",
+        "u05-iron"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9"
+    },
+    "25366315": {
+      "current": [
+        "u43mmf-trials"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29de158248133ce55dc1ed7d08b135e7f240dfa16b86ffdccc7d8bda65b3ccd1"
+    },
+    "42037816": {
+      "current": [
+        "u43mmf-trials"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "208121c9b7c5aa31b4d71e99bfcca3b8c395b8ffeb4f699dd51b53a8d6ea07da"
+    }
+  }
+}

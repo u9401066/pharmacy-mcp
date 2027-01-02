@@ -5690,3 +5690,24 @@ export PYTHONPATH=src
 [38296290](https://pmc.ncbi.nlm.nih.gov/articles/PMC10828887/) 的 PRIme 方案正文第 42 段同時寫 polymaltose 及 ferric maltol。[荷蘭登錄](https://www.clinicaltrialsregister.eu/ctr-search/trial/2022-000894-16/NL)與 [NCT05456932](https://clinicaltrials.gov/study/NCT05456932) 的方案碼均為 NL79105.058.22。[製劑欄位](architecture/atc3/u42-iron-registrations.json)載 Feraccru、FERRIC MALTOL 30 mg。保留原文差異，追勘誤及配藥紀錄。
 
 [42261111](https://pmc.ncbi.nlm.nih.gov/articles/PMC13309206/) 第 6–8、18、49、53 段明列合併 PRIme 和 [OVI-IBD](https://clinicaltrials.gov/study/NCT05581420)。[兩份登錄](architecture/atc3/u42-iron-pool.json)預計分別 90、152 人。實際合併 90 人，靜脈鐵 39、口服 ferrous fumarate 38、口服 ferric maltol 13 人，最後一組只來自 PRIme。15 人失訪或撤回，分析採最後可得資料。不能把合併人數當作單項試驗的實收或完成數，亦不新增 polymaltose 夥伴。固定 320/459，距 414 尚差 94 席。
+
+## u43b
+
+```json
+{"intent":"interaction","query":"ferrous sulfate","context":{"partner":"mycophenolate mofetil"}}
+```
+
+雙向查詢都回傳 partial。看 `study_condition.metabolite`、`measurements` 與警示。[15168391](https://pubmed.ncbi.nlm.nih.gov/15168391/) 為長期腎移植者 10 人交叉試驗。活性代謝物 mycophenolic acid（MPA）的 0–12 小時 AUC，兩個對照日為 89.5 和 87.6，同服和延後四小時為 91.9 和 96.0 mg·h/L。未核釋放形式。作者未觀察到生體可用率受影響，沒有提供等效界限，不能指定間隔或推論安全。
+
+[分製劑紀錄、取得狀態與下一步](architecture/atc3/u43-iron.json)保留以下分歧。
+
+- [11180021](https://pubmed.ncbi.nlm.nih.gov/11180021/) 報告同時給鐵後 MPA 暴露降低。[16995871](https://pubmed.ncbi.nlm.nih.gov/16995871/) 16 名健康空腹男性的 0–24 小時 AUC 為 42.5 與 44.7，相對生體可用率 90% CI 0.92–1.19。[14742982](https://pubmed.ncbi.nlm.nih.gov/14742982/) 40 名新移植患者第五日無鐵、同服與錯開四小時的平均 AUC 依序為 34.5、33.7、32.1，P=0.82。三篇摘要不足以核實同一鐵劑，族群與採樣窗不同，不能合併。
+- 改查 `slow-release ferrous sulfate` 或 `iron (polysaccharide complex)`，可見 [17723081](https://pubmed.ncbi.nlm.nih.gov/17723081/) 的個別劑量校正 AUC。12 人為兩製劑合計。改查 `iron (hydroxide polymaltose complex)` 仍沒有此藥對的直接結果。
+- [19500381](https://pmc.ncbi.nlm.nih.gov/articles/PMC2701932/) 第 5 段寫 ferrous gluconate，第 9 段寫 iron polymaltose。[22290270](https://pubmed.ncbi.nlm.nih.gov/22290270/) 隨機分派 104 人，摘要列靜脈 iron polymaltose 與口服 ferrous sulfate 分屬不同組。貧血改善時間中位數 12 與 21 日，HR 1.22（95% CI 0.82–1.83）。沒有共同試驗碼可確認同一群體，不回填方案內容。
+- 14742982、22290270 的全文介面只回傳存取通知，16995871 的 PMC XML 缺正文。保留雜湊，限用 PubMed 摘要。首次搜尋的 Ferrosig 無索引警示另存，移除該詞重查仍為同兩個 PMID。
+
+### 批次驗收
+
+[49 篇新增段落](architecture/atc3/u43-sources.json)與 u42 先前 13 篇合計 [62/62](architecture/atc3/u43-reading.json)。[分類](architecture/atc3/u43-groups.json)含 13 篇背景、13 篇資格條件、5 篇非人體、3 篇計畫、2 篇分組、1 篇名稱衝突、12 篇其他用途。另有 1,644 個未選取的 PMID，不能計入已審篇數。
+
+[本批差異](architecture/atc3/reading-changes-u43b.json)新增三個閱讀方向。22534709 的 azithromycin 在另一組，pyrimethamine 合併 sulfadiazine 時還有 folinic acid 與 prednisone。40195960 的 tinidazole 加用比較為回溯研究。三者均不計分。[新圖譜](architecture/audits/ddi-20270102-u43b.json)有 1,469 對與 [1,419 個已收件 PMID](architecture/atc3/u43b-status.json)，[104 對訊號、9 項終點](architecture/audits/ddi-20270102-actions-u43b.json)未解。共 [3,920 組檢索](architecture/atc3/sweep-114-u43b.json)、69,288 筆命中、42,407 個不同 PMID，228 個版本衝突。固定[達標 320/459](architecture/atc3/progress-114-u43b.json)，仍差 94 席。優先三成分的計分夥伴與 u41b 相同。

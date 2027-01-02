@@ -1,0 +1,31 @@
+{
+  "u43-kidney": {
+    "id": "u43-kidney",
+    "q": "Mudge DW[au] AND (transplantation[tiab] OR transplant[tiab]) AND iron[ti]",
+    "limit": 30,
+    "name": "u43-kidney",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "334a18933a22b2e1eafe0835dd987fe038342e9e61c82f639fa22f5ceeb802a8",
+    "total": 3,
+    "pmids": [
+      "22290270",
+      "19500381",
+      "14742982"
+    ]
+  },
+  "u43-iron-r": {
+    "id": "u43-iron-r",
+    "q": "polymaltose[tiab] AND (transplant[tiab] OR transplantation[tiab])",
+    "limit": 50,
+    "name": "u43-iron-r",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "fa8e31b9f8a70ba2191842d01875b803c89f6a05fbad55e39f3d9bdc712f9250",
+    "total": 2,
+    "pmids": [
+      "19500381",
+      "22290270"
+    ]
+  }
+}

@@ -1204,3 +1204,65 @@ def test_u42_preserve_trial_pages_then_append_new_title_matches():
         assert M["reading_pages"](
             cache, report, checked, pre, read("notes"), {}
         ) == read("reading")
+
+
+def test_u43_finish_remaining_passages_without_promoting_iron_conflicts():
+    def read(tag):
+        return M["read"](D / f"{tag}.json")
+
+    extra = read("u43-notes")
+    prior = read("u42-notes")
+    groups = read("u43-groups")
+    ids = [pid for group in groups["groups"].values() for pid in group]
+    assert not prior.keys() & extra.keys()
+    assert len(ids) == len(extra) == 49 and set(ids) == extra.keys()
+    assert groups["groups"]["identity"] == ["19500381"]
+    assert read("u43-reading")["counts"] == {"fulltext_review": 62}
+    assert not groups["credit"] and not groups["clinical_transfer"]
+    iron = read("u43-iron")
+    assert not iron["credit"] and not iron["clinical_transfer"]
+    assert iron["warning"]["same_pmids"]
+    assert all(r[0]["state"] == "notice" for r in iron["access"].values())
+    assert len(iron["unresolved"]["pmids"]) == 5
+    for pid, row in iron["records"].items():
+        assert (
+            row["abstract_sha256"]
+            == read(row["source"] + "-preflight")["records"][pid]["abstract_sha256"]
+        )
+        assert row["next_step"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        checked = read("u42-checked")
+        assert M["trace_sources"](cache, checked, extra) == read("u43-sources")
+        assert M["reading_pages"](
+            cache,
+            read("u42-methods"),
+            checked,
+            read("u42-preflight"),
+            prior | extra,
+            {},
+        ) == read("u43-reading")
+        gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+        cli = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+        for name, n in [("u43", 2), ("u43mmf", 1)]:
+            gate["replay"](cache, D / f"{name}-preflight.json")
+            assert (
+                cli["replay_intake"](
+                    cache / "hits", read(name + "-intake"), read(name + "-receipts")
+                )["ready"]
+                == n
+            )
+        methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
+        assert (
+            methods["cached_responses"](
+                cache / "review", [r[0]["file"] for r in iron["access"].values()]
+            )
+            == iron["access"]
+        )
+        assert M["sha"](cache / "hits/u43-iron.json") == iron["warning"]["sha256"]
+        xml = cache / "review/PMC1885162.xml"
+        assert M["sha"](xml) == iron["metadata_only"]["PMC1885162"]["sha256"]
+        assert (
+            M["_article"](xml.read_bytes(), "16995871", "PMC1885162").find("body")
+            is None
+        )
