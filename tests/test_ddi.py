@@ -930,7 +930,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u24b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u26b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
     assert result["pairs"] == 1455 and result["counts"] == {"endpoint": 9, "signal": 92}
@@ -7219,3 +7219,58 @@ async def test_u24_challenge_partners_and_conflicts_are_direction_independent():
                 assert claim["signals"][0]["kind"] == "discordant_results"
                 assert studies["16677761"]["direction"] == "decreased"
                 assert studies["28440002"]["direction"] == "no_significant_change"
+
+
+@pytest.mark.asyncio
+async def test_u26_bone_formation_is_not_a_resolution_of_ctx_or_hip_uncertainty():
+    root = SCRIPT.parents[1]
+    batch = json.loads(read_batch("ddi_batches/20270102-u26b.json"))
+    entry = json.loads(
+        (root / "docs/architecture/atc3/progress-114-u26b.json").read_bytes()
+    )["evidence"]["DENOSUMAB"]
+    expected = {"25933031", "27250971", "23683600", "28690911", "41128757", "42823542"}
+    assert set(entry["held"]["teriparatide"]) == expected
+    assert "teriparatide" not in entry["after"]
+    harness = PharmacyHarness()
+    for name, partner in [("denosumab", "teriparatide"), ("teriparatide", "denosumab")]:
+        result = await harness.query(
+            name, intent="interaction", context={"partner": partner}
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert page["uncertainty"] == "unresolved" and result.status == "partial"
+        assert all(any(k in w for w in result.warnings) for k in ("骨內膜", "全髖"))
+        studies = {s["pmid"]: s for claim in page["claims"] for s in claim["studies"]}
+        assert set(studies) == expected
+        signals = [s for claim in page["claims"] for s in claim["signals"]]
+        assert any("41128757" in s["contexts"] for s in signals)
+        assert any("28690911" in s["contexts"] for s in signals)
+        assert any(s["kind"] == "context_difference" for s in signals)
+        trial = studies["41128757"]
+        m = trial["measurements"]
+        assert (
+            m["randomized_n"] == 34
+            and m["biopsy_attempts"] == 27
+            and m["evaluable_biopsies"] == 26
+        )
+        assert (
+            m["endocortical_lower"] < 0 < m["endocortical_upper"]
+            and m["endocortical_p_below"] == 0.001
+        )
+        assert m["between_group_p"] == 0.106
+        cohort = studies["42823542"]
+        assert (
+            cohort["design"] == "observational"
+            and cohort["measurements"]["hip_later_pct"] == -5.1
+        )
+        assert cohort["measurements"]["hip_early_lower"] < 0
+        for s, key in [(trial, "xml_sha256"), (cohort, "abstract_sha256")]:
+            condition = s["study_condition"]
+            assert condition["source_sha256"] == batch["papers"][s["pmid"]][key]
+            assert condition["clinical_transfer"] is False
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            runpy.run_path(str(SCRIPT))["xml_hash"](
+                Path(base) / "PMC13202730.xml", "41128757", trial["locator"]
+            )
+            == batch["papers"]["41128757"]["xml_sha256"]
+        )

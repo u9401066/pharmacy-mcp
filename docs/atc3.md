@@ -5386,3 +5386,11 @@ d=docs/architecture/atc3
 .venv/bin/python scripts/atc3_challenges.py "$c" "$d/sweep-114-u23b.json" "$d/u23b-status.json" "$d/u24-receipts.json" "$d/u24-preflight.json" --probes histamine acetylcholine capsaicin glutamate pilocarpine methacholine nicotine
 .venv/bin/python scripts/atc3_challenges.py "$c" "$d/sweep-114-t55b.json" "$d/t55b-status.json" "$d/t59-receipts.json" "$d/t59-preflight.json" --gaps "$d/triage-114-u24b.json"
 ```
+
+## u26b
+
+用 `query_pharmacy` 傳入 `{"intent":"interaction","query":"denosumab","context":{"partner":"teriparatide"}}`，亦可反向查詢。[本批兩篇](../src/pharmacy_mcp/data/ddi_batches/20270102-u26b.json)取自 [t59 的原收件](architecture/atc3/t59-receipts.json)，[六篇研究](architecture/atc3/progress-114-u26b.json)共用一個未解藥對，M05B-1 仍只有 midazolam 計入。未新增檢索頁或計分夥伴。
+
+- [PMID 41128757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13202730/) 為 NCT04026256 三臂隨機試驗。正文 Results 的基線段記載隨機分派 34 人、完成並接受切片 27 人、26 份可評估，其中一份鬆質骨不足。Histomorphometry 前兩段分開記錄三個月鬆質骨與骨內膜 BFR/BS。前者的 teriparatide 單方減合用為 +0.077 mm³/mm²/年（95% CI 0.047 至 0.107），後者合用組組內變化 +0.038（−0.022 至 0.053），同段列 P<0.001，待查區間、檢定方法與圖四。另一個 P=0.106 屬合用相對 denosumab 的組間差，不可代填。
+- [PMID 42823542](https://pubmed.ncbi.nlm.nih.gov/42823542/) 為回溯世代，六個月內加藥 54 人，超過六個月後加藥 25 人。十二個月全髖骨密度分別變化 +6.0%、−5.1%，前組區間跨零。PubMed Search MCP 取全文只回存取提示，摘要的 P=0.009 比較對象待核。
+- [早期 CTX 差異](#s14b-聯合療效與交互作用)與 [28690911](https://pmc.ncbi.nlm.nih.gov/articles/PMC5494185/) 分派時點問題仍保留。兩項新結果不能推論骨折率或臨床可替代性。

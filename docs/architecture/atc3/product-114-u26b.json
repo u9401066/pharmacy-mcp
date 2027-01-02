@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "bef375b5fc2457c180a6fff50eaa5c496e48d8084f12a136d483ea8c2769da97",
+  "snapshot": "d143210a2d4917fb51191d9db46068ae6af15f3189c5eacb3e41fcb85321343c",
+  "records": {
+    "H05A-1": {
+      "name": "TERIPARATIDE",
+      "code": "KC00787216",
+      "ingredient": "TERIPARATIDE 250 MCG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000787號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000787號",
+          "sha256": "a18160e703c85ed0ee06ba12862517086c925452b918c4c2b20fe41fb166daed",
+          "observed": "2026-12-31T18:29:05.675761+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000787%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin"
+            ],
+            "11": [
+              "digoxin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "95c9fd7e5a0601334a9349430911718180ac77e47f8e84c32148b539618602c2",
+            "3": "ed0b15482f1a7aa35d296cf6642dbc452322bf6e0dc8322d0ec7858b279459d8",
+            "7": "3786248019ff2821e8f4d6410be2707aadfdd9b995eedfa8f5e99111e0346e05",
+            "11": "b15cc1c486421d2036b5b89ec66a329bdb7b15e85da529570f1c9af6144ccad7"
+          },
+          "hits": [
+            "digoxin"
+          ]
+        }
+      ]
+    }
+  }
+}

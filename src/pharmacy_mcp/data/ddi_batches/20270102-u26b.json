@@ -1,0 +1,177 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u26b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t58-relaxant": {
+      "query": "(\"cisatracurium besylate\"[tiab] OR \"cisatracurium besilate\"[tiab] OR Nimbex[tiab] OR denosumab[tiab]) AND (response to[tiab] OR responses to[tiab] OR antagonized[tiab] OR antagonised[tiab] OR attenuated[tiab] OR blunted[tiab] OR abolished[tiab] OR potentiated[tiab]) AND (induced[tiab] OR stimulation[tiab] OR challenge[tiab] OR infusion[tiab] OR pretreatment[tiab] OR provocation[tiab] OR injection[tiab]) AND humans[mh] NOT (animals[mh:noexp] OR review[pt] OR case reports[pt] OR in vitro[tiab])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "35939236",
+        "32792199",
+        "28540505",
+        "30292818",
+        "31651524",
+        "36595228",
+        "42823542",
+        "32564400",
+        "32396134",
+        "34448695",
+        "23028650",
+        "36958543",
+        "37466144",
+        "30187273",
+        "28580511",
+        "37373436",
+        "32772338",
+        "27925287",
+        "38630882",
+        "33788944",
+        "32533193",
+        "41128757",
+        "37294988",
+        "9603588"
+      ],
+      "total": 24,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "41128757": {
+      "pmid": "41128757",
+      "title": "Comparative bone histomorphometry effects of combined denosumab and teriparatide vs monotherapy in postmenopausal women with osteoporosis: a randomized controlled trial.",
+      "year": "2026",
+      "doi": "10.1093/jbmr/zjaf152",
+      "abstract_sha256": "6746f4e9941c39265e6e180c3e1697fa45fe7ddcde0a19c5ea9eeda962fe4cef",
+      "pmcid": "PMC13202730",
+      "xml_sha256": "8d05c625ab5ca90d08e90b7d8892deb3d95cb8cdaa3c8d416223e6b7ab98eea0"
+    },
+    "42823542": {
+      "pmid": "42823542",
+      "title": "Differential efficacy of initial versus sequential combination of denosumab and teriparatide in osteoporosis at high fracture risk.",
+      "year": "2026",
+      "doi": "10.1007/s00198-026-07979-7",
+      "abstract_sha256": "d9280546cd9f8811af387e5d9dec0cae31487db2f74bc67b21d331dc3858fef6"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "骨內膜組內數值與檢定、歷次 CTX 時點及 28690911 分派疑義仍未解。",
+        "next_step": "回查 41128757 圖四、估計方法和勘誤，42823542 全髖檢定對象，並核 28690911 排除時點及各試驗 CTX 採樣條件。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "41128757": "正文 Histomorphometry 第二段，組內 +0.038，95% CI −0.022 至 0.053，P<0.001。相對 denosumab 的組間差另為 0.029，P=0.106。"
+        },
+        "variables": [
+          "骨內膜 BFR/BS",
+          "組內區間與 P 值",
+          "骨區域",
+          "採檢分母"
+        ],
+        "uncertainty": "骨內膜的合用組組內變化區間跨零，正文卻列 P<0.001，檢定與區間算法待釐清。"
+      },
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "searches": [
+        "t58-relaxant"
+      ],
+      "findings": [
+        {
+          "pmid": "41128757",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "cancellous BFR/BS change and disputed endocortical confidence interval at three months",
+          "direction": "mixed",
+          "observation": "鬆質骨 BFR/BS 平均變化（mm³/mm²/年）依序 −0.011、+0.113、+0.036。Teriparatide 單方減合用為 +0.077（95% CI 0.047 至 0.107，P<0.0001）。另在骨內膜，合用組組內 +0.038 的區間跨零但 P<0.001。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 34.0,
+            "denosumab_n": 9.0,
+            "teriparatide_n": 13.0,
+            "combined_n": 12.0,
+            "biopsy_attempts": 27.0,
+            "evaluable_biopsies": 26.0,
+            "insufficient_cancellous_n": 1.0,
+            "months": 3.0,
+            "cancellous_d": -0.011,
+            "cancellous_t": 0.113,
+            "cancellous_combined": 0.036,
+            "cancellous_t_minus_combined": 0.077,
+            "contrast_lower": 0.047,
+            "contrast_upper": 0.107,
+            "endocortical_combined": 0.038,
+            "endocortical_lower": -0.022,
+            "endocortical_upper": 0.053,
+            "endocortical_p_below": 0.001,
+            "endocortical_combined_minus_d": 0.029,
+            "between_group_p": 0.106
+          },
+          "locator": "Results / Histomorphometry / p[1-2]"
+        },
+        {
+          "pmid": "42823542",
+          "design": "observational",
+          "relation": "different_regimen",
+          "endpoint": "lumbar and total hip bone mineral density at twelve months by timing of teriparatide addition",
+          "direction": "mixed",
+          "observation": "早期與後期合用的腰椎骨密度分別增加 13.4% 和 8.3%（P=0.030），全髖為 +6.0%（95% CI −0.5 至 12.2%）與 −5.1%（−7.1 至 −3.9%），摘要列 P=0.009。後期組 P1NP 與 CTX 高於早期組。",
+          "pathways": [],
+          "measurements": {
+            "early_n": 54.0,
+            "later_n": 25.0,
+            "cutoff_months": 6.0,
+            "months": 12.0,
+            "lumbar_early_pct": 13.4,
+            "lumbar_later_pct": 8.3,
+            "lumbar_p": 0.03,
+            "hip_early_pct": 6.0,
+            "hip_early_lower": -0.5,
+            "hip_early_upper": 12.2,
+            "hip_later_pct": -5.1,
+            "hip_later_lower": -7.1,
+            "hip_later_upper": -3.9,
+            "hip_reported_p": 0.009
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "pmid": "41128757",
+      "endpoint": "cancellous BFR/BS change and disputed endocortical confidence interval at three months",
+      "locator": "Results / Histomorphometry / p[1-2]",
+      "source_sha256": "8d05c625ab5ca90d08e90b7d8892deb3d95cb8cdaa3c8d416223e6b7ab98eea0",
+      "index_drug": "teriparatide",
+      "measured_entity": "physiologic_response",
+      "population": "NCT04026256，停經後骨質疏鬆女性，三個月隨機開放試驗。denosumab 9 人、teriparatide 13 人、合用 12 人。34 人分派，27 人完成且接受切片，26 份可供評估，其中一份鬆質骨不足。",
+      "limits": "Results 的 Baseline demographics and characteristics 段列分母，不能把 26 當成每項分析人數。骨內膜組內變化和組間差分開，前者待核原表。骨形成速率並非 CTX、骨密度或骨折率，無法解除既有差異。"
+    },
+    {
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "pmid": "42823542",
+      "endpoint": "lumbar and total hip bone mineral density at twelve months by timing of teriparatide addition",
+      "locator": "abstract",
+      "source_sha256": "d9280546cd9f8811af387e5d9dec0cae31487db2f74bc67b21d331dc3858fef6",
+      "index_drug": "teriparatide",
+      "measured_entity": "physiologic_response",
+      "population": "停經後高骨折風險女性的一年回溯世代。自 denosumab 開始六個月內加 teriparatide 54 人，單用超過六個月後加藥 25 人。",
+      "limits": "均為合用，早期組不一定同日開始。全髖早期組區間跨零，P=0.009 的比較對象待核全文。回溯分組可能有適應症混雜。不能推論個人骨折風險或解決急性 CTX 爭議。"
+    }
+  ]
+}
