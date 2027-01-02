@@ -4811,3 +4811,16 @@ PYTHONPATH=src python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t91b.j
 [收件](architecture/atc3/t95-intake.json)保留四次查詢警示與改寫，八頁 94 個 PMID 有 46 個重複。[預查](architecture/atc3/t95-preflight.json)只重讀 53 頁歷史。2971498 曾在兩頁的普通閱讀區。合併 t93 和 t95 的[差異](architecture/atc3/reading-changes-t95b.json)增加 11 條閱讀線索，累計 3,821 頁、40,471 個 PMID、228 個版本衝突。[出版狀態](architecture/atc3/t95b-status.json)另含五頁，15481 題名警示保留。
 
 [凍結分母](architecture/atc3/progress-114-t95b.json)至少一位從 338 到 339，至少三位仍 318/459，高風險補充 10/10。[未達標](architecture/atc3/triage-114-t95b.json)中 11 席缺一位、10 席缺兩位、120 席仍零位。[仿單覆核](architecture/atc3/product-114-t95b-review.json)維持 290 個比較、27 個來源差異。 [圖譜待辦](architecture/audits/ddi-20270102-actions-t95b.json)仍有 88 個訊號及 9 個指定終點。
+
+## t96
+
+用[八頁既有搜尋](architecture/atc3/t96-archive.json)和本機原收件重播[比較組提示](architecture/atc3/t96-preflight.json)。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t95b.json" "$d/t95b-status.json" "$d/t96-archive.json" --arm-hints
+```
+
+預查讀取 61 頁含重疊歷史，無新網路請求。94 篇的 records 與 t95 相同。16 篇先核物種，15 篇已有對照與終點提示。在其餘 63 篇中，先看有單用與合用語句的六篇，另四篇有分組和合用詞。這是閱讀順序，尚未估計召回率，餘下 53 篇仍保留。
+
+`field` 指原收件的 title 或 abstract，`cue` 和 `joint` 為 Unicode 字元位置，從零起算且不含右界。2971498 有兩個單方對照，6665837 只有一個單方，9523740 使用另一篇研究的歷史對照，32812129 含雷射介入。標記不保證為雙藥比較、等劑量或同一試驗。遇到隔離、摘要不符、動物索引或綜述不產生提示，原本收件雜湊與衝突檢查照常執行。

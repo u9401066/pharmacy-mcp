@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Locate possible single and combined arms](docs/atc3.md#t96) using `--arm-hints`. Replay eight archived pages and start with ten of 63 other abstracts. The offsets support reading only.
+
 [Compare teicoplanin studies](docs/atc3.md#t95b) with `netilmicin` and `posaconazole`. Only the first has both monotherapy arms. A short study in healthy volunteers cannot establish safety.
 
 [Trace two reviews to seven source papers](docs/atc3.md#t94) with two archived search pages. Compare the nasal symptom score across populations and study arms before interpreting individual symptoms.

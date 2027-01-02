@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add optional single and combined arm cues to preflight](docs/atc3.md#t96). Preserve quarantine, reading categories and all 94 article records on replay.
+
 - [Separate controlled tolerability, observational and add-on results for six pairs](docs/atc3.md#t95b). Evidence 2027.1.2.2 adds the first direct partner for J01X-1. Three-partner coverage remains 318/459.
 
 - [Select archived search pages for cited trials](docs/atc3.md#t94) and read single-article PMC wrappers. Reject ambiguous article sets. Keep six references without explicit PMIDs and distinguish pediatric and adult outcomes.

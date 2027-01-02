@@ -490,3 +490,51 @@ def test_t93_two_one_short_seats_separate_periods_from_combinations():
         assert sorted(terms) == challenge["body_paragraphs"]
         for i, anchors in terms.items():
             replay["locate"](rows[str(i)], anchors)
+
+
+def test_arm_hints_only_prioritize_verified_other_reading():
+    text = "Volunteers received agents alone or in combination."
+    article = {"title": "Study", "abstract": text}
+    digest = M["hashlib"].sha256(text.encode()).hexdigest()
+    row = {"holds": [], "action": "read_other", "abstract_sha256": digest}
+    hints = M["arm_hints"]
+    assert hints({"1": article}, {"1": row}) == {
+        "1": {
+            "field": "abstract",
+            "cue": [27, 32],
+            "joint": [36, 50],
+            "reason": "single_and_joint",
+            "credit": False,
+        }
+    }
+    for change in (
+        {"holds": ["version_conflict"]},
+        {"action": "check_species"},
+        {"abstract_sha256": None},
+        {"action": "quarantine"},
+    ):
+        assert not hints({"1": article}, {"1": {**row, **change}})
+    for change in (
+        {"abstract": text + "!"},
+        {"abstract": ""},
+        {"mesh_terms": ["Animals", "Humans"]},
+        {"publication_types": ["Review"]},
+        {"publication_types": ["Case Reports"]},
+    ):
+        assert not hints({"1": {**article, **change}}, {"1": row})
+
+
+def test_t96_locates_tolerability_study_without_upgrading_weak_controls():
+    path = D / "t96-preflight.json"
+    report = read(path)
+    original = read(D / "t95-preflight.json")
+    assert report["counts"]["new_searches"] == 0
+    assert report["counts"]["reused_searches"] == 8
+    assert report["records"] == original["records"]
+    assert len(report["arm_hints"]) == 10
+    assert report["arm_hints"]["2971498"]["field"] == "title"
+    assert report["arm_hints"]["10759665"]["reason"] == "multiple_arms"
+    for pid, hint in report["arm_hints"].items():
+        assert not hint["credit"] and report["records"][pid]["action"] == "read_other"
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["replay"](Path(base), path) == report

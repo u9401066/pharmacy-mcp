@@ -23,6 +23,62 @@ def title_key(title):
     )
 
 
+# The wording only suggests where to read. It does not establish how many
+# components were tested separately, whether the doses matched or even that
+# the comparator in the abstract belongs to this trial.
+SINGLE = re.compile(
+    r"\b(?:alone|individually|separately|monotherap(?:y|ies)|single agents?)\b", re.I
+)
+JOINT = re.compile(
+    r"\b(?:in combination|combination(?:s)?|combined|together|co[- ]?administ\w*|concomitant\w*|plus)\b",
+    re.I,
+)
+HUMAN = re.compile(
+    r"\b(?:patients?|volunteers?|participants?|subjects?|healthy (?:men|women|adults?))\b",
+    re.I,
+)
+MULTI = re.compile(r"\b(?:(?:[34]|three|four)[ -](?:arms?|groups?)|factorial)\b", re.I)
+
+
+def arm_hints(papers, rows):
+    """Return offsets into the original receipt, never extracted trial arms."""
+    found = {}
+    for pid, row in rows.items():
+        if row["action"] != "read_other" or row["holds"]:
+            continue
+        item = papers[pid]
+        abstract = item.get("abstract")
+        if (
+            not abstract
+            or hashlib.sha256(abstract.encode()).hexdigest() != row["abstract_sha256"]
+        ):
+            continue
+        if any(T["EXCLUDE"].search(t) for t in item.get("publication_types") or []):
+            continue
+        mesh = {term.casefold() for term in item.get("mesh_terms") or []}
+        if "animals" in mesh or ("humans" not in mesh and not HUMAN.search(abstract)):
+            continue
+        for field in ("title", "abstract"):
+            text = item.get(field) or ""
+            joint = JOINT.search(text)
+            if not joint:
+                continue
+            single = SINGLE.search(text)
+            cue = single or MULTI.search(text)
+            if not cue:
+                continue
+            found[pid] = {
+                "reason": "single_and_joint" if single else "multiple_arms",
+                "field": field,
+                "cue": list(cue.span()),
+                "joint": list(joint.span()),
+                "credit": False,
+            }
+            if single:
+                break
+    return found
+
+
 def case_trial_hint(item):
     """Find mixed indexing and trial mentions, including negated statements."""
     types = item.get("publication_types") or []
@@ -263,7 +319,16 @@ def interpret_title(cache, status, fresh, rows, papers):
     }
 
 
-def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=False):
+def collect(
+    cache,
+    prior,
+    status,
+    fresh,
+    *,
+    case_trials=False,
+    compare_cases=False,
+    highlight_arms=False,
+):
     report, _ = collect_with_articles(
         cache,
         prior,
@@ -271,12 +336,20 @@ def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=Fal
         fresh,
         case_trials=case_trials,
         compare_cases=compare_cases,
+        highlight_arms=highlight_arms,
     )
     return report
 
 
 def collect_with_articles(
-    cache, prior, status, fresh, *, case_trials=False, compare_cases=False
+    cache,
+    prior,
+    status,
+    fresh,
+    *,
+    case_trials=False,
+    compare_cases=False,
+    highlight_arms=False,
 ):
     """Keep the selected articles local for downstream screening in the same pass."""
     queue, alerts = read(prior), read(status)
@@ -389,6 +462,7 @@ def collect_with_articles(
             if compare_cases
             else {}
         ),
+        **({"arm_hints": arm_hints(papers, rows)} if highlight_arms else {}),
         **({"case_trial_hints": hints} if case_trials else {}),
         "credit": False,
         "clinical_transfer": False,
@@ -432,6 +506,7 @@ def replay(cache, path):
             fresh,
             case_trials="case_trial_hints" in report,
             compare_cases="case_comparisons" in report,
+            highlight_arms="arm_hints" in report,
         )
         != report
     ):
@@ -494,6 +569,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Link separate case and trial PMIDs by shared human indexing for review",
     )
+    parser.add_argument(
+        "--arm-hints",
+        action="store_true",
+        help="Locate possible separate and joint study arms among other reading leads",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
@@ -504,6 +584,7 @@ if __name__ == "__main__":
                 args.fresh,
                 case_trials=args.case_trials,
                 compare_cases=args.compare_cases,
+                highlight_arms=args.arm_hints,
             ),
             indent=2,
             ensure_ascii=False,

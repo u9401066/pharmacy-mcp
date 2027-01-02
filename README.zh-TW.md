@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[用 `--arm-hints` 定位單用和合用對照](docs/atc3.md#t96)。重播八頁舊收件，63 篇一般閱讀項目可先看十篇。標記不會改變證據等級。
+
 [查 teicoplanin 的兩種研究](docs/atc3.md#t95b)。與 `netilmicin` 合用有兩個單用組可比，與 `posaconazole` 合用僅有觀察關聯。健康受試者的短期耐受性不能證明安全。
 
 [從兩篇統合分析追到七篇研究](docs/atc3.md#t94)。兩頁舊收件即可重播。日間鼻症狀總分與單一鼻塞分項須按人群、劑型和分析集分開閱讀。
