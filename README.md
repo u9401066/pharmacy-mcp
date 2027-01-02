@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Find trials with posted results even without a linked paper](docs/atc3.md#u79). Across 13 intervention searches, 305 of 478 registry records lacked a RESULT or DERIVED PMID. Check the actual treatment arms before citing an outcome.
+
 [Check oxytocin trial tables against the abstract](docs/atc3.md#u78). Group C had five reports of nausea. The rescue medication count remains unknown.
 
 [Export only unfinished papers by original page](docs/atc3.md#u77) with `--emit-pending-pages`. Each entry keeps its query, PMID and PMCID. Aggregate QTc results cannot be attributed to an antibiotic subgroup without its outcomes.

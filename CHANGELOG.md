@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Track posted results independently of publication links](docs/atc3.md#u79). Replay all 13 near-threshold searches, track NCT changes and retrieve 91 missing PMIDs in one batch.
+
 - [Trace 25 more full texts](docs/atc3.md#u78) and preserve the oxytocin blood loss discrepancy and the nausea counts. Do not derive rescue use from uterine tone.
 
 - [Export pending PMID and PMCID pairs by original page](docs/atc3.md#u77). Check a second batch of 58 reports, including 25 full texts, and retain the 713 outstanding records.

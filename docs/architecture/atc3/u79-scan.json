@@ -1,0 +1,5842 @@
+{
+  "mode": "posted",
+  "scope": "intervention_search_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "selection_sha256": "4734a02cefe9bfc76e02cb9de4672eb365d57f4e6a6198e0f59d7d598b1bbe2a",
+  "through": "20270102-u75b",
+  "pages": {
+    "benzonatate": {
+      "name": "BENZONATATE",
+      "seats": [
+        "R05D-3"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22benzonatate%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i0-trials.json",
+      "observed": "2027-01-02T08:57:45.801400+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "posted": {},
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "botulinum toxin type a": {
+      "name": "BOTULINUM TOXIN TYPE A",
+      "seats": [
+        "M03A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22botulinum+toxin+type+a%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i1-trials.json",
+      "observed": "2027-01-02T08:57:46.898243+00:00",
+      "sha256": "8084be3f2ec5be7821daff60654392cf5adb107f0f0fa8d6adba25c8cc4e4843",
+      "posted": {
+        "NCT00076687": {
+          "updated": "2011-10-03",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "d1dd6e104325a6f9ef3cc8753b5ff0321d743f70750ab38bb46827f11c3c5d06"
+        },
+        "NCT00156910": {
+          "updated": "2013-11-18",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "3cfb50b433603fd5d986092bd701543c1e91b8ff88ecd994d1f231b5b26a6bd8"
+        },
+        "NCT00165776": {
+          "updated": "2014-03-10",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "60a898462ec8be2a0253164ed69ee01ce16c507fb32ec9b503149f4033d2e8a7"
+        },
+        "NCT00168428": {
+          "updated": "2013-11-18",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "c723888650772cef827f0ef198f2919e25c3b06798da5f2e4074aeca4c14712e"
+        },
+        "NCT00168454": {
+          "updated": "2013-11-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "b4b2a620f967887b9658b004c2463c45067cda236432e57a832740c944949c8a"
+        },
+        "NCT00178191": {
+          "updated": "2011-10-03",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "b566b85ca5391406e05aedf1598f4de90d1d5caad7cf78ee79733cf280fb9532"
+        },
+        "NCT00178646": {
+          "updated": "2021-01-22",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "2475fd150f8a8cb70158dba3c77d339c60f61c3477179535dcf20f5ed200268d"
+        },
+        "NCT00194610": {
+          "updated": "2012-10-12",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "7299684cdb293bea91f887b7cb28b878469eb14784d163007409e216dcf5ecf7"
+        },
+        "NCT00208091": {
+          "updated": "2014-05-09",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "f4d0f082d5872ad4b0cf644bd96165f701aabd2e42e509ed56a13475b0b60551"
+        },
+        "NCT00257660": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "4a4a7f7f5bd59a4e35fd551e29c8e4b1f2d94e543c4e20998a8db535873fd9be"
+        },
+        "NCT00280384": {
+          "updated": "2013-04-25",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "f5ffca3b9a96d27f044a30902c39b735f622f9e0746f03b6adb13d737a95c50c"
+        },
+        "NCT00284518": {
+          "updated": "2012-12-17",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "7dce11447619f111ec6dda40f5a5208d25c492eeb69e56b1ed6671a25cdc30cb"
+        },
+        "NCT00288509": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "140dcbc40ff6e50bbd526631e54423ce82fe1a90a9782dd45cf4cacc22d7065b"
+        },
+        "NCT00311376": {
+          "updated": "2015-12-04",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "196f5732a5041fd8050d7d4474bbeb44b3ac70e3a6e9afb2786569a1fa393006"
+        },
+        "NCT00320281": {
+          "updated": "2020-10-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "68f60151c80f6e03a3b1f4826a271836a64a732567e5599d651ec7d42833dde3"
+        },
+        "NCT00345332": {
+          "updated": "2017-07-11",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "f6001b1f2fb99c414559e285fe1494ae0d686053d897492811b7192fd1f6e833"
+        },
+        "NCT00372970": {
+          "updated": "2015-06-09",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "63665aab0bb03f126bc898fbdf32cc464f9c70db8d32c7721f85869f5b05af12"
+        },
+        "NCT00403273": {
+          "updated": "2018-05-21",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "64b910d542a668f6a912833816a263778d7207226f68e5b1cecc07a6e383ed40"
+        },
+        "NCT00406367": {
+          "updated": "2013-03-15",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "4112453376113bec9bd7e3ce4811142fd4a15e671735e38fd125cfcfe533f0e8"
+        },
+        "NCT00407030": {
+          "updated": "2013-07-19",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "8122408dd801427c63f49d3968d155b3925256531190275fa7844baed16e25ae"
+        },
+        "NCT00432341": {
+          "updated": "2011-12-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "189d6040037cb8d2d5fa6e470df309000a7730f69d365647f96acde0b094340e"
+        },
+        "NCT00432666": {
+          "updated": "2010-12-15",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "f11ef84c4a1532255a22a79996462bff99d0e2952bd58f7dfd5e076ef79e2ce6"
+        },
+        "NCT00439140": {
+          "updated": "2014-01-24",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "cf99ad5300d1bc47cd8e6d8fff68522245550ea8b1ac017023b9000e4fad770e"
+        },
+        "NCT00447772": {
+          "updated": "2023-03-30",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "0feedacd17fd2453912ddab9b61ded1e977f69263ae73b6186f829f933377435"
+        },
+        "NCT00447876": {
+          "updated": "2019-11-22",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "dd973792b75d5254d85663625c2a1f95382ca24e26681aa071a524d2ca5e7576"
+        },
+        "NCT00451191": {
+          "updated": "2020-04-21",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "0da43ef97b9bb0d688085b463cc43c5c6d98f807498dfce6cc1b00e78354ea56"
+        },
+        "NCT00460564": {
+          "updated": "2017-05-30",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "9a4567a254e5bfb099bf352d6f36d87e611b9ef23d000eb81f2fb1eb33f4068a"
+        },
+        "NCT00460655": {
+          "updated": "2010-09-08",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "7d6c1b8f842ba0d025709e63b3231eb375db38222eae23b1b46dd223b32150c9"
+        },
+        "NCT00461292": {
+          "updated": "2015-10-02",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "baa950f7110612d4209c5727a60cfd40ed70928826c23c959c3764bbbea1d508"
+        },
+        "NCT00462449": {
+          "updated": "2014-06-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "c61fc3555cfd1cb59bee6001bce6d9cfdf313833539c259c47077ebbfaf14a8d"
+        },
+        "NCT00465738": {
+          "updated": "2010-12-31",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "4df2c7e0135ebdc1d4a14fbc45ba613e4f56f4547f98c095b70292419af121a4"
+        },
+        "NCT00479154": {
+          "updated": "2012-04-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "b220d35ded1a9002fe24c0734da7f2e62805e6ef26ff587319f3633e00dfbcd3"
+        },
+        "NCT00496964": {
+          "updated": "2017-10-23",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "2fa3fa660d034d66e926c6d9f9534f3962e3cee282b5c80da73dc9c2d18f5439"
+        },
+        "NCT00512135": {
+          "updated": "2021-04-02",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "39c8ce72d2b1068423d669a68d92415cca4bd7241889a57408380b1a631ce806"
+        },
+        "NCT00515437": {
+          "updated": "2026-04-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e3659b11ac91d589caca37dd45c6793841324e7c3023ebc21746c8777a5991a3"
+        },
+        "NCT00528541": {
+          "updated": "2011-12-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "af71d6af85503bb7278bdb8e669637fb2d7e710c1cba8a9219389fc76d5aba6b"
+        },
+        "NCT00529386": {
+          "updated": "2019-03-25",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "88fc64526417378373bc3079d83cf00ffc2ef8c63c77e90acd8ffb1d3208ca59"
+        },
+        "NCT00535938": {
+          "updated": "2014-09-10",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "f2c006b2a61bf84e84de504ffc641fb80b86717ed4fc3d95b2ea912b1965aa6c"
+        },
+        "NCT00549783": {
+          "updated": "2012-08-22",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "133601f85d61c2c7d992cd828d599b3582004d86e7f1324f52b9a11af95db384"
+        },
+        "NCT00564681": {
+          "updated": "2016-01-05",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "42913502fd2a9bfaa458474b819d91227a3f529246ac21be1574f933e7fc4081"
+        },
+        "NCT00575016": {
+          "updated": "2015-10-02",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "193da0dbd74755a8e16970576b1ea3bc608f62a6f704bd91721e0c675ebe0340"
+        },
+        "NCT00583219": {
+          "updated": "2014-04-21",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "1d5afcbc32ff6bab61285f77f255f4249b7bfed623791c3c4f006c817bb61c95"
+        },
+        "NCT00660192": {
+          "updated": "2016-03-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "85cc14a0de3e9d6e8a41ff48ec639f07bfcc8fa5782362fa16c20228edcb5da8"
+        },
+        "NCT00661089": {
+          "updated": "2020-11-13",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "d362290ef0e6da3883776cf371d3bef6adcf4264f47dc934736e77de9af14704"
+        },
+        "NCT00667095": {
+          "updated": "2014-07-11",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "3b1ece185dd5f18be34a74cdb5a93783c2e4792492f20f6faa016d6582178727"
+        },
+        "NCT00702754": {
+          "updated": "2026-05-11",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "b38416fbd039f9f03a5eafacdc2c0585d99192223a18062cb07a3a6257bc064a"
+        },
+        "NCT00711087": {
+          "updated": "2021-01-06",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "3d789612ded130f363d23b273925d200a1ac55a7f8d0de52b13640136b9ef0f9"
+        },
+        "NCT00725322": {
+          "updated": "2017-10-25",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "ba8eaf173bbb2085245c0dd3e884aba5b7cf9786b55fad60e25d603d6d62417b"
+        },
+        "NCT00732680": {
+          "updated": "2016-04-18",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "16c808c4710599856ca65eb6d1c65c49a9523b3d551146fa9ed9db45c4d90d4c"
+        },
+        "NCT00761592": {
+          "updated": "2013-11-19",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "3c953e90b9ae398bf62868020f8b15f71f1c4a667b4ddb7a25a20298448a035e"
+        },
+        "NCT00765375": {
+          "updated": "2018-06-29",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "75db973edc4cd71b26109d49c881446c4e344c8d6636c4fe303e5a73dff3f724"
+        },
+        "NCT00770029": {
+          "updated": "2013-02-27",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "828417eab32c38fcad62657115781eb26f53f68a50f5bb5908754e022355b538"
+        },
+        "NCT00770211": {
+          "updated": "2011-10-07",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "3fd1926500e03e5f3fa40ac2e373d6d93f86c624eccb6aa8e277e1ce7f3a7097"
+        },
+        "NCT00773253": {
+          "updated": "2020-03-23",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "8854bd278e2a3adbfb66f31e01817758b5ca99e4bc1c3ad6ae106ced0e09853b"
+        },
+        "NCT00777803": {
+          "updated": "2012-03-08",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "17e1bf10cfd532d3edf8512828a1b38a757879b624a5821d81157bb1cbcc490c"
+        },
+        "NCT00812838": {
+          "updated": "2024-04-08",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "30428066990c260854aa561f0206245fa2f4bfa88acec3b47fed5a436d78924a"
+        },
+        "NCT00822523": {
+          "updated": "2018-09-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "9e3e40b42a5b50d6b11dd94b061fe1be98ff3348ba97e111dfd259fdf20485bc"
+        },
+        "NCT00822926": {
+          "updated": "2017-08-15",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "00f1a5eadfe72fa8ada5319aeaa63d109a35f33374ae966f9dcbff083960a398"
+        },
+        "NCT00836017": {
+          "updated": "2014-07-17",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "5d22c9cd63c1743dfde71529610127db79285e0d6c19a227e379ef228cc15796"
+        },
+        "NCT00845897": {
+          "updated": "2012-02-03",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "9f647ca38265750525d493127bacafe8c6634994f009f7b595dd58490d7b8a79"
+        },
+        "NCT00850421": {
+          "updated": "2018-09-26",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "1320f11086f017abd24f50b79910125a1f377ad91ca3a028b742006d652b781b"
+        },
+        "NCT00856414": {
+          "updated": "2019-01-29",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "5a2309454a17159d243c29bc625c7076f0fc8bb62e12f0a5dc30423377c01ad7"
+        },
+        "NCT00856999": {
+          "updated": "2019-07-23",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "23d7fd6dfec4771a47b2a3392d9753961d3977c16cd16276d95a3c6c84bf8102"
+        },
+        "NCT00876447": {
+          "updated": "2019-05-01",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "70d2d28903eadb2d2f0d2345c06310fac78a47dc5860ff77f68e569b60ea92a1"
+        },
+        "NCT00894517": {
+          "updated": "2013-09-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "16a39edcb6a8abd04db0d311c8ca34f3bfc47ce19bafc0eb2c6fbc6b1360f09c"
+        },
+        "NCT00900666": {
+          "updated": "2013-06-24",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "76aced817f58df6bd6eaa912da5f17ee8e637adf5d614adca9bff695cbddd597"
+        },
+        "NCT00908050": {
+          "updated": "2023-06-18",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "cc8e13f0a8b049d3c15b0ae9da35ba9db1d2963eddac4e8d686807826c6de799"
+        },
+        "NCT00910520": {
+          "updated": "2013-03-05",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "5f8847158b2aff3fdb6d0649a3bfee9635c752f0772abb9d28652c6b98963d4e"
+        },
+        "NCT00910845": {
+          "updated": "2013-03-05",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "9a0504b8bb9a1e341ce244fb127c5ff69a0a9a9518e1e7d9766d253bda975128"
+        },
+        "NCT00915525": {
+          "updated": "2019-04-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "8e484123ba00535804d263b1cce08bd2fce4b4aed8a2e11a15573f8e78ff4cba"
+        },
+        "NCT00927849": {
+          "updated": "2009-06-25",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "ed1f487aa445195248080a686e1441108b726067271016dc2e1aed75f304a314"
+        },
+        "NCT00945295": {
+          "updated": "2013-11-01",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "34bce5c8934e82f95cecc1acb96b9c7f98df2f00df3229f4f6ab29d0c570b8a9"
+        },
+        "NCT00950664": {
+          "updated": "2017-07-05",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "578b688b16aff2b933f9066f2b13a9094e628fc724c556c1c0d7ea6dd5375071"
+        },
+        "NCT00959907": {
+          "updated": "2009-12-15",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "8270449b0119d75137b16225eb51122244ad8154408583ea34746ad048a7acd8"
+        },
+        "NCT00971620": {
+          "updated": "2017-04-07",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "548509c3c0088a872020726e87014014c53a20b2b1dd63bc73aea7fbf801812b"
+        },
+        "NCT00986570": {
+          "updated": "2015-12-11",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "8654344f88c37022dbcafa3b6625363cccdd878df7795f16e4b94d7ee606e98d"
+        },
+        "NCT00989768": {
+          "updated": "2010-06-02",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "2c76e8917c929c899b4854d23d707b5470ac3f5351a2201d68f75792bb14c3fc"
+        },
+        "NCT01004042": {
+          "updated": "2021-01-26",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "8aba754a42298b07fe7d98441a81b4d7338bc7670a85369cc14b98ca20d06a17"
+        },
+        "NCT01014871": {
+          "updated": "2021-02-18",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "b5e2f69310f5f62e15d8c792b1e82e765143b5753d3cd354f4c18ccc95305967"
+        },
+        "NCT01032954": {
+          "updated": "2020-10-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "bfd2c456c030524f4f5314b594e2feda52947baba3a680faa208468ab954cbf6"
+        },
+        "NCT01045694": {
+          "updated": "2017-10-06",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "8c3ece4208a34f9ffc20f1185864da8223cf023cdfb9d60b55d02d40905fad70"
+        },
+        "NCT01071096": {
+          "updated": "2013-02-12",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "ae68d10dddcf940e451effe134e6582a3e973a101b08b44bc4e0aa10ed15b5a5"
+        },
+        "NCT01107392": {
+          "updated": "2019-05-03",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "fa3433950aa0b069c8505b5f6601962ca45a0ace15c661bc8bb7590b40de2ca0"
+        },
+        "NCT01128738": {
+          "updated": "2015-06-08",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "156ab17a0d2f1ef007827d335ac74502e11befcc4baf552a204c3f267d1c8df2"
+        },
+        "NCT01129583": {
+          "updated": "2015-03-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "019f59a1dd621f7a1a89ecd3d01d1014ebe35ab3367085a7b45e5c5d45450b28"
+        },
+        "NCT01153815": {
+          "updated": "2017-06-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "fd234609ace229e02f1bf28feddcf3c665b5cb661abe1eecf5638e2df4a5a35e"
+        },
+        "NCT01166438": {
+          "updated": "2018-05-02",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "43e2d17b7bc75ef8b7e0f7cb57f4432b46e347c90f60473f0b95a482715c9e49"
+        },
+        "NCT01167257": {
+          "updated": "2014-09-22",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "2ae997d1e43c1cb965023238bdc89055ccc86c56a8d4186217b83681a5aeaf60"
+        },
+        "NCT01189747": {
+          "updated": "2019-05-07",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "10c46c04eaea748c68f1ec918e5909cfc3dcb87980f13a78c1009b1059737d2d"
+        },
+        "NCT01189760": {
+          "updated": "2019-04-16",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "cd5a117f02ae6b12849d9ad102665923cec85faf24c21e1bb3f9fa5e685ae055"
+        },
+        "NCT01205451": {
+          "updated": "2017-02-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "152711f8d6b91e3349c8ad7e587cb1815751bf2b0bd3b889bea5dcf5108f2f9a"
+        },
+        "NCT01220726": {
+          "updated": "2019-02-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e70285f67a6dccfe417840a82ab9b2d8ae527e1dd57733a043d1a0c2407e1f47"
+        },
+        "NCT01224015": {
+          "updated": "2014-02-25",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "a43cdc860ced752a71ae3a910d935570f36679c786c44b5481144f604fb770a3"
+        },
+        "NCT01225341": {
+          "updated": "2020-12-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "49933a3f8f81c1f819452d597ceeee115383eb165d8fe25afa98ea620e84d413"
+        },
+        "NCT01226706": {
+          "updated": "2017-07-03",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "35db70b994ec4afcf8a768b5025b29a5d28902b00b4da7b6ca1f6a1f5833d4ad"
+        },
+        "NCT01233999": {
+          "updated": "2014-04-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "7d3bf575163c3054b87ea970d16c5141a5f49b82795091b47f38a0d806d95ae2"
+        },
+        "NCT01249404": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "759e73f8024e0967eb0c8c60ca340cfd9c3cf7c59d9c2ef774ef74ed1517876c"
+        },
+        "NCT01249417": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "500ca56f86858cd99eab34b549a86db81f55828a5cfd52c4fe69b59b731925fd"
+        },
+        "NCT01251367": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "35f1e3fcf4de97b0bcdbd1ece9f9d5c21d9e386dbb3da641a0dbc9b57421f3cf"
+        },
+        "NCT01251380": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "a263d92613426961bfa592af4a818c10df3f57911d667aa0326bb050c466ed5e"
+        },
+        "NCT01261611": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "587f2207d009dfe972ba6e2cb4fe8112de8f14c6403526706e12f2b2f1c880c4"
+        },
+        "NCT01262339": {
+          "updated": "2015-01-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "a67678dd5ca2921379e6366787e28cb2b01e941bcd4f2ee14cf724de04c76d92"
+        },
+        "NCT01269801": {
+          "updated": "2014-12-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "21ec6d540ac0dbfb0d652682c58c6eb532f51bf7afd2f69fefb8aaf6dd6f0161"
+        },
+        "NCT01271452": {
+          "updated": "2019-01-29",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "64256773d96c780187ca2adedebbf9fa56a921e7571a2436992ed8fe696c69fd"
+        },
+        "NCT01274611": {
+          "updated": "2021-12-06",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "b2bd3718004c3f3244bd7448d71f3fee394a4cf33d325e026b96c617e34fc95c"
+        },
+        "NCT01308060": {
+          "updated": "2020-05-01",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "d532ca58aa895ea38dc66f64256943d2257faea05371089d5d84b9eda75eaea6"
+        },
+        "NCT01309802": {
+          "updated": "2019-01-08",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "4877aad61a3e539db612c7052e079648c029640ddb36cb69fe3404a53ba49fcb"
+        },
+        "NCT01313299": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "7a48629da094406801696d475771ccc7d3bb47face5cad134b02867ec09db6df"
+        },
+        "NCT01313312": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "82433b33e48f2647a9ad47d1e4fbac667c9d6c1f0b415dc3f8219c942fba87b7"
+        },
+        "NCT01313767": {
+          "updated": "2019-03-29",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "d678483d0ac9c18106f6973537f010a9db9da4f1312ade587c85cd5e29e706c6"
+        },
+        "NCT01333397": {
+          "updated": "2022-09-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "90b2e41b51ebf2accc5980c19c82e77b5f453ed6c4502323f49eba0ca6dddf62"
+        },
+        "NCT01352546": {
+          "updated": "2017-08-07",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "5aceba2bc496695e37387db00a5db66eea18330145313cbc554f04e291d2c8c1"
+        },
+        "NCT01357980": {
+          "updated": "2022-09-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "7616a45bdded7cd9e3d4cd60dc2d5d2c026ffc84338398a044628073bbfb0233"
+        },
+        "NCT01387074": {
+          "updated": "2014-02-03",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "399c9f34d70270648989cc689430117fe0b6fbe329b0f6d2b3c8a77276ef4989"
+        },
+        "NCT01391299": {
+          "updated": "2019-04-17",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "f809c3a11e7aab6c3b4e7dd5f619a6c23fb79d152ae4afbae2980f0df78011be"
+        },
+        "NCT01391312": {
+          "updated": "2012-09-25",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "2e51878501960538bf242aecedaff68f5777be958fe95e40d97eb1accc65ff1b"
+        },
+        "NCT01392300": {
+          "updated": "2017-01-16",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "8ab599cfab352e074e16a62413d9ff767fa41b73c44a613887cfb24e11dfb2ca"
+        },
+        "NCT01392963": {
+          "updated": "2018-07-26",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "88facb208e7f1487b334152c23eff2d59c1304dc11347c0f32f56d05961b994e"
+        },
+        "NCT01421719": {
+          "updated": "2017-03-10",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "0051fbdefec2f3aba30337fd655551123fed15a186f27a5a7e5c936cf8815cb6"
+        },
+        "NCT01422161": {
+          "updated": "2019-06-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "3ded2eef756afbbb9857a0b918eae8f5c56a6eb625db2fa2af5954e26191d911"
+        },
+        "NCT01432379": {
+          "updated": "2019-01-08",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "6f7a3141b5a43f542cc75356c8c4420d20c106a0a1443eb060cdf06392771740"
+        },
+        "NCT01459666": {
+          "updated": "2022-05-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "d85e1818cbc1549918643aae176254507fcfe746aab7a96a1944b6256adcc24b"
+        },
+        "NCT01464307": {
+          "updated": "2016-11-07",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "ac262f2437b1b36b4134503ca117b79e5c84f656ad76d0aed67d15ea473399da"
+        },
+        "NCT01483209": {
+          "updated": "2015-03-02",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "cceb518758e0ae075848ec5aa71b09e73d63927de89cedf1b77400f1ccc30cdd"
+        },
+        "NCT01485601": {
+          "updated": "2024-02-22",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "5c8928d9435ca569bf9a7135e35255fde13907453b3e3dad537c017b85779e61"
+        },
+        "NCT01486264": {
+          "updated": "2022-10-27",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "d5f335a8c4996d0e61ee7bcba902b2665ccf95149fa39ab66254e7b420fd248c"
+        },
+        "NCT01502956": {
+          "updated": "2018-05-02",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "37ee834e7a22f1a9717648af246fd95c6425f156c4e630306a04e16cb8b7d402"
+        },
+        "NCT01516892": {
+          "updated": "2017-01-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "257109536964d89c141140dfb63b173f0117eb356d7081e86bbc58e31baf56a4"
+        },
+        "NCT01518257": {
+          "updated": "2014-08-07",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "8af2875abeafc7e495ea3e323f361c939f38f620fb9618b9d42897e41a465a9f"
+        },
+        "NCT01529203": {
+          "updated": "2021-02-18",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "f7fc5cb84b92d7b67dc6e939b5e33ff9ec1c85d1f54d23635f35017f4c3b9044"
+        },
+        "NCT01553201": {
+          "updated": "2020-07-28",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "b2f1e5d63442add25c1d6b42a52835fc93646d1220dd4084d65267dbbb937936"
+        },
+        "NCT01575054": {
+          "updated": "2016-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "9fa3eaf7603ad01e53f9aeed2445e9cd280b823e540059241881aa327f843bc4"
+        },
+        "NCT01584843": {
+          "updated": "2015-07-24",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "894446ebb022d32ada7f70f6b6644edf4ae54a3e23f7c3280b6cda8e8e491ccc"
+        },
+        "NCT01586819": {
+          "updated": "2017-09-11",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "444c8a90521a210ee6aa41aff30b3256c3af9dac9f751b553976828fab78a288"
+        },
+        "NCT01589263": {
+          "updated": "2021-10-05",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "9cc3507930286e110a1d9f56e3be0e54928e0e1f9473033bc098b599d183ba86"
+        },
+        "NCT01591746": {
+          "updated": "2019-10-10",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "733605c2fccf84d3b75e16832c3dd8868aae153f98a87b2ae2d3c2bd68e5c328"
+        },
+        "NCT01600716": {
+          "updated": "2019-04-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "ec09a1fc7dd33d3ffe87e62d99073c61a4c50f9cc289758d33be669101cb777e"
+        },
+        "NCT01603459": {
+          "updated": "2017-04-26",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "1ac50fcf0450e25b40572fcdea516eeb8c3a069e1e8c88470661f9f737cc9e6b"
+        },
+        "NCT01603602": {
+          "updated": "2018-08-14",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "21cc0913a1e78e040641d15a63b6f534f70a2101661438d4a59d993c247e27fa"
+        },
+        "NCT01603615": {
+          "updated": "2019-08-21",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "3414db13c928c80965599ede0898297ac2aaf7ea4e82de5ed657ab2d590f3d97"
+        },
+        "NCT01603628": {
+          "updated": "2018-08-14",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "547d7fb32d1b7e3c67298c11addd4955839d97c65f5f8331e5ce2e3f08ac5edc"
+        },
+        "NCT01603641": {
+          "updated": "2019-08-21",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "43fdef1b33ca8c828b1fa67b4c8b3def0941cc8cafc9fa0fdd49f3b939c60d52"
+        },
+        "NCT01608659": {
+          "updated": "2019-04-17",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "ca81c8359fa9d29c78fc8dbe32dae2d674c2fac4bfddbd146fa5af682cc7e6ad"
+        },
+        "NCT01608672": {
+          "updated": "2019-04-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "c782aea74ceb08374040c04526beb5dfc4c090417bb0b48efb6d42e452e72d6a"
+        },
+        "NCT01635504": {
+          "updated": "2015-08-28",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "ff9b4517203fa84a098c2dc92bf37db7906d1b85988883c0462a0035078d0632"
+        },
+        "NCT01662492": {
+          "updated": "2017-09-05",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "81ca4ae952f88f3a46a60d8daa0e296d534719c4f741c089a59ec357dca06e2e"
+        },
+        "NCT01682148": {
+          "updated": "2022-09-27",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "5a43e3503a5066a135dd1cade0471169ac9788e3587feecb4d308c2105cf7738"
+        },
+        "NCT01682603": {
+          "updated": "2017-03-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "babf9c46e2cb4a196aab76a3e5c049d7a9bd45384867946465725d6a0891d508"
+        },
+        "NCT01686581": {
+          "updated": "2018-11-09",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "359230de988365739f0dea24e3be09440c7d3a45bab64ecafe2078676e0eddf9"
+        },
+        "NCT01700387": {
+          "updated": "2020-08-18",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "54a216271bc586d991bfe52f26ea1d8800562ed7bb0f77f4dcd15c7cacaa55cd"
+        },
+        "NCT01728337": {
+          "updated": "2019-07-26",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "da7de76292628ac30d4658cc00597dc9f9a7a760daed354da130febe60ecd543"
+        },
+        "NCT01732809": {
+          "updated": "2020-12-17",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "7f0c70156aaa553a7cf7d8d67b5f2c124430ec8b3280a9327cd162930aee8b19"
+        },
+        "NCT01749410": {
+          "updated": "2015-09-10",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "e3b61c286ad927069a3c7eeec432106441fc4555dc64402a85c00629feef61e7"
+        },
+        "NCT01753310": {
+          "updated": "2019-08-07",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "ea1bfffad94497943c96f59a6beb8ac05070882becb29ff8adda9d62396230c8"
+        },
+        "NCT01753336": {
+          "updated": "2019-08-07",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "e91243361546aff7bbd757aa25e54bb47a9b266b51831bef45ad77dce6b0d240"
+        },
+        "NCT01767519": {
+          "updated": "2019-04-23",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "591a53b72466bbbf4cfc8968a0ebbaab924ab34d7bb3d5cd1157761cc2d954cd"
+        },
+        "NCT01777620": {
+          "updated": "2019-04-17",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "a7705d58dfd9b164e906c17db45ba7940c21f6d3217d6c0e743935062127b720"
+        },
+        "NCT01780636": {
+          "updated": "2021-11-03",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "7a3e5b0977501d6ca6933d2167cf37cf536b6525fc049e82ba8dd222cd07ab05"
+        },
+        "NCT01797081": {
+          "updated": "2019-04-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "763a5aec7f8378a24aeae4715b5db9dec93ce44ff24206164d71e1b9c5289c06"
+        },
+        "NCT01797094": {
+          "updated": "2015-02-10",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "3251847201dee6b7f256be42e4ed3c8e391a5b5fe88fdbb4cff969a649a75d93"
+        },
+        "NCT01803464": {
+          "updated": "2018-03-20",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "631208dbe316751f9757ee5776ca61dc06fe7197d9962e4b537e4e3e838a6151"
+        },
+        "NCT01811004": {
+          "updated": "2021-01-22",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "d9d446ba64470e339cfaf2ab323e11cde6886eb44e9b5dc4b490fa7623d9ae27"
+        },
+        "NCT01814670": {
+          "updated": "2019-04-17",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "7f45931f2c001f3f66928be2890f932a2da47753e2c07a1e90d4d21ffb100c9e"
+        },
+        "NCT01814774": {
+          "updated": "2014-07-03",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "7f0864c695458573a53cbf1d781c348bc9743399233283a1ac4b3f49d3a1449d"
+        },
+        "NCT01833130": {
+          "updated": "2015-10-21",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e2954ab0c996aa8a8b841910bd2be8ef3eea57b598cd88b706d0922bff60b308"
+        },
+        "NCT01852045": {
+          "updated": "2019-11-21",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "09741167e7a645868791ad3d29ce730c23f61bb1b333ded4e07913fafa799ae0"
+        },
+        "NCT01852058": {
+          "updated": "2020-05-12",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "76843f087d1d74e2df61146bba80cda5a398addd7b0c610d1cb29359c77791d4"
+        },
+        "NCT01859507": {
+          "updated": "2015-04-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "9b7c6a28dbd68c9cab1be11eafad047334f31a519de8b334cc75dc4721547ac3"
+        },
+        "NCT01893411": {
+          "updated": "2021-08-05",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "f5f10a4882dfbe19a8d08c5bf2187f15dded8214353953e8b7ec9db11d32bfe0"
+        },
+        "NCT01896895": {
+          "updated": "2018-03-01",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "9f42d1fa11c809bd7f58d4e52a42646219f2d9cdf9578cbdf188e93207b2821c"
+        },
+        "NCT01905683": {
+          "updated": "2017-10-27",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "21ca1cb080ee2361edbcb8499665b2922d2d214f8ef0c9b44b26929f3e0e191f"
+        },
+        "NCT01917006": {
+          "updated": "2018-10-18",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "7a419ebb62d727ab43abde8d1817770f9653cb28a19d27f598e585aa8cb3bbed"
+        },
+        "NCT01921270": {
+          "updated": "2017-11-17",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "87bd4f8ed50efc9211ad724cfd1a7210390ff03e05eaef087668a4ef5e60f08a"
+        },
+        "NCT01945489": {
+          "updated": "2017-11-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "76fd83a2c74488290de0027943a6e89fe1a4aa5241604bf4b59428bfda09e768"
+        },
+        "NCT01994109": {
+          "updated": "2026-04-21",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "8dfa05bbf3c236a56a0e5f3939be1841ef718dc7a601a35b93a85b5602ebb96e"
+        },
+        "NCT02002884": {
+          "updated": "2021-08-05",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "229fa0d274b5027e41a57f28e8942db727859bf98707299518be06b385e8407c"
+        },
+        "NCT02010775": {
+          "updated": "2019-05-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "3e70329e2958b9c377d85bd5b2f749ed0babb693df3911f3d0a49512574816dd"
+        },
+        "NCT02037425": {
+          "updated": "2016-08-11",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "c7daba55856f55f14818f90a654768c9b9e72170d7a67abe19a0fbf04d913581"
+        },
+        "NCT02043145": {
+          "updated": "2014-06-13",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "f40c591217a390c109dbcf94659a0dc10c59dd60fe53fc2b7dcebc42fe6e4f69"
+        },
+        "NCT02044302": {
+          "updated": "2017-04-10",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "6200f688a4226c1c612011a2ea3e6fd14d955f1fc5fbc03aa03bbfa20b294cb0"
+        },
+        "NCT02051933": {
+          "updated": "2022-04-21",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "30bd6613dbad7648dd506e96cddae726a8a0178b7be5ee2f6e43f1e74e092d40"
+        },
+        "NCT02058836": {
+          "updated": "2018-09-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "6bf3f7e19597ecc4dcb195de74fe0489d750ed5a6a84a32376407d9df10e1ee3"
+        },
+        "NCT02070302": {
+          "updated": "2017-09-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e82efa5ad43c9fb024c867c816cdbd02e6175d98cd9f3cfc34e09f064aba18c2"
+        },
+        "NCT02072928": {
+          "updated": "2017-12-15",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "7ab931634f03d05e5dc74d49cb1feee3daa50c5667afb97cedc6d59db9493db5"
+        },
+        "NCT02088632": {
+          "updated": "2023-06-28",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "0be4b9ba1be70c9c46ebf1c8a5320aa7abe4b5497b92ea168ba251d7e613b26f"
+        },
+        "NCT02091739": {
+          "updated": "2018-03-27",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "355bfe24d4b08b78551c4524bbb75b417fa540b5dbdff397b32210f6e822395d"
+        },
+        "NCT02096081": {
+          "updated": "2017-10-19",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "7c50870a35d560f789fd9f87cc3ccfebf5751e92d49a75032beeea5229be9504"
+        },
+        "NCT02097121": {
+          "updated": "2022-12-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "d1d3503d17c5e9b217fc580e4658c891f18ade13c819069d73ae0a9da715ddce"
+        },
+        "NCT02106351": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "cefc2cabc873af45046c96adc3214cbe649ed18a06fcd8bb72839be86ee6301f"
+        },
+        "NCT02116361": {
+          "updated": "2017-12-19",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "58d0a7fb8f04b933606dafdc704517f31dc791b3a7b61f2b8ce677ec9cbb7b8d"
+        },
+        "NCT02145676": {
+          "updated": "2017-04-12",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "30ffbd1de5d89aa16f693707fe7f729963275f33f8d8b90ee1f5269af7f1ec0a"
+        },
+        "NCT02147561": {
+          "updated": "2016-05-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "c1be9b218b495180b6e0c1bcacb2912dc65409fd499f3b48d39539e01e7eb3c2"
+        },
+        "NCT02160288": {
+          "updated": "2020-05-12",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "359e57c7fe64444412437275e133db5f559657b0f0f26f24dd671327c11cf9d1"
+        },
+        "NCT02160535": {
+          "updated": "2018-10-23",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "2bab688ef3a73551adbc79d4a65efb009421185b7bee729ee432ef8882b7708a"
+        },
+        "NCT02165111": {
+          "updated": "2016-12-22",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "a7b4ccd5b4f98bf3a21d765ab4bfba2885ac022c6cdc60115fd7b0b6691a6da6"
+        },
+        "NCT02176356": {
+          "updated": "2019-01-09",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "9509e4f2415d55ee0e42685785015df1c41696eac2183c3faa1bb23842521be6"
+        },
+        "NCT02177617": {
+          "updated": "2023-08-02",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "806443411c361cfa38cf1e178205753fe870e05d9cd3ef4a2ca81de579244292"
+        },
+        "NCT02184988": {
+          "updated": "2019-04-24",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "9e05719f909621436a21532788a32c7d6427bf7598e91eb210651efec7d8459a"
+        },
+        "NCT02191579": {
+          "updated": "2018-06-07",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "ad5485a1dd41212f5406b1fd4b8426108fa5521e2c38de8cb420abd3291322c5"
+        },
+        "NCT02195687": {
+          "updated": "2016-03-14",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "3c0977a057e8c1db36d04d7fc11d8a00c50d296b4d8700db7924573804e49c92"
+        },
+        "NCT02207946": {
+          "updated": "2021-02-18",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "057cba6e3fc9a235f0e36b343ab659d529f0ed3edadcd70f8c8270df249489fc"
+        },
+        "NCT02221648": {
+          "updated": "2016-07-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "9baa09d7457e1dfe51af1df300ddccb8906c7576d8be972b1733d55f9ca2320a"
+        },
+        "NCT02230956": {
+          "updated": "2017-05-31",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "a01333601e6a8b2fb74f8607a0444c1578484c0846c3d30ed0a8da349475662b"
+        },
+        "NCT02247193": {
+          "updated": "2021-11-03",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "c843e533971daef9654dbb13f46e2da5d2c077f55f4661a491bda178fd44e868"
+        },
+        "NCT02261467": {
+          "updated": "2019-01-08",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "0c49602755f1cd6ff041448c89e5c61ee13b14e77f4b44659995f15c8cc28b42"
+        },
+        "NCT02261493": {
+          "updated": "2017-07-25",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "5b32a85cf9d3af7e8321e643a9b0440b302abd365b9145908902fe1229a93bc0"
+        },
+        "NCT02270736": {
+          "updated": "2021-08-10",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "c9f2398699ca4ea7fc94618b74c845ae4eee1bf639917a4280955d4a64937edc"
+        },
+        "NCT02297100": {
+          "updated": "2018-09-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "c94baca56d84d4a87131cf9d10eff8c885a96552c15dbce533281be70a0edb2c"
+        },
+        "NCT02297503": {
+          "updated": "2022-08-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "cdd020eb88507bf8ae44b746e740897f2f448a03fb0ab322d22c599811590a7d"
+        },
+        "NCT02297516": {
+          "updated": "2022-10-14",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "996a47655ff858aba2f85041ba304f61ed25cdff427d08a3b406fd3a05a206f7"
+        },
+        "NCT02321436": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "5e4db9338e0c29a1731c26f1ebff060538e518176cd0c5b14928e341a20dff8f"
+        },
+        "NCT02334423": {
+          "updated": "2019-03-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "fcb5de6fcb0fc70b8f38bb5f4f01ed85c253b6120489b19a4afc5c87176e68ab"
+        },
+        "NCT02334436": {
+          "updated": "2019-03-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "1b78c1ed35baa81dcc52b5e4fef55d80bebdcd38cd94c22faa3c0b7d530388b4"
+        },
+        "NCT02351544": {
+          "updated": "2024-04-22",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 6,
+          "record_sha256": "93bf8bc0134a27ba00a40b8ddba4f17fbbff19e77cc08dc272b0c633740ecc23"
+        },
+        "NCT02353871": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "d6662a5fc09a6a30e3320f604e19cd8c8adc9da9178b8b28a5b56d998c9b412d"
+        },
+        "NCT02369068": {
+          "updated": "2019-07-24",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "ddaaba1791102afbcb27278dbd9dbfb8b8f950a56f03ed3d1efcc3ccb8739b97"
+        },
+        "NCT02427646": {
+          "updated": "2019-08-20",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "ade06eb8852973df8f0056cdcf5ae1cd8e4c68e77f5381b63f77798747e94baf"
+        },
+        "NCT02428608": {
+          "updated": "2019-04-24",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "fb19666fe697c25080e42e18d208a22cef1d51a44e575bc4dbe2fed571805b41"
+        },
+        "NCT02450526": {
+          "updated": "2019-08-06",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "3cb85ff04363e8d8aae53e3e8f6d8717976029011f03368daa67338a525dd727"
+        },
+        "NCT02459951": {
+          "updated": "2019-07-18",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "8c6091be144ff223c5f58339a2c900ecc9b5f289581d0a9337151404b1f2170f"
+        },
+        "NCT02479139": {
+          "updated": "2017-09-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "8db8c1a73b3af20378aa8abf4ec11c529700d65df21028c72b35cfad2cd39cbc"
+        },
+        "NCT02493946": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "d59e3a2e31d34e9823a028efacb1575627e9dbbae949fde8b2e0a1a5f2f02aba"
+        },
+        "NCT02498769": {
+          "updated": "2019-02-22",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "2a29b3948b95a448ed67d21cedf182da93fe306ec70206378fc2884676883e0c"
+        },
+        "NCT02510040": {
+          "updated": "2023-07-06",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "b89e4c227892a1843bfb367776e04c3e5bb20fb3331dc9d1a6f20802e288f094"
+        },
+        "NCT02584686": {
+          "updated": "2017-01-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "6a5de77850c8ef7f95fb073ba51e6e7b0bc10417a5f8f4ca611d06abec101224"
+        },
+        "NCT02600715": {
+          "updated": "2018-09-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "b26c03fd68d4946d643103916cf144083afa41705124266d836a962f90753d29"
+        },
+        "NCT02610868": {
+          "updated": "2026-04-21",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "856e87dced406192fed801b0dc8d622358a0b6e447729bed3ca0f3f6c5088fb9"
+        },
+        "NCT02623829": {
+          "updated": "2020-12-08",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "4018f846e220fe32a1feb694b5d9f91fe32284febf97e4572c0f32d6a84f2107"
+        },
+        "NCT02639052": {
+          "updated": "2017-04-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "099b3359aefc56654b57af9fca3dd83fdf6e24b71bb8db5a07d8199a67049884"
+        },
+        "NCT02660138": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "3f9cc499d7a224fc79ba8f5c16da431645c94a442ca6d8adbe9087d76ceef5d4"
+        },
+        "NCT02660359": {
+          "updated": "2022-09-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "84b0f3112a7273ebbeee52d14d8f1ff535d0aea6340873d9cdba15f7343c3962"
+        },
+        "NCT02677298": {
+          "updated": "2025-03-19",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "b3c2d0fbb3662b93ccf6fd6aa10d75b231e51e188fa5c11dfdc24d01f1be4e45"
+        },
+        "NCT02677805": {
+          "updated": "2025-03-19",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "8396a865109174300afc681a0ad0b88c4bc38041593e57649da58dcea45b5cbc"
+        },
+        "NCT02678377": {
+          "updated": "2023-03-14",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "716d6fc8995a74bcf374fce62dce05d6e6e91f7130bca066567a0ee1bb9459aa"
+        },
+        "NCT02711995": {
+          "updated": "2018-02-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e8d42db5309ca0b0b3e3688a5a2651cb7d9af269f78faf51614056f3d7dd9434"
+        },
+        "NCT02718118": {
+          "updated": "2022-08-01",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "6c26ab1d2baa08531c377c36146d612b0a4414c0902d65c3e074613139cec730"
+        },
+        "NCT02736890": {
+          "updated": "2019-04-09",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "ddb2bf63ea2750fbbe85b27a06e182c884a2b498e9f610d265ce5410df99ea48"
+        },
+        "NCT02820844": {
+          "updated": "2020-11-27",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 7,
+          "record_sha256": "ac1269c80260f6c5d2f5f911c9bbdf320e7e9e67cb4f9b813a6c11118fd1d673"
+        },
+        "NCT02849418": {
+          "updated": "2021-07-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "927acfdb66825a76a189876673c7ce2932b8d3a3343dd992eb58e90046ed6ff0"
+        },
+        "NCT02907268": {
+          "updated": "2017-10-13",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "3a872f290ea5293fa8b578e160da0046248a98e0a19e3d649270b2d2eb4406a3"
+        },
+        "NCT02909907": {
+          "updated": "2019-05-08",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "7def2c838470e4bffa7eafa6d44d349771f2934b9dc749a5236ae95b8d4f85d8"
+        },
+        "NCT02965976": {
+          "updated": "2023-02-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "0b00b0c85a2af33bb6894792c40726f02ecaf9cb8542a01d1b0eb70bc69a1e5b"
+        },
+        "NCT02969356": {
+          "updated": "2025-02-19",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "df3c5ace48b0f0b230334ce706ebcc59a1ce3baa7d93f12e36a940dee95dbd0f"
+        },
+        "NCT02973269": {
+          "updated": "2024-04-03",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "62a6cb121bb488cf0e8197741326bdb0503ebfcdb6316a4c3bb1a8dfb3a66334"
+        },
+        "NCT02995967": {
+          "updated": "2019-03-13",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "fed6c88755c60f011ddf14415c6b8d0c86d0098be27f1e8301659636b1712c67"
+        },
+        "NCT03004248": {
+          "updated": "2022-07-13",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "5421f6a51d08d8c2da054651f1e863f3c3b9b1f1976bd82feadb472329c153f3"
+        },
+        "NCT03014622": {
+          "updated": "2022-07-21",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "59ad7155208eeeb713ceee496c7dbf4be9668173638855211d7bc14f04cc4328"
+        },
+        "NCT03014635": {
+          "updated": "2022-07-21",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "e74b78f04ca52d9655aa92fb1018a2f27aebd36374f3157e7b8df527baf4f58f"
+        },
+        "NCT03033355": {
+          "updated": "2025-08-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "c9c5575959645fc028359bf6a8d5ad7544de94e34257e033b616a07e89c77681"
+        },
+        "NCT03048383": {
+          "updated": "2017-07-31",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "65ae8f69c7ce6a91eaea6dfb4b8d547a54efe7644a86652d4257b41961b6d53f"
+        },
+        "NCT03052764": {
+          "updated": "2019-12-24",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "9b48ac7e49a9d71868f0269b704c5c94dec43d83137fa4164d3f406e54bb23c4"
+        },
+        "NCT03055767": {
+          "updated": "2023-10-18",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "4d52f56a0cdf4ca104b1b9305260fbecb925ad57e3cce3eee7b8f8fb5cf5ebc1"
+        },
+        "NCT03078270": {
+          "updated": "2019-01-23",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "217963e7057c6bac77ea71400eb8957b49c375000add9e8f433c0c070d614ee0"
+        },
+        "NCT03102762": {
+          "updated": "2020-01-07",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "d7c41365e0023d08ffd9e75b0d772e4f99b33bfee340ab9126d474f7b73f2198"
+        },
+        "NCT03137407": {
+          "updated": "2023-09-18",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "1f5cbedeb8d9ecb5cfc16b9f6e33a4a705bcb9f5e546d96c1f2a7df2b218a91e"
+        },
+        "NCT03223298": {
+          "updated": "2023-02-14",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "0f57cd1dcf9e8782fad7ee2eb31b407982efde6a89dfc326e8873c38c05910f9"
+        },
+        "NCT03261167": {
+          "updated": "2020-06-02",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "19d90bb81f3b2fc33d8b31f5c21641017cc9ed74a6db79b50c0842bc24963977"
+        },
+        "NCT03301272": {
+          "updated": "2020-08-17",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "1110afb3085ac26db0e1c63c2cf80b6f20cac2aec4a5fc7a3b27c4d621124223"
+        },
+        "NCT03302741": {
+          "updated": "2020-11-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "39b20a072e6c737be58f1fdac36cc28e8fa650f44b02a89b4c4c393c7f5988ad"
+        },
+        "NCT03320850": {
+          "updated": "2021-08-13",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "65d654cf1d9264bb1631cc52fa433efb551233070a4aa7625c3208332991cb7e"
+        },
+        "NCT03321097": {
+          "updated": "2020-06-23",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "aba0071a07ad788e60e9811c430474117c63077e81186b0f177a4ba22d52ed30"
+        },
+        "NCT03326856": {
+          "updated": "2022-04-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "048db1a21d97b5792db29657ff609477a7c75ea0065e983f100b66577675d42a"
+        },
+        "NCT03367429": {
+          "updated": "2021-12-29",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "9b78150d2a0d7c8e672a1345a361b83aacc12a2e922400dd37d75a92c7caf322"
+        },
+        "NCT03373162": {
+          "updated": "2020-06-01",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "9c600398e6e4ff42c1ebefabf46aa6078f3c6bbc1a99832eecaea257d68f407d"
+        },
+        "NCT03381261": {
+          "updated": "2025-03-24",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "80957da1d05da5351e9c54ee522f9c130af8aa095d47ebbca7f8d7b870f7613a"
+        },
+        "NCT03469999": {
+          "updated": "2022-06-01",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "1d106e9dcb6f99e875fc7329d638e9b159f98617e2095a98f54ff971119d788e"
+        },
+        "NCT03501043": {
+          "updated": "2020-03-02",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "0019a99d1dc559907633939cdbec9b95e02dbf507c31cc774efcff265e96dd15"
+        },
+        "NCT03508921": {
+          "updated": "2023-11-02",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "656d7658a4dd1b22b698e7bc5aab8276a0dbb663177b6bc768ab02a60fb18a10"
+        },
+        "NCT03523091": {
+          "updated": "2022-02-10",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "b5738b5c068bef951a5e2c0f387813d844cbc67994e12b1e94852ef997406ad6"
+        },
+        "NCT03543254": {
+          "updated": "2024-01-30",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "6a60131d6c92bac27921c2c5980837dd7dad4516c1da3ca29aaafe6da207fd47"
+        },
+        "NCT03569098": {
+          "updated": "2021-07-02",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "5de0bc54826b5e88166a94306d6dd1add6c5be4a4d1f8116974f222435beda4b"
+        },
+        "NCT03571334": {
+          "updated": "2026-11-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "b6599db87269402aa94da6ded5eabe5e6f082f7067b5a12850241915cf1f9d9d"
+        },
+        "NCT03598777": {
+          "updated": "2021-12-09",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "66be4c44cdbfdba49508c335662bf2c52b5fd16eeddc2f78ac2570bccc19a970"
+        },
+        "NCT03639766": {
+          "updated": "2021-06-30",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "afca3f2e7ab09f6589f8194013827cf00a1a7eda5e8fb0bd8d59eb57607f0384"
+        },
+        "NCT03655691": {
+          "updated": "2022-04-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "02b7108e27ae0922f02d10c410bfabaa80f12b4982856542e9bd254c5d43b778"
+        },
+        "NCT03663101": {
+          "updated": "2021-01-12",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "547fd9119e422cfa9b1b7e07915e9dada6aa774dd117f64c2d66c6f2ac7f11fc"
+        },
+        "NCT03687736": {
+          "updated": "2022-08-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "600a5a899c791f1d83a1a6b937bc5d18f91cf889989af27243335ca74da0cab7"
+        },
+        "NCT03698409": {
+          "updated": "2022-06-01",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "290589adc2ec23c480ebf456d5fc326f11a543333efd8babdaeae8f7ac07048c"
+        },
+        "NCT03712449": {
+          "updated": "2023-10-31",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "3c1779bddc9650ccc16cd51ca5afb9cb62b456a8aba5acaaef18a334df439b5a"
+        },
+        "NCT03736928": {
+          "updated": "2022-08-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "9209192e021cb5610720774de8954e0343cebe3df84dfbf5fb1dd73eeed53e3e"
+        },
+        "NCT03779841": {
+          "updated": "2024-05-14",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "e45883a5a2dd7e1813e674cc9952f62bbb83f11023aef8e97b0a005b110e2ee2"
+        },
+        "NCT03786770": {
+          "updated": "2023-02-16",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "2509238b1a5fe94a3897afd9013f0b230ce4f8e8cd562872bbe60d23612904ca"
+        },
+        "NCT03799484": {
+          "updated": "2020-06-18",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "02239153ac70e9dbc1ec4544c55fe30e2cab52cbc154c177f9644c5e2be10600"
+        },
+        "NCT03806933": {
+          "updated": "2023-11-15",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "9240a19647c3468c373084470364da5a00b21e7ed7bfc523a031dd879bdc2a3d"
+        },
+        "NCT03814889": {
+          "updated": "2024-04-08",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "f729eee0eda7c389575009678c5675aadbe1fea5129da5ba0ba7dcaeeed1aee1"
+        },
+        "NCT03821402": {
+          "updated": "2023-09-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "a1e6bc5aa95c28457d0778d7e44f9454a5dec6e1a2b47ac4130a7bbb2c6d8514"
+        },
+        "NCT03825315": {
+          "updated": "2023-09-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "a2232974233429ebc505c9b24309901e4240643c9edf3ae4243f5bc7dad88e0f"
+        },
+        "NCT03839693": {
+          "updated": "2022-08-23",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "cc8bd7a7dbfbfe73bc6d2f66ee9b35bca40ddac746b14aa0d4c7098dbfc18833"
+        },
+        "NCT03848143": {
+          "updated": "2026-07-30",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "2ea2487c68f2ae20ed404d549b3eae9efbab2e70ac858ce7ce7866a0225e3da2"
+        },
+        "NCT03861936": {
+          "updated": "2021-04-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e2183460c8e443fe934b540548b314129a5dbbd66e6188e4fefeba8f7941fc37"
+        },
+        "NCT03911102": {
+          "updated": "2023-06-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "34b00738115acb41b02c51d029a77bfd9363a96e039be39cf3dcd4f651cfae53"
+        },
+        "NCT03912805": {
+          "updated": "2022-07-28",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "9c2de7ce13f1f3f677dc3591836852cd870d378ed02781bb2e190849ca7dcfd1"
+        },
+        "NCT03915067": {
+          "updated": "2023-05-03",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "6eb2f50d4cccd90dd9a3cf7a61a769b576cbb3ca551d96d677ece03c8c66cf15"
+        },
+        "NCT03922139": {
+          "updated": "2023-02-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "93d4d9e9eea780d58bb348f94405a5b41573a72efa33493662f8c825b907ef56"
+        },
+        "NCT03960957": {
+          "updated": "2022-08-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "f384b3e95361f555643849846313fb8baf52d0386aefc811c0bd6b704c12f1ac"
+        },
+        "NCT03985982": {
+          "updated": "2025-06-05",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "c6ea30745ea7c976ba1ce657e0863925e396efedcbafc26b9b7c7ada6912a6be"
+        },
+        "NCT03991299": {
+          "updated": "2023-02-28",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "337b9521c0395d280726d9229a8fb792c96e65874e7d02a7daa56bfbbc2435d6"
+        },
+        "NCT04073303": {
+          "updated": "2025-05-06",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "880ed85f87462d74e1ece8e49b24de7c2a8234ea6e08b2efd1caa9aed96384da"
+        },
+        "NCT04080882": {
+          "updated": "2022-08-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "718178b5c564d4bf04d034309cddc45f0c7dce8f6227b902feb36a8f85855a5d"
+        },
+        "NCT04099667": {
+          "updated": "2026-05-22",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "bde448d10f53324864e893a285afe6f993c82c86052dfa9d58acf2a33a2ec1f3"
+        },
+        "NCT04124939": {
+          "updated": "2024-04-17",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "ce6a855e52b5e9d733651d82c27febd4343a75bac9c5e3ef8fb3303cdf2979e2"
+        },
+        "NCT04148872": {
+          "updated": "2022-09-29",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "b71f74ae171b4b642d3505fbf3dc4e72059741fcef1e1d9ff710333b9f9f7b47"
+        },
+        "NCT04171531": {
+          "updated": "2025-06-03",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "43c6e5dbe5769885b4667c90c58a03450357bc50f57ac0ac208c2d18d8930062"
+        },
+        "NCT04247074": {
+          "updated": "2023-09-06",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "a8674f0c7660a270d59d7d3ab397194e0c87f63a758ec2b4140dbcb03b55fddb"
+        },
+        "NCT04249583": {
+          "updated": "2023-06-18",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "d7107475f72c062e03a812547a44e3aa53dbf9c875bf0ee3d85545b011762b60"
+        },
+        "NCT04249687": {
+          "updated": "2023-06-18",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "36c4b3d88e6ecef9048c48597b8b651c36fc08bb55332ac21ad783cc4c6d02c0"
+        },
+        "NCT04259086": {
+          "updated": "2023-06-27",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "3190ad1c9c07bf4852574b61dba44c5ba68319ed12528199fa4d3bf89cda82d9"
+        },
+        "NCT04270526": {
+          "updated": "2025-03-06",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "3ff4a3f9815b89a4f9465d19158d2a359058f1e5bab07032f67d077603b83645"
+        },
+        "NCT04448171": {
+          "updated": "2025-08-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "2daa1f6929de523bdb24138f269a7263a985ba8c3d7d64ed6f5763f961ed5a2f"
+        },
+        "NCT04594213": {
+          "updated": "2024-05-08",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "f63b76607d8267f392b9264032835b7691dfe97a0ec110623299048628e8d5f4"
+        },
+        "NCT04609020": {
+          "updated": "2025-06-17",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "3ba2e79c2980b2d9f49a957bdb4cc88861492a8db7be830a3d42914db99b5e49"
+        },
+        "NCT04622254": {
+          "updated": "2024-08-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "94bbb7789eef7e0c6ee70b49ae56660d11aa1934fa4c77addb95521818737863"
+        },
+        "NCT04648891": {
+          "updated": "2024-05-23",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "a0bc676a60429fd991820b45e7fbf01768b3ee3fcf65f299cf24d7cd7a034b77"
+        },
+        "NCT04755595": {
+          "updated": "2025-01-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "758a8dcee5c8ede47f3256d194a02c01220c312ad03a1e175ed153775c704998"
+        },
+        "NCT04763265": {
+          "updated": "2025-03-18",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e118875bc84415989b44429fd79e92dea6f153cdad9c836a1a48ed932e6c2d6e"
+        },
+        "NCT04766723": {
+          "updated": "2026-11-13",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "734d134c4afd6905fc50122b575eb0c4c331d0639f7eefd89cbe5565e4d6c74a"
+        },
+        "NCT04815967": {
+          "updated": "2026-05-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "cc3c89611026490e3321a665268040f76834d87b99762c9a1d0f0311731fcd46"
+        },
+        "NCT04826900": {
+          "updated": "2023-09-15",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "2852efd70457e70684a6bca6ec5610174f45e2dd56b543382af6d293c2aa9ba9"
+        },
+        "NCT04849988": {
+          "updated": "2024-02-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "c2c44e206c3c9c20679c6c8227c3c56947632b5f2c2a184f1bd0f8d460e64d35"
+        },
+        "NCT04871451": {
+          "updated": "2024-08-22",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "36080cad188f9d726530f7c368af242d550e8d4d2d5dd65bec4a118ee9585fab"
+        },
+        "NCT04879524": {
+          "updated": "2025-03-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "2dc5aa49725f323fac2b1c6f8a1498f23af78f9292b7e2dee396542675ee0a00"
+        },
+        "NCT04916444": {
+          "updated": "2024-10-08",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "af4ed1a5b8312e48cf7705ee0dd0197280c2d39e3148ff8176cca4b1a14b1a01"
+        },
+        "NCT04936542": {
+          "updated": "2026-07-09",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "771b1953c7dc08e0a6ce75d4096891619f25f9ac9349eb083784b2c97bf5e948"
+        },
+        "NCT04949399": {
+          "updated": "2024-11-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "49611d4d33a3e288ab28670d78b7967ba6fbaeb1d5f9025b3c99bbb93f3946b6"
+        },
+        "NCT04965311": {
+          "updated": "2025-05-13",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "4d879931718c42ac7297d4ab6a5a2982ef1056e55fbc7dc567e15f876af5c18d"
+        },
+        "NCT04970407": {
+          "updated": "2025-02-19",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "ea28f4340fa1a0c1e63e65a1fce5dad393f3533d3a42a2f76564c2d0bbfc9942"
+        },
+        "NCT04994535": {
+          "updated": "2024-08-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "92efbcdb01eb0c55d1b1d63ef24020ea8d8fd5ac2374a1aba398f2893d3ea31f"
+        },
+        "NCT05006417": {
+          "updated": "2024-07-18",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "e4d8f2ae969f692be7addedcee035a13ec14a15394539cf1d1432068dfdd5d4b"
+        },
+        "NCT05013424": {
+          "updated": "2025-06-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "e71b3549c02090e16f3296bd43653615a53865905222e1043861910335a58ebe"
+        },
+        "NCT05028569": {
+          "updated": "2025-12-09",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "af0bf968bde99713baf46002bfe7e9a8eeca534777cea0bbe987051dc27b13f0"
+        },
+        "NCT05089357": {
+          "updated": "2025-07-09",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "9a36e07cc09a744ef6614faa002aafc0905201dc0469ab7ec6108005ef986660"
+        },
+        "NCT05100199": {
+          "updated": "2025-09-09",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "7e457cd25bfa7c2c1d166314a3f7d5896e78640bb6516ce15e070fc7b1535501"
+        },
+        "NCT05127018": {
+          "updated": "2023-04-26",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "b8cb109f2e815dfd4e0d7b4b58f91f0f96277b266493328dec703d6ac8e2a9d3"
+        },
+        "NCT05134649": {
+          "updated": "2024-12-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "5c1141cc74831e118ac637faf301a0a7168dc2be5daa3478f293f71190e907d0"
+        },
+        "NCT05146999": {
+          "updated": "2024-10-21",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "9766a7564e77ef5c8bb057c763939d91d366e91dc76671a92bd251eed0dbfd5b"
+        },
+        "NCT05152576": {
+          "updated": "2025-07-16",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e5e0d068a14ed79df10df309bafd1001d7c5e6733341419881278ad826b554d9"
+        },
+        "NCT05158166": {
+          "updated": "2026-05-18",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "25806842e573b4ef9fa290764404593307018e0b19f4c85c1d221b4f8b8a9969"
+        },
+        "NCT05167864": {
+          "updated": "2025-01-17",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "88c7753d8853e74bdd452834351cc9a452eb9c8ec0b68ab22a796e8414d24810"
+        },
+        "NCT05216263": {
+          "updated": "2026-06-16",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "9ef48c346281a2494a7a6f8b1018c5565677de35c1fc08ce8539a7455a3834b3"
+        },
+        "NCT05277337": {
+          "updated": "2024-02-16",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "b04314b731163a398eed8562f383806de74959be173e7b08ca31bcc60741f609"
+        },
+        "NCT05284019": {
+          "updated": "2024-05-29",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "824fe2267f5938e2199756f28baac2893a093d3c82ccd60a3eef8afe8db03cae"
+        },
+        "NCT05308979": {
+          "updated": "2026-02-25",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "c330b29658127be914f2a225cf35658949dd73e94131b314e9c8a244f782ccca"
+        },
+        "NCT05320393": {
+          "updated": "2024-09-04",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "d565ccfae18517483bb0689dc2500336c9eb1e02e0db38e3ecd98d781aed945c"
+        },
+        "NCT05565950": {
+          "updated": "2026-08-31",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "f6b6e1ab224bdaf77e9547b82d98b631849fbf7c676363763e18452c1ae3e243"
+        },
+        "NCT05605756": {
+          "updated": "2026-06-29",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "83ed1c52061e87888bfb9337f6bfc5862c354cac4191ff7bcd748359de9eedbe"
+        },
+        "NCT05652036": {
+          "updated": "2025-04-13",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "4017eb787e25faaed1c667f83357de890227abee9096dea816dd6589116a76cb"
+        },
+        "NCT05719285": {
+          "updated": "2024-01-02",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "9f95c7af434f2e5478ec4466fcd15a58659507714237c9f13c3a452e734df53f"
+        },
+        "NCT05730556": {
+          "updated": "2025-10-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "057943ba3cd48b7e3155585fc3df98c2409a149f3cf9faf361f009eb549c7284"
+        },
+        "NCT05773053": {
+          "updated": "2026-11-10",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "27960aed494bab48a5a792cd380e9649bbfbaaf56d1b857a0b4d899a4315ad56"
+        },
+        "NCT05892770": {
+          "updated": "2026-07-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "f044c3bdf56c60a7b9a7a005bb61ec930f6a629596eb47fe1d1bce3a3d6423d7"
+        },
+        "NCT06059066": {
+          "updated": "2025-05-09",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "f153288719e16d265345f6b653266ef6d6b09530448b5cedfd2c46180883a7ec"
+        },
+        "NCT06070987": {
+          "updated": "2026-01-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "958df4c8220a0fb83106198f0d49c9bc01ad1c12ab3ff89106c92a6ebc711161"
+        },
+        "NCT06080438": {
+          "updated": "2024-12-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "068e769702bfb064327c8d104925f097b3c4e5ddf1024818382593369a720e8c"
+        },
+        "NCT06218251": {
+          "updated": "2025-11-24",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "9f49b23bf6a79a01f914ddf5e4797b0519eade44e3efd4b1801a2137d47ec48e"
+        },
+        "NCT06319898": {
+          "updated": "2025-04-22",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "3240eddea347b86dd4dd8217098d7048a439f97b860c1c6a0593cd127f456015"
+        },
+        "NCT07452510": {
+          "updated": "2026-05-20",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "5936583f8005131afc5f1bf94947cd4c5f532d0e9a0279524f6da8dce9815c73"
+        },
+        "NCT07586072": {
+          "updated": "2026-07-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "d2c785e3c245e21f55cd25592be82a8c81b14c41b4a8de667f276cab19c182eb"
+        }
+      },
+      "total": 357,
+      "expanded_only": [
+        "NCT00165776",
+        "NCT00178191",
+        "NCT00194610",
+        "NCT00208091",
+        "NCT00280384",
+        "NCT00320281",
+        "NCT00345332",
+        "NCT00372970",
+        "NCT00403273",
+        "NCT00406367",
+        "NCT00407030",
+        "NCT00432666",
+        "NCT00460564",
+        "NCT00460655",
+        "NCT00462449",
+        "NCT00479154",
+        "NCT00496964",
+        "NCT00515437",
+        "NCT00529386",
+        "NCT00583219",
+        "NCT00660192",
+        "NCT00667095",
+        "NCT00702754",
+        "NCT00725322",
+        "NCT00765375",
+        "NCT00773253",
+        "NCT00822523",
+        "NCT00836017",
+        "NCT00845897",
+        "NCT00856999",
+        "NCT00900666",
+        "NCT00927849",
+        "NCT00950664",
+        "NCT00959907",
+        "NCT00986570",
+        "NCT01032954",
+        "NCT01128738",
+        "NCT01166438",
+        "NCT01167257",
+        "NCT01189747",
+        "NCT01189760",
+        "NCT01220726",
+        "NCT01224015",
+        "NCT01225341",
+        "NCT01226706",
+        "NCT01233999",
+        "NCT01262339",
+        "NCT01352546",
+        "NCT01392300",
+        "NCT01421719",
+        "NCT01422161",
+        "NCT01459666",
+        "NCT01464307",
+        "NCT01483209",
+        "NCT01485601",
+        "NCT01502956",
+        "NCT01553201",
+        "NCT01586819",
+        "NCT01589263",
+        "NCT01603459",
+        "NCT01635504",
+        "NCT01682603",
+        "NCT01732809",
+        "NCT01780636",
+        "NCT01803464",
+        "NCT01811004",
+        "NCT01814774",
+        "NCT01859507",
+        "NCT01921270",
+        "NCT01994109",
+        "NCT02037425",
+        "NCT02044302",
+        "NCT02058836",
+        "NCT02088632",
+        "NCT02160288",
+        "NCT02160535",
+        "NCT02165111",
+        "NCT02177617",
+        "NCT02184988",
+        "NCT02221648",
+        "NCT02297100",
+        "NCT02297503",
+        "NCT02297516",
+        "NCT02334423",
+        "NCT02334436",
+        "NCT02369068",
+        "NCT02427646",
+        "NCT02428608",
+        "NCT02459951",
+        "NCT02479139",
+        "NCT02510040",
+        "NCT02600715",
+        "NCT02610868",
+        "NCT02623829",
+        "NCT02639052",
+        "NCT02677298",
+        "NCT02677805",
+        "NCT02678377",
+        "NCT02711995",
+        "NCT02718118",
+        "NCT02736890",
+        "NCT02820844",
+        "NCT02849418",
+        "NCT02907268",
+        "NCT02909907",
+        "NCT02973269",
+        "NCT02995967",
+        "NCT03004248",
+        "NCT03014622",
+        "NCT03014635",
+        "NCT03033355",
+        "NCT03048383",
+        "NCT03055767",
+        "NCT03078270",
+        "NCT03137407",
+        "NCT03261167",
+        "NCT03301272",
+        "NCT03302741",
+        "NCT03321097",
+        "NCT03326856",
+        "NCT03367429",
+        "NCT03373162",
+        "NCT03469999",
+        "NCT03501043",
+        "NCT03508921",
+        "NCT03523091",
+        "NCT03571334",
+        "NCT03639766",
+        "NCT03655691",
+        "NCT03687736",
+        "NCT03698409",
+        "NCT03712449",
+        "NCT03736928",
+        "NCT03779841",
+        "NCT03786770",
+        "NCT03814889",
+        "NCT03821402",
+        "NCT03825315",
+        "NCT03839693",
+        "NCT03848143",
+        "NCT03911102",
+        "NCT03912805",
+        "NCT03922139",
+        "NCT03960957",
+        "NCT03985982",
+        "NCT03991299",
+        "NCT04080882",
+        "NCT04099667",
+        "NCT04124939",
+        "NCT04148872",
+        "NCT04171531",
+        "NCT04247074",
+        "NCT04249583",
+        "NCT04249687",
+        "NCT04259086",
+        "NCT04270526",
+        "NCT04448171",
+        "NCT04609020",
+        "NCT04648891",
+        "NCT04755595",
+        "NCT04763265",
+        "NCT04815967",
+        "NCT04826900",
+        "NCT04849988",
+        "NCT04871451",
+        "NCT04879524",
+        "NCT04916444",
+        "NCT04936542",
+        "NCT04949399",
+        "NCT04994535",
+        "NCT05006417",
+        "NCT05013424",
+        "NCT05089357",
+        "NCT05100199",
+        "NCT05127018",
+        "NCT05134649",
+        "NCT05146999",
+        "NCT05152576",
+        "NCT05158166",
+        "NCT05167864",
+        "NCT05216263",
+        "NCT05277337",
+        "NCT05284019",
+        "NCT05308979",
+        "NCT05320393",
+        "NCT05565950",
+        "NCT05605756",
+        "NCT05652036",
+        "NCT05719285",
+        "NCT05730556",
+        "NCT05773053",
+        "NCT06059066",
+        "NCT06070987",
+        "NCT06080438",
+        "NCT06319898",
+        "NCT07452510"
+      ],
+      "missing_pmid": [
+        "NCT00076687",
+        "NCT00178646",
+        "NCT00432341",
+        "NCT00439140",
+        "NCT00465738",
+        "NCT00528541",
+        "NCT00535938",
+        "NCT00564681",
+        "NCT00575016",
+        "NCT00711087",
+        "NCT00732680",
+        "NCT00761592",
+        "NCT00770211",
+        "NCT00812838",
+        "NCT00822926",
+        "NCT00850421",
+        "NCT00856414",
+        "NCT00876447",
+        "NCT00894517",
+        "NCT00908050",
+        "NCT00915525",
+        "NCT00945295",
+        "NCT00989768",
+        "NCT01004042",
+        "NCT01014871",
+        "NCT01045694",
+        "NCT01071096",
+        "NCT01107392",
+        "NCT01129583",
+        "NCT01153815",
+        "NCT01205451",
+        "NCT01249417",
+        "NCT01251380",
+        "NCT01269801",
+        "NCT01271452",
+        "NCT01274611",
+        "NCT01308060",
+        "NCT01309802",
+        "NCT01333397",
+        "NCT01357980",
+        "NCT01387074",
+        "NCT01391299",
+        "NCT01391312",
+        "NCT01432379",
+        "NCT01518257",
+        "NCT01529203",
+        "NCT01584843",
+        "NCT01591746",
+        "NCT01600716",
+        "NCT01603602",
+        "NCT01603615",
+        "NCT01603628",
+        "NCT01603641",
+        "NCT01608659",
+        "NCT01608672",
+        "NCT01728337",
+        "NCT01749410",
+        "NCT01777620",
+        "NCT01797081",
+        "NCT01797094",
+        "NCT01814670",
+        "NCT01833130",
+        "NCT01852045",
+        "NCT01852058",
+        "NCT01917006",
+        "NCT02010775",
+        "NCT02043145",
+        "NCT02051933",
+        "NCT02070302",
+        "NCT02072928",
+        "NCT02097121",
+        "NCT02145676",
+        "NCT02147561",
+        "NCT02176356",
+        "NCT02247193",
+        "NCT02261467",
+        "NCT02261493",
+        "NCT02351544",
+        "NCT02450526",
+        "NCT02498769",
+        "NCT02584686",
+        "NCT02965976",
+        "NCT03102762",
+        "NCT03320850",
+        "NCT03381261",
+        "NCT03569098",
+        "NCT03663101",
+        "NCT03799484",
+        "NCT03806933",
+        "NCT03861936",
+        "NCT04073303",
+        "NCT04965311",
+        "NCT04970407",
+        "NCT05028569",
+        "NCT05892770",
+        "NCT06218251",
+        "NCT07586072"
+      ],
+      "links": {
+        "NCT00156910": {
+          "20487038": [
+            "DERIVED"
+          ],
+          "21883197": [
+            "DERIVED"
+          ],
+          "25080874": [
+            "DERIVED"
+          ],
+          "25500317": [
+            "DERIVED"
+          ],
+          "31112399": [
+            "DERIVED"
+          ],
+          "33026630": [
+            "DERIVED"
+          ],
+          "33026631": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168428": {
+          "20487038": [
+            "DERIVED"
+          ],
+          "21883197": [
+            "DERIVED"
+          ],
+          "25080874": [
+            "DERIVED"
+          ],
+          "25500317": [
+            "DERIVED"
+          ],
+          "31112399": [
+            "DERIVED"
+          ],
+          "33026630": [
+            "DERIVED"
+          ],
+          "33026631": [
+            "DERIVED"
+          ]
+        },
+        "NCT00168454": {
+          "22464310": [
+            "DERIVED"
+          ]
+        },
+        "NCT00257660": {
+          "20359934": [
+            "RESULT"
+          ],
+          "25324317": [
+            "DERIVED"
+          ]
+        },
+        "NCT00284518": {
+          "23098762": [
+            "DERIVED"
+          ]
+        },
+        "NCT00288509": {
+          "20359934": [
+            "RESULT"
+          ],
+          "25324317": [
+            "DERIVED"
+          ]
+        },
+        "NCT00311376": {
+          "22503020": [
+            "DERIVED"
+          ],
+          "23892704": [
+            "DERIVED"
+          ],
+          "25288099": [
+            "DERIVED"
+          ]
+        },
+        "NCT00447772": {
+          "22021883": [
+            "RESULT"
+          ],
+          "23604344": [
+            "RESULT"
+          ]
+        },
+        "NCT00447876": {
+          "22673486": [
+            "RESULT"
+          ]
+        },
+        "NCT00451191": {
+          "21791356": [
+            "RESULT"
+          ]
+        },
+        "NCT00461292": {
+          "21798658": [
+            "DERIVED"
+          ],
+          "22965657": [
+            "DERIVED"
+          ],
+          "25288099": [
+            "DERIVED"
+          ]
+        },
+        "NCT00512135": {
+          "23190342": [
+            "RESULT"
+          ]
+        },
+        "NCT00549783": {
+          "21174051": [
+            "DERIVED"
+          ]
+        },
+        "NCT00661089": {
+          "23064478": [
+            "RESULT"
+          ]
+        },
+        "NCT00770029": {
+          "23379292": [
+            "RESULT"
+          ]
+        },
+        "NCT00777803": {
+          "21134045": [
+            "RESULT"
+          ]
+        },
+        "NCT00910520": {
+          "23608668": [
+            "DERIVED"
+          ],
+          "24754838": [
+            "DERIVED"
+          ],
+          "26231052": [
+            "DERIVED"
+          ]
+        },
+        "NCT00910845": {
+          "24754838": [
+            "DERIVED"
+          ],
+          "26231052": [
+            "DERIVED"
+          ],
+          "32665528": [
+            "DERIVED"
+          ]
+        },
+        "NCT00971620": {
+          "26244563": [
+            "RESULT"
+          ]
+        },
+        "NCT01249404": {
+          "29093068": [
+            "DERIVED"
+          ],
+          "32108436": [
+            "DERIVED"
+          ],
+          "32741133": [
+            "DERIVED"
+          ]
+        },
+        "NCT01251367": {
+          "29093068": [
+            "DERIVED"
+          ],
+          "31529136": [
+            "DERIVED"
+          ],
+          "32108436": [
+            "DERIVED"
+          ],
+          "32741133": [
+            "DERIVED"
+          ]
+        },
+        "NCT01261611": {
+          "27653448": [
+            "DERIVED"
+          ]
+        },
+        "NCT01313299": {
+          "26318836": [
+            "DERIVED"
+          ],
+          "28625615": [
+            "DERIVED"
+          ],
+          "28634000": [
+            "DERIVED"
+          ],
+          "29781237": [
+            "DERIVED"
+          ]
+        },
+        "NCT01313312": {
+          "29781237": [
+            "DERIVED"
+          ]
+        },
+        "NCT01313767": {
+          "26030192": [
+            "DERIVED"
+          ]
+        },
+        "NCT01392963": {
+          "24910934": [
+            "RESULT"
+          ],
+          "35588104": [
+            "DERIVED"
+          ]
+        },
+        "NCT01486264": {
+          "35330880": [
+            "RESULT"
+          ]
+        },
+        "NCT01516892": {
+          "26133547": [
+            "DERIVED"
+          ],
+          "29404713": [
+            "DERIVED"
+          ],
+          "30630956": [
+            "DERIVED"
+          ],
+          "41393002": [
+            "DERIVED"
+          ]
+        },
+        "NCT01575054": {
+          "29330071": [
+            "DERIVED"
+          ]
+        },
+        "NCT01662492": {
+          "29877131": [
+            "DERIVED"
+          ]
+        },
+        "NCT01682148": {
+          "31061021": [
+            "DERIVED"
+          ]
+        },
+        "NCT01686581": {
+          "30845917": [
+            "DERIVED"
+          ],
+          "34078259": [
+            "DERIVED"
+          ],
+          "40329224": [
+            "DERIVED"
+          ]
+        },
+        "NCT01700387": {
+          "15985582": [
+            "RESULT"
+          ],
+          "17105455": [
+            "RESULT"
+          ],
+          "20396496": [
+            "RESULT"
+          ]
+        },
+        "NCT01753310": {
+          "33524060": [
+            "DERIVED"
+          ]
+        },
+        "NCT01753336": {
+          "32884828": [
+            "DERIVED"
+          ]
+        },
+        "NCT01767519": {
+          "37160401": [
+            "DERIVED"
+          ]
+        },
+        "NCT01893411": {
+          "34092664": [
+            "RESULT"
+          ],
+          "36136523": [
+            "DERIVED"
+          ]
+        },
+        "NCT01896895": {
+          "32779096": [
+            "DERIVED"
+          ],
+          "33211907": [
+            "DERIVED"
+          ],
+          "34384301": [
+            "DERIVED"
+          ]
+        },
+        "NCT01905683": {
+          "34957963": [
+            "DERIVED"
+          ],
+          "36136523": [
+            "DERIVED"
+          ]
+        },
+        "NCT01945489": {
+          "32665528": [
+            "DERIVED"
+          ]
+        },
+        "NCT02002884": {
+          "34339951": [
+            "RESULT"
+          ],
+          "36136523": [
+            "DERIVED"
+          ]
+        },
+        "NCT02091739": {
+          "30918101": [
+            "DERIVED"
+          ],
+          "31794936": [
+            "DERIVED"
+          ]
+        },
+        "NCT02096081": {
+          "26509943": [
+            "RESULT"
+          ]
+        },
+        "NCT02106351": {
+          "30204515": [
+            "DERIVED"
+          ],
+          "33206382": [
+            "DERIVED"
+          ]
+        },
+        "NCT02116361": {
+          "31609787": [
+            "DERIVED"
+          ]
+        },
+        "NCT02191579": {
+          "31559634": [
+            "DERIVED"
+          ],
+          "32985341": [
+            "DERIVED"
+          ]
+        },
+        "NCT02195687": {
+          "34976286": [
+            "DERIVED"
+          ]
+        },
+        "NCT02207946": {
+          "33419261": [
+            "RESULT"
+          ]
+        },
+        "NCT02230956": {
+          "29753118": [
+            "DERIVED"
+          ]
+        },
+        "NCT02270736": {
+          "34341153": [
+            "RESULT"
+          ],
+          "36136523": [
+            "DERIVED"
+          ]
+        },
+        "NCT02321436": {
+          "29933562": [
+            "DERIVED"
+          ]
+        },
+        "NCT02353871": {
+          "36206385": [
+            "DERIVED"
+          ]
+        },
+        "NCT02493946": {
+          "36206385": [
+            "DERIVED"
+          ]
+        },
+        "NCT02660138": {
+          "35400537": [
+            "DERIVED"
+          ]
+        },
+        "NCT02660359": {
+          "35400537": [
+            "DERIVED"
+          ]
+        },
+        "NCT02969356": {
+          "34039905": [
+            "DERIVED"
+          ]
+        },
+        "NCT03052764": {
+          "33955921": [
+            "DERIVED"
+          ]
+        },
+        "NCT03223298": {
+          "38228287": [
+            "DERIVED"
+          ]
+        },
+        "NCT03543254": {
+          "35166150": [
+            "DERIVED"
+          ]
+        },
+        "NCT03598777": {
+          "39953376": [
+            "DERIVED"
+          ]
+        },
+        "NCT03915067": {
+          "38640068": [
+            "DERIVED"
+          ],
+          "40704633": [
+            "DERIVED"
+          ],
+          "41933889": [
+            "DERIVED"
+          ]
+        },
+        "NCT04594213": {
+          "39475143": [
+            "DERIVED"
+          ],
+          "40968493": [
+            "DERIVED"
+          ]
+        },
+        "NCT04622254": {
+          "39475143": [
+            "DERIVED"
+          ],
+          "40968493": [
+            "DERIVED"
+          ]
+        },
+        "NCT04766723": {
+          "42931526": [
+            "RESULT"
+          ]
+        }
+      }
+    },
+    "chlorambucil": {
+      "name": "CHLORAMBUCIL",
+      "seats": [
+        "L01A-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22chlorambucil%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i2-trials.json",
+      "observed": "2027-01-02T08:57:47.743951+00:00",
+      "sha256": "3db28e8978dd2a395a14bfa6720b4d934086b07d0a73147bff12b868c8e043fb",
+      "posted": {
+        "NCT00117598": {
+          "updated": "2015-03-30",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "9e86f0ae1df5b2529f90b5dd408e00eb3bac64174c2585e65067511e59018aa6"
+        },
+        "NCT00132691": {
+          "updated": "2016-11-25",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "43305466122fe7679824362a24a7c38e9b2e91eea7dcd417a0528928b0112042"
+        },
+        "NCT00210353": {
+          "updated": "2019-06-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "784930c0e76b51deb21b786fd345ba3f64b7be743dbf6c67c6d098bc10cd79ba"
+        },
+        "NCT00250718": {
+          "updated": "2015-08-03",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "1e6d69eb54fba2921347e0d86df0b6fcdae35e8bf6d010435d35589ee9014455"
+        },
+        "NCT00532129": {
+          "updated": "2016-04-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "a354ab4cd5914a4ff8cd819b450a9fa1eb59a5618c6bee1a50294bfcca7fbf3c"
+        },
+        "NCT00738374": {
+          "updated": "2017-08-15",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "2b4a239a3a6cf68eece8876ad8bbda920c9035ca12f001990567b49e104ca801"
+        },
+        "NCT00748189": {
+          "updated": "2019-06-25",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "f1bc4a9bee0c14a8e1e547feceb4c7b01a18da9c8f609b7ac7291b81787c73f2"
+        },
+        "NCT00875667": {
+          "updated": "2019-09-16",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "4e820fb4eac773038a6c94601abcdb92320f47ee1eee163b8340034418604ded"
+        },
+        "NCT00910910": {
+          "updated": "2019-07-09",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "2125f7dc1dd39e87855d2d93e53c6faf9fbad3623360c1f25c334eef8a96bff3"
+        },
+        "NCT01010061": {
+          "updated": "2018-09-14",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "63f75ecc3bba225785c5d86cd37fd4457bfe45f379f715107de3eaec2d332e15"
+        },
+        "NCT01056510": {
+          "updated": "2015-06-25",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "a7b44f46be01a5fa9f12fe96789cf7e541e98f7742f680b201eb584fc2cd2645"
+        },
+        "NCT01088048": {
+          "updated": "2021-03-18",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 9,
+          "record_sha256": "742c51b949e80170d9cbfb1521a626fda9c810c881f1ddc3a270ae64fa2eeacf"
+        },
+        "NCT01283386": {
+          "updated": "2019-03-14",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "68dbad380f2fbf4fdb8d0000507ec83c28a82c5c4ef6034f40012387ec15a701"
+        },
+        "NCT01403246": {
+          "updated": "2019-02-12",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "a861b4b3e551a590b31e6a25010aee63a7cc92b36f5e510b1de6926a4129c308"
+        },
+        "NCT01563055": {
+          "updated": "2015-08-10",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "b42088c80c6b3b178f7ed35bf7d7c5a4c7d8c0b4c798516e47c6f4b8785029f3"
+        },
+        "NCT01722487": {
+          "updated": "2017-11-30",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "2d61b4df5264222349769c17a5af6b2dfb04b86898a698c86902316785fdc889"
+        },
+        "NCT01724346": {
+          "updated": "2024-09-19",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "1833fd092c7b3dab009ab5f0b6040a09b53dc8430f9b5106de81b7bdf93f5890"
+        },
+        "NCT01808326": {
+          "updated": "2015-06-22",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "4ce22a35ee768ba47534c46009a47d8971c5f95ad506d434417309e8bd1a676f"
+        },
+        "NCT01868893": {
+          "updated": "2017-04-17",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "53af3cfecd48e6ebbead20fc2f91a320c7280d7a190aff6c4b212faceff847ab"
+        },
+        "NCT01905943": {
+          "updated": "2019-10-28",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 5,
+          "record_sha256": "f8e8d1b8b5a15af2beeb2b462fe8c73bccb9d0223f880f41e8a3c0bb989d5aa4"
+        },
+        "NCT01980875": {
+          "updated": "2018-11-19",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "4789d4852a26a847322bb7f4953fc2f27032e588e450e75e1a76918e9ae81f9a"
+        },
+        "NCT01998880": {
+          "updated": "2018-09-14",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "5616462e6a52dcc210c53198128ec407e192e2bcc008315cd0a72b93a4fb3da4"
+        },
+        "NCT02053610": {
+          "updated": "2018-09-14",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "1ca5f93da5723aaaa4469e23f81a9da395f1f3b267e64d3d322a7117bb6d5ea2"
+        },
+        "NCT02242942": {
+          "updated": "2026-12-29",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "8a4188a6cfb8ed899b8747552c785f0f5bce6e8d3fa2b50268bf16c91dc10c3f"
+        },
+        "NCT02264574": {
+          "updated": "2020-09-21",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "e703eb4518af26124d9e1d5171f73fa65cd6505db8da162b96872e848a0146c7"
+        },
+        "NCT02475681": {
+          "updated": "2026-11-16",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "f07e8f328d798ab9da31f7c90cedc0d4d12290dcbfb2cf2139f573684ced49e2"
+        },
+        "NCT02612311": {
+          "updated": "2024-12-13",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "59ad111a4843138ae67682f9461bdab2d68ea168be3522c7526bad96efc66fb9"
+        },
+        "NCT02788201": {
+          "updated": "2020-11-06",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "5c1622a8f156f4be8d9052935e451d8f6c1589b90d59e75861a65f672644f89a"
+        },
+        "NCT03462719": {
+          "updated": "2026-12-21",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 5,
+          "record_sha256": "da6c67ab18c7c370078e4dcd8374ac15b518750f5b80e17545394dd09f3532f1"
+        },
+        "NCT04075292": {
+          "updated": "2026-09-14",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "c720e0dd8f65d4f9e834cb1434929aedfe1948cd6a7385b8d7c647fdc6fa9c0b"
+        }
+      },
+      "total": 30,
+      "expanded_only": [
+        "NCT00117598",
+        "NCT00250718",
+        "NCT00875667",
+        "NCT01724346",
+        "NCT02788201"
+      ],
+      "missing_pmid": [
+        "NCT00738374",
+        "NCT01056510",
+        "NCT01283386",
+        "NCT01403246",
+        "NCT01563055",
+        "NCT01808326",
+        "NCT01868893",
+        "NCT01980875",
+        "NCT01998880",
+        "NCT02612311",
+        "NCT04075292"
+      ],
+      "links": {
+        "NCT00132691": {
+          "21652026": [
+            "DERIVED"
+          ],
+          "21840602": [
+            "RESULT"
+          ],
+          "21861971": [
+            "DERIVED"
+          ],
+          "22247489": [
+            "DERIVED"
+          ],
+          "22409563": [
+            "DERIVED"
+          ],
+          "23163490": [
+            "DERIVED"
+          ],
+          "25115882": [
+            "DERIVED"
+          ],
+          "26501236": [
+            "DERIVED"
+          ],
+          "26798977": [
+            "DERIVED"
+          ],
+          "28477440": [
+            "DERIVED"
+          ],
+          "32918964": [
+            "DERIVED"
+          ]
+        },
+        "NCT00210353": {
+          "23295789": [
+            "DERIVED"
+          ],
+          "37801707": [
+            "DERIVED"
+          ]
+        },
+        "NCT00532129": {
+          "24638012": [
+            "DERIVED"
+          ]
+        },
+        "NCT00748189": {
+          "25103870": [
+            "DERIVED"
+          ],
+          "25882396": [
+            "DERIVED"
+          ],
+          "33054084": [
+            "DERIVED"
+          ]
+        },
+        "NCT00910910": {
+          "28140392": [
+            "RESULT"
+          ]
+        },
+        "NCT01010061": {
+          "24401022": [
+            "DERIVED"
+          ],
+          "31050355": [
+            "DERIVED"
+          ],
+          "33131249": [
+            "DERIVED"
+          ],
+          "38620092": [
+            "DERIVED"
+          ]
+        },
+        "NCT01088048": {
+          "21816833": [
+            "DERIVED"
+          ],
+          "29296805": [
+            "DERIVED"
+          ],
+          "31723767": [
+            "DERIVED"
+          ]
+        },
+        "NCT01722487": {
+          "26639149": [
+            "DERIVED"
+          ],
+          "28751558": [
+            "DERIVED"
+          ],
+          "29880603": [
+            "DERIVED"
+          ],
+          "31196847": [
+            "DERIVED"
+          ],
+          "34865212": [
+            "DERIVED"
+          ],
+          "35014928": [
+            "DERIVED"
+          ],
+          "35377947": [
+            "DERIVED"
+          ],
+          "36617990": [
+            "DERIVED"
+          ],
+          "40266025": [
+            "DERIVED"
+          ]
+        },
+        "NCT01905943": {
+          "29749403": [
+            "DERIVED"
+          ],
+          "31455851": [
+            "DERIVED"
+          ],
+          "33605445": [
+            "DERIVED"
+          ]
+        },
+        "NCT02053610": {
+          "29255066": [
+            "DERIVED"
+          ]
+        },
+        "NCT02242942": {
+          "31166681": [
+            "DERIVED"
+          ],
+          "32888452": [
+            "DERIVED"
+          ],
+          "34709929": [
+            "DERIVED"
+          ],
+          "35708885": [
+            "DERIVED"
+          ],
+          "35829925": [
+            "DERIVED"
+          ],
+          "37072421": [
+            "DERIVED"
+          ],
+          "38620092": [
+            "DERIVED"
+          ],
+          "39082668": [
+            "DERIVED"
+          ],
+          "40944848": [
+            "DERIVED"
+          ]
+        },
+        "NCT02264574": {
+          "30522969": [
+            "RESULT"
+          ],
+          "34018029": [
+            "DERIVED"
+          ],
+          "34865212": [
+            "DERIVED"
+          ],
+          "35014928": [
+            "DERIVED"
+          ],
+          "35021599": [
+            "DERIVED"
+          ],
+          "40266025": [
+            "DERIVED"
+          ]
+        },
+        "NCT02475681": {
+          "32305093": [
+            "DERIVED"
+          ],
+          "38598745": [
+            "DERIVED"
+          ],
+          "40198878": [
+            "DERIVED"
+          ]
+        },
+        "NCT03462719": {
+          "37315225": [
+            "DERIVED"
+          ],
+          "37944541": [
+            "DERIVED"
+          ],
+          "38319255": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "dantrolene": {
+      "name": "DANTROLENE",
+      "seats": [
+        "M03C-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22dantrolene%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i3-trials.json",
+      "observed": "2027-01-02T08:57:48.579335+00:00",
+      "sha256": "65352bcb29b87d791616372fbedf2925e638e48078a3a74035cf35cd0087137c",
+      "posted": {
+        "NCT00964548": {
+          "updated": "2012-05-25",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "d81f009975f4a533dcbe394777ef2e9be2c28bb59662707d7d203b7184bcd4bf"
+        },
+        "NCT01024972": {
+          "updated": "2015-03-05",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "cb5258ef7e5f7c6188b2c3c37bdc86a8660e610033acced3d6f354523885a6ff"
+        },
+        "NCT01950520": {
+          "updated": "2024-10-16",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 14,
+          "record_sha256": "53060db82b20e1a567593bd3618c4b968fc567419b9a4107122685b4a117e715"
+        },
+        "NCT02513095": {
+          "updated": "2021-06-29",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "918865276f688ea2c45298132309cbd8fbe0bb3b3ddfe00ae8d8bbf2cb3cd98c"
+        },
+        "NCT02829268": {
+          "updated": "2024-03-13",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "8290100c7f8dd08a96fdac43015424a4d1038c22d7e3529f5e6be9afeb4aea05"
+        },
+        "NCT03189433": {
+          "updated": "2021-03-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "5413da3a1ebb95ef34b3d15e92b8ba1fa06988eda12887513d8338933956ca83"
+        },
+        "NCT03600376": {
+          "updated": "2021-05-19",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "b110f57bcd8895926be41fffc3b67f0bb2d135ccc345da872eda1230a530547c"
+        },
+        "NCT03762109": {
+          "updated": "2026-06-18",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "5f7fc7a2b820ab948c68527bba1824a7222db71ce21469ba0f703185eadde006"
+        },
+        "NCT04134845": {
+          "updated": "2026-10-08",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "982748ff641285f0b64958415d662392a15c711f7eda6813e618778c9dbde0e3"
+        }
+      },
+      "total": 9,
+      "expanded_only": [
+        "NCT03600376"
+      ],
+      "missing_pmid": [
+        "NCT02513095",
+        "NCT03189433",
+        "NCT03762109"
+      ],
+      "links": {
+        "NCT00964548": {
+          "21454813": [
+            "RESULT"
+          ]
+        },
+        "NCT01024972": {
+          "25344064": [
+            "RESULT"
+          ]
+        },
+        "NCT01950520": {
+          "29980535": [
+            "DERIVED"
+          ]
+        },
+        "NCT02829268": {
+          "34185708": [
+            "RESULT"
+          ]
+        },
+        "NCT04134845": {
+          "40894163": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "fusidic acid": {
+      "name": "FUSIDIC ACID",
+      "seats": [
+        "D06A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22fusidic+acid%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i4-trials.json",
+      "observed": "2027-01-02T08:57:49.409666+00:00",
+      "sha256": "15a60fbb19661835d3264e85f3e1c2bedf96a7e8460142b28d50c2a91cf1279e",
+      "posted": {
+        "NCT00718315": {
+          "updated": "2015-01-15",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "ed6a52d25f23a6c31ce88d78ffd19d214700fd6e1f2416a6e2a558567c7cc34b"
+        },
+        "NCT00986856": {
+          "updated": "2025-03-06",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "bbf1f6d979e472b0265543a677d63b96a2c0277c6538b66e720730fe3b3f653f"
+        },
+        "NCT02569541": {
+          "updated": "2020-01-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "f90a31a21120ae99b9407e7b17d9a990b93970c324d99b41a57f9c9e63127bd2"
+        },
+        "NCT04220554": {
+          "updated": "2024-01-30",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "0b92fb4b971e7774a78b939794b73324bb8de1b5baedcb21e516fc224711d73c"
+        }
+      },
+      "total": 4,
+      "expanded_only": [
+        "NCT00986856",
+        "NCT04220554"
+      ],
+      "missing_pmid": [
+        "NCT00718315",
+        "NCT02569541"
+      ],
+      "links": {}
+    },
+    "iron polymaltose": {
+      "name": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "seats": [
+        "B03A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22iron+polymaltose%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i5-trials.json",
+      "observed": "2027-01-02T08:57:50.234584+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "posted": {},
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "levocetirizine": {
+      "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+      "seats": [
+        "R06A-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22levocetirizine%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i6-trials.json",
+      "observed": "2027-01-02T08:57:50.993998+00:00",
+      "sha256": "34c0d7b9e1b5f167ed90198bba1c886f9a4a827560127f6402359da9fd545a7a",
+      "posted": {
+        "NCT00152464": {
+          "updated": "2019-01-22",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "31fbb94f93b3faff3cbcb9f8803a4f0661ba3f471067184c15b104418949258c"
+        },
+        "NCT00160563": {
+          "updated": "2015-03-03",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "6b713704634f2aded130f83fb86fbc970f9561b286063f236a4eb85bc6fc537d"
+        },
+        "NCT00160680": {
+          "updated": "2023-08-31",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "706e83d15e7dd6b7d6f26120acdc11e21af00705354d60b356dca0c3885473cf"
+        },
+        "NCT00264303": {
+          "updated": "2011-08-31",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "6e0e226a970c79dafc7a1250ea5e9dd7de53388e58aee60d0d61fff1dc30c5d0"
+        },
+        "NCT00291642": {
+          "updated": "2018-09-11",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 7,
+          "record_sha256": "5c99b9442cac5c21c50bc60be17204e9169946a3fda0f77ed9aa4162b0af9988"
+        },
+        "NCT00295022": {
+          "updated": "2018-09-11",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "3d06cbeb1d0c526e09ddec538f5bcd44da6a0f7906f072b342ed999ad4b233e2"
+        },
+        "NCT00359138": {
+          "updated": "2022-02-09",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "5700977b14fe29f7881d41c7b0c78c294e1464ab0b61a1801c101f90f5141c5c"
+        },
+        "NCT00375713": {
+          "updated": "2011-08-31",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "613dc40952eddf3848433d0f5c5f77e1165c1f8ae59909f61d3386b87976b7a6"
+        },
+        "NCT00619801": {
+          "updated": "2015-03-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "13931258dfe8533d632b82f9eb3cc42e3f43584c64fccfda061b2e5055127341"
+        },
+        "NCT00621959": {
+          "updated": "2020-07-16",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "be498e92eac41f8cebcb10cb3508e8186af3e9d9b5c32ca586bc856216747351"
+        },
+        "NCT00628108": {
+          "updated": "2015-03-06",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "2886a5d9e263c014b94e3bfc9e538c50070c653ca9c337db5e027ffa6f0a5798"
+        },
+        "NCT00653224": {
+          "updated": "2011-08-31",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "a57bee7da60be0cdb86ea651a09c97e8de78e8624f9b1495bb486aa4b0c3d6fc"
+        },
+        "NCT00826943": {
+          "updated": "2014-02-20",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "24b43d5f7e8276a47e7d44ebcfcbb2c7f7d8cf48df9512ef71e46790eadd1c5a"
+        },
+        "NCT00866788": {
+          "updated": "2017-07-11",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "86f2ab4724f4757e16e9719812e11ae36a37eb8db129ccca805470a8fdcdbe62"
+        },
+        "NCT00884325": {
+          "updated": "2013-08-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "9f4e07a22df7f05dc1b79d775500647a73aa3c06df4c7c30555d93be7549c4a5"
+        },
+        "NCT01392859": {
+          "updated": "2021-08-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "49b87e96c66be7f09c8d564a4f9e594a4aee3527dc6d99b8f8974614600b836f"
+        },
+        "NCT01563081": {
+          "updated": "2017-02-28",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "fc0fc098e9c69fb662e7b5301e9c0812ffdd04f5cf635763f8c5c2798e14c34b"
+        },
+        "NCT01586091": {
+          "updated": "2019-10-04",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "e7827f35b8e83f93d9f38634723624bf1ba23c518062b5c89ab51b4ff6244b69"
+        },
+        "NCT01722162": {
+          "updated": "2017-04-20",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "5c713db3e3d6e7293fc103ade7b888eb2f32d943f951d8daf35b984ea3544841"
+        },
+        "NCT03555890": {
+          "updated": "2020-06-02",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "b7966d424c9dc26f8062d96ed42f3095b5665838d501d871b050f0a2de9f657a"
+        }
+      },
+      "total": 20,
+      "expanded_only": [
+        "NCT00866788"
+      ],
+      "missing_pmid": [
+        "NCT00152464",
+        "NCT00160563",
+        "NCT00160680",
+        "NCT00264303",
+        "NCT00291642",
+        "NCT00295022",
+        "NCT00359138",
+        "NCT00375713",
+        "NCT00653224",
+        "NCT00826943",
+        "NCT00884325",
+        "NCT01392859",
+        "NCT01563081",
+        "NCT01722162",
+        "NCT03555890"
+      ],
+      "links": {
+        "NCT00619801": {
+          "20819318": [
+            "DERIVED"
+          ]
+        },
+        "NCT00621959": {
+          "20350147": [
+            "DERIVED"
+          ],
+          "20377116": [
+            "DERIVED"
+          ]
+        },
+        "NCT00628108": {
+          "20819318": [
+            "DERIVED"
+          ]
+        },
+        "NCT01586091": {
+          "23147964": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "neomycin": {
+      "name": "NEOMYCIN (SULFATE)",
+      "seats": [
+        "J01G-3"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22neomycin%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i7-trials.json",
+      "observed": "2027-01-02T08:57:51.795482+00:00",
+      "sha256": "4afe791a55ee0642c8a96b8fd7b51d9b533115d67c7b936255e71a89c407f751",
+      "posted": {
+        "NCT00062868": {
+          "updated": "2020-06-09",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 9,
+          "record_sha256": "44b347f8263c248390ffb5fc7c2c001222b06819babfe516f258eac9e7e9eec3"
+        },
+        "NCT00308061": {
+          "updated": "2017-07-31",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "fc88cfd6d9c965f8d9d2669410e8c8dd63ae5cfe24848649a364a98b0859f463"
+        },
+        "NCT00322049": {
+          "updated": "2018-01-19",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "5f21f126f2a8571534eb296e8788c7429c2143d8cadbe6088ee8b51d6985e16a"
+        },
+        "NCT00350337": {
+          "updated": "2021-02-12",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "861730e6adcd6255ae8aeebde919ae4a2e6b1293dd6fd6608ca22fa075997e84"
+        },
+        "NCT00945334": {
+          "updated": "2015-08-10",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "d2d0eb98e7ac3733ceb4ad14d509d218f1261510e2ccb5401995dd4587544e6a"
+        },
+        "NCT00997139": {
+          "updated": "2015-01-05",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "d3afd3d9a56b71b32c32a3eb8d055fa17fdd2204322f01e659fa2bb5fd1b3c88"
+        },
+        "NCT01638429": {
+          "updated": "2019-05-02",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "06842e46c31b9c136885116c108190ebfdf6910820a917bed3de12222711c449"
+        },
+        "NCT01778179": {
+          "updated": "2020-10-14",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "0bb2584db0c4136b033403e265f603a39532889b7d778a90b131db86cbae10f2"
+        },
+        "NCT02154061": {
+          "updated": "2018-08-15",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "35e4c2bd0238629ee70cdecb7e150ee8471e5783140f4067105f2c9aeabcd5c8"
+        },
+        "NCT02168478": {
+          "updated": "2015-12-11",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "6d3ed6ca003b3b81ec43837b879c5f502e587e128019ab556ccb44818d768948"
+        },
+        "NCT02320695": {
+          "updated": "2016-01-05",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 6,
+          "record_sha256": "2bb0205010bf5316ae112fd8d2f1d3308ada0e5c28784429f181cab3b92e1ed2"
+        },
+        "NCT02515656": {
+          "updated": "2019-01-22",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "0fd0b22459e11500a66bc7b2dfec2fda5f71e8132e87bd63d26cac3901d13280"
+        },
+        "NCT02582255": {
+          "updated": "2020-01-14",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "e5754e424f52aa36b42d830b42ad099a94e64907a780b33af8580ceebe6cccc4"
+        },
+        "NCT02730962": {
+          "updated": "2023-02-22",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "fd1f2ea22bbc0fb01fa40a8a178a6041de4c193ebcc618b756931867cb3bba72"
+        },
+        "NCT02765256": {
+          "updated": "2024-02-06",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 7,
+          "record_sha256": "0587d47f65d88d1e7b1428a13418ba78c89b7abaad50f9f32be451b236fa3aa2"
+        },
+        "NCT03476317": {
+          "updated": "2022-02-09",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "f726b01e234f309c4c1e4fbab18fe1ffe957bccdbb70940673c16e4ff66b9072"
+        },
+        "NCT03557008": {
+          "updated": "2023-06-08",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "27140d9559d75656d09112036fafca7cd7a5212d499ff030a61bafc678f825da"
+        }
+      },
+      "total": 17,
+      "expanded_only": [
+        "NCT00062868",
+        "NCT00308061",
+        "NCT00322049",
+        "NCT00350337",
+        "NCT01778179",
+        "NCT02320695",
+        "NCT02515656",
+        "NCT02582255"
+      ],
+      "missing_pmid": [
+        "NCT00945334",
+        "NCT00997139",
+        "NCT01638429",
+        "NCT02168478",
+        "NCT02730962",
+        "NCT02765256",
+        "NCT03476317",
+        "NCT03557008"
+      ],
+      "links": {
+        "NCT02154061": {
+          "34174187": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "noscapine": {
+      "name": "NOSCAPINE",
+      "seats": [
+        "R05D-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22noscapine%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i8-trials.json",
+      "observed": "2027-01-02T08:57:52.760707+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "posted": {},
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "permethrin": {
+      "name": "PERMETHRIN",
+      "seats": [
+        "P03A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22permethrin%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i9-trials.json",
+      "observed": "2027-01-02T08:57:53.506476+00:00",
+      "sha256": "0bb5e9e06e86cd178e1676a79c443f0416e9c3f6d69ca1a83dbf8b533c3e6312",
+      "posted": {
+        "NCT00545168": {
+          "updated": "2012-10-11",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "76fd8fe0fa9fac0adf351aab8f62a9863afdeecea94fb99c6758be35d2e55863"
+        },
+        "NCT00545753": {
+          "updated": "2012-10-11",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "260325de506fbbe2a5fc48d67f3f3722be57a8a06ed3e547f9a1d4fcb2d4886d"
+        },
+        "NCT00927472": {
+          "updated": "2014-08-04",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "c98f4ddb36a8c5bd3751248795d36ab46d04dfb8c13c3cf919aed98fc80869b9"
+        },
+        "NCT00963508": {
+          "updated": "2014-06-13",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "62f19cf21a2d3a3d86cd8fc4d90f96f7c27b89a3926cd11547e7b687ed103db3"
+        },
+        "NCT01454414": {
+          "updated": "2021-03-30",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "cd504fd2f98ab749643939e24d9749be4210b3e17f7a9d27f14d32576a18b9b3"
+        },
+        "NCT01514513": {
+          "updated": "2015-01-01",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "05f52dcaa516b63ee6c676e3f3aa4300978f13e82f4295d6404b6ac496a377b1"
+        },
+        "NCT02094716": {
+          "updated": "2023-04-26",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "de6d9745b914e60a45ed1ed77dc736b9306c51f33d76b31a6fff89cb931e8349"
+        },
+        "NCT02213055": {
+          "updated": "2016-07-29",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "33e6774dd5b22744e088be8e328d4383ed95fafd884b6a46c601cb77d4692135"
+        },
+        "NCT02333799": {
+          "updated": "2025-09-08",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "9f94443cc1cf118721a6d22dcc29a75dc92977f7ccdd522a20a3defa80955c9e"
+        },
+        "NCT02775617": {
+          "updated": "2019-09-17",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "21947c23f0af3c33d3e999357659ecbfc6f5280042fb4e8daf9c37ea7b6abd57"
+        },
+        "NCT02978508": {
+          "updated": "2020-09-02",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "818129ba70d6c1e5bcfa18e7ee8adc9b346f6094a68bd04cedb23bcd99df4cb5"
+        },
+        "NCT03178942": {
+          "updated": "2019-03-26",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "2d57ed3f98950a3fa499320658d7d410e9fa6c6b4b166866fb46af5ea421240f"
+        },
+        "NCT03236168": {
+          "updated": "2019-06-14",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "ef55b822adaa37cb63e245acd9c4d84d34ecb0e14e720ba5a69c5d355e035821"
+        },
+        "NCT05565820": {
+          "updated": "2025-02-24",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "bc72beb2a381e2e6d1023446d4f1ba01322193621b498d435b220c776496c660"
+        }
+      },
+      "total": 14,
+      "expanded_only": [
+        "NCT02333799",
+        "NCT05565820"
+      ],
+      "missing_pmid": [
+        "NCT00545168",
+        "NCT00545753",
+        "NCT00927472",
+        "NCT01514513",
+        "NCT02094716",
+        "NCT02978508",
+        "NCT03178942"
+      ],
+      "links": {
+        "NCT00963508": {
+          "17845167": [
+            "RESULT"
+          ]
+        },
+        "NCT01454414": {
+          "24745637": [
+            "RESULT"
+          ]
+        },
+        "NCT02213055": {
+          "26092045": [
+            "DERIVED"
+          ]
+        },
+        "NCT02775617": {
+          "29985978": [
+            "DERIVED"
+          ]
+        },
+        "NCT03236168": {
+          "30252856": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "risdiplam": {
+      "name": "RISDIPLAM",
+      "seats": [
+        "M09A-2"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22risdiplam%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i10-trials.json",
+      "observed": "2027-01-02T08:57:54.326227+00:00",
+      "sha256": "b0f741d2983fcb2969de4fdf4825a8f5ad82997239089073129cdd590b45a7b6",
+      "posted": {
+        "NCT02908685": {
+          "updated": "2024-04-24",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "53e5fd51f5a15390f7142411cd530f9114065de192fec4e7546735f42f522c66"
+        },
+        "NCT02913482": {
+          "updated": "2024-08-07",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "6159e140a3b6fe863d53b6da7eb14b99a8e409eca626feb430de784cfcb49945"
+        },
+        "NCT03032172": {
+          "updated": "2025-10-01",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "128feb44cfd9011886d2817f19f9af8816dc38d0952a9f1af9b1cc1c01d7a383"
+        },
+        "NCT03779334": {
+          "updated": "2026-10-08",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "b14e201dbc340928c0ea1db5cb9fc434b259ad6d44e08882bf00ef9269d34166"
+        },
+        "NCT03920865": {
+          "updated": "2021-02-21",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "82d36771d1ea87d6e55f79e3fcad69accf93a9901148ab1fb379a1495e44fbf5"
+        },
+        "NCT03988907": {
+          "updated": "2020-10-19",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "a00cb4671c8cec51a4e19abbcf9d95ce58da5ab396e3aeb211f2dec38b879fed"
+        },
+        "NCT05386680": {
+          "updated": "2026-01-13",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 1,
+          "record_sha256": "fffb3d103225439ed9a1a3c49c20a41b4ec080fc546ecb72b2d8a1d72c86f285"
+        },
+        "NCT05808764": {
+          "updated": "2026-11-25",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "678901adb8cb8ff7b760ec6ce9a334678d97648a4478883ead9cf6da8fba57d6"
+        }
+      },
+      "total": 8,
+      "expanded_only": [
+        "NCT05386680"
+      ],
+      "missing_pmid": [
+        "NCT03920865",
+        "NCT05808764"
+      ],
+      "links": {
+        "NCT02908685": {
+          "34942136": [
+            "DERIVED"
+          ],
+          "37148485": [
+            "DERIVED"
+          ]
+        },
+        "NCT02913482": {
+          "33626251": [
+            "DERIVED"
+          ],
+          "34320287": [
+            "DERIVED"
+          ],
+          "35906608": [
+            "DERIVED"
+          ],
+          "36244364": [
+            "DERIVED"
+          ],
+          "37148485": [
+            "DERIVED"
+          ],
+          "38705943": [
+            "DERIVED"
+          ],
+          "42385757": [
+            "DERIVED"
+          ]
+        },
+        "NCT03032172": {
+          "37148485": [
+            "DERIVED"
+          ]
+        },
+        "NCT03779334": {
+          "40802943": [
+            "DERIVED"
+          ]
+        },
+        "NCT03988907": {
+          "37148485": [
+            "DERIVED"
+          ]
+        }
+      }
+    },
+    "stanozolol": {
+      "name": "STANOZOLOL",
+      "seats": [
+        "A14A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22stanozolol%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i11-trials.json",
+      "observed": "2027-01-02T08:57:55.112301+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "posted": {},
+      "total": 0,
+      "expanded_only": [],
+      "missing_pmid": [],
+      "links": {}
+    },
+    "trazodone": {
+      "name": "TRAZODONE HYDROCHLORIDE",
+      "seats": [
+        "N06A-1"
+      ],
+      "needed": 1,
+      "request": "https://clinicaltrials.gov/api/v2/studies?query.intr=%22trazodone%22&filter.advanced=AREA%5BHasResults%5Dtrue&fields=NCTId%2CBriefTitle%2COverallStatus%2CEnrollmentCount%2CReferencePMID%2CReferenceType%2CInterventionName%2CInterventionOtherName%2CLastUpdatePostDate%2CHasResults&pageSize=1000&countTotal=true",
+      "path": "review/u79i12-trials.json",
+      "observed": "2027-01-02T08:57:55.936343+00:00",
+      "sha256": "0d9f2ddfe320d5439ca239971bfb6f8cdef9410a35e0c0eaec05584180950f5d",
+      "posted": {
+        "NCT00253890": {
+          "updated": "2013-12-11",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "56fe0752e608f8c8f35f7cb060fe9ce1a488788d2b223fa80385b8e702a3dec2"
+        },
+        "NCT00707915": {
+          "updated": "2012-03-27",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 1,
+          "record_sha256": "83bbc75c8263cf359217d69af03fea004adf63040f7fcab4df0653c36a168bf8"
+        },
+        "NCT00775203": {
+          "updated": "2012-04-27",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "448e0513262da9758e18e87b473b71a7239503dd17e274592d17f9d49094ec7f"
+        },
+        "NCT00839072": {
+          "updated": "2012-04-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "a413a0a1cbe46f27b24490004e5fc9dd1564a65ce7b40c41b01c01da9e17f2e6"
+        },
+        "NCT01030874": {
+          "updated": "2021-07-01",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 5,
+          "record_sha256": "5682231e2374edcdcb6f42aeeed8bbe75630946cb5cf7496e5e568e86452caec"
+        },
+        "NCT01121900": {
+          "updated": "2012-04-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "e8a2ec2febe73927d0599970bd5c6e3046e2a33854ec0a6d373641921b37fe70"
+        },
+        "NCT01121913": {
+          "updated": "2012-04-27",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "fae5b3f2545deb9b7d1543143bfbf61c840bf8cbc4eb66f838f1ef9ab01eb6c6"
+        },
+        "NCT01121926": {
+          "updated": "2012-04-30",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "92ae253325d88dd4372fbd48bc964c595047a18ea2866807c6e52a28fc5391dc"
+        },
+        "NCT01347541": {
+          "updated": "2021-03-10",
+          "literal": false,
+          "linked": false,
+          "intervention_count": 4,
+          "record_sha256": "c24e1b8096a7193ae6a5e3120c22bb4a1178ec92bf49f92b3e87ec415ee9179e"
+        },
+        "NCT01348542": {
+          "updated": "2020-02-25",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "8de3debfbe2308f356fa8b58279a2ebfd1dc1a911edd3ebf56118e2b0dacda9d"
+        },
+        "NCT01651442": {
+          "updated": "2021-03-29",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "43ac3eb9b0403ab798d800def485601c0820b2362e524b857445155b69b097d0"
+        },
+        "NCT01662297": {
+          "updated": "2018-10-16",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 2,
+          "record_sha256": "93f81910878f435c49dc1984c1d1bf1d2f221e885a5576bb3cfdecf38d4ce981"
+        },
+        "NCT01817907": {
+          "updated": "2017-02-24",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 2,
+          "record_sha256": "3c10577ad353961191f518e4e1b521efe2248ece85b440cd9d9899c299eab30b"
+        },
+        "NCT01943435": {
+          "updated": "2018-04-02",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 5,
+          "record_sha256": "374ec4d005b0c1e0aa5210ba6da76640f7bd2884413b78f2ec865ce3b64ab548"
+        },
+        "NCT02458469": {
+          "updated": "2021-06-14",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "47bc295e7557c7256345e842975f4e122773f1204755490e30a97c9b8ee2cd18"
+        },
+        "NCT02655354": {
+          "updated": "2021-07-02",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 14,
+          "record_sha256": "c3a9df52753b9176afc508bade8268c120412b8a5af8041e2d1efedf6dd94984"
+        },
+        "NCT03534284": {
+          "updated": "2024-02-05",
+          "literal": true,
+          "linked": true,
+          "intervention_count": 3,
+          "record_sha256": "a7419f34350fd0ca0779f4db2b7e9bca64f642e690f888da5a1746705ace9551"
+        },
+        "NCT04468776": {
+          "updated": "2025-02-24",
+          "literal": true,
+          "linked": false,
+          "intervention_count": 3,
+          "record_sha256": "a3ce3666c4e8e6977c45807155ef067e7cb229ee00451f30d425283048153bf3"
+        },
+        "NCT05071612": {
+          "updated": "2026-08-12",
+          "literal": false,
+          "linked": true,
+          "intervention_count": 4,
+          "record_sha256": "14a6dc1239492697fcc10beba963572121ba5c17c3f96bec250f0b0eeb004f20"
+        }
+      },
+      "total": 19,
+      "expanded_only": [
+        "NCT00707915",
+        "NCT01030874",
+        "NCT01347541",
+        "NCT05071612"
+      ],
+      "missing_pmid": [
+        "NCT00839072",
+        "NCT01121900",
+        "NCT01121913",
+        "NCT01121926",
+        "NCT01662297",
+        "NCT02458469",
+        "NCT04468776"
+      ],
+      "links": {
+        "NCT00253890": {
+          "20155590": [
+            "DERIVED"
+          ]
+        },
+        "NCT00775203": {
+          "19724732": [
+            "RESULT"
+          ]
+        },
+        "NCT01348542": {
+          "32780015": [
+            "DERIVED"
+          ],
+          "33675113": [
+            "DERIVED"
+          ]
+        },
+        "NCT01651442": {
+          "26940892": [
+            "DERIVED"
+          ],
+          "32639561": [
+            "DERIVED"
+          ],
+          "34792177": [
+            "DERIVED"
+          ],
+          "38153735": [
+            "DERIVED"
+          ]
+        },
+        "NCT01817907": {
+          "25719754": [
+            "DERIVED"
+          ]
+        },
+        "NCT01943435": {
+          "30646197": [
+            "DERIVED"
+          ],
+          "41366694": [
+            "DERIVED"
+          ]
+        },
+        "NCT02655354": {
+          "27130272": [
+            "DERIVED"
+          ],
+          "33688908": [
+            "DERIVED"
+          ],
+          "34225296": [
+            "DERIVED"
+          ],
+          "34932440": [
+            "DERIVED"
+          ],
+          "35979039": [
+            "DERIVED"
+          ],
+          "37085877": [
+            "DERIVED"
+          ],
+          "38287923": [
+            "DERIVED"
+          ]
+        },
+        "NCT03534284": {
+          "33081705": [
+            "DERIVED"
+          ],
+          "38224591": [
+            "DERIVED"
+          ]
+        }
+      }
+    }
+  },
+  "delta": {
+    "pmids": 191,
+    "revisit": [
+      "15985582",
+      "17105455",
+      "17845167",
+      "19724732",
+      "20155590",
+      "20350147",
+      "20359934",
+      "20377116",
+      "20396496",
+      "20487038",
+      "20819318",
+      "21134045",
+      "21174051",
+      "21454813",
+      "21652026",
+      "21791356",
+      "21798658",
+      "21816833",
+      "21840602",
+      "21861971",
+      "21883197",
+      "22021883",
+      "22247489",
+      "22409563",
+      "22464310",
+      "22503020",
+      "22673486",
+      "22965657",
+      "23064478",
+      "23098762",
+      "23147964",
+      "23163490",
+      "23190342",
+      "23295789",
+      "23379292",
+      "23604344",
+      "23608668",
+      "23892704",
+      "24401022",
+      "24638012",
+      "24745637",
+      "24754838",
+      "24910934",
+      "25080874",
+      "25103870",
+      "25115882",
+      "25288099",
+      "25324317",
+      "25344064",
+      "25500317",
+      "25719754",
+      "25882396",
+      "26030192",
+      "26092045",
+      "26133547",
+      "26231052",
+      "26244563",
+      "26318836",
+      "26501236",
+      "26509943",
+      "26639149",
+      "26798977",
+      "26940892",
+      "27130272",
+      "27653448",
+      "28140392",
+      "28477440",
+      "28625615",
+      "28634000",
+      "28751558",
+      "29093068",
+      "29255066",
+      "29296805",
+      "29330071",
+      "29404713",
+      "29749403",
+      "29753118",
+      "29781237",
+      "29877131",
+      "29880603",
+      "29933562",
+      "29980535",
+      "29985978",
+      "30204515",
+      "30252856",
+      "30522969",
+      "30630956",
+      "30646197",
+      "30845917",
+      "30918101",
+      "31050355",
+      "31061021",
+      "31112399",
+      "31166681",
+      "31196847",
+      "31455851",
+      "31529136",
+      "31559634",
+      "31609787",
+      "31723767",
+      "31794936",
+      "32108436",
+      "32305093",
+      "32639561",
+      "32665528",
+      "32741133",
+      "32779096",
+      "32780015",
+      "32884828",
+      "32888452",
+      "32918964",
+      "32985341",
+      "33026630",
+      "33026631",
+      "33054084",
+      "33081705",
+      "33131249",
+      "33206382",
+      "33211907",
+      "33419261",
+      "33524060",
+      "33605445",
+      "33626251",
+      "33675113",
+      "33688908",
+      "33955921",
+      "34018029",
+      "34039905",
+      "34078259",
+      "34092664",
+      "34174187",
+      "34185708",
+      "34225296",
+      "34320287",
+      "34339951",
+      "34341153",
+      "34384301",
+      "34709929",
+      "34792177",
+      "34865212",
+      "34932440",
+      "34942136",
+      "34957963",
+      "34976286",
+      "35014928",
+      "35021599",
+      "35166150",
+      "35330880",
+      "35377947",
+      "35400537",
+      "35588104",
+      "35708885",
+      "35829925",
+      "35906608",
+      "35979039",
+      "36136523",
+      "36206385",
+      "36244364",
+      "36617990",
+      "37072421",
+      "37085877",
+      "37148485",
+      "37160401",
+      "37315225",
+      "37801707",
+      "37944541",
+      "38153735",
+      "38224591",
+      "38228287",
+      "38287923",
+      "38319255",
+      "38598745",
+      "38620092",
+      "38640068",
+      "38705943",
+      "39082668",
+      "39475143",
+      "39953376",
+      "40198878",
+      "40266025",
+      "40329224",
+      "40704633",
+      "40802943",
+      "40894163",
+      "40944848",
+      "40968493",
+      "41366694",
+      "41393002",
+      "41933889",
+      "42385757",
+      "42931526"
+    ],
+    "removed": [],
+    "unchanged": 0
+  },
+  "trial_delta": {
+    "unique_trials": 478,
+    "without_result_pmid": [
+      "NCT00076687",
+      "NCT00152464",
+      "NCT00160563",
+      "NCT00160680",
+      "NCT00165776",
+      "NCT00178191",
+      "NCT00178646",
+      "NCT00194610",
+      "NCT00208091",
+      "NCT00250718",
+      "NCT00264303",
+      "NCT00280384",
+      "NCT00291642",
+      "NCT00295022",
+      "NCT00320281",
+      "NCT00359138",
+      "NCT00375713",
+      "NCT00432341",
+      "NCT00432666",
+      "NCT00439140",
+      "NCT00462449",
+      "NCT00465738",
+      "NCT00479154",
+      "NCT00496964",
+      "NCT00515437",
+      "NCT00528541",
+      "NCT00529386",
+      "NCT00535938",
+      "NCT00545168",
+      "NCT00545753",
+      "NCT00564681",
+      "NCT00575016",
+      "NCT00653224",
+      "NCT00660192",
+      "NCT00667095",
+      "NCT00702754",
+      "NCT00707915",
+      "NCT00711087",
+      "NCT00718315",
+      "NCT00725322",
+      "NCT00732680",
+      "NCT00738374",
+      "NCT00761592",
+      "NCT00765375",
+      "NCT00770211",
+      "NCT00773253",
+      "NCT00812838",
+      "NCT00822523",
+      "NCT00822926",
+      "NCT00826943",
+      "NCT00839072",
+      "NCT00845897",
+      "NCT00850421",
+      "NCT00856414",
+      "NCT00856999",
+      "NCT00866788",
+      "NCT00876447",
+      "NCT00884325",
+      "NCT00894517",
+      "NCT00900666",
+      "NCT00908050",
+      "NCT00915525",
+      "NCT00927472",
+      "NCT00945295",
+      "NCT00945334",
+      "NCT00959907",
+      "NCT00986570",
+      "NCT00986856",
+      "NCT00989768",
+      "NCT00997139",
+      "NCT01004042",
+      "NCT01014871",
+      "NCT01030874",
+      "NCT01032954",
+      "NCT01045694",
+      "NCT01056510",
+      "NCT01071096",
+      "NCT01107392",
+      "NCT01121900",
+      "NCT01121913",
+      "NCT01121926",
+      "NCT01128738",
+      "NCT01129583",
+      "NCT01153815",
+      "NCT01167257",
+      "NCT01189747",
+      "NCT01189760",
+      "NCT01205451",
+      "NCT01220726",
+      "NCT01224015",
+      "NCT01225341",
+      "NCT01226706",
+      "NCT01233999",
+      "NCT01249417",
+      "NCT01251380",
+      "NCT01262339",
+      "NCT01269801",
+      "NCT01271452",
+      "NCT01274611",
+      "NCT01283386",
+      "NCT01308060",
+      "NCT01309802",
+      "NCT01333397",
+      "NCT01347541",
+      "NCT01357980",
+      "NCT01387074",
+      "NCT01391299",
+      "NCT01391312",
+      "NCT01392859",
+      "NCT01403246",
+      "NCT01421719",
+      "NCT01422161",
+      "NCT01432379",
+      "NCT01459666",
+      "NCT01464307",
+      "NCT01483209",
+      "NCT01485601",
+      "NCT01514513",
+      "NCT01518257",
+      "NCT01529203",
+      "NCT01563055",
+      "NCT01563081",
+      "NCT01584843",
+      "NCT01586819",
+      "NCT01591746",
+      "NCT01600716",
+      "NCT01603602",
+      "NCT01603615",
+      "NCT01603628",
+      "NCT01603641",
+      "NCT01608659",
+      "NCT01608672",
+      "NCT01635504",
+      "NCT01638429",
+      "NCT01662297",
+      "NCT01682603",
+      "NCT01722162",
+      "NCT01728337",
+      "NCT01749410",
+      "NCT01777620",
+      "NCT01778179",
+      "NCT01780636",
+      "NCT01797081",
+      "NCT01797094",
+      "NCT01808326",
+      "NCT01811004",
+      "NCT01814670",
+      "NCT01814774",
+      "NCT01833130",
+      "NCT01852045",
+      "NCT01852058",
+      "NCT01859507",
+      "NCT01868893",
+      "NCT01917006",
+      "NCT01921270",
+      "NCT01980875",
+      "NCT01998880",
+      "NCT02010775",
+      "NCT02037425",
+      "NCT02043145",
+      "NCT02044302",
+      "NCT02051933",
+      "NCT02058836",
+      "NCT02070302",
+      "NCT02072928",
+      "NCT02088632",
+      "NCT02094716",
+      "NCT02097121",
+      "NCT02145676",
+      "NCT02147561",
+      "NCT02160288",
+      "NCT02160535",
+      "NCT02168478",
+      "NCT02176356",
+      "NCT02177617",
+      "NCT02221648",
+      "NCT02247193",
+      "NCT02261467",
+      "NCT02261493",
+      "NCT02297100",
+      "NCT02297503",
+      "NCT02320695",
+      "NCT02334423",
+      "NCT02334436",
+      "NCT02351544",
+      "NCT02369068",
+      "NCT02428608",
+      "NCT02450526",
+      "NCT02458469",
+      "NCT02479139",
+      "NCT02498769",
+      "NCT02513095",
+      "NCT02515656",
+      "NCT02569541",
+      "NCT02584686",
+      "NCT02600715",
+      "NCT02612311",
+      "NCT02623829",
+      "NCT02639052",
+      "NCT02711995",
+      "NCT02718118",
+      "NCT02730962",
+      "NCT02736890",
+      "NCT02765256",
+      "NCT02788201",
+      "NCT02849418",
+      "NCT02909907",
+      "NCT02965976",
+      "NCT02973269",
+      "NCT02978508",
+      "NCT02995967",
+      "NCT03033355",
+      "NCT03078270",
+      "NCT03102762",
+      "NCT03137407",
+      "NCT03178942",
+      "NCT03189433",
+      "NCT03261167",
+      "NCT03301272",
+      "NCT03302741",
+      "NCT03320850",
+      "NCT03326856",
+      "NCT03367429",
+      "NCT03381261",
+      "NCT03469999",
+      "NCT03476317",
+      "NCT03501043",
+      "NCT03508921",
+      "NCT03523091",
+      "NCT03555890",
+      "NCT03557008",
+      "NCT03569098",
+      "NCT03571334",
+      "NCT03639766",
+      "NCT03655691",
+      "NCT03663101",
+      "NCT03687736",
+      "NCT03698409",
+      "NCT03712449",
+      "NCT03736928",
+      "NCT03762109",
+      "NCT03786770",
+      "NCT03799484",
+      "NCT03806933",
+      "NCT03821402",
+      "NCT03825315",
+      "NCT03839693",
+      "NCT03848143",
+      "NCT03861936",
+      "NCT03911102",
+      "NCT03912805",
+      "NCT03920865",
+      "NCT03922139",
+      "NCT03960957",
+      "NCT03991299",
+      "NCT04073303",
+      "NCT04075292",
+      "NCT04080882",
+      "NCT04099667",
+      "NCT04148872",
+      "NCT04247074",
+      "NCT04249583",
+      "NCT04249687",
+      "NCT04448171",
+      "NCT04468776",
+      "NCT04609020",
+      "NCT04648891",
+      "NCT04755595",
+      "NCT04763265",
+      "NCT04815967",
+      "NCT04849988",
+      "NCT04871451",
+      "NCT04879524",
+      "NCT04916444",
+      "NCT04949399",
+      "NCT04965311",
+      "NCT04970407",
+      "NCT04994535",
+      "NCT05006417",
+      "NCT05013424",
+      "NCT05028569",
+      "NCT05089357",
+      "NCT05100199",
+      "NCT05127018",
+      "NCT05134649",
+      "NCT05146999",
+      "NCT05152576",
+      "NCT05158166",
+      "NCT05284019",
+      "NCT05308979",
+      "NCT05320393",
+      "NCT05565820",
+      "NCT05565950",
+      "NCT05605756",
+      "NCT05719285",
+      "NCT05730556",
+      "NCT05773053",
+      "NCT05808764",
+      "NCT05892770",
+      "NCT06070987",
+      "NCT06080438",
+      "NCT06218251",
+      "NCT06319898",
+      "NCT07452510",
+      "NCT07586072"
+    ],
+    "added": [
+      "NCT00062868",
+      "NCT00076687",
+      "NCT00117598",
+      "NCT00132691",
+      "NCT00152464",
+      "NCT00156910",
+      "NCT00160563",
+      "NCT00160680",
+      "NCT00165776",
+      "NCT00168428",
+      "NCT00168454",
+      "NCT00178191",
+      "NCT00178646",
+      "NCT00194610",
+      "NCT00208091",
+      "NCT00210353",
+      "NCT00250718",
+      "NCT00253890",
+      "NCT00257660",
+      "NCT00264303",
+      "NCT00280384",
+      "NCT00284518",
+      "NCT00288509",
+      "NCT00291642",
+      "NCT00295022",
+      "NCT00308061",
+      "NCT00311376",
+      "NCT00320281",
+      "NCT00322049",
+      "NCT00345332",
+      "NCT00350337",
+      "NCT00359138",
+      "NCT00372970",
+      "NCT00375713",
+      "NCT00403273",
+      "NCT00406367",
+      "NCT00407030",
+      "NCT00432341",
+      "NCT00432666",
+      "NCT00439140",
+      "NCT00447772",
+      "NCT00447876",
+      "NCT00451191",
+      "NCT00460564",
+      "NCT00460655",
+      "NCT00461292",
+      "NCT00462449",
+      "NCT00465738",
+      "NCT00479154",
+      "NCT00496964",
+      "NCT00512135",
+      "NCT00515437",
+      "NCT00528541",
+      "NCT00529386",
+      "NCT00532129",
+      "NCT00535938",
+      "NCT00545168",
+      "NCT00545753",
+      "NCT00549783",
+      "NCT00564681",
+      "NCT00575016",
+      "NCT00583219",
+      "NCT00619801",
+      "NCT00621959",
+      "NCT00628108",
+      "NCT00653224",
+      "NCT00660192",
+      "NCT00661089",
+      "NCT00667095",
+      "NCT00702754",
+      "NCT00707915",
+      "NCT00711087",
+      "NCT00718315",
+      "NCT00725322",
+      "NCT00732680",
+      "NCT00738374",
+      "NCT00748189",
+      "NCT00761592",
+      "NCT00765375",
+      "NCT00770029",
+      "NCT00770211",
+      "NCT00773253",
+      "NCT00775203",
+      "NCT00777803",
+      "NCT00812838",
+      "NCT00822523",
+      "NCT00822926",
+      "NCT00826943",
+      "NCT00836017",
+      "NCT00839072",
+      "NCT00845897",
+      "NCT00850421",
+      "NCT00856414",
+      "NCT00856999",
+      "NCT00866788",
+      "NCT00875667",
+      "NCT00876447",
+      "NCT00884325",
+      "NCT00894517",
+      "NCT00900666",
+      "NCT00908050",
+      "NCT00910520",
+      "NCT00910845",
+      "NCT00910910",
+      "NCT00915525",
+      "NCT00927472",
+      "NCT00927849",
+      "NCT00945295",
+      "NCT00945334",
+      "NCT00950664",
+      "NCT00959907",
+      "NCT00963508",
+      "NCT00964548",
+      "NCT00971620",
+      "NCT00986570",
+      "NCT00986856",
+      "NCT00989768",
+      "NCT00997139",
+      "NCT01004042",
+      "NCT01010061",
+      "NCT01014871",
+      "NCT01024972",
+      "NCT01030874",
+      "NCT01032954",
+      "NCT01045694",
+      "NCT01056510",
+      "NCT01071096",
+      "NCT01088048",
+      "NCT01107392",
+      "NCT01121900",
+      "NCT01121913",
+      "NCT01121926",
+      "NCT01128738",
+      "NCT01129583",
+      "NCT01153815",
+      "NCT01166438",
+      "NCT01167257",
+      "NCT01189747",
+      "NCT01189760",
+      "NCT01205451",
+      "NCT01220726",
+      "NCT01224015",
+      "NCT01225341",
+      "NCT01226706",
+      "NCT01233999",
+      "NCT01249404",
+      "NCT01249417",
+      "NCT01251367",
+      "NCT01251380",
+      "NCT01261611",
+      "NCT01262339",
+      "NCT01269801",
+      "NCT01271452",
+      "NCT01274611",
+      "NCT01283386",
+      "NCT01308060",
+      "NCT01309802",
+      "NCT01313299",
+      "NCT01313312",
+      "NCT01313767",
+      "NCT01333397",
+      "NCT01347541",
+      "NCT01348542",
+      "NCT01352546",
+      "NCT01357980",
+      "NCT01387074",
+      "NCT01391299",
+      "NCT01391312",
+      "NCT01392300",
+      "NCT01392859",
+      "NCT01392963",
+      "NCT01403246",
+      "NCT01421719",
+      "NCT01422161",
+      "NCT01432379",
+      "NCT01454414",
+      "NCT01459666",
+      "NCT01464307",
+      "NCT01483209",
+      "NCT01485601",
+      "NCT01486264",
+      "NCT01502956",
+      "NCT01514513",
+      "NCT01516892",
+      "NCT01518257",
+      "NCT01529203",
+      "NCT01553201",
+      "NCT01563055",
+      "NCT01563081",
+      "NCT01575054",
+      "NCT01584843",
+      "NCT01586091",
+      "NCT01586819",
+      "NCT01589263",
+      "NCT01591746",
+      "NCT01600716",
+      "NCT01603459",
+      "NCT01603602",
+      "NCT01603615",
+      "NCT01603628",
+      "NCT01603641",
+      "NCT01608659",
+      "NCT01608672",
+      "NCT01635504",
+      "NCT01638429",
+      "NCT01651442",
+      "NCT01662297",
+      "NCT01662492",
+      "NCT01682148",
+      "NCT01682603",
+      "NCT01686581",
+      "NCT01700387",
+      "NCT01722162",
+      "NCT01722487",
+      "NCT01724346",
+      "NCT01728337",
+      "NCT01732809",
+      "NCT01749410",
+      "NCT01753310",
+      "NCT01753336",
+      "NCT01767519",
+      "NCT01777620",
+      "NCT01778179",
+      "NCT01780636",
+      "NCT01797081",
+      "NCT01797094",
+      "NCT01803464",
+      "NCT01808326",
+      "NCT01811004",
+      "NCT01814670",
+      "NCT01814774",
+      "NCT01817907",
+      "NCT01833130",
+      "NCT01852045",
+      "NCT01852058",
+      "NCT01859507",
+      "NCT01868893",
+      "NCT01893411",
+      "NCT01896895",
+      "NCT01905683",
+      "NCT01905943",
+      "NCT01917006",
+      "NCT01921270",
+      "NCT01943435",
+      "NCT01945489",
+      "NCT01950520",
+      "NCT01980875",
+      "NCT01994109",
+      "NCT01998880",
+      "NCT02002884",
+      "NCT02010775",
+      "NCT02037425",
+      "NCT02043145",
+      "NCT02044302",
+      "NCT02051933",
+      "NCT02053610",
+      "NCT02058836",
+      "NCT02070302",
+      "NCT02072928",
+      "NCT02088632",
+      "NCT02091739",
+      "NCT02094716",
+      "NCT02096081",
+      "NCT02097121",
+      "NCT02106351",
+      "NCT02116361",
+      "NCT02145676",
+      "NCT02147561",
+      "NCT02154061",
+      "NCT02160288",
+      "NCT02160535",
+      "NCT02165111",
+      "NCT02168478",
+      "NCT02176356",
+      "NCT02177617",
+      "NCT02184988",
+      "NCT02191579",
+      "NCT02195687",
+      "NCT02207946",
+      "NCT02213055",
+      "NCT02221648",
+      "NCT02230956",
+      "NCT02242942",
+      "NCT02247193",
+      "NCT02261467",
+      "NCT02261493",
+      "NCT02264574",
+      "NCT02270736",
+      "NCT02297100",
+      "NCT02297503",
+      "NCT02297516",
+      "NCT02320695",
+      "NCT02321436",
+      "NCT02333799",
+      "NCT02334423",
+      "NCT02334436",
+      "NCT02351544",
+      "NCT02353871",
+      "NCT02369068",
+      "NCT02427646",
+      "NCT02428608",
+      "NCT02450526",
+      "NCT02458469",
+      "NCT02459951",
+      "NCT02475681",
+      "NCT02479139",
+      "NCT02493946",
+      "NCT02498769",
+      "NCT02510040",
+      "NCT02513095",
+      "NCT02515656",
+      "NCT02569541",
+      "NCT02582255",
+      "NCT02584686",
+      "NCT02600715",
+      "NCT02610868",
+      "NCT02612311",
+      "NCT02623829",
+      "NCT02639052",
+      "NCT02655354",
+      "NCT02660138",
+      "NCT02660359",
+      "NCT02677298",
+      "NCT02677805",
+      "NCT02678377",
+      "NCT02711995",
+      "NCT02718118",
+      "NCT02730962",
+      "NCT02736890",
+      "NCT02765256",
+      "NCT02775617",
+      "NCT02788201",
+      "NCT02820844",
+      "NCT02829268",
+      "NCT02849418",
+      "NCT02907268",
+      "NCT02908685",
+      "NCT02909907",
+      "NCT02913482",
+      "NCT02965976",
+      "NCT02969356",
+      "NCT02973269",
+      "NCT02978508",
+      "NCT02995967",
+      "NCT03004248",
+      "NCT03014622",
+      "NCT03014635",
+      "NCT03032172",
+      "NCT03033355",
+      "NCT03048383",
+      "NCT03052764",
+      "NCT03055767",
+      "NCT03078270",
+      "NCT03102762",
+      "NCT03137407",
+      "NCT03178942",
+      "NCT03189433",
+      "NCT03223298",
+      "NCT03236168",
+      "NCT03261167",
+      "NCT03301272",
+      "NCT03302741",
+      "NCT03320850",
+      "NCT03321097",
+      "NCT03326856",
+      "NCT03367429",
+      "NCT03373162",
+      "NCT03381261",
+      "NCT03462719",
+      "NCT03469999",
+      "NCT03476317",
+      "NCT03501043",
+      "NCT03508921",
+      "NCT03523091",
+      "NCT03534284",
+      "NCT03543254",
+      "NCT03555890",
+      "NCT03557008",
+      "NCT03569098",
+      "NCT03571334",
+      "NCT03598777",
+      "NCT03600376",
+      "NCT03639766",
+      "NCT03655691",
+      "NCT03663101",
+      "NCT03687736",
+      "NCT03698409",
+      "NCT03712449",
+      "NCT03736928",
+      "NCT03762109",
+      "NCT03779334",
+      "NCT03779841",
+      "NCT03786770",
+      "NCT03799484",
+      "NCT03806933",
+      "NCT03814889",
+      "NCT03821402",
+      "NCT03825315",
+      "NCT03839693",
+      "NCT03848143",
+      "NCT03861936",
+      "NCT03911102",
+      "NCT03912805",
+      "NCT03915067",
+      "NCT03920865",
+      "NCT03922139",
+      "NCT03960957",
+      "NCT03985982",
+      "NCT03988907",
+      "NCT03991299",
+      "NCT04073303",
+      "NCT04075292",
+      "NCT04080882",
+      "NCT04099667",
+      "NCT04124939",
+      "NCT04134845",
+      "NCT04148872",
+      "NCT04171531",
+      "NCT04220554",
+      "NCT04247074",
+      "NCT04249583",
+      "NCT04249687",
+      "NCT04259086",
+      "NCT04270526",
+      "NCT04448171",
+      "NCT04468776",
+      "NCT04594213",
+      "NCT04609020",
+      "NCT04622254",
+      "NCT04648891",
+      "NCT04755595",
+      "NCT04763265",
+      "NCT04766723",
+      "NCT04815967",
+      "NCT04826900",
+      "NCT04849988",
+      "NCT04871451",
+      "NCT04879524",
+      "NCT04916444",
+      "NCT04936542",
+      "NCT04949399",
+      "NCT04965311",
+      "NCT04970407",
+      "NCT04994535",
+      "NCT05006417",
+      "NCT05013424",
+      "NCT05028569",
+      "NCT05071612",
+      "NCT05089357",
+      "NCT05100199",
+      "NCT05127018",
+      "NCT05134649",
+      "NCT05146999",
+      "NCT05152576",
+      "NCT05158166",
+      "NCT05167864",
+      "NCT05216263",
+      "NCT05277337",
+      "NCT05284019",
+      "NCT05308979",
+      "NCT05320393",
+      "NCT05386680",
+      "NCT05565820",
+      "NCT05565950",
+      "NCT05605756",
+      "NCT05652036",
+      "NCT05719285",
+      "NCT05730556",
+      "NCT05773053",
+      "NCT05808764",
+      "NCT05892770",
+      "NCT06059066",
+      "NCT06070987",
+      "NCT06080438",
+      "NCT06218251",
+      "NCT06319898",
+      "NCT07452510",
+      "NCT07586072"
+    ],
+    "changed": [],
+    "removed": []
+  }
+}

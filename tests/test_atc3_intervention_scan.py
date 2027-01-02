@@ -104,3 +104,74 @@ def test_u34_replay_keeps_derived_references_separate_from_reviewed_arms():
                     and hold["estimate"]
                     in raw["classes"][0]["categories"][0]["measurements"]
                 )
+
+
+def test_posted_results_track_missing_pmids_and_expansion_independently():
+    nct = "NCT12345678"
+    section = {
+        "identificationModule": {"nctId": nct},
+        "statusModule": {"lastUpdatePostDateStruct": {"date": "2026-10-09"}},
+        "armsInterventionsModule": {"interventions": [{"name": "AD504"}]},
+    }
+    study = {"hasResults": True, "protocolSection": section}
+    data = {"studies": [study], "totalCount": 1}
+    scan = M["extract"]
+    row = scan(data, "trazodone", posted=True)
+    assert row["expanded_only"] == [nct] and row["links"] == {}
+    assert not row["posted"][nct]["linked"]
+    section["referencesModule"] = {"references": [{"pmid": "42", "type": "DERIVED"}]}
+    new = scan(data, "trazodone", posted=True)
+    assert new["links"] == {} and new["posted"][nct]["linked"]
+    delta = M["trial_changes"]({"t": new}, {"t": row})
+    assert delta["changed"] == [nct] and not delta["without_result_pmid"]
+    assert M["trial_changes"]({}, {"t": row})["removed"] == [nct]
+    assert M["trial_changes"]({"a": row, "b": row}, {})["unique_trials"] == 1
+    study["hasResults"] = False
+    with pytest.raises(ValueError, match="posted"):
+        scan(data, "trazodone", posted=True)
+
+
+def test_u79_posted_trials_and_reference_pages_replay_without_credit():
+    triage = D / "triage-114-u75b.json"
+    scan = D / "u79-scan.json"
+    selection = D / "u79-selection.json"
+    report = read(scan)
+    assert report["mode"] == "posted" and not report["credit"]
+    assert {v["name"] for v in report["pages"].values()} == {
+        name for name, v in read(triage)["records"].items() if v["needed"] == 1
+    }
+    delta = report["trial_delta"]
+    assert delta["unique_trials"] == 478 and len(delta["without_result_pmid"]) == 305
+    assert "NCT05071612" in report["pages"]["trazodone"]["expanded_only"]
+    assert "NCT00945334" in report["pages"]["neomycin"]["missing_pmid"]
+    review = read(D / "u79-review.json")
+    assert review["scan_sha256"] == M["sha"](scan)
+    assert {
+        k
+        for k, v in review["registrations"].items()
+        if v["flow"]["state"] == "check_difference"
+    } == {"NCT01638429", "NCT02458469"}
+    queue = read(D / "u79-queue.json")
+    assert queue["scan_sha256"] == M["sha"](scan)
+    receipt = read(D / "u79-receipts.json")
+    assert set(receipt["u79r-registry-1"]["pmids"]) == set(queue["queues"]["missing"])
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        assert M["run"](triage, selection, c) == report
+        replay = M["run"](triage, selection, c, scan)["trial_delta"]
+        assert not any(replay[k] for k in ("added", "removed", "changed"))
+        with pytest.raises(ValueError, match="prior scan"):
+            M["run"](triage, selection, c, D / "u34-scan.json")
+        for nct, row in review["registrations"].items():
+            path, log, url = R["registry_capture"](c, "u79", nct, row["sha256"])
+            assert row["observed"] == log["observed"] and row["url"] == url
+            observed = R["inspect_trial"](read(path), nct, row["references"])
+            assert {k: row[k] for k in observed} == observed
+            assert (
+                row["last_update"]["date"]
+                == report["pages"][row["term"]]["posted"][nct]["updated"]
+            )
+        for k, row in review["external"].items():
+            assert M["sha"](c / f"u79-{k}.raw") == row["sha256"]
+        gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+        assert gate["replay"](c, D / "u79-preflight.json")["counts"]["pmids"] == 123

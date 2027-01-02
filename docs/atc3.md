@@ -6290,3 +6290,23 @@ uv run python scripts/atc3_trial_priority.py .cache/atc3 "$d"/{sweep-114-u71b,u7
 正文合計 15 人噁心，摘要卻稱第三組未見副作用。B 組平均失血量及 C 組副作用均需查核。研究允許張力不足時用 Methergine 救援，正文給出 P=0.002，不能以張力足夠人數的補數填入救援人數。未合併到其他 oxytocin 研究，未推定安全。
 
 [本批讀 25 篇全文](architecture/atc3/u78-plan.json)，[累計](architecture/atc3/u78-priority.json)在原 872 篇中核 70 篇全文、114 篇初篩、688 篇待讀。包括用藥排除條件、固定複方或其他試驗回顧，均不因名稱命中計分。以 u77 指令在管線前加 `--screen-plan "$d/u78-plan.json"` 並比對 `u78-priority.json`。
+
+## u79
+
+2027 年 1 月 2 日對 [u75b](architecture/atc3/triage-114-u75b.json) 僅差一位的 13 席，以 [13 個詞](architecture/atc3/u79-selection.json)查 ClinicalTrials.gov 介入項目與已公布結果。`posted` 模式不要求已列出結果論文。舊 `references` 模式仍以引用類型檢索。不同模式的結果不能直接相減。
+
+[478 個登錄號](architecture/atc3/u79-scan.json)中 305 個沒有標為 RESULT 或 DERIVED 的 PMID，不能解讀成未發表。介入名稱或別名有字面命中的 258 個當中，106 個有此類 PMID，152 個沒有。另 220 個只被登錄搜尋擴展命中，保留為待查。重跑時以 `--previous` 比較同模式快照，`trial_delta` 追蹤登錄號、搜尋欄位與版本變動。結果表的細項仍須另取該版原始登錄。
+
+[191 篇明列名稱的關聯論文](architecture/atc3/u79-queue.json)與 u75b 比對，已有摘要 99 篇、僅書目 1 篇、餘 91 篇以 PubMed Search MCP 一批收回。另以五次定向搜尋收 32 篇。[預檢](architecture/atc3/u79-preflight.json)共 123 個 PMID，7 篇在舊庫出現。語法未通過及警示頁與有效收件分開，不以空頁證明無研究。維持 320/459。
+
+[九個登錄與來源雜湊](architecture/atc3/u79-review.json)含下列停止條件。
+
+- [NCT05071612](https://clinicaltrials.gov/study/NCT05071612) 用 AD504 代碼，在簡略頁未直接命中 trazodone。[PMID 37812772](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765395/) 正文第六段另述 AD504 將單獨報告，不能從 AD109 推算其療效。
+- [NCT01638429](https://clinicaltrials.gov/study/NCT01638429) 收案欄 11、首期開始 12。[NCT02458469](https://clinicaltrials.gov/study/NCT02458469) 分別 15、11。要核對篩選及退出時間，不能直接視為資料錯誤。
+- [33040841 出版頁](https://doi.org/10.5414/CP203845)可讀摘要，未見試驗鹽型。另一條出版社路徑回傳 404，不能以其他 gabapentin 試驗替代。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_intervention_scan.py "$d/triage-114-u75b.json" "$d/u79-selection.json" --cache .cache/atc3 | diff - "$d/u79-scan.json"
+uv run python scripts/atc3_intervention_queue.py "$d/u79-scan.json" "$d/sweep-114-u75b.json" .cache/atc3 u79r --size 100 | diff - "$d/u79-queue.json"
+```
