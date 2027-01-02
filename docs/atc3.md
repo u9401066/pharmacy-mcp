@@ -5032,3 +5032,22 @@ $p scripts/atc3_preflight.py "$c" "$d/sweep-114-u06b.json" "$d/u06b-status.json"
 $p scripts/atc3_reading_batch.py "$@" --assay-roles "$d/u07-preflight.json" --viability-markers --split-aliases --flag-salt-overlap --flag-mentions --flag-context --flag-hormones --progress "$d/progress-114-u02b.json" "$d/progress-114-u06b.json"
 $p scripts/atc3_reading_batch.py "$@" --review "$d/u07-review.json"
 ```
+
+## u08b
+
+以 `{"intent":"interaction","query":"growth hormone","context":{"partner":"hydrocortisone"}}` 或反查，對照 [研究條件](../src/pharmacy_mcp/data/ddi_batches/20270102-u08b.json)。改查 `somatropin` 僅有製劑待核線索。三篇均依原始人體研究摘要，保留 [來源檢查](architecture/atc3/u08-preflight.json)。
+
+| 夥伴與研究 | 比較與限制 |
+|---|---|
+| [hydrocortisone，8796136](https://pubmed.ncbi.nlm.nih.gov/8796136/) | 14 人固定口服，用 GH 與停 GH 後的總 cortisol 峰值為 662.2 對 848.0 nmol/L。結合蛋白也下降。推算游離值 2.87 對 2.90 nmol/L，未見顯著差異。保留摘要 AUC 單位待核。 |
+| [cortisone acetate，14616886](https://pubmed.ncbi.nlm.nih.gov/14616886/) | 10 人各用兩種替代製劑。加 GH 後平均循環 cortisol 在 cortisone acetate 期降 18.7%，hydrocortisone 期降 10.9%。記錄同一研究兩期，僅計一篇。測的是代謝物，11β-HSD1 假說來自尿代謝物比值，不能據此推算補充劑量。 |
+| [prednisolone，9440482](https://pubmed.ncbi.nlm.nih.gov/9440482/) | 8 人隨機四期。雙安慰劑、GH、合用的靜息能量消耗為 1861、1996、2068 kcal/日。prednisolone 單用未報數值，合用 P 值符號為 ±，待核原表。不推定協同。 |
+
+[差異](architecture/audits/ddi-20270102-u08b.json) 1,435 → 1,438 對。[來源](architecture/atc3/u08b-status.json) 1,358 → 1,361 篇。沿用 [兩個歷史檢索](architecture/atc3/u08-archive.json)，[1,652 個閱讀方向](architecture/atc3/reading-changes-u08b.json)不變。保留 228 項版本衝突、27 項仿單差異與 39 項暫停。台灣 prednisolone 代表品 AC316761G0 的品名差異與仿單仍待查。[459 席](architecture/atc3/progress-114-u08b.json)至少一位 340，三位 318，距 414 差 96。高風險另計 10/10。
+
+```sh
+export PYTHONPATH=src
+d=docs/architecture/atc3
+.venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u06b.json" "$d/u06b-status.json" "$d/u08-archive.json" --arm-hints --species-hints
+.venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u08b
+```

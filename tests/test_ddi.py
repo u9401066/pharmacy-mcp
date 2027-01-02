@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u06b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u08b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1435 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1438 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -6732,3 +6732,51 @@ async def test_u06_hormone_comparisons_separate_formulations_routes_and_study_ar
         m["ox_cm_year"],
         m["joint_cm_year"],
     ) == (3.8, 6.6, 7.9, 9.8)
+
+
+@pytest.mark.asyncio
+async def test_u08_hormone_steroid_pairs_distinguish_calculated_free_and_total_cortisol():
+    h = PharmacyHarness()
+    for partner, pid in [
+        ("hydrocortisone", "8796136"),
+        ("cortisone acetate", "14616886"),
+        ("prednisolone", "9440482"),
+    ]:
+        for q, p in [(partner, "growth hormone"), ("growth hormone", partner)]:
+            response = await h.query(q, intent="interaction", context={"partner": p})
+            page = response.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == {pid}
+            (claim,) = page["claims"]
+            (study,) = claim["studies"]
+            scope = study["study_condition"]
+            assert not scope["clinical_transfer"]
+            assert any("GH 製劑未核" in w for w in response.warnings)
+            values = study["measurements"]
+            if partner == "hydrocortisone":
+                assert scope["measured_entity"] == "parent"
+                assert values["on_peak_nmol_l"] < values["off_peak_nmol_l"]
+                assert (
+                    values["on_calculated_free_nmol_l"],
+                    values["off_calculated_free_nmol_l"],
+                ) == (2.87, 2.90)
+                assert "未見顯著差異" in study["observation"]
+            elif partner == "cortisone acetate":
+                assert (
+                    scope["measured_entity"] == "metabolite"
+                    and scope["metabolite"] == "cortisol"
+                )
+                assert (
+                    values["n"],
+                    values["mean_cortisol_change_pct"],
+                    values["other_arm_hydrocortisone_change_pct"],
+                ) == (10, -18.7, -10.9)
+            else:
+                assert claim["joint_response"] and "affected" not in claim
+                assert "P +/- .05" in scope["limits"]
+                assert values["joint_ree_kcal_24h"] == 2068
+        lead = lookup("somatropin", partner=partner)
+        assert (
+            not lead["claims"]
+            and lead["formulation_lead"]["status"] == "product_unverified"
+        )
+        assert lead["formulation_lead"]["pmid"] == pid

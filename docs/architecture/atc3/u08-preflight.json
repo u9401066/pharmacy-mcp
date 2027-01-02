@@ -1,0 +1,581 @@
+{
+  "scope": "preflight_only",
+  "species_hints": {
+    "12153551": {
+      "mentions": {
+        "abstract": [
+          221,
+          224
+        ]
+      },
+      "animal_index": false,
+      "human_index": true,
+      "credit": false
+    },
+    "6778684": {
+      "mentions": {
+        "abstract": [
+          305,
+          309
+        ]
+      },
+      "animal_index": true,
+      "human_index": true,
+      "credit": false
+    },
+    "9382964": {
+      "mentions": {
+        "abstract": [
+          192,
+          196
+        ]
+      },
+      "animal_index": false,
+      "human_index": true,
+      "credit": false
+    },
+    "9828916": {
+      "mentions": {
+        "abstract": [
+          113,
+          117
+        ]
+      },
+      "animal_index": false,
+      "human_index": true,
+      "credit": false
+    }
+  },
+  "arm_hints": {},
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u06b",
+  "inputs": {
+    "sweep-114-u06b.json": "857ccf2ced78866e122b6a1738443646199b9fea197c4c9e8c884195a803ce1a",
+    "u06b-status.json": "94afc2e64a0330db85d9856ad0cc1b5c0d15cbe40a07a7c2faa5d817bd9b8068",
+    "u08-archive.json": "9dffdb475d4c32f0b430a8d1fadd1dc7ac4e996cd86d47ee4228e49f4507c27f"
+  },
+  "current_sha256": {
+    "s16-somatropin": "5079c5eb4540e51ac02975d6e47d378a808730a8728b53e77fee7f47c16f84b9",
+    "u06-ghmet": "db2aa881840dc9480d44506b90955f41e679c8038d0dbc85ce3e70d78146efd0"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 2,
+    "historical_searches": 3864,
+    "historical_pages_read": 16,
+    "pmids": 45,
+    "repeated": 45
+  },
+  "actions": {
+    "check_species": 6,
+    "inspect_control_and_endpoint": 4,
+    "read_other": 33,
+    "retrieve_abstract": 2
+  },
+  "records": {
+    "10770221": {
+      "current": [
+        "s16-somatropin",
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s22-somatropin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc0a44128302236c5af2bf6579ca73585ecf741d453457ff1340c8174d80204f"
+    },
+    "11032702": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "01a631c78ead0569a733f7716990ef482b880ba0ba5daf0846859674bc68c873"
+    },
+    "11105553": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s22-somatropin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91b562bac95f3cf85d882ef19ade0cc0cd240d63be61d7adc0f49b54b6808460"
+    },
+    "11443156": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4128abd4d812904c3607075afe70ef6709b6c1c8808c5c6f4faee9509c237acd"
+    },
+    "11465341": {
+      "current": [
+        "s16-somatropin",
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s22-somatropin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dbbe4d93307e5eb28f3eb76e564f917fe435f3a715997033619e99067c2c60ad"
+    },
+    "11701703": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d76f1e2b2a1dc098221a850adc83ac048ef40f9c7afad2c87d48fb638275bd9b"
+    },
+    "11907490": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s36-somatropin",
+        "s44-som-cort",
+        "s44-som-pk",
+        "s44-som-probe",
+        "s50-glu2",
+        "s50-gluc",
+        "t15-gh-p"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "793998d44a7a41375be8c23c7ace40a3bbe72b8e46b9c382e70915be8d9a539c"
+    },
+    "12153551": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s22-somatropin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "655967fb93752450f9c28a63dbe5648d540591e564bc6c0cd765c5c93c6ab78b"
+    },
+    "12376329": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bb4e16e1707c55334f98f6c24280f1fdaa7a586ce96b823e8b0c2b97ca1434fb"
+    },
+    "12699442": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb4603713dab972071cfe856bfad050c7914ae986d0e14ec1142196f88515821"
+    },
+    "14616886": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f51ba62d2c5f3ac2f61bcb28f8a23606f4ef3d8446adce95fe60651f1b84b58"
+    },
+    "14671143": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4e151960d79f74251fb3d42d5f57fa2d4e10882f62a2b16107c19536461260e1"
+    },
+    "14974926": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s36-somatropin",
+        "s44-som-thyr"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4e370ad34aa2b102d976a396b86585515421452fc8c87eb1493627e27a0b68af"
+    },
+    "15004437": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bbffcb7a17009b7eb55a8cc19dbcd310851e9067566c11ab71cefbbfaca4ee91"
+    },
+    "1509526": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bf814d4a25ba7f85306961f0fd162862e374ef8bc23a59b90ab080635d71657"
+    },
+    "15483075": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b3ecf0449f7e6478442087ece69e636fd761c41ed815f129e444f7a0c1eb36b4"
+    },
+    "16584517": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ccfbca2d84e88dc64a5f96508cbdf1fbc22eb8c6986502c58d5d344c642c45d8"
+    },
+    "16895963": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e44870c41c347006fd149015991095fd5fb83f0caf50ce6b38de365613385d11"
+    },
+    "17868384": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s44-som-cort",
+        "t15-gh-p"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fbe20ff5e5684b6221eaf94ea2d7eb38a2581e6e0b930978d6662b35988406ab"
+    },
+    "1831737": {
+      "current": [
+        "s16-somatropin",
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s36-somatropin",
+        "s44-som-pk",
+        "t15-gh-p",
+        "t15-gh-t"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d784b511042b377fe865d1612e2066ff40e6b32c02cc00114e04f4b8891863f9"
+    },
+    "18814036": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f08d6e4f8149e072ab6878f85ff4704e8a59a0e0ba07a97a8f97cdc163329264"
+    },
+    "18997491": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f98d01bb397793cb56be663a915c4c805b003f9eb6d081ed5305c283092a6ae4"
+    },
+    "20432824": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c92a8e3d2d4d4137ab48a8a9346d3f8d08767677922a36b9876a2b7cc14e5fd4"
+    },
+    "23215896": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s36-somatropin",
+        "s44-som-cort",
+        "t15-gh-p"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64e837b0ff4b35809b37fbc0f59eba22e03af7e45ad2198183ac53926882a6f7"
+    },
+    "27084998": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5b9228db2c6c1f9e765f65fbcd3eb78934b0af90de8e49ab98a5531ef83f11c1"
+    },
+    "27876365": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s38-fil-kin",
+        "s42-gh",
+        "t59-gh",
+        "u05-soma"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "58e12be7b2b82806192e900bcfe0b66dbe8ff66bc0d685d769e75484f21ca80c"
+    },
+    "29274063": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s36-somatropin",
+        "s44-som-thyr"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d12ab2810d0b568bb5815e377dba312da4dff452577748b8dac0ed899fe564d1"
+    },
+    "29975580": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc9e89e26c77c8b5ce3f7ff233208ced36a0d6e261dd438fd978485dd676f877"
+    },
+    "32415500": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s36-somatropin",
+        "s44-som-cort",
+        "t15-gh-p"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a4ff05d806c01523e662ad4e8c016ad977e57e620798fb278f2f5976f9b6e0ac"
+    },
+    "34686480": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "269325db9fc23f23d5365227b673f79d18d348ae6eff364957525fd2f0157dec"
+    },
+    "43197143": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "43e0e24d18aacd0b1ee3cd16512936b94861ae839567321b4005a89a817547d9"
+    },
+    "6778684": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "27f9198c88bc2d6067a0a4157d782a66d82bac6f7b489afb356f1fd6bd8bd00d"
+    },
+    "7302613": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7346733": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a35c9677137f5213e87ed5338aba7a8a633f099a6c76f6a6eb8639575f49f61e"
+    },
+    "7828353": {
+      "current": [
+        "s16-somatropin",
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s22-somatropin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5374179dc0b034cdd57672b1e7182a4f19efe48518f2f23afa57b50adc1f160c"
+    },
+    "8028511": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "082a99ecd3cc4ea4fd6b10d7b082777c762fa269110a65afc9342c50d3210b0b"
+    },
+    "8175957": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c7e9213d17f1426545e0f6957afaa9563a0c0d8402c6557ba4f5feaa2c4db1ad"
+    },
+    "8626872": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1e79ed62f5c79f8e6e212d1903131900f871060e23a67ba35eb55f61aa4ae704"
+    },
+    "8796136": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8aff930885c9e3bafe0d09c4d3e4561aad7037f86a6e8d6e8682b0f0931bbf74"
+    },
+    "9382964": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "84ac24752af3a77841bb9c2fb86a13b32f33c6a280515b0d027adc2d9bdff387"
+    },
+    "9440482": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d93757dc71c0d6f622025ab035d53e157a7d8100dbf86c3fab5316440b1353a7"
+    },
+    "9495517": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5ced7735732963fa0bbd53b30c7b1c8646f42ae1ca4e06a92bc92fe6ecca056"
+    },
+    "9579226": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s22-somatropin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae6e4f5ea7797a0e8f5d53b55a204d94713969d61db7e69959338b4ab3f83fda"
+    },
+    "9828916": {
+      "current": [
+        "u06-ghmet"
+      ],
+      "previous": [
+        "s22-somatropin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2b5c19b18053359bbaad1d5ed0df12f2ba8b4529807c470e805b06006d468f81"
+    },
+    "9861314": {
+      "current": [
+        "s16-somatropin"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    }
+  }
+}

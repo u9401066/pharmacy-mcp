@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Link three steroid studies](docs/atc3.md#u08b) in evidence 2027.1.2.7. Distinguish parent, metabolite and joint physiological response. Keep the reported P value ambiguity visible.
+
 - [Locate ambiguous hormone mentions](docs/atc3.md#u07) on demand. Keep every candidate, stop reason and follow-up across 61 reports.
 
 - [Add four hormone comparisons](docs/atc3.md#u06b) in evidence 2027.1.2.6. Preserve study-specific doses, denominators and both testosterone routes in one publication. Keep unconfirmed growth hormone identities out of somatropin coverage.

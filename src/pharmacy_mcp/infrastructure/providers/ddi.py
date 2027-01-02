@@ -194,6 +194,9 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "9440482": "合用 REE 的 P +/- .05 符號待核。短期觀察，未證實協同。GH 製劑未核。",
+    "8796136": "總 cortisol 降低，推算游離 cortisol 未見顯著差異。不能據以推算補充量。GH 製劑未核。",
+    "14616886": "測量 cortisone acetate 的代謝物 cortisol。與 hydrocortisone 比較來自同一組 10 人。GH 製劑未核。",
     "15827107": "兩個單方對照分屬兩項交叉研究。P=0.07 比較 GH 單用，P<0.01 比較 testosterone enanthate 單用。GH 製劑未核。",
     "21239519": "口服與經皮 testosterone 的全身 leucine 周轉，不能套用台灣代表品項肌注 cypionate。GH 製劑未核。",
     "7350294": "六位女孩的線性生長。作者稱協同，摘要未列交互項估計。未核 GH 製劑及最終身高。",

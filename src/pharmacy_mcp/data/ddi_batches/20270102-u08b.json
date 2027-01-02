@@ -1,0 +1,250 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u08b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s16-somatropin": {
+      "query": "(somatropin[ti] OR growth hormone[ti]) AND (clearance[ti] OR pharmacokinetic*[ti] OR metabolism[ti]) AND (antipyrine[tiab] OR theophylline[tiab] OR cortisol[tiab] OR prednisolone[tiab] OR hydrocortisone[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "8175957",
+        "7828353",
+        "27084998",
+        "14671143",
+        "9382964",
+        "10770221",
+        "9861314",
+        "11465341",
+        "6778684",
+        "16584517",
+        "18997491",
+        "11443156",
+        "9440482",
+        "1509526",
+        "9495517",
+        "8626872",
+        "1831737",
+        "7346733",
+        "11032702",
+        "7302613"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "u06-ghmet": {
+      "query": "(GH replacement[tiab] OR GH infusion[tiab] OR recombinant growth hormone[tiab] OR GH administration[tiab] OR recombinant human growth hormone[tiab] OR rhGH[tiab] OR exogenous growth hormone[tiab] OR somatropin[tiab]) AND (11beta-hydroxysteroid[tiab] OR 11betaHSD[tiab] OR cortisol clearance[tiab] OR prednisolone metabolism[tiab] OR corticosteroid metabolism[tiab] OR drug metabolism[tiab] OR levothyroxine requirements[tiab] OR thyroxine requirement[tiab] OR thyroid hormone metabolism[tiab] OR hydrocortisone replacement[tiab] OR cortisone acetate[tiab] OR cortisol metabolism[tiab] OR cortisol production[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "9828916",
+        "27876365",
+        "10770221",
+        "12699442",
+        "12376329",
+        "29274063",
+        "18814036",
+        "14974926",
+        "7828353",
+        "8028511",
+        "15004437",
+        "11465341",
+        "15483075",
+        "8796136",
+        "29975580",
+        "11105553",
+        "32415500",
+        "17868384",
+        "1831737",
+        "11907490",
+        "23215896",
+        "9579226",
+        "14616886",
+        "11701703",
+        "12153551",
+        "34686480",
+        "16895963",
+        "43197143",
+        "20432824"
+      ],
+      "total": 29,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9440482": {
+      "pmid": "9440482",
+      "title": "Differential effects of growth hormone and prednisolone on energy metabolism and leptin levels in humans.",
+      "year": "1998",
+      "doi": "10.1016/s0026-0495(98)90197-4",
+      "abstract_sha256": "d93757dc71c0d6f622025ab035d53e157a7d8100dbf86c3fab5316440b1353a7"
+    },
+    "8796136": {
+      "pmid": "8796136",
+      "title": "Growth hormone treatment in hypopituitary GH deficient adults reduces circulating cortisol levels during hydrocortisone replacement therapy.",
+      "year": "1996",
+      "doi": "10.1111/j.1365-2265.1996.tb02057.x",
+      "abstract_sha256": "8aff930885c9e3bafe0d09c4d3e4561aad7037f86a6e8d6e8682b0f0931bbf74"
+    },
+    "14616886": {
+      "pmid": "14616886",
+      "title": "The effects of growth hormone deficiency and replacement on glucocorticoid exposure in hypopituitary patients on cortisone acetate and hydrocortisone replacement.",
+      "year": "2003",
+      "doi": "10.1046/j.1365-2265.2003.01894.x",
+      "abstract_sha256": "0f51ba62d2c5f3ac2f61bcb28f8a23606f4ef3d8446adce95fe60651f1b84b58"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "prednisolone",
+        "growth hormone"
+      ],
+      "searches": [
+        "s16-somatropin"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "prednisolone": "prednisolone 早晚各 25 mg 加安慰劑注射",
+              "growth hormone": "皮下 GH 每天 0.1 IU/kg 加安慰劑錠"
+            },
+            "combination": "每天 GH 加 prednisolone，摘要未重列合用劑量",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "9440482",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "resting energy expenditure (REE) and free T3 during four 4-day treatment periods",
+          "direction": "reported",
+          "observation": "雙安慰劑、GH、合用的 REE 各 1861±61、1996±69、2068±85 kcal/24 h。prednisolone 單用未見 REE 改變。FT3 在對照、GH、prednisolone、合用為 5.7、6.7、4.7、5.0 pmol/L。作者提出心臟負荷假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "days_each": 4.0,
+            "gh_iu_kg_day": 0.1,
+            "prednisolone_mg_per_dose": 25.0,
+            "control_ree_kcal_24h": 1861.0,
+            "gh_ree_kcal_24h": 1996.0,
+            "joint_ree_kcal_24h": 2068.0,
+            "control_ft3_pmol_l": 5.7,
+            "gh_ft3_pmol_l": 6.7,
+            "prednisolone_ft3_pmol_l": 4.7,
+            "joint_ft3_pmol_l": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "growth hormone",
+        "hydrocortisone"
+      ],
+      "searches": [
+        "u06-ghmet"
+      ],
+      "findings": [
+        {
+          "pmid": "8796136",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "peak total serum cortisol after oral hydrocortisone during GH vs washout",
+          "direction": "decreased",
+          "observation": "用 GH 與停用後總 cortisol 峰值 662.2 對 848.0 nmol/L，P=0.001。AUC 185.3 對 230 nmol/l/10.5h，P=0.03。CBG 33.64 對 40.86 mg/L，P=0.001。推算游離 cortisol 2.87 對 2.90 nmol/L 及達峰時間均未見顯著差異。作者提出 CBG 下降可能解釋總量變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "on_peak_nmol_l": 662.2,
+            "off_peak_nmol_l": 848.0,
+            "peak_p": 0.001,
+            "on_auc_reported": 185.3,
+            "off_auc_reported": 230.0,
+            "auc_p": 0.03,
+            "on_cbg_mg_l": 33.64,
+            "off_cbg_mg_l": 40.86,
+            "on_calculated_free_nmol_l": 2.87,
+            "off_calculated_free_nmol_l": 2.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "growth hormone",
+        "cortisone acetate"
+      ],
+      "searches": [
+        "u06-ghmet"
+      ],
+      "findings": [
+        {
+          "pmid": "14616886",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mean circulating cortisol during cortisone acetate replacement after at least three months GH vs before GH",
+          "direction": "decreased",
+          "observation": "使用 cortisone acetate 時，加 GH 後平均循環 cortisol 降低 18.7%，P<0.0001。整體 Fm/Em 由 0.84 降至 0.70，尿游離 cortisol/cortisone 比值未變。作者以代謝物比值推測 11β-HSD1 活性受抑。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "other_arm_hydrocortisone_change_pct": -10.9,
+            "mean_cortisol_change_pct": -18.7,
+            "p_below": 0.0001,
+            "overall_fm_em_before": 0.84,
+            "overall_fm_em_after": 0.7
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "prednisolone",
+        "growth hormone"
+      ],
+      "pmid": "9440482",
+      "endpoint": "resting energy expenditure (REE) and free T3 during four 4-day treatment periods",
+      "locator": "abstract",
+      "source_sha256": "d93757dc71c0d6f622025ab035d53e157a7d8100dbf86c3fab5316440b1353a7",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "8 位健康男性，22–28 歲。隨機四期，每期 4 天，雙安慰劑、皮下 GH、prednisolone、兩者合用。",
+      "limits": "摘要的合用 REE 及 leptin 報 P +/- .05，符號待核。未列 prednisolone 單用 REE 數值，不推定協同或拮抗。短期生理反應，GH 製劑未核。"
+    },
+    {
+      "pair": [
+        "growth hormone",
+        "hydrocortisone"
+      ],
+      "pmid": "8796136",
+      "endpoint": "peak total serum cortisol after oral hydrocortisone during GH vs washout",
+      "locator": "abstract",
+      "source_sha256": "8aff930885c9e3bafe0d09c4d3e4561aad7037f86a6e8d6e8682b0f0931bbf74",
+      "index_drug": "hydrocortisone",
+      "measured_entity": "parent",
+      "population": "14 位腦下垂體功能低下患者，固定口服 hydrocortisone。皮下 GH 前四週 0.125 IU/kg/週後為 0.25 IU/kg/週，治療 6 或 12 個月，與停 GH 2–5 個月後自身比較。",
+      "limits": "保留摘要 AUC 原單位，不換算。游離量為推算值，不能由總量判定不足。按需併用其他激素，GH 製劑未核，不推算劑量。"
+    },
+    {
+      "pair": [
+        "growth hormone",
+        "cortisone acetate"
+      ],
+      "pmid": "14616886",
+      "endpoint": "mean circulating cortisol during cortisone acetate replacement after at least three months GH vs before GH",
+      "locator": "abstract",
+      "source_sha256": "0f51ba62d2c5f3ac2f61bcb28f8a23606f4ef3d8446adce95fe60651f1b84b58",
+      "index_drug": "cortisone acetate",
+      "measured_entity": "metabolite",
+      "metabolite": "cortisol",
+      "population": "10 位嚴重 GH 缺乏的腦下垂體功能低下成人，隨機順序依次使用 hydrocortisone、等效 cortisone acetate 各一週。GH 替代至少三個月後重複兩週比較。",
+      "limits": "同組 10 人使用 hydrocortisone 時平均循環 cortisol 降低 10.9%（P<0.05）。Fm/Em 為整體替代指標，未直接測組織酵素。不能與另一研究的總峰值、推算游離值互換。GH 製劑未核。"
+    }
+  ]
+}
