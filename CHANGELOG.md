@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Recover the deposited abstract for PMID 4555715](docs/atc3.md#u97) and isolate another 1972 article. Record translations and title collisions separately.
+
 - [Route 2,297 distinct DOIs](docs/atc3.md#u96) against archived PMIDs and journal studies. Keep ambiguous versions and source limitations for review.
 
 - [Add the tinidazole and rifampin comparison](docs/atc3.md#u95) in evidence 2027.1.2.37. Preserve the printed units and endpoint windows, return partial results by either ingredient or DOI, and leave the norfloxacin dispute open.

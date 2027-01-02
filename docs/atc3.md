@@ -6566,3 +6566,15 @@ uv run --frozen python scripts/atc3_crossref.py docs/architecture/atc3/sweep-114
 - [Teicoplanin](https://doi.org/10.1093/jac/32.1.101) 的 morphine 和 phenobarbital 試驗用大鼠。[Prazosin 與 clonidine](https://doi.org/10.1042/cs055259s) 使用大鼠和貓。兩者都不轉入人體。
 - Levocetirizine 和 [atenolol](https://doi.org/10.17265/2328-2150/2017.03.002) 是溶離試驗，和 [gliquidone](https://doi.org/10.1007/s00044-009-9252-2) 是體外研究。不能據此補足第三位人體夥伴。
 - Dantrolene 的會議增刊回 402，lercanidipine 的 HTTP 200 只有等待頁。仍待取得原表。u95 達標數不變。
+
+## u97
+
+追查 u96 的同題名時，另以 phenformin 和 stanozolol 檢索，找到 [Davidson 等人原刊](https://doi.org/10.1111/j.1365-2141.1972.tb05701.x) 的[出版者存入摘要](https://api.crossref.org/works/10.1111/j.1365-2141.1972.tb05701.x)。[收件](architecture/atc3/u97-sources.json)記錄 Wiley 回 403。PubMed Search MCP 的兩次舊收件都沒有摘要或 DOI，未改寫。
+
+[核對結果](architecture/atc3/u97-bindings.json)要求 OpenAlex 和 OpenAIRE 同時指向 4555715，四位作者姓氏順序、ISSN、年卷期、題名及頁碼 543–59 對應 543–559。摘要雜湊使用 Crossref 回應內的 abstract 欄原始字串含 JATS 標記。另一篇 [4560843](https://doi.org/10.1136/jcp.25.7.639) 只有三位作者，刊在另一期刊第 639 頁。是否同批受試者未知。
+
+```sh
+uv run --frozen python scripts/atc3_abstract_bridge.py .cache/atc3 docs/architecture/atc3/u97-sources.json
+```
+
+u96 的版本疑義中，追查不同 DOI 的 26 份 Crossref 書目。[原文](https://doi.org/10.1177/156482651303400207) 和[譯文](https://doi.org/10.18370/2309-4117.2017.37.89-96) 有雙向翻譯關係，不重計。BMJ 同題 [428.1](https://www.bmj.com/content/1/5693/428.1) 與 [693.4](https://www.bmj.com/content/1/5697/693.4) 作者不同。693.3 雖回 200，實為別篇。另保留摘要重刊、近似題名與同卷頁不同 DOI 的疑義。只核書目不改涵蓋率。

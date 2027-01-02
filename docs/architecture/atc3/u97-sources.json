@@ -1,0 +1,390 @@
+{
+  "observed": "2027-01-02",
+  "sweep": "sweep-114-u93.json",
+  "searches": [
+    "t01-st",
+    "u46-stano"
+  ],
+  "articles": {
+    "4555715": [
+      "trial",
+      "trialax",
+      "trialoa"
+    ]
+  },
+  "sources": {
+    "bmj428": {
+      "file": "u97-bmj428.raw",
+      "url": "https://www.bmj.com/content/1/5693/428",
+      "http": 404,
+      "bytes": 43794,
+      "sha256": "9b95e6676d3cf46644c8d7c703d4fb5a18795f038a9f1c271c9bd12a5de8f483"
+    },
+    "bmj693": {
+      "file": "u97-bmj693.raw",
+      "url": "https://www.bmj.com/content/1/5697/693.3",
+      "http": 200,
+      "bytes": 84502,
+      "sha256": "699ef11afae0d70367680213c214ca8a8548ee02821279b34b85f85e0ff77d90"
+    },
+    "bmj428pdf": {
+      "file": "u97-bmj428pdf.raw",
+      "url": "https://www.bmj.com/content/bmj/1/5693/428.full.pdf",
+      "http": 404,
+      "bytes": 44061,
+      "sha256": "dcd43ef99145bfa2b6f5dc1d69b0e22a4445bccddb32ddf881595028980d1151"
+    },
+    "bmj693pdf": {
+      "file": "u97-bmj693pdf.raw",
+      "url": "https://www.bmj.com/content/bmj/1/5697/693.3.full.pdf",
+      "http": 200,
+      "bytes": 84500,
+      "sha256": "972b884a94e6b7461ff2c40210a6b15181c71de389d4beb4aaac88b4fae30ede"
+    },
+    "stano": {
+      "file": "u97-stano.raw",
+      "url": "https://api.crossref.org/works?query.title=phenformin+stanozolol+fibrinolytic+activity&rows=30&select=DOI%2Ctitle%2Cpublished%2Ccontainer-title%2Cpage%2Cabstract",
+      "http": 200,
+      "bytes": 17578,
+      "sha256": "3752bb82335d5fd69fab202f8ae4613b5085831f5d759271c3de8f0a3fe0ff44"
+    },
+    "lancet": {
+      "http": null,
+      "url": "https://doi.org/10.1016/s0140-6736(70)91628-4",
+      "reason": "transfer_failed"
+    },
+    "bmjoa": {
+      "file": "u97-bmjoa.raw",
+      "url": "https://api.openaire.eu/search/publications?doi=10.1136/bmj.1.5693.428&format=json",
+      "http": 200,
+      "bytes": 17326,
+      "sha256": "97f19371c916db48835179d2d11734c291b3c2a968b039346d68d0b2bf7f32ab"
+    },
+    "meta0": {
+      "file": "u97-meta0.raw",
+      "url": "https://api.crossref.org/works/10.1007/bf03010662",
+      "http": 200,
+      "bytes": 5349,
+      "sha256": "8ea5f446e62e922f247bf424d4bc382dea0e8b2c2f77b6803d9551288039a90a"
+    },
+    "meta1": {
+      "file": "u97-meta1.raw",
+      "url": "https://api.crossref.org/works/10.1016/j.ajog.2013.07.001",
+      "http": 200,
+      "bytes": 13403,
+      "sha256": "33a784305edbda04b768f300821543cbdf6e5da78c5764da4920bef4b2ec26e5"
+    },
+    "meta2": {
+      "file": "u97-meta2.raw",
+      "url": "https://api.crossref.org/works/10.1016/s0301-0546%2804%2979259-9",
+      "http": 200,
+      "bytes": 5262,
+      "sha256": "22f156b99496f7be5f5d89bef61a3b85bc6a33d08bad09b9bd40b78c7600572d"
+    },
+    "meta3": {
+      "file": "u97-meta3.raw",
+      "url": "https://api.crossref.org/works/10.1097/00000542-200105000-00016",
+      "http": 200,
+      "bytes": 4649,
+      "sha256": "f2d77b6c7b191e16fb4641a7f9e843a2a309ceee83d863d95d0ec0444f3db599"
+    },
+    "meta4": {
+      "file": "u97-meta4.raw",
+      "url": "https://api.crossref.org/works/10.1097/00132582-198810000-00059",
+      "http": 200,
+      "bytes": 1817,
+      "sha256": "27cbfa5773bb98fe944d4b4c1eee7a03c2a87d10b17f71d175bee5cbf2e244f2"
+    },
+    "meta5": {
+      "file": "u97-meta5.raw",
+      "url": "https://api.crossref.org/works/10.1097/00132586-198002000-00014",
+      "http": 200,
+      "bytes": 1727,
+      "sha256": "25979f0d3c3141e90ec526bbf6f1ed094f96d1832d40fb1ae60dd7271933287d"
+    },
+    "meta6": {
+      "file": "u97-meta6.raw",
+      "url": "https://api.crossref.org/works/10.1097/00132586-200202000-00030",
+      "http": 200,
+      "bytes": 1744,
+      "sha256": "12ac206cfc5a9f3022f2660f84ddad0040d865bf6375474092379f771a68f571"
+    },
+    "meta7": {
+      "file": "u97-meta7.raw",
+      "url": "https://api.crossref.org/works/10.1097/01.aoa.0000455587.33189.ce",
+      "http": 200,
+      "bytes": 2363,
+      "sha256": "491ade3e9f2a65072fa376902a05fa9cde96b66f092a070c63152d7ef2ee7f8c"
+    },
+    "meta8": {
+      "file": "u97-meta8.raw",
+      "url": "https://api.crossref.org/works/10.1097/01.prs.0000242503.50548.ee",
+      "http": 200,
+      "bytes": 7088,
+      "sha256": "dd3b78b906cf1992418453b55fbb87d182481210c00e10f9333c2b564088c923"
+    },
+    "meta9": {
+      "file": "u97-meta9.raw",
+      "url": "https://api.crossref.org/works/10.1111/ajo.12645",
+      "http": 200,
+      "bytes": 9109,
+      "sha256": "5d57508b2cd58e858d04730d92d561f5b8d676d540adabcf0ca16d115c958d9b"
+    },
+    "meta10": {
+      "file": "u97-meta10.raw",
+      "url": "https://api.crossref.org/works/10.1111/j.1365-2044.1979.tb06270.x",
+      "http": 200,
+      "bytes": 5598,
+      "sha256": "ff47e49fd2c9a03f88fa8c39078ded40f4f1a01f721af5d7274938685abc90b0"
+    },
+    "meta11": {
+      "file": "u97-meta11.raw",
+      "url": "https://api.crossref.org/works/10.1111/j.1365-2044.1980.tb05007.x",
+      "http": 200,
+      "bytes": 3663,
+      "sha256": "c2c72e28559846cfc8b527970408cf1b6bce5f8aea79a7e648a06ccb42439b1c"
+    },
+    "meta12": {
+      "file": "u97-meta12.raw",
+      "url": "https://api.crossref.org/works/10.1111/j.1525-1594.2010.01198.x",
+      "http": 200,
+      "bytes": 5899,
+      "sha256": "d6ba9a5690ef96ff886686e74b72c26efa6114da8e6b433b5b52b751cb6c022a"
+    },
+    "meta13": {
+      "file": "u97-meta13.raw",
+      "url": "https://api.crossref.org/works/10.1111/jpc.13494_113",
+      "http": 200,
+      "bytes": 2442,
+      "sha256": "2cfcb3443ffb360064dc5ae3ab1b781e5cb6e70b62861600edc687b5df18ce99"
+    },
+    "meta14": {
+      "file": "u97-meta14.raw",
+      "url": "https://api.crossref.org/works/10.1136/bmj.1.5693.428",
+      "http": 200,
+      "bytes": 2674,
+      "sha256": "7998a3e88cbddfcf829b1888c027992ca0ff173ef51ba507d6dc616afd5cb61b"
+    },
+    "meta15": {
+      "file": "u97-meta15.raw",
+      "url": "https://api.crossref.org/works/10.1136/bmj.1.5697.693-b",
+      "http": 200,
+      "bytes": 2310,
+      "sha256": "a944b3c1d5928e2257df00a85521a165b60a01df15b01cc43c25e675793a5e7d"
+    },
+    "meta16": {
+      "file": "u97-meta16.raw",
+      "url": "https://api.crossref.org/works/10.1157/13066309",
+      "http": 200,
+      "bytes": 2288,
+      "sha256": "e306d07eca0d5628d8f9870e433bba0977e9b95fb13e9c71c9b13517ea5a1be3"
+    },
+    "meta17": {
+      "file": "u97-meta17.raw",
+      "url": "https://api.crossref.org/works/10.1177/156482651303400207",
+      "http": 200,
+      "bytes": 10710,
+      "sha256": "91539fd790674f84ca028f9912d58b64b9d16f86ad81def36bab58be866600b8"
+    },
+    "meta18": {
+      "file": "u97-meta18.raw",
+      "url": "https://api.crossref.org/works/10.1186/1471-2210-10-s1-a36",
+      "http": 200,
+      "bytes": 2901,
+      "sha256": "bcb87de1d51a77809215619f8272eaed955437f8ba4100ef0303fb749abb9973"
+    },
+    "meta19": {
+      "file": "u97-meta19.raw",
+      "url": "https://api.crossref.org/works/10.1345/1542-6270%282000%29034%3C0734%3Aibwat%3E2.3.co%3B2",
+      "http": 200,
+      "bytes": 1729,
+      "sha256": "9d6dd10e6c720f39e894671e434373314d47a8e852014185c31684fd3bdaed95"
+    },
+    "meta20": {
+      "file": "u97-meta20.raw",
+      "url": "https://api.crossref.org/works/10.1345/aph.19336",
+      "http": 200,
+      "bytes": 5679,
+      "sha256": "f0bd2d130801a1001a59cc850293e1cf47820102e9966e44ae7826c4b50a6af4"
+    },
+    "meta21": {
+      "file": "u97-meta21.raw",
+      "url": "https://api.crossref.org/works/10.18370/2309-4117.2017.37.89-96",
+      "http": 200,
+      "bytes": 32317,
+      "sha256": "b8aac1b7869aa8a801c416b50926c2040c88f43138b634f662fe75be086a941b"
+    },
+    "meta22": {
+      "file": "u97-meta22.raw",
+      "url": "https://api.crossref.org/works/10.2310/7200.2006.439",
+      "http": 200,
+      "bytes": 1535,
+      "sha256": "c376f067f38f9529d9c708be9f4e68874c9ef39b484adf8fc558d347a136d82f"
+    },
+    "meta23": {
+      "file": "u97-meta23.raw",
+      "url": "https://api.crossref.org/works/10.4274/tjps.34392",
+      "http": 200,
+      "bytes": 1667,
+      "sha256": "daa500c22ce2b90ecc8e8fe0932ec759d25420a843e49f65daf02e240c886bfc"
+    },
+    "meta24": {
+      "file": "u97-meta24.raw",
+      "url": "https://api.crossref.org/works/10.4274/tjps.galenos.2018.34392",
+      "http": 200,
+      "bytes": 2071,
+      "sha256": "d69df645b97b4a450b3cb2a6f8640fdf5d0948d998810cf7379162704b81b231"
+    },
+    "meta25": {
+      "file": "u97-meta25.raw",
+      "url": "https://api.crossref.org/works/10.5336/pharmsci.2017-56115",
+      "http": 200,
+      "bytes": 1843,
+      "sha256": "3ed5ab03806c947f193e2e6ba1da5ba959044dfa04e9beb6ce811589bf990cda"
+    },
+    "trial": {
+      "file": "u97b-trial.raw",
+      "url": "https://api.crossref.org/works/10.1111/j.1365-2141.1972.tb05701.x",
+      "http": 200,
+      "bytes": 7366,
+      "sha256": "5a21af377cdd113a93f616453e9502b8be833716111431d37d38ca937b888318"
+    },
+    "brief": {
+      "file": "u97b-brief.raw",
+      "url": "https://api.crossref.org/works/10.1136/jcp.25.7.639",
+      "http": 200,
+      "bytes": 2136,
+      "sha256": "b9e56ea4079f6767b74fbe75f34347610f86504aa4c2af75a8eaf35192a7b049"
+    },
+    "wiley": {
+      "file": "u97b-wiley.raw",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2141.1972.tb05701.x",
+      "http": 403,
+      "bytes": 5949,
+      "sha256": "4aae0e409b83d1d5b961bd5a02aee1b9370d30875b5c57359e3b1b9e33fab97d"
+    },
+    "trialoa": {
+      "file": "u97b-trialoa.raw",
+      "url": "https://api.openaire.eu/search/publications?doi=10.1111/j.1365-2141.1972.tb05701.x&format=json",
+      "http": 200,
+      "bytes": 20620,
+      "sha256": "79f95d224d822b48ec055ead67f1dfe69856fcbb4d0a42186edda63e7efebc30"
+    },
+    "trialax": {
+      "file": "u97b-trialax.raw",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1111/j.1365-2141.1972.tb05701.x",
+      "http": 200,
+      "bytes": 19262,
+      "sha256": "4e4569e65b8db15bb838ab49212968f4db4e781637819040dd8821837db80891"
+    },
+    "jcp": {
+      "file": "u97b-jcp.raw",
+      "url": "https://jcp.bmj.com/content/25/7/639",
+      "http": 429,
+      "bytes": 17,
+      "sha256": "e395ad55dd18b1bf23944d00b156714accfae4ec834df208053575542dfae602"
+    },
+    "bmj1": {
+      "file": "u97b-bmj1.raw",
+      "url": "https://www.bmj.com/content/1/5693/428.1",
+      "http": 200,
+      "bytes": 81841,
+      "sha256": "b7c723dae926a316cf13e66d937697962b948f8f6070e5c8f7bd85eaedad4ec0"
+    },
+    "bmj2": {
+      "file": "u97b-bmj2.raw",
+      "url": "https://www.bmj.com/content/1/5697/693.4",
+      "http": 200,
+      "bytes": 85084,
+      "sha256": "a3fc92aa01d8f02ff96db4dad5ff055967db1ad2daf804c87966a98a36866534"
+    }
+  },
+  "pmc_index_sha256": "d28390d93818048269dc844f6352392897b294557262232d046a06281299bff9",
+  "review": [
+    {
+      "keys": [
+        "trial",
+        "trialoa",
+        "trialax",
+        "wiley",
+        "stano"
+      ],
+      "note": "4555715，原刊存入 Crossref 的摘要可核三組，Wiley 回 403，未取得全文。"
+    },
+    {
+      "keys": [
+        "brief",
+        "jcp"
+      ],
+      "note": "4560843，同年另一期刊，題名近似，作者不同，頁 639，原刊回 429，不能視為獨立試驗。"
+    },
+    {
+      "keys": [
+        "meta17",
+        "meta21"
+      ],
+      "note": "23964391，雙方關係欄確認翻譯，不重計。"
+    },
+    {
+      "keys": [
+        "meta14",
+        "meta15",
+        "bmj1",
+        "bmj2",
+        "bmj693",
+        "bmj693pdf",
+        "bmj428",
+        "bmj428pdf",
+        "bmjoa"
+      ],
+      "note": "4244848，BMJ 同題不同作者、頁次。693.3 實為 693-a，非 693-b。依 Crossref 確認 428.1、693.4，缺分組。PMC1699249 只有索引，兩個 SDK PDF 來源失敗。"
+    },
+    {
+      "keys": [
+        "meta0",
+        "meta4",
+        "meta1",
+        "meta7",
+        "meta3",
+        "meta6",
+        "meta5",
+        "meta10",
+        "meta11"
+      ],
+      "note": "3356056、23850529、11388529、7446889，麻醉文摘與原報頁次不同，另有 375768 近題，不移轉結果。"
+    },
+    {
+      "keys": [
+        "meta16",
+        "meta2",
+        "meta19",
+        "meta20"
+      ],
+      "note": "15456628、10860134，各有兩 DOI 同年卷頁，不能當兩篇。後者為病例。"
+    },
+    {
+      "keys": [
+        "meta23",
+        "meta24"
+      ],
+      "note": "32454757，較早 DOI 缺卷頁，不能推斷是否同版本。"
+    },
+    {
+      "keys": [
+        "meta8",
+        "meta22",
+        "meta25"
+      ],
+      "note": "17102739，Bromelain 短題碰撞，三種期刊不同，不合併。"
+    },
+    {
+      "keys": [
+        "meta9",
+        "meta13",
+        "meta12",
+        "meta18"
+      ],
+      "note": "28608544、21501193，期刊或會議摘要可能重疊，待核病例及方法。"
+    }
+  ]
+}

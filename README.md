@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Match a missing abstract](docs/atc3.md#u97) using journal identifiers, authors and page ranges. Two very similar 1972 titles belong to different reports.
+
 [Screen incoming DOI lists](docs/atc3.md#u96) against archived searches and journal supplements. Inspect ambiguous matches separately before reviewing study design.
 
 Query `tinidazole` with `rifampin` for [a 12-person study](docs/atc3.md#u95). Exposure fell after pretreatment. Keep the 48-hour and extrapolated AUC values separate. Across 459 slots, 348 have at least one research partner and 321 have three or more.
