@@ -1,0 +1,138 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u14a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t19-neo2-listed": {
+      "query": "((neomycin[ti]) AND (colchicine[tiab] OR absorption[tiab] OR triiodothyronine[tiab] OR thyroid[tiab] OR lactulose[tiab] OR cholesterol[tiab] OR bile-acids[tiab] OR vitamin-K[tiab] OR cholestyramine[tiab] OR plasma[tiab]) AND (humans[tiab] OR patients[tiab] OR volunteers[tiab] OR clinical[tiab] OR trial[tiab] OR study[tiab] OR prospective[tiab] OR randomized[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (32809438[pmid])",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "19996983",
+        "846062",
+        "40646185",
+        "40292644",
+        "1109175",
+        "35056543",
+        "3887883",
+        "17539031",
+        "37720145",
+        "33456155",
+        "14049",
+        "7859805",
+        "354373",
+        "7016484",
+        "38348887",
+        "41890160",
+        "6691845",
+        "3114306",
+        "176876",
+        "387820",
+        "883468",
+        "4875006",
+        "16832617",
+        "41696242",
+        "39902947",
+        "3524586",
+        "25663624",
+        "6383687",
+        "7750678",
+        "6388897",
+        "36404771",
+        "7054022",
+        "7134802",
+        "7198477",
+        "7809530",
+        "12561247",
+        "3611949",
+        "40158592",
+        "13390636",
+        "7094972",
+        "215985",
+        "14255732",
+        "2488912",
+        "14412744",
+        "7151637",
+        "5540170",
+        "950089",
+        "4829021",
+        "3792214",
+        "42961677",
+        "577287",
+        "2935163",
+        "1742538",
+        "40093091",
+        "4448315",
+        "14412745",
+        "525647",
+        "6021780",
+        "14201404",
+        "622058"
+      ],
+      "total": 60,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6388897": {
+      "pmid": "6388897",
+      "title": "Normalization of plasma lipoprotein concentrations in patients with type II hyperlipoproteinemia by combined use of neomycin and niacin.",
+      "year": "1984",
+      "doi": "10.1161/01.cir.70.6.1004",
+      "abstract_sha256": "567f5bb4c2505dc3373bac68d64526c90ea3c2bb76b4f4ac06552e706a9a8d2c"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "niacin",
+        "neomycin"
+      ],
+      "searches": [
+        "t19-neo2-listed"
+      ],
+      "findings": [
+        {
+          "pmid": "6388897",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "lipoprotein response to added niacin vs neomycin with niacin placebo",
+          "direction": "reported",
+          "observation": "相對 neomycin 加 niacin 安慰劑，合用者總膽固醇再降 18%、LDL 降 25%、HDL 升 32%（P<0.05）。相對單純飲食治療的合用變化另為 −36%、−45%、+24%（P<0.001）。",
+          "pathways": [],
+          "measurements": {
+            "enrolled_n": 25.0,
+            "unable_to_continue_niacin_n": 11.0,
+            "combined_n": 14.0,
+            "neomycin_g_day": 2.0,
+            "niacin_g_day": 3.0,
+            "vs_neomycin_total_pct": -18.0,
+            "vs_neomycin_ldl_pct": -25.0,
+            "vs_neomycin_hdl_pct": 32.0,
+            "vs_diet_total_pct": -36.0,
+            "vs_diet_ldl_pct": -45.0,
+            "vs_diet_hdl_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "niacin",
+        "neomycin"
+      ],
+      "pmid": "6388897",
+      "endpoint": "lipoprotein response to added niacin vs neomycin with niacin placebo",
+      "locator": "abstract",
+      "source_sha256": "567f5bb4c2505dc3373bac68d64526c90ea3c2bb76b4f4ac06552e706a9a8d2c",
+      "index_drug": "neomycin",
+      "measured_entity": "physiologic_response",
+      "population": "II 型高脂蛋白血症 25 人，雙盲隨機安慰劑對照交叉試驗。口服 neomycin 2 g/日，niacin 3 g/日。11 人因不良反應未能持續 niacin，合用者 14 人。",
+      "limits": "摘要截斷，未提供獨立 niacin 組的配對結果。合用分析受耐受性選擇影響。不能合併兩種基準或推論心血管事件、藥物交互作用或協同。未核實 neomycin 鹽型。"
+    }
+  ]
+}

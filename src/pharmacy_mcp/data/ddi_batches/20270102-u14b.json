@@ -1,0 +1,304 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u14b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t19-neo2-listed": {
+      "query": "((neomycin[ti]) AND (colchicine[tiab] OR absorption[tiab] OR triiodothyronine[tiab] OR thyroid[tiab] OR lactulose[tiab] OR cholesterol[tiab] OR bile-acids[tiab] OR vitamin-K[tiab] OR cholestyramine[tiab] OR plasma[tiab]) AND (humans[tiab] OR patients[tiab] OR volunteers[tiab] OR clinical[tiab] OR trial[tiab] OR study[tiab] OR prospective[tiab] OR randomized[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) NOT (32809438[pmid])",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "19996983",
+        "846062",
+        "40646185",
+        "40292644",
+        "1109175",
+        "35056543",
+        "3887883",
+        "17539031",
+        "37720145",
+        "33456155",
+        "14049",
+        "7859805",
+        "354373",
+        "7016484",
+        "38348887",
+        "41890160",
+        "6691845",
+        "3114306",
+        "176876",
+        "387820",
+        "883468",
+        "4875006",
+        "16832617",
+        "41696242",
+        "39902947",
+        "3524586",
+        "25663624",
+        "6383687",
+        "7750678",
+        "6388897",
+        "36404771",
+        "7054022",
+        "7134802",
+        "7198477",
+        "7809530",
+        "12561247",
+        "3611949",
+        "40158592",
+        "13390636",
+        "7094972",
+        "215985",
+        "14255732",
+        "2488912",
+        "14412744",
+        "7151637",
+        "5540170",
+        "950089",
+        "4829021",
+        "3792214",
+        "42961677",
+        "577287",
+        "2935163",
+        "1742538",
+        "40093091",
+        "4448315",
+        "14412745",
+        "525647",
+        "6021780",
+        "14201404",
+        "622058"
+      ],
+      "total": 60,
+      "warnings": []
+    },
+    "s76-lip": {
+      "query": "(growth-hormone[ti] OR somatropin[tiab]) AND (acipimox[tiab] OR nicotinic-acid[tiab] OR orlistat[tiab] OR metformin[tiab]) AND (resistance[tiab] OR clamp[tiab] OR sensitivity[tiab] OR clearance[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "32945898",
+        "14559725",
+        "32084431",
+        "19567515",
+        "17132823",
+        "38421647",
+        "11855850",
+        "15755850",
+        "8923850",
+        "11925670",
+        "21502796",
+        "16275246",
+        "10484056",
+        "15191347",
+        "2198432",
+        "14983408",
+        "21532330",
+        "17341555",
+        "16803850",
+        "12423628",
+        "12107236",
+        "9215300",
+        "22977252",
+        "19771523",
+        "11574412",
+        "38025494",
+        "37015214",
+        "10323396"
+      ],
+      "total": 28,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2935163": {
+      "pmid": "2935163",
+      "title": "Levels of lipoprotein Lp(a) decline with neomycin and niacin treatment.",
+      "year": "1985",
+      "doi": "10.1016/0021-9150(85)90041-3",
+      "abstract_sha256": "e192dddc39eae2d43c55cfffa4e9576267fddc77db6f7d140e66ba4b18170184"
+    },
+    "7134802": {
+      "pmid": "7134802",
+      "title": "Effects of neomycin alone and in combination with cholestyramine on serum methyl sterols and conversion of acetate and mevalonate to cholesterol.",
+      "year": "1982",
+      "doi": null,
+      "abstract_sha256": "47245a524bda2cbafe6541288e78c263131c1b32f57b6029cda1d0e2df7f8fcc"
+    },
+    "3887883": {
+      "pmid": "3887883",
+      "title": "Effects of combination cholestyramine-neomycin treatment on plasma lipoprotein concentrations in type II hyperlipoproteinemia.",
+      "year": "1985",
+      "doi": "10.1016/0002-9149(85)90489-8",
+      "abstract_sha256": "76ed402cbdedf2640182626f6074ce347f49d1aa575b68fca7ab53b2bff20df1"
+    },
+    "32084431": {
+      "pmid": "32084431",
+      "title": "Growth hormone upregulates ANGPTL4 mRNA and suppresses lipoprotein lipase via fatty acids: Randomized experiments in human individuals.",
+      "year": "2020",
+      "doi": "10.1016/j.metabol.2020.154188",
+      "abstract_sha256": "320cf83be197e61354f20d71a67e93fd6e14dfb74a8a582c4291a0b0239de3b2"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "niacin",
+        "neomycin"
+      ],
+      "searches": [
+        "t19-neo2-listed"
+      ],
+      "findings": [
+        {
+          "pmid": "2935163",
+          "design": "human_mechanistic",
+          "relation": "different_endpoint",
+          "endpoint": "lipoprotein(a) response during neomycin and combination therapy",
+          "direction": "reported",
+          "observation": "Neomycin 單用 LDL 降 23%、Lp(a) 降 24%，合用時各降 48%、45%。電泳慢速前 β 脂蛋白區帶強度亦下降。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "neomycin_g_day": 2.0,
+            "niacin_g_day": 3.0,
+            "neomycin_ldl_pct": -23.0,
+            "neomycin_lpa_pct": -24.0,
+            "combined_ldl_pct": -48.0,
+            "combined_lpa_pct": -45.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "neomycin",
+        "cholestyramine"
+      ],
+      "searches": [
+        "t19-neo2-listed"
+      ],
+      "findings": [
+        {
+          "pmid": "7134802",
+          "design": "human_mechanistic",
+          "relation": "different_endpoint",
+          "endpoint": "fecal steroid output and acetate-mevalonate test on cholestyramine with added neomycin",
+          "direction": "reported",
+          "observation": "Cholestyramine 期糞便類固醇增 171%，加 neomycin 後總增幅為 206%，血清膽固醇降幅由 25% 變為 38%。示蹤比與血清甲基固醇反而有下降趨勢。",
+          "pathways": [],
+          "measurements": {
+            "single_fecal_steroid_pct": 171.0,
+            "combined_fecal_steroid_pct": 206.0,
+            "single_cholesterol_pct": -25.0,
+            "combined_cholesterol_pct": -38.0
+          }
+        },
+        {
+          "pmid": "3887883",
+          "design": "human_mechanistic",
+          "relation": "different_endpoint",
+          "endpoint": "HDL versus LDL contributions to the additional reduction in total cholesterol",
+          "direction": "reported",
+          "observation": "相對單純飲食，cholestyramine 使總膽固醇降 77 mg/dL、LDL 降 78 mg/dL。加 neomycin 後總膽固醇再降 20 mg/dL（6%），作者歸於 HDL 下降，未見 LDL 額外降低。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "months": 9.0,
+            "vs_diet_total_mg_dl": -77.0,
+            "vs_diet_ldl_mg_dl": -78.0,
+            "additional_total_mg_dl": -20.0,
+            "additional_total_pct": -6.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "脂解、酵素活性與胰島素敏感性不是同一終點。32945898 的論文及登錄主要終點不一致。",
+        "next_step": "查原始方案、製劑、訪視與受試者重疊，各組單位及脂肪酸時間序列。",
+        "scope": "signal"
+      },
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "searches": [
+        "s76-lip"
+      ],
+      "findings": [
+        {
+          "pmid": "32084431",
+          "design": "human_mechanistic",
+          "relation": "different_endpoint",
+          "endpoint": "study 2 adipose and muscle ANGPTL4 expression and lipoprotein lipase activity",
+          "direction": "reported",
+          "observation": "研究二報告 acipimox 抑制游離脂肪酸，並抵消 GH 對 ANGPTL4 與脂蛋白脂酶的作用。作者提出由游離脂肪酸介導的機制。",
+          "pathways": [],
+          "measurements": {
+            "study_two_n": 9.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "niacin",
+        "neomycin"
+      ],
+      "pmid": "2935163",
+      "endpoint": "lipoprotein(a) response during neomycin and combination therapy",
+      "locator": "abstract",
+      "source_sha256": "e192dddc39eae2d43c55cfffa4e9576267fddc77db6f7d140e66ba4b18170184",
+      "index_drug": "neomycin",
+      "measured_entity": "physiologic_response",
+      "population": "II 型高脂蛋白血症 14 人，neomycin 2 g/日，合用時另給 niacin 3 g/日。",
+      "limits": "未列 niacin 單用及直接組間檢定。與 6388897 的合用人數與劑量相同，未核實是否為相同受試者，不加總。未核實鹽型或心血管事件。"
+    },
+    {
+      "pair": [
+        "neomycin",
+        "cholestyramine"
+      ],
+      "pmid": "7134802",
+      "endpoint": "fecal steroid output and acetate-mevalonate test on cholestyramine with added neomycin",
+      "locator": "abstract",
+      "source_sha256": "47245a524bda2cbafe6541288e78c263131c1b32f57b6029cda1d0e2df7f8fcc",
+      "index_drug": "cholestyramine",
+      "measured_entity": "physiologic_response",
+      "population": "高膽固醇患者觀察 neomycin、cholestyramine 與兩者合用。靜脈標記 acetate 和 mevalonate 作為合成試驗。",
+      "limits": "兩個百分比均為總增幅。與 387820 的膽固醇降幅相同，不視為獨立重複驗證。未列人數與鹽型，不能由示蹤比推估特定酵素活性。"
+    },
+    {
+      "pair": [
+        "neomycin",
+        "cholestyramine"
+      ],
+      "pmid": "3887883",
+      "endpoint": "HDL versus LDL contributions to the additional reduction in total cholesterol",
+      "locator": "abstract",
+      "source_sha256": "76ed402cbdedf2640182626f6074ce347f49d1aa575b68fca7ab53b2bff20df1",
+      "index_drug": "cholestyramine",
+      "measured_entity": "physiologic_response",
+      "population": "II 型高脂蛋白血症 18 人，臨床試驗九個月。先對照飲食，再觀察 cholestyramine 加用 neomycin。",
+      "limits": "未提供獨立 neomycin 組。總膽固醇額外降低不能當成 LDL 額外獲益或心血管事件減少。鹽型未核。"
+    },
+    {
+      "pair": [
+        "acipimox",
+        "growth hormone"
+      ],
+      "pmid": "32084431",
+      "endpoint": "study 2 adipose and muscle ANGPTL4 expression and lipoprotein lipase activity",
+      "locator": "abstract",
+      "source_sha256": "320cf83be197e61354f20d71a67e93fd6e14dfb74a8a582c4291a0b0239de3b2",
+      "index_drug": "growth hormone",
+      "measured_entity": "physiologic_response",
+      "population": "研究二為九名腦下垂體功能低下男性，GH 與 acipimox 的二乘二設計。基礎期及高胰島素正常血糖鉗夾期取得脂肪與骨骼肌檢體。",
+      "limits": "未列分組效應量，研究一為另一組肥胖男性，不合併。未核實是否與 32945898 的九人重疊。分子終點不能化解胰島素敏感性差異。GH 製劑待核。"
+    }
+  ]
+}

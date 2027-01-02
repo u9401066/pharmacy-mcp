@@ -552,6 +552,24 @@ class StudyGroup(BaseModel):
     targets: list[str] = Field(min_length=2)
 
 
+def add_on_only(claim: Record) -> bool:
+    """A mechanistic follow-up alone cannot upgrade a randomized add-on comparison."""
+    studies = claim.get("studies") or []
+    return (
+        bool(studies)
+        and studies[0]["design"] == "randomized_add_on"
+        and all(
+            study["design"] == "randomized_add_on"
+            or (
+                study["design"] == "human_mechanistic"
+                and study.get("relation") == "different_endpoint"
+                and not study.get("component_controls")
+            )
+            for study in studies
+        )
+    )
+
+
 class DDIGraph:
     """Exact-name adjacency indexes. No class expansion or strength extrapolation."""
 
@@ -964,6 +982,8 @@ class DDIGraph:
             ("ivabradine hydrochloride", "capsaicin"): ("ivabradine", "36241872"),
             ("guanethidine sulfate", "epinephrine"): ("guanethidine", "352088"),
             ("vinorelbine tartrate", "cisplatin"): ("vinorelbine", "1336784"),
+            ("neomycin (sulfate)", "niacin"): ("neomycin", "6388897"),
+            ("neomycin (sulfate)", "cholestyramine"): ("neomycin", "387820"),
             ("somatropin", "acipimox"): ("growth hormone", "32945898"),
             ("somatropin", "prednisolone"): ("growth hormone", "9440482"),
             ("somatropin", "hydrocortisone"): ("growth hormone", "8796136"),
@@ -1022,6 +1042,12 @@ class DDIGraph:
                         "pmid": pmid,
                         "abstract_sha256": paper["abstract_sha256"],
                         "source_disputed": bool(row.get("signals")),
+                        "source_discrepancies": [
+                            signal["contexts"][pmid]
+                            for signal in row.get("signals", [])
+                            if signal["kind"] == "source_discrepancy"
+                            and pmid in signal["contexts"]
+                        ],
                         "add_on_only": study["design"] == "randomized_add_on",
                         "clinical_transfer": False,
                     }
@@ -1362,14 +1388,7 @@ class DDIGraph:
                 "resolution": "comparison_only"
                 if comparisons
                 else "add_on_only"
-                if claims
-                and all(
-                    c.get("studies")
-                    and all(
-                        study["design"] == "randomized_add_on" for study in c["studies"]
-                    )
-                    for c in claims
-                )
+                if claims and all(add_on_only(c) for c in claims)
                 else "reported"
                 if claims
                 else "case_signal_only"

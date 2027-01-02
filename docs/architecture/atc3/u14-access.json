@@ -1,0 +1,115 @@
+{
+  "scope": "source_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "9eb7b6282bd4f7ae73675f4bd6a10f52d11afbd2404926e6709225f61b12e431",
+  "records": {
+    "25645325": {
+      "pages": [
+        "u05-soma"
+      ],
+      "abstract_sha256": "fef03d8282682c70b08f1eb98abaf3b8d5b76e9baa22e5c6deece63c60735103",
+      "basis": "Norditropin SimpleXx 與安慰劑六個月，Turner 症候群 9 人。FDG-PET 觀察心肌葡萄糖攝取為 0.25 對 0.26 μmol/g/min，P=0.8。另有 9 名健康對照僅測一次。",
+      "next_step": "FDG 是示蹤，不能當成已證實藥物交互作用。查鉗夾的胰島素製劑及分組 M 值。",
+      "capture": {
+        "file": "u13-full-25645325.json",
+        "sha256": "363a8bec50f836325b71bd1fada79d5d16209d7f3143a67fe606a62afc204615",
+        "state": "unavailable",
+        "pmc": null
+      }
+    },
+    "32945898": {
+      "pages": [
+        "s76-lip"
+      ],
+      "abstract_sha256": "e2b2165703461cfc4d20ae0482be19c654d82b7aa387075680cf2428ae19fff4",
+      "basis": "NCT02782208 終點排序不同，見 u13-report。",
+      "next_step": "追試驗版本，不能由註冊推定 somatropin 製劑。",
+      "capture": {
+        "file": "u13-full-32945898.json",
+        "sha256": "4ab6fd6e180b78b9377bfe1c47994efd2c46c0e796d53bd2143867ae6c6eae86",
+        "state": "unavailable",
+        "pmc": null
+      }
+    },
+    "32084431": {
+      "pages": [
+        "s76-lip"
+      ],
+      "abstract_sha256": "320cf83be197e61354f20d71a67e93fd6e14dfb74a8a582c4291a0b0239de3b2",
+      "basis": "研究二九名腦下垂體功能低下男性，脂肪組織與骨骼肌分子終點。",
+      "next_step": "查兩文受試者與試驗識別碼，勿合併。",
+      "capture": {
+        "file": "u13-full-32084431.json",
+        "sha256": "7f6c4ff4d83776707d639a3d8bedd5938d77e37bd9d101de7a53a4e9f0349b7a",
+        "state": "unavailable",
+        "pmc": null
+      }
+    },
+    "15191347": {
+      "pages": [
+        "s76-lip"
+      ],
+      "abstract_sha256": "f0b7217c20e15346115b97869f1d0680ce2b6199030d23d160154be040895534",
+      "basis": "不同禁食與代謝條件的研究，沿用既有 GH 研究衝突。",
+      "next_step": "追製劑與 GH 加用條件。",
+      "capture": {
+        "file": "u13-full-15191347.json",
+        "sha256": "ee4818126e9444f0682ddd5895761c5dec904df8d6af1292112791462f6c3420",
+        "state": "unavailable",
+        "pmc": null
+      }
+    },
+    "6388897": {
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "567f5bb4c2505dc3373bac68d64526c90ea3c2bb76b4f4ac06552e706a9a8d2c",
+      "basis": "加藥比較保留不耐受與不同對照。",
+      "next_step": "追截斷段落、試驗製劑及獨立單方。",
+      "capture": {
+        "file": "u13-full-6388897.json",
+        "sha256": "5b7d61f18733a26185f6047241b03ba2506e8dd6b49cf3a3651bec9018704c75",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "2935163": {
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "e192dddc39eae2d43c55cfffa4e9576267fddc77db6f7d140e66ba4b18170184",
+      "basis": "合用 14 人，未見獨立 niacin 期。",
+      "next_step": "追與 6388897 的受試者重疊、鹽型及分析集。",
+      "capture": {
+        "file": "u13-full-2935163.json",
+        "sha256": "584d8452fb5dd92813f83d6280b4a5bbfda31f187befc37889999b56f32341bb",
+        "state": "notice",
+        "pmc": null
+      }
+    },
+    "7134802": {
+      "pages": [
+        "t19-neo2-listed"
+      ],
+      "abstract_sha256": "47245a524bda2cbafe6541288e78c263131c1b32f57b6029cda1d0e2df7f8fcc",
+      "basis": "兩個單方與合用，另有放射性示蹤檢查。",
+      "next_step": "核對 387820 的受試者是否再次分析，未定鹽型。",
+      "capture": {
+        "file": "u13-full-7134802.json",
+        "sha256": "f1978302e7e4c2ad9c433d525bd06f9382c845166013251e9649ca953fe9eda5",
+        "state": "unavailable",
+        "pmc": null
+      }
+    },
+    "19567515": {
+      "pages": [
+        "s76-lip"
+      ],
+      "abstract_sha256": "af71ac698e9ee7c7ec155116e8a383f749d514d6c74b225e3b404e6dd0cb9334",
+      "basis": "PubMed Search SDK 的 PMC XML 有前言資料，沒有可用方法段，不能證明 GH 製劑。",
+      "next_step": "取得具方法段的版本再核實。",
+      "xml_sha256": "6f13618923ba9d6d5b78bbc2915e0e3efed3115e1dac213c83bd42aec2bb8ad3"
+    }
+  }
+}

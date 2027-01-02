@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add five study reports](docs/atc3.md#u14b) in evidence 2027.1.2.8. Preserve the add-on scope across mechanistic follow-up. Surface study-specific source discrepancies on unresolved formulation queries.
+
 - [Flag registered outcome differences](docs/atc3.md#u13) with a linked trial snapshot for PMID 32945898. Keep product-specific queries unresolved.
 
 - [Batch archived substance headings](docs/atc3.md#u12) with registry identifiers and linked PMIDs. Reject mixed inputs and preserve publication holds.

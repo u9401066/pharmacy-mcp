@@ -194,6 +194,11 @@ CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一�
 
 # A direct measurement can still have unresolved study-specific limits.
 STUDY_LIMITS = {
+    "6388897": "25 人中 11 人因不良反應無法持續 niacin。合用僅 14 人，不能與飲食對照混用。Neomycin 鹽型未核。",
+    "2935163": "與 6388897 的合用人數與劑量相同，是否重疊待查，不加總分母或推定心血管獲益。",
+    "7134802": "總膽固醇降幅與 387820 相同，受試者是否重疊未核實。Neomycin 鹽型待查。",
+    "3887883": "額外降低的總膽固醇來自 HDL 下降，不能推定 LDL 額外下降。",
+    "32084431": "研究二為分子終點，是否與 32945898 的人群重疊未核實。不得據此化解胰島素敏感性差異。",
     "9440482": "合用 REE 的 P +/- .05 符號待核。短期觀察，未證實協同。GH 製劑未核。",
     "8796136": "總 cortisol 降低，推算游離 cortisol 未見顯著差異。不能據以推算補充量。GH 製劑未核。",
     "14616886": "測量 cortisone acetate 的代謝物 cortisol。與 hydrocortisone 比較來自同一組 10 人。GH 製劑未核。",
@@ -1886,7 +1891,14 @@ class DDIEvidenceProvider:
                 f"研究未核實指定{detail}。僅供依 PMID 複查配方與給藥途徑，不能將研究結論套用至本次配對。"
             )
             if lead["source_disputed"]:
-                warnings.append("原研究的分組人數有未解差異，停止加權推算。")
+                notes = lead["source_discrepancies"]
+                if notes:
+                    warnings.extend(
+                        f"PMID {pid} 原文有未解差異。{note} 停止推算。"
+                        for note in notes
+                    )
+                else:
+                    warnings.append("此配對的研究終點或條件有未解差異，停止合併推算。")
             if lead["add_on_only"]:
                 warnings.append("該研究僅比較加藥結果，不能判定交互作用。")
         if data["resolution"] == "unknown":

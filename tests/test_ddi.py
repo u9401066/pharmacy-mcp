@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u08b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u14b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1438 and result["counts"] == {"endpoint": 9, "signal": 88}
+    assert result["pairs"] == 1439 and result["counts"] == {"endpoint": 9, "signal": 88}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4395,6 +4395,7 @@ async def test_gh_clamp_discrepancy_does_not_merge_unconfirmed_formulations():
         else:
             assert set(studies) == {
                 "32945898",
+                "32084431",
                 "17132823",
                 "11574412",
                 "15191347",
@@ -5026,6 +5027,17 @@ async def test_unverified_salts_offer_reading_only_without_resolving_the_pair():
                 pid in {"28367286", "25097735", "40295922", "22977750", "25729623"}
             )
             assert lead["add_on_only"] == (pid == "40360261")
+            if lead["source_disputed"]:
+                expected = {
+                    "28367286": "30/28/22",
+                    "25097735": "70 秒",
+                    "40295922": "四個均值",
+                    "22977750": "μg/kg",
+                    "25729623": "安全性分析",
+                }[pid]
+                assert any(expected in w and pid in w for w in reply.warnings)
+            else:
+                assert not lead["source_discrepancies"]
             assert any(pid in source.title for source in reply.sources)
             assert any("指定鹽型" in w for w in reply.warnings)
     assert "formulation_lead" not in lookup("pilocarpine hcl", partner="fentanyl")
@@ -6811,3 +6823,92 @@ async def test_u13_acipimox_queries_retain_registered_outcome_priority_and_gh_un
     assert not candidate["claims"] and not candidate["research"]
     assert candidate["formulation_lead"]["source_disputed"]
     assert candidate["formulation_lead"]["status"] == "product_unverified"
+
+
+def test_mechanistic_followup_does_not_upgrade_add_on_or_hide_controlled_evidence():
+    from pharmacy_mcp.domain.models.ddi import add_on_only
+
+    base = {"design": "randomized_add_on"}
+    secondary = {"design": "human_mechanistic", "relation": "different_endpoint"}
+    assert add_on_only({"studies": [base, secondary]})
+    for other in [
+        {"design": "human_pk"},
+        {**secondary, "relation": "primary_source"},
+        {**secondary, "component_controls": {"combination": "reported"}},
+    ]:
+        assert not add_on_only({"studies": [base, other]})
+    assert not add_on_only({"studies": [secondary]})
+    assert not add_on_only({})
+
+
+@pytest.mark.asyncio
+async def test_u14_neomycin_comparators_and_unconfirmed_sulfate_do_not_merge():
+    h = PharmacyHarness()
+    for partner, pid in [("niacin", "6388897"), ("cholestyramine", "387820")]:
+        for q, p in [("neomycin", partner), (partner, "neomycin")]:
+            reply = await h.query(q, intent="interaction", context={"partner": p})
+            page = reply.data["provider_results"]["ddi-evidence"]
+            (claim,) = page["claims"]
+            findings = {s["pmid"]: s for s in claim["studies"]}
+            assert any("重疊" in w for w in reply.warnings)
+            if partner == "niacin":
+                assert page["resolution"] == "add_on_only" and "affected" not in claim
+                assert set(findings) == {"6388897", "2935163"}
+                values = findings["6388897"]["measurements"]
+                assert (
+                    values["enrolled_n"],
+                    values["unable_to_continue_niacin_n"],
+                    values["combined_n"],
+                ) == (25, 11, 14)
+                assert (
+                    values["vs_neomycin_ldl_pct"] == -25
+                    and values["vs_diet_ldl_pct"] == -45
+                )
+                assert findings["2935163"]["measurements"]["combined_lpa_pct"] == -45
+            else:
+                assert set(findings) == {"387820", "7134802", "3887883"}
+                assert (
+                    findings["3887883"]["measurements"]["additional_total_mg_dl"] == -20
+                )
+                assert any("HDL" in w and "LDL" in w for w in reply.warnings)
+        lead = lookup("neomycin (sulfate)", partner=partner)
+        assert not lead["claims"] and not lead["research"]
+        assert (
+            lead["formulation_lead"]["pmid"] == pid
+            and lead["formulation_lead"]["status"] == "salt_unverified"
+        )
+    reply = await h.query(
+        "somatropin", intent="interaction", context={"partner": "acipimox"}
+    )
+    assert any("終點或條件" in w for w in reply.warnings)
+    assert not any("分組人數" in w for w in reply.warnings)
+
+
+def test_u14_replay_abstract_limitations_and_no_full_text_credit():
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    notes = json.loads((d / "u14-access.json").read_text())
+    path = d / "u13-preflight.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == notes["preflight_sha256"]
+    assert not notes["credit"] and not notes["clinical_transfer"]
+    gate = json.loads(path.read_text())["records"]
+    captures = {}
+    for pid, row in notes["records"].items():
+        assert row["pages"] == gate[pid]["current"] and not gate[pid]["holds"]
+        assert row["abstract_sha256"] == gate[pid]["abstract_sha256"]
+        if "capture" in row:
+            captures[pid] = [row["capture"]]
+    assert len(captures) == 7 and all(
+        v[0]["state"] != "preview" for v in captures.values()
+    )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        root = Path(folder) / "review"
+        replay = runpy.run_path(str(SCRIPT.with_name("atc3_methods.py")))[
+            "cached_responses"
+        ]
+        assert replay(root, [v[0]["file"] for v in captures.values()]) == captures
+        data = (root / "u13-PMC2846959.xml").read_bytes()
+        assert (
+            hashlib.sha256(data).hexdigest()
+            == notes["records"]["19567515"]["xml_sha256"]
+        )
+        assert b"<body" not in data

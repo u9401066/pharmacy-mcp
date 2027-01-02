@@ -5143,3 +5143,21 @@ d=docs/architecture/atc3
 .venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-u08b.json" "$d/u08b-status.json" "$d/u13-archive.json" --arm-hints --species-hints
 .venv/bin/python scripts/atc3_registry_reports.py .cache/atc3 "$d/u13-archive.json" "$d/u13-preflight.json" "$d/u13-outcomes.json" --outcomes
 ```
+
+## u14b
+
+用 `{"intent":"interaction","query":"neomycin","context":{"partner":"niacin"}}` 或反查。結果維持 `add_on_only`，補充機制終點不會變成直接證據。改查 `neomycin (sulfate)` 配 `niacin` 或 `cholestyramine` 只有待核鹽型線索。若原始紀錄有矛盾，`formulation_lead.source_discrepancies` 僅列該 PMID 的原文差異。其他研究的結果分歧另行提示。
+
+| 原始研究 | 對照、終點與停止條件 |
+|---|---|
+| [6388897](https://pubmed.ncbi.nlm.nih.gov/6388897/) | 25 人交叉試驗，11 人因不良反應不能持續 niacin。14 人合用，相對 neomycin 加安慰劑，LDL 再降 25%、HDL 升 32%。相對飲食治療則降 45%、升 24%。摘要截斷，缺獨立 niacin 期的可比較數據。 |
+| [2935163](https://pubmed.ncbi.nlm.nih.gov/2935163/) | 14 人，neomycin 及合用的 Lp(a) 降幅為 24%、45%。與前文人數及用量相符，未證實是否同一群體，不能相加。 |
+| [7134802](https://pubmed.ncbi.nlm.nih.gov/7134802/) | Cholestyramine 單用及加 neomycin，糞便類固醇增加 171% 與 206%。總膽固醇降幅 25% 與 38%，同 [387820](https://pubmed.ncbi.nlm.nih.gov/387820/)，不推定獨立重複驗證。 |
+| [3887883](https://pubmed.ncbi.nlm.nih.gov/3887883/) | 18 人九個月，合用後總膽固醇再降 20 mg/dL。作者歸於 HDL 降低，不能推定 LDL 額外下降。 |
+| [32084431](https://pubmed.ncbi.nlm.nih.gov/32084431/) | 研究二九位男性，acipimox 抵消 GH 對 ANGPTL4 與脂蛋白脂酶的反應。分子終點未能化解胰島素敏感性差異。與 32945898 的試驗關係待查。 |
+
+[收件與未採納原因](architecture/atc3/u14-access.json)保存七筆全文請求與一份無正文 XML 的雜湊。對照 [u14a](../src/pharmacy_mcp/data/ddi_batches/20270102-u14a.json)、[u14b](../src/pharmacy_mcp/data/ddi_batches/20270102-u14b.json) 的研究條件。沿用 u13 的三個歷史檢索頁。[圖譜差異](architecture/audits/ddi-20270102-u14b.json) 1,438 → 1,439 對，[來源](architecture/atc3/u14b-status.json) 1,361 → 1,366 篇。保留 228 處版本衝突、27 項仿單差異及 39 項暫停。[固定進度](architecture/atc3/progress-114-u14b.json)至少一位 340/459、三位 318/459，高風險另計 10/10。距 414 尚差 96。
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u14b
+```
