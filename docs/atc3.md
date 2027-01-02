@@ -4751,3 +4751,21 @@ PYTHONPATH=src python scripts/atc3_product_evidence.py ranked-gaps --batch t89b 
 - [台灣衛部藥輸字第026097號](architecture/atc3/product-114-t91b.json) 第 7 節列兩種抑酸劑。[品項覆核](architecture/atc3/product-114-t91b-review.json)只對照方向，不換算劑量。318 席累計 259 份收件，290 項對照中 27 項來源差異，另外 38 項暫停。44 席有至少三項對照，排除差異剩 38 席。
 
 [閱讀差異](architecture/atc3/reading-changes-t91b.json)新增四個 tinidazole 線索、移出兩個 ivabradine 線索，合計 1,561 項。3,809 頁、40,402 個 PMID 及 228 個版本衝突不變。用 `python scripts/atc3_product_evidence.py ranked-gaps --batch t91b --needed 1` 匯出下一輪。追 NCT00865917 與 26764413 的登錄範圍及膠囊製劑，另核 10848718 分析分母及劑量。兩者均未增加鹽型夥伴。
+
+## t92
+
+[重播規格](architecture/atc3/t92-protocols.json)逐一綁定 4 篇論文的 6 個核對項目。[重播結果](architecture/atc3/t92-replay.json)包含 4 筆 PubMed 收件、2 篇 JATS 全文、2 筆試驗登錄及 6 份 PDF 共 9 頁。相同收件及全文只解析一次，頁面取聯集。數字分欄保留界線，避免把相鄰欄的數值接成一個劑量。只新增條件的歷史批次沿用該條件的摘要雜湊。全文另查 PMID、PMCID、雜湊及指定段落。重播不授予任何夥伴計分。
+
+使用同版 PubMed Search MCP 收件、`review/PMC9568658.xml`、`review/PMC4859385.xml` 及[來源清單](architecture/atc3/t92-sources.json)各代號對應的 `.raw`、`.log`，需安裝 Poppler 的 `pdftotext`。無原始收件只可查已凍結結果。若官方版本變更須建立新批次，不得替換舊檔。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_protocol_replay.py .cache/atc3 "$d/t92-protocols.json"
+PYTHONPATH=src python scripts/atc3_product_evidence.py lookup BC26097100
+```
+
+- EMA 科學討論 PDF 第 3 頁列 5.390、8.085 mg 對應兩個原藥規格，第 4 頁說明原料鹽型。PMDA K105 第 1、2 頁（印刷頁 279、280）是影像。重播核原檔雜湊、頁序和文字層狀態，標明 `text_verified=false`。試驗編號、錠劑和劑量由人工讀表，換版須重讀。
+- [26764413](https://pubmed.ncbi.nlm.nih.gov/26764413/) 明列 [NCT00865917](https://clinicaltrials.gov/study/NCT00865917)。登錄列三臂，ivabradine 7.5 mg 每日一次。論文的盲性膠囊於試驗前 13 及 1 小時給予，兩期交叉。尚不能確定登錄與子研究範圍，續追配藥紀錄、歷次修改與原計畫。
+- [10848718](https://pubmed.ncbi.nlm.nih.gov/10848718/) 摘要為 7 人每日 400 mg，PMDA 2015 年報告 4.3-133 PDF 第 28 頁列 6 人、硫酸鹽 400 mg 每日兩次。不能假定差一人就是表型改變者。保留摘要增幅和審查表達的原始濃度及暴露量，另查原文方法與分組。PMDA 此段僅列 metoprolol，不可移植至 dextromethorphan。
+
+後兩組均不增加鹽型計分。分母及進度沿用 [t91b](#t91b)。

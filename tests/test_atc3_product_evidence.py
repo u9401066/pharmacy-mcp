@@ -2675,7 +2675,11 @@ def test_ranked_evidence_keeps_methotrexate_studies_separate_from_holds():
     assert "aspirin" not in mtx["direct_by_name"]
     assert "38552276" not in products["AC13985209"]["ranked_evidence"]["pending_routes"]
     queue = M["pending_routes"](products)
-    assert queue["reviewed_codes"] == 316
+    assert (
+        queue["reviewed_codes"]
+        == sum("ranked_evidence" in row for row in products.values())
+        == 318
+    )
     assert queue["clinical_transfer"] is False
 
 
@@ -2687,3 +2691,16 @@ def test_t78_local_venous_challenges_are_not_systemic_label_matches():
     assert len(evidence) == 4 and evidence["desipramine"] == ["10510145", "8703648"]
     assert "一個結晶水" in row["next_step"]
     assert all("手背" in r["basis"] for r in row["route_screen"]["studies"].values())
+
+
+def test_t91_ingredient_challenge_never_becomes_a_taiwan_insert_claim():
+    row = _frozen_product("BC26097100")
+    assert row["permit"] == "衛部藥輸字第026097號" and not row["clinical_transfer"]
+    assert row["ranked_evidence"]["direct_by_name"] == {
+        "capsaicin": ["36241872"],
+        "omeprazole": ["16988209"],
+        "lansoprazole": ["16988209"],
+    }
+    assert set(row["pairs"]) == {"omeprazole", "lansoprazole"}
+    assert all(x["status"] == "direction_only" for x in row["pairs"].values())
+    assert row["route_screen"]["studies"]["36241872"]["route"] == "oral"

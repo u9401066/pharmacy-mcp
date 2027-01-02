@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播六項證據核對](docs/atc3.md#t92)。交叉檢視論文、試驗登錄及主管機關文件。掃描頁須人工閱讀，兩項試驗差異保留待查。
+
 [核對 ivabradine hydrochloride 三位研究夥伴](docs/atc3.md#t91b)。用 `lookup BC26097100` 查看台灣仿單的兩種胃藥，另查 `capsaicin` 的實驗刺激與兩個疼痛終點。
 
 [一次重播四組試驗核對](docs/atc3.md#t90)。批次比對 PubMed 摘要、PMDA 指定頁面與圖譜研究條件，可追到同篇論文中的各項試驗。

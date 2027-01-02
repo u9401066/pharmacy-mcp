@@ -1,0 +1,156 @@
+{
+  "spec_sha256": "a3018ea2f38bc8627f5d33a6a4eaead87e538603ed83a768240a53708d825ca8",
+  "scope": "protocol_anchors_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "documents": 6,
+  "pages": 9,
+  "search_pages": 4,
+  "records": {
+    "PKH-16257-009/omeprazole": {
+      "pmid": "16988209",
+      "pair": [
+        "ivabradine",
+        "omeprazole"
+      ],
+      "endpoint": "ivabradine peak and AUC after five days of omeprazole",
+      "abstract_terms": 6,
+      "condition_terms": 2,
+      "pages": {
+        "t91-ivaK100": {
+          "101": 3,
+          "102": 6
+        },
+        "t91-ivaL": {
+          "4": 2
+        },
+        "t91-ivaK105": {
+          "1": {
+            "text_verified": false,
+            "visual_review": "表 2.7.6.12-1 第 279 頁，試驗號碼與給藥期間"
+          },
+          "2": {
+            "text_verified": false,
+            "visual_review": "同表第 280 頁，被驗藥與併用藥劑型、含量、給藥方法"
+          }
+        }
+      }
+    },
+    "PKH-16257-009/lansoprazole": {
+      "pmid": "16988209",
+      "pair": [
+        "ivabradine",
+        "lansoprazole"
+      ],
+      "endpoint": "ivabradine peak and AUC after five days of lansoprazole",
+      "abstract_terms": 6,
+      "condition_terms": 2,
+      "pages": {
+        "t91-ivaK100": {
+          "101": 3,
+          "102": 6
+        },
+        "t91-ivaL": {
+          "4": 2
+        },
+        "t91-ivaK105": {
+          "1": {
+            "text_verified": false,
+            "visual_review": "表 2.7.6.12-1 第 279 頁，試驗號碼與給藥期間"
+          },
+          "2": {
+            "text_verified": false,
+            "visual_review": "同表第 280 頁，被驗藥與併用藥劑型、含量、給藥方法"
+          }
+        }
+      }
+    },
+    "UMIN000023022/VAS": {
+      "body": {
+        "29": 1,
+        "32": 3,
+        "11": 3
+      },
+      "registries": {
+        "t91-umin": 3
+      },
+      "pmid": "36241872",
+      "pair": [
+        "capsaicin",
+        "ivabradine"
+      ],
+      "endpoint": "spontaneous pain VAS at 30 minutes during topical capsaicin challenge",
+      "abstract_terms": 3,
+      "condition_terms": 3,
+      "pages": {
+        "s73-procoralan": {
+          "3": 2,
+          "4": 2
+        },
+        "s73-procoralan-info": {
+          "2": 2
+        }
+      }
+    },
+    "UMIN000023022/DMA": {
+      "body": {
+        "29": 1,
+        "32": 3,
+        "16": 4
+      },
+      "registries": {
+        "t91-umin": 3
+      },
+      "pmid": "36241872",
+      "pair": [
+        "capsaicin",
+        "ivabradine"
+      ],
+      "endpoint": "secondary dynamic mechanical allodynia area at 30 minutes after capsaicin challenge",
+      "abstract_terms": 3,
+      "condition_terms": 3,
+      "pages": {
+        "s73-procoralan": {
+          "3": 2,
+          "4": 2
+        },
+        "s73-procoralan-info": {
+          "2": 2
+        }
+      }
+    },
+    "4.3-133": {
+      "pmid": "10848718",
+      "pair": [
+        "hydroxychloroquine",
+        "metoprolol"
+      ],
+      "endpoint": "single oral metoprolol plasma AUC and maximum concentration after hydroxychloroquine",
+      "abstract_terms": 5,
+      "condition_terms": 2,
+      "pages": {
+        "t91-hcR": {
+          "28": 9
+        }
+      }
+    },
+    "NCT00865917": {
+      "body": {
+        "3": 2,
+        "4": 2
+      },
+      "registries": {
+        "t91-ct": 3
+      },
+      "pmid": "26764413",
+      "pair": [
+        "ivabradine",
+        "phenylephrine"
+      ],
+      "endpoint": "heart rate during matched phenylephrine baroreflex loading and systolic pressure sensitivity",
+      "abstract_terms": 2,
+      "condition_terms": 2,
+      "pages": {}
+    }
+  }
+}

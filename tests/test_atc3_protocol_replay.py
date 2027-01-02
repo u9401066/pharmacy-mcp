@@ -76,3 +76,47 @@ def test_trial_with_wrong_page_or_missing_terms_fails_closed(tmp_path):
     spec["trials"][0]["pages"] = {}
     with pytest.raises(ValueError, match="Missing study"):
         M["replay"](tmp_path, spec)
+
+
+def test_t92_jats_registry_and_scanned_pages_keep_different_scopes():
+    spec_file = M["DATA"] / "t92-protocols.json"
+    spec = json.loads(spec_file.read_bytes())
+    report = json.loads((M["DATA"] / "t92-replay.json").read_bytes())
+    assert report["spec_sha256"] == M["digest"](spec_file.read_bytes())
+    assert (report["documents"], report["pages"], report["search_pages"]) == (6, 9, 4)
+    assert not report["credit"] and not report["clinical_transfer"]
+    records = report["records"]
+    assert len(records) == 6 and len({v["pmid"] for v in records.values()}) == 4
+    assert not records["PKH-16257-009/omeprazole"]["pages"]["t91-ivaK105"]["2"][
+        "text_verified"
+    ]
+    assert "11" in records["UMIN000023022/VAS"]["body"]
+    assert "16" in records["UMIN000023022/DMA"]["body"]
+    for source, folder in (("files", M["DATA"]), ("batches", M["BATCH"])):
+        for name, expected in spec[source].items():
+            M["checked_file"](folder, name, expected)
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert {
+            "spec_sha256": report["spec_sha256"],
+            **M["replay"](Path(base), spec),
+        } == report
+        paragraphs = spec["trials"][2]["body_terms"]
+        paragraphs["16"] = paragraphs.pop("11")
+        with pytest.raises(ValueError, match="Missing anchor"):
+            M["replay"](Path(base), spec)
+
+
+def test_t92_refuse_unbound_xml_and_blank_or_misread_pages(tmp_path):
+    (tmp_path / "review").mkdir()
+    (tmp_path / "review" / "PMC1.xml").write_bytes(b"<article/>")
+    with pytest.raises(ValueError, match="Changed XML"):
+        M["body"](
+            tmp_path, "1", {"pmcid": "PMC1", "xml_sha256": "0" * 64}, "0" * 64, {}
+        )
+    with pytest.raises(ValueError, match="scan"):
+        M["page_result"]("contains searchable text", {"visual_review": "p.280"})
+    with pytest.raises(ValueError, match="Missing anchor"):
+        M["page_result"]("", ["10mg"])
+    assert M["locate"]("36.6   42.7", ["36.6", "42.7"]) == 2
+    with pytest.raises(ValueError, match="Missing anchor"):
+        M["locate"]("36.6   42.7", ["36.642"])

@@ -1,0 +1,85 @@
+{
+  "t91-ivaK100": {
+    "observed": "2027-01-02T00:02:07.319205+00:00",
+    "request": "https://www.pmda.go.jp/drugs/2019/P20191010001/180188000_30100AMX00253_K100_1.pdf",
+    "response": "200 https://www.pmda.go.jp/drugs/2019/P20191010001/180188000_30100AMX00253_K100_1.pdf application/pdf",
+    "size": 8086959,
+    "sha256": "3c542f07c8ff2e63a01283c55b963a6f086132a9403d5e114a64b68cd33a6323"
+  },
+  "t91-ivaK105": {
+    "observed": "2027-01-02T00:02:47.913768+00:00",
+    "request": "https://www.pmda.go.jp/drugs/2019/P20191010001/180188000_30100AMX00253_K105_1.pdf",
+    "response": "200 https://www.pmda.go.jp/drugs/2019/P20191010001/180188000_30100AMX00253_K105_1.pdf application/pdf",
+    "size": 7842886,
+    "sha256": "8ca274402926cccf59761a4419d3e295cb5a463282950c27d57eab4cdad3ddba"
+  },
+  "t91-ivaL": {
+    "observed": "2027-01-01T23:59:37.067848+00:00",
+    "request": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/180188_2190039F1020_1_07",
+    "response": "200 https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/180188_2190039F1020_1_07 application/pdf",
+    "size": 1386222,
+    "sha256": "03f9a1d9037e72a4385301cf14105ffbf497fb6d79be3c8fc0edcdaa7baa60b2"
+  },
+  "s73-procoralan": {
+    "observed": "2027-01-01T10:46:07.347493+00:00",
+    "request": "https://www.ema.europa.eu/en/documents/scientific-discussion/procoralan-epar-scientific-discussion_en.pdf",
+    "response": "200 https://www.ema.europa.eu/en/documents/scientific-discussion/procoralan-epar-scientific-discussion_en.pdf application/pdf",
+    "size": 421692,
+    "sha256": "cd5521a92e8eccb05dc5c32f52903d64d5557835a782b9b3f4dc41b7c306dc36"
+  },
+  "s73-procoralan-info": {
+    "observed": "2027-01-01T10:46:09.357359+00:00",
+    "request": "https://www.ema.europa.eu/en/documents/product-information/procoralan-epar-product-information_en.pdf",
+    "response": "200 https://www.ema.europa.eu/en/documents/product-information/procoralan-epar-product-information_en.pdf application/pdf",
+    "size": 391104,
+    "sha256": "603a04f5264f2cd02119b9fdddd8869a5b599fbe491c4482b048613e56f12c88"
+  },
+  "t91-hcR": {
+    "observed": "2027-01-02T00:00:10.055270+00:00",
+    "request": "https://www.pmda.go.jp/drugs/2015/P20150618003/780069000_22700AMX00692000_A100_1.pdf",
+    "response": "200 https://www.pmda.go.jp/drugs/2015/P20150618003/780069000_22700AMX00692000_A100_1.pdf application/pdf",
+    "size": 781681,
+    "sha256": "ef02f9f5dd73a454fc921c73178454ccb45261f52a7167f132d5d10f17f2a43d"
+  },
+  "t91-umin": {
+    "observed": "2027-01-01T23:58:20.364044+00:00",
+    "request": "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000026532",
+    "response": "200 https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000026532 text/html; charset=UTF-8",
+    "size": 19321,
+    "sha256": "fe5f60a97bbdc931bf1e40195a3ea2d4c5221c37ca39b0c6d6fda8e71fd417b7"
+  },
+  "t91-ct": {
+    "observed": "2027-01-01T23:58:18.067764+00:00",
+    "request": "https://clinicaltrials.gov/api/v2/studies/NCT00865917",
+    "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT00865917 application/json",
+    "size": 8621,
+    "sha256": "8284d6fd49c76a60eeb855c84e62e863cdb81b3f4b21fa420766c3b1209cbb07"
+  },
+  "unresolved": [
+    {
+      "pmid": "26764413",
+      "status": "scope_unclear",
+      "source": "t91-ct",
+      "registry": "NCT00865917",
+      "registry_date": "2009-03-19",
+      "registry_arms": [
+        "metoprolol 95 mg once daily",
+        "ivabradine 7.5 mg once daily",
+        "placebo"
+      ],
+      "study": "21 人兩期交叉。盲性膠囊，試驗前 13 與 1 小時各一次 7.5 mg 或安慰劑。",
+      "next_step": "查子研究、修訂日期、藥局製備與鹽型。不移用進口 Procoralan 的成分。",
+      "credit": false
+    },
+    {
+      "pmid": "10848718",
+      "status": "unresolved",
+      "source": "t91-hcR",
+      "reference": "2015 PMDA 4.3-133 PDF p.28",
+      "review": "6 人，硫酸鹽 400 mg 每日兩次共 8 日。metoprolol 峰值 383 和 586 nmol/L，AUC 2275 和 3428 nmol·h/L。",
+      "abstract": "7 人，400 mg daily 共 8 日。AUC、峰值增幅分別為 65% 與 72%。一人 CYP2D6 表型改變，另一探針整體代謝比無顯著變化。",
+      "next_step": "核對原文方法及排除個案，釐清總日量、分次與分析集。PMDA 此段未列 dextromethorphan，不能外推。",
+      "credit": false
+    }
+  ]
+}

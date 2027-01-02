@@ -1,0 +1,389 @@
+{
+  "files": {
+    "t92-sources": "c1c93d2d1d1084b3fb4695390b402bf5d564897f42307d5ed8199078ebeb8b4c",
+    "s58-receipts": "822e6ec2dce4444ced3dc9809f02f8cc9d1e7ad8c797418dcdb90ef9ab3f4d80",
+    "t33-receipts": "6f7c66ae8a7aab898ea29c4979c63551bbcb2994134786a09bb0e21a09a33460",
+    "t53-receipts": "2106c1a0e4a0bb0e99fa9d988cbfd824e848ab3cc5cff8ec354fe5685378fac6",
+    "t73-receipts": "1238be1376dfcb95e3eba52ca44762c935d829be0c9d76ed28e37f680b943d0e"
+  },
+  "batches": {
+    "20270101-s73a": "089e5213ca056b0d5eb1e6a3b8234c59060a693f6bf096180b4fbd3788c84bc1",
+    "20270101-t42ab": "5455f002112dd9bd1586b2fb91ae1f590342c6d3531f7a53a0b589a82a08ea18",
+    "20270101-t42b": "a45ede3922071f5a36a68cf4250eaa79fb5c5f54f2370efe9d599f4c92b31a79",
+    "20270101-t71a": "cb6dcdb59e37f21354e971f9f3e68fe59f56a2177a0c73110bca7f8df6b8da2a",
+    "20270101-t74b": "ae733710d70c01aabbff1ff1442999dbd85028bfc1f95887965fb2cd4221095d"
+  },
+  "pdf": {
+    "t91-ivaK100": [
+      "t92-sources",
+      [
+        "t91-ivaK100"
+      ]
+    ],
+    "t91-ivaK105": [
+      "t92-sources",
+      [
+        "t91-ivaK105"
+      ]
+    ],
+    "t91-ivaL": [
+      "t92-sources",
+      [
+        "t91-ivaL"
+      ]
+    ],
+    "s73-procoralan": [
+      "t92-sources",
+      [
+        "s73-procoralan"
+      ]
+    ],
+    "s73-procoralan-info": [
+      "t92-sources",
+      [
+        "s73-procoralan-info"
+      ]
+    ],
+    "t91-hcR": [
+      "t92-sources",
+      [
+        "t91-hcR"
+      ]
+    ]
+  },
+  "registries": {
+    "t91-umin": [
+      "t92-sources",
+      "t91-umin"
+    ],
+    "t91-ct": [
+      "t92-sources",
+      "t91-ct"
+    ]
+  },
+  "trials": [
+    {
+      "protocol": "PKH-16257-009/omeprazole",
+      "batch": "20270101-s73a",
+      "pmid": "16988209",
+      "pair": [
+        "ivabradine",
+        "omeprazole"
+      ],
+      "endpoint": "ivabradine peak and AUC after five days of omeprazole",
+      "receipt": [
+        "s58-receipts",
+        "s58-iva-antacids"
+      ],
+      "abstract_terms": [
+        "omeprazole",
+        "40mg",
+        "10mg",
+        "45.0",
+        "42.7",
+        "126"
+      ],
+      "condition_terms": [
+        "單藥參照",
+        "時間維度"
+      ],
+      "pages": {
+        "t91-ivaK100": {
+          "101": [
+            "PKH-16257-009",
+            "10 mg",
+            "12名"
+          ],
+          "102": [
+            "2.7.2.2-47",
+            "45.0",
+            "42.7",
+            "126",
+            "0.995",
+            "0.849"
+          ]
+        },
+        "t91-ivaL": {
+          "4": [
+            "16.7.11",
+            "0.995倍"
+          ]
+        },
+        "t91-ivaK105": {
+          "1": {
+            "visual_review": "表 2.7.6.12-1 第 279 頁，試驗號碼與給藥期間"
+          },
+          "2": {
+            "visual_review": "同表第 280 頁，被驗藥與併用藥劑型、含量、給藥方法"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "PKH-16257-009/lansoprazole",
+      "batch": "20270101-s73a",
+      "pmid": "16988209",
+      "pair": [
+        "ivabradine",
+        "lansoprazole"
+      ],
+      "endpoint": "ivabradine peak and AUC after five days of lansoprazole",
+      "receipt": [
+        "s58-receipts",
+        "s58-iva-antacids"
+      ],
+      "abstract_terms": [
+        "lansoprazole",
+        "60mg",
+        "10mg",
+        "45.0",
+        "41.3",
+        "123"
+      ],
+      "condition_terms": [
+        "單藥參照",
+        "時間維度"
+      ],
+      "pages": {
+        "t91-ivaK100": {
+          "101": [
+            "PKH-16257-009",
+            "10 mg",
+            "12名"
+          ],
+          "102": [
+            "2.7.2.2-47",
+            "45.0",
+            "41.3",
+            "123",
+            "0.956",
+            "0.858"
+          ]
+        },
+        "t91-ivaL": {
+          "4": [
+            "16.7.11",
+            "0.956倍"
+          ]
+        },
+        "t91-ivaK105": {
+          "1": {
+            "visual_review": "表 2.7.6.12-1 第 279 頁，試驗號碼與給藥期間"
+          },
+          "2": {
+            "visual_review": "同表第 280 頁，被驗藥與併用藥劑型、含量、給藥方法"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "UMIN000023022/VAS",
+      "batch": "20270101-t42ab",
+      "pmid": "36241872",
+      "pair": [
+        "capsaicin",
+        "ivabradine"
+      ],
+      "endpoint": "spontaneous pain VAS at 30 minutes during topical capsaicin challenge",
+      "receipt": [
+        "t33-receipts",
+        "t33-new-10"
+      ],
+      "abstract_terms": [
+        "0.5%",
+        "30 min",
+        "5-7.5 mg"
+      ],
+      "condition_terms": [
+        "Procoralan",
+        "20 mg",
+        "0.5%"
+      ],
+      "pages": {
+        "s73-procoralan": {
+          "3": [
+            "5.390 mg ivabradine hydrochloride",
+            "8.085 mg ivabradine hydrochloride"
+          ],
+          "4": [
+            "Ivabradine hydrochloride",
+            "S isomer"
+          ]
+        },
+        "s73-procoralan-info": {
+          "2": [
+            "5mg ivabradine (as hydrochloride)",
+            "7.5mg ivabradine (as hydrochloride)"
+          ]
+        }
+      },
+      "body_terms": {
+        "29": [
+          "UMIN000023022"
+        ],
+        "32": [
+          "no. 36011",
+          "5 mg and 7.5 mg",
+          "Procoralan"
+        ],
+        "11": [
+          "33.5",
+          "vs. 34.4",
+          "0.7479"
+        ]
+      },
+      "registry_terms": {
+        "t91-umin": [
+          "UMIN000023022",
+          "5-15 mg",
+          "2 days"
+        ]
+      }
+    },
+    {
+      "protocol": "UMIN000023022/DMA",
+      "batch": "20270101-t42b",
+      "pmid": "36241872",
+      "pair": [
+        "capsaicin",
+        "ivabradine"
+      ],
+      "endpoint": "secondary dynamic mechanical allodynia area at 30 minutes after capsaicin challenge",
+      "receipt": [
+        "t33-receipts",
+        "t33-new-10"
+      ],
+      "abstract_terms": [
+        "0.5%",
+        "30 min",
+        "5-7.5 mg"
+      ],
+      "condition_terms": [
+        "Procoralan",
+        "20 mg",
+        "0.5%"
+      ],
+      "pages": {
+        "s73-procoralan": {
+          "3": [
+            "5.390 mg ivabradine hydrochloride",
+            "8.085 mg ivabradine hydrochloride"
+          ],
+          "4": [
+            "Ivabradine hydrochloride",
+            "S isomer"
+          ]
+        },
+        "s73-procoralan-info": {
+          "2": [
+            "5mg ivabradine (as hydrochloride)",
+            "7.5mg ivabradine (as hydrochloride)"
+          ]
+        }
+      },
+      "body_terms": {
+        "29": [
+          "UMIN000023022"
+        ],
+        "32": [
+          "no. 36011",
+          "5 mg and 7.5 mg",
+          "Procoralan"
+        ],
+        "16": [
+          "24.5",
+          "40.0",
+          "13.6",
+          "18.8"
+        ]
+      },
+      "registry_terms": {
+        "t91-umin": [
+          "UMIN000023022",
+          "5-15 mg",
+          "2 days"
+        ]
+      }
+    },
+    {
+      "protocol": "4.3-133",
+      "batch": "20270101-t71a",
+      "pmid": "10848718",
+      "pair": [
+        "hydroxychloroquine",
+        "metoprolol"
+      ],
+      "endpoint": "single oral metoprolol plasma AUC and maximum concentration after hydroxychloroquine",
+      "receipt": [
+        "t53-receipts",
+        "t53-human-21"
+      ],
+      "abstract_terms": [
+        "seven healthy volunteers",
+        "400 mg",
+        "daily for 8 days",
+        "65",
+        "72"
+      ],
+      "condition_terms": [
+        "7名",
+        "400 mg"
+      ],
+      "pages": {
+        "t91-hcR": {
+          "28": [
+            "4.3-133",
+            "6例",
+            "ヒドロキシクロロキン硫酸塩400mg",
+            "1日2回8日間",
+            "383",
+            "586",
+            "2275",
+            "3428",
+            "Somer M"
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "NCT00865917",
+      "batch": "20270101-t74b",
+      "pmid": "26764413",
+      "pair": [
+        "ivabradine",
+        "phenylephrine"
+      ],
+      "endpoint": "heart rate during matched phenylephrine baroreflex loading and systolic pressure sensitivity",
+      "receipt": [
+        "t73-receipts",
+        "t73-trial-4"
+      ],
+      "abstract_terms": [
+        "21 healthy men",
+        "7.5 mg"
+      ],
+      "condition_terms": [
+        "21名",
+        "13 與 1 小時"
+      ],
+      "pages": {},
+      "body_terms": {
+        "3": [
+          "NCT00865917",
+          "identical capsules"
+        ],
+        "4": [
+          "13 hours and 1 hour",
+          "7.5 mg"
+        ]
+      },
+      "registry_terms": {
+        "t91-ct": [
+          "NCT00865917",
+          "ivabradine 7.5 mg once per day",
+          "Metoprolol 95 mg once per day"
+        ]
+      }
+    }
+  ]
+}

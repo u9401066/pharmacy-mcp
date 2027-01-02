@@ -1,4 +1,4 @@
-"""Replay specific PMDA pages and PubMed observations without assigning credit."""
+"""Replay regulatory pages, trial registrations and PubMed observations without assigning credit."""
 
 import argparse
 import hashlib
@@ -7,6 +7,7 @@ import re
 import runpy
 import subprocess
 import unicodedata
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
@@ -32,7 +33,9 @@ def checked_file(directory, name, expected):
 
 
 def compact(text):
-    return "".join(unicodedata.normalize("NFKC", text).casefold().split())
+    # Keep adjacent numeric columns separate after layout extraction.
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    return "".join(re.sub(r"(?<=\d)\s+(?=\d)", "│", normalized).split())
 
 
 def locate(text, terms):
@@ -49,24 +52,36 @@ def locate(text, terms):
     return len(terms)
 
 
-def pages(cache, name, meta, requested):
-    if not re.fullmatch(r"[a-z0-9]+-[a-zA-Z0-9]+", name):
-        raise ValueError("Invalid PMDA capture name")
+def capture(cache, name, meta, mime, hosts):
+    if not re.fullmatch(r"[a-z0-9]+-[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*", name):
+        raise ValueError("Invalid capture name")
     url = meta["request"]
     if (
-        not url.startswith("https://www.pmda.go.jp/")
-        or meta["response"] != f"200 {url} application/pdf"
+        not url.startswith(hosts)
+        or meta["response"] != f"200 {url} {mime}"
         or datetime.fromisoformat(meta["observed"]).utcoffset() is None
         or json.loads((cache / f"{name}.log").read_bytes()) != meta
     ):
         raise ValueError(f"Changed receipt {name}")
     raw = (cache / f"{name}.raw").read_bytes()
     if (
-        not raw.startswith(b"%PDF-")
+        (mime == "application/pdf" and not raw.startswith(b"%PDF-"))
         or len(raw) != meta["size"]
         or digest(raw) != meta["sha256"]
     ):
-        raise ValueError(f"Changed PDF {name}")
+        kind = "PDF" if mime == "application/pdf" else "registry"
+        raise ValueError(f"Changed {kind} {name}")
+    return raw
+
+
+def pages(cache, name, meta, requested):
+    raw = capture(
+        cache,
+        name,
+        meta,
+        "application/pdf",
+        ("https://www.pmda.go.jp/", "https://www.ema.europa.eu/en/documents/"),
+    )
     if not requested or min(requested) < 1:
         raise ValueError("Invalid PDF page")
     start, end = min(requested), max(requested)
@@ -95,6 +110,46 @@ def pages(cache, name, meta, requested):
     return {i: parts[i - start] for i in requested}
 
 
+def body(cache, pid, record, source, memo):
+    pmc = record["pmcid"]
+    if not re.fullmatch(r"PMC[1-9][0-9]*", pmc) or record["xml_sha256"] != source:
+        raise ValueError("Changed article reference")
+    key = pid, pmc, source
+    if key not in memo:
+        raw = (cache / "review" / f"{pmc}.xml").read_bytes()
+        if digest(raw) != source:
+            raise ValueError(f"Changed XML {pid}")
+        article = ET.fromstring(raw)
+        if article.tag == "pmc-articleset":
+            (article,) = article.findall("article")
+        for kind, expected in (("pmid", pid), ("pmcid", pmc)):
+            if (
+                article.findtext(
+                    f"./front/article-meta/article-id[@pub-id-type='{kind}']"
+                )
+                != expected
+            ):
+                raise ValueError("Wrong article")
+        memo[key] = {
+            str(i): "".join(p.itertext())
+            for i, p in enumerate(article.findall("./body//p"), 1)
+        }
+    return memo[key]
+
+
+def page_result(text, terms):
+    if isinstance(terms, dict):
+        # A pinned PDF and a blank text layer cannot substantiate a dose.
+        if (
+            text.strip()
+            or set(terms) != {"visual_review"}
+            or not terms["visual_review"].strip()
+        ):
+            raise ValueError("Unexpected scan or missing visual locator")
+        return {"text_verified": False, "visual_review": terms["visual_review"]}
+    return locate(text, terms)
+
+
 def replay(cache, spec):
     trials = spec["trials"]
     if not trials:
@@ -103,7 +158,7 @@ def replay(cache, spec):
     batches = {k: checked_file(BATCH, k, v) for k, v in spec["batches"].items()}
     requested = {}
     for t in trials:
-        if not t["pages"] or not t["condition_terms"]:
+        if not (t["pages"] or t.get("registry_terms")) or not t["condition_terms"]:
             raise ValueError("Missing study conditions or pages")
         for doc, anchors in t["pages"].items():
             if not anchors:
@@ -118,6 +173,21 @@ def replay(cache, spec):
         for k in keys:
             meta = meta[k]
         texts[tag] = pages(cache, tag, meta, indices)
+    registries = {}
+    for tag, (ref, key) in spec.get("registries", {}).items():
+        meta = files[ref][key]
+        if meta["request"].startswith("https://clinicaltrials.gov/api/v2/studies/"):
+            mime, host = (
+                "application/json",
+                "https://clinicaltrials.gov/api/v2/studies/",
+            )
+        else:
+            mime, host = (
+                "text/html; charset=UTF-8",
+                "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/",
+            )
+        registries[tag] = capture(cache, tag, meta, mime, host).decode()
+    xml = {}
     hits = {}
     out = {}
     seen = set()
@@ -141,12 +211,32 @@ def replay(cache, spec):
             and c["pmid"] == pid
             and c["endpoint"] == trial["endpoint"]
         ]
-        if (
-            condition["locator"] != "abstract"
-            or digest(abstract.encode()) != condition["source_sha256"]
-        ):
+        # A later condition-only batch can refer to an earlier abstract.
+        record = batches[trial["batch"]]["papers"].get(pid)
+        sha = digest(abstract.encode())
+        if record and sha != record["abstract_sha256"]:
             raise ValueError(f"Changed abstract {pid}")
+        extra = {}
+        if condition["locator"] == "abstract":
+            if condition["source_sha256"] != sha or "body_terms" in trial:
+                raise ValueError("Wrong abstract locator or digest")
+        else:
+            if not record or not trial.get("body_terms"):
+                raise ValueError("Missing full-text anchors or paper")
+            rows = body(cache, pid, record, condition["source_sha256"], xml)
+            extra["body"] = {
+                i: locate(rows.get(i, ""), terms)
+                for i, terms in trial["body_terms"].items()
+            }
+        if "registry_terms" in trial:
+            if not trial["registry_terms"]:
+                raise ValueError("Missing registry anchors")
+            extra["registries"] = {
+                tag: locate(registries[tag], terms)
+                for tag, terms in trial["registry_terms"].items()
+            }
         out[code] = {
+            **extra,
             "pmid": pid,
             "pair": pair,
             "endpoint": trial["endpoint"],
@@ -157,7 +247,8 @@ def replay(cache, spec):
             ),
             "pages": {
                 name: {
-                    p: locate(texts[name][int(p)], terms) for p, terms in rows.items()
+                    p: page_result(texts[name][int(p)], terms)
+                    for p, terms in rows.items()
                 }
                 for name, rows in trial["pages"].items()
             },
