@@ -6632,3 +6632,15 @@ uv run --frozen python scripts/atc3_deposit_queue.py .cache/atc3 docs/architectu
 ```sh
 uv run --frozen python scripts/atc3_bibliography.py .cache/atc3 docs/architecture/atc3/v01-sources.json
 ```
+
+## v02
+
+對 u99 有 DOI 而 Crossref 未列摘要的 42 篇，保存 [OpenAIRE 查詢與判讀](architecture/atc3/v02-sources.json)。[分流](architecture/atc3/v02-queue.json)有 32 筆只有書目，7 筆有可讀說明並核對 DOI 與 PMID，另有截斷、無摘要提示、缺 PMID 各一筆。說明欄可取自片段，不能自動當成全文或完整摘要。
+
+- [4779250](https://doi.org/10.1185/03007997309111718) 的 8 位受試者先用 clofibrate 十二週，再加 neomycin 十二週，未見進一步降膽固醇。固定順序、未列鹽型和效量。不能轉計至 neomycin sulfate。
+- [4213690](https://doi.org/10.1007/BF00558206) 為六人雙盲交叉試驗，給予 40 mg 元素鐵配 500 mg tetracycline。試驗中的六種鐵劑均無法確認為目標鐵複合物。
+- [14020544](https://doi.org/10.1056/NEJM196212202672506) 只有吸收不良的文首，缺 penicillin V 的實際結果。28406539 只有無摘要提示。其餘可讀說明的排除理由見收件。三次 OpenAlex 限流及出版頁限制亦留存。
+
+```sh
+uv run --frozen python scripts/atc3_openaire.py .cache/atc3 docs/architecture/atc3/v02-sources.json
+```

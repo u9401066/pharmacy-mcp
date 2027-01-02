@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - [Expose the randomized stanozolol and phenformin comparison](docs/atc3.md#u98) by drug, DOI or PMID. Evidence 2027.1.2.38 reaches 322/459 with at least three research partners. Unknown arm counts remain unknown.
 
+- [Check OpenAIRE descriptions for 42 DOIs](docs/atc3.md#v02) without promoting unconfirmed formulations.
+
 - [Check 235 bibliographic results](docs/atc3.md#v01) for 47 reports without a DOI. Preserve mismatched fields and competing records.
 
 - [Split missing abstracts by identifier availability](docs/atc3.md#u99). Audit 42 DOI captures and generate 47 title and citation searches.
