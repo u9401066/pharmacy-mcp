@@ -5066,3 +5066,18 @@ d=docs/architecture/atc3
 d=docs/architecture/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json" --advance "$d/u09-readings.json"
 ```
+
+## u10
+
+在 u09 後增列 [受體與試驗對象 50 篇](architecture/atc3/u10-receptors.json)、[給藥與暴露 40 篇](architecture/atc3/u10-exposure.json)、[比較組 38 篇](architecture/atc3/u10-comparators.json)。逐篇篩查摘要相關段落，保留待核方法、不同鹽型、病例及模型限制。[差異](architecture/atc3/u10-delta.json)可重播 152 → 128 → 78 → 38 → 0。此處的零限有摘要待篩的新增 PMID。累計 177/189 已篩，尚有 [12 篇缺摘要](architecture/atc3/u05-access.json)，其中 5 篇只有存取提示，7 篇未取得。沒有新增直接配對。u08b 的 318/459 不變。
+
+| 研究 | 為何停在閱讀紀錄 |
+|---|---|
+| [6621852](https://pubmed.ncbi.nlm.nih.gov/6621852/) | Scopolamine 與 methscopolamine 的警覺表現取自不同試驗。 |
+| [35114759](https://pubmed.ncbi.nlm.nih.gov/35114759/) | 單用 zoledronic acid、單用 denosumab、前者轉後者的顎骨壞死事件依序 14/113、8/24、2/6。第三組為換藥，需核對累積暴露。 |
+| [41031569](https://pubmed.ncbi.nlm.nih.gov/41031569/) | 20 人中 17 人 PSA 下降至少 90%。這是單臂、多重治療的期中結果，無法拆出 enzalutamide 與 denosumab 的效果。 |
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json" --advance "$d/u09-readings.json" --advance "$d/u10-receptors.json" --advance "$d/u10-exposure.json" --advance "$d/u10-comparators.json"
+```

@@ -378,3 +378,23 @@ def test_advance_two_batches_preserves_shared_codes(tmp_path):
     report["pending_by_pmid"]["2"]["codes"] = ["a"]
     with pytest.raises(ValueError, match="incomplete"):
         M["advance"](report, files)
+
+
+def test_u10_pending_abstracts_exhausted_without_clearing_missing_or_crediting_pairs():
+    source = read(D / "u05-recheck.json")
+    readings = [
+        D / f"{tag}.json"
+        for tag in ("u09-readings", "u10-receptors", "u10-exposure", "u10-comparators")
+    ]
+    result = M["advance"](source, readings)
+    assert result == read(D / "u10-delta.json")
+    assert not result["remaining_by_pmid"] and not result["credit"]
+    assert [change["after"] for change in result["changes"]] == [128, 78, 38, 0]
+    reviewed = {pid for change in result["changes"] for pid in change["reviewed"]}
+    missing = read(D / "u05-access.json")["records"]
+    assert reviewed == set(source["pending_by_pmid"])
+    assert len(missing) == 12 and not reviewed.intersection(missing)
+    notes = {row["pmid"]: row for file in readings for row in read(file)["readings"]}
+    assert "序貫" in notes["35114759"]["basis"]
+    assert "單臂" in notes["41031569"]["basis"]
+    assert "物種" in notes["825907"]["basis"]

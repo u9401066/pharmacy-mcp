@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對 189 篇新收件](docs/atc3.md#u10)。177 篇有摘要的研究已附篩查紀錄，12 篇仍缺摘要。直接夥伴依原始比較另計。
+
 [續讀待查摘要](docs/atc3.md#u09)。每批增加一個 `--advance`，逐篇核實原始摘要與全部相關健保碼。
 
 [查總量與推算游離量](docs/atc3.md#u08b)。以 `growth hormone` 配 `hydrocortisone`，再換 `cortisone acetate`，核對測量對象與研究條件。

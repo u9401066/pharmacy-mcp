@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Inspect the 189 new records](docs/atc3.md#u10). All 177 available abstracts have screening notes. Twelve still lack abstracts. Screening does not establish an interaction.
+
 [Resume the abstract queue](docs/atc3.md#u09) with one `--advance` per review batch. Each PMID stays bound to its original abstract and all affected NHI codes.
 
 [Compare total and calculated free cortisol](docs/atc3.md#u08b). Query `growth hormone` with `hydrocortisone`. Check the measured analyte before comparing with `cortisone acetate`.
