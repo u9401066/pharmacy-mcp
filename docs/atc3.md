@@ -5557,3 +5557,16 @@ $p scripts/atc3_intervention_scan.py "$d/triage-114-u33b.json" "$d/u34-selection
 - 重播 `PYTHONPATH=src .venv/bin/python scripts/atc3_reference_scan.py --through 20270102-u35b --previous docs/architecture/atc3/u31-manifest.json`，舊 32 篇不變，僅四篇新製劑線索。以 u33b 重播不出現這四項。
 
 [圖譜差異](architecture/audits/ddi-20270102-u35b.json)由 1,462 對、1,407 篇至 1,464 對、1,409 篇。[出版狀態](architecture/atc3/u35b-status.json)逐篇有收件。[閱讀差異](architecture/atc3/reading-changes-u35b.json)保留 1,670 個原有方向。累積 3,891 次搜尋、68,539 筆、41,720 個 PMID，228 項版本衝突。[待追](architecture/audits/ddi-20270102-actions-u35b.json)仍有 99 對訊號及 9 項終點。[覆蓋率](architecture/atc3/progress-114-u35b.json)與 u33b 同為 320/459，缺一、二、三位夥伴各為 12、11、116 席。沒有找到對應鹽型不能判定安全。
+
+## u36
+
+[分流結果](architecture/atc3/u36-queue.json)逐頁驗證舊收件。715 篇候選中 123 篇已有無版本衝突的摘要，本批少查 17.2%。其餘 592 篇按所缺夥伴數及引用類型排序，產生七頁各 75 篇和末頁 67 篇。比對範圍限 u35b sweep，未將版本衝突或只有書目的紀錄當成可用摘要。
+
+```sh
+d=docs/architecture/atc3
+.venv/bin/python scripts/atc3_intervention_queue.py "$d/u34-scan.json" "$d/sweep-114-u35b.json" .cache/atc3 u36 --plan-only
+```
+
+移除 `--plan-only` 可重播完整分流。產生新計畫時改用未使用的批號，用 PubMed Search MCP 0.12.0 環境執行 `scripts/ddi_update.py collect`，凍結原始回應與 [receipts](architecture/atc3/u36-receipts.json)。暫存選測比對每頁要求與實際返回的 PMID 集合，再重播 [intake](architecture/atc3/u36-intake.json) 和 [preflight](architecture/atc3/u36-preflight.json)。
+
+八頁收件皆完整，16 筆缺摘要，18 筆先查物種，101 筆優先核對對照和終點，456 筆待讀，另有一篇 [30857410](https://pubmed.ncbi.nlm.nih.gov/30857410/) 被 PubMed 標為 Retracted Publication 而隔離。以上合計 592，沒有增加任何達標席次。先追額外子宮收縮劑、血壓與鼻吸氣流量等原始終點。僅靠自動分流可能漏掉原始研究。

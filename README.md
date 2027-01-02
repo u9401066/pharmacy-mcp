@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Reuse archived abstracts before requesting more papers](docs/atc3.md#u36). The 715 registry leads reused 123 abstracts. Eight searches returned all 592 remaining records. One retracted publication is quarantined.
+
 [Try midodrine with pyridostigmine](docs/atc3.md#u35b). The trial randomized 87 people and reported three-month blood pressure results for 65. With `midodrine hcl` the agent receives a study lead only, pending salt confirmation.
 
 [Search registry interventions before a PMID is known](docs/atc3.md#u34). The replay separates explicit names from search expansions and tracks new, changed or removed links. An intervention list alone cannot establish a drug pair.

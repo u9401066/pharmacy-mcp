@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[先比對既有摘要再批次補查](docs/atc3.md#u36)。715 篇候選可沿用 123 篇，八次補齊其餘 592 筆收件。撤稿一篇已隔離。
+
 [試查 midodrine 與 pyridostigmine](docs/atc3.md#u35b)。研究隨機分派 87 人，三個月血壓終點只剩 65 人。改查 `midodrine hcl` 會保留待核線索，不能直接套用。
 
 [缺少 PMID 可先從試驗介入名稱查起](docs/atc3.md#u34)。重播會分開登錄擴展詞和明列名稱，追蹤新增、改列和移除的論文連結。出現在同一份介入清單不代表合用。
