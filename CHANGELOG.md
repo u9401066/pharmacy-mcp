@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Preserve three conflicting comparisons](docs/atc3.md#u45b) in evidence 2027.1.2.24. Both query directions surface the limits for oxytocin, stanozolol and growth hormone. Coverage remains 320/459.
+
 - [Batch up to 100 PMIDs per page](docs/atc3.md#u44) with a query length limit, exact receipt checks and separate fertility review hints. Preserve three retractions and one abstract version discrepancy.
 
 - [Trace ferrous sulfate and mycophenolate exposure](docs/atc3.md#u43b). Evidence 2027.1.2.23 adds one primary study. All 62 selected articles now have passage reviews. Preserve conflicting iron formulations and access notices.

@@ -930,12 +930,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u43b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u45b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1469 and result["counts"] == {
+    assert result["pairs"] == 1472 and result["counts"] == {
         "endpoint": 9,
-        "signal": 104,
+        "signal": 107,
     }
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
@@ -943,7 +943,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 104,
+        "search_history": 107,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -7773,3 +7773,48 @@ async def test_u43_iron_release_form_does_not_transfer_timing_or_metabolite_expo
     ]:
         values = after["evidence"][name]["after"]
         assert len(values) == count and values == before["evidence"][name]["after"]
+
+
+@pytest.mark.asyncio
+async def test_u45_add_on_and_selection_bias_with_conflicting_sources_never_close_seats():
+    harness = PharmacyHarness()
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    notes = json.loads((d / "u44-notes.json").read_bytes())
+    for drug, partner, pid, key, value, warning in (
+        ("ketamine", "oxytocin", "37223287", "abstract_k_mean_units", 34.61, "36.61"),
+        (
+            "stanozolol",
+            "recombinant human thrombopoietin",
+            "34778037",
+            "abstract_n",
+            35,
+            "退出 5 人",
+        ),
+        (
+            "growth hormone",
+            "dehydroepiandrosterone",
+            "29445356",
+            "between_gh_groups_p",
+            0.181,
+            "0.000",
+        ),
+    ):
+        assert warning in str(notes[pid])
+        for q, p in ((drug, partner), (partner, drug)):
+            response = await harness.query(
+                q, intent="interaction", context={"partner": p}
+            )
+            assert response.status == "partial"
+            assert any(warning in w for w in response.warnings)
+            page = response.data["provider_results"]["ddi-evidence"]
+            assert set(page["research"]) == {pid}
+            (claim,) = page["claims"]
+            assert claim["signals"]
+            (study,) = claim["studies"]
+            assert study["measurements"][key] == value
+            assert not study["study_condition"]["clinical_transfer"]
+    before, after = [
+        json.loads((d / f"progress-114-{tag}.json").read_bytes())
+        for tag in ("u43b", "u45b")
+    ]
+    assert before["counts"] == after["counts"]

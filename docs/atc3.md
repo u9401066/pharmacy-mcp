@@ -5725,3 +5725,17 @@ export PYTHONPATH=src
 - 34778037 的納入與分析人數不同。40169808 明列未用 risdiplam，不能依提及建立夥伴。
 
 [31889141](architecture/atc3/u44-id.json) 另用 [單篇收件](architecture/atc3/u44id-receipts.json) 核對。題名、DOI 相同，全文確認 PMC6937279。M04A-1 缺摘要，新版有 1,449 字元，[版本警示](architecture/atc3/u44id-preflight.json) 持續隔離。此次收件未改圖譜或 320/459 的分子。
+
+## u45b
+
+2027.1.2.24 的 [圖譜差異](architecture/audits/ddi-20270102-u45b.json) 增加三組比較。可透過共用查詢指定 `intent="interaction"` 與 `context={"partner":"oxytocin"}`，查詢 `ketamine`，再交換兩個藥名。兩個方向均須顯示限制。原始研究與 [u44 段落及表格](architecture/atc3/u44-notes.json) 可逐一對照。
+
+| 查詢組合 | 觀察結果 | 暫停推論的理由 |
+|---|---|---|
+| ketamine ＋ oxytocin [37223287](https://pubmed.ncbi.nlm.nih.gov/37223287/) | 剖腹產加用研究的 oxytocin 平均用量，摘要與正文 34.61、表 2 為 36.61，對照組 48.47 單位 | 不選定其中一版。Hb 降幅組間 P=0.094。不可據此推定出血量或給藥量 |
+| stanozolol ＋ recombinant human thrombopoietin [34778037](https://pubmed.ncbi.nlm.nih.gov/34778037/) | 低風險 MDS 加用組前兩個月血小板反應較高 | 摘要 35 人，正文 40 人且對照組退出 5 人。無法分離單一藥物作用 |
+| growth hormone ＋ dehydroepiandrosterone [29445356](https://pubmed.ncbi.nlm.nih.gov/29445356/) | GH 單獨輔助與併用活產率 18.6% 和 13.0%，組間 P=0.181 | 回溯且非隨機，另一項調整分析 P＜0.000 無法解讀 |
+
+[後續清單](architecture/audits/ddi-20270102-actions-u45b.json) 保留 107 對訊號與 9 項終點。沒有可由數學驗算消除的來源差異。[查詢差異](architecture/atc3/reading-changes-u45b.json) 涵蓋 u44 與 u44id，累計 3,938 次搜尋、70,933 筆回傳、44,051 個 PMID、229 個版本衝突。[出版狀態](architecture/atc3/u45b-status.json) 核對 1,422/1,422 篇的收件，15481 保留警示。
+
+[固定分母](architecture/atc3/progress-114-u45b.json) 對照 u43b，三位夥伴仍為 320/459（69.72%），一位以上 343/459，另有 204 席符合台灣欄位比對且滿三位。高風險補充清單 10/10。[139 席待查](architecture/atc3/triage-114-u45b.json) 分別有 12、11、116 席差一、二、三名。目標 414 席，差 94 席。
