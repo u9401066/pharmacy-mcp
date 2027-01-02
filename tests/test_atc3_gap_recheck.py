@@ -398,3 +398,66 @@ def test_u10_pending_abstracts_exhausted_without_clearing_missing_or_crediting_p
     assert "序貫" in notes["35114759"]["basis"]
     assert "單臂" in notes["41031569"]["basis"]
     assert "物種" in notes["825907"]["basis"]
+
+
+def test_transient_retry_keeps_original_and_stops_on_notice(tmp_path):
+    directory = tmp_path / "review"
+    directory.mkdir()
+    first = {
+        "capture_tag": "one",
+        "through": "frozen",
+        "inputs": {},
+        "records": {
+            "33": {
+                "codes": ["A", "B"],
+                "capture": {"state": "unavailable"},
+                "next_step": "retry_incomplete_sources",
+            },
+            "34": {
+                "codes": ["A"],
+                "capture": {"state": "notice"},
+                "next_step": "seek_authorized_copy",
+            },
+        },
+    }
+    data = {
+        "tool": "get_fulltext",
+        "identifiers": {"requested": {"kind": "pmid", "value": "33"}, "pmid": "33"},
+        "status": "partial",
+        "source_errors": [{"code": "rate_limited"}],
+    }
+    (directory / "two-full-33.json").write_text(M["json"].dumps(data))
+    data.update(content="Not available for public API users.", fulltext_available=True)
+    (directory / "three-full-33.json").write_text(M["json"].dumps(data))
+    retry = M["retry_access"]
+    latest = retry(tmp_path, first, ["two", "three"])
+    assert latest["latest_states"] == {"notice": 2} and not latest["credit"]
+    assert latest["retries"][0]["records"]["33"]["source_error_codes"] == [
+        "rate_limited"
+    ]
+    assert latest["retries"][0]["code_pmids"] == 2
+    assert latest["retries"][1]["records"]["33"]["codes"] == ["A", "B"]
+    assert first["records"]["33"]["capture"]["state"] == "unavailable"
+    assert latest["next_by_pmid"]["33"] == "seek_authorized_copy"
+    for tags in [["one"], ["../two"], ["two", "two"], ["two", "three", "four"]]:
+        with pytest.raises(ValueError):
+            retry(tmp_path, first, tags)
+
+
+@pytest.mark.parametrize(
+    ("source", "label", "count"), [("u04", "one", 3), ("u05", "two", 4)]
+)
+def test_u11_retry_only_transient_sources(source, label, count):
+    first = read(D / f"{source}-access.json")
+    result = read(D / f"u11-{label}.json")
+    assert result["original"] == first and not result["clinical_transfer"]
+    (new,) = result["retries"]
+    assert len(new["records"]) == count
+    assert set(new["records"]) == {
+        pid
+        for pid, row in first["records"].items()
+        if row["next_step"] == "retry_incomplete_sources"
+    }
+    assert sum(result["latest_states"].values()) == len(first["records"])
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["retry_access"](Path(folder), first, ["u11"]) == result

@@ -276,6 +276,10 @@ def missing_sources(cache, review, tag):
             codes[pid].add(code)
     if not codes:
         raise ValueError("No missing sources")
+    return access_records(cache, review, tag, codes)
+
+
+def access_records(cache, review, tag, codes, *, include_errors=False):
     folder = cache / "review"
     captures = M["cached_responses"](
         folder, [f"{tag}-full-{pid}.json" for pid in codes]
@@ -292,6 +296,11 @@ def missing_sources(cache, review, tag):
             "capture": capture,
             "partial": response.get("status") == "partial",
             "retryable": retry,
+            **(
+                {"source_error_codes": sorted(x for x in errors if isinstance(x, str))}
+                if include_errors
+                else {}
+            ),
             "landing_page_only": bool(response.get("pdf_links"))
             and all(
                 link.get("type") == "landing_page" for link in response["pdf_links"]
@@ -316,6 +325,38 @@ def missing_sources(cache, review, tag):
             sorted(Counter(r["capture"]["state"] for r in records.values()).items())
         ),
         "records": records,
+    }
+
+
+def retry_access(cache, original, tags):
+    """Keep both receipts and narrow each retry to unresolved transient errors."""
+    used = {original["capture_tag"]}
+    records = original["records"]
+    changes = []
+    for tag in tags:
+        if tag in used or not re.fullmatch(r"[a-zA-Z0-9_-]{1,40}", tag):
+            raise ValueError("Invalid or repeated retry tag")
+        used.add(tag)
+        codes = {
+            pid: row["codes"]
+            for pid, row in records.items()
+            if row["next_step"] == "retry_incomplete_sources"
+        }
+        if not codes:
+            raise ValueError("No transient source failures to retry")
+        batch = access_records(cache, original, tag, codes, include_errors=True)
+        changes.append(batch)
+        records = {**records, **batch["records"]}
+    return {
+        "scope": "source_retry_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "original": original,
+        "retries": changes,
+        "latest_states": dict(
+            sorted(Counter(r["capture"]["state"] for r in records.values()).items())
+        ),
+        "next_by_pmid": {pid: r["next_step"] for pid, r in records.items()},
     }
 
 
@@ -391,12 +432,22 @@ if __name__ == "__main__":
     mode.add_argument(
         "--access-tag", help="Replay one get_fulltext response per missing PMID"
     )
+    parser.add_argument(
+        "--retry-tag",
+        action="append",
+        help="With --access-tag, replay a separate receipt for each transient failure, in order",
+    )
     args = vars(parser.parse_args())
     tag = args.pop("access_tag")
     batches = args.pop("advance")
+    retries = args.pop("retry_tag")
+    if retries and tag is None:
+        parser.error("--retry-tag requires --access-tag")
     result = report(**args)
     if batches:
         result = advance(result, batches)
     if tag is not None:
         result = missing_sources(args["cache"], result, tag)
+    if retries:
+        result = retry_access(args["cache"], result, retries)
     print(json.dumps(result, ensure_ascii=False, indent=2))

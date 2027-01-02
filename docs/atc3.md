@@ -5081,3 +5081,22 @@ PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-
 d=docs/architecture/atc3
 PYTHONPATH=src .venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json" --advance "$d/u09-readings.json" --advance "$d/u10-receptors.json" --advance "$d/u10-exposure.json" --advance "$d/u10-comparators.json"
 ```
+
+## u11
+
+u03、u05 中缺摘要的 9 與 12 篇各有首次收件。只重試有逾時或限流且未取得正文的 7 篇。依原 PMID、請求識別碼與所有健保碼重播，保留原雜湊、各次回應雜湊與新錯誤碼。每次追加不同的 `--retry-tag`，遇存取提示或已收到候選正文就停止自動重試。候選正文仍需人工核實。
+
+| 來源 | 首次提示 / 未取得 | 重試後提示 / 未取得 | 下一步 |
+|---|---|---|---|
+| [差一位的缺文](architecture/atc3/u11-one.json) | 4 / 5 | 5 / 4 | 35385179 轉查授權本。37339092 受限流、37844694 逾時，待來源恢復。 |
+| [差兩位的缺文](architecture/atc3/u11-two.json) | 5 / 7 | 7 / 5 | 4390073、445812 轉查授權本。23541567 受限流。5506119 上游連線重試耗盡，另查 [PMC1930547](https://pmc.ncbi.nlm.nih.gov/articles/PMC1930547/) 的 Europe PMC XML 亦回 HTTP 500，待核館藏。 |
+
+合計仍為 21 篇缺文。三篇回報完成但內文只有存取提示，不能算取得證據。沒有更動 u08b 直接配對、衝突、基線或進度。
+
+```sh
+export PYTHONPATH=src
+d=docs/architecture/atc3
+p=.venv/bin/python
+$p scripts/atc3_gap_recheck.py .cache/atc3 "$d/u03-one-short.json" "$d/u03-receipts.json" "$d/u03-preflight.json" "$d/u03-notes.json" --access-tag u04 --retry-tag u11
+$p scripts/atc3_gap_recheck.py .cache/atc3 "$d/u05-two-short.json" "$d/u05-receipts.json" "$d/u05-preflight.json" "$d/u05-notes.json" --access-tag u05 --retry-tag u11
+```
