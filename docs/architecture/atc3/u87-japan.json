@@ -1,0 +1,640 @@
+{
+  "scope": "source_integrity_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "jurisdiction": "JP",
+  "sources": {
+    "js0": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%83%A9%E3%83%9A%E3%83%97%E3%82%BF%E3%83%BC%E3%82%BC&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%83%A9%E3%83%9A%E3%83%97%E3%82%BF%E3%83%BC%E3%82%BC&count=100",
+      "http": 200,
+      "bytes": 17483,
+      "file": "u87-js0.raw",
+      "sha256": "13b617a7025557df95e534736c3725332b41ae7e307f5e7c8874093cb67bf3ad"
+    },
+    "js1": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%83%A9%E3%83%81%E3%82%AA%E3%83%9A%E3%83%97%E3%83%81%E3%83%80%E3%83%BC%E3%82%BC&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%83%A9%E3%83%81%E3%82%AA%E3%83%9A%E3%83%97%E3%83%81%E3%83%80%E3%83%BC%E3%82%BC&count=100",
+      "http": 200,
+      "bytes": 13440,
+      "file": "u87-js1.raw",
+      "sha256": "9f7d95ecf970070a0c5fd3a5f1e438e98dcdcefa477cdb709b41a806a47dd306"
+    },
+    "js2": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%83%A9%E3%83%81%E3%82%A2%E3%83%9A%E3%83%97%E3%83%81%E3%83%80%E3%83%BC%E3%82%BC&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%83%A9%E3%83%81%E3%82%A2%E3%83%9A%E3%83%97%E3%83%81%E3%83%80%E3%83%BC%E3%82%BC&count=100",
+      "http": 200,
+      "bytes": 932,
+      "file": "u87-js2.raw",
+      "sha256": "7b307b799e5435120aa86661c2b00210e99b86ce046d887afba70a9eee16761e"
+    },
+    "js3": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%80%E2%80%95%E3%82%BC%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%80%E2%80%95%E3%82%BC%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 2679,
+      "file": "u87-js3.raw",
+      "sha256": "cbdff95d46d724da648657ebffffcdb16a47e020f97ebae69c234975d9dd0102"
+    },
+    "js4": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=serrapeptase&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=serrapeptase&count=100",
+      "http": 200,
+      "bytes": 22231,
+      "file": "u87-js4.raw",
+      "sha256": "779e3f91c8820d1b3795e28f0cf506a4eecebebe24c71172803ea22e2da7a61c"
+    },
+    "js5": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=serratiopeptidase&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=serratiopeptidase&count=100",
+      "http": 200,
+      "bytes": 28404,
+      "file": "u87-js5.raw",
+      "sha256": "5b548c0a7cb94ffc2636e3b29363eafdc3c3c17bfd1cf05861e485d0d6e4f80b"
+    },
+    "cr0": {
+      "url": "https://api.crossref.org/works?query.title=serrapeptase+antibiotic+penetration&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "resolved": "https://api.crossref.org/works?query.title=serrapeptase+antibiotic+penetration&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 2682,
+      "file": "u87-cr0.raw",
+      "sha256": "1a2c3edcfbc4e32bdbf37c0bd30aafe3603db81908bc0f4fc151531d07d0e0dc"
+    },
+    "cr1": {
+      "url": "https://api.crossref.org/works?query.title=serratiopeptidase+antibiotics+concentration+tissue&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "resolved": "https://api.crossref.org/works?query.title=serratiopeptidase+antibiotics+concentration+tissue&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 3156,
+      "file": "u87-cr1.raw",
+      "sha256": "72390e027a4b35c4ed48ba6237520a5bec4d878410237003c329ab453ffc2b0d"
+    },
+    "cr2": {
+      "url": "https://api.crossref.org/works?query.title=bromelain+tetracycline+absorption&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "resolved": "https://api.crossref.org/works?query.title=bromelain+tetracycline+absorption&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 2633,
+      "file": "u87-cr2.raw",
+      "sha256": "5b811f3ffa730688cbab20ec620fc0d949c11bceb0b1b306a1192a8b773a1573"
+    },
+    "cr3": {
+      "url": "https://api.crossref.org/works?query.title=serratiopeptidase+pharmacokinetic+interaction+diclofenac&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "resolved": "https://api.crossref.org/works?query.title=serratiopeptidase+pharmacokinetic+interaction+diclofenac&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 3122,
+      "file": "u87-cr3.raw",
+      "sha256": "ed7ee2e80e1aa7aed2649883a92718b1818e7168356260479407bfc94a3ad413"
+    },
+    "cr4": {
+      "url": "https://api.crossref.org/works?query.title=serrapeptase+tissue+concentration+antibiotic+human&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "resolved": "https://api.crossref.org/works?query.title=serrapeptase+tissue+concentration+antibiotic+human&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 2975,
+      "file": "u87-cr4.raw",
+      "sha256": "5b11a8d184b03aadfad9341b3530ef2592042dd32f1586af9c04681a04e5658b"
+    },
+    "cr5": {
+      "url": "https://api.crossref.org/works?query.title=effect+of+serrapeptase+on+the+penetration+of+antibiotics+into+tissue&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "resolved": "https://api.crossref.org/works?query.title=effect+of+serrapeptase+on+the+penetration+of+antibiotics+into+tissue&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 2970,
+      "file": "u87-cr5.raw",
+      "sha256": "81c8f3b198f3f6fcc269cc80b2da8a646c5c236bc4ff23dbf0daaa4277294d01"
+    },
+    "cr6": {
+      "url": "https://api.crossref.org/works?query.title=seaprose+antibiotic+concentration+human+sputum&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "resolved": "https://api.crossref.org/works?query.title=seaprose+antibiotic+concentration+human+sputum&rows=15&select=title%2CDOI%2Cpublished%2Ccontainer-title",
+      "http": 200,
+      "bytes": 3177,
+      "file": "u87-cr6.raw",
+      "sha256": "39c7607322b65c1db9230c34b06a1ccfc998864c5754270631538525e69b3599"
+    },
+    "reb": {
+      "url": "https://www.jstage.jst.go.jp/article/jbes/55/1/55_1_43/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/jbes/55/1/55_1_43/_article",
+      "http": 0,
+      "bytes": 0,
+      "file": "u87-reb.raw",
+      "sha256": null,
+      "excluded": "no_usable_response"
+    },
+    "den": {
+      "url": "https://www.jstage.jst.go.jp/article/jsotp1982/4/2/4_2_99/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/jsotp1982/4/2/4_2_99/_article",
+      "http": 0,
+      "bytes": 0,
+      "file": "u87-den.raw",
+      "sha256": null,
+      "excluded": "no_usable_response"
+    },
+    "sea": {
+      "url": "https://www.jstage.jst.go.jp/article/jibirin1925/77/4/77_4_1021/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibirin1925/77/4/77_4_1021/_article",
+      "http": 0,
+      "bytes": 0,
+      "file": "u87-sea.raw",
+      "sha256": null,
+      "excluded": "no_usable_response"
+    },
+    "gin": {
+      "url": "https://www.jstage.jst.go.jp/article/perio1968/29/3/29_3_966/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/perio1968/29/3/29_3_966/_article",
+      "http": 200,
+      "bytes": 80227,
+      "file": "u87-gin.raw",
+      "sha256": "3af0d278bab4e5d890e7af6c6475cc114e68b028fa831f375195e62637cb0aff"
+    },
+    "cef": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/39/3/39_761/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/39/3/39_761/_article",
+      "http": 503,
+      "bytes": 95,
+      "file": "u87-cef.raw",
+      "sha256": "9deff96f9b5925fa5081257849ace321304b382d64cfb67d90a21a3c7cbf2925",
+      "excluded": "no_usable_response"
+    },
+    "hex": {
+      "url": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_article",
+      "http": 503,
+      "bytes": 95,
+      "file": "u87-hex.raw",
+      "sha256": "9deff96f9b5925fa5081257849ace321304b382d64cfb67d90a21a3c7cbf2925",
+      "excluded": "no_usable_response"
+    },
+    "sul": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/27/3/27_271/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/27/3/27_271/_article",
+      "http": 503,
+      "bytes": 95,
+      "file": "u87-sul.raw",
+      "sha256": "9deff96f9b5925fa5081257849ace321304b382d64cfb67d90a21a3c7cbf2925",
+      "excluded": "no_usable_response"
+    },
+    "lun": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/36/10/36_2665/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/36/10/36_2665/_article",
+      "http": 503,
+      "bytes": 95,
+      "file": "u87-lun.raw",
+      "sha256": "9deff96f9b5925fa5081257849ace321304b382d64cfb67d90a21a3c7cbf2925",
+      "excluded": "no_usable_response"
+    },
+    "ora": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/33/5/33_623/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/33/5/33_623/_article",
+      "http": 503,
+      "bytes": 95,
+      "file": "u87-ora.raw",
+      "sha256": "9deff96f9b5925fa5081257849ace321304b382d64cfb67d90a21a3c7cbf2925",
+      "excluded": "no_usable_response"
+    },
+    "sto": {
+      "url": "https://www.jstage.jst.go.jp/article/stomatology1952/25/1/25_1_12/_article",
+      "resolved": "https://www.jstage.jst.go.jp/article/stomatology1952/25/1/25_1_12/_article",
+      "http": 503,
+      "bytes": 14151,
+      "file": "u87-sto.raw",
+      "sha256": "898c084a666ea686de07e73236bb6cf310434255c2e41f767adec5b6c9516a2e",
+      "excluded": "no_usable_response"
+    },
+    "rebcr": {
+      "url": "https://api.crossref.org/works/10.2468/jbes.55.43",
+      "resolved": "https://api.crossref.org/works/10.2468/jbes.55.43",
+      "http": 200,
+      "bytes": 4001,
+      "file": "u87-rebcr.raw",
+      "sha256": "4a7713733e91a4768d9cfa1c2d6a9333abc5dd865809bd728dfb1ca6a2acd066"
+    },
+    "reboa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.2468%2Fjbes.55.43&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.2468%2Fjbes.55.43&format=json",
+      "http": 200,
+      "bytes": 18486,
+      "file": "u87-reboa.raw",
+      "sha256": "e21f72b0dc170a9150e3716878ebcb5c809b370d1739cba493fd0ab4dcc28f16"
+    },
+    "dencr": {
+      "url": "https://api.crossref.org/works/10.11263/jsotp1982.4.99",
+      "resolved": "https://api.crossref.org/works/10.11263/jsotp1982.4.99",
+      "http": 404,
+      "bytes": 19,
+      "file": "u87-dencr.raw",
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "excluded": "no_usable_response"
+    },
+    "seacr": {
+      "url": "https://api.crossref.org/works/10.5631/jibirin.77.1021",
+      "resolved": "https://api.crossref.org/works/10.5631/jibirin.77.1021",
+      "http": 200,
+      "bytes": 1823,
+      "file": "u87-seacr.raw",
+      "sha256": "98635492506a84ac36123ed82b0b8c9fc0b10f2ef94b73b23be2b0ef8fe349bc"
+    },
+    "seaoa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.5631%2Fjibirin.77.1021&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.5631%2Fjibirin.77.1021&format=json",
+      "http": 200,
+      "bytes": 10530,
+      "file": "u87-seaoa.raw",
+      "sha256": "2895430c3d636aea798e3e2451619ba6648e2f941a12ef2e5a1f6d2b95658be9"
+    },
+    "gincr": {
+      "url": "https://api.crossref.org/works/10.2329/perio.29.966",
+      "resolved": "https://api.crossref.org/works/10.2329/perio.29.966",
+      "http": 200,
+      "bytes": 2999,
+      "file": "u87-gincr.raw",
+      "sha256": "e2e40be6daf55d497fa712e305b050ba477cb2e06caffacaaac35d222f2b83fe"
+    },
+    "cefcr": {
+      "url": "https://api.crossref.org/works/10.11553/antibiotics1968b.39.761",
+      "resolved": "https://api.crossref.org/works/10.11553/antibiotics1968b.39.761",
+      "http": 404,
+      "bytes": 19,
+      "file": "u87-cefcr.raw",
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "excluded": "no_usable_response"
+    },
+    "cefoa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.11553%2Fantibiotics1968b.39.761&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.11553%2Fantibiotics1968b.39.761&format=json",
+      "http": 200,
+      "bytes": 453,
+      "file": "u87-cefoa.raw",
+      "sha256": "4de26b981a634903fa04e1d3a561133257e0e96ae6e54d8807521aabdd5ed79e"
+    },
+    "hexcr": {
+      "url": "https://api.crossref.org/works/10.11334/jibi1954.39.4_577",
+      "resolved": "https://api.crossref.org/works/10.11334/jibi1954.39.4_577",
+      "http": 404,
+      "bytes": 19,
+      "file": "u87-hexcr.raw",
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "excluded": "no_usable_response"
+    },
+    "hexoa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.11334%2Fjibi1954.39.4_577&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.11334%2Fjibi1954.39.4_577&format=json",
+      "http": 200,
+      "bytes": 447,
+      "file": "u87-hexoa.raw",
+      "sha256": "a11ae0a42e41bdab471f3c649b5cdacb03efddbf6248f67de704753afc57a534"
+    },
+    "sulcr": {
+      "url": "https://api.crossref.org/works/10.11553/antibiotics1968b.27.271",
+      "resolved": "https://api.crossref.org/works/10.11553/antibiotics1968b.27.271",
+      "http": 404,
+      "bytes": 19,
+      "file": "u87-sulcr.raw",
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "excluded": "no_usable_response"
+    },
+    "suloa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.11553%2Fantibiotics1968b.27.271&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.11553%2Fantibiotics1968b.27.271&format=json",
+      "http": 200,
+      "bytes": 453,
+      "file": "u87-suloa.raw",
+      "sha256": "594cc31baec12bf507518a9a2f48fe72716178c074e81558e137109847bc69a8"
+    },
+    "luncr": {
+      "url": "https://api.crossref.org/works/10.11553/antibiotics1968b.36.2665",
+      "resolved": "https://api.crossref.org/works/10.11553/antibiotics1968b.36.2665",
+      "http": 404,
+      "bytes": 19,
+      "file": "u87-luncr.raw",
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "excluded": "no_usable_response"
+    },
+    "oracr": {
+      "url": "https://api.crossref.org/works/10.11553/antibiotics1968b.33.623",
+      "resolved": "https://api.crossref.org/works/10.11553/antibiotics1968b.33.623",
+      "http": 404,
+      "bytes": 19,
+      "file": "u87-oracr.raw",
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "excluded": "no_usable_response"
+    },
+    "oraoa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.11553%2Fantibiotics1968b.33.623&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.11553%2Fantibiotics1968b.33.623&format=json",
+      "http": 200,
+      "bytes": 453,
+      "file": "u87-oraoa.raw",
+      "sha256": "10efbae0f3c63db13f99afb43cc0d48a35cdfa8cd80c7b5467905d8d1225a11b"
+    },
+    "stocr": {
+      "url": "https://api.crossref.org/works/10.11277/stomatology1952.25.12",
+      "resolved": "https://api.crossref.org/works/10.11277/stomatology1952.25.12",
+      "http": 404,
+      "bytes": 19,
+      "file": "u87-stocr.raw",
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "excluded": "no_usable_response"
+    },
+    "stooa": {
+      "url": "https://api.openaire.eu/search/publications?doi=10.11277%2Fstomatology1952.25.12&format=json",
+      "resolved": "https://api.openaire.eu/search/publications?doi=10.11277%2Fstomatology1952.25.12&format=json",
+      "http": 200,
+      "bytes": 451,
+      "file": "u87-stooa.raw",
+      "sha256": "b747f493e768b3f0592c3b90f720d8abd34fded013309b9ee9ddf2251c366489"
+    },
+    "seajp": {
+      "url": "https://www.jstage.jst.go.jp/article/jibirin1925/77/4/77_4_1021/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibirin1925/77/4/77_4_1021/_article/-char/ja/",
+      "http": 503,
+      "bytes": 13731,
+      "file": "u87-seajp.raw",
+      "sha256": "16e58553ae58b924feb74e8107cfb8508285eb4480dc25a4ecdb50ceb5bc8e77",
+      "excluded": "no_usable_response"
+    },
+    "seajal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.5631/jibirin.77.1021",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.5631%252Fjibirin.77.1021",
+      "http": 200,
+      "bytes": 18567,
+      "file": "u87-seajal.raw",
+      "sha256": "1095bbdfb6de547cd8b56b947108cf2c278d59b1330eb3d8142a28f8fe971b65"
+    },
+    "cefjp": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/39/3/39_761/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/39/3/39_761/_article/-char/ja/",
+      "http": 200,
+      "bytes": 86098,
+      "file": "u87-cefjp.raw",
+      "sha256": "c15d3f56bcec0a2b4cc9b9ae9f3a4df65e0861072f0642ba35fd66080722b842"
+    },
+    "cefjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.11553/antibiotics1968b.39.761",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.11553%252Fantibiotics1968b.39.761",
+      "http": 200,
+      "bytes": 15557,
+      "file": "u87-cefjal.raw",
+      "sha256": "aa2c4a1c9cbf5d1d7c414112c4bf3eb67d1153d454fc57415de1405c568cd4dc"
+    },
+    "hexjp": {
+      "url": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_article/-char/ja/",
+      "http": 200,
+      "bytes": 75626,
+      "file": "u87-hexjp.raw",
+      "sha256": "06c06ca6b5ba196c4f23e428699d12b39ee3cf13665667955e8f17ba4009f7cc"
+    },
+    "hexjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.11334/jibi1954.39.4_577",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.11334%252Fjibi1954.39.4_577",
+      "http": 200,
+      "bytes": 5620,
+      "file": "u87-hexjal.raw",
+      "sha256": "1aafb9c478e2ddd7bdbf2be99dbba42cd67fb3dc36e846989a2dce772a4aeb48"
+    },
+    "suljp": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/27/3/27_271/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/27/3/27_271/_article/-char/ja/",
+      "http": 200,
+      "bytes": 77108,
+      "file": "u87-suljp.raw",
+      "sha256": "b0782e0f848c16f25a2ef19e7f5899e05165fed82eaa63a3b7ff1672f9507a37"
+    },
+    "suljal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.11553/antibiotics1968b.27.271",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.11553%252Fantibiotics1968b.27.271",
+      "http": 200,
+      "bytes": 8551,
+      "file": "u87-suljal.raw",
+      "sha256": "5834d020db3920465aeb2ed7a8108e25092123bae6bfb840904b7e4286021fe5"
+    },
+    "orajp": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/33/5/33_623/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/33/5/33_623/_article/-char/ja/",
+      "http": 200,
+      "bytes": 82720,
+      "file": "u87-orajp.raw",
+      "sha256": "c958f4bd623a5492835b78d7f5075aa8fae12af4ee2ceab20d62e65ed13fa367"
+    },
+    "orajal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.11553/antibiotics1968b.33.623",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.11553%252Fantibiotics1968b.33.623",
+      "http": 200,
+      "bytes": 32840,
+      "file": "u87-orajal.raw",
+      "sha256": "2f36dc17ecccbbe0ff2acfe64057a9df6ac3874f34cd130305e0eea1c0b81f75"
+    },
+    "stojp": {
+      "url": "https://www.jstage.jst.go.jp/article/stomatology1952/25/1/25_1_12/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/stomatology1952/25/1/25_1_12/_article/-char/ja/",
+      "http": 200,
+      "bytes": 72484,
+      "file": "u87-stojp.raw",
+      "sha256": "a43896ef212a79f12c3425b18ab56e0cc6dccb0d8bc1995a53c046c9dde935ae"
+    },
+    "stojal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.11277/stomatology1952.25.12",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.11277%252Fstomatology1952.25.12",
+      "http": 200,
+      "bytes": 3389,
+      "file": "u87-stojal.raw",
+      "sha256": "fefb040bdba1475fa7664c21c03fe491eeb8a979f685daec1c574868b262f731"
+    },
+    "cefpdf": {
+      "url": "https://www.jstage.jst.go.jp/article/antibiotics1968b/39/3/39_761/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/antibiotics1968b/39/3/39_761/_pdf",
+      "http": 200,
+      "bytes": 928316,
+      "file": "u87-cefpdf.raw",
+      "sha256": "b45261f731a2a65e4d17a922d2a9d352b6d9fbf3de4188e7747aaab5e9ec20dd"
+    },
+    "hexpdf": {
+      "url": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_pdf",
+      "http": 200,
+      "bytes": 4306088,
+      "file": "u87-hexpdf.raw",
+      "sha256": "29e3bd05b507f587b055d1d3243df23a61361061d475cc107ffef647868eb4fc",
+      "excluded": "timeout_partial_http_200"
+    },
+    "hexretry": {
+      "url": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibi1954/39/4/39_577/_pdf",
+      "http": 200,
+      "bytes": 6596965,
+      "file": "u87-hexretry.raw",
+      "sha256": "e41a607f60ddffc8f41bf713bdd529d714dcac21a1e2cfc56235ac997e11f7e0"
+    },
+    "js6": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%80%E3%83%BC%E3%82%BC%E3%83%B3&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%83%80%E3%83%BC%E3%82%BC%E3%83%B3&count=100",
+      "http": 200,
+      "bytes": 8112,
+      "file": "u87-js6.raw",
+      "sha256": "83d248994f6663918f922936521dfc7b18cb9072192f16bdf81accbc8fc160fd"
+    },
+    "js7": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E5%89%AF%E9%BC%BB%E8%85%94%E7%82%8E%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E6%8A%97%E7%94%9F%E5%89%A4%E3%81%A8%E9%85%B5%E7%B4%A0%E5%89%A4&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E5%89%AF%E9%BC%BB%E8%85%94%E7%82%8E%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E6%8A%97%E7%94%9F%E5%89%A4%E3%81%A8%E9%85%B5%E7%B4%A0%E5%89%A4&count=100",
+      "http": 200,
+      "bytes": 2466,
+      "file": "u87-js7.raw",
+      "sha256": "117d2f46d95c374c53dfee5a5b51d7b60faa75a59d4c324b42a7a45182fd9100"
+    },
+    "js8": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E6%8A%97%E7%94%9F%E7%89%A9%E8%B3%AA%E6%B5%B8%E9%80%8F%E6%80%A7&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E6%8A%97%E7%94%9F%E7%89%A9%E8%B3%AA%E6%B5%B8%E9%80%8F%E6%80%A7&count=100",
+      "http": 200,
+      "bytes": 3200,
+      "file": "u87-js8.raw",
+      "sha256": "1ac0e7a2e9b5fc57d48fafca77cf2ad32ccaad0d877470fa146ba108081374df"
+    },
+    "js9": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E8%9B%8B%E7%99%BD%E5%88%86%E8%A7%A3%E9%85%B5%E7%B4%A0%E5%89%A4&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E8%9B%8B%E7%99%BD%E5%88%86%E8%A7%A3%E9%85%B5%E7%B4%A0%E5%89%A4&count=100",
+      "http": 200,
+      "bytes": 32516,
+      "file": "u87-js9.raw",
+      "sha256": "7d01dca611cd5cd18e49b9ec40a6d107f8275dc95d01eea973d33dd1630b6069"
+    },
+    "js10": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Cefmenoxime&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Cefmenoxime&count=100",
+      "http": 200,
+      "bytes": 234144,
+      "file": "u87-js10.raw",
+      "sha256": "49ba34c81c53d031953e1007f9c39e40816342b13d7a98470fea82bdb8b21be5"
+    },
+    "js11": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Seaprose&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=Seaprose&count=100",
+      "http": 200,
+      "bytes": 30427,
+      "file": "u87-js11.raw",
+      "sha256": "4cff458289460633c09bc512d8219d774a96f817eea6be25218f5a0ca6e8c9ad"
+    },
+    "js12": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=bromelain&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=bromelain&count=100",
+      "http": 200,
+      "bytes": 110087,
+      "file": "u87-js12.raw",
+      "sha256": "7288be48949a0ee4d154ccf1703bac5fb68db8d84234d9af10aaaab7ebfda0eb"
+    },
+    "js13": {
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%82%A2%E3%83%97%E3%83%AD%E3%83%BC%E3%82%BC&count=100",
+      "resolved": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=%E3%82%BB%E3%82%A2%E3%83%97%E3%83%AD%E3%83%BC%E3%82%BC&count=100",
+      "http": 200,
+      "bytes": 28497,
+      "file": "u87-js13.raw",
+      "sha256": "5f4d614aac8192e29cfc568ea610406cb3eab71aa1503678959bdf8b3203836f"
+    },
+    "cmxjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.5631/jibirin.79.1745",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.5631%252Fjibirin.79.1745",
+      "http": 200,
+      "bytes": 4977,
+      "file": "u87-cmxjal.raw",
+      "sha256": "b2b0d93a426bdc6176b181afdfe28d2ea1a3aca3514f72084e26a0f29b308d13"
+    },
+    "ampjal": {
+      "url": "https://api.japanlinkcenter.org/dois/10.5631/jibirin.66.557",
+      "resolved": "https://api.japanlinkcenter.org/dois/10.5631%252Fjibirin.66.557",
+      "http": 200,
+      "bytes": 5519,
+      "file": "u87-ampjal.raw",
+      "sha256": "3b0b6f52024dab9b5e349d2e4eecd0bc682811c7d224430a8b032c9c6f0e7fbd"
+    },
+    "stopdf": {
+      "url": "https://www.jstage.jst.go.jp/article/stomatology1952/25/1/25_1_12/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/stomatology1952/25/1/25_1_12/_pdf",
+      "http": 200,
+      "bytes": 5177062,
+      "file": "u87-stopdf.raw",
+      "sha256": "44028b93dd0d4b4a1f8cebbc983cdb4c7f07a91525f821f7b616ae296bf1c85f"
+    },
+    "cmxjp": {
+      "url": "https://www.jstage.jst.go.jp/article/jibirin1925/79/11/79_11_1745/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibirin1925/79/11/79_11_1745/_article/-char/ja/",
+      "http": 200,
+      "bytes": 71782,
+      "file": "u87-cmxjp.raw",
+      "sha256": "f7c84723898b67861619d3222752c5f607be45dcdd2e24f4c20175b814b54fa6"
+    },
+    "cmxpdf": {
+      "url": "https://www.jstage.jst.go.jp/article/jibirin1925/79/11/79_11_1745/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibirin1925/79/11/79_11_1745/_pdf",
+      "http": 200,
+      "bytes": 557850,
+      "file": "u87-cmxpdf.raw",
+      "sha256": "b836a93bdab67b75e27d5d296d2f30651c7571e6462e3223591c20b62371ed54"
+    },
+    "ampjp": {
+      "url": "https://www.jstage.jst.go.jp/article/jibirin1925/66/5/66_5_557/_article/-char/ja/",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibirin1925/66/5/66_5_557/_article/-char/ja/",
+      "http": 200,
+      "bytes": 74715,
+      "file": "u87-ampjp.raw",
+      "sha256": "04c998f509f2933fc679a5e2b96618fb8d4ce9ce63a631e89d182dd767d2ac60"
+    },
+    "amppdf": {
+      "url": "https://www.jstage.jst.go.jp/article/jibirin1925/66/5/66_5_557/_pdf",
+      "resolved": "https://www.jstage.jst.go.jp/article/jibirin1925/66/5/66_5_557/_pdf",
+      "http": 200,
+      "bytes": 880659,
+      "file": "u87-amppdf.raw",
+      "sha256": "d8816351efb202f2675bafd77efb43cc76cd0c3eafc7150c1686fed796aae417"
+    }
+  },
+  "articles": {
+    "10.11553/antibiotics1968b.39.761": [
+      "cefjal",
+      "cefjp",
+      "cefpdf"
+    ],
+    "10.11334/jibi1954.39.4_577": [
+      "hexjal",
+      "hexjp",
+      "hexretry"
+    ],
+    "10.5631/jibirin.79.1745": [
+      "cmxjal",
+      "cmxjp",
+      "cmxpdf"
+    ],
+    "10.5631/jibirin.66.557": [
+      "ampjal",
+      "ampjp",
+      "amppdf"
+    ],
+    "10.11277/stomatology1952.25.12": [
+      "stojal",
+      "stojp",
+      "stopdf"
+    ]
+  },
+  "excluded_queries": [
+    {
+      "id": "u87-doi",
+      "q": "10.11553/antibiotics1968b.39.761[aid] OR 10.11334/jibi1954.39.4_577[aid] OR 10.11553/antibiotics1968b.27.271[aid] OR 10.5631/jibirin.77.1021[aid] OR 10.11277/stomatology1952.25.12[aid] OR 10.2468/jbes.55.43[aid]",
+      "total": 873,
+      "warnings": [
+        "PubMed did not find term 'antibiotics1968b.39.761'; that clause matched nothing.",
+        "PubMed did not find term '10.11334'; that clause matched nothing.",
+        "PubMed did not find term '/'; that clause matched nothing.",
+        "PubMed did not find term 'jibi1954.39.4'; that clause matched nothing.",
+        "PubMed did not find term 'antibiotics1968b.27.271'; that clause matched nothing.",
+        "PubMed did not find term 'jibirin.77.1021'; that clause matched nothing.",
+        "PubMed did not find term 'stomatology1952.25.12'; that clause matched nothing.",
+        "PubMed did not find term 'jbes.55.43'; that clause matched nothing."
+      ],
+      "sha256": "10561f78cd517f2d849824b421acda9895a18123c09a5f24d8f3f47da15304a1"
+    },
+    {
+      "name": "u87-doi2",
+      "id": "u87-doi2",
+      "q": "\"10.11553/antibiotics1968b.39.761\"[aid] OR \"10.11334/jibi1954.39.4_577\"[aid] OR \"10.11553/antibiotics1968b.27.271\"[aid] OR \"10.5631/jibirin.77.1021\"[aid] OR \"10.11277/stomatology1952.25.12\"[aid] OR \"10.2468/jbes.55.43\"[aid]",
+      "engine": "sdk",
+      "limit": 100,
+      "reason": "quoted_not_found=6, collect ValueError"
+    }
+  ]
+}

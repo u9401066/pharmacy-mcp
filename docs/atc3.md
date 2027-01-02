@@ -6416,3 +6416,13 @@ set -- "$d/u83all-receipts.json" "$c/u86-index" --sweep "$d/sweep-114-u84b.json"
 uv run python scripts/atc3_capped_index.py "$@" | diff - "$d/u86-index.json"
 uv run python scripts/atc3_capped_index.py "$@" --capture "$c" | diff - "$d/u86-receipts.json"
 ```
+
+## u87
+
+B06A-2 的英文摘要未列完整分析分母。由 [J-STAGE、JaLC、Crossref、OpenAIRE 的 70 次取件紀錄](architecture/atc3/u87-japan.json)定位日文全文，沿 cefotiam hexetil 研究文獻 7 與 11 回查。該文引用 9 為已有的 cefotiam。搜尋中的日文長音符與橫線分開留存。PubMed Search MCP 未加引號的 DOI 查詢被拆詞，873 個命中全部排除。加引號重試有 6 個詞未匹配，改用作者、年份及成分。[五組有效查詢](architecture/atc3/u87-receipts.json)共 58 篇，[預檢](architecture/atc3/u87-preflight.json)有 1 篇與 u84b 重複。檢索未命中不等於未編入 PubMed。
+
+在有原取件的環境執行 `python scripts/atc3_jstage.py .cache/atc3 docs/architecture/atc3/u87-japan.json`，對照[五篇來源](architecture/atc3/u87-bindings.json)。只使用未被排除的本機回應，核對位元組、SHA-256、DOI、卷、首頁、出版者 PDF 連結及檔尾。第一次 hexpdf 逾時，雖回傳 200 仍只有 4,306,088 位元組，改以完整 6,596,965 位元組的 hexretry 核讀。此關只確認來源，無法僅靠檔尾證實內容完整。原文及摘要未封裝。
+
+- JaLC 明列 DOI 10.11553/antibiotics1968b.39.761 對應 PMID 3525882。其餘四篇未列 PMID，禁止借用相鄰研究的編號。
+- DOI 10.11277/stomatology1952.25.12 與 10.11553/antibiotics1968b.33.623 為非人體資料。PMID 4436946 的書目符合 1974 年 27 卷 271 頁的 sulfobenzylpenicillin 研究，缺可判讀的人體比較，不能與 1977 年 PMID 853579 合併。
+- 10.2468/jbes.55.43 由 OpenAIRE 摘要核得 rebamipide 合用 9 例，5 例病灶消失，缺單藥對照。10.5631/jibirin.77.1021 比較兩種酵素，不能當作合用研究。後續查原文或另找單藥對照。
