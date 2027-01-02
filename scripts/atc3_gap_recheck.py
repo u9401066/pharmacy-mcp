@@ -70,6 +70,45 @@ def adjudicate_new(gate, tasks, groups):
     return {"decisions": groups, "new_code_pmids": len(expected)}
 
 
+def attach_archive(cache, fresh, archive_path):
+    """Reuse whole archived pages, without treating any of their articles as new."""
+    old = G["replay"](cache, archive_path)
+    count = old["counts"].get("reused_searches")
+    if (
+        not count
+        or old["counts"]["new_searches"]
+        or count != len(old["current_sha256"])
+        or old["through"] != fresh["through"]
+        or fresh["counts"].get("reused_searches")
+        or old["current_sha256"].keys() & fresh["current_sha256"].keys()
+        or old["records"].keys() & fresh["records"].keys()
+    ):
+        raise ValueError("Expected disjoint archive and current searches")
+    # Both gates must replay against the same immutable sweep and notices.
+    batch = old["through"].split("-", 1)[1]
+    sweep, status = f"sweep-114-{batch}.json", f"{batch}-status.json"
+    for name in (sweep, status):
+        if old["inputs"][name] != fresh["inputs"][name]:
+            raise ValueError("Different archive baseline")
+    pages = {}
+    for name, digest in read(archive_path.parent / sweep)["receipts"].items():
+        path = archive_path.parent / name
+        if path.name != name or sha(path) != digest:
+            raise ValueError("Changed archive")
+        for page in read(path).values():
+            key = page["id"]
+            if key not in old["current_sha256"]:
+                continue
+            if (
+                old["current_sha256"][key] != page["sha256"]
+                or pages.setdefault(key, page) != page
+            ):
+                raise ValueError("Changed archived search")
+    if pages.keys() != old["current_sha256"].keys():
+        raise ValueError("Missing archive pages")
+    return pages, old["records"]
+
+
 def report(cache, gaps, receipts, preflight, notes):
     source = read(gaps)
     batch = source["through"].split("-", 1)[1]
@@ -83,6 +122,19 @@ def report(cache, gaps, receipts, preflight, notes):
     pages = read(receipts)
     review = read(notes)
     jobs = review["records"]
+    inputs = [gaps, receipts, preflight, notes]
+    reused = {}
+    if "archive_preflight" in review:
+        name = review["archive_preflight"]
+        if not name or Path(name).name != name or name in {p.name for p in inputs}:
+            raise ValueError("Invalid archive preflight")
+        archive = notes.parent / name
+        prior_pages, reused = attach_archive(cache, gate, archive)
+        inputs.append(archive)
+        if pages.keys() & prior_pages.keys() or "decisions" not in review:
+            raise ValueError("Overlapping pages or missing decisions")
+        pages = {**pages, **prior_pages}
+        gate = {**gate, "records": {**gate["records"], **reused}}
     if (
         jobs.keys() != source["records"].keys()
         or {k for job in jobs.values() for k in job["pages"]} != pages.keys()
@@ -133,7 +185,9 @@ def report(cache, gaps, receipts, preflight, notes):
             "distinct": len(ids),
             "held": held,
             "new_pmids": sorted(
-                pid for pid in ids if not gate["records"][pid]["previous"]
+                pid
+                for pid in ids
+                if pid not in reused and not gate["records"][pid]["previous"]
             ),
             "read_sha256": {
                 pid: gate["records"][pid]["abstract_sha256"] for pid in row["read"]
@@ -151,11 +205,19 @@ def report(cache, gaps, receipts, preflight, notes):
         "scope": "search_review_only",
         "credit": False,
         "clinical_transfer": False,
-        "inputs": {p.name: sha(p) for p in (gaps, receipts, preflight, notes)},
+        "inputs": {p.name: sha(p) for p in inputs},
         "through": source["through"],
         "distinct": len(all_ids),
         "page_hits": sum(len(p["pmids"]) for p in pages.values()),
-        "new": sum(not item["previous"] for item in gate["records"].values()),
+        "new": sum(
+            pid not in reused and not item["previous"]
+            for pid, item in gate["records"].items()
+        ),
+        **(
+            {"archived_pmids": len(reused), "archived_pages": len(prior_pages)}
+            if "archive_preflight" in review
+            else {}
+        ),
         "additional_after_split": extra,
         "records": tasks,
     }

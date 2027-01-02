@@ -1,0 +1,30 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u03-ri": "a8b7cdb1d59324a4157a801710f80c41051d1a3131b8a4f26fca17a0af83a275",
+    "u03-tra": "38b4f9d0677d489a80f185d682a691498134ab03e9bfc8895dd9028dbb4159fa",
+    "u03-per": "54f0920fb26b717f199e46c4bd6b84730bb25a7ee8ee25ea91424de24fb6b63b",
+    "u03-nos": "5a2cd01f26360ecc0e6d5c23592200038f96a99d89d9cf7939979ec1a5bf38a9",
+    "u03-cha": "5c3c748637311c67dc7ef3f1382f8e863f209fa1c833904aceb7925bae9ddfcb",
+    "u03-per0": "8dbe30740b0e76081f33cf24013d8dd9d8fad600c2430602db7a8143f90416fc",
+    "u03-per1": "77b30812d35ad6783a5476042f887415d77e757884f6a4d312f32d1d8a3eba42",
+    "u03-per4": "1117648dbcf0e173c2452d6cbe37d3b4f0c540dbdb6ace3c4f4b7e3d8e0818a0"
+  },
+  "excluded": {
+    "u03-ch": {
+      "id": "u03-ch",
+      "q": "(chlorambucil[tiab] OR leukeran[tiab]) AND (prednisolone[tiab] OR prednisone[tiab] OR interferon[tiab] OR interferon-alfa[tiab] OR interferon-alpha[tiab] OR fludarabine[tiab] OR cyclophosphamide[tiab] OR obinutuzumab[tiab] OR bendamustine[tiab] OR dexamethasone[tiab] OR rituximab[tiab]) AND (factorial[tiab] OR three-arm[tiab] OR three-arms[tiab] OR three-groups[tiab] OR alone-or-combined[tiab] OR alone-and-in-combination[tiab] OR alone-or-in-combination[tiab] OR pharmacokinetic*[tiab] OR oral-absorption[tiab] OR peak-plasma[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 100,
+      "reason": "query_warning",
+      "sha256": "c1da7e41a707959edb00c2e1867a8fc399755e7f9f056cb3fbe44894966e5ddb",
+      "observed": "2027-01-02",
+      "warnings": [
+        "PubMed did not find term 'alone-or-combined'; that clause matched nothing.",
+        "PubMed did not find term 'alone-and-in-combination'; that clause matched nothing."
+      ],
+      "returned": 44,
+      "total": 44,
+      "replacement": "u03-cha"
+    }
+  }
+}

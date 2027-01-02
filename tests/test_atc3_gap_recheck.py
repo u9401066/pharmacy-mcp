@@ -123,3 +123,48 @@ def test_t80_complete_mapping_includes_a_missing_abstract_and_an_empty_query():
             )
             == r
         )
+
+
+def test_u03_reuses_six_pages_without_counting_archived_pmids_as_new():
+    r = read(D / "u03-recheck.json")
+    assert (r["archived_pages"], r["archived_pmids"]) == (6, 80)
+    assert (r["distinct"], r["page_hits"]) == (422, 522)
+    assert r["new"] == r["new_code_pmids"] == 67
+    assert not r["credit"] and not r["clinical_transfer"]
+    assert len(r["records"]) == 11
+    assert r["records"]["AC49339321"]["held"] == ["33478218"]
+    assert r["records"]["AC49339321"]["new_pmids"] == []
+    assert len(r["additional_after_split"]["u03-per"]) == 96
+    assert len(r["decisions"]["missing"]["pmids"]) == 9
+    assert all(M["sha"](D / name) == digest for name, digest in r["inputs"].items())
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["report"](
+                Path(folder),
+                *(
+                    D / f"u03-{tag}.json"
+                    for tag in ["one-short", "receipts", "preflight", "notes"]
+                ),
+            )
+            == r
+        )
+
+
+def test_reject_shared_pmids_and_stale_archive_baselines(monkeypatch):
+    old = read(D / "u03-archive-preflight.json")
+    fresh = read(D / "u03-preflight.json")
+    monkeypatch.setitem(M["G"], "replay", lambda *_: old)
+    for change in (
+        {"records": old["records"]},
+        {"current_sha256": old["current_sha256"]},
+        {"through": "20270102-t99b"},
+    ):
+        with pytest.raises(ValueError, match="disjoint"):
+            M["attach_archive"](D, {**fresh, **change}, D / "archive.json")
+    for key in ("u02b-status.json", "sweep-114-u02b.json"):
+        with pytest.raises(ValueError, match="baseline"):
+            M["attach_archive"](
+                D,
+                {**fresh, "inputs": {**fresh["inputs"], key: "different"}},
+                D / "archive.json",
+            )

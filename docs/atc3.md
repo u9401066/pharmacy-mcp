@@ -4937,3 +4937,20 @@ export PYTHONPATH=src
 .venv/bin/python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t99b.json" "$d/t99b-status.json" "$d/u02-receipts.json" --arm-hints --species-hints
 .venv/bin/python scripts/atc3_product_evidence.py ranked-gaps --batch u02b --needed 1
 ```
+
+## u03
+
+[本次固定名單](architecture/atc3/u03-one-short.json)包含 11 個只差一位的代表健保碼。[六個既有查詢](architecture/atc3/u03-archive.json)取自 u02b 已收頁，含 80 篇。另有[八頁](architecture/atc3/u03-receipts.json)共 342 個不同 PMID，275 個曾收。[逐碼核對](architecture/atc3/u03-recheck.json)合計 522 筆命中，422 篇，新增 67 篇。摘要初篩新增 58 篇及舊收件 12 篇。其餘舊文章未標為已讀。九篇缺摘要，見[處置與下一步](architecture/atc3/u03-notes.json)的 `missing`。保留 33478218 版本衝突及當前 318/459，不由未取得證據推定安全。
+
+- Permethrin 母查詢只列前 100/196。原先 2018–2022 與 2023 年起兩頁重複 36097258、36244573。改用 1800–2005、2006–2017、2018–3000 三窗，各 59、54、83 篇，互斥且包含原頁全部 PMID。[1377757](https://pubmed.ncbi.nlm.nih.gov/1377757/) 是雲林學童不同除蝨劑比較。[20539068](https://pubmed.ncbi.nlm.nih.gov/20539068/) 是三種藥的病例。[24738222](https://pubmed.ncbi.nlm.nih.gov/24738222/) 的增效比來自蝨體，均不能建立新的人體配對。
+- Chlorambucil [原查詢警告](architecture/atc3/u03-intake.json)已保留。移除兩個未辨識片語重收。[2662086](https://pubmed.ncbi.nlm.nih.gov/2662086/) 的 prednimustine 是單一酯，不能拆為兩藥合用。
+- Risdiplam、trazodone hydrochloride、noscapine 未見新 PMID。[34347881](https://pubmed.ncbi.nlm.nih.gov/34347881/) 的成人實測與兒童模型須分開。[20668444](https://pubmed.ncbi.nlm.nih.gov/20668444/) 摘要明列兩個探針變化，warfarin 屬機制解釋。
+- Stanozolol、iron (hydroxide polymaltose complex)、fusidic acid、neomycin sulfate、dantrolene、levocetirizine dihydrochloride 依舊收件逐席記錄。保留 X000014238 缺登記名與 BC23792100 登記文字不同。不能從細胞、動物、共同背景或替換療法轉入直接證據。
+
+重播要求兩個預查共用凍結掃描及出版狀態。跨組若有同一查詢代碼或 PMID，先停止合併，另做重疊收件的版本核對。下一輪掃描僅追加 u03-receipts。
+
+```sh
+d=docs/architecture/atc3
+export PYTHONPATH=src
+.venv/bin/python scripts/atc3_gap_recheck.py .cache/atc3 "$d/u03-one-short.json" "$d/u03-receipts.json" "$d/u03-preflight.json" "$d/u03-notes.json"
+```
