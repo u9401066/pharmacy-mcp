@@ -8564,3 +8564,34 @@ async def test_publisher_abstract_preserves_windows_direction_and_stop():
         "tinidazole", DDIFilters(partner="rifampin"), 1
     )
     assert not old.get("journal_studies")
+
+
+@pytest.mark.asyncio
+async def test_deposit_resolves_both_ids_without_promoting_the_near_title():
+    raw = read_batch("ddi_deposit_20270102.json")
+    row = json.loads(raw)[0]
+    harness = PharmacyHarness()
+    for q, ctx in [
+        ("stanozolol", {"partner": "phenformin"}),
+        ("phenformin", {"partner": "stanozolol"}),
+        (row["doi"], {"system": "doi"}),
+        ("4555715", {"system": "pmid"}),
+    ]:
+        result = await harness.query(q, sources=["ddi-evidence"], context=ctx)
+        data = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and data["uncertainty"] == "unresolved"
+        assert data["journal_studies"] == [row] and not data["claims"]
+        assert data["deposit_sha256"] == hashlib.sha256(raw).hexdigest()
+        assert row["abstract_sha256"] in {s.version for s in result.sources}
+        if ctx.get("system") == "doi":
+            assert data["doi_match"]["pmids"] == ["4555715"]
+    assert row["enrolled_n"] == 34 and row["clinical_transfer"] is False
+    direct = row["observations"][0]
+    assert direct["direction"] == "no_significant_difference"
+    assert direct["effect"] is None and direct["p"] is None
+    assert not lookup("4560843", system="pmid").get("journal_studies")
+    assert (
+        not load_graph("20270102-u84b")
+        .lookup("4555715", DDIFilters(system="pmid"), 1)
+        .get("journal_studies")
+    )

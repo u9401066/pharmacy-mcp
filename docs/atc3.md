@@ -6578,3 +6578,32 @@ uv run --frozen python scripts/atc3_abstract_bridge.py .cache/atc3 docs/architec
 ```
 
 u96 的版本疑義中，追查不同 DOI 的 26 份 Crossref 書目。[原文](https://doi.org/10.1177/156482651303400207) 和[譯文](https://doi.org/10.18370/2309-4117.2017.37.89-96) 有雙向翻譯關係，不重計。BMJ 同題 [428.1](https://www.bmj.com/content/1/5693/428.1) 與 [693.4](https://www.bmj.com/content/1/5697/693.4) 作者不同。693.3 雖回 200，實為別篇。另保留摘要重刊、近似題名與同卷頁不同 DOI 的疑義。只核書目不改涵蓋率。
+
+## u98
+
+[PMID 4555715](https://pubmed.ncbi.nlm.nih.gov/4555715/) 的[結構化資料](../src/pharmacy_mcp/data/ddi_deposit_20270102.json)來自 u97 已比對的出版者摘要。34 位缺血性心臟病男性隨機雙盲分成每日 stanozolol 10 mg、每日 stanozolol 10 mg 加 phenformin 100 mg 和安慰劑三組。追蹤十二個月，每月檢驗。兩治療組相對各自基線及安慰劑，血漿纖溶活性顯著增加。**合用與單用的差異未達顯著**。未提供各組分母、效應值或確切 P 值，不把兩個與安慰劑的比較視為兩個夥伴。不能推定等效、安全或血栓預防效果。
+
+```python
+await PharmacyHarness().query("stanozolol", intent="interaction", context={"partner":"phenformin"})
+await PharmacyHarness().query("4555715", sources=["ddi-evidence"], context={"system":"pmid"})
+await PharmacyHarness().query("10.1111/j.1365-2141.1972.tb05701.x", sources=["ddi-evidence"], context={"system":"doi"})
+```
+
+三種查法和反向藥對均回傳 ddi-evidence 的 journal_studies。來源版本綁定摘要雜湊，deposit_sha256 對應證據檔。保留 partial 及 unresolved。另一篇 4560843 不帶入。既有 u84b 快照保持不變。
+
+```sh
+uv run --frozen python scripts/atc3_journal_delta.py docs/architecture/atc3/progress-114-u84b.json --deposit
+```
+
+[增量與未解席次](architecture/atc3/u98-delta.json)含先前兩次期刊補充。A14A-1 原有 antipyrine（6468473）、calcium（3333017），新增 phenformin。這是成分層級的直接對照，未新增台灣仿單或產品驗證。
+
+| 固定 459 席 | u95 | u98 |
+|---|---:|---:|
+| 至少一位 | 348 | 348 |
+| 至少三位 | 321（69.93%） | 322（70.15%） |
+| 距 414 席 | 93 | 92 |
+| 差一位 | 13 | 12 |
+| 差兩位 | 14 | 14 |
+| 尚無直接夥伴 | 111 | 111 |
+
+後續需核對全文及另一報告受試者重疊。缺少組別數據時不以模擬推補。

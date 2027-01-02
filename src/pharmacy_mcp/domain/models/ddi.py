@@ -740,6 +740,7 @@ class DDIGraph:
         journal_raw: bytes | None = None,
         overlap_raw: bytes | None = None,
         publisher_raw: bytes | None = None,
+        deposit_raw: bytes | None = None,
     ):
         self.snapshot = snapshot
         self.maleate_review = through is None or through >= "20270102-u71b"
@@ -824,7 +825,7 @@ class DDIGraph:
                 self.claims["pmid", pmid].append(claim)
             for doi in dois:
                 self.claims["doi", doi].append(claim)
-        if (overlap_raw or publisher_raw) and not journal_raw:
+        if (overlap_raw or publisher_raw or deposit_raw) and not journal_raw:
             raise ValueError("Missing journal layer")
         if journal_raw and through is not None:
             raise ValueError("Journal supplement is current-only")
@@ -835,6 +836,7 @@ class DDIGraph:
                 reports["research"],
                 overlap_raw,
                 publisher_raw,
+                deposit_raw,
             )
             if journal_raw
             else None
@@ -1318,6 +1320,7 @@ class DDIGraph:
                             self.journal.sha256,
                             self.journal.overlap_sha256,
                             self.journal.publisher_sha256,
+                            self.journal.deposit_sha256,
                         ]
                         if self.journal
                         else []
@@ -1571,6 +1574,9 @@ class DDIGraph:
         has_overlap = any(
             r.get("scope") == "possible_shared_population" for r in articles
         )
+        has_deposit = any(
+            r.get("source_level") == "crossref_deposited_abstract" for r in articles
+        )
         has_publisher = any(
             r.get("source_level") == "publisher_abstract" for r in articles
         )
@@ -1589,6 +1595,11 @@ class DDIGraph:
                 **(
                     {"journal_sha256": self.journal.sha256}
                     if has_journal and self.journal
+                    else {}
+                ),
+                **(
+                    {"deposit_sha256": self.journal.deposit_sha256}
+                    if self.journal and has_deposit
                     else {}
                 ),
                 **(
@@ -1614,9 +1625,17 @@ class DDIGraph:
                 "doi_match": {
                     "doi": q,
                     "pmids": sorted(
-                        pid
-                        for pid, study in studies.items()
-                        if (study.get("doi") or "").casefold() == q
+                        {
+                            pid
+                            for pid, study in studies.items()
+                            if (study.get("doi") or "").casefold() == q
+                        }
+                        | {
+                            r["registered_pmid"]
+                            for r in articles
+                            if r.get("registered_pmid")
+                            and r.get("doi", "").casefold() == q
+                        }
                     ),
                     "case_dois": [report["doi"] for report in case_reports],
                     **({"journal_dois": [q]} if articles else {}),
@@ -1677,6 +1696,7 @@ class DDIGraph:
                 "uncertainty": "unresolved"
                 if posted
                 or has_journal
+                or has_deposit
                 or has_publisher
                 or has_overlap
                 or any(

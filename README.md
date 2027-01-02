@@ -28,11 +28,13 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+**322/459** slots have three or more research partners. At least one partner is documented for 348 slots. [Query stanozolol and phenformin](docs/atc3.md#u98) by either ingredient, PMID 4555715 or DOI. A nonsignificant difference between active arms does not establish equivalence.
+
 [Match a missing abstract](docs/atc3.md#u97) using journal identifiers, authors and page ranges. Two very similar 1972 titles belong to different reports.
 
 [Screen incoming DOI lists](docs/atc3.md#u96) against archived searches and journal supplements. Inspect ambiguous matches separately before reviewing study design.
 
-Query `tinidazole` with `rifampin` for [a 12-person study](docs/atc3.md#u95). Exposure fell after pretreatment. Keep the 48-hour and extrapolated AUC values separate. Across 459 slots, 348 have at least one research partner and 321 have three or more.
+Query `tinidazole` with `rifampin` for [a 12-person study](docs/atc3.md#u95). Exposure fell after pretreatment. Keep the 48-hour and extrapolated AUC values separate.
 
 [Verify a publisher abstract](docs/atc3.md#u94) against the DOI record and check its fingerprint. The source check does not grade an interaction.
 
@@ -44,7 +46,7 @@ Query `levocetirizine` with `montelukast` for [two publications with matching re
 
 [Replay the bilingual Japanese literature screen](docs/atc3.md#u90). All 13 seats one partner short were searched. Seven responses lacked usable counts and one PDF request returned a subscription page.
 
-[Combined ingredient coverage](docs/atc3.md#u89) reaches **321/459** with three research partners. The frozen PMID series remains at 320. The additional seat uses a directly controlled human tissue study indexed by DOI. There are 93 seats to go to reach 414.
+[u89](docs/atc3.md#u89) added a DOI-only human tissue study to the frozen PMID series.
 
 Query `serratiopeptidase` with `cefmenoxime` or look up DOI `10.5631/jibirin.79.1745` to see [sampling windows and human controls](docs/atc3.md#u88). The ampicillin table remains disputed. PMID 3525882 now distinguishes enrollment from paired sampling.
 

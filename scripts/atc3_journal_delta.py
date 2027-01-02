@@ -1,4 +1,4 @@
-"""Reconcile DOI-only direct studies with a frozen PMID-based ATC3 cohort."""
+"""Reconcile journal supplements with a frozen PMID-based ATC3 cohort."""
 
 import argparse
 import hashlib
@@ -54,7 +54,10 @@ def additional(partners, held, rows, drug):
             row["status"] == "direct"
             and row["design"] in PROGRESS["DIRECT"]
             and row["relation"] in {"primary_source", "supporting_endpoint"}
-            and row["registered_pmid"] is None
+            and (
+                row["registered_pmid"] is None
+                or row.get("source_level") == "crossref_deposited_abstract"
+            )
             and partner not in partners
             and row["clinical_transfer"] is False
             and not pair & PROGRESS["OTHER"]
@@ -65,7 +68,7 @@ def additional(partners, held, rows, drug):
     return {p: sorted(added[p]) for p in sorted(added.keys() - disputed)}
 
 
-def report(progress, *, publisher=False):
+def report(progress, *, publisher=False, deposit=False):
     bindings = D / "u87-bindings.json"
     inputs = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -79,9 +82,14 @@ def report(progress, *, publisher=False):
         any(r[k] != v for k, v in sources[r["doi"]].items()) for r in rows
     ):
         raise ValueError("Duplicate or inconsistent source")
-    if publisher:
-        mapping = D / "u94-bindings.json"
-        batch = BATCH.with_name("ddi_publisher_20270102.json")
+    layers = []
+    if publisher or deposit:
+        layers.append(("u94", "publisher"))
+    if deposit:
+        layers.append(("u97", "deposit"))
+    for tag, kind in layers:
+        mapping = D / f"{tag}-bindings.json"
+        batch = BATCH.with_name(f"ddi_{kind}_20270102.json")
         for path in (mapping, batch):
             inputs[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
         extra = json.loads(batch.read_bytes())
@@ -93,6 +101,9 @@ def report(progress, *, publisher=False):
             or any(any(r[k] != v for k, v in bound[r["doi"]].items()) for r in extra)
         ):
             raise ValueError("Unbound publisher evidence")
+        ids = [r["registered_pmid"] for r in rows + extra if r["registered_pmid"]]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Duplicate supplemental PMID")
         rows.extend(extra)
     checks = table_check(rows)
     seats = json.loads((D / "progress-114.json").read_bytes())["seats"] | base["seats"]
@@ -155,10 +166,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("progress", type=Path)
     parser.add_argument("--publisher", action="store_true")
+    parser.add_argument("--deposit", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
-            report(args.progress, publisher=args.publisher),
+            report(args.progress, publisher=args.publisher, deposit=args.deposit),
             indent=2,
             ensure_ascii=False,
         )

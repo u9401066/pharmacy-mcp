@@ -16,6 +16,7 @@ class JournalLayer:
         research: dict[str, Record],
         overlap: bytes | None = None,
         publisher: bytes | None = None,
+        deposit: bytes | None = None,
     ) -> None:
         self.sha256 = hashlib.sha256(raw).hexdigest()
         self.overlap_sha256 = hashlib.sha256(overlap).hexdigest() if overlap else None
@@ -68,6 +69,29 @@ class JournalLayer:
                 for drug in pair:
                     self.index["drug", drug].append(item)
                 self.index["doi", doi].append(item)
+
+        self.deposit_sha256 = hashlib.sha256(deposit).hexdigest() if deposit else None
+        for item in json.loads(deposit) if deposit else []:
+            pid = item["registered_pmid"]
+            pair = set(item["pair"])
+            keys = [("doi", item["doi"].casefold()), ("pmid", pid)]
+            if (
+                not isinstance(pid, str)
+                or not pid.isdecimal()
+                or pid in research
+                or any(self.index.get(k) or claims.get(k) for k in keys)
+                or item["source_level"] != "crossref_deposited_abstract"
+                or not item["abstract_sha256"]
+                or item["clinical_transfer"] is not False
+                or item["status"] not in {"direct", "held"}
+                or len(pair) != 2
+                or not item["observations"]
+            ):
+                raise ValueError("Duplicate or invalid deposited abstract")
+            for key in keys:
+                self.index[key].append(item)
+            for drug in pair:
+                self.index["drug", drug].append(item)
 
         for group in json.loads(overlap) if overlap else []:
             review = overlap_review(group)

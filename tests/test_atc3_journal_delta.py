@@ -50,3 +50,16 @@ def test_publisher_increment_does_not_replace_prior_or_release_disputed_pair():
         "tinidazole": ["10.2165/00044011-200121110-00006"]
     }
     assert [len(v) for v in report["needs_partners"].values()] == [13, 14, 111]
+
+
+def test_stanozolol_reaches_three_once():
+    report = M["report"](D / "progress-114-u84b.json", deposit=True)
+    assert report == json.loads((D / "u98-delta.json").read_bytes())
+    assert (report["combined"], report["missing_to_target"]) == (322, 92)
+    assert report["changes"]["A14A-1"]["added"] == {
+        "phenformin": ["10.1111/j.1365-2141.1972.tb05701.x"]
+    }
+    assert [len(v) for v in report["needs_partners"].values()] == [12, 14, 111]
+    row = json.loads(M["BATCH"].with_name("ddi_deposit_20270102.json").read_bytes())[0]
+    assert not M["additional"]({"phenformin": ["4555715"]}, {}, [row], "stanozolol")
+    assert not M["additional"]({}, {"phenformin": ["4555715"]}, [row], "stanozolol")

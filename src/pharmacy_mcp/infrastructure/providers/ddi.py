@@ -182,6 +182,13 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         != "efd71e068837bd0d053a08fc8f2582123d1883f048e5f5464c13cecdb29ff1b9"
     ):
         raise ValueError("Changed publisher abstract")
+    deposit = read_batch("ddi_deposit_20270102.json") if through is None else None
+    if (
+        deposit is not None
+        and hashlib.sha256(deposit).hexdigest()
+        != "c8ab2cdde68955bca4296cec951d0e11305f9902012b25323b85086019fedadc"
+    ):
+        raise ValueError("Changed deposited abstract")
     overlap = read_batch("ddi_overlap_20270102.json") if through is None else None
     if (
         overlap is not None
@@ -218,6 +225,7 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         journal_raw=journal_raw,
         overlap_raw=overlap,
         publisher_raw=publisher,
+        deposit_raw=deposit,
         through=through,
         include_ubidecarenone_stop=through is None or through >= "20270101-t07b",
     )
@@ -2118,7 +2126,10 @@ class DDIEvidenceProvider:
                         )
                     )
                 continue
-            if article.get("source_level") == "publisher_abstract":
+            if article.get("source_level") in {
+                "publisher_abstract",
+                "crossref_deposited_abstract",
+            }:
                 warnings.append(
                     "僅核原刊摘要，不能推定療效、劑量或安全。" + article["limitations"]
                 )
@@ -2300,6 +2311,7 @@ class DDIEvidenceProvider:
             or data.get("journal_sha256")
             or data.get("overlap_sha256")
             or data.get("publisher_sha256")
+            or data.get("deposit_sha256")
             or phosphate
             or data.get("label_stops")
             or STUDY_LIMITS.keys() & data["research"].keys()
