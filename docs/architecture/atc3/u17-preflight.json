@@ -1,0 +1,458 @@
+{
+  "scope": "preflight_only",
+  "species_hints": {
+    "33395416": {
+      "mentions": {
+        "abstract": [
+          701,
+          705
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "35895792": {
+      "mentions": {
+        "title": [
+          91,
+          95
+        ],
+        "abstract": [
+          60,
+          64
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "36785922": {
+      "mentions": {
+        "abstract": [
+          153,
+          157
+        ]
+      },
+      "animal_index": true,
+      "human_index": true,
+      "credit": false
+    },
+    "37098097": {
+      "mentions": {
+        "title": [
+          146,
+          150
+        ],
+        "abstract": [
+          54,
+          58
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "39475768": {
+      "mentions": {
+        "title": [
+          100,
+          104
+        ],
+        "abstract": [
+          82,
+          86
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "39701182": {
+      "mentions": {
+        "title": [
+          121,
+          125
+        ],
+        "abstract": [
+          50,
+          56
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "39778341": {
+      "mentions": {
+        "title": [
+          99,
+          103
+        ],
+        "abstract": [
+          128,
+          132
+        ]
+      },
+      "animal_index": true,
+      "human_index": false,
+      "credit": false
+    },
+    "42755814": {
+      "mentions": {
+        "title": [
+          89,
+          93
+        ],
+        "abstract": [
+          200,
+          204
+        ]
+      },
+      "animal_index": false,
+      "human_index": false,
+      "credit": false
+    },
+    "42854722": {
+      "mentions": {
+        "title": [
+          152,
+          156
+        ],
+        "abstract": [
+          122,
+          126
+        ]
+      },
+      "animal_index": false,
+      "human_index": false,
+      "credit": false
+    }
+  },
+  "arm_hints": {},
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-u15b",
+  "inputs": {
+    "sweep-114-u15b.json": "bd8fa412ece9524844284c9293f778fd5f2a7b539913aec582595c46b6ffeffa",
+    "u15b-status.json": "9a059256e32832159d5b5d517a52bf438f7cebac96920379719f66591ef1e946",
+    "u17-receipts.json": "3ed30ad81953139a0f72a154ec3428fe44a78c03872257d8c9e3b0414b009993"
+  },
+  "current_sha256": {
+    "u17-ct": "53830960615075f07789a36489c95513497470c82af99072f38fc231c8f29377",
+    "u17-linked": "8b31eebca3c1d6385d02b77ad1d6d2eac98ef13da6afdfa7a11f4b622f074fe2",
+    "u17-tg": "6b883d58fc39f843449cd76666e589e345e8fcec7e74582c41edf744dce1dd08"
+  },
+  "counts": {
+    "new_searches": 3,
+    "historical_searches": 3867,
+    "historical_pages_read": 23,
+    "pmids": 26,
+    "repeated": 6
+  },
+  "actions": {
+    "check_species": 6,
+    "inspect_control_and_endpoint": 6,
+    "quarantine": 2,
+    "read_other": 8,
+    "retrieve_abstract": 4
+  },
+  "records": {
+    "10443637": {
+      "current": [
+        "u17-linked"
+      ],
+      "previous": [
+        "M03A-1",
+        "t50-alt-cis"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "16507953": {
+      "current": [
+        "u17-linked"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "19242403": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [
+        "t11-tt",
+        "t22-s14-trazodone"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8ed572ee95213adb804fe60453206b82aeeb2a839e1855e216b144722eb7dbb1"
+    },
+    "27057415": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [
+        "t15-praz2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6407bcc72dd691b7e868b9ff05f43a66f712d527016ed991f05feaa556625449"
+    },
+    "27813241": {
+      "current": [
+        "u17-linked"
+      ],
+      "previous": [
+        "D06A-0",
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s82-fus",
+        "s92-fus",
+        "s94-fus",
+        "s98-fus",
+        "t03-fus",
+        "t07-fus",
+        "t11-fusi",
+        "t19-fuc1",
+        "t25-t07-fus-3",
+        "t93-fucpk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831"
+    },
+    "30223977": {
+      "current": [
+        "u17-linked"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "30245118": {
+      "current": [
+        "u17-linked"
+      ],
+      "previous": [],
+      "action": "quarantine",
+      "holds": [
+        "correction"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "30956112": {
+      "current": [
+        "u17-linked"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "31806934": {
+      "current": [
+        "u17-linked"
+      ],
+      "previous": [
+        "s92-lev",
+        "t03-levoc",
+        "t15-lep2"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "correction",
+        "prior_alert"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "32936427": {
+      "current": [
+        "u17-ct",
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1085dd6ea15550140672169b20cf4428e8c703ea857c25cb4cfa850bf077c45c"
+    },
+    "33040841": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [
+        "t11-tdd",
+        "t50-mh-traz"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86f83522ef9c65c161f2cfdf2e604ca9a43d9b2fd756e59abbcbfcbe8e6baa31"
+    },
+    "33395416": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cff78c4eb9caa315e879359e68f7fd4e0ebebac2a08c1ff24280c01293d1e203"
+    },
+    "34416369": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1df7e7a3a6e9114415850a56a057e6ffd1659f7f19ea06de102613fc6add50dd"
+    },
+    "34664726": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "21d7f4acc1bd18c8aab57f4982535059b0e3fc59da9dda67d839f6cb3d3d89fd"
+    },
+    "35184627": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6051a9c4ea7c4f9991f34841b4c97fdda8d0c071ec392cc8ef39ef38a7658298"
+    },
+    "35895792": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41ba3185001d7028bb32a3a6806a6c7e0528b10c042f87354314bb552675a6d0"
+    },
+    "36785922": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e2c853068d183901a42971a4ed2bb7b85fcc127f8316f0880e906e0bc1b683a3"
+    },
+    "37098097": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4ebd43e0b2dd785c90bdd36c9f48148a580f8e8656a81b1d92b9604dbfaed5ed"
+    },
+    "38914876": {
+      "current": [
+        "u17-ct",
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6f51c74a830b81008fa83ceb752f2159925015690c7a1dfa593e47526f4013aa"
+    },
+    "39475768": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5e3d7481b08f1b9cfa56e489c529a67698c29fc83dd044effff1e026cc39dc4c"
+    },
+    "39701182": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ade8b02335b7f76631ba8b5c0e64d7c38f71dc55c8f0d2801c439a1f42ed51f2"
+    },
+    "39778341": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "22f637908758b6186b6f7ee3c900973b63988b818b834e11f26535a6e3af1a7d"
+    },
+    "40729153": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c0b3423a3f2925417ae3ef621381785a7c9d6b9ce0a6817af7200451a0d3eed0"
+    },
+    "42755814": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5c99ee37f1f809d12ab70f435532330bf732c8f6cd5667ae03a32629411103f"
+    },
+    "42854722": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0a237f1591221c31818eb1fb291f68bb9bd8a4ecfa7d33a718bb083d664637d7"
+    },
+    "42909039": {
+      "current": [
+        "u17-tg"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "84282609b55e8710d95ab0a8f1d9a0e0566433c127e70a9be19d4c3b1295613d"
+    }
+  }
+}

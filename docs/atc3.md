@@ -5200,3 +5200,24 @@ export PYTHONPATH=src
 .venv/bin/python scripts/atc3_preflight.py "$c" "$d/sweep-114-u15b.json" "$d/u15b-status.json" "$d/u16-archive.json" > "$out/preflight.json"
 .venv/bin/python scripts/atc3_index_terms.py "$out/preflight.json" "$c/u16-index.json" --archive --focus "$out/focus.json" > "$out/index.json"
 ```
+
+## u17b
+
+同一夥伴用 `{"intent":"interaction","query":"trazodone hydrochloride","context":{"partner":"gabapentin"}}` 和 `query=trazodone` 分別查詢。製劑明確的加藥比較維持 `add_on_only`。健康人單次藥動與糖尿病神經痛的固定複方研究另列。兩個試驗登錄均未貼出結果，交叉核對登錄引用的 PMID 和論文所列 NCT 編號，分析人數依原文保留。
+
+| 來源 | 對照與未解問題 |
+|---|---|
+| [32936427](https://pmc.ncbi.nlm.nih.gov/articles/PMC7658082/) · [NCT03202979](https://clinicaltrials.gov/study/NCT03202979) | 登錄列 6% trazodone hydrochloride 口服液，各組均用 gabapentin。142 人隨機，60 mg 組一人缺基線後評估，ITT 141。第八週 BPI-SF 第五題未達顯著，第六題為次要終點。 |
+| [33040841](https://pubmed.ncbi.nlm.nih.gov/33040841/) | 30 人中 29 人完成，空腹五期交叉。10/100 mg 複方與單方比較，作者依生體相等性準則未見藥動交互作用。需查原始比值、區間及製劑。不能從其他試驗轉入鹽型。 |
+| [38914876](https://pmc.ncbi.nlm.nih.gov/articles/PMC11255147/) · [NCT03749642](https://clinicaltrials.gov/study/NCT03749642) | 文獻 17 引用前述一期研究。摘要列 m-ITT 240 人，正文列安全性 240 人、m-ITT 236 人。安慰劑及單方分別排除三人和一人。最低劑量第六週 P=0.0116，第八週 P=0.1539。保留分母差異，不推論原因。 |
+| [19242403](https://pubmed.ncbi.nlm.nih.gov/19242403/) | 同十人分別查 `clarithromycin` 搭配 `trazodone` 和 `zolpidem`。前者暴露與鎮靜增加，後者未見顯著藥動變化。不視為三藥合用、等效、可替代或安全。指定 trazodone hydrochloride 時只給鹽型待核線索。 |
+
+[登錄、原表分組及勘誤收件](architecture/atc3/u17-sources.json)綁定來源雜湊。兩篇勘誤均保留隔離。[30245118](https://pmc.ncbi.nlm.nih.gov/articles/PMC7024985/)把登錄號更正為 ACTRN12615001199505。[31806934](https://pubmed.ncbi.nlm.nih.gov/31806934/) 的 XML 未取得正文。登錄查無命中不能排除研究存在。
+
+[三次檢索](architecture/atc3/u17-receipts.json)共 28 筆，去重 [26 篇](architecture/atc3/u17-preflight.json)，其中六篇已見。[閱讀差異](architecture/atc3/reading-changes-u17b.json)新增八條，七條同時提及 trazodone 和鹽型，不能把同一成分當成自己的夥伴。參考[第一批](../src/pharmacy_mcp/data/ddi_batches/20270102-u17a.json)、[第二批](../src/pharmacy_mcp/data/ddi_batches/20270102-u17b.json)、[圖譜差異](architecture/audits/ddi-20270102-u17b.json)與[來源](architecture/atc3/u17b-status.json)。1,441 → 1,445 對，1,373 → 1,377 篇。保留 228 處版本衝突、[90 項訊號與九項終點問題](architecture/audits/ddi-20270102-actions-u17b.json)。
+
+[台灣代表品項](architecture/atc3/product-114-u17b.json)的 AC44366100、BC22823100 第七節未命中本批新增配對，BC215311G0 藥證非唯一。仍有 27 項仿單差異及 39 項產品暫停。[直接夥伴](architecture/atc3/progress-114-u17b.json)按成分名 J01F-2 由八增至十，N05C-1 由四增至五，N02B-3 維持四。至少一位 340/459、三位 318/459，距 414 尚差 96。高風險另計 10/10。
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/atc3_product_evidence.py study-delta --batch u17b
+```

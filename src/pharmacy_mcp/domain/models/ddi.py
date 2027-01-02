@@ -1018,6 +1018,7 @@ class DDIGraph:
                 "phenylpropanolamine",
                 "17554106",
             ),
+            ("trazodone hydrochloride", "clarithromycin"): ("trazodone", "19242403"),
             ("trazodone hydrochloride", "viloxazine"): ("trazodone", "40360261"),
         }
         selected = candidates.get((term, other))

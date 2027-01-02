@@ -1,0 +1,66 @@
+{
+  "u17-ct": {
+    "id": "u17-ct",
+    "q": "32936427[pmid] OR 38914876[pmid]",
+    "limit": 100,
+    "name": "u17-ct",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "53830960615075f07789a36489c95513497470c82af99072f38fc231c8f29377",
+    "total": 2,
+    "pmids": [
+      "32936427",
+      "38914876"
+    ]
+  },
+  "u17-linked": {
+    "id": "u17-linked",
+    "q": "10443637[pmid] OR 16507953[pmid] OR 27813241[pmid] OR 30223977[pmid] OR 30245118[pmid] OR 30956112[pmid] OR 31806934[pmid]",
+    "limit": 100,
+    "name": "u17-linked",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "8b31eebca3c1d6385d02b77ad1d6d2eac98ef13da6afdfa7a11f4b622f074fe2",
+    "total": 7,
+    "pmids": [
+      "10443637",
+      "27813241",
+      "30956112",
+      "30245118",
+      "16507953",
+      "31806934",
+      "30223977"
+    ]
+  },
+  "u17-tg": {
+    "id": "u17-tg",
+    "q": "(trazodone[tiab] OR trittico[tiab]) AND (gabapentin[tiab] OR clarithromycin[tiab] OR gabapentin[nm] OR clarithromycin[nm]) AND (pharmacokinetic*[tiab] OR randomized[tiab] OR interaction*[tiab] OR combination[tiab] OR absorption[tiab]) NOT review[pt]",
+    "limit": 100,
+    "name": "u17-tg",
+    "engine": "sdk",
+    "observed": "2027-01-02",
+    "sha256": "6b883d58fc39f843449cd76666e589e345e8fcec7e74582c41edf744dce1dd08",
+    "total": 19,
+    "pmids": [
+      "35184627",
+      "34664726",
+      "33395416",
+      "35895792",
+      "32936427",
+      "37098097",
+      "34416369",
+      "40729153",
+      "27057415",
+      "39475768",
+      "39701182",
+      "19242403",
+      "36785922",
+      "38914876",
+      "33040841",
+      "39778341",
+      "42755814",
+      "42909039",
+      "42854722"
+    ]
+  }
+}

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate trazodone trial populations and formulations](docs/atc3.md#u17b) in evidence 2027.1.2.10. Add four pairs and four studies. Flag the 240 vs 236 analysis population discrepancy.
+
 - [Focus PubMed indexing](docs/atc3.md#u16) on a traceable subset of frozen search pages. Reject held identifiers and mismatched captures.
 
 - [Add two indirect PK comparisons and seven studies](docs/atc3.md#u15b) in evidence 2027.1.2.9. Preserve the differing cell studies and reject relabeling of either indirect comparison as direct PK.

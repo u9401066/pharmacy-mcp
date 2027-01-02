@@ -1,0 +1,97 @@
+{
+  "patch_sha256": "925891fb0997d96fed6dc3c6b28d83711339296df13f26271dd74eb833ca3623",
+  "snapshot": "cca90b8bcb3f7859a9d71dd2894c41252e0ce9623ea5bb79e507251ddd33aa20",
+  "records": {
+    "J01F-2": {
+      "name": "CLARITHROMYCIN",
+      "code": "AC44366100",
+      "ingredient": "CLARITHROMYCIN 250 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第044366號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044366號",
+          "sha256": "9ae64a5a6f8176dcf3ee8ac1b826f71826f89c021b18d07645de285146cac8f6",
+          "observed": "2026-12-31T14:57:20.334535+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044366%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "colchicine",
+              "digoxin",
+              "midazolam",
+              "omeprazole",
+              "simvastatin"
+            ],
+            "11": [
+              "omeprazole"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "eaecfa33f058d4aab28f4b557a5d4958067afade4ca340d6005a6e1de3cbe679",
+            "3": "c5816bc52898cbc74b916212618f56ee59b58757e2c920e940c8b9eb2bbf2177",
+            "7": "06018fac3b7dced85a95185b896ff7560a95b9a76e45e57518df999e0ff5514a",
+            "11": "c4deaffddb8f7f14c39441d660461b3ec2c57b80dfaa356799fb3245f8f1bea8"
+          },
+          "hits": [
+            "colchicine",
+            "digoxin",
+            "midazolam",
+            "omeprazole",
+            "simvastatin"
+          ]
+        }
+      ]
+    },
+    "N02B-3": {
+      "name": "GABAPENTIN",
+      "code": "BC22823100",
+      "ingredient": "GABAPENTIN 100 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022823號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022823號",
+          "sha256": "1a413b473ed11f6009a23d32a9b789b9ec4306888ea0c5df7076d23d2ea264ff",
+          "observed": "2026-12-31T15:13:02.675709+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022823%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "cimetidine",
+              "morphine",
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5fe2ee5ce14bd186ea83e082d435402d1644ab16300f0d497273288388c3485b",
+            "3": "8d4389e4089bd488e910545bbd2b08df3f8711af3c7632395a0a0cb24bd6d3e5",
+            "7": "e1fcaf197f05b6be01aa04423344d39d6a47e9d6679d52d839de80125cc630b9",
+            "11": "30b7d741cfa89dd574824cb2b4049498a1c5d9cc42194f01d9c8c995f2e9213c"
+          },
+          "hits": [
+            "cimetidine",
+            "morphine",
+            "probenecid"
+          ]
+        }
+      ]
+    },
+    "N05C-1": {
+      "name": "ZOLPIDEM",
+      "code": "BC215311G0",
+      "ingredient": "ZOLPIDEM TARTRATE 10 MG",
+      "form": "膜衣錠",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "scope": "study_populations_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "preflight_sha256": "410bd24faaa878e9b93cc3023f14f76311e8caada7992c5a05ba04a54c59cff1",
+  "queries": {
+    "gabapentin": {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=trazodone+AND+gabapentin&pageSize=100&countTotal=true",
+      "sha256": "5e060ac197de7618f8596b07e8573dae545eea57e52eff60258c2099e70a41d7",
+      "file": "u16-gabapentin.json",
+      "returned": 6
+    },
+    "clarithromycin": {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=trazodone+AND+clarithromycin&pageSize=100&countTotal=true",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "file": "u16-clarithromycin.json",
+      "returned": 0
+    }
+  },
+  "records": {
+    "32936427": {
+      "nct": "NCT03202979",
+      "trial": {
+        "registered": {
+          "count": 142,
+          "type": "ACTUAL"
+        },
+        "last_update": {
+          "date": "2018-09-28",
+          "type": "ACTUAL"
+        },
+        "references": {
+          "32936427": [
+            "DERIVED"
+          ]
+        },
+        "not_listed": [],
+        "flow": {
+          "state": "no_posted_results"
+        }
+      },
+      "pmc": "PMC7658082",
+      "file": "u17-PMC7658082.xml",
+      "sha256": "0f7f13960584a49f39da34f1e85919b2541e5a52afbacd443c95ffbf9bd94568",
+      "body_paragraph_zero_based": 31,
+      "abstract_sha256": "1085dd6ea15550140672169b20cf4428e8c703ea857c25cb4cfa850bf077c45c",
+      "safety": [
+        43,
+        51,
+        48
+      ],
+      "analysis": [
+        43,
+        50,
+        48
+      ],
+      "abstract_analysis_n": 141,
+      "discrepancy": false,
+      "limits": "30 mg、60 mg、安慰劑。60 mg 組一人缺基線後資料。登錄 6% 鹽酸鹽口服液不外推至複方膠囊。"
+    },
+    "38914876": {
+      "nct": "NCT03749642",
+      "trial": {
+        "registered": {
+          "count": 240,
+          "type": "ACTUAL"
+        },
+        "last_update": {
+          "date": "2021-05-27",
+          "type": "ACTUAL"
+        },
+        "references": {
+          "38914876": [
+            "DERIVED"
+          ]
+        },
+        "not_listed": [],
+        "flow": {
+          "state": "no_posted_results"
+        }
+      },
+      "pmc": "PMC11255147",
+      "file": "u17-PMC11255147.xml",
+      "sha256": "75585b86f9acca5c6e55966482ea3a3dc8f9bdc225c2616ddc872bb077900a4a",
+      "body_paragraph_zero_based": 33,
+      "abstract_sha256": "6f51c74a830b81008fa83ceb752f2159925015690c7a1dfa593e47526f4013aa",
+      "safety": [
+        39,
+        38,
+        37,
+        83,
+        43
+      ],
+      "analysis": [
+        39,
+        38,
+        37,
+        80,
+        42
+      ],
+      "abstract_analysis_n": 240,
+      "discrepancy": true,
+      "limits": "低、中、高、安慰劑、gabapentin。正文排除安慰劑三人、單方一人。摘要 m-ITT 標記待勘誤或分析計畫核對。六週訊號不能覆蓋八週結果。"
+    }
+  },
+  "linked": {
+    "30245118": {
+      "file": "u17-PMC7024985.xml",
+      "sha256": "b6e285eebeff1eb4ecee7f6264632d6532beb3eead00293b41e91433d25b5e02",
+      "body": true,
+      "limits": "原文更正試驗編號為 ACTRN12615001199505。不能據此確認 permethrin 的獨立作用。"
+    },
+    "31806934": {
+      "file": "u17-PMC6849329.xml",
+      "sha256": "1000f4e11908c4fdc2d1f7f77188d5489e3afb9499e5b900f956988aca577151",
+      "body": true,
+      "limits": "XML 無正文。原文與勘誤未核完，保留隔離。"
+    }
+  }
+}

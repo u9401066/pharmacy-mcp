@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u15b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270102-u17b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1441 and result["counts"] == {"endpoint": 9, "signal": 89}
+    assert result["pairs"] == 1445 and result["counts"] == {"endpoint": 9, "signal": 90}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 89,
+        "search_history": 90,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -6967,3 +6967,89 @@ async def test_indirect_pk_keeps_comparator_limits_and_never_adds_a_partner(
             finding.pop("comparison_basis")
         with pytest.raises(ValueError):
             EvidenceBatch.model_validate(packet)
+
+
+@pytest.mark.asyncio
+async def test_u17_trazodone_pk_salt_and_study_denominators_are_not_interchangeable():
+    harness = PharmacyHarness()
+    for q, p in (("trazodone", "gabapentin"), ("gabapentin", "trazodone")):
+        answer = await harness.query(q, intent="interaction", context={"partner": p})
+        page = answer.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["signals"] and any(
+            "236" in w and "240" in w for w in answer.warnings
+        )
+        papers = {s["pmid"]: s for s in claim["studies"]}
+        assert papers["33040841"]["measurements"]["completed_n"] == 29
+        assert papers["38914876"]["measurements"]["week8_low_p"] == 0.1539
+        a, b = (q, p) if q == "trazodone" else (p, q)
+        salt = a + " hydrochloride"
+        left, right = (salt, b) if a == q else (b, salt)
+        addon = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        result = addon.data["provider_results"]["ddi-evidence"]
+        assert result["resolution"] == "add_on_only"
+        assert set(result["research"]) == {"32936427"}
+        assert any("141" in w and "142" in w for w in addon.warnings)
+    for drug, direction in (
+        ("trazodone", "increased"),
+        ("zolpidem", "no_significant_change"),
+    ):
+        for q, p in ((drug, "clarithromycin"), ("clarithromycin", drug)):
+            (claim,) = lookup(q, partner=p)["claims"]
+            (study,) = claim["studies"]
+            assert study["pmid"] == "19242403" and study["direction"] == direction
+            assert study["measurements"]["n"] == 10
+    lead = lookup("trazodone hydrochloride", partner="clarithromycin")
+    assert not lead["claims"] and lead["formulation_lead"]["pmid"] == "19242403"
+
+
+def test_u17_registry_reports_retain_actual_enrolment_and_article_analysis_sets():
+    from xml.etree import ElementTree
+
+    data = SCRIPT.parents[1] / "docs/architecture/atc3"
+    notes = json.loads((data / "u17-sources.json").read_bytes())
+    gate = data / "u17-preflight.json"
+    assert notes["preflight_sha256"] == hashlib.sha256(gate.read_bytes()).hexdigest()
+    records = json.loads(gate.read_bytes())["records"]
+    assert not notes["credit"] and not notes["clinical_transfer"]
+    for pid, info in notes["records"].items():
+        assert info["abstract_sha256"] == records[pid]["abstract_sha256"]
+        assert info["trial"]["registered"]["count"] == sum(info["safety"])
+        assert info["trial"]["references"][pid] == ["DERIVED"]
+        assert (
+            info["discrepancy"]
+            == (pid == "38914876")
+            == (info["abstract_analysis_n"] != sum(info["analysis"]))
+        )
+    assert all(records[pid]["action"] == "quarantine" for pid in notes["linked"])
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        review = Path(folder) / "review"
+        module = runpy.run_path(str(SCRIPT.with_name("atc3_registry_reports.py")))
+        for f in [
+            *notes["queries"].values(),
+            *notes["records"].values(),
+            *notes["linked"].values(),
+        ]:
+            assert module["sha"](review / f["file"]) == f["sha256"]
+        trials = json.loads(
+            (review / notes["queries"]["gabapentin"]["file"]).read_bytes()
+        )
+        for pid, info in notes["records"].items():
+            (trial,) = [
+                s
+                for s in trials["studies"]
+                if s["protocolSection"]["identificationModule"]["nctId"] == info["nct"]
+            ]
+            assert module["inspect_trial"](trial, info["nct"], [pid]) == info["trial"]
+            if pid == "32936427":
+                active = trial["protocolSection"]["armsInterventionsModule"][
+                    "interventions"
+                ][:2]
+                assert all(
+                    "trazodone hydrochloride 6%" in a["description"] for a in active
+                )
+            xml = ElementTree.parse(review / info["file"])
+            para = xml.findall(".//body//p")[info["body_paragraph_zero_based"]]
+            assert str(sum(info["analysis"])) in "".join(para.itertext())

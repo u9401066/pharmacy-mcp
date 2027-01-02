@@ -1,0 +1,123 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270102-u17b",
+  "observed": "2027-01-02",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "u17-ct": {
+      "query": "32936427[pmid] OR 38914876[pmid]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "32936427",
+        "38914876"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "u17-tg": {
+      "query": "(trazodone[tiab] OR trittico[tiab]) AND (gabapentin[tiab] OR clarithromycin[tiab] OR gabapentin[nm] OR clarithromycin[nm]) AND (pharmacokinetic*[tiab] OR randomized[tiab] OR interaction*[tiab] OR combination[tiab] OR absorption[tiab]) NOT review[pt]",
+      "observed": "2027-01-02",
+      "limit": 100,
+      "pmids": [
+        "35184627",
+        "34664726",
+        "33395416",
+        "35895792",
+        "32936427",
+        "37098097",
+        "34416369",
+        "40729153",
+        "27057415",
+        "39475768",
+        "39701182",
+        "19242403",
+        "36785922",
+        "38914876",
+        "33040841",
+        "39778341",
+        "42755814",
+        "42909039",
+        "42854722"
+      ],
+      "total": 19,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38914876": {
+      "pmid": "38914876",
+      "title": "Efficacy and Safety of Trazodone and Gabapentin Fixed-Dose Combination in Patients Affected by Painful Diabetic Neuropathy: Randomized, Controlled, Dose-Finding Study.",
+      "year": "2024",
+      "doi": "10.1007/s40122-024-00624-3",
+      "abstract_sha256": "6f51c74a830b81008fa83ceb752f2159925015690c7a1dfa593e47526f4013aa",
+      "pmcid": "PMC11255147"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "摘要和正文 m-ITT 分母不同。",
+        "next_step": "查統計分析計畫及勘誤，核對缺失值處理和每次訪視分母，保留六週與八週之別。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "38914876": "摘要稱 m-ITT 240 人。正文列安全性 240、m-ITT 236 人。"
+        },
+        "variables": [
+          "分析族群",
+          "基線後缺值",
+          "訪視週數"
+        ],
+        "uncertainty": "m-ITT 的人數標記在摘要與正文不一致，不推論原因。"
+      },
+      "pair": [
+        "gabapentin",
+        "trazodone"
+      ],
+      "searches": [
+        "u17-ct",
+        "u17-tg"
+      ],
+      "findings": [
+        {
+          "pmid": "38914876",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "week eight NRS with three fixed-dose combinations vs placebo in painful diabetic neuropathy",
+          "direction": "reported",
+          "observation": "每日三次 trazodone/gabapentin 2.5/25、5/50、10/100 mg，八週疼痛 NRS 變化 −2.52、−2.24、−2.46，gabapentin −1.92，安慰劑 −2.02。相對安慰劑均未達顯著。最低劑量第六週 P=0.0116。",
+          "pathways": [],
+          "measurements": {
+            "low_change": -2.52,
+            "mid_change": -2.24,
+            "high_change": -2.46,
+            "gabapentin_change": -1.92,
+            "placebo_change": -2.02,
+            "week6_low_p": 0.0116,
+            "week8_low_p": 0.1539,
+            "abstract_mitt_n": 240.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "gabapentin",
+        "trazodone"
+      ],
+      "pmid": "38914876",
+      "endpoint": "week eight NRS with three fixed-dose combinations vs placebo in painful diabetic neuropathy",
+      "locator": "abstract",
+      "source_sha256": "6f51c74a830b81008fa83ceb752f2159925015690c7a1dfa593e47526f4013aa",
+      "index_drug": "trazodone",
+      "measured_entity": "physiologic_response",
+      "population": "糖尿病神經痛第二期 NCT03749642。三組固定複方、gabapentin 或安慰劑八週。摘要稱 m-ITT 240 人，正文列安全性 240 人，安慰劑排除三人、gabapentin 排除一人後 m-ITT 236 人。",
+      "limits": "第六週訊號不能取代第八週主要終點。無 trazodone 單方。未確認鹽型、分析集標記或人體協同，不能以疼痛結果取代健康人藥動比較。"
+    }
+  ]
+}
