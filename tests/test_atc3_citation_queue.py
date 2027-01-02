@@ -1,5 +1,6 @@
 """Never transfer findings to an article merely because it was cited."""
 
+import json
 import os
 import runpy
 from pathlib import Path
@@ -157,3 +158,90 @@ def test_t47_citation_review_binds_both_generations_and_preserves_disagreement()
         notes["27710241"]["failure_sha256"] = "0" * 64
         with pytest.raises(ValueError, match="retrieval record"):
             M["screen"](cache, report, checked, gate, archive, notes)
+
+
+def test_t94_reuse_two_pages_and_keep_unverified_references_out():
+    report = read(D / "t94-citations.json")
+    review = read(D / "t94-review.json")
+    gate = read(D / "t94-preflight.json")
+    source = read(D / "t94-sources.json")
+    assert M["sha"](D / "t93-preflight.json") == source["preflight_sha256"]
+    for pid, r in source["records"].items():
+        assert (
+            read(D / "t93-preflight.json")["records"][pid]["abstract_sha256"]
+            == r["abstract_sha256"]
+        )
+    for data in (report, review):
+        assert not data["credit"] and not data["clinical_transfer"]
+        for name, expected in data["inputs"].items():
+            assert M["sha"](D / name) == expected
+    assert (
+        M["archive_pages"](report)
+        == read(D / "t94-archive.json")
+        == {"reuse_searches": ["t13-carb", "t15-lep2"]}
+    )
+    assert len(report["references"]) == 17 and len(review["no_pmid"]) == 6
+    assert all(report["references"][k]["state"] == "no_pmid" for k in review["no_pmid"])
+    assert (
+        set(review["records"]) == set(report["records"]) and len(review["records"]) == 7
+    )
+    for pid, v in review["records"].items():
+        row = gate["records"][pid]
+        assert not row["holds"] and not v["credit"]
+        assert (
+            v["receipt"] in row["current"]
+            and v["abstract_sha256"] == row["abstract_sha256"]
+        )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["queue"](
+                cache,
+                D / "sweep-114-t91b.json",
+                D / "t94-sources.json",
+                D / "t94-selection.json",
+                [D / "t93-receipts.json"],
+            )
+            == report
+        )
+        pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+        assert pre["replay"](cache, D / "t94-preflight.json") == gate
+        replay = runpy.run_path(str(ROOT / "scripts/atc3_protocol_replay.py"))
+        r = review["records"]["39622689"]
+        ps = replay["body"](cache, "39622689", r, r["xml_sha256"], {})
+        for i, terms in {
+            "7": ["Montezal", "Monterizine"],
+            "28": ["6 to 14"],
+            "29": ["0.0905", "0.1113", "147", "117"],
+            "30": ["0.0341", "0.0882"],
+        }.items():
+            replay["locate"](ps[i], terms)
+        a = review["records"]["29945738"]
+        raw = replay["capture"](
+            cache,
+            "t91-mon",
+            a["registry"],
+            "application/json",
+            "https://clinicaltrials.gov/api/v2/studies/",
+        )
+        p = json.loads(raw)["protocolSection"]
+        assert p["identificationModule"]["nctId"] == a["nct"]
+        assert (
+            p["designModule"]["enrollmentInfo"]["count"]
+            == a["randomized"]
+            == sum(a["arms"])
+        )
+
+
+def test_t94_archive_ignores_held_and_rejects_multiple_articles(tmp_path):
+    report = read(D / "t94-citations.json")
+    report["records"]["39622689"]["action"] = "hold_identity"
+    assert M["archive_pages"](report) == {"reuse_searches": ["t13-carb"]}
+    source = read(D / "t94-sources.json")
+    r = source["records"]["40961985"]
+    f = tmp_path / "review" / (r["pmc"] + ".xml")
+    f.parent.mkdir()
+    f.write_text("<pmc-articleset><article/><article/></pmc-articleset>")
+    r["xml_sha256"] = M["sha"](f)
+    with pytest.raises(ValueError, match="one cited article"):
+        M["cited"](tmp_path, source, {"40961985": [13]})

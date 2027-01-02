@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Trace two reviews to seven source papers](docs/atc3.md#t94) with two archived search pages. Compare the nasal symptom score across populations and study arms before interpreting individual symptoms.
+
 [See why two ingredients still need a third partner](docs/atc3.md#t93). The latest 66-paper screen separates a nasal challenge from treatment combinations and keeps case reports separate from controlled evidence.
 
 [Replay six evidence checks](docs/atc3.md#t92) against registry records, regulatory documents and trial reports. Two scans require visual review. The German ivabradine and hydroxychloroquine studies still have unresolved protocol differences.

@@ -1,0 +1,131 @@
+{
+  "scope": "citation_reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t94-preflight.json": "ece26c281a92714bd56e39565313fa3fbb8bb8e93d4b1b20a99ac4ad5a1b09b2",
+    "t94-citations.json": "8c33ac263c9d5e88ee1616c049dba635a7704017102be4b96efc2395e1145883"
+  },
+  "no_pmid": [
+    "40961985/24",
+    "40961985/29",
+    "41330702/21",
+    "41330702/23",
+    "41330702/33",
+    "41330702/35"
+  ],
+  "year_difference": {
+    "references": {
+      "40961985/29": 2020,
+      "41330702/35": 2021
+    },
+    "next_step": "核對刊期、線上出版、卷頁與原始試驗號。暫不合併。"
+  },
+  "records": {
+    "17165277": {
+      "abstract_sha256": "8f8527630af41a2b386ef5ade8d2fa38c237a5c50324cbc507cbea754da3bb89",
+      "receipt": "t13-carb",
+      "basis": "六週交叉。levocetirizine 組、montelukast 組、合用組鼻症狀分數分別為 3.02、3.44、2.14。",
+      "next_step": "核鹽型、分臂劑量、與後續生活品質研究是否同一人群。",
+      "credit": false
+    },
+    "18973097": {
+      "abstract_sha256": "0b00fac24acf10936ba9123cc8e4a629d8ace7cf04889f4dfa1c6d7b7309d566",
+      "receipt": "t13-carb",
+      "basis": "生活品質分數，兩單方 1.38、1.36，合用 1.26。",
+      "next_step": "DOI 未核，查原刊、試驗編號及鹽型。勿合併不同量表。",
+      "credit": false
+    },
+    "21711959": {
+      "abstract_sha256": "45747a60fed398eab133e9be1281edc6420abf26eb9462615b393a432c5b1803",
+      "receipt": "t13-carb",
+      "basis": "六週期末對第一日的改善不能當成與單方組間差。",
+      "next_step": "查逐期交叉差值、鹽型及與兩篇早期研究的重疊。",
+      "credit": false
+    },
+    "30182671": {
+      "abstract_sha256": "367a4dbe5d8478f6854d29aadb6c35c70f67e531bb57ca24cff1b1ac987cbdd8",
+      "receipt": "t13-carb",
+      "basis": "75 人、兩週、三組。摘要未見日夜及眼症狀的組間差異。",
+      "next_step": "DOI 未核，回查日夜評分、鹽型與逐臂人數。不得推定等效。",
+      "credit": false
+    },
+    "28066101": {
+      "abstract_sha256": "26a6df14f8bd8a41daf76f4b73bbcc1c7a1672b24e772b11d6bc12cd5d28f312",
+      "receipt": "t13-carb",
+      "basis": "montelukast 背景下比較兩種抗組織胺合用方案。",
+      "next_step": "缺獨立單方對照。",
+      "credit": false
+    },
+    "29945738": {
+      "abstract_sha256": "34674752c300efbee076b8869b516fd00c628c0200407d6e501f86509937b5d2",
+      "receipt": "t13-carb",
+      "basis": "NCT02552667。成人為主。montelukast 與合用，未列獨立 levocetirizine 組。",
+      "next_step": "核 HCP1102 研究膠囊鹽型，勿移用兒童咀嚼錠資料。",
+      "credit": false,
+      "registry": {
+        "observed": "2027-01-02T00:19:30.946929+00:00",
+        "request": "https://clinicaltrials.gov/api/v2/studies/NCT02552667",
+        "response": "200 https://clinicaltrials.gov/api/v2/studies/NCT02552667 application/json",
+        "size": 6439,
+        "sha256": "f5b567ddfb1e1500002c46d1449188fc9400c0fc94fb0ac7792ed8495ce3a7f1"
+      },
+      "study": "HM-MOLZ-302",
+      "nct": "NCT02552667",
+      "randomized": 228,
+      "arms": [
+        112,
+        116
+      ],
+      "weeks": 4,
+      "daytime_nasal_score_lsmean": {
+        "single": -0.81,
+        "combined": -0.98,
+        "p": 0.045
+      }
+    },
+    "39622689": {
+      "abstract_sha256": "93c4fc2012c69331d16eb5fcf0352c8949e68ce304d355260e3923e674149cc6",
+      "receipt": "t15-lep2",
+      "basis": "兒童咀嚼錠。缺獨立 levocetirizine 組，鼻阻塞次項結果依分析集不同。",
+      "next_step": "查品牌當期製劑、分析集與多重比較。",
+      "credit": false,
+      "pmcid": "PMC11621474",
+      "xml_sha256": "b75302bc94d89f16b1f43a6e1fb3fbdf4d5309aad1aee6c3fbc461974c330d21",
+      "observed": "2027-01-02",
+      "paragraphs": [
+        7,
+        28,
+        29,
+        30
+      ],
+      "age_years": [
+        6,
+        14
+      ],
+      "weeks": 4,
+      "arms": [
+        "Montezal 5 mg",
+        "Monterizine 5 mg + 5 mg"
+      ],
+      "fas": {
+        "n": 147,
+        "daytime_nasal_score_change": {
+          "single": -1.13,
+          "combined": -1.27,
+          "p": 0.0905
+        },
+        "congestion_p": 0.0341
+      },
+      "pps": {
+        "n": 117,
+        "daytime_nasal_score_change": {
+          "single": -1.18,
+          "combined": -1.34,
+          "p": 0.1113
+        },
+        "congestion_p": 0.0882
+      }
+    }
+  }
+}

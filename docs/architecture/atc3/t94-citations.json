@@ -1,0 +1,234 @@
+{
+  "scope": "citation_leads_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "sweep-114-t91b.json": "17d230f05f5f7688388c927912ee61377405bf64e8a9475823a71d9dd0d31c09",
+    "t94-sources.json": "a473c6412f73cca9106698a31ebdff20501cb28b5f54fd1603007c3ec845bb59",
+    "t94-selection.json": "18d469e58ba7dc45cf7c743b9fa51b359537acdde931d1c58722a9901f492052",
+    "t93-receipts.json": "c61f9e5333e385e2f3666b3a4a83c634cf4cb0cd27dccb86c445a38bf079b39c"
+  },
+  "references": {
+    "40961985/13": {
+      "pmids": [
+        "21711959"
+      ],
+      "dois": [
+        "10.2500/ajra.2011.25.3540"
+      ],
+      "state": "check_receipts"
+    },
+    "40961985/21": {
+      "pmids": [
+        "17165277"
+      ],
+      "dois": [
+        "10.1016/s1081-1206(10)61098-8"
+      ],
+      "state": "check_receipts"
+    },
+    "40961985/22": {
+      "pmids": [
+        "18973097"
+      ],
+      "dois": [],
+      "state": "check_receipts"
+    },
+    "40961985/24": {
+      "pmids": [],
+      "dois": [],
+      "state": "no_pmid"
+    },
+    "40961985/27": {
+      "pmids": [
+        "30182671"
+      ],
+      "dois": [],
+      "state": "check_receipts"
+    },
+    "40961985/29": {
+      "pmids": [],
+      "dois": [],
+      "state": "no_pmid"
+    },
+    "41330702/17": {
+      "pmids": [
+        "17165277"
+      ],
+      "dois": [
+        "10.1016/s1081-1206(10)61098-8"
+      ],
+      "state": "check_receipts"
+    },
+    "41330702/18": {
+      "pmids": [
+        "18973097"
+      ],
+      "dois": [],
+      "state": "check_receipts"
+    },
+    "41330702/21": {
+      "pmids": [],
+      "dois": [],
+      "state": "no_pmid"
+    },
+    "41330702/22": {
+      "pmids": [
+        "21711959"
+      ],
+      "dois": [
+        "10.2500/ajra.2011.25.3540"
+      ],
+      "state": "check_receipts"
+    },
+    "41330702/23": {
+      "pmids": [],
+      "dois": [],
+      "state": "no_pmid"
+    },
+    "41330702/28": {
+      "pmids": [
+        "28066101"
+      ],
+      "dois": [
+        "10.4103/0253-7613.194854"
+      ],
+      "state": "check_receipts"
+    },
+    "41330702/29": {
+      "pmids": [
+        "30182671"
+      ],
+      "dois": [],
+      "state": "check_receipts"
+    },
+    "41330702/32": {
+      "pmids": [
+        "29945738"
+      ],
+      "dois": [
+        "10.1016/j.clinthera.2018.04.021"
+      ],
+      "state": "check_receipts"
+    },
+    "41330702/33": {
+      "pmids": [],
+      "dois": [],
+      "state": "no_pmid"
+    },
+    "41330702/35": {
+      "pmids": [],
+      "dois": [],
+      "state": "no_pmid"
+    },
+    "41330702/41": {
+      "pmids": [
+        "39622689"
+      ],
+      "dois": [
+        "10.4168/aair.2024.16.6.652"
+      ],
+      "state": "check_receipts"
+    }
+  },
+  "records": {
+    "17165277": {
+      "references": [
+        "40961985/21",
+        "41330702/17"
+      ],
+      "dois": [
+        "10.1016/s1081-1206(10)61098-8"
+      ],
+      "receipts": {
+        "s19-levocetirizine-arm": "10.1016/S1081-1206(10)61098-8",
+        "s58-levo-ltra": "10.1016/S1081-1206(10)61098-8",
+        "s60-lev-isomer": "10.1016/S1081-1206(10)61098-8",
+        "t13-carb": "10.1016/S1081-1206(10)61098-8"
+      },
+      "action": "run_preflight"
+    },
+    "18973097": {
+      "references": [
+        "40961985/22",
+        "41330702/18"
+      ],
+      "dois": [],
+      "receipts": {
+        "s58-levo-ltra": "",
+        "s60-lev-isomer": "",
+        "t13-carb": "",
+        "t15-lep2": "",
+        "t53-human-25": ""
+      },
+      "action": "run_preflight"
+    },
+    "21711959": {
+      "references": [
+        "40961985/13",
+        "41330702/22"
+      ],
+      "dois": [
+        "10.2500/ajra.2011.25.3540"
+      ],
+      "receipts": {
+        "s19-levocetirizine-arm": "10.2500/ajra.2011.25.3540",
+        "s58-levo-ltra": "10.2500/ajra.2011.25.3540",
+        "s60-lev-isomer": "10.2500/ajra.2011.25.3540",
+        "t13-carb": "10.2500/ajra.2011.25.3540"
+      },
+      "action": "run_preflight"
+    },
+    "28066101": {
+      "references": [
+        "41330702/28"
+      ],
+      "dois": [
+        "10.4103/0253-7613.194854"
+      ],
+      "receipts": {
+        "s58-levo-anti": "10.4103/0253-7613.194854",
+        "t13-carb": "10.4103/0253-7613.194854",
+        "t15-lep2": "10.4103/0253-7613.194854",
+        "t93-lepk": "10.4103/0253-7613.194854"
+      },
+      "action": "run_preflight"
+    },
+    "29945738": {
+      "references": [
+        "41330702/32"
+      ],
+      "dois": [
+        "10.1016/j.clinthera.2018.04.021"
+      ],
+      "receipts": {
+        "t13-carb": "10.1016/j.clinthera.2018.04.021",
+        "t15-lep2": "10.1016/j.clinthera.2018.04.021"
+      },
+      "action": "run_preflight"
+    },
+    "30182671": {
+      "references": [
+        "40961985/27",
+        "41330702/29"
+      ],
+      "dois": [],
+      "receipts": {
+        "t13-carb": ""
+      },
+      "action": "run_preflight"
+    },
+    "39622689": {
+      "references": [
+        "41330702/41"
+      ],
+      "dois": [
+        "10.4168/aair.2024.16.6.652"
+      ],
+      "receipts": {
+        "t15-lep2": "10.4168/aair.2024.16.6.652"
+      },
+      "action": "run_preflight"
+    }
+  }
+}

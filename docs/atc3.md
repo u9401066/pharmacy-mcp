@@ -4779,3 +4779,23 @@ PYTHONPATH=src python scripts/atc3_product_evidence.py lookup BC26097100
 **AC49339321** 仍有兩位夥伴。保留 rifampin、diltiazem 兩組未解結果。[3903779](https://pubmed.ncbi.nlm.nih.gov/3903779/) 比較左右側皮膚的細菌清除，不能用作病人治癒率。[15901972](https://pubmed.ncbi.nlm.nih.gov/15901972/) 有 18 名兒童、31 個療程，復發會換組。[20888103](https://pubmed.ncbi.nlm.nih.gov/20888103/) 的 atorvastatin 併用橫紋肌溶解病例系列有四例、三人死亡。病例系列缺乏暴露分母，不能推算發生率、確認機制或推至外用產品。
 
 重播需保留 `hits/t93-*.json` 與 `review/PMC4029526.xml`。用 `scripts/atc3_preflight.py` 依序帶入本機收件目錄、`sweep-114-t91b.json`、`t91b-status.json`、`t93-receipts.json`。依據 [t93-intake](architecture/atc3/t93-intake.json) 核對搜尋參數與回應雜湊。新研究優先由 [40961985](https://pubmed.ncbi.nlm.nih.gov/40961985/) 及 [41330702](https://pubmed.ncbi.nlm.nih.gov/41330702/) 的引用回查試驗分臂、劑型與製造廠。
+
+## t94
+
+[40961985](https://pubmed.ncbi.nlm.nih.gov/40961985/) 與 [41330702](https://pubmed.ncbi.nlm.nih.gov/41330702/) 的參考文獻中，選取題名同時含 montelukast 及 levocetirizine 的 [17 筆](architecture/atc3/t94-selection.json)。範圍限指定題名，並非收全所有試驗。[引文對照](architecture/atc3/t94-citations.json)中 11 筆對應 7 個 PMID，6 筆無明列 PMID。Panchal 同題引文的年份分別為 2020 與 2021，待核線上發表日與卷期。18973097 及 30182671 無已核實 DOI。不得憑題名合併試驗或把不同報告的患者數相加。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_citation_queue.py .cache/atc3 "$d/sweep-114-t91b.json" "$d/t94-sources.json" "$d/t94-selection.json" "$d/t93-receipts.json" --archive-pages
+PYTHONPATH=src python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t91b.json" "$d/t91b-status.json" "$d/t94-archive.json"
+```
+
+選頁每次取能涵蓋最多剩餘 PMID 的舊收件，同數按代號排序，略過身分衝突及尚未收件的文章。這是減少重讀的啟發式方法，沒有保證全域最少頁數。[本次兩頁](architecture/atc3/t94-archive.json)涵蓋七篇，無須重抓摘要。只接受單篇或只含一篇的 PMC 回應，全文識別碼與雜湊均須相符。
+
+[七篇核對紀錄](architecture/atc3/t94-review.json)保留不同終點與未解變因。
+
+- [17165277](https://pubmed.ncbi.nlm.nih.gov/17165277/) 六週交叉研究鼻症狀分數合用較低。[30182671](https://pubmed.ncbi.nlm.nih.gov/30182671/) 75 人兩週研究未見三組明顯差異。兩者期間與設計不同，缺研究鹽型，不推定等效或矛盾已解。
+- [29945738](https://pubmed.ncbi.nlm.nih.gov/29945738/) 與 [NCT02552667](https://clinicaltrials.gov/study/NCT02552667) 均為 228 人。四週日間鼻症狀總分變化最小平方法平均值，合用 −0.98，montelukast 單用 −0.81，P＝0.045。登錄為膠囊，兩組均無 levocetirizine 獨立單方對照。
+- [39622689](https://pmc.ncbi.nlm.nih.gov/articles/PMC11621474/) 第 7、28–30 段，6 至 14 歲咀嚼錠試驗。四週總分變化，完整分析集 147 人，合用 −1.27，單用 −1.13，P＝0.0905。依計畫分析 117 人，P＝0.1113。鼻塞分項 P 值各為 0.0341、0.0882。不能用分項取代總分，也不能把兒童咀嚼錠製劑套到成人研究。
+
+上述文獻只供補證。BC23792100 仍有兩個直接研究夥伴，固定進度 318/459。

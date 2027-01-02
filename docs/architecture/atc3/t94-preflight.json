@@ -1,0 +1,1130 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270102-t91b",
+  "inputs": {
+    "sweep-114-t91b.json": "17d230f05f5f7688388c927912ee61377405bf64e8a9475823a71d9dd0d31c09",
+    "t91b-status.json": "004fc533e44e0b515353d59c29b1462ef9855a84b118f4759775d12b179c9a94",
+    "t94-archive.json": "b089e3612ac5061140479efaa7b61256a897aa8d475de25b553067a04cd817c5"
+  },
+  "current_sha256": {
+    "t13-carb": "f8b1494da1c95dceb78ed6ce1b29d5d82a8a8b7cec2891d474a4b9e9dbbd0416",
+    "t15-lep2": "f2196667b97b20f489ca2f972f31f046a6ecdc7dd575b4507cd77be205cd5e28"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 2,
+    "historical_searches": 3809,
+    "historical_pages_read": 29,
+    "pmids": 98,
+    "repeated": 98
+  },
+  "actions": {
+    "check_species": 5,
+    "inspect_control_and_endpoint": 17,
+    "quarantine": 1,
+    "read_other": 74,
+    "retrieve_abstract": 1
+  },
+  "records": {
+    "15212608": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "t89-l3",
+        "t89-l4"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5df55a990e41541da2de4ae17921a8ea81ad05264631f5154414015b8b1ad4fc"
+    },
+    "15606437": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0b8340808276909ece0164b4b6b284bef87acbede5af8ca9e2225c499f85f9c2"
+    },
+    "15963090": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s58-levo-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5c2e2e673fba8b256785de6be055d92a82b4fc7c9804b2cb62e76a184101db90"
+    },
+    "16910288": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1c6c40cc97636b8f1c1147d7c653fff55eacd827b670d1dbebb231db43c66d4"
+    },
+    "17165277": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-ltra",
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8f8527630af41a2b386ef5ade8d2fa38c237a5c50324cbc507cbea754da3bb89"
+    },
+    "17365263": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ddab42744891cbd7838dd104b9d9a4a9ec3eb3566aade8c26e2e7226c2dfa619"
+    },
+    "17614812": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d8daf02ef6fe6787b9b89bf43fc2a74bf4ffe2901b955ac6bbea399218faa36"
+    },
+    "18162446": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4eb0fdb8ec10aeaaa8a0d06b4941044c6560d2e008a24c28872a5e5f089834df"
+    },
+    "18360569": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9fa9bc342a5c5a39f12b7008fc8539cc2b0e3065f230a213489c89113afd26bd"
+    },
+    "18973097": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [
+        "s58-levo-ltra",
+        "s60-lev-isomer",
+        "t53-human-25"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0b00fac24acf10936ba9123cc8e4a629d8ace7cf04889f4dfa1c6d7b7309d566"
+    },
+    "19761700": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "511a4e1bb43b779439add47170daba6795d80a5832c7354fba4f165739d50e5c"
+    },
+    "19857990": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "R06A-1",
+        "s12-levocetirizine",
+        "s14-levocetirizine-salt",
+        "t03-levo",
+        "t11-levo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0ed649e1783b48c906901d93b1dabb0c7854a18e6ef94c4c6bfc120506d994d"
+    },
+    "20066054": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff4a08b540acedbe3ceeeb6f6d30a287c4e14f4a7b1a7d22ad061d6e1e157aa8"
+    },
+    "20112841": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s60-lev-isomer",
+        "t03-levo",
+        "t11-levo",
+        "t15-ppf"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a3925d46b82ff75ae9fc9d6e470035b1fe9db35e6e17344bcd8095b815d12ed"
+    },
+    "20606830": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b4f854fbf8bed4b24d30736b80fb9405fa7ea22ffe76cc8b9897d7067d03056b"
+    },
+    "21346367": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "133508b4e5a7340c9a076529243a34053b44fefce7f15ef78ee541cc7ad0da44"
+    },
+    "21711959": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-ltra",
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "45747a60fed398eab133e9be1281edc6420abf26eb9462615b393a432c5b1803"
+    },
+    "23001088": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df8d966feaf7d941385c84ec2d89ce9695150254377552667deafd8240aa6ae1"
+    },
+    "23282332": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s58-levo-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91f1c5c56d2fdc60c94b4c134c2f281b6298dc1791183341c94543c61500b1dc"
+    },
+    "23282334": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4cdd6c1a3ed0b63178fa40990469e1e2b5c1d38887e78109549c9097345839e4"
+    },
+    "23441762": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "80d6ea999d5d42d73b90097e4195331f476ac314e11b55c58e743f8907db4a03"
+    },
+    "23562192": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s58-levo-ltra",
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e0377bd718a69381b5e469b3d29fd1de2ccba5431a49f25ce9ac83292f93ac9"
+    },
+    "23972320": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e0dd2b60b325feba52a417b1aa084d9c9bd14d8844f3b574c530eaecd383c3b"
+    },
+    "24281730": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-ltra",
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fef4eb93b1e619aac095e373dbdc7786da7adb4b654e0cff93b0baae7a315aeb"
+    },
+    "24307924": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "02dad22a307e04d1189a8f3d1ed7929992f6e6fd23af98e26161aeec0dba9b50"
+    },
+    "24427672": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d7aa29d0b5bac77c4ea1ac148f841c7ec0b2c6dcc5e5339cdce9e61568a06ee"
+    },
+    "24472058": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4baf3c3331a92f43395247ae6a1a390932eb2b85a51fc52f9fd3a41c7ad700cf"
+    },
+    "25126304": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c45ffed7599473fc1291000ab3b545650c5f1a0fc94ab2ca6d242eb87104cada"
+    },
+    "25729623": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db9952c538756f1f0957082b5ea42d7461f15947a08d70a7c95228b7cfc14237"
+    },
+    "25785934": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57d73d8b4dcbd4f4b4f63c01bde10b9473c5ae8c31489648790e40cae6b3a102"
+    },
+    "26120307": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "76696710b14aa174e18bddba8a5460b42c922e5f332c7a3641f7135961c1f270"
+    },
+    "26379426": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [
+        "s14-levocetirizine-salt"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "44a7340d4cc38c20148021fbedf4711945a32d397d117d9f399c445ab10165cf"
+    },
+    "27298500": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f445daca1e6f028050a4c84e15b3edacf3f6681d14e1139770c95970c8ac4fa0"
+    },
+    "27536443": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "55039309ce5b6518425cd413419ccbcf869f3c0cc011802daa796354b63c52dd"
+    },
+    "27536452": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d2f6d40a83abbca8d180b2dec75868280ced5251886934c245e837a77d561f2f"
+    },
+    "27779432": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41d6eaa3b5dcd455eb51600838c85596e2c85e829e377bf134765433599e9bef"
+    },
+    "28066101": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [
+        "s58-levo-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26a6df14f8bd8a41daf76f4b73bbcc1c7a1672b24e772b11d6bc12cd5d28f312"
+    },
+    "28511488": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b43f9e7ffd9774899464767a221b8af28b046897a7e0544bfa9392aace575cdd"
+    },
+    "28656910": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a46969e22e3bb99220441d26b6e3dd5804f161fba3fbde4cc788460e55bf6c72"
+    },
+    "28752724": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1e9b8f38ce75dec132e1080b88156d2c7aa94e9383dc65398106150d2a7365b7"
+    },
+    "28979013": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6b9dde92508d6be788555ed1412fbdde186500457e64a0c76455bedb710b97d1"
+    },
+    "29271368": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "29395965": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "34ac8c9d7f3fa3c7b819ffd66b9bd0a0739ae9454183998d2ee14e8dfabe7df7"
+    },
+    "29507561": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a84eb26a20b0770aae4d3d026a735c1228f83a69a9e945120ffec3679c6ec951"
+    },
+    "29532516": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e1511d1f34663167f3f692532c8a751b99cb31dba7431f89babd7e6af7fe28f5"
+    },
+    "29723372": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "t65y-dex"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8c79eb4a4c9f214560047bb99e2b96e3b5d1140060ede99d915a3ce821dd9df3"
+    },
+    "29945738": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "34674752c300efbee076b8869b516fd00c628c0200407d6e501f86509937b5d2"
+    },
+    "30021691": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-ltra",
+        "s60-lev-isomer"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "795b841b377a014d1ce3649769586547589384526100162226713178636745ab"
+    },
+    "30182671": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "367a4dbe5d8478f6854d29aadb6c35c70f67e531bb57ca24cff1b1ac987cbdd8"
+    },
+    "30376706": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fc87b37e7a21ed6fba04343c1c3f415753e7f8869cfe60c602f688ba29e8a0dc"
+    },
+    "30658660": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0b7032b35871c5319f2a317a019a9e09c5ac26e415c931b6879964d2089b04dc"
+    },
+    "30745975": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12557e9a105afea398e14c82cb9703528cdaa9c6dae14d90774092543dd88a6c"
+    },
+    "31183190": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bb7adbb8f1c9813cd1620498f2f9f791c6215d1b717434a933260de5aecbba62"
+    },
+    "31342821": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca053fc3aff26b981f6e32c6d1536a712daaef8497bf88f325871ce3a04933ce"
+    },
+    "31360254": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08da358b2be50dbf38ccfd5baac5dec127ce8966a3f1a39d442820c1dcca468a"
+    },
+    "31439599": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7777283eb03d6f7f69fbb7dc6344d80204e522c6076b05b407d35f3af091ff8d"
+    },
+    "31490841": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "196578a57ea6a9b2bdb890d9fb4613f4c31949b0130d298ef25cf08390920d68"
+    },
+    "31695330": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [
+        "R06A-1",
+        "s14-levocetirizine-salt",
+        "s92-lev",
+        "t03-levoc",
+        "t11-levo",
+        "t53-human-25"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f16ad7e114422a69bd819293a9dd7d23706e48592d677df8a95c47a9cad728c9"
+    },
+    "31763222": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c24b0186d8c538cdb1fd5b56a71240b2383da92c20140ba2eb87cfa5d1a59d51"
+    },
+    "31806934": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s92-lev",
+        "t03-levoc"
+      ],
+      "action": "quarantine",
+      "holds": [
+        "correction",
+        "prior_alert"
+      ],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "31996053": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "t03-levoc",
+        "t11-levo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9674b40008bcaf2205516b0241c90dade0d996516db3eec8fc2f565f2ac24508"
+    },
+    "32196954": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "defa1b51b1beef9eaedac95aa9f90e0bd96a33453e9d4ee1fc911ff3f76dc057"
+    },
+    "32271144": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s19-levocetirizine-arm",
+        "s58-levo-ltra",
+        "s60-lev-isomer"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c0eca23d6c1949c78bd7169c5c2342c804b87b2b94d17325e3190392e006417"
+    },
+    "32419859": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e1e9a205d6456e58278f2eb79d10a10163e28a175b7b6b3af72235473caaa02b"
+    },
+    "32502023": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7f8848f8bd61ba2817235c9e20786a4966630a324c8f09b8434afc019cd64d29"
+    },
+    "33254480": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6115d98c6bb678d2ad49df0d9a1e9c2467ff8d3dbf62fd98f14110ad1b84e3d5"
+    },
+    "34195024": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2da4e7c702631c10287b6f4a5f71070f24603eca25a5d157c39c0f4588a2d205"
+    },
+    "34942461": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f5c24c024ae0272794a5565d9ca22a47d734b6957e50d8668dd791cc7b763fe1"
+    },
+    "35221703": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s58-levo-anti"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7d2dcf410c9e7d78dfc80f8cfc20ac20a0b22c09aa2c930087e1dbfef31077fe"
+    },
+    "35283531": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4080d5a5ee0e680862d8172233cd9749d65338c7f877b53fec80aa0ed99568c6"
+    },
+    "36209731": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f614fa18d8d342dd1a5f712d92370d28c2f2849a0250c7eac2e88a45d9777275"
+    },
+    "36212973": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "480aeec4967b8d5941815a2a4dbfc9b9bca3d775db6fe29f8d4ea7436b570063"
+    },
+    "36452711": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "507976fb67e3f13ad5265bc7d2b7b6dd070b596405a67a13a4b046e3db3ea68d"
+    },
+    "36581104": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s12-levocetirizine",
+        "s49-lev-hist",
+        "s50-lev",
+        "s50-lev-int",
+        "s53-ch-1",
+        "s92-lev",
+        "t03-levoc",
+        "t11-levo",
+        "t65x-prov"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7cf83a34457aef964916c750915f51e84227342ab05663ea13fb15ad1ea6fbdf"
+    },
+    "36943358": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s60-lev-isomer",
+        "t03-levo",
+        "t11-levo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2edfbb700b3b25ea1bfe246e29459acb44920dc39c044852f27d662b8686dc90"
+    },
+    "36947656": {
+      "current": [
+        "t13-carb",
+        "t15-lep2"
+      ],
+      "previous": [
+        "t03-levo",
+        "t89-l3",
+        "t89-l4"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cfdb07e0ddd66c5a794075ebd56260e9c69736b79d9b9a0f69555c4a88abfa81"
+    },
+    "37067147": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70a8b5c8e5313aca89d17a8dd8199af3e7e9be565f87bc108c5d68b9b2a12be9"
+    },
+    "37628300": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5f7a9807f5cc17f4c5da72c3a6afbb6b87a14ad13e62f63ed84216fa1f09d005"
+    },
+    "37928871": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64ced509075a406ada2963df79fd84e5e479e8bd61c2cf0b55fd445609292495"
+    },
+    "37942368": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e73e6625ce88841c7c40e7fe60bf296c3f984071620f34cc6b16ac282d562507"
+    },
+    "38276516": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "707ba1c019b4eb70a945cb98925df0b18a19018e8329ade104b295854dac120d"
+    },
+    "38482455": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ba02492281acae2e77091adb638361d724b76d95e5a9ac9837b27d66c74f633"
+    },
+    "38572197": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f60c6d907d00af7aec6b2d5a4d2bc712f4cf1aaf9406ec0af02f4599ef008b9"
+    },
+    "39119328": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "68a1f006d40b77e4c308e7777c8ea0e8388e10b819013c97b326079fc3db18cb"
+    },
+    "39569670": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b03d3815c5f7797bd05db21c5ed3cbc96190795f19789c06206f655e91d5ab2b"
+    },
+    "39622689": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "93c4fc2012c69331d16eb5fcf0352c8949e68ce304d355260e3923e674149cc6"
+    },
+    "40154822": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [
+        "s12-levocetirizine",
+        "s12-montelukast",
+        "s26-montelukast-sodium",
+        "s34-levocetirizine-arms",
+        "s42-levoabs",
+        "s60-lev-isomer",
+        "s92-lev",
+        "t03-levo",
+        "t03-levoc",
+        "t11-levo"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "816f079864f0d450c1f4fc7cd70b6ad4a84b244833b5ae3a8f283d98b0d640c8"
+    },
+    "40486632": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fdeb9999dbb3f02e9f39c2156802934b48a2e0174c56069af8c693e38d22fb55"
+    },
+    "40601920": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s92-cic",
+        "t09-urea"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4479d47d076e6137636fcd7b0146826d991538266cf6323d81cbda7ead3fd1e5"
+    },
+    "40961985": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df4bd59f27fbcc3776cd0b9c8bdf205abb2481f03202b67c1b9b6b05aa585172"
+    },
+    "41209771": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c78cb7710a56d9a35f3ddc7059afa8cfd49c56bd5516660091719b0659330ffe"
+    },
+    "41502226": {
+      "current": [
+        "t13-carb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "412ecf45723f3b5f3a4fb248fd677483b7aa3fd0455bb5aeba403f47ac741dc5"
+    },
+    "41724883": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ab9901d19c0bb82a981716d65ac5492f68afc55c238fdf07b9bb1d56fa3a57d1"
+    },
+    "41909360": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5d6c452f422145b7137d61cb3beec6167c6e14d84f8fc785581eae535a45626"
+    },
+    "42182608": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "54f26a96ddf90bf37a1dbb426ae6c8790f54d5da51d4e470e39d4b7bec0ef7f2"
+    },
+    "42436900": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d1a438940475633f2ce01b717e4d90de29a26e7fd67e157e06418725d262f24c"
+    },
+    "42457545": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91904d20c6619f85d8fccca3e25478f7d7f99d8310e01218966ada7b3006cf1e"
+    },
+    "42495190": {
+      "current": [
+        "t15-lep2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ccd24ff72d80f30be51a52f815d69b8c1ce048e9682305c2ba6fa6d88f5992f5"
+    }
+  }
+}

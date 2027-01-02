@@ -59,6 +59,14 @@ def cited(cache, review, selection):
         if hashlib.sha256(raw).hexdigest() != source["xml_sha256"]:
             raise ValueError("Changed article")
         root = ElementTree.fromstring(raw)
+        # EFetch may return a one-article set. Never select the first
+        # bibliography from a response containing multiple articles.
+        if root.tag == "pmc-articleset":
+            if len(root) != 1 or root[0].tag != "article":
+                raise ValueError("Expected one cited article")
+            root = root[0]
+        if root.tag != "article":
+            raise ValueError("Wrong publication")
         for kind, expected in (("pmid", pid), ("pmcid", pmc)):
             ids = root.findall(
                 f"./front/article-meta/article-id[@pub-id-type='{kind}']"
@@ -139,6 +147,34 @@ def queue(cache, sweep, review, selection, additional):
         "references": refs,
         "records": merge(refs, archive),
     }
+
+
+def archive_pages(report):
+    """Select existing pages greedily for preflight. No clinical decisions."""
+    if (
+        report["scope"] != "citation_leads_only"
+        or report["credit"]
+        or report["clinical_transfer"]
+    ):
+        raise ValueError("Unsafe citation inputs")
+    targets = set()
+    coverage = defaultdict(set)
+    for pid, row in report["records"].items():
+        if row["action"] != "run_preflight":
+            continue
+        if not row["receipts"]:
+            raise ValueError("Missing archived search")
+        targets.add(pid)
+        for page in row["receipts"]:
+            coverage[page].add(pid)
+    if not targets:
+        raise ValueError("No archived citations")
+    chosen = []
+    while targets:
+        page = min(coverage, key=lambda k: (-len(targets & coverage[k]), k))
+        chosen.append(page)
+        targets -= coverage.pop(page)
+    return {"reuse_searches": chosen}
 
 
 def compare_doi(expected, received):
@@ -303,6 +339,7 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("additional", nargs="*", type=Path)
     parser.add_argument("--prefix")
+    parser.add_argument("--archive-pages", action="store_true")
     parser.add_argument("--pages", type=Path)
     parser.add_argument("--receipts", type=Path)
     parser.add_argument("--preflight", type=Path)
@@ -318,7 +355,11 @@ if __name__ == "__main__":
     ):
         parser.error("Citation review requires both preflights and reconciled pages")
     result = queue(args.cache, args.sweep, args.review, args.selection, args.additional)
-    if args.prefix:
+    if args.archive_pages:
+        if args.prefix or args.pages or args.receipts or args.preflight:
+            parser.error("Archive selection cannot reconcile new searches")
+        result = archive_pages(result)
+    elif args.prefix:
         if args.pages or args.receipts or args.preflight:
             parser.error("Choose page selection or reconciliation")
         result = M["novel_pages"](result, args.prefix)
