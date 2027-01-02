@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[從 COMPEL 摘要追到原文分組](docs/atc3.md#u82)。18 人開始用 topiramate，研究按基線有無口服預防治療比較效果，無法推論這 18 人的藥對效果。
+
 [核對登錄與論文的試驗編號](docs/atc3.md#u81)。191 篇中有 17 篇只部分重合。即使編號一致，仍要查原始分組是否實際合用。
 
 查 `erlotinib` 與 `fusidic acid` 可看[試驗各組結果](docs/atc3.md#u80)。此例為外用製劑，各組 P 值只檢定固定門檻，兩藥交互作用仍未解。

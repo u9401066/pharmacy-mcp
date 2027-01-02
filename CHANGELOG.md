@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Pin seven full texts to their original paragraphs](docs/atc3.md#u82). Resolve ORIGIN study arms and preserve a poster access gap without assigning a second drug.
+
 - [Reconcile 191 citations against registry trial IDs](docs/atc3.md#u81). Check only relevant capture pages, retain version conflicts and queue changed records separately.
 
 - [Expose three unresolved arm-level reports](docs/atc3.md#u80) in both query directions with source hashes and stopping conditions. Evidence 2027.1.2.33 keeps all three outside pair counts.

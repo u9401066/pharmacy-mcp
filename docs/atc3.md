@@ -6341,3 +6341,14 @@ uv run python scripts/atc3_posted_results.py .cache/atc3 | diff - src/pharmacy_m
 d=docs/architecture/atc3
 uv run python scripts/atc3_registry_links.py "$d/u79-scan.json" "$d/sweep-114-u75b.json" .cache/atc3 "$d"/u79-{queue,receipts,preflight}.json "$d/u75b-status.json" | diff - "$d/u81-links.json"
 ```
+
+## u82
+
+[七份全文及一筆海報的核對紀錄](architecture/atc3/u82-review.json)沿用 u81 文獻版本。保留全文、正文段落與來源雜湊。未新增可計分夥伴。
+
+- [COMPEL](https://pmc.ncbi.nlm.nih.gov/articles/PMC5799088/) 第 10、33、48、57、64 段。716 人中基線口服預防用藥 348 人。第 24 週後可新增，正文對 44 人分別用開始及新增或修改描述。18 人開始 topiramate。第 108 週 HIT-6 變化 −8.0 對 −6.1（P<0.001）依基線無、有口服預防治療區分，不能轉給個別藥物。
+- [ORIGIN](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420789/) 第 2、3 段補上 PMID 28140392 的缺摘要線索。450 人隨機接受 lenalidomide 或 chlorambucil。兩組有死亡不平衡，無合用組。
+- [PMID 33955921](https://doi.org/10.1097/SPV.0000000000000936) 出版頁 HTTP 402。[NCT03052764](https://clinicaltrials.gov/study/NCT03052764) 列 DERIVED 並註明無摘要。Crossref 頁碼 S89–S189，尚缺個別海報編號，不能引用整份合刊作為藥對證據。
+- [Obinutuzumab 模型](https://pmc.ncbi.nlm.nih.gov/articles/PMC6710522/) 第 22 段的 20.4 天屬於時間相依清除率衰減，疾病與療程同時變動，不能解讀為 chlorambucil 對消除半衰期的獨立效果。
+
+設定 `PHARMACY_ATC3_CAPTURE_DIR` 指向保留快取，暫存選測會重讀 PMC XML 的 PMID、PMCID、全文與逐段雜湊，以及三份海報相關來源。

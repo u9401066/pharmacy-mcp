@@ -81,3 +81,65 @@ def test_u81_all_exposure_cues_have_version_bound_reading_notes():
     for pid, note in notes["records"].items():
         assert rows[pid]["versions"].keys() == {note["version"]}
         assert note["stop"] and note["next_step"] and note["locator"] == "abstract"
+
+
+def test_u82_trace_abstract_gaps_and_separate_oral_prevention_from_an_individual_drug():
+    import hashlib
+
+    report = read(D / "u82-review.json")
+    assert report["links_sha256"] == M["sha"](D / "u81-links.json")
+    assert not report["credit"] and not report["clinical_transfer"]
+    rows = read(D / "u81-links.json")["records"]
+    poster = report["poster"]
+    assert {pid for pid, row in rows.items() if row["check"] == "need_abstract"} == {
+        "28140392",
+        poster["pmid"],
+    }
+    assert rows[poster["pmid"]]["references"][poster["nct"]] == {
+        "botulinum toxin type a": ["DERIVED"]
+    }
+    assert {poster["version"]} == rows[poster["pmid"]]["versions"].keys()
+    assert poster["sources"]["poster"]["http"] == 402
+    assert len(report["reviews"]) == 7
+    detail = report["reviews"]["29404713"]["measurements"]
+    assert detail["started_topiramate"] == 18 < detail["started_or_changed"] == 44
+    assert detail["hit6_change_by_baseline_group"]["week108"] == {
+        "with_oral": -6.1,
+        "without_oral": -8,
+        "p": "<0.001",
+    }
+    assert report["reviews"]["28140392"]["measurements"] == {"randomized": 450}
+    base = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
+    for pid, note in report["reviews"].items():
+        assert note["stop"] and note["next_step"] and note["body_paragraphs"]
+        assert rows[pid]["versions"].keys() == {note["version"]}
+        if base:
+            path = Path(base) / "review" / (note["pmc"] + ".xml")
+            assert M["sha"](path) == note["source_sha256"]
+            article = runpy.run_path(str(ROOT / "scripts/atc3_method_leads.py"))[
+                "_article"
+            ]
+            ps = article(path.read_bytes(), pid, note["pmc"]).findall("./body//p")
+            for index, digest in note["body_paragraphs"].items():
+                text = " ".join(" ".join(ps[int(index) - 1].itertext()).split())
+                assert hashlib.sha256(text.encode()).hexdigest() == digest
+    if base:
+        for key, meta in poster["sources"].items():
+            path = Path(base) / f"u82-{key}.raw"
+            assert (
+                path.stat().st_size == meta["bytes"]
+                and M["sha"](path) == meta["sha256"]
+            )
+        protocol = read(Path(base) / "u82-nct.raw")["protocolSection"]
+        assert protocol["identificationModule"]["nctId"] == poster["nct"]
+        (ref,) = protocol["referencesModule"]["references"]
+        assert (
+            ref["pmid"] == poster["pmid"]
+            and ref["type"] == "DERIVED"
+            and "No abstract available" in ref["citation"]
+        )
+        crossref = read(Path(base) / "u82-postercr.raw")["message"]
+        assert (
+            crossref["DOI"] == poster["doi"].lower()
+            and crossref["page"] == poster["pages"]
+        )

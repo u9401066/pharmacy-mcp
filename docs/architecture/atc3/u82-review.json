@@ -1,0 +1,161 @@
+{
+  "scope": "registry_fulltext_followup",
+  "credit": false,
+  "clinical_transfer": false,
+  "observed": "2027-01-02",
+  "links_sha256": "b839ee35ac768886931e15c1e9addd938363145a6a16b4a706e62ed9fc86c894",
+  "reviews": {
+    "29404713": {
+      "version": "abf27f7bd813ab3f6d715e2e4957947ebcf43c585729d7b4037e8cfd1f6604cb",
+      "pmc": "PMC5799088",
+      "source_sha256": "0e9b1350bd0f994a2ed0d3b8f852fb99abff499a5b77a968895bd0a5f766775a",
+      "body_paragraphs": {
+        "10": "86511b09454230e489238d0ae9f49c5f4a34b149d6cd3a4728bb0e7ebcb381b9",
+        "33": "7a3dafa0b9b29786bf2ef29bc23cb1867ef6911a74ec8f1af9b3031d72f5d6df",
+        "48": "03d9f35dc737c386eb0c7060ae5064ae8439fbaa393df02d08bdc8280fec1a8e",
+        "57": "99e505986ee09d6a5ee35d9e7588d87c6d8a371666926eb4328385db03a6c69e",
+        "64": "c23ba193582bbe21ea9c9a2b1c8ee031be5d2050391996b908598c7b4cf779ea"
+      },
+      "observation": "COMPEL 基線口服預防治療 348 人。第 24 週後允許新增，文中記錄 44 人變更，18 人開始 topiramate。HIT-6 比較依基線口服預防治療分組。",
+      "measurements": {
+        "enrolled": 716,
+        "baseline_oral": 348,
+        "started_or_changed": 44,
+        "started_topiramate": 18,
+        "hit6_change_by_baseline_group": {
+          "week60": {
+            "without_oral": -7.4,
+            "with_oral": -6.1,
+            "p": "0.012"
+          },
+          "week108": {
+            "without_oral": -8,
+            "with_oral": -6.1,
+            "p": "<0.001"
+          }
+        }
+      },
+      "stop": "第 33 段記開始用藥，第 57 段記新增或修改。第 48 段並未提供 18 人的配對效果。",
+      "next_step": "追個別口服藥的起訖日、基線分層與 HIT-6。"
+    },
+    "28140392": {
+      "version": "a8ed79fcabe0fbd34a6f920a31026b92727cea8819b7796ec018df9abc0a514b",
+      "pmc": "PMC5420789",
+      "source_sha256": "7332ac2b7a055f26a472d0f110bdd0f91722321eec3a5dc36fd06817062d1fcd",
+      "body_paragraphs": {
+        "1": "21d770ad14607f86e2b2153d3efec4f4bac58a3c9db3aceaf1b12ff5eef28a9f",
+        "2": "cf763e15a1687d73cc6174cd4ca4c2d8e2d9382d37db94cceccf62af6207632d",
+        "3": "5194a7be41f3ac804f3d6a97a9da76c2985bbcacfdb1a0c7e83f8b2780cf70a4"
+      },
+      "observation": "ORIGIN 隨機分派 lenalidomide 或 chlorambucil，因死亡不平衡分期停止治療。",
+      "measurements": {
+        "randomized": 450
+      },
+      "stop": "只有平行對照，不能由兩藥同篇推論合用。",
+      "next_step": "另查有合用臂及單藥對照的研究。"
+    },
+    "37148485": {
+      "version": "981294b4faa8a413a6449104a60b621fa0639e6595d4c0f7ba26138719b29b4b",
+      "pmc": "PMC10256639",
+      "source_sha256": "e0efb2e801af12b1d87cec5bf0e3e57ef7ec0296c1d292305db5ae4262d5abb1",
+      "body_paragraphs": {
+        "6": "daaef3592ae7ebec465696c9d8a36906e04630aed611b2e32b376f164519ba1b",
+        "8": "07d2d36a5fc0ede74706ff803b2f818550be18148d5166a5b1b021d6f3fe6aef",
+        "12": "471f5fedb420971a4a9305a0d81a39e612926cfa257bd8a448259cb3adff1bc7",
+        "20": "46a24d65be4599a3ffa218046e6f73e76d21ee944a5a4b1ed3ec7bfee70a543f"
+      },
+      "observation": "Risdiplam 以 525 人的 10205 筆觀察估計 FMO3 發育。",
+      "measurements": {
+        "subjects": 525,
+        "observations": 10205
+      },
+      "stop": "模型的預測不能當成 525 人實際合用同一夥伴。",
+      "next_step": "按試驗拆分實際共同暴露。"
+    },
+    "31050355": {
+      "version": "374e71266c698c13b70a433bfba94937660936cf119c16390252fe39500e8482",
+      "pmc": "PMC6710522",
+      "source_sha256": "770f97302b0a3141aae3614a44cf3b659b1d254ad0a98306bad0932209afea53",
+      "body_paragraphs": {
+        "22": "6a0e5f74039264071d361491822e29d618c96459e8bcb3221e1e9140e4dca79c"
+      },
+      "observation": "Obinutuzumab 清除變化按疾病及治療合併分組，CLL 合用 chlorambucil 的時間相依清除率 CL_T 衰減半衰期估計 20.4 日，並非藥物消除半衰期。",
+      "measurements": {},
+      "stop": "疾病與療程同時不同，不能當作 chlorambucil 獨立效應。",
+      "next_step": "追同疾病與劑量的比較。"
+    },
+    "35708885": {
+      "version": "b4457d4322c98bd0be69856bc37b0d93de6c4277d927fd1b34daa81c086e2de8",
+      "pmc": "PMC9309146",
+      "source_sha256": "d74635974008667b91b1667767e27b0345a7908ed6475b2b92ef79566a771c4c",
+      "body_paragraphs": {
+        "5": "5d3a59cbc1ced8e33e22c3be82508ba8f22ea0c0627e07f10fa956cc9de84a32",
+        "8": "c348c39c49a5ff521fd40f9d31a7b5035f57fc58c12abbcfc7fb81363c7cca00"
+      },
+      "observation": "CLL14 隨機兩組共同使用 obinutuzumab，另藥為 venetoclax 或 chlorambucil。",
+      "measurements": {},
+      "stop": "兩種另藥屬不同組。",
+      "next_step": "查固定背景藥及單藥對照。"
+    },
+    "35829925": {
+      "version": "7fb5cd7a3bda10f3153eb80b7ee24d9afb506f9f53d2fd059c3f712938daa2c6",
+      "pmc": "PMC9338003",
+      "source_sha256": "61ec571702b017d4dcaf324e010f844df6753fca942edc8b2563509ffb6bb124",
+      "body_paragraphs": {
+        "5": "9c0d159d85d30b3dcbf5f5e889b948dffe69f6275822debfa548fa6c379c8ca3",
+        "6": "5b82aa46f992d161c7711c0a2a35d84aab3377505a35a93fbd8b8ec096f8e2c4",
+        "73": "0ce5ce63e97edd13f3361c1efaa538e36ffee04529beb1757ff29e290aca1338"
+      },
+      "observation": "三個一期試驗比較 venetoclax 不同劑型。chlorambucil 出現在圖說縮寫。",
+      "measurements": {},
+      "stop": "不能把圖說與健康人暴露等同。",
+      "next_step": "核對各登錄與分析母群。"
+    },
+    "33206382": {
+      "version": "0443e4c7c535900801b5cc2636f6714b1a31fb884a8fb96da658dc7073d94bc7",
+      "pmc": "PMC8048784",
+      "source_sha256": "03d309065add836a71d53fbe7a71ca40054701eddf903add4725446b7e551a75",
+      "body_paragraphs": {
+        "11": "fbda8d478d7a392216a45ef54739d58c137b6468b0cc3987fe050ee4588a785e",
+        "14": "8c70ae9bd655a09b08811d442ddf1c9913eee3c7756b65a5e4223847d20137f3"
+      },
+      "observation": "HETP 為各組共同的居家運動計畫。",
+      "measurements": {},
+      "stop": "不是額外藥物。",
+      "next_step": "另查實際合併藥物。"
+    }
+  },
+  "poster": {
+    "pmid": "33955921",
+    "version": "5f9f08281599c01f47e3c0cb605eadef2f335d70b32f49c19ff4ac610962a91c",
+    "nct": "NCT03052764",
+    "doi": "10.1097/SPV.0000000000000936",
+    "pages": "S89-S189",
+    "sources": {
+      "poster": {
+        "request": "https://doi.org/10.1097/SPV.0000000000000936",
+        "resolved": "https://journals.lww.com/10.1097/SPV.0000000000000936",
+        "http": 402,
+        "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664",
+        "bytes": 55
+      },
+      "postercr": {
+        "request": "https://api.crossref.org/works/10.1097/SPV.0000000000000936",
+        "resolved": "https://api.crossref.org/works/10.1097/SPV.0000000000000936",
+        "http": 200,
+        "sha256": "31c65e64216992678290e82acc2b1eda6e1c139c6c8c562225eeaaefb139ef61",
+        "bytes": 1728
+      },
+      "nct": {
+        "request": "https://clinicaltrials.gov/api/v2/studies/NCT03052764",
+        "resolved": "https://clinicaltrials.gov/api/v2/studies/NCT03052764",
+        "http": 200,
+        "sha256": "254a4c0ee14584df85b4f1ba050e60519791df214af2e768dd56fce63331c927",
+        "bytes": 45327
+      }
+    },
+    "observation": "登錄列 DERIVED，介入為研究製劑與安慰劑。Crossref 指向整份海報合刊。",
+    "stop": "PubMed 缺摘要，出版頁 HTTP 402。沒有個別海報編號、第二藥或可歸因的效果。",
+    "next_step": "追單篇海報題名、編號及正式研究報告，勿套用合刊其他結果。"
+  }
+}
