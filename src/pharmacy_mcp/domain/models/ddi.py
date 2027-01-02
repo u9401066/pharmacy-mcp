@@ -735,6 +735,8 @@ class DDIGraph:
         trial_sha256: str | None = None,
         include_ubidecarenone_stop: bool = False,
         through: str | None = None,
+        exposure_reviews: list[Record] | None = None,
+        exposure_sha256: str | None = None,
         posted_results: list[Record] | None = None,
         posted_sha256: str | None = None,
         journal_raw: bytes | None = None,
@@ -752,6 +754,32 @@ class DDIGraph:
         self.statin_table = statin_table
         self.trial_reviews = trial_reviews or {}
         self.trial_sha256 = trial_sha256
+        self.exposure_reviews: dict[tuple[str, ...], Record] = {}
+        self.exposure_sha256 = exposure_sha256
+        for review in exposure_reviews or []:
+            if (
+                through is not None
+                or not exposure_sha256
+                or review["credit"] is not False
+                or review["clinical_transfer"] is not False
+                or review["interaction_estimate"] is not None
+                or review["overlap"] is not None
+                or review["scope"] != "trial_exposure_review_only"
+                or not review["sources"]
+                or not review["listed_agents"]
+                or not review["subject_terms"]
+            ):
+                raise ValueError("Invalid exposure review")
+            for subject in review["subject_terms"]:
+                for agent in review["listed_agents"]:
+                    pair = tuple(sorted((key(subject), key(agent))))
+                    if (
+                        not pair[0]
+                        or pair[0] == pair[1]
+                        or pair in self.exposure_reviews
+                    ):
+                        raise ValueError("Ambiguous trial exposure")
+                    self.exposure_reviews[pair] = review
         self.posted_sha256 = posted_sha256
         self.posted_results: dict[tuple[str, ...], Record] = {}
         for item in posted_results or []:
@@ -1301,6 +1329,11 @@ class DDIGraph:
             q = text.strip().casefold()
             if filters.role or not re.fullmatch(r"10\.[0-9]{4,9}/\S+", q):
                 raise ValueError("Invalid DOI")
+        exposure = (
+            self.exposure_reviews.get(tuple(sorted((q, partner))))
+            if filters.system == "drug" and partner and not matches and not filters.role
+            else None
+        )
         posted = (
             self.posted_results.get(tuple(sorted((q, partner))))
             if filters.system == "drug" and partner and not matches and not filters.role
@@ -1315,6 +1348,7 @@ class DDIGraph:
                     self.case_sha256,
                     self.registry_sha256,
                     *([self.posted_sha256] if posted else []),
+                    *([self.exposure_sha256] if exposure else []),
                     *(
                         [
                             self.journal.sha256,
@@ -1693,8 +1727,17 @@ class DDIGraph:
                     if posted and not start
                     else {}
                 ),
+                **(
+                    {
+                        "exposure_review": exposure,
+                        "exposure_sha256": self.exposure_sha256,
+                    }
+                    if exposure and not start
+                    else {}
+                ),
                 "uncertainty": "unresolved"
-                if posted
+                if exposure
+                or posted
                 or has_journal
                 or has_deposit
                 or has_publisher

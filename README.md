@@ -32,6 +32,8 @@ Query `pasireotide` with `metformin` to compare [the published glucose response 
 
 [Cross-check archive descriptions](docs/atc3.md#v02) for missing abstracts and incomplete identifier links.
 
+Query `bromhexine hcl` with `hydroxychloroquine sulfate` for [a trial exposure warning](docs/atc3.md#v06). Actual co-exposure remains unknown.
+
 [Inspect the difference between a trial protocol and actual exposure](docs/atc3.md#v04). A drug class total cannot give per-drug counts.
 
 [Append methods searches](docs/atc3.md#v03) without rebuilding the evidence graph. Verify the search history by its own digest.

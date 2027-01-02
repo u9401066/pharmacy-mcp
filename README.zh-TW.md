@@ -30,6 +30,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [典藏說明查核](docs/atc3.md#v02)會分開截斷文字、無摘要提示與缺少識別碼的紀錄。
 
+查 `bromhexine hcl` 與 `hydroxychloroquine sulfate` 會顯示[實際合用人數未知的原因](docs/atc3.md#v06)。
+
 [核對試驗方案與實際給藥](docs/atc3.md#v04)。表內類別人數不能分配給註腳中的每一種藥。
 
 [方法段檢索增量](docs/atc3.md#v03)獨立核對佇列雜湊及圖譜版本，重用 69 篇已有收件。

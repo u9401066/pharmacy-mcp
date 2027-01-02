@@ -8595,3 +8595,44 @@ async def test_deposit_resolves_both_ids_without_promoting_the_near_title():
         .lookup("4555715", DDIFilters(system="pmid"), 1)
         .get("journal_studies")
     )
+
+
+@pytest.mark.asyncio
+async def test_class_totals_do_not_create_exposed_drug_pairs():
+    raw = read_batch("ddi_exposure_20270102.json")
+    (row,) = json.loads(raw)
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    expected = json.loads((d / "v04-exposure.json").read_bytes())
+    assert all(row[k] == v for k, v in expected.items())
+    trace = json.loads((d / "v04-trace.json").read_bytes())["records"][row["pmid"]]
+    registry = json.loads((d / "v04-registry.json").read_bytes())
+    versions = {trace["xml_sha256"], registry["sha256"]}
+    harness = PharmacyHarness()
+    for q, other in [
+        ("bromhexine hcl", "arbidol hydrochloride"),
+        ("hydroxychloroquine sulfate", "bromhexine hydrochloride"),
+    ]:
+        result = await harness.query(
+            q, intent="interaction", context={"partner": other}
+        )
+        data = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and data["uncertainty"] == "unresolved"
+        assert (
+            data["exposure_review"] == row
+            and data["exposure_sha256"] == hashlib.sha256(raw).hexdigest()
+        )
+        assert not data["claims"] and not data.get("posted_result")
+        assert versions <= {s.version for s in result.sources}
+        assert any(row["reason"] in w for w in result.warnings)
+    for a, b in [
+        ("bromhexine", "hydroxychloroquine sulfate"),
+        ("hydroxychloroquine sulfate", "arbidol hydrochloride"),
+        ("bromhexine hcl", "hydroxychloroquine"),
+    ]:
+        assert "exposure_review" not in lookup(a, partner=b)
+    assert "exposure_review" not in lookup(
+        "bromhexine hcl", partner="arbidol hydrochloride", system="compare"
+    )
+    assert "exposure_review" not in load_graph("20270102-u84b").lookup(
+        "bromhexine hcl", DDIFilters(partner="arbidol hydrochloride"), 1
+    )

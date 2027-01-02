@@ -168,6 +168,16 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         != "d59477f68595605b5ea675ca7fe2dc2a1859d712f8bb4306510eef86b68b77d1"
     ):
         raise ValueError("Changed posted trial results")
+    exposure = read_batch("ddi_exposure_20270102.json") if through is None else None
+    exposure_sha = (
+        hashlib.sha256(exposure).hexdigest() if exposure is not None else None
+    )
+    if (
+        exposure_sha
+        and exposure_sha
+        != "0a3163ac6a125d00cb899e65c5668d3e48874a834f4cc5cd60234029fc260e94"
+    ):
+        raise ValueError("Changed trial exposure")
     journal_raw = read_batch("ddi_jstage_20270102.json") if through is None else None
     if (
         journal_raw is not None
@@ -222,6 +232,8 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         trial_sha256=trial_sha256,
         posted_results=json.loads(posted_raw) if posted_raw is not None else None,
         posted_sha256=posted_sha256,
+        exposure_reviews=json.loads(exposure) if exposure is not None else None,
+        exposure_sha256=exposure_sha,
         journal_raw=journal_raw,
         overlap_raw=overlap,
         publisher_raw=publisher,
@@ -2157,6 +2169,20 @@ class DDIEvidenceProvider:
                     version=article["pdf_sha256"],
                 )
             )
+        if exposure := data.get("exposure_review"):
+            warnings.append(
+                "試驗方案或類別合計無法確認兩藥實際合用，不推論安全。"
+                + exposure["reason"]
+            )
+            for proof in exposure["sources"]:
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=proof["title"],
+                        uri=proof["url"],
+                        version=proof["sha256"],
+                    )
+                )
         if posted := data.get("posted_result"):
             warnings.append(
                 "登錄分組資料未提供獨立藥對效果，不得推定交互作用、協同或安全。"
@@ -2312,6 +2338,7 @@ class DDIEvidenceProvider:
             or data.get("overlap_sha256")
             or data.get("publisher_sha256")
             or data.get("deposit_sha256")
+            or data.get("exposure_sha256")
             or phosphate
             or data.get("label_stops")
             or STUDY_LIMITS.keys() & data["research"].keys()

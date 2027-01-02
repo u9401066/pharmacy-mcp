@@ -409,6 +409,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_evidence.json",
     "pharmacy_mcp/data/ddi_case_reports.json",
     "pharmacy_mcp/data/ddi_posted.json",
+    "pharmacy_mcp/data/ddi_exposure_20270102.json",
     "pharmacy_mcp/data/ddi_deposit_20270102.json",
     "pharmacy_mcp/data/ddi_publisher_20270102.json",
     "pharmacy_mcp/data/ddi_overlap_20270102.json",

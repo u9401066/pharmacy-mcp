@@ -6678,3 +6678,13 @@ uv run --frozen python scripts/atc3_intake_delta.py "$d/sweep-114-u93.json" "$d/
 ```sh
 uv run --frozen python scripts/atc3_trial_exposure.py .cache/atc3
 ```
+
+## v06
+
+[來源與限制](../src/pharmacy_mcp/data/ddi_exposure_20270102.json)採用 v04 原表和登錄，適用於精確藥名查詢。可用 `bromhexine hcl` 或 `bromhexine hydrochloride` 搭配 `arbidol hydrochloride` 或 `hydroxychloroquine sulfate`。例示如下。
+
+```python
+await PharmacyHarness().query("bromhexine hcl", intent="interaction", context={"partner":"hydroxychloroquine sulfate"})
+```
+
+查看 ddi-evidence 的 exposure_review。回應 partial，保留未知的實際合用人數和作用量，列出兩個來源版本。反向查詢相同，未指明鹽型、只列兩個抗病毒藥或使用 compare 均不套用。這個提示不建立交互作用邊。不得推論無風險。
