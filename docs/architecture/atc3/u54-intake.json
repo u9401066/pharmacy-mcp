@@ -1,0 +1,917 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u54-nos": "ed350e51205ad7ee5c2d9d1efe4dba67f848a5545555f7bf31ccaae7290d13a3",
+    "u54-dyp": "10f5c7eae59f9146e6287ae51687d1eaca87de5a5a680ea7c5a840f08ee0f23a",
+    "u54-met": "ac0c0f40a7074ba2b9c7482059f25576efdc0199579e00bcb0f7b4ae6419b487",
+    "u54-fus": "d8cfbb2c541faf50dc387d2f770d7242b86320232bb4e4dc4ddb23ab98c00d6c",
+    "u54-dan": "009e3ae229ac6bcc6b662687da5310c2d03636307da520316929fea8a90f0fa8",
+    "u54-sta": "31cb4b0b7e82def07f22412799b4687bb23225e65e807520da91b1907c0d9206",
+    "u54-per": "a0432cd7b4cc7c785b30abec6bcb4f2c6e3b2e13d454ff426e38a9e968e9e726",
+    "u54-lin": "6ae5bc31272a878f958fd7895b002c7a6171cb2c2b182cfbc40780adc47fa360",
+    "u54-neo": "e8390f51886dd3126845390164a2974e4ad5e105ccf2d4d2a38448c693994f25",
+    "u54-chg": "26524c25ee437e9359b20e9ef765f44ef4eff5ea127e710c550168d8c869f063",
+    "u54-dex": "8f816d02b5e13ceb68c06425b9e879a675854e92636ff97a06cbb29250835f68",
+    "u54-but": "8f30a960dc389dbeaa1396b5a3b041025e1dcfb7c2c0ec922b095c7ce0b898dc",
+    "u54-tri": "e9a95e2f552afd41bfa6297e764e74f4e5430cd13ef78e2ca194827473e7a36c",
+    "u54-ris": "1bbb878432da662b1021f70dab6c5afbcb4ae4f52ded6ff3c6349dda22f0a756",
+    "u54-ben": "aeef42437bdb36927627b1c4abc9ebf890376c4dd4597850d25c318c7827248d",
+    "u54-tef": "e0442dea8e402cbb01271c02a660fb21215b61c35090b08d21f846c9f85dee88",
+    "u54-nif": "8385a3fbf367df5674e204a55a04d7521194938cfcb0655ec06323b63ecd4c85",
+    "u54-nys": "737332b7c26a5a12e6d6c54b07e0b176470afea879b81bcddd049106eaf37d87",
+    "u54-den": "a2e05b3c3000d761c8b4a1d9788941c53a1c55ffeef7bc9cf5ed9319b36d8d6a",
+    "u54-tra": "b6339061b5fc7db37a623f833320395b3c3f28ba830e7d113629d5bda4e3a6d7",
+    "u54-tei": "86da080a0ca4959e14e44312aff9ce365ec37bfdc024fe4efeccf5e42fe09739",
+    "u54-tin": "fe109de04573992237026b5a435e3071744907f2566a0c790c5450d8fb53bbe7",
+    "u54-pal": "3ad801b0916f1a90c9ffb31e5dce65d8ee55149a95a9a340413b33c3ff290199",
+    "u54-tet": "c123a4ae5e35bfb3b6ec390d0475f18c7cb39831ba98e4c54963c0f4043e30f4",
+    "u54-fil": "a1f83d73a363711755579a4f9433d7d0c96c61239a1ded08920d04017c0ef93a",
+    "u54-brom": "3f76aa237ee8e9682f55acf939d1b88f0e6c8f1ce3deb93a38718e98ef26682d",
+    "u54-pra": "da3e5e4d3b7d32db82c0085b8b269d09adb894613c29143f597e659d376ec397",
+    "u54-dih": "a1a4c5a962f1fd9ed8edc6deccd4432219271d5690e38ac2a35d32bfa1c97e49",
+    "u54-lev": "5cba83c2c96dca84489cef5487c4a5e4fed5d7b8d6b1133ef6e28c4497cccb80",
+    "u54-nos-0": "86c62278ab09788a35a26c6bb541255f35a918ad728c1f6c0e84bf1b3c99960a",
+    "u54-nos-1": "bc75eaa2450e342e6c326f49ee65bee57d1d5b7d93fdaeef1a1b426b18d4796b",
+    "u54-nos-2": "d831f3b3babea04214dc059467dbf49324bb23574701ebb03d32aebfc6ba5669",
+    "u54-met-0": "59d62ec385531cf520bfe6bd27ea637dbdf4f5732d11b3acf60436e0629cc2d3",
+    "u54-met-1": "e76bafb2c3d5377a7c89163c1abbb6ac3b58e4ad84360f04a110b296ef87c16e",
+    "u54-met-2": "5449c2f2c4ec49c8967c9a5db128d9d4302f0ba04af7337d9046ad98d7a64445",
+    "u54-chg-0": "cb1ab75d413347b5cf592282cec3c8df3409b8ea9ebdadfbbd1fbdaba8573c47",
+    "u54-chg-1": "d551bef893c29303284001b576bf8b62c7c43587c138044e60626de493743a0b",
+    "u54-chg-2": "a25915b86e72326dd906345db6fdde4486857126793d90fb779569d2dff4f6c6",
+    "u54-chg-3": "3fcb6ee0a812406756cdcadc1bd37f033a6af998cf30926e15646778a1e93473",
+    "u54-chg-4": "567586e0fcf8ebd9bbe54ff771fd9dfe3bb28caf7c2fd5fcf8c95b79191eddc7",
+    "u54-chg-5": "1c0440ad863e5c1e50c04a53d30b6725638a202edaeb3be62d6ddc7a84f3df0f",
+    "u54-pra-0": "18b09a0d704f908786a8c6f9d4647e5fe109e557b476628255eba895fd17c748",
+    "u54-pra-1": "c64aac50de8ebad4a612f30eb84bef6557f40371aff9dc2628cf7ac7426d5977",
+    "u54-pra-2": "f63cc2b0932f33a81cbd3de47bc1f367eb988cf8dd58bf82ab99ae6bfb28ae96",
+    "u54-pra-3": "2756130d8b070cd8d65f95a198ce6b73448e31c580c36744d7bc423c94523014",
+    "u54-pra-4": "5552eb766b84e7bd828fe2dd78f06e8e730536a766917caaeca16910ac48eafa",
+    "u54early-0": "b0a632ed0087cb3e65fb90d66ec6d10c4a03af7e39e2361fda3c87845f5162b6",
+    "u54early-1": "bfd158cb66351a86cdf35b7d00fab258b728645d1c5782edf7ef1102f2e118e6",
+    "u54early-2": "830ed4c4c5404ecc0f7ec7a08c74750af35bf38367c532a9644dddfa1cddf56b"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u53b",
+    "snapshot": "d4d2c0150533e2288a85a3804ffd504183dc4aedbaca18135af74ac5fa5587a9",
+    "matches": {
+      "6851414": {
+        "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474",
+        "arms": [
+          {
+            "pair": [
+              "dyphylline",
+              "probenecid"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dyphylline total body clearance",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-dyp": {
+            "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27813241": {
+        "abstract_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "rifampin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "association",
+                "endpoint": "modeled apparent clearance of rifampicin with fusidic acid as covariate",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-fus": {
+            "abstract_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27682068": {
+        "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "rifampin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "oral fusidic acid exposure versus expected concentrations",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-fus": {
+            "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "42708226": {
+        "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "rifampin"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "supporting_endpoint",
+                "endpoint": "modeled fusidic acid AUC over the dose interval versus day one",
+                "direction": "reported",
+                "locator": "Results / Population pharmacokinetic model for fusidic acid / p[4]"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-fus": {
+            "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2016843": {
+        "abstract_sha256": "7c08cec6972c54caa3632296b69b736a974fb8c8aa4cc991dbb18b0052a2cbd4",
+        "arms": [
+          {
+            "pair": [
+              "fusidic acid",
+              "levomethadone"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "case_report",
+                "relation": "case_signal",
+                "endpoint": "reported loss of substitution effect in the third case",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-fus": {
+            "abstract_sha256": "7c08cec6972c54caa3632296b69b736a974fb8c8aa4cc991dbb18b0052a2cbd4",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10584978": {
+        "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+        "arms": [
+          {
+            "pair": [
+              "antipyrine",
+              "fusidic acid"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "total clearance and elimination half-life of antipyrine at days 14 and 28",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "fusidic acid",
+              "levomethadone"
+            ],
+            "signals": [
+              "context_difference"
+            ],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "primary_source",
+                "endpoint": "clinical signs of L-methadone underdosage during an antipyrine probe trial",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-fus": {
+            "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8932545": {
+        "abstract_sha256": "0187d72b1d9772967312bf2372fa4010cbdc150a40989f98960501dcd053fa67",
+        "arms": [
+          {
+            "pair": [
+              "dantrolene",
+              "metoclopramide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "oral dantrolene AUC and mean residence time after metoclopramide in spinal cord injury",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-dan": {
+            "abstract_sha256": "0187d72b1d9772967312bf2372fa4010cbdc150a40989f98960501dcd053fa67",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "23624757": {
+        "abstract_sha256": "37cac9c4e1eaf010b224057e2d9575672465179d1e5bb2d2e48b860cba4a2f00",
+        "arms": [
+          {
+            "pair": [
+              "cyclosporine",
+              "stanozolol"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "concomitant stanozolol as a covariate of ciclosporin CL/F",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-sta": {
+            "abstract_sha256": "37cac9c4e1eaf010b224057e2d9575672465179d1e5bb2d2e48b860cba4a2f00",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6153210": {
+        "abstract_sha256": "cccb7e028e52e662e323f7a4382b07210ea39cd676644a5f19c9335f1f68a77f",
+        "arms": [
+          {
+            "pair": [
+              "antipyrine",
+              "lindane"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "plasma antipyrine clearance after a single topical application",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-lin": {
+            "abstract_sha256": "cccb7e028e52e662e323f7a4382b07210ea39cd676644a5f19c9335f1f68a77f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "950089": {
+        "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+        "arms": [
+          {
+            "pair": [
+              "d-xylose",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "primary_source",
+                "endpoint": "extent of D-xylose absorption following single neomycin doses",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "digoxin",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "absorption and cumulative urinary digoxin",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-neo": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "15370247": {
+        "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe",
+        "arms": [
+          {
+            "pair": [
+              "chlorambucil",
+              "theophylline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "nine-month remission and survival with added theophylline",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-chg": {
+            "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe",
+            "state": "same_abstract"
+          },
+          "u54-chg-4": {
+            "abstract_sha256": "6290f467b5f47d3347760d412c703758f5e3d8af0bcec1e395d47d959f9f13fe",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11714064": {
+        "abstract_sha256": "900c55b20c4b0d53880d1e95ee51d4193986428863f0f3e5598144841be975d1",
+        "arms": [
+          {
+            "pair": [
+              "butenafine hydrochloride",
+              "urea"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "approximate butenafine concentration in healthy stratum corneum after two weeks with or without topical urea",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-but": {
+            "abstract_sha256": "900c55b20c4b0d53880d1e95ee51d4193986428863f0f3e5598144841be975d1",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "34347881": {
+        "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+        "arms": [
+          {
+            "pair": [
+              "midazolam",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "observed adult midazolam AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-ris": {
+            "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "30302786": {
+        "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+        "arms": [
+          {
+            "pair": [
+              "itraconazole",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "risdiplam plasma kinetics during CYP3A inhibition",
+                "direction": "undetermined",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-ris": {
+            "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "19121573": {
+        "abstract_sha256": "bb08e1785bbe45aa21263916cf9ee0e8fa0c18b9e9c0b89056ac6a4a695c3a36",
+        "arms": [
+          {
+            "pair": [
+              "benzonatate",
+              "capsaicin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "benzonatate versus placebo on inhaled capsaicin cough challenge (log C5)",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "benzonatate",
+              "guaifenesin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "combination versus each single agent on capsaicin-induced cough sensitivity (log C5)",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "capsaicin",
+              "guaifenesin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "guaifenesin versus placebo on inhaled capsaicin cough challenge (log C5)",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-ben": {
+            "abstract_sha256": "bb08e1785bbe45aa21263916cf9ee0e8fa0c18b9e9c0b89056ac6a4a695c3a36",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17691588": {
+        "abstract_sha256": "f9c5ff7aa13dede5d7259f4d344c7e381b72570e4d300f9bd01e9b18e34e0c53",
+        "arms": [
+          {
+            "pair": [
+              "iron(iii) hydroxide polymaltose complex",
+              "tetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "tetracycline absorption rate with iron complex",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-tef": {
+            "abstract_sha256": "f9c5ff7aa13dede5d7259f4d344c7e381b72570e4d300f9bd01e9b18e34e0c53",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17691589": {
+        "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+        "arms": [
+          {
+            "pair": [
+              "aluminum hydroxide",
+              "iron(iii) hydroxide polymaltose complex"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "erythrocyte uptake of iron with oral aluminium hydroxide",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-tef": {
+            "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17691587": {
+        "abstract_sha256": "9ab8a6fc7b6dac796c44e2bfd0976e079d7d89b397174242aba40d682b6326a7",
+        "arms": [
+          {
+            "pair": [
+              "iron(iii) hydroxide polymaltose complex",
+              "tetracycline"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "supporting_endpoint",
+                "endpoint": "erythrocyte iron uptake after tetracycline hydrochloride with iron complex",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-tef": {
+            "abstract_sha256": "9ab8a6fc7b6dac796c44e2bfd0976e079d7d89b397174242aba40d682b6326a7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17723081": {
+        "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+        "arms": [
+          {
+            "pair": [
+              "mycophenolate mofetil",
+              "polysaccharide iron complex"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dose-standardized mycophenolic acid AUC0-12 by polysaccharide iron timing",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "mycophenolate mofetil",
+              "slow-release ferrous sulfate"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "dose-standardized mycophenolic acid AUC0-12 by slow-release ferrous sulfate timing",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-nif": {
+            "abstract_sha256": "a42eb87c29a3b96560632db4893237ac32f6dd9e96958ed0d91343ea1c7cffe9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21332566": {
+        "abstract_sha256": "03c6419a4b9639a7dd66be999ef248b1992063f09d08945a5400b968dc2d55d9",
+        "arms": [
+          {
+            "pair": [
+              "nystatin",
+              "warfarin"
+            ],
+            "signals": [
+              "discordant_results"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "INR before and after topical nystatin solution in retrospective series",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-nys": {
+            "abstract_sha256": "03c6419a4b9639a7dd66be999ef248b1992063f09d08945a5400b968dc2d55d9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27901310": {
+        "abstract_sha256": "38da4596d26d186c18b68754f39acfe8d879be027de837b6f19eb10a133229f9",
+        "arms": [
+          {
+            "pair": [
+              "nystatin",
+              "warfarin"
+            ],
+            "signals": [
+              "discordant_results"
+            ],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "contrasting_result",
+                "endpoint": "INR around oral nystatin in regional cohort crossover",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-nys": {
+            "abstract_sha256": "38da4596d26d186c18b68754f39acfe8d879be027de837b6f19eb10a133229f9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26585988": {
+        "abstract_sha256": "ca84fab71c77119c435c4336698ea270cdd246219ef41f8aa7a1d26437a33215",
+        "arms": [
+          {
+            "pair": [
+              "denosumab",
+              "methotrexate"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "modified Sharp erosion score change from baseline at month twelve",
+                "direction": "decreased",
+                "locator": "Results / Efficacy / p[1]"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-den": {
+            "abstract_sha256": "ca84fab71c77119c435c4336698ea270cdd246219ef41f8aa7a1d26437a33215",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "28674307": {
+        "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0",
+        "arms": [
+          {
+            "pair": [
+              "teicoplanin",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "PT INR change during antibiotic exposure",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "vancomycin",
+              "warfarin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "observational",
+                "relation": "primary_source",
+                "endpoint": "PT INR change during antibiotic exposure",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-tei": {
+            "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6840172": {
+        "abstract_sha256": "6d4a8244734cd5748047dace02d074f9eace8c24350c0a274eaec44351c0b7fa",
+        "arms": [
+          {
+            "pair": [
+              "prazosin",
+              "timolol maleate"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "single oral timolol disposition during prazosin coadministration",
+                "direction": "no_significant_change",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-pra": {
+            "abstract_sha256": "6d4a8244734cd5748047dace02d074f9eace8c24350c0a274eaec44351c0b7fa",
+            "state": "same_abstract"
+          },
+          "u54-pra-1": {
+            "abstract_sha256": "6d4a8244734cd5748047dace02d074f9eace8c24350c0a274eaec44351c0b7fa",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7397054": {
+        "abstract_sha256": "4a92564ef995b541edce308fc355b9258f822c78c55e13b03587a68da4b6f24c",
+        "arms": [
+          {
+            "pair": [
+              "indomethacin",
+              "prazosin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "hypotensive response to prazosin and plasma renin activity",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "prazosin",
+              "propranolol"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "first dose syncope and prazosin absorption and elimination",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-pra": {
+            "abstract_sha256": "4a92564ef995b541edce308fc355b9258f822c78c55e13b03587a68da4b6f24c",
+            "state": "same_abstract"
+          },
+          "u54-pra-0": {
+            "abstract_sha256": "4a92564ef995b541edce308fc355b9258f822c78c55e13b03587a68da4b6f24c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20668444": {
+        "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+        "arms": [
+          {
+            "pair": [
+              "losartan",
+              "noscapine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary losartan / E3174 probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "noscapine",
+              "omeprazole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "plasma omeprazole / 5-hydroxyomeprazole probe ratio vs baseline",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u54-nos-0": {
+            "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

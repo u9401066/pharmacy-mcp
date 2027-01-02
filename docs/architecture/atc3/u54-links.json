@@ -1,0 +1,1223 @@
+{
+  "scope": "index_links_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "inputs": {
+    "u54-preflight.json": "d2d87e9534ca698fe202ed463a5939d086c73b41c26d3dbb3b6f86d716370802",
+    "u54-index.json": "c7682fbe631f9c6ac107dea47d41af88a5e6a3a6514fd52dd3799d7745b2310e",
+    "u54-medline.json": "cd506b46d0a5d310d31d361dc8802ac279e5d534b7162dc3ae7bcd79b2188df3",
+    "u54-comments.json": "06a8b4f38de9908f41bd64eeccc427f2430ba24f90ca945fc13e5e125ea20320"
+  },
+  "observed": "2027-01-02",
+  "sdk": "0.12.0",
+  "types": {
+    "CommentIn": 34,
+    "ErratumIn": 6,
+    "CommentOn": 18
+  },
+  "states": {
+    "reciprocal": 55,
+    "no_pmid": 3
+  },
+  "held": [
+    "11303303",
+    "18640497",
+    "22630103",
+    "26573884",
+    "26995708",
+    "33432225",
+    "33542523",
+    "41484582",
+    "41902985"
+  ],
+  "records": {
+    "11093444": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "11469491",
+          "state": "reciprocal",
+          "source": "J Rheumatol. 2001 Jul;28(7):1738-9."
+        }
+      ],
+      "hold": false
+    },
+    "11303303": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumIn",
+          "pmid": null,
+          "state": "no_pmid",
+          "source": "Semin Arthritis Rheum 2001 Aug;31(1):69"
+        }
+      ],
+      "hold": true
+    },
+    "11469491": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "11093444",
+          "state": "reciprocal",
+          "source": "J Rheumatol. 2000 Nov;27(11):2624-7."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "11093461",
+          "state": "outside_batch",
+          "source": "J Rheumatol. 2000 Nov;27(11):2718-20."
+        }
+      ],
+      "hold": false
+    },
+    "12447860": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "12447855",
+          "state": "outside_batch",
+          "source": "Hepatology. 2002 Dec;36(6):1330-2. doi: 10.1053/jhep.2002.37354."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "12806642",
+          "state": "reciprocal",
+          "source": "Gastroenterology. 2003 Jun;124(7):1993-5. doi: 10.1016/s0016-5085(03)00572-9."
+        }
+      ],
+      "hold": false
+    },
+    "12806642": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "12447860",
+          "state": "reciprocal",
+          "source": "Hepatology. 2002 Dec;36(6):1361-6. doi: 10.1053/jhep.2002.36945."
+        }
+      ],
+      "hold": false
+    },
+    "14996261": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "17767644",
+          "state": "reciprocal",
+          "source": "Paediatr Anaesth. 2007 Oct;17(10):1008-9. doi: 10.1111/j.1460-9592.2007.02267.x."
+        }
+      ],
+      "hold": false
+    },
+    "15205083": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "16166057",
+          "state": "reciprocal",
+          "source": "Pediatr Hematol Oncol. 2005 Oct-Nov;22(7):645-6; author reply 647-8. doi: 10.1080/08880010500198673."
+        }
+      ],
+      "hold": false
+    },
+    "15905081": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "16626954",
+          "state": "reciprocal",
+          "source": "Respir Med. 2006 Jul;100(7):1294; author reply 1295. doi: 10.1016/j.rmed.2006.02.028."
+        }
+      ],
+      "hold": false
+    },
+    "16166057": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "15205083",
+          "state": "reciprocal",
+          "source": "Pediatr Hematol Oncol. 2004 Jul-Aug;21(5):403-10. doi: 10.1080/08880010490457114."
+        }
+      ],
+      "hold": false
+    },
+    "16626954": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "15905081",
+          "state": "reciprocal",
+          "source": "Respir Med. 2006 Jan;100(1):39-45. doi: 10.1016/j.rmed.2005.04.011."
+        }
+      ],
+      "hold": false
+    },
+    "17767644": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "14996261",
+          "state": "reciprocal",
+          "source": "Paediatr Anaesth. 2004 Mar;14(3):225-34. doi: 10.1046/j.1460-9592.2003.01185.x."
+        }
+      ],
+      "hold": false
+    },
+    "18640497": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumIn",
+          "pmid": null,
+          "state": "no_pmid",
+          "source": "Int J Radiat Oncol Biol Phys. 2009 Jun 1;74(2):655-6"
+        }
+      ],
+      "hold": true
+    },
+    "19004004": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "20333678",
+          "state": "reciprocal",
+          "source": "Int J Cancer. 2011 Feb 1;128(3):737-8; author reply 739. doi: 10.1002/ijc.25351."
+        }
+      ],
+      "hold": false
+    },
+    "19220500": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "21462433",
+          "state": "reciprocal",
+          "source": "Headache. 2011 Mar;51(3):502-5. doi: 10.1111/j.1526-4610.2011.01848.x."
+        }
+      ],
+      "hold": false
+    },
+    "20333678": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "19004004",
+          "state": "reciprocal",
+          "source": "Int J Cancer. 2009 Jan 15;124(2):257-63. doi: 10.1002/ijc.24063."
+        }
+      ],
+      "hold": false
+    },
+    "21462433": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "10575286",
+          "state": "outside_batch",
+          "source": "Forsch Komplementarmed. 1999 Oct;6 Suppl 3:28-36. doi: 10.1159/000057154."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "18025032",
+          "state": "outside_batch",
+          "source": "Brain. 2007 Dec;130(Pt 12):3091-101. doi: 10.1093/brain/awm256."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "19220500",
+          "state": "reciprocal",
+          "source": "Headache. 2009 Jun;49(6):914-6. doi: 10.1111/j.1526-4610.2009.01344.x."
+        }
+      ],
+      "hold": false
+    },
+    "22630103": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumIn",
+          "pmid": null,
+          "state": "no_pmid",
+          "source": "J Coll Physicians Surg Pak. 2013 Apr;23(4):312"
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23552552",
+          "state": "reciprocal",
+          "source": "J Coll Physicians Surg Pak. 2013 Apr;23(4):311. doi: 04.2013/JCPSP.311311."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23671943",
+          "state": "reciprocal",
+          "source": "J Coll Physicians Surg Pak. 2013 Apr;23(4):311."
+        }
+      ],
+      "hold": true
+    },
+    "23312808": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "23312809",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):706-8. doi: 10.1016/S0140-6736(12)62033-9."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23358422",
+          "state": "outside_batch",
+          "source": "Nat Rev Nephrol. 2013 Mar;9(3):126. doi: 10.1038/nrneph.2013.11."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23689788",
+          "state": "reciprocal",
+          "source": "Ann Intern Med. 2013 May 21;158(10):JC9. doi: 10.7326/0003-4819-158-10-201305210-02009."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791336",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2161. doi: 10.1016/S0140-6736(13)61432-4."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791337",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2161. doi: 10.1016/S0140-6736(13)61431-2."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791338",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2161-2. doi: 10.1016/S0140-6736(13)61433-6."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791339",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2162-3. doi: 10.1016/S0140-6736(13)61435-X."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791340",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2162. doi: 10.1016/S0140-6736(13)61434-8."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791342",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2163. doi: 10.1016/S0140-6736(13)61436-1."
+        }
+      ],
+      "hold": false
+    },
+    "23312809": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        }
+      ],
+      "hold": false
+    },
+    "2345923": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "2617585",
+          "state": "reciprocal",
+          "source": "Trans R Soc Trop Med Hyg. 1989 May-Jun;83(3):377-83. doi: 10.1016/0035-9203(89)90509-9."
+        }
+      ],
+      "hold": false
+    },
+    "23519210": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "23641106",
+          "state": "reciprocal",
+          "source": "Science. 2013 May 3;340(6132):562-3. doi: 10.1126/science.1238521."
+        }
+      ],
+      "hold": false
+    },
+    "23552552": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "22630103",
+          "state": "reciprocal",
+          "source": "J Coll Physicians Surg Pak. 2012 Jun;22(6):398-400. doi: 06.2012/JCPSP.398400."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23671943",
+          "state": "reciprocal",
+          "source": "J Coll Physicians Surg Pak. 2013 Apr;23(4):311."
+        }
+      ],
+      "hold": false
+    },
+    "23641106": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23519210",
+          "state": "reciprocal",
+          "source": "Science. 2013 May 3;340(6132):610-4. doi: 10.1126/science.1232807."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "23519215",
+          "state": "outside_batch",
+          "source": "Science. 2013 May 3;340(6132):615-9. doi: 10.1126/science.1232808."
+        }
+      ],
+      "hold": false
+    },
+    "23671943": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "22630103",
+          "state": "reciprocal",
+          "source": "J Coll Physicians Surg Pak. 2012 Jun;22(6):398-400. doi: 06.2012/JCPSP.398400."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "23552552",
+          "state": "reciprocal",
+          "source": "J Coll Physicians Surg Pak. 2013 Apr;23(4):311. doi: 04.2013/JCPSP.311311."
+        }
+      ],
+      "hold": false
+    },
+    "23689788": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        }
+      ],
+      "hold": false
+    },
+    "23791336": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791342",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2163. doi: 10.1016/S0140-6736(13)61436-1."
+        }
+      ],
+      "hold": false
+    },
+    "23791337": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791342",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2163. doi: 10.1016/S0140-6736(13)61436-1."
+        }
+      ],
+      "hold": false
+    },
+    "23791338": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791342",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2163. doi: 10.1016/S0140-6736(13)61436-1."
+        }
+      ],
+      "hold": false
+    },
+    "23791339": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791342",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2163. doi: 10.1016/S0140-6736(13)61436-1."
+        }
+      ],
+      "hold": false
+    },
+    "23791340": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "23791342",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2163. doi: 10.1016/S0140-6736(13)61436-1."
+        }
+      ],
+      "hold": false
+    },
+    "23791342": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "23312808",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Mar 2;381(9868):744-51. doi: 10.1016/S0140-6736(12)61566-9."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "23791336",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2161. doi: 10.1016/S0140-6736(13)61432-4."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "23791337",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2161. doi: 10.1016/S0140-6736(13)61431-2."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "23791338",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2161-2. doi: 10.1016/S0140-6736(13)61433-6."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "23791339",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2162-3. doi: 10.1016/S0140-6736(13)61435-X."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "23791340",
+          "state": "reciprocal",
+          "source": "Lancet. 2013 Jun 22;381(9884):2162. doi: 10.1016/S0140-6736(13)61434-8."
+        }
+      ],
+      "hold": false
+    },
+    "24821880": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "24821883",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1889-94. doi: 10.1200/JCO.2013.52.4785."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385726",
+          "state": "outside_batch",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4172-3. doi: 10.1200/JCO.2014.58.5299."
+        }
+      ],
+      "hold": false
+    },
+    "24821881": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "24821880",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1868-70. doi: 10.1200/JCO.2014.55.4055."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "24861327",
+          "state": "reciprocal",
+          "source": "Nat Rev Urol. 2014 Jun;11(6):307. doi: 10.1038/nrurol.2014.128."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "24863165",
+          "state": "reciprocal",
+          "source": "Nat Rev Clin Oncol. 2014 Jul;11(7):378. doi: 10.1038/nrclinonc.2014.94."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385728",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4168-9. doi: 10.1200/JCO.2014.58.0498."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385730",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4171-2. doi: 10.1200/JCO.2014.58.5281."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385733",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4170. doi: 10.1200/JCO.2014.57.9318."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385734",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4169-70. doi: 10.1200/JCO.2014.57.3154."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25986790",
+          "state": "reciprocal",
+          "source": "J Urol. 2015 Jun;193(6):1932. doi: 10.1016/j.juro.2015.03.011."
+        }
+      ],
+      "hold": false
+    },
+    "24821883": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "24821880",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1868-70. doi: 10.1200/JCO.2014.55.4055."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "24861327",
+          "state": "reciprocal",
+          "source": "Nat Rev Urol. 2014 Jun;11(6):307. doi: 10.1038/nrurol.2014.128."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "24863165",
+          "state": "reciprocal",
+          "source": "Nat Rev Clin Oncol. 2014 Jul;11(7):378. doi: 10.1038/nrclinonc.2014.94."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385728",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4168-9. doi: 10.1200/JCO.2014.58.0498."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385733",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4170. doi: 10.1200/JCO.2014.57.9318."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385734",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4169-70. doi: 10.1200/JCO.2014.57.3154."
+        }
+      ],
+      "hold": false
+    },
+    "24861327": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "24821883",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1889-94. doi: 10.1200/JCO.2013.52.4785."
+        }
+      ],
+      "hold": false
+    },
+    "24863165": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "24821883",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1889-94. doi: 10.1200/JCO.2013.52.4785."
+        }
+      ],
+      "hold": false
+    },
+    "25385728": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "24821883",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1889-94. doi: 10.1200/JCO.2013.52.4785."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385726",
+          "state": "outside_batch",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4172-3. doi: 10.1200/JCO.2014.58.5299."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385730",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4171-2. doi: 10.1200/JCO.2014.58.5281."
+        }
+      ],
+      "hold": false
+    },
+    "25385730": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "25385728",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4168-9. doi: 10.1200/JCO.2014.58.0498."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "25385733",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4170. doi: 10.1200/JCO.2014.57.9318."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "25385734",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4169-70. doi: 10.1200/JCO.2014.57.3154."
+        }
+      ],
+      "hold": false
+    },
+    "25385733": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "24821883",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1889-94. doi: 10.1200/JCO.2013.52.4785."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385726",
+          "state": "outside_batch",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4172-3. doi: 10.1200/JCO.2014.58.5299."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385730",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4171-2. doi: 10.1200/JCO.2014.58.5281."
+        }
+      ],
+      "hold": false
+    },
+    "25385734": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        },
+        {
+          "kind": "CommentOn",
+          "pmid": "24821883",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1889-94. doi: 10.1200/JCO.2013.52.4785."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385726",
+          "state": "outside_batch",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4172-3. doi: 10.1200/JCO.2014.58.5299."
+        },
+        {
+          "kind": "CommentIn",
+          "pmid": "25385730",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Dec 20;32(36):4171-2. doi: 10.1200/JCO.2014.58.5281."
+        }
+      ],
+      "hold": false
+    },
+    "25986790": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "24821881",
+          "state": "reciprocal",
+          "source": "J Clin Oncol. 2014 Jun 20;32(18):1895-901. doi: 10.1200/JCO.2013.53.2465."
+        }
+      ],
+      "hold": false
+    },
+    "2617585": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "2345923",
+          "state": "reciprocal",
+          "source": "Trans R Soc Trop Med Hyg. 1990 Jan-Feb;84(1):174. doi: 10.1016/0035-9203(90)90421-a."
+        }
+      ],
+      "hold": false
+    },
+    "2648190": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "2677838",
+          "state": "reciprocal",
+          "source": "Neurology. 1989 Oct;39(10):1408-9. doi: 10.1212/wnl.39.10.1408."
+        }
+      ],
+      "hold": false
+    },
+    "26573884": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumIn",
+          "pmid": "26995708",
+          "state": "reciprocal",
+          "source": "Headache. 2016 Mar;56(3):616. doi: 10.1111/head.12811."
+        }
+      ],
+      "hold": true
+    },
+    "2677838": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "2648190",
+          "state": "reciprocal",
+          "source": "Neurology. 1989 Apr;39(4):590-2. doi: 10.1212/wnl.39.4.590."
+        }
+      ],
+      "hold": false
+    },
+    "26995708": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumFor",
+          "pmid": "26573884",
+          "state": "reciprocal",
+          "source": "Headache. 2016 Jan;56(1):153-61. doi: 10.1111/head.12712."
+        }
+      ],
+      "hold": true
+    },
+    "28600210": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "28677561",
+          "state": "reciprocal",
+          "source": "Lancet Oncol. 2017 Jul;18(7):843-845. doi: 10.1016/S1470-2045(17)30437-0."
+        }
+      ],
+      "hold": false
+    },
+    "28677561": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "28600210",
+          "state": "reciprocal",
+          "source": "Lancet Oncol. 2017 Jul;18(7):929-945. doi: 10.1016/S1470-2045(17)30404-7."
+        }
+      ],
+      "hold": false
+    },
+    "32892495": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "34465505",
+          "state": "reciprocal",
+          "source": "Am J Kidney Dis. 2021 Dec;78(6):774-776. doi: 10.1053/j.ajkd.2021.06.012."
+        }
+      ],
+      "hold": false
+    },
+    "33432225": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumIn",
+          "pmid": "33542523",
+          "state": "reciprocal",
+          "source": "Nat Biotechnol. 2021 Mar;39(3):387. doi: 10.1038/s41587-021-00841-7."
+        }
+      ],
+      "hold": true
+    },
+    "33542523": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumFor",
+          "pmid": "33432225",
+          "state": "reciprocal",
+          "source": "Nat Biotechnol. 2021 Jan;39(1):6-8. doi: 10.1038/s41587-020-00788-1."
+        }
+      ],
+      "hold": true
+    },
+    "34465505": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "32892495",
+          "state": "reciprocal",
+          "source": "Arthritis Rheumatol. 2021 Feb;73(2):347-354. doi: 10.1002/art.41501."
+        }
+      ],
+      "hold": false
+    },
+    "39705590": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "40038069",
+          "state": "reciprocal",
+          "source": "Am J Physiol Regul Integr Comp Physiol. 2025 May 1;328(5):R578-R580. doi: 10.1152/ajpregu.00041.2025."
+        }
+      ],
+      "hold": false
+    },
+    "40038069": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "39705590",
+          "state": "reciprocal",
+          "source": "Am J Physiol Regul Integr Comp Physiol. 2025 Feb 01;328(2):R181-R194. doi: 10.1152/ajpregu.00120.2024."
+        }
+      ],
+      "hold": false
+    },
+    "41484582": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumIn",
+          "pmid": "41902985",
+          "state": "reciprocal",
+          "source": "J Neurol. 2026 Mar 28;273(4):236. doi: 10.1007/s00415-026-13669-5."
+        }
+      ],
+      "hold": true
+    },
+    "41902985": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "ErratumFor",
+          "pmid": "41484582",
+          "state": "reciprocal",
+          "source": "J Neurol. 2026 Jan 3;273(1):55. doi: 10.1007/s00415-025-13589-w."
+        }
+      ],
+      "hold": true
+    },
+    "7578739": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8075298",
+          "state": "reciprocal",
+          "source": "Clin Infect Dis. 1994 May;18(5):845-6. doi: 10.1093/clinids/18.5.845."
+        }
+      ],
+      "hold": false
+    },
+    "7782491": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8195456",
+          "state": "reciprocal",
+          "source": "J Clin Psychopharmacol. 1994 Apr;14(2):144-5. doi: 10.1097/00004714-199404000-00010."
+        }
+      ],
+      "hold": false
+    },
+    "8075298": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "7578739",
+          "state": "reciprocal",
+          "source": "Clin Infect Dis. 1995 Jul;21(1):223. doi: 10.1093/clinids/21.1.223."
+        }
+      ],
+      "hold": false
+    },
+    "8195456": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "7782491",
+          "state": "reciprocal",
+          "source": "J Clin Psychopharmacol. 1995 Apr;15(2):144. doi: 10.1097/00004714-199504000-00014."
+        }
+      ],
+      "hold": false
+    },
+    "8299247": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8513599",
+          "state": "reciprocal",
+          "source": "Clin Nephrol. 1993 May;39(5):245-9."
+        }
+      ],
+      "hold": false
+    },
+    "8513599": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "8299247",
+          "state": "reciprocal",
+          "source": "Clin Nephrol. 1993 Dec;40(6):360."
+        }
+      ],
+      "hold": false
+    },
+    "8797761": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8797766",
+          "state": "reciprocal",
+          "source": "J Natl Cancer Inst. 1996 Sep 18;88(18):1269-75. doi: 10.1093/jnci/88.18.1269."
+        }
+      ],
+      "hold": false
+    },
+    "8797766": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "8797761",
+          "state": "reciprocal",
+          "source": "J Natl Cancer Inst. 1996 Sep 18;88(18):1255-6. doi: 10.1093/jnci/88.18.1255."
+        }
+      ],
+      "hold": false
+    },
+    "8996263": {
+      "in_index": true,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentIn",
+          "pmid": "9448226",
+          "state": "reciprocal",
+          "source": "J Am Acad Dermatol. 1998 Jan;38(1):130-2. doi: 10.1016/s0190-9622(98)70562-6."
+        }
+      ],
+      "hold": false
+    },
+    "9448226": {
+      "in_index": false,
+      "version": "1",
+      "links": [
+        {
+          "kind": "CommentOn",
+          "pmid": "8996263",
+          "state": "reciprocal",
+          "source": "J Am Acad Dermatol. 1997 Jan;36(1):67-71. doi: 10.1016/s0190-9622(97)70327-x."
+        }
+      ],
+      "hold": false
+    }
+  }
+}

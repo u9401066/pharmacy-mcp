@@ -5851,3 +5851,26 @@ python scripts/atc3_index_links.py "$out/u52-preflight.json" "$out/u52-index.jso
 [收件](architecture/atc3/u53-intake.json) 保留五條警告與替代查詢。被忽略停用詞的 u53-fcon 原頁只含 100/271 筆，已排除，改寫查詢的 98 筆不代表補完原集合。對可用的 u53-teitr [按年份分四頁](architecture/atc3/u53-windows.json)，142 筆去重為 141，新增 41 個首頁以外的 PMID。[18 頁](architecture/atc3/u53-receipts.json) 共有 358 個 PMID，130 個新收件，33478218 因版本差異隔離。
 
 [本期增量](architecture/audits/ddi-20270102-u53b.json) 三對，圖譜 1,481 對、[1,427 篇有收件](architecture/atc3/u53b-status.json)。[110 組訊號與 11 項終點](architecture/audits/ddi-20270102-actions-u53b.json) 待查。[最新進度](architecture/atc3/progress-114-u53b.json) 仍為 320/459，至少一位 344 席，產品欄位吻合且有三位 204 席。[閱讀差異](architecture/atc3/reading-changes-u53b.json) 新增 18 條，共 11 篇。
+
+## u54
+
+[29 條物質查詢](architecture/atc3/u54-receipts.json) 分成 49 頁。[按年份拆分](architecture/atc3/u54-windows.json) 找回首頁以外的 396 個 PMID，其中 333 個未出現在 u53b。去重 1,610 篇，[預檢](architecture/atc3/u54-preflight.json) 後取 1,053 篇新索引，433 篇沒有摘要。未經核對的研究不改變 320/459。
+
+[物質角色](architecture/atc3/u54-roles.json) 依 PMID 和查詢物質去重，共 1,060 個閱讀方向。保留同一篇涉及不同物質的情形。只把具註冊號、不同於目標的物質列為線索，核對給藥、藥理、藥動、治療或拮抗的索引限定詞。單篇若有多個候選，仍須逐項確認拼字和暴露。
+
+| 優先工作 | 方向數 | 核對例 |
+| --- | ---: | --- |
+| 查實際分組 | 120 | [18155054](https://pubmed.ncbi.nlm.nih.gov/18155054/) 將 neomycin 和 EMLA 分在兩組，不能拆出兩組交互作用 |
+| 補原文 | 263 | [4670729](https://pubmed.ncbi.nlm.nih.gov/4670729/) 有 stanozolol、phenformin 和 theophylline 索引，未證實共同給藥 |
+| 查拼寫或角色 | 110 | 摘要未逐字出現目標和至少一位候選，保留缺口 |
+| 查衍生物 | 49 | [2807621](https://pubmed.ncbi.nlm.nih.gov/2807621/) 實際研究 ambroxol 與 clenbuterol。Bromhexine 只有類似物與衍生物標記 |
+
+其餘 518 個方向分別保留研究設計、物種、物質角色和出版連結等判斷。[58 筆關聯](architecture/atc3/u54-links.json) 有 55 筆雙向相符。六篇有勘誤的原文全數暫停，三則勘誤具 PMID 也一併暫停。未列 PMID 的三則需按期刊卷頁追查，不能推定撤稿。
+
+以下從本機留存的收件重播。先核對原查詢與交疊版本，再驗證 MEDLINE 索引及雙向關聯。內容或雜湊不同即停止。比對結果見 [分流清單](architecture/atc3/u54-roles.json)。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src .venv/bin/python scripts/atc3_index_roles.py "$d"/u54-{receipts,preflight,index}.json "$c/u54-medline.json" "$d/u54-links.json" "$c/u54-comments.json" "$c" | diff - "$d/u54-roles.json"
+```

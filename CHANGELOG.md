@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Prioritize indexed substances](docs/atc3.md#u54) across 1,053 new records. Separate derivative matches, review 58 publication links and quarantine six originals with corrections.
+
 - [Distinguish a levomethadone signal from antipyrine measurements](docs/atc3.md#u53b) in evidence 2027.1.2.27. Add the active urine pH comparison and a matched observational cohort for teicoplanin. Keep all five search warnings.
 
 - [Recheck secondary endpoints in credited studies](docs/atc3.md#u52). Batch 39 articles across 24 slots and verify reciprocal publication notices. Surface the IELSG-19 enrollment correction without counting another study.

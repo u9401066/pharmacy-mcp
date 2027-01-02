@@ -674,6 +674,9 @@ def linked_holds():
     path = T["ROOT"] / "u22-links.json"
     if sha(path) != "58720ed0b6dbee299a918f9142c9a01f51356ca92d815fa7c4bbf8b7f7fc0014":
         raise ValueError("Changed publication notice ledger")
+    extra = T["ROOT"] / "u54-links.json"
+    if sha(extra) != "146b1697e8cc5440fa44d20aa36770fe8aad6b359697d6013b526099e9aa1acb":
+        raise ValueError("Changed substance index notice ledger")
     links = T["ROOT"] / "u52-links.json"
     review = T["ROOT"] / "u52-correction.json"
     if (
@@ -683,8 +686,10 @@ def linked_holds():
     ):
         raise ValueError("Changed IELSG-19 correction review")
     # Only the reviewed original can be reused. Never count the erratum.
-    return frozenset(read(path)["held"]) | (
-        set(read(links)["held"]) - {read(review)["pmid"]}
+    return (
+        frozenset(read(path)["held"])
+        | set(read(extra)["held"])
+        | (set(read(links)["held"]) - {read(review)["pmid"]})
     )
 
 

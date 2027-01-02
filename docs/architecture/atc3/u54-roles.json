@@ -1,0 +1,3660 @@
+{
+  "scope": "indexed_roles_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "u54-receipts.json": "97c21f100b65a550df79f850476bdf1741e7af5febc3b57a3442c78347e3383c",
+    "u54-preflight.json": "d2d87e9534ca698fe202ed463a5939d086c73b41c26d3dbb3b6f86d716370802",
+    "u54-index.json": "c7682fbe631f9c6ac107dea47d41af88a5e6a3a6514fd52dd3799d7745b2310e",
+    "u54-medline.json": "cd506b46d0a5d310d31d361dc8802ac279e5d534b7162dc3ae7bcd79b2188df3",
+    "u54-links.json": "146b1697e8cc5440fa44d20aa36770fe8aad6b359697d6013b526099e9aa1acb",
+    "u54-comments.json": "06a8b4f38de9908f41bd64eeccc427f2430ba24f90ca945fc13e5e125ea20320"
+  },
+  "through": "20270102-u53b",
+  "pmids": 1053,
+  "directions": 1060,
+  "counts": {
+    "check_derivative": 49,
+    "check_design": 158,
+    "check_partner_role": 31,
+    "check_species": 140,
+    "check_spelling_or_role": 110,
+    "check_target_role": 155,
+    "hold_notice": 6,
+    "inspect_arms": 120,
+    "retrieve_original": 263,
+    "review_version_or_link": 28
+  },
+  "groups": {
+    "check_derivative": {
+      "Bromhexine": {
+        "1056122": [],
+        "2424848": [],
+        "2807621": [],
+        "3052462": [],
+        "4075364": [],
+        "581988": []
+      },
+      "Noscapine": {
+        "15828811": [],
+        "16279766": [],
+        "16784870": [],
+        "21501599": [],
+        "21523542": [],
+        "21972248": [],
+        "22320354": [],
+        "22785532": [],
+        "23289148": [],
+        "25050880": [],
+        "25412316": [],
+        "27777381": [],
+        "27939522": [],
+        "31714012": [],
+        "3237755": [],
+        "32657585": [],
+        "33687299": [],
+        "39688535": [],
+        "40560438": []
+      },
+      "Prazosin": {
+        "1679435": [],
+        "18234154": [],
+        "19806783": [],
+        "2148192": [],
+        "2982538": [],
+        "40669291": [],
+        "9038218": [],
+        "9380680": [],
+        "9730954": []
+      },
+      "Dyphylline": {
+        "18260013": []
+      },
+      "Fusidic Acid": {
+        "2367323": [],
+        "8058647": []
+      },
+      "Tetrabenazine": {
+        "27032821": [],
+        "28712464": [],
+        "33362950": [],
+        "41866636": []
+      },
+      "Chlorambucil": {
+        "278211": [],
+        "6871484": [],
+        "7139649": []
+      },
+      "Teicoplanin": {
+        "29304832": [],
+        "34873186": [],
+        "36002115": [],
+        "37270761": []
+      },
+      "Trazodone": {
+        "340314": []
+      }
+    },
+    "check_design": {
+      "Chlorambucil": {
+        "10229142": [],
+        "12853695": [],
+        "16681776": [],
+        "1756770": [],
+        "1764849": [],
+        "189713": [],
+        "1948544": [],
+        "19840735": [],
+        "22242822": [],
+        "23832471": [],
+        "2450325": [],
+        "2541386": [],
+        "3801807": [],
+        "4004968": [],
+        "4333065": [],
+        "51345": [],
+        "557845": [],
+        "5846029": [],
+        "6187634": [],
+        "6246471": [],
+        "6401148": [],
+        "7656849": [],
+        "8709652": [],
+        "8711194": [],
+        "8833411": [],
+        "8866145": [],
+        "9381277": [],
+        "975014": []
+      },
+      "Trihexyphenidyl": {
+        "10362448": [],
+        "10641605": [],
+        "22244366": [],
+        "26185621": [],
+        "26433836": [],
+        "2883717": [],
+        "2886522": [],
+        "39387192": [],
+        "8609934": []
+      },
+      "N-Methylscopolamine": {
+        "10870922": []
+      },
+      "Dantrolene": {
+        "11004072": [],
+        "16566575": [],
+        "1685257": [],
+        "2082117": [],
+        "2895595": [],
+        "2937600": [],
+        "29548378": [],
+        "33745142": [],
+        "3451498": [],
+        "6584489": [],
+        "7082213": [],
+        "7189384": [],
+        "7268231": [],
+        "7486124": [],
+        "750924": [],
+        "7717493": []
+      },
+      "Filgrastim": {
+        "11279646": [],
+        "12844025": [],
+        "15213940": [],
+        "17408553": [],
+        "21966782": [],
+        "22136858": [],
+        "22922914": [],
+        "25618211": [],
+        "29973099": [],
+        "40335302": [],
+        "7485104": [],
+        "7544054": [],
+        "9425696": []
+      },
+      "Fusidic Acid": {
+        "11703417": [],
+        "15993774": [],
+        "16019268": [],
+        "16211339": [],
+        "16489910": [],
+        "16876452": [],
+        "18191692": [],
+        "28869804": [],
+        "3367058": [],
+        "7973042": [],
+        "9309754": []
+      },
+      "Nystatin": {
+        "11921643": [],
+        "15120763": [],
+        "21121942": [],
+        "21732154": [],
+        "24850125": [],
+        "4286126": [],
+        "5565341": [],
+        "6841949": [],
+        "8193418": []
+      },
+      "Teicoplanin": {
+        "12069025": [],
+        "16283218": [],
+        "17915116": [],
+        "18703232": [],
+        "20108525": [],
+        "2143722": [],
+        "21870068": [],
+        "27368420": [],
+        "2956232": [],
+        "31373467": [],
+        "36210541": [],
+        "7672872": []
+      },
+      "Prazosin": {
+        "12193485": [],
+        "17576303": [],
+        "6583999": [],
+        "7292748": [],
+        "9431876": [],
+        "9650000": []
+      },
+      "Hexachlorocyclohexane": {
+        "12813312": [],
+        "62851": []
+      },
+      "Neomycin": {
+        "14686993": [],
+        "1945586": [],
+        "29933854": [],
+        "4363858": [],
+        "509284": [],
+        "7875849": []
+      },
+      "Dihydroergotamine": {
+        "14722822": [],
+        "15265058": [],
+        "21322468": [],
+        "21468675": [],
+        "2335480": [],
+        "2880021": [],
+        "29554054": [],
+        "3178458": [],
+        "408605": [],
+        "698014": [],
+        "7101891": [],
+        "8550366": []
+      },
+      "dexchlorpheniramine": {
+        "15811754": [],
+        "17337410": [],
+        "20304368": [],
+        "20422858": [],
+        "21055672": [],
+        "24206369": [],
+        "24682736": [],
+        "25438028": [],
+        "29432966": []
+      },
+      "Trazodone": {
+        "16050439": [],
+        "17071547": [],
+        "17923275": [],
+        "18671926": [],
+        "28667541": [],
+        "28953513": [],
+        "31743428": [],
+        "377453": [],
+        "3779574": [],
+        "3944071": []
+      },
+      "Dyphylline": {
+        "17642199": [],
+        "7361784": []
+      },
+      "Tetrabenazine": {
+        "1795112": [],
+        "22244366": [],
+        "22962383": [],
+        "6303489": [],
+        "8100184": [],
+        "8105027": []
+      },
+      "teferrol": {
+        "21487157": []
+      },
+      "Noscapine": {
+        "24755408": []
+      },
+      "Tinidazole": {
+        "28735656": []
+      },
+      "Permethrin": {
+        "33269674": []
+      },
+      "Risdiplam": {
+        "40146369": []
+      },
+      "Bromhexine": {
+        "6884225": []
+      }
+    },
+    "check_partner_role": {
+      "Noscapine": {
+        "12644580": [],
+        "13564408": [],
+        "13628279": [],
+        "13663452": [],
+        "17008104": [],
+        "23117045": [],
+        "28502297": [],
+        "28622054": [],
+        "31923504": [],
+        "32784088": []
+      },
+      "Tinidazole": {
+        "140792": [],
+        "7118778": []
+      },
+      "Dyphylline": {
+        "1473187": []
+      },
+      "Dihydroergotamine": {
+        "1780489": []
+      },
+      "Bromhexine": {
+        "18835672": [],
+        "20031363": []
+      },
+      "Tetrabenazine": {
+        "19170197": []
+      },
+      "Trihexyphenidyl": {
+        "19182155": [],
+        "4037749": []
+      },
+      "Trazodone": {
+        "19351801": []
+      },
+      "Nystatin": {
+        "2038352": [],
+        "511333": []
+      },
+      "N-Methylscopolamine": {
+        "21777958": []
+      },
+      "Prazosin": {
+        "2360263": []
+      },
+      "Permethrin": {
+        "25498136": [],
+        "26324827": []
+      },
+      "Chlorambucil": {
+        "3381269": []
+      },
+      "Fusidic Acid": {
+        "34874240": []
+      },
+      "Dantrolene": {
+        "4853611": []
+      },
+      "Neomycin": {
+        "7374608": []
+      },
+      "Hexachlorocyclohexane": {
+        "9169059": []
+      }
+    },
+    "check_species": {
+      "N-Methylscopolamine": {
+        "10063486": [],
+        "10069511": [],
+        "10455271": [],
+        "10708730": [],
+        "11250872": [],
+        "11534857": [],
+        "12023535": [],
+        "12119286": [],
+        "12456425": [],
+        "12464352": [],
+        "12909189": [],
+        "1426023": [],
+        "14500743": [],
+        "14534362": [],
+        "14711931": [],
+        "14729111": [],
+        "15033377": [],
+        "1610405": [],
+        "17052840": [],
+        "17053897": [],
+        "17140703": [],
+        "1738116": [],
+        "1741770": [],
+        "17446301": [],
+        "17552496": [],
+        "17890325": [],
+        "18270476": [],
+        "1905013": [],
+        "19401618": [],
+        "2153827": [],
+        "2156059": [],
+        "2167259": [],
+        "22750577": [],
+        "2287490": [],
+        "2385234": [],
+        "2397745": [],
+        "24558448": [],
+        "24863257": [],
+        "25650309": [],
+        "26511338": [],
+        "2770414": [],
+        "2788247": [],
+        "6247095": [],
+        "7477441": [],
+        "7690450": [],
+        "7805774": [],
+        "7895765": [],
+        "8075869": [],
+        "8543067": [],
+        "8670170": [],
+        "9152396": [],
+        "9454818": [],
+        "9761314": []
+      },
+      "Prazosin": {
+        "10078564": [],
+        "11959086": [],
+        "12582834": [],
+        "1282075": [],
+        "17347325": [],
+        "21605667": [],
+        "2164161": [],
+        "2262892": [],
+        "2410671": [],
+        "2536869": [],
+        "2547482": [],
+        "26136480": [],
+        "2867620": [],
+        "3136765": [],
+        "32133594": [],
+        "38981917": [],
+        "3942672": [],
+        "6143232": [],
+        "6147208": [],
+        "6151199": [],
+        "6628503": [],
+        "6721962": [],
+        "8885893": [],
+        "9040456": [],
+        "9099430": []
+      },
+      "Trihexyphenidyl": {
+        "1079721": []
+      },
+      "butenafine": {
+        "10909187": [],
+        "12895182": [],
+        "26613974": []
+      },
+      "Permethrin": {
+        "11129700": []
+      },
+      "Dihydroergotamine": {
+        "11132397": [],
+        "1436092": [],
+        "15680276": [],
+        "9205951": []
+      },
+      "Bromhexine": {
+        "11167983": []
+      },
+      "Hexachlorocyclohexane": {
+        "11329709": [],
+        "15910787": [],
+        "1705168": [],
+        "6204672": []
+      },
+      "Teicoplanin": {
+        "12583543": [],
+        "18007101": [],
+        "2967800": [],
+        "39794818": [],
+        "7957277": [],
+        "9031876": [],
+        "9458980": []
+      },
+      "Nystatin": {
+        "15262418": []
+      },
+      "Fusidic Acid": {
+        "16384660": [],
+        "26729501": [],
+        "31051286": [],
+        "3485089": [],
+        "856009": []
+      },
+      "Chlorambucil": {
+        "1685551": [],
+        "2841846": [],
+        "3932908": [],
+        "4213444": [],
+        "6278848": [],
+        "809049": [],
+        "8556412": []
+      },
+      "Trazodone": {
+        "17225163": []
+      },
+      "Neomycin": {
+        "18406351": [],
+        "22264589": [],
+        "30620760": [],
+        "3960109": [],
+        "6972421": [],
+        "6981572": [],
+        "8112618": [],
+        "9831667": []
+      },
+      "Dantrolene": {
+        "22266779": [],
+        "7509601": [],
+        "7733515": [],
+        "900461": []
+      },
+      "Dyphylline": {
+        "2487382": []
+      },
+      "dexchlorpheniramine": {
+        "2523357": [],
+        "28601540": [],
+        "2971624": []
+      },
+      "Noscapine": {
+        "25705811": [],
+        "25726170": [],
+        "25890335": [],
+        "26377107": [],
+        "27830833": [],
+        "31950839": [],
+        "40339472": [],
+        "41686195": []
+      },
+      "Palivizumab": {
+        "29411151": []
+      },
+      "Tetrabenazine": {
+        "572441": []
+      },
+      "teferrol": {
+        "7858407": []
+      }
+    },
+    "check_spelling_or_role": {
+      "Bromhexine": {
+        "10234759": [
+          "Aminophylline",
+          "Diphenhydramine"
+        ],
+        "17221252": [
+          "Cyclosporine",
+          "Pilocarpine"
+        ],
+        "593276": [
+          "Acetylcysteine",
+          "Albuterol",
+          "Aminophylline",
+          "Metaproterenol",
+          "Potassium Iodide",
+          "Terbutaline"
+        ]
+      },
+      "Neomycin": {
+        "105479": [
+          "Bacitracin",
+          "Ethambutol",
+          "Ethionamide",
+          "Isoniazid",
+          "Kanamycin",
+          "Rifampin",
+          "Streptomycin"
+        ],
+        "1153692": [
+          "Glucose",
+          "Phenytoin",
+          "Tetracycline",
+          "Trimethoprim"
+        ],
+        "21247661": [
+          "Bacitracin",
+          "Gramicidin",
+          "Petrolatum",
+          "Polymyxin B",
+          "Theophylline"
+        ],
+        "30895432": [
+          "Chlorhexidine",
+          "Lidocaine",
+          "Silver Nitrate"
+        ],
+        "3634787": [
+          "Bacitracin",
+          "Chloramphenicol",
+          "Fusidic Acid",
+          "Methicillin",
+          "Minocycline",
+          "Novobiocin",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline"
+        ],
+        "9771042": [
+          "Amoxicillin-Potassium Clavulanate Combination",
+          "Ampicillin",
+          "Carbenicillin",
+          "Cefuroxime",
+          "Cephalexin",
+          "Chloramphenicol",
+          "Ciprofloxacin",
+          "Doxycycline",
+          "Erythromycin",
+          "Lincomycin",
+          "Oxacillin",
+          "Rifampin",
+          "Spiramycin",
+          "Streptomycin",
+          "Tetracycline"
+        ]
+      },
+      "Chlorambucil": {
+        "1081272": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate",
+          "Prednisone"
+        ],
+        "1082190": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Leucovorin",
+          "Methotrexate"
+        ],
+        "11685595": [
+          "Cyclophosphamide",
+          "Cyclosporine",
+          "Prednisolone"
+        ],
+        "1175124": [
+          "Cyclophosphamide",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "14593489": [
+          "Methotrexate",
+          "Naproxen"
+        ],
+        "14671893": [
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Hydrocortisone",
+          "Methotrexate",
+          "Methylprednisolone",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "16681775": [
+          "Cisplatin",
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Etoposide",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "175914": [
+          "Mechlorethamine",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "17962207": [
+          "Cyclophosphamide",
+          "Dexamethasone",
+          "Doxorubicin",
+          "Methotrexate",
+          "Prednisolone",
+          "Vincristine"
+        ],
+        "1951339": [
+          "Cyclophosphamide",
+          "Cyclosporine",
+          "Methylprednisolone"
+        ],
+        "1955050": [
+          "Azathioprine",
+          "Cyclophosphamide"
+        ],
+        "19696007": [
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Hydrocortisone",
+          "Methotrexate",
+          "Methylprednisolone",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "19816715": [
+          "Cyclophosphamide",
+          "Cyclosporine",
+          "Prednisone"
+        ],
+        "2009322": [
+          "Calcium",
+          "Ethanol",
+          "Hydrogen Peroxide",
+          "Methotrexate"
+        ],
+        "2058987": [
+          "Prednisone"
+        ],
+        "2272044": [
+          "Cyclophosphamide",
+          "Epirubicin",
+          "Fluorouracil",
+          "Methotrexate",
+          "Tamoxifen"
+        ],
+        "2465940": [
+          "Dactinomycin",
+          "Leucovorin",
+          "Methotrexate"
+        ],
+        "2703006": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "3023204": [
+          "Dactinomycin",
+          "Leucovorin",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "3027827": [
+          "Cisplatin",
+          "Dactinomycin",
+          "Etoposide",
+          "Methotrexate"
+        ],
+        "3572934": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "406695": [
+          "Altretamine",
+          "Cisplatin",
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Fluorouracil",
+          "Mechlorethamine",
+          "Melphalan",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Thiotepa",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "46716": [
+          "Bleomycin",
+          "Dactinomycin",
+          "Mercaptopurine",
+          "Methotrexate"
+        ],
+        "582641": [
+          "Cyclophosphamide",
+          "Methotrexate",
+          "Prednisolone",
+          "Vincristine"
+        ],
+        "6210049": [
+          "Bleomycin",
+          "Cisplatin",
+          "Dactinomycin",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "6438457": [
+          "Altretamine",
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Fluorouracil",
+          "Melphalan",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "6548316": [
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Methotrexate",
+          "Prednisolone",
+          "Prednisone",
+          "Procarbazine",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "6685644": [
+          "Doxorubicin",
+          "Fluorouracil",
+          "Methotrexate",
+          "Prednisone",
+          "Tamoxifen",
+          "Vincristine"
+        ],
+        "69343": [
+          "Bleomycin",
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "7036281": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "7048518": [
+          "Doxorubicin",
+          "Fluorouracil",
+          "Methotrexate",
+          "Prednisone",
+          "Tamoxifen",
+          "Vincristine"
+        ],
+        "7479244": [
+          "Bleomycin",
+          "Epirubicin",
+          "Lomustine",
+          "Mechlorethamine",
+          "Methotrexate",
+          "Prednisone",
+          "Procarbazine",
+          "Vincristine"
+        ],
+        "7519787": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "7521662": [
+          "Bleomycin",
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Etoposide",
+          "Methotrexate",
+          "Methylprednisolone",
+          "Prednisolone",
+          "Vincristine",
+          "Vindesine"
+        ],
+        "7560773": [
+          "Cyclosporine",
+          "Prednisone"
+        ],
+        "75620": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Mercaptopurine",
+          "Methotrexate"
+        ],
+        "804841": [
+          "Cyclophosphamide",
+          "Digoxin",
+          "Pheniramine",
+          "Prednisone"
+        ],
+        "8200366": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Doxorubicin",
+          "Etoposide",
+          "Hydroxyurea",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "866793": [
+          "Dactinomycin",
+          "Ifosfamide",
+          "Methotrexate"
+        ],
+        "8678539": [
+          "Bleomycin",
+          "Cisplatin",
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Doxorubicin",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "9649148": [
+          "Carmustine",
+          "Cisplatin",
+          "Cyclophosphamide",
+          "Cytarabine",
+          "Dexamethasone",
+          "Doxorubicin",
+          "Fluorouracil",
+          "Hydrocortisone",
+          "Melphalan",
+          "Methotrexate",
+          "Methylprednisolone",
+          "Prednisone",
+          "Vincristine"
+        ]
+      },
+      "Fusidic Acid": {
+        "1242238": [
+          "Amoxicillin",
+          "Amphotericin B",
+          "Cloxacillin",
+          "Erythromycin",
+          "Kanamycin",
+          "Probenecid"
+        ],
+        "12466411": [
+          "Rifampin"
+        ],
+        "12695638": [
+          "Amikacin",
+          "Ampicillin",
+          "Ceftazidime",
+          "Cefuroxime",
+          "Ciprofloxacin",
+          "Methicillin",
+          "Rifampin",
+          "Sulbactam"
+        ],
+        "17331125": [
+          "Rifampin"
+        ],
+        "27170040": [
+          "Linezolid",
+          "Rifampin"
+        ],
+        "32726675": [
+          "Doxycycline",
+          "Rifampin",
+          "Trimethoprim, Sulfamethoxazole Drug Combination"
+        ],
+        "3634787": [
+          "Bacitracin",
+          "Chloramphenicol",
+          "Methicillin",
+          "Minocycline",
+          "Neomycin",
+          "Novobiocin",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline"
+        ],
+        "8889725": [
+          "Rifampin",
+          "Teicoplanin"
+        ],
+        "9870758": [
+          "Mupirocin",
+          "Rifampin"
+        ],
+        "9987191": [
+          "Erythromycin",
+          "Mupirocin",
+          "Rifampin"
+        ]
+      },
+      "Teicoplanin": {
+        "12562708": [
+          "Rifampin"
+        ],
+        "8889725": [
+          "Fusidic Acid",
+          "Rifampin"
+        ]
+      },
+      "Trihexyphenidyl": {
+        "131027": [
+          "Diazepam",
+          "Haloperidol",
+          "Mesoridazine",
+          "Prochlorperazine"
+        ],
+        "1350495": [
+          "Caffeine",
+          "Diazepam",
+          "Haloperidol"
+        ],
+        "26125259": [
+          "Baclofen",
+          "Botulinum Toxins, Type A",
+          "Carbamazepine",
+          "Diazepam",
+          "Haloperidol"
+        ],
+        "3619710": [
+          "Carbidopa",
+          "Clonazepam",
+          "Levodopa",
+          "Primidone",
+          "Propranolol"
+        ],
+        "3796827": [
+          "Clonazepam",
+          "Diazepam",
+          "Propranolol"
+        ]
+      },
+      "Prazosin": {
+        "1428267": [
+          "Captopril",
+          "Digoxin"
+        ],
+        "15850595": [
+          "Diazepam",
+          "Yohimbine"
+        ],
+        "2118705": [
+          "Propranolol"
+        ],
+        "2202853": [
+          "Hydrochlorothiazide",
+          "Nadolol",
+          "Propranolol"
+        ],
+        "2316649": [
+          "Atropine",
+          "Carbachol",
+          "Ketanserin",
+          "Nicotine",
+          "Phentolamine",
+          "Propranolol",
+          "Tetrodotoxin",
+          "Yohimbine"
+        ],
+        "3316599": [
+          "Glucose",
+          "Propantheline",
+          "Propranolol"
+        ],
+        "3345614": [
+          "Albuterol",
+          "Furosemide",
+          "Methyldopa",
+          "Propranolol"
+        ],
+        "3520086": [
+          "Propranolol"
+        ],
+        "3560631": [
+          "Hydralazine",
+          "Hydrochlorothiazide",
+          "Propranolol"
+        ],
+        "368538": [
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "3923176": [
+          "Captopril",
+          "Digoxin",
+          "Dopamine",
+          "Hydralazine",
+          "Nitroglycerin",
+          "Nitroprusside"
+        ],
+        "3987782": [
+          "Amiloride",
+          "Atenolol",
+          "Chlorthalidone",
+          "Hydrochlorothiazide",
+          "Propranolol"
+        ],
+        "4021272": [
+          "Propranolol"
+        ],
+        "447083": [
+          "Guanethidine",
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "6103981": [
+          "Clonidine",
+          "Guanethidine",
+          "Methyldopa",
+          "Metoprolol",
+          "Propranolol",
+          "Reserpine"
+        ],
+        "6141834": [
+          "Alprenolol",
+          "Hydrochlorothiazide",
+          "Labetalol",
+          "Metoprolol",
+          "Pindolol",
+          "Propranolol"
+        ],
+        "6361679": [
+          "Captopril",
+          "Digoxin",
+          "Hydralazine"
+        ],
+        "6410501": [
+          "Digoxin",
+          "Nitroglycerin"
+        ],
+        "6710045": [
+          "Digoxin"
+        ],
+        "6732937": [
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "6949460": [
+          "Digoxin",
+          "Furosemide"
+        ],
+        "8500246": [
+          "Enalapril",
+          "Hydralazine",
+          "Isosorbide Dinitrate",
+          "Warfarin"
+        ],
+        "8765149": [
+          "Epinephrine",
+          "Isoproterenol",
+          "Methoxamine",
+          "Propranolol"
+        ]
+      },
+      "Dantrolene": {
+        "15363951": [
+          "Nickel",
+          "Nifedipine",
+          "Propranolol",
+          "Staurosporine",
+          "Tetradecanoylphorbol Acetate",
+          "Thapsigargin"
+        ],
+        "22008466": [
+          "Calcimycin",
+          "Cyclosporine",
+          "Flunarizine",
+          "Hypochlorous Acid",
+          "Nifedipine",
+          "Verapamil"
+        ]
+      },
+      "Dihydroergotamine": {
+        "1663091": [
+          "Lidocaine"
+        ],
+        "1726036": [
+          "Heparin",
+          "Warfarin"
+        ],
+        "1960056": [
+          "Metoclopramide"
+        ],
+        "26359823": [
+          "Diphenhydramine",
+          "Ketorolac",
+          "Metoclopramide",
+          "Prochlorperazine"
+        ],
+        "3114048": [
+          "Fludrocortisone",
+          "Metoclopramide",
+          "Sodium"
+        ],
+        "3754636": [
+          "Aspirin",
+          "Heparin",
+          "Sulfinpyrazone",
+          "Warfarin"
+        ],
+        "6598055": [
+          "Propranolol"
+        ],
+        "983076": [
+          "Propranolol"
+        ]
+      },
+      "N-Methylscopolamine": {
+        "16641315": [
+          "Gallamine Triethiodide"
+        ]
+      },
+      "Tinidazole": {
+        "1876335": [
+          "Amoxicillin",
+          "Bismuth"
+        ]
+      },
+      "Noscapine": {
+        "20546197": [
+          "Aminophylline",
+          "Budesonide",
+          "Cetirizine",
+          "Chlorpheniramine",
+          "Domperidone",
+          "Omeprazole",
+          "Prednisone"
+        ],
+        "33140690": [
+          "Coronavirus 3C Proteases"
+        ]
+      },
+      "Permethrin": {
+        "20609139": [
+          "Petrolatum",
+          "Propranolol",
+          "Sulfur"
+        ]
+      },
+      "Nystatin": {
+        "22253034": [
+          "Fluconazole",
+          "Sodium Chloride"
+        ],
+        "3896727": [
+          "Acyclovir",
+          "Amphotericin B",
+          "Cyclophosphamide",
+          "Etoposide",
+          "Methotrexate",
+          "Prednisolone"
+        ],
+        "7234843": [
+          "Cimetidine"
+        ]
+      },
+      "Filgrastim": {
+        "39748616": [
+          "Cisplatin",
+          "Doxorubicin",
+          "Methotrexate",
+          "Polyethylene Glycols",
+          "Vinblastine"
+        ]
+      },
+      "Trazodone": {
+        "924703": [
+          "Diazepam",
+          "Ethanol"
+        ]
+      }
+    },
+    "check_target_role": {
+      "teferrol": {
+        "10048613": [],
+        "13090393": [],
+        "30882255": [],
+        "6843035": []
+      },
+      "N-Methylscopolamine": {
+        "10069514": [],
+        "1472064": [],
+        "1686517": [],
+        "1927286": [],
+        "1980074": [],
+        "2165399": [],
+        "2314479": [],
+        "2471534": [],
+        "3122083": [],
+        "3589030": [],
+        "3887446": [],
+        "4087006": [],
+        "535693": [],
+        "6272529": [],
+        "6452019": [],
+        "6470148": [],
+        "6717612": [],
+        "6830935": [],
+        "6957998": [],
+        "7071454": [],
+        "7706260": [],
+        "8016717": [],
+        "8019342": [],
+        "8302281": [],
+        "8461267": [],
+        "8485852": [],
+        "8626765": [],
+        "8661571": [],
+        "8663385": [],
+        "8663391": [],
+        "9122463": []
+      },
+      "Filgrastim": {
+        "10410585": [],
+        "10816027": [],
+        "11352955": [],
+        "11693799": [],
+        "12745648": [],
+        "15265969": [],
+        "16387512": [],
+        "16565735": [],
+        "19693500": [],
+        "20045791": [],
+        "21256085": [],
+        "21385882": [],
+        "23059755": [],
+        "38216368": [],
+        "7526508": [],
+        "7541660": [],
+        "8605328": [],
+        "8639865": [],
+        "8831993": [],
+        "9124194": [],
+        "9216710": [],
+        "9242530": [],
+        "9360783": [],
+        "9920827": []
+      },
+      "Neomycin": {
+        "1127993": [],
+        "14106088": [],
+        "14121288": [],
+        "14230954": [],
+        "14263634": [],
+        "2041204": [],
+        "234642": [],
+        "4306977": [],
+        "4339952": [],
+        "4943582": [],
+        "4966320": [],
+        "596271": [],
+        "6072868": [],
+        "7383547": []
+      },
+      "dexchlorpheniramine": {
+        "11763008": [],
+        "12235557": [],
+        "12423300": [],
+        "14670290": [],
+        "19924675": [],
+        "2879487": [],
+        "3074454": [],
+        "7569613": []
+      },
+      "Fusidic Acid": {
+        "1176375": [],
+        "4835475": [],
+        "6116764": []
+      },
+      "Dihydroergotamine": {
+        "1235144": [],
+        "13015718": [],
+        "17882487": [],
+        "2778623": []
+      },
+      "Chlorambucil": {
+        "13943832": [],
+        "13968200": [],
+        "13974923": [],
+        "14057717": [],
+        "14131637": [],
+        "14131913": [],
+        "14139294": [],
+        "14159216": [],
+        "14179434": [],
+        "14194581": [],
+        "14198511": [],
+        "14202592": [],
+        "14209555": [],
+        "14230681": [],
+        "14277012": [],
+        "14302145": [],
+        "14328048": [],
+        "14329163": [],
+        "25948192": [],
+        "4440395": [],
+        "4494537": [],
+        "4707372": [],
+        "4839653": [],
+        "4937040": [],
+        "5137252": [],
+        "5685733": [],
+        "6457683": [],
+        "8929481": []
+      },
+      "Nystatin": {
+        "14171194": [],
+        "9950297": []
+      },
+      "Hexachlorocyclohexane": {
+        "14229433": [],
+        "4114253": [],
+        "4140531": [],
+        "4173589": []
+      },
+      "Tetrabenazine": {
+        "14252302": [],
+        "4147724": []
+      },
+      "Prazosin": {
+        "1441326": [],
+        "20189472": [],
+        "2993626": [],
+        "3910451": [],
+        "6141922": [],
+        "6400597": [],
+        "6659020": [],
+        "6668330": [],
+        "6711333": [],
+        "7213407": [],
+        "7468405": [],
+        "8044531": []
+      },
+      "Trihexyphenidyl": {
+        "15789818": [],
+        "4384921": []
+      },
+      "Palivizumab": {
+        "18458035": []
+      },
+      "Teicoplanin": {
+        "2150411": [],
+        "2954817": [],
+        "31911001": []
+      },
+      "butenafine": {
+        "22005007": [],
+        "28376264": [],
+        "8912170": []
+      },
+      "Dyphylline": {
+        "34233089": [],
+        "38416280": []
+      },
+      "Noscapine": {
+        "34303039": []
+      },
+      "Trazodone": {
+        "35930218": [],
+        "3712292": [],
+        "7219734": []
+      },
+      "Risdiplam": {
+        "40028690": [],
+        "41789980": []
+      },
+      "Dantrolene": {
+        "7113881": []
+      },
+      "Permethrin": {
+        "9200861": []
+      }
+    },
+    "hold_notice": {
+      "Chlorambucil": {
+        "11303303": []
+      },
+      "Noscapine": {
+        "18640497": []
+      },
+      "Prazosin": {
+        "22630103": []
+      },
+      "Dihydroergotamine": {
+        "26573884": []
+      },
+      "Risdiplam": {
+        "33432225": [],
+        "41484582": []
+      }
+    },
+    "inspect_arms": {
+      "Prazosin": {
+        "10472778": [
+          "Clonidine",
+          "Cyclic AMP",
+          "Epinephrine",
+          "Norepinephrine",
+          "Phentolamine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "1655353": [
+          "Levodopa",
+          "Nonachlazine",
+          "Oxprenolol",
+          "Propranolol"
+        ],
+        "1671008": [
+          "Atropine",
+          "Isoproterenol",
+          "Phenylephrine",
+          "Propranolol"
+        ],
+        "1792612": [
+          "Hydrochlorothiazide",
+          "Nadolol",
+          "Propranolol"
+        ],
+        "1792613": [
+          "Hydrochlorothiazide",
+          "Nadolol",
+          "Propranolol"
+        ],
+        "2245422": [
+          "Propranolol"
+        ],
+        "2551395": [
+          "Phentolamine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "25561369": [
+          "N-Formylmethionine Leucyl-Phenylalanine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "2643865": [
+          "Propranolol"
+        ],
+        "2675400": [
+          "Nifedipine"
+        ],
+        "2687423": [
+          "Hydrochlorothiazide",
+          "Propranolol"
+        ],
+        "2827944": [
+          "Desoxycorticosterone",
+          "Dopamine",
+          "Propranolol"
+        ],
+        "2867666": [
+          "Acetylcholine",
+          "Cocaine",
+          "Norepinephrine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "2887519": [
+          "Atenolol",
+          "Labetalol",
+          "Propranolol"
+        ],
+        "2913775": [
+          "Propranolol"
+        ],
+        "2949585": [
+          "Hydrochlorothiazide",
+          "Propranolol"
+        ],
+        "2987484": [
+          "Norepinephrine",
+          "Propranolol"
+        ],
+        "3031716": [
+          "Desipramine",
+          "Methysergide",
+          "Phentolamine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "3031717": [
+          "Desipramine",
+          "Methysergide",
+          "Phentolamine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "3427970": [
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "3443139": [
+          "Propranolol"
+        ],
+        "3511693": [
+          "Propranolol"
+        ],
+        "3520265": [
+          "Propranolol"
+        ],
+        "3560617": [
+          "Propranolol"
+        ],
+        "41550": [
+          "Propranolol"
+        ],
+        "549783": [
+          "Methyldopa",
+          "Propranolol",
+          "Ticrynafen"
+        ],
+        "590023": [
+          "Cyclopenthiazide",
+          "Pindolol",
+          "Propranolol"
+        ],
+        "6100732": [
+          "Epinephrine",
+          "Nitroprusside",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "6124209": [
+          "Digoxin",
+          "Furosemide"
+        ],
+        "6137925": [
+          "Epinephrine",
+          "Norepinephrine",
+          "Phentolamine",
+          "Phenylephrine",
+          "Propranolol",
+          "Thyrotropin",
+          "Yohimbine"
+        ],
+        "6142878": [
+          "Atenolol",
+          "Propranolol"
+        ],
+        "6177963": [
+          "Propranolol"
+        ],
+        "6317467": [
+          "Captopril",
+          "Clonidine",
+          "Guanethidine",
+          "Hydrochlorothiazide",
+          "Methyldopa",
+          "Propranolol",
+          "Reserpine"
+        ],
+        "6318159": [
+          "Dopamine",
+          "Propranolol"
+        ],
+        "6320622": [
+          "Hydrochlorothiazide",
+          "Propranolol"
+        ],
+        "6329788": [
+          "Isoproterenol",
+          "Phenylephrine",
+          "Propranolol"
+        ],
+        "6360815": [
+          "Atenolol",
+          "Propranolol"
+        ],
+        "6367445": [
+          "Polythiazide",
+          "Propranolol"
+        ],
+        "6369095": [
+          "Propranolol"
+        ],
+        "6378464": [
+          "Propranolol"
+        ],
+        "6695764": [
+          "Propranolol"
+        ],
+        "6702866": [
+          "Atenolol",
+          "Propranolol"
+        ],
+        "6760680": [
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "705227": [
+          "Propranolol"
+        ],
+        "7066169": [
+          "Bendroflumethiazide",
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "7359264": [
+          "Digoxin",
+          "Nitroprusside"
+        ],
+        "7378215": [
+          "Digoxin"
+        ],
+        "7615018": [
+          "Epinephrine",
+          "Pargyline",
+          "Propranolol"
+        ],
+        "7618053": [
+          "Atropine",
+          "Carbachol",
+          "Norepinephrine",
+          "Propranolol",
+          "Terbutaline"
+        ],
+        "7713120": [
+          "Propranolol",
+          "Saralasin"
+        ],
+        "7843777": [
+          "Propranolol"
+        ],
+        "799569": [
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "9116922": [
+          "Ascorbic Acid",
+          "Metoprolol",
+          "Nicardipine",
+          "Probucol",
+          "Propranolol"
+        ],
+        "94637": [
+          "Methyldopa",
+          "Propranolol"
+        ],
+        "94638": [
+          "Propranolol"
+        ]
+      },
+      "Trazodone": {
+        "10812288": [
+          "Clonidine",
+          "Naltrexone"
+        ],
+        "21798674": [
+          "Methadone"
+        ],
+        "23450804": [
+          "Acetaminophen"
+        ],
+        "2741669": [
+          "Clonidine",
+          "Propranolol"
+        ],
+        "399320": [
+          "Diazepam"
+        ]
+      },
+      "Teicoplanin": {
+        "11282266": [
+          "Ampicillin",
+          "Chloramphenicol",
+          "Ciprofloxacin",
+          "Erythromycin",
+          "Norfloxacin",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline",
+          "Vancomycin"
+        ],
+        "12420856": [
+          "Ciprofloxacin",
+          "Rifampin"
+        ],
+        "14748259": [
+          "Ciprofloxacin",
+          "Clindamycin",
+          "Erythromycin",
+          "Rifampin",
+          "Trimethoprim, Sulfamethoxazole Drug Combination",
+          "Vancomycin"
+        ],
+        "18718729": [
+          "Clindamycin",
+          "Ofloxacin",
+          "Rifampin"
+        ],
+        "30389637": [
+          "Linezolid",
+          "Rifampin",
+          "Vancomycin"
+        ],
+        "41035301": [
+          "Fusidic Acid",
+          "Rifampin",
+          "Trimethoprim, Sulfamethoxazole Drug Combination"
+        ]
+      },
+      "Tinidazole": {
+        "12969091": [
+          "Amoxicillin",
+          "Clarithromycin"
+        ],
+        "1421445": [
+          "Bismuth",
+          "Doxycycline",
+          "Metronidazole"
+        ],
+        "1754858": [
+          "Amoxicillin",
+          "Doxycycline"
+        ],
+        "31423829": [
+          "Amoxicillin",
+          "Bismuth",
+          "Clarithromycin",
+          "Tetracycline"
+        ],
+        "9625119": [
+          "Amoxicillin",
+          "Omeprazole"
+        ]
+      },
+      "Dihydroergotamine": {
+        "15625028": [
+          "Diphenhydramine",
+          "Metoclopramide"
+        ],
+        "1632399": [
+          "Atenolol",
+          "Domperidone",
+          "Isoproterenol"
+        ],
+        "2221511": [
+          "Chlorpromazine",
+          "Lidocaine"
+        ],
+        "2723026": [
+          "Octreotide",
+          "Propranolol"
+        ],
+        "2822055": [
+          "Alprostadil",
+          "Epinephrine",
+          "Heparin",
+          "Theophylline",
+          "Thrombin"
+        ],
+        "28615428": [
+          "Lidocaine"
+        ],
+        "3520384": [
+          "Diazepam"
+        ],
+        "3729199": [
+          "Caffeine"
+        ],
+        "7638950": [
+          "Diclofenac",
+          "Metoclopramide"
+        ],
+        "7775186": [
+          "Meperidine",
+          "Metoclopramide",
+          "Promethazine"
+        ],
+        "7843951": [
+          "Metoclopramide"
+        ],
+        "8200788": [
+          "Metoclopramide"
+        ],
+        "8294195": [
+          "Hydroxyzine",
+          "Meperidine",
+          "Metoclopramide"
+        ],
+        "8746103": [
+          "Metoclopramide"
+        ],
+        "934533": [
+          "Acetaminophen",
+          "Aspirin",
+          "Clonidine",
+          "Ergotamine",
+          "Methysergide"
+        ]
+      },
+      "Nystatin": {
+        "16595065": [
+          "Aluminum Hydroxide",
+          "Diphenhydramine",
+          "Lidocaine",
+          "Magnesium Hydroxide"
+        ],
+        "17893170": [
+          "Aztreonam",
+          "Oxacillin",
+          "Rifampin"
+        ],
+        "17897191": [
+          "Aztreonam",
+          "Oxacillin",
+          "Rifampin"
+        ],
+        "20097644": [
+          "Digoxin"
+        ],
+        "27499389": [
+          "Lidocaine"
+        ],
+        "3277475": [
+          "Amphotericin B",
+          "Azathioprine"
+        ]
+      },
+      "Neomycin": {
+        "18155054": [
+          "Lidocaine",
+          "Prilocaine"
+        ],
+        "23010827": [
+          "Bacitracin",
+          "Lidocaine"
+        ]
+      },
+      "Dyphylline": {
+        "19017494": [
+          "Intramolecular Oxidoreductases",
+          "Oxacillin"
+        ]
+      },
+      "Chlorambucil": {
+        "2023700": [
+          "Cisplatin",
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "20464112": [
+          "Cyclosporine"
+        ],
+        "20470303": [
+          "Cyclophosphamide",
+          "Cyclosporine",
+          "Levamisole",
+          "Prednisolone"
+        ],
+        "2164651": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "2314519": [
+          "Methotrexate",
+          "Mitoxantrone"
+        ],
+        "3589636": [
+          "Azathioprine",
+          "Cyclophosphamide"
+        ],
+        "3970039": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "40265982": [
+          "Methotrexate"
+        ],
+        "7269720": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "7518516": [
+          "Cisplatin",
+          "Dactinomycin",
+          "Etoposide",
+          "Methotrexate"
+        ],
+        "7726612": [
+          "Chloramphenicol",
+          "Cyclophosphamide",
+          "Levamisole"
+        ],
+        "8380786": [
+          "Cisplatin",
+          "Dactinomycin",
+          "Etoposide",
+          "Methotrexate"
+        ],
+        "90341": [
+          "Bleomycin",
+          "Cytarabine",
+          "Methotrexate",
+          "Thiotepa"
+        ],
+        "99800": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Melphalan",
+          "Methotrexate",
+          "Thiotepa"
+        ]
+      },
+      "Fusidic Acid": {
+        "22145229": [
+          "Amoxicillin",
+          "Cefoxitin",
+          "Oxacillin",
+          "Rifampin",
+          "Vancomycin"
+        ],
+        "2868456": [
+          "N-Formylmethionine Leucyl-Phenylalanine",
+          "Phenylbutazone",
+          "Rifampin",
+          "Sulfasalazine",
+          "Sulfinpyrazone"
+        ],
+        "29370836": [
+          "Mupirocin",
+          "Rifampin",
+          "Vancomycin"
+        ],
+        "41035301": [
+          "Rifampin",
+          "Teicoplanin",
+          "Trimethoprim, Sulfamethoxazole Drug Combination"
+        ],
+        "7180452": [
+          "Dicloxacillin",
+          "Oxacillin",
+          "Probenecid",
+          "Rifampin"
+        ],
+        "9700530": [
+          "Ciprofloxacin",
+          "Methicillin",
+          "Rifampin"
+        ]
+      },
+      "Noscapine": {
+        "25980655": [
+          "Papaverine"
+        ]
+      },
+      "Trihexyphenidyl": {
+        "26924167": [
+          "Baclofen",
+          "Chloral Hydrate",
+          "Diazepam",
+          "Levodopa"
+        ],
+        "30948360": [
+          "Baclofen",
+          "Botulinum Toxins",
+          "Clonidine",
+          "Diazepam"
+        ],
+        "3255892": [
+          "Chlorpromazine",
+          "Diazepam",
+          "Imipramine"
+        ]
+      },
+      "Bromhexine": {
+        "9232667": [
+          "Dextromethorphan",
+          "Guaifenesin"
+        ]
+      }
+    },
+    "retrieve_original": {
+      "Dantrolene": {
+        "1053111": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "133792": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "1673042": [
+          "Amantadine",
+          "Bromocriptine",
+          "Diazepam",
+          "Lisuride"
+        ],
+        "240666": [
+          "Baclofen",
+          "Diazepam",
+          "Mephenesin"
+        ],
+        "30095544": [
+          "Caffeine"
+        ],
+        "3194691": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "3382140": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "3961401": [
+          "Baclofen",
+          "Benzodiazepines",
+          "Diazepam"
+        ],
+        "4368954": [
+          "Diazepam"
+        ],
+        "6248314": [
+          "Adrenocorticotropic Hormone",
+          "Baclofen",
+          "Diazepam"
+        ],
+        "6448477": [
+          "Baclofen",
+          "Chlorpromazine",
+          "Curare",
+          "Diazepam",
+          "Moxisylyte",
+          "Propranolol"
+        ],
+        "6448959": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "659942": [
+          "Caffeine",
+          "Isoproterenol"
+        ],
+        "6604041": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "6654620": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "6825573": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "6892798": [
+          "Baclofen",
+          "Diazepam",
+          "Mephenesin"
+        ],
+        "6898076": [
+          "Metoclopramide",
+          "Penicillamine",
+          "Ticrynafen",
+          "Trimipramine"
+        ],
+        "6932733": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "7140200": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "7264443": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "7291810": [
+          "Baclofen",
+          "Diazepam"
+        ],
+        "981381": [
+          "Baclofen",
+          "Diazepam"
+        ]
+      },
+      "Dihydroergotamine": {
+        "106245": [
+          "Aspirin",
+          "Caffeine",
+          "Diazepam"
+        ],
+        "10778403": [
+          "Acetaminophen",
+          "Aspirin",
+          "Ergotamine"
+        ],
+        "1257187": [
+          "Antipyrine"
+        ],
+        "1318994": [
+          "Ergotamine",
+          "Lidocaine"
+        ],
+        "237749": [
+          "Caffeine",
+          "Methysergide"
+        ],
+        "24452560": [
+          "Acetaminophen",
+          "Dexamethasone",
+          "Droperidol",
+          "Haloperidol"
+        ],
+        "2870557": [
+          "Amitriptyline",
+          "Caffeine"
+        ],
+        "2870558": [
+          "Amitriptyline",
+          "Aspirin",
+          "Clonidine",
+          "Methysergide",
+          "Pizotyline",
+          "Propranolol"
+        ],
+        "364567": [
+          "Aminopyrine",
+          "Aspirin",
+          "Caffeine"
+        ],
+        "4095536": [
+          "Clonidine",
+          "Methysergide",
+          "Pizotyline",
+          "Propranolol"
+        ],
+        "587984": [
+          "Clonidine",
+          "Cyproheptadine",
+          "Methysergide",
+          "Pizotyline",
+          "Propranolol"
+        ],
+        "6510243": [
+          "Ergotamine",
+          "Propranolol"
+        ],
+        "6511281": [
+          "Ergotamine",
+          "Metoclopramide"
+        ],
+        "7704708": [
+          "Clonidine",
+          "Deamino Arginine Vasopressin",
+          "Dopamine",
+          "Metoclopramide",
+          "Octreotide",
+          "Pindolol",
+          "Yohimbine"
+        ],
+        "88116": [
+          "Guanethidine",
+          "Methyldopa",
+          "Phenoxybenzamine",
+          "Phentolamine",
+          "Propranolol"
+        ],
+        "9793036": [
+          "Amitriptyline",
+          "Ergotamine",
+          "Methysergide",
+          "Naproxen",
+          "Propranolol",
+          "Sumatriptan",
+          "Timolol",
+          "Valproic Acid"
+        ],
+        "997547": [
+          "Propranolol"
+        ]
+      },
+      "Nystatin": {
+        "1114373": [
+          "Aminophylline",
+          "Erythromycin",
+          "Furosemide",
+          "Heparin",
+          "Nikethamide",
+          "Oleandomycin",
+          "Peptide Hydrolases",
+          "Streptomycin",
+          "Sulfadimethoxine",
+          "Tetracycline"
+        ],
+        "1134690": [
+          "Metronidazole",
+          "Rifampin",
+          "Tetracycline"
+        ],
+        "3640817": [
+          "Lidocaine",
+          "Neomycin"
+        ],
+        "4209767": [
+          "Clindamycin",
+          "Colistin",
+          "Rifampin",
+          "Vancomycin"
+        ],
+        "4679229": [
+          "Penicillin G Procaine",
+          "Probenecid"
+        ],
+        "5483601": [
+          "Amphotericin B",
+          "Rifampin"
+        ],
+        "5983608": [
+          "Aminopyrine",
+          "Methotrexate",
+          "Methylprednisolone",
+          "Prednisone",
+          "Tetracycline"
+        ],
+        "7940845": [
+          "Cyclosporine",
+          "Methylprednisolone"
+        ]
+      },
+      "Chlorambucil": {
+        "1128240": [
+          "Prednisone",
+          "Propranolol"
+        ],
+        "1179392": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "1203225": [
+          "Azathioprine",
+          "Methotrexate"
+        ],
+        "1226949": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "2092286": [
+          "Cyclophosphamide",
+          "Epirubicin",
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "2379750": [
+          "Ethanol",
+          "Hydrogen Peroxide",
+          "Methotrexate"
+        ],
+        "265134": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Methotrexate",
+          "Prednisone",
+          "Procarbazine",
+          "Vincristine"
+        ],
+        "2951606": [
+          "Captopril",
+          "Cyclophosphamide",
+          "Levamisole"
+        ],
+        "313588": [
+          "Cyclophosphamide",
+          "Dacarbazine",
+          "Dactinomycin",
+          "Leucovorin",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "326385": [
+          "Cyclophosphamide",
+          "Diethylstilbestrol",
+          "Doxorubicin",
+          "Fluorouracil",
+          "Medroxyprogesterone",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "350137": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "3578379": [
+          "Methylprednisolone"
+        ],
+        "374199": [
+          "Fluorouracil",
+          "Methotrexate",
+          "Prednisone"
+        ],
+        "387231": [
+          "Fluorouracil",
+          "Methotrexate",
+          "Prednisone"
+        ],
+        "4097500": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4099862": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4102924": [
+          "Cyclophosphamide",
+          "Floxuridine",
+          "Fluorouracil",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "4103809": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4107562": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Melphalan",
+          "Methotrexate",
+          "Plicamycin"
+        ],
+        "4110949": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4122503": [
+          "Dactinomycin",
+          "Methotrexate",
+          "Plicamycin"
+        ],
+        "4124872": [
+          "Dactinomycin",
+          "Methotrexate",
+          "Prednisone"
+        ],
+        "4126437": [
+          "Adrenocorticotropic Hormone",
+          "Corticosterone",
+          "Methotrexate"
+        ],
+        "4128921": [
+          "Bleomycin",
+          "Doxorubicin",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "4134907": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Diethylstilbestrol",
+          "Medroxyprogesterone",
+          "Methotrexate"
+        ],
+        "4138852": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4141485": [
+          "Colchicine",
+          "Cyclophosphamide",
+          "Cytarabine",
+          "Dactinomycin",
+          "Daunorubicin",
+          "Doxorubicin",
+          "Fluorouracil",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "4158794": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "4164570": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4172035": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4176065": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Fluorouracil",
+          "Methotrexate",
+          "Thiotepa"
+        ],
+        "4176444": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4196788": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Thiotepa"
+        ],
+        "4215166": [
+          "Dactinomycin",
+          "Fluorouracil",
+          "Medroxyprogesterone",
+          "Methotrexate",
+          "Progesterone",
+          "Thiotepa",
+          "Triaziquone",
+          "Vinblastine"
+        ],
+        "4236256": [
+          "Colchicine",
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Floxuridine",
+          "Fluorouracil",
+          "Melphalan",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Nandrolone",
+          "Norethindrone",
+          "Prednisolone",
+          "Progesterone",
+          "Testosterone",
+          "Thiotepa",
+          "Vinblastine"
+        ],
+        "4255644": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Methotrexate",
+          "Plicamycin"
+        ],
+        "4264841": [
+          "Cyclophosphamide",
+          "Methotrexate",
+          "Prednisone",
+          "Procarbazine",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "4265675": [
+          "Methotrexate",
+          "Prednisone"
+        ],
+        "4270380": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Mechlorethamine",
+          "Melphalan",
+          "Methotrexate",
+          "Nitrofurazone",
+          "Plicamycin",
+          "Vincristine"
+        ],
+        "4274612": [
+          "Azauridine",
+          "Cyclophosphamide",
+          "Cytarabine",
+          "Floxuridine",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Prednisone",
+          "Thioguanine",
+          "Vincristine"
+        ],
+        "4277748": [
+          "Cyclophosphamide",
+          "Melphalan",
+          "Methotrexate",
+          "Prednisone",
+          "Triethylenemelamine",
+          "Vinblastine"
+        ],
+        "4295390": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4297839": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "4298202": [
+          "Busulfan",
+          "Dactinomycin",
+          "Fluorouracil",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Urethane",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "4304112": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4346614": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4358874": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4369396": [
+          "Azathioprine",
+          "Dexamethasone",
+          "Methotrexate",
+          "Prednisolone",
+          "Triamcinolone Acetonide"
+        ],
+        "4457446": [
+          "Cyclophosphamide",
+          "Methotrexate",
+          "Prednisone"
+        ],
+        "4511910": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Fluoxymesterone",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "451957": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "451958": [
+          "Methotrexate"
+        ],
+        "4533132": [
+          "Asparaginase",
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Pregnenolone",
+          "Vinblastine"
+        ],
+        "4598771": [
+          "Busulfan",
+          "Cyclophosphamide",
+          "Warfarin"
+        ],
+        "4618412": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Procarbazine",
+          "Triaziquone"
+        ],
+        "4646004": [
+          "Methotrexate"
+        ],
+        "4678564": [
+          "Aspirin",
+          "Gold",
+          "Methotrexate",
+          "Prednisone"
+        ],
+        "4713368": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4751558": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "4787895": [
+          "Methotrexate"
+        ],
+        "4829286": [
+          "Dactinomycin",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "4838434": [
+          "Busulfan",
+          "Cyclophosphamide",
+          "Cytarabine",
+          "Daunorubicin",
+          "Fluorouracil",
+          "Melphalan",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Procarbazine",
+          "Triaziquone",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "4945999": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "4972069": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Melphalan",
+          "Methotrexate",
+          "Thiotepa",
+          "Vinblastine"
+        ],
+        "4987808": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Prednisolone",
+          "Thiotepa",
+          "Triaziquone"
+        ],
+        "4989811": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Methotrexate",
+          "Thiotepa",
+          "Vinblastine"
+        ],
+        "4998491": [
+          "Aminopterin",
+          "Colchicine",
+          "Cyclophosphamide",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "5000532": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Methotrexate",
+          "Thiotepa",
+          "Vincristine"
+        ],
+        "5002655": [
+          "Cortisone",
+          "Cyclophosphamide",
+          "Mechlorethamine",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "5004046": [
+          "Mechlorethamine",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Prednisone",
+          "Thiotepa",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "5004193": [
+          "Cyclophosphamide",
+          "Melphalan",
+          "Methotrexate",
+          "Thiotepa",
+          "Triaziquone"
+        ],
+        "5049921": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "5049923": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Prednisone",
+          "Vincristine"
+        ],
+        "5065688": [
+          "Dactinomycin",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "5105689": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "5142007": [
+          "Chloroquine",
+          "Methotrexate",
+          "Oxyphenbutazone",
+          "Prednisone"
+        ],
+        "5148090": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Mechlorethamine",
+          "Mercaptopurine",
+          "Methotrexate"
+        ],
+        "5152712": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate"
+        ],
+        "5238739": [
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Prednisone",
+          "Triethylenemelamine",
+          "Vincristine"
+        ],
+        "5246597": [
+          "Asparaginase",
+          "Busulfan",
+          "Cyclophosphamide",
+          "Cytarabine",
+          "Hydroxyurea",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Pipobroman",
+          "Prednisolone",
+          "Vincristine"
+        ],
+        "5286401": [
+          "Azathioprine",
+          "Busulfan",
+          "Cyclophosphamide",
+          "Daunorubicin",
+          "Mannitol",
+          "Methotrexate",
+          "Triethylenemelamine",
+          "Vincristine"
+        ],
+        "5311483": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Triaziquone"
+        ],
+        "5351150": [
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "5387942": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "5394419": [
+          "Methotrexate",
+          "Penicillamine"
+        ],
+        "5443850": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "5467953": [
+          "Dactinomycin",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "5551452": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "5577301": [
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "5632569": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "5691362": [
+          "Cyclophosphamide",
+          "Melphalan",
+          "Methotrexate"
+        ],
+        "5749059": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "5760796": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Daunorubicin",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "5815026": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "5816022": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Melphalan",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Triethylenemelamine"
+        ],
+        "5818436": [
+          "Mercaptopurine",
+          "Methotrexate"
+        ],
+        "58229": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "5931313": [
+          "Cyclophosphamide",
+          "Mechlorethamine",
+          "Methotrexate"
+        ],
+        "6007283": [
+          "Dactinomycin",
+          "Mercaptopurine",
+          "Methotrexate"
+        ],
+        "6021146": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Fluorouracil",
+          "Hydroxyurea",
+          "Melphalan",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "6026559": [
+          "Cyclophosphamide",
+          "Mercaptopurine",
+          "Methotrexate",
+          "Vinblastine"
+        ],
+        "6082297": [
+          "Busulfan",
+          "Cyclophosphamide",
+          "Cytarabine",
+          "Mannitol",
+          "Melphalan",
+          "Methotrexate",
+          "Urea"
+        ],
+        "6085881": [
+          "Bleomycin",
+          "Cisplatin",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "61195": [
+          "Bleomycin",
+          "Carmustine",
+          "Cyclophosphamide",
+          "Cytarabine",
+          "Diazoxide",
+          "Doxorubicin",
+          "Floxuridine",
+          "Fluorouracil",
+          "Lomustine",
+          "Melphalan",
+          "Methotrexate",
+          "Poly I-C",
+          "Porfiromycin",
+          "Streptozocin",
+          "Thiotepa",
+          "Tilorone",
+          "Vincristine"
+        ],
+        "6160241": [
+          "Bleomycin",
+          "Mechlorethamine",
+          "Methotrexate",
+          "Prednisolone",
+          "Procarbazine",
+          "Vinblastine",
+          "Vincristine"
+        ],
+        "6172333": [
+          "Cyclophosphamide",
+          "Methotrexate",
+          "Prednisolone"
+        ],
+        "6260935": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "6365694": [
+          "Dactinomycin",
+          "Methotrexate"
+        ],
+        "6396771": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "6396775": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Methotrexate",
+          "Tamoxifen"
+        ],
+        "6417517": [
+          "Altretamine",
+          "Cisplatin",
+          "Cyclophosphamide",
+          "Doxorubicin",
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "6528092": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "6656371": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Methotrexate"
+        ],
+        "7032922": [
+          "Doxorubicin",
+          "Fluorouracil",
+          "Methotrexate",
+          "Prednisone",
+          "Tamoxifen",
+          "Vincristine"
+        ],
+        "7032928": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "7116871": [
+          "Azathioprine",
+          "Cyclophosphamide",
+          "Dipyridamole",
+          "Prednisone",
+          "Warfarin"
+        ],
+        "7228618": [
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "7380378": [
+          "Cyclophosphamide",
+          "Fluorouracil",
+          "Methotrexate"
+        ],
+        "7704794": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Etoposide",
+          "Leucovorin",
+          "Methotrexate",
+          "Vincristine"
+        ],
+        "8251311": [
+          "Cyclophosphamide",
+          "Cyclosporine",
+          "Levamisole"
+        ],
+        "9613881": [
+          "Cyclophosphamide",
+          "Cyclosporine",
+          "Prednisone"
+        ],
+        "986106": [
+          "Cyclophosphamide",
+          "Dactinomycin",
+          "Doxorubicin",
+          "Fluorouracil",
+          "Methotrexate",
+          "Procarbazine",
+          "Vinblastine",
+          "Vincristine"
+        ]
+      },
+      "Neomycin": {
+        "1160863": [
+          "Fluocinolone Acetonide",
+          "Lidocaine"
+        ],
+        "205934": [
+          "Fludrocortisone",
+          "Lidocaine",
+          "Polymyxin B"
+        ],
+        "3640817": [
+          "Lidocaine",
+          "Nystatin"
+        ],
+        "4118262": [
+          "Ampicillin",
+          "Colistin",
+          "Oxytetracycline",
+          "Penicillin G",
+          "Prednisolone"
+        ],
+        "4318051": [
+          "Ampicillin",
+          "Cephaloridine",
+          "Cephalothin",
+          "Chloramphenicol",
+          "Kanamycin",
+          "Nalidixic Acid",
+          "Novobiocin",
+          "Penicillin G",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline"
+        ],
+        "4359812": [
+          "Hyaluronoglucosaminidase",
+          "Lidocaine"
+        ],
+        "4366421": [
+          "Atropine",
+          "Methylcellulose",
+          "Tyrothricin"
+        ],
+        "4377085": [
+          "Ampicillin",
+          "Chloramphenicol",
+          "Clioquinol",
+          "Erythromycin Ethylsuccinate",
+          "Furazolidone",
+          "Kanamycin",
+          "Nalidixic Acid",
+          "Nitrofurazone",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline"
+        ],
+        "4484563": [
+          "Cephaloridine",
+          "Chloramphenicol",
+          "Erythromycin",
+          "Fusidic Acid",
+          "Kanamycin",
+          "Lincomycin",
+          "Oxacillin",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline",
+          "Vancomycin"
+        ],
+        "4486193": [
+          "Ampicillin",
+          "Carbenicillin",
+          "Cephalexin",
+          "Cephaloridine",
+          "Cephalothin",
+          "Chloramphenicol",
+          "Furazolidone",
+          "Kanamycin",
+          "Nalidixic Acid",
+          "Oxolinic Acid",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline"
+        ],
+        "4547627": [
+          "Procaine"
+        ],
+        "4583705": [
+          "Lactulose"
+        ],
+        "4765230": [
+          "Diazepam",
+          "Phenobarbital",
+          "Phenytoin"
+        ],
+        "4824796": [
+          "Ampicillin",
+          "Cephalothin",
+          "Chlortetracycline",
+          "Rifampin",
+          "Streptomycin"
+        ],
+        "4925642": [
+          "Ampicillin",
+          "Erythromycin",
+          "Erythromycin Ethylsuccinate",
+          "Methacycline",
+          "Methicillin",
+          "Oleandomycin",
+          "Oxacillin",
+          "Rifampin",
+          "Tetracycline"
+        ],
+        "5538680": [
+          "Methylprednisolone",
+          "Phenobarbital"
+        ],
+        "5897315": [
+          "Vitamin K 1",
+          "Warfarin"
+        ],
+        "5990686": [
+          "Methotrexate"
+        ]
+      },
+      "Prazosin": {
+        "16723": [
+          "Clonidine",
+          "Diazoxide",
+          "Guanethidine",
+          "Hydralazine",
+          "Mecamylamine",
+          "Methyldopa",
+          "Minoxidil",
+          "Nitroprusside",
+          "Propranolol",
+          "Spironolactone",
+          "Triamterene",
+          "Trimethaphan"
+        ],
+        "1767316": [
+          "Propranolol"
+        ],
+        "2849097": [
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "2857634": [
+          "Indoramin",
+          "Labetalol",
+          "Propranolol"
+        ],
+        "2982539": [
+          "Desipramine",
+          "Hydrocortisone",
+          "Norepinephrine",
+          "Phenylephrine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "3253928": [
+          "Furosemide",
+          "Propranolol"
+        ],
+        "331040": [
+          "Chlorothiazide",
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "3588366": [
+          "Digoxin",
+          "Hydralazine"
+        ],
+        "3833351": [
+          "Dopamine",
+          "Propranolol"
+        ],
+        "3979024": [
+          "Hydralazine",
+          "Methyldopa",
+          "Minoxidil",
+          "Nitroprusside",
+          "Phentolamine",
+          "Propranolol",
+          "Reserpine",
+          "Trimethaphan"
+        ],
+        "42515": [
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "437820": [
+          "Polythiazide",
+          "Propranolol"
+        ],
+        "479380": [
+          "Propranolol"
+        ],
+        "551803": [
+          "Furosemide",
+          "Medigoxin"
+        ],
+        "586220": [
+          "Angiotensin II",
+          "Clonidine",
+          "Minoxidil",
+          "Propranolol"
+        ],
+        "601283": [
+          "Propranolol"
+        ],
+        "6132498": [
+          "Propranolol"
+        ],
+        "6274578": [
+          "Propranolol"
+        ],
+        "6459206": [
+          "Propranolol"
+        ],
+        "6667153": [
+          "Chlorthalidone",
+          "Propranolol"
+        ],
+        "685996": [
+          "Dobutamine",
+          "Hydralazine",
+          "Nitroprusside",
+          "Phentolamine",
+          "Propranolol"
+        ],
+        "6992337": [
+          "Propranolol"
+        ],
+        "6992338": [
+          "Hydralazine",
+          "Propranolol"
+        ],
+        "7067974": [
+          "Clonidine",
+          "Methyldopa",
+          "Propranolol",
+          "Reserpine"
+        ],
+        "7116806": [
+          "Digoxin"
+        ],
+        "7285023": [
+          "Digoxin"
+        ],
+        "7285024": [
+          "Hydrochlorothiazide",
+          "Propranolol"
+        ],
+        "7285032": [
+          "Propranolol"
+        ],
+        "738011": [
+          "Clonidine",
+          "Guanethidine",
+          "Hydralazine",
+          "Methyldopa",
+          "Minoxidil",
+          "Propranolol",
+          "Reserpine"
+        ],
+        "7449331": [
+          "Digoxin",
+          "Furosemide",
+          "Isosorbide Dinitrate"
+        ],
+        "8136619": [
+          "Atropine",
+          "Phenylephrine",
+          "Propranolol",
+          "Yohimbine"
+        ],
+        "8145439": [
+          "Propranolol"
+        ],
+        "862383": [
+          "Chlorothiazide",
+          "Clonidine",
+          "Guanethidine",
+          "Hydralazine",
+          "Methyldopa",
+          "Potassium",
+          "Propranolol"
+        ],
+        "920574": [
+          "Propranolol"
+        ],
+        "9704136": [
+          "Propranolol"
+        ]
+      },
+      "Fusidic Acid": {
+        "1776300": [
+          "Fosfomycin",
+          "Rifampin"
+        ],
+        "3223056": [
+          "Doxycycline",
+          "Rifampin"
+        ],
+        "4484563": [
+          "Cephaloridine",
+          "Chloramphenicol",
+          "Erythromycin",
+          "Kanamycin",
+          "Lincomycin",
+          "Neomycin",
+          "Oxacillin",
+          "Rifampin",
+          "Streptomycin",
+          "Tetracycline",
+          "Vancomycin"
+        ],
+        "4493681": [
+          "Ampicillin",
+          "Lincomycin",
+          "Rifampin"
+        ],
+        "5187979": [
+          "Erythromycin",
+          "Methicillin",
+          "Novobiocin",
+          "Rifampin"
+        ]
+      },
+      "Trihexyphenidyl": {
+        "17894090": [
+          "Amantadine"
+        ],
+        "1820107": [
+          "Diazepam",
+          "Flupenthixol"
+        ],
+        "2905207": [
+          "Diazepam",
+          "Propranolol"
+        ],
+        "4255726": [
+          "Diazepam",
+          "Haloperidol",
+          "Hydroxyzine",
+          "Phenobarbital",
+          "Phenytoin"
+        ],
+        "4414985": [
+          "Diazepam",
+          "Dihydroxyphenylalanine",
+          "Methimazole",
+          "Propranolol"
+        ],
+        "4474046": [
+          "Chlorpromazine",
+          "Diazepam",
+          "Levodopa",
+          "Perphenazine",
+          "Tetrabenazine"
+        ],
+        "4614258": [
+          "Propranolol"
+        ],
+        "4702802": [
+          "Diazepam",
+          "Reserpine"
+        ],
+        "4821783": [
+          "Amantadine",
+          "Benztropine",
+          "Dihydroxyphenylalanine"
+        ],
+        "4924341": [
+          "Amitriptyline",
+          "Diazepam",
+          "Dihydroxyphenylalanine",
+          "Phenobarbital"
+        ],
+        "4935256": [
+          "5-Hydroxytryptophan",
+          "Carbamazepine",
+          "Chlorpromazine",
+          "Diazepam",
+          "Dopamine",
+          "Ergotamine",
+          "Haloperidol",
+          "Methotrimeprazine",
+          "Methyldopa",
+          "Methysergide",
+          "Norepinephrine",
+          "Phenobarbital"
+        ],
+        "5514363": [
+          "Diazepam",
+          "Dihydroxyphenylalanine",
+          "Diphenhydramine"
+        ]
+      },
+      "Noscapine": {
+        "25115": [
+          "Codeine",
+          "Dextromethorphan"
+        ]
+      },
+      "Bromhexine": {
+        "2860079": [
+          "Ambroxol",
+          "Clorazepate Dipotassium",
+          "Theophylline"
+        ],
+        "3994066": [
+          "Lidocaine"
+        ],
+        "4372025": [
+          "Aminophylline",
+          "Cromolyn Sodium",
+          "Guaifenesin",
+          "Metaproterenol",
+          "Prednisolone",
+          "Terbutaline"
+        ],
+        "6124965": [
+          "Theophylline"
+        ],
+        "683946": [
+          "Rifampin"
+        ],
+        "786833": [
+          "Acetylcysteine",
+          "Pantothenic Acid",
+          "Theophylline"
+        ],
+        "939177": [
+          "Ammonium Chloride",
+          "Diazepam",
+          "Potassium Iodide"
+        ]
+      },
+      "Tinidazole": {
+        "3053613": [
+          "Cimetidine"
+        ],
+        "360200": [
+          "Phenobarbital"
+        ],
+        "9398889": [
+          "Amoxicillin",
+          "Bismuth",
+          "Clarithromycin",
+          "Metronidazole",
+          "Tetracycline"
+        ]
+      },
+      "Hexachlorocyclohexane": {
+        "4133880": [
+          "Phenobarbital",
+          "Polychlorinated Biphenyls"
+        ],
+        "6178244": [
+          "Aspirin",
+          "Phenytoin"
+        ]
+      },
+      "Tetrabenazine": {
+        "4148843": [
+          "Chlorpromazine",
+          "Disulfiram",
+          "Methocarbamol",
+          "Phenobarbital",
+          "Reserpine"
+        ],
+        "4281483": [
+          "Diazepam",
+          "Ethanol",
+          "Haloperidol",
+          "Levodopa",
+          "Propranolol",
+          "Reserpine"
+        ],
+        "4402472": [
+          "Atropine",
+          "Chlorpromazine",
+          "Haloperidol",
+          "Lysergic Acid Diethylamide",
+          "Phenoxybenzamine",
+          "Propranolol",
+          "Reserpine"
+        ],
+        "4474046": [
+          "Chlorpromazine",
+          "Diazepam",
+          "Levodopa",
+          "Perphenazine",
+          "Trihexyphenidyl"
+        ],
+        "5000774": [
+          "Apomorphine",
+          "Chlordiazepoxide",
+          "Chlorprothixene",
+          "Diazepam",
+          "Hexobarbital",
+          "Mescaline",
+          "Methamphetamine",
+          "Morphine",
+          "Reserpine"
+        ]
+      },
+      "Stanozolol": {
+        "4670729": [
+          "Phenformin",
+          "Theophylline"
+        ]
+      },
+      "Trazodone": {
+        "7047257": [
+          "Diazepam",
+          "Mianserin"
+        ],
+        "776498": [
+          "Diazepam"
+        ],
+        "822990": [
+          "Diazepam",
+          "Imipramine"
+        ]
+      },
+      "Teicoplanin": {
+        "9441322": [
+          "Rifampin",
+          "Trimethoprim, Sulfamethoxazole Drug Combination",
+          "Vancomycin"
+        ]
+      }
+    },
+    "review_version_or_link": {
+      "Chlorambucil": {
+        "11093444": [],
+        "23312809": [],
+        "23689788": [],
+        "23791336": [],
+        "23791337": [],
+        "23791338": [],
+        "23791339": [],
+        "23791340": [],
+        "23791342": [],
+        "8513599": [],
+        "8996263": []
+      },
+      "Prazosin": {
+        "12806642": [],
+        "20333678": [],
+        "39705590": []
+      },
+      "teferrol": {
+        "15205083": []
+      },
+      "Bromhexine": {
+        "15905081": []
+      },
+      "Trazodone": {
+        "17767644": [],
+        "7782491": []
+      },
+      "Dihydroergotamine": {
+        "19220500": [],
+        "23519210": [],
+        "2648190": []
+      },
+      "Filgrastim": {
+        "24821881": [],
+        "24821883": [],
+        "28600210": [],
+        "32892495": []
+      },
+      "dexchlorpheniramine": {
+        "2617585": []
+      },
+      "Teicoplanin": {
+        "7578739": []
+      },
+      "Neomycin": {
+        "8797766": []
+      }
+    }
+  }
+}
