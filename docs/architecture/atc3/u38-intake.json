@@ -1,0 +1,132 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "u38-35852267": "2142443de8b861a6ab0dd311e3dfff44758907ecf28d1abb72bb5bfb3d5334d0",
+    "u38-20203244-r": "82aadc8db09ee278ba40c41e206c1ffe18fa0b7865d7bb97768210c8c76a57ba",
+    "u38-26630216": "d4bddd6a4fb7681305fd64f8322e6a6a34a55c651186fdf127f9b550dac27eb8",
+    "u38-26164786": "7b1a08e2ce266d6eed0a0541390da55fe23104982d6779201f83fb37d9f01cd9"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270102-u37b",
+    "snapshot": "ed82f06f29f8fa3346eb23a791d76b8c169cae3e304d390ec303d4d987bef514",
+    "matches": {
+      "35852267": {
+        "abstract_sha256": "334dbb3075c40f85254020486574d642b439c712070299afff6e135cda13e911",
+        "arms": [
+          {
+            "pair": [
+              "methylergonovine",
+              "oxytocin"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "additional uterotonic use during intrapartum cesarean birth",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u38-35852267": {
+            "abstract_sha256": "334dbb3075c40f85254020486574d642b439c712070299afff6e135cda13e911",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20203244": {
+        "abstract_sha256": "d3df7365d6a6fa0a5863b70b31768beb63dbedb13783f2f78eebe7448613d91f",
+        "arms": [
+          {
+            "pair": [
+              "oxymetazoline",
+              "prazosin (hcl)"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "nasal inspiratory flow after an oral alpha one antagonist challenge",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u38-20203244-r": {
+            "abstract_sha256": "d3df7365d6a6fa0a5863b70b31768beb63dbedb13783f2f78eebe7448613d91f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26630216": {
+        "abstract_sha256": "19d7422e85cbb2bb8096f63ddf8ac14233ed586315ea1c442200cb92f6ae9d9f",
+        "arms": [
+          {
+            "pair": [
+              "enalapril",
+              "lercanidipine"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "randomized_trial",
+                "relation": "different_endpoint",
+                "endpoint": "home blood pressure after ten weeks of combination or single therapy",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u38-26630216": {
+            "abstract_sha256": "19d7422e85cbb2bb8096f63ddf8ac14233ed586315ea1c442200cb92f6ae9d9f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26164786": {
+        "abstract_sha256": "c455c22675e1d4f910b045348f4e67d55f7aa609fa143aee0aa0df0449338d31",
+        "arms": [
+          {
+            "pair": [
+              "lercanidipine",
+              "valsartan"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "sitting diastolic blood pressure after eight weeks of randomized add on treatment",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "u38-26164786": {
+            "abstract_sha256": "c455c22675e1d4f910b045348f4e67d55f7aa609fa143aee0aa0df0449338d31",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

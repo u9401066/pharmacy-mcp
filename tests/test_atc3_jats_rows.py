@@ -88,3 +88,44 @@ def test_s51_intake_and_access():
                 entry.pop("observed")
                 entry.pop("xml_observed", None)
         assert replay == ledger
+
+
+def test_u38_grouped_table_rejects_changed_span_and_extra_sections():
+    root = M["ET"].fromstring(
+        '<article><body><table-wrap id="x"><table><tr><td colspan="2">A</td></tr></table></table-wrap></body></article>'
+    )
+    block = M["table_block"]
+    assert block(root, "x", 0, [[(1, 2)]]) == [["A"]]
+    with pytest.raises(ValueError, match="layout"):
+        block(root, "x", 0, [[(1, 1)]])
+    with pytest.raises(ValueError, match="sections"):
+        block(root, "x", 0, [[(1, 2)]], sections=2, section=1)
+    with pytest.raises(ValueError, match="block"):
+        block(root, "x", 1, [[(1, 2)]])
+
+
+def test_u38_followup_denominators_and_home_vs_office_columns():
+    frozen = M["M"]["read"](DATA / "u38-tables.json")
+    assert not frozen["clinical_transfer"] and not frozen["credit"]
+    home = frozen["records"]["24906174"]
+    assert home["scope"] == "Home BP (N = 854)"
+    assert home["sbp"][-4:] == ["−11.2*", "−10.6*", "−9.6*", "−13.2*"]
+    hf = frozen["records"]["28219917"]
+    assert hf["prose_n"] == {"3": [9, 9, 12], "6": [7, 9, 11]}
+    assert [g["headers"][2] for g in hf["groups"].values()] == [
+        "Final (n=7)",
+        "Final (n=5)",
+        "Final (n=10)",
+    ]
+    warning = M["M"]["read"](DATA / "u38-warning.json")
+    receipts = M["M"]["read"](DATA / "u38-receipts.json")
+    assert warning["warnings"] and warning["returned"] == ["20203244"]
+    assert set(receipts[warning["retry"]]["pmids"]) == {"20203244", "22289724"}
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        assert M["grouped_endpoints"](c) == frozen
+        path = c / "hits" / (warning["original"] + ".json")
+        assert M["M"]["sha"](path) == warning["sha256"]
+        assert M["M"]["read"](path)["warnings"] == warning["warnings"]
+        pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+        assert pre["replay"](c, DATA / "u38-preflight.json")["counts"]["pmids"] == 8

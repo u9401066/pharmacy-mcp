@@ -7657,6 +7657,7 @@ async def test_u37_endpoint_polarity_and_different_salts_remain_separate():
         study = next(s for s in claim["studies"] if s["pmid"] == pid)
         assert study["measurements"][key] == value
         if pid == "28219917":
+            assert any("7、5、10" in w and "7、9、11" in w for w in response.warnings)
             assert page["resolution"] == "add_on_only"
         else:
             assert page["uncertainty"] == "unresolved" and response.status == "partial"

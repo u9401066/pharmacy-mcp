@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Compare the registry, paper and table populations](docs/atc3.md#u38). For hydralazine and isosorbide dinitrate, the final visit in Table 2 has different group sizes from the six-month results in the text. The query keeps all three denominators visible.
+
 [Check oxytocin with methylergonovine](docs/atc3.md#u37b). The paper reports satisfactory uterine tone and the trial registry labels an outcome unsatisfactory. Keep the conflicting definitions visible and the maleate records separate.
 
 [Reuse archived abstracts before requesting more papers](docs/atc3.md#u36). The 715 registry leads reused 123 abstracts. Eight searches returned all 592 remaining records. One retracted publication is quarantined.

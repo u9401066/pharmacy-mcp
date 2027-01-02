@@ -5592,3 +5592,14 @@ d=docs/architecture/atc3
 [閱讀差異](architecture/atc3/reading-changes-u37b.json)新增六個方向。17517949 中 sulfadiazine 搭配 pyrimethamine 另有 folinic acid，無單藥對照，trimethoprim 與 sulfamethoxazole 屬另一療程。21546629 比較 fusidic acid 和 linezolid，沒有共同暴露證據。27999035 的 plasma protein 指結合現象，不能推定使用血漿製劑。28140392 題名是 lenalidomide 對 chlorambucil，收件無摘要，需回查正文。上述均不增加夥伴。
 
 [圖譜差異](architecture/audits/ddi-20270102-u37b.json)由 1,464 對、1,409 篇至 1,468 對、1,414 篇。[待追](architecture/audits/ddi-20270102-actions-u37b.json)訊號由 99 增至 103 對，另 9 項終點。[出版狀態](architecture/atc3/u37b-status.json)涵蓋全部圖譜研究，15481 仍有題名警示。累積 3,899 次搜尋、69,131 筆、42,312 個 PMID、228 項版本衝突。[固定分母](architecture/atc3/progress-114-u37b.json)與 u35b 同為 320/459（69.72%），343 席至少一位夥伴，204 席另有成分欄位符合。imatinib mesylate、tamsulosin HCl、oxytocin 保持 3、3、4 位。[未解清單](architecture/atc3/triage-114-u37b.json)139 席，距離達標還差 94 席。
+
+## u38
+
+[四次補查](architecture/atc3/u38-receipts.json)共八個 PMID。[舊頁](architecture/atc3/u38-warning.json)保留 NCT00487032 查無此詞的原始警示。改查數字段同時取得 20203244 和 22289724，後者報告 oxymetazoline 鼻血流與通氣，不能回填前者的 prazosin 反應。35852267 只回到原摘要，未核實登錄的事件方向。26164786 另兩筆未解決 449 和 497 人的差異。這些查詢未排除另有勘誤。
+
+[原表欄位](architecture/atc3/u38-tables.json)逐篇保留來源雜湊和表號。以本機 PubMed Search MCP 收件執行 `.venv/bin/python scripts/atc3_jats_rows.py .cache/atc3 --grouped-endpoints`。多段表格須對上指定段數、欄寬、跨列及跨欄設定。分段或表頭改變即停止，不自動填補。
+
+- [PMC4166043 表三](https://pmc.ncbi.nlm.nih.gov/articles/PMC4166043/#T3)分兩段。診間 1,025 人，居家 854 人。居家四個合用劑量組收縮壓改變為 −11.2、−10.6、−9.6、−13.2 mmHg。不能用分組數值代替 26630216 的合併估計，也不能只因人數吻合就認定分析完全相同。
+- [PMC5523746 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC5523746/#jah32008-tbl-0002)是混合效應模型估得的邊際平均。依 isosorbide dinitrate、合用 hydralazine、安慰劑的順序，分派 13、15、16 人，登錄反射幅度分析分母 13、14、15，正文六個月中央動脈血流動力學資料為 7、9、11，表二末次為 7、5、10。三個月正文為 9、9、12，表二為 8、7、11。未核各終點缺測原因，不能把所有分母視為完成追蹤人數。
+
+以上補充來源核對，沒有新藥對或計分變動。[凍結進度](architecture/atc3/progress-114-u37b.json)仍為 320/459。

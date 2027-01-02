@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[比對登錄、正文與表格分母](docs/atc3.md#u38)。查 hydralazine 與 isosorbide dinitrate，可看見表二末次訪視、正文六個月及登錄分析人數各不相同。
+
 [查 oxytocin 與 methylergonovine](docs/atc3.md#u37b)。論文寫子宮張力滿意，登錄寫不滿意。兩種定義都保留，另查 maleate 時只顯示該鹽型的研究。
 
 [先比對既有摘要再批次補查](docs/atc3.md#u36)。715 篇候選可沿用 123 篇，八次補齊其餘 592 筆收件。撤稿一篇已隔離。

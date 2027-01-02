@@ -1,0 +1,16 @@
+{
+  "scope": "query_warning_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "original": "u38-20203244",
+  "sha256": "b9603bc7e3cd0ad5c1c50d7247991ab9c09975d1f3adc69a9f2a10186a6ddcc2",
+  "query": "20203244[pmid] OR 10.1164/rccm.200911-1701OC[aid] OR NCT00487032[tiab] OR (fluticasone[ti] AND oxymetazoline[ti] AND tachyphylaxis[ti])",
+  "warnings": [
+    "PubMed did not find term 'NCT00487032'; that clause matched nothing."
+  ],
+  "returned": [
+    "20203244"
+  ],
+  "retry": "u38-20203244-r",
+  "reason": "摘要登錄號以 NCT 和數字分隔。改查數字並保留舊頁，不用另一篇 22289724 回填 prazosin 的反應。"
+}
